@@ -1,6 +1,21 @@
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\foundation\\threadlib\\async\\async_setup.cpp"
+
 /* ---------- headers */
 
 #include "foundation\threadlib\async\async_setup.h"
+
+#include "baselib\synchronized_value_windows.h"
+#include "core\corelib\cseries\cseries_asserts.h"
+#include "core\corelib\cseries\cseries_macros.h"
+#include "foundation\baselib\datatypes\static_array.h"
+#include "foundation\baselib\multithreading\synchronization\critical_section_windows.h"
+#include "foundation\baselib\multithreading\synchronization\semaphore_windows.h"
+#include "foundation\baselib\multithreading\synchronization\virtual_guard_block.h"
+#include "foundation\threadlib\async\async.h"
+#include "foundation\threadlib\async\async_profile.h"
+#include "foundation\threadlib\multithreading\datatypes\thread_safe_linked_list.h"
+#include "omaha\cseries\cseries.h"
+#include "threadlib\async_compare_private.h"
 
 /* ---------- constants */
 
@@ -8,332 +23,260 @@
 
 /* ---------- prototypes */
 
+extern void async_setup_set_thread_count(long thread_count);
+extern void async_setup_set_categories_for_thread(long thread_index, long const * categories, long category_count);
+extern void async_setup_synchronization_for_thread(
+    long thread_index,
+    s_semaphore work_available_semaphore,
+    s_critical_section free_list_section,
+    s_critical_section work_list_section,
+    s_virtual_guard_block yield_guard);
+extern void async_setup_set_thread_work_delay(long thread_index, long work_delay);
+extern void async_setup_set_free_list_blocked_callback_for_thread(long thread_index, void (*callback)(void));
+extern void async_setup_set_profiler(c_async_profile_interface * profiler);
+extern void async_setup_set_compare_interface_for_thread(long thread_index, s_async_task_compare_interface * compare_interface);
+extern bool async_setup_is_thread_index_valid(long thread_index);
+extern s_async_task_compare_interface * async_setup_get_compare_interface_for_thread(long thread_index);
+
 /* ---------- globals */
+
+static bool g_async_setup_initialized = false;
+static s_async_globals g_async_globals;
 
 /* ---------- public code */
 
+bool pointer_is_aligned(void const * pointer, long alignment_bits);
+unsigned long address_from_pointer(void const * pointer);
+bool address_is_aligned(unsigned long address, long alignment_bits);
+
+bool pointer_is_aligned(void const * pointer, long alignment_bits)
+{
+    return address_is_aligned(address_from_pointer(pointer), alignment_bits);
+}
+
+unsigned long address_from_pointer(void const * pointer)
+{
+    return reinterpret_cast<unsigned long>(pointer);
+}
+
+bool address_is_aligned(unsigned long address, long alignment_bits)
+{
+    return (address & static_cast<unsigned long>((1ULL << alignment_bits) - 1)) == 0;
+}
+
+void async_setup_initialize(void)
+{
+    assert_tag_debug_untracked_jul_11_2011(46, !g_async_setup_initialized);
+    g_async_globals.total_tasks_added.set(0);
+    g_async_globals.registered_profiler = NULL;
+    g_async_globals.category_to_thread_index.set_all(NONE);
+    g_async_globals.max_thread_count = NONE;
+    for (long thread_index = 0; thread_index < g_async_globals.thread_contexts.get_count(); thread_index++)
+    {
+        s_async_thread_context * context = &g_async_globals.thread_contexts[thread_index];
+        context->semaphore.handle.object_id = NONE;
+        context->work_list_size.set(0);
+        context->full_callback = NULL;
+        context->statistics.full_count.set(0);
+        context->statistics.tasks_completed = 0;
+        context->statistics.tasks_by_category.set_memory(0);
+        context->statistics.tasks_by_priority.set_memory(0);
+        context->statistics.priority_timings.set_memory(0);
+        reinterpret_cast<s_async_task_compare_interface *>(context->unused0)->begin = NULL;
+        reinterpret_cast<s_async_task_compare_interface *>(context->unused0)->end = NULL;
+        reinterpret_cast<s_async_task_compare_interface *>(context->unused0)->compare = NULL;
+    }
+    g_async_setup_initialized = true;
+}
+
+void async_setup_dispose(void)
+{
+    assert_tag_debug_untracked_jul_11_2011(84, g_async_setup_initialized);
+    g_async_globals.category_to_thread_index.set_all(NONE);
+    g_async_globals.max_thread_count = NONE;
+    for (long thread_index = 0; thread_index < g_async_globals.max_thread_count; thread_index++)
+    {
+        s_async_thread_context * context = &g_async_globals.thread_contexts[thread_index];
+        context->thread_index = thread_index;
+        context->free_list.dispose();
+        context->work_list.dispose();
+        context->full_callback = NULL;
+    }
+    g_async_setup_initialized = false;
+}
+
+long async_setup_get_encoding_bit_count_for_thread_indices(void)
+{
+    return 2;
+}
+
+void async_setup_set_thread_count(long thread_count)
+{
+    assert_tag_debug_untracked_jul_11_2011(115, g_async_setup_initialized);
+    assert_tag_debug_untracked_jul_11_2011(116, thread_count>0);
+    assert_tag_debug_untracked_jul_11_2011(117, thread_count<k_max_async_thread_count);
+    g_async_globals.max_thread_count = thread_count;
+}
+
+long async_setup_get_thread_count(void)
+{
+    assert_tag_debug_untracked_jul_11_2011(127, g_async_setup_initialized);
+    return g_async_globals.max_thread_count;
+}
+
+void async_setup_set_categories_for_thread(long thread_index, long const * categories, long category_count)
+{
+    assert_tag_debug_untracked_jul_11_2011(137, g_async_setup_initialized);
+    assert_tag_debug_untracked_jul_11_2011(138, async_setup_is_thread_index_valid(thread_index));
+    assert_tag_debug_untracked_jul_11_2011(139, categories!=NULL);
+    assert_tag_debug_untracked_jul_11_2011(140, VALID_COUNT(category_count, k_maximum_async_category));
+    for (long index = 0; index < category_count; index++)
+    {
+        long category = categories[index];
+        g_async_globals.category_to_thread_index[category] = thread_index;
+    }
+}
+
+void async_setup_synchronization_for_thread(
+    long thread_index,
+    s_semaphore work_available_semaphore,
+    s_critical_section free_list_section,
+    s_critical_section work_list_section,
+    s_virtual_guard_block yield_guard)
+{
+    s_async_thread_context * context = NULL;
+    assert_tag_debug_untracked_jul_11_2011(160, g_async_setup_initialized);
+    assert_tag_debug_untracked_jul_11_2011(163, free_list_section.object_id!=work_list_section.object_id);
+    assert_tag_debug_untracked_jul_11_2011(166, free_list_section.object_id!=NONE);
+    assert_tag_debug_untracked_jul_11_2011(167, work_list_section.object_id!=NONE);
+    vassert_tag_debug_untracked_jul_11_2011(
+        170,
+        work_available_semaphore.handle.object_id != NONE,
+        "work_available_semaphore.object_id!=NONE");
+    assert_tag_debug_untracked_jul_11_2011(173, semaphore_get_initial_count(work_available_semaphore)==0);
+    assert_tag_debug_untracked_jul_11_2011(174, semaphore_get_maximum_count(work_available_semaphore)==k_maximum_async_work_items_per_thread);
+    context = async_setup_get_context_for_thread(thread_index);
+    context->semaphore = work_available_semaphore;
+    context->free_list.initialize(free_list_section);
+    context->work_list.initialize(work_list_section);
+    context->yield_guard = yield_guard;
+    context->element_storage.set_memory(0);
+    for (long element_index = 0; element_index < context->element_storage.get_count(); element_index++)
+    {
+        context->element_storage[element_index].task_id = k_invalid_async_task_id;
+        context->free_list.add_element_to_front(&context->element_storage[element_index]);
+    }
+}
+
+void async_setup_set_thread_work_delay(long thread_index, long work_delay)
+{
+    async_setup_get_context_for_thread(thread_index)->work_delay.set(work_delay);
+}
+
+void async_setup_set_free_list_blocked_callback_for_thread(long thread_index, void (*callback)(void))
+{
+    s_async_thread_context * context = NULL;
+    assert_tag_debug_untracked_jul_11_2011(212, g_async_setup_initialized);
+    context = async_setup_get_context_for_thread(thread_index);
+    context->full_callback = callback;
+}
+
+void async_setup_set_profiler(c_async_profile_interface * profiler)
+{
+    char const * block_names[k_async_profile_block_count] = { NULL };
+    assert_tag_debug_untracked_jul_11_2011(224, g_async_setup_initialized);
+    g_async_globals.registered_profiler = profiler;
+    for (unsigned long block_index = 0; block_index < k_async_profile_block_count; block_index++)
+    {
+        block_names[block_index] = async_profile_get_block_name(static_cast<e_async_profile_blocks>(block_index));
+    }
+    profiler->register_profile_blocks(block_names, k_async_profile_block_count);
+}
+
+void async_setup_set_compare_interface_for_thread(long thread_index, s_async_task_compare_interface * compare_interface)
+{
+    assert_tag_debug_untracked_jul_11_2011(243, g_async_setup_initialized);
+    s_async_thread_context * context = async_setup_get_context_for_thread(thread_index);
+    if (compare_interface != NULL)
+    {
+        *reinterpret_cast<s_async_task_compare_interface *>(context->unused0) = *compare_interface;
+    }
+    else
+    {
+        reinterpret_cast<s_async_task_compare_interface *>(context->unused0)->begin = NULL;
+        reinterpret_cast<s_async_task_compare_interface *>(context->unused0)->compare = NULL;
+        reinterpret_cast<s_async_task_compare_interface *>(context->unused0)->end = NULL;
+    }
+}
+
+long async_setup_get_thread_work_delay(long thread_index)
+{
+    long work_delay = 0;
+    work_delay = async_setup_get_context_for_thread(thread_index)->work_delay;
+    return work_delay;
+}
+
+long async_setup_get_thread_index_for_category(long category)
+{
+    long thread_index = NONE;
+    assert_tag_debug_untracked_jul_11_2011(278, g_async_setup_initialized);
+    thread_index = g_async_globals.category_to_thread_index[category];
+    assert_tag_debug_untracked_jul_11_2011(284, VALID_INDEX(thread_index, g_async_globals.max_thread_count));
+    return thread_index;
+}
+
+bool async_setup_is_thread_index_valid(long thread_index)
+{
+    bool valid = false;
+    if (g_async_setup_initialized)
+    {
+        valid = VALID_INDEX(thread_index, k_max_async_thread_count);
+        valid = valid && VALID_INDEX(thread_index, g_async_globals.max_thread_count);
+    }
+    return valid;
+}
+
+s_async_thread_context * async_setup_get_context_for_thread(long thread_index)
+{
+    assert_tag_debug_untracked_jul_11_2011(306, g_async_setup_initialized);
+    assert_tag_debug_untracked_jul_11_2011(307, async_setup_is_thread_index_valid(thread_index));
+    return &g_async_globals.thread_contexts[thread_index];
+}
+
+s_async_thread_context * async_setup_get_context_for_category(long category)
+{
+    long thread_index = NONE;
+    s_async_thread_context * context = NULL;
+    assert_tag_debug_untracked_jul_11_2011(318, g_async_setup_initialized);
+    thread_index = async_setup_get_thread_index_for_category(category);
+    context = async_setup_get_context_for_thread(thread_index);
+    return context;
+}
+
+long async_setup_get_total_tasks_added(void)
+{
+    assert_tag_debug_untracked_jul_11_2011(329, g_async_setup_initialized);
+    return g_async_globals.total_tasks_added.peek();
+}
+
+long async_setup_increment_total_tasks_added(void)
+{
+    assert_tag_debug_untracked_jul_11_2011(337, g_async_setup_initialized);
+    return g_async_globals.total_tasks_added.add(1);
+}
+
+c_async_profile_interface * async_setup_get_registered_profiler(void)
+{
+    assert_tag_debug_untracked_jul_11_2011(346, g_async_setup_initialized);
+    return g_async_globals.registered_profiler;
+}
+
+s_async_task_compare_interface * async_setup_get_compare_interface_for_thread(long thread_index)
+{
+    s_async_thread_context * context = NULL;
+    assert_tag_debug_untracked_jul_11_2011(356, g_async_setup_initialized);
+    context = async_setup_get_context_for_thread(thread_index);
+    return reinterpret_cast<s_async_task_compare_interface *>(context->unused0);
+}
+
 /* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// public: static long const s_static_array<struct s_async_thread_context, 4>::k_element_count; // "?k_element_count@?$s_static_array@Us_async_thread_context@@$03@@2JB"
-
-// void `vector destructor iterator'(void *, unsigned int, int, void (*)(void *));
-// void async_setup_initialize(void);
-// void async_setup_dispose(void);
-// long async_setup_get_encoding_bit_count_for_thread_indices(void);
-// void async_setup_set_thread_count(long);
-// long async_setup_get_thread_count(void);
-// void async_setup_set_categories_for_thread(long, long const *, long);
-// void async_setup_synchronization_for_thread(long, struct s_semaphore, struct s_critical_section, struct s_critical_section, struct s_virtual_guard_block);
-// void async_setup_set_thread_work_delay(long, long);
-// void async_setup_set_free_list_blocked_callback_for_thread(long, void (*)(void));
-// void async_setup_set_profiler(class c_async_profile_interface *);
-// void async_setup_set_compare_interface_for_thread(long, struct s_async_task_compare_interface *);
-// long async_setup_get_thread_work_delay(long);
-// public: long c_interlocked_int32::operator long(void) const;
-// public: long c_interlocked_int32::peek(void) const volatile;
-// long async_setup_get_thread_index_for_category(long);
-// bool async_setup_is_thread_index_valid(long);
-// struct s_async_thread_context * async_setup_get_context_for_thread(long);
-// struct s_async_thread_context * async_setup_get_context_for_category(long);
-// long async_setup_get_total_tasks_added(void);
-// long async_setup_increment_total_tasks_added(void);
-// class c_async_profile_interface * async_setup_get_registered_profiler(void);
-// struct s_async_task_compare_interface * async_setup_get_compare_interface_for_thread(long);
-// public: void s_static_array<long, 32>::set_all(long const &);
-// public: void s_static_array<long, 32>::set_memory(long);
-// bool pointer_is_aligned(void const *, long);
-// unsigned long address_from_pointer(void const *);
-// bool address_is_aligned(unsigned long, long);
-// public: void s_static_array<struct s_async_task_priority_timings, 32>::set_memory(long);
-// public: void s_static_array<struct t_thread_safe_list<struct s_async_task_element>::s_list_element, 128>::set_memory(long);
-// public: static long s_static_array<struct s_async_thread_context, 4>::get_count(void);
-// public: void t_thread_safe_list<struct s_async_task_element>::initialize(struct s_critical_section);
-// public: void t_thread_safe_list<struct s_async_task_element>::dispose(void);
-// public: void t_thread_safe_list<struct s_async_task_element>::add_element_to_front(struct t_thread_safe_list<struct s_async_task_element>::s_list_element *);
-// public: struct s_async_thread_context & s_static_array<struct s_async_thread_context, 4>::operator[]<long>(long);
-// public: long & s_static_array<long, 32>::operator[]<long>(long);
-// bool operator!=<unsigned long>(unsigned long const &, enum e_none_sentinel const &);
-// public: static bool s_static_array<struct s_async_thread_context, 4>::valid<long>(long);
-// public: static bool s_static_array<long, 32>::valid<long>(long);
-// bool operator==<unsigned long>(unsigned long const &, enum e_none_sentinel const &);
-// public: s_async_globals::s_async_globals(void);
-// public: s_static_array<struct s_async_thread_context, 4>::s_static_array<struct s_async_thread_context, 4>(void);
-// public: s_async_thread_context::s_async_thread_context(void);
-// public: c_interlocked_int32::c_interlocked_int32(void);
-// public: s_async_thread_internal_statistics::s_async_thread_internal_statistics(void);
-// public: t_thread_safe_list<struct s_async_task_element>::t_thread_safe_list<struct s_async_task_element>(void);
-// public: s_async_globals::~s_async_globals(void);
-// public: s_static_array<struct s_async_thread_context, 4>::~s_static_array<struct s_async_thread_context, 4>(void);
-// public: s_async_thread_context::~s_async_thread_context(void);
-// public: c_interlocked_int32::~c_interlocked_int32(void);
-// public: s_async_thread_internal_statistics::~s_async_thread_internal_statistics(void);
-// public: t_thread_safe_list<struct s_async_task_element>::~t_thread_safe_list<struct s_async_task_element>(void);
-// void g_async_globals::`dynamic atexit destructor'(void);
-
-//void `vector destructor iterator'(void *, unsigned int, int, void (*)(void *))
-//{
-//    mangled_ppc("??_I@YAXPAXIHP6AX0@Z@Z");
-//};
-
-//void async_setup_initialize(void)
-//{
-//    mangled_ppc("?async_setup_initialize@@YAXXZ");
-//};
-
-//void async_setup_dispose(void)
-//{
-//    mangled_ppc("?async_setup_dispose@@YAXXZ");
-//};
-
-//long async_setup_get_encoding_bit_count_for_thread_indices(void)
-//{
-//    mangled_ppc("?async_setup_get_encoding_bit_count_for_thread_indices@@YAJXZ");
-//};
-
-//void async_setup_set_thread_count(long)
-//{
-//    mangled_ppc("?async_setup_set_thread_count@@YAXJ@Z");
-//};
-
-//long async_setup_get_thread_count(void)
-//{
-//    mangled_ppc("?async_setup_get_thread_count@@YAJXZ");
-//};
-
-//void async_setup_set_categories_for_thread(long, long const *, long)
-//{
-//    mangled_ppc("?async_setup_set_categories_for_thread@@YAXJPBJJ@Z");
-//};
-
-//void async_setup_synchronization_for_thread(long, struct s_semaphore, struct s_critical_section, struct s_critical_section, struct s_virtual_guard_block)
-//{
-//    mangled_ppc("?async_setup_synchronization_for_thread@@YAXJUs_semaphore@@Us_critical_section@@1Us_virtual_guard_block@@@Z");
-//};
-
-//void async_setup_set_thread_work_delay(long, long)
-//{
-//    mangled_ppc("?async_setup_set_thread_work_delay@@YAXJJ@Z");
-//};
-
-//void async_setup_set_free_list_blocked_callback_for_thread(long, void (*)(void))
-//{
-//    mangled_ppc("?async_setup_set_free_list_blocked_callback_for_thread@@YAXJP6AXXZ@Z");
-//};
-
-//void async_setup_set_profiler(class c_async_profile_interface *)
-//{
-//    mangled_ppc("?async_setup_set_profiler@@YAXPAVc_async_profile_interface@@@Z");
-//};
-
-//void async_setup_set_compare_interface_for_thread(long, struct s_async_task_compare_interface *)
-//{
-//    mangled_ppc("?async_setup_set_compare_interface_for_thread@@YAXJPAUs_async_task_compare_interface@@@Z");
-//};
-
-//long async_setup_get_thread_work_delay(long)
-//{
-//    mangled_ppc("?async_setup_get_thread_work_delay@@YAJJ@Z");
-//};
-
-//public: long c_interlocked_int32::operator long(void) const
-//{
-//    mangled_ppc("??Bc_interlocked_int32@@QBAJXZ");
-//};
-
-//public: long c_interlocked_int32::peek(void) const volatile
-//{
-//    mangled_ppc("?peek@c_interlocked_int32@@QDAJXZ");
-//};
-
-//long async_setup_get_thread_index_for_category(long)
-//{
-//    mangled_ppc("?async_setup_get_thread_index_for_category@@YAJJ@Z");
-//};
-
-//bool async_setup_is_thread_index_valid(long)
-//{
-//    mangled_ppc("?async_setup_is_thread_index_valid@@YA_NJ@Z");
-//};
-
-//struct s_async_thread_context * async_setup_get_context_for_thread(long)
-//{
-//    mangled_ppc("?async_setup_get_context_for_thread@@YAPAUs_async_thread_context@@J@Z");
-//};
-
-//struct s_async_thread_context * async_setup_get_context_for_category(long)
-//{
-//    mangled_ppc("?async_setup_get_context_for_category@@YAPAUs_async_thread_context@@J@Z");
-//};
-
-//long async_setup_get_total_tasks_added(void)
-//{
-//    mangled_ppc("?async_setup_get_total_tasks_added@@YAJXZ");
-//};
-
-//long async_setup_increment_total_tasks_added(void)
-//{
-//    mangled_ppc("?async_setup_increment_total_tasks_added@@YAJXZ");
-//};
-
-//class c_async_profile_interface * async_setup_get_registered_profiler(void)
-//{
-//    mangled_ppc("?async_setup_get_registered_profiler@@YAPAVc_async_profile_interface@@XZ");
-//};
-
-//struct s_async_task_compare_interface * async_setup_get_compare_interface_for_thread(long)
-//{
-//    mangled_ppc("?async_setup_get_compare_interface_for_thread@@YAPAUs_async_task_compare_interface@@J@Z");
-//};
-
-//public: void s_static_array<long, 32>::set_all(long const &)
-//{
-//    mangled_ppc("?set_all@?$s_static_array@J$0CA@@@QAAXABJ@Z");
-//};
-
-//public: void s_static_array<long, 32>::set_memory(long)
-//{
-//    mangled_ppc("?set_memory@?$s_static_array@J$0CA@@@QAAXJ@Z");
-//};
-
-//bool pointer_is_aligned(void const *, long)
-//{
-//    mangled_ppc("?pointer_is_aligned@@YA_NPBXJ@Z");
-//};
-
-//unsigned long address_from_pointer(void const *)
-//{
-//    mangled_ppc("?address_from_pointer@@YAKPBX@Z");
-//};
-
-//bool address_is_aligned(unsigned long, long)
-//{
-//    mangled_ppc("?address_is_aligned@@YA_NKJ@Z");
-//};
-
-//public: void s_static_array<struct s_async_task_priority_timings, 32>::set_memory(long)
-//{
-//    mangled_ppc("?set_memory@?$s_static_array@Us_async_task_priority_timings@@$0CA@@@QAAXJ@Z");
-//};
-
-//public: void s_static_array<struct t_thread_safe_list<struct s_async_task_element>::s_list_element, 128>::set_memory(long)
-//{
-//    mangled_ppc("?set_memory@?$s_static_array@Us_list_element@?$t_thread_safe_list@Us_async_task_element@@@@$0IA@@@QAAXJ@Z");
-//};
-
-//public: static long s_static_array<struct s_async_thread_context, 4>::get_count(void)
-//{
-//    mangled_ppc("?get_count@?$s_static_array@Us_async_thread_context@@$03@@SAJXZ");
-//};
-
-//public: void t_thread_safe_list<struct s_async_task_element>::initialize(struct s_critical_section)
-//{
-//    mangled_ppc("?initialize@?$t_thread_safe_list@Us_async_task_element@@@@QAAXUs_critical_section@@@Z");
-//};
-
-//public: void t_thread_safe_list<struct s_async_task_element>::dispose(void)
-//{
-//    mangled_ppc("?dispose@?$t_thread_safe_list@Us_async_task_element@@@@QAAXXZ");
-//};
-
-//public: void t_thread_safe_list<struct s_async_task_element>::add_element_to_front(struct t_thread_safe_list<struct s_async_task_element>::s_list_element *)
-//{
-//    mangled_ppc("?add_element_to_front@?$t_thread_safe_list@Us_async_task_element@@@@QAAXPAUs_list_element@1@@Z");
-//};
-
-//public: struct s_async_thread_context & s_static_array<struct s_async_thread_context, 4>::operator[]<long>(long)
-//{
-//    mangled_ppc("??$?AJ@?$s_static_array@Us_async_thread_context@@$03@@QAAAAUs_async_thread_context@@J@Z");
-//};
-
-//public: long & s_static_array<long, 32>::operator[]<long>(long)
-//{
-//    mangled_ppc("??$?AJ@?$s_static_array@J$0CA@@@QAAAAJJ@Z");
-//};
-
-//bool operator!=<unsigned long>(unsigned long const &, enum e_none_sentinel const &)
-//{
-//    mangled_ppc("??$?9K@@YA_NABKABW4e_none_sentinel@@@Z");
-//};
-
-//public: static bool s_static_array<struct s_async_thread_context, 4>::valid<long>(long)
-//{
-//    mangled_ppc("??$valid@J@?$s_static_array@Us_async_thread_context@@$03@@SA_NJ@Z");
-//};
-
-//public: static bool s_static_array<long, 32>::valid<long>(long)
-//{
-//    mangled_ppc("??$valid@J@?$s_static_array@J$0CA@@@SA_NJ@Z");
-//};
-
-//bool operator==<unsigned long>(unsigned long const &, enum e_none_sentinel const &)
-//{
-//    mangled_ppc("??$?8K@@YA_NABKABW4e_none_sentinel@@@Z");
-//};
-
-//public: s_async_globals::s_async_globals(void)
-//{
-//    mangled_ppc("??0s_async_globals@@QAA@XZ");
-//};
-
-//public: s_static_array<struct s_async_thread_context, 4>::s_static_array<struct s_async_thread_context, 4>(void)
-//{
-//    mangled_ppc("??0?$s_static_array@Us_async_thread_context@@$03@@QAA@XZ");
-//};
-
-//public: s_async_thread_context::s_async_thread_context(void)
-//{
-//    mangled_ppc("??0s_async_thread_context@@QAA@XZ");
-//};
-
-//public: c_interlocked_int32::c_interlocked_int32(void)
-//{
-//    mangled_ppc("??0c_interlocked_int32@@QAA@XZ");
-//};
-
-//public: s_async_thread_internal_statistics::s_async_thread_internal_statistics(void)
-//{
-//    mangled_ppc("??0s_async_thread_internal_statistics@@QAA@XZ");
-//};
-
-//public: t_thread_safe_list<struct s_async_task_element>::t_thread_safe_list<struct s_async_task_element>(void)
-//{
-//    mangled_ppc("??0?$t_thread_safe_list@Us_async_task_element@@@@QAA@XZ");
-//};
-
-//public: s_async_globals::~s_async_globals(void)
-//{
-//    mangled_ppc("??1s_async_globals@@QAA@XZ");
-//};
-
-//public: s_static_array<struct s_async_thread_context, 4>::~s_static_array<struct s_async_thread_context, 4>(void)
-//{
-//    mangled_ppc("??1?$s_static_array@Us_async_thread_context@@$03@@QAA@XZ");
-//};
-
-//public: s_async_thread_context::~s_async_thread_context(void)
-//{
-//    mangled_ppc("??1s_async_thread_context@@QAA@XZ");
-//};
-
-//public: c_interlocked_int32::~c_interlocked_int32(void)
-//{
-//    mangled_ppc("??1c_interlocked_int32@@QAA@XZ");
-//};
-
-//public: s_async_thread_internal_statistics::~s_async_thread_internal_statistics(void)
-//{
-//    mangled_ppc("??1s_async_thread_internal_statistics@@QAA@XZ");
-//};
-
-//public: t_thread_safe_list<struct s_async_task_element>::~t_thread_safe_list<struct s_async_task_element>(void)
-//{
-//    mangled_ppc("??1?$t_thread_safe_list@Us_async_task_element@@@@QAA@XZ");
-//};
-
-//void g_async_globals::`dynamic atexit destructor'(void)
-//{
-//    mangled_ppc("??__Fg_async_globals@@YAXXZ");
-//};
-

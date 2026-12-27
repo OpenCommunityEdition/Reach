@@ -1,8 +1,18 @@
 /* ---------- headers */
 
+#include "interfacelib\cui_bool_property.h"
 #include "interfacelib\global_fade_component.h"
+#include "omaha\interface\cui\cui_component_description.h"
+#include "omaha\interface\user_interface_window_manager.h"
 
 /* ---------- constants */
+
+enum
+{
+    k_global_fade_component_type_name = 0x00100090,
+    k_global_fade_component_category = 9,
+    k_global_fade_property_fading = 0x000E020F
+};
 
 /* ---------- definitions */
 
@@ -10,79 +20,52 @@
 
 /* ---------- globals */
 
+static s_cui_object_property_table_entry g_global_fade_component_properties[] =
+{
+    {
+        { k_global_fade_property_fading, _cui_property_type_bool, 3, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_global_fade_component, bool, &c_global_fade_component::get_fading>,
+        cui_set_scalar_property_by_value<c_global_fade_component, bool, &c_global_fade_component::set_fading>
+    }
+};
+
+s_cui_component_description const c_cui_class_component_description<c_global_fade_component>::g_instance =
+{
+    NULL,
+    k_global_fade_component_type_name,
+    k_global_fade_component_category,
+    cui_component_create<c_global_fade_component>,
+    cui_component_clone<c_global_fade_component>,
+    cui_component_destroy
+};
+
+c_cui_object_property_table c_cui_class_property_table<c_global_fade_component>::g_instance(
+    g_global_fade_component_properties,
+    sizeof(g_global_fade_component_properties) / sizeof(g_global_fade_component_properties[0]));
+
 /* ---------- public code */
 
+c_global_fade_component::c_global_fade_component(void) :
+    c_cui_object_component(
+        c_cui_class_component_description<c_global_fade_component>::get(),
+        c_cui_class_property_table<c_global_fade_component>::get_instance())
+{
+}
+
+c_global_fade_component::~c_global_fade_component(void)
+{
+    window_manager_get()->set_fading(false);
+}
+
+bool c_global_fade_component::get_fading(void) const
+{
+    return window_manager_get()->get_fading();
+}
+
+void c_global_fade_component::set_fading(bool fading)
+{
+    window_manager_get()->set_fading(fading);
+}
+
 /* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// private: static struct s_cui_component_description const c_cui_class_component_description<class c_global_fade_component>::g_instance; // "?g_instance@?$c_cui_class_component_description@Vc_global_fade_component@@@@0Us_cui_component_description@@B"
-// private: static class c_cui_object_property_table c_cui_class_property_table<class c_global_fade_component>::g_instance; // "?g_instance@?$c_cui_class_property_table@Vc_global_fade_component@@@@0Vc_cui_object_property_table@@A"
-
-// public: c_global_fade_component::c_global_fade_component(void);
-// merged_84AC2488;
-// public: virtual c_global_fade_component::~c_global_fade_component(void);
-// public: bool c_global_fade_component::get_fading(void) const;
-// public: void c_global_fade_component::set_fading(bool);
-// public: static class c_cui_object_property_table * c_cui_class_property_table<class c_global_fade_component>::get_instance(void);
-// class c_cui_component * cui_component_create<class c_global_fade_component>(void);
-// class c_cui_component * cui_component_clone<class c_global_fade_component>(class c_cui_component const *);
-// bool cui_get_scalar_property_by_return_value<class c_global_fade_component, bool, bool & (c_global_fade_component::get_fading::*)(void)>(void const *, long, struct s_cui_property_value *);
-// bool cui_set_scalar_property_by_value<class c_global_fade_component, bool, void & (c_global_fade_component::set_fading::*)(bool)>(void *, long, struct s_cui_property_value const *);
-// public: c_global_fade_component::c_global_fade_component(class c_global_fade_component const &);
-
-//public: c_global_fade_component::c_global_fade_component(void)
-//{
-//    mangled_ppc("??0c_global_fade_component@@QAA@XZ");
-//};
-
-//merged_84AC2488
-//{
-//    mangled_ppc("merged_84AC2488");
-//};
-
-//public: virtual c_global_fade_component::~c_global_fade_component(void)
-//{
-//    mangled_ppc("??1c_global_fade_component@@UAA@XZ");
-//};
-
-//public: bool c_global_fade_component::get_fading(void) const
-//{
-//    mangled_ppc("?get_fading@c_global_fade_component@@QBA_NXZ");
-//};
-
-//public: void c_global_fade_component::set_fading(bool)
-//{
-//    mangled_ppc("?set_fading@c_global_fade_component@@QAAX_N@Z");
-//};
-
-//public: static class c_cui_object_property_table * c_cui_class_property_table<class c_global_fade_component>::get_instance(void)
-//{
-//    mangled_ppc("?get_instance@?$c_cui_class_property_table@Vc_global_fade_component@@@@SAPAVc_cui_object_property_table@@XZ");
-//};
-
-//class c_cui_component * cui_component_create<class c_global_fade_component>(void)
-//{
-//    mangled_ppc("??$cui_component_create@Vc_global_fade_component@@@@YAPAVc_cui_component@@XZ");
-//};
-
-//class c_cui_component * cui_component_clone<class c_global_fade_component>(class c_cui_component const *)
-//{
-//    mangled_ppc("??$cui_component_clone@Vc_global_fade_component@@@@YAPAVc_cui_component@@PBV0@@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_global_fade_component, bool, bool & (c_global_fade_component::get_fading::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_global_fade_component@@_N$1?get_fading@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_global_fade_component, bool, void & (c_global_fade_component::set_fading::*)(bool)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_global_fade_component@@_N$1?set_fading@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: c_global_fade_component::c_global_fade_component(class c_global_fade_component const &)
-//{
-//    mangled_ppc("??0c_global_fade_component@@QAA@ABV0@@Z");
-//};
-

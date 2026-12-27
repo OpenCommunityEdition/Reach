@@ -2,7 +2,23 @@
 
 #include "interfacelib\game_options_data_writer_component.h"
 
+#include "interfacelib\cui_bool_property.h"
+#include "omaha\interface\cui\cui_component_description.h"
+#include "omaha\interface\cui\properties\cui_component_ptr_property.h"
+#include "omaha\interface\cui\properties\cui_long_property.h"
+
 /* ---------- constants */
+
+enum
+{
+    k_game_options_data_writer_component_type_name = 0x00100085,
+    k_game_options_data_writer_component_category = 9,
+    k_game_options_property_pipe_component = 0x000E0568,
+    k_game_options_property_teams_enabled = 0x000E0027,
+    k_game_options_property_score_to_win = 0x000E0563,
+    k_game_options_property_item_count = 0x000E032F,
+    k_game_options_property_item_option_id = 0x000E0372,
+};
 
 /* ---------- definitions */
 
@@ -10,67 +26,61 @@
 
 /* ---------- globals */
 
+static s_cui_object_property_table_entry g_game_options_data_writer_component_properties[] =
+{
+    {
+        { k_game_options_property_pipe_component, _cui_property_type_component_ptr, 3, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_game_options_component_base, c_screen_pipe_component *, &c_game_options_component_base::get_pipe_component>,
+        cui_set_scalar_property_by_value<c_game_options_component_base, c_screen_pipe_component *, &c_game_options_component_base::set_pipe_component>,
+    },
+    {
+        { k_game_options_property_teams_enabled, _cui_property_type_bool, 2, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_game_options_component_base, bool, &c_game_options_component_base::are_teams_enabled>,
+        cui_set_scalar_property_by_value<c_game_options_component_base, bool, &c_game_options_component_base::set_teams_enabled>,
+    },
+    {
+        { k_game_options_property_score_to_win, _cui_property_type_long, 2, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_game_options_component_base, long, &c_game_options_component_base::get_score_to_win>,
+        cui_set_scalar_property_by_value<c_game_options_component_base, long, &c_game_options_component_base::set_score_to_win>,
+    },
+    {
+        { k_game_options_property_item_count, _cui_property_type_long, 2, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_game_options_component_base, long, &c_game_options_component_base::get_item_count>,
+        NULL,
+    },
+    {
+        { k_game_options_property_item_option_id, _cui_property_type_long, 2, NULL },
+        cui_object_component_get_property_element_count<c_game_options_component_base, &c_game_options_component_base::get_item_count>,
+        cui_get_array_property_element_by_return_value<c_game_options_component_base, long, &c_game_options_component_base::get_item_count, &c_game_options_component_base::get_item_option_id>,
+        NULL,
+    },
+};
+
+s_cui_component_description const c_cui_class_component_description<c_game_options_data_writer_component>::g_instance =
+{
+    NULL,
+    k_game_options_data_writer_component_type_name,
+    k_game_options_data_writer_component_category,
+    cui_component_create<c_game_options_data_writer_component>,
+    cui_component_clone<c_game_options_data_writer_component>,
+    cui_component_destroy,
+};
+
+c_cui_object_property_table c_cui_class_property_table<c_game_options_data_writer_component>::g_instance(
+    g_game_options_data_writer_component_properties,
+    sizeof(g_game_options_data_writer_component_properties) / sizeof(g_game_options_data_writer_component_properties[0]));
+
 /* ---------- public code */
 
+c_game_options_data_writer_component::c_game_options_data_writer_component(void) :
+    c_game_options_component_base(
+        c_cui_class_component_description<c_game_options_data_writer_component>::get(),
+        c_cui_class_property_table<c_game_options_data_writer_component>::get_instance())
+{
+}
+
 /* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// private: static struct s_cui_component_description const c_cui_class_component_description<class c_game_options_data_writer_component>::g_instance; // "?g_instance@?$c_cui_class_component_description@Vc_game_options_data_writer_component@@@@0Us_cui_component_description@@B"
-// private: static class c_cui_object_property_table c_cui_class_property_table<class c_game_options_data_writer_component>::g_instance; // "?g_instance@?$c_cui_class_property_table@Vc_game_options_data_writer_component@@@@0Vc_cui_object_property_table@@A"
-
-// public: c_game_options_data_writer_component::c_game_options_data_writer_component(void);
-// merged_84ABAE90;
-// public: virtual c_game_options_data_writer_component::~c_game_options_data_writer_component(void);
-// public: static class c_cui_object_property_table * c_cui_class_property_table<class c_game_options_data_writer_component>::get_instance(void);
-// class c_cui_component * cui_component_create<class c_game_options_data_writer_component>(void);
-// class c_cui_component * cui_component_clone<class c_game_options_data_writer_component>(class c_cui_component const *);
-// bool cui_set_scalar_property_by_value<class c_game_options_component_base, bool, void & (c_game_options_component_base::set_teams_enabled::*)(bool)>(void *, long, struct s_cui_property_value const *);
-// bool cui_set_scalar_property_by_value<class c_game_options_component_base, long, void & (c_game_options_component_base::set_score_to_win::*)(long)>(void *, long, struct s_cui_property_value const *);
-// public: c_game_options_data_writer_component::c_game_options_data_writer_component(class c_game_options_data_writer_component const &);
-
-//public: c_game_options_data_writer_component::c_game_options_data_writer_component(void)
-//{
-//    mangled_ppc("??0c_game_options_data_writer_component@@QAA@XZ");
-//};
-
-//merged_84ABAE90
-//{
-//    mangled_ppc("merged_84ABAE90");
-//};
-
-//public: virtual c_game_options_data_writer_component::~c_game_options_data_writer_component(void)
-//{
-//    mangled_ppc("??1c_game_options_data_writer_component@@UAA@XZ");
-//};
-
-//public: static class c_cui_object_property_table * c_cui_class_property_table<class c_game_options_data_writer_component>::get_instance(void)
-//{
-//    mangled_ppc("?get_instance@?$c_cui_class_property_table@Vc_game_options_data_writer_component@@@@SAPAVc_cui_object_property_table@@XZ");
-//};
-
-//class c_cui_component * cui_component_create<class c_game_options_data_writer_component>(void)
-//{
-//    mangled_ppc("??$cui_component_create@Vc_game_options_data_writer_component@@@@YAPAVc_cui_component@@XZ");
-//};
-
-//class c_cui_component * cui_component_clone<class c_game_options_data_writer_component>(class c_cui_component const *)
-//{
-//    mangled_ppc("??$cui_component_clone@Vc_game_options_data_writer_component@@@@YAPAVc_cui_component@@PBV0@@Z");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_game_options_component_base, bool, void & (c_game_options_component_base::set_teams_enabled::*)(bool)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_game_options_component_base@@_N$1?set_teams_enabled@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_game_options_component_base, long, void & (c_game_options_component_base::set_score_to_win::*)(long)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_game_options_component_base@@J$1?set_score_to_win@1@QAAXJ@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: c_game_options_data_writer_component::c_game_options_data_writer_component(class c_game_options_data_writer_component const &)
-//{
-//    mangled_ppc("??0c_game_options_data_writer_component@@QAA@ABV0@@Z");
-//};
-

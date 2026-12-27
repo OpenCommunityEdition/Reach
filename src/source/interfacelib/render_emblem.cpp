@@ -1,6 +1,14 @@
 /* ---------- headers */
 
 #include "interfacelib\render_emblem.h"
+#include "core\corelib\cseries\cseries_macros.h"
+#include "omaha\bitmaps\bitmaps.h"
+#include "omaha\interface\emblem\emblem_library.h"
+#include "omaha\objects\emblems.h"
+#include "omaha\rasterizer\rasterizer_samplers.h"
+#include "omaha\rasterizer\rasterizer_shaders.h"
+#include "omaha\render_methods\render_method_submit.h"
+#include "omaha\tag_files\tag_groups.h"
 
 /* ---------- constants */
 
@@ -12,98 +20,77 @@
 
 /* ---------- public code */
 
+void setup_emblem_layer(
+    s_emblem_library const * emblem_library,
+    s_emblem_library::s_emblem_runtime const * layer,
+    long sampler_index_0,
+    long sampler_index_1,
+    long constant_index)
+{
+    render_method_submit_set_texture(sampler_index_0, emblem_library->emblem_bitmaps.index, layer->bitmap0_index);
+    c_rasterizer_samplers::set_sampler_address_mode(
+        sampler_index_0,
+        static_cast<e_sampler_address_mode>(layer->bitmap0_address_x),
+        static_cast<e_sampler_address_mode>(layer->bitmap0_address_y),
+        _sampler_address_clamp);
+    c_rasterizer_samplers::set_sampler_filter_mode(sampler_index_0, _sampler_filter_bilinear);
+
+    render_method_submit_set_texture(sampler_index_1, emblem_library->emblem_bitmaps.index, layer->bitmap1_index);
+    c_rasterizer_samplers::set_sampler_address_mode(
+        sampler_index_1,
+        static_cast<e_sampler_address_mode>(layer->bitmap1_address_x),
+        static_cast<e_sampler_address_mode>(layer->bitmap1_address_y),
+        _sampler_address_clamp);
+    c_rasterizer_samplers::set_sampler_filter_mode(sampler_index_1, _sampler_filter_bilinear);
+
+    c_rasterizer_shaders::set_pixel_shader_constant(constant_index, 6, layer->bitmap_transform);
+}
+
+void setup_emblem_constants(
+    s_emblem_library const * emblem_library,
+    long foreground_emblem_index,
+    long background_emblem_index,
+    fRGBA * colors,
+    c_flags_no_init<e_emblem_info_flags, unsigned char, k_emblem_info_flags_count> emblem_info_flags)
+{
+    foreground_emblem_index = PIN(foreground_emblem_index, 0, emblem_library->runtime_front.count - 1);
+    background_emblem_index = PIN(background_emblem_index, 0, emblem_library->runtime_back.count - 1);
+
+    if (VALID_INDEX(foreground_emblem_index, emblem_library->runtime_front.count) &&
+        VALID_INDEX(background_emblem_index, emblem_library->runtime_back.count))
+    {
+        s_emblem_library::s_emblem_front_runtime const * front_emblem = emblem_library->get_runtime_front_emblem(foreground_emblem_index);
+        s_emblem_library::s_emblem_runtime const * back_emblem = emblem_library->get_runtime_back_emblem(background_emblem_index);
+
+        long primary_layer = PIN(front_emblem->primary_layer, 0, 1);
+        long secondary_layer = (primary_layer == 0);
+        fRGBA * secondary_color = &colors[secondary_layer];
+        if (primary_layer == 1)
+        {
+            fRGBA temp_color = colors[0];
+            colors[0] = colors[1];
+            colors[1] = temp_color;
+        }
+        if (emblem_info_flags.test(_emblem_info_flag_alternate_foreground_channel_off))
+        {
+            *secondary_color = fRGBA(0.0f, 0.0f, 0.0f, 0.0f);
+        }
+
+        c_rasterizer_shaders::set_pixel_shader_constant(32, 3, reinterpret_cast<vector4d const *>(colors));
+        setup_emblem_layer(emblem_library, &front_emblem->layers[0], 0, 1, 36);
+        setup_emblem_layer(emblem_library, &front_emblem->layers[1], 2, 3, 42);
+        setup_emblem_layer(emblem_library, back_emblem, 4, 5, 48);
+    }
+}
+
+s_emblem_library::s_emblem_front_runtime const * s_emblem_library::get_runtime_front_emblem(long index) const
+{
+    return static_cast<s_emblem_front_runtime const *>(tag_block_get_element_with_size(&runtime_front, index, sizeof(s_emblem_front_runtime)));
+}
+
+s_emblem_library::s_emblem_runtime const * s_emblem_library::get_runtime_back_emblem(long index) const
+{
+    return static_cast<s_emblem_runtime const *>(tag_block_get_element_with_size(&runtime_back, index, sizeof(s_emblem_runtime)));
+}
+
 /* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// void setup_emblem_layer(struct s_emblem_library const *, struct s_emblem_library::s_emblem_runtime const *, long, long, long);
-// void setup_emblem_constants(struct s_emblem_library const *, long, long, struct fRGBA *, class c_flags_no_init<enum e_emblem_info_flags, unsigned char, 3, struct s_default_enum_string_resolver>);
-// public: struct s_emblem_library::s_emblem_front_runtime const * s_emblem_library::get_runtime_front_emblem(long) const;
-// public: struct s_emblem_library::s_emblem_runtime const * s_emblem_library::get_runtime_back_emblem(long) const;
-// public: enum s_emblem_library::e_front_emblem_primary_layer c_enum_no_init<enum s_emblem_library::e_front_emblem_primary_layer, char, 0, 2, struct s_default_enum_string_resolver>::operator enum s_emblem_library::e_front_emblem_primary_layer(void) const;
-// D3DDevice_SetPixelShaderConstantF;
-// D3DTag_ShaderConstantMask;
-// D3DTag_SubsetMask;
-// D3DDevice_SetPixelShaderConstantF1;
-// D3DVECTOR4_SetX;
-// D3DVECTOR4_SetY;
-// D3DVECTOR4_SetZ;
-// D3DVECTOR4_SetW;
-// D3DTag_Index;
-// D3DTagCollection_Set;
-
-//void setup_emblem_layer(struct s_emblem_library const *, struct s_emblem_library::s_emblem_runtime const *, long, long, long)
-//{
-//    mangled_ppc("?setup_emblem_layer@@YAXPBUs_emblem_library@@PBUs_emblem_runtime@1@JJJ@Z");
-//};
-
-//void setup_emblem_constants(struct s_emblem_library const *, long, long, struct fRGBA *, class c_flags_no_init<enum e_emblem_info_flags, unsigned char, 3, struct s_default_enum_string_resolver>)
-//{
-//    mangled_ppc("?setup_emblem_constants@@YAXPBUs_emblem_library@@JJPAUfRGBA@@V?$c_flags_no_init@W4e_emblem_info_flags@@E$02Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//public: struct s_emblem_library::s_emblem_front_runtime const * s_emblem_library::get_runtime_front_emblem(long) const
-//{
-//    mangled_ppc("?get_runtime_front_emblem@s_emblem_library@@QBAPBUs_emblem_front_runtime@1@J@Z");
-//};
-
-//public: struct s_emblem_library::s_emblem_runtime const * s_emblem_library::get_runtime_back_emblem(long) const
-//{
-//    mangled_ppc("?get_runtime_back_emblem@s_emblem_library@@QBAPBUs_emblem_runtime@1@J@Z");
-//};
-
-//public: enum s_emblem_library::e_front_emblem_primary_layer c_enum_no_init<enum s_emblem_library::e_front_emblem_primary_layer, char, 0, 2, struct s_default_enum_string_resolver>::operator enum s_emblem_library::e_front_emblem_primary_layer(void) const
-//{
-//    mangled_ppc("??B?$c_enum_no_init@W4e_front_emblem_primary_layer@s_emblem_library@@D$0A@$01Us_default_enum_string_resolver@@@@QBA?AW4e_front_emblem_primary_layer@s_emblem_library@@XZ");
-//};
-
-//D3DDevice_SetPixelShaderConstantF
-//{
-//    mangled_ppc("D3DDevice_SetPixelShaderConstantF");
-//};
-
-//D3DTag_ShaderConstantMask
-//{
-//    mangled_ppc("D3DTag_ShaderConstantMask");
-//};
-
-//D3DTag_SubsetMask
-//{
-//    mangled_ppc("D3DTag_SubsetMask");
-//};
-
-//D3DDevice_SetPixelShaderConstantF1
-//{
-//    mangled_ppc("D3DDevice_SetPixelShaderConstantF1");
-//};
-
-//D3DVECTOR4_SetX
-//{
-//    mangled_ppc("D3DVECTOR4_SetX");
-//};
-
-//D3DVECTOR4_SetY
-//{
-//    mangled_ppc("D3DVECTOR4_SetY");
-//};
-
-//D3DVECTOR4_SetZ
-//{
-//    mangled_ppc("D3DVECTOR4_SetZ");
-//};
-
-//D3DVECTOR4_SetW
-//{
-//    mangled_ppc("D3DVECTOR4_SetW");
-//};
-
-//D3DTag_Index
-//{
-//    mangled_ppc("D3DTag_Index");
-//};
-
-//D3DTagCollection_Set
-//{
-//    mangled_ppc("D3DTagCollection_Set");
-//};
-

@@ -2,6 +2,14 @@
 
 #include "interfacelib\close_alert_component.h"
 
+#include "omaha\interface\components\alert_pipe_component.h"
+#include "omaha\interface\components\screen_pipe_component.h"
+#include "omaha\interface\cui\cui_alert.h"
+#include "omaha\interface\cui\cui_component_description.h"
+#include "omaha\interface\cui\cui_screen_widget.h"
+#include "omaha\interface\cui\cui_update_context.h"
+#include "omaha\interface\user_interface_error_manager.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -10,103 +18,95 @@
 
 /* ---------- globals */
 
+template bool cui_get_scalar_property_by_return_value<
+    c_close_alert_component,
+    c_screen_pipe_component *,
+    &c_close_alert_component::get_screen_pipe_component>(void const *, long, s_cui_property_value *);
+
+template bool cui_set_scalar_property_by_value<
+    c_close_alert_component,
+    c_screen_pipe_component *,
+    &c_close_alert_component::set_screen_pipe_component>(void *, long, s_cui_property_value const *);
+
+static s_cui_object_property_table_entry g_close_alert_component_properties[] =
+{
+    {
+        {
+            0x000E0014,
+            _cui_property_type_component_ptr,
+            3,
+            0
+        },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_close_alert_component,
+            c_screen_pipe_component *,
+            &c_close_alert_component::get_screen_pipe_component>,
+        cui_set_scalar_property_by_value<
+            c_close_alert_component,
+            c_screen_pipe_component *,
+            &c_close_alert_component::set_screen_pipe_component>
+    }
+};
+
+s_cui_component_description const c_cui_class_component_description<c_close_alert_component>::g_instance =
+{
+    const_cast<s_cui_component_description *>(c_cui_class_component_description<c_event_handler_component>::get()),
+    0x00100023,
+    13,
+    &cui_component_create<c_close_alert_component>,
+    &cui_component_clone<c_close_alert_component>,
+    &cui_component_destroy
+};
+
+c_cui_object_property_table c_cui_class_property_table<c_close_alert_component>::g_instance(
+    c_cui_class_property_table<c_event_handler_component>::get_instance(),
+    g_close_alert_component_properties,
+    sizeof(g_close_alert_component_properties) / sizeof(g_close_alert_component_properties[0]));
+
 /* ---------- public code */
+
+c_close_alert_component::c_close_alert_component(void) :
+    c_event_handler_component(
+        c_cui_class_component_description<c_close_alert_component>::get(),
+        c_cui_class_property_table<c_close_alert_component>::get_instance()),
+    m_screen_pipe_component(0)
+{
+}
+
+c_close_alert_component::c_close_alert_component(c_close_alert_component const & other) :
+    c_event_handler_component(other),
+    m_screen_pipe_component(other.m_screen_pipe_component)
+{
+}
 
 /* ---------- private code */
 
-/* ---------- reverse engineering */
+void c_close_alert_component::do_handle_event(c_cui_update_context * update_context, c_event_component * event)
+{
+    if (get_mode() == _cui_component_mode_running)
+    {
+        c_cui_alert_pipe * alert_pipe = get_alert_pipe();
+        if (alert_pipe != 0)
+        {
+            c_cui_screen_widget * screen = update_context->get_screen();
+            e_controller_index controller_index = (screen != 0) ? screen->get_controller_index() : k_no_controller;
+            s_cui_alert_parameters const * alert_parameters = &alert_pipe->m_parameters;
+            c_gui_error_manager * error_manager = user_interface_error_manager_get();
+            c_gui_queued_error const * queued_error = error_manager->get_error(controller_index, alert_parameters);
+            if (queued_error != 0 && queued_error->get_resolved())
+            {
+                error_manager->clear_error_with_custom_message(
+                    queued_error->get_error_name(),
+                    queued_error->get_controller_index(),
+                    queued_error->get_custom_message());
+            }
+        }
+    }
+}
 
-// private: static struct s_cui_component_description const c_cui_class_component_description<class c_close_alert_component>::g_instance; // "?g_instance@?$c_cui_class_component_description@Vc_close_alert_component@@@@0Us_cui_component_description@@B"
-// private: static class c_cui_object_property_table c_cui_class_property_table<class c_close_alert_component>::g_instance; // "?g_instance@?$c_cui_class_property_table@Vc_close_alert_component@@@@0Vc_cui_object_property_table@@A"
-
-// public: c_close_alert_component::c_close_alert_component(void);
-// merged_84A606D0;
-// public: virtual c_close_alert_component::~c_close_alert_component(void);
-// protected: virtual void c_close_alert_component::do_handle_event(class c_cui_update_context *, class c_event_component *);
-// private: class c_cui_alert_pipe * c_close_alert_component::get_alert_pipe(void) const;
-// public: static class c_cui_object_property_table * c_cui_class_property_table<class c_close_alert_component>::get_instance(void);
-// bool cui_get_scalar_property_by_return_value<class c_close_alert_component, class c_screen_pipe_component *, class c_screen_pipe_component *& (c_close_alert_component::get_screen_pipe_component::*)(void)>(void const *, long, struct s_cui_property_value *);
-// void cui_property_value_set(struct s_cui_property_value *, class c_screen_pipe_component *);
-// public: class c_screen_pipe_component * c_close_alert_component::get_screen_pipe_component(void) const;
-// bool cui_set_scalar_property_by_value<class c_close_alert_component, class c_screen_pipe_component *, void & (c_close_alert_component::set_screen_pipe_component::*)(class c_screen_pipe_component *)>(void *, long, struct s_cui_property_value const *);
-// bool cui_property_value_get(struct s_cui_property_value const *, class c_screen_pipe_component **);
-// public: void c_close_alert_component::set_screen_pipe_component(class c_screen_pipe_component *);
-// class c_cui_component * cui_component_create<class c_close_alert_component>(void);
-// class c_cui_component * cui_component_clone<class c_close_alert_component>(class c_cui_component const *);
-// public: c_close_alert_component::c_close_alert_component(class c_close_alert_component const &);
-
-//public: c_close_alert_component::c_close_alert_component(void)
-//{
-//    mangled_ppc("??0c_close_alert_component@@QAA@XZ");
-//};
-
-//merged_84A606D0
-//{
-//    mangled_ppc("merged_84A606D0");
-//};
-
-//public: virtual c_close_alert_component::~c_close_alert_component(void)
-//{
-//    mangled_ppc("??1c_close_alert_component@@UAA@XZ");
-//};
-
-//protected: virtual void c_close_alert_component::do_handle_event(class c_cui_update_context *, class c_event_component *)
-//{
-//    mangled_ppc("?do_handle_event@c_close_alert_component@@MAAXPAVc_cui_update_context@@PAVc_event_component@@@Z");
-//};
-
-//private: class c_cui_alert_pipe * c_close_alert_component::get_alert_pipe(void) const
-//{
-//    mangled_ppc("?get_alert_pipe@c_close_alert_component@@ABAPAVc_cui_alert_pipe@@XZ");
-//};
-
-//public: static class c_cui_object_property_table * c_cui_class_property_table<class c_close_alert_component>::get_instance(void)
-//{
-//    mangled_ppc("?get_instance@?$c_cui_class_property_table@Vc_close_alert_component@@@@SAPAVc_cui_object_property_table@@XZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_close_alert_component, class c_screen_pipe_component *, class c_screen_pipe_component *& (c_close_alert_component::get_screen_pipe_component::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_close_alert_component@@PAVc_screen_pipe_component@@$1?get_screen_pipe_component@1@QBAPAV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//void cui_property_value_set(struct s_cui_property_value *, class c_screen_pipe_component *)
-//{
-//    mangled_ppc("?cui_property_value_set@@YAXPAUs_cui_property_value@@PAVc_screen_pipe_component@@@Z");
-//};
-
-//public: class c_screen_pipe_component * c_close_alert_component::get_screen_pipe_component(void) const
-//{
-//    mangled_ppc("?get_screen_pipe_component@c_close_alert_component@@QBAPAVc_screen_pipe_component@@XZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_close_alert_component, class c_screen_pipe_component *, void & (c_close_alert_component::set_screen_pipe_component::*)(class c_screen_pipe_component *)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_close_alert_component@@PAVc_screen_pipe_component@@$1?set_screen_pipe_component@1@QAAXPAV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//bool cui_property_value_get(struct s_cui_property_value const *, class c_screen_pipe_component **)
-//{
-//    mangled_ppc("?cui_property_value_get@@YA_NPBUs_cui_property_value@@PAPAVc_screen_pipe_component@@@Z");
-//};
-
-//public: void c_close_alert_component::set_screen_pipe_component(class c_screen_pipe_component *)
-//{
-//    mangled_ppc("?set_screen_pipe_component@c_close_alert_component@@QAAXPAVc_screen_pipe_component@@@Z");
-//};
-
-//class c_cui_component * cui_component_create<class c_close_alert_component>(void)
-//{
-//    mangled_ppc("??$cui_component_create@Vc_close_alert_component@@@@YAPAVc_cui_component@@XZ");
-//};
-
-//class c_cui_component * cui_component_clone<class c_close_alert_component>(class c_cui_component const *)
-//{
-//    mangled_ppc("??$cui_component_clone@Vc_close_alert_component@@@@YAPAVc_cui_component@@PBV0@@Z");
-//};
-
-//public: c_close_alert_component::c_close_alert_component(class c_close_alert_component const &)
-//{
-//    mangled_ppc("??0c_close_alert_component@@QAA@ABV0@@Z");
-//};
-
+c_cui_alert_pipe * c_close_alert_component::get_alert_pipe(void) const
+{
+    c_alert_pipe_component const * alert_pipe_component = cui_dynamic_cast<c_alert_pipe_component const *>(m_screen_pipe_component);
+    return (alert_pipe_component != 0) ? alert_pipe_component->get_pipe() : 0;
+}

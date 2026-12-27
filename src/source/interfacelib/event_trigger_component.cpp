@@ -2,7 +2,17 @@
 
 #include "interfacelib\event_trigger_component.h"
 
+#include "omaha\interface\cui\cui_component_description.h"
+#include "omaha\interface\cui\cui_object_component.h"
+
 /* ---------- constants */
+
+enum
+{
+    k_event_trigger_component_type_name = 0x0010004C,
+    k_event_trigger_component_category = 13,
+    k_event_trigger_property_trigger = 0x000E0650
+};
 
 /* ---------- definitions */
 
@@ -10,85 +20,58 @@
 
 /* ---------- globals */
 
+static s_cui_object_property_table_entry g_event_trigger_component_properties[] =
+{
+    {
+        { k_event_trigger_property_trigger, _cui_property_type_bool, 2, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_event_trigger_component, bool, &c_event_trigger_component::get_trigger>,
+        NULL
+    }
+};
+
+template<>
+s_cui_component_description const c_cui_class_component_description<c_event_trigger_component>::g_instance =
+{
+    const_cast<s_cui_component_description *>(c_cui_class_component_description<c_event_handler_component>::get()),
+    k_event_trigger_component_type_name,
+    k_event_trigger_component_category,
+    cui_component_create<c_event_trigger_component>,
+    cui_component_clone<c_event_trigger_component>,
+    cui_component_destroy
+};
+
+template<>
+c_cui_object_property_table c_cui_class_property_table<c_event_trigger_component>::g_instance(
+    c_cui_class_property_table<c_event_handler_component>::get_instance(),
+    g_event_trigger_component_properties,
+    sizeof(g_event_trigger_component_properties) / sizeof(g_event_trigger_component_properties[0]));
+
 /* ---------- public code */
+
+c_event_trigger_component::c_event_trigger_component(void) :
+    c_event_handler_component(
+        c_cui_class_component_description<c_event_trigger_component>::get(),
+        c_cui_class_property_table<c_event_trigger_component>::get_instance()),
+    m_trigger(false)
+{
+}
+
+c_event_trigger_component::c_event_trigger_component(c_event_trigger_component const & other) :
+    c_event_handler_component(other),
+    m_trigger(other.m_trigger)
+{
+}
 
 /* ---------- private code */
 
-/* ---------- reverse engineering */
+void c_event_trigger_component::do_update(c_cui_update_context * update_context)
+{
+    m_trigger &= is_enabled();
+    c_event_handler_component::do_update(update_context);
+}
 
-// private: static struct s_cui_component_description const c_cui_class_component_description<class c_event_trigger_component>::g_instance; // "?g_instance@?$c_cui_class_component_description@Vc_event_trigger_component@@@@0Us_cui_component_description@@B"
-// private: static class c_cui_object_property_table c_cui_class_property_table<class c_event_trigger_component>::g_instance; // "?g_instance@?$c_cui_class_property_table@Vc_event_trigger_component@@@@0Vc_cui_object_property_table@@A"
-
-// public: c_event_trigger_component::c_event_trigger_component(void);
-// merged_84A85D90;
-// public: virtual c_event_trigger_component::~c_event_trigger_component(void);
-// protected: virtual void c_event_trigger_component::do_update(class c_cui_update_context *);
-// public: bool c_event_handler_component::is_enabled(void) const;
-// protected: virtual void c_event_trigger_component::do_handle_event(class c_cui_update_context *, class c_event_component *);
-// public: static class c_cui_object_property_table * c_cui_class_property_table<class c_event_trigger_component>::get_instance(void);
-// bool cui_get_scalar_property_by_return_value<class c_event_trigger_component, bool, bool & (c_event_trigger_component::get_trigger::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_event_trigger_component::get_trigger(void) const;
-// class c_cui_component * cui_component_create<class c_event_trigger_component>(void);
-// class c_cui_component * cui_component_clone<class c_event_trigger_component>(class c_cui_component const *);
-// public: c_event_trigger_component::c_event_trigger_component(class c_event_trigger_component const &);
-
-//public: c_event_trigger_component::c_event_trigger_component(void)
-//{
-//    mangled_ppc("??0c_event_trigger_component@@QAA@XZ");
-//};
-
-//merged_84A85D90
-//{
-//    mangled_ppc("merged_84A85D90");
-//};
-
-//public: virtual c_event_trigger_component::~c_event_trigger_component(void)
-//{
-//    mangled_ppc("??1c_event_trigger_component@@UAA@XZ");
-//};
-
-//protected: virtual void c_event_trigger_component::do_update(class c_cui_update_context *)
-//{
-//    mangled_ppc("?do_update@c_event_trigger_component@@MAAXPAVc_cui_update_context@@@Z");
-//};
-
-//public: bool c_event_handler_component::is_enabled(void) const
-//{
-//    mangled_ppc("?is_enabled@c_event_handler_component@@QBA_NXZ");
-//};
-
-//protected: virtual void c_event_trigger_component::do_handle_event(class c_cui_update_context *, class c_event_component *)
-//{
-//    mangled_ppc("?do_handle_event@c_event_trigger_component@@MAAXPAVc_cui_update_context@@PAVc_event_component@@@Z");
-//};
-
-//public: static class c_cui_object_property_table * c_cui_class_property_table<class c_event_trigger_component>::get_instance(void)
-//{
-//    mangled_ppc("?get_instance@?$c_cui_class_property_table@Vc_event_trigger_component@@@@SAPAVc_cui_object_property_table@@XZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_event_trigger_component, bool, bool & (c_event_trigger_component::get_trigger::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_event_trigger_component@@_N$1?get_trigger@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_event_trigger_component::get_trigger(void) const
-//{
-//    mangled_ppc("?get_trigger@c_event_trigger_component@@QBA_NXZ");
-//};
-
-//class c_cui_component * cui_component_create<class c_event_trigger_component>(void)
-//{
-//    mangled_ppc("??$cui_component_create@Vc_event_trigger_component@@@@YAPAVc_cui_component@@XZ");
-//};
-
-//class c_cui_component * cui_component_clone<class c_event_trigger_component>(class c_cui_component const *)
-//{
-//    mangled_ppc("??$cui_component_clone@Vc_event_trigger_component@@@@YAPAVc_cui_component@@PBV0@@Z");
-//};
-
-//public: c_event_trigger_component::c_event_trigger_component(class c_event_trigger_component const &)
-//{
-//    mangled_ppc("??0c_event_trigger_component@@QAA@ABV0@@Z");
-//};
-
+void c_event_trigger_component::do_handle_event(c_cui_update_context * update_context, c_event_component * event)
+{
+    m_trigger = is_enabled();
+}

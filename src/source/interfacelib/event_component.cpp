@@ -1,8 +1,15 @@
 /* ---------- headers */
 
-#include "interfacelib\event_component.h"
+#include "omaha\interface\components\event_component.h"
+#include "omaha\interface\cui\cui_component_description.h"
 
 /* ---------- constants */
+
+enum
+{
+    k_event_component_type_name = 0x00100049,
+    k_event_component_category = 13
+};
 
 /* ---------- definitions */
 
@@ -10,30 +17,32 @@
 
 /* ---------- globals */
 
+template<>
+s_cui_component_description const c_cui_class_component_description<c_event_component>::g_instance =
+{
+    NULL,
+    k_event_component_type_name,
+    k_event_component_category,
+    NULL,
+    NULL,
+    NULL
+};
+
 /* ---------- public code */
 
 /* ---------- private code */
 
-/* ---------- reverse engineering */
+c_event_component::c_event_component(
+    s_cui_component_description const * description,
+    c_cui_object_property_table * property_table,
+    long event_name) :
+    c_cui_object_component(description, property_table),
+    m_event_name(event_name)
+{
+}
 
-// private: static struct s_cui_component_description const c_cui_class_component_description<class c_event_component>::g_instance; // "?g_instance@?$c_cui_class_component_description@Vc_event_component@@@@0Us_cui_component_description@@B"
-
-// protected: c_event_component::c_event_component(struct s_cui_component_description const *, class c_cui_object_property_table *, long);
-// merged_84BB0518;
-// protected: c_event_component::c_event_component(class c_event_component const &);
-
-//protected: c_event_component::c_event_component(struct s_cui_component_description const *, class c_cui_object_property_table *, long)
-//{
-//    mangled_ppc("??0c_event_component@@IAA@PBUs_cui_component_description@@PAVc_cui_object_property_table@@J@Z");
-//};
-
-//merged_84BB0518
-//{
-//    mangled_ppc("merged_84BB0518");
-//};
-
-//protected: c_event_component::c_event_component(class c_event_component const &)
-//{
-//    mangled_ppc("??0c_event_component@@IAA@ABV0@@Z");
-//};
-
+c_event_component::c_event_component(c_event_component const & other) :
+    c_cui_object_component(other),
+    m_event_name(other.m_event_name)
+{
+}

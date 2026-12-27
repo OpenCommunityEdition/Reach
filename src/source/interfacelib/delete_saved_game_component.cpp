@@ -2,6 +2,15 @@
 
 #include "interfacelib\delete_saved_game_component.h"
 
+#include "omaha\game\game_options.h"
+#include "omaha\input\controllers.h"
+#include "omaha\interface\components\input_event_component.h"
+#include "omaha\interface\cui\cui_component_description.h"
+#include "omaha\interface\user_interface.h"
+#include "omaha\interface\user_interface_session.h"
+#include "omaha\networking\session\network_session_parameter_types.h"
+#include "omaha\saved_games\saved_game_files.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -10,54 +19,47 @@
 
 /* ---------- globals */
 
+s_cui_component_description const c_cui_class_component_description<c_delete_saved_game_component>::g_instance =
+{
+    const_cast<s_cui_component_description *>(c_cui_class_component_description<c_event_handler_component>::get()),
+    0x00100039,
+    9,
+    &cui_component_create<c_delete_saved_game_component>,
+    &cui_component_clone<c_delete_saved_game_component>,
+    &cui_component_destroy
+};
+
 /* ---------- public code */
+
+c_delete_saved_game_component::c_delete_saved_game_component(void) :
+    c_event_handler_component(
+        c_cui_class_component_description<c_delete_saved_game_component>::get(),
+        c_cui_class_property_table<c_event_handler_component>::get_instance())
+{
+}
+
+c_delete_saved_game_component::c_delete_saved_game_component(c_delete_saved_game_component const & other) :
+    c_event_handler_component(other)
+{
+}
 
 /* ---------- private code */
 
-/* ---------- reverse engineering */
-
-// private: static struct s_cui_component_description const c_cui_class_component_description<class c_delete_saved_game_component>::g_instance; // "?g_instance@?$c_cui_class_component_description@Vc_delete_saved_game_component@@@@0Us_cui_component_description@@B"
-
-// public: c_delete_saved_game_component::c_delete_saved_game_component(void);
-// merged_84A7A808;
-// public: virtual c_delete_saved_game_component::~c_delete_saved_game_component(void);
-// protected: virtual void c_delete_saved_game_component::do_handle_event(class c_cui_update_context *, class c_event_component *);
-// class c_cui_component * cui_component_create<class c_delete_saved_game_component>(void);
-// class c_cui_component * cui_component_clone<class c_delete_saved_game_component>(class c_cui_component const *);
-// public: c_delete_saved_game_component::c_delete_saved_game_component(class c_delete_saved_game_component const &);
-
-//public: c_delete_saved_game_component::c_delete_saved_game_component(void)
-//{
-//    mangled_ppc("??0c_delete_saved_game_component@@QAA@XZ");
-//};
-
-//merged_84A7A808
-//{
-//    mangled_ppc("merged_84A7A808");
-//};
-
-//public: virtual c_delete_saved_game_component::~c_delete_saved_game_component(void)
-//{
-//    mangled_ppc("??1c_delete_saved_game_component@@UAA@XZ");
-//};
-
-//protected: virtual void c_delete_saved_game_component::do_handle_event(class c_cui_update_context *, class c_event_component *)
-//{
-//    mangled_ppc("?do_handle_event@c_delete_saved_game_component@@MAAXPAVc_cui_update_context@@PAVc_event_component@@@Z");
-//};
-
-//class c_cui_component * cui_component_create<class c_delete_saved_game_component>(void)
-//{
-//    mangled_ppc("??$cui_component_create@Vc_delete_saved_game_component@@@@YAPAVc_cui_component@@XZ");
-//};
-
-//class c_cui_component * cui_component_clone<class c_delete_saved_game_component>(class c_cui_component const *)
-//{
-//    mangled_ppc("??$cui_component_clone@Vc_delete_saved_game_component@@@@YAPAVc_cui_component@@PBV0@@Z");
-//};
-
-//public: c_delete_saved_game_component::c_delete_saved_game_component(class c_delete_saved_game_component const &)
-//{
-//    mangled_ppc("??0c_delete_saved_game_component@@QAA@ABV0@@Z");
-//};
-
+void c_delete_saved_game_component::do_handle_event(c_cui_update_context * update_context, c_event_component * event)
+{
+    if (get_mode() == _cui_component_mode_running &&
+        user_interface_squad_get_ui_game_mode() == _gui_game_mode_campaign_lobby &&
+        user_interface_squad_get_player_count() == 1)
+    {
+        c_input_event_component * input_event = cui_dynamic_cast<c_input_event_component *>(event);
+        if (input_event != 0)
+        {
+            e_controller_index controller_index = input_event->get_controller_index();
+            if (VALID_CONTROLLER(controller_index))
+            {
+                saved_game_files_delete_campaign_save(controller_index);
+                user_interface_set_reload_from_persistent_storage(k_no_controller);
+            }
+        }
+    }
+}

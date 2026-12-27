@@ -1,8 +1,18 @@
 /* ---------- headers */
 
+#include "interfacelib\cui_bool_property.h"
 #include "interfacelib\binary_switch_component.h"
+#include "omaha\interface\cui\cui_component_description.h"
 
 /* ---------- constants */
+
+enum
+{
+    k_binary_switch_component_type_name = 0x00100011,
+    k_binary_switch_component_category = 13,
+    k_binary_switch_property_initial_value = 0x000E02F4,
+    k_binary_switch_property_value = 0x000E0677
+};
 
 /* ---------- definitions */
 
@@ -10,97 +20,79 @@
 
 /* ---------- globals */
 
+static s_cui_object_property_table_entry g_binary_switch_component_properties[] =
+{
+    {
+        { k_binary_switch_property_initial_value, _cui_property_type_bool, 3, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_binary_switch_component, bool, &c_binary_switch_component::get_initial_value>,
+        cui_set_scalar_property_by_value<c_binary_switch_component, bool, &c_binary_switch_component::set_initial_value>
+    },
+    {
+        { k_binary_switch_property_value, _cui_property_type_bool, 3, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_binary_switch_component, bool, &c_binary_switch_component::get_value>,
+        NULL
+    }
+};
+
+s_cui_component_description const c_cui_class_component_description<c_binary_switch_component>::g_instance =
+{
+    NULL,
+    k_binary_switch_component_type_name,
+    k_binary_switch_component_category,
+    cui_component_create<c_binary_switch_component>,
+    cui_component_clone<c_binary_switch_component>,
+    cui_component_destroy
+};
+
+c_cui_object_property_table c_cui_class_property_table<c_binary_switch_component>::g_instance(
+    g_binary_switch_component_properties,
+    sizeof(g_binary_switch_component_properties) / sizeof(g_binary_switch_component_properties[0]));
+
 /* ---------- public code */
+
+c_binary_switch_component::c_binary_switch_component(void) :
+    c_cui_object_component(
+        c_cui_class_component_description<c_binary_switch_component>::get(),
+        c_cui_class_property_table<c_binary_switch_component>::get_instance()),
+    m_initial_value_set(false),
+    m_initial_value(false),
+    m_value(false)
+{
+}
+
+c_binary_switch_component::c_binary_switch_component(c_binary_switch_component const & other) :
+    c_cui_object_component(other),
+    m_initial_value_set(other.m_initial_value_set),
+    m_initial_value(other.m_initial_value),
+    m_value(other.m_value)
+{
+}
+
+bool c_binary_switch_component::get_initial_value(void) const
+{
+    return m_initial_value;
+}
+
+void c_binary_switch_component::set_initial_value(bool initial_value)
+{
+    if (!m_initial_value_set)
+    {
+        m_initial_value_set = true;
+        m_initial_value = initial_value;
+        m_value = initial_value;
+    }
+}
+
+bool c_binary_switch_component::get_value(void) const
+{
+    return m_value;
+}
 
 /* ---------- private code */
 
-/* ---------- reverse engineering */
-
-// private: static struct s_cui_component_description const c_cui_class_component_description<class c_binary_switch_component>::g_instance; // "?g_instance@?$c_cui_class_component_description@Vc_binary_switch_component@@@@0Us_cui_component_description@@B"
-// private: static class c_cui_object_property_table c_cui_class_property_table<class c_binary_switch_component>::g_instance; // "?g_instance@?$c_cui_class_property_table@Vc_binary_switch_component@@@@0Vc_cui_object_property_table@@A"
-
-// public: c_binary_switch_component::c_binary_switch_component(void);
-// merged_84A53BA8;
-// public: virtual c_binary_switch_component::~c_binary_switch_component(void);
-// protected: virtual void c_binary_switch_component::do_initialize(class c_cui_update_context *);
-// public: static class c_cui_object_property_table * c_cui_class_property_table<class c_binary_switch_component>::get_instance(void);
-// class c_cui_component * cui_component_create<class c_binary_switch_component>(void);
-// class c_cui_component * cui_component_clone<class c_binary_switch_component>(class c_cui_component const *);
-// bool cui_get_scalar_property_by_return_value<class c_binary_switch_component, bool, bool & (c_binary_switch_component::get_initial_value::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_binary_switch_component::get_initial_value(void) const;
-// bool cui_set_scalar_property_by_value<class c_binary_switch_component, bool, void & (c_binary_switch_component::set_initial_value::*)(bool)>(void *, long, struct s_cui_property_value const *);
-// public: void c_binary_switch_component::set_initial_value(bool);
-// bool cui_get_scalar_property_by_return_value<class c_binary_switch_component, bool, bool & (c_binary_switch_component::get_value::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_binary_switch_component::get_value(void) const;
-// public: c_binary_switch_component::c_binary_switch_component(class c_binary_switch_component const &);
-
-//public: c_binary_switch_component::c_binary_switch_component(void)
-//{
-//    mangled_ppc("??0c_binary_switch_component@@QAA@XZ");
-//};
-
-//merged_84A53BA8
-//{
-//    mangled_ppc("merged_84A53BA8");
-//};
-
-//public: virtual c_binary_switch_component::~c_binary_switch_component(void)
-//{
-//    mangled_ppc("??1c_binary_switch_component@@UAA@XZ");
-//};
-
-//protected: virtual void c_binary_switch_component::do_initialize(class c_cui_update_context *)
-//{
-//    mangled_ppc("?do_initialize@c_binary_switch_component@@MAAXPAVc_cui_update_context@@@Z");
-//};
-
-//public: static class c_cui_object_property_table * c_cui_class_property_table<class c_binary_switch_component>::get_instance(void)
-//{
-//    mangled_ppc("?get_instance@?$c_cui_class_property_table@Vc_binary_switch_component@@@@SAPAVc_cui_object_property_table@@XZ");
-//};
-
-//class c_cui_component * cui_component_create<class c_binary_switch_component>(void)
-//{
-//    mangled_ppc("??$cui_component_create@Vc_binary_switch_component@@@@YAPAVc_cui_component@@XZ");
-//};
-
-//class c_cui_component * cui_component_clone<class c_binary_switch_component>(class c_cui_component const *)
-//{
-//    mangled_ppc("??$cui_component_clone@Vc_binary_switch_component@@@@YAPAVc_cui_component@@PBV0@@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_binary_switch_component, bool, bool & (c_binary_switch_component::get_initial_value::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_binary_switch_component@@_N$1?get_initial_value@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_binary_switch_component::get_initial_value(void) const
-//{
-//    mangled_ppc("?get_initial_value@c_binary_switch_component@@QBA_NXZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_binary_switch_component, bool, void & (c_binary_switch_component::set_initial_value::*)(bool)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_binary_switch_component@@_N$1?set_initial_value@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_binary_switch_component::set_initial_value(bool)
-//{
-//    mangled_ppc("?set_initial_value@c_binary_switch_component@@QAAX_N@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_binary_switch_component, bool, bool & (c_binary_switch_component::get_value::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_binary_switch_component@@_N$1?get_value@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_binary_switch_component::get_value(void) const
-//{
-//    mangled_ppc("?get_value@c_binary_switch_component@@QBA_NXZ");
-//};
-
-//public: c_binary_switch_component::c_binary_switch_component(class c_binary_switch_component const &)
-//{
-//    mangled_ppc("??0c_binary_switch_component@@QAA@ABV0@@Z");
-//};
-
+void c_binary_switch_component::do_initialize(c_cui_update_context * update_context)
+{
+    c_cui_component::do_initialize(update_context);
+}

@@ -2,243 +2,352 @@
 
 #include "interfacelib\bitmap_widget_base.h"
 
+#include "omaha\interface\cui\cui_component_description.h"
+#include "omaha\interface\cui\cui_object_component.h"
+#include "omaha\interface\cui\properties\cui_bool_property.h"
+#include "omaha\interface\cui\properties\cui_long_property.h"
+#include "omaha\math\real_math.h"
+
 /* ---------- constants */
+
+enum
+{
+    k_bitmap_widget_base_type_name = 0x00100013,
+    k_bitmap_widget_base_type_category = 10,
+
+    k_bitmap_widget_base_flag_scale_to_bounds = 7,
+    k_bitmap_widget_base_flag_preserve_aspect_ratio = 8,
+    k_bitmap_widget_base_flag_adjust_for_display_scaling = 9,
+
+    k_bitmap_widget_base_property_scale_to_bounds = 0x000E0562,
+    k_bitmap_widget_base_property_preserve_aspect_ratio = 0x000E050B,
+    k_bitmap_widget_base_property_adjust_for_display_scaling = 0x000E000D,
+    k_bitmap_widget_base_property_horizontal_alignment = 0x000E02D7,
+    k_bitmap_widget_base_property_vertical_alignment = 0x000E0683,
+};
+
+static c_cui_long_property_enum_table::s_entry const k_horizontal_alignment_enum_table_entries[] =
+{
+    { c_bitmap_widget_base::_horizontal_alignment_left, -1 },
+    { c_bitmap_widget_base::_horizontal_alignment_center, -1 },
+    { c_bitmap_widget_base::_horizontal_alignment_right, -1 },
+};
+
+static c_cui_long_property_enum_table::s_entry const k_vertical_alignment_enum_table_entries[] =
+{
+    { c_bitmap_widget_base::_vertical_alignment_top, -1 },
+    { c_bitmap_widget_base::_vertical_alignment_center, -1 },
+    { c_bitmap_widget_base::_vertical_alignment_bottom, -1 },
+};
 
 /* ---------- definitions */
 
 /* ---------- prototypes */
 
+float cui_render_get_horizontal_scale(bool adjust_for_display_scaling);
+real_rectangle2d * offset_real_rectangle2d(real_rectangle2d * rectangle, float dx, float dy);
+
 /* ---------- globals */
+
+template<>
+s_cui_component_description const c_cui_class_component_description<c_bitmap_widget_base>::g_instance =
+{
+    const_cast<s_cui_component_description *>(c_cui_class_component_description<c_cui_widget>::get()),
+    k_bitmap_widget_base_type_name,
+    k_bitmap_widget_base_type_category,
+    0,
+    0,
+    0,
+};
+
+static c_cui_long_property_enum_table g_horizontal_alignment_enum_table(
+    k_horizontal_alignment_enum_table_entries,
+    3);
+
+static c_cui_long_property_enum_table g_vertical_alignment_enum_table(
+    k_vertical_alignment_enum_table_entries,
+    3);
+
+static s_cui_object_property_table_entry g_bitmap_widget_base_properties[] =
+{
+    {
+        {
+            k_bitmap_widget_base_property_scale_to_bounds,
+            _cui_property_type_bool,
+            3,
+            0,
+        },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_bitmap_widget_base,
+            bool,
+            &c_bitmap_widget_base::get_scale_to_bounds>,
+        cui_set_scalar_property_by_value<
+            c_bitmap_widget_base,
+            bool,
+            &c_bitmap_widget_base::set_scale_to_bounds>,
+    },
+    {
+        {
+            k_bitmap_widget_base_property_preserve_aspect_ratio,
+            _cui_property_type_bool,
+            3,
+            0,
+        },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_bitmap_widget_base,
+            bool,
+            &c_bitmap_widget_base::get_preserve_aspect_ratio>,
+        cui_set_scalar_property_by_value<
+            c_bitmap_widget_base,
+            bool,
+            &c_bitmap_widget_base::set_preserve_aspect_ratio>,
+    },
+    {
+        {
+            k_bitmap_widget_base_property_adjust_for_display_scaling,
+            _cui_property_type_bool,
+            3,
+            0,
+        },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_bitmap_widget_base,
+            bool,
+            &c_bitmap_widget_base::get_adjust_for_display_scaling>,
+        cui_set_scalar_property_by_value<
+            c_bitmap_widget_base,
+            bool,
+            &c_bitmap_widget_base::set_adjust_for_display_scaling>,
+    },
+    {
+        {
+            k_bitmap_widget_base_property_horizontal_alignment,
+            _cui_property_type_long,
+            3,
+            &g_horizontal_alignment_enum_table,
+        },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_bitmap_widget_base,
+            c_enum<
+                c_bitmap_widget_base::e_horizontal_alignment,
+                char,
+                c_bitmap_widget_base::_horizontal_alignment_left,
+                c_bitmap_widget_base::k_horizontal_alignment_count,
+                s_default_enum_string_resolver>,
+            &c_bitmap_widget_base::get_horizontal_alignment>,
+        cui_set_scalar_property_by_value<
+            c_bitmap_widget_base,
+            c_enum<
+                c_bitmap_widget_base::e_horizontal_alignment,
+                char,
+                c_bitmap_widget_base::_horizontal_alignment_left,
+                c_bitmap_widget_base::k_horizontal_alignment_count,
+                s_default_enum_string_resolver>,
+            &c_bitmap_widget_base::set_horizontal_alignment>,
+    },
+    {
+        {
+            k_bitmap_widget_base_property_vertical_alignment,
+            _cui_property_type_long,
+            3,
+            &g_vertical_alignment_enum_table,
+        },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_bitmap_widget_base,
+            c_enum<
+                c_bitmap_widget_base::e_vertical_alignment,
+                char,
+                c_bitmap_widget_base::_vertical_alignment_top,
+                c_bitmap_widget_base::k_vertical_alignment_count,
+                s_default_enum_string_resolver>,
+            &c_bitmap_widget_base::get_vertical_alignment>,
+        cui_set_scalar_property_by_value<
+            c_bitmap_widget_base,
+            c_enum<
+                c_bitmap_widget_base::e_vertical_alignment,
+                char,
+                c_bitmap_widget_base::_vertical_alignment_top,
+                c_bitmap_widget_base::k_vertical_alignment_count,
+                s_default_enum_string_resolver>,
+            &c_bitmap_widget_base::set_vertical_alignment>,
+    },
+};
+
+template<>
+c_cui_object_property_table c_cui_class_property_table<c_bitmap_widget_base>::g_instance(
+    c_cui_class_property_table<c_cui_widget>::get_instance(),
+    g_bitmap_widget_base_properties,
+    5);
 
 /* ---------- public code */
 
+c_bitmap_widget_base::c_bitmap_widget_base(
+    s_cui_component_description const * description,
+    c_cui_object_property_table * property_table,
+    unsigned long flags) :
+    c_cui_widget(description, property_table, flags),
+    m_horizontal_alignment(_horizontal_alignment_left),
+    m_vertical_alignment(_vertical_alignment_top)
+{
+}
+
+bool c_bitmap_widget_base::get_scale_to_bounds(void) const
+{
+    return test_flag(k_bitmap_widget_base_flag_scale_to_bounds);
+}
+
+void c_bitmap_widget_base::set_scale_to_bounds(bool scale_to_bounds)
+{
+    set_flag(k_bitmap_widget_base_flag_scale_to_bounds, scale_to_bounds);
+}
+
+bool c_bitmap_widget_base::get_preserve_aspect_ratio(void) const
+{
+    return test_flag(k_bitmap_widget_base_flag_preserve_aspect_ratio);
+}
+
+void c_bitmap_widget_base::set_preserve_aspect_ratio(bool preserve_aspect_ratio)
+{
+    set_flag(k_bitmap_widget_base_flag_preserve_aspect_ratio, preserve_aspect_ratio);
+}
+
+bool c_bitmap_widget_base::get_adjust_for_display_scaling(void) const
+{
+    return test_flag(k_bitmap_widget_base_flag_adjust_for_display_scaling);
+}
+
+void c_bitmap_widget_base::set_adjust_for_display_scaling(bool adjust_for_display_scaling)
+{
+    set_flag(k_bitmap_widget_base_flag_adjust_for_display_scaling, adjust_for_display_scaling);
+}
+
+c_enum<
+    c_bitmap_widget_base::e_horizontal_alignment,
+    char,
+    c_bitmap_widget_base::_horizontal_alignment_left,
+    c_bitmap_widget_base::k_horizontal_alignment_count,
+    s_default_enum_string_resolver>
+c_bitmap_widget_base::get_horizontal_alignment(void) const
+{
+    return m_horizontal_alignment;
+}
+
+void c_bitmap_widget_base::set_horizontal_alignment(
+    c_enum<
+        c_bitmap_widget_base::e_horizontal_alignment,
+        char,
+        c_bitmap_widget_base::_horizontal_alignment_left,
+        c_bitmap_widget_base::k_horizontal_alignment_count,
+        s_default_enum_string_resolver> horizontal_alignment)
+{
+    m_horizontal_alignment = horizontal_alignment;
+}
+
+c_enum<
+    c_bitmap_widget_base::e_vertical_alignment,
+    char,
+    c_bitmap_widget_base::_vertical_alignment_top,
+    c_bitmap_widget_base::k_vertical_alignment_count,
+    s_default_enum_string_resolver>
+c_bitmap_widget_base::get_vertical_alignment(void) const
+{
+    return m_vertical_alignment;
+}
+
+void c_bitmap_widget_base::set_vertical_alignment(
+    c_enum<
+        c_bitmap_widget_base::e_vertical_alignment,
+        char,
+        c_bitmap_widget_base::_vertical_alignment_top,
+        c_bitmap_widget_base::k_vertical_alignment_count,
+        s_default_enum_string_resolver> vertical_alignment)
+{
+    m_vertical_alignment = vertical_alignment;
+}
+
 /* ---------- private code */
 
-/* ---------- reverse engineering */
+float c_bitmap_widget_base::get_adjustment_scale(void) const
+{
+    return cui_render_get_horizontal_scale(get_adjust_for_display_scaling());
+}
 
-// private: static struct s_cui_component_description const c_cui_class_component_description<class c_bitmap_widget_base>::g_instance; // "?g_instance@?$c_cui_class_component_description@Vc_bitmap_widget_base@@@@0Us_cui_component_description@@B"
-// private: static class c_cui_object_property_table c_cui_class_property_table<class c_bitmap_widget_base>::g_instance; // "?g_instance@?$c_cui_class_property_table@Vc_bitmap_widget_base@@@@0Vc_cui_object_property_table@@A"
+void c_bitmap_widget_base::adjust_scale_and_aspect(
+    float natural_width,
+    float natural_height,
+    real_rectangle2d * bounds) const
+{
+    float scale = get_adjustment_scale();
+    float width = get_width();
+    float height = get_height();
 
-// public: c_bitmap_widget_base::c_bitmap_widget_base(struct s_cui_component_description const *, class c_cui_object_property_table *, unsigned long);
-// protected: float c_bitmap_widget_base::get_adjustment_scale(void) const;
-// public: bool c_bitmap_widget_base::get_adjust_for_display_scaling(void) const;
-// protected: void c_bitmap_widget_base::adjust_scale_and_aspect(float, float, union real_rectangle2d *) const;
-// public: bool c_bitmap_widget_base::get_scale_to_bounds(void) const;
-// public: bool c_bitmap_widget_base::get_preserve_aspect_ratio(void) const;
-// public: c_enum<enum c_bitmap_widget_base::e_horizontal_alignment, char, 0, 3, struct s_default_enum_string_resolver>::c_enum<enum c_bitmap_widget_base::e_horizontal_alignment, char, 0, 3, struct s_default_enum_string_resolver>(enum c_bitmap_widget_base::e_horizontal_alignment);
-// public: enum c_bitmap_widget_base::e_horizontal_alignment c_enum_no_init<enum c_bitmap_widget_base::e_horizontal_alignment, char, 0, 3, struct s_default_enum_string_resolver>::operator enum c_bitmap_widget_base::e_horizontal_alignment(void) const;
-// public: c_enum<enum c_bitmap_widget_base::e_vertical_alignment, char, 0, 3, struct s_default_enum_string_resolver>::c_enum<enum c_bitmap_widget_base::e_vertical_alignment, char, 0, 3, struct s_default_enum_string_resolver>(enum c_bitmap_widget_base::e_vertical_alignment);
-// public: enum c_bitmap_widget_base::e_vertical_alignment c_enum_no_init<enum c_bitmap_widget_base::e_vertical_alignment, char, 0, 3, struct s_default_enum_string_resolver>::operator enum c_bitmap_widget_base::e_vertical_alignment(void) const;
-// bool cui_get_scalar_property_by_return_value<class c_bitmap_widget_base, bool, bool & (c_bitmap_widget_base::get_scale_to_bounds::*)(void)>(void const *, long, struct s_cui_property_value *);
-// bool cui_set_scalar_property_by_value<class c_bitmap_widget_base, bool, void & (c_bitmap_widget_base::set_scale_to_bounds::*)(bool)>(void *, long, struct s_cui_property_value const *);
-// public: void c_bitmap_widget_base::set_scale_to_bounds(bool);
-// bool cui_get_scalar_property_by_return_value<class c_bitmap_widget_base, bool, bool & (c_bitmap_widget_base::get_preserve_aspect_ratio::*)(void)>(void const *, long, struct s_cui_property_value *);
-// bool cui_set_scalar_property_by_value<class c_bitmap_widget_base, bool, void & (c_bitmap_widget_base::set_preserve_aspect_ratio::*)(bool)>(void *, long, struct s_cui_property_value const *);
-// public: void c_bitmap_widget_base::set_preserve_aspect_ratio(bool);
-// bool cui_get_scalar_property_by_return_value<class c_bitmap_widget_base, bool, bool & (c_bitmap_widget_base::get_adjust_for_display_scaling::*)(void)>(void const *, long, struct s_cui_property_value *);
-// bool cui_set_scalar_property_by_value<class c_bitmap_widget_base, bool, void & (c_bitmap_widget_base::set_adjust_for_display_scaling::*)(bool)>(void *, long, struct s_cui_property_value const *);
-// public: void c_bitmap_widget_base::set_adjust_for_display_scaling(bool);
-// ??$cui_get_scalar_property_by_return_value@Vc_bitmap_widget_base@@V?$c_enum@W4e_horizontal_alignment@c_bitmap_widget_base@@D$0A@$02Us_default_enum_string_resolver@@@@$1?get_horizontal_alignment@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// public: class c_enum<enum c_bitmap_widget_base::e_horizontal_alignment, char, 0, 3, struct s_default_enum_string_resolver> c_bitmap_widget_base::get_horizontal_alignment(void) const;
-// bool cui_set_scalar_property_by_value<class c_bitmap_widget_base, class c_enum<enum c_bitmap_widget_base::e_horizontal_alignment, char, 0, 3, struct s_default_enum_string_resolver>, void & (c_bitmap_widget_base::set_horizontal_alignment::*)(class c_enum<enum c_bitmap_widget_base::e_horizontal_alignment, char, 0, 3, struct s_default_enum_string_resolver>)>(void *, long, struct s_cui_property_value const *);
-// public: void c_bitmap_widget_base::set_horizontal_alignment(class c_enum<enum c_bitmap_widget_base::e_horizontal_alignment, char, 0, 3, struct s_default_enum_string_resolver>);
-// ??$cui_get_scalar_property_by_return_value@Vc_bitmap_widget_base@@V?$c_enum@W4e_vertical_alignment@c_bitmap_widget_base@@D$0A@$02Us_default_enum_string_resolver@@@@$1?get_vertical_alignment@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// public: class c_enum<enum c_bitmap_widget_base::e_vertical_alignment, char, 0, 3, struct s_default_enum_string_resolver> c_bitmap_widget_base::get_vertical_alignment(void) const;
-// bool cui_set_scalar_property_by_value<class c_bitmap_widget_base, class c_enum<enum c_bitmap_widget_base::e_vertical_alignment, char, 0, 3, struct s_default_enum_string_resolver>, void & (c_bitmap_widget_base::set_vertical_alignment::*)(class c_enum<enum c_bitmap_widget_base::e_vertical_alignment, char, 0, 3, struct s_default_enum_string_resolver>)>(void *, long, struct s_cui_property_value const *);
-// public: void c_bitmap_widget_base::set_vertical_alignment(class c_enum<enum c_bitmap_widget_base::e_vertical_alignment, char, 0, 3, struct s_default_enum_string_resolver>);
-// public: c_enum<enum c_bitmap_widget_base::e_horizontal_alignment, char, 0, 3, struct s_default_enum_string_resolver>::c_enum<enum c_bitmap_widget_base::e_horizontal_alignment, char, 0, 3, struct s_default_enum_string_resolver>(void);
-// public: c_enum<enum c_bitmap_widget_base::e_vertical_alignment, char, 0, 3, struct s_default_enum_string_resolver>::c_enum<enum c_bitmap_widget_base::e_vertical_alignment, char, 0, 3, struct s_default_enum_string_resolver>(void);
-// void cui_property_value_set<enum c_bitmap_widget_base::e_horizontal_alignment, char, 0, 3, struct s_default_enum_string_resolver>(struct s_cui_property_value *, class c_enum<enum c_bitmap_widget_base::e_horizontal_alignment, char, 0, 3, struct s_default_enum_string_resolver> const &);
-// bool cui_property_value_get<enum c_bitmap_widget_base::e_horizontal_alignment, char, 0, 3, struct s_default_enum_string_resolver>(struct s_cui_property_value const *, class c_enum<enum c_bitmap_widget_base::e_horizontal_alignment, char, 0, 3, struct s_default_enum_string_resolver> *);
-// void cui_property_value_set<enum c_bitmap_widget_base::e_vertical_alignment, char, 0, 3, struct s_default_enum_string_resolver>(struct s_cui_property_value *, class c_enum<enum c_bitmap_widget_base::e_vertical_alignment, char, 0, 3, struct s_default_enum_string_resolver> const &);
-// bool cui_property_value_get<enum c_bitmap_widget_base::e_vertical_alignment, char, 0, 3, struct s_default_enum_string_resolver>(struct s_cui_property_value const *, class c_enum<enum c_bitmap_widget_base::e_vertical_alignment, char, 0, 3, struct s_default_enum_string_resolver> *);
-// public: bool c_enum_no_init<enum c_bitmap_widget_base::e_horizontal_alignment, char, 0, 3, struct s_default_enum_string_resolver>::in_range(void) const;
-// public: bool c_enum_no_init<enum c_bitmap_widget_base::e_vertical_alignment, char, 0, 3, struct s_default_enum_string_resolver>::in_range(void) const;
-// void g_horizontal_alignment_enum_table::`dynamic atexit destructor'(void);
-// void g_vertical_alignment_enum_table::`dynamic atexit destructor'(void);
+    bounds->x0 = 0.0f;
+    bounds->y0 = 0.0f;
 
-//public: c_bitmap_widget_base::c_bitmap_widget_base(struct s_cui_component_description const *, class c_cui_object_property_table *, unsigned long)
-//{
-//    mangled_ppc("??0c_bitmap_widget_base@@QAA@PBUs_cui_component_description@@PAVc_cui_object_property_table@@K@Z");
-//};
+    if (get_scale_to_bounds())
+    {
+        if (get_preserve_aspect_ratio() && height != 0.0f && natural_width != 0.0f && natural_height != 0.0f)
+        {
+            float display_width = width * scale;
+            float display_aspect = display_width / height;
+            float bitmap_aspect = natural_width / natural_height;
 
-//protected: float c_bitmap_widget_base::get_adjustment_scale(void) const
-//{
-//    mangled_ppc("?get_adjustment_scale@c_bitmap_widget_base@@IBAMXZ");
-//};
+            if (display_aspect > bitmap_aspect)
+            {
+                bounds->y1 = height;
+                bounds->x1 = (height / natural_height) * natural_width;
+            }
+            else if (display_aspect < bitmap_aspect)
+            {
+                bounds->x1 = display_width;
+                bounds->y1 = (display_width / natural_width) * natural_height;
+            }
+            else
+            {
+                bounds->x1 = display_width;
+                bounds->y1 = height;
+            }
 
-//public: bool c_bitmap_widget_base::get_adjust_for_display_scaling(void) const
-//{
-//    mangled_ppc("?get_adjust_for_display_scaling@c_bitmap_widget_base@@QBA_NXZ");
-//};
+            bounds->x1 = bounds->x1 / scale;
+        }
+        else
+        {
+            bounds->x1 = width;
+            bounds->y1 = height;
+        }
+    }
+    else
+    {
+        bounds->x1 = natural_width / scale;
+        bounds->y1 = natural_height;
+    }
 
-//protected: void c_bitmap_widget_base::adjust_scale_and_aspect(float, float, union real_rectangle2d *) const
-//{
-//    mangled_ppc("?adjust_scale_and_aspect@c_bitmap_widget_base@@IBAXMMPATreal_rectangle2d@@@Z");
-//};
+    float dx = 0.0f;
+    float dy = 0.0f;
 
-//public: bool c_bitmap_widget_base::get_scale_to_bounds(void) const
-//{
-//    mangled_ppc("?get_scale_to_bounds@c_bitmap_widget_base@@QBA_NXZ");
-//};
+    switch (m_horizontal_alignment)
+    {
+    case _horizontal_alignment_center:
+        dx = (width - (bounds->x1 - bounds->x0)) / 2.0f;
+        break;
+    case _horizontal_alignment_right:
+        dx = width - (bounds->x1 - bounds->x0);
+        break;
+    }
 
-//public: bool c_bitmap_widget_base::get_preserve_aspect_ratio(void) const
-//{
-//    mangled_ppc("?get_preserve_aspect_ratio@c_bitmap_widget_base@@QBA_NXZ");
-//};
+    switch (m_vertical_alignment)
+    {
+    case _vertical_alignment_center:
+        dy = (height - (bounds->y1 - bounds->y0)) / 2.0f;
+        break;
+    case _vertical_alignment_bottom:
+        dy = height - (bounds->y1 - bounds->y0);
+        break;
+    }
 
-//public: c_enum<enum c_bitmap_widget_base::e_horizontal_alignment, char, 0, 3, struct s_default_enum_string_resolver>::c_enum<enum c_bitmap_widget_base::e_horizontal_alignment, char, 0, 3, struct s_default_enum_string_resolver>(enum c_bitmap_widget_base::e_horizontal_alignment)
-//{
-//    mangled_ppc("??0?$c_enum@W4e_horizontal_alignment@c_bitmap_widget_base@@D$0A@$02Us_default_enum_string_resolver@@@@QAA@W4e_horizontal_alignment@c_bitmap_widget_base@@@Z");
-//};
-
-//public: enum c_bitmap_widget_base::e_horizontal_alignment c_enum_no_init<enum c_bitmap_widget_base::e_horizontal_alignment, char, 0, 3, struct s_default_enum_string_resolver>::operator enum c_bitmap_widget_base::e_horizontal_alignment(void) const
-//{
-//    mangled_ppc("??B?$c_enum_no_init@W4e_horizontal_alignment@c_bitmap_widget_base@@D$0A@$02Us_default_enum_string_resolver@@@@QBA?AW4e_horizontal_alignment@c_bitmap_widget_base@@XZ");
-//};
-
-//public: c_enum<enum c_bitmap_widget_base::e_vertical_alignment, char, 0, 3, struct s_default_enum_string_resolver>::c_enum<enum c_bitmap_widget_base::e_vertical_alignment, char, 0, 3, struct s_default_enum_string_resolver>(enum c_bitmap_widget_base::e_vertical_alignment)
-//{
-//    mangled_ppc("??0?$c_enum@W4e_vertical_alignment@c_bitmap_widget_base@@D$0A@$02Us_default_enum_string_resolver@@@@QAA@W4e_vertical_alignment@c_bitmap_widget_base@@@Z");
-//};
-
-//public: enum c_bitmap_widget_base::e_vertical_alignment c_enum_no_init<enum c_bitmap_widget_base::e_vertical_alignment, char, 0, 3, struct s_default_enum_string_resolver>::operator enum c_bitmap_widget_base::e_vertical_alignment(void) const
-//{
-//    mangled_ppc("??B?$c_enum_no_init@W4e_vertical_alignment@c_bitmap_widget_base@@D$0A@$02Us_default_enum_string_resolver@@@@QBA?AW4e_vertical_alignment@c_bitmap_widget_base@@XZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_bitmap_widget_base, bool, bool & (c_bitmap_widget_base::get_scale_to_bounds::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_bitmap_widget_base@@_N$1?get_scale_to_bounds@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_bitmap_widget_base, bool, void & (c_bitmap_widget_base::set_scale_to_bounds::*)(bool)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_bitmap_widget_base@@_N$1?set_scale_to_bounds@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_bitmap_widget_base::set_scale_to_bounds(bool)
-//{
-//    mangled_ppc("?set_scale_to_bounds@c_bitmap_widget_base@@QAAX_N@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_bitmap_widget_base, bool, bool & (c_bitmap_widget_base::get_preserve_aspect_ratio::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_bitmap_widget_base@@_N$1?get_preserve_aspect_ratio@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_bitmap_widget_base, bool, void & (c_bitmap_widget_base::set_preserve_aspect_ratio::*)(bool)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_bitmap_widget_base@@_N$1?set_preserve_aspect_ratio@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_bitmap_widget_base::set_preserve_aspect_ratio(bool)
-//{
-//    mangled_ppc("?set_preserve_aspect_ratio@c_bitmap_widget_base@@QAAX_N@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_bitmap_widget_base, bool, bool & (c_bitmap_widget_base::get_adjust_for_display_scaling::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_bitmap_widget_base@@_N$1?get_adjust_for_display_scaling@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_bitmap_widget_base, bool, void & (c_bitmap_widget_base::set_adjust_for_display_scaling::*)(bool)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_bitmap_widget_base@@_N$1?set_adjust_for_display_scaling@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_bitmap_widget_base::set_adjust_for_display_scaling(bool)
-//{
-//    mangled_ppc("?set_adjust_for_display_scaling@c_bitmap_widget_base@@QAAX_N@Z");
-//};
-
-//??$cui_get_scalar_property_by_return_value@Vc_bitmap_widget_base@@V?$c_enum@W4e_horizontal_alignment@c_bitmap_widget_base@@D$0A@$02Us_default_enum_string_resolver@@@@$1?get_horizontal_alignment@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_bitmap_widget_base@@V?$c_enum@W4e_horizontal_alignment@c_bitmap_widget_base@@D$0A@$02Us_default_enum_string_resolver@@@@$1?get_horizontal_alignment@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_enum<enum c_bitmap_widget_base::e_horizontal_alignment, char, 0, 3, struct s_default_enum_string_resolver> c_bitmap_widget_base::get_horizontal_alignment(void) const
-//{
-//    mangled_ppc("?get_horizontal_alignment@c_bitmap_widget_base@@QBA?AV?$c_enum@W4e_horizontal_alignment@c_bitmap_widget_base@@D$0A@$02Us_default_enum_string_resolver@@@@XZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_bitmap_widget_base, class c_enum<enum c_bitmap_widget_base::e_horizontal_alignment, char, 0, 3, struct s_default_enum_string_resolver>, void & (c_bitmap_widget_base::set_horizontal_alignment::*)(class c_enum<enum c_bitmap_widget_base::e_horizontal_alignment, char, 0, 3, struct s_default_enum_string_resolver>)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_bitmap_widget_base@@V?$c_enum@W4e_horizontal_alignment@c_bitmap_widget_base@@D$0A@$02Us_default_enum_string_resolver@@@@$1?set_horizontal_alignment@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_bitmap_widget_base::set_horizontal_alignment(class c_enum<enum c_bitmap_widget_base::e_horizontal_alignment, char, 0, 3, struct s_default_enum_string_resolver>)
-//{
-//    mangled_ppc("?set_horizontal_alignment@c_bitmap_widget_base@@QAAXV?$c_enum@W4e_horizontal_alignment@c_bitmap_widget_base@@D$0A@$02Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//??$cui_get_scalar_property_by_return_value@Vc_bitmap_widget_base@@V?$c_enum@W4e_vertical_alignment@c_bitmap_widget_base@@D$0A@$02Us_default_enum_string_resolver@@@@$1?get_vertical_alignment@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_bitmap_widget_base@@V?$c_enum@W4e_vertical_alignment@c_bitmap_widget_base@@D$0A@$02Us_default_enum_string_resolver@@@@$1?get_vertical_alignment@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_enum<enum c_bitmap_widget_base::e_vertical_alignment, char, 0, 3, struct s_default_enum_string_resolver> c_bitmap_widget_base::get_vertical_alignment(void) const
-//{
-//    mangled_ppc("?get_vertical_alignment@c_bitmap_widget_base@@QBA?AV?$c_enum@W4e_vertical_alignment@c_bitmap_widget_base@@D$0A@$02Us_default_enum_string_resolver@@@@XZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_bitmap_widget_base, class c_enum<enum c_bitmap_widget_base::e_vertical_alignment, char, 0, 3, struct s_default_enum_string_resolver>, void & (c_bitmap_widget_base::set_vertical_alignment::*)(class c_enum<enum c_bitmap_widget_base::e_vertical_alignment, char, 0, 3, struct s_default_enum_string_resolver>)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_bitmap_widget_base@@V?$c_enum@W4e_vertical_alignment@c_bitmap_widget_base@@D$0A@$02Us_default_enum_string_resolver@@@@$1?set_vertical_alignment@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_bitmap_widget_base::set_vertical_alignment(class c_enum<enum c_bitmap_widget_base::e_vertical_alignment, char, 0, 3, struct s_default_enum_string_resolver>)
-//{
-//    mangled_ppc("?set_vertical_alignment@c_bitmap_widget_base@@QAAXV?$c_enum@W4e_vertical_alignment@c_bitmap_widget_base@@D$0A@$02Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//public: c_enum<enum c_bitmap_widget_base::e_horizontal_alignment, char, 0, 3, struct s_default_enum_string_resolver>::c_enum<enum c_bitmap_widget_base::e_horizontal_alignment, char, 0, 3, struct s_default_enum_string_resolver>(void)
-//{
-//    mangled_ppc("??0?$c_enum@W4e_horizontal_alignment@c_bitmap_widget_base@@D$0A@$02Us_default_enum_string_resolver@@@@QAA@XZ");
-//};
-
-//public: c_enum<enum c_bitmap_widget_base::e_vertical_alignment, char, 0, 3, struct s_default_enum_string_resolver>::c_enum<enum c_bitmap_widget_base::e_vertical_alignment, char, 0, 3, struct s_default_enum_string_resolver>(void)
-//{
-//    mangled_ppc("??0?$c_enum@W4e_vertical_alignment@c_bitmap_widget_base@@D$0A@$02Us_default_enum_string_resolver@@@@QAA@XZ");
-//};
-
-//void cui_property_value_set<enum c_bitmap_widget_base::e_horizontal_alignment, char, 0, 3, struct s_default_enum_string_resolver>(struct s_cui_property_value *, class c_enum<enum c_bitmap_widget_base::e_horizontal_alignment, char, 0, 3, struct s_default_enum_string_resolver> const &)
-//{
-//    mangled_ppc("??$cui_property_value_set@W4e_horizontal_alignment@c_bitmap_widget_base@@D$0A@$02Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_horizontal_alignment@c_bitmap_widget_base@@D$0A@$02Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//bool cui_property_value_get<enum c_bitmap_widget_base::e_horizontal_alignment, char, 0, 3, struct s_default_enum_string_resolver>(struct s_cui_property_value const *, class c_enum<enum c_bitmap_widget_base::e_horizontal_alignment, char, 0, 3, struct s_default_enum_string_resolver> *)
-//{
-//    mangled_ppc("??$cui_property_value_get@W4e_horizontal_alignment@c_bitmap_widget_base@@D$0A@$02Us_default_enum_string_resolver@@@@YA_NPBUs_cui_property_value@@PAV?$c_enum@W4e_horizontal_alignment@c_bitmap_widget_base@@D$0A@$02Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//void cui_property_value_set<enum c_bitmap_widget_base::e_vertical_alignment, char, 0, 3, struct s_default_enum_string_resolver>(struct s_cui_property_value *, class c_enum<enum c_bitmap_widget_base::e_vertical_alignment, char, 0, 3, struct s_default_enum_string_resolver> const &)
-//{
-//    mangled_ppc("??$cui_property_value_set@W4e_vertical_alignment@c_bitmap_widget_base@@D$0A@$02Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_vertical_alignment@c_bitmap_widget_base@@D$0A@$02Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//bool cui_property_value_get<enum c_bitmap_widget_base::e_vertical_alignment, char, 0, 3, struct s_default_enum_string_resolver>(struct s_cui_property_value const *, class c_enum<enum c_bitmap_widget_base::e_vertical_alignment, char, 0, 3, struct s_default_enum_string_resolver> *)
-//{
-//    mangled_ppc("??$cui_property_value_get@W4e_vertical_alignment@c_bitmap_widget_base@@D$0A@$02Us_default_enum_string_resolver@@@@YA_NPBUs_cui_property_value@@PAV?$c_enum@W4e_vertical_alignment@c_bitmap_widget_base@@D$0A@$02Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//public: bool c_enum_no_init<enum c_bitmap_widget_base::e_horizontal_alignment, char, 0, 3, struct s_default_enum_string_resolver>::in_range(void) const
-//{
-//    mangled_ppc("?in_range@?$c_enum_no_init@W4e_horizontal_alignment@c_bitmap_widget_base@@D$0A@$02Us_default_enum_string_resolver@@@@QBA_NXZ");
-//};
-
-//public: bool c_enum_no_init<enum c_bitmap_widget_base::e_vertical_alignment, char, 0, 3, struct s_default_enum_string_resolver>::in_range(void) const
-//{
-//    mangled_ppc("?in_range@?$c_enum_no_init@W4e_vertical_alignment@c_bitmap_widget_base@@D$0A@$02Us_default_enum_string_resolver@@@@QBA_NXZ");
-//};
-
-//void g_horizontal_alignment_enum_table::`dynamic atexit destructor'(void)
-//{
-//    mangled_ppc("??__Fg_horizontal_alignment_enum_table@@YAXXZ");
-//};
-
-//void g_vertical_alignment_enum_table::`dynamic atexit destructor'(void)
-//{
-//    mangled_ppc("??__Fg_vertical_alignment_enum_table@@YAXXZ");
-//};
-
+    offset_real_rectangle2d(bounds, dx, dy);
+}

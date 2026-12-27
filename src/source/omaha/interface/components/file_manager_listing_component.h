@@ -6,11 +6,14 @@
 
 #include "omaha\interface\cui\cui_component_description.h"
 #include "omaha\interface\cui\cui_object_component.h"
+#include "omaha\memory\static_arrays.h"
 #include "omaha\text\static_wchar_string.h"
 
 /* ---------- constants */
 
 /* ---------- definitions */
+
+struct s_online_file_metadata;
 
 class c_file_manager_listing_component :
     public c_cui_object_component
@@ -22,6 +25,18 @@ public:
     virtual bool file_share_is_owned_by_current_user(void) const = 0;
     virtual long get_page_item_count(void) const = 0;
     virtual long get_page_count(void) const;
+    enum e_enumeration_state
+    {
+        _enumeration_state_none = 0,
+        _enumeration_state_in_progress,
+        _enumeration_state_succeeded,
+        _enumeration_state_failed,
+        k_enumeration_state_count,
+    };
+    virtual c_enum<e_enumeration_state, unsigned char, 0, k_enumeration_state_count> get_enumeration_state(void) const = 0;
+    virtual long get_item_count(void) const = 0;
+    virtual bool get_item_is_new(long item_index) const = 0;
+    virtual s_online_file_metadata const * get_item_metadata(long item_index) const = 0;
 
 protected:
     c_file_manager_listing_component(s_cui_component_description const * description, c_cui_object_property_table * property_table);

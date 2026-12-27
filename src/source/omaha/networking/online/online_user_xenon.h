@@ -20,6 +20,9 @@ enum e_online_user_flags
 
 /* ---------- definitions */
 
+template<long k_maximum_count>
+class c_static_wchar_string;
+
 /* ---------- prototypes */
 
 extern c_flags<e_online_user_flags, unsigned long, k_online_user_flag_count> online_user_get_flags(e_controller_index controller_index);
@@ -30,6 +33,7 @@ extern void online_user_dispose(void);
 extern void online_user_update(void);
 extern bool online_user_is_signed_in_to_live(e_controller_index controller_index);
 extern bool online_user_is_signed_in_to_live_immediate(e_controller_index controller_index);
+extern bool online_user_get_gamertag(e_controller_index controller_index, c_static_wchar_string<16> * out_gamertag);
 
 /* ---------- globals */
 

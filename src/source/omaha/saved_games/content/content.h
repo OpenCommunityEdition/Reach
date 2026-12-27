@@ -6,15 +6,26 @@
 
 #include "foundation\baselib\datatypes\static_string.h"
 #include "omaha\memory\wrapped_arrays.h"
+#include "omaha\saved_games\content\content_item_metadata.h"
 #include "omaha\saved_games\content\content_task.h"
 #include "omaha\text\static_wchar_string.h"
 
 /* ---------- constants */
 
+enum e_content_origin
+{
+    k_content_origin_none = -1,
+    _content_origin_built_in = 0,
+    _content_origin_user_created = 1,
+    _content_origin_downloaded = 2,
+    k_content_origin_count = 3,
+};
+
 /* ---------- definitions */
 
 struct s_file_reference;
 struct s_content_item_mini_metadata_input;
+struct s_content_enumerate_items_private_data;
 struct s_content_open_items_private_data;
 struct s_content_close_items_private_data;
 struct s_content_create_item_private_data;
@@ -32,10 +43,50 @@ struct s_content_item_platform_handle
 
 struct s_opened_content_item
 {
+    enum e_opened_content_item_flag
+    {
+        _opened_content_item_valid_bit = 0,
+        _opened_content_item_corrupt_bit = 1,
+        _opened_content_item_valid_metadata_bit = 2,
+        k_opened_content_item_flag_count = 3,
+    };
+
     bool valid(void) const;
+    bool corrupt(void) const;
+    s_content_item_metadata const * get_metadata(void) const;
 
     unsigned char m_unknown_000[696];
     s_content_item_platform_handle platform_handle;
+};
+
+struct s_enumerated_content_item
+{
+    s_content_item_platform_handle platform_handle;
+    unsigned char m_reserved[52];
+};
+
+class c_content_enumerate_items_task :
+    public c_content_task
+{
+public:
+    struct s_results
+    {
+        long result_count;
+        s_enumerated_content_item * results;
+        bool more_results_available;
+    };
+
+    c_content_enumerate_items_task(void);
+    virtual ~c_content_enumerate_items_task(void);
+    void initialize(
+        c_flags<e_content_origin, unsigned char, k_content_origin_count> origins,
+        c_flags<e_content_item_type, unsigned short, k_content_item_type_count> types,
+        unsigned char * const buffer,
+        long buffer_size);
+    void dispose(void);
+    s_results const * get_results(void) const;
+
+    c_typed_opaque_data<s_content_enumerate_items_private_data, 108, 4> m_enumerate_items_data;
 };
 
 class c_content_open_items_task :
@@ -114,6 +165,7 @@ extern void content_build_filename(
     s_static_string<256> const *const filename,
     s_static_string<256> * out_filename);
 extern bool content_submit_task(e_controller_index controller_index, c_content_task * const task);
+extern bool content_continue_enumerating_items(e_controller_index controller_index, c_content_enumerate_items_task * const task);
 extern bool content_close_item(s_content_item_platform_handle const * const platform_handle);
 
 extern void content_build_file_reference(

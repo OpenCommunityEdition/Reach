@@ -37,6 +37,7 @@ public:
     float get_opacity(void) const;
     float get_width(void) const;
     float get_height(void) const;
+    c_shader_base_component * get_shader(void) const;
     void set_left(float left);
     void set_focused(bool focused);
     void get_tint_color(argb_color * out_tint_color) const;

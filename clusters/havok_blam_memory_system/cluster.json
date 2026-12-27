@@ -1,0 +1,509 @@
+{
+  "cluster": "havok_blam_memory_system",
+  "description": "Wave 16 Batch 27 (saved_games/interface/physics): source/omaha/physics/havok_blam_memory_system.cpp (71 funcs, 7144B .text)",
+  "tus": [
+    "src/source/omaha/physics/havok_blam_memory_system.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/physics/havok_blam_memory_system.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_havok_blam_memory_system",
+      "symbol": "??0c_havok_blam_memory_system@@QAA@XZ",
+      "rva": "0x835A1CC8",
+      "size_bytes": 204,
+      "tu_file": "src/source/omaha/physics/havok_blam_memory_system.cpp"
+    },
+    {
+      "name": "merged_835A1D98",
+      "symbol": "merged_835A1D98",
+      "rva": "0x835A1D98",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/physics/havok_blam_memory_system.cpp"
+    },
+    {
+      "name": "0hkMemorySystem",
+      "symbol": "??0hkMemorySystem@@QAA@XZ",
+      "rva": "0x835A1DE0",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/physics/havok_blam_memory_system.cpp"
+    },
+    {
+      "name": "merged_835A1E00",
+      "symbol": "merged_835A1E00",
+      "rva": "0x835A1E00",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/physics/havok_blam_memory_system.cpp"
+    },
+    {
+      "name": "1c_havok_blam_memory_system",
+      "symbol": "??1c_havok_blam_memory_system@@UAA@XZ",
+      "rva": "0x835A1E48",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/physics/havok_blam_memory_system.cpp"
+    },
+    {
+      "name": "1c_fixed_memory_allocator",
+      "symbol": "??1c_fixed_memory_allocator@@UAA@XZ",
+      "rva": "0x835A1EC8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/physics/havok_blam_memory_system.cpp"
+    },
+    {
+      "name": "1hkSystemMemoryBlockServer",
+      "symbol": "??1hkSystemMemoryBlockServer@@UAA@XZ",
+      "rva": "0x835A1EF0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/physics/havok_blam_memory_system.cpp"
+    },
+    {
+      "name": "mainInit@c_havok_blam_memory_system",
+      "symbol": "?mainInit@c_havok_blam_memory_system@@UAAPAVhkMemoryRouter@@ABUFrameInfo@hkMemorySystem@@V?$hkFlags@W4FlagBits@hkMemorySystem@@H@@@Z",
+      "rva": "0x835A1F18",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/physics/havok_blam_memory_system.cpp"
+    },
+    {
+      "name": "mainQuit@c_havok_blam_memory_system",
+      "symbol": "?mainQuit@c_havok_blam_memory_system@@UAAXV?$hkFlags@W4FlagBits@hkMemorySystem@@H@@@Z",
+      "rva": "0x835A1FC0",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/physics/havok_blam_memory_system.cpp"
+    },
+    {
+      "name": "threadInit@c_havok_blam_memory_system",
+      "symbol": "?threadInit@c_havok_blam_memory_system@@UAAXAAVhkMemoryRouter@@PBDV?$hkFlags@W4FlagBits@hkMemorySystem@@H@@@Z",
+      "rva": "0x835A2048",
+      "size_bytes": 280,
+      "tu_file": "src/source/omaha/physics/havok_blam_memory_system.cpp"
+    },
+    {
+      "name": "threadQuit@c_havok_blam_memory_system",
+      "symbol": "?threadQuit@c_havok_blam_memory_system@@UAAXAAVhkMemoryRouter@@V?$hkFlags@W4FlagBits@hkMemorySystem@@H@@@Z",
+      "rva": "0x835A2160",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/physics/havok_blam_memory_system.cpp"
+    },
+    {
+      "name": "walkMemory@c_havok_blam_memory_system",
+      "symbol": "?walkMemory@c_havok_blam_memory_system@@UAA?AW4hkResult@@P6AXPAXIVhkBool@@H0@Z0@Z",
+      "rva": "0x835A21F8",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/physics/havok_blam_memory_system.cpp"
+    },
+    {
+      "name": "printStatistics@c_havok_blam_memory_system",
+      "symbol": "?printStatistics@c_havok_blam_memory_system@@UAAXAAVhkOstream@@@Z",
+      "rva": "0x835A2248",
+      "size_bytes": 196,
+      "tu_file": "src/source/omaha/physics/havok_blam_memory_system.cpp"
+    },
+    {
+      "name": "1_PrintStatisticsInput@hkMemorySystem",
+      "symbol": "??1_PrintStatisticsInput@hkMemorySystem@@QAA@XZ",
+      "rva": "0x835A2310",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/physics/havok_blam_memory_system.cpp"
+    },
+    {
+      "name": "havok_memory_get_overflow_buffer",
+      "symbol": "?havok_memory_get_overflow_buffer@@YAPAEXZ",
+      "rva": "0x835A2348",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/physics/havok_blam_memory_system.cpp"
+    },
+    {
+      "name": "0c_fixed_memory_allocator",
+      "symbol": "??0c_fixed_memory_allocator@@QAA@XZ",
+      "rva": "0x835A2358",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/physics/havok_blam_memory_system.cpp"
+    },
+    {
+      "name": "getMemoryStatistics@c_fixed_memory_allocator",
+      "symbol": "?getMemoryStatistics@c_fixed_memory_allocator@@UAAXAAUMemoryStatistics@hkMemoryAllocator@@@Z",
+      "rva": "0x835A23C8",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/physics/havok_blam_memory_system.cpp"
+    },
+    {
+      "name": "getAllocatedSize@c_fixed_memory_allocator",
+      "symbol": "?getAllocatedSize@c_fixed_memory_allocator@@UAAHPBXH@Z",
+      "rva": "0x835A23D8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/physics/havok_blam_memory_system.cpp"
+    },
+    {
+      "name": "merged_835A23F0",
+      "symbol": "merged_835A23F0",
+      "rva": "0x835A23F0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/physics/havok_blam_memory_system.cpp"
+    },
+    {
+      "name": "init@c_fixed_memory_allocator",
+      "symbol": "?init@c_fixed_memory_allocator@@QAAXPAVc_havok_blam_memory_system@@@Z",
+      "rva": "0x835A2438",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/physics/havok_blam_memory_system.cpp"
+    },
+    {
+      "name": "blockAlloc@c_fixed_memory_allocator",
+      "symbol": "?blockAlloc@c_fixed_memory_allocator@@UAAPAXH@Z",
+      "rva": "0x835A2450",
+      "size_bytes": 728,
+      "tu_file": "src/source/omaha/physics/havok_blam_memory_system.cpp"
+    },
+    {
+      "name": "get_memory_server@c_havok_blam_memory_system",
+      "symbol": "?get_memory_server@c_havok_blam_memory_system@@QAAPAVhkSystemMemoryBlockServer@@XZ",
+      "rva": "0x835A2728",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/physics/havok_blam_memory_system.cpp"
+    },
+    {
+      "name": "blockFree@c_fixed_memory_allocator",
+      "symbol": "?blockFree@c_fixed_memory_allocator@@UAAXPAXH@Z",
+      "rva": "0x835A2738",
+      "size_bytes": 912,
+      "tu_file": "src/source/omaha/physics/havok_blam_memory_system.cpp"
+    },
+    {
+      "name": "using_overflow_memory@c_fixed_memory_allocator",
+      "symbol": "?using_overflow_memory@c_fixed_memory_allocator@@QAA_NXZ",
+      "rva": "0x835A2AC8",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/physics/havok_blam_memory_system.cpp"
+    },
+    {
+      "name": "pushBack@?$hkArray@PAVhkThreadMemory",
+      "symbol": "?pushBack@?$hkArray@PAVhkThreadMemory@@UhkContainerDebugAllocator@@@@QAAXABQAVhkThreadMemory@@@Z",
+      "rva": "0x835A2B60",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/physics/havok_blam_memory_system.cpp"
+    },
+    {
+      "name": "pushBack@?$hkArray@PAUhkStackMemory",
+      "symbol": "?pushBack@?$hkArray@PAUhkStackMemory@@UhkContainerDebugAllocator@@@@QAAXABQAUhkStackMemory@@@Z",
+      "rva": "0x835A2BC0",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/physics/havok_blam_memory_system.cpp"
+    },
+    {
+      "name": "get@?$hkFlags@W4FlagBits@hkMemorySystem",
+      "symbol": "?get@?$hkFlags@W4FlagBits@hkMemorySystem@@H@@QBAHH@Z",
+      "rva": "0x835A2C20",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/physics/havok_blam_memory_system.cpp"
+    },
+    {
+      "name": "_pushBack@?$hkArrayBase@PAUhkStackMemory",
+      "symbol": "?_pushBack@?$hkArrayBase@PAUhkStackMemory@@@@QAAXAAVhkMemoryAllocator@@ABQAUhkStackMemory@@@Z",
+      "rva": "0x835A2C40",
+      "size_bytes": 368,
+      "tu_file": "src/source/omaha/physics/havok_blam_memory_system.cpp"
+    },
+    {
+      "name": "_pushBack@?$hkArrayBase@PAVhkThreadMemory",
+      "symbol": "?_pushBack@?$hkArrayBase@PAVhkThreadMemory@@@@QAAXAAVhkMemoryAllocator@@ABQAVhkThreadMemory@@@Z",
+      "rva": "0x835A2DB0",
+      "size_bytes": 368,
+      "tu_file": "src/source/omaha/physics/havok_blam_memory_system.cpp"
+    },
+    {
+      "name": "$constructWithCopy@PAUhkStackMemory",
+      "symbol": "??$constructWithCopy@PAUhkStackMemory@@@hkArrayUtil@@SAXPAPAUhkStackMemory@@HABQAU1@U?$hkTraitBool@$00@@@Z",
+      "rva": "0x835A2F20",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/physics/havok_blam_memory_system.cpp"
+    },
+    {
+      "name": "$constructWithCopy@PAVhkThreadMemory",
+      "symbol": "??$constructWithCopy@PAVhkThreadMemory@@@hkArrayUtil@@SAXPAPAVhkThreadMemory@@HABQAV1@U?$hkTraitBool@$00@@@Z",
+      "rva": "0x835A2F78",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/physics/havok_blam_memory_system.cpp"
+    },
+    {
+      "name": "setTemp@hkMemoryRouter",
+      "symbol": "?setTemp@hkMemoryRouter@@QAAXPAVhkMemoryAllocator@@@Z",
+      "rva": "0x835A2FD0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/physics/havok_blam_memory_system.cpp"
+    },
+    {
+      "name": "setHeap@hkMemoryRouter",
+      "symbol": "?setHeap@hkMemoryRouter@@QAAXPAVhkMemoryAllocator@@@Z",
+      "rva": "0x835A2FE8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/physics/havok_blam_memory_system.cpp"
+    },
+    {
+      "name": "setDebug@hkMemoryRouter",
+      "symbol": "?setDebug@hkMemoryRouter@@QAAXPAVhkMemoryAllocator@@@Z",
+      "rva": "0x835A3000",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/physics/havok_blam_memory_system.cpp"
+    },
+    {
+      "name": "setSolver@hkMemoryRouter",
+      "symbol": "?setSolver@hkMemoryRouter@@QAAXPAVhkMemoryAllocator@@@Z",
+      "rva": "0x835A3018",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/physics/havok_blam_memory_system.cpp"
+    },
+    {
+      "name": "setGlobal@hkMemoryRouter",
+      "symbol": "?setGlobal@hkMemoryRouter@@QAAXPAVhkMemoryAllocator@@@Z",
+      "rva": "0x835A3030",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/physics/havok_blam_memory_system.cpp"
+    },
+    {
+      "name": "get@hkContainerDebugAllocator",
+      "symbol": "?get@hkContainerDebugAllocator@@QAAAAVhkMemoryAllocator@@PAX@Z",
+      "rva": "0x835A3048",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/physics/havok_blam_memory_system.cpp"
+    },
+    {
+      "name": "debug@hkMemoryRouter",
+      "symbol": "?debug@hkMemoryRouter@@QAAAAVhkMemoryAllocator@@XZ",
+      "rva": "0x835A3078",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/physics/havok_blam_memory_system.cpp"
+    },
+    {
+      "name": "1hkThreadMemory",
+      "symbol": "??1hkThreadMemory@@UAA@XZ",
+      "rva": "0x835A3088",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/physics/havok_blam_memory_system.cpp"
+    },
+    {
+      "name": "merged_835A30C8",
+      "symbol": "merged_835A30C8",
+      "rva": "0x835A30C8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/physics/havok_blam_memory_system.cpp"
+    },
+    {
+      "name": "3hkThreadMemory",
+      "symbol": "??3hkThreadMemory@@SAXPAX@Z",
+      "rva": "0x835A3110",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/physics/havok_blam_memory_system.cpp"
+    },
+    {
+      "name": "3hkMemorySystem",
+      "symbol": "??3hkMemorySystem@@SAXPAX@Z",
+      "rva": "0x835A3118",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/physics/havok_blam_memory_system.cpp"
+    },
+    {
+      "name": "advanceFrame@hkMemorySystem",
+      "symbol": "?advanceFrame@hkMemorySystem@@UAAXXZ",
+      "rva": "0x835A3120",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/physics/havok_blam_memory_system.cpp"
+    },
+    {
+      "name": "debugFindBaseAddress@hkMemorySystem",
+      "symbol": "?debugFindBaseAddress@hkMemorySystem@@UAAPBXPBXH@Z",
+      "rva": "0x835A3128",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/physics/havok_blam_memory_system.cpp"
+    },
+    {
+      "name": "getMemorySnapshot@hkMemorySystem",
+      "symbol": "?getMemorySnapshot@hkMemorySystem@@UAA?AW4hkResult@@AAVhkDebugMemorySnapshot@@@Z",
+      "rva": "0x835A3140",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/physics/havok_blam_memory_system.cpp"
+    },
+    {
+      "name": "debugLockBaseAddress@hkMemorySystem",
+      "symbol": "?debugLockBaseAddress@hkMemorySystem@@UAAXPBX@Z",
+      "rva": "0x835A3150",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/physics/havok_blam_memory_system.cpp"
+    },
+    {
+      "name": "debugUnlockBaseAddress@hkMemorySystem",
+      "symbol": "?debugUnlockBaseAddress@hkMemorySystem@@UAAXPBX@Z",
+      "rva": "0x835A3160",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/physics/havok_blam_memory_system.cpp"
+    },
+    {
+      "name": "debugTagAddress@hkMemorySystem",
+      "symbol": "?debugTagAddress@hkMemorySystem@@UAAXPBX0@Z",
+      "rva": "0x835A3170",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/physics/havok_blam_memory_system.cpp"
+    },
+    {
+      "name": "getMemoryStatistics@hkMemorySystem",
+      "symbol": "?getMemoryStatistics@hkMemorySystem@@UAAXAAUMemoryStatistics@1@@Z",
+      "rva": "0x835A3180",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/physics/havok_blam_memory_system.cpp"
+    },
+    {
+      "name": "0_PrintStatisticsInput@hkMemorySystem",
+      "symbol": "??0_PrintStatisticsInput@hkMemorySystem@@QAA@XZ",
+      "rva": "0x835A3190",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/physics/havok_blam_memory_system.cpp"
+    },
+    {
+      "name": "1hkMemoryBlockServer",
+      "symbol": "??1hkMemoryBlockServer@@UAA@XZ",
+      "rva": "0x835A31F0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/physics/havok_blam_memory_system.cpp"
+    },
+    {
+      "name": "merged_835A3208",
+      "symbol": "merged_835A3208",
+      "rva": "0x835A3208",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/physics/havok_blam_memory_system.cpp"
+    },
+    {
+      "name": "3hkMemoryBlockServer",
+      "symbol": "??3hkMemoryBlockServer@@SAXPAX@Z",
+      "rva": "0x835A3250",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/physics/havok_blam_memory_system.cpp"
+    },
+    {
+      "name": "0?$hkArray@PAVhkThreadMemory",
+      "symbol": "??0?$hkArray@PAVhkThreadMemory@@UhkContainerDebugAllocator@@@@QAA@XZ",
+      "rva": "0x835A3258",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/physics/havok_blam_memory_system.cpp"
+    },
+    {
+      "name": "0?$hkArray@PAUhkStackMemory",
+      "symbol": "??0?$hkArray@PAUhkStackMemory@@UhkContainerDebugAllocator@@@@QAA@XZ",
+      "rva": "0x835A3288",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/physics/havok_blam_memory_system.cpp"
+    },
+    {
+      "name": "0?$hkArrayBase@PAVhkThreadMemory",
+      "symbol": "??0?$hkArrayBase@PAVhkThreadMemory@@@@QAA@XZ",
+      "rva": "0x835A32B8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/physics/havok_blam_memory_system.cpp"
+    },
+    {
+      "name": "1?$hkArray@PAVhkThreadMemory",
+      "symbol": "??1?$hkArray@PAVhkThreadMemory@@UhkContainerDebugAllocator@@@@QAA@XZ",
+      "rva": "0x835A32E8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/physics/havok_blam_memory_system.cpp"
+    },
+    {
+      "name": "1?$hkArrayBase@PAVhkThreadMemory",
+      "symbol": "??1?$hkArrayBase@PAVhkThreadMemory@@@@QAA@XZ",
+      "rva": "0x835A3318",
+      "size_bytes": 364,
+      "tu_file": "src/source/omaha/physics/havok_blam_memory_system.cpp"
+    },
+    {
+      "name": "0?$hkArrayBase@PAUhkStackMemory",
+      "symbol": "??0?$hkArrayBase@PAUhkStackMemory@@@@QAA@XZ",
+      "rva": "0x835A3488",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/physics/havok_blam_memory_system.cpp"
+    },
+    {
+      "name": "1?$hkArray@PAUhkStackMemory",
+      "symbol": "??1?$hkArray@PAUhkStackMemory@@UhkContainerDebugAllocator@@@@QAA@XZ",
+      "rva": "0x835A34B8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/physics/havok_blam_memory_system.cpp"
+    },
+    {
+      "name": "1?$hkArrayBase@PAUhkStackMemory",
+      "symbol": "??1?$hkArrayBase@PAUhkStackMemory@@@@QAA@XZ",
+      "rva": "0x835A34E8",
+      "size_bytes": 364,
+      "tu_file": "src/source/omaha/physics/havok_blam_memory_system.cpp"
+    },
+    {
+      "name": "clearAndDeallocate@?$hkArray@PAVhkThreadMemory",
+      "symbol": "?clearAndDeallocate@?$hkArray@PAVhkThreadMemory@@UhkContainerDebugAllocator@@@@QAAXXZ",
+      "rva": "0x835A3658",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/physics/havok_blam_memory_system.cpp"
+    },
+    {
+      "name": "clearAndDeallocate@?$hkArray@PAUhkStackMemory",
+      "symbol": "?clearAndDeallocate@?$hkArray@PAUhkStackMemory@@UhkContainerDebugAllocator@@@@QAAXXZ",
+      "rva": "0x835A36A8",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/physics/havok_blam_memory_system.cpp"
+    },
+    {
+      "name": "_clearAndDeallocate@?$hkArrayBase@PAVhkThreadMemory",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@PAVhkThreadMemory@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x835A36F8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/physics/havok_blam_memory_system.cpp"
+    },
+    {
+      "name": "_clearAndDeallocate@?$hkArrayBase@PAUhkStackMemory",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@PAUhkStackMemory@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x835A3780",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/physics/havok_blam_memory_system.cpp"
+    },
+    {
+      "name": "getCapacity@?$hkArrayBase@PAVhkThreadMemory",
+      "symbol": "?getCapacity@?$hkArrayBase@PAVhkThreadMemory@@@@QBAHXZ",
+      "rva": "0x835A3808",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/physics/havok_blam_memory_system.cpp"
+    },
+    {
+      "name": "clear@?$hkArrayBase@PAVhkThreadMemory",
+      "symbol": "?clear@?$hkArrayBase@PAVhkThreadMemory@@@@QAAXXZ",
+      "rva": "0x835A3820",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/physics/havok_blam_memory_system.cpp"
+    },
+    {
+      "name": "getCapacity@?$hkArrayBase@PAUhkStackMemory",
+      "symbol": "?getCapacity@?$hkArrayBase@PAUhkStackMemory@@@@QBAHXZ",
+      "rva": "0x835A3878",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/physics/havok_blam_memory_system.cpp"
+    },
+    {
+      "name": "clear@?$hkArrayBase@PAUhkStackMemory",
+      "symbol": "?clear@?$hkArrayBase@PAUhkStackMemory@@@@QAAXXZ",
+      "rva": "0x835A3890",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/physics/havok_blam_memory_system.cpp"
+    },
+    {
+      "name": "$destruct@PAVhkThreadMemory",
+      "symbol": "??$destruct@PAVhkThreadMemory@@@hkArrayUtil@@SAXPAPAVhkThreadMemory@@HU?$hkTraitBool@$00@@@Z",
+      "rva": "0x835A38E8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/physics/havok_blam_memory_system.cpp"
+    },
+    {
+      "name": "$destruct@PAUhkStackMemory",
+      "symbol": "??$destruct@PAUhkStackMemory@@@hkArrayUtil@@SAXPAPAUhkStackMemory@@HU?$hkTraitBool@$00@@@Z",
+      "rva": "0x835A38F8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/physics/havok_blam_memory_system.cpp"
+    }
+  ]
+}

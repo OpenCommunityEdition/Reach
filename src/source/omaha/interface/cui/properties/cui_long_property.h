@@ -71,6 +71,16 @@ void cui_property_value_set(
     *reinterpret_cast<long *>(property_value->storage) = enum_value;
 }
 
+template<typename t_enum, typename t_storage, t_storage k_max, typename t_string_resolver>
+bool cui_property_value_get(
+    s_cui_property_value const * property_value,
+    c_flags_no_init<t_enum, t_storage, k_max, t_string_resolver> * out_flags_value);
+
+template<typename t_enum, typename t_storage, t_storage k_max, typename t_string_resolver>
+void cui_property_value_set(
+    s_cui_property_value * property_value,
+    c_flags_no_init<t_enum, t_storage, k_max, t_string_resolver> const & flags_value);
+
 extern void cui_property_value_set(s_cui_property_value * property_value, short value);
 extern void cui_property_value_set(s_cui_property_value * property_value, unsigned long value);
 

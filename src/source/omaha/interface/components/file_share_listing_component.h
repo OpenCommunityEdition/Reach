@@ -17,6 +17,8 @@ class c_file_share_listing_component :
 {
 public:
     c_enum<e_controller_index, short, k_no_controller, k_any_controller> get_driving_controller_index(void) const;
+    unsigned __int64 * get_owner_xuid(void);
+    unsigned __int64 * get_share_xuid(void);
 };
 
 /* ---------- prototypes */

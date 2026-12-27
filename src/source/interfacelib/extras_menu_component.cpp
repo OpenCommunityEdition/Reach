@@ -2,7 +2,23 @@
 
 #include "interfacelib\extras_menu_component.h"
 
+#include "omaha\interface\c_controller.h"
+#include "omaha\interface\c_player_marketplace.h"
+#include "omaha\interface\components\input_event_component.h"
+#include "omaha\interface\cui\cui_component_description.h"
+#include "omaha\interface\user_interface_error_manager.h"
+#include "omaha\networking\session\network_session_parameter_types.h"
+
 /* ---------- constants */
+
+enum
+{
+    k_extras_menu_component_type_name = 0x00100052,
+    k_extras_menu_component_category = 9,
+    k_string_id_extras_menu_bad_controller = 0x000400B8,
+    k_string_id_extras_portal_unavailable = 0x000400B9,
+    k_string_id_none = -1
+};
 
 /* ---------- definitions */
 
@@ -10,66 +26,73 @@
 
 /* ---------- globals */
 
+s_cui_component_description const c_cui_class_component_description<c_extras_menu_component>::g_instance =
+{
+    const_cast<s_cui_component_description *>(c_cui_class_component_description<c_event_handler_component>::get()),
+    k_extras_menu_component_type_name,
+    k_extras_menu_component_category,
+    cui_component_create<c_extras_menu_component>,
+    cui_component_clone<c_extras_menu_component>,
+    cui_component_destroy
+};
+
 /* ---------- public code */
+
+c_extras_menu_component::c_extras_menu_component(void) :
+    c_event_handler_component(
+        c_cui_class_component_description<c_extras_menu_component>::get(),
+        c_cui_class_property_table<c_event_handler_component>::get_instance()),
+    m_dialog_reference()
+{
+}
+
+c_extras_menu_component::c_extras_menu_component(c_extras_menu_component const & other) :
+    c_event_handler_component(other),
+    m_dialog_reference(other.m_dialog_reference)
+{
+}
 
 /* ---------- private code */
 
-/* ---------- reverse engineering */
+void c_extras_menu_component::do_handle_event(c_cui_update_context * update_context, c_event_component * event)
+{
+    c_input_event_component * input_event = cui_dynamic_cast<c_input_event_component *>(event);
 
-// private: static struct s_cui_component_description const c_cui_class_component_description<class c_extras_menu_component>::g_instance; // "?g_instance@?$c_cui_class_component_description@Vc_extras_menu_component@@@@0Us_cui_component_description@@B"
+    if (get_mode() == _cui_component_mode_running && input_event != NULL)
+    {
+        e_controller_index controller_index = input_event->get_controller_index();
+        long error_name = k_string_id_none;
 
-// public: c_extras_menu_component::c_extras_menu_component(void);
-// merged_84A8BB00;
-// public: virtual c_extras_menu_component::~c_extras_menu_component(void);
-// protected: virtual void c_extras_menu_component::do_handle_event(class c_cui_update_context *, class c_event_component *);
-// public: bool c_player_marketplace::subscription_get_valid(void) const;
-// public: long c_player_marketplace::get_portal_offer_count(void) const;
-// class c_cui_component * cui_component_create<class c_extras_menu_component>(void);
-// class c_cui_component * cui_component_clone<class c_extras_menu_component>(class c_cui_component const *);
-// public: c_extras_menu_component::c_extras_menu_component(class c_extras_menu_component const &);
+        if (controller_index == k_no_controller)
+        {
+            error_name = k_string_id_extras_menu_bad_controller;
+        }
+        else
+        {
+            c_controller_interface * controller = controller_get(controller_index);
 
-//public: c_extras_menu_component::c_extras_menu_component(void)
-//{
-//    mangled_ppc("??0c_extras_menu_component@@QAA@XZ");
-//};
+            if (!controller->is_signed_in_to_live() || controller->is_guest())
+            {
+                error_name = k_string_id_extras_menu_bad_controller;
+            }
+            else
+            {
+                c_player_marketplace * marketplace = c_player_marketplace::get(input_event->get_controller_index());
 
-//merged_84A8BB00
-//{
-//    mangled_ppc("merged_84A8BB00");
-//};
+                if (!marketplace->subscription_get_valid() || marketplace->get_portal_offer_count() == 0)
+                {
+                    error_name = k_string_id_extras_portal_unavailable;
+                }
+                else
+                {
+                    marketplace->show_portal_marketplace_ui();
+                }
+            }
+        }
 
-//public: virtual c_extras_menu_component::~c_extras_menu_component(void)
-//{
-//    mangled_ppc("??1c_extras_menu_component@@UAA@XZ");
-//};
-
-//protected: virtual void c_extras_menu_component::do_handle_event(class c_cui_update_context *, class c_event_component *)
-//{
-//    mangled_ppc("?do_handle_event@c_extras_menu_component@@MAAXPAVc_cui_update_context@@PAVc_event_component@@@Z");
-//};
-
-//public: bool c_player_marketplace::subscription_get_valid(void) const
-//{
-//    mangled_ppc("?subscription_get_valid@c_player_marketplace@@QBA_NXZ");
-//};
-
-//public: long c_player_marketplace::get_portal_offer_count(void) const
-//{
-//    mangled_ppc("?get_portal_offer_count@c_player_marketplace@@QBAJXZ");
-//};
-
-//class c_cui_component * cui_component_create<class c_extras_menu_component>(void)
-//{
-//    mangled_ppc("??$cui_component_create@Vc_extras_menu_component@@@@YAPAVc_cui_component@@XZ");
-//};
-
-//class c_cui_component * cui_component_clone<class c_extras_menu_component>(class c_cui_component const *)
-//{
-//    mangled_ppc("??$cui_component_clone@Vc_extras_menu_component@@@@YAPAVc_cui_component@@PBV0@@Z");
-//};
-
-//public: c_extras_menu_component::c_extras_menu_component(class c_extras_menu_component const &)
-//{
-//    mangled_ppc("??0c_extras_menu_component@@QAA@ABV0@@Z");
-//};
-
+        if (error_name != k_string_id_none)
+        {
+            user_interface_error_manager_get()->post_error(error_name, controller_index, false);
+        }
+    }
+}

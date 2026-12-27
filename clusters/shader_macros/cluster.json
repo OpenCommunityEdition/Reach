@@ -1,0 +1,28 @@
+{
+  "cluster": "shader_macros",
+  "description": "Wave 14/15 Batch 13: source/omaha/shader_compiler/shader_macros.cpp (2 funcs, 2988B .text)",
+  "tus": [
+    "src/source/omaha/shader_compiler/shader_macros.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/render_methods/render_method_definitions.h",
+    "src/source/omaha/render_methods/render_method_types.h",
+    "src/source/omaha/shader_compiler/shader_macros.h"
+  ],
+  "functions": [
+    {
+      "name": "build_options_macro@c_macro_builder",
+      "symbol": "?build_options_macro@c_macro_builder@@SAJPBVc_render_method_definition@@PAXJPADJPBFJ@Z",
+      "rva": "0x82761E28",
+      "size_bytes": 1708,
+      "tu_file": "src/source/omaha/shader_compiler/shader_macros.cpp"
+    },
+    {
+      "name": "append_other_macros@c_macro_builder",
+      "symbol": "?append_other_macros@c_macro_builder@@SAXPAXJJJ_N11PAJ@Z",
+      "rva": "0x827624D8",
+      "size_bytes": 1280,
+      "tu_file": "src/source/omaha/shader_compiler/shader_macros.cpp"
+    }
+  ]
+}

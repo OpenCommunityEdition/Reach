@@ -47,10 +47,30 @@ struct s_cui_dynamic_cast<t_class *>
     }
 };
 
+template<typename t_class>
+struct s_cui_dynamic_cast<t_class const *>
+{
+    static t_class const * cast(c_cui_component const * component)
+    {
+        t_class const * result = 0;
+        if (component != 0 && cui_component_is_type(component, c_cui_class_component_description<t_class>::get()->name))
+        {
+            result = static_cast<t_class const *>(component);
+        }
+        return result;
+    }
+};
+
 /* ---------- prototypes */
 
 template<typename t_target>
 inline t_target cui_dynamic_cast(c_cui_component * component)
+{
+    return s_cui_dynamic_cast<t_target>::cast(component);
+}
+
+template<typename t_target>
+inline t_target cui_dynamic_cast(c_cui_component const * component)
 {
     return s_cui_dynamic_cast<t_target>::cast(component);
 }

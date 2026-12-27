@@ -43,5 +43,17 @@ extern void camera_obstruction_update_spring(float delta_t, s_collision_test_fla
 
 /* ---------- public code */
 
+
+extern void camera_obstruction_update(
+    float delta_t,
+    s_collision_test_flags const * flags,
+    s_camera_obstruction_parameters const * parameters,
+    s_camera_obstruction_state * state,
+    real_point3d const * focus_point,
+    real_point3d const * camera_point);
+
+extern float observer_collision_speed_scale;
+extern bool observer_collision_debug;
+
 #endif // __CAMERA_OBSTRUCTION_H__
 

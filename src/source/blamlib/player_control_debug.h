@@ -23,6 +23,7 @@ struct s_input_abstraction_debug
 {
     int16_point2d sticks_after_dead_zone[NUMBER_OF_GAMEPAD_STICKS];
     real_point2d baked_sticks[NUMBER_OF_GAMEPAD_STICKS];
+    unsigned char m_pad_18[0x10];
 };
 
 struct s_player_control_debug_stick_widget

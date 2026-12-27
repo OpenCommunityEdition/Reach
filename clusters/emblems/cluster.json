@@ -1,0 +1,181 @@
+{
+  "cluster": "emblems",
+  "description": "Wave 14/15 Batch 13: source/omaha/objects/emblems.cpp (24 funcs, 2652B .text)",
+  "tus": [
+    "src/source/omaha/objects/emblems.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/bitmaps/bitmaps.h",
+    "src/source/omaha/objects/emblems.h"
+  ],
+  "functions": [
+    {
+      "name": "emblem_set_render_constants_from_user_interface",
+      "symbol": "?emblem_set_render_constants_from_user_interface@@YA_NPBUs_emblem_info@@@Z",
+      "rva": "0x82B7D8C8",
+      "size_bytes": 864,
+      "tu_file": "src/source/omaha/objects/emblems.cpp"
+    },
+    {
+      "name": "0fRGBA",
+      "symbol": "??0fRGBA@@QAA@XZ",
+      "rva": "0x82B7DC28",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/objects/emblems.cpp"
+    },
+    {
+      "name": "fRGBA_color_to_real_vector4d_color",
+      "symbol": "?fRGBA_color_to_real_vector4d_color@@YAXPBUfRGBA@@PATvector4d@@@Z",
+      "rva": "0x82B7DC38",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/objects/emblems.cpp"
+    },
+    {
+      "name": "emblem_get_render_constants_emblem_info_from_user_interface",
+      "symbol": "?emblem_get_render_constants_emblem_info_from_user_interface@@YAPAUs_emblem_info@@PAU1@@Z",
+      "rva": "0x82B7DC88",
+      "size_bytes": 196,
+      "tu_file": "src/source/omaha/objects/emblems.cpp"
+    },
+    {
+      "name": "D3DDevice_SetPixelShaderConstantF",
+      "symbol": "D3DDevice_SetPixelShaderConstantF",
+      "rva": "0x82B7DD50",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/objects/emblems.cpp"
+    },
+    {
+      "name": "D3DTag_ShaderConstantMask",
+      "symbol": "D3DTag_ShaderConstantMask",
+      "rva": "0x82B7DDF0",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/objects/emblems.cpp"
+    },
+    {
+      "name": "D3DTag_SubsetMask",
+      "symbol": "D3DTag_SubsetMask",
+      "rva": "0x82B7DE40",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/objects/emblems.cpp"
+    },
+    {
+      "name": "D3DDevice_SetPixelShaderConstantF1",
+      "symbol": "D3DDevice_SetPixelShaderConstantF1",
+      "rva": "0x82B7DEA0",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/objects/emblems.cpp"
+    },
+    {
+      "name": "D3DVECTOR4_SetX",
+      "symbol": "D3DVECTOR4_SetX",
+      "rva": "0x82B7DF90",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/objects/emblems.cpp"
+    },
+    {
+      "name": "D3DVECTOR4_SetY",
+      "symbol": "D3DVECTOR4_SetY",
+      "rva": "0x82B7DFA8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/objects/emblems.cpp"
+    },
+    {
+      "name": "D3DVECTOR4_SetZ",
+      "symbol": "D3DVECTOR4_SetZ",
+      "rva": "0x82B7DFC0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/objects/emblems.cpp"
+    },
+    {
+      "name": "D3DVECTOR4_SetW",
+      "symbol": "D3DVECTOR4_SetW",
+      "rva": "0x82B7DFD8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/objects/emblems.cpp"
+    },
+    {
+      "name": "D3DTag_Index",
+      "symbol": "D3DTag_Index",
+      "rva": "0x82B7DFF0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/objects/emblems.cpp"
+    },
+    {
+      "name": "D3DTagCollection_Set",
+      "symbol": "D3DTagCollection_Set",
+      "rva": "0x82B7E000",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/objects/emblems.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84F23ED8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/objects/emblems.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84F23F08",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/objects/emblems.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84F23F38",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/objects/emblems.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x84F240A0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/objects/emblems.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x84F240D0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/objects/emblems.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x84F24100",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/objects/emblems.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x84F24130",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/objects/emblems.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x84F24160",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/objects/emblems.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x84F24190",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/objects/emblems.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84F241C0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/objects/emblems.cpp"
+    }
+  ]
+}

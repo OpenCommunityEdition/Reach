@@ -66,6 +66,15 @@ inline long c_cui_screen_pipe::decrement_reference_count(void)
     return reference_count;
 }
 
+inline c_cui_screen_pipe::c_cui_screen_pipe(void)
+    : m_reference_count(0)
+{
+}
+
+inline c_cui_screen_pipe::~c_cui_screen_pipe(void)
+{
+}
+
 inline void c_cui_screen_pipe_endpoint::connect(c_cui_screen_pipe * pipe)
 {
     assert_decomp(pipe, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/cui/cui_screen_pipe.h", 94);

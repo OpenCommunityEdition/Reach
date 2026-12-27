@@ -123,5 +123,14 @@ extern short collision_move_sphere(s_collision_test_flags flags, real_point3d co
 
 /* ---------- public code */
 
+
+extern bool collision_test_line(
+    s_collision_test_flags flags,
+    real_point3d const * start_point,
+    real_point3d const * end_point,
+    long first_ignore_object_index,
+    long second_ignore_object_index,
+    collision_result * collision);
+
 #endif // __COLLISIONS_H__
 

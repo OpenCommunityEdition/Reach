@@ -626,4 +626,24 @@ extern bool valid_world_real_point3d(real_point3d const * point);
 
 extern vector4d * set_real_vector4d(vector4d * v, real i, real j, real k, real l);
 
+
+extern bool accelerate_to_position(
+    float * position,
+    float * velocity,
+    float target_position,
+    float delta_time,
+    float acceleration,
+    float maximum_velocity,
+    float minimum_position,
+    float maximum_position,
+    bool clamp_velocity);
+
+extern void update_spring_system(
+    float * position,
+    float * velocity,
+    float target_position,
+    float spring_constant,
+    float damping_constant,
+    float delta_time);
+
 #endif // __REAL_MATH_H__

@@ -25,6 +25,7 @@ void bytes_swap(wchar_t * value);
 float bytes_swap(float value);
 double bytes_swap(double value);
 extern __int64 convert_32bit_address_to_64bit_value(void const * address);
+extern bool is_bad_read_ptr(void const * pointer, unsigned long byte_count);
 
 /* ---------- globals */
 

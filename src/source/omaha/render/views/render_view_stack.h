@@ -14,6 +14,7 @@ class c_view_stack
 {
 public:
     static c_view_stack * top(void);
+    static c_view_stack * bottom(void);
     static void begin(c_view_stack * view, void (* callback)(void));
     static void end(void);
     static void abort_current_view_stack(void);
@@ -21,6 +22,7 @@ public:
     render_camera * get_rasterizer_camera_modifiable(void);
     render_camera const * get_rasterizer_camera(void) const;
     render_camera * get_render_camera_modifiable(void);
+    render_camera const * get_render_camera(void) const;
     render_projection const * get_rasterizer_projection(void) const;
     render_projection * get_rasterizer_projection_modifiable(void);
     render_projection * get_render_projection_modifiable(void);

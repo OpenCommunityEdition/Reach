@@ -1,0 +1,38 @@
+{
+  "cluster": "event_handler",
+  "description": "Wave 14/15 Batch 13: source/core/corelib/cseries/events/event_handler.cpp (4 funcs, 548B .text)",
+  "tus": [
+    "src/source/core/corelib/cseries/events/event_handler.cpp"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "attach_handler@c_event_handler_hook",
+      "symbol": "?attach_handler@c_event_handler_hook@@SAXPAVc_event_handler@@@Z",
+      "rva": "0x827A4308",
+      "size_bytes": 200,
+      "tu_file": "src/source/core/corelib/cseries/events/event_handler.cpp"
+    },
+    {
+      "name": "detach_handler@c_event_handler_hook",
+      "symbol": "?detach_handler@c_event_handler_hook@@SAXPAVc_event_handler@@@Z",
+      "rva": "0x827A43D0",
+      "size_bytes": 204,
+      "tu_file": "src/source/core/corelib/cseries/events/event_handler.cpp"
+    },
+    {
+      "name": "active@c_event_handler_hook",
+      "symbol": "?active@c_event_handler_hook@@SA_NXZ",
+      "rva": "0x827A44A0",
+      "size_bytes": 28,
+      "tu_file": "src/source/core/corelib/cseries/events/event_handler.cpp"
+    },
+    {
+      "name": "get_handler@c_event_handler_hook",
+      "symbol": "?get_handler@c_event_handler_hook@@SAPAVc_event_handler@@XZ",
+      "rva": "0x827A44C0",
+      "size_bytes": 116,
+      "tu_file": "src/source/core/corelib/cseries/events/event_handler.cpp"
+    }
+  ]
+}

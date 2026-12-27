@@ -25,6 +25,7 @@ extern bool bink_playback_in_progress(void);
 extern void bink_playback_render(void);
 extern void bink_playback_start(char const * movie_path, long controller_index, unsigned long flags);
 extern bool bink_playback_active(void);
+extern void bink_playback_stop_due_to_input_device_change(void);
 
 /* ---------- globals */
 

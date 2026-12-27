@@ -1,0 +1,38 @@
+{
+  "cluster": "assert_handler",
+  "description": "Wave 14/15 Batch 13: source/core/corelib/cseries/asserts/assert_handler.cpp (4 funcs, 548B .text)",
+  "tus": [
+    "src/source/core/corelib/cseries/asserts/assert_handler.cpp"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "attach_handler@c_assert_handler_hook",
+      "symbol": "?attach_handler@c_assert_handler_hook@@SAXPAVc_assert_handler@@@Z",
+      "rva": "0x827A40D8",
+      "size_bytes": 200,
+      "tu_file": "src/source/core/corelib/cseries/asserts/assert_handler.cpp"
+    },
+    {
+      "name": "detach_handler@c_assert_handler_hook",
+      "symbol": "?detach_handler@c_assert_handler_hook@@SAXPAVc_assert_handler@@@Z",
+      "rva": "0x827A41A0",
+      "size_bytes": 204,
+      "tu_file": "src/source/core/corelib/cseries/asserts/assert_handler.cpp"
+    },
+    {
+      "name": "active@c_assert_handler_hook",
+      "symbol": "?active@c_assert_handler_hook@@SA_NXZ",
+      "rva": "0x827A4270",
+      "size_bytes": 28,
+      "tu_file": "src/source/core/corelib/cseries/asserts/assert_handler.cpp"
+    },
+    {
+      "name": "get_handler@c_assert_handler_hook",
+      "symbol": "?get_handler@c_assert_handler_hook@@SAPAVc_assert_handler@@XZ",
+      "rva": "0x827A4290",
+      "size_bytes": 116,
+      "tu_file": "src/source/core/corelib/cseries/asserts/assert_handler.cpp"
+    }
+  ]
+}

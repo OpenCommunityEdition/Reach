@@ -1,0 +1,80 @@
+{
+  "cluster": "cseries_memory",
+  "description": "Wave 14/15 Batch 13: source/core/corelib/cseries/cseries_memory.cpp (10 funcs, 2288B .text)",
+  "tus": [
+    "src/source/core/corelib/cseries/cseries_memory.cpp"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "memory_is_filled_with",
+      "symbol": "?memory_is_filled_with@@YA_NPBXIE@Z",
+      "rva": "0x827A37E0",
+      "size_bytes": 108,
+      "tu_file": "src/source/core/corelib/cseries/cseries_memory.cpp"
+    },
+    {
+      "name": "memory_is_zeroed",
+      "symbol": "?memory_is_zeroed@@YA_NPBXI@Z",
+      "rva": "0x827A3850",
+      "size_bytes": 272,
+      "tu_file": "src/source/core/corelib/cseries/cseries_memory.cpp"
+    },
+    {
+      "name": "csmemcpy",
+      "symbol": "csmemcpy",
+      "rva": "0x827A3960",
+      "size_bytes": 360,
+      "tu_file": "src/source/core/corelib/cseries/cseries_memory.cpp"
+    },
+    {
+      "name": "offset_pointer",
+      "symbol": "?offset_pointer@@YAPBXPBXJ@Z",
+      "rva": "0x827A3AC8",
+      "size_bytes": 56,
+      "tu_file": "src/source/core/corelib/cseries/cseries_memory.cpp"
+    },
+    {
+      "name": "csmemmove",
+      "symbol": "csmemmove",
+      "rva": "0x827A3B00",
+      "size_bytes": 248,
+      "tu_file": "src/source/core/corelib/cseries/cseries_memory.cpp"
+    },
+    {
+      "name": "memmove_guarded",
+      "symbol": "?memmove_guarded@@YAXPAXPBXI1I@Z",
+      "rva": "0x827A3BF8",
+      "size_bytes": 648,
+      "tu_file": "src/source/core/corelib/cseries/cseries_memory.cpp"
+    },
+    {
+      "name": "csmemset",
+      "symbol": "csmemset",
+      "rva": "0x827A3E80",
+      "size_bytes": 236,
+      "tu_file": "src/source/core/corelib/cseries/cseries_memory.cpp"
+    },
+    {
+      "name": "csmemcmp",
+      "symbol": "csmemcmp",
+      "rva": "0x827A3F70",
+      "size_bytes": 248,
+      "tu_file": "src/source/core/corelib/cseries/cseries_memory.cpp"
+    },
+    {
+      "name": "memcpy_big_crossplatform_internal",
+      "symbol": "?memcpy_big_crossplatform_internal@@YAPAXPAXPBXI@Z",
+      "rva": "0x827A4068",
+      "size_bytes": 56,
+      "tu_file": "src/source/core/corelib/cseries/cseries_memory.cpp"
+    },
+    {
+      "name": "memset_big_crossplatform_internal",
+      "symbol": "?memset_big_crossplatform_internal@@YAPAXPAXHI@Z",
+      "rva": "0x827A40A0",
+      "size_bytes": 56,
+      "tu_file": "src/source/core/corelib/cseries/cseries_memory.cpp"
+    }
+  ]
+}

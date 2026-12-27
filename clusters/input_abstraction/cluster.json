@@ -1,0 +1,364 @@
+{
+  "cluster": "input_abstraction",
+  "description": "Wave 14/15 Batch 13: source/omaha/input/input_abstraction.cpp (50 funcs, 11860B .text)",
+  "tus": [
+    "src/source/omaha/input/input_abstraction.cpp"
+  ],
+  "headers": [
+    "src/source/blamlib/player_control_debug.h",
+    "src/source/omaha/bink/bink_playback.h",
+    "src/source/omaha/input/input_abstraction.h"
+  ],
+  "functions": [
+    {
+      "name": "input_abstraction_initialize",
+      "symbol": "?input_abstraction_initialize@@YAXXZ",
+      "rva": "0x8311F0D8",
+      "size_bytes": 244,
+      "tu_file": "src/source/omaha/input/input_abstraction.cpp"
+    },
+    {
+      "name": "input_abstraction_dispose",
+      "symbol": "?input_abstraction_dispose@@YAXXZ",
+      "rva": "0x8311F1D0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/input/input_abstraction.cpp"
+    },
+    {
+      "name": "input_abstraction_initialize_for_new_map",
+      "symbol": "?input_abstraction_initialize_for_new_map@@YAXXZ",
+      "rva": "0x8311F200",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/input/input_abstraction.cpp"
+    },
+    {
+      "name": "input_abstraction_dispose_from_old_map",
+      "symbol": "?input_abstraction_dispose_from_old_map@@YAXXZ",
+      "rva": "0x8311F2A8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/input/input_abstraction.cpp"
+    },
+    {
+      "name": "input_abstraction_reset_controller_detection_timer",
+      "symbol": "?input_abstraction_reset_controller_detection_timer@@YAXXZ",
+      "rva": "0x8311F2C0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/input/input_abstraction.cpp"
+    },
+    {
+      "name": "input_abstraction_get_axial_dead_zone",
+      "symbol": "?input_abstraction_get_axial_dead_zone@@YAFJ@Z",
+      "rva": "0x8311F2F0",
+      "size_bytes": 348,
+      "tu_file": "src/source/omaha/input/input_abstraction.cpp"
+    },
+    {
+      "name": "get_global_input_abstraction",
+      "symbol": "?get_global_input_abstraction@@YAPBUs_game_globals_input_abstraction@@XZ",
+      "rva": "0x8311F450",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/input/input_abstraction.cpp"
+    },
+    {
+      "name": "input_abstraction_get_radial_dead_zone",
+      "symbol": "?input_abstraction_get_radial_dead_zone@@YAFJ@Z",
+      "rva": "0x8311F4C8",
+      "size_bytes": 336,
+      "tu_file": "src/source/omaha/input/input_abstraction.cpp"
+    },
+    {
+      "name": "input_abstraction_update",
+      "symbol": "?input_abstraction_update@@YAXXZ",
+      "rva": "0x8311F618",
+      "size_bytes": 2756,
+      "tu_file": "src/source/omaha/input/input_abstraction.cpp"
+    },
+    {
+      "name": "input_abstraction_apply_dead_zones",
+      "symbol": "?input_abstraction_apply_dead_zones@@YAXW4e_controller_index@@JPATint16_point2d@@PAM@Z",
+      "rva": "0x831200E0",
+      "size_bytes": 904,
+      "tu_file": "src/source/omaha/input/input_abstraction.cpp"
+    },
+    {
+      "name": "input_abstraction_dead_zone_and_rescale",
+      "symbol": "?input_abstraction_dead_zone_and_rescale@@YANNN@Z",
+      "rva": "0x83120468",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/input/input_abstraction.cpp"
+    },
+    {
+      "name": "input_abstraction_get_default_preferences",
+      "symbol": "?input_abstraction_get_default_preferences@@YAXPAUs_gamepad_input_preferences@@@Z",
+      "rva": "0x83120508",
+      "size_bytes": 780,
+      "tu_file": "src/source/omaha/input/input_abstraction.cpp"
+    },
+    {
+      "name": "input_abstraction_get_controller_preferences",
+      "symbol": "?input_abstraction_get_controller_preferences@@YAXW4e_controller_index@@PAUs_gamepad_input_preferences@@@Z",
+      "rva": "0x83120818",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/input/input_abstraction.cpp"
+    },
+    {
+      "name": "input_abstraction_set_controller_preferences",
+      "symbol": "?input_abstraction_set_controller_preferences@@YAXW4e_controller_index@@PBUs_gamepad_input_preferences@@@Z",
+      "rva": "0x83120900",
+      "size_bytes": 560,
+      "tu_file": "src/source/omaha/input/input_abstraction.cpp"
+    },
+    {
+      "name": "input_abstraction_get_input_state",
+      "symbol": "?input_abstraction_get_input_state@@YAXW4e_controller_index@@PAPAUs_game_input_state@@@Z",
+      "rva": "0x83120B30",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/input/input_abstraction.cpp"
+    },
+    {
+      "name": "input_abstraction_get_abstract_stick_pitch",
+      "symbol": "?input_abstraction_get_abstract_stick_pitch@@YAFW4e_controller_index@@@Z",
+      "rva": "0x83120C18",
+      "size_bytes": 268,
+      "tu_file": "src/source/omaha/input/input_abstraction.cpp"
+    },
+    {
+      "name": "input_abstraction_get_input_debug",
+      "symbol": "?input_abstraction_get_input_debug@@YAXW4e_controller_index@@PAPAUs_input_abstraction_debug@@@Z",
+      "rva": "0x83120D28",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/input/input_abstraction.cpp"
+    },
+    {
+      "name": "input_abstraction_update_device_changes",
+      "symbol": "?input_abstraction_update_device_changes@@YAXK@Z",
+      "rva": "0x83120E10",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/input/input_abstraction.cpp"
+    },
+    {
+      "name": "input_abstraction_get_player_look_angular_velocity",
+      "symbol": "?input_abstraction_get_player_look_angular_velocity@@YAXW4e_controller_index@@PATeuler_angles2d@@@Z",
+      "rva": "0x83120EC8",
+      "size_bytes": 284,
+      "tu_file": "src/source/omaha/input/input_abstraction.cpp"
+    },
+    {
+      "name": "input_abstraction_latch_all_buttons",
+      "symbol": "?input_abstraction_latch_all_buttons@@YAXW4e_controller_index@@@Z",
+      "rva": "0x83120FE8",
+      "size_bytes": 196,
+      "tu_file": "src/source/omaha/input/input_abstraction.cpp"
+    },
+    {
+      "name": "update@c_abstract_button",
+      "symbol": "?update@c_abstract_button@@QAAXGGE@Z",
+      "rva": "0x831210B0",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/input/input_abstraction.cpp"
+    },
+    {
+      "name": "clear@s_stick_throw_data",
+      "symbol": "?clear@s_stick_throw_data@@QAAXXZ",
+      "rva": "0x83121158",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/input/input_abstraction.cpp"
+    },
+    {
+      "name": "0s_input_abstraction_globals",
+      "symbol": "??0s_input_abstraction_globals@@QAA@XZ",
+      "rva": "0x83121198",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/input/input_abstraction.cpp"
+    },
+    {
+      "name": "0s_game_input_state",
+      "symbol": "??0s_game_input_state@@QAA@XZ",
+      "rva": "0x831211D8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/input/input_abstraction.cpp"
+    },
+    {
+      "name": "0c_abstract_button",
+      "symbol": "??0c_abstract_button@@QAA@XZ",
+      "rva": "0x83121218",
+      "size_bytes": 36,
+      "tu_file": "src/source/omaha/input/input_abstraction.cpp"
+    },
+    {
+      "name": "__Ek_full_circle",
+      "symbol": "??__Ek_full_circle@@YAXXZ",
+      "rva": "0x84F816B0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/input/input_abstraction.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x84F816C8",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/input/input_abstraction.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84F817A8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/input/input_abstraction.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84F817D8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/input/input_abstraction.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84F81808",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/input/input_abstraction.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x84F81970",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/input/input_abstraction.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x84F819A0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/input/input_abstraction.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x84F819D0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/input/input_abstraction.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x84F81A00",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/input/input_abstraction.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x84F81A30",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/input/input_abstraction.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x84F81A60",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/input/input_abstraction.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84F81A90",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/input/input_abstraction.cpp"
+    },
+    {
+      "name": "__Ek_vehicle_suspension_inverse_ray_test_overcast_factor",
+      "symbol": "??__Ek_vehicle_suspension_inverse_ray_test_overcast_factor@@YAXXZ",
+      "rva": "0x84F81AC0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/input/input_abstraction.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84F81AE0",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/input/input_abstraction.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84F81B80",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/input/input_abstraction.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84F81BB0",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/input/input_abstraction.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84F81D90",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/input/input_abstraction.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84F81DA8",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/input/input_abstraction.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84F82128",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/input/input_abstraction.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84F82258",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/input/input_abstraction.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84F82270",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/input/input_abstraction.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84F822E0",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/input/input_abstraction.cpp"
+    },
+    {
+      "name": "__EMOUSE_YAW_SCALE",
+      "symbol": "??__EMOUSE_YAW_SCALE@@YAXXZ",
+      "rva": "0x84F823A8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/input/input_abstraction.cpp"
+    },
+    {
+      "name": "__EMOUSE_PITCH_SCALE",
+      "symbol": "??__EMOUSE_PITCH_SCALE@@YAXXZ",
+      "rva": "0x84F823C8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/input/input_abstraction.cpp"
+    },
+    {
+      "name": "__Einput_abstraction_globals",
+      "symbol": "??__Einput_abstraction_globals@@YAXXZ",
+      "rva": "0x84F823E8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/input/input_abstraction.cpp"
+    }
+  ]
+}

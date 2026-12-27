@@ -1,0 +1,59 @@
+{
+  "cluster": "cseries_asserts",
+  "description": "Wave 14/15 Batch 13: source/core/corelib/cseries/cseries_asserts.cpp (7 funcs, 668B .text)",
+  "tus": [
+    "src/source/core/corelib/cseries/cseries_asserts.cpp"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "register_tracked_assert",
+      "symbol": "?register_tracked_assert@@YAJPBDJ@Z",
+      "rva": "0x827A0A50",
+      "size_bytes": 108,
+      "tu_file": "src/source/core/corelib/cseries/cseries_asserts.cpp"
+    },
+    {
+      "name": "log_tracked_assert",
+      "symbol": "?log_tracked_assert@@YAXJ@Z",
+      "rva": "0x827A0AC0",
+      "size_bytes": 84,
+      "tu_file": "src/source/core/corelib/cseries/cseries_asserts.cpp"
+    },
+    {
+      "name": "assert_handle",
+      "symbol": "?assert_handle@@YA_NPBD0J@Z",
+      "rva": "0x827A0B18",
+      "size_bytes": 116,
+      "tu_file": "src/source/core/corelib/cseries/cseries_asserts.cpp"
+    },
+    {
+      "name": "assert_halt",
+      "symbol": "?assert_halt@@YAXXZ",
+      "rva": "0x827A0B90",
+      "size_bytes": 92,
+      "tu_file": "src/source/core/corelib/cseries/cseries_asserts.cpp"
+    },
+    {
+      "name": "assert_is_debugger_present",
+      "symbol": "?assert_is_debugger_present@@YA_NXZ",
+      "rva": "0x827A0BF0",
+      "size_bytes": 92,
+      "tu_file": "src/source/core/corelib/cseries/cseries_asserts.cpp"
+    },
+    {
+      "name": "assert_handle_slim_constant",
+      "symbol": "?assert_handle_slim_constant@@YAXPBUs_slim_assert_info@@@Z",
+      "rva": "0x827A0C50",
+      "size_bytes": 84,
+      "tu_file": "src/source/core/corelib/cseries/cseries_asserts.cpp"
+    },
+    {
+      "name": "assert_handle_slim_dynamic",
+      "symbol": "?assert_handle_slim_dynamic@@YAXPBUs_slim_assert_info@@ABVc_assert_string@@@Z",
+      "rva": "0x827A0CA8",
+      "size_bytes": 92,
+      "tu_file": "src/source/core/corelib/cseries/cseries_asserts.cpp"
+    }
+  ]
+}

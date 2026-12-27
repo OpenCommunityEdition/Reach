@@ -1,0 +1,255 @@
+{
+  "cluster": "cseries_string",
+  "description": "Wave 14/15 Batch 13: source/core/corelib/cseries/cseries_string.cpp (35 funcs, 8412B .text)",
+  "tus": [
+    "src/source/core/corelib/cseries/cseries_string.cpp"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "ascii_islower",
+      "symbol": "?ascii_islower@@YA_NJ@Z",
+      "rva": "0x827A16D0",
+      "size_bytes": 64,
+      "tu_file": "src/source/core/corelib/cseries/cseries_string.cpp"
+    },
+    {
+      "name": "ascii_isupper",
+      "symbol": "?ascii_isupper@@YA_NJ@Z",
+      "rva": "0x827A1710",
+      "size_bytes": 64,
+      "tu_file": "src/source/core/corelib/cseries/cseries_string.cpp"
+    },
+    {
+      "name": "ascii_isdigit",
+      "symbol": "?ascii_isdigit@@YA_NJ@Z",
+      "rva": "0x827A1750",
+      "size_bytes": 64,
+      "tu_file": "src/source/core/corelib/cseries/cseries_string.cpp"
+    },
+    {
+      "name": "ascii_isalnum",
+      "symbol": "?ascii_isalnum@@YA_NJ@Z",
+      "rva": "0x827A1790",
+      "size_bytes": 124,
+      "tu_file": "src/source/core/corelib/cseries/cseries_string.cpp"
+    },
+    {
+      "name": "ascii_isspace",
+      "symbol": "?ascii_isspace@@YA_NJ@Z",
+      "rva": "0x827A1810",
+      "size_bytes": 76,
+      "tu_file": "src/source/core/corelib/cseries/cseries_string.cpp"
+    },
+    {
+      "name": "ascii_isspace",
+      "symbol": "?ascii_isspace@@YA_ND@Z",
+      "rva": "0x827A1860",
+      "size_bytes": 40,
+      "tu_file": "src/source/core/corelib/cseries/cseries_string.cpp"
+    },
+    {
+      "name": "ascii_tolower",
+      "symbol": "?ascii_tolower@@YAJJ@Z",
+      "rva": "0x827A1888",
+      "size_bytes": 88,
+      "tu_file": "src/source/core/corelib/cseries/cseries_string.cpp"
+    },
+    {
+      "name": "ascii_toupper",
+      "symbol": "?ascii_toupper@@YAJJ@Z",
+      "rva": "0x827A18E0",
+      "size_bytes": 88,
+      "tu_file": "src/source/core/corelib/cseries/cseries_string.cpp"
+    },
+    {
+      "name": "ascii_strnupr",
+      "symbol": "?ascii_strnupr@@YAPADPADI@Z",
+      "rva": "0x827A1938",
+      "size_bytes": 352,
+      "tu_file": "src/source/core/corelib/cseries/cseries_string.cpp"
+    },
+    {
+      "name": "ascii_strnlwr",
+      "symbol": "?ascii_strnlwr@@YAPADPADI@Z",
+      "rva": "0x827A1A98",
+      "size_bytes": 352,
+      "tu_file": "src/source/core/corelib/cseries/cseries_string.cpp"
+    },
+    {
+      "name": "ascii_stristr",
+      "symbol": "?ascii_stristr@@YAIPBD0@Z",
+      "rva": "0x827A1BF8",
+      "size_bytes": 320,
+      "tu_file": "src/source/core/corelib/cseries/cseries_string.cpp"
+    },
+    {
+      "name": "ascii_strnicmp",
+      "symbol": "?ascii_strnicmp@@YAJPBD0I@Z",
+      "rva": "0x827A1D38",
+      "size_bytes": 464,
+      "tu_file": "src/source/core/corelib/cseries/cseries_string.cpp"
+    },
+    {
+      "name": "ascii_stricmp",
+      "symbol": "?ascii_stricmp@@YAJPBD0@Z",
+      "rva": "0x827A1F08",
+      "size_bytes": 352,
+      "tu_file": "src/source/core/corelib/cseries/cseries_string.cpp"
+    },
+    {
+      "name": "csstricmp",
+      "symbol": "?csstricmp@@YAJPBD0@Z",
+      "rva": "0x827A2068",
+      "size_bytes": 364,
+      "tu_file": "src/source/core/corelib/cseries/cseries_string.cpp"
+    },
+    {
+      "name": "csstrnicmp",
+      "symbol": "?csstrnicmp@@YAJPBD0I@Z",
+      "rva": "0x827A21D8",
+      "size_bytes": 388,
+      "tu_file": "src/source/core/corelib/cseries/cseries_string.cpp"
+    },
+    {
+      "name": "csstristr",
+      "symbol": "?csstristr@@YAPADPBD0@Z",
+      "rva": "0x827A2360",
+      "size_bytes": 212,
+      "tu_file": "src/source/core/corelib/cseries/cseries_string.cpp"
+    },
+    {
+      "name": "csstrnzcpy",
+      "symbol": "?csstrnzcpy@@YAPADPADPBDI@Z",
+      "rva": "0x827A2438",
+      "size_bytes": 332,
+      "tu_file": "src/source/core/corelib/cseries/cseries_string.cpp"
+    },
+    {
+      "name": "csstrnzcat",
+      "symbol": "?csstrnzcat@@YAPADPADPBDI@Z",
+      "rva": "0x827A2588",
+      "size_bytes": 388,
+      "tu_file": "src/source/core/corelib/cseries/cseries_string.cpp"
+    },
+    {
+      "name": "csstrnzncat",
+      "symbol": "?csstrnzncat@@YAPADPADPBDII@Z",
+      "rva": "0x827A2710",
+      "size_bytes": 536,
+      "tu_file": "src/source/core/corelib/cseries/cseries_string.cpp"
+    },
+    {
+      "name": "csstrnlen",
+      "symbol": "?csstrnlen@@YAIPBDI@Z",
+      "rva": "0x827A2928",
+      "size_bytes": 276,
+      "tu_file": "src/source/core/corelib/cseries/cseries_string.cpp"
+    },
+    {
+      "name": "csstrnupr",
+      "symbol": "?csstrnupr@@YAPADPADI@Z",
+      "rva": "0x827A2A40",
+      "size_bytes": 312,
+      "tu_file": "src/source/core/corelib/cseries/cseries_string.cpp"
+    },
+    {
+      "name": "csstrnlwr",
+      "symbol": "?csstrnlwr@@YAPADPADI@Z",
+      "rva": "0x827A2B78",
+      "size_bytes": 312,
+      "tu_file": "src/source/core/corelib/cseries/cseries_string.cpp"
+    },
+    {
+      "name": "csnzprintf",
+      "symbol": "?csnzprintf@@YAPADPADIPBDZZ",
+      "rva": "0x827A2CB0",
+      "size_bytes": 104,
+      "tu_file": "src/source/core/corelib/cseries/cseries_string.cpp"
+    },
+    {
+      "name": "csnzappendf",
+      "symbol": "?csnzappendf@@YAPADPADIPBDZZ",
+      "rva": "0x827A2D18",
+      "size_bytes": 316,
+      "tu_file": "src/source/core/corelib/cseries/cseries_string.cpp"
+    },
+    {
+      "name": "cvsnzprintf",
+      "symbol": "?cvsnzprintf@@YAJPADIPBD0@Z",
+      "rva": "0x827A2E58",
+      "size_bytes": 344,
+      "tu_file": "src/source/core/corelib/cseries/cseries_string.cpp"
+    },
+    {
+      "name": "csstrtok",
+      "symbol": "?csstrtok@@YAPADPADPBDW4e_csstrtok_delimiter_mode@@PAUcsstrtok_data@@@Z",
+      "rva": "0x827A2FB0",
+      "size_bytes": 488,
+      "tu_file": "src/source/core/corelib/cseries/cseries_string.cpp"
+    },
+    {
+      "name": "strpbrk",
+      "symbol": "?strpbrk@@YAPADPADPBD@Z",
+      "rva": "0x827A3198",
+      "size_bytes": 48,
+      "tu_file": "src/source/core/corelib/cseries/cseries_string.cpp"
+    },
+    {
+      "name": "strcmp_debug",
+      "symbol": "strcmp_debug",
+      "rva": "0x827A31C8",
+      "size_bytes": 136,
+      "tu_file": "src/source/core/corelib/cseries/cseries_string.cpp"
+    },
+    {
+      "name": "strncmp_debug",
+      "symbol": "strncmp_debug",
+      "rva": "0x827A3250",
+      "size_bytes": 236,
+      "tu_file": "src/source/core/corelib/cseries/cseries_string.cpp"
+    },
+    {
+      "name": "strlen_debug",
+      "symbol": "strlen_debug",
+      "rva": "0x827A3340",
+      "size_bytes": 216,
+      "tu_file": "src/source/core/corelib/cseries/cseries_string.cpp"
+    },
+    {
+      "name": "strstr_debug",
+      "symbol": "strstr_debug",
+      "rva": "0x827A3418",
+      "size_bytes": 324,
+      "tu_file": "src/source/core/corelib/cseries/cseries_string.cpp"
+    },
+    {
+      "name": "strchr_debug",
+      "symbol": "strchr_debug",
+      "rva": "0x827A3560",
+      "size_bytes": 248,
+      "tu_file": "src/source/core/corelib/cseries/cseries_string.cpp"
+    },
+    {
+      "name": "strrchr_debug",
+      "symbol": "strrchr_debug",
+      "rva": "0x827A3658",
+      "size_bytes": 248,
+      "tu_file": "src/source/core/corelib/cseries/cseries_string.cpp"
+    },
+    {
+      "name": "$int_min3@I",
+      "symbol": "??$int_min3@I@@YAIABI00@Z",
+      "rva": "0x827A3750",
+      "size_bytes": 68,
+      "tu_file": "src/source/core/corelib/cseries/cseries_string.cpp"
+    },
+    {
+      "name": "$int_min@I",
+      "symbol": "??$int_min@I@@YAIABI0@Z",
+      "rva": "0x827A3798",
+      "size_bytes": 68,
+      "tu_file": "src/source/core/corelib/cseries/cseries_string.cpp"
+    }
+  ]
+}

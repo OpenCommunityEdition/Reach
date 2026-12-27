@@ -1,0 +1,150 @@
+{
+  "cluster": "file_manager_listing_component",
+  "description": "Wave 14/15 Batch 13: source/omaha/interface/components/file_manager_listing_component.cpp (19 funcs, 3536B .text)",
+  "tus": [
+    "src/source/omaha/interface/components/file_manager_listing_component.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/components/file_manager_listing_component.h",
+    "src/source/omaha/interface/components/file_share_listing_component.h",
+    "src/source/omaha/interface/components/predefined_search_listing_component.h",
+    "src/source/omaha/interface/components/recommendation_listing_component.h",
+    "src/source/omaha/interface/components/saved_search_listing_component.h",
+    "src/source/omaha/interface/cui/cui_component_description.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_file_manager_listing_component",
+      "symbol": "??0c_file_manager_listing_component@@IAA@PBUs_cui_component_description@@PAVc_cui_object_property_table@@@Z",
+      "rva": "0x84BD7178",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/file_manager_listing_component.cpp"
+    },
+    {
+      "name": "file_manager_listing_get_xuid_and_share_id",
+      "symbol": "?file_manager_listing_get_xuid_and_share_id@@YA_NPBVc_file_manager_listing_component@@PA_K1@Z",
+      "rva": "0x84BD71E8",
+      "size_bytes": 548,
+      "tu_file": "src/source/omaha/interface/components/file_manager_listing_component.cpp"
+    },
+    {
+      "name": "$cui_dynamic_cast@PBVc_file_share_listing_component",
+      "symbol": "??$cui_dynamic_cast@PBVc_file_share_listing_component@@@@YAPBVc_file_share_listing_component@@PBVc_cui_component@@@Z",
+      "rva": "0x84BD7410",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/file_manager_listing_component.cpp"
+    },
+    {
+      "name": "$cui_dynamic_cast@PBVc_saved_search_listing_component",
+      "symbol": "??$cui_dynamic_cast@PBVc_saved_search_listing_component@@@@YAPBVc_saved_search_listing_component@@PBVc_cui_component@@@Z",
+      "rva": "0x84BD7438",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/file_manager_listing_component.cpp"
+    },
+    {
+      "name": "$cui_dynamic_cast@PBVc_predefined_search_listing_component",
+      "symbol": "??$cui_dynamic_cast@PBVc_predefined_search_listing_component@@@@YAPBVc_predefined_search_listing_component@@PBVc_cui_component@@@Z",
+      "rva": "0x84BD7460",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/file_manager_listing_component.cpp"
+    },
+    {
+      "name": "$cui_dynamic_cast@PBVc_recommendation_listing_component",
+      "symbol": "??$cui_dynamic_cast@PBVc_recommendation_listing_component@@@@YAPBVc_recommendation_listing_component@@PBVc_cui_component@@@Z",
+      "rva": "0x84BD7488",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/file_manager_listing_component.cpp"
+    },
+    {
+      "name": "cast@?$s_cui_dynamic_cast@PBVc_saved_search_listing_component",
+      "symbol": "?cast@?$s_cui_dynamic_cast@PBVc_saved_search_listing_component@@@@SAPBVc_saved_search_listing_component@@PBVc_cui_component@@@Z",
+      "rva": "0x84BD74B0",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/interface/components/file_manager_listing_component.cpp"
+    },
+    {
+      "name": "cast@?$s_cui_dynamic_cast@PBVc_predefined_search_listing_component",
+      "symbol": "?cast@?$s_cui_dynamic_cast@PBVc_predefined_search_listing_component@@@@SAPBVc_predefined_search_listing_component@@PBVc_cui_component@@@Z",
+      "rva": "0x84BD7510",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/interface/components/file_manager_listing_component.cpp"
+    },
+    {
+      "name": "cast@?$s_cui_dynamic_cast@PBVc_recommendation_listing_component",
+      "symbol": "?cast@?$s_cui_dynamic_cast@PBVc_recommendation_listing_component@@@@SAPBVc_recommendation_listing_component@@PBVc_cui_component@@@Z",
+      "rva": "0x84BD7570",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/interface/components/file_manager_listing_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x851016C0",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/interface/components/file_manager_listing_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x85101760",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/components/file_manager_listing_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x85101790",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/interface/components/file_manager_listing_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x85101970",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/components/file_manager_listing_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x85101988",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/interface/components/file_manager_listing_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x85101D08",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/interface/components/file_manager_listing_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x85101E38",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/components/file_manager_listing_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x85101E50",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/interface/components/file_manager_listing_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x85101EC0",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/components/file_manager_listing_component.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x85101F88",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/interface/components/file_manager_listing_component.cpp"
+    }
+  ]
+}

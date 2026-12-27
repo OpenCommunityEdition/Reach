@@ -42,11 +42,16 @@ struct s_render_method_parameter
     void clone(s_render_method_parameter const *other);
 };
 
+struct s_render_method_definition_category;
+
 class c_render_method_definition
 {
 public:
     static c_render_method_definition const *get(long index);
     long get_category_index_by_name(char const *name) const;
+    short get_category_count(void) const;
+    s_render_method_definition_category const *get_category(short category_index) const;
+    bool use_automatic_macros(void) const;
 };
 
 struct s_render_method_postprocess_definition

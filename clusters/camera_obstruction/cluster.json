@@ -1,0 +1,105 @@
+{
+  "cluster": "camera_obstruction",
+  "description": "Wave 14/15 Batch 13: source/omaha/camera/camera_obstruction.cpp (13 funcs, 3492B .text)",
+  "tus": [
+    "src/source/omaha/camera/camera_obstruction.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/camera/camera_obstruction.h",
+    "src/source/omaha/math/real_math.h",
+    "src/source/omaha/physics/collisions.h"
+  ],
+  "functions": [
+    {
+      "name": "camera_obstruction_update",
+      "symbol": "?camera_obstruction_update@@YAXMPBUs_collision_test_flags@@PBUs_camera_obstruction_parameters@@PAUs_camera_obstruction_state@@PBTreal_point3d@@3@Z",
+      "rva": "0x832AEED8",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/camera/camera_obstruction.cpp"
+    },
+    {
+      "name": "camera_obstruction_update_spring",
+      "symbol": "?camera_obstruction_update_spring@@YAXMPBUs_collision_test_flags@@PBUs_camera_obstruction_parameters@@PAUs_camera_obstruction_state@@PBTreal_point3d@@3MM@Z",
+      "rva": "0x832AEF88",
+      "size_bytes": 188,
+      "tu_file": "src/source/omaha/camera/camera_obstruction.cpp"
+    },
+    {
+      "name": "initialize@s_camera_obstruction_state",
+      "symbol": "?initialize@s_camera_obstruction_state@@QAAXXZ",
+      "rva": "0x832AF048",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/camera/camera_obstruction.cpp"
+    },
+    {
+      "name": "camera_obstruction_update_internal",
+      "symbol": "?camera_obstruction_update_internal@@YAXMPBUs_collision_test_flags@@PBUs_camera_obstruction_parameters@@PAUs_camera_obstruction_state@@PBTreal_point3d@@3PAM4@Z",
+      "rva": "0x832AF088",
+      "size_bytes": 1328,
+      "tu_file": "src/source/omaha/camera/camera_obstruction.cpp"
+    },
+    {
+      "name": "obstruction_test_with_t",
+      "symbol": "?obstruction_test_with_t@@YA_NPBUs_collision_test_flags@@PBTreal_point3d@@1JJPAMPAT2@@Z",
+      "rva": "0x832AF5B8",
+      "size_bytes": 280,
+      "tu_file": "src/source/omaha/camera/camera_obstruction.cpp"
+    },
+    {
+      "name": "observer_collision_test_differential",
+      "symbol": "?observer_collision_test_differential@@YA_NPBUs_collision_test_flags@@PBTreal_point3d@@1PBTvector3d@@MMJJPAMPAT2@@Z",
+      "rva": "0x832AF6D0",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/camera/camera_obstruction.cpp"
+    },
+    {
+      "name": "camera_obstruction_update_position_linear_acceleration",
+      "symbol": "?camera_obstruction_update_position_linear_acceleration@@YAXMPBUs_camera_obstruction_parameters@@PAUs_camera_obstruction_state@@M@Z",
+      "rva": "0x832AF760",
+      "size_bytes": 504,
+      "tu_file": "src/source/omaha/camera/camera_obstruction.cpp"
+    },
+    {
+      "name": "camera_obstruction_update_position_linear_spring",
+      "symbol": "?camera_obstruction_update_position_linear_spring@@YAXMPBUs_camera_obstruction_parameters@@PAUs_camera_obstruction_state@@MMM@Z",
+      "rva": "0x832AF958",
+      "size_bytes": 368,
+      "tu_file": "src/source/omaha/camera/camera_obstruction.cpp"
+    },
+    {
+      "name": "camera_obstruction_update_postprocess",
+      "symbol": "?camera_obstruction_update_postprocess@@YAXMPBUs_camera_obstruction_parameters@@PAUs_camera_obstruction_state@@PBTreal_point3d@@2M@Z",
+      "rva": "0x832AFAC8",
+      "size_bytes": 312,
+      "tu_file": "src/source/omaha/camera/camera_obstruction.cpp"
+    },
+    {
+      "name": "__Ek_cosine60",
+      "symbol": "??__Ek_cosine60@@YAXXZ",
+      "rva": "0x84FA29E0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/camera/camera_obstruction.cpp"
+    },
+    {
+      "name": "__Ek_sine60",
+      "symbol": "??__Ek_sine60@@YAXXZ",
+      "rva": "0x84FA29F8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/camera/camera_obstruction.cpp"
+    },
+    {
+      "name": "__Eobserver_debug_string",
+      "symbol": "??__Eobserver_debug_string@@YAXXZ",
+      "rva": "0x84FA2A10",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/camera/camera_obstruction.cpp"
+    },
+    {
+      "name": "__Ecamera_obstruction_struct_vtable_shim",
+      "symbol": "??__Ecamera_obstruction_struct_vtable_shim@@YAXXZ",
+      "rva": "0x84FA2A38",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/camera/camera_obstruction.cpp"
+    }
+  ]
+}

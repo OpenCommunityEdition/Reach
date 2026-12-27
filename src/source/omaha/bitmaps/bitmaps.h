@@ -12,6 +12,7 @@
 /* ---------- definitions */
 
 union argb_color;
+union rgb_color;
 
 struct fRGBA
 {
@@ -24,6 +25,7 @@ struct fRGBA
     fRGBA(real rgb, real alpha);
     fRGBA(real red, real green, real blue, real alpha);
     fRGBA(union argb_color color);
+    fRGBA(union rgb_color color, real alpha);
 
     void set(real red, real green, real blue, real alpha);
     void scale(fRGBA other);

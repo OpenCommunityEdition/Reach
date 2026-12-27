@@ -77,10 +77,15 @@ enum
 
 /* ---------- definitions */
 
+class c_controller_input_message;
+
 class c_player_loadout_menu
 {
 public:
     static bool is_showing_loadout_menu(e_controller_index controller_index);
+    static bool show_loadout_menu(e_controller_index controller_index);
+    static void hide_loadout_menu(e_controller_index controller_index);
+    static bool handle_controller_input(c_controller_input_message const * message);
 };
 
 class c_player_traits;

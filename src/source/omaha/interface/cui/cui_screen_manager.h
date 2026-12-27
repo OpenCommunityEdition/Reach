@@ -24,8 +24,10 @@ public:
     c_cui_screen_widget * load_and_add_by_name(long screen_name, s_cui_screen_parameters const * parameters);
     c_cui_screen_widget * load_and_add_by_tag_index(e_window_index window_index, long screen_tag_index, long theme_name);
     c_cui_screen_widget * load_and_add_by_tag_index(long screen_tag_index, s_cui_screen_parameters const * parameters);
+    c_cui_screen_widget * load_and_insert_by_name(e_window_index window_index, long screen_name, long theme_name, long insert_index);
     bool category_active(e_cui_screen_category category) const;
     bool category_active(e_window_index window_index, e_cui_screen_category category) const;
+    bool category_closing(e_window_index window_index, e_cui_screen_category category) const;
     void close_in_category(e_window_index window_index, e_cui_screen_category category);
     void close_all_in_category(e_cui_screen_category category);
     c_cui_screen_widget * get_active_in_category(e_window_index window_index, e_cui_screen_category category);

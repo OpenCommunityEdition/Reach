@@ -1,0 +1,171 @@
+{
+  "cluster": "font_group",
+  "description": "Wave 15 Batch 16: source/omaha/text/font_group.cpp (23 funcs, 12936B .text)",
+  "tus": [
+    "src/source/omaha/text/font_group.cpp"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "font_header_byteswap",
+      "symbol": "?font_header_byteswap@@YAXPAUs_font_header@@@Z",
+      "rva": "0x82E77E30",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/text/font_group.cpp"
+    },
+    {
+      "name": "font_kerning_pairs_byteswap",
+      "symbol": "?font_kerning_pairs_byteswap@@YAXPAUs_kerning_pair@@J@Z",
+      "rva": "0x82E77E68",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/text/font_group.cpp"
+    },
+    {
+      "name": "font_package_entries_byteswap",
+      "symbol": "?font_package_entries_byteswap@@YAXPAUs_font_package_entry@@J@Z",
+      "rva": "0x82E77EA0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/text/font_group.cpp"
+    },
+    {
+      "name": "font_package_file_header_byteswap",
+      "symbol": "?font_package_file_header_byteswap@@YAXPAUs_font_package_file_header@@@Z",
+      "rva": "0x82E77ED8",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/text/font_group.cpp"
+    },
+    {
+      "name": "font_package_header_byteswap",
+      "symbol": "?font_package_header_byteswap@@YAXPAUs_font_package@@@Z",
+      "rva": "0x82E77F10",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/text/font_group.cpp"
+    },
+    {
+      "name": "font_package_character_byteswap",
+      "symbol": "?font_package_character_byteswap@@YAXPAUs_font_package_character@@@Z",
+      "rva": "0x82E77F48",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/text/font_group.cpp"
+    },
+    {
+      "name": "font_character_byteswap",
+      "symbol": "?font_character_byteswap@@YAXPAUs_font_character@@@Z",
+      "rva": "0x82E77F80",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/text/font_group.cpp"
+    },
+    {
+      "name": "font_get_line_height",
+      "symbol": "?font_get_line_height@@YAJPBUs_font_header@@@Z",
+      "rva": "0x82E77FB8",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/text/font_group.cpp"
+    },
+    {
+      "name": "font_get_kerning_pair_offset",
+      "symbol": "?font_get_kerning_pair_offset@@YAFPBUs_font_header@@KK@Z",
+      "rva": "0x82E78008",
+      "size_bytes": 672,
+      "tu_file": "src/source/omaha/text/font_group.cpp"
+    },
+    {
+      "name": "font_package_table_find_character",
+      "symbol": "?font_package_table_find_character@@YAJPBUs_font_package_file_header@@K@Z",
+      "rva": "0x82E782A8",
+      "size_bytes": 768,
+      "tu_file": "src/source/omaha/text/font_group.cpp"
+    },
+    {
+      "name": "package_table_search_function",
+      "symbol": "?package_table_search_function@@YAJPBX00@Z",
+      "rva": "0x82E785A8",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/text/font_group.cpp"
+    },
+    {
+      "name": "font_package_get_character",
+      "symbol": "?font_package_get_character@@YAPBUs_font_character@@PBUs_font_package@@K@Z",
+      "rva": "0x82E78610",
+      "size_bytes": 1360,
+      "tu_file": "src/source/omaha/text/font_group.cpp"
+    },
+    {
+      "name": "character_table_search_function",
+      "symbol": "?character_table_search_function@@YAJPBX00@Z",
+      "rva": "0x82E78B60",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/text/font_group.cpp"
+    },
+    {
+      "name": "font_pack_character_pixels",
+      "symbol": "?font_pack_character_pixels@@YAJJPBGJPAX@Z",
+      "rva": "0x82E78BC8",
+      "size_bytes": 2544,
+      "tu_file": "src/source/omaha/text/font_group.cpp"
+    },
+    {
+      "name": "font_unpack_character_pixels",
+      "symbol": "?font_unpack_character_pixels@@YAJJPBXJPAG@Z",
+      "rva": "0x82E795B8",
+      "size_bytes": 1908,
+      "tu_file": "src/source/omaha/text/font_group.cpp"
+    },
+    {
+      "name": "font_header_validate",
+      "symbol": "?font_header_validate@@YA_NPBUs_font_header@@@Z",
+      "rva": "0x82E79D30",
+      "size_bytes": 1664,
+      "tu_file": "src/source/omaha/text/font_group.cpp"
+    },
+    {
+      "name": "font_character_validate",
+      "symbol": "?font_character_validate@@YA_NPBUs_font_character@@@Z",
+      "rva": "0x82E7A3B0",
+      "size_bytes": 676,
+      "tu_file": "src/source/omaha/text/font_group.cpp"
+    },
+    {
+      "name": "font_package_file_header_validate",
+      "symbol": "?font_package_file_header_validate@@YA_NPBUs_font_package_file_header@@@Z",
+      "rva": "0x82E7A658",
+      "size_bytes": 1404,
+      "tu_file": "src/source/omaha/text/font_group.cpp"
+    },
+    {
+      "name": "font_package_header_validate",
+      "symbol": "?font_package_header_validate@@YA_NPBUs_font_package@@@Z",
+      "rva": "0x82E7ABD8",
+      "size_bytes": 472,
+      "tu_file": "src/source/omaha/text/font_group.cpp"
+    },
+    {
+      "name": "font_package_character_validate",
+      "symbol": "?font_package_character_validate@@YA_NPBUs_font_package@@PBUs_font_package_character@@@Z",
+      "rva": "0x82E7ADB0",
+      "size_bytes": 396,
+      "tu_file": "src/source/omaha/text/font_group.cpp"
+    },
+    {
+      "name": "encode_pixel",
+      "symbol": "?encode_pixel@@YAEG@Z",
+      "rva": "0x82E7AF40",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/text/font_group.cpp"
+    },
+    {
+      "name": "decode_pixel",
+      "symbol": "?decode_pixel@@YAGGE@Z",
+      "rva": "0x82E7AF60",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/text/font_group.cpp"
+    },
+    {
+      "name": "get_run_length",
+      "symbol": "?get_run_length@@YAJGPBGJ_N@Z",
+      "rva": "0x82E7B008",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/text/font_group.cpp"
+    }
+  ]
+}

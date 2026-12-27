@@ -69,6 +69,15 @@ private:
     unsigned char m_reserved_1C[0x20];
 };
 
+enum e_gamepad_button;
+
+class c_controller_input_message : public c_message
+{
+public:
+    virtual ~c_controller_input_message(void);
+    bool button_pressed(e_gamepad_button button) const;
+};
+
 /* ---------- prototypes */
 
 extern bool user_interface_messaging_get_next_message(long screen_name, e_controller_index controller_index, e_window_index window_index, c_message const ** message);

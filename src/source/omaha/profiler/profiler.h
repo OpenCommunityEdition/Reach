@@ -14,6 +14,8 @@ enum e_mt_color
 
 /* ---------- definitions */
 
+struct s_blocking_instance_report;
+
 class c_profile_instance
 {
 public:
@@ -21,6 +23,8 @@ public:
     ~c_profile_instance(void);
     void begin(void);
     void end(void);
+    void handle_gpu_stall_report(long stall_type, long stall_time);
+    void handle_sync_primitive_report(long thread_index, long blocking_type, s_blocking_instance_report const & report);
 
 private:
     unsigned char m_storage[120];

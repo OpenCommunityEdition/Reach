@@ -15,6 +15,9 @@ template<typename t_type>
 class c_synchronized_pointer
 {
 public:
+    c_synchronized_pointer(void) : m_value(NULL) {}
+    ~c_synchronized_pointer(void) {}
+
     t_type * peek(void) const volatile
     {
         t_type * value = m_value;

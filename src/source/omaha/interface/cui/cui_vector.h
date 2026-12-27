@@ -155,6 +155,12 @@ public:
         return data() + size();
     }
 
+    t_element & operator[](unsigned int index)
+    {
+        assert_decomp(index < size(), "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/cui/cui_vector.h", 697);
+        return data()[index];
+    }
+
     t_element const & operator[](unsigned int index) const
     {
         assert_decomp(index < size(), "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/cui/cui_vector.h", 698);

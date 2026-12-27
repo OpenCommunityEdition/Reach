@@ -99,6 +99,11 @@ public:
         qsort_elements(m_elements, count, sizeof(t_type), compare_proc, context);
     }
 
+    void sort(bool (* const compare_proc)(void const *, void const *, void const *), void const * context)
+    {
+        qsort_elements(m_elements, k_element_count, sizeof(t_type), compare_proc, context);
+    }
+
     typedef long int32;
 
     template<typename t_index>
@@ -140,6 +145,14 @@ public:
 
     t_type m_elements[k_element_count];
 };
+
+template<typename t_type, long k_element_count>
+template<typename t_index>
+t_type const & s_static_array<t_type, k_element_count>::element(t_index index) const
+{
+    assert_tag_debug_untracked_jul_11_2011(28, valid(index));
+    return m_elements[index];
+}
 
 #pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
 

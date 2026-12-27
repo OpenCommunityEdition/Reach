@@ -8,6 +8,16 @@
 
 /* ---------- constants */
 
+enum e_controller_index;
+
+enum e_network_active_roster_mode
+{
+    _network_active_roster_mode_none = 0,
+    _network_active_roster_mode_friends = 1,
+    _network_active_roster_mode_xbox_live_party = 2,
+    k_network_active_roster_mode_count = 3
+};
+
 /* ---------- definitions */
 
 /* ---------- prototypes */
@@ -19,6 +29,7 @@ extern void network_active_roster_update(void);
 extern long network_active_roster_live_qos_active_count(void);
 extern long network_active_roster_live_session_query_count(void);
 extern long network_active_roster_lsp_presence_query_count(void);
+extern bool network_active_roster_get_mode(e_controller_index * controller_index, e_network_active_roster_mode * mode);
 
 /* ---------- globals */
 

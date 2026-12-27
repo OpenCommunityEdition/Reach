@@ -1,0 +1,365 @@
+{
+  "cluster": "delete_content_item_component",
+  "description": "Wave 16 Batch 28 (interfacelib/cui/content): source/omaha/interface/components/delete_content_item_component.cpp (50 funcs, 6508B .text)",
+  "tus": [
+    "src/source/omaha/interface/components/delete_content_item_component.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/components/content_item_data_component_base.h",
+    "src/source/omaha/interface/components/delete_content_item_component.h",
+    "src/source/omaha/interface/content/user_interface_content.h",
+    "src/source/omaha/interface/cui/cui_dialog.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_delete_content_item_component",
+      "symbol": "??0c_delete_content_item_component@@QAA@XZ",
+      "rva": "0x84A79780",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/interface/components/delete_content_item_component.cpp"
+    },
+    {
+      "name": "merged_84A79820",
+      "symbol": "merged_84A79820",
+      "rva": "0x84A79820",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/delete_content_item_component.cpp"
+    },
+    {
+      "name": "1c_delete_content_item_component",
+      "symbol": "??1c_delete_content_item_component@@UAA@XZ",
+      "rva": "0x84A79868",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/interface/components/delete_content_item_component.cpp"
+    },
+    {
+      "name": "0c_delete_content_item_component",
+      "symbol": "??0c_delete_content_item_component@@QAA@ABV0@@Z",
+      "rva": "0x84A798B8",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/interface/components/delete_content_item_component.cpp"
+    },
+    {
+      "name": "do_update@c_delete_content_item_component",
+      "symbol": "?do_update@c_delete_content_item_component@@MAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x84A79950",
+      "size_bytes": 828,
+      "tu_file": "src/source/omaha/interface/components/delete_content_item_component.cpp"
+    },
+    {
+      "name": "do_handle_event@c_delete_content_item_component",
+      "symbol": "?do_handle_event@c_delete_content_item_component@@MAAXPAVc_cui_update_context@@PAVc_event_component@@@Z",
+      "rva": "0x84A79C90",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/interface/components/delete_content_item_component.cpp"
+    },
+    {
+      "name": "0?$c_ui_content_task_pointer@Vc_content_delete_item_task",
+      "symbol": "??0?$c_ui_content_task_pointer@Vc_content_delete_item_task@@@@QAA@XZ",
+      "rva": "0x84A79D80",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/delete_content_item_component.cpp"
+    },
+    {
+      "name": "1?$c_ui_content_task_pointer@Vc_content_delete_item_task",
+      "symbol": "??1?$c_ui_content_task_pointer@Vc_content_delete_item_task@@@@QAA@XZ",
+      "rva": "0x84A79D98",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/delete_content_item_component.cpp"
+    },
+    {
+      "name": "reset@?$c_ui_content_task_pointer@Vc_content_delete_item_task",
+      "symbol": "?reset@?$c_ui_content_task_pointer@Vc_content_delete_item_task@@@@QAAXXZ",
+      "rva": "0x84A79DC0",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/interface/components/delete_content_item_component.cpp"
+    },
+    {
+      "name": "B?$c_ui_content_task_pointer@Vc_content_delete_item_task",
+      "symbol": "??B?$c_ui_content_task_pointer@Vc_content_delete_item_task@@@@QBAP80@BA_NXZXZ",
+      "rva": "0x84A79E08",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/interface/components/delete_content_item_component.cpp"
+    },
+    {
+      "name": "C?$c_ui_content_task_pointer@Vc_content_delete_item_task",
+      "symbol": "??C?$c_ui_content_task_pointer@Vc_content_delete_item_task@@@@QBAPAVc_content_delete_item_task@@XZ",
+      "rva": "0x84A79E40",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/delete_content_item_component.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_delete_content_item_component",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_delete_content_item_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84A79E68",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/interface/components/delete_content_item_component.cpp"
+    },
+    {
+      "name": "unique@?$c_ui_content_task_pointer@Vc_content_delete_item_task",
+      "symbol": "?unique@?$c_ui_content_task_pointer@Vc_content_delete_item_task@@@@QBA_NXZ",
+      "rva": "0x84A79E78",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/components/delete_content_item_component.cpp"
+    },
+    {
+      "name": "get@?$c_ui_content_task_pointer@Vc_content_delete_item_task",
+      "symbol": "?get@?$c_ui_content_task_pointer@Vc_content_delete_item_task@@@@QBAPAVc_content_delete_item_task@@XZ",
+      "rva": "0x84A79ED8",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/interface/components/delete_content_item_component.cpp"
+    },
+    {
+      "name": "release@?$c_ui_content_task_pointer@Vc_content_delete_item_task",
+      "symbol": "?release@?$c_ui_content_task_pointer@Vc_content_delete_item_task@@@@AAAXXZ",
+      "rva": "0x84A79F58",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/interface/components/delete_content_item_component.cpp"
+    },
+    {
+      "name": "get_content_task@?$c_ui_content_task@Vc_content_delete_item_task",
+      "symbol": "?get_content_task@?$c_ui_content_task@Vc_content_delete_item_task@@@@ABAPAVc_content_delete_item_task@@XZ",
+      "rva": "0x84A79F98",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/delete_content_item_component.cpp"
+    },
+    {
+      "name": "4?$c_ui_content_task_pointer@Vc_content_delete_item_task",
+      "symbol": "??4?$c_ui_content_task_pointer@Vc_content_delete_item_task@@@@QAAAAV0@ABV0@@Z",
+      "rva": "0x84A79FC0",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/components/delete_content_item_component.cpp"
+    },
+    {
+      "name": "swap@?$c_ui_content_task_pointer@Vc_content_delete_item_task",
+      "symbol": "?swap@?$c_ui_content_task_pointer@Vc_content_delete_item_task@@@@QAAXAAV1@@Z",
+      "rva": "0x84A7A010",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/interface/components/delete_content_item_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_delete_content_item_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_delete_content_item_component@@PAVc_content_item_data_component_base@@$1?get_content_item_data@1@QBAPAV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A7A048",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/delete_content_item_component.cpp"
+    },
+    {
+      "name": "get_content_item_data@c_delete_content_item_component",
+      "symbol": "?get_content_item_data@c_delete_content_item_component@@QBAPAVc_content_item_data_component_base@@XZ",
+      "rva": "0x84A7A090",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/delete_content_item_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_delete_content_item_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_delete_content_item_component@@PAVc_content_item_data_component_base@@$1?set_content_item_data@1@QAAXPAV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A7A0A0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/delete_content_item_component.cpp"
+    },
+    {
+      "name": "set_content_item_data@c_delete_content_item_component",
+      "symbol": "?set_content_item_data@c_delete_content_item_component@@QAAXPAVc_content_item_data_component_base@@@Z",
+      "rva": "0x84A7A108",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/delete_content_item_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_delete_content_item_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_delete_content_item_component@@J$1?get_item_index@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A7A120",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/delete_content_item_component.cpp"
+    },
+    {
+      "name": "get_item_index@c_delete_content_item_component",
+      "symbol": "?get_item_index@c_delete_content_item_component@@QBAJXZ",
+      "rva": "0x84A7A168",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/delete_content_item_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_delete_content_item_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_delete_content_item_component@@J$1?set_item_index@1@QAAXJ@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A7A178",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/delete_content_item_component.cpp"
+    },
+    {
+      "name": "set_item_index@c_delete_content_item_component",
+      "symbol": "?set_item_index@c_delete_content_item_component@@QAAXJ@Z",
+      "rva": "0x84A7A1E0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/delete_content_item_component.cpp"
+    },
+    {
+      "name": "$ui_content_task_make@Vc_content_delete_item_task",
+      "symbol": "??$ui_content_task_make@Vc_content_delete_item_task@@@@YA?AV?$c_ui_content_task_pointer@Vc_content_delete_item_task@@@@XZ",
+      "rva": "0x84A7A1F8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/components/delete_content_item_component.cpp"
+    },
+    {
+      "name": "$ui_content_task_submit@Vc_content_delete_item_task",
+      "symbol": "??$ui_content_task_submit@Vc_content_delete_item_task@@@@YA_NW4e_controller_index@@ABV?$c_ui_content_task_pointer@Vc_content_delete_item_task@@@@@Z",
+      "rva": "0x84A7A228",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/delete_content_item_component.cpp"
+    },
+    {
+      "name": "0?$c_ui_content_task_pointer@Vc_content_delete_item_task",
+      "symbol": "??0?$c_ui_content_task_pointer@Vc_content_delete_item_task@@@@QAA@ABV0@@Z",
+      "rva": "0x84A7A258",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/delete_content_item_component.cpp"
+    },
+    {
+      "name": "acquire@?$c_ui_content_task_pointer@Vc_content_delete_item_task",
+      "symbol": "?acquire@?$c_ui_content_task_pointer@Vc_content_delete_item_task@@@@AAAXXZ",
+      "rva": "0x84A7A298",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/interface/components/delete_content_item_component.cpp"
+    },
+    {
+      "name": "acquire@c_ui_content_task_detail",
+      "symbol": "?acquire@c_ui_content_task_detail@@CAXPAV1@@Z",
+      "rva": "0x84A7A2D8",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/interface/components/delete_content_item_component.cpp"
+    },
+    {
+      "name": "$make@Vc_content_delete_item_task",
+      "symbol": "??$make@Vc_content_delete_item_task@@@c_ui_content_task_functions@@SA?AV?$c_ui_content_task_pointer@Vc_content_delete_item_task@@@@XZ",
+      "rva": "0x84A7A360",
+      "size_bytes": 196,
+      "tu_file": "src/source/omaha/interface/components/delete_content_item_component.cpp"
+    },
+    {
+      "name": "$submit@Vc_content_delete_item_task",
+      "symbol": "??$submit@Vc_content_delete_item_task@@@c_ui_content_task_functions@@SA_NW4e_controller_index@@ABV?$c_ui_content_task_pointer@Vc_content_delete_item_task@@@@@Z",
+      "rva": "0x84A7A428",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/components/delete_content_item_component.cpp"
+    },
+    {
+      "name": "0?$c_ui_content_task_pointer@Vc_content_delete_item_task",
+      "symbol": "??0?$c_ui_content_task_pointer@Vc_content_delete_item_task@@@@AAA@PAV?$c_ui_content_task@Vc_content_delete_item_task@@@@@Z",
+      "rva": "0x84A7A4B8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/interface/components/delete_content_item_component.cpp"
+    },
+    {
+      "name": "0?$c_ui_content_task@Vc_content_delete_item_task",
+      "symbol": "??0?$c_ui_content_task@Vc_content_delete_item_task@@@@AAA@PAVc_content_delete_item_task@@@Z",
+      "rva": "0x84A7A4F8",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/interface/components/delete_content_item_component.cpp"
+    },
+    {
+      "name": "0c_ui_content_task_detail",
+      "symbol": "??0c_ui_content_task_detail@@IAA@PAVc_content_task@@@Z",
+      "rva": "0x84A7A530",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/interface/components/delete_content_item_component.cpp"
+    },
+    {
+      "name": "$allocate@Vc_content_delete_item_task",
+      "symbol": "??$allocate@Vc_content_delete_item_task@@@c_ui_content_task_functions@@CA_NPAPAV?$c_ui_content_task@Vc_content_delete_item_task@@@@PAPAVc_content_delete_item_task@@@Z",
+      "rva": "0x84A7A5D8",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/interface/components/delete_content_item_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_delete_content_item_component",
+      "symbol": "??$cui_component_create@Vc_delete_content_item_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84A7A6E8",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/components/delete_content_item_component.cpp"
+    },
+    {
+      "name": "$cui_component_clone@Vc_delete_content_item_component",
+      "symbol": "??$cui_component_clone@Vc_delete_content_item_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84A7A748",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/delete_content_item_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x85068C80",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/interface/components/delete_content_item_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x85068D20",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/components/delete_content_item_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x85068D50",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/interface/components/delete_content_item_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x85068F30",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/components/delete_content_item_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x85068F48",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/interface/components/delete_content_item_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x850692C8",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/interface/components/delete_content_item_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x850693F8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/components/delete_content_item_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x85069410",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/interface/components/delete_content_item_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x85069480",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/components/delete_content_item_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_component_description@Vc_delete_content_item_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_component_description@Vc_delete_content_item_component@@@@0Us_cui_component_description@@B@@YAXXZ",
+      "rva": "0x85069548",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/delete_content_item_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_delete_content_item_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_delete_content_item_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x850695D0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/delete_content_item_component.cpp"
+    }
+  ]
+}

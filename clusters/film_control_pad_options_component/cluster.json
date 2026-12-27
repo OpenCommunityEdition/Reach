@@ -1,0 +1,392 @@
+{
+  "cluster": "film_control_pad_options_component",
+  "description": "Wave 16 Batch 28 (interfacelib/cui/content): source/omaha/interface/components/film_control_pad_options_component.cpp (54 funcs, 9168B .text)",
+  "tus": [
+    "src/source/omaha/interface/components/film_control_pad_options_component.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/c_controller.h",
+    "src/source/omaha/interface/components/film_control_pad_options_component.h",
+    "src/source/omaha/interface/cui/properties/cui_long_property.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_film_control_pad_options_component",
+      "symbol": "??0c_film_control_pad_options_component@@QAA@XZ",
+      "rva": "0x84AA6240",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/interface/components/film_control_pad_options_component.cpp"
+    },
+    {
+      "name": "merged_84AA62E0",
+      "symbol": "merged_84AA62E0",
+      "rva": "0x84AA62E0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/film_control_pad_options_component.cpp"
+    },
+    {
+      "name": "0c_film_control_pad_options_component",
+      "symbol": "??0c_film_control_pad_options_component@@QAA@ABV0@@Z",
+      "rva": "0x84AA6328",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/interface/components/film_control_pad_options_component.cpp"
+    },
+    {
+      "name": "1c_film_control_pad_options_component",
+      "symbol": "??1c_film_control_pad_options_component@@UAA@XZ",
+      "rva": "0x84AA63C0",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/interface/components/film_control_pad_options_component.cpp"
+    },
+    {
+      "name": "do_update@c_film_control_pad_options_component",
+      "symbol": "?do_update@c_film_control_pad_options_component@@MAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x84AA6418",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/interface/components/film_control_pad_options_component.cpp"
+    },
+    {
+      "name": "test_items@c_film_control_pad_options_component",
+      "symbol": "?test_items@c_film_control_pad_options_component@@AAAKXZ",
+      "rva": "0x84AA6520",
+      "size_bytes": 840,
+      "tu_file": "src/source/omaha/interface/components/film_control_pad_options_component.cpp"
+    },
+    {
+      "name": "test_enabled@c_film_control_pad_options_component",
+      "symbol": "?test_enabled@c_film_control_pad_options_component@@AAAKXZ",
+      "rva": "0x84AA6868",
+      "size_bytes": 1300,
+      "tu_file": "src/source/omaha/interface/components/film_control_pad_options_component.cpp"
+    },
+    {
+      "name": "saved_film_manager_can_replay_film",
+      "symbol": "?saved_film_manager_can_replay_film@@YA_NXZ",
+      "rva": "0x84AA6D80",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/interface/components/film_control_pad_options_component.cpp"
+    },
+    {
+      "name": "update_items@c_film_control_pad_options_component",
+      "symbol": "?update_items@c_film_control_pad_options_component@@AAAXXZ",
+      "rva": "0x84AA6D88",
+      "size_bytes": 720,
+      "tu_file": "src/source/omaha/interface/components/film_control_pad_options_component.cpp"
+    },
+    {
+      "name": "clear_items@c_film_control_pad_options_component",
+      "symbol": "?clear_items@c_film_control_pad_options_component@@AAAXXZ",
+      "rva": "0x84AA7058",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/components/film_control_pad_options_component.cpp"
+    },
+    {
+      "name": "add_item@c_film_control_pad_options_component",
+      "symbol": "?add_item@c_film_control_pad_options_component@@AAAXJW4e_option@1@J_N1@Z",
+      "rva": "0x84AA7070",
+      "size_bytes": 228,
+      "tu_file": "src/source/omaha/interface/components/film_control_pad_options_component.cpp"
+    },
+    {
+      "name": "get_item_name@c_film_control_pad_options_component",
+      "symbol": "?get_item_name@c_film_control_pad_options_component@@QBA?AVc_cui_string_id@@J@Z",
+      "rva": "0x84AA7158",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/interface/components/film_control_pad_options_component.cpp"
+    },
+    {
+      "name": "get_item_type@c_film_control_pad_options_component",
+      "symbol": "?get_item_type@c_film_control_pad_options_component@@QBA?AV?$c_enum_no_init@W4e_option@c_film_control_pad_options_component@@D$0A@$09Us_default_enum_string_resolver@@@@J@Z",
+      "rva": "0x84AA7200",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/interface/components/film_control_pad_options_component.cpp"
+    },
+    {
+      "name": "get_item_image_index@c_film_control_pad_options_component",
+      "symbol": "?get_item_image_index@c_film_control_pad_options_component@@QBAJJ@Z",
+      "rva": "0x84AA72B0",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/interface/components/film_control_pad_options_component.cpp"
+    },
+    {
+      "name": "get_item_enabled@c_film_control_pad_options_component",
+      "symbol": "?get_item_enabled@c_film_control_pad_options_component@@QBA_NJ@Z",
+      "rva": "0x84AA7350",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/interface/components/film_control_pad_options_component.cpp"
+    },
+    {
+      "name": "4?$c_enum_no_init@W4e_option@c_film_control_pad_options_component",
+      "symbol": "??4?$c_enum_no_init@W4e_option@c_film_control_pad_options_component@@D$0A@$09Us_default_enum_string_resolver@@@@QAAAAV0@W4e_option@c_film_control_pad_options_component@@@Z",
+      "rva": "0x84AA73F0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/components/film_control_pad_options_component.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_film_control_pad_options_component",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_film_control_pad_options_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84AA7410",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/interface/components/film_control_pad_options_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_film_control_pad_options_component",
+      "symbol": "??$cui_component_create@Vc_film_control_pad_options_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84AA7420",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/components/film_control_pad_options_component.cpp"
+    },
+    {
+      "name": "$cui_component_clone@Vc_film_control_pad_options_component",
+      "symbol": "??$cui_component_clone@Vc_film_control_pad_options_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84AA7480",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/film_control_pad_options_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_film_control_pad_options_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_film_control_pad_options_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?get_driving_controller_index@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AA74E8",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/interface/components/film_control_pad_options_component.cpp"
+    },
+    {
+      "name": "get_driving_controller_index@c_film_control_pad_options_component",
+      "symbol": "?get_driving_controller_index@c_film_control_pad_options_component@@QBA?AV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84AA7538",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/film_control_pad_options_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_film_control_pad_options_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_film_control_pad_options_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?set_driving_controller_index@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84AA7570",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/film_control_pad_options_component.cpp"
+    },
+    {
+      "name": "set_driving_controller_index@c_film_control_pad_options_component",
+      "symbol": "?set_driving_controller_index@c_film_control_pad_options_component@@QAAXV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84AA75E0",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/interface/components/film_control_pad_options_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_film_control_pad_options_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_film_control_pad_options_component@@J$1?get_item_count@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AA7618",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/film_control_pad_options_component.cpp"
+    },
+    {
+      "name": "get_item_count@c_film_control_pad_options_component",
+      "symbol": "?get_item_count@c_film_control_pad_options_component@@QBAJXZ",
+      "rva": "0x84AA7660",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/film_control_pad_options_component.cpp"
+    },
+    {
+      "name": "$cui_object_component_get_property_element_count@Vc_film_control_pad_options_component",
+      "symbol": "??$cui_object_component_get_property_element_count@Vc_film_control_pad_options_component@@$1?get_item_count@1@QBAJXZ@@YAJPBX@Z",
+      "rva": "0x84AA7670",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/film_control_pad_options_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_film_control_pad_options_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_film_control_pad_options_component@@Vc_cui_string_id@@$1?get_item_count@1@QBAJXZ$1?get_item_name@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AA76A0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/film_control_pad_options_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_film_control_pad_options_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_film_control_pad_options_component@@V?$c_enum_no_init@W4e_option@c_film_control_pad_options_component@@D$0A@$09Us_default_enum_string_resolver@@@@$1?get_item_count@1@QBAJXZ$1?get_item_type@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AA7728",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/film_control_pad_options_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_film_control_pad_options_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_film_control_pad_options_component@@J$1?get_item_count@1@QBAJXZ$1?get_item_image_index@1@QBAJJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AA77B0",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/interface/components/film_control_pad_options_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_film_control_pad_options_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_film_control_pad_options_component@@_N$1?get_item_count@1@QBAJXZ$1?get_item_enabled@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AA7838",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/interface/components/film_control_pad_options_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_film_control_pad_options_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_film_control_pad_options_component@@PAVc_input_event_component@@$1?get_stopped_recording_event@1@QBAPAV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AA78C0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/film_control_pad_options_component.cpp"
+    },
+    {
+      "name": "get_stopped_recording_event@c_film_control_pad_options_component",
+      "symbol": "?get_stopped_recording_event@c_film_control_pad_options_component@@QBAPAVc_input_event_component@@XZ",
+      "rva": "0x84AA7908",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/film_control_pad_options_component.cpp"
+    },
+    {
+      "name": "$cui_property_value_set@W4e_option@c_film_control_pad_options_component",
+      "symbol": "??$cui_property_value_set@W4e_option@c_film_control_pad_options_component@@D$0A@$09Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum_no_init@W4e_option@c_film_control_pad_options_component@@D$0A@$09Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84AA7918",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/interface/components/film_control_pad_options_component.cpp"
+    },
+    {
+      "name": "B?$c_enum_no_init@W4e_option@c_film_control_pad_options_component",
+      "symbol": "??B?$c_enum_no_init@W4e_option@c_film_control_pad_options_component@@D$0A@$09Us_default_enum_string_resolver@@@@QBA?AW4e_option@c_film_control_pad_options_component@@XZ",
+      "rva": "0x84AA79A8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/components/film_control_pad_options_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x8507E608",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/interface/components/film_control_pad_options_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x8507E6A8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/components/film_control_pad_options_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x8507E6D8",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/interface/components/film_control_pad_options_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x8507E8B8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/components/film_control_pad_options_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x8507E8D0",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/interface/components/film_control_pad_options_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x8507EC50",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/interface/components/film_control_pad_options_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x8507ED80",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/components/film_control_pad_options_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x8507ED98",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/interface/components/film_control_pad_options_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x8507EE08",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/components/film_control_pad_options_component.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x8507EED0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/film_control_pad_options_component.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x8507EF00",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/film_control_pad_options_component.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x8507EF30",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/interface/components/film_control_pad_options_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x8507F098",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/components/film_control_pad_options_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x8507F0C8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/components/film_control_pad_options_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x8507F0F8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/components/film_control_pad_options_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x8507F128",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/film_control_pad_options_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x8507F158",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/components/film_control_pad_options_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x8507F188",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/components/film_control_pad_options_component.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x8507F1B8",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/interface/components/film_control_pad_options_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_film_control_pad_options_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_film_control_pad_options_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x8507F298",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/interface/components/film_control_pad_options_component.cpp"
+    }
+  ]
+}

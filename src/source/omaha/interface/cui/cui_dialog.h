@@ -12,6 +12,8 @@
 
 class c_dialog_result_message;
 class c_cui_screen_manager;
+class c_cui_update_context;
+enum e_controller_index;
 struct s_cui_screen_parameters;
 struct s_cui_dialog_result;
 
@@ -55,6 +57,7 @@ private:
 /* ---------- prototypes */
 
 extern bool cui_dialog_parameters_load(long dialog_id, s_cui_dialog_parameters * out_parameters);
+extern bool cui_dialog_reference_create(c_cui_dialog_reference * reference, c_cui_update_context * update_context, e_controller_index controller_index, long dialog_name);
 
 /* ---------- globals */
 

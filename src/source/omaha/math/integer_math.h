@@ -109,6 +109,12 @@ template<typename T, typename t_floor> T int_floor(T const & value, t_floor cons
     return int_max<T>(value, floor);
 }
 
+template<typename T>
+T int_abs(T const & value)
+{
+    return value >= 0 ? value : -value;
+}
+
 /* ---------- globals */
 
 extern short direction_delta_x[k_number_of_directions];

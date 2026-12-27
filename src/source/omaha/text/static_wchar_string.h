@@ -204,6 +204,14 @@ wchar_t const * c_static_wchar_string<k_maximum_count>::get_string(void) const
 }
 
 template<long k_maximum_count>
+wchar_t const * c_static_wchar_string<k_maximum_count>::append(wchar_t const * string)
+{
+    ustrnzcat(m_string, string, k_maximum_count);
+    m_string[k_maximum_count - 1] = 0;
+    return m_string;
+}
+
+template<long k_maximum_count>
 void c_static_wchar_string<k_maximum_count>::trim_start(void)
 {
     long index = 0;

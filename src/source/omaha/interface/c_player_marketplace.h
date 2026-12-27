@@ -129,6 +129,18 @@ public:
         return m_subscription_info_valid;
     }
 
+    e_subscription_status get_subscription_status(void) const
+    {
+        return m_subscription_status;
+    }
+
+    unsigned __int64 subscription_get_next_offer_id(void) const
+    {
+        return m_subscription_next_offer_id;
+    }
+
+    wchar_t const * subscription_get_message(e_message_type message_type) const;
+
     long get_portal_offer_count(void) const
     {
         return m_portal_offer_count;

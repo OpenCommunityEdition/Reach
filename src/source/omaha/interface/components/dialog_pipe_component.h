@@ -16,6 +16,7 @@ class c_dialog_result_message;
 
 struct s_cui_dialog_parameters
 {
+    static unsigned long const k_max_option_count = 4;
     unsigned char m_data_00[0x30];
     long user_data;
     bool (*dialog_result_callback)(c_dialog_result_message const *);
@@ -51,6 +52,7 @@ class c_cui_dialog_pipe :
 public:
     c_cui_dialog_pipe(void);
     virtual ~c_cui_dialog_pipe(void);
+    friend class c_dialog_pipe_client_component;
 
 private:
     c_cui_dialog_parameters m_parameters;

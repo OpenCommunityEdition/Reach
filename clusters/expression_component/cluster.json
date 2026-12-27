@@ -1,0 +1,397 @@
+{
+  "cluster": "expression_component",
+  "description": "Wave 16 Batch 28 (interfacelib/cui/content): source/omaha/interface/components/expression_component.cpp (55 funcs, 5916B .text)",
+  "tus": [
+    "src/source/omaha/interface/components/expression_component.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/components/expression_component.h"
+  ],
+  "functions": [
+    {
+      "name": "create@c_expression_component",
+      "symbol": "?create@c_expression_component@@SAPAVc_cui_component@@XZ",
+      "rva": "0x84A8A340",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/components/expression_component.cpp"
+    },
+    {
+      "name": "clone@c_expression_component",
+      "symbol": "?clone@c_expression_component@@SAPAVc_cui_component@@PBV2@@Z",
+      "rva": "0x84A8A3A0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/expression_component.cpp"
+    },
+    {
+      "name": "destroy@c_expression_component",
+      "symbol": "?destroy@c_expression_component@@SAXPAVc_cui_component@@@Z",
+      "rva": "0x84A8A408",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/expression_component.cpp"
+    },
+    {
+      "name": "0c_expression_component",
+      "symbol": "??0c_expression_component@@QAA@XZ",
+      "rva": "0x84A8A430",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/interface/components/expression_component.cpp"
+    },
+    {
+      "name": "merged_84A8A500",
+      "symbol": "merged_84A8A500",
+      "rva": "0x84A8A500",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/expression_component.cpp"
+    },
+    {
+      "name": "1c_expression_component",
+      "symbol": "??1c_expression_component@@UAA@XZ",
+      "rva": "0x84A8A548",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/expression_component.cpp"
+    },
+    {
+      "name": "0c_expression_component",
+      "symbol": "??0c_expression_component@@IAA@ABV0@@Z",
+      "rva": "0x84A8A570",
+      "size_bytes": 212,
+      "tu_file": "src/source/omaha/interface/components/expression_component.cpp"
+    },
+    {
+      "name": "get_result_value@c_expression_component",
+      "symbol": "?get_result_value@c_expression_component@@QBA_NJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A8A648",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/interface/components/expression_component.cpp"
+    },
+    {
+      "name": "set_result_value@c_expression_component",
+      "symbol": "?set_result_value@c_expression_component@@QAA_NJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A8A688",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/interface/components/expression_component.cpp"
+    },
+    {
+      "name": "get_variable@c_expression_component",
+      "symbol": "?get_variable@c_expression_component@@ABA_NW4e_cui_expression_variable@@JPAUs_cui_property_value@@@Z",
+      "rva": "0x84A8A6C8",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/interface/components/expression_component.cpp"
+    },
+    {
+      "name": "set_variable@c_expression_component",
+      "symbol": "?set_variable@c_expression_component@@AAA_NW4e_cui_expression_variable@@JPBUs_cui_property_value@@@Z",
+      "rva": "0x84A8A770",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/interface/components/expression_component.cpp"
+    },
+    {
+      "name": "get_variable_a@c_expression_component",
+      "symbol": "?get_variable_a@c_expression_component@@QBA_NJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A8A820",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/interface/components/expression_component.cpp"
+    },
+    {
+      "name": "set_variable_a@c_expression_component",
+      "symbol": "?set_variable_a@c_expression_component@@QAA_NJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A8A860",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/interface/components/expression_component.cpp"
+    },
+    {
+      "name": "get_variable_b@c_expression_component",
+      "symbol": "?get_variable_b@c_expression_component@@QBA_NJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A8A8A0",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/interface/components/expression_component.cpp"
+    },
+    {
+      "name": "set_variable_b@c_expression_component",
+      "symbol": "?set_variable_b@c_expression_component@@QAA_NJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A8A8E0",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/interface/components/expression_component.cpp"
+    },
+    {
+      "name": "get_variable_c@c_expression_component",
+      "symbol": "?get_variable_c@c_expression_component@@QBA_NJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A8A920",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/interface/components/expression_component.cpp"
+    },
+    {
+      "name": "set_variable_c@c_expression_component",
+      "symbol": "?set_variable_c@c_expression_component@@QAA_NJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A8A960",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/interface/components/expression_component.cpp"
+    },
+    {
+      "name": "get_variable_d@c_expression_component",
+      "symbol": "?get_variable_d@c_expression_component@@QBA_NJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A8A9A0",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/interface/components/expression_component.cpp"
+    },
+    {
+      "name": "set_variable_d@c_expression_component",
+      "symbol": "?set_variable_d@c_expression_component@@QAA_NJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A8A9E0",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/interface/components/expression_component.cpp"
+    },
+    {
+      "name": "get_variable_e@c_expression_component",
+      "symbol": "?get_variable_e@c_expression_component@@QBA_NJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A8AA20",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/interface/components/expression_component.cpp"
+    },
+    {
+      "name": "set_variable_e@c_expression_component",
+      "symbol": "?set_variable_e@c_expression_component@@QAA_NJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A8AA60",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/interface/components/expression_component.cpp"
+    },
+    {
+      "name": "get_variable_f@c_expression_component",
+      "symbol": "?get_variable_f@c_expression_component@@QBA_NJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A8AAA0",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/interface/components/expression_component.cpp"
+    },
+    {
+      "name": "set_variable_f@c_expression_component",
+      "symbol": "?set_variable_f@c_expression_component@@QAA_NJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A8AAE0",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/interface/components/expression_component.cpp"
+    },
+    {
+      "name": "get_variable_g@c_expression_component",
+      "symbol": "?get_variable_g@c_expression_component@@QBA_NJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A8AB20",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/interface/components/expression_component.cpp"
+    },
+    {
+      "name": "set_variable_g@c_expression_component",
+      "symbol": "?set_variable_g@c_expression_component@@QAA_NJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A8AB60",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/interface/components/expression_component.cpp"
+    },
+    {
+      "name": "get_variable_h@c_expression_component",
+      "symbol": "?get_variable_h@c_expression_component@@QBA_NJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A8ABA0",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/interface/components/expression_component.cpp"
+    },
+    {
+      "name": "set_variable_h@c_expression_component",
+      "symbol": "?set_variable_h@c_expression_component@@QAA_NJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A8ABE0",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/interface/components/expression_component.cpp"
+    },
+    {
+      "name": "do_update@c_expression_component",
+      "symbol": "?do_update@c_expression_component@@MAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x84A8AC20",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/interface/components/expression_component.cpp"
+    },
+    {
+      "name": "recompute_result@c_expression_component",
+      "symbol": "?recompute_result@c_expression_component@@AAAXXZ",
+      "rva": "0x84A8AC78",
+      "size_bytes": 2124,
+      "tu_file": "src/source/omaha/interface/components/expression_component.cpp"
+    },
+    {
+      "name": "B?$c_enum_no_init@W4e_cui_expression_step_type",
+      "symbol": "??B?$c_enum_no_init@W4e_cui_expression_step_type@@D$0A@$03Us_default_enum_string_resolver@@@@QBA?AW4e_cui_expression_step_type@@XZ",
+      "rva": "0x84A8B4C8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/components/expression_component.cpp"
+    },
+    {
+      "name": "B?$c_enum_no_init@W4e_cui_expression_operator",
+      "symbol": "??B?$c_enum_no_init@W4e_cui_expression_operator@@D$0A@$0P@Us_default_enum_string_resolver@@@@QBA?AW4e_cui_expression_operator@@XZ",
+      "rva": "0x84A8B4E0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/components/expression_component.cpp"
+    },
+    {
+      "name": "B?$c_enum_no_init@W4e_cui_expression_variable",
+      "symbol": "??B?$c_enum_no_init@W4e_cui_expression_variable@@D$0A@$07Us_default_enum_string_resolver@@@@QBA?AW4e_cui_expression_variable@@XZ",
+      "rva": "0x84A8B4F8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/components/expression_component.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_expression_component",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_expression_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84A8B510",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/interface/components/expression_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_expression_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_expression_component@@Vc_cui_string_id@@$1?get_expression_name@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A8B520",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/interface/components/expression_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_expression_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_expression_component@@Vc_cui_string_id@@$1?set_expression_name@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A8B570",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/expression_component.cpp"
+    },
+    {
+      "name": "set_expression_name@c_expression_component",
+      "symbol": "?set_expression_name@c_expression_component@@QAAXVc_cui_string_id@@@Z",
+      "rva": "0x84A8B5E0",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/interface/components/expression_component.cpp"
+    },
+    {
+      "name": "$cui_object_component_get_property@Vc_expression_component",
+      "symbol": "??$cui_object_component_get_property@Vc_expression_component@@$1?get_result_value@1@QBA_NJPAUs_cui_property_value@@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A8B618",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/expression_component.cpp"
+    },
+    {
+      "name": "$cui_object_component_set_property@Vc_expression_component",
+      "symbol": "??$cui_object_component_set_property@Vc_expression_component@@$1?set_result_value@1@QAA_NJPBUs_cui_property_value@@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A8B658",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/expression_component.cpp"
+    },
+    {
+      "name": "$cui_object_component_get_property@Vc_expression_component",
+      "symbol": "??$cui_object_component_get_property@Vc_expression_component@@$1?get_variable_a@1@QBA_NJPAUs_cui_property_value@@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A8B698",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/expression_component.cpp"
+    },
+    {
+      "name": "$cui_object_component_set_property@Vc_expression_component",
+      "symbol": "??$cui_object_component_set_property@Vc_expression_component@@$1?set_variable_a@1@QAA_NJPBUs_cui_property_value@@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A8B6D8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/expression_component.cpp"
+    },
+    {
+      "name": "$cui_object_component_get_property@Vc_expression_component",
+      "symbol": "??$cui_object_component_get_property@Vc_expression_component@@$1?get_variable_b@1@QBA_NJPAUs_cui_property_value@@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A8B718",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/expression_component.cpp"
+    },
+    {
+      "name": "$cui_object_component_set_property@Vc_expression_component",
+      "symbol": "??$cui_object_component_set_property@Vc_expression_component@@$1?set_variable_b@1@QAA_NJPBUs_cui_property_value@@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A8B758",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/expression_component.cpp"
+    },
+    {
+      "name": "$cui_object_component_get_property@Vc_expression_component",
+      "symbol": "??$cui_object_component_get_property@Vc_expression_component@@$1?get_variable_c@1@QBA_NJPAUs_cui_property_value@@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A8B798",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/expression_component.cpp"
+    },
+    {
+      "name": "$cui_object_component_set_property@Vc_expression_component",
+      "symbol": "??$cui_object_component_set_property@Vc_expression_component@@$1?set_variable_c@1@QAA_NJPBUs_cui_property_value@@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A8B7D8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/expression_component.cpp"
+    },
+    {
+      "name": "$cui_object_component_get_property@Vc_expression_component",
+      "symbol": "??$cui_object_component_get_property@Vc_expression_component@@$1?get_variable_d@1@QBA_NJPAUs_cui_property_value@@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A8B818",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/expression_component.cpp"
+    },
+    {
+      "name": "$cui_object_component_set_property@Vc_expression_component",
+      "symbol": "??$cui_object_component_set_property@Vc_expression_component@@$1?set_variable_d@1@QAA_NJPBUs_cui_property_value@@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A8B858",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/expression_component.cpp"
+    },
+    {
+      "name": "$cui_object_component_get_property@Vc_expression_component",
+      "symbol": "??$cui_object_component_get_property@Vc_expression_component@@$1?get_variable_e@1@QBA_NJPAUs_cui_property_value@@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A8B898",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/expression_component.cpp"
+    },
+    {
+      "name": "$cui_object_component_set_property@Vc_expression_component",
+      "symbol": "??$cui_object_component_set_property@Vc_expression_component@@$1?set_variable_e@1@QAA_NJPBUs_cui_property_value@@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A8B8D8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/expression_component.cpp"
+    },
+    {
+      "name": "$cui_object_component_get_property@Vc_expression_component",
+      "symbol": "??$cui_object_component_get_property@Vc_expression_component@@$1?get_variable_f@1@QBA_NJPAUs_cui_property_value@@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A8B918",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/expression_component.cpp"
+    },
+    {
+      "name": "$cui_object_component_set_property@Vc_expression_component",
+      "symbol": "??$cui_object_component_set_property@Vc_expression_component@@$1?set_variable_f@1@QAA_NJPBUs_cui_property_value@@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A8B958",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/expression_component.cpp"
+    },
+    {
+      "name": "$cui_object_component_get_property@Vc_expression_component",
+      "symbol": "??$cui_object_component_get_property@Vc_expression_component@@$1?get_variable_g@1@QBA_NJPAUs_cui_property_value@@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A8B998",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/expression_component.cpp"
+    },
+    {
+      "name": "$cui_object_component_set_property@Vc_expression_component",
+      "symbol": "??$cui_object_component_set_property@Vc_expression_component@@$1?set_variable_g@1@QAA_NJPBUs_cui_property_value@@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A8B9D8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/expression_component.cpp"
+    },
+    {
+      "name": "$cui_object_component_get_property@Vc_expression_component",
+      "symbol": "??$cui_object_component_get_property@Vc_expression_component@@$1?get_variable_h@1@QBA_NJPAUs_cui_property_value@@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A8BA18",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/expression_component.cpp"
+    },
+    {
+      "name": "$cui_object_component_set_property@Vc_expression_component",
+      "symbol": "??$cui_object_component_set_property@Vc_expression_component@@$1?set_variable_h@1@QAA_NJPBUs_cui_property_value@@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A8BA58",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/expression_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_expression_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_expression_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x850711F8",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/interface/components/expression_component.cpp"
+    }
+  ]
+}

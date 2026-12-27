@@ -133,6 +133,7 @@ extern void controllers_update(unsigned long now);
 extern void controller_activate_as_unsigned_in_user(e_controller_index controller_index, bool activate);
 extern void debug_set_look_sensitivity(e_controller_index controller_index, short look_sensitivity);
 extern bool get_debug_temporary_user_controllers_always_attached(void);
+extern e_controller_index controller_get_first_non_guest_signed_in_controller(void);
 extern e_controller_index controller_get_first_signed_in_controller_with_real_profile(void);
 
 extern c_controller_interface * controller_get(e_controller_index controller_index);

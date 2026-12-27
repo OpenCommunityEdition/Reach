@@ -115,6 +115,16 @@ inline void cui_property_value_set(s_cui_property_value * property_value, unsign
     property_value->long_value = value;
 }
 
+template<typename t_enum, typename t_storage, t_storage k_min, t_storage k_max_plus_one, typename t_string_resolver>
+void cui_property_value_set(
+    s_cui_property_value * property_value,
+    c_enum_no_init<t_enum, t_storage, k_min, k_max_plus_one, t_string_resolver> const & enum_value)
+{
+    assert_tag_debug_untracked_jul_11_2011(258, property_value);
+    property_value->type = _cui_property_type_long;
+    *reinterpret_cast<long *>(property_value->storage) = enum_value;
+}
+
 #pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
 
 #endif // __CUI_LONG_PROPERTY_H__

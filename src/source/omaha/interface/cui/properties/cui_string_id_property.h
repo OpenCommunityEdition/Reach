@@ -37,6 +37,7 @@ class c_cui_string_id
 public:
     c_cui_string_id(void);
     c_cui_string_id(long value);
+    c_cui_string_id & operator=(long value);
     operator long(void) const;
 
 private:

@@ -56,6 +56,9 @@ extern long content_enumeration_result_compare(
     s_content_enumeration_result const * left,
     s_content_enumeration_result const * right);
 
+extern void cui_property_value_set(s_cui_property_value * property_value, c_content_item_data_component_base * value);
+extern bool cui_property_value_get(s_cui_property_value const * property_value, c_content_item_data_component_base ** out_value);
+
 /* ---------- globals */
 
 /* ---------- public code */

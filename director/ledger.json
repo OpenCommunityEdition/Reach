@@ -4576,5 +4576,67 @@
     "unique_bodies": 0,
     "commit_sha": null,
     "worktree_cleaned": true
+  },
+  {
+    "ticket_id": "tu14-wave15-batch-15-r2",
+    "timestamp_utc": "2026-12-27T05:44:49.019038+00:00",
+    "worker": "agy",
+    "cluster": "wave15_batch_15",
+    "clusters": [
+      "observer_director",
+      "active_transfer_data_component",
+      "render_error_report",
+      "tag_copy_paste",
+      "gui_location_manager",
+      "pgcr_pipe_component",
+      "content_item_data_component_base",
+      "animation_state_container_widget",
+      "active_skulls_list_data_component",
+      "cubemap"
+    ],
+    "allowed_files": [
+      "src/source/omaha/camera/observer_director.cpp",
+      "src/source/interfacelib/active_transfer_data_component.cpp",
+      "src/source/omaha/render/render_error_report.cpp",
+      "src/source/omaha/tag_files/tag_copy_paste.cpp",
+      "src/source/omaha/interface/gui_location_manager.cpp",
+      "src/source/omaha/interface/components/pgcr_pipe_component.cpp",
+      "src/source/omaha/interface/components/content_item_data_component_base.cpp",
+      "src/source/interfacelib/animation_state_container_widget.cpp",
+      "src/source/interfacelib/active_skulls_list_data_component.cpp",
+      "src/source/omaha/cubemaps/cubemap.cpp"
+    ],
+    "dry_run": false,
+    "status": "REJECTED",
+    "failed_gate": "VERIFIER_GATE",
+    "reason": "Verifier rejected 2 non-BYTE_MATCH function(s): 0c_animation_debug_director (UNMATCHED 88.24%: +0x18: REFHI/REFLO '??_7c_animation_debug_director@@6B@' failed (local .rdata reloc +0x2c '?select_fallback_target@c_director@@UAAXXZ' MISMATCH (pe=0xc2800000)) | first diff @0x18: cand=0x3D600000 vs pe=0x3D608228); 0c_animation_debug_director (UNMATCHED 89.47%: +0x20: REFHI/REFLO '??_7c_animation_debug_director@@6B@' failed (local .rdata reloc +0x2c '?select_fallback_target@c_director@@UAAXXZ' MISMATCH (pe=0xc2800000)) | first diff @0x20: cand=0x3D600000 vs pe=0x3D608228)",
+    "touched_files": [
+      "src/source/interfacelib/active_skulls_list_data_component.cpp",
+      "src/source/interfacelib/active_transfer_data_component.cpp",
+      "src/source/interfacelib/animation_state_container_widget.cpp",
+      "src/source/omaha/camera/observer_director.cpp",
+      "src/source/omaha/interface/components/content_item_data_component_base.cpp",
+      "src/source/omaha/interface/components/pgcr_pipe_component.cpp",
+      "src/source/omaha/interface/gui_location_manager.cpp",
+      "src/source/omaha/render/render_error_report.cpp",
+      "src/source/omaha/tag_files/tag_copy_paste.cpp"
+    ],
+    "total_cost_usd": 0.0,
+    "worker_num_turns": 1,
+    "duration_ms": 217932,
+    "usage": {
+      "input_tokens": 147304,
+      "output_tokens": 39958,
+      "thinking_tokens": 1294,
+      "cache_read_tokens": 127171,
+      "total_tokens": 187262
+    },
+    "conversation_id": "fb357b47-d8f1-41a9-a3a3-9352d1686e9e",
+    "baseline_verified_text_bytes": 6572952,
+    "after_verified_text_bytes": 6572952,
+    "net_new_verified_text_bytes": 0,
+    "unique_bodies": 0,
+    "commit_sha": null,
+    "worktree_cleaned": true
   }
 ]

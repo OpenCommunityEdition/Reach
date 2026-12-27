@@ -56,7 +56,6 @@ public:
     virtual void handle_deleted_player(long player_index);
     virtual void handle_deleted_object(long object_index);
     virtual bool can_use_camera_mode(e_camera_mode camera_mode) const;
-    virtual void select_fallback_target(void);
 
     void assemble_screen_effects(c_global_screen_effect_state * state);
     void get_position(real_point3d * position);

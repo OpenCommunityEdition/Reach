@@ -1531,13 +1531,6 @@
       "reason": "Frozen resolve_reference_extent has no symbol or .pdata size. In the retail span bounded by 0x82B0B058, bounded_leaf_extent returns None because neg r3, r8 at 0x82B0B04C (+0x14, word 0x7C6800D0, opcode 31, XO 104) is outside its whitelist. The following blr at 0x82B0B050 cannot be reached by the checker."
     },
     {
-      "tu_file": "src/source/omaha/tag_files/tag_dependency_index.cpp",
-      "category": "frozen_oracle_limitation",
-      "blocked_function": "??_9c_tag_dependency_index_loader_default@@$BBM@AA",
-      "rva": "0x836B4740",
-      "reason": "Four c_tag_dependency_index_loader_default virtual dispatch thunks at VA 0x836B4740, 0x836B4750, 0x836B4760 and 0x836B4770 (PE RVAs 0x016B4740 through 0x016B4770) lack symbol and .pdata sizes. Each 16-byte window loads the vtable and a slot (+0x1C, +0x10, +0x14, +0x18 respectively), then ends in mtctr r11 and bctr (0x4E800420). The frozen bounded_leaf_extent rejected all four PE windows because bctr is not an accepted return. resolve_reference_extent reports Cannot establish exact leaf extent for each."
-    },
-    {
       "tu_file": "src/source/omaha/sound/sound_classes.cpp",
       "category": "split_boundary",
       "blocked_function": "?sound_classes_initialized@@YA_NXZ",
@@ -1627,13 +1620,6 @@
       "blocked_function": "??__Ek_unit_control_motion_mask@@YAXXZ",
       "rva": "0x84F55350",
       "reason": "XDK 9328 /Od emits units.h:272 static const k_unit_control_motion_mask in local BSS. Frozen oracle rejects +0x14/+0x18 REFHI/REFLO to PE 0x85F68220 (lbl_85F68220, no named anchor), in observer.cpp [0x85F67C80,0x85F68258), 0x38 before player_mapping.cpp BSS [0x85F68258,0x85F68384)."
-    },
-    {
-      "tu_file": "src/source/omaha/tag_files/patched_tag_file_backend.cpp",
-      "category": "frozen_oracle_limitation",
-      "blocked_function": "??_Ec_patchable_tag_file_backend@@WM@AAPAXI@Z",
-      "rva": "0x835F3D08",
-      "reason": "Frozen resolve_reference_extent raises Cannot establish exact leaf extent on all seven deleting-destructor adjustor thunks at 0x835F3D08, 10, 18, 20, 28, 30, 38 (hex suffixes). No positive symbol or .pdata sizes. The PE shows r3 adjustments of -12, -16, -20, -24, -28, -4 and -8 followed by unconditional branches to merged_835EDC38 outside each leaf window. First instruction pair 3863FFF4 4BFF9F2C. The bounded leaf check fails independently of candidate code."
     },
     {
       "tu_file": "src/source/omaha/networking/logic/network_leaderboard.cpp",
@@ -1846,13 +1832,6 @@
       "reason": "XDK 9328 /Od with the canonical network_session_parameter_types.h emits the static const mask in local BSS for dynamic construction. The frozen oracle rejects REFHI/REFLO at +0x88/+0x8C (0x84EFA528/0x84EFA52C). The retail destination 0x859188D8 is inside simulation_game_engine_globals.cpp [0x859188C4,0x85918974), outside this TU [0x85918974,0x85918A30). Only lbl_859188D8 exists there, with no k_network_session_parameter_high_priority_mask data anchor. All nine probed network mask initializers fail local BSS checks."
     },
     {
-      "tu_file": "src/source/omaha/tag_files/single_tag_file_backend.cpp",
-      "category": "frozen_oracle_limitation",
-      "blocked_function": "??_Ec_single_tag_file_read_backend@@W3AAPAXI@Z",
-      "rva": "0x835E1E10",
-      "reason": "Frozen resolve_reference_extent fails at 0x835E1E10 and at ??_Ec_single_tag_file_resource_and_cache_builder_backend@@W3AAPAXI@Z (0x835E1E18). Both adjustor thunks have zero symbol size and no PE .pdata entry. Each executes addi r3,r3,-4 then branches to 0x835DBDA8 or 0x835DDB10 respectively, leaving its 8-byte window without a blr. bounded_leaf_extent rejects both before any COFF comparison."
-    },
-    {
       "tu_file": "src/source/omaha/simulation/game_interface/simulation_game_weapons.cpp",
       "category": "split_boundary",
       "blocked_function": "??__Ek_player_grade_bits@@YAXXZ",
@@ -1879,13 +1858,6 @@
       "blocked_function": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
       "rva": "0x84EFB390",
       "reason": "Pinned XDK 9328 /Od with network_session_parameter_types.h emits the 156-byte initializer. The frozen oracle verifies 10 relocations and rejects REFHI/REFLO +0x88/+0x8C for the local static k_network_session_parameter_high_priority_mask. Retail writes to 0x85918990 (only lbl_85918990, no named data anchor) in simulation_game_device_machines.cpp [0x85918974,0x85918A30), 0xA0 before vehicle BSS [0x85918A30,0x85918AF0). All 9 network mask initializers tested fail local BSS verification."
-    },
-    {
-      "tu_file": "src/source/omaha/tag_files/monolithic_tag_file_backend.cpp",
-      "category": "frozen_oracle_limitation",
-      "blocked_function": "??_Ec_monolithic_tag_file_backend@@W3AAPAXI@Z",
-      "rva": "0x835ED7A8",
-      "reason": "Frozen resolve_reference_extent fails for six c_monolithic_tag_file_backend deleting-destructor adjustor thunks at 0x835ED7A8, 0x835ED7B0, 0x835ED7B8, 0x835ED7C0, 0x835ED7C8 and 0x835ED7D0. Each symbol has size 0 and no PE .pdata entry. In each 8-byte window bounded by the next symbol or split end 0x835ED7D8, addi r3,r3,-4/-8/-12/-16/-20/-24 is followed by an unconditional branch to merged_835E6FF0 outside the window. The first pair is 3863FFFC 4BFF9844. Confirmed bounded_leaf_extent returns None for all six, so the frozen oracle cannot measure the full TU."
     },
     {
       "tu_file": "src/source/omaha/simulation/game_interface/simulation_game_damage.cpp",
@@ -2166,13 +2138,6 @@
       "blocked_function": "simulation_game_reconstruct_simulated_action",
       "rva": "0x827F0930",
       "reason": "XDK 9328 /Od produces 968 B vs 984 B. At +0x184 the branch skips 0x2C vs retail 0x30. Both SET_FLAG expressions on action+52 (bits 1,0 from motion+24 bits 5,4) store directly then reload the field. Retail first spills each halfword to r1+90/94/96/100 (+0x198/+0x1C4/+0x200/+0x22C), reloads to store the field, then reloads the spill for r1+92/98. The four arms each lose one instruction."
-    },
-    {
-      "tu_file": "src/source/omaha/tag_files/tag_file_index.cpp",
-      "category": "frozen_oracle_limitation",
-      "blocked_function": "?extract_high_long@@YAJ_J@Z",
-      "rva": "0x833E6860",
-      "reason": "Frozen resolve_reference_extent reports Cannot establish exact leaf extent. No positive symbol or .pdata size. In the retail span before 0x833E6878, word 0x7D6A0676 at +8 (sradi r10,r11,32) has primary 31, decoded xop 827 outside the frozen allowlist. Verified bounded_leaf_extent returns None before reaching blr at +0x10, independently of candidate source."
     },
     {
       "tu_file": "src/source/omaha/saved_games/saved_game_files.cpp",
@@ -6995,13 +6960,6 @@
       "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84A5B998 as ??_Gc_change_content_item_description_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84A5B998 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
     },
     {
-      "tu_file": "src/source/interfacelib/arena_pipe_reader_component.cpp",
-      "category": "frozen_oracle_limitation",
-      "blocked_function": "merged_84A4C620",
-      "rva": "0x84A4C620",
-      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84A4C620 as ??_Gc_arena_pipe_reader_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84A4C620 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
-    },
-    {
       "tu_file": "src/source/interfacelib/active_roster_squad_list_data_component.cpp",
       "category": "frozen_oracle_limitation",
       "blocked_function": "merged_84A45938",
@@ -7434,6 +7392,66 @@
       "blocked_function": "?set@?$c_big_flags_typed_no_init@J$0HNA@@@QAAXJ_N@Z",
       "rva": "0x82F3B6C8",
       "reason": "XDK 9328 /Od /Z7 verified 607 of 612 functions in isolation. The 2000-bit flag setter now matches 90 of 95 words and all 16 relocations. Offsets 84 and 88 for the shared result and clear branch are reversed. The trigger-volume and zone-set flag stores also differ in stack placement. Emitted 380 bytes for a 380-byte target. The direct datum layout restored the permutation constructor and destructor in the isolated trial. The five remaining functions still differ in stack offsets."
+    },
+    {
+      "tu_file": "src/source/interfacelib/arena_pipe_reader_component.cpp",
+      "category": "compiler_version_codegen_mismatch",
+      "matched_without_blocker": "81/88 BYTE_MATCH (8,256/8,580B = 96.22%)",
+      "blocked_function": "7 unfolded c_cui_arena_message_pipe::get_* getters",
+      "rva": "0x84A4D080 / 0x84A4D610 / 0x84A4D850 callers",
+      "size_bytes": 324,
+      "oracle_verdict": "UNMATCHED (requires /Od /Ob1)",
+      "reason": "Parked at fc08b4c5: XDK 9328 cl.exe 15.00.8153 locked /Od (/Ob0) never inlines s_params const& helper; diagnostic /Od /Ob1 reproduces all tested getters identically (incl. get_item_count 16B, get_current_hopper_name 48B, get_item_name 68B, get_item_tier 44B, get_item_required_qualifying_days_for_tier 40B)."
+    },
+    {
+      "tu_file": "src/source/omaha/tag_files/tag_file_index.cpp",
+      "category": "compiler_version_codegen_mismatch",
+      "matched_without_blocker": "136/138 BYTE_MATCH (18,408/21,416B)",
+      "blocked_function": "[17] tag_file_index_get_creator_name; [9] tag_file_index_build_custom",
+      "rva": "see SCRATCH/w15/tag_file_index/RESULT.json",
+      "size_bytes": 3008,
+      "oracle_verdict": "UNMATCHED",
+      "reason": "Parked at fc08b4c5: [17] (192B vs 156B) blocked on XDK 9328 cl.exe 15.00.8153 not emitting implicit template ctor ??$?0D@?$c_wrapped_array@D@@QAA@AAV0@@Z for by-value param copy (shared across patched_tag_file_backend and monolithic_tag_file_backend). [9] (2816B, 0/704 opcode diffs, 84.2% exact frame -1360) differs solely in /Od local stack-slot hash ordering."
+    },
+    {
+      "tu_file": "src/source/omaha/tag_files/patched_tag_file_backend.cpp",
+      "category": "compiler_version_codegen_mismatch",
+      "matched_without_blocker": "203/209 BYTE_MATCH (20,092/25,496B counting 7 ICF adjustor thunks; 196/209 strict oracle cefbb4ad)",
+      "blocked_function": "[3],[8] c_wrapped_array implicit ctor; [9],[19] unfolded member_offset+4; [79],[84] /Od slot order",
+      "rva": "see SCRATCH/w15/patched_tag_file_backend/RESULT.json",
+      "size_bytes": 5404,
+      "oracle_verdict": "UNMATCHED",
+      "reason": "Parked at fc08b4c5: [3] (696 vs 704B) & [8] (840 vs 848B) require implicit ??$?0T@@@?$c_wrapped_array@T@@QAA@AAV0@@Z call not emitted by 15.00.8153; [9] (956 vs 964B) & [19] (724 vs 728B) require unfolded member_offset+4 2nd-base adjustment (15.00.8153 /Od always folds); [79] & [84] differ solely in /Od variable-name hash slot ordering."
+    },
+    {
+      "tu_file": "src/source/omaha/tag_files/tag_dependency_index.cpp",
+      "category": "compiler_version_codegen_mismatch",
+      "matched_without_blocker": "444/465 BYTE_MATCH (56,460/64,252B)",
+      "blocked_function": "[251] deque::pop_front; [355],[356] _Tree::find; [299] c_big_flags_typed_no_init::set + 17 /Od slot diffs",
+      "rva": "see SCRATCH/w15/tag_dependency_index/RESULT.json",
+      "size_bytes": 7792,
+      "oracle_verdict": "UNMATCHED",
+      "reason": "Parked at fc08b4c5: 3 XDK 9328 STL diffs ([251] 288 vs 296B, [355]/[356] 328 vs 384B \u2014 all 10 blamlibXbox _Tree::find in PE are 384B/stwu -176), 1 c_big_flags_typed_no_init::set RHS-spill ([299] 396 vs 380B), and 17 exact-size/exact-opcode /Od stack-slot-ordering diffs (no Rule 7 hash-gaming)."
+    },
+    {
+      "tu_file": "src/source/omaha/tag_files/single_tag_file_backend.cpp",
+      "category": "compiler_version_codegen_mismatch",
+      "matched_without_blocker": "233/236 BYTE_MATCH (24,436/24,504B = 99.72%) under oracle aeeb4c35",
+      "blocked_function": "get_persist_writer (0x835DDEF0) + 2x 8B @@W3 thunks (0x835E1E10, 0x835E1E18)",
+      "rva": "0x835DDEF0 / 0x835E1E10 / 0x835E1E18",
+      "size_bytes": 68,
+      "oracle_verdict": "UNMATCHED",
+      "reason": "Parked at fc08b4c5: get_persist_writer (48B vs 52B) hits XDK 9328 15.00.8153 /Od folding addi 1112 + addi 4 -> addi 1116 whereas retail PE emits unfolded addi+addi (also seen at 0x835E86A8, 0x835E8B68); 2x @@W3 thunks emit exact 3863fffc 4bfffffc but frozen aeeb4c35 does not follow WEAK_EXTERNAL (sc=0x69) ??_E -> ??_G aliases for REL_REL24 targets pointing to merged_835DBDA8/merged_835DDB10."
+    },
+    {
+      "tu_file": "src/source/omaha/tag_files/monolithic_tag_file_backend.cpp",
+      "category": "missing_prerequisite_headers",
+      "matched_without_blocker": "330/330 extents resolve cleanly under aeeb4c35 (incl. all 6 @@W3..WBI adjustor thunks)",
+      "blocked_function": "blocked on single_tag_file_backend (29 calls) and 40/87 undefined c_* classes",
+      "rva": "0x835E6FF0..0x835ED7D0",
+      "size_bytes": 46936,
+      "oracle_verdict": "BLOCKED",
+      "reason": "Parked at fc08b4c5: oracle @@W3 blocker resolved by aeeb4c35 (330/330 extents resolve), now blocked on parked single_tag_file_backend.cpp (29 calls), monolithic_tag_file_index.cpp (13 calls), scatter_read_stream.cpp (8 calls), and 40/87 missing class definitions in live Reach/src headers."
     }
   ],
   "sprint_clusters": [

@@ -1,0 +1,223 @@
+{
+  "cluster": "hopper_tips_data_component",
+  "description": "Wave 14/15 Batch 19 (additive interfacelib/jpeg): source/omaha/interface/components/hopper_tips_data_component.cpp (30 funcs, 4280B .text)",
+  "tus": [
+    "src/source/omaha/interface/components/hopper_tips_data_component.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/components/hopper_tips_data_component.h",
+    "src/source/omaha/interface/cui/cui_update_context.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_hopper_tips_data_component",
+      "symbol": "??0c_hopper_tips_data_component@@QAA@XZ",
+      "rva": "0x84AC6148",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/interface/components/hopper_tips_data_component.cpp"
+    },
+    {
+      "name": "merged_84AC61E0",
+      "symbol": "merged_84AC61E0",
+      "rva": "0x84AC61E0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/hopper_tips_data_component.cpp"
+    },
+    {
+      "name": "1c_hopper_tips_data_component",
+      "symbol": "??1c_hopper_tips_data_component@@UAA@XZ",
+      "rva": "0x84AC6228",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/interface/components/hopper_tips_data_component.cpp"
+    },
+    {
+      "name": "1?$c_http_blf_simple_downloader@Us_matchmaking_tips",
+      "symbol": "??1?$c_http_blf_simple_downloader@Us_matchmaking_tips@@@@QAA@XZ",
+      "rva": "0x84AC6260",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/hopper_tips_data_component.cpp"
+    },
+    {
+      "name": "do_update@c_hopper_tips_data_component",
+      "symbol": "?do_update@c_hopper_tips_data_component@@MAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x84AC6288",
+      "size_bytes": 492,
+      "tu_file": "src/source/omaha/interface/components/hopper_tips_data_component.cpp"
+    },
+    {
+      "name": "0?$c_http_blf_simple_downloader@Us_matchmaking_tips",
+      "symbol": "??0?$c_http_blf_simple_downloader@Us_matchmaking_tips@@@@QAA@XZ",
+      "rva": "0x84AC6478",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/components/hopper_tips_data_component.cpp"
+    },
+    {
+      "name": "set_url@?$c_http_blf_simple_downloader@Us_matchmaking_tips",
+      "symbol": "?set_url@?$c_http_blf_simple_downloader@Us_matchmaking_tips@@@@QAA_NPBVc_downloader_url@@@Z",
+      "rva": "0x84AC64A8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/hopper_tips_data_component.cpp"
+    },
+    {
+      "name": "get_data@?$c_http_blf_simple_downloader@Us_matchmaking_tips",
+      "symbol": "?get_data@?$c_http_blf_simple_downloader@Us_matchmaking_tips@@@@QAA?AW4e_download_status@@PAPBUs_matchmaking_tips@@PAJ@Z",
+      "rva": "0x84AC64D8",
+      "size_bytes": 236,
+      "tu_file": "src/source/omaha/interface/components/hopper_tips_data_component.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_hopper_tips_data_component",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_hopper_tips_data_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84AC65C8",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/interface/components/hopper_tips_data_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_hopper_tips_data_component",
+      "symbol": "??$cui_component_create@Vc_hopper_tips_data_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84AC65D8",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/components/hopper_tips_data_component.cpp"
+    },
+    {
+      "name": "$cui_component_clone@Vc_hopper_tips_data_component",
+      "symbol": "??$cui_component_clone@Vc_hopper_tips_data_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84AC6638",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/hopper_tips_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_hopper_tips_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_hopper_tips_data_component@@J$1?get_tip_cycle_seconds@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AC66A0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/hopper_tips_data_component.cpp"
+    },
+    {
+      "name": "get_tip_cycle_seconds@c_hopper_tips_data_component",
+      "symbol": "?get_tip_cycle_seconds@c_hopper_tips_data_component@@QBAJXZ",
+      "rva": "0x84AC66E8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/hopper_tips_data_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_hopper_tips_data_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_hopper_tips_data_component@@J$1?set_tip_cycle_seconds@1@QAAXJ@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84AC66F8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/hopper_tips_data_component.cpp"
+    },
+    {
+      "name": "set_tip_cycle_seconds@c_hopper_tips_data_component",
+      "symbol": "?set_tip_cycle_seconds@c_hopper_tips_data_component@@QAAXJ@Z",
+      "rva": "0x84AC6760",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/hopper_tips_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_hopper_tips_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_hopper_tips_data_component@@PB_W$1?get_tip_text@1@QBAPB_WXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AC6798",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/hopper_tips_data_component.cpp"
+    },
+    {
+      "name": "get_tip_text@c_hopper_tips_data_component",
+      "symbol": "?get_tip_text@c_hopper_tips_data_component@@QBAPB_WXZ",
+      "rva": "0x84AC67E0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/components/hopper_tips_data_component.cpp"
+    },
+    {
+      "name": "0c_hopper_tips_data_component",
+      "symbol": "??0c_hopper_tips_data_component@@QAA@ABV0@@Z",
+      "rva": "0x84AC6810",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/interface/components/hopper_tips_data_component.cpp"
+    },
+    {
+      "name": "0?$c_http_blf_simple_downloader@Us_matchmaking_tips",
+      "symbol": "??0?$c_http_blf_simple_downloader@Us_matchmaking_tips@@@@QAA@ABV0@@Z",
+      "rva": "0x84AC68B0",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/interface/components/hopper_tips_data_component.cpp"
+    },
+    {
+      "name": "0?$c_http_stored_buffer_downloader@$0CIKB",
+      "symbol": "??0?$c_http_stored_buffer_downloader@$0CIKB@@@QAA@ABV0@@Z",
+      "rva": "0x84AC68E8",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/interface/components/hopper_tips_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x850928B0",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/interface/components/hopper_tips_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x85092950",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/components/hopper_tips_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x85092980",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/interface/components/hopper_tips_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x85092B60",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/components/hopper_tips_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x85092B78",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/interface/components/hopper_tips_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x85092EF8",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/interface/components/hopper_tips_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x85093028",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/components/hopper_tips_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x85093040",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/interface/components/hopper_tips_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x850930B0",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/components/hopper_tips_data_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_hopper_tips_data_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_hopper_tips_data_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x85093178",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/interface/components/hopper_tips_data_component.cpp"
+    }
+  ]
+}

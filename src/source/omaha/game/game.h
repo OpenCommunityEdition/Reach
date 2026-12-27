@@ -79,6 +79,8 @@ extern bool game_is_available(void);
 extern bool game_in_progress(void);
 extern bool game_is_ui_shell(void);
 extern bool game_survival_allow_respawn(long player_index);
+extern bool game_options_valid(void);
+extern bool game_is_finished(void);
 
 /* ---------- globals */
 

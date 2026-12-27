@@ -11,7 +11,14 @@
 class c_hs_thread_handle
 {
 public:
+    typedef long c_hs_thread_handle::* t_safe_bool;
+
+    c_hs_thread_handle(void);
+    explicit c_hs_thread_handle(long thread_index);
     ~c_hs_thread_handle(void);
+    void release(void);
+    void swap(c_hs_thread_handle & other);
+    operator t_safe_bool(void) const;
     long get_name(void) const;
 
 private:

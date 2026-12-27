@@ -5,6 +5,7 @@
 /* ---------- headers */
 
 #include "omaha\interface\cui\cui_container_widget.h"
+#include "omaha\interface\cui\properties\cui_string_id_property.h"
 
 /* ---------- constants */
 
@@ -26,6 +27,11 @@ public:
         s_tag_reference const * screen_reference,
         long transition_in_animation_name,
         c_screen_pipe_component * screen_pipe);
+    void close_subscreen(long transition_out_animation_name);
+    c_cui_string_id get_transition_out_animation_name(void) const
+    {
+        return c_cui_string_id(m_default_transition_in_animation_name);
+    }
 
     void set_max_subscreen_count(long max_subscreen_count)
     {

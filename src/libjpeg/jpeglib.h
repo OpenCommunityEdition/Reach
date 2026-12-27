@@ -691,6 +691,10 @@ extern void jpeg_destroy_decompress (j_decompress_ptr cinfo);
 extern void jpeg_stdio_dest (j_compress_ptr cinfo, FILE * outfile);
 extern void jpeg_stdio_src (j_decompress_ptr cinfo, FILE * infile);
 
+/* Default parameter setup for compression */
+extern void jpeg_set_defaults (j_compress_ptr cinfo);
+extern void jpeg_set_quality (j_compress_ptr cinfo, int quality, boolean force_baseline);
+
 /* Main entry points for compression */
 extern void jpeg_start_compress (j_compress_ptr cinfo, boolean write_all_tables);
 extern JDIMENSION jpeg_write_scanlines (j_compress_ptr cinfo, JSAMPARRAY scanlines, JDIMENSION num_lines);

@@ -51,6 +51,8 @@ struct bitmap_group
 extern bitmap_data * bitmap_group_try_and_get_bitmap(long bitmap_group_index, short bitmap_index);
 
 extern bool bitmap_group_get_bitmap_hardware_format(long bitmap_group_index, long bitmap_index, c_rasterizer_texture_ref * out_hardware_format);
+extern long bitmap_group_get_bitmap_index_from_sequence(long bitmap_group_index, short sequence_index, short frame_index);
+extern bool bitmap_group_try_to_get_on_demand_bitmap_hardware_format(long bitmap_group_index, long bitmap_index, c_rasterizer_texture_ref * out_hardware_format);
 
 /* ---------- globals */
 

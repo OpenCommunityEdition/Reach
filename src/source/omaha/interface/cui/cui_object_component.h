@@ -185,6 +185,20 @@ bool cui_try_set_scalar_property_by_const_pointer(void * object, long element_in
     return result;
 }
 
+template<typename t_component, bool (t_component::*t_getter)(long, s_cui_property_value *) const>
+bool cui_object_component_get_property(void const * object, long element_index, s_cui_property_value * out_value)
+{
+    t_component const * typed_object = static_cast<t_component const *>(object);
+    return (typed_object->*t_getter)(element_index, out_value);
+}
+
+template<typename t_component, bool (t_component::*t_setter)(long, s_cui_property_value const *)>
+bool cui_object_component_set_property(void * object, long element_index, s_cui_property_value const * value)
+{
+    t_component * typed_object = static_cast<t_component *>(object);
+    return (typed_object->*t_setter)(element_index, value);
+}
+
 /* ---------- globals */
 
 /* ---------- public code */

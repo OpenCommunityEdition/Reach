@@ -61,6 +61,10 @@ extern bool user_interface_get_timespan_string(long length_in_seconds, e_user_in
 
 extern bool parse_xml_ui_screen_party_privacy(void * this_ptr, wchar_t * buffer, long buffer_length);
 
+enum e_user_interface_show_busy_state;
+
+extern bool user_interface_should_show_console_scoreboard(e_user_interface_show_busy_state * out_state);
+
 /* ---------- globals */
 
 /* ---------- public code */

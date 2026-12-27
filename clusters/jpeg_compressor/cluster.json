@@ -1,0 +1,83 @@
+{
+  "cluster": "jpeg_compressor",
+  "description": "Wave 14/15 Batch 19 (additive interfacelib/jpeg): source/omaha/interface/jpeg/jpeg_compressor.cpp (10 funcs, 1240B .text)",
+  "tus": [
+    "src/source/omaha/interface/jpeg/jpeg_compressor.cpp"
+  ],
+  "headers": [
+    "src/libjpeg/jpeglib.h",
+    "src/source/interfacelib/jpeg_memory.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_jpeg_compressor",
+      "symbol": "??0c_jpeg_compressor@@IAA@PAVc_jpeg_allocator@@@Z",
+      "rva": "0x84BE17B8",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/interface/jpeg/jpeg_compressor.cpp"
+    },
+    {
+      "name": "1c_jpeg_compressor",
+      "symbol": "??1c_jpeg_compressor@@IAA@XZ",
+      "rva": "0x84BE1830",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/jpeg/jpeg_compressor.cpp"
+    },
+    {
+      "name": "compress@c_jpeg_compressor",
+      "symbol": "?compress@c_jpeg_compressor@@QAA_NPBUs_jpeg_const_argb_image@@PBDI@Z",
+      "rva": "0x84BE1860",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/interface/jpeg/jpeg_compressor.cpp"
+    },
+    {
+      "name": "initialize@c_jpeg_target_compressor",
+      "symbol": "?initialize@c_jpeg_target_compressor@@QAA_NXZ",
+      "rva": "0x84BE1950",
+      "size_bytes": 220,
+      "tu_file": "src/source/omaha/interface/jpeg/jpeg_compressor.cpp"
+    },
+    {
+      "name": "0c_jpeg_file_compressor",
+      "symbol": "??0c_jpeg_file_compressor@@QAA@PAVc_jpeg_allocator@@PBD@Z",
+      "rva": "0x84BE1A30",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/interface/jpeg/jpeg_compressor.cpp"
+    },
+    {
+      "name": "1c_jpeg_file_compressor",
+      "symbol": "??1c_jpeg_file_compressor@@QAA@XZ",
+      "rva": "0x84BE1AD8",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/interface/jpeg/jpeg_compressor.cpp"
+    },
+    {
+      "name": "initialize@c_jpeg_file_compressor",
+      "symbol": "?initialize@c_jpeg_file_compressor@@QAA_NXZ",
+      "rva": "0x84BE1B20",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/interface/jpeg/jpeg_compressor.cpp"
+    },
+    {
+      "name": "jpeg_compressor_set_parameters",
+      "symbol": "jpeg_compressor_set_parameters",
+      "rva": "0x84BE1BE0",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/interface/jpeg/jpeg_compressor.cpp"
+    },
+    {
+      "name": "get_quality_level@c_jpeg_compressor",
+      "symbol": "?get_quality_level@c_jpeg_compressor@@QBAJXZ",
+      "rva": "0x84BE1C30",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/jpeg/jpeg_compressor.cpp"
+    },
+    {
+      "name": "jpeg_compressor_set_rgb_parameters",
+      "symbol": "jpeg_compressor_set_rgb_parameters",
+      "rva": "0x84BE1C40",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/interface/jpeg/jpeg_compressor.cpp"
+    }
+  ]
+}

@@ -5,6 +5,7 @@
 /* ---------- headers */
 
 #include "omaha\input\controllers.h"
+#include "omaha\interface\cui\cui_definitions.h"
 #include "omaha\interface\cui\cui_widget.h"
 #include "omaha\networking\session\network_session_parameter_types.h"
 #include "omaha\memory\static_arrays.h"
@@ -38,6 +39,10 @@ public:
     bool evaluate_string(c_cui_component const * component, long string_id, wchar_t * buffer, unsigned int buffer_size);
     c_enum<e_controller_index, short, -1, 255> get_controller_index(void) const;
     void set_controller_index_input(e_controller_index controller_index, bool value);
+    bool is_controller_index_input(e_controller_index controller_index) const;
+    bool get_recognize_unsigned_in_input(void) const;
+    void set_close_on_sign_out(bool close_on_sign_out);
+    c_enum<e_cui_screen_category, long, _cui_screen_category_none, k_cui_screen_category_count> get_category(void) const;
     s_tag_reference const & get_music_override_reference(void) const;
     bool get_always_play_music(void) const;
     void transition_in(void);
@@ -63,6 +68,11 @@ private:
     union
     {
         s_screen_transition_state m_transition;
+        struct
+        {
+            unsigned char m_controller_flags_pad[0xF0 - 0xEC];
+            c_flags_no_init<e_controller_index, unsigned char, k_number_of_controllers> m_controller_flags;
+        };
     unsigned char m_screen_state[0x160 - 0xEC];
     };
 };
@@ -76,6 +86,16 @@ private:
 inline long c_cui_screen_widget::get_screen_name(void) const
 {
     return m_screen_name;
+}
+
+inline bool c_cui_screen_widget::is_controller_index_input(e_controller_index controller_index) const
+{
+    return m_controller_flags.test(controller_index);
+}
+
+inline bool c_cui_screen_widget::get_recognize_unsigned_in_input(void) const
+{
+    return test_flag(24);
 }
 
 inline c_cui_container_widget * cui_screen_get_root_container(c_cui_screen_widget * screen)

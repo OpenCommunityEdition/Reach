@@ -21,6 +21,7 @@ class c_cui_update_context
 public:
     c_cui_update_context(unsigned long current_milliseconds, c_cui_screen_manager * screen_manager, c_cui_screen_widget * root_screen);
 
+    unsigned long get_milliseconds(void) const;
     e_window_index get_window_index(void) const;
     c_cui_screen_manager * get_screen_manager(void) const
     {

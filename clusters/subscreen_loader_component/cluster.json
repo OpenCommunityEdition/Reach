@@ -1,0 +1,231 @@
+{
+  "cluster": "subscreen_loader_component",
+  "description": "Wave 14/15 Batch 19 (additive interfacelib/jpeg): source/omaha/interface/components/subscreen_loader_component.cpp (31 funcs, 2664B .text)",
+  "tus": [
+    "src/source/omaha/interface/components/subscreen_loader_component.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/components/subscreen_loader_component.h",
+    "src/source/omaha/interface/cui/properties/cui_component_ptr_property.h",
+    "src/source/omaha/interface/widgets/subscreen_widget.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_subscreen_loader_component",
+      "symbol": "??0c_subscreen_loader_component@@QAA@XZ",
+      "rva": "0x84B94DC8",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/interface/components/subscreen_loader_component.cpp"
+    },
+    {
+      "name": "merged_84B94E60",
+      "symbol": "merged_84B94E60",
+      "rva": "0x84B94E60",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/subscreen_loader_component.cpp"
+    },
+    {
+      "name": "1c_subscreen_loader_component",
+      "symbol": "??1c_subscreen_loader_component@@UAA@XZ",
+      "rva": "0x84B94EA8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/subscreen_loader_component.cpp"
+    },
+    {
+      "name": "set_screen_reference@c_subscreen_loader_component",
+      "symbol": "?set_screen_reference@c_subscreen_loader_component@@QAA_NPBUs_tag_reference@@@Z",
+      "rva": "0x84B94ED0",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/interface/components/subscreen_loader_component.cpp"
+    },
+    {
+      "name": "do_handle_event@c_subscreen_loader_component",
+      "symbol": "?do_handle_event@c_subscreen_loader_component@@MAAXPAVc_cui_update_context@@PAVc_event_component@@@Z",
+      "rva": "0x84B94FD8",
+      "size_bytes": 228,
+      "tu_file": "src/source/omaha/interface/components/subscreen_loader_component.cpp"
+    },
+    {
+      "name": "get_transition_out_animation_name@c_subscreen_widget",
+      "symbol": "?get_transition_out_animation_name@c_subscreen_widget@@QBA?AVc_cui_string_id@@XZ",
+      "rva": "0x84B950C0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/subscreen_loader_component.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_subscreen_loader_component",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_subscreen_loader_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84B950F8",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/interface/components/subscreen_loader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_subscreen_loader_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_subscreen_loader_component@@PBUs_tag_reference@@$1?get_screen_reference@1@QBAPBU2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B95108",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/subscreen_loader_component.cpp"
+    },
+    {
+      "name": "get_screen_reference@c_subscreen_loader_component",
+      "symbol": "?get_screen_reference@c_subscreen_loader_component@@QBAPBUs_tag_reference@@XZ",
+      "rva": "0x84B95150",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/subscreen_loader_component.cpp"
+    },
+    {
+      "name": "$cui_try_set_scalar_property_by_const_pointer@Vc_subscreen_loader_component",
+      "symbol": "??$cui_try_set_scalar_property_by_const_pointer@Vc_subscreen_loader_component@@Us_tag_reference@@$1?set_screen_reference@1@QAA_NPBU2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B95160",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/interface/components/subscreen_loader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_subscreen_loader_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_subscreen_loader_component@@Vc_cui_string_id@@$1?get_transition_in_animation_name@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B951C8",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/interface/components/subscreen_loader_component.cpp"
+    },
+    {
+      "name": "get_transition_in_animation_name@c_subscreen_loader_component",
+      "symbol": "?get_transition_in_animation_name@c_subscreen_loader_component@@QBA?AVc_cui_string_id@@XZ",
+      "rva": "0x84B95218",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/subscreen_loader_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_subscreen_loader_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_subscreen_loader_component@@Vc_cui_string_id@@$1?set_transition_in_animation_name@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B95250",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/subscreen_loader_component.cpp"
+    },
+    {
+      "name": "set_transition_in_animation_name@c_subscreen_loader_component",
+      "symbol": "?set_transition_in_animation_name@c_subscreen_loader_component@@QAAXVc_cui_string_id@@@Z",
+      "rva": "0x84B952C0",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/interface/components/subscreen_loader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_subscreen_loader_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_subscreen_loader_component@@_N$1?get_close_screen@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B952F8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/subscreen_loader_component.cpp"
+    },
+    {
+      "name": "get_close_screen@c_subscreen_loader_component",
+      "symbol": "?get_close_screen@c_subscreen_loader_component@@QBA_NXZ",
+      "rva": "0x84B95340",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/subscreen_loader_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_subscreen_loader_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_subscreen_loader_component@@_N$1?set_close_screen@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B95350",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/subscreen_loader_component.cpp"
+    },
+    {
+      "name": "set_close_screen@c_subscreen_loader_component",
+      "symbol": "?set_close_screen@c_subscreen_loader_component@@QAAX_N@Z",
+      "rva": "0x84B953B8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/subscreen_loader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_subscreen_loader_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_subscreen_loader_component@@Vc_cui_string_id@@$1?get_transition_out_animation_name@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B953D0",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/interface/components/subscreen_loader_component.cpp"
+    },
+    {
+      "name": "get_transition_out_animation_name@c_subscreen_loader_component",
+      "symbol": "?get_transition_out_animation_name@c_subscreen_loader_component@@QBA?AVc_cui_string_id@@XZ",
+      "rva": "0x84B95420",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/subscreen_loader_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_subscreen_loader_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_subscreen_loader_component@@Vc_cui_string_id@@$1?set_transition_out_animation_name@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B95458",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/subscreen_loader_component.cpp"
+    },
+    {
+      "name": "set_transition_out_animation_name@c_subscreen_loader_component",
+      "symbol": "?set_transition_out_animation_name@c_subscreen_loader_component@@QAAXVc_cui_string_id@@@Z",
+      "rva": "0x84B954C8",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/interface/components/subscreen_loader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_subscreen_loader_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_subscreen_loader_component@@PAVc_screen_pipe_component@@$1?get_screen_pipe@1@QBAPAV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B95500",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/subscreen_loader_component.cpp"
+    },
+    {
+      "name": "get_screen_pipe@c_subscreen_loader_component",
+      "symbol": "?get_screen_pipe@c_subscreen_loader_component@@QBAPAVc_screen_pipe_component@@XZ",
+      "rva": "0x84B95548",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/subscreen_loader_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_subscreen_loader_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_subscreen_loader_component@@PAVc_screen_pipe_component@@$1?set_screen_pipe@1@QAAXPAV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B95558",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/subscreen_loader_component.cpp"
+    },
+    {
+      "name": "set_screen_pipe@c_subscreen_loader_component",
+      "symbol": "?set_screen_pipe@c_subscreen_loader_component@@QAAXPAVc_screen_pipe_component@@@Z",
+      "rva": "0x84B955C0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/subscreen_loader_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_subscreen_loader_component",
+      "symbol": "??$cui_component_create@Vc_subscreen_loader_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84B955D8",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/components/subscreen_loader_component.cpp"
+    },
+    {
+      "name": "$cui_component_clone@Vc_subscreen_loader_component",
+      "symbol": "??$cui_component_clone@Vc_subscreen_loader_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84B95638",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/subscreen_loader_component.cpp"
+    },
+    {
+      "name": "0c_subscreen_loader_component",
+      "symbol": "??0c_subscreen_loader_component@@QAA@ABV0@@Z",
+      "rva": "0x84B956A0",
+      "size_bytes": 220,
+      "tu_file": "src/source/omaha/interface/components/subscreen_loader_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_component_description@Vc_subscreen_loader_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_component_description@Vc_subscreen_loader_component@@@@0Us_cui_component_description@@B@@YAXXZ",
+      "rva": "0x850E9DD8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/subscreen_loader_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_subscreen_loader_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_subscreen_loader_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x850E9E60",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/subscreen_loader_component.cpp"
+    }
+  ]
+}

@@ -38,6 +38,8 @@ struct s_transport_qos_result;
 class c_cui_challenge_toast_screen_reference;
 
 enum e_network_session_class;
+enum e_network_session_request_campaign_quit_reason;
+enum e_output_user_index;
 
 struct s_user_interface_networking_globals
 {
@@ -100,6 +102,11 @@ extern bool user_interface_networking_xbox_guide_was_active_recently(void);
 
 extern bool user_interface_networking_dialogs_handle_results(c_dialog_result_message const * message);
 extern bool user_interface_xbox_guide_is_active(void);
+extern bool user_interface_interactive_session_get_campaign_quit(void);
+extern bool user_interface_interactive_session_request_campaign_quit(e_network_session_request_campaign_quit_reason reason);
+extern bool user_interface_network_get_is_processing_sign_in_error(void);
+extern void user_interface_networking_dialogs_request_join(e_output_user_index output_user_index);
+extern bool user_interface_networking_handle_dialog_result(c_dialog_result_message const * message);
 
 /* ---------- globals */
 

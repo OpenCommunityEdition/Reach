@@ -17,6 +17,7 @@
 
 class c_cui_animation_manager;
 class c_cui_input_event;
+class c_cui_update_context;
 class c_cui_render_context;
 class c_shader_base_component;
 
@@ -38,6 +39,7 @@ public:
     c_cui_widget * get_first_child_widget(void) const;
     c_cui_widget * get_next_child_widget(c_cui_widget const * child) const;
     bool animation_enabled(void) const;
+    bool dispatch_input_event(c_cui_update_context * update_context, c_cui_input_event * input_event);
 
 protected:
     c_cui_widget(s_cui_component_description const * description, c_cui_object_property_table * property_table, unsigned long flags);
@@ -73,6 +75,13 @@ protected:
 inline float c_cui_widget::get_opacity(void) const
 {
     return m_opacity.get_multiplicative();
+}
+
+inline bool c_cui_widget::dispatch_input_event(c_cui_update_context * update_context, c_cui_input_event * input_event)
+{
+    assert_decomp(update_context, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/cui/cui_widget.h", 193);
+    assert_decomp(input_event, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/cui/cui_widget.h", 194);
+    return do_dispatch_input_event(update_context, input_event);
 }
 
 inline void c_cui_widget::get_tint_color(argb_color * out_tint_color) const

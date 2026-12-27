@@ -29,6 +29,11 @@ public:
 class c_jpeg_operator
 {
 public:
+    c_jpeg_operator(c_jpeg_allocator * allocator)
+        : m_allocator(allocator)
+    {
+    }
+
     c_jpeg_allocator * get_allocator(void) const
     {
         return m_allocator;

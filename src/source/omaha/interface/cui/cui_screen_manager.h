@@ -15,6 +15,7 @@
 
 /* ---------- definitions */
 
+enum e_surface;
 class c_cui_screen_widget;
 
 class c_cui_screen_manager
@@ -34,6 +35,12 @@ public:
     c_cui_screen_widget * get_topmost(e_window_index window_index) const;
     bool insert(e_window_index window_index, long layer, c_cui_screen_widget * screen);
     unsigned long get_milliseconds(void) const;
+    void set_reload(bool reload);
+    void set_milliseconds(unsigned long milliseconds);
+    void update_all(void);
+    void destroy_all(void);
+    c_cui_screen_widget * get_active(e_window_index window_index) const;
+    void render(e_surface surface, e_window_index window_index, bool is_screenshot);
 
     c_flags_no_init<e_cui_screen_category, unsigned long, k_cui_screen_category_count> get_active_category_flags(e_window_index window_index) const
     {
@@ -59,6 +66,7 @@ private:
     s_window const * get_window(long window_index) const;
     unsigned char m_header[0x04];
     s_window m_windows[k_number_of_render_windows];
+    bool m_reload;
 };
 
 /* ---------- prototypes */
@@ -69,6 +77,8 @@ extern bool cui_screen_manager_available(void);
 
 extern void cui_screen_initialize(c_cui_screen_manager * screen_manager, c_cui_screen_widget * screen_widget, s_cui_screen_parameters const * screen_parameters);
 extern long cui_get_window_resolution_name(e_window_index window_index);
+extern void cui_screen_manager_initialize_for_new_map(void);
+extern void cui_screen_manager_dispose_from_old_map(void);
 
 /* ---------- globals */
 

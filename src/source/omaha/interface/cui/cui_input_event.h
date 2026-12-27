@@ -126,6 +126,15 @@ extern c_static_string<128> cui_input_event_to_string(c_cui_input_event const & 
 
 /* ---------- public code */
 
+inline c_cui_input_event::c_cui_input_event(e_event_type event_type, e_controller_index controller_index, e_controller_component component, short value) :
+    m_flags()
+{
+    m_event_record.type = event_type;
+    m_event_record.controller = controller_index;
+    m_event_record.component = component;
+    m_event_record.event_value = value;
+}
+
 inline long cui_input_event_get_name(s_event_record const * event_record)
 {
     long name = cui_input_event_get_name(cui_input_event_get_id(event_record));

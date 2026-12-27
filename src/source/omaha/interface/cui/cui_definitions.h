@@ -36,15 +36,19 @@ enum e_window_index;
 
 /* ---------- definitions */
 
+#ifndef __C_CUI_STRING_ID_DEFINED__
+#define __C_CUI_STRING_ID_DEFINED__
 class c_cui_string_id
 {
 public:
+    c_cui_string_id(void);
     c_cui_string_id(long value);
     operator long() const;
 
 private:
     long m_value;
 };
+#endif
 
 struct s_cui_screen_reference_definition
 {

@@ -29,6 +29,8 @@ private:
     s_entry const * m_entries;
 };
 
+#ifndef __C_CUI_STRING_ID_DEFINED__
+#define __C_CUI_STRING_ID_DEFINED__
 class c_cui_string_id
 {
 public:
@@ -39,11 +41,14 @@ public:
 private:
     long m_value;
 };
+#endif
 
 /* ---------- prototypes */
 
 extern void cui_property_value_set(s_cui_property_value * property_value, c_cui_string_id value);
 extern bool cui_property_value_get(s_cui_property_value const * property_value, c_cui_string_id * out_value);
+extern void cui_property_value_set_string_id(s_cui_property_value * property_value, long value);
+extern long cui_property_value_get_string_id(s_cui_property_value const * property_value);
 
 /* ---------- globals */
 

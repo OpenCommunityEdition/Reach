@@ -1,0 +1,75 @@
+{
+  "cluster": "cui_nag_message",
+  "description": "Wave 14/15 Batch 19 (additive interfacelib/jpeg): source/omaha/interface/cui/cui_nag_message.cpp (9 funcs, 1392B .text)",
+  "tus": [
+    "src/source/omaha/interface/cui/cui_nag_message.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/cui/cui_nag_message.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_cui_nag_message_parameters",
+      "symbol": "??0c_cui_nag_message_parameters@@QAA@XZ",
+      "rva": "0x84BADA38",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/cui/cui_nag_message.cpp"
+    },
+    {
+      "name": "create_by_tag_index@c_cui_nag_message_screen_reference",
+      "symbol": "?create_by_tag_index@c_cui_nag_message_screen_reference@@QAA_NPAVc_cui_screen_manager@@JPBUs_cui_screen_parameters@@PBUs_cui_nag_message_parameters@@@Z",
+      "rva": "0x84BADA68",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/interface/cui/cui_nag_message.cpp"
+    },
+    {
+      "name": "create_by_name@c_cui_nag_message_screen_reference",
+      "symbol": "?create_by_name@c_cui_nag_message_screen_reference@@QAA_NPAVc_cui_screen_manager@@JPBUs_cui_screen_parameters@@PBUs_cui_nag_message_parameters@@@Z",
+      "rva": "0x84BADB10",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/interface/cui/cui_nag_message.cpp"
+    },
+    {
+      "name": "create@c_cui_nag_message_screen_reference",
+      "symbol": "?create@c_cui_nag_message_screen_reference@@QAA_NPAVc_cui_screen_manager@@PBUs_cui_screen_parameters@@PBUs_cui_nag_message_parameters@@@Z",
+      "rva": "0x84BADBB8",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/interface/cui/cui_nag_message.cpp"
+    },
+    {
+      "name": "do_create_pipe@c_cui_nag_message_screen_reference",
+      "symbol": "?do_create_pipe@c_cui_nag_message_screen_reference@@EAAPAVc_cui_screen_pipe@@PBX@Z",
+      "rva": "0x84BADC60",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/interface/cui/cui_nag_message.cpp"
+    },
+    {
+      "name": "0c_cui_nag_message_pipe",
+      "symbol": "??0c_cui_nag_message_pipe@@QAA@ABUs_cui_nag_message_parameters@@@Z",
+      "rva": "0x84BADCD8",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/cui/cui_nag_message.cpp"
+    },
+    {
+      "name": "0c_cui_nag_message_parameters",
+      "symbol": "??0c_cui_nag_message_parameters@@QAA@ABUs_cui_nag_message_parameters@@@Z",
+      "rva": "0x84BADD28",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/cui/cui_nag_message.cpp"
+    },
+    {
+      "name": "cui_nag_message_parameters_set_defaults",
+      "symbol": "?cui_nag_message_parameters_set_defaults@@YAXPAUs_cui_nag_message_parameters@@@Z",
+      "rva": "0x84BADD60",
+      "size_bytes": 252,
+      "tu_file": "src/source/omaha/interface/cui/cui_nag_message.cpp"
+    },
+    {
+      "name": "cui_nag_message_reference_create",
+      "symbol": "?cui_nag_message_reference_create@@YA_NPAVc_cui_nag_message_screen_reference@@PAVc_cui_update_context@@W4e_controller_index@@PBUs_cui_nag_message_parameters@@@Z",
+      "rva": "0x84BADE60",
+      "size_bytes": 352,
+      "tu_file": "src/source/omaha/interface/cui/cui_nag_message.cpp"
+    }
+  ]
+}

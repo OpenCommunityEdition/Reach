@@ -47,6 +47,14 @@ struct s_compression_info
     unsigned char unknown_2C[0x34 - 0x2C];
 };
 
+struct s_compression_optimized_info
+{
+    unsigned long compression_flags;
+    vector4d position_scale;
+    vector4d position_offset;
+    vector4d texcoord_transform;
+};
+
 struct geometry_material
 {
     s_tag_reference render_method;

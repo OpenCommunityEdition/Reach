@@ -66,6 +66,7 @@ struct s_render_method_postprocess_definition
         };
     };
     long flags;
+    unsigned char runtime_extra[0xAC - 0x70];
 };
 
 struct s_render_method_option_parameter
@@ -95,6 +96,7 @@ public:
     void append_parameters_from_reference_shader(c_render_method const *reference);
     static c_render_method const *get(long tag_index);
     static bool get_is_transparent(long tag_index);
+    static long get_culling_mode(long tag_index);
     s_render_method_postprocess_definition *get_postprocess_definition();
     s_render_method_postprocess_definition const *get_postprocess_definition() const;
     s_render_method_option_parameter const *get_default_parameter(char const *category, char const *name) const;
@@ -243,6 +245,7 @@ public:
     static bool new_block_proc(void *block);
     static bool postprocess_shader(long index, void *block, bool for_editor);
     unsigned long specular_multiplier;
+    bool get_specular_modulate(void) const { return specular_multiplier != 0xFF000000u; }
 };
 
 class c_render_method_shader_water : public c_render_method

@@ -27,6 +27,7 @@ public:
     static void set_depth_fade_active(bool active);
     static bool get_force_smaller_screenshot_tiles(void);
     static void set_force_smaller_screenshot_tiles(bool force_smaller_tiles);
+    static bool get_skinning_constants_owned(void) { return m_skinning_constants_owned; }
 
 private:
     static unsigned long m_frame_index;

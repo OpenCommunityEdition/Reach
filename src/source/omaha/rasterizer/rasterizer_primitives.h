@@ -45,6 +45,8 @@ public:
     e_primitive_type get_primitive_type(void) const;
     unsigned long get_index_count(void) const;
     D3DIndexBuffer * get_d3d_buffer(void) const;
+    long get_tessellated_primitive_type(void) const;
+    long calc_primitive_number(long index_count) const;
 
     static void delete_proc(void * element);
 
@@ -67,6 +69,7 @@ struct s_rasterizer_render_globals
 
 union short_rectangle2d;
 union vector4d;
+struct s_model_skinning_matrix;
 
 class c_rasterizer
 {
@@ -92,6 +95,8 @@ public:
     static void prepare_for_fatal_guide_ui(void);
     static void window_reset(void);
     static s_rasterizer_render_globals render_globals;
+    static s_model_skinning_matrix const * last_skinning_matrix_pointer_of_this_frame;
+    static long last_skinning_matrix_count_of_this_frame;
 
     static void prepare_for_tag_reload(void);
     static D3DDevice * get_device(void);

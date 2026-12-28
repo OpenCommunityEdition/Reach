@@ -77,6 +77,9 @@ public:
     static bool set_explicit_shaders(long shader_index, e_vertex_type vertex_type, e_transfer_vector_vertex_types transfer_type, e_entry_point entry_point);
     static void set_vertex_shader_constant(long start_register, long vector_count, vector4d const * constants);
     static void set_vertex_shader_constant_bool(long start_register, long count, int const * data);
+    static void begin_vertex_shader_constant(long start_register, long vector_count, vector4d ** constant_address);
+    static void end_vertex_shader_constant(void);
+    static bool set_explicit_pixel_shader(long shader_index, e_entry_point entry_point);
     static e_gpr_allocation get_gprs_allocation(s_gpr_allocation * allocation);
     static e_gpr_allocation set_gprs_allocation(e_gpr_allocation allocation);
     static bool set_pixel_shader(c_rasterizer_pixel_shader const * pixel_shader, e_entry_point entry_point);

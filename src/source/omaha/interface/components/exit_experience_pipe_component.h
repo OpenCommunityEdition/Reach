@@ -8,6 +8,10 @@
 #include "omaha\interface\components\screen_pipe_component.h"
 #include "omaha\memory\static_arrays.h"
 #include "omaha\tag_files\tag_groups.h"
+#include "omaha\cseries\cseries.h"
+#include "omaha\game\player_configuration.h"
+#include "omaha\interface\cui\properties\cui_string_id_property.h"
+#include "omaha\math\color_math.h"
 
 /* ---------- constants */
 
@@ -40,6 +44,154 @@ public:
     void set_driving_controller_index(c_enum<e_controller_index, short, k_no_controller, k_any_controller> driving_controller_index)
     {
         m_driving_controller_index = driving_controller_index;
+    }
+
+
+    void get_player_primary_model_tint_color(argb_color * out_color) const
+    {
+        *out_color = m_player_primary_model_tint_color;
+    }
+
+    void get_player_secondary_model_tint_color(argb_color * out_color) const
+    {
+        *out_color = m_player_secondary_model_tint_color;
+    }
+
+    void get_player_tertiary_model_tint_color(argb_color * out_color) const
+    {
+        *out_color = m_player_tertiary_model_tint_color;
+    }
+
+    void get_player_quaternary_model_tint_color(argb_color * out_color) const
+    {
+        *out_color = m_player_quaternary_model_tint_color;
+    }
+
+    s_player_configuration const * get_player_configuration(void) const
+    {
+        return &m_player_configuration;
+    }
+
+    long get_item_count(void) const
+    {
+        return m_item_count;
+    }
+
+    long get_visible_item_count(void) const;
+
+    c_enum<e_state, unsigned char, 0, k_state_count> get_current_state(void) const
+    {
+        return c_enum<e_state, unsigned char, 0, k_state_count>(static_cast<e_state>(m_current_item_index));
+    }
+
+    s_tag_reference get_current_sound_reference(void) const
+    {
+        return m_current_sound_reference;
+    }
+
+    c_cui_string_id get_item_name(long index) const
+    {
+        return c_cui_string_id(m_items[index].name);
+    }
+
+    long get_item_value(long index) const
+    {
+        return m_items[index].value;
+    }
+
+    c_enum<e_state, unsigned char, 0, k_state_count> get_item_bonus_type(long index) const
+    {
+        return c_enum<e_state, unsigned char, 0, k_state_count>(*reinterpret_cast<e_state const *>(&m_items[index].bonus_type));
+    }
+
+    long get_commendation_count(void) const
+    {
+        return m_commendation_count;
+    }
+
+    c_cui_string_id get_commendation_name(long index) const
+    {
+        return c_cui_string_id(m_commendations[index].name);
+    }
+
+    long get_commendation_previous_value(long index) const
+    {
+        return m_commendations[index].previous_value;
+    }
+
+    long get_commendation_new_value(long index) const
+    {
+        return m_commendations[index].new_value;
+    }
+
+    long get_challenge_count(void) const
+    {
+        return m_challenge_count;
+    }
+
+    c_cui_string_id get_challenge_name(long index) const
+    {
+        return c_cui_string_id(m_challenges[index].name);
+    }
+
+    long get_challenge_value(long index) const
+    {
+        return m_challenges[index].value;
+    }
+
+    long get_achievements_count(void) const
+    {
+        return m_achievements_count;
+    }
+
+    long get_cookies_total(void) const
+    {
+        return m_cookies_total;
+    }
+
+    long get_cookies_previous_value(void) const
+    {
+        return m_cookies_previous_value;
+    }
+
+    long get_cookies_new_value(void) const
+    {
+        return m_cookies_new_value;
+    }
+
+    long get_credits_previous_value(void) const
+    {
+        return m_credits_previous_value;
+    }
+
+    long get_credits_new_value(void) const
+    {
+        return m_credits_new_value;
+    }
+
+    c_cui_string_id get_went_to_next_item_event_name(void) const
+    {
+        return c_cui_string_id(m_went_to_next_item_event_name);
+    }
+
+    c_cui_string_id get_rank_increased_event_name(void) const
+    {
+        return c_cui_string_id(m_rank_increased_event_name);
+    }
+
+    c_cui_string_id get_subrank_increased_event_name(void) const
+    {
+        return c_cui_string_id(m_subrank_increased_event_name);
+    }
+
+    bool is_complete(void) const
+    {
+        return m_complete;
+    }
+
+    s_tag_reference get_counting_sound_reference(void) const
+    {
+        return m_counting_sound_reference;
     }
 
 private:
@@ -88,6 +240,22 @@ private:
     long m_credits_new_value;
     unsigned long m_last_update_time;
     e_controller_index m_driving_controller_index;
+    bool m_test_mode;
+    bool m_skip_animation;
+    bool m_complete;
+    s_tag_reference m_counting_sound_reference;
+    s_tag_reference m_current_sound_reference;
+    bool m_go_to_next_item;
+    bool m_skip_to_end;
+    long m_went_to_next_item_event_name;
+    long m_rank_increased_event_name;
+    long m_subrank_increased_event_name;
+    long m_challenge_completed_event_name;
+    s_player_configuration m_player_configuration;
+    argb_color m_player_primary_model_tint_color;
+    argb_color m_player_secondary_model_tint_color;
+    argb_color m_player_tertiary_model_tint_color;
+    argb_color m_player_quaternary_model_tint_color;
 };
 
 class c_exit_experience_pipe_component :
@@ -119,6 +287,11 @@ private:
 };
 
 /* ---------- prototypes */
+
+inline long c_exit_experience_pipe::get_visible_item_count(void) const
+{
+    return int_min(m_visible_item_count, m_item_count);
+}
 
 /* ---------- globals */
 

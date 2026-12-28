@@ -36,6 +36,7 @@ extern void render_method_submit_data(
     long context,
     shader_context_function context_interface);
 extern void render_method_submit_valid(bool valid);
+extern void render_method_submit_invalidate_cache(void);
 extern bool render_method_submit_set_texture(long sampler_index, long bitmap_tag_index, long bitmap_index);
 
 /* ---------- globals */

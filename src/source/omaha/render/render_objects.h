@@ -18,6 +18,7 @@ enum e_object_entry_point_flags
     k_object_entry_point_flag_count = 8,
 };
 
+#ifndef __RENDER_MESH_H__
 enum e_pass
 {
     _pass_albedo = 0,
@@ -27,6 +28,7 @@ enum e_pass
     _pass_shadow_generate = 6,
     _pass_water = 11,
 };
+#endif
 
 enum e_output_user_index;
 

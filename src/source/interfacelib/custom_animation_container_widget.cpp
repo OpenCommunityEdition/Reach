@@ -2,7 +2,57 @@
 
 #include "interfacelib\custom_animation_container_widget.h"
 
+#include "core\corelib\cseries\cseries_macros.h"
+#include "omaha\interface\cui\animation\cui_component_animation.h"
+#include "omaha\interface\cui\cui_component_description.h"
+#include "omaha\interface\cui\properties\cui_bool_property.h"
+#include "omaha\interface\cui\properties\cui_long_property.h"
+
 /* ---------- constants */
+
+enum
+{
+    k_cui_component_type_custom_animation_container_widget = 0x00100033,
+    k_cui_component_type_flags_custom_animation_container_widget = 0x0000001E,
+
+    k_cui_property_trigger_on_action = 0x000E0656,
+    k_cui_property_trigger_on_animation_name = 0x000E0658,
+    k_cui_property_trigger_on_allow_looping = 0x000E0657,
+    k_cui_property_trigger_on_finish_on_stop = 0x000E065A,
+    k_cui_property_trigger_on_auto_stop = 0x000E0659,
+
+    k_cui_property_trigger_off_action = 0x000E0651,
+    k_cui_property_trigger_off_animation_name = 0x000E0653,
+    k_cui_property_trigger_off_allow_looping = 0x000E0652,
+    k_cui_property_trigger_off_finish_on_stop = 0x000E0655,
+    k_cui_property_trigger_off_auto_stop = 0x000E0654,
+
+    k_cui_property_trigger = 0x000E0650,
+    k_cui_property_flags_default = 3,
+
+    k_string_id_invalid = -1,
+    k_string_id_empty_string = 0,
+};
+
+enum e_custom_animation_container_widget_flags
+{
+    _custom_animation_container_widget_flag_trigger_on_allow_looping = 8,
+    _custom_animation_container_widget_flag_trigger_on_auto_stop = 9,
+    _custom_animation_container_widget_flag_trigger_on_finish_on_stop = 10,
+    _custom_animation_container_widget_flag_trigger_off_allow_looping = 11,
+    _custom_animation_container_widget_flag_trigger_off_auto_stop = 12,
+    _custom_animation_container_widget_flag_trigger_off_finish_on_stop = 13,
+    _custom_animation_container_widget_flag_trigger = 14,
+    _custom_animation_container_widget_flag_trigger_changed = 15,
+};
+
+static c_cui_long_property_enum_table::s_entry const k_trigger_action_enum_table_entries[] =
+{
+    { c_custom_animation_container_widget::_trigger_action_start, k_string_id_invalid },
+    { c_custom_animation_container_widget::_trigger_action_restart, k_string_id_invalid },
+    { c_custom_animation_container_widget::_trigger_action_start_or_restart, k_string_id_invalid },
+    { c_custom_animation_container_widget::_trigger_action_finish, k_string_id_invalid },
+};
 
 /* ---------- definitions */
 
@@ -10,405 +60,388 @@
 
 /* ---------- globals */
 
+s_cui_component_description const
+    c_cui_class_component_description<c_custom_animation_container_widget>::g_instance =
+{
+    const_cast<s_cui_component_description *>(c_cui_class_component_description<c_cui_container_widget>::get()),
+    k_cui_component_type_custom_animation_container_widget,
+    k_cui_component_type_flags_custom_animation_container_widget,
+    &cui_component_create<c_custom_animation_container_widget>,
+    &cui_component_clone<c_custom_animation_container_widget>,
+    &cui_component_destroy,
+};
+
+static c_cui_long_property_enum_table g_trigger_action_enum_table(
+    k_trigger_action_enum_table_entries,
+    NUMBEROF(k_trigger_action_enum_table_entries));
+
+static s_cui_object_property_table_entry g_custom_animation_container_widget_properties[] =
+{
+    {
+        { k_cui_property_trigger_on_action, _cui_property_type_long, k_cui_property_flags_default, &g_trigger_action_enum_table },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_custom_animation_container_widget,
+            c_custom_animation_container_widget::t_trigger_action,
+            &c_custom_animation_container_widget::get_trigger_on_action>,
+        cui_set_scalar_property_by_value<
+            c_custom_animation_container_widget,
+            c_custom_animation_container_widget::t_trigger_action,
+            &c_custom_animation_container_widget::set_trigger_on_action>,
+    },
+    {
+        { k_cui_property_trigger_on_animation_name, _cui_property_type_string_id, k_cui_property_flags_default, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_custom_animation_container_widget,
+            c_cui_string_id,
+            &c_custom_animation_container_widget::get_trigger_on_animation_name>,
+        cui_set_scalar_property_by_value<
+            c_custom_animation_container_widget,
+            c_cui_string_id,
+            &c_custom_animation_container_widget::set_trigger_on_animation_name>,
+    },
+    {
+        { k_cui_property_trigger_on_allow_looping, _cui_property_type_bool, k_cui_property_flags_default, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_custom_animation_container_widget,
+            bool,
+            &c_custom_animation_container_widget::get_trigger_on_allow_looping>,
+        cui_set_scalar_property_by_value<
+            c_custom_animation_container_widget,
+            bool,
+            &c_custom_animation_container_widget::set_trigger_on_allow_looping>,
+    },
+    {
+        { k_cui_property_trigger_on_finish_on_stop, _cui_property_type_bool, k_cui_property_flags_default, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_custom_animation_container_widget,
+            bool,
+            &c_custom_animation_container_widget::get_trigger_on_finish_on_stop>,
+        cui_set_scalar_property_by_value<
+            c_custom_animation_container_widget,
+            bool,
+            &c_custom_animation_container_widget::set_trigger_on_finish_on_stop>,
+    },
+    {
+        { k_cui_property_trigger_on_auto_stop, _cui_property_type_bool, k_cui_property_flags_default, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_custom_animation_container_widget,
+            bool,
+            &c_custom_animation_container_widget::get_trigger_on_auto_stop>,
+        cui_set_scalar_property_by_value<
+            c_custom_animation_container_widget,
+            bool,
+            &c_custom_animation_container_widget::set_trigger_on_auto_stop>,
+    },
+    {
+        { k_cui_property_trigger_off_action, _cui_property_type_long, k_cui_property_flags_default, &g_trigger_action_enum_table },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_custom_animation_container_widget,
+            c_custom_animation_container_widget::t_trigger_action,
+            &c_custom_animation_container_widget::get_trigger_off_action>,
+        cui_set_scalar_property_by_value<
+            c_custom_animation_container_widget,
+            c_custom_animation_container_widget::t_trigger_action,
+            &c_custom_animation_container_widget::set_trigger_off_action>,
+    },
+    {
+        { k_cui_property_trigger_off_animation_name, _cui_property_type_string_id, k_cui_property_flags_default, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_custom_animation_container_widget,
+            c_cui_string_id,
+            &c_custom_animation_container_widget::get_trigger_off_animation_name>,
+        cui_set_scalar_property_by_value<
+            c_custom_animation_container_widget,
+            c_cui_string_id,
+            &c_custom_animation_container_widget::set_trigger_off_animation_name>,
+    },
+    {
+        { k_cui_property_trigger_off_allow_looping, _cui_property_type_bool, k_cui_property_flags_default, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_custom_animation_container_widget,
+            bool,
+            &c_custom_animation_container_widget::get_trigger_off_allow_looping>,
+        cui_set_scalar_property_by_value<
+            c_custom_animation_container_widget,
+            bool,
+            &c_custom_animation_container_widget::set_trigger_off_allow_looping>,
+    },
+    {
+        { k_cui_property_trigger_off_finish_on_stop, _cui_property_type_bool, k_cui_property_flags_default, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_custom_animation_container_widget,
+            bool,
+            &c_custom_animation_container_widget::get_trigger_off_finish_on_stop>,
+        cui_set_scalar_property_by_value<
+            c_custom_animation_container_widget,
+            bool,
+            &c_custom_animation_container_widget::set_trigger_off_finish_on_stop>,
+    },
+    {
+        { k_cui_property_trigger_off_auto_stop, _cui_property_type_bool, k_cui_property_flags_default, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_custom_animation_container_widget,
+            bool,
+            &c_custom_animation_container_widget::get_trigger_off_auto_stop>,
+        cui_set_scalar_property_by_value<
+            c_custom_animation_container_widget,
+            bool,
+            &c_custom_animation_container_widget::set_trigger_off_auto_stop>,
+    },
+    {
+        { k_cui_property_trigger, _cui_property_type_bool, k_cui_property_flags_default, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_custom_animation_container_widget,
+            bool,
+            &c_custom_animation_container_widget::get_trigger>,
+        cui_set_scalar_property_by_value<
+            c_custom_animation_container_widget,
+            bool,
+            &c_custom_animation_container_widget::set_trigger>,
+    },
+};
+
+c_cui_object_property_table
+    c_cui_class_property_table<c_custom_animation_container_widget>::g_instance(
+        c_cui_class_property_table<c_cui_container_widget>::get_instance(),
+        g_custom_animation_container_widget_properties,
+        NUMBEROF(g_custom_animation_container_widget_properties));
+
 /* ---------- public code */
+
+c_custom_animation_container_widget::c_custom_animation_container_widget(void) :
+    c_cui_container_widget(
+        c_cui_class_component_description<c_custom_animation_container_widget>::get(),
+        c_cui_class_property_table<c_custom_animation_container_widget>::get_instance(),
+        FLAG(_custom_animation_container_widget_flag_trigger_on_allow_looping) |
+        FLAG(_custom_animation_container_widget_flag_trigger_on_auto_stop) |
+        FLAG(_custom_animation_container_widget_flag_trigger_on_finish_on_stop) |
+        FLAG(_custom_animation_container_widget_flag_trigger_off_allow_looping) |
+        FLAG(_custom_animation_container_widget_flag_trigger_off_auto_stop) |
+        FLAG(_custom_animation_container_widget_flag_trigger_off_finish_on_stop)),
+    m_trigger_on_action(_trigger_action_start),
+    m_trigger_off_action(_trigger_action_start),
+    m_trigger_on_animation_name(k_string_id_invalid),
+    m_trigger_off_animation_name(k_string_id_invalid)
+{
+}
+
+c_custom_animation_container_widget::c_custom_animation_container_widget(
+    c_custom_animation_container_widget const & other) :
+    c_cui_container_widget(other),
+    m_trigger_on_action(other.m_trigger_on_action),
+    m_trigger_off_action(other.m_trigger_off_action),
+    m_trigger_on_animation_name(other.m_trigger_on_animation_name),
+    m_trigger_off_animation_name(other.m_trigger_off_animation_name)
+{
+}
+
+c_custom_animation_container_widget::t_trigger_action c_custom_animation_container_widget::get_trigger_on_action(void) const
+{
+    return t_trigger_action(m_trigger_on_action);
+}
+
+void c_custom_animation_container_widget::set_trigger_on_action(t_trigger_action action)
+{
+    m_trigger_on_action = action;
+}
+
+c_cui_string_id c_custom_animation_container_widget::get_trigger_on_animation_name(void) const
+{
+    return c_cui_string_id(m_trigger_on_animation_name);
+}
+
+void c_custom_animation_container_widget::set_trigger_on_animation_name(c_cui_string_id animation_name)
+{
+    m_trigger_on_animation_name = animation_name;
+}
+
+bool c_custom_animation_container_widget::get_trigger_on_allow_looping(void) const
+{
+    return test_flag(_custom_animation_container_widget_flag_trigger_on_allow_looping);
+}
+
+void c_custom_animation_container_widget::set_trigger_on_allow_looping(bool allow_looping)
+{
+    set_flag(_custom_animation_container_widget_flag_trigger_on_allow_looping, allow_looping);
+}
+
+bool c_custom_animation_container_widget::get_trigger_on_finish_on_stop(void) const
+{
+    return test_flag(_custom_animation_container_widget_flag_trigger_on_finish_on_stop);
+}
+
+void c_custom_animation_container_widget::set_trigger_on_finish_on_stop(bool finish_on_stop)
+{
+    set_flag(_custom_animation_container_widget_flag_trigger_on_finish_on_stop, finish_on_stop);
+}
+
+bool c_custom_animation_container_widget::get_trigger_on_auto_stop(void) const
+{
+    return test_flag(_custom_animation_container_widget_flag_trigger_on_auto_stop);
+}
+
+void c_custom_animation_container_widget::set_trigger_on_auto_stop(bool auto_stop)
+{
+    set_flag(_custom_animation_container_widget_flag_trigger_on_auto_stop, auto_stop);
+}
+
+c_custom_animation_container_widget::t_trigger_action c_custom_animation_container_widget::get_trigger_off_action(void) const
+{
+    return t_trigger_action(m_trigger_off_action);
+}
+
+void c_custom_animation_container_widget::set_trigger_off_action(t_trigger_action action)
+{
+    m_trigger_off_action = action;
+}
+
+c_cui_string_id c_custom_animation_container_widget::get_trigger_off_animation_name(void) const
+{
+    return c_cui_string_id(m_trigger_off_animation_name);
+}
+
+void c_custom_animation_container_widget::set_trigger_off_animation_name(c_cui_string_id animation_name)
+{
+    m_trigger_off_animation_name = animation_name;
+}
+
+bool c_custom_animation_container_widget::get_trigger_off_allow_looping(void) const
+{
+    return test_flag(_custom_animation_container_widget_flag_trigger_off_allow_looping);
+}
+
+void c_custom_animation_container_widget::set_trigger_off_allow_looping(bool allow_looping)
+{
+    set_flag(_custom_animation_container_widget_flag_trigger_off_allow_looping, allow_looping);
+}
+
+bool c_custom_animation_container_widget::get_trigger_off_finish_on_stop(void) const
+{
+    return test_flag(_custom_animation_container_widget_flag_trigger_off_finish_on_stop);
+}
+
+void c_custom_animation_container_widget::set_trigger_off_finish_on_stop(bool finish_on_stop)
+{
+    set_flag(_custom_animation_container_widget_flag_trigger_off_finish_on_stop, finish_on_stop);
+}
+
+bool c_custom_animation_container_widget::get_trigger_off_auto_stop(void) const
+{
+    return test_flag(_custom_animation_container_widget_flag_trigger_off_auto_stop);
+}
+
+void c_custom_animation_container_widget::set_trigger_off_auto_stop(bool auto_stop)
+{
+    set_flag(_custom_animation_container_widget_flag_trigger_off_auto_stop, auto_stop);
+}
+
+bool c_custom_animation_container_widget::get_trigger(void) const
+{
+    return test_flag(_custom_animation_container_widget_flag_trigger);
+}
+
+void c_custom_animation_container_widget::set_trigger(bool trigger)
+{
+    bool previous_trigger = get_trigger();
+    set_flag(_custom_animation_container_widget_flag_trigger, trigger);
+    set_trigger_changed(trigger != previous_trigger);
+}
 
 /* ---------- private code */
 
-/* ---------- reverse engineering */
-
-// public: static int const c_enum_no_init<enum c_custom_animation_container_widget::e_trigger_action, char, 0, 4, struct s_default_enum_string_resolver>::k_minimum_value; // "?k_minimum_value@?$c_enum_no_init@W4e_trigger_action@c_custom_animation_container_widget@@D$0A@$03Us_default_enum_string_resolver@@@@2HB"
-// public: static enum c_custom_animation_container_widget::e_trigger_action const c_enum_no_init<enum c_custom_animation_container_widget::e_trigger_action, char, 0, 4, struct s_default_enum_string_resolver>::k_maximum_value_plus_one; // "?k_maximum_value_plus_one@?$c_enum_no_init@W4e_trigger_action@c_custom_animation_container_widget@@D$0A@$03Us_default_enum_string_resolver@@@@2W4e_trigger_action@c_custom_animation_container_widget@@B"
-// private: static struct s_cui_component_description const c_cui_class_component_description<class c_custom_animation_container_widget>::g_instance; // "?g_instance@?$c_cui_class_component_description@Vc_custom_animation_container_widget@@@@0Us_cui_component_description@@B"
-// private: static class c_cui_object_property_table c_cui_class_property_table<class c_custom_animation_container_widget>::g_instance; // "?g_instance@?$c_cui_class_property_table@Vc_custom_animation_container_widget@@@@0Vc_cui_object_property_table@@A"
-
-// public: c_custom_animation_container_widget::c_custom_animation_container_widget(void);
-// merged_84A762A0;
-// public: virtual c_custom_animation_container_widget::~c_custom_animation_container_widget(void);
-// public: void c_custom_animation_container_widget::set_trigger(bool);
-// public: bool c_custom_animation_container_widget::get_trigger(void) const;
-// private: void c_custom_animation_container_widget::set_trigger_changed(bool);
-// protected: virtual void c_custom_animation_container_widget::do_initialize(class c_cui_update_context *);
-// protected: virtual void c_custom_animation_container_widget::do_update(class c_cui_update_context *);
-// private: bool c_custom_animation_container_widget::get_trigger_changed(void) const;
-// private: void c_custom_animation_container_widget::execute_play_action(enum c_custom_animation_container_widget::e_trigger_action, long, bool, bool);
-// private: void c_custom_animation_container_widget::execute_stop_action(long, bool);
-// private: void c_custom_animation_container_widget::update_animation_state(void);
-// public: bool c_custom_animation_container_widget::get_trigger_on_allow_looping(void) const;
-// public: bool c_custom_animation_container_widget::get_trigger_on_finish_on_stop(void) const;
-// public: bool c_custom_animation_container_widget::get_trigger_on_auto_stop(void) const;
-// public: bool c_custom_animation_container_widget::get_trigger_off_allow_looping(void) const;
-// public: bool c_custom_animation_container_widget::get_trigger_off_finish_on_stop(void) const;
-// public: bool c_custom_animation_container_widget::get_trigger_off_auto_stop(void) const;
-// public: static class c_cui_object_property_table * c_cui_class_property_table<class c_custom_animation_container_widget>::get_instance(void);
-// ??$cui_get_scalar_property_by_return_value@Vc_custom_animation_container_widget@@V?$c_enum@W4e_trigger_action@c_custom_animation_container_widget@@D$0A@$03Us_default_enum_string_resolver@@@@$1?get_trigger_on_action@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// public: class c_enum<enum c_custom_animation_container_widget::e_trigger_action, char, 0, 4, struct s_default_enum_string_resolver> c_custom_animation_container_widget::get_trigger_on_action(void) const;
-// public: c_enum<enum c_custom_animation_container_widget::e_trigger_action, char, 0, 4, struct s_default_enum_string_resolver>::c_enum<enum c_custom_animation_container_widget::e_trigger_action, char, 0, 4, struct s_default_enum_string_resolver>(enum c_custom_animation_container_widget::e_trigger_action);
-// bool cui_set_scalar_property_by_value<class c_custom_animation_container_widget, class c_enum<enum c_custom_animation_container_widget::e_trigger_action, char, 0, 4, struct s_default_enum_string_resolver>, void & (c_custom_animation_container_widget::set_trigger_on_action::*)(class c_enum<enum c_custom_animation_container_widget::e_trigger_action, char, 0, 4, struct s_default_enum_string_resolver>)>(void *, long, struct s_cui_property_value const *);
-// public: void c_custom_animation_container_widget::set_trigger_on_action(class c_enum<enum c_custom_animation_container_widget::e_trigger_action, char, 0, 4, struct s_default_enum_string_resolver>);
-// public: enum c_custom_animation_container_widget::e_trigger_action c_enum_no_init<enum c_custom_animation_container_widget::e_trigger_action, char, 0, 4, struct s_default_enum_string_resolver>::operator enum c_custom_animation_container_widget::e_trigger_action(void) const;
-// ??$cui_get_scalar_property_by_return_value@Vc_custom_animation_container_widget@@Vc_cui_string_id@@$1?get_trigger_on_animation_name@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// public: class c_cui_string_id c_custom_animation_container_widget::get_trigger_on_animation_name(void) const;
-// bool cui_set_scalar_property_by_value<class c_custom_animation_container_widget, class c_cui_string_id, void & (c_custom_animation_container_widget::set_trigger_on_animation_name::*)(class c_cui_string_id)>(void *, long, struct s_cui_property_value const *);
-// public: void c_custom_animation_container_widget::set_trigger_on_animation_name(class c_cui_string_id);
-// bool cui_get_scalar_property_by_return_value<class c_custom_animation_container_widget, bool, bool & (c_custom_animation_container_widget::get_trigger_on_allow_looping::*)(void)>(void const *, long, struct s_cui_property_value *);
-// bool cui_set_scalar_property_by_value<class c_custom_animation_container_widget, bool, void & (c_custom_animation_container_widget::set_trigger_on_allow_looping::*)(bool)>(void *, long, struct s_cui_property_value const *);
-// public: void c_custom_animation_container_widget::set_trigger_on_allow_looping(bool);
-// bool cui_get_scalar_property_by_return_value<class c_custom_animation_container_widget, bool, bool & (c_custom_animation_container_widget::get_trigger_on_finish_on_stop::*)(void)>(void const *, long, struct s_cui_property_value *);
-// bool cui_set_scalar_property_by_value<class c_custom_animation_container_widget, bool, void & (c_custom_animation_container_widget::set_trigger_on_finish_on_stop::*)(bool)>(void *, long, struct s_cui_property_value const *);
-// public: void c_custom_animation_container_widget::set_trigger_on_finish_on_stop(bool);
-// bool cui_get_scalar_property_by_return_value<class c_custom_animation_container_widget, bool, bool & (c_custom_animation_container_widget::get_trigger_on_auto_stop::*)(void)>(void const *, long, struct s_cui_property_value *);
-// bool cui_set_scalar_property_by_value<class c_custom_animation_container_widget, bool, void & (c_custom_animation_container_widget::set_trigger_on_auto_stop::*)(bool)>(void *, long, struct s_cui_property_value const *);
-// public: void c_custom_animation_container_widget::set_trigger_on_auto_stop(bool);
-// ??$cui_get_scalar_property_by_return_value@Vc_custom_animation_container_widget@@V?$c_enum@W4e_trigger_action@c_custom_animation_container_widget@@D$0A@$03Us_default_enum_string_resolver@@@@$1?get_trigger_off_action@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// public: class c_enum<enum c_custom_animation_container_widget::e_trigger_action, char, 0, 4, struct s_default_enum_string_resolver> c_custom_animation_container_widget::get_trigger_off_action(void) const;
-// bool cui_set_scalar_property_by_value<class c_custom_animation_container_widget, class c_enum<enum c_custom_animation_container_widget::e_trigger_action, char, 0, 4, struct s_default_enum_string_resolver>, void & (c_custom_animation_container_widget::set_trigger_off_action::*)(class c_enum<enum c_custom_animation_container_widget::e_trigger_action, char, 0, 4, struct s_default_enum_string_resolver>)>(void *, long, struct s_cui_property_value const *);
-// public: void c_custom_animation_container_widget::set_trigger_off_action(class c_enum<enum c_custom_animation_container_widget::e_trigger_action, char, 0, 4, struct s_default_enum_string_resolver>);
-// ??$cui_get_scalar_property_by_return_value@Vc_custom_animation_container_widget@@Vc_cui_string_id@@$1?get_trigger_off_animation_name@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// public: class c_cui_string_id c_custom_animation_container_widget::get_trigger_off_animation_name(void) const;
-// bool cui_set_scalar_property_by_value<class c_custom_animation_container_widget, class c_cui_string_id, void & (c_custom_animation_container_widget::set_trigger_off_animation_name::*)(class c_cui_string_id)>(void *, long, struct s_cui_property_value const *);
-// public: void c_custom_animation_container_widget::set_trigger_off_animation_name(class c_cui_string_id);
-// bool cui_get_scalar_property_by_return_value<class c_custom_animation_container_widget, bool, bool & (c_custom_animation_container_widget::get_trigger_off_allow_looping::*)(void)>(void const *, long, struct s_cui_property_value *);
-// bool cui_set_scalar_property_by_value<class c_custom_animation_container_widget, bool, void & (c_custom_animation_container_widget::set_trigger_off_allow_looping::*)(bool)>(void *, long, struct s_cui_property_value const *);
-// public: void c_custom_animation_container_widget::set_trigger_off_allow_looping(bool);
-// bool cui_get_scalar_property_by_return_value<class c_custom_animation_container_widget, bool, bool & (c_custom_animation_container_widget::get_trigger_off_finish_on_stop::*)(void)>(void const *, long, struct s_cui_property_value *);
-// bool cui_set_scalar_property_by_value<class c_custom_animation_container_widget, bool, void & (c_custom_animation_container_widget::set_trigger_off_finish_on_stop::*)(bool)>(void *, long, struct s_cui_property_value const *);
-// public: void c_custom_animation_container_widget::set_trigger_off_finish_on_stop(bool);
-// bool cui_get_scalar_property_by_return_value<class c_custom_animation_container_widget, bool, bool & (c_custom_animation_container_widget::get_trigger_off_auto_stop::*)(void)>(void const *, long, struct s_cui_property_value *);
-// bool cui_set_scalar_property_by_value<class c_custom_animation_container_widget, bool, void & (c_custom_animation_container_widget::set_trigger_off_auto_stop::*)(bool)>(void *, long, struct s_cui_property_value const *);
-// public: void c_custom_animation_container_widget::set_trigger_off_auto_stop(bool);
-// bool cui_get_scalar_property_by_return_value<class c_custom_animation_container_widget, bool, bool & (c_custom_animation_container_widget::get_trigger::*)(void)>(void const *, long, struct s_cui_property_value *);
-// bool cui_set_scalar_property_by_value<class c_custom_animation_container_widget, bool, void & (c_custom_animation_container_widget::set_trigger::*)(bool)>(void *, long, struct s_cui_property_value const *);
-// public: c_enum<enum c_custom_animation_container_widget::e_trigger_action, char, 0, 4, struct s_default_enum_string_resolver>::c_enum<enum c_custom_animation_container_widget::e_trigger_action, char, 0, 4, struct s_default_enum_string_resolver>(void);
-// void cui_property_value_set<enum c_custom_animation_container_widget::e_trigger_action, char, 0, 4, struct s_default_enum_string_resolver>(struct s_cui_property_value *, class c_enum<enum c_custom_animation_container_widget::e_trigger_action, char, 0, 4, struct s_default_enum_string_resolver> const &);
-// bool cui_property_value_get<enum c_custom_animation_container_widget::e_trigger_action, char, 0, 4, struct s_default_enum_string_resolver>(struct s_cui_property_value const *, class c_enum<enum c_custom_animation_container_widget::e_trigger_action, char, 0, 4, struct s_default_enum_string_resolver> *);
-// public: bool c_enum_no_init<enum c_custom_animation_container_widget::e_trigger_action, char, 0, 4, struct s_default_enum_string_resolver>::in_range(void) const;
-// class c_cui_component * cui_component_create<class c_custom_animation_container_widget>(void);
-// class c_cui_component * cui_component_clone<class c_custom_animation_container_widget>(class c_cui_component const *);
-// public: c_custom_animation_container_widget::c_custom_animation_container_widget(class c_custom_animation_container_widget const &);
-// void g_trigger_action_enum_table::`dynamic atexit destructor'(void);
-
-//public: c_custom_animation_container_widget::c_custom_animation_container_widget(void)
-//{
-//    mangled_ppc("??0c_custom_animation_container_widget@@QAA@XZ");
-//};
-
-//merged_84A762A0
-//{
-//    mangled_ppc("merged_84A762A0");
-//};
-
-//public: virtual c_custom_animation_container_widget::~c_custom_animation_container_widget(void)
-//{
-//    mangled_ppc("??1c_custom_animation_container_widget@@UAA@XZ");
-//};
-
-//public: void c_custom_animation_container_widget::set_trigger(bool)
-//{
-//    mangled_ppc("?set_trigger@c_custom_animation_container_widget@@QAAX_N@Z");
-//};
-
-//public: bool c_custom_animation_container_widget::get_trigger(void) const
-//{
-//    mangled_ppc("?get_trigger@c_custom_animation_container_widget@@QBA_NXZ");
-//};
-
-//private: void c_custom_animation_container_widget::set_trigger_changed(bool)
-//{
-//    mangled_ppc("?set_trigger_changed@c_custom_animation_container_widget@@AAAX_N@Z");
-//};
-
-//protected: virtual void c_custom_animation_container_widget::do_initialize(class c_cui_update_context *)
-//{
-//    mangled_ppc("?do_initialize@c_custom_animation_container_widget@@MAAXPAVc_cui_update_context@@@Z");
-//};
-
-//protected: virtual void c_custom_animation_container_widget::do_update(class c_cui_update_context *)
-//{
-//    mangled_ppc("?do_update@c_custom_animation_container_widget@@MAAXPAVc_cui_update_context@@@Z");
-//};
-
-//private: bool c_custom_animation_container_widget::get_trigger_changed(void) const
-//{
-//    mangled_ppc("?get_trigger_changed@c_custom_animation_container_widget@@ABA_NXZ");
-//};
-
-//private: void c_custom_animation_container_widget::execute_play_action(enum c_custom_animation_container_widget::e_trigger_action, long, bool, bool)
-//{
-//    mangled_ppc("?execute_play_action@c_custom_animation_container_widget@@AAAXW4e_trigger_action@1@J_N1@Z");
-//};
-
-//private: void c_custom_animation_container_widget::execute_stop_action(long, bool)
-//{
-//    mangled_ppc("?execute_stop_action@c_custom_animation_container_widget@@AAAXJ_N@Z");
-//};
-
-//private: void c_custom_animation_container_widget::update_animation_state(void)
-//{
-//    mangled_ppc("?update_animation_state@c_custom_animation_container_widget@@AAAXXZ");
-//};
-
-//public: bool c_custom_animation_container_widget::get_trigger_on_allow_looping(void) const
-//{
-//    mangled_ppc("?get_trigger_on_allow_looping@c_custom_animation_container_widget@@QBA_NXZ");
-//};
-
-//public: bool c_custom_animation_container_widget::get_trigger_on_finish_on_stop(void) const
-//{
-//    mangled_ppc("?get_trigger_on_finish_on_stop@c_custom_animation_container_widget@@QBA_NXZ");
-//};
-
-//public: bool c_custom_animation_container_widget::get_trigger_on_auto_stop(void) const
-//{
-//    mangled_ppc("?get_trigger_on_auto_stop@c_custom_animation_container_widget@@QBA_NXZ");
-//};
-
-//public: bool c_custom_animation_container_widget::get_trigger_off_allow_looping(void) const
-//{
-//    mangled_ppc("?get_trigger_off_allow_looping@c_custom_animation_container_widget@@QBA_NXZ");
-//};
-
-//public: bool c_custom_animation_container_widget::get_trigger_off_finish_on_stop(void) const
-//{
-//    mangled_ppc("?get_trigger_off_finish_on_stop@c_custom_animation_container_widget@@QBA_NXZ");
-//};
-
-//public: bool c_custom_animation_container_widget::get_trigger_off_auto_stop(void) const
-//{
-//    mangled_ppc("?get_trigger_off_auto_stop@c_custom_animation_container_widget@@QBA_NXZ");
-//};
-
-//public: static class c_cui_object_property_table * c_cui_class_property_table<class c_custom_animation_container_widget>::get_instance(void)
-//{
-//    mangled_ppc("?get_instance@?$c_cui_class_property_table@Vc_custom_animation_container_widget@@@@SAPAVc_cui_object_property_table@@XZ");
-//};
-
-//??$cui_get_scalar_property_by_return_value@Vc_custom_animation_container_widget@@V?$c_enum@W4e_trigger_action@c_custom_animation_container_widget@@D$0A@$03Us_default_enum_string_resolver@@@@$1?get_trigger_on_action@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_custom_animation_container_widget@@V?$c_enum@W4e_trigger_action@c_custom_animation_container_widget@@D$0A@$03Us_default_enum_string_resolver@@@@$1?get_trigger_on_action@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_enum<enum c_custom_animation_container_widget::e_trigger_action, char, 0, 4, struct s_default_enum_string_resolver> c_custom_animation_container_widget::get_trigger_on_action(void) const
-//{
-//    mangled_ppc("?get_trigger_on_action@c_custom_animation_container_widget@@QBA?AV?$c_enum@W4e_trigger_action@c_custom_animation_container_widget@@D$0A@$03Us_default_enum_string_resolver@@@@XZ");
-//};
-
-//public: c_enum<enum c_custom_animation_container_widget::e_trigger_action, char, 0, 4, struct s_default_enum_string_resolver>::c_enum<enum c_custom_animation_container_widget::e_trigger_action, char, 0, 4, struct s_default_enum_string_resolver>(enum c_custom_animation_container_widget::e_trigger_action)
-//{
-//    mangled_ppc("??0?$c_enum@W4e_trigger_action@c_custom_animation_container_widget@@D$0A@$03Us_default_enum_string_resolver@@@@QAA@W4e_trigger_action@c_custom_animation_container_widget@@@Z");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_custom_animation_container_widget, class c_enum<enum c_custom_animation_container_widget::e_trigger_action, char, 0, 4, struct s_default_enum_string_resolver>, void & (c_custom_animation_container_widget::set_trigger_on_action::*)(class c_enum<enum c_custom_animation_container_widget::e_trigger_action, char, 0, 4, struct s_default_enum_string_resolver>)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_custom_animation_container_widget@@V?$c_enum@W4e_trigger_action@c_custom_animation_container_widget@@D$0A@$03Us_default_enum_string_resolver@@@@$1?set_trigger_on_action@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_custom_animation_container_widget::set_trigger_on_action(class c_enum<enum c_custom_animation_container_widget::e_trigger_action, char, 0, 4, struct s_default_enum_string_resolver>)
-//{
-//    mangled_ppc("?set_trigger_on_action@c_custom_animation_container_widget@@QAAXV?$c_enum@W4e_trigger_action@c_custom_animation_container_widget@@D$0A@$03Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//public: enum c_custom_animation_container_widget::e_trigger_action c_enum_no_init<enum c_custom_animation_container_widget::e_trigger_action, char, 0, 4, struct s_default_enum_string_resolver>::operator enum c_custom_animation_container_widget::e_trigger_action(void) const
-//{
-//    mangled_ppc("??B?$c_enum_no_init@W4e_trigger_action@c_custom_animation_container_widget@@D$0A@$03Us_default_enum_string_resolver@@@@QBA?AW4e_trigger_action@c_custom_animation_container_widget@@XZ");
-//};
-
-//??$cui_get_scalar_property_by_return_value@Vc_custom_animation_container_widget@@Vc_cui_string_id@@$1?get_trigger_on_animation_name@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_custom_animation_container_widget@@Vc_cui_string_id@@$1?get_trigger_on_animation_name@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_cui_string_id c_custom_animation_container_widget::get_trigger_on_animation_name(void) const
-//{
-//    mangled_ppc("?get_trigger_on_animation_name@c_custom_animation_container_widget@@QBA?AVc_cui_string_id@@XZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_custom_animation_container_widget, class c_cui_string_id, void & (c_custom_animation_container_widget::set_trigger_on_animation_name::*)(class c_cui_string_id)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_custom_animation_container_widget@@Vc_cui_string_id@@$1?set_trigger_on_animation_name@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_custom_animation_container_widget::set_trigger_on_animation_name(class c_cui_string_id)
-//{
-//    mangled_ppc("?set_trigger_on_animation_name@c_custom_animation_container_widget@@QAAXVc_cui_string_id@@@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_custom_animation_container_widget, bool, bool & (c_custom_animation_container_widget::get_trigger_on_allow_looping::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_custom_animation_container_widget@@_N$1?get_trigger_on_allow_looping@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_custom_animation_container_widget, bool, void & (c_custom_animation_container_widget::set_trigger_on_allow_looping::*)(bool)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_custom_animation_container_widget@@_N$1?set_trigger_on_allow_looping@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_custom_animation_container_widget::set_trigger_on_allow_looping(bool)
-//{
-//    mangled_ppc("?set_trigger_on_allow_looping@c_custom_animation_container_widget@@QAAX_N@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_custom_animation_container_widget, bool, bool & (c_custom_animation_container_widget::get_trigger_on_finish_on_stop::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_custom_animation_container_widget@@_N$1?get_trigger_on_finish_on_stop@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_custom_animation_container_widget, bool, void & (c_custom_animation_container_widget::set_trigger_on_finish_on_stop::*)(bool)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_custom_animation_container_widget@@_N$1?set_trigger_on_finish_on_stop@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_custom_animation_container_widget::set_trigger_on_finish_on_stop(bool)
-//{
-//    mangled_ppc("?set_trigger_on_finish_on_stop@c_custom_animation_container_widget@@QAAX_N@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_custom_animation_container_widget, bool, bool & (c_custom_animation_container_widget::get_trigger_on_auto_stop::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_custom_animation_container_widget@@_N$1?get_trigger_on_auto_stop@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_custom_animation_container_widget, bool, void & (c_custom_animation_container_widget::set_trigger_on_auto_stop::*)(bool)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_custom_animation_container_widget@@_N$1?set_trigger_on_auto_stop@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_custom_animation_container_widget::set_trigger_on_auto_stop(bool)
-//{
-//    mangled_ppc("?set_trigger_on_auto_stop@c_custom_animation_container_widget@@QAAX_N@Z");
-//};
-
-//??$cui_get_scalar_property_by_return_value@Vc_custom_animation_container_widget@@V?$c_enum@W4e_trigger_action@c_custom_animation_container_widget@@D$0A@$03Us_default_enum_string_resolver@@@@$1?get_trigger_off_action@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_custom_animation_container_widget@@V?$c_enum@W4e_trigger_action@c_custom_animation_container_widget@@D$0A@$03Us_default_enum_string_resolver@@@@$1?get_trigger_off_action@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_enum<enum c_custom_animation_container_widget::e_trigger_action, char, 0, 4, struct s_default_enum_string_resolver> c_custom_animation_container_widget::get_trigger_off_action(void) const
-//{
-//    mangled_ppc("?get_trigger_off_action@c_custom_animation_container_widget@@QBA?AV?$c_enum@W4e_trigger_action@c_custom_animation_container_widget@@D$0A@$03Us_default_enum_string_resolver@@@@XZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_custom_animation_container_widget, class c_enum<enum c_custom_animation_container_widget::e_trigger_action, char, 0, 4, struct s_default_enum_string_resolver>, void & (c_custom_animation_container_widget::set_trigger_off_action::*)(class c_enum<enum c_custom_animation_container_widget::e_trigger_action, char, 0, 4, struct s_default_enum_string_resolver>)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_custom_animation_container_widget@@V?$c_enum@W4e_trigger_action@c_custom_animation_container_widget@@D$0A@$03Us_default_enum_string_resolver@@@@$1?set_trigger_off_action@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_custom_animation_container_widget::set_trigger_off_action(class c_enum<enum c_custom_animation_container_widget::e_trigger_action, char, 0, 4, struct s_default_enum_string_resolver>)
-//{
-//    mangled_ppc("?set_trigger_off_action@c_custom_animation_container_widget@@QAAXV?$c_enum@W4e_trigger_action@c_custom_animation_container_widget@@D$0A@$03Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//??$cui_get_scalar_property_by_return_value@Vc_custom_animation_container_widget@@Vc_cui_string_id@@$1?get_trigger_off_animation_name@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_custom_animation_container_widget@@Vc_cui_string_id@@$1?get_trigger_off_animation_name@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_cui_string_id c_custom_animation_container_widget::get_trigger_off_animation_name(void) const
-//{
-//    mangled_ppc("?get_trigger_off_animation_name@c_custom_animation_container_widget@@QBA?AVc_cui_string_id@@XZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_custom_animation_container_widget, class c_cui_string_id, void & (c_custom_animation_container_widget::set_trigger_off_animation_name::*)(class c_cui_string_id)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_custom_animation_container_widget@@Vc_cui_string_id@@$1?set_trigger_off_animation_name@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_custom_animation_container_widget::set_trigger_off_animation_name(class c_cui_string_id)
-//{
-//    mangled_ppc("?set_trigger_off_animation_name@c_custom_animation_container_widget@@QAAXVc_cui_string_id@@@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_custom_animation_container_widget, bool, bool & (c_custom_animation_container_widget::get_trigger_off_allow_looping::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_custom_animation_container_widget@@_N$1?get_trigger_off_allow_looping@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_custom_animation_container_widget, bool, void & (c_custom_animation_container_widget::set_trigger_off_allow_looping::*)(bool)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_custom_animation_container_widget@@_N$1?set_trigger_off_allow_looping@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_custom_animation_container_widget::set_trigger_off_allow_looping(bool)
-//{
-//    mangled_ppc("?set_trigger_off_allow_looping@c_custom_animation_container_widget@@QAAX_N@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_custom_animation_container_widget, bool, bool & (c_custom_animation_container_widget::get_trigger_off_finish_on_stop::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_custom_animation_container_widget@@_N$1?get_trigger_off_finish_on_stop@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_custom_animation_container_widget, bool, void & (c_custom_animation_container_widget::set_trigger_off_finish_on_stop::*)(bool)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_custom_animation_container_widget@@_N$1?set_trigger_off_finish_on_stop@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_custom_animation_container_widget::set_trigger_off_finish_on_stop(bool)
-//{
-//    mangled_ppc("?set_trigger_off_finish_on_stop@c_custom_animation_container_widget@@QAAX_N@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_custom_animation_container_widget, bool, bool & (c_custom_animation_container_widget::get_trigger_off_auto_stop::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_custom_animation_container_widget@@_N$1?get_trigger_off_auto_stop@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_custom_animation_container_widget, bool, void & (c_custom_animation_container_widget::set_trigger_off_auto_stop::*)(bool)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_custom_animation_container_widget@@_N$1?set_trigger_off_auto_stop@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_custom_animation_container_widget::set_trigger_off_auto_stop(bool)
-//{
-//    mangled_ppc("?set_trigger_off_auto_stop@c_custom_animation_container_widget@@QAAX_N@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_custom_animation_container_widget, bool, bool & (c_custom_animation_container_widget::get_trigger::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_custom_animation_container_widget@@_N$1?get_trigger@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_custom_animation_container_widget, bool, void & (c_custom_animation_container_widget::set_trigger::*)(bool)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_custom_animation_container_widget@@_N$1?set_trigger@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: c_enum<enum c_custom_animation_container_widget::e_trigger_action, char, 0, 4, struct s_default_enum_string_resolver>::c_enum<enum c_custom_animation_container_widget::e_trigger_action, char, 0, 4, struct s_default_enum_string_resolver>(void)
-//{
-//    mangled_ppc("??0?$c_enum@W4e_trigger_action@c_custom_animation_container_widget@@D$0A@$03Us_default_enum_string_resolver@@@@QAA@XZ");
-//};
-
-//void cui_property_value_set<enum c_custom_animation_container_widget::e_trigger_action, char, 0, 4, struct s_default_enum_string_resolver>(struct s_cui_property_value *, class c_enum<enum c_custom_animation_container_widget::e_trigger_action, char, 0, 4, struct s_default_enum_string_resolver> const &)
-//{
-//    mangled_ppc("??$cui_property_value_set@W4e_trigger_action@c_custom_animation_container_widget@@D$0A@$03Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_trigger_action@c_custom_animation_container_widget@@D$0A@$03Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//bool cui_property_value_get<enum c_custom_animation_container_widget::e_trigger_action, char, 0, 4, struct s_default_enum_string_resolver>(struct s_cui_property_value const *, class c_enum<enum c_custom_animation_container_widget::e_trigger_action, char, 0, 4, struct s_default_enum_string_resolver> *)
-//{
-//    mangled_ppc("??$cui_property_value_get@W4e_trigger_action@c_custom_animation_container_widget@@D$0A@$03Us_default_enum_string_resolver@@@@YA_NPBUs_cui_property_value@@PAV?$c_enum@W4e_trigger_action@c_custom_animation_container_widget@@D$0A@$03Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//public: bool c_enum_no_init<enum c_custom_animation_container_widget::e_trigger_action, char, 0, 4, struct s_default_enum_string_resolver>::in_range(void) const
-//{
-//    mangled_ppc("?in_range@?$c_enum_no_init@W4e_trigger_action@c_custom_animation_container_widget@@D$0A@$03Us_default_enum_string_resolver@@@@QBA_NXZ");
-//};
-
-//class c_cui_component * cui_component_create<class c_custom_animation_container_widget>(void)
-//{
-//    mangled_ppc("??$cui_component_create@Vc_custom_animation_container_widget@@@@YAPAVc_cui_component@@XZ");
-//};
-
-//class c_cui_component * cui_component_clone<class c_custom_animation_container_widget>(class c_cui_component const *)
-//{
-//    mangled_ppc("??$cui_component_clone@Vc_custom_animation_container_widget@@@@YAPAVc_cui_component@@PBV0@@Z");
-//};
-
-//public: c_custom_animation_container_widget::c_custom_animation_container_widget(class c_custom_animation_container_widget const &)
-//{
-//    mangled_ppc("??0c_custom_animation_container_widget@@QAA@ABV0@@Z");
-//};
-
-//void g_trigger_action_enum_table::`dynamic atexit destructor'(void)
-//{
-//    mangled_ppc("??__Fg_trigger_action_enum_table@@YAXXZ");
-//};
-
+void c_custom_animation_container_widget::do_initialize(c_cui_update_context * update_context)
+{
+    c_cui_widget::do_initialize(update_context);
+    update_animation_state();
+}
+
+void c_custom_animation_container_widget::do_update(c_cui_update_context * update_context)
+{
+    c_cui_widget::do_update(update_context);
+    if (get_trigger_changed())
+    {
+        if (animation_enabled())
+        {
+            update_animation_state();
+        }
+        set_trigger_changed(false);
+    }
+}
+
+bool c_custom_animation_container_widget::get_trigger_changed(void) const
+{
+    return test_flag(_custom_animation_container_widget_flag_trigger_changed);
+}
+
+void c_custom_animation_container_widget::set_trigger_changed(bool trigger_changed)
+{
+    set_flag(_custom_animation_container_widget_flag_trigger_changed, trigger_changed);
+}
+
+void c_custom_animation_container_widget::execute_play_action(
+    e_trigger_action action,
+    long animation_name,
+    bool allow_looping,
+    bool auto_stop)
+{
+    switch (action)
+    {
+    case _trigger_action_start:
+        cui_component_start_animation(this, animation_name, allow_looping, auto_stop, true);
+        break;
+    case _trigger_action_restart:
+        cui_component_restart_animation(this, animation_name, allow_looping, auto_stop, true);
+        break;
+    case _trigger_action_start_or_restart:
+        cui_component_start_or_restart_animation(this, animation_name, allow_looping, auto_stop, true);
+        break;
+    case _trigger_action_finish:
+        cui_component_finish_animation(this, animation_name, allow_looping, auto_stop, true);
+        break;
+    }
+}
+
+void c_custom_animation_container_widget::execute_stop_action(
+    long animation_name,
+    bool finish_on_stop)
+{
+    if (finish_on_stop)
+    {
+        cui_component_finish_animation(this, animation_name, false, true, true);
+    }
+    else
+    {
+        cui_component_stop_animation(this, animation_name, true);
+    }
+}
+
+void c_custom_animation_container_widget::update_animation_state(void)
+{
+    bool trigger_on = get_trigger();
+    e_trigger_action play_action = trigger_on ? m_trigger_on_action : m_trigger_off_action;
+    long play_animation_name = trigger_on ? m_trigger_on_animation_name : m_trigger_off_animation_name;
+    bool allow_looping = trigger_on ? get_trigger_on_allow_looping() : get_trigger_off_allow_looping();
+    bool auto_stop = trigger_on ? get_trigger_on_auto_stop() : get_trigger_off_auto_stop();
+    long stop_animation_name = trigger_on ? m_trigger_off_animation_name : m_trigger_on_animation_name;
+    bool finish_on_stop = trigger_on ? get_trigger_off_finish_on_stop() : get_trigger_on_finish_on_stop();
+
+    if (stop_animation_name != k_string_id_invalid && stop_animation_name != k_string_id_empty_string)
+    {
+        execute_stop_action(stop_animation_name, finish_on_stop);
+    }
+    if (play_animation_name != k_string_id_invalid && play_animation_name != k_string_id_empty_string)
+    {
+        execute_play_action(play_action, play_animation_name, allow_looping, auto_stop);
+    }
+}

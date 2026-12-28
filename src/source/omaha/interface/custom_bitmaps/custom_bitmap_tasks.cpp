@@ -1,355 +1,677 @@
 /* ---------- headers */
 
-#include "omaha\interface\custom_bitmaps\custom_bitmap_tasks.h"
+#define __WRAPPED_ARRAYS_H_USE_FORWARD_SLASH__
+#include <new>
+#include "libjpeg\jpeglib.h"
+#include "omaha\interface\user_interface_jpeg.h"
+#include "omaha\interface\jpeg\jpeg_argb_image.h"
+#include "omaha\interface\jpeg\jpeg_decompressor.h"
+#include "omaha\interface\custom_bitmaps\custom_bitmap_manager.h"
+#include "omaha\interface\async\async_helpers.h"
+#include "omaha\saved_games\saved_game_file_tasks.h"
+#include "omaha\saved_games\saved_game_files.h"
+#include "omaha\saved_games\content\content.h"
+#include "omaha\saved_games\content\content_item_mini_metadata.h"
+#include "core\corelib\cseries\cseries_asserts.h"
+#include "core\corelib\cseries\cseries_events.h"
+#include "core\corelib\cseries\cseries_macros.h"
+#include "omaha\networking\session\network_session_parameter_types.h"
+
+#undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface\\custom_bitmaps\\custom_bitmap_tasks.cpp"
 
 /* ---------- constants */
 
+enum
+{
+    k_maximum_custom_bitmap_allocation_attempts = 5,
+    k_maximum_jpeg_scale = 8,
+    k_load_jpeg_task_priority = 6,
+    k_load_jpeg_task_category = 4,
+};
+
 /* ---------- definitions */
 
-/* ---------- prototypes */
+c_custom_bitmap_key fit_bitmap_key(c_jpeg_decompressor & decompressor, c_custom_bitmap_key const & requested_key);
 
-/* ---------- globals */
+class __declspec(align(16)) c_load_jpeg_from_buffer_async
+{
+public:
+    typedef e_async_pending_bool t_async_result;
+
+    static bool submit(
+        c_load_jpeg_from_buffer_async * other,
+        c_synchronized_int32 * cancel_flag,
+        c_async_task<e_async_pending_bool> * out_task);
+
+    c_load_jpeg_from_buffer_async(
+        void const * buffer,
+        unsigned int buffer_size,
+        c_custom_bitmap_key const & key);
+    ~c_load_jpeg_from_buffer_async(void);
+
+    e_async_pending_bool operator()(c_synchronized_int32 * cancel_flag);
+    c_custom_bitmap_ptr const & get_bitmap(void) const;
+
+private:
+    enum e_state
+    {
+        _state_start = 0,
+        _state_acquire_allocate = 1,
+        _state_run = 2,
+        k_state_count = 3,
+    };
+
+    e_async_pending_bool start(void);
+    void switch_state(e_state state);
+    e_async_pending_bool update_acquire_allocate(void);
+    e_async_pending_bool run(void);
+
+    c_jpeg_buffer_decompression_source m_source;
+    c_user_interface_jpeg_allocator m_allocator;
+    c_jpeg_source_decompressor m_decompressor;
+    c_custom_bitmap_key m_requested_key;
+    c_custom_bitmap_key m_actual_key;
+    e_state m_state;
+    c_jpeg_argb_image m_image;
+    c_custom_bitmap_ptr m_bitmap;
+    long m_allocation_attempts;
+};
+
+class c_load_jpeg_from_blf_chunk_async
+{
+public:
+    class c_decompress_state
+    {
+    public:
+        c_decompress_state(s_file_reference * file_reference);
+        ~c_decompress_state(void);
+
+        e_async_pending_bool update(
+            c_custom_bitmap_key const & requested_key,
+            c_custom_bitmap_ptr * out_bitmap,
+            c_synchronized_int32 * cancel_flag);
+
+    private:
+        enum e_substate
+        {
+            _substate_start = 0,
+            _substate_acquire_allocate = 1,
+            _substate_run = 2,
+            k_substate_count = 3,
+        };
+
+        e_async_pending_bool start(c_custom_bitmap_key const & requested_key);
+        void switch_substate(e_substate substate);
+        e_async_pending_bool update_acquire_allocate(
+            c_custom_bitmap_key const & requested_key,
+            c_custom_bitmap_ptr * out_bitmap);
+        e_async_pending_bool run(c_custom_bitmap_ptr * out_bitmap);
+
+        c_user_interface_jpeg_allocator m_allocator;
+        c_jpeg_file_reference_decompression_source m_source;
+        c_jpeg_source_decompressor m_decompressor;
+        c_custom_bitmap_key m_actual_key;
+        e_substate m_substate;
+        c_jpeg_argb_image m_image;
+        long m_allocation_attempts;
+    };
+
+    static bool submit(
+        c_load_jpeg_from_blf_chunk_async * other,
+        s_file_reference * file_reference,
+        c_synchronized_int32 * cancel_flag,
+        c_async_task<e_async_pending_bool> * out_task);
+
+    e_async_pending_bool operator()(
+        s_file_reference * file_reference,
+        c_synchronized_int32 * cancel_flag);
+
+private:
+    enum e_state
+    {
+        _state_invalid = -1,
+        _state_open = 0,
+        _state_seek = 1,
+        _state_decompress = 2,
+        _state_close_failure = 3,
+        _state_close_success = 4,
+        k_state_count = 5,
+    };
+
+    e_async_pending_bool open(s_file_reference * file_reference);
+    void switch_state(e_state state);
+    void seek(s_file_reference * file_reference, c_synchronized_int32 * cancel_flag);
+    void decompress(c_synchronized_int32 * cancel_flag);
+    e_async_pending_bool close(s_file_reference * file_reference);
+
+    c_saved_game_file_seek_blf_chunk_async::s_parameters m_seek_parameters;
+    unsigned int m_skip_bytes;
+    c_custom_bitmap_key m_requested_key;
+    e_state m_state;
+    e_state m_target_state;
+    c_custom_bitmap_ptr m_bitmap;
+    __declspec(align(16)) union
+    {
+        c_opaque_data<c_saved_game_file_seek_blf_chunk_async, 4, 4> m_seek_state;
+        c_opaque_data<c_decompress_state, 6464, 16> m_decompress_state;
+    };
+};
+
+class c_load_jpeg_from_content_item_blf_chunk_async
+    : public c_load_jpeg_from_blf_chunk_async
+{
+public:
+    c_load_jpeg_from_content_item_blf_chunk_async * initialize(
+        s_content_item_mini_metadata const * mini_metadata,
+        s_opened_content_item * opened_content_item);
+
+private:
+    s_file_reference m_file_reference;
+};
 
 /* ---------- public code */
 
-/* ---------- private code */
+bool c_load_jpeg_from_buffer_async::submit(
+    c_load_jpeg_from_buffer_async * other,
+    c_synchronized_int32 * cancel_flag,
+    c_async_task<e_async_pending_bool> * out_task)
+{
+    assert_tag_debug_untracked_jul_11_2011(23, other);
+    assert_tag_debug_untracked_jul_11_2011(24, out_task);
 
-/* ---------- reverse engineering */
+    if (cancel_flag)
+    {
+        cancel_flag->set(0);
+    }
 
-// public: static bool c_load_jpeg_from_buffer_async::submit(class c_load_jpeg_from_buffer_async *, class c_synchronized_int32*, class c_async_task<enum e_async_pending_bool> *);
-// public: c_load_jpeg_from_buffer_async::c_load_jpeg_from_buffer_async(void const *, unsigned int, class c_custom_bitmap_key const &);
-// public: c_user_interface_jpeg_allocator::c_user_interface_jpeg_allocator(void);
-// merged_84BCA9A0;
-// public: c_jpeg_allocator::c_jpeg_allocator(void);
-// public: c_jpeg_buffer_decompression_source::c_jpeg_buffer_decompression_source(unsigned char const *, unsigned int);
-// public: c_jpeg_source_decompressor::c_jpeg_source_decompressor(class c_jpeg_allocator *, class c_jpeg_decompression_source *);
-// public: c_jpeg_argb_image::c_jpeg_argb_image(void);
-// public: enum e_async_pending_bool c_load_jpeg_from_buffer_async::operator()(class c_synchronized_int32*);
-// private: enum e_async_pending_bool c_load_jpeg_from_buffer_async::start(void);
-// private: void c_load_jpeg_from_buffer_async::switch_state(enum c_load_jpeg_from_buffer_async::e_state);
-// private: enum e_async_pending_bool c_load_jpeg_from_buffer_async::update_acquire_allocate(void);
-// private: enum e_async_pending_bool c_load_jpeg_from_buffer_async::run(void);
-// public: bool c_jpeg_decompressor::is_complete(void) const;
-// public: c_load_jpeg_from_blf_chunk_async::c_decompress_state::c_decompress_state(struct s_file_reference *);
-// public: enum e_async_pending_bool c_load_jpeg_from_blf_chunk_async::c_decompress_state::update(class c_custom_bitmap_key const &, class c_custom_bitmap_ptr *, class c_synchronized_int32*);
-// private: enum e_async_pending_bool c_load_jpeg_from_blf_chunk_async::c_decompress_state::start(class c_custom_bitmap_key const &);
-// private: void c_load_jpeg_from_blf_chunk_async::c_decompress_state::switch_substate(enum c_load_jpeg_from_blf_chunk_async::c_decompress_state::e_substate);
-// private: enum e_async_pending_bool c_load_jpeg_from_blf_chunk_async::c_decompress_state::update_acquire_allocate(class c_custom_bitmap_key const &, class c_custom_bitmap_ptr *);
-// private: enum e_async_pending_bool c_load_jpeg_from_blf_chunk_async::c_decompress_state::run(class c_custom_bitmap_ptr *);
-// public: static bool c_load_jpeg_from_blf_chunk_async::submit(class c_load_jpeg_from_blf_chunk_async *, struct s_file_reference *, class c_synchronized_int32*, class c_async_task<enum e_async_pending_bool> *);
-// public: enum e_async_pending_bool c_load_jpeg_from_blf_chunk_async::operator()(struct s_file_reference *, class c_synchronized_int32*);
-// public: void * c_load_jpeg_from_blf_chunk_async::c_decompress_state::`scalar deleting destructor'(unsigned int);
-// public: c_load_jpeg_from_blf_chunk_async::c_decompress_state::~c_decompress_state(void);
-// private: enum e_async_pending_bool c_load_jpeg_from_blf_chunk_async::open(struct s_file_reference *);
-// private: void c_load_jpeg_from_blf_chunk_async::switch_state(enum c_load_jpeg_from_blf_chunk_async::e_state);
-// private: void c_load_jpeg_from_blf_chunk_async::seek(struct s_file_reference *, class c_synchronized_int32*);
-// private: void c_load_jpeg_from_blf_chunk_async::decompress(class c_synchronized_int32*);
-// private: enum e_async_pending_bool c_load_jpeg_from_blf_chunk_async::close(struct s_file_reference *);
-// public: class c_load_jpeg_from_content_item_blf_chunk_async * c_load_jpeg_from_content_item_blf_chunk_async::initialize(struct s_content_item_mini_metadata const *, struct s_opened_content_item *);
-// class c_custom_bitmap_key fit_bitmap_key(class c_jpeg_decompressor &, class c_custom_bitmap_key const &);
-// public: void c_jpeg_decompressor::set_scale(unsigned int);
-// public: class c_saved_game_file_seek_blf_chunk_async * c_opaque_data<class c_saved_game_file_seek_blf_chunk_async, 4, 4>::get(void);
-// public: class c_load_jpeg_from_blf_chunk_async::c_decompress_state * c_opaque_data<class c_load_jpeg_from_blf_chunk_async::c_decompress_state, 6464, 16>::get(void);
-// class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_load_jpeg_from_buffer_async, class c_synchronized_int32*>, class c_synchronized_int32*> async_function_make<class c_load_jpeg_from_buffer_async, class c_synchronized_int32*>(class c_load_jpeg_from_buffer_async *, class c_synchronized_int32*);
-// bool async_function_submit<enum e_async_pending_bool, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_load_jpeg_from_buffer_async, class c_synchronized_int32*>, class c_synchronized_int32*> >(class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_load_jpeg_from_buffer_async, class c_synchronized_int32*>, class c_synchronized_int32*> const &, long, long, class c_async_task<enum e_async_pending_bool> *);
-// class c_async_function2<enum e_async_pending_bool, struct s_async_indirect_function2<class c_load_jpeg_from_blf_chunk_async, struct s_file_reference *, class c_synchronized_int32*>, struct s_file_reference *, class c_synchronized_int32*> async_function_make<class c_load_jpeg_from_blf_chunk_async, struct s_file_reference *, class c_synchronized_int32*>(class c_load_jpeg_from_blf_chunk_async *, struct s_file_reference *, class c_synchronized_int32*);
-// bool async_function_submit<enum e_async_pending_bool, class c_async_function2<enum e_async_pending_bool, struct s_async_indirect_function2<class c_load_jpeg_from_blf_chunk_async, struct s_file_reference *, class c_synchronized_int32*>, struct s_file_reference *, class c_synchronized_int32*> >(class c_async_function2<enum e_async_pending_bool, struct s_async_indirect_function2<class c_load_jpeg_from_blf_chunk_async, struct s_file_reference *, class c_synchronized_int32*>, struct s_file_reference *, class c_synchronized_int32*> const &, long, long, class c_async_task<enum e_async_pending_bool> *);
-// public: s_async_indirect_function1<class c_load_jpeg_from_buffer_async, class c_synchronized_int32*>::s_async_indirect_function1<class c_load_jpeg_from_buffer_async, class c_synchronized_int32*>(class c_load_jpeg_from_buffer_async *);
-// public: s_async_indirect_function2<class c_load_jpeg_from_blf_chunk_async, struct s_file_reference *, class c_synchronized_int32*>::s_async_indirect_function2<class c_load_jpeg_from_blf_chunk_async, struct s_file_reference *, class c_synchronized_int32*>(class c_load_jpeg_from_blf_chunk_async *);
-// public: c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_load_jpeg_from_buffer_async, class c_synchronized_int32*>, class c_synchronized_int32*>::c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_load_jpeg_from_buffer_async, class c_synchronized_int32*>, class c_synchronized_int32*>(struct s_async_indirect_function1<class c_load_jpeg_from_buffer_async, class c_synchronized_int32*>, class c_synchronized_int32*);
-// public: static bool s_async_task_functions::submit<enum e_async_pending_bool, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_load_jpeg_from_buffer_async, class c_synchronized_int32*>, class c_synchronized_int32*> >(class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_load_jpeg_from_buffer_async, class c_synchronized_int32*>, class c_synchronized_int32*> const &, long, long, class c_async_task<enum e_async_pending_bool> *);
-// public: c_async_function2<enum e_async_pending_bool, struct s_async_indirect_function2<class c_load_jpeg_from_blf_chunk_async, struct s_file_reference *, class c_synchronized_int32*>, struct s_file_reference *, class c_synchronized_int32*>::c_async_function2<enum e_async_pending_bool, struct s_async_indirect_function2<class c_load_jpeg_from_blf_chunk_async, struct s_file_reference *, class c_synchronized_int32*>, struct s_file_reference *, class c_synchronized_int32*>(struct s_async_indirect_function2<class c_load_jpeg_from_blf_chunk_async, struct s_file_reference *, class c_synchronized_int32*>, struct s_file_reference *, class c_synchronized_int32*);
-// public: static bool s_async_task_functions::submit<enum e_async_pending_bool, class c_async_function2<enum e_async_pending_bool, struct s_async_indirect_function2<class c_load_jpeg_from_blf_chunk_async, struct s_file_reference *, class c_synchronized_int32*>, struct s_file_reference *, class c_synchronized_int32*> >(class c_async_function2<enum e_async_pending_bool, struct s_async_indirect_function2<class c_load_jpeg_from_blf_chunk_async, struct s_file_reference *, class c_synchronized_int32*>, struct s_file_reference *, class c_synchronized_int32*> const &, long, long, class c_async_task<enum e_async_pending_bool> *);
-// public: static enum e_async_completion s_async_callback_context<enum e_async_pending_bool, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_load_jpeg_from_buffer_async, class c_synchronized_int32*>, class c_synchronized_int32*> >::callback(void *);
-// public: s_async_callback_context<enum e_async_pending_bool, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_load_jpeg_from_buffer_async, class c_synchronized_int32*>, class c_synchronized_int32*> >::s_async_callback_context<enum e_async_pending_bool, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_load_jpeg_from_buffer_async, class c_synchronized_int32*>, class c_synchronized_int32*> >(class c_async_task<enum e_async_pending_bool> *, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_load_jpeg_from_buffer_async, class c_synchronized_int32*>, class c_synchronized_int32*> const &);
-// struct s_async_task_id async_task_add<struct s_async_callback_context<enum e_async_pending_bool, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_load_jpeg_from_buffer_async, class c_synchronized_int32*>, class c_synchronized_int32*> > >(long, struct s_async_callback_context<enum e_async_pending_bool, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_load_jpeg_from_buffer_async, class c_synchronized_int32*>, class c_synchronized_int32*> > const *, long, enum e_async_completion (*)(void *), class c_async_completion_flag *);
-// public: static enum e_async_completion s_async_callback_context<enum e_async_pending_bool, class c_async_function2<enum e_async_pending_bool, struct s_async_indirect_function2<class c_load_jpeg_from_blf_chunk_async, struct s_file_reference *, class c_synchronized_int32*>, struct s_file_reference *, class c_synchronized_int32*> >::callback(void *);
-// public: s_async_callback_context<enum e_async_pending_bool, class c_async_function2<enum e_async_pending_bool, struct s_async_indirect_function2<class c_load_jpeg_from_blf_chunk_async, struct s_file_reference *, class c_synchronized_int32*>, struct s_file_reference *, class c_synchronized_int32*> >::s_async_callback_context<enum e_async_pending_bool, class c_async_function2<enum e_async_pending_bool, struct s_async_indirect_function2<class c_load_jpeg_from_blf_chunk_async, struct s_file_reference *, class c_synchronized_int32*>, struct s_file_reference *, class c_synchronized_int32*> >(class c_async_task<enum e_async_pending_bool> *, class c_async_function2<enum e_async_pending_bool, struct s_async_indirect_function2<class c_load_jpeg_from_blf_chunk_async, struct s_file_reference *, class c_synchronized_int32*>, struct s_file_reference *, class c_synchronized_int32*> const &);
-// struct s_async_task_id async_task_add<struct s_async_callback_context<enum e_async_pending_bool, class c_async_function2<enum e_async_pending_bool, struct s_async_indirect_function2<class c_load_jpeg_from_blf_chunk_async, struct s_file_reference *, class c_synchronized_int32*>, struct s_file_reference *, class c_synchronized_int32*> > >(long, struct s_async_callback_context<enum e_async_pending_bool, class c_async_function2<enum e_async_pending_bool, struct s_async_indirect_function2<class c_load_jpeg_from_blf_chunk_async, struct s_file_reference *, class c_synchronized_int32*>, struct s_file_reference *, class c_synchronized_int32*> > const *, long, enum e_async_completion (*)(void *), class c_async_completion_flag *);
-// public: enum e_async_pending_bool c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_load_jpeg_from_buffer_async, class c_synchronized_int32*>, class c_synchronized_int32*>::operator()(void);
-// struct s_async_task_id async_task_add_ex<struct s_async_callback_context<enum e_async_pending_bool, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_load_jpeg_from_buffer_async, class c_synchronized_int32*>, class c_synchronized_int32*> > >(long, struct s_async_callback_context<enum e_async_pending_bool, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_load_jpeg_from_buffer_async, class c_synchronized_int32*>, class c_synchronized_int32*> > const *, long, enum e_async_completion (*)(void *), class c_async_completion_flag *, enum e_async_block_if_full);
-// public: enum e_async_pending_bool c_async_function2<enum e_async_pending_bool, struct s_async_indirect_function2<class c_load_jpeg_from_blf_chunk_async, struct s_file_reference *, class c_synchronized_int32*>, struct s_file_reference *, class c_synchronized_int32*>::operator()(void);
-// struct s_async_task_id async_task_add_ex<struct s_async_callback_context<enum e_async_pending_bool, class c_async_function2<enum e_async_pending_bool, struct s_async_indirect_function2<class c_load_jpeg_from_blf_chunk_async, struct s_file_reference *, class c_synchronized_int32*>, struct s_file_reference *, class c_synchronized_int32*> > >(long, struct s_async_callback_context<enum e_async_pending_bool, class c_async_function2<enum e_async_pending_bool, struct s_async_indirect_function2<class c_load_jpeg_from_blf_chunk_async, struct s_file_reference *, class c_synchronized_int32*>, struct s_file_reference *, class c_synchronized_int32*> > const *, long, enum e_async_completion (*)(void *), class c_async_completion_flag *, enum e_async_block_if_full);
-// public: enum e_async_pending_bool s_async_indirect_function1<class c_load_jpeg_from_buffer_async, class c_synchronized_int32*>::operator()(class c_synchronized_int32*);
-// public: enum e_async_pending_bool s_async_indirect_function2<class c_load_jpeg_from_blf_chunk_async, struct s_file_reference *, class c_synchronized_int32*>::operator()(struct s_file_reference *, class c_synchronized_int32*);
+    return async_function_submit(
+        async_function_make(other, cancel_flag),
+        k_load_jpeg_task_priority,
+        k_load_jpeg_task_category,
+        out_task);
+}
 
-//public: static bool c_load_jpeg_from_buffer_async::submit(class c_load_jpeg_from_buffer_async *, class c_synchronized_int32*, class c_async_task<enum e_async_pending_bool> *)
-//{
-//    mangled_ppc("?submit@c_load_jpeg_from_buffer_async@@SA_NPAV1@PAVc_synchronized_int32@@PAV?$c_async_task@W4e_async_pending_bool@@@@@Z");
-//};
+c_load_jpeg_from_buffer_async::c_load_jpeg_from_buffer_async(
+    void const * buffer,
+    unsigned int buffer_size,
+    c_custom_bitmap_key const & key) :
+    m_source(static_cast<unsigned char const *>(buffer), buffer_size),
+    m_allocator(),
+    m_decompressor(&m_allocator, &m_source),
+    m_requested_key(key),
+    m_actual_key(),
+    m_state(_state_start),
+    m_image(),
+    m_bitmap(),
+    m_allocation_attempts(0)
+{
+}
 
-//public: c_load_jpeg_from_buffer_async::c_load_jpeg_from_buffer_async(void const *, unsigned int, class c_custom_bitmap_key const &)
-//{
-//    mangled_ppc("??0c_load_jpeg_from_buffer_async@@QAA@PBXIABVc_custom_bitmap_key@@@Z");
-//};
+e_async_pending_bool c_load_jpeg_from_buffer_async::operator()(c_synchronized_int32 * cancel_flag)
+{
+    e_async_pending_bool result = _async_pending_bool_pending;
+    if (cancel_flag && cancel_flag->peek())
+    {
+        result = _async_pending_bool_false;
+    }
 
-//public: c_user_interface_jpeg_allocator::c_user_interface_jpeg_allocator(void)
-//{
-//    mangled_ppc("??0c_user_interface_jpeg_allocator@@QAA@XZ");
-//};
+    if (result == _async_pending_bool_pending)
+    {
+        switch (m_state)
+        {
+        case _state_start:
+            result = start();
+            break;
+        case _state_acquire_allocate:
+            result = update_acquire_allocate();
+            break;
+        case _state_run:
+            result = run();
+            break;
+        }
+    }
 
-//merged_84BCA9A0
-//{
-//    mangled_ppc("merged_84BCA9A0");
-//};
+    return result;
+}
 
-//public: c_jpeg_allocator::c_jpeg_allocator(void)
-//{
-//    mangled_ppc("??0c_jpeg_allocator@@QAA@XZ");
-//};
+e_async_pending_bool c_load_jpeg_from_buffer_async::start(void)
+{
+    e_async_pending_bool result = _async_pending_bool_false;
+    if (m_decompressor.initialize())
+    {
+        s_jpeg_image_details image_details;
+        if (m_decompressor.read_header(&image_details))
+        {
+            m_actual_key = fit_bitmap_key(m_decompressor, m_requested_key);
+            switch_state(_state_acquire_allocate);
+            result = _async_pending_bool_pending;
+        }
+        else
+        {
+            generate_event(_event_error, "ui:load_jpeg_from_buffer_async: failed to read JPEG header");
+        }
+    }
+    else
+    {
+        generate_event(_event_error, "ui:load_jpeg_from_buffer_async: failed to initialize decompressor");
+    }
 
-//public: c_jpeg_buffer_decompression_source::c_jpeg_buffer_decompression_source(unsigned char const *, unsigned int)
-//{
-//    mangled_ppc("??0c_jpeg_buffer_decompression_source@@QAA@PBEI@Z");
-//};
+    return result;
+}
 
-//public: c_jpeg_source_decompressor::c_jpeg_source_decompressor(class c_jpeg_allocator *, class c_jpeg_decompression_source *)
-//{
-//    mangled_ppc("??0c_jpeg_source_decompressor@@QAA@PAVc_jpeg_allocator@@PAVc_jpeg_decompression_source@@@Z");
-//};
+void c_load_jpeg_from_buffer_async::switch_state(e_state state)
+{
+    m_state = state;
+}
 
-//public: c_jpeg_argb_image::c_jpeg_argb_image(void)
-//{
-//    mangled_ppc("??0c_jpeg_argb_image@@QAA@XZ");
-//};
+e_async_pending_bool c_load_jpeg_from_buffer_async::update_acquire_allocate(void)
+{
+    e_async_pending_bool result = _async_pending_bool_false;
+    c_custom_bitmap_ptr existing_bitmap(custom_bitmap_acquire(m_actual_key, m_requested_key.get_size()));
+    if (existing_bitmap)
+    {
+        m_allocation_attempts = 0;
+        result = _async_pending_bool_pending;
+        if (existing_bitmap->is_ready())
+        {
+            m_bitmap.swap(existing_bitmap);
+            result = _async_pending_bool_true;
+            generate_event(_event_message, "ui:load_jpeg_from_buffer_async: acquired existing custom bitmap");
+        }
+    }
+    else if (m_allocation_attempts < k_maximum_custom_bitmap_allocation_attempts)
+    {
+        c_custom_bitmap_ptr(custom_bitmap_allocate(m_actual_key, m_requested_key.get_size())).swap(m_bitmap);
+        ++m_allocation_attempts;
+        result = _async_pending_bool_pending;
+        if (m_bitmap)
+        {
+            generate_event(
+                _event_message,
+                "ui:load_jpeg_from_buffer_async: allocated new custom bitmap [%dx%d]",
+                m_actual_key.get_width(),
+                m_actual_key.get_height());
+            if (m_decompressor.start())
+            {
+                m_bitmap->get_jpeg_argb_image(&m_image);
+                switch_state(_state_run);
+            }
+            else
+            {
+                result = _async_pending_bool_false;
+                generate_event(_event_error, "ui:load_jpeg_from_buffer_async: failed to start decompressor");
+            }
+        }
+    }
+    else
+    {
+        generate_event(
+            _event_error,
+            "ui:load_jpeg_from_buffer_async: failed to allocate custom bitmap [%dx%d]",
+            m_actual_key.get_width(),
+            m_actual_key.get_height());
+    }
 
-//public: enum e_async_pending_bool c_load_jpeg_from_buffer_async::operator()(class c_synchronized_int32*)
-//{
-//    mangled_ppc("??Rc_load_jpeg_from_buffer_async@@QAA?AW4e_async_pending_bool@@PAVc_synchronized_int32@@@Z");
-//};
+    return result;
+}
 
-//private: enum e_async_pending_bool c_load_jpeg_from_buffer_async::start(void)
-//{
-//    mangled_ppc("?start@c_load_jpeg_from_buffer_async@@AAA?AW4e_async_pending_bool@@XZ");
-//};
+e_async_pending_bool c_load_jpeg_from_buffer_async::run(void)
+{
+    e_async_pending_bool result = _async_pending_bool_pending;
+    if (m_decompressor.is_complete())
+    {
+        m_decompressor.finish();
+        m_bitmap->set_ready(true);
+        result = _async_pending_bool_true;
+    }
+    else if (!m_decompressor.decompress_partial(&m_image))
+    {
+        m_decompressor.finish();
+        result = _async_pending_bool_false;
+        generate_event(_event_error, "ui:load_jpeg_from_buffer_async: failed to decompress partial");
+    }
 
-//private: void c_load_jpeg_from_buffer_async::switch_state(enum c_load_jpeg_from_buffer_async::e_state)
-//{
-//    mangled_ppc("?switch_state@c_load_jpeg_from_buffer_async@@AAAXW4e_state@1@@Z");
-//};
+    return result;
+}
 
-//private: enum e_async_pending_bool c_load_jpeg_from_buffer_async::update_acquire_allocate(void)
-//{
-//    mangled_ppc("?update_acquire_allocate@c_load_jpeg_from_buffer_async@@AAA?AW4e_async_pending_bool@@XZ");
-//};
+c_load_jpeg_from_blf_chunk_async::c_decompress_state::c_decompress_state(s_file_reference * file_reference) :
+    m_allocator(),
+    m_source(file_reference),
+    m_decompressor(&m_allocator, &m_source),
+    m_actual_key(),
+    m_substate(_substate_start),
+    m_image(),
+    m_allocation_attempts(0)
+{
+}
 
-//private: enum e_async_pending_bool c_load_jpeg_from_buffer_async::run(void)
-//{
-//    mangled_ppc("?run@c_load_jpeg_from_buffer_async@@AAA?AW4e_async_pending_bool@@XZ");
-//};
+c_load_jpeg_from_blf_chunk_async::c_decompress_state::~c_decompress_state(void)
+{
+}
 
-//public: bool c_jpeg_decompressor::is_complete(void) const
-//{
-//    mangled_ppc("?is_complete@c_jpeg_decompressor@@QBA_NXZ");
-//};
+e_async_pending_bool c_load_jpeg_from_blf_chunk_async::c_decompress_state::update(
+    c_custom_bitmap_key const & requested_key,
+    c_custom_bitmap_ptr * out_bitmap,
+    c_synchronized_int32 * cancel_flag)
+{
+    e_async_pending_bool result = _async_pending_bool_pending;
+    if (cancel_flag && cancel_flag->peek())
+    {
+        result = _async_pending_bool_false;
+    }
 
-//public: c_load_jpeg_from_blf_chunk_async::c_decompress_state::c_decompress_state(struct s_file_reference *)
-//{
-//    mangled_ppc("??0c_decompress_state@c_load_jpeg_from_blf_chunk_async@@QAA@PAUs_file_reference@@@Z");
-//};
+    if (result == _async_pending_bool_pending)
+    {
+        switch (m_substate)
+        {
+        case _substate_start:
+            result = start(requested_key);
+            break;
+        case _substate_acquire_allocate:
+            result = update_acquire_allocate(requested_key, out_bitmap);
+            break;
+        case _substate_run:
+            result = run(out_bitmap);
+            break;
+        }
+    }
 
-//public: enum e_async_pending_bool c_load_jpeg_from_blf_chunk_async::c_decompress_state::update(class c_custom_bitmap_key const &, class c_custom_bitmap_ptr *, class c_synchronized_int32*)
-//{
-//    mangled_ppc("?update@c_decompress_state@c_load_jpeg_from_blf_chunk_async@@QAA?AW4e_async_pending_bool@@ABVc_custom_bitmap_key@@PAVc_custom_bitmap_ptr@@PAVc_synchronized_int32@@@Z");
-//};
+    return result;
+}
 
-//private: enum e_async_pending_bool c_load_jpeg_from_blf_chunk_async::c_decompress_state::start(class c_custom_bitmap_key const &)
-//{
-//    mangled_ppc("?start@c_decompress_state@c_load_jpeg_from_blf_chunk_async@@AAA?AW4e_async_pending_bool@@ABVc_custom_bitmap_key@@@Z");
-//};
+e_async_pending_bool c_load_jpeg_from_blf_chunk_async::c_decompress_state::start(
+    c_custom_bitmap_key const & requested_key)
+{
+    e_async_pending_bool result = _async_pending_bool_false;
+    if (m_decompressor.initialize())
+    {
+        s_jpeg_image_details image_details;
+        if (m_decompressor.read_header(&image_details))
+        {
+            m_actual_key = fit_bitmap_key(m_decompressor, requested_key);
+            switch_substate(_substate_acquire_allocate);
+            result = _async_pending_bool_pending;
+        }
+        else
+        {
+            generate_event(_event_error, "ui:load_jpeg_from_blf_chunk_async: failed to read JPEG header");
+        }
+    }
+    else
+    {
+        generate_event(_event_error, "ui:load_jpeg_from_blf_chunk_async: failed to initialize decompressor");
+    }
 
-//private: void c_load_jpeg_from_blf_chunk_async::c_decompress_state::switch_substate(enum c_load_jpeg_from_blf_chunk_async::c_decompress_state::e_substate)
-//{
-//    mangled_ppc("?switch_substate@c_decompress_state@c_load_jpeg_from_blf_chunk_async@@AAAXW4e_substate@12@@Z");
-//};
+    return result;
+}
 
-//private: enum e_async_pending_bool c_load_jpeg_from_blf_chunk_async::c_decompress_state::update_acquire_allocate(class c_custom_bitmap_key const &, class c_custom_bitmap_ptr *)
-//{
-//    mangled_ppc("?update_acquire_allocate@c_decompress_state@c_load_jpeg_from_blf_chunk_async@@AAA?AW4e_async_pending_bool@@ABVc_custom_bitmap_key@@PAVc_custom_bitmap_ptr@@@Z");
-//};
+void c_load_jpeg_from_blf_chunk_async::c_decompress_state::switch_substate(e_substate substate)
+{
+    m_substate = substate;
+}
 
-//private: enum e_async_pending_bool c_load_jpeg_from_blf_chunk_async::c_decompress_state::run(class c_custom_bitmap_ptr *)
-//{
-//    mangled_ppc("?run@c_decompress_state@c_load_jpeg_from_blf_chunk_async@@AAA?AW4e_async_pending_bool@@PAVc_custom_bitmap_ptr@@@Z");
-//};
+e_async_pending_bool c_load_jpeg_from_blf_chunk_async::c_decompress_state::update_acquire_allocate(
+    c_custom_bitmap_key const & requested_key,
+    c_custom_bitmap_ptr * out_bitmap)
+{
+    e_async_pending_bool result = _async_pending_bool_false;
+    c_custom_bitmap_ptr existing_bitmap(custom_bitmap_acquire(m_actual_key, requested_key.get_size()));
+    if (existing_bitmap)
+    {
+        m_allocation_attempts = 0;
+        result = _async_pending_bool_pending;
+        if (existing_bitmap->is_ready())
+        {
+            out_bitmap->swap(existing_bitmap);
+            result = _async_pending_bool_true;
+            generate_event(_event_message, "ui:load_jpeg_from_blf_chunk_async: acquired existing custom bitmap");
+        }
+    }
+    else if (m_allocation_attempts < k_maximum_custom_bitmap_allocation_attempts)
+    {
+        c_custom_bitmap_ptr(custom_bitmap_allocate(m_actual_key, requested_key.get_size())).swap(*out_bitmap);
+        ++m_allocation_attempts;
+        result = _async_pending_bool_pending;
+        if (*out_bitmap)
+        {
+            generate_event(
+                _event_message,
+                "ui:load_jpeg_from_blf_chunk_async: allocated new custom bitmap [%dx%d]",
+                m_actual_key.get_width(),
+                m_actual_key.get_height());
+            if (m_decompressor.start())
+            {
+                (*out_bitmap)->get_jpeg_argb_image(&m_image);
+                switch_substate(_substate_run);
+            }
+            else
+            {
+                result = _async_pending_bool_false;
+                generate_event(_event_error, "ui:load_jpeg_from_blf_chunk_async: failed to start decompressor");
+            }
+        }
+    }
+    else
+    {
+        generate_event(
+            _event_error,
+            "ui:load_jpeg_from_blf_chunk_async: failed to allocate custom bitmap [%dx%d]",
+            m_actual_key.get_width(),
+            m_actual_key.get_height());
+    }
 
-//public: static bool c_load_jpeg_from_blf_chunk_async::submit(class c_load_jpeg_from_blf_chunk_async *, struct s_file_reference *, class c_synchronized_int32*, class c_async_task<enum e_async_pending_bool> *)
-//{
-//    mangled_ppc("?submit@c_load_jpeg_from_blf_chunk_async@@SA_NPAV1@PAUs_file_reference@@PAVc_synchronized_int32@@PAV?$c_async_task@W4e_async_pending_bool@@@@@Z");
-//};
+    return result;
+}
 
-//public: enum e_async_pending_bool c_load_jpeg_from_blf_chunk_async::operator()(struct s_file_reference *, class c_synchronized_int32*)
-//{
-//    mangled_ppc("??Rc_load_jpeg_from_blf_chunk_async@@QAA?AW4e_async_pending_bool@@PAUs_file_reference@@PAVc_synchronized_int32@@@Z");
-//};
+e_async_pending_bool c_load_jpeg_from_blf_chunk_async::c_decompress_state::run(
+    c_custom_bitmap_ptr * out_bitmap)
+{
+    e_async_pending_bool result = _async_pending_bool_pending;
+    if (m_decompressor.is_complete())
+    {
+        m_decompressor.finish();
+        (*out_bitmap)->set_ready(true);
+        result = _async_pending_bool_true;
+    }
+    else if (!m_decompressor.decompress_partial(&m_image))
+    {
+        m_decompressor.finish();
+        result = _async_pending_bool_false;
+        generate_event(_event_error, "ui:load_jpeg_from_blf_chunk_async: failed to decompress partial");
+    }
 
-//public: void * c_load_jpeg_from_blf_chunk_async::c_decompress_state::`scalar deleting destructor'(unsigned int)
-//{
-//    mangled_ppc("??_Gc_decompress_state@c_load_jpeg_from_blf_chunk_async@@QAAPAXI@Z");
-//};
+    return result;
+}
 
-//public: c_load_jpeg_from_blf_chunk_async::c_decompress_state::~c_decompress_state(void)
-//{
-//    mangled_ppc("??1c_decompress_state@c_load_jpeg_from_blf_chunk_async@@QAA@XZ");
-//};
+bool c_load_jpeg_from_blf_chunk_async::submit(
+    c_load_jpeg_from_blf_chunk_async * other,
+    s_file_reference * file_reference,
+    c_synchronized_int32 * cancel_flag,
+    c_async_task<e_async_pending_bool> * out_task)
+{
+    assert_tag_debug_untracked_jul_11_2011(328, other);
+    assert_tag_debug_untracked_jul_11_2011(329, out_task);
 
-//private: enum e_async_pending_bool c_load_jpeg_from_blf_chunk_async::open(struct s_file_reference *)
-//{
-//    mangled_ppc("?open@c_load_jpeg_from_blf_chunk_async@@AAA?AW4e_async_pending_bool@@PAUs_file_reference@@@Z");
-//};
+    if (cancel_flag)
+    {
+        cancel_flag->set(0);
+    }
 
-//private: void c_load_jpeg_from_blf_chunk_async::switch_state(enum c_load_jpeg_from_blf_chunk_async::e_state)
-//{
-//    mangled_ppc("?switch_state@c_load_jpeg_from_blf_chunk_async@@AAAXW4e_state@1@@Z");
-//};
+    return async_function_submit(
+        async_function_make(other, file_reference, cancel_flag),
+        k_load_jpeg_task_priority,
+        k_load_jpeg_task_category,
+        out_task);
+}
 
-//private: void c_load_jpeg_from_blf_chunk_async::seek(struct s_file_reference *, class c_synchronized_int32*)
-//{
-//    mangled_ppc("?seek@c_load_jpeg_from_blf_chunk_async@@AAAXPAUs_file_reference@@PAVc_synchronized_int32@@@Z");
-//};
+e_async_pending_bool c_load_jpeg_from_blf_chunk_async::operator()(
+    s_file_reference * file_reference,
+    c_synchronized_int32 * cancel_flag)
+{
+    assert_tag_debug_untracked_jul_11_2011(342, file_reference);
 
-//private: void c_load_jpeg_from_blf_chunk_async::decompress(class c_synchronized_int32*)
-//{
-//    mangled_ppc("?decompress@c_load_jpeg_from_blf_chunk_async@@AAAXPAVc_synchronized_int32@@@Z");
-//};
+    e_async_pending_bool result = _async_pending_bool_pending;
+    if (cancel_flag && cancel_flag->peek())
+    {
+        switch (m_state)
+        {
+        case _state_invalid:
+        case _state_open:
+            result = _async_pending_bool_false;
+            break;
+        }
+    }
 
-//private: enum e_async_pending_bool c_load_jpeg_from_blf_chunk_async::close(struct s_file_reference *)
-//{
-//    mangled_ppc("?close@c_load_jpeg_from_blf_chunk_async@@AAA?AW4e_async_pending_bool@@PAUs_file_reference@@@Z");
-//};
+    if (result == _async_pending_bool_pending)
+    {
+        if (m_state != m_target_state)
+        {
+            switch (m_state)
+            {
+            case _state_seek:
+                m_seek_state.get();
+                break;
+            case _state_decompress:
+                m_decompress_state.get()->~c_decompress_state();
+                break;
+            }
 
-//public: class c_load_jpeg_from_content_item_blf_chunk_async * c_load_jpeg_from_content_item_blf_chunk_async::initialize(struct s_content_item_mini_metadata const *, struct s_opened_content_item *)
-//{
-//    mangled_ppc("?initialize@c_load_jpeg_from_content_item_blf_chunk_async@@QAAPAV1@PBUs_content_item_mini_metadata@@PAUs_opened_content_item@@@Z");
-//};
+            switch (m_target_state)
+            {
+            case _state_seek:
+                new (m_seek_state.get()) c_saved_game_file_seek_blf_chunk_async(true);
+                break;
+            case _state_decompress:
+                new (m_decompress_state.get()) c_decompress_state(file_reference);
+                break;
+            }
 
-//class c_custom_bitmap_key fit_bitmap_key(class c_jpeg_decompressor &, class c_custom_bitmap_key const &)
-//{
-//    mangled_ppc("?fit_bitmap_key@@YA?AVc_custom_bitmap_key@@AAVc_jpeg_decompressor@@ABV1@@Z");
-//};
+            m_state = m_target_state;
+        }
 
-//public: void c_jpeg_decompressor::set_scale(unsigned int)
-//{
-//    mangled_ppc("?set_scale@c_jpeg_decompressor@@QAAXI@Z");
-//};
+        switch (m_state)
+        {
+        case _state_open:
+            result = open(file_reference);
+            break;
+        case _state_seek:
+            seek(file_reference, cancel_flag);
+            break;
+        case _state_decompress:
+            decompress(cancel_flag);
+            break;
+        case _state_close_failure:
+        case _state_close_success:
+            result = close(file_reference);
+            break;
+        }
+    }
 
-//public: class c_saved_game_file_seek_blf_chunk_async * c_opaque_data<class c_saved_game_file_seek_blf_chunk_async, 4, 4>::get(void)
-//{
-//    mangled_ppc("?get@?$c_opaque_data@Vc_saved_game_file_seek_blf_chunk_async@@$03$03@@QAAPAVc_saved_game_file_seek_blf_chunk_async@@XZ");
-//};
+    return result;
+}
 
-//public: class c_load_jpeg_from_blf_chunk_async::c_decompress_state * c_opaque_data<class c_load_jpeg_from_blf_chunk_async::c_decompress_state, 6464, 16>::get(void)
-//{
-//    mangled_ppc("?get@?$c_opaque_data@Vc_decompress_state@c_load_jpeg_from_blf_chunk_async@@$0BJEA@$0BA@@@QAAPAVc_decompress_state@c_load_jpeg_from_blf_chunk_async@@XZ");
-//};
+e_async_pending_bool c_load_jpeg_from_blf_chunk_async::open(s_file_reference * file_reference)
+{
+    unsigned long error_code = 0;
+    e_async_pending_bool result = _async_pending_bool_false;
+    if (file_open(file_reference, 1, &error_code))
+    {
+        switch_state(_state_seek);
+        result = _async_pending_bool_pending;
+    }
+    else
+    {
+        s_static_string<256> path;
+        file_reference_get_path(file_reference, path.get_buffer(), 256);
+        generate_event(_event_error, "ui:load_jpeg_from_blf_chunk_async: failed to open file \"%s\"", path.get_string());
+    }
 
-//class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_load_jpeg_from_buffer_async, class c_synchronized_int32*>, class c_synchronized_int32*> async_function_make<class c_load_jpeg_from_buffer_async, class c_synchronized_int32*>(class c_load_jpeg_from_buffer_async *, class c_synchronized_int32*)
-//{
-//    mangled_ppc("??$async_function_make@Vc_load_jpeg_from_buffer_async@@PAVc_synchronized_int32@@@@YA?AV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_load_jpeg_from_buffer_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@PAVc_load_jpeg_from_buffer_async@@PAVc_synchronized_int32@@@Z");
-//};
+    return result;
+}
 
-//bool async_function_submit<enum e_async_pending_bool, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_load_jpeg_from_buffer_async, class c_synchronized_int32*>, class c_synchronized_int32*> >(class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_load_jpeg_from_buffer_async, class c_synchronized_int32*>, class c_synchronized_int32*> const &, long, long, class c_async_task<enum e_async_pending_bool> *)
-//{
-//    mangled_ppc("??$async_function_submit@W4e_async_pending_bool@@V?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_load_jpeg_from_buffer_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@YA_NABV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_load_jpeg_from_buffer_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@JJPAV?$c_async_task@W4e_async_pending_bool@@@@@Z");
-//};
+void c_load_jpeg_from_blf_chunk_async::switch_state(e_state state)
+{
+    m_target_state = state;
+}
 
-//class c_async_function2<enum e_async_pending_bool, struct s_async_indirect_function2<class c_load_jpeg_from_blf_chunk_async, struct s_file_reference *, class c_synchronized_int32*>, struct s_file_reference *, class c_synchronized_int32*> async_function_make<class c_load_jpeg_from_blf_chunk_async, struct s_file_reference *, class c_synchronized_int32*>(class c_load_jpeg_from_blf_chunk_async *, struct s_file_reference *, class c_synchronized_int32*)
-//{
-//    mangled_ppc("??$async_function_make@Vc_load_jpeg_from_blf_chunk_async@@PAUs_file_reference@@PAVc_synchronized_int32@@@@YA?AV?$c_async_function2@W4e_async_pending_bool@@U?$s_async_indirect_function2@Vc_load_jpeg_from_blf_chunk_async@@PAUs_file_reference@@PAVc_synchronized_int32@@@@PAUs_file_reference@@PAVc_synchronized_int32@@@@PAVc_load_jpeg_from_blf_chunk_async@@PAUs_file_reference@@PAVc_synchronized_int32@@@Z");
-//};
+void c_load_jpeg_from_blf_chunk_async::seek(
+    s_file_reference * file_reference,
+    c_synchronized_int32 * cancel_flag)
+{
+    e_async_pending_bool result = (*m_seek_state.get())(file_reference, m_seek_parameters, cancel_flag);
+    if (result == _async_pending_bool_true)
+    {
+        unsigned long current_position = file_get_position(file_reference);
+        if (file_set_position(file_reference, current_position + m_skip_bytes, false))
+        {
+            generate_event(_event_error, "ui:load_jpeg_from_blf_chunk_async: skipped %d bytes after seek", m_skip_bytes);
+            switch_state(_state_decompress);
+        }
+        else
+        {
+            generate_event(_event_error, "ui:load_jpeg_from_blf_chunk_async: failed to skip %d bytes after seek", m_skip_bytes);
+            switch_state(_state_close_failure);
+        }
+    }
+    else if (result == _async_pending_bool_false)
+    {
+        switch_state(_state_close_failure);
+    }
+}
 
-//bool async_function_submit<enum e_async_pending_bool, class c_async_function2<enum e_async_pending_bool, struct s_async_indirect_function2<class c_load_jpeg_from_blf_chunk_async, struct s_file_reference *, class c_synchronized_int32*>, struct s_file_reference *, class c_synchronized_int32*> >(class c_async_function2<enum e_async_pending_bool, struct s_async_indirect_function2<class c_load_jpeg_from_blf_chunk_async, struct s_file_reference *, class c_synchronized_int32*>, struct s_file_reference *, class c_synchronized_int32*> const &, long, long, class c_async_task<enum e_async_pending_bool> *)
-//{
-//    mangled_ppc("??$async_function_submit@W4e_async_pending_bool@@V?$c_async_function2@W4e_async_pending_bool@@U?$s_async_indirect_function2@Vc_load_jpeg_from_blf_chunk_async@@PAUs_file_reference@@PAVc_synchronized_int32@@@@PAUs_file_reference@@PAVc_synchronized_int32@@@@@@YA_NABV?$c_async_function2@W4e_async_pending_bool@@U?$s_async_indirect_function2@Vc_load_jpeg_from_blf_chunk_async@@PAUs_file_reference@@PAVc_synchronized_int32@@@@PAUs_file_reference@@PAVc_synchronized_int32@@@@JJPAV?$c_async_task@W4e_async_pending_bool@@@@@Z");
-//};
+void c_load_jpeg_from_blf_chunk_async::decompress(c_synchronized_int32 * cancel_flag)
+{
+    e_async_pending_bool result = m_decompress_state.get()->update(m_requested_key, &m_bitmap, cancel_flag);
+    if (result != _async_pending_bool_pending)
+    {
+        switch_state(result == _async_pending_bool_true ? _state_close_success : _state_close_failure);
+    }
+}
 
-//public: s_async_indirect_function1<class c_load_jpeg_from_buffer_async, class c_synchronized_int32*>::s_async_indirect_function1<class c_load_jpeg_from_buffer_async, class c_synchronized_int32*>(class c_load_jpeg_from_buffer_async *)
-//{
-//    mangled_ppc("??0?$s_async_indirect_function1@Vc_load_jpeg_from_buffer_async@@PAVc_synchronized_int32@@@@QAA@PAVc_load_jpeg_from_buffer_async@@@Z");
-//};
+e_async_pending_bool c_load_jpeg_from_blf_chunk_async::close(s_file_reference * file_reference)
+{
+    file_close(file_reference);
+    return m_state == _state_close_success ? _async_pending_bool_true : _async_pending_bool_false;
+}
 
-//public: s_async_indirect_function2<class c_load_jpeg_from_blf_chunk_async, struct s_file_reference *, class c_synchronized_int32*>::s_async_indirect_function2<class c_load_jpeg_from_blf_chunk_async, struct s_file_reference *, class c_synchronized_int32*>(class c_load_jpeg_from_blf_chunk_async *)
-//{
-//    mangled_ppc("??0?$s_async_indirect_function2@Vc_load_jpeg_from_blf_chunk_async@@PAUs_file_reference@@PAVc_synchronized_int32@@@@QAA@PAVc_load_jpeg_from_blf_chunk_async@@@Z");
-//};
+c_load_jpeg_from_content_item_blf_chunk_async * c_load_jpeg_from_content_item_blf_chunk_async::initialize(
+    s_content_item_mini_metadata const * mini_metadata,
+    s_opened_content_item * opened_content_item)
+{
+    assert_tag_debug_untracked_jul_11_2011(481, mini_metadata);
+    assert_tag_debug_untracked_jul_11_2011(482, opened_content_item);
 
-//public: c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_load_jpeg_from_buffer_async, class c_synchronized_int32*>, class c_synchronized_int32*>::c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_load_jpeg_from_buffer_async, class c_synchronized_int32*>, class c_synchronized_int32*>(struct s_async_indirect_function1<class c_load_jpeg_from_buffer_async, class c_synchronized_int32*>, class c_synchronized_int32*)
-//{
-//    mangled_ppc("??0?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_load_jpeg_from_buffer_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@QAA@U?$s_async_indirect_function1@Vc_load_jpeg_from_buffer_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@Z");
-//};
+    s_static_string<256> filename;
+    if (mini_metadata->type != _content_item_type_dlc)
+    {
+        filename.set(saved_game_files_get_filename_for_type(mini_metadata->type));
+        content_build_file_reference(opened_content_item, &filename, &m_file_reference);
+    }
 
-//public: static bool s_async_task_functions::submit<enum e_async_pending_bool, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_load_jpeg_from_buffer_async, class c_synchronized_int32*>, class c_synchronized_int32*> >(class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_load_jpeg_from_buffer_async, class c_synchronized_int32*>, class c_synchronized_int32*> const &, long, long, class c_async_task<enum e_async_pending_bool> *)
-//{
-//    mangled_ppc("??$submit@W4e_async_pending_bool@@V?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_load_jpeg_from_buffer_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@s_async_task_functions@@SA_NABV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_load_jpeg_from_buffer_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@JJPAV?$c_async_task@W4e_async_pending_bool@@@@@Z");
-//};
+    return this;
+}
 
-//public: c_async_function2<enum e_async_pending_bool, struct s_async_indirect_function2<class c_load_jpeg_from_blf_chunk_async, struct s_file_reference *, class c_synchronized_int32*>, struct s_file_reference *, class c_synchronized_int32*>::c_async_function2<enum e_async_pending_bool, struct s_async_indirect_function2<class c_load_jpeg_from_blf_chunk_async, struct s_file_reference *, class c_synchronized_int32*>, struct s_file_reference *, class c_synchronized_int32*>(struct s_async_indirect_function2<class c_load_jpeg_from_blf_chunk_async, struct s_file_reference *, class c_synchronized_int32*>, struct s_file_reference *, class c_synchronized_int32*)
-//{
-//    mangled_ppc("??0?$c_async_function2@W4e_async_pending_bool@@U?$s_async_indirect_function2@Vc_load_jpeg_from_blf_chunk_async@@PAUs_file_reference@@PAVc_synchronized_int32@@@@PAUs_file_reference@@PAVc_synchronized_int32@@@@QAA@U?$s_async_indirect_function2@Vc_load_jpeg_from_blf_chunk_async@@PAUs_file_reference@@PAVc_synchronized_int32@@@@PAUs_file_reference@@PAVc_synchronized_int32@@@Z");
-//};
+c_custom_bitmap_key fit_bitmap_key(c_jpeg_decompressor & decompressor, c_custom_bitmap_key const & requested_key)
+{
+    unsigned int scale = k_maximum_jpeg_scale;
+    bool fits = false;
+    s_jpeg_image_details image_details;
+    do
+    {
+        decompressor.set_scale(scale);
+        decompressor.get_image_details(&image_details);
+        fits = image_details.width <= requested_key.get_width() &&
+            image_details.height <= requested_key.get_height();
+    }
+    while (!fits && --scale != 0);
 
-//public: static bool s_async_task_functions::submit<enum e_async_pending_bool, class c_async_function2<enum e_async_pending_bool, struct s_async_indirect_function2<class c_load_jpeg_from_blf_chunk_async, struct s_file_reference *, class c_synchronized_int32*>, struct s_file_reference *, class c_synchronized_int32*> >(class c_async_function2<enum e_async_pending_bool, struct s_async_indirect_function2<class c_load_jpeg_from_blf_chunk_async, struct s_file_reference *, class c_synchronized_int32*>, struct s_file_reference *, class c_synchronized_int32*> const &, long, long, class c_async_task<enum e_async_pending_bool> *)
-//{
-//    mangled_ppc("??$submit@W4e_async_pending_bool@@V?$c_async_function2@W4e_async_pending_bool@@U?$s_async_indirect_function2@Vc_load_jpeg_from_blf_chunk_async@@PAUs_file_reference@@PAVc_synchronized_int32@@@@PAUs_file_reference@@PAVc_synchronized_int32@@@@@s_async_task_functions@@SA_NABV?$c_async_function2@W4e_async_pending_bool@@U?$s_async_indirect_function2@Vc_load_jpeg_from_blf_chunk_async@@PAUs_file_reference@@PAVc_synchronized_int32@@@@PAUs_file_reference@@PAVc_synchronized_int32@@@@JJPAV?$c_async_task@W4e_async_pending_bool@@@@@Z");
-//};
-
-//public: static enum e_async_completion s_async_callback_context<enum e_async_pending_bool, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_load_jpeg_from_buffer_async, class c_synchronized_int32*>, class c_synchronized_int32*> >::callback(void *)
-//{
-//    mangled_ppc("?callback@?$s_async_callback_context@W4e_async_pending_bool@@V?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_load_jpeg_from_buffer_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@SA?AW4e_async_completion@@PAX@Z");
-//};
-
-//public: s_async_callback_context<enum e_async_pending_bool, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_load_jpeg_from_buffer_async, class c_synchronized_int32*>, class c_synchronized_int32*> >::s_async_callback_context<enum e_async_pending_bool, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_load_jpeg_from_buffer_async, class c_synchronized_int32*>, class c_synchronized_int32*> >(class c_async_task<enum e_async_pending_bool> *, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_load_jpeg_from_buffer_async, class c_synchronized_int32*>, class c_synchronized_int32*> const &)
-//{
-//    mangled_ppc("??0?$s_async_callback_context@W4e_async_pending_bool@@V?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_load_jpeg_from_buffer_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@QAA@PAV?$c_async_task@W4e_async_pending_bool@@@@ABV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_load_jpeg_from_buffer_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@Z");
-//};
-
-//struct s_async_task_id async_task_add<struct s_async_callback_context<enum e_async_pending_bool, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_load_jpeg_from_buffer_async, class c_synchronized_int32*>, class c_synchronized_int32*> > >(long, struct s_async_callback_context<enum e_async_pending_bool, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_load_jpeg_from_buffer_async, class c_synchronized_int32*>, class c_synchronized_int32*> > const *, long, enum e_async_completion (*)(void *), class c_async_completion_flag *)
-//{
-//    mangled_ppc("??$async_task_add@U?$s_async_callback_context@W4e_async_pending_bool@@V?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_load_jpeg_from_buffer_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@@@YA?AUs_async_task_id@@JPBU?$s_async_callback_context@W4e_async_pending_bool@@V?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_load_jpeg_from_buffer_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@@Z");
-//};
-
-//public: static enum e_async_completion s_async_callback_context<enum e_async_pending_bool, class c_async_function2<enum e_async_pending_bool, struct s_async_indirect_function2<class c_load_jpeg_from_blf_chunk_async, struct s_file_reference *, class c_synchronized_int32*>, struct s_file_reference *, class c_synchronized_int32*> >::callback(void *)
-//{
-//    mangled_ppc("?callback@?$s_async_callback_context@W4e_async_pending_bool@@V?$c_async_function2@W4e_async_pending_bool@@U?$s_async_indirect_function2@Vc_load_jpeg_from_blf_chunk_async@@PAUs_file_reference@@PAVc_synchronized_int32@@@@PAUs_file_reference@@PAVc_synchronized_int32@@@@@@SA?AW4e_async_completion@@PAX@Z");
-//};
-
-//public: s_async_callback_context<enum e_async_pending_bool, class c_async_function2<enum e_async_pending_bool, struct s_async_indirect_function2<class c_load_jpeg_from_blf_chunk_async, struct s_file_reference *, class c_synchronized_int32*>, struct s_file_reference *, class c_synchronized_int32*> >::s_async_callback_context<enum e_async_pending_bool, class c_async_function2<enum e_async_pending_bool, struct s_async_indirect_function2<class c_load_jpeg_from_blf_chunk_async, struct s_file_reference *, class c_synchronized_int32*>, struct s_file_reference *, class c_synchronized_int32*> >(class c_async_task<enum e_async_pending_bool> *, class c_async_function2<enum e_async_pending_bool, struct s_async_indirect_function2<class c_load_jpeg_from_blf_chunk_async, struct s_file_reference *, class c_synchronized_int32*>, struct s_file_reference *, class c_synchronized_int32*> const &)
-//{
-//    mangled_ppc("??0?$s_async_callback_context@W4e_async_pending_bool@@V?$c_async_function2@W4e_async_pending_bool@@U?$s_async_indirect_function2@Vc_load_jpeg_from_blf_chunk_async@@PAUs_file_reference@@PAVc_synchronized_int32@@@@PAUs_file_reference@@PAVc_synchronized_int32@@@@@@QAA@PAV?$c_async_task@W4e_async_pending_bool@@@@ABV?$c_async_function2@W4e_async_pending_bool@@U?$s_async_indirect_function2@Vc_load_jpeg_from_blf_chunk_async@@PAUs_file_reference@@PAVc_synchronized_int32@@@@PAUs_file_reference@@PAVc_synchronized_int32@@@@@Z");
-//};
-
-//struct s_async_task_id async_task_add<struct s_async_callback_context<enum e_async_pending_bool, class c_async_function2<enum e_async_pending_bool, struct s_async_indirect_function2<class c_load_jpeg_from_blf_chunk_async, struct s_file_reference *, class c_synchronized_int32*>, struct s_file_reference *, class c_synchronized_int32*> > >(long, struct s_async_callback_context<enum e_async_pending_bool, class c_async_function2<enum e_async_pending_bool, struct s_async_indirect_function2<class c_load_jpeg_from_blf_chunk_async, struct s_file_reference *, class c_synchronized_int32*>, struct s_file_reference *, class c_synchronized_int32*> > const *, long, enum e_async_completion (*)(void *), class c_async_completion_flag *)
-//{
-//    mangled_ppc("??$async_task_add@U?$s_async_callback_context@W4e_async_pending_bool@@V?$c_async_function2@W4e_async_pending_bool@@U?$s_async_indirect_function2@Vc_load_jpeg_from_blf_chunk_async@@PAUs_file_reference@@PAVc_synchronized_int32@@@@PAUs_file_reference@@PAVc_synchronized_int32@@@@@@@@YA?AUs_async_task_id@@JPBU?$s_async_callback_context@W4e_async_pending_bool@@V?$c_async_function2@W4e_async_pending_bool@@U?$s_async_indirect_function2@Vc_load_jpeg_from_blf_chunk_async@@PAUs_file_reference@@PAVc_synchronized_int32@@@@PAUs_file_reference@@PAVc_synchronized_int32@@@@@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@@Z");
-//};
-
-//public: enum e_async_pending_bool c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_load_jpeg_from_buffer_async, class c_synchronized_int32*>, class c_synchronized_int32*>::operator()(void)
-//{
-//    mangled_ppc("??R?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_load_jpeg_from_buffer_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@QAA?AW4e_async_pending_bool@@XZ");
-//};
-
-//struct s_async_task_id async_task_add_ex<struct s_async_callback_context<enum e_async_pending_bool, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_load_jpeg_from_buffer_async, class c_synchronized_int32*>, class c_synchronized_int32*> > >(long, struct s_async_callback_context<enum e_async_pending_bool, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_load_jpeg_from_buffer_async, class c_synchronized_int32*>, class c_synchronized_int32*> > const *, long, enum e_async_completion (*)(void *), class c_async_completion_flag *, enum e_async_block_if_full)
-//{
-//    mangled_ppc("??$async_task_add_ex@U?$s_async_callback_context@W4e_async_pending_bool@@V?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_load_jpeg_from_buffer_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@@@YA?AUs_async_task_id@@JPBU?$s_async_callback_context@W4e_async_pending_bool@@V?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_load_jpeg_from_buffer_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@W4e_async_block_if_full@@@Z");
-//};
-
-//public: enum e_async_pending_bool c_async_function2<enum e_async_pending_bool, struct s_async_indirect_function2<class c_load_jpeg_from_blf_chunk_async, struct s_file_reference *, class c_synchronized_int32*>, struct s_file_reference *, class c_synchronized_int32*>::operator()(void)
-//{
-//    mangled_ppc("??R?$c_async_function2@W4e_async_pending_bool@@U?$s_async_indirect_function2@Vc_load_jpeg_from_blf_chunk_async@@PAUs_file_reference@@PAVc_synchronized_int32@@@@PAUs_file_reference@@PAVc_synchronized_int32@@@@QAA?AW4e_async_pending_bool@@XZ");
-//};
-
-//struct s_async_task_id async_task_add_ex<struct s_async_callback_context<enum e_async_pending_bool, class c_async_function2<enum e_async_pending_bool, struct s_async_indirect_function2<class c_load_jpeg_from_blf_chunk_async, struct s_file_reference *, class c_synchronized_int32*>, struct s_file_reference *, class c_synchronized_int32*> > >(long, struct s_async_callback_context<enum e_async_pending_bool, class c_async_function2<enum e_async_pending_bool, struct s_async_indirect_function2<class c_load_jpeg_from_blf_chunk_async, struct s_file_reference *, class c_synchronized_int32*>, struct s_file_reference *, class c_synchronized_int32*> > const *, long, enum e_async_completion (*)(void *), class c_async_completion_flag *, enum e_async_block_if_full)
-//{
-//    mangled_ppc("??$async_task_add_ex@U?$s_async_callback_context@W4e_async_pending_bool@@V?$c_async_function2@W4e_async_pending_bool@@U?$s_async_indirect_function2@Vc_load_jpeg_from_blf_chunk_async@@PAUs_file_reference@@PAVc_synchronized_int32@@@@PAUs_file_reference@@PAVc_synchronized_int32@@@@@@@@YA?AUs_async_task_id@@JPBU?$s_async_callback_context@W4e_async_pending_bool@@V?$c_async_function2@W4e_async_pending_bool@@U?$s_async_indirect_function2@Vc_load_jpeg_from_blf_chunk_async@@PAUs_file_reference@@PAVc_synchronized_int32@@@@PAUs_file_reference@@PAVc_synchronized_int32@@@@@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@W4e_async_block_if_full@@@Z");
-//};
-
-//public: enum e_async_pending_bool s_async_indirect_function1<class c_load_jpeg_from_buffer_async, class c_synchronized_int32*>::operator()(class c_synchronized_int32*)
-//{
-//    mangled_ppc("??R?$s_async_indirect_function1@Vc_load_jpeg_from_buffer_async@@PAVc_synchronized_int32@@@@QAA?AW4e_async_pending_bool@@PAVc_synchronized_int32@@@Z");
-//};
-
-//public: enum e_async_pending_bool s_async_indirect_function2<class c_load_jpeg_from_blf_chunk_async, struct s_file_reference *, class c_synchronized_int32*>::operator()(struct s_file_reference *, class c_synchronized_int32*)
-//{
-//    mangled_ppc("??R?$s_async_indirect_function2@Vc_load_jpeg_from_blf_chunk_async@@PAUs_file_reference@@PAVc_synchronized_int32@@@@QAA?AW4e_async_pending_bool@@PAUs_file_reference@@PAVc_synchronized_int32@@@Z");
-//};
-
+    fits = image_details.width == requested_key.get_width() &&
+        image_details.height == requested_key.get_height();
+    scale = PIN(fits ? scale : scale + 1, 1U, static_cast<unsigned int>(k_maximum_jpeg_scale));
+    decompressor.set_scale(scale);
+    decompressor.get_image_details(&image_details);
+    return c_custom_bitmap_key(
+        requested_key.get_source(),
+        c_custom_bitmap_size(image_details.width, image_details.height));
+}

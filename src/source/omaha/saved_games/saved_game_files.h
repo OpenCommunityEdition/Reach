@@ -11,6 +11,10 @@
 
 /* ---------- definitions */
 
+enum e_game_mode;
+enum e_gui_game_mode;
+enum e_campaign_difficulty_level;
+
 struct s_file_reference;
 
 #pragma pack(push, 1)
@@ -48,5 +52,29 @@ extern void saved_game_files_delete_campaign_save(enum e_controller_index contro
 /* ---------- globals */
 
 /* ---------- public code */
+
+extern bool saved_game_files_controller_campaign_save_enumeration_in_progress(enum e_controller_index controller_index);
+
+extern bool saved_game_files_get_tracked_campaign_save_owner(enum e_controller_index * out_controller_index, struct s_player_identifier * out_player_identifier);
+
+extern bool saved_game_files_get_default_screenshot_save_name(
+    e_controller_index controller_index,
+    e_game_mode game_mode,
+    e_gui_game_mode gui_game_mode,
+    wchar_t const * map_name,
+    wchar_t const * variant_name,
+    e_campaign_difficulty_level difficulty,
+    wchar_t * buffer,
+    long buffer_size);
+
+extern bool saved_game_files_get_default_screenshot_save_description(
+    e_controller_index controller_index,
+    e_game_mode game_mode,
+    e_gui_game_mode gui_game_mode,
+    wchar_t const * map_name,
+    wchar_t const * variant_name,
+    e_campaign_difficulty_level difficulty,
+    wchar_t * buffer,
+    long buffer_size);
 
 #endif // __SAVED_GAME_FILES_H__

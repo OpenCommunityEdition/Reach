@@ -74,12 +74,29 @@ void cui_property_value_set(
 template<typename t_enum, typename t_storage, t_storage k_max, typename t_string_resolver>
 bool cui_property_value_get(
     s_cui_property_value const * property_value,
-    c_flags_no_init<t_enum, t_storage, k_max, t_string_resolver> * out_flags_value);
+    c_flags_no_init<t_enum, t_storage, k_max, t_string_resolver> * out_flags_value)
+{
+    assert_tag_debug_untracked_jul_11_2011(293, property_value);
+    assert_tag_debug_untracked_jul_11_2011(294, property_value->type == _cui_property_type_long);
+    assert_tag_debug_untracked_jul_11_2011(295, out_flags_value);
+    t_storage raw_value = static_cast<t_storage>(property_value->long_value);
+    bool is_valid = reinterpret_cast<c_flags_no_init<t_enum, t_storage, k_max, t_string_resolver> const *>(&raw_value)->valid();
+    if (is_valid)
+    {
+        out_flags_value->set_unsafe(raw_value);
+    }
+    return is_valid;
+}
 
 template<typename t_enum, typename t_storage, t_storage k_max, typename t_string_resolver>
 void cui_property_value_set(
     s_cui_property_value * property_value,
-    c_flags_no_init<t_enum, t_storage, k_max, t_string_resolver> const & flags_value);
+    c_flags_no_init<t_enum, t_storage, k_max, t_string_resolver> const & flags_value)
+{
+    assert_tag_debug_untracked_jul_11_2011(315, property_value);
+    property_value->type = _cui_property_type_long;
+    *reinterpret_cast<long *>(property_value->storage) = flags_value.get_unsafe();
+}
 
 extern void cui_property_value_set(s_cui_property_value * property_value, short value);
 extern void cui_property_value_set(s_cui_property_value * property_value, unsigned long value);
@@ -124,6 +141,24 @@ void cui_property_value_set(
     property_value->type = _cui_property_type_long;
     *reinterpret_cast<long *>(property_value->storage) = enum_value;
 }
+
+
+template<typename t_enum, typename t_storage, t_storage k_min, t_storage k_max_plus_one, typename t_string_resolver>
+bool cui_property_value_get(
+    s_cui_property_value const * property_value,
+    c_enum_no_init<t_enum, t_storage, k_min, k_max_plus_one, t_string_resolver> * out_enum_value)
+{
+    assert_tag_debug_untracked_jul_11_2011(245, property_value);
+    assert_tag_debug_untracked_jul_11_2011(246, property_value->type == _cui_property_type_long);
+    assert_tag_debug_untracked_jul_11_2011(247, out_enum_value);
+    *out_enum_value = static_cast<t_enum>(property_value->long_value);
+    return out_enum_value->in_range();
+}
+
+template<typename t_enum, typename t_storage, t_storage k_min, t_storage k_max_plus_one, typename t_string_resolver>
+void cui_property_value_set(
+    s_cui_property_value * property_value,
+    c_enum_no_init<t_enum, t_storage, k_min, k_max_plus_one, t_string_resolver> const & enum_value);
 
 #pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
 

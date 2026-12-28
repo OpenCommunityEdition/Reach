@@ -1,0 +1,759 @@
+{
+  "cluster": "keyboard_component",
+  "description": "Wave 16 Batch 35 (interfacelib + keyboard): source/omaha/interface/components/keyboard_component.cpp (106 funcs, 12140B .text)",
+  "tus": [
+    "src/source/omaha/interface/components/keyboard_component.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/cseries/async_xoverlapped.h",
+    "src/source/omaha/interface/components/keyboard_component.h",
+    "src/source/omaha/interface/cui/cui_object_component.h",
+    "src/source/omaha/interface/cui/properties/cui_const_wchar_ptr_property.h",
+    "src/source/omaha/text/static_wchar_string.h",
+    "src/source/omaha/text/unicode.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_keyboard_component",
+      "symbol": "??0c_keyboard_component@@QAA@XZ",
+      "rva": "0x84ACB248",
+      "size_bytes": 316,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "merged_84ACB388",
+      "symbol": "merged_84ACB388",
+      "rva": "0x84ACB388",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "1c_keyboard_component",
+      "symbol": "??1c_keyboard_component@@UAA@XZ",
+      "rva": "0x84ACB3D0",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "do_update@c_keyboard_component",
+      "symbol": "?do_update@c_keyboard_component@@MAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x84ACB430",
+      "size_bytes": 1204,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "get_controller_index@c_virtual_keyboard_task",
+      "symbol": "?get_controller_index@c_virtual_keyboard_task@@QBA?AW4e_controller_index@@XZ",
+      "rva": "0x84ACB8E8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "get_keyboard_results@c_virtual_keyboard_task",
+      "symbol": "?get_keyboard_results@c_virtual_keyboard_task@@QBAPB_WXZ",
+      "rva": "0x84ACB8F8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "get_cancelled@c_virtual_keyboard_task",
+      "symbol": "?get_cancelled@c_virtual_keyboard_task@@QBA_NXZ",
+      "rva": "0x84ACB908",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "do_handle_event@c_keyboard_component",
+      "symbol": "?do_handle_event@c_keyboard_component@@MAAXPAVc_cui_update_context@@PAVc_event_component@@@Z",
+      "rva": "0x84ACB918",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "launch@c_keyboard_component",
+      "symbol": "?launch@c_keyboard_component@@IAA_NPAVc_cui_update_context@@W4e_controller_index@@@Z",
+      "rva": "0x84ACB9F8",
+      "size_bytes": 1088,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "get_keyboard_mode@c_keyboard_component",
+      "symbol": "?get_keyboard_mode@c_keyboard_component@@QBA?AV?$c_enum@W4e_virtual_keyboard_character_flags@@D$0A@$0BE@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84ACBE38",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "set_keyboard_mode@c_keyboard_component",
+      "symbol": "?set_keyboard_mode@c_keyboard_component@@QAAXV?$c_enum@W4e_virtual_keyboard_character_flags@@D$0A@$0BE@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84ACBE70",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "get_max_length@c_keyboard_component",
+      "symbol": "?get_max_length@c_keyboard_component@@QBAJXZ",
+      "rva": "0x84ACBEA8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "set_max_length@c_keyboard_component",
+      "symbol": "?set_max_length@c_keyboard_component@@QAAXJ@Z",
+      "rva": "0x84ACBEB8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "get_select_ok@c_keyboard_component",
+      "symbol": "?get_select_ok@c_keyboard_component@@QBA_NXZ",
+      "rva": "0x84ACBED0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "set_select_ok@c_keyboard_component",
+      "symbol": "?set_select_ok@c_keyboard_component@@QAAX_N@Z",
+      "rva": "0x84ACBEE0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "get_highlight_initial@c_keyboard_component",
+      "symbol": "?get_highlight_initial@c_keyboard_component@@QBA_NXZ",
+      "rva": "0x84ACBEF8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "set_highlight_initial@c_keyboard_component",
+      "symbol": "?set_highlight_initial@c_keyboard_component@@QAAX_N@Z",
+      "rva": "0x84ACBF08",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "get_sanitized@c_keyboard_component",
+      "symbol": "?get_sanitized@c_keyboard_component@@QBA_NXZ",
+      "rva": "0x84ACBF20",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "set_sanitized@c_keyboard_component",
+      "symbol": "?set_sanitized@c_keyboard_component@@QAAX_N@Z",
+      "rva": "0x84ACBF30",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "get_validation_type@c_keyboard_component",
+      "symbol": "?get_validation_type@c_keyboard_component@@QBA?AV?$c_enum@W4e_validation_type@c_keyboard_component@@E$0A@$02Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84ACBF48",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "set_validation_type@c_keyboard_component",
+      "symbol": "?set_validation_type@c_keyboard_component@@QAAXV?$c_enum@W4e_validation_type@c_keyboard_component@@E$0A@$02Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84ACBF80",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "get_ready@c_keyboard_component",
+      "symbol": "?get_ready@c_keyboard_component@@QBA_NXZ",
+      "rva": "0x84ACBFB8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "get_string@c_keyboard_component",
+      "symbol": "?get_string@c_keyboard_component@@QBAPB_WXZ",
+      "rva": "0x84ACBFC8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "get_default_text_id@c_keyboard_component",
+      "symbol": "?get_default_text_id@c_keyboard_component@@QBA?AVc_cui_string_id@@XZ",
+      "rva": "0x84ACBFF8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "set_default_text_id@c_keyboard_component",
+      "symbol": "?set_default_text_id@c_keyboard_component@@QAAXVc_cui_string_id@@@Z",
+      "rva": "0x84ACC030",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "get_default_text@c_keyboard_component",
+      "symbol": "?get_default_text@c_keyboard_component@@QBAPB_WXZ",
+      "rva": "0x84ACC070",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "set_default_text@c_keyboard_component",
+      "symbol": "?set_default_text@c_keyboard_component@@QAA_NPB_W@Z",
+      "rva": "0x84ACC0A0",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "get_title_id@c_keyboard_component",
+      "symbol": "?get_title_id@c_keyboard_component@@QBA?AVc_cui_string_id@@XZ",
+      "rva": "0x84ACC138",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "set_title_id@c_keyboard_component",
+      "symbol": "?set_title_id@c_keyboard_component@@QAAXVc_cui_string_id@@@Z",
+      "rva": "0x84ACC170",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "get_title@c_keyboard_component",
+      "symbol": "?get_title@c_keyboard_component@@QBAPB_WXZ",
+      "rva": "0x84ACC1B0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "set_title@c_keyboard_component",
+      "symbol": "?set_title@c_keyboard_component@@QAA_NPB_W@Z",
+      "rva": "0x84ACC1E0",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "get_description_id@c_keyboard_component",
+      "symbol": "?get_description_id@c_keyboard_component@@QBA?AVc_cui_string_id@@XZ",
+      "rva": "0x84ACC258",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "set_description_id@c_keyboard_component",
+      "symbol": "?set_description_id@c_keyboard_component@@QAAXVc_cui_string_id@@@Z",
+      "rva": "0x84ACC290",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "get_description@c_keyboard_component",
+      "symbol": "?get_description@c_keyboard_component@@QBAPB_WXZ",
+      "rva": "0x84ACC2D0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "set_description@c_keyboard_component",
+      "symbol": "?set_description@c_keyboard_component@@QAA_NPB_W@Z",
+      "rva": "0x84ACC300",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_keyboard_component",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_keyboard_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84ACC378",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "0?$c_enum@W4e_virtual_keyboard_character_flags",
+      "symbol": "??0?$c_enum@W4e_virtual_keyboard_character_flags@@D$0A@$0BE@Us_default_enum_string_resolver@@@@QAA@W4e_virtual_keyboard_character_flags@@@Z",
+      "rva": "0x84ACC388",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "B?$c_enum_no_init@W4e_virtual_keyboard_character_flags",
+      "symbol": "??B?$c_enum_no_init@W4e_virtual_keyboard_character_flags@@D$0A@$0BE@Us_default_enum_string_resolver@@@@QBA?AW4e_virtual_keyboard_character_flags@@XZ",
+      "rva": "0x84ACC3A8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "0?$c_enum@W4e_validation_type@c_keyboard_component",
+      "symbol": "??0?$c_enum@W4e_validation_type@c_keyboard_component@@E$0A@$02Us_default_enum_string_resolver@@@@QAA@W4e_validation_type@c_keyboard_component@@@Z",
+      "rva": "0x84ACC3C0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "B?$c_enum_no_init@W4e_validation_type@c_keyboard_component",
+      "symbol": "??B?$c_enum_no_init@W4e_validation_type@c_keyboard_component@@E$0A@$02Us_default_enum_string_resolver@@@@QBA?AW4e_validation_type@c_keyboard_component@@XZ",
+      "rva": "0x84ACC3E0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_keyboard_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_keyboard_component@@V?$c_enum@W4e_virtual_keyboard_character_flags@@D$0A@$0BE@Us_default_enum_string_resolver@@@@$1?get_keyboard_mode@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84ACC3F0",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_keyboard_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_keyboard_component@@V?$c_enum@W4e_virtual_keyboard_character_flags@@D$0A@$0BE@Us_default_enum_string_resolver@@@@$1?set_keyboard_mode@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84ACC440",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_keyboard_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_keyboard_component@@J$1?get_max_length@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84ACC4B0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_keyboard_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_keyboard_component@@J$1?set_max_length@1@QAAXJ@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84ACC4F8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_keyboard_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_keyboard_component@@_N$1?get_select_ok@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84ACC560",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_keyboard_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_keyboard_component@@_N$1?set_select_ok@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84ACC5A8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_keyboard_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_keyboard_component@@_N$1?get_highlight_initial@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84ACC610",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_keyboard_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_keyboard_component@@_N$1?set_highlight_initial@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84ACC658",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_keyboard_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_keyboard_component@@_N$1?get_sanitized@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84ACC6C0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_keyboard_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_keyboard_component@@_N$1?set_sanitized@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84ACC708",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_keyboard_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_keyboard_component@@V?$c_enum@W4e_validation_type@c_keyboard_component@@E$0A@$02Us_default_enum_string_resolver@@@@$1?get_validation_type@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84ACC770",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_keyboard_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_keyboard_component@@V?$c_enum@W4e_validation_type@c_keyboard_component@@E$0A@$02Us_default_enum_string_resolver@@@@$1?set_validation_type@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84ACC7C0",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_keyboard_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_keyboard_component@@_N$1?get_ready@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84ACC830",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_keyboard_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_keyboard_component@@PB_W$1?get_string@1@QBAPB_WXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84ACC878",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_keyboard_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_keyboard_component@@Vc_cui_string_id@@$1?get_default_text_id@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84ACC8C0",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_keyboard_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_keyboard_component@@Vc_cui_string_id@@$1?set_default_text_id@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84ACC910",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_keyboard_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_keyboard_component@@PB_W$1?get_default_text@1@QBAPB_WXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84ACC980",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "$cui_try_set_scalar_property_by_value@Vc_keyboard_component",
+      "symbol": "??$cui_try_set_scalar_property_by_value@Vc_keyboard_component@@PB_W$1?set_default_text@1@QAA_NPB_W@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84ACC9C8",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_keyboard_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_keyboard_component@@Vc_cui_string_id@@$1?get_title_id@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84ACCA30",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_keyboard_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_keyboard_component@@Vc_cui_string_id@@$1?set_title_id@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84ACCA80",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_keyboard_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_keyboard_component@@PB_W$1?get_title@1@QBAPB_WXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84ACCAF0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "$cui_try_set_scalar_property_by_value@Vc_keyboard_component",
+      "symbol": "??$cui_try_set_scalar_property_by_value@Vc_keyboard_component@@PB_W$1?set_title@1@QAA_NPB_W@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84ACCB38",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_keyboard_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_keyboard_component@@Vc_cui_string_id@@$1?get_description_id@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84ACCBA0",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_keyboard_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_keyboard_component@@Vc_cui_string_id@@$1?set_description_id@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84ACCBF0",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_keyboard_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_keyboard_component@@PB_W$1?get_description@1@QBAPB_WXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84ACCC60",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "$cui_try_set_scalar_property_by_value@Vc_keyboard_component",
+      "symbol": "??$cui_try_set_scalar_property_by_value@Vc_keyboard_component@@PB_W$1?set_description@1@QAA_NPB_W@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84ACCCA8",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_keyboard_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_keyboard_component@@Vc_cui_string_id@@$1?get_temp_profile_alert_name@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84ACCD10",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "get_temp_profile_alert_name@c_keyboard_component",
+      "symbol": "?get_temp_profile_alert_name@c_keyboard_component@@QBA?AVc_cui_string_id@@XZ",
+      "rva": "0x84ACCD60",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_keyboard_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_keyboard_component@@Vc_cui_string_id@@$1?set_temp_profile_alert_name@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84ACCD98",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "set_temp_profile_alert_name@c_keyboard_component",
+      "symbol": "?set_temp_profile_alert_name@c_keyboard_component@@QAAXVc_cui_string_id@@@Z",
+      "rva": "0x84ACCE08",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_keyboard_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_keyboard_component@@PAVc_input_event_component@@$1?get_completed_input_event@1@QBAPAV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84ACCE40",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "get_completed_input_event@c_keyboard_component",
+      "symbol": "?get_completed_input_event@c_keyboard_component@@QBAPAVc_input_event_component@@XZ",
+      "rva": "0x84ACCE88",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_keyboard_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_keyboard_component@@Vc_cui_string_id@@$1?get_completed_input_event_name@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84ACCE98",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "get_completed_input_event_name@c_keyboard_component",
+      "symbol": "?get_completed_input_event_name@c_keyboard_component@@QBA?AVc_cui_string_id@@XZ",
+      "rva": "0x84ACCEE8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_keyboard_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_keyboard_component@@Vc_cui_string_id@@$1?set_completed_input_event_name@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84ACCF20",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "set_completed_input_event_name@c_keyboard_component",
+      "symbol": "?set_completed_input_event_name@c_keyboard_component@@QAAXVc_cui_string_id@@@Z",
+      "rva": "0x84ACCF90",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "0?$c_static_wchar_string@$0BAA",
+      "symbol": "??0?$c_static_wchar_string@$0BAA@@@QAA@PB_W@Z",
+      "rva": "0x84ACCFC8",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "0?$c_enum@W4e_virtual_keyboard_character_flags",
+      "symbol": "??0?$c_enum@W4e_virtual_keyboard_character_flags@@D$0A@$0BE@Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x84ACD000",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "0?$c_enum@W4e_validation_type@c_keyboard_component",
+      "symbol": "??0?$c_enum@W4e_validation_type@c_keyboard_component@@E$0A@$02Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x84ACD010",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "$cui_property_value_set@W4e_virtual_keyboard_character_flags",
+      "symbol": "??$cui_property_value_set@W4e_virtual_keyboard_character_flags@@D$0A@$0BE@Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_virtual_keyboard_character_flags@@D$0A@$0BE@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84ACD020",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "$cui_property_value_get@W4e_virtual_keyboard_character_flags",
+      "symbol": "??$cui_property_value_get@W4e_virtual_keyboard_character_flags@@D$0A@$0BE@Us_default_enum_string_resolver@@@@YA_NPBUs_cui_property_value@@PAV?$c_enum@W4e_virtual_keyboard_character_flags@@D$0A@$0BE@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84ACD0B0",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "$cui_property_value_set@W4e_validation_type@c_keyboard_component",
+      "symbol": "??$cui_property_value_set@W4e_validation_type@c_keyboard_component@@E$0A@$02Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_validation_type@c_keyboard_component@@E$0A@$02Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84ACD1E0",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "$cui_property_value_get@W4e_validation_type@c_keyboard_component",
+      "symbol": "??$cui_property_value_get@W4e_validation_type@c_keyboard_component@@E$0A@$02Us_default_enum_string_resolver@@@@YA_NPBUs_cui_property_value@@PAV?$c_enum@W4e_validation_type@c_keyboard_component@@E$0A@$02Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84ACD270",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "in_range@?$c_enum_no_init@W4e_virtual_keyboard_character_flags",
+      "symbol": "?in_range@?$c_enum_no_init@W4e_virtual_keyboard_character_flags@@D$0A@$0BE@Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x84ACD3A0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "in_range@?$c_enum_no_init@W4e_validation_type@c_keyboard_component",
+      "symbol": "?in_range@?$c_enum_no_init@W4e_validation_type@c_keyboard_component@@E$0A@$02Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x84ACD3E8",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_keyboard_component",
+      "symbol": "??$cui_component_create@Vc_keyboard_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84ACD430",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "$cui_component_clone@Vc_keyboard_component",
+      "symbol": "??$cui_component_clone@Vc_keyboard_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84ACD490",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "0c_keyboard_component",
+      "symbol": "??0c_keyboard_component@@QAA@ABV0@@Z",
+      "rva": "0x84ACD4F8",
+      "size_bytes": 420,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x85093500",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x850935A0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x850935D0",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x850937B0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x850937C8",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x85093B48",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x85093C78",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x85093C90",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x85093D00",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x85093DC8",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_component_description@Vc_keyboard_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_component_description@Vc_keyboard_component@@@@0Us_cui_component_description@@B@@YAXXZ",
+      "rva": "0x85093EA8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "__Eg_keyboard_type_enum_table",
+      "symbol": "??__Eg_keyboard_type_enum_table@@YAXXZ",
+      "rva": "0x85093F30",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "__Eg_max_length_enum_table",
+      "symbol": "??__Eg_max_length_enum_table@@YAXXZ",
+      "rva": "0x85093F70",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "__Eg_validation_type_enum_table",
+      "symbol": "??__Eg_validation_type_enum_table@@YAXXZ",
+      "rva": "0x85093FB0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_keyboard_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_keyboard_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x85093FF0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "__Fg_keyboard_type_enum_table",
+      "symbol": "??__Fg_keyboard_type_enum_table@@YAXXZ",
+      "rva": "0x85181DA8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "__Fg_max_length_enum_table",
+      "symbol": "??__Fg_max_length_enum_table@@YAXXZ",
+      "rva": "0x85181DD0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    },
+    {
+      "name": "__Fg_validation_type_enum_table",
+      "symbol": "??__Fg_validation_type_enum_table@@YAXXZ",
+      "rva": "0x85181DF8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/keyboard_component.cpp"
+    }
+  ]
+}

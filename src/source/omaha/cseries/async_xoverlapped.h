@@ -104,6 +104,37 @@ public:
         unsigned long keyboard_type,
         bool allow_empty_text);
     static void dispose_instance(void);
+
+    void set_controller_index(e_controller_index controller_index);
+    e_controller_index get_controller_index(void) const
+    {
+        return m_controller_index;
+    }
+    void set_default_text(wchar_t const * default_text);
+    void set_title_text(wchar_t const * title_text);
+    void set_description_text(wchar_t const * description_text);
+    void set_maximum_input_characters(unsigned long maximum_input_characters);
+    void set_character_flags(unsigned long character_flags);
+    void set_sanitize_result(bool sanitize_result);
+    wchar_t const * get_keyboard_results(void) const
+    {
+        return m_keyboard_results;
+    }
+    bool get_cancelled(void) const
+    {
+        return m_cancelled;
+    }
+
+private:
+    e_controller_index m_controller_index;
+    unsigned long m_character_flags;
+    wchar_t m_keyboard_results[256];
+    wchar_t m_default_text[256];
+    wchar_t m_title_text[64];
+    wchar_t m_description_text[256];
+    unsigned long m_maximum_input_characters;
+    bool m_sanitize_result;
+    bool m_cancelled;
 };
 
 /* ---------- prototypes */

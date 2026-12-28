@@ -1,0 +1,282 @@
+{
+  "cluster": "campaign_lobby_data_component",
+  "description": "Wave 16 Batch 35 (interfacelib + keyboard): source/interfacelib/campaign_lobby_data_component.cpp (38 funcs, 5256B .text)",
+  "tus": [
+    "src/source/interfacelib/campaign_lobby_data_component.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/campaign_lobby_data_component.h",
+    "src/source/omaha/interface/c_controller.h",
+    "src/source/omaha/interface/gui_pregame_setup_manager.h",
+    "src/source/omaha/saved_games/game_state.h",
+    "src/source/omaha/saved_games/saved_game_files.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_campaign_lobby_data_component",
+      "symbol": "??0c_campaign_lobby_data_component@@QAA@XZ",
+      "rva": "0x84A57428",
+      "size_bytes": 168,
+      "tu_file": "src/source/interfacelib/campaign_lobby_data_component.cpp"
+    },
+    {
+      "name": "merged_84A574D0",
+      "symbol": "merged_84A574D0",
+      "rva": "0x84A574D0",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/campaign_lobby_data_component.cpp"
+    },
+    {
+      "name": "1c_campaign_lobby_data_component",
+      "symbol": "??1c_campaign_lobby_data_component@@UAA@XZ",
+      "rva": "0x84A57518",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/campaign_lobby_data_component.cpp"
+    },
+    {
+      "name": "is_saved_game_enumeration_active@c_campaign_lobby_data_component",
+      "symbol": "?is_saved_game_enumeration_active@c_campaign_lobby_data_component@@QBA_NXZ",
+      "rva": "0x84A57540",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/campaign_lobby_data_component.cpp"
+    },
+    {
+      "name": "get_start_string@c_campaign_lobby_data_component",
+      "symbol": "?get_start_string@c_campaign_lobby_data_component@@QBA?AVc_cui_string_id@@XZ",
+      "rva": "0x84A57568",
+      "size_bytes": 144,
+      "tu_file": "src/source/interfacelib/campaign_lobby_data_component.cpp"
+    },
+    {
+      "name": "is_start_ready@c_campaign_lobby_data_component",
+      "symbol": "?is_start_ready@c_campaign_lobby_data_component@@QBA_NXZ",
+      "rva": "0x84A575F8",
+      "size_bytes": 152,
+      "tu_file": "src/source/interfacelib/campaign_lobby_data_component.cpp"
+    },
+    {
+      "name": "do_update@c_campaign_lobby_data_component",
+      "symbol": "?do_update@c_campaign_lobby_data_component@@MAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x84A57690",
+      "size_bytes": 632,
+      "tu_file": "src/source/interfacelib/campaign_lobby_data_component.cpp"
+    },
+    {
+      "name": "restore_saved_game_setup@c_campaign_lobby_data_component",
+      "symbol": "?restore_saved_game_setup@c_campaign_lobby_data_component@@AAA_NW4e_controller_index@@@Z",
+      "rva": "0x84A57908",
+      "size_bytes": 260,
+      "tu_file": "src/source/interfacelib/campaign_lobby_data_component.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_campaign_lobby_data_component",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_campaign_lobby_data_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84A57A10",
+      "size_bytes": 12,
+      "tu_file": "src/source/interfacelib/campaign_lobby_data_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_campaign_lobby_data_component",
+      "symbol": "??$cui_component_create@Vc_campaign_lobby_data_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84A57A20",
+      "size_bytes": 100,
+      "tu_file": "src/source/interfacelib/campaign_lobby_data_component.cpp"
+    },
+    {
+      "name": "$cui_component_clone@Vc_campaign_lobby_data_component",
+      "symbol": "??$cui_component_clone@Vc_campaign_lobby_data_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84A57A88",
+      "size_bytes": 108,
+      "tu_file": "src/source/interfacelib/campaign_lobby_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_campaign_lobby_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_campaign_lobby_data_component@@_N$1?is_coop@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A57AF8",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/campaign_lobby_data_component.cpp"
+    },
+    {
+      "name": "is_coop@c_campaign_lobby_data_component",
+      "symbol": "?is_coop@c_campaign_lobby_data_component@@QBA_NXZ",
+      "rva": "0x84A57B40",
+      "size_bytes": 52,
+      "tu_file": "src/source/interfacelib/campaign_lobby_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_campaign_lobby_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_campaign_lobby_data_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?get_first_signed_in_controller_index@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A57B78",
+      "size_bytes": 76,
+      "tu_file": "src/source/interfacelib/campaign_lobby_data_component.cpp"
+    },
+    {
+      "name": "get_first_signed_in_controller_index@c_campaign_lobby_data_component",
+      "symbol": "?get_first_signed_in_controller_index@c_campaign_lobby_data_component@@QBA?AV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84A57BC8",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/campaign_lobby_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_campaign_lobby_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_campaign_lobby_data_component@@J$1?get_player_count@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A57C00",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/campaign_lobby_data_component.cpp"
+    },
+    {
+      "name": "get_player_count@c_campaign_lobby_data_component",
+      "symbol": "?get_player_count@c_campaign_lobby_data_component@@QBAJXZ",
+      "rva": "0x84A57C48",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/campaign_lobby_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_campaign_lobby_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_campaign_lobby_data_component@@_N$1?is_solo@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A57C58",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/campaign_lobby_data_component.cpp"
+    },
+    {
+      "name": "is_solo@c_campaign_lobby_data_component",
+      "symbol": "?is_solo@c_campaign_lobby_data_component@@QBA_NXZ",
+      "rva": "0x84A57CA0",
+      "size_bytes": 32,
+      "tu_file": "src/source/interfacelib/campaign_lobby_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_campaign_lobby_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_campaign_lobby_data_component@@_N$1?is_saved_game_enumeration_active@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A57CC0",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/campaign_lobby_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_campaign_lobby_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_campaign_lobby_data_component@@_N$1?get_saved_game_exists@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A57D08",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/campaign_lobby_data_component.cpp"
+    },
+    {
+      "name": "get_saved_game_exists@c_campaign_lobby_data_component",
+      "symbol": "?get_saved_game_exists@c_campaign_lobby_data_component@@QBA_NXZ",
+      "rva": "0x84A57D50",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/campaign_lobby_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_campaign_lobby_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_campaign_lobby_data_component@@_N$1?is_start_ready@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A57D60",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/campaign_lobby_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_campaign_lobby_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_campaign_lobby_data_component@@Vc_cui_string_id@@$1?get_start_string@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A57DA8",
+      "size_bytes": 76,
+      "tu_file": "src/source/interfacelib/campaign_lobby_data_component.cpp"
+    },
+    {
+      "name": "0c_campaign_lobby_data_component",
+      "symbol": "??0c_campaign_lobby_data_component@@QAA@ABV0@@Z",
+      "rva": "0x84A57DF8",
+      "size_bytes": 176,
+      "tu_file": "src/source/interfacelib/campaign_lobby_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x8505DE60",
+      "size_bytes": 156,
+      "tu_file": "src/source/interfacelib/campaign_lobby_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x8505DF00",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/campaign_lobby_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x8505DF30",
+      "size_bytes": 476,
+      "tu_file": "src/source/interfacelib/campaign_lobby_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x8505E110",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/campaign_lobby_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x8505E128",
+      "size_bytes": 892,
+      "tu_file": "src/source/interfacelib/campaign_lobby_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x8505E4A8",
+      "size_bytes": 300,
+      "tu_file": "src/source/interfacelib/campaign_lobby_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x8505E5D8",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/campaign_lobby_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x8505E5F0",
+      "size_bytes": 108,
+      "tu_file": "src/source/interfacelib/campaign_lobby_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x8505E660",
+      "size_bytes": 200,
+      "tu_file": "src/source/interfacelib/campaign_lobby_data_component.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x8505E728",
+      "size_bytes": 224,
+      "tu_file": "src/source/interfacelib/campaign_lobby_data_component.cpp"
+    },
+    {
+      "name": "__Eg_start_string_enum_table",
+      "symbol": "??__Eg_start_string_enum_table@@YAXXZ",
+      "rva": "0x8505E808",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/campaign_lobby_data_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_campaign_lobby_data_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_campaign_lobby_data_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x8505E848",
+      "size_bytes": 52,
+      "tu_file": "src/source/interfacelib/campaign_lobby_data_component.cpp"
+    },
+    {
+      "name": "__Fg_start_string_enum_table",
+      "symbol": "??__Fg_start_string_enum_table@@YAXXZ",
+      "rva": "0x85181A38",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/campaign_lobby_data_component.cpp"
+    }
+  ]
+}

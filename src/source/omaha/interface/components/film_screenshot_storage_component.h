@@ -13,6 +13,8 @@
 
 /* ---------- definitions */
 
+enum e_controller_index;
+
 class c_film_screenshot_storage_component : public c_cui_object_component
 {
 public:
@@ -30,6 +32,7 @@ public:
     virtual ~c_film_screenshot_storage_component(void);
 
     bool discard(void);
+    bool save(e_controller_index controller_index, wchar_t const * name, wchar_t const * description);
 };
 
 /* ---------- prototypes */

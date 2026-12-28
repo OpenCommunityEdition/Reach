@@ -23,7 +23,7 @@ public:
     {
         set_char(string);
     }
-    explicit c_static_wchar_string(wchar_t const * string)
+    c_static_wchar_string(wchar_t const * string)
     {
         set(string);
     }

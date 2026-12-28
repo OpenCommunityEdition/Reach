@@ -8,7 +8,16 @@
 
 /* ---------- definitions */
 
+struct s_game_state_header
+{
+    s_game_state_header(void);
+
+    unsigned long header_data[0x1E720 / sizeof(unsigned long)];
+};
+
 /* ---------- prototypes */
+
+extern bool game_state_read_header_from_persistent_storage_blocking(enum e_controller_index controller_index, s_game_state_header * out_header);
 
 extern void game_state_reset_mapping(long game_state_proc_flags);
 extern void game_state_handle_saved_game(long game_state_proc_flags);

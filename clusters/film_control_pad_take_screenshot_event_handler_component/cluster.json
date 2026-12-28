@@ -1,0 +1,338 @@
+{
+  "cluster": "film_control_pad_take_screenshot_event_handler_component",
+  "description": "Wave 16 Batch 35 (interfacelib + keyboard): source/interfacelib/film_control_pad_take_screenshot_event_handler_component.cpp (46 funcs, 6744B .text)",
+  "tus": [
+    "src/source/interfacelib/film_control_pad_take_screenshot_event_handler_component.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/film_control_pad_take_screenshot_event_handler_component.h",
+    "src/source/omaha/interface/components/film_screenshot_storage_component.h",
+    "src/source/omaha/interface/cui/properties/cui_const_wchar_ptr_property.h",
+    "src/source/omaha/main/levels.h",
+    "src/source/omaha/saved_games/saved_game_files.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_film_control_pad_take_screenshot_event_handler_component",
+      "symbol": "??0c_film_control_pad_take_screenshot_event_handler_component@@QAA@XZ",
+      "rva": "0x84AA8BB0",
+      "size_bytes": 160,
+      "tu_file": "src/source/interfacelib/film_control_pad_take_screenshot_event_handler_component.cpp"
+    },
+    {
+      "name": "merged_84AA8C50",
+      "symbol": "merged_84AA8C50",
+      "rva": "0x84AA8C50",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/film_control_pad_take_screenshot_event_handler_component.cpp"
+    },
+    {
+      "name": "1c_film_control_pad_take_screenshot_event_handler_component",
+      "symbol": "??1c_film_control_pad_take_screenshot_event_handler_component@@UAA@XZ",
+      "rva": "0x84AA8C98",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/film_control_pad_take_screenshot_event_handler_component.cpp"
+    },
+    {
+      "name": "do_initialize@c_film_control_pad_take_screenshot_event_handler_component",
+      "symbol": "?do_initialize@c_film_control_pad_take_screenshot_event_handler_component@@MAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x84AA8CC0",
+      "size_bytes": 872,
+      "tu_file": "src/source/interfacelib/film_control_pad_take_screenshot_event_handler_component.cpp"
+    },
+    {
+      "name": "saved_film_manager_get_current_metadata",
+      "symbol": "?saved_film_manager_get_current_metadata@@YAPBUs_content_item_metadata@@XZ",
+      "rva": "0x84AA9028",
+      "size_bytes": 8,
+      "tu_file": "src/source/interfacelib/film_control_pad_take_screenshot_event_handler_component.cpp"
+    },
+    {
+      "name": "do_handle_event@c_film_control_pad_take_screenshot_event_handler_component",
+      "symbol": "?do_handle_event@c_film_control_pad_take_screenshot_event_handler_component@@MAAXPAVc_cui_update_context@@PAVc_event_component@@@Z",
+      "rva": "0x84AA9030",
+      "size_bytes": 752,
+      "tu_file": "src/source/interfacelib/film_control_pad_take_screenshot_event_handler_component.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_film_control_pad_take_screenshot_event_handler_component",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_film_control_pad_take_screenshot_event_handler_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84AA9320",
+      "size_bytes": 12,
+      "tu_file": "src/source/interfacelib/film_control_pad_take_screenshot_event_handler_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_film_control_pad_take_screenshot_event_handler_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_film_control_pad_take_screenshot_event_handler_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?get_controller_index@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AA9330",
+      "size_bytes": 76,
+      "tu_file": "src/source/interfacelib/film_control_pad_take_screenshot_event_handler_component.cpp"
+    },
+    {
+      "name": "get_controller_index@c_film_control_pad_take_screenshot_event_handler_component",
+      "symbol": "?get_controller_index@c_film_control_pad_take_screenshot_event_handler_component@@QBA?AV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84AA9380",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/film_control_pad_take_screenshot_event_handler_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_film_control_pad_take_screenshot_event_handler_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_film_control_pad_take_screenshot_event_handler_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?set_controller_index@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84AA93B8",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/film_control_pad_take_screenshot_event_handler_component.cpp"
+    },
+    {
+      "name": "set_controller_index@c_film_control_pad_take_screenshot_event_handler_component",
+      "symbol": "?set_controller_index@c_film_control_pad_take_screenshot_event_handler_component@@QAAXV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84AA9428",
+      "size_bytes": 52,
+      "tu_file": "src/source/interfacelib/film_control_pad_take_screenshot_event_handler_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_film_control_pad_take_screenshot_event_handler_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_film_control_pad_take_screenshot_event_handler_component@@PAVc_film_screenshot_storage_component@@$1?get_screenshot_storage@1@QBAPAV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AA9460",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/film_control_pad_take_screenshot_event_handler_component.cpp"
+    },
+    {
+      "name": "get_screenshot_storage@c_film_control_pad_take_screenshot_event_handler_component",
+      "symbol": "?get_screenshot_storage@c_film_control_pad_take_screenshot_event_handler_component@@QBAPAVc_film_screenshot_storage_component@@XZ",
+      "rva": "0x84AA94A8",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/film_control_pad_take_screenshot_event_handler_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_film_control_pad_take_screenshot_event_handler_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_film_control_pad_take_screenshot_event_handler_component@@PAVc_film_screenshot_storage_component@@$1?set_screenshot_storage@1@QAAXPAV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84AA94B8",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/film_control_pad_take_screenshot_event_handler_component.cpp"
+    },
+    {
+      "name": "set_screenshot_storage@c_film_control_pad_take_screenshot_event_handler_component",
+      "symbol": "?set_screenshot_storage@c_film_control_pad_take_screenshot_event_handler_component@@QAAXPAVc_film_screenshot_storage_component@@@Z",
+      "rva": "0x84AA9520",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/film_control_pad_take_screenshot_event_handler_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_film_control_pad_take_screenshot_event_handler_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_film_control_pad_take_screenshot_event_handler_component@@Vc_cui_string_id@@$1?get_title_id@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AA9538",
+      "size_bytes": 76,
+      "tu_file": "src/source/interfacelib/film_control_pad_take_screenshot_event_handler_component.cpp"
+    },
+    {
+      "name": "get_title_id@c_film_control_pad_take_screenshot_event_handler_component",
+      "symbol": "?get_title_id@c_film_control_pad_take_screenshot_event_handler_component@@QBA?AVc_cui_string_id@@XZ",
+      "rva": "0x84AA9588",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/film_control_pad_take_screenshot_event_handler_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_film_control_pad_take_screenshot_event_handler_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_film_control_pad_take_screenshot_event_handler_component@@Vc_cui_string_id@@$1?set_title_id@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84AA95C0",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/film_control_pad_take_screenshot_event_handler_component.cpp"
+    },
+    {
+      "name": "set_title_id@c_film_control_pad_take_screenshot_event_handler_component",
+      "symbol": "?set_title_id@c_film_control_pad_take_screenshot_event_handler_component@@QAAXVc_cui_string_id@@@Z",
+      "rva": "0x84AA9630",
+      "size_bytes": 52,
+      "tu_file": "src/source/interfacelib/film_control_pad_take_screenshot_event_handler_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_film_control_pad_take_screenshot_event_handler_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_film_control_pad_take_screenshot_event_handler_component@@PB_W$1?get_title@1@QBAPB_WXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AA9668",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/film_control_pad_take_screenshot_event_handler_component.cpp"
+    },
+    {
+      "name": "get_title@c_film_control_pad_take_screenshot_event_handler_component",
+      "symbol": "?get_title@c_film_control_pad_take_screenshot_event_handler_component@@QBAPB_WXZ",
+      "rva": "0x84AA96B0",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/film_control_pad_take_screenshot_event_handler_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_film_control_pad_take_screenshot_event_handler_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_film_control_pad_take_screenshot_event_handler_component@@PB_W$1?set_title@1@QAAXPB_W@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84AA96E0",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/film_control_pad_take_screenshot_event_handler_component.cpp"
+    },
+    {
+      "name": "set_title@c_film_control_pad_take_screenshot_event_handler_component",
+      "symbol": "?set_title@c_film_control_pad_take_screenshot_event_handler_component@@QAAXPB_W@Z",
+      "rva": "0x84AA9748",
+      "size_bytes": 128,
+      "tu_file": "src/source/interfacelib/film_control_pad_take_screenshot_event_handler_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_film_control_pad_take_screenshot_event_handler_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_film_control_pad_take_screenshot_event_handler_component@@Vc_cui_string_id@@$1?get_description_id@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AA97C8",
+      "size_bytes": 76,
+      "tu_file": "src/source/interfacelib/film_control_pad_take_screenshot_event_handler_component.cpp"
+    },
+    {
+      "name": "get_description_id@c_film_control_pad_take_screenshot_event_handler_component",
+      "symbol": "?get_description_id@c_film_control_pad_take_screenshot_event_handler_component@@QBA?AVc_cui_string_id@@XZ",
+      "rva": "0x84AA9818",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/film_control_pad_take_screenshot_event_handler_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_film_control_pad_take_screenshot_event_handler_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_film_control_pad_take_screenshot_event_handler_component@@Vc_cui_string_id@@$1?set_description_id@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84AA9850",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/film_control_pad_take_screenshot_event_handler_component.cpp"
+    },
+    {
+      "name": "set_description_id@c_film_control_pad_take_screenshot_event_handler_component",
+      "symbol": "?set_description_id@c_film_control_pad_take_screenshot_event_handler_component@@QAAXVc_cui_string_id@@@Z",
+      "rva": "0x84AA98C0",
+      "size_bytes": 52,
+      "tu_file": "src/source/interfacelib/film_control_pad_take_screenshot_event_handler_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_film_control_pad_take_screenshot_event_handler_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_film_control_pad_take_screenshot_event_handler_component@@PB_W$1?get_description@1@QBAPB_WXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AA98F8",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/film_control_pad_take_screenshot_event_handler_component.cpp"
+    },
+    {
+      "name": "get_description@c_film_control_pad_take_screenshot_event_handler_component",
+      "symbol": "?get_description@c_film_control_pad_take_screenshot_event_handler_component@@QBAPB_WXZ",
+      "rva": "0x84AA9940",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/film_control_pad_take_screenshot_event_handler_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_film_control_pad_take_screenshot_event_handler_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_film_control_pad_take_screenshot_event_handler_component@@PB_W$1?set_description@1@QAAXPB_W@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84AA9970",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/film_control_pad_take_screenshot_event_handler_component.cpp"
+    },
+    {
+      "name": "set_description@c_film_control_pad_take_screenshot_event_handler_component",
+      "symbol": "?set_description@c_film_control_pad_take_screenshot_event_handler_component@@QAAXPB_W@Z",
+      "rva": "0x84AA99D8",
+      "size_bytes": 128,
+      "tu_file": "src/source/interfacelib/film_control_pad_take_screenshot_event_handler_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_film_control_pad_take_screenshot_event_handler_component",
+      "symbol": "??$cui_component_create@Vc_film_control_pad_take_screenshot_event_handler_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84AA9A58",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/film_control_pad_take_screenshot_event_handler_component.cpp"
+    },
+    {
+      "name": "$cui_component_clone@Vc_film_control_pad_take_screenshot_event_handler_component",
+      "symbol": "??$cui_component_clone@Vc_film_control_pad_take_screenshot_event_handler_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84AA9AB8",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/film_control_pad_take_screenshot_event_handler_component.cpp"
+    },
+    {
+      "name": "0c_film_control_pad_take_screenshot_event_handler_component",
+      "symbol": "??0c_film_control_pad_take_screenshot_event_handler_component@@QAA@ABV0@@Z",
+      "rva": "0x84AA9B20",
+      "size_bytes": 180,
+      "tu_file": "src/source/interfacelib/film_control_pad_take_screenshot_event_handler_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x85084450",
+      "size_bytes": 156,
+      "tu_file": "src/source/interfacelib/film_control_pad_take_screenshot_event_handler_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x850844F0",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/film_control_pad_take_screenshot_event_handler_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x85084520",
+      "size_bytes": 476,
+      "tu_file": "src/source/interfacelib/film_control_pad_take_screenshot_event_handler_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x85084700",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/film_control_pad_take_screenshot_event_handler_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x85084718",
+      "size_bytes": 892,
+      "tu_file": "src/source/interfacelib/film_control_pad_take_screenshot_event_handler_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x85084A98",
+      "size_bytes": 300,
+      "tu_file": "src/source/interfacelib/film_control_pad_take_screenshot_event_handler_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x85084BC8",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/film_control_pad_take_screenshot_event_handler_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x85084BE0",
+      "size_bytes": 108,
+      "tu_file": "src/source/interfacelib/film_control_pad_take_screenshot_event_handler_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x85084C50",
+      "size_bytes": 200,
+      "tu_file": "src/source/interfacelib/film_control_pad_take_screenshot_event_handler_component.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x85084D18",
+      "size_bytes": 224,
+      "tu_file": "src/source/interfacelib/film_control_pad_take_screenshot_event_handler_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_component_description@Vc_film_control_pad_take_screenshot_event_handler_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_component_description@Vc_film_control_pad_take_screenshot_event_handler_component@@@@0Us_cui_component_description@@B@@YAXXZ",
+      "rva": "0x85084DF8",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/film_control_pad_take_screenshot_event_handler_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_film_control_pad_take_screenshot_event_handler_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_film_control_pad_take_screenshot_event_handler_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x85084E80",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/film_control_pad_take_screenshot_event_handler_component.cpp"
+    }
+  ]
+}

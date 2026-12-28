@@ -55,6 +55,7 @@ extern long levels_get_map_index(e_map_id map_id);
 extern bool levels_try_and_get_firefight_map(e_map_id map_id, s_level_datum * level_datum);
 extern bool levels_try_and_get_campaign_map(e_map_id map_id, s_level_datum * level_datum);
 extern char * levels_get_path(e_campaign_id campaign_id, e_map_id map_id, char * path, long path_length);
+extern wchar_t * levels_get_map_name(e_campaign_id campaign_id, e_map_id map_id, wchar_t * buffer, unsigned int buffer_size);
 
 extern bool levels_try_and_get_multiplayer_map(e_map_id map_id, s_level_datum * level);
 extern e_language levels_get_disk_language(void);

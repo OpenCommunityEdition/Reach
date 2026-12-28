@@ -1,0 +1,281 @@
+{
+  "cluster": "emblem_info_writer_component",
+  "description": "Wave 16 Batch 35 (interfacelib + keyboard): source/interfacelib/emblem_info_writer_component.cpp (38 funcs, 5248B .text)",
+  "tus": [
+    "src/source/interfacelib/emblem_info_writer_component.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/emblem_info_writer_component.h",
+    "src/source/omaha/interface/cui/cui_object_component.h",
+    "src/source/omaha/interface/cui/properties/cui_emblem_info_property.h",
+    "src/source/omaha/interface/cui/properties/cui_long_property.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_emblem_info_writer_component",
+      "symbol": "??0c_emblem_info_writer_component@@QAA@XZ",
+      "rva": "0x84A80088",
+      "size_bytes": 88,
+      "tu_file": "src/source/interfacelib/emblem_info_writer_component.cpp"
+    },
+    {
+      "name": "merged_84A800E0",
+      "symbol": "merged_84A800E0",
+      "rva": "0x84A800E0",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/emblem_info_writer_component.cpp"
+    },
+    {
+      "name": "1c_emblem_info_writer_component",
+      "symbol": "??1c_emblem_info_writer_component@@UAA@XZ",
+      "rva": "0x84A80128",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/emblem_info_writer_component.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_emblem_info_writer_component",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_emblem_info_writer_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84A80150",
+      "size_bytes": 12,
+      "tu_file": "src/source/interfacelib/emblem_info_writer_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_emblem_info_writer_component",
+      "symbol": "??$cui_component_create@Vc_emblem_info_writer_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84A80160",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/emblem_info_writer_component.cpp"
+    },
+    {
+      "name": "$cui_component_clone@Vc_emblem_info_writer_component",
+      "symbol": "??$cui_component_clone@Vc_emblem_info_writer_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84A801C0",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/emblem_info_writer_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_emblem_info_component_base",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_emblem_info_component_base@@V?$c_flags_no_init@W4e_emblem_info_flags@@E$02Us_default_enum_string_resolver@@@@$1?set_emblem_flags@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A80228",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/emblem_info_writer_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_emblem_info_component_base",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_emblem_info_component_base@@J$1?set_foreground_emblem_index@1@QAAXJ@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A80290",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/emblem_info_writer_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_emblem_info_component_base",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_emblem_info_component_base@@J$1?set_background_emblem_index@1@QAAXJ@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A802F8",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/emblem_info_writer_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_emblem_info_component_base",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_emblem_info_component_base@@V?$c_enum_no_init@W4e_player_color_index@@D$0?0$0CA@Us_default_enum_string_resolver@@@@$1?set_primary_emblem_color_index@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A80360",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/emblem_info_writer_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_emblem_info_component_base",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_emblem_info_component_base@@V?$c_enum_no_init@W4e_player_color_index@@D$0?0$0CA@Us_default_enum_string_resolver@@@@$1?set_secondary_emblem_color_index@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A803C8",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/emblem_info_writer_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_emblem_info_component_base",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_emblem_info_component_base@@V?$c_enum_no_init@W4e_player_color_index@@D$0?0$0CA@Us_default_enum_string_resolver@@@@$1?set_background_emblem_color_index@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A80430",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/emblem_info_writer_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_emblem_info_component_base",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_emblem_info_component_base@@_N$1?set_foreground_toggle@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A80498",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/emblem_info_writer_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_emblem_info_component_base",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_emblem_info_component_base@@_N$1?set_flip_foreground@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A80500",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/emblem_info_writer_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_emblem_info_component_base",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_emblem_info_component_base@@_N$1?set_flip_background@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A80568",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/emblem_info_writer_component.cpp"
+    },
+    {
+      "name": "0c_emblem_info_writer_component",
+      "symbol": "??0c_emblem_info_writer_component@@QAA@ABV0@@Z",
+      "rva": "0x84A805D0",
+      "size_bytes": 68,
+      "tu_file": "src/source/interfacelib/emblem_info_writer_component.cpp"
+    },
+    {
+      "name": "$cui_property_value_get@W4e_emblem_info_flags",
+      "symbol": "??$cui_property_value_get@W4e_emblem_info_flags@@E$02Us_default_enum_string_resolver@@@@YA_NPBUs_cui_property_value@@PAV?$c_flags_no_init@W4e_emblem_info_flags@@E$02Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84A80618",
+      "size_bytes": 324,
+      "tu_file": "src/source/interfacelib/emblem_info_writer_component.cpp"
+    },
+    {
+      "name": "$cui_property_value_get@W4e_player_color_index",
+      "symbol": "??$cui_property_value_get@W4e_player_color_index@@D$0?0$0CA@Us_default_enum_string_resolver@@@@YA_NPBUs_cui_property_value@@PAV?$c_enum_no_init@W4e_player_color_index@@D$0?0$0CA@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84A80760",
+      "size_bytes": 292,
+      "tu_file": "src/source/interfacelib/emblem_info_writer_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x8506D388",
+      "size_bytes": 156,
+      "tu_file": "src/source/interfacelib/emblem_info_writer_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x8506D428",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/emblem_info_writer_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x8506D458",
+      "size_bytes": 476,
+      "tu_file": "src/source/interfacelib/emblem_info_writer_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x8506D638",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/emblem_info_writer_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x8506D650",
+      "size_bytes": 892,
+      "tu_file": "src/source/interfacelib/emblem_info_writer_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x8506D9D0",
+      "size_bytes": 300,
+      "tu_file": "src/source/interfacelib/emblem_info_writer_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x8506DB00",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/emblem_info_writer_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x8506DB18",
+      "size_bytes": 108,
+      "tu_file": "src/source/interfacelib/emblem_info_writer_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x8506DB88",
+      "size_bytes": 200,
+      "tu_file": "src/source/interfacelib/emblem_info_writer_component.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x8506DC50",
+      "size_bytes": 224,
+      "tu_file": "src/source/interfacelib/emblem_info_writer_component.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x8506DD30",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/emblem_info_writer_component.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x8506DD60",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/emblem_info_writer_component.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x8506DD90",
+      "size_bytes": 360,
+      "tu_file": "src/source/interfacelib/emblem_info_writer_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x8506DEF8",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/emblem_info_writer_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x8506DF28",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/emblem_info_writer_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x8506DF58",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/emblem_info_writer_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x8506DF88",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/emblem_info_writer_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x8506DFB8",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/emblem_info_writer_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x8506DFE8",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/emblem_info_writer_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_emblem_info_writer_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_emblem_info_writer_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x8506E018",
+      "size_bytes": 52,
+      "tu_file": "src/source/interfacelib/emblem_info_writer_component.cpp"
+    }
+  ]
+}

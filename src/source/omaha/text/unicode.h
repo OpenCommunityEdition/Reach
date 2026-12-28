@@ -31,6 +31,7 @@ extern wchar_t * ustrnzcpy(wchar_t * s1, wchar_t const * s2, long s1_size);
 extern wchar_t * ustrnzcat(wchar_t * s1, wchar_t const * s2, long s1_size);
 extern int ustrncmp(wchar_t const * s1, wchar_t const * s2, long size);
 extern int ustrnicmp(wchar_t const * s1, wchar_t const * s2, long size);
+extern void wchar_string_to_clean_wchar_string(wchar_t const * source, wchar_t * destination, long max_chars, long * out_length);
 extern void ascii_string_to_wchar_string(char const * source, wchar_t * destination, long max_chars, long * out_length);
 extern void utf8_string_to_wchar_string(utf8 const * source, wchar_t * destination, long max_chars, long * out_length);
 extern void truncate_wchar_string_to_ascii_string(wchar_t const * source, char * destination, long destination_length, long * out_length);

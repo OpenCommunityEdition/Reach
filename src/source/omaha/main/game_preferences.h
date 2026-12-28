@@ -68,6 +68,7 @@ extern bool global_preferences_set_matchmaking_hopper_id(unsigned short hopper_i
 extern bool global_preferences_get_last_game_setup(s_gui_game_setup_storage * out_setup);
 extern void global_preferences_set_last_game_setup(s_gui_game_setup_storage const * setup);
 extern void global_preferences_set_last_title_menu_item(long item_index);
+extern void global_preferences_set_last_main_menu_item(long item_index);
 
 extern e_language global_preferences_get_last_font_language(void);
 extern void global_preferences_set_last_font_language(e_language language);

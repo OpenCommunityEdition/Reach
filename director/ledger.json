@@ -5707,5 +5707,53 @@
     "unique_bodies": 17804,
     "commit_sha": "6f98fe3198e0347f1bc0efa995549e9874ee175d",
     "worktree_cleaned": true
+  },
+  {
+    "ticket_id": "tu16-wave16-batch-32",
+    "timestamp_utc": "2026-12-28T01:49:25.021954+00:00",
+    "worker": "agy",
+    "cluster": "wave16_batch_32",
+    "clusters": [
+      "file_manager_summary_reader_component",
+      "custom_animation_component",
+      "game_settings_values_list_data_component",
+      "cui_transformation_container_widget",
+      "custom_bitmap_tasks"
+    ],
+    "allowed_files": [
+      "src/source/interfacelib/file_manager_summary_reader_component.cpp",
+      "src/source/interfacelib/custom_animation_component.cpp",
+      "src/source/interfacelib/game_settings_values_list_data_component.cpp",
+      "src/source/interfacelib/cui_transformation_container_widget.cpp",
+      "src/source/omaha/interface/custom_bitmaps/custom_bitmap_tasks.cpp"
+    ],
+    "dry_run": false,
+    "status": "ACCEPTED",
+    "failed_gate": null,
+    "reason": "Verifier PASS (40174/40174 BYTE_MATCH, 17914 unique bodies, 7,759,432 net-new .text bytes).",
+    "touched_files": [
+      "src/source/interfacelib/cui_transformation_container_widget.cpp",
+      "src/source/interfacelib/custom_animation_component.cpp",
+      "src/source/interfacelib/file_manager_summary_reader_component.cpp",
+      "src/source/interfacelib/game_settings_values_list_data_component.cpp",
+      "src/source/omaha/interface/custom_bitmaps/custom_bitmap_tasks.cpp"
+    ],
+    "total_cost_usd": 0.0,
+    "worker_num_turns": 1,
+    "duration_ms": 183510,
+    "usage": {
+      "input_tokens": 137863,
+      "output_tokens": 32047,
+      "thinking_tokens": 1300,
+      "cache_read_tokens": 137031,
+      "total_tokens": 169910
+    },
+    "conversation_id": "5e01bc80-cb15-4fd2-88f3-689a53a1e002",
+    "baseline_verified_text_bytes": 7720144,
+    "after_verified_text_bytes": 7759432,
+    "net_new_verified_text_bytes": 39288,
+    "unique_bodies": 17914,
+    "commit_sha": "964e8f59c87194e9b13d9703ca8107ccc9aad385",
+    "worktree_cleaned": true
   }
 ]

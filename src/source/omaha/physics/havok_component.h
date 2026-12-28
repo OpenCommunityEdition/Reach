@@ -182,6 +182,11 @@ public:
     bool make_space_for_new_impact(float score, long object_index);
     void add_impact(long impact_index);
     long find_impact_which_includes_contact(c_impact::s_contact_description const * description, bool exact) const;
+    bool get_rigid_body_exceeded_broadbase(long rigid_body_index) const;
+    void set_rigid_body_exceeded_broadbase(long rigid_body_index, bool exceeded);
+    long notify_contact_point_added(long havok_component_index, unsigned short contact_point_id, long structure_bsp_index, bool is_new, unsigned int shape_key, long surface_index, long object_index_b, unsigned char surface_flags, hkpRigidBody * rigid_body_a, hkpRigidBody * rigid_body_b, float friction, float restitution, c_global_material_type material_a, c_global_material_type material_b);
+    void notify_contact_point_removed(struct hkpContactPointRemovedEvent const * event, hkpRigidBody const * rigid_body_a, hkpRigidBody const * rigid_body_b);
+    void notify_contact_point_process(struct hkpContactProcessEvent * event, long structure_bsp_index, long havok_component_index_a, long havok_component_index_b, long rigid_body_index_a, long rigid_body_index_b);
 
     void update_phantoms(bool active);
 
@@ -230,6 +235,8 @@ extern bool havok_object_has_contact_points(long object_index);
 extern c_havok_component * get_havok_component(long havok_component_index);
 extern s_data_array * havok_components_get_data_array(void);
 extern long havok_entity_get_havok_component_index(hkpWorldObject const * world_object);
+extern long havok_entity_get_havok_component_rigid_body_index(hkpWorldObject const * world_object);
+extern long havok_entity_get_structure_bsp_index(hkpWorldObject const * world_object);
 
 /* ---------- globals */
 

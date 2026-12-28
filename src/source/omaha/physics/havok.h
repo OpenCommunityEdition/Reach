@@ -171,6 +171,18 @@ public:
     }
 
     unsigned char m_type;
+    enum MotionType
+    {
+        MOTION_INVALID = 0,
+        MOTION_DYNAMIC = 1,
+        MOTION_SPHERE_INERTIA = 2,
+        MOTION_BOX_INERTIA = 3,
+        MOTION_KEYFRAMED = 4,
+        MOTION_FIXED = 5,
+        MOTION_THIN_BOX_INERTIA = 6,
+        MOTION_CHARACTER = 7,
+        MOTION_MAX_ID = 8,
+    };
     hkMotionState m_motionState; // 0x10
 };
 
@@ -192,6 +204,7 @@ public:
     void getCinfo(hkpRigidBodyCinfo & info) const;
     hkVector4 const & getLinearVelocity(void) const;
     hkVector4 const & getAngularVelocity(void) const;
+    hkpMotion::MotionType getMotionType(void) const;
 };
 
 enum hkpShapeType
@@ -226,6 +239,7 @@ public:
     static void * operator new(unsigned int size, void * address);
     hkpShapeType getType(void) const;
     void setUserData(unsigned long data);
+    unsigned long getUserData(void) const;
 
     unsigned long m_userData;
     hkpShapeType m_type;
@@ -272,12 +286,15 @@ class hkpCollidable
 {
 public:
     hkpShape const * getShape(void) const;
+    int getType(void) const;
+    unsigned int getCollisionFilterInfo(void) const;
 };
 
 class hkpBvShape : public hkpShape
 {
 public:
     hkpShape const * getBoundingVolumeShape(void) const;
+    hkpShape const * getChildShape(void) const;
 };
 
 class hkpMoppCode : public hkReferencedObject
@@ -456,6 +473,7 @@ public:
         _identifier_key_instanced_geometry,
         _identifier_key_mopp
     };
+    bool is_key_alive(hkpShapeKey key) const;
 };
 
 struct s_havok_constants

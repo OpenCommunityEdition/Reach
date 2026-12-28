@@ -1,0 +1,236 @@
+{
+  "cluster": "mesh_mopp",
+  "description": "Wave 16 Batch 33 (b19bdb2e unlocks: havok WBA@ + dummy_file_*): source/omaha/geometry/mesh_mopp.cpp (32 funcs, 14188B .text)",
+  "tus": [
+    "src/source/omaha/geometry/mesh_mopp.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/geometry/mesh_mopp.h"
+  ],
+  "functions": [
+    {
+      "name": "enclose_subpart_bounds",
+      "symbol": "?enclose_subpart_bounds@@YAXPBUs_render_geometry@@HHPATreal_rectangle3d@@@Z",
+      "rva": "0x83602FF8",
+      "size_bytes": 696,
+      "tu_file": "src/source/omaha/geometry/mesh_mopp.cpp"
+    },
+    {
+      "name": "enclose_part_bounds",
+      "symbol": "?enclose_part_bounds@@YAXPBUs_render_geometry@@HHPATreal_rectangle3d@@@Z",
+      "rva": "0x836032B0",
+      "size_bytes": 424,
+      "tu_file": "src/source/omaha/geometry/mesh_mopp.cpp"
+    },
+    {
+      "name": "0c_mesh_shape",
+      "symbol": "??0c_mesh_shape@@QAA@PAUs_render_geometry@@HW4e_mesh_shape_type@@PBUreal_matrix4x3@@@Z",
+      "rva": "0x83603458",
+      "size_bytes": 880,
+      "tu_file": "src/source/omaha/geometry/mesh_mopp.cpp"
+    },
+    {
+      "name": "merged_836037C8",
+      "symbol": "merged_836037C8",
+      "rva": "0x836037C8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/geometry/mesh_mopp.cpp"
+    },
+    {
+      "name": "1c_mesh_shape",
+      "symbol": "??1c_mesh_shape@@UAA@XZ",
+      "rva": "0x83603810",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/geometry/mesh_mopp.cpp"
+    },
+    {
+      "name": "getAabb@c_mesh_shape",
+      "symbol": "?getAabb@c_mesh_shape@@UBAXABVhkTransform@@MAAVhkAabb@@@Z",
+      "rva": "0x83603858",
+      "size_bytes": 904,
+      "tu_file": "src/source/omaha/geometry/mesh_mopp.cpp"
+    },
+    {
+      "name": "getNumChildShapes@c_mesh_shape",
+      "symbol": "?getNumChildShapes@c_mesh_shape@@UBAHXZ",
+      "rva": "0x83603BE0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/geometry/mesh_mopp.cpp"
+    },
+    {
+      "name": "getFirstKey@c_mesh_shape",
+      "symbol": "?getFirstKey@c_mesh_shape@@UBAIXZ",
+      "rva": "0x83603C68",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/geometry/mesh_mopp.cpp"
+    },
+    {
+      "name": "getNextKey@c_mesh_shape",
+      "symbol": "?getNextKey@c_mesh_shape@@UBAII@Z",
+      "rva": "0x83603D10",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/geometry/mesh_mopp.cpp"
+    },
+    {
+      "name": "isValidKey@c_mesh_shape",
+      "symbol": "?isValidKey@c_mesh_shape@@UBA_NI@Z",
+      "rva": "0x83603DC0",
+      "size_bytes": 236,
+      "tu_file": "src/source/omaha/geometry/mesh_mopp.cpp"
+    },
+    {
+      "name": "getChildShape@c_mesh_shape",
+      "symbol": "?getChildShape@c_mesh_shape@@UBAPBVhkpShape@@IAAY0CAA@D@Z",
+      "rva": "0x83603EB0",
+      "size_bytes": 416,
+      "tu_file": "src/source/omaha/geometry/mesh_mopp.cpp"
+    },
+    {
+      "name": "0c_mesh_subpart_shape",
+      "symbol": "??0c_mesh_subpart_shape@@QAA@PAUs_render_geometry@@HJPBUreal_matrix4x3@@@Z",
+      "rva": "0x83604050",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/geometry/mesh_mopp.cpp"
+    },
+    {
+      "name": "merged_83604230",
+      "symbol": "merged_83604230",
+      "rva": "0x83604230",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/geometry/mesh_mopp.cpp"
+    },
+    {
+      "name": "1c_mesh_subpart_shape",
+      "symbol": "??1c_mesh_subpart_shape@@UAA@XZ",
+      "rva": "0x83604278",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/geometry/mesh_mopp.cpp"
+    },
+    {
+      "name": "getAabb@c_mesh_subpart_shape",
+      "symbol": "?getAabb@c_mesh_subpart_shape@@UBAXABVhkTransform@@MAAVhkAabb@@@Z",
+      "rva": "0x836042C0",
+      "size_bytes": 828,
+      "tu_file": "src/source/omaha/geometry/mesh_mopp.cpp"
+    },
+    {
+      "name": "getFirstKey@c_mesh_subpart_shape",
+      "symbol": "?getFirstKey@c_mesh_subpart_shape@@UBAIXZ",
+      "rva": "0x83604600",
+      "size_bytes": 312,
+      "tu_file": "src/source/omaha/geometry/mesh_mopp.cpp"
+    },
+    {
+      "name": "getNextKey@c_mesh_subpart_shape",
+      "symbol": "?getNextKey@c_mesh_subpart_shape@@UBAII@Z",
+      "rva": "0x83604738",
+      "size_bytes": 380,
+      "tu_file": "src/source/omaha/geometry/mesh_mopp.cpp"
+    },
+    {
+      "name": "isValidKey@c_mesh_subpart_shape",
+      "symbol": "?isValidKey@c_mesh_subpart_shape@@UBA_NI@Z",
+      "rva": "0x836048B8",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/geometry/mesh_mopp.cpp"
+    },
+    {
+      "name": "getChildShape@c_mesh_subpart_shape",
+      "symbol": "?getChildShape@c_mesh_subpart_shape@@UBAPBVhkpShape@@IAAY0CAA@D@Z",
+      "rva": "0x83604958",
+      "size_bytes": 1468,
+      "tu_file": "src/source/omaha/geometry/mesh_mopp.cpp"
+    },
+    {
+      "name": "getMaximumProjection@c_mesh_subpart_shape",
+      "symbol": "?getMaximumProjection@c_mesh_subpart_shape@@UBAMABVhkVector4@@@Z",
+      "rva": "0x83604F18",
+      "size_bytes": 1248,
+      "tu_file": "src/source/omaha/geometry/mesh_mopp.cpp"
+    },
+    {
+      "name": "0c_mesh_part_shape",
+      "symbol": "??0c_mesh_part_shape@@QAA@PAUs_render_geometry@@HJPBUreal_matrix4x3@@@Z",
+      "rva": "0x836053F8",
+      "size_bytes": 472,
+      "tu_file": "src/source/omaha/geometry/mesh_mopp.cpp"
+    },
+    {
+      "name": "merged_836055D0",
+      "symbol": "merged_836055D0",
+      "rva": "0x836055D0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/geometry/mesh_mopp.cpp"
+    },
+    {
+      "name": "1c_mesh_part_shape",
+      "symbol": "??1c_mesh_part_shape@@UAA@XZ",
+      "rva": "0x83605618",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/geometry/mesh_mopp.cpp"
+    },
+    {
+      "name": "getAabb@c_mesh_part_shape",
+      "symbol": "?getAabb@c_mesh_part_shape@@UBAXABVhkTransform@@MAAVhkAabb@@@Z",
+      "rva": "0x83605660",
+      "size_bytes": 828,
+      "tu_file": "src/source/omaha/geometry/mesh_mopp.cpp"
+    },
+    {
+      "name": "getFirstKey@c_mesh_part_shape",
+      "symbol": "?getFirstKey@c_mesh_part_shape@@UBAIXZ",
+      "rva": "0x836059A0",
+      "size_bytes": 308,
+      "tu_file": "src/source/omaha/geometry/mesh_mopp.cpp"
+    },
+    {
+      "name": "getNextKey@c_mesh_part_shape",
+      "symbol": "?getNextKey@c_mesh_part_shape@@UBAII@Z",
+      "rva": "0x83605AD8",
+      "size_bytes": 376,
+      "tu_file": "src/source/omaha/geometry/mesh_mopp.cpp"
+    },
+    {
+      "name": "isValidKey@c_mesh_part_shape",
+      "symbol": "?isValidKey@c_mesh_part_shape@@UBA_NI@Z",
+      "rva": "0x83605C50",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/geometry/mesh_mopp.cpp"
+    },
+    {
+      "name": "getChildShape@c_mesh_part_shape",
+      "symbol": "?getChildShape@c_mesh_part_shape@@UBAPBVhkpShape@@IAAY0CAA@D@Z",
+      "rva": "0x83605CE8",
+      "size_bytes": 1456,
+      "tu_file": "src/source/omaha/geometry/mesh_mopp.cpp"
+    },
+    {
+      "name": "getMaximumProjection@c_mesh_part_shape",
+      "symbol": "?getMaximumProjection@c_mesh_part_shape@@UBAMABVhkVector4@@@Z",
+      "rva": "0x83606298",
+      "size_bytes": 1244,
+      "tu_file": "src/source/omaha/geometry/mesh_mopp.cpp"
+    },
+    {
+      "name": "_Ec_mesh_shape",
+      "symbol": "??_Ec_mesh_shape@@WBA@AAPAXI@Z",
+      "rva": "0x83606778",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/geometry/mesh_mopp.cpp"
+    },
+    {
+      "name": "_Ec_mesh_subpart_shape",
+      "symbol": "??_Ec_mesh_subpart_shape@@WBA@AAPAXI@Z",
+      "rva": "0x83606780",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/geometry/mesh_mopp.cpp"
+    },
+    {
+      "name": "_Ec_mesh_part_shape",
+      "symbol": "??_Ec_mesh_part_shape@@WBA@AAPAXI@Z",
+      "rva": "0x83606788",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/geometry/mesh_mopp.cpp"
+    }
+  ]
+}

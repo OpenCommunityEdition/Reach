@@ -58,6 +58,7 @@ private:
 class hkStreamWriter;
 class hkClass;
 class hkStatisticsCollector;
+class hkFinishLoadedObjectFlag;
 
 class hkBaseObject
 {
@@ -69,12 +70,15 @@ class hkReferencedObject : public hkBaseObject
 {
 public:
     hkReferencedObject(void);
+    hkReferencedObject(hkFinishLoadedObjectFlag flag);
     virtual ~hkReferencedObject(void);
     virtual hkClass const * getClassType(void) const;
     virtual void calcContentStatistics(hkStatisticsCollector * collector, hkClass const * cls) const;
 
     int getReferenceCount(void) const;
+    void addReference(void) const;
     void removeReference(void) const;
+    static void operator delete(void * pointer);
     unsigned short m_memSizeAndFlags;
     short m_referenceCount;
 };
@@ -96,11 +100,28 @@ public:
     virtual ~hkErrStream(void);
 };
 
+class hkBool
+{
+public:
+    hkBool(void) {}
+    hkBool(bool b);
+    operator bool(void) const;
+    hkBool & operator=(bool b);
+
+private:
+    char m_bool;
+};
+
 template<typename t_type>
 class hkSingleton
 {
 public:
     static t_type & getInstance(void);
+
+protected:
+    hkSingleton(void)
+    {
+    }
 };
 
 class hkError : public hkReferencedObject, public hkSingleton<hkError>
@@ -114,7 +135,17 @@ public:
         MESSAGE_ERROR
     };
 
+    hkError(void);
     virtual int message(Message message, int id, char const * description, char const * file, int line) = 0;
+    virtual void setEnabled(int id, hkBool enabled) = 0;
+    virtual hkBool isEnabled(int id) = 0;
+    virtual void enableAll(void) = 0;
+    virtual void sectionBegin(int id, char const * sectionName)
+    {
+    }
+    virtual void sectionEnd(void)
+    {
+    }
 };
 
 class hkMemoryAllocator
@@ -246,6 +277,7 @@ template<typename t_type, typename t_allocator = hkContainerHeapAllocator>
 class hkArray : public hkArrayBase<t_type>
 {
 public:
+    hkArray(void);
     hkArray(t_type * data, int size, int capacity) :
         hkArrayBase<t_type>(data, size, capacity)
     {
@@ -256,6 +288,7 @@ public:
         clearAndDeallocate();
     }
 
+    void pushBack(t_type const & element);
     void clearAndDeallocate(void)
     {
         this->_clearAndDeallocate(t_allocator().get(this));

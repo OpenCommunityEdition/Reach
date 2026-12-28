@@ -1,0 +1,435 @@
+{
+  "cluster": "havok_collision_filter",
+  "description": "Wave 16 Batch 33 (b19bdb2e unlocks: havok WBA@ + dummy_file_*): source/omaha/physics/havok_collision_filter.cpp (60 funcs, 7576B .text)",
+  "tus": [
+    "src/source/omaha/physics/havok_collision_filter.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/physics/havok.h",
+    "src/source/omaha/physics/havok_base.h",
+    "src/source/omaha/physics/havok_collision_filter.h",
+    "src/source/omaha/physics/havok_shapes.h"
+  ],
+  "functions": [
+    {
+      "name": "havok_initialize_collision_filter",
+      "symbol": "?havok_initialize_collision_filter@@YAPAVhkpGroupFilter@@XZ",
+      "rva": "0x83472FC8",
+      "size_bytes": 252,
+      "tu_file": "src/source/omaha/physics/havok_collision_filter.cpp"
+    },
+    {
+      "name": "havok_collision_filter_build",
+      "symbol": "?havok_collision_filter_build@@YAXPAUs_havok_collision_filter_definition@@@Z",
+      "rva": "0x834730C8",
+      "size_bytes": 220,
+      "tu_file": "src/source/omaha/physics/havok_collision_filter.cpp"
+    },
+    {
+      "name": "0c_group_filter",
+      "symbol": "??0c_group_filter@@QAA@XZ",
+      "rva": "0x834731A8",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/physics/havok_collision_filter.cpp"
+    },
+    {
+      "name": "dummyUnused@hkpGroupFilter",
+      "symbol": "?dummyUnused@hkpGroupFilter@@UAAHXZ",
+      "rva": "0x83473230",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/physics/havok_collision_filter.cpp"
+    },
+    {
+      "name": "isCollisionEnabled@c_group_filter",
+      "symbol": "?isCollisionEnabled@c_group_filter@@UBA?AVhkBool@@ABVhkpCollidable@@0@Z",
+      "rva": "0x83473240",
+      "size_bytes": 260,
+      "tu_file": "src/source/omaha/physics/havok_collision_filter.cpp"
+    },
+    {
+      "name": "isCollisionEnabled@c_group_filter",
+      "symbol": "?isCollisionEnabled@c_group_filter@@UBA?AVhkBool@@ABUhkpCollisionInput@@ABVhkpCdBody@@1ABVhkpShapeContainer@@2II@Z",
+      "rva": "0x83473348",
+      "size_bytes": 420,
+      "tu_file": "src/source/omaha/physics/havok_collision_filter.cpp"
+    },
+    {
+      "name": "isCollisionEnabled@c_group_filter",
+      "symbol": "?isCollisionEnabled@c_group_filter@@UBA?AVhkBool@@ABUhkpCollisionInput@@ABVhkpCdBody@@1ABVhkpShapeContainer@@I@Z",
+      "rva": "0x834734F0",
+      "size_bytes": 448,
+      "tu_file": "src/source/omaha/physics/havok_collision_filter.cpp"
+    },
+    {
+      "name": "isCollisionEnabled@c_group_filter",
+      "symbol": "?isCollisionEnabled@c_group_filter@@UBA?AVhkBool@@ABUhkpShapeRayCastInput@@ABVhkpShape@@ABVhkpShapeContainer@@I@Z",
+      "rva": "0x834736B0",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/physics/havok_collision_filter.cpp"
+    },
+    {
+      "name": "isCollisionEnabled@c_group_filter",
+      "symbol": "?isCollisionEnabled@c_group_filter@@UBA?AVhkBool@@ABUhkpWorldRayCastInput@@ABVhkpCollidable@@@Z",
+      "rva": "0x83473788",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/physics/havok_collision_filter.cpp"
+    },
+    {
+      "name": "colllision_early_out_asymetrical@c_group_filter",
+      "symbol": "?colllision_early_out_asymetrical@c_group_filter@@ABA_NPBVhkpCollidable@@0ABVhkpCdBody@@1ABVhkpShapeContainer@@I@Z",
+      "rva": "0x834737D8",
+      "size_bytes": 260,
+      "tu_file": "src/source/omaha/physics/havok_collision_filter.cpp"
+    },
+    {
+      "name": "is_mopp_vs_mopp_collision@c_group_filter",
+      "symbol": "?is_mopp_vs_mopp_collision@c_group_filter@@ABA_NABVhkpCdBody@@0ABVhkpShapeContainer@@I@Z",
+      "rva": "0x834738E0",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/physics/havok_collision_filter.cpp"
+    },
+    {
+      "name": "is_mopp_vs_mopp_collision@c_group_filter",
+      "symbol": "?is_mopp_vs_mopp_collision@c_group_filter@@ABA_NABVhkpCollidable@@0@Z",
+      "rva": "0x834739E0",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/physics/havok_collision_filter.cpp"
+    },
+    {
+      "name": "is_dead_sink_surface@c_group_filter",
+      "symbol": "?is_dead_sink_surface@c_group_filter@@CA_NW4e_havok_group@@ABVhkpShape@@I@Z",
+      "rva": "0x83473A78",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/physics/havok_collision_filter.cpp"
+    },
+    {
+      "name": "is_dead_environment_shape_key@c_group_filter",
+      "symbol": "?is_dead_environment_shape_key@c_group_filter@@CA_NW4e_havok_group@@ABVhkpShape@@I@Z",
+      "rva": "0x83473B18",
+      "size_bytes": 276,
+      "tu_file": "src/source/omaha/physics/havok_collision_filter.cpp"
+    },
+    {
+      "name": "collidable_b_evalulate_primitive_collision_group@c_group_filter",
+      "symbol": "?collidable_b_evalulate_primitive_collision_group@c_group_filter@@ABA_NABVhkpCdBody@@0ABVhkpShapeContainer@@IPA_N@Z",
+      "rva": "0x83473C30",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/physics/havok_collision_filter.cpp"
+    },
+    {
+      "name": "collidable_b_evalulate_primitive_collision_group@c_group_filter",
+      "symbol": "?collidable_b_evalulate_primitive_collision_group@c_group_filter@@ABA_NABVhkpCdBody@@0PBVhkpShape@@1PA_N@Z",
+      "rva": "0x83473CE8",
+      "size_bytes": 488,
+      "tu_file": "src/source/omaha/physics/havok_collision_filter.cpp"
+    },
+    {
+      "name": "getSystemGroupFromFilterInfo@hkpGroupFilter",
+      "symbol": "?getSystemGroupFromFilterInfo@hkpGroupFilter@@SAHI@Z",
+      "rva": "0x83473ED0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/physics/havok_collision_filter.cpp"
+    },
+    {
+      "name": "is_phantom_shape_versus_environment_collision@c_group_filter",
+      "symbol": "?is_phantom_shape_versus_environment_collision@c_group_filter@@CA_NABVhkpCdBody@@0ABVhkpShapeContainer@@I@Z",
+      "rva": "0x83473EE0",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/physics/havok_collision_filter.cpp"
+    },
+    {
+      "name": "is_phantom_shape_versus_phantom_collision@c_group_filter",
+      "symbol": "?is_phantom_shape_versus_phantom_collision@c_group_filter@@ABA_NPBVhkpCollidable@@0PA_N@Z",
+      "rva": "0x83473FE0",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/physics/havok_collision_filter.cpp"
+    },
+    {
+      "name": "is_phantom_shape_a_versus_phantom_b_collision@c_group_filter",
+      "symbol": "?is_phantom_shape_a_versus_phantom_b_collision@c_group_filter@@CA_NPBVhkpCollidable@@0PA_N@Z",
+      "rva": "0x83474090",
+      "size_bytes": 556,
+      "tu_file": "src/source/omaha/physics/havok_collision_filter.cpp"
+    },
+    {
+      "name": "is_disabled_shape_vs_phantom_collision@c_group_filter",
+      "symbol": "?is_disabled_shape_vs_phantom_collision@c_group_filter@@CA_NPBVhkpCollidable@@0ABVhkpCdBody@@1ABVhkpShapeContainer@@I@Z",
+      "rva": "0x834742C0",
+      "size_bytes": 388,
+      "tu_file": "src/source/omaha/physics/havok_collision_filter.cpp"
+    },
+    {
+      "name": "merged_83474448",
+      "symbol": "merged_83474448",
+      "rva": "0x83474448",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/physics/havok_collision_filter.cpp"
+    },
+    {
+      "name": "1c_group_filter",
+      "symbol": "??1c_group_filter@@UAA@XZ",
+      "rva": "0x83474490",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/physics/havok_collision_filter.cpp"
+    },
+    {
+      "name": "havok_entity_get_default_group_safe",
+      "symbol": "?havok_entity_get_default_group_safe@@YA?AW4e_havok_group@@PBVhkpRigidBody@@@Z",
+      "rva": "0x834744B8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/physics/havok_collision_filter.cpp"
+    },
+    {
+      "name": "havok_collision_filter_fixup",
+      "symbol": "?havok_collision_filter_fixup@@YAXPAUs_havok_collision_filter_definition@@@Z",
+      "rva": "0x83474500",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/physics/havok_collision_filter.cpp"
+    },
+    {
+      "name": "0c_group_filter",
+      "symbol": "??0c_group_filter@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x83474568",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/physics/havok_collision_filter.cpp"
+    },
+    {
+      "name": "0hkpGroupFilter",
+      "symbol": "??0hkpGroupFilter@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x834745F8",
+      "size_bytes": 188,
+      "tu_file": "src/source/omaha/physics/havok_collision_filter.cpp"
+    },
+    {
+      "name": "merged_834746B8",
+      "symbol": "merged_834746B8",
+      "rva": "0x834746B8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/physics/havok_collision_filter.cpp"
+    },
+    {
+      "name": "havok_group_from_havok_group_mask_build",
+      "symbol": "?havok_group_from_havok_group_mask_build@@YA?AW4e_havok_group@@K@Z",
+      "rva": "0x83474700",
+      "size_bytes": 612,
+      "tu_file": "src/source/omaha/physics/havok_collision_filter.cpp"
+    },
+    {
+      "name": "_Ec_group_filter",
+      "symbol": "??_Ec_group_filter@@WBA@AAPAXI@Z",
+      "rva": "0x83474968",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/physics/havok_collision_filter.cpp"
+    },
+    {
+      "name": "_EhkpGroupFilter",
+      "symbol": "??_EhkpGroupFilter@@WBA@AAPAXI@Z",
+      "rva": "0x83474970",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/physics/havok_collision_filter.cpp"
+    },
+    {
+      "name": "_Ec_group_filter",
+      "symbol": "??_Ec_group_filter@@WBE@AAPAXI@Z",
+      "rva": "0x83474978",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/physics/havok_collision_filter.cpp"
+    },
+    {
+      "name": "_EhkpGroupFilter",
+      "symbol": "??_EhkpGroupFilter@@WBE@AAPAXI@Z",
+      "rva": "0x83474980",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/physics/havok_collision_filter.cpp"
+    },
+    {
+      "name": "_Ec_group_filter",
+      "symbol": "??_Ec_group_filter@@W7AAPAXI@Z",
+      "rva": "0x83474988",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/physics/havok_collision_filter.cpp"
+    },
+    {
+      "name": "_EhkpGroupFilter",
+      "symbol": "??_EhkpGroupFilter@@W7AAPAXI@Z",
+      "rva": "0x83474990",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/physics/havok_collision_filter.cpp"
+    },
+    {
+      "name": "_Ec_group_filter",
+      "symbol": "??_Ec_group_filter@@WM@AAPAXI@Z",
+      "rva": "0x83474998",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/physics/havok_collision_filter.cpp"
+    },
+    {
+      "name": "_EhkpGroupFilter",
+      "symbol": "??_EhkpGroupFilter@@WM@AAPAXI@Z",
+      "rva": "0x834749A0",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/physics/havok_collision_filter.cpp"
+    },
+    {
+      "name": "3hkpCollisionFilter",
+      "symbol": "??3hkpCollisionFilter@@SAXPAX@Z",
+      "rva": "0x834749A8",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/physics/havok_collision_filter.cpp"
+    },
+    {
+      "name": "2hkpCollisionFilter",
+      "symbol": "??2hkpCollisionFilter@@SAPAXIPAX@Z",
+      "rva": "0x83474A00",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/physics/havok_collision_filter.cpp"
+    },
+    {
+      "name": "0hkpCollisionFilter",
+      "symbol": "??0hkpCollisionFilter@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x83474A10",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/physics/havok_collision_filter.cpp"
+    },
+    {
+      "name": "merged_83474AD0",
+      "symbol": "merged_83474AD0",
+      "rva": "0x83474AD0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/physics/havok_collision_filter.cpp"
+    },
+    {
+      "name": "0hkpCollidableCollidableFilter",
+      "symbol": "??0hkpCollidableCollidableFilter@@QAA@XZ",
+      "rva": "0x83474B18",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/physics/havok_collision_filter.cpp"
+    },
+    {
+      "name": "merged_83474B38",
+      "symbol": "merged_83474B38",
+      "rva": "0x83474B38",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/physics/havok_collision_filter.cpp"
+    },
+    {
+      "name": "1hkpCollidableCollidableFilter",
+      "symbol": "??1hkpCollidableCollidableFilter@@UAA@XZ",
+      "rva": "0x83474B80",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/physics/havok_collision_filter.cpp"
+    },
+    {
+      "name": "0hkpShapeCollectionFilter",
+      "symbol": "??0hkpShapeCollectionFilter@@QAA@XZ",
+      "rva": "0x83474B98",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/physics/havok_collision_filter.cpp"
+    },
+    {
+      "name": "merged_83474BB8",
+      "symbol": "merged_83474BB8",
+      "rva": "0x83474BB8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/physics/havok_collision_filter.cpp"
+    },
+    {
+      "name": "1hkpShapeCollectionFilter",
+      "symbol": "??1hkpShapeCollectionFilter@@UAA@XZ",
+      "rva": "0x83474C00",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/physics/havok_collision_filter.cpp"
+    },
+    {
+      "name": "0hkpRayShapeCollectionFilter",
+      "symbol": "??0hkpRayShapeCollectionFilter@@QAA@XZ",
+      "rva": "0x83474C18",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/physics/havok_collision_filter.cpp"
+    },
+    {
+      "name": "merged_83474C38",
+      "symbol": "merged_83474C38",
+      "rva": "0x83474C38",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/physics/havok_collision_filter.cpp"
+    },
+    {
+      "name": "1hkpRayShapeCollectionFilter",
+      "symbol": "??1hkpRayShapeCollectionFilter@@UAA@XZ",
+      "rva": "0x83474C80",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/physics/havok_collision_filter.cpp"
+    },
+    {
+      "name": "0hkpRayCollidableFilter",
+      "symbol": "??0hkpRayCollidableFilter@@QAA@XZ",
+      "rva": "0x83474C98",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/physics/havok_collision_filter.cpp"
+    },
+    {
+      "name": "merged_83474CB8",
+      "symbol": "merged_83474CB8",
+      "rva": "0x83474CB8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/physics/havok_collision_filter.cpp"
+    },
+    {
+      "name": "1hkpRayCollidableFilter",
+      "symbol": "??1hkpRayCollidableFilter@@UAA@XZ",
+      "rva": "0x83474D00",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/physics/havok_collision_filter.cpp"
+    },
+    {
+      "name": "1hkpCollisionFilter",
+      "symbol": "??1hkpCollisionFilter@@UAA@XZ",
+      "rva": "0x83474D18",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/physics/havok_collision_filter.cpp"
+    },
+    {
+      "name": "0?$hkEnum@W4hkpFilterType@hkpCollisionFilter",
+      "symbol": "??0?$hkEnum@W4hkpFilterType@hkpCollisionFilter@@I@@QAA@XZ",
+      "rva": "0x83474D70",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/physics/havok_collision_filter.cpp"
+    },
+    {
+      "name": "4?$hkEnum@W4hkpFilterType@hkpCollisionFilter",
+      "symbol": "??4?$hkEnum@W4hkpFilterType@hkpCollisionFilter@@I@@QAAXW4hkpFilterType@hkpCollisionFilter@@@Z",
+      "rva": "0x83474D80",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/physics/havok_collision_filter.cpp"
+    },
+    {
+      "name": "_EhkpCollisionFilter",
+      "symbol": "??_EhkpCollisionFilter@@W7AAPAXI@Z",
+      "rva": "0x83474D98",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/physics/havok_collision_filter.cpp"
+    },
+    {
+      "name": "_EhkpCollisionFilter",
+      "symbol": "??_EhkpCollisionFilter@@WM@AAPAXI@Z",
+      "rva": "0x83474DA0",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/physics/havok_collision_filter.cpp"
+    },
+    {
+      "name": "_EhkpCollisionFilter",
+      "symbol": "??_EhkpCollisionFilter@@WBA@AAPAXI@Z",
+      "rva": "0x83474DA8",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/physics/havok_collision_filter.cpp"
+    },
+    {
+      "name": "_EhkpCollisionFilter",
+      "symbol": "??_EhkpCollisionFilter@@WBE@AAPAXI@Z",
+      "rva": "0x83474DB0",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/physics/havok_collision_filter.cpp"
+    }
+  ]
+}

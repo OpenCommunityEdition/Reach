@@ -307,5 +307,11 @@ extern c_network_http_request_queue g_network_http_request_queue[k_network_http_
 
 /* ---------- public code */
 
+template<e_network_http_request_queue_type k_queue_type>
+void c_network_http_request_handle<k_queue_type>::cancel(void)
+{
+    c_network_http_request_handle<k_queue_type>().swap(*this);
+}
+
 #endif // __NETWORK_HTTP_REQUEST_QUEUE_H__
 

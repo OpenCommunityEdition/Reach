@@ -6,18 +6,79 @@
 
 #include "omaha\interface\components\screen_pipe_component.h"
 #include "omaha\interface\cui\cui_screen_pipe.h"
+#include "omaha\game\game_engine_list.h"
+#include "omaha\input\controllers.h"
+#include "omaha\memory\static_arrays.h"
+#include "omaha\saved_games\content\content_item_metadata.h"
 
 /* ---------- constants */
 
 /* ---------- definitions */
 
 class c_file_browser_catalog_data;
+enum e_map_id;
+
 
 class c_file_browser_pipe :
     public c_cui_screen_pipe
 {
 public:
     c_file_browser_catalog_data * get_catalog_data(void);
+
+    c_enum<e_controller_index, short, k_no_controller, k_any_controller> get_driving_controller_index(void) const;
+    void set_driving_controller_index(c_enum<e_controller_index, short, k_no_controller, k_any_controller> driving_controller_index)
+    {
+        m_driving_controller_index = driving_controller_index;
+    }
+
+    long get_saved_search_index(void) const;
+    void set_saved_search_index(long saved_search_index)
+    {
+        m_saved_search_index = saved_search_index;
+    }
+
+    long get_predefined_search_index(void) const;
+    void set_predefined_search_index(long predefined_search_index)
+    {
+        m_predefined_search_index = predefined_search_index;
+    }
+
+    unsigned __int64 get_share_id(void) const;
+    void set_share_id(unsigned __int64 share_id)
+    {
+        m_share_id = share_id;
+    }
+
+    c_enum<e_content_item_category, char, k_content_item_category_none, k_content_item_category_count> get_category_category(void) const;
+    void set_category_category(c_enum<e_content_item_category, char, k_content_item_category_none, k_content_item_category_count> category);
+
+    c_enum<e_content_item_category, char, k_content_item_category_none, k_content_item_category_count> get_lock_item_category(void) const;
+    void set_lock_item_category(c_enum<e_content_item_category, char, k_content_item_category_none, k_content_item_category_count> category);
+
+    e_content_item_category get_filter_content_item_category(void) const;
+    void set_filter_content_item_category(e_content_item_category category);
+
+    e_map_id get_filter_map_id(void) const;
+    void set_filter_map_id(e_map_id map_id);
+
+    e_game_engine_type get_filter_game_engine_type(void) const;
+    void set_filter_game_engine_type(e_game_engine_type game_engine_type);
+
+    char get_filter_megalo_category_index(void) const;
+    void set_filter_megalo_category_index(char megalo_category_index);
+
+private:
+    unsigned char m_pipe_storage[0x81720];
+    e_controller_index m_driving_controller_index;
+    long m_saved_search_index;
+    long m_predefined_search_index;
+    unsigned __int64 m_share_id;
+    e_content_item_category m_category_category;
+    e_content_item_category m_lock_item_category;
+    e_content_item_category m_filter_content_item_category;
+    e_map_id m_filter_map_id;
+    e_game_engine_type m_filter_game_engine_type;
+    char m_filter_megalo_category_index;
 };
 
 class c_file_browser_pipe_component :

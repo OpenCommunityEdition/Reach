@@ -13,6 +13,11 @@
 /* ---------- definitions */
 
 template<typename t_element>
+class c_cui_dynamic_allocator
+{
+};
+
+template<typename t_element>
 class c_cui_placement_allocator
 {
 private:
@@ -29,6 +34,9 @@ public:
     unsigned int capacity() const;
     unsigned int size() const;
     t_element * data();
+    t_element const * data() const;
+    t_element const * begin() const;
+    t_element const * end() const;
     void push_back(t_element const & value);
     void pop_back();
 
@@ -179,6 +187,12 @@ public:
         return *data();
     }
 
+    t_element & back(void)
+    {
+        assert_decomp(!empty(), "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/cui/cui_vector.h", 703);
+        return *(data() + size() - 1);
+    }
+
     void push_back(t_element const & value)
     {
         assert_decomp(!full(), "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/cui/cui_vector.h", 870);
@@ -237,6 +251,14 @@ public:
     {
         assert_decomp(position_valid(position), "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/cui/cui_vector.h", 1026);
         return collapse(position, position + 1);
+    }
+
+    t_element * erase(t_element const * first, t_element const * last)
+    {
+        assert_decomp(position_valid(first), "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/cui/cui_vector.h", 1036);
+        assert_decomp(iterator_valid(last), "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/cui/cui_vector.h", 1037);
+        assert_decomp(first <= last, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/cui/cui_vector.h", 1038);
+        return collapse(first, last);
     }
 
 private:

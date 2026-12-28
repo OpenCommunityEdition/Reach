@@ -1,0 +1,364 @@
+{
+  "cluster": "hopper_information_data_component",
+  "description": "Wave 16 Batch 30 (W16d interface/interfacelib): source/interfacelib/hopper_information_data_component.cpp (50 funcs, 4792B .text)",
+  "tus": [
+    "src/source/interfacelib/hopper_information_data_component.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/cui_global_enum_tables.h",
+    "src/source/interfacelib/hopper_information_data_component.h",
+    "src/source/omaha/interface/user_interface_session.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_hopper_information_data_component",
+      "symbol": "??0c_hopper_information_data_component@@QAA@XZ",
+      "rva": "0x84AC5370",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/hopper_information_data_component.cpp"
+    },
+    {
+      "name": "merged_84AC53F8",
+      "symbol": "merged_84AC53F8",
+      "rva": "0x84AC53F8",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/hopper_information_data_component.cpp"
+    },
+    {
+      "name": "1c_hopper_information_data_component",
+      "symbol": "??1c_hopper_information_data_component@@UAA@XZ",
+      "rva": "0x84AC5440",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/hopper_information_data_component.cpp"
+    },
+    {
+      "name": "do_update@c_hopper_information_data_component",
+      "symbol": "?do_update@c_hopper_information_data_component@@MAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x84AC5468",
+      "size_bytes": 284,
+      "tu_file": "src/source/interfacelib/hopper_information_data_component.cpp"
+    },
+    {
+      "name": "clear_hopper_information",
+      "symbol": "?clear_hopper_information@@YAXPAUs_hopper_information@@@Z",
+      "rva": "0x84AC5588",
+      "size_bytes": 84,
+      "tu_file": "src/source/interfacelib/hopper_information_data_component.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_hopper_information_data_component",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_hopper_information_data_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84AC55E0",
+      "size_bytes": 12,
+      "tu_file": "src/source/interfacelib/hopper_information_data_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_hopper_information_data_component",
+      "symbol": "??$cui_component_create@Vc_hopper_information_data_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84AC55F0",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/hopper_information_data_component.cpp"
+    },
+    {
+      "name": "$cui_component_clone@Vc_hopper_information_data_component",
+      "symbol": "??$cui_component_clone@Vc_hopper_information_data_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84AC5650",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/hopper_information_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_hopper_information_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_hopper_information_data_component@@G$1?get_hopper_id@1@QBAGXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AC56B8",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/hopper_information_data_component.cpp"
+    },
+    {
+      "name": "get_hopper_id@c_hopper_information_data_component",
+      "symbol": "?get_hopper_id@c_hopper_information_data_component@@QBAGXZ",
+      "rva": "0x84AC5700",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/hopper_information_data_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_hopper_information_data_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_hopper_information_data_component@@G$1?set_hopper_id@1@QAAXG@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84AC5710",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/hopper_information_data_component.cpp"
+    },
+    {
+      "name": "set_hopper_id@c_hopper_information_data_component",
+      "symbol": "?set_hopper_id@c_hopper_information_data_component@@QAAXG@Z",
+      "rva": "0x84AC5778",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/hopper_information_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_hopper_information_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_hopper_information_data_component@@V?$c_enum@W4e_network_file_load_status@@D$0A@$03Us_default_enum_string_resolver@@@@$1?get_load_status@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AC5790",
+      "size_bytes": 76,
+      "tu_file": "src/source/interfacelib/hopper_information_data_component.cpp"
+    },
+    {
+      "name": "get_load_status@c_hopper_information_data_component",
+      "symbol": "?get_load_status@c_hopper_information_data_component@@QBA?AV?$c_enum@W4e_network_file_load_status@@D$0A@$03Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84AC57E0",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/hopper_information_data_component.cpp"
+    },
+    {
+      "name": "0?$c_enum@W4e_network_file_load_status",
+      "symbol": "??0?$c_enum@W4e_network_file_load_status@@D$0A@$03Us_default_enum_string_resolver@@@@QAA@W4e_network_file_load_status@@@Z",
+      "rva": "0x84AC5818",
+      "size_bytes": 32,
+      "tu_file": "src/source/interfacelib/hopper_information_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_hopper_information_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_hopper_information_data_component@@_N$1?is_load_status_in_progress@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AC5838",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/hopper_information_data_component.cpp"
+    },
+    {
+      "name": "is_load_status_in_progress@c_hopper_information_data_component",
+      "symbol": "?is_load_status_in_progress@c_hopper_information_data_component@@QBA_NXZ",
+      "rva": "0x84AC5880",
+      "size_bytes": 32,
+      "tu_file": "src/source/interfacelib/hopper_information_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_hopper_information_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_hopper_information_data_component@@_N$1?is_load_status_complete@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AC58A0",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/hopper_information_data_component.cpp"
+    },
+    {
+      "name": "is_load_status_complete@c_hopper_information_data_component",
+      "symbol": "?is_load_status_complete@c_hopper_information_data_component@@QBA_NXZ",
+      "rva": "0x84AC58E8",
+      "size_bytes": 32,
+      "tu_file": "src/source/interfacelib/hopper_information_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_hopper_information_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_hopper_information_data_component@@_N$1?is_load_status_error@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AC5908",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/hopper_information_data_component.cpp"
+    },
+    {
+      "name": "is_load_status_error@c_hopper_information_data_component",
+      "symbol": "?is_load_status_error@c_hopper_information_data_component@@QBA_NXZ",
+      "rva": "0x84AC5950",
+      "size_bytes": 32,
+      "tu_file": "src/source/interfacelib/hopper_information_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_hopper_information_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_hopper_information_data_component@@PB_W$1?get_hopper_name@1@QBAPB_WXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AC5970",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/hopper_information_data_component.cpp"
+    },
+    {
+      "name": "get_hopper_name@c_hopper_information_data_component",
+      "symbol": "?get_hopper_name@c_hopper_information_data_component@@QBAPB_WXZ",
+      "rva": "0x84AC59B8",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/hopper_information_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_hopper_information_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_hopper_information_data_component@@F$1?get_hopper_category_id@1@QBAFXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AC59C8",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/hopper_information_data_component.cpp"
+    },
+    {
+      "name": "get_hopper_category_id@c_hopper_information_data_component",
+      "symbol": "?get_hopper_category_id@c_hopper_information_data_component@@QBAFXZ",
+      "rva": "0x84AC5A10",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/hopper_information_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_hopper_information_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_hopper_information_data_component@@J$1?get_image_index@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AC5A20",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/hopper_information_data_component.cpp"
+    },
+    {
+      "name": "get_image_index@c_hopper_information_data_component",
+      "symbol": "?get_image_index@c_hopper_information_data_component@@QBAJXZ",
+      "rva": "0x84AC5A68",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/hopper_information_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_hopper_information_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_hopper_information_data_component@@_N$1?is_visible@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AC5A78",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/hopper_information_data_component.cpp"
+    },
+    {
+      "name": "is_visible@c_hopper_information_data_component",
+      "symbol": "?is_visible@c_hopper_information_data_component@@QBA_NXZ",
+      "rva": "0x84AC5AC0",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/hopper_information_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_hopper_information_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_hopper_information_data_component@@_N$1?is_playable@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AC5AD0",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/hopper_information_data_component.cpp"
+    },
+    {
+      "name": "is_playable@c_hopper_information_data_component",
+      "symbol": "?is_playable@c_hopper_information_data_component@@QBA_NXZ",
+      "rva": "0x84AC5B18",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/hopper_information_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_hopper_information_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_hopper_information_data_component@@_N$1?is_skill_visible@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AC5B28",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/hopper_information_data_component.cpp"
+    },
+    {
+      "name": "is_skill_visible@c_hopper_information_data_component",
+      "symbol": "?is_skill_visible@c_hopper_information_data_component@@QBA_NXZ",
+      "rva": "0x84AC5B70",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/hopper_information_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_hopper_information_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_hopper_information_data_component@@_N$1?get_has_xp_penalty@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AC5B80",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/hopper_information_data_component.cpp"
+    },
+    {
+      "name": "get_has_xp_penalty@c_hopper_information_data_component",
+      "symbol": "?get_has_xp_penalty@c_hopper_information_data_component@@QBA_NXZ",
+      "rva": "0x84AC5BC8",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/hopper_information_data_component.cpp"
+    },
+    {
+      "name": "0c_hopper_information_data_component",
+      "symbol": "??0c_hopper_information_data_component@@QAA@ABV0@@Z",
+      "rva": "0x84AC5BD8",
+      "size_bytes": 124,
+      "tu_file": "src/source/interfacelib/hopper_information_data_component.cpp"
+    },
+    {
+      "name": "$cui_property_value_set@W4e_network_file_load_status",
+      "symbol": "??$cui_property_value_set@W4e_network_file_load_status@@D$0A@$03Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_network_file_load_status@@D$0A@$03Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84AC5C58",
+      "size_bytes": 140,
+      "tu_file": "src/source/interfacelib/hopper_information_data_component.cpp"
+    },
+    {
+      "name": "B?$c_enum_no_init@W4e_network_file_load_status",
+      "symbol": "??B?$c_enum_no_init@W4e_network_file_load_status@@D$0A@$03Us_default_enum_string_resolver@@@@QBA?AW4e_network_file_load_status@@XZ",
+      "rva": "0x84AC5CE8",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/hopper_information_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x85091670",
+      "size_bytes": 156,
+      "tu_file": "src/source/interfacelib/hopper_information_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x85091710",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/hopper_information_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x85091740",
+      "size_bytes": 476,
+      "tu_file": "src/source/interfacelib/hopper_information_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x85091920",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/hopper_information_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x85091938",
+      "size_bytes": 892,
+      "tu_file": "src/source/interfacelib/hopper_information_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x85091CB8",
+      "size_bytes": 300,
+      "tu_file": "src/source/interfacelib/hopper_information_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x85091DE8",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/hopper_information_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x85091E00",
+      "size_bytes": 108,
+      "tu_file": "src/source/interfacelib/hopper_information_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x85091E70",
+      "size_bytes": 200,
+      "tu_file": "src/source/interfacelib/hopper_information_data_component.cpp"
+    },
+    {
+      "name": "__Eg_network_file_load_status_enum_table",
+      "symbol": "??__Eg_network_file_load_status_enum_table@@YAXXZ",
+      "rva": "0x85091F38",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/hopper_information_data_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_hopper_information_data_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_hopper_information_data_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x85091F78",
+      "size_bytes": 52,
+      "tu_file": "src/source/interfacelib/hopper_information_data_component.cpp"
+    },
+    {
+      "name": "__Fg_network_file_load_status_enum_table",
+      "symbol": "??__Fg_network_file_load_status_enum_table@@YAXXZ",
+      "rva": "0x85181D80",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/hopper_information_data_component.cpp"
+    }
+  ]
+}

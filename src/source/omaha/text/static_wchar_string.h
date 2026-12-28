@@ -23,6 +23,10 @@ public:
     {
         set_char(string);
     }
+    explicit c_static_wchar_string(wchar_t const * string)
+    {
+        set(string);
+    }
     void clear(void);
     void set_bounded(wchar_t const * string, long length);
     wchar_t const * get_string(void) const;

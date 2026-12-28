@@ -21,6 +21,14 @@ enum e_content_origin
     k_content_origin_count = 3,
 };
 
+enum e_content_controller_state
+{
+    _content_controller_state_invalid = 0,
+    _content_controller_state_no_storage_device = 1,
+    _content_controller_state_ready = 2,
+    k_content_controller_state_count = 3,
+};
+
 /* ---------- definitions */
 
 struct s_file_reference;
@@ -167,6 +175,7 @@ extern void content_build_filename(
 extern bool content_submit_task(e_controller_index controller_index, c_content_task * const task);
 extern bool content_continue_enumerating_items(e_controller_index controller_index, c_content_enumerate_items_task * const task);
 extern bool content_close_item(s_content_item_platform_handle const * const platform_handle);
+extern e_content_controller_state content_get_controller_state(e_controller_index controller_index);
 
 extern void content_build_file_reference(
     s_opened_content_item const *const opened_content_item,

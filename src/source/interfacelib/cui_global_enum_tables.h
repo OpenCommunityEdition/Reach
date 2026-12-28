@@ -82,6 +82,7 @@ extern c_cui_long_property_enum_table g_player_grade_enum_table;
 extern c_cui_long_property_enum_table g_player_sub_grade_enum_table;
 extern c_cui_long_property_enum_table g_hopper_player_investment_category_enum_table;
 extern c_cui_long_property_enum_table g_ringspeak_bitmap_frame_enum_table;
+extern c_cui_long_property_enum_table g_network_file_load_status_enum_table;
 
 /* ---------- public code */
 

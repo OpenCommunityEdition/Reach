@@ -73,6 +73,7 @@ struct s_user_interface_session_player_index
 enum e_gui_network_session_advertisement_mode;
 
 extern bool user_interface_squad_set_session_advertisement(e_gui_network_session_advertisement_mode mode);
+extern e_gui_network_session_advertisement_mode user_interface_squad_get_session_advertisement(void);
 
 class c_game_variant;
 

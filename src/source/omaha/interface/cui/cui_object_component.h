@@ -231,6 +231,20 @@ bool cui_set_scalar_property_by_const_pointer(void * object, long element_index,
     return result;
 }
 
+
+template<typename t_component, typename t_value, bool (t_component::*t_setter)(t_value)>
+bool cui_try_set_scalar_property_by_value(void * object, long element_index, s_cui_property_value const * value)
+{
+    t_component * typed_object = static_cast<t_component *>(object);
+    t_value new_value;
+    bool result = false;
+    if (cui_property_value_get(value, &new_value))
+    {
+        result = (typed_object->*t_setter)(new_value);
+    }
+    return result;
+}
+
 /* ---------- globals */
 
 /* ---------- public code */

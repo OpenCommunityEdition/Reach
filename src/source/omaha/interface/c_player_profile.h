@@ -36,6 +36,7 @@ enum e_joystick_presets;
 enum e_look_sensitivity;
 enum e_campaign_game_mode;
 enum e_campaign_difficulty_level;
+enum e_game_skulls;
 
 enum e_campaign_game_mode
 {
@@ -69,6 +70,7 @@ public:
     void set_generic_bonus(short bonus, bool dirty);
     long get_pending_bonus_value(void) const;
     bool get_map_completed_at_difficulty_level(e_campaign_game_mode mode, long level_index, e_campaign_difficulty_level difficulty) const;
+    c_flags<e_game_skulls, unsigned long, 17> get_campaign_awarded_skull_bitvector(void) const;
     void get_reward_state(s_profile_user_reward_state * out_reward_state) const;
     void set_reward_state(s_profile_user_reward_state const * reward_state, bool dirty);
     void set_recently_advanced_grades(bool recently_advanced);

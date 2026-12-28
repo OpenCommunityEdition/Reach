@@ -4,6 +4,8 @@
 
 /* ---------- headers */
 
+#include "core\corelib\cseries\cseries_asserts.h"
+
 #include "omaha\networking\online\files\online_file_request.h"
 #include "omaha\networking\online\files\online_file_tag.h"
 
@@ -44,6 +46,76 @@ private:
 /* ---------- globals */
 
 /* ---------- public code */
+
+#pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+#undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\networking/online/files/online_file_tagger.h"
+
+inline c_online_file_tagger::c_online_file_tagger(void) :
+    m_request(m_response_buffer, sizeof(m_response_buffer)),
+    m_user_xuid(0),
+    m_share_id(0),
+    m_server_file_id(0)
+{
+}
+
+inline void c_online_file_tagger::reset(void)
+{
+    m_request.reset();
+}
+
+inline void c_online_file_tagger::set_user_xuid(unsigned __int64 user_xuid)
+{
+    m_user_xuid = user_xuid;
+}
+
+inline void c_online_file_tagger::set_share_id(unsigned __int64 share_id)
+{
+    m_share_id = share_id;
+}
+
+inline void c_online_file_tagger::set_server_file_id(unsigned __int64 server_file_id)
+{
+    m_server_file_id = server_file_id;
+}
+
+inline void c_online_file_tagger::set_tag(s_online_file_tag const * tag)
+{
+    assert_tag_debug_untracked_jul_11_2011(37, tag);
+    m_tag = *tag;
+}
+
+inline unsigned __int64 c_online_file_tagger::get_user_xuid(void) const
+{
+    return m_user_xuid;
+}
+
+inline unsigned __int64 c_online_file_tagger::get_share_id(void) const
+{
+    return m_share_id;
+}
+
+inline unsigned __int64 c_online_file_tagger::get_server_file_id(void) const
+{
+    return m_server_file_id;
+}
+
+inline bool c_online_file_tagger::is_busy(void) const
+{
+    return m_request.is_busy();
+}
+
+inline bool c_online_file_tagger::is_complete(void) const
+{
+    return m_request.is_complete();
+}
+
+inline bool c_online_file_tagger::succeeded(void) const
+{
+    return m_request.succeeded();
+}
+
+#pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
 
 #endif // __ONLINE_FILE_TAGGER_H__
 

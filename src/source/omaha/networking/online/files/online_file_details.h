@@ -39,6 +39,7 @@ public:
     void set_server_file_id(unsigned __int64 server_file_id);
     unsigned __int64 get_user_xuid(void) const;
     unsigned __int64 get_share_id(void) const;
+    unsigned __int64 get_server_file_id(void) const;
 
     bool is_busy(void) const;
     bool is_complete(void) const;
@@ -72,6 +73,76 @@ private:
 /* ---------- globals */
 
 /* ---------- public code */
+
+inline c_online_file_details::c_online_file_details(void) :
+    m_request(m_response_buffer, sizeof(m_response_buffer)),
+    m_user_xuid(0),
+    m_share_id(0),
+    m_server_file_id(0),
+    m_listing(NULL)
+{
+}
+
+inline void c_online_file_details::reset(void)
+{
+    m_request.reset();
+    m_listing = NULL;
+}
+
+inline void c_online_file_details::set_user_xuid(unsigned __int64 user_xuid)
+{
+    m_user_xuid = user_xuid;
+}
+
+inline void c_online_file_details::set_share_id(unsigned __int64 share_id)
+{
+    m_share_id = share_id;
+}
+
+inline void c_online_file_details::set_server_file_id(unsigned __int64 server_file_id)
+{
+    m_server_file_id = server_file_id;
+}
+
+inline unsigned __int64 c_online_file_details::get_user_xuid(void) const
+{
+    return m_user_xuid;
+}
+
+inline unsigned __int64 c_online_file_details::get_share_id(void) const
+{
+    return m_share_id;
+}
+
+inline unsigned __int64 c_online_file_details::get_server_file_id(void) const
+{
+    return m_server_file_id;
+}
+
+inline bool c_online_file_details::is_busy(void) const
+{
+    return m_request.is_busy();
+}
+
+inline bool c_online_file_details::is_complete(void) const
+{
+    return m_request.is_complete();
+}
+
+inline bool c_online_file_details::succeeded(void) const
+{
+    return m_request.succeeded();
+}
+
+inline unsigned int c_online_file_details::get_tag_count(void) const
+{
+    return m_listing ? reinterpret_cast<s_online_file_listing_entry const *>(m_listing + 1)->metadata.general.tag_count : 0;
+}
+
+inline unsigned int c_online_file_details::get_screenshot_size(void) const
+{
+    return m_listing ? reinterpret_cast<s_online_file_listing_entry const *>(m_listing + 1)->screenshot_size : 0;
+}
 
 #endif // __ONLINE_FILE_DETAILS_H__
 

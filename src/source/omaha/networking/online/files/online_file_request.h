@@ -39,5 +39,26 @@ private:
 
 /* ---------- public code */
 
+inline void c_online_files_transient_request::reset(void)
+{
+    m_request_cookie.cancel();
+    m_status = _network_http_request_result_reset;
+}
+
+inline bool c_online_files_transient_request::is_complete(void) const
+{
+    return succeeded() || failed();
+}
+
+inline bool c_online_files_transient_request::succeeded(void) const
+{
+    return m_status == _network_http_request_result_succeeded;
+}
+
+inline bool c_online_files_transient_request::failed(void) const
+{
+    return m_status == _network_http_request_result_failed;
+}
+
 #endif // __ONLINE_FILE_REQUEST_H__
 

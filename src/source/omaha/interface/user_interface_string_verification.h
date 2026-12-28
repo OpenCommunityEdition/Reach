@@ -10,6 +10,8 @@
 
 /* ---------- prototypes */
 
+extern bool user_interface_verify_string(wchar_t const * string);
+
 /* ---------- globals */
 
 /* ---------- public code */

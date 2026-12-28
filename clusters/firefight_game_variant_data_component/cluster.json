@@ -1,0 +1,739 @@
+{
+  "cluster": "firefight_game_variant_data_component",
+  "description": "Wave 16 Batch 30 (W16d interface/interfacelib): source/omaha/interface/components/firefight_game_variant_data_component.cpp (103 funcs, 13156B .text)",
+  "tus": [
+    "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/components/firefight_game_variant_data_component.h",
+    "src/source/omaha/interface/content/user_interface_content.h",
+    "src/source/omaha/interface/content/user_interface_content_enumerator.h",
+    "src/source/omaha/interface/content/user_interface_content_tasks.h",
+    "src/source/omaha/interface/cui/cui_vector.h",
+    "src/source/omaha/saved_games/content/content.h",
+    "src/source/omaha/text/static_wchar_string.h"
+  ],
+  "functions": [
+    {
+      "name": "Rs_on_enumerate_content@c_firefight_game_variant_data_component",
+      "symbol": "??Rs_on_enumerate_content@c_firefight_game_variant_data_component@@QAA_NPBUs_content_enumeration_result@@@Z",
+      "rva": "0x84AB0028",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "handle_addition@c_content_change_listener@c_firefight_game_variant_data_component",
+      "symbol": "?handle_addition@c_content_change_listener@c_firefight_game_variant_data_component@@UAAXW4e_controller_index@@ABUs_content_enumeration_result@@@Z",
+      "rva": "0x84AB00A8",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "handle_deletion@c_content_change_listener@c_firefight_game_variant_data_component",
+      "symbol": "?handle_deletion@c_content_change_listener@c_firefight_game_variant_data_component@@UAAXW4e_controller_index@@ABUs_content_enumeration_result@@@Z",
+      "rva": "0x84AB00F8",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "0s_built_in_metadata@c_firefight_game_variant_data_component",
+      "symbol": "??0s_built_in_metadata@c_firefight_game_variant_data_component@@QAA@JPB_W0@Z",
+      "rva": "0x84AB0148",
+      "size_bytes": 340,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "0s_item@c_firefight_game_variant_data_component",
+      "symbol": "??0s_item@c_firefight_game_variant_data_component@@QAA@PBUs_built_in_metadata@1@@Z",
+      "rva": "0x84AB02A0",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "0s_item@c_firefight_game_variant_data_component",
+      "symbol": "??0s_item@c_firefight_game_variant_data_component@@QAA@ABUs_content_enumeration_result@@@Z",
+      "rva": "0x84AB0330",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "0c_firefight_game_variant_data_component",
+      "symbol": "??0c_firefight_game_variant_data_component@@QAA@XZ",
+      "rva": "0x84AB0388",
+      "size_bytes": 244,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "0c_content_change_listener@c_firefight_game_variant_data_component",
+      "symbol": "??0c_content_change_listener@c_firefight_game_variant_data_component@@QAA@XZ",
+      "rva": "0x84AB0480",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "set_data@c_content_change_listener@c_firefight_game_variant_data_component",
+      "symbol": "?set_data@c_content_change_listener@c_firefight_game_variant_data_component@@QAAXPAV2@@Z",
+      "rva": "0x84AB04C8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "merged_84AB04E0",
+      "symbol": "merged_84AB04E0",
+      "rva": "0x84AB04E0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "1c_content_change_listener@c_firefight_game_variant_data_component",
+      "symbol": "??1c_content_change_listener@c_firefight_game_variant_data_component@@UAA@XZ",
+      "rva": "0x84AB0528",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "merged_84AB0550",
+      "symbol": "merged_84AB0550",
+      "rva": "0x84AB0550",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "1c_firefight_game_variant_data_component",
+      "symbol": "??1c_firefight_game_variant_data_component@@UAA@XZ",
+      "rva": "0x84AB0598",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "get_controller_index@c_firefight_game_variant_data_component",
+      "symbol": "?get_controller_index@c_firefight_game_variant_data_component@@UBA?AV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84AB0600",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "is_busy@c_firefight_game_variant_data_component",
+      "symbol": "?is_busy@c_firefight_game_variant_data_component@@UBA_NXZ",
+      "rva": "0x84AB0638",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "get_item_count@c_firefight_game_variant_data_component",
+      "symbol": "?get_item_count@c_firefight_game_variant_data_component@@UBAJXZ",
+      "rva": "0x84AB0670",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "get_default_game_variant@c_firefight_game_variant_data_component",
+      "symbol": "?get_default_game_variant@c_firefight_game_variant_data_component@@UBA_NJPAVc_game_variant@@@Z",
+      "rva": "0x84AB06F0",
+      "size_bytes": 348,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "get_content_enumeration_result@c_firefight_game_variant_data_component",
+      "symbol": "?get_content_enumeration_result@c_firefight_game_variant_data_component@@UBA_NJPAUs_content_enumeration_result@@@Z",
+      "rva": "0x84AB0850",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "get_item_modification_author_gamertag@c_firefight_game_variant_data_component",
+      "symbol": "?get_item_modification_author_gamertag@c_firefight_game_variant_data_component@@QBAPBDJ@Z",
+      "rva": "0x84AB0940",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "get_item_name@c_firefight_game_variant_data_component",
+      "symbol": "?get_item_name@c_firefight_game_variant_data_component@@QBAPB_WJ@Z",
+      "rva": "0x84AB09B8",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "get_item_description@c_firefight_game_variant_data_component",
+      "symbol": "?get_item_description@c_firefight_game_variant_data_component@@QBAPB_WJ@Z",
+      "rva": "0x84AB0A38",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "do_update@c_firefight_game_variant_data_component",
+      "symbol": "?do_update@c_firefight_game_variant_data_component@@MAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x84AB0AA8",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "compare_items@c_firefight_game_variant_data_component",
+      "symbol": "?compare_items@c_firefight_game_variant_data_component@@CAJPBUs_item@1@0@Z",
+      "rva": "0x84AB0B10",
+      "size_bytes": 196,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "compare_items_sort@c_firefight_game_variant_data_component",
+      "symbol": "?compare_items_sort@c_firefight_game_variant_data_component@@CA_NPBX00@Z",
+      "rva": "0x84AB0BD8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "sort_items@c_firefight_game_variant_data_component",
+      "symbol": "?sort_items@c_firefight_game_variant_data_component@@CAXPAUs_item@1@0@Z",
+      "rva": "0x84AB0C40",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "add_default_items@c_firefight_game_variant_data_component",
+      "symbol": "?add_default_items@c_firefight_game_variant_data_component@@AAAXXZ",
+      "rva": "0x84AB0CF8",
+      "size_bytes": 292,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "update_enumerate_defaults@c_firefight_game_variant_data_component",
+      "symbol": "?update_enumerate_defaults@c_firefight_game_variant_data_component@@AAAXXZ",
+      "rva": "0x84AB0E20",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "update_enumerate_content_items@c_firefight_game_variant_data_component",
+      "symbol": "?update_enumerate_content_items@c_firefight_game_variant_data_component@@AAAXXZ",
+      "rva": "0x84AB0E70",
+      "size_bytes": 436,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "0s_on_enumerate_content@c_firefight_game_variant_data_component",
+      "symbol": "??0s_on_enumerate_content@c_firefight_game_variant_data_component@@QAA@PAV1@@Z",
+      "rva": "0x84AB1028",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "restart_content_item_enumeration@c_firefight_game_variant_data_component",
+      "symbol": "?restart_content_item_enumeration@c_firefight_game_variant_data_component@@AAAXXZ",
+      "rva": "0x84AB10A8",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "on_enumerate_content@c_firefight_game_variant_data_component",
+      "symbol": "?on_enumerate_content@c_firefight_game_variant_data_component@@AAA_NABUs_content_enumeration_result@@@Z",
+      "rva": "0x84AB1150",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "handle_content_addition@c_firefight_game_variant_data_component",
+      "symbol": "?handle_content_addition@c_firefight_game_variant_data_component@@AAAXW4e_controller_index@@ABUs_content_enumeration_result@@@Z",
+      "rva": "0x84AB11C0",
+      "size_bytes": 344,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "handle_content_deletion@c_firefight_game_variant_data_component",
+      "symbol": "?handle_content_deletion@c_firefight_game_variant_data_component@@AAAXW4e_controller_index@@ABUs_content_enumeration_result@@@Z",
+      "rva": "0x84AB1318",
+      "size_bytes": 320,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "back@?$c_cui_static_vector@Us_built_in_metadata@c_firefight_game_variant_data_component",
+      "symbol": "?back@?$c_cui_static_vector@Us_built_in_metadata@c_firefight_game_variant_data_component@@$0CA@@@QAAAAUs_built_in_metadata@c_firefight_game_variant_data_component@@XZ",
+      "rva": "0x84AB1458",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "size@?$c_cui_static_vector@Us_item@c_firefight_game_variant_data_component",
+      "symbol": "?size@?$c_cui_static_vector@Us_item@c_firefight_game_variant_data_component@@$0IE@@@QBAIXZ",
+      "rva": "0x84AB14F8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "begin@?$c_cui_static_vector@Us_item@c_firefight_game_variant_data_component",
+      "symbol": "?begin@?$c_cui_static_vector@Us_item@c_firefight_game_variant_data_component@@$0IE@@@QAAPAUs_item@c_firefight_game_variant_data_component@@XZ",
+      "rva": "0x84AB1510",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "end@?$c_cui_static_vector@Us_item@c_firefight_game_variant_data_component",
+      "symbol": "?end@?$c_cui_static_vector@Us_item@c_firefight_game_variant_data_component@@$0IE@@@QAAPAUs_item@c_firefight_game_variant_data_component@@XZ",
+      "rva": "0x84AB1538",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "A?$c_cui_static_vector@Us_item@c_firefight_game_variant_data_component",
+      "symbol": "??A?$c_cui_static_vector@Us_item@c_firefight_game_variant_data_component@@$0IE@@@QBAABUs_item@c_firefight_game_variant_data_component@@I@Z",
+      "rva": "0x84AB1580",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_firefight_game_variant_data_component",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_firefight_game_variant_data_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84AB1610",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "data@?$c_cui_static_vector@Us_built_in_metadata@c_firefight_game_variant_data_component",
+      "symbol": "?data@?$c_cui_static_vector@Us_built_in_metadata@c_firefight_game_variant_data_component@@$0CA@@@QAAPAUs_built_in_metadata@c_firefight_game_variant_data_component@@XZ",
+      "rva": "0x84AB1620",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "size@?$c_cui_static_vector@Us_built_in_metadata@c_firefight_game_variant_data_component",
+      "symbol": "?size@?$c_cui_static_vector@Us_built_in_metadata@c_firefight_game_variant_data_component@@$0CA@@@QBAIXZ",
+      "rva": "0x84AB1630",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "empty@?$c_cui_static_vector@Us_built_in_metadata@c_firefight_game_variant_data_component",
+      "symbol": "?empty@?$c_cui_static_vector@Us_built_in_metadata@c_firefight_game_variant_data_component@@$0CA@@@QBA_NXZ",
+      "rva": "0x84AB1640",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "data@?$c_cui_static_vector@Us_item@c_firefight_game_variant_data_component",
+      "symbol": "?data@?$c_cui_static_vector@Us_item@c_firefight_game_variant_data_component@@$0IE@@@QAAPAUs_item@c_firefight_game_variant_data_component@@XZ",
+      "rva": "0x84AB1678",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "data@?$c_cui_static_vector@Us_item@c_firefight_game_variant_data_component",
+      "symbol": "?data@?$c_cui_static_vector@Us_item@c_firefight_game_variant_data_component@@$0IE@@@QBAPBUs_item@c_firefight_game_variant_data_component@@XZ",
+      "rva": "0x84AB1688",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "0?$c_static_wchar_string@$0IA",
+      "symbol": "??0?$c_static_wchar_string@$0IA@@@QAA@PB_W@Z",
+      "rva": "0x84AB1698",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "get@?$c_opaque_data@Us_content_enumeration_result",
+      "symbol": "?get@?$c_opaque_data@Us_content_enumeration_result@@$0BGI@$07@@QAAPAUs_content_enumeration_result@@XZ",
+      "rva": "0x84AB16D0",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "get_const@?$c_opaque_data@Us_content_enumeration_result",
+      "symbol": "?get_const@?$c_opaque_data@Us_content_enumeration_result@@$0BGI@$07@@QBAPBUs_content_enumeration_result@@XZ",
+      "rva": "0x84AB16F0",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "0?$c_cui_static_vector@Us_built_in_metadata@c_firefight_game_variant_data_component",
+      "symbol": "??0?$c_cui_static_vector@Us_built_in_metadata@c_firefight_game_variant_data_component@@$0CA@@@QAA@XZ",
+      "rva": "0x84AB1710",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "1?$c_cui_static_vector@Us_built_in_metadata@c_firefight_game_variant_data_component",
+      "symbol": "??1?$c_cui_static_vector@Us_built_in_metadata@c_firefight_game_variant_data_component@@$0CA@@@QAA@XZ",
+      "rva": "0x84AB1728",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "0?$c_cui_static_vector@Us_item@c_firefight_game_variant_data_component",
+      "symbol": "??0?$c_cui_static_vector@Us_item@c_firefight_game_variant_data_component@@$0IE@@@QAA@XZ",
+      "rva": "0x84AB1750",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "1?$c_cui_static_vector@Us_item@c_firefight_game_variant_data_component",
+      "symbol": "??1?$c_cui_static_vector@Us_item@c_firefight_game_variant_data_component@@$0IE@@@QAA@XZ",
+      "rva": "0x84AB1770",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "push_back@?$c_cui_static_vector@Us_item@c_firefight_game_variant_data_component",
+      "symbol": "?push_back@?$c_cui_static_vector@Us_item@c_firefight_game_variant_data_component@@$0IE@@@QAAXABUs_item@c_firefight_game_variant_data_component@@@Z",
+      "rva": "0x84AB1798",
+      "size_bytes": 252,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "erase@?$c_cui_static_vector@Us_item@c_firefight_game_variant_data_component",
+      "symbol": "?erase@?$c_cui_static_vector@Us_item@c_firefight_game_variant_data_component@@$0IE@@@QAAPAUs_item@c_firefight_game_variant_data_component@@PBU23@0@Z",
+      "rva": "0x84AB1898",
+      "size_bytes": 312,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "erase@?$c_cui_static_vector@Us_item@c_firefight_game_variant_data_component",
+      "symbol": "?erase@?$c_cui_static_vector@Us_item@c_firefight_game_variant_data_component@@$0IE@@@QAAPAUs_item@c_firefight_game_variant_data_component@@PBU23@@Z",
+      "rva": "0x84AB19D0",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_firefight_game_variant_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_firefight_game_variant_data_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1??_P_91@$BEM@AA@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AB1A60",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_firefight_game_variant_data_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_firefight_game_variant_data_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?set_controller_index@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84AB1AB0",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "set_controller_index@c_firefight_game_variant_data_component",
+      "symbol": "?set_controller_index@c_firefight_game_variant_data_component@@QAAXV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84AB1B20",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_firefight_game_variant_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_firefight_game_variant_data_component@@V?$c_enum@W4e_content_controller_state@@D$0A@$02Us_default_enum_string_resolver@@@@$1?get_controller_content_state@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AB1B58",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "get_controller_content_state@c_firefight_game_variant_data_component",
+      "symbol": "?get_controller_content_state@c_firefight_game_variant_data_component@@QBA?AV?$c_enum@W4e_content_controller_state@@D$0A@$02Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84AB1BA8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_firefight_game_variant_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_firefight_game_variant_data_component@@_N$1??_91@$BFA@AA@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AB1BE0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_firefight_game_variant_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_firefight_game_variant_data_component@@J$1??_91@$BFE@AA@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AB1C28",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "$cui_object_component_get_property_element_count@Vc_firefight_game_variant_data_component",
+      "symbol": "??$cui_object_component_get_property_element_count@Vc_firefight_game_variant_data_component@@$1??_91@$BFE@AA@@YAJPBX@Z",
+      "rva": "0x84AB1C70",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_firefight_game_variant_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_firefight_game_variant_data_component@@_N$1??_91@$BFE@AA$1?is_item_built_in@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AB1CA0",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "is_item_built_in@c_firefight_game_variant_data_component",
+      "symbol": "?is_item_built_in@c_firefight_game_variant_data_component@@QBA_NJ@Z",
+      "rva": "0x84AB1D28",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_firefight_game_variant_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_firefight_game_variant_data_component@@PBD$1??_91@$BFE@AA$1?get_item_modification_author_gamertag@1@QBAPBDJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AB1D70",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_firefight_game_variant_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_firefight_game_variant_data_component@@PB_W$1??_91@$BFE@AA$1?get_item_name@1@QBAPB_WJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AB1DF8",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_firefight_game_variant_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_firefight_game_variant_data_component@@PB_W$1??_91@$BFE@AA$1?get_item_description@1@QBAPB_WJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AB1E80",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "$cui_static_vector_push_back@Us_built_in_metadata@c_firefight_game_variant_data_component",
+      "symbol": "??$cui_static_vector_push_back@Us_built_in_metadata@c_firefight_game_variant_data_component@@$0CA@@@YA_NAAV?$c_cui_static_vector@Us_built_in_metadata@c_firefight_game_variant_data_component@@$0CA@@@ABUs_built_in_metadata@c_firefight_game_variant_data_component@@@Z",
+      "rva": "0x84AB1F08",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "$update@Us_on_enumerate_content@c_firefight_game_variant_data_component",
+      "symbol": "??$update@Us_on_enumerate_content@c_firefight_game_variant_data_component@@@c_ui_content_enumerator@@QAA_NUs_on_enumerate_content@c_firefight_game_variant_data_component@@@Z",
+      "rva": "0x84AB1F60",
+      "size_bytes": 800,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "$cui_static_vector_push_back@Us_item@c_firefight_game_variant_data_component",
+      "symbol": "??$cui_static_vector_push_back@Us_item@c_firefight_game_variant_data_component@@$0IE@@@YA_NAAV?$c_cui_static_vector@Us_item@c_firefight_game_variant_data_component@@$0IE@@@ABUs_item@c_firefight_game_variant_data_component@@@Z",
+      "rva": "0x84AB2280",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "full@?$c_cui_static_vector@Us_built_in_metadata@c_firefight_game_variant_data_component",
+      "symbol": "?full@?$c_cui_static_vector@Us_built_in_metadata@c_firefight_game_variant_data_component@@$0CA@@@QBA_NXZ",
+      "rva": "0x84AB22D8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "full@?$c_cui_static_vector@Us_item@c_firefight_game_variant_data_component",
+      "symbol": "?full@?$c_cui_static_vector@Us_item@c_firefight_game_variant_data_component@@$0IE@@@QBA_NXZ",
+      "rva": "0x84AB2310",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "get@?$c_cui_static_vector@Us_item@c_firefight_game_variant_data_component",
+      "symbol": "?get@?$c_cui_static_vector@Us_item@c_firefight_game_variant_data_component@@$0IE@@@AAAPAUs_item@c_firefight_game_variant_data_component@@I@Z",
+      "rva": "0x84AB2348",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "iterator_valid@?$c_cui_static_vector@Us_item@c_firefight_game_variant_data_component",
+      "symbol": "?iterator_valid@?$c_cui_static_vector@Us_item@c_firefight_game_variant_data_component@@$0IE@@@ABA_NPBUs_item@c_firefight_game_variant_data_component@@@Z",
+      "rva": "0x84AB2380",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "position_valid@?$c_cui_static_vector@Us_item@c_firefight_game_variant_data_component",
+      "symbol": "?position_valid@?$c_cui_static_vector@Us_item@c_firefight_game_variant_data_component@@$0IE@@@ABA_NPBUs_item@c_firefight_game_variant_data_component@@@Z",
+      "rva": "0x84AB23E8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "begin@?$c_cui_static_vector@Us_item@c_firefight_game_variant_data_component",
+      "symbol": "?begin@?$c_cui_static_vector@Us_item@c_firefight_game_variant_data_component@@$0IE@@@QBAPBUs_item@c_firefight_game_variant_data_component@@XZ",
+      "rva": "0x84AB2450",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "end@?$c_cui_static_vector@Us_item@c_firefight_game_variant_data_component",
+      "symbol": "?end@?$c_cui_static_vector@Us_item@c_firefight_game_variant_data_component@@$0IE@@@QBAPBUs_item@c_firefight_game_variant_data_component@@XZ",
+      "rva": "0x84AB2478",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "push_back@?$c_cui_static_vector@Us_built_in_metadata@c_firefight_game_variant_data_component",
+      "symbol": "?push_back@?$c_cui_static_vector@Us_built_in_metadata@c_firefight_game_variant_data_component@@$0CA@@@QAAXABUs_built_in_metadata@c_firefight_game_variant_data_component@@@Z",
+      "rva": "0x84AB24C0",
+      "size_bytes": 228,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "clear@?$c_cui_static_vector@Us_built_in_metadata@c_firefight_game_variant_data_component",
+      "symbol": "?clear@?$c_cui_static_vector@Us_built_in_metadata@c_firefight_game_variant_data_component@@$0CA@@@QAAXXZ",
+      "rva": "0x84AB25A8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "clear@?$c_cui_static_vector@Us_item@c_firefight_game_variant_data_component",
+      "symbol": "?clear@?$c_cui_static_vector@Us_item@c_firefight_game_variant_data_component@@$0IE@@@QAAXXZ",
+      "rva": "0x84AB25E8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "collapse@?$c_cui_static_vector@Us_item@c_firefight_game_variant_data_component",
+      "symbol": "?collapse@?$c_cui_static_vector@Us_item@c_firefight_game_variant_data_component@@$0IE@@@AAAPAUs_item@c_firefight_game_variant_data_component@@PBU23@0@Z",
+      "rva": "0x84AB2628",
+      "size_bytes": 204,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "$process_results@PBUs_content_enumeration_result",
+      "symbol": "??$process_results@PBUs_content_enumeration_result@@Us_on_enumerate_content@c_firefight_game_variant_data_component@@@c_ui_content_enumerator@@ABA_NPBUs_content_enumeration_result@@0Us_on_enumerate_content@c_firefight_game_variant_data_component@@@Z",
+      "rva": "0x84AB26F8",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "$process_results@PAUs_content_enumeration_result",
+      "symbol": "??$process_results@PAUs_content_enumeration_result@@Us_on_enumerate_content@c_firefight_game_variant_data_component@@@c_ui_content_enumerator@@ABA_NPAUs_content_enumeration_result@@0Us_on_enumerate_content@c_firefight_game_variant_data_component@@@Z",
+      "rva": "0x84AB27A8",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "get@?$c_cui_static_vector@Us_built_in_metadata@c_firefight_game_variant_data_component",
+      "symbol": "?get@?$c_cui_static_vector@Us_built_in_metadata@c_firefight_game_variant_data_component@@$0CA@@@AAAPAUs_built_in_metadata@c_firefight_game_variant_data_component@@I@Z",
+      "rva": "0x84AB2858",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "empty@?$c_cui_static_vector@Us_item@c_firefight_game_variant_data_component",
+      "symbol": "?empty@?$c_cui_static_vector@Us_item@c_firefight_game_variant_data_component@@$0IE@@@QBA_NXZ",
+      "rva": "0x84AB2890",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "get_mutable_iterator@?$c_cui_static_vector@Us_item@c_firefight_game_variant_data_component",
+      "symbol": "?get_mutable_iterator@?$c_cui_static_vector@Us_item@c_firefight_game_variant_data_component@@$0IE@@@AAAPAUs_item@c_firefight_game_variant_data_component@@PBU23@@Z",
+      "rva": "0x84AB28C8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "pop_back@?$c_cui_static_vector@Us_built_in_metadata@c_firefight_game_variant_data_component",
+      "symbol": "?pop_back@?$c_cui_static_vector@Us_built_in_metadata@c_firefight_game_variant_data_component@@$0CA@@@QAAXXZ",
+      "rva": "0x84AB28D8",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "pop_back@?$c_cui_static_vector@Us_item@c_firefight_game_variant_data_component",
+      "symbol": "?pop_back@?$c_cui_static_vector@Us_item@c_firefight_game_variant_data_component@@$0IE@@@QAAXXZ",
+      "rva": "0x84AB2980",
+      "size_bytes": 188,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "_9c_firefight_game_variant_data_component",
+      "symbol": "??_9c_firefight_game_variant_data_component@@$BFA@AA",
+      "rva": "0x84AB2A40",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "_P_9c_firefight_game_variant_data_component",
+      "symbol": "??_P_9c_firefight_game_variant_data_component@@$BEM@AA",
+      "rva": "0x84AB2A50",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "_9c_firefight_game_variant_data_component",
+      "symbol": "??_9c_firefight_game_variant_data_component@@$BFE@AA",
+      "rva": "0x84AB2A60",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_firefight_game_variant_data_component",
+      "symbol": "??$cui_component_create@Vc_firefight_game_variant_data_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84AB2A70",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x85087970",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x85087A10",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x85087A40",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x85087C20",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x85087C38",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x85087FB8",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x850880E8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x85088100",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x85088170",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_component_description@Vc_firefight_game_variant_data_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_component_description@Vc_firefight_game_variant_data_component@@@@0Us_cui_component_description@@B@@YAXXZ",
+      "rva": "0x85088238",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_firefight_game_variant_data_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_firefight_game_variant_data_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x850882C0",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp"
+    }
+  ]
+}

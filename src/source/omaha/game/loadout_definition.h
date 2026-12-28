@@ -95,6 +95,7 @@ struct s_player_loadout
 
 struct s_player_loadout_definition
 {
+    s_player_loadout_definition(void);
     void clear(void);
 
     long name;

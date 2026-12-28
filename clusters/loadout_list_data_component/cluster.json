@@ -1,0 +1,468 @@
+{
+  "cluster": "loadout_list_data_component",
+  "description": "Wave 16 Batch 30 (W16d interface/interfacelib): source/omaha/interface/components/loadout_list_data_component.cpp (65 funcs, 10976B .text)",
+  "tus": [
+    "src/source/omaha/interface/components/loadout_list_data_component.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/game/loadout_definition.h",
+    "src/source/omaha/interface/components/loadout_list_data_component.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_loadout_list_data_component",
+      "symbol": "??0c_loadout_list_data_component@@QAA@XZ",
+      "rva": "0x84AD8E38",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/interface/components/loadout_list_data_component.cpp"
+    },
+    {
+      "name": "merged_84AD8ED8",
+      "symbol": "merged_84AD8ED8",
+      "rva": "0x84AD8ED8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/loadout_list_data_component.cpp"
+    },
+    {
+      "name": "0?$s_static_array@Us_player_loadout_definition",
+      "symbol": "??0?$s_static_array@Us_player_loadout_definition@@$0BA@@@QAA@XZ",
+      "rva": "0x84AD8F20",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/interface/components/loadout_list_data_component.cpp"
+    },
+    {
+      "name": "1c_loadout_list_data_component",
+      "symbol": "??1c_loadout_list_data_component@@UAA@XZ",
+      "rva": "0x84AD8F60",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/loadout_list_data_component.cpp"
+    },
+    {
+      "name": "set_driving_controller_index@c_loadout_list_data_component",
+      "symbol": "?set_driving_controller_index@c_loadout_list_data_component@@QAAXV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84AD8F88",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/interface/components/loadout_list_data_component.cpp"
+    },
+    {
+      "name": "do_update@c_loadout_list_data_component",
+      "symbol": "?do_update@c_loadout_list_data_component@@MAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x84AD8FD8",
+      "size_bytes": 500,
+      "tu_file": "src/source/omaha/interface/components/loadout_list_data_component.cpp"
+    },
+    {
+      "name": "get_display_name@c_loadout_list_data_component",
+      "symbol": "?get_display_name@c_loadout_list_data_component@@QBA?AVc_cui_string_id@@J@Z",
+      "rva": "0x84AD91D0",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/interface/components/loadout_list_data_component.cpp"
+    },
+    {
+      "name": "get_primary_weapon_name@c_loadout_list_data_component",
+      "symbol": "?get_primary_weapon_name@c_loadout_list_data_component@@QBA?AVc_cui_string_id@@J@Z",
+      "rva": "0x84AD9278",
+      "size_bytes": 348,
+      "tu_file": "src/source/omaha/interface/components/loadout_list_data_component.cpp"
+    },
+    {
+      "name": "get_primary_weapon_sprite_frame@c_loadout_list_data_component",
+      "symbol": "?get_primary_weapon_sprite_frame@c_loadout_list_data_component@@QBAJJ@Z",
+      "rva": "0x84AD93D8",
+      "size_bytes": 608,
+      "tu_file": "src/source/omaha/interface/components/loadout_list_data_component.cpp"
+    },
+    {
+      "name": "get_secondary_weapon_name@c_loadout_list_data_component",
+      "symbol": "?get_secondary_weapon_name@c_loadout_list_data_component@@QBA?AVc_cui_string_id@@J@Z",
+      "rva": "0x84AD9638",
+      "size_bytes": 348,
+      "tu_file": "src/source/omaha/interface/components/loadout_list_data_component.cpp"
+    },
+    {
+      "name": "get_secondary_weapon_sprite_frame@c_loadout_list_data_component",
+      "symbol": "?get_secondary_weapon_sprite_frame@c_loadout_list_data_component@@QBAJJ@Z",
+      "rva": "0x84AD9798",
+      "size_bytes": 608,
+      "tu_file": "src/source/omaha/interface/components/loadout_list_data_component.cpp"
+    },
+    {
+      "name": "get_equipment_name@c_loadout_list_data_component",
+      "symbol": "?get_equipment_name@c_loadout_list_data_component@@QBA?AVc_cui_string_id@@J@Z",
+      "rva": "0x84AD99F8",
+      "size_bytes": 336,
+      "tu_file": "src/source/omaha/interface/components/loadout_list_data_component.cpp"
+    },
+    {
+      "name": "get_equipment_sprite_frame@c_loadout_list_data_component",
+      "symbol": "?get_equipment_sprite_frame@c_loadout_list_data_component@@QBAJJ@Z",
+      "rva": "0x84AD9B48",
+      "size_bytes": 596,
+      "tu_file": "src/source/omaha/interface/components/loadout_list_data_component.cpp"
+    },
+    {
+      "name": "get_vehicle_name@c_loadout_list_data_component",
+      "symbol": "?get_vehicle_name@c_loadout_list_data_component@@QBA?AVc_cui_string_id@@J@Z",
+      "rva": "0x84AD9DA0",
+      "size_bytes": 336,
+      "tu_file": "src/source/omaha/interface/components/loadout_list_data_component.cpp"
+    },
+    {
+      "name": "get_vehicle_sprite_frame@c_loadout_list_data_component",
+      "symbol": "?get_vehicle_sprite_frame@c_loadout_list_data_component@@QBAJJ@Z",
+      "rva": "0x84AD9EF0",
+      "size_bytes": 488,
+      "tu_file": "src/source/omaha/interface/components/loadout_list_data_component.cpp"
+    },
+    {
+      "name": "get_frag_grenade_count@c_loadout_list_data_component",
+      "symbol": "?get_frag_grenade_count@c_loadout_list_data_component@@QBAJJ@Z",
+      "rva": "0x84ADA0D8",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/interface/components/loadout_list_data_component.cpp"
+    },
+    {
+      "name": "get_plasma_grenade_count@c_loadout_list_data_component",
+      "symbol": "?get_plasma_grenade_count@c_loadout_list_data_component@@QBAJJ@Z",
+      "rva": "0x84ADA178",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/interface/components/loadout_list_data_component.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_loadout_list_data_component",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_loadout_list_data_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84ADA218",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/interface/components/loadout_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_loadout_list_data_component",
+      "symbol": "??$cui_component_create@Vc_loadout_list_data_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84ADA228",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/components/loadout_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_component_clone@Vc_loadout_list_data_component",
+      "symbol": "??$cui_component_clone@Vc_loadout_list_data_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84ADA288",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/loadout_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_loadout_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_loadout_list_data_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?get_driving_controller_index@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84ADA2F0",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/interface/components/loadout_list_data_component.cpp"
+    },
+    {
+      "name": "get_driving_controller_index@c_loadout_list_data_component",
+      "symbol": "?get_driving_controller_index@c_loadout_list_data_component@@QBA?AV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84ADA340",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/loadout_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_loadout_list_data_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_loadout_list_data_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?set_driving_controller_index@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84ADA378",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/loadout_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_loadout_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_loadout_list_data_component@@J$1?get_previous_loadout_index@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84ADA3E8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/loadout_list_data_component.cpp"
+    },
+    {
+      "name": "get_previous_loadout_index@c_loadout_list_data_component",
+      "symbol": "?get_previous_loadout_index@c_loadout_list_data_component@@QBAJXZ",
+      "rva": "0x84ADA430",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/loadout_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_loadout_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_loadout_list_data_component@@J$1?get_item_count@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84ADA440",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/loadout_list_data_component.cpp"
+    },
+    {
+      "name": "get_item_count@c_loadout_list_data_component",
+      "symbol": "?get_item_count@c_loadout_list_data_component@@QBAJXZ",
+      "rva": "0x84ADA488",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/loadout_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_object_component_get_property_element_count@Vc_loadout_list_data_component",
+      "symbol": "??$cui_object_component_get_property_element_count@Vc_loadout_list_data_component@@$1?get_item_count@1@QBAJXZ@@YAJPBX@Z",
+      "rva": "0x84ADA498",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/loadout_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_loadout_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_loadout_list_data_component@@Vc_cui_string_id@@$1?get_item_count@1@QBAJXZ$1?get_display_name@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84ADA4C8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/loadout_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_loadout_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_loadout_list_data_component@@Vc_cui_string_id@@$1?get_item_count@1@QBAJXZ$1?get_primary_weapon_name@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84ADA550",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/loadout_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_loadout_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_loadout_list_data_component@@Vc_cui_string_id@@$1?get_item_count@1@QBAJXZ$1?get_secondary_weapon_name@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84ADA5D8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/loadout_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_loadout_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_loadout_list_data_component@@Vc_cui_string_id@@$1?get_item_count@1@QBAJXZ$1?get_equipment_name@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84ADA660",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/loadout_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_loadout_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_loadout_list_data_component@@Vc_cui_string_id@@$1?get_item_count@1@QBAJXZ$1?get_vehicle_name@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84ADA6E8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/loadout_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_loadout_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_loadout_list_data_component@@J$1?get_item_count@1@QBAJXZ$1?get_frag_grenade_count@1@QBAJJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84ADA770",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/interface/components/loadout_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_loadout_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_loadout_list_data_component@@J$1?get_item_count@1@QBAJXZ$1?get_plasma_grenade_count@1@QBAJJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84ADA7F8",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/interface/components/loadout_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_loadout_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_loadout_list_data_component@@J$1?get_item_count@1@QBAJXZ$1?get_primary_weapon_sprite_frame@1@QBAJJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84ADA880",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/interface/components/loadout_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_loadout_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_loadout_list_data_component@@J$1?get_item_count@1@QBAJXZ$1?get_secondary_weapon_sprite_frame@1@QBAJJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84ADA908",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/interface/components/loadout_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_loadout_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_loadout_list_data_component@@J$1?get_item_count@1@QBAJXZ$1?get_equipment_sprite_frame@1@QBAJJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84ADA990",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/interface/components/loadout_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_loadout_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_loadout_list_data_component@@J$1?get_item_count@1@QBAJXZ$1?get_vehicle_sprite_frame@1@QBAJJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84ADAA18",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/interface/components/loadout_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_loadout_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_loadout_list_data_component@@_N$1?get_item_count@1@QBAJXZ$1?get_was_loadout_selected@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84ADAAA0",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/interface/components/loadout_list_data_component.cpp"
+    },
+    {
+      "name": "get_was_loadout_selected@c_loadout_list_data_component",
+      "symbol": "?get_was_loadout_selected@c_loadout_list_data_component@@QBA_NJ@Z",
+      "rva": "0x84ADAB28",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/loadout_list_data_component.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@Us_player_loadout_definition",
+      "symbol": "??$?AJ@?$s_static_array@Us_player_loadout_definition@@$0BA@@@QAAAAUs_player_loadout_definition@@J@Z",
+      "rva": "0x84ADAB50",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/loadout_list_data_component.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@Us_player_loadout_definition",
+      "symbol": "??$?AJ@?$s_static_array@Us_player_loadout_definition@@$0BA@@@QBAABUs_player_loadout_definition@@J@Z",
+      "rva": "0x84ADABD8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/loadout_list_data_component.cpp"
+    },
+    {
+      "name": "$?AW4e_respawn_weapon_slot",
+      "symbol": "??$?AW4e_respawn_weapon_slot@@@?$s_static_array@Us_player_loadout_weapon_definition@@$02@@QBAABUs_player_loadout_weapon_definition@@W4e_respawn_weapon_slot@@@Z",
+      "rva": "0x84ADAC60",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/loadout_list_data_component.cpp"
+    },
+    {
+      "name": "0c_loadout_list_data_component",
+      "symbol": "??0c_loadout_list_data_component@@QAA@ABV0@@Z",
+      "rva": "0x84ADACE8",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/interface/components/loadout_list_data_component.cpp"
+    },
+    {
+      "name": "$valid@J@?$s_static_array@Us_player_loadout_definition",
+      "symbol": "??$valid@J@?$s_static_array@Us_player_loadout_definition@@$0BA@@@SA_NJ@Z",
+      "rva": "0x84ADAD78",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/interface/components/loadout_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x8509B188",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/loadout_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x8509B1B8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/loadout_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x8509B1E8",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/interface/components/loadout_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x8509B350",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/components/loadout_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x8509B380",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/components/loadout_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x8509B3B0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/components/loadout_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x8509B3E0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/loadout_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x8509B410",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/components/loadout_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x8509B440",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/components/loadout_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x8509B470",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/interface/components/loadout_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x8509B510",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/components/loadout_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x8509B540",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/interface/components/loadout_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x8509B720",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/components/loadout_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x8509B738",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/interface/components/loadout_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x8509BAB8",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/interface/components/loadout_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x8509BBE8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/components/loadout_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x8509BC00",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/interface/components/loadout_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x8509BC70",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/components/loadout_list_data_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_loadout_list_data_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_loadout_list_data_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x8509BD38",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/interface/components/loadout_list_data_component.cpp"
+    }
+  ]
+}

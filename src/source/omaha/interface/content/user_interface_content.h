@@ -8,12 +8,75 @@
 #include "omaha\input\controllers.h"
 #include "omaha\interface\user_interface_memory.h"
 #include "omaha\saved_games\content\content.h"
+#include "omaha\interface\cui\cui_vector.h"
 
 /* ---------- constants */
 
 /* ---------- definitions */
 
 struct s_content_enumeration_result;
+
+class c_ui_content_cache
+{
+public:
+    c_ui_content_cache(void);
+    ~c_ui_content_cache(void);
+
+    bool is_busy(void) const;
+    bool is_ready(void) const;
+    bool is_invalid(void) const;
+    bool is_inadequate(void) const;
+    bool is_owner_valid(void) const;
+    bool is_owner(e_controller_index controller_index) const;
+    e_controller_index get_controller_index(void) const;
+    long get_reference_count(void) const;
+    void set_controller_index(e_controller_index controller_index);
+    void acquire(void);
+    void resize(unsigned int capacity);
+    void invalidate(void);
+    bool add(s_content_enumeration_result const & enumeration_result);
+    void remove(s_content_enumeration_result const & enumeration_result);
+    void set_busy(void);
+    void set_ready(void);
+    c_cui_vector<s_content_enumeration_result, c_cui_dynamic_allocator<s_content_enumeration_result> > const & get_enumeration_results(void) const;
+
+private:
+    unsigned char m_cache_storage[64];
+};
+
+class c_ui_content_cache_ptr
+{
+public:
+    typedef c_ui_content_cache * c_ui_content_cache_ptr::* t_safe_bool;
+
+    c_ui_content_cache_ptr(void);
+    c_ui_content_cache_ptr(c_ui_content_cache * cache);
+    ~c_ui_content_cache_ptr(void);
+
+    void reset(void);
+    operator t_safe_bool(void) const;
+    c_ui_content_cache * operator->(void) const;
+
+private:
+    c_ui_content_cache * m_cache;
+};
+
+class c_ui_content_change_listener
+{
+public:
+    c_ui_content_change_listener(void);
+    c_ui_content_change_listener(c_ui_content_change_listener const & other);
+    virtual ~c_ui_content_change_listener(void);
+    virtual void handle_addition(e_controller_index controller_index, s_content_enumeration_result const & enumeration_result);
+    virtual void handle_deletion(e_controller_index controller_index, s_content_enumeration_result const & enumeration_result);
+    virtual void handle_metadata_change(e_controller_index controller_index, s_content_item_platform_handle const & platform_handle, s_content_item_metadata const & metadata);
+
+    c_ui_content_change_listener * get_next(void) const;
+
+private:
+    c_ui_content_change_listener * m_prev;
+    c_ui_content_change_listener * m_next;
+};
 
 template<typename t_task>
 class c_ui_content_task_pointer;

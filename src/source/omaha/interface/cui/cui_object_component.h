@@ -68,7 +68,6 @@ class c_cui_object_component :
 {
 public:
     c_cui_object_component(s_cui_component_description const * description, c_cui_object_property_table * property_table);
-    virtual ~c_cui_object_component();
 
 protected:
     c_cui_object_component(c_cui_object_component const & other);
@@ -127,8 +126,8 @@ template<typename t_object, typename t_value, bool (t_object::*t_getter)(t_value
 bool cui_try_get_scalar_property_by_out_pointer(void const * object, long element_index, s_cui_property_value * out_value)
 {
     t_object const * typed_object = static_cast<t_object const *>(object);
-    bool result = false;
     t_value typed_value;
+    bool result = false;
     if ((typed_object->*t_getter)(&typed_value))
     {
         cui_property_value_set(out_value, typed_value);

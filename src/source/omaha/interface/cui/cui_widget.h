@@ -30,8 +30,6 @@ class c_cui_widget :
     public c_cui_object_component
 {
 public:
-    virtual ~c_cui_widget(void);
-
     bool is_enabled(void) const;
     void set_enabled(bool enabled);
     float get_opacity(void) const;

@@ -121,7 +121,6 @@ class c_relative_persist_stream_base :
 {
 public:
     c_relative_persist_stream_base(c_persist_stream * parent_stream, unsigned long base_position);
-    virtual ~c_relative_persist_stream_base(void);
     virtual bool read(void * buffer, unsigned long size);
     virtual bool write(void const * buffer, unsigned long size);
     virtual bool reserve_write(unsigned long size, unsigned long alignment);
@@ -149,7 +148,6 @@ class c_bounded_relative_persist_stream :
 {
 public:
     c_bounded_relative_persist_stream(c_persist_stream * parent_stream, unsigned long base_position, unsigned long size);
-    virtual ~c_bounded_relative_persist_stream(void);
     virtual bool get_total_size(unsigned long * out_total_size);
     virtual bool write_extend_to_position(void);
 

@@ -42,7 +42,12 @@ protected:
     virtual void do_update(c_cui_update_context * update_context);
     virtual void do_render(c_cui_render_context * render_context) const;
 
-    unsigned char m_custom_bitmap_data[0x20];
+    c_custom_bitmap_ptr m_old_bitmap;
+    c_custom_bitmap_ptr m_current_bitmap;
+    c_cui_animated_value<float> m_old_crossfade_opacity;
+    c_cui_animated_value<float> m_current_crossfade_opacity;
+    long m_width_override;
+    long m_height_override;
 };
 
 /* ---------- prototypes */

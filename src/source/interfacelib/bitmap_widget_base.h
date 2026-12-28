@@ -38,7 +38,6 @@ public:
         c_cui_object_property_table * property_table,
         unsigned long flags);
     c_bitmap_widget_base(c_bitmap_widget_base const & other);
-    virtual ~c_bitmap_widget_base(void);
 
     bool get_scale_to_bounds(void) const;
     void set_scale_to_bounds(bool scale_to_bounds);

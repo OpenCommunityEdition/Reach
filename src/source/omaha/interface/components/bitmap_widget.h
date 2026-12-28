@@ -18,7 +18,6 @@ public:
     c_bitmap_widget(void);
     c_bitmap_widget(s_cui_component_description const * description, c_cui_object_property_table * property_table, unsigned long flags);
     c_bitmap_widget(c_bitmap_widget const & other);
-    virtual ~c_bitmap_widget(void);
 
     void get_bitmap_reference(s_tag_reference * out_reference) const;
     long get_sequence_index(void) const;

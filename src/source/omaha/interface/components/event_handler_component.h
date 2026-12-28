@@ -20,7 +20,6 @@ class c_event_handler_component : public c_cui_object_component
 {
 public:
     c_event_handler_component(void);
-    virtual ~c_event_handler_component(void);
 
     bool is_enabled(void) const
     {

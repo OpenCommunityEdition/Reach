@@ -107,7 +107,7 @@ extern char const *effect_globals_get_priority_name(unsigned char priority);
 
 /* ---------- globals */
 
-extern s_effect_globals_definition const *const effect_globals;
+extern s_effect_globals_definition const *effect_globals;
 extern char const *g_effect_priority_names[k_effect_priority_max];
 extern s_tag_reference_definition global_effect_reference;
 extern s_tag_reference_definition global_effect_globals_reference;

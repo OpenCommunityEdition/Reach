@@ -29,7 +29,6 @@ public:
     };
 
     c_game_options_component_base(c_game_options_component_base const & other);
-    virtual ~c_game_options_component_base(void);
 
     c_screen_pipe_component * get_pipe_component(void) const;
     void set_pipe_component(c_screen_pipe_component * pipe_component);

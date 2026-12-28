@@ -98,7 +98,7 @@ extern long tag_block_insert_element(s_tag_block *block, long index);
 
 /* ---------- globals */
 
-s_effect_globals_definition const *const effect_globals = NULL;
+s_effect_globals_definition const *effect_globals = NULL;
 
 char const *g_effect_priority_names[k_effect_priority_max] =
 {

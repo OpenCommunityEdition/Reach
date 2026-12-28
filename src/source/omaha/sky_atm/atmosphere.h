@@ -50,7 +50,7 @@ public:
     static void set_screen_fog_LUT_constants(s_atmosphere_parameters const * parameters);
 
     static bool m_use_local_pvs;
-    static s_atmosphere_parameters const * const g_default_atmosphere;
+    static s_atmosphere_parameters const *g_default_atmosphere;
     static s_atmosphere_parameters const g_disabled_atmosphere;
 
 private:

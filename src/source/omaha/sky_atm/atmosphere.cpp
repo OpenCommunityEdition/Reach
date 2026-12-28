@@ -837,4 +837,4 @@ bail:
     return;
 }
 
-s_atmosphere_parameters const * const c_atmosphere_fog_interface::g_default_atmosphere = NULL;
+s_atmosphere_parameters const *c_atmosphere_fog_interface::g_default_atmosphere = NULL;

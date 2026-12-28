@@ -14,8 +14,6 @@
 class c_game_type_component_base : public c_cui_object_component
 {
 public:
-    virtual ~c_game_type_component_base(void);
-
     long get_current_game_type_index(void) const;
     void set_current_game_type_index(long index);
     wchar_t const * get_current_game_type_name(void) const;

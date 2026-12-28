@@ -49,7 +49,6 @@ protected:
     c_cui_component *m_pipe_component; // 0x17EC
 
 public:
-    virtual ~c_game_option_component_base(void);
     c_screen_pipe_component * get_pipe_component(void) const;
     void set_pipe_component(c_screen_pipe_component * pipe_component);
     long get_option_id(void) const;

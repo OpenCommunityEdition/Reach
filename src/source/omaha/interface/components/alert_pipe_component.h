@@ -17,7 +17,6 @@ class c_alert_pipe_component :
 public:
     c_alert_pipe_component(void);
     c_alert_pipe_component(c_alert_pipe_component const & other);
-    virtual ~c_alert_pipe_component(void);
 
     c_cui_alert_pipe * get_pipe(void) const;
 

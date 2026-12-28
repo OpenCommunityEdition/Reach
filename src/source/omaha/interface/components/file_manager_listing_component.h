@@ -19,7 +19,6 @@ class c_file_manager_listing_component :
     public c_cui_object_component
 {
 public:
-    virtual ~c_file_manager_listing_component(void);
     virtual unsigned __int64 get_owner_id(void) const = 0;
     virtual unsigned __int64 get_share_id(void) const = 0;
     virtual bool file_share_is_owned_by_current_user(void) const = 0;

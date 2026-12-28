@@ -5863,5 +5863,62 @@
     "unique_bodies": 18133,
     "commit_sha": "4c7f80b1860dfe1f0083f3333ea1896382667a2d",
     "worktree_cleaned": true
+  },
+  {
+    "ticket_id": "tu16-wave16-batch-35",
+    "timestamp_utc": "2026-12-28T04:18:59.431342+00:00",
+    "worker": "agy",
+    "cluster": "wave16_batch_35",
+    "clusters": [
+      "keyboard_component",
+      "emblem_info_reader_component",
+      "emblem_info_writer_component",
+      "campaign_lobby_data_component",
+      "enter_lobby_component",
+      "cancel_queued_join_component",
+      "film_save_clip_event_handler_component",
+      "film_control_pad_take_screenshot_event_handler_component"
+    ],
+    "allowed_files": [
+      "src/source/omaha/interface/components/keyboard_component.cpp",
+      "src/source/interfacelib/emblem_info_reader_component.cpp",
+      "src/source/interfacelib/emblem_info_writer_component.cpp",
+      "src/source/interfacelib/campaign_lobby_data_component.cpp",
+      "src/source/interfacelib/enter_lobby_component.cpp",
+      "src/source/interfacelib/cancel_queued_join_component.cpp",
+      "src/source/interfacelib/film_save_clip_event_handler_component.cpp",
+      "src/source/interfacelib/film_control_pad_take_screenshot_event_handler_component.cpp"
+    ],
+    "dry_run": false,
+    "status": "ACCEPTED",
+    "failed_gate": null,
+    "reason": "Verifier PASS (41249/41249 BYTE_MATCH, 18230 unique bodies, 7,902,592 net-new .text bytes).",
+    "touched_files": [
+      "src/source/interfacelib/campaign_lobby_data_component.cpp",
+      "src/source/interfacelib/cancel_queued_join_component.cpp",
+      "src/source/interfacelib/emblem_info_reader_component.cpp",
+      "src/source/interfacelib/emblem_info_writer_component.cpp",
+      "src/source/interfacelib/enter_lobby_component.cpp",
+      "src/source/interfacelib/film_control_pad_take_screenshot_event_handler_component.cpp",
+      "src/source/interfacelib/film_save_clip_event_handler_component.cpp",
+      "src/source/omaha/interface/components/keyboard_component.cpp"
+    ],
+    "total_cost_usd": 0.0,
+    "worker_num_turns": 1,
+    "duration_ms": 157071,
+    "usage": {
+      "input_tokens": 113958,
+      "output_tokens": 28599,
+      "thinking_tokens": 1047,
+      "cache_read_tokens": 40957,
+      "total_tokens": 142557
+    },
+    "conversation_id": "55103094-d7e9-47bf-935d-1ca3b8448f7f",
+    "baseline_verified_text_bytes": 7854148,
+    "after_verified_text_bytes": 7902592,
+    "net_new_verified_text_bytes": 48444,
+    "unique_bodies": 18230,
+    "commit_sha": "1868d707dc1d88b8c95c78acf0a6f7a46b76e569",
+    "worktree_cleaned": true
   }
 ]

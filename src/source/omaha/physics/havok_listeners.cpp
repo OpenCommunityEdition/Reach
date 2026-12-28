@@ -1,6 +1,22 @@
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\physics\\havok_listeners.cpp"
+
 /* ---------- headers */
 
+#include <new>
+
 #include "omaha\physics\havok_listeners.h"
+#include "core\corelib\cseries\cseries_asserts.h"
+#include "core\corelib\cseries\cseries_events.h"
+#include "foundation\baselib\datatypes\data_array.h"
+#include "omaha\cseries\cseries.h"
+#include "omaha\cseries\cseries_strings.h"
+#include "omaha\game\materials.h"
+#include "omaha\physics\havok_component.h"
+#include "omaha\physics\havok_contact_points.h"
+#include "omaha\physics\havok_entity_iterator.h"
+#include "omaha\physics\havok_shapes.h"
+#include "omaha\structures\instanced_geometry_definitions.h"
+#include "omaha\units\units.h"
 
 /* ---------- constants */
 
@@ -10,536 +26,575 @@
 
 /* ---------- globals */
 
+long g_world_entity_listener_buffer[1];
+long g_entity_listener_buffer[14];
+c_entity_listener * c_entity_listener::g_entity_listener;
+c_world_entity_listener * c_world_entity_listener::g_entity_listener;
+c_havok_error g_havok_error;
+
 /* ---------- public code */
+
+c_entity_listener::c_entity_listener(void) :
+    hkpEntityActivationListener(),
+    hkpCollisionListener(),
+    m_deactivated_entities(),
+    m_deactivated_entity_queue_lock(0)
+{
+    m_deactivated_entity_queue_index = NONE;
+    m_deactivated_entity_queue_active = false;
+    clear_deactivated_entity_queue();
+}
+
+void c_entity_listener::entityDeactivatedCallback(hkpEntity * entity)
+{
+    m_deactivated_entity_queue_lock.enter();
+    queue_deactivated_entity(entity);
+    c_havok_entity_iterator::notify_entity_activation_change();
+    m_deactivated_entity_queue_lock.leave();
+}
+
+void c_entity_listener::entityActivatedCallback(hkpEntity * entity)
+{
+    m_deactivated_entity_queue_lock.enter();
+    c_havok_entity_iterator::notify_entity_activation_change();
+    m_deactivated_entity_queue_lock.leave();
+}
+
+void c_entity_listener::contactPointAddedCallback(hkpContactPointAddedEvent & event)
+{
+    if (event.m_status != hkpContactPointAddedEvent::EVENT_REJECT)
+    {
+        hkpRigidBody * rigid_body_a = hkGetRigidBody(event.m_bodyA->getRootCollidable());
+        hkpRigidBody * rigid_body_b = hkGetRigidBody(event.m_bodyB->getRootCollidable());
+        if (rigid_body_a != NULL && rigid_body_b != NULL)
+        {
+            if (event.m_type == hkpContactPointAddedEvent::TYPE_MANIFOLD)
+            {
+                unsigned short contact_point_id = event.asManifoldEvent().m_contactPointId;
+                determinism_debug_manager_trace(4, &contact_point_id, sizeof(contact_point_id), "contactPointAddedCallback");
+                if (event.m_callbackFiredFrom == rigid_body_a)
+                {
+                    add_contact_point_to_havok_component(
+                        false,
+                        event.m_internalContactMgr,
+                        contact_point_id,
+                        event.m_bodyA,
+                        event.m_bodyB,
+                        rigid_body_a,
+                        rigid_body_b,
+                        event.m_bodyB);
+                }
+                else
+                {
+                    assert_tag_debug_untracked_jul_11_2011(106, event.m_callbackFiredFrom==rigid_body_b);
+                    add_contact_point_to_havok_component(
+                        true,
+                        event.m_internalContactMgr,
+                        contact_point_id,
+                        event.m_bodyB,
+                        event.m_bodyA,
+                        rigid_body_b,
+                        rigid_body_a,
+                        event.m_bodyA);
+                }
+            }
+        }
+    }
+}
+
+void c_entity_listener::contactPointRemovedCallback(hkpContactPointRemovedEvent & event)
+{
+    determinism_debug_manager_trace(4, &event, 2, "contactPointRemovedCallback");
+    hkpRigidBody * rigid_body_a = event.m_entityA;
+    hkpRigidBody * rigid_body_b = event.m_entityB;
+    long havok_component_index_a = havok_entity_get_havok_component_index(rigid_body_a);
+    long havok_component_index_b = havok_entity_get_havok_component_index(rigid_body_b);
+    if (event.m_callbackFiredFrom == rigid_body_a)
+    {
+        get_havok_component(havok_component_index_a)->notify_contact_point_removed(&event, rigid_body_a, rigid_body_b);
+    }
+    else
+    {
+        assert_tag_debug_untracked_jul_11_2011(246, event.m_callbackFiredFrom==rigid_body_b);
+        get_havok_component(havok_component_index_b)->notify_contact_point_removed(&event, rigid_body_b, rigid_body_a);
+    }
+}
+
+void c_entity_listener::contactProcessCallback(hkpContactProcessEvent & event)
+{
+    hkpRigidBody * rigid_body_a = hkGetRigidBody(event.m_collidableA);
+    hkpRigidBody * rigid_body_b = hkGetRigidBody(event.m_collidableB);
+    if (rigid_body_a != NULL && rigid_body_b != NULL)
+    {
+        long havok_component_index_a = havok_entity_get_havok_component_index(rigid_body_a);
+        long havok_component_index_b = havok_entity_get_havok_component_index(rigid_body_b);
+        long rigid_body_index_a = havok_entity_get_havok_component_rigid_body_index(rigid_body_a);
+        long rigid_body_index_b = havok_entity_get_havok_component_rigid_body_index(rigid_body_b);
+        if (event.m_callbackFiredFrom == rigid_body_a)
+        {
+            long structure_bsp_index = havok_entity_get_structure_bsp_index(rigid_body_b);
+            assert_tag_debug_untracked_jul_11_2011(272, havok_entity_get_structure_bsp_index(rigid_body_a)==NONE);
+            get_havok_component(havok_component_index_a)->notify_contact_point_process(
+                &event,
+                structure_bsp_index,
+                havok_component_index_a,
+                havok_component_index_b,
+                rigid_body_index_a,
+                rigid_body_index_b);
+        }
+        else
+        {
+            long structure_bsp_index = havok_entity_get_structure_bsp_index(rigid_body_a);
+            assert_tag_debug_untracked_jul_11_2011(280, havok_entity_get_structure_bsp_index(rigid_body_b)==NONE);
+            assert_tag_debug_untracked_jul_11_2011(281, event.m_callbackFiredFrom == rigid_body_b);
+            get_havok_component(havok_component_index_b)->notify_contact_point_process(
+                &event,
+                structure_bsp_index,
+                havok_component_index_b,
+                havok_component_index_a,
+                rigid_body_index_b,
+                rigid_body_index_a);
+        }
+    }
+}
+
+void c_entity_listener::contactPointConfirmedCallback(hkpContactPointConfirmedEvent & event)
+{
+}
+
+void c_entity_listener::clear_deactivated_entity_queue(void)
+{
+    while (!is_deactivated_entity_queue_empty())
+    {
+        dequeue_deactivated_entity();
+    }
+    m_deactivated_entity_queue_index = NONE;
+    m_deactivated_entities.clear();
+}
+
+hkpEntity * c_entity_listener::dequeue_deactivated_entity(void)
+{
+    assert_tag_debug_untracked_jul_11_2011(309, !is_deactivated_entity_queue_empty());
+    m_deactivated_entity_queue_index++;
+    hkpEntity * entity = m_deactivated_entities[m_deactivated_entity_queue_index];
+    assert_tag_debug_untracked_jul_11_2011(314, entity!=NULL);
+    vassert_tag_debug_untracked_jul_11_2011(315, reinterpret_cast<hkReferencedObject *>(entity)->getReferenceCount()>1 || (reinterpret_cast<hkReferencedObject *>(entity)->getReferenceCount()==1&&havok_entity_get_havok_component_index(entity)==NONE), "entity->getReferenceCount()>1 || (entity->getReferenceCount()==1&&havok_entity_get_havok_component_index(entity)==NONE)");
+    reinterpret_cast<hkReferencedObject *>(entity)->removeReference();
+    return entity;
+}
+
+void c_entity_listener::activate_deactivated_entity_queue(void)
+{
+    assert_tag_debug_untracked_jul_11_2011(337, !m_deactivated_entity_queue_active);
+    m_deactivated_entity_queue_active = true;
+}
+
+void c_entity_listener::deactivate_deactivated_entity_queue(void)
+{
+    m_deactivated_entity_queue_active = false;
+}
+
+bool c_entity_listener::is_deactivated_entity_queue_empty(void) const
+{
+    return (m_deactivated_entity_queue_index + 1) >= m_deactivated_entities.getSize();
+}
+
+c_entity_listener * c_entity_listener::get_global_entity_listener(void)
+{
+    assert_tag_debug_untracked_jul_11_2011(361, g_entity_listener != NULL);
+    return g_entity_listener;
+}
+
+void c_entity_listener::intialize_for_new_map(void)
+{
+    assert_tag_debug_untracked_jul_11_2011(369, g_entity_listener == NULL);
+    g_entity_listener = new (g_entity_listener_buffer) c_entity_listener();
+}
+
+void c_entity_listener::dispose_from_old_map(void)
+{
+    assert_tag_debug_untracked_jul_11_2011(379, g_entity_listener != NULL);
+    g_entity_listener->~c_entity_listener();
+    g_entity_listener = NULL;
+}
+
+void c_entity_listener::dispose_from_old_map_fast(void)
+{
+    assert_tag_debug_untracked_jul_11_2011(390, g_entity_listener != NULL);
+    g_entity_listener = NULL;
+}
+
+c_world_entity_listener::c_world_entity_listener(void) :
+    hkpCollisionListener()
+{
+}
+
+void c_world_entity_listener::contactPointAddedCallback(hkpContactPointAddedEvent & event)
+{
+}
+
+void c_world_entity_listener::contactPointRemovedCallback(hkpContactPointRemovedEvent & event)
+{
+}
+
+void c_world_entity_listener::contactProcessCallback(hkpContactProcessEvent & event)
+{
+}
+
+void c_world_entity_listener::contactPointConfirmedCallback(hkpContactPointConfirmedEvent & event)
+{
+}
+
+c_world_entity_listener * c_world_entity_listener::get_global_entity_listener(void)
+{
+    assert_tag_debug_untracked_jul_11_2011(418, g_entity_listener!=NULL);
+    return g_entity_listener;
+}
+
+void c_world_entity_listener::intialize_for_new_map(void)
+{
+    assert_tag_debug_untracked_jul_11_2011(426, g_entity_listener == NULL);
+    g_entity_listener = new (g_world_entity_listener_buffer) c_world_entity_listener();
+}
+
+void c_world_entity_listener::dispose_from_old_map(void)
+{
+    assert_tag_debug_untracked_jul_11_2011(436, g_entity_listener != NULL);
+    g_entity_listener->~c_world_entity_listener();
+    g_entity_listener = NULL;
+}
+
+void c_world_entity_listener::dispose_from_old_map_fast(void)
+{
+    assert_tag_debug_untracked_jul_11_2011(447, g_entity_listener != NULL);
+    g_entity_listener = NULL;
+}
+
+c_broad_phase_border::c_broad_phase_border(hkpWorld * world) :
+    hkpBroadPhaseBorder(world, hkpWorldCinfo::BROADPHASE_BORDER_ASSERT, false)
+{
+}
+
+void c_broad_phase_border::maxPositionExceededCallback(hkpEntity * entity)
+{
+    if (entity != NULL)
+    {
+        long havok_component_index = havok_entity_get_havok_component_index(entity);
+        long rigid_body_index = havok_entity_get_havok_component_rigid_body_index(entity);
+        if (havok_component_index != NONE)
+        {
+            c_havok_component * havok_component = get_havok_component(havok_component_index);
+            if (havok_component->get_rigid_body_is_dynamic(rigid_body_index))
+            {
+                havok_component->set_rigid_body_exceeded_broadbase(rigid_body_index, true);
+            }
+        }
+    }
+}
+
+void c_broad_phase_border::collidableAddedCallback(hkpCollidableAddedEvent const & event)
+{
+    maxPositionExceededCallback(hkGetRigidBody(event.m_collidable));
+}
+
+void c_broad_phase_border::collidableRemovedCallback(hkpCollidableRemovedEvent const & event)
+{
+}
+
+hkError * get_havok_error_handler(void)
+{
+    return &g_havok_error;
+}
+
+c_havok_error::c_havok_error(void) :
+    hkError(),
+    m_disabled_message_count(0)
+{
+}
+
+void c_havok_error::setEnabled(int id, hkBool enabled)
+{
+    if (enabled)
+    {
+        for (long i = 0; i < m_disabled_message_count; ++i)
+        {
+            if (m_disabled_message_ids[i] == id)
+            {
+                m_disabled_message_count--;
+                for (long j = i; j < m_disabled_message_count; ++j)
+                {
+                    m_disabled_message_ids[i] = m_disabled_message_ids[i + 1];
+                }
+                break;
+            }
+        }
+    }
+    else
+    {
+        if (isEnabled(id))
+        {
+            m_disabled_message_ids[m_disabled_message_count] = id;
+            m_disabled_message_count++;
+        }
+    }
+}
+
+hkBool c_havok_error::isEnabled(int id)
+{
+    hkBool enabled(true);
+    switch (id)
+    {
+    case -1389077981:
+    case -1387932607:
+    case -607958783:
+    case -266124475:
+    case 301786501:
+    case 696021572:
+    case 804831596:
+    case 804831597:
+    case 804831599:
+    case 887051412:
+    case 955328365:
+    case 1468854096:
+    case 1608883224:
+    case 1854740027:
+    case 1971816382:
+    case 2031129148:
+        enabled = false;
+        break;
+    case -265099758:
+    case -265099757:
+    case -1:
+    case 2111199637:
+        enabled = false;
+        break;
+    }
+
+    for (long i = 0; i < m_disabled_message_count; ++i)
+    {
+        if (m_disabled_message_ids[i] == id)
+        {
+            enabled = false;
+            break;
+        }
+    }
+    return enabled;
+}
+
+void c_havok_error::enableAll(void)
+{
+    halt_tag_debug_untracked_jul_11_2011(601, "unreachable");
+}
+
+int c_havok_error::message(hkError::Message msg, int id, char const * description, char const * file, int line)
+{
+    if (isEnabled(id))
+    {
+        switch (msg)
+        {
+        case hkError::MESSAGE_REPORT:
+            generate_event(_event_warning, "havok report (0x%x, %s:%d): %s", id, file, line, description);
+            havok_verify_state(false);
+            break;
+        case hkError::MESSAGE_WARNING:
+            generate_event(_event_warning, "havok warning (0x%x, %s:%d): %s", id, file, line, description);
+            havok_verify_state(false);
+            break;
+        case hkError::MESSAGE_ASSERT:
+            generate_event(_event_error, "havok assert (0x%x, %s:%d): %s", id, file, line, description);
+            havok_verify_state(true);
+            vassert_tag_debug_untracked_jul_11_2011(636, false, c_string_builder("havok assert (0x%x, %s:%d): %s", id, file, line, description));
+            break;
+        case hkError::MESSAGE_ERROR:
+            generate_event(_event_error, "havok error (0x%x, %s:%d): %s", id, file, line, description);
+            havok_verify_state(true);
+            vassert_tag_debug_untracked_jul_11_2011(641, false, c_string_builder("havok error (0x%x, %s:%d): %s", id, file, line, description));
+            break;
+        default:
+            halt_tag_debug_untracked_jul_11_2011(644, "unreachable");
+            break;
+        }
+        return 1;
+    }
+    else
+    {
+        return 0;
+    }
+}
+
+hkError::hkError(void)
+{
+}
 
 /* ---------- private code */
 
-/* ---------- reverse engineering */
-
-// const c_entity_listener::`vftable'{for `hkpCollisionListener'}; // "??_7c_entity_listener@@6BhkpCollisionListener@@@"
-// const c_entity_listener::`vftable'{for `hkpEntityActivationListener'}; // "??_7c_entity_listener@@6BhkpEntityActivationListener@@@"
-// const c_broad_phase_border::`vftable'{for `hkpWorldPostSimulationListener'}; // "??_7c_broad_phase_border@@6BhkpWorldPostSimulationListener@@@"
-// const c_broad_phase_border::`vftable'{for `hkpPhantomOverlapListener'}; // "??_7c_broad_phase_border@@6BhkpPhantomOverlapListener@@@"
-// const c_broad_phase_border::`vftable'{for `hkpWorldDeletionListener'}; // "??_7c_broad_phase_border@@6BhkpWorldDeletionListener@@@"
-// const c_broad_phase_border::`vftable'{for `hkReferencedObject'}; // "??_7c_broad_phase_border@@6BhkReferencedObject@@@"
-// long volatile `public: virtual int __cdecl c_havok_error::message(enum hkError::Message, int, char const *, char const *, int)'::`41'::x_event_category_index; // "?x_event_category_index@?CJ@??message@c_havok_error@@UAAHW4Message@hkError@@HPBD1H@Z@4JC"
-// long volatile `public: virtual int __cdecl c_havok_error::message(enum hkError::Message, int, char const *, char const *, int)'::`22'::x_event_category_index; // "?x_event_category_index@?BG@??message@c_havok_error@@UAAHW4Message@hkError@@HPBD1H@Z@4JC"
-// long volatile `public: virtual int __cdecl c_havok_error::message(enum hkError::Message, int, char const *, char const *, int)'::`15'::x_event_category_index; // "?x_event_category_index@?P@??message@c_havok_error@@UAAHW4Message@hkError@@HPBD1H@Z@4JC"
-// long volatile `public: virtual int __cdecl c_havok_error::message(enum hkError::Message, int, char const *, char const *, int)'::`8'::x_event_category_index; // "?x_event_category_index@?7??message@c_havok_error@@UAAHW4Message@hkError@@HPBD1H@Z@4JC"
-// long *g_world_entity_listener_buffer; // "?g_world_entity_listener_buffer@@3PAJA"
-// long *g_entity_listener_buffer; // "?g_entity_listener_buffer@@3PAJA"
-// private: static class c_entity_listener *c_entity_listener::g_entity_listener; // "?g_entity_listener@c_entity_listener@@0PAV1@A"
-// private: static class c_world_entity_listener *c_world_entity_listener::g_entity_listener; // "?g_entity_listener@c_world_entity_listener@@0PAV1@A"
-// class c_havok_error g_havok_error; // "?g_havok_error@@3Vc_havok_error@@A"
-
-// public: c_entity_listener::c_entity_listener(void);
-// public: virtual void hkpContactListener::collisionAddedCallback(class hkpCollisionEvent const &);
-// public: virtual void hkpContactListener::collisionRemovedCallback(class hkpCollisionEvent const &);
-// public: virtual void c_entity_listener::contactPointConfirmedCallback(struct hkpContactPointConfirmedEvent &);
-// merged_8346E560;
-// public: hkpEntityActivationListener::hkpEntityActivationListener(void);
-// merged_8346E5C8;
-// public: virtual hkpEntityActivationListener::~hkpEntityActivationListener(void);
-// public: hkpCollisionListener::hkpCollisionListener(void);
-// public: virtual void hkpCollisionListener::contactPointAddedCallback(struct hkpContactPointAddedEvent &);
-// public: virtual void hkpCollisionListener::contactPointRemovedCallback(struct hkpContactPointRemovedEvent &);
-// public: virtual void hkpCollisionListener::contactProcessCallback(struct hkpContactProcessEvent &);
-// public: virtual void hkpCollisionListener::contactPointConfirmedCallback(struct hkpContactPointConfirmedEvent &);
-// merged_8346E6A8;
-// public: virtual hkpCollisionListener::~hkpCollisionListener(void);
-// public: virtual hkpContactListener::~hkpContactListener(void);
-// public: virtual void hkpContactListener::contactPointCallback(class hkpContactPointEvent const &);
-// public: virtual void hkpContactListener::contactPointAddedCallback(struct hkpContactPointAddedEvent &);
-// public: virtual void hkpContactListener::contactPointRemovedCallback(struct hkpContactPointRemovedEvent &);
-// public: virtual void hkpContactListener::contactProcessCallback(struct hkpContactProcessEvent &);
-// merged_8346E780;
-// public: virtual c_entity_listener::~c_entity_listener(void);
-// public: hkpContactListener::hkpContactListener(void);
-// public: virtual void c_entity_listener::entityDeactivatedCallback(class hkpEntity *);
-// public: virtual void c_entity_listener::entityActivatedCallback(class hkpEntity *);
-// public: virtual void c_entity_listener::contactPointAddedCallback(struct hkpContactPointAddedEvent &);
-// public: struct hkpManifoldPointAddedEvent & hkpContactPointAddedEvent::asManifoldEvent(void);
-// private: void c_entity_listener::add_contact_point_to_havok_component(bool, class hkpDynamicsContactMgr *, unsigned short, class hkpCdBody const *, class hkpCdBody const *, class hkpRigidBody *, class hkpRigidBody *, class hkpCdBody const *);
-// private: static void c_entity_listener::calculate_contact_point_properties(float *, float *, bool *, class c_global_material_type *, class c_global_material_type *, class hkpCdBody const *, class hkpCdBody const *, long, long, class hkpRigidBody const *, class hkpRigidBody const *, unsigned int, unsigned int, union real_point3d const *);
-// public: virtual void c_entity_listener::contactPointRemovedCallback(struct hkpContactPointRemovedEvent &);
-// public: virtual void c_entity_listener::contactProcessCallback(struct hkpContactProcessEvent &);
-// public: void c_entity_listener::clear_deactivated_entity_queue(void);
-// public: class hkpEntity * c_entity_listener::dequeue_deactivated_entity(void);
-// private: void c_entity_listener::queue_deactivated_entity(class hkpEntity *);
-// public: void c_entity_listener::activate_deactivated_entity_queue(void);
-// public: void c_entity_listener::deactivate_deactivated_entity_queue(void);
-// public: bool c_entity_listener::is_deactivated_entity_queue_empty(void) const;
-// public: static class c_entity_listener * c_entity_listener::get_global_entity_listener(void);
-// public: static void c_entity_listener::intialize_for_new_map(void);
-// public: static void c_entity_listener::dispose_from_old_map(void);
-// public: static void c_entity_listener::dispose_from_old_map_fast(void);
-// public: virtual void c_world_entity_listener::contactPointAddedCallback(struct hkpContactPointAddedEvent &);
-// public: virtual void c_world_entity_listener::contactPointRemovedCallback(struct hkpContactPointRemovedEvent &);
-// public: virtual void c_world_entity_listener::contactProcessCallback(struct hkpContactProcessEvent &);
-// public: static class c_world_entity_listener * c_world_entity_listener::get_global_entity_listener(void);
-// public: static void c_world_entity_listener::intialize_for_new_map(void);
-// public: c_world_entity_listener::c_world_entity_listener(void);
-// public: virtual void c_world_entity_listener::contactPointConfirmedCallback(struct hkpContactPointConfirmedEvent &);
-// merged_8346FC70;
-// public: virtual c_world_entity_listener::~c_world_entity_listener(void);
-// public: static void c_world_entity_listener::dispose_from_old_map(void);
-// public: static void c_world_entity_listener::dispose_from_old_map_fast(void);
-// public: c_broad_phase_border::c_broad_phase_border(class hkpWorld *);
-// public: virtual void hkpWorldDeletionListener::worldRemoveAllCallback(class hkpWorld *);
-// public: virtual void hkpWorldPostSimulationListener::inactiveEntityMovedCallback(class hkpEntity *);
-// merged_8346FEA8;
-// public: static void hkpBroadPhaseBorder::operator delete(void *);
-// public: virtual c_broad_phase_border::~c_broad_phase_border(void);
-// public: virtual void c_broad_phase_border::maxPositionExceededCallback(class hkpEntity *);
-// public: virtual void c_broad_phase_border::collidableAddedCallback(struct hkpCollidableAddedEvent const &);
-// public: virtual void c_broad_phase_border::collidableRemovedCallback(struct hkpCollidableRemovedEvent const &);
-// class hkError * get_havok_error_handler(void);
-// public: class hkBool hkEnum<enum hkpContactPointAddedEvent::Type, int>::operator==(enum hkpContactPointAddedEvent::Type) const;
-// [thunk]: public: virtual void * c_entity_listener::`vector deleting destructor'(unsigned int);
-// [thunk]: public: virtual void * c_broad_phase_border::`vector deleting destructor'(unsigned int);
-// [thunk]: public: virtual void * c_broad_phase_border::`vector deleting destructor'(unsigned int);
-// [thunk]: public: virtual void * c_broad_phase_border::`vector deleting destructor'(unsigned int);
-// public: void hkCriticalSection::enter(void);
-// public: void hkCriticalSection::leave(void);
-// public: static float hkpMaterial::getCombinedFriction(float, float);
-// public: static float hkpMaterial::getCombinedRestitution(float, float);
-// public: c_havok_error::c_havok_error(void);
-// public: virtual void c_havok_error::setEnabled(int, class hkBool);
-// public: virtual class hkBool c_havok_error::isEnabled(int);
-// public: virtual void c_havok_error::enableAll(void);
-// public: virtual int c_havok_error::message(enum hkError::Message, int, char const *, char const *, int);
-// merged_83470B28;
-// public: virtual c_havok_error::~c_havok_error(void);
-// public: hkError::hkError(void);
-// public: virtual hkError::~hkError(void);
-// merged_83470C08;
-// protected: hkSingleton<class hkError>::hkSingleton<class hkError>(void);
-// public: virtual void hkError::sectionBegin(int, char const *);
-// public: virtual void hkError::sectionEnd(void);
-// void g_havok_error::`dynamic atexit destructor'(void);
-
-//public: c_entity_listener::c_entity_listener(void)
-//{
-//    mangled_ppc("??0c_entity_listener@@QAA@XZ");
-//};
-
-//public: virtual void hkpContactListener::collisionAddedCallback(class hkpCollisionEvent const &)
-//{
-//    mangled_ppc("?collisionAddedCallback@hkpContactListener@@UAAXABVhkpCollisionEvent@@@Z");
-//};
-
-//public: virtual void hkpContactListener::collisionRemovedCallback(class hkpCollisionEvent const &)
-//{
-//    mangled_ppc("?collisionRemovedCallback@hkpContactListener@@UAAXABVhkpCollisionEvent@@@Z");
-//};
-
-//public: virtual void c_entity_listener::contactPointConfirmedCallback(struct hkpContactPointConfirmedEvent &)
-//{
-//    mangled_ppc("?contactPointConfirmedCallback@c_entity_listener@@UAAXAAUhkpContactPointConfirmedEvent@@@Z");
-//};
-
-//merged_8346E560
-//{
-//    mangled_ppc("merged_8346E560");
-//};
-
-//public: hkpEntityActivationListener::hkpEntityActivationListener(void)
-//{
-//    mangled_ppc("??0hkpEntityActivationListener@@QAA@XZ");
-//};
-
-//merged_8346E5C8
-//{
-//    mangled_ppc("merged_8346E5C8");
-//};
-
-//public: virtual hkpEntityActivationListener::~hkpEntityActivationListener(void)
-//{
-//    mangled_ppc("??1hkpEntityActivationListener@@UAA@XZ");
-//};
-
-//public: hkpCollisionListener::hkpCollisionListener(void)
-//{
-//    mangled_ppc("??0hkpCollisionListener@@QAA@XZ");
-//};
-
-//public: virtual void hkpCollisionListener::contactPointAddedCallback(struct hkpContactPointAddedEvent &)
-//{
-//    mangled_ppc("?contactPointAddedCallback@hkpCollisionListener@@UAAXAAUhkpContactPointAddedEvent@@@Z");
-//};
-
-//public: virtual void hkpCollisionListener::contactPointRemovedCallback(struct hkpContactPointRemovedEvent &)
-//{
-//    mangled_ppc("?contactPointRemovedCallback@hkpCollisionListener@@UAAXAAUhkpContactPointRemovedEvent@@@Z");
-//};
-
-//public: virtual void hkpCollisionListener::contactProcessCallback(struct hkpContactProcessEvent &)
-//{
-//    mangled_ppc("?contactProcessCallback@hkpCollisionListener@@UAAXAAUhkpContactProcessEvent@@@Z");
-//};
-
-//public: virtual void hkpCollisionListener::contactPointConfirmedCallback(struct hkpContactPointConfirmedEvent &)
-//{
-//    mangled_ppc("?contactPointConfirmedCallback@hkpCollisionListener@@UAAXAAUhkpContactPointConfirmedEvent@@@Z");
-//};
-
-//merged_8346E6A8
-//{
-//    mangled_ppc("merged_8346E6A8");
-//};
-
-//public: virtual hkpCollisionListener::~hkpCollisionListener(void)
-//{
-//    mangled_ppc("??1hkpCollisionListener@@UAA@XZ");
-//};
-
-//public: virtual hkpContactListener::~hkpContactListener(void)
-//{
-//    mangled_ppc("??1hkpContactListener@@UAA@XZ");
-//};
-
-//public: virtual void hkpContactListener::contactPointCallback(class hkpContactPointEvent const &)
-//{
-//    mangled_ppc("?contactPointCallback@hkpContactListener@@UAAXABVhkpContactPointEvent@@@Z");
-//};
-
-//public: virtual void hkpContactListener::contactPointAddedCallback(struct hkpContactPointAddedEvent &)
-//{
-//    mangled_ppc("?contactPointAddedCallback@hkpContactListener@@UAAXAAUhkpContactPointAddedEvent@@@Z");
-//};
-
-//public: virtual void hkpContactListener::contactPointRemovedCallback(struct hkpContactPointRemovedEvent &)
-//{
-//    mangled_ppc("?contactPointRemovedCallback@hkpContactListener@@UAAXAAUhkpContactPointRemovedEvent@@@Z");
-//};
-
-//public: virtual void hkpContactListener::contactProcessCallback(struct hkpContactProcessEvent &)
-//{
-//    mangled_ppc("?contactProcessCallback@hkpContactListener@@UAAXAAUhkpContactProcessEvent@@@Z");
-//};
-
-//merged_8346E780
-//{
-//    mangled_ppc("merged_8346E780");
-//};
-
-//public: virtual c_entity_listener::~c_entity_listener(void)
-//{
-//    mangled_ppc("??1c_entity_listener@@UAA@XZ");
-//};
-
-//public: hkpContactListener::hkpContactListener(void)
-//{
-//    mangled_ppc("??0hkpContactListener@@QAA@XZ");
-//};
-
-//public: virtual void c_entity_listener::entityDeactivatedCallback(class hkpEntity *)
-//{
-//    mangled_ppc("?entityDeactivatedCallback@c_entity_listener@@UAAXPAVhkpEntity@@@Z");
-//};
-
-//public: virtual void c_entity_listener::entityActivatedCallback(class hkpEntity *)
-//{
-//    mangled_ppc("?entityActivatedCallback@c_entity_listener@@UAAXPAVhkpEntity@@@Z");
-//};
-
-//public: virtual void c_entity_listener::contactPointAddedCallback(struct hkpContactPointAddedEvent &)
-//{
-//    mangled_ppc("?contactPointAddedCallback@c_entity_listener@@UAAXAAUhkpContactPointAddedEvent@@@Z");
-//};
-
-//public: struct hkpManifoldPointAddedEvent & hkpContactPointAddedEvent::asManifoldEvent(void)
-//{
-//    mangled_ppc("?asManifoldEvent@hkpContactPointAddedEvent@@QAAAAUhkpManifoldPointAddedEvent@@XZ");
-//};
-
-//private: void c_entity_listener::add_contact_point_to_havok_component(bool, class hkpDynamicsContactMgr *, unsigned short, class hkpCdBody const *, class hkpCdBody const *, class hkpRigidBody *, class hkpRigidBody *, class hkpCdBody const *)
-//{
-//    mangled_ppc("?add_contact_point_to_havok_component@c_entity_listener@@AAAX_NPAVhkpDynamicsContactMgr@@GPBVhkpCdBody@@2PAVhkpRigidBody@@32@Z");
-//};
-
-//private: static void c_entity_listener::calculate_contact_point_properties(float *, float *, bool *, class c_global_material_type *, class c_global_material_type *, class hkpCdBody const *, class hkpCdBody const *, long, long, class hkpRigidBody const *, class hkpRigidBody const *, unsigned int, unsigned int, union real_point3d const *)
-//{
-//    mangled_ppc("?calculate_contact_point_properties@c_entity_listener@@CAXPAM0PA_NPAVc_global_material_type@@2PBVhkpCdBody@@3JJPBVhkpRigidBody@@4IIPBTreal_point3d@@@Z");
-//};
-
-//public: virtual void c_entity_listener::contactPointRemovedCallback(struct hkpContactPointRemovedEvent &)
-//{
-//    mangled_ppc("?contactPointRemovedCallback@c_entity_listener@@UAAXAAUhkpContactPointRemovedEvent@@@Z");
-//};
-
-//public: virtual void c_entity_listener::contactProcessCallback(struct hkpContactProcessEvent &)
-//{
-//    mangled_ppc("?contactProcessCallback@c_entity_listener@@UAAXAAUhkpContactProcessEvent@@@Z");
-//};
-
-//public: void c_entity_listener::clear_deactivated_entity_queue(void)
-//{
-//    mangled_ppc("?clear_deactivated_entity_queue@c_entity_listener@@QAAXXZ");
-//};
-
-//public: class hkpEntity * c_entity_listener::dequeue_deactivated_entity(void)
-//{
-//    mangled_ppc("?dequeue_deactivated_entity@c_entity_listener@@QAAPAVhkpEntity@@XZ");
-//};
-
-//private: void c_entity_listener::queue_deactivated_entity(class hkpEntity *)
-//{
-//    mangled_ppc("?queue_deactivated_entity@c_entity_listener@@AAAXPAVhkpEntity@@@Z");
-//};
-
-//public: void c_entity_listener::activate_deactivated_entity_queue(void)
-//{
-//    mangled_ppc("?activate_deactivated_entity_queue@c_entity_listener@@QAAXXZ");
-//};
-
-//public: void c_entity_listener::deactivate_deactivated_entity_queue(void)
-//{
-//    mangled_ppc("?deactivate_deactivated_entity_queue@c_entity_listener@@QAAXXZ");
-//};
-
-//public: bool c_entity_listener::is_deactivated_entity_queue_empty(void) const
-//{
-//    mangled_ppc("?is_deactivated_entity_queue_empty@c_entity_listener@@QBA_NXZ");
-//};
-
-//public: static class c_entity_listener * c_entity_listener::get_global_entity_listener(void)
-//{
-//    mangled_ppc("?get_global_entity_listener@c_entity_listener@@SAPAV1@XZ");
-//};
-
-//public: static void c_entity_listener::intialize_for_new_map(void)
-//{
-//    mangled_ppc("?intialize_for_new_map@c_entity_listener@@SAXXZ");
-//};
-
-//public: static void c_entity_listener::dispose_from_old_map(void)
-//{
-//    mangled_ppc("?dispose_from_old_map@c_entity_listener@@SAXXZ");
-//};
-
-//public: static void c_entity_listener::dispose_from_old_map_fast(void)
-//{
-//    mangled_ppc("?dispose_from_old_map_fast@c_entity_listener@@SAXXZ");
-//};
-
-//public: virtual void c_world_entity_listener::contactPointAddedCallback(struct hkpContactPointAddedEvent &)
-//{
-//    mangled_ppc("?contactPointAddedCallback@c_world_entity_listener@@UAAXAAUhkpContactPointAddedEvent@@@Z");
-//};
-
-//public: virtual void c_world_entity_listener::contactPointRemovedCallback(struct hkpContactPointRemovedEvent &)
-//{
-//    mangled_ppc("?contactPointRemovedCallback@c_world_entity_listener@@UAAXAAUhkpContactPointRemovedEvent@@@Z");
-//};
-
-//public: virtual void c_world_entity_listener::contactProcessCallback(struct hkpContactProcessEvent &)
-//{
-//    mangled_ppc("?contactProcessCallback@c_world_entity_listener@@UAAXAAUhkpContactProcessEvent@@@Z");
-//};
-
-//public: static class c_world_entity_listener * c_world_entity_listener::get_global_entity_listener(void)
-//{
-//    mangled_ppc("?get_global_entity_listener@c_world_entity_listener@@SAPAV1@XZ");
-//};
-
-//public: static void c_world_entity_listener::intialize_for_new_map(void)
-//{
-//    mangled_ppc("?intialize_for_new_map@c_world_entity_listener@@SAXXZ");
-//};
-
-//public: c_world_entity_listener::c_world_entity_listener(void)
-//{
-//    mangled_ppc("??0c_world_entity_listener@@QAA@XZ");
-//};
-
-//public: virtual void c_world_entity_listener::contactPointConfirmedCallback(struct hkpContactPointConfirmedEvent &)
-//{
-//    mangled_ppc("?contactPointConfirmedCallback@c_world_entity_listener@@UAAXAAUhkpContactPointConfirmedEvent@@@Z");
-//};
-
-//merged_8346FC70
-//{
-//    mangled_ppc("merged_8346FC70");
-//};
-
-//public: virtual c_world_entity_listener::~c_world_entity_listener(void)
-//{
-//    mangled_ppc("??1c_world_entity_listener@@UAA@XZ");
-//};
-
-//public: static void c_world_entity_listener::dispose_from_old_map(void)
-//{
-//    mangled_ppc("?dispose_from_old_map@c_world_entity_listener@@SAXXZ");
-//};
-
-//public: static void c_world_entity_listener::dispose_from_old_map_fast(void)
-//{
-//    mangled_ppc("?dispose_from_old_map_fast@c_world_entity_listener@@SAXXZ");
-//};
-
-//public: c_broad_phase_border::c_broad_phase_border(class hkpWorld *)
-//{
-//    mangled_ppc("??0c_broad_phase_border@@QAA@PAVhkpWorld@@@Z");
-//};
-
-//public: virtual void hkpWorldDeletionListener::worldRemoveAllCallback(class hkpWorld *)
-//{
-//    mangled_ppc("?worldRemoveAllCallback@hkpWorldDeletionListener@@UAAXPAVhkpWorld@@@Z");
-//};
-
-//public: virtual void hkpWorldPostSimulationListener::inactiveEntityMovedCallback(class hkpEntity *)
-//{
-//    mangled_ppc("?inactiveEntityMovedCallback@hkpWorldPostSimulationListener@@UAAXPAVhkpEntity@@@Z");
-//};
-
-//merged_8346FEA8
-//{
-//    mangled_ppc("merged_8346FEA8");
-//};
-
-//public: static void hkpBroadPhaseBorder::operator delete(void *)
-//{
-//    mangled_ppc("??3hkpBroadPhaseBorder@@SAXPAX@Z");
-//};
-
-//public: virtual c_broad_phase_border::~c_broad_phase_border(void)
-//{
-//    mangled_ppc("??1c_broad_phase_border@@UAA@XZ");
-//};
-
-//public: virtual void c_broad_phase_border::maxPositionExceededCallback(class hkpEntity *)
-//{
-//    mangled_ppc("?maxPositionExceededCallback@c_broad_phase_border@@UAAXPAVhkpEntity@@@Z");
-//};
-
-//public: virtual void c_broad_phase_border::collidableAddedCallback(struct hkpCollidableAddedEvent const &)
-//{
-//    mangled_ppc("?collidableAddedCallback@c_broad_phase_border@@UAAXABUhkpCollidableAddedEvent@@@Z");
-//};
-
-//public: virtual void c_broad_phase_border::collidableRemovedCallback(struct hkpCollidableRemovedEvent const &)
-//{
-//    mangled_ppc("?collidableRemovedCallback@c_broad_phase_border@@UAAXABUhkpCollidableRemovedEvent@@@Z");
-//};
-
-//class hkError * get_havok_error_handler(void)
-//{
-//    mangled_ppc("?get_havok_error_handler@@YAPAVhkError@@XZ");
-//};
-
-//public: class hkBool hkEnum<enum hkpContactPointAddedEvent::Type, int>::operator==(enum hkpContactPointAddedEvent::Type) const
-//{
-//    mangled_ppc("??8?$hkEnum@W4Type@hkpContactPointAddedEvent@@H@@QBA?AVhkBool@@W4Type@hkpContactPointAddedEvent@@@Z");
-//};
-
-//[thunk]: public: virtual void * c_entity_listener::`vector deleting destructor'(unsigned int)
-//{
-//    mangled_ppc("??_Ec_entity_listener@@W3AAPAXI@Z");
-//};
-
-//[thunk]: public: virtual void * c_broad_phase_border::`vector deleting destructor'(unsigned int)
-//{
-//    mangled_ppc("??_Ec_broad_phase_border@@W7AAPAXI@Z");
-//};
-
-//[thunk]: public: virtual void * c_broad_phase_border::`vector deleting destructor'(unsigned int)
-//{
-//    mangled_ppc("??_Ec_broad_phase_border@@WM@AAPAXI@Z");
-//};
-
-//[thunk]: public: virtual void * c_broad_phase_border::`vector deleting destructor'(unsigned int)
-//{
-//    mangled_ppc("??_Ec_broad_phase_border@@WBA@AAPAXI@Z");
-//};
-
-//public: void hkCriticalSection::enter(void)
-//{
-//    mangled_ppc("?enter@hkCriticalSection@@QAAXXZ");
-//};
-
-//public: void hkCriticalSection::leave(void)
-//{
-//    mangled_ppc("?leave@hkCriticalSection@@QAAXXZ");
-//};
-
-//public: static float hkpMaterial::getCombinedFriction(float, float)
-//{
-//    mangled_ppc("?getCombinedFriction@hkpMaterial@@SAMMM@Z");
-//};
-
-//public: static float hkpMaterial::getCombinedRestitution(float, float)
-//{
-//    mangled_ppc("?getCombinedRestitution@hkpMaterial@@SAMMM@Z");
-//};
-
-//public: c_havok_error::c_havok_error(void)
-//{
-//    mangled_ppc("??0c_havok_error@@QAA@XZ");
-//};
-
-//public: virtual void c_havok_error::setEnabled(int, class hkBool)
-//{
-//    mangled_ppc("?setEnabled@c_havok_error@@UAAXHVhkBool@@@Z");
-//};
-
-//public: virtual class hkBool c_havok_error::isEnabled(int)
-//{
-//    mangled_ppc("?isEnabled@c_havok_error@@UAA?AVhkBool@@H@Z");
-//};
-
-//public: virtual void c_havok_error::enableAll(void)
-//{
-//    mangled_ppc("?enableAll@c_havok_error@@UAAXXZ");
-//};
-
-//public: virtual int c_havok_error::message(enum hkError::Message, int, char const *, char const *, int)
-//{
-//    mangled_ppc("?message@c_havok_error@@UAAHW4Message@hkError@@HPBD1H@Z");
-//};
-
-//merged_83470B28
-//{
-//    mangled_ppc("merged_83470B28");
-//};
-
-//public: virtual c_havok_error::~c_havok_error(void)
-//{
-//    mangled_ppc("??1c_havok_error@@UAA@XZ");
-//};
-
-//public: hkError::hkError(void)
-//{
-//    mangled_ppc("??0hkError@@QAA@XZ");
-//};
-
-//public: virtual hkError::~hkError(void)
-//{
-//    mangled_ppc("??1hkError@@UAA@XZ");
-//};
-
-//merged_83470C08
-//{
-//    mangled_ppc("merged_83470C08");
-//};
-
-//protected: hkSingleton<class hkError>::hkSingleton<class hkError>(void)
-//{
-//    mangled_ppc("??0?$hkSingleton@VhkError@@@@IAA@XZ");
-//};
-
-//public: virtual void hkError::sectionBegin(int, char const *)
-//{
-//    mangled_ppc("?sectionBegin@hkError@@UAAXHPBD@Z");
-//};
-
-//public: virtual void hkError::sectionEnd(void)
-//{
-//    mangled_ppc("?sectionEnd@hkError@@UAAXXZ");
-//};
-
-//void g_havok_error::`dynamic atexit destructor'(void)
-//{
-//    mangled_ppc("??__Fg_havok_error@@YAXXZ");
-//};
-
+void c_entity_listener::add_contact_point_to_havok_component(
+    bool flipped,
+    hkpDynamicsContactMgr * contact_mgr,
+    unsigned short contact_point_id,
+    hkpCdBody const * body_a,
+    hkpCdBody const * body_b,
+    hkpRigidBody * rigid_body_a,
+    hkpRigidBody * rigid_body_b,
+    hkpCdBody const * contact_body)
+{
+    assert_tag_debug_untracked_jul_11_2011(127, contact_body != NULL);
+
+    long const havok_component_index_a = havok_entity_get_havok_component_index(rigid_body_a);
+    long const havok_component_rigid_body_index_a = havok_entity_get_havok_component_rigid_body_index(rigid_body_a);
+    long const havok_component_index_b = havok_entity_get_havok_component_index(rigid_body_b);
+    long const havok_component_rigid_body_index_b = havok_entity_get_havok_component_rigid_body_index(rigid_body_b);
+    long const structure_bsp_index = havok_entity_get_structure_bsp_index(rigid_body_b);
+    c_havok_component * havok_component = get_havok_component(havok_component_index_a);
+    long result_contact_point_datum_index = NONE;
+
+    assert_tag_debug_untracked_jul_11_2011(137, havok_get_environment_shape_key_from_cd_body(body_b)==HK_INVALID_SHAPE_KEY || structure_bsp_index!=NONE);
+
+    if (!havok_component->get_rigid_body_exceeded_broadbase(havok_component_rigid_body_index_a))
+    {
+        if (structure_bsp_index != NONE || havok_component_index_b != NONE)
+        {
+            for (c_havok_contact_point_iterator iterator(havok_component->get_object_index(), false);
+                 iterator.valid();
+                 iterator.next())
+            {
+                c_havok_contact_point * contact_point = iterator.get_contact_point();
+                if (!contact_point->get_life_cycle_flag_is_deleted() &&
+                    contact_point->matches_contact_description(
+                        contact_point_id,
+                        structure_bsp_index,
+                        havok_component_index_b,
+                        havok_component_rigid_body_index_a,
+                        havok_component_rigid_body_index_b))
+                {
+                    halt_tag_debug_untracked_jul_11_2011(
+                        148,
+                        "contact_point->get_life_cycle_flag_is_deleted() || !contact_point->matches_contact_description(contact_point_id, structure_bsp_index, havok_component_index_b, havok_component_rigid_body_index_a, havok_component_rigid_body_index_b)");
+                }
+            }
+
+            c_havok_component const * havok_component_b = (havok_component_index_b == NONE) ? NULL : get_havok_component(havok_component_index_b);
+            long const object_index_b = (havok_component_b != NULL) ? havok_component_b->get_object_index() : NONE;
+            bool has_collision_damage;
+            unsigned char surface_flags = 0;
+
+            long surface_index = NONE;
+            c_global_material_type global_material_type_a = k_global_material_type_default;
+            c_global_material_type global_material_type_b = k_global_material_type_default;
+            float friction = 1.0f;
+            float restitution = 0.0f;
+
+            calculate_contact_point_properties(
+                &friction,
+                &restitution,
+                &has_collision_damage,
+                &global_material_type_a,
+                &global_material_type_b,
+                body_a,
+                body_b,
+                havok_component_index_a,
+                havok_component_index_b,
+                rigid_body_a,
+                rigid_body_b,
+                havok_get_environment_shape_key_from_cd_body(body_a),
+                havok_get_environment_shape_key_from_cd_body(body_b),
+                real_point3d_from_hkVector4_in_place(&contact_mgr->getContactPoint(contact_point_id)->getPosition()));
+
+            if (contact_body->getShape()->getType() == HK_SHAPE_COLLISION_SURFACE_COLLECTION)
+            {
+                c_collision_surface_shape const * collision_surface_shape = static_cast<c_collision_surface_shape const *>(contact_body->getShape());
+                surface_flags = collision_surface_shape->get_collision_surface_flags();
+                surface_index = collision_surface_shape->get_surface_index();
+            }
+
+            result_contact_point_datum_index = havok_component->notify_contact_point_added(
+                havok_component_index_a,
+                contact_point_id,
+                structure_bsp_index,
+                has_collision_damage,
+                havok_get_environment_shape_key_from_cd_body(body_b),
+                surface_index,
+                object_index_b,
+                surface_flags,
+                rigid_body_a,
+                rigid_body_b,
+                friction,
+                restitution,
+                global_material_type_a,
+                global_material_type_b);
+
+            determinism_debug_manager_trace(4, &result_contact_point_datum_index, sizeof(result_contact_point_datum_index), "add_contact_point_to_havok_component");
+
+            if (result_contact_point_datum_index != NONE)
+            {
+                c_havok_contact_point * contact_point = static_cast<c_havok_contact_point *>(datum_get(g_havok_contact_point_data, result_contact_point_datum_index));
+                hkContactPoint * havok_contact_point = contact_mgr->getContactPoint(contact_point_id);
+                contact_point->update(
+                    true,
+                    &havok_contact_point->getPosition(),
+                    &havok_contact_point->getNormal(),
+                    contact_mgr,
+                    contact_body->getShape(),
+                    flipped,
+                    havok_component_index_a,
+                    havok_component_rigid_body_index_a);
+            }
+        }
+    }
+}
+
+void c_entity_listener::calculate_contact_point_properties(
+    float * out_friction,
+    float * out_restitution,
+    bool * out_has_collision_damage,
+    c_global_material_type * out_material_a,
+    c_global_material_type * out_material_b,
+    hkpCdBody const * body_a,
+    hkpCdBody const * body_b,
+    long havok_component_index_a,
+    long havok_component_index_b,
+    hkpRigidBody const * rigid_body_a,
+    hkpRigidBody const * rigid_body_b,
+    unsigned int shape_key_a,
+    unsigned int shape_key_b,
+    real_point3d const * position)
+{
+    long const k_bodies_count = 2;
+
+    c_global_material_type * materials[k_bodies_count] = { out_material_a, out_material_b };
+    hkpCdBody const * bodies[k_bodies_count] = { body_a, body_b };
+    unsigned int keys[k_bodies_count] = { shape_key_a, shape_key_b };
+    float frictions[k_bodies_count];
+    float restitutions[k_bodies_count];
+
+    *out_has_collision_damage = false;
+
+    for (long body_index = 0; body_index < k_bodies_count; ++body_index)
+    {
+        hkpCdBody const * body = bodies[body_index];
+        hkpShape const * shape = body->getShape();
+        bool has_flag;
+        calculate_havok_shape_properties(
+            shape,
+            hkGetRigidBody(body->getRootCollidable()),
+            position,
+            keys[body_index],
+            &frictions[body_index],
+            &restitutions[body_index],
+            materials[body_index],
+            &has_flag);
+        *out_has_collision_damage |= has_flag;
+    }
+
+    *out_friction = hkpMaterial::getCombinedFriction(frictions[0], frictions[1]);
+    *out_restitution = hkpMaterial::getCombinedRestitution(restitutions[0], restitutions[1]);
+}
+
+void c_entity_listener::queue_deactivated_entity(hkpEntity * entity)
+{
+    if (m_deactivated_entity_queue_active)
+    {
+        reinterpret_cast<hkReferencedObject *>(entity)->addReference();
+        m_deactivated_entities.pushBack(entity);
+    }
+}

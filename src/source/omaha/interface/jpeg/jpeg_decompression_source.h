@@ -239,4 +239,11 @@ extern unsigned long int_min(int a, unsigned long b);
 
 /* ---------- public code */
 
+inline c_jpeg_buffer_decompression_source::c_jpeg_buffer_decompression_source(
+    unsigned char const * buffer,
+    unsigned int buffer_size) :
+    c_jpeg_decompression_source(buffer, buffer_size)
+{
+}
+
 #endif // __JPEG_DECOMPRESSION_SOURCE_H__

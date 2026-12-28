@@ -16,6 +16,13 @@ template<typename t_value>
 class c_cui_animated_value
 {
 public:
+    c_cui_animated_value(void);
+    c_cui_animated_value(t_value base, t_value relative);
+
+    t_value get_absolute(void) const;
+    t_value get_additive(void) const;
+    void set(t_value value);
+
     t_value get_multiplicative(void) const
     {
         return m_base * m_relative;

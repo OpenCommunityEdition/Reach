@@ -1,0 +1,390 @@
+{
+  "cluster": "game_settings_values_list_data_component",
+  "description": "Wave 16 Batch 32 (W16d interfacelib + custom_bitmap_tasks): source/interfacelib/game_settings_values_list_data_component.cpp (54 funcs, 6536B .text)",
+  "tus": [
+    "src/source/interfacelib/game_settings_values_list_data_component.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/game_settings_values_list_data_component.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_game_settings_values_list_data_component",
+      "symbol": "??0c_game_settings_values_list_data_component@@QAA@XZ",
+      "rva": "0x84AC0270",
+      "size_bytes": 180,
+      "tu_file": "src/source/interfacelib/game_settings_values_list_data_component.cpp"
+    },
+    {
+      "name": "merged_84AC0328",
+      "symbol": "merged_84AC0328",
+      "rva": "0x84AC0328",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/game_settings_values_list_data_component.cpp"
+    },
+    {
+      "name": "1c_game_settings_values_list_data_component",
+      "symbol": "??1c_game_settings_values_list_data_component@@UAA@XZ",
+      "rva": "0x84AC0370",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/game_settings_values_list_data_component.cpp"
+    },
+    {
+      "name": "0c_game_settings_values_list_data_component",
+      "symbol": "??0c_game_settings_values_list_data_component@@QAA@ABV0@@Z",
+      "rva": "0x84AC0398",
+      "size_bytes": 188,
+      "tu_file": "src/source/interfacelib/game_settings_values_list_data_component.cpp"
+    },
+    {
+      "name": "do_update@c_game_settings_values_list_data_component",
+      "symbol": "?do_update@c_game_settings_values_list_data_component@@MAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x84AC0458",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/game_settings_values_list_data_component.cpp"
+    },
+    {
+      "name": "update_items@c_game_settings_values_list_data_component",
+      "symbol": "?update_items@c_game_settings_values_list_data_component@@AAAXXZ",
+      "rva": "0x84AC04A0",
+      "size_bytes": 1240,
+      "tu_file": "src/source/interfacelib/game_settings_values_list_data_component.cpp"
+    },
+    {
+      "name": "clear_items@c_game_settings_values_list_data_component",
+      "symbol": "?clear_items@c_game_settings_values_list_data_component@@AAAXXZ",
+      "rva": "0x84AC0978",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/game_settings_values_list_data_component.cpp"
+    },
+    {
+      "name": "add_item@c_game_settings_values_list_data_component",
+      "symbol": "?add_item@c_game_settings_values_list_data_component@@AAAXJJ_N@Z",
+      "rva": "0x84AC0990",
+      "size_bytes": 148,
+      "tu_file": "src/source/interfacelib/game_settings_values_list_data_component.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_game_settings_values_list_data_component",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_game_settings_values_list_data_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84AC0A28",
+      "size_bytes": 12,
+      "tu_file": "src/source/interfacelib/game_settings_values_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_game_settings_values_list_data_component",
+      "symbol": "??$cui_component_create@Vc_game_settings_values_list_data_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84AC0A38",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/game_settings_values_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_component_clone@Vc_game_settings_values_list_data_component",
+      "symbol": "??$cui_component_clone@Vc_game_settings_values_list_data_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84AC0A98",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/game_settings_values_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_game_settings_values_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_game_settings_values_list_data_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?get_driving_controller_index@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AC0B00",
+      "size_bytes": 76,
+      "tu_file": "src/source/interfacelib/game_settings_values_list_data_component.cpp"
+    },
+    {
+      "name": "get_driving_controller_index@c_game_settings_values_list_data_component",
+      "symbol": "?get_driving_controller_index@c_game_settings_values_list_data_component@@QBA?AV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84AC0B50",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/game_settings_values_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_game_settings_values_list_data_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_game_settings_values_list_data_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?set_driving_controller_index@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84AC0B88",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/game_settings_values_list_data_component.cpp"
+    },
+    {
+      "name": "set_driving_controller_index@c_game_settings_values_list_data_component",
+      "symbol": "?set_driving_controller_index@c_game_settings_values_list_data_component@@QAAXV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84AC0BF8",
+      "size_bytes": 52,
+      "tu_file": "src/source/interfacelib/game_settings_values_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_game_settings_values_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_game_settings_values_list_data_component@@PAVc_screen_pipe_component@@$1?get_pipe_component@1@QBAPAV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AC0C30",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/game_settings_values_list_data_component.cpp"
+    },
+    {
+      "name": "get_pipe_component@c_game_settings_values_list_data_component",
+      "symbol": "?get_pipe_component@c_game_settings_values_list_data_component@@QBAPAVc_screen_pipe_component@@XZ",
+      "rva": "0x84AC0C78",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/game_settings_values_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_game_settings_values_list_data_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_game_settings_values_list_data_component@@PAVc_screen_pipe_component@@$1?set_pipe_component@1@QAAXPAV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84AC0C88",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/game_settings_values_list_data_component.cpp"
+    },
+    {
+      "name": "set_pipe_component@c_game_settings_values_list_data_component",
+      "symbol": "?set_pipe_component@c_game_settings_values_list_data_component@@QAAXPAVc_screen_pipe_component@@@Z",
+      "rva": "0x84AC0CF0",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/game_settings_values_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_game_settings_values_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_game_settings_values_list_data_component@@J$1?get_current_submenu_category@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AC0D08",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/game_settings_values_list_data_component.cpp"
+    },
+    {
+      "name": "get_current_submenu_category@c_game_settings_values_list_data_component",
+      "symbol": "?get_current_submenu_category@c_game_settings_values_list_data_component@@QBAJXZ",
+      "rva": "0x84AC0D50",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/game_settings_values_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_game_settings_values_list_data_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_game_settings_values_list_data_component@@J$1?set_current_submenu_category@1@QAAXJ@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84AC0D60",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/game_settings_values_list_data_component.cpp"
+    },
+    {
+      "name": "set_current_submenu_category@c_game_settings_values_list_data_component",
+      "symbol": "?set_current_submenu_category@c_game_settings_values_list_data_component@@QAAXJ@Z",
+      "rva": "0x84AC0DC8",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/game_settings_values_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_game_settings_values_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_game_settings_values_list_data_component@@J$1?get_current_template_category@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AC0DE0",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/game_settings_values_list_data_component.cpp"
+    },
+    {
+      "name": "get_current_template_category@c_game_settings_values_list_data_component",
+      "symbol": "?get_current_template_category@c_game_settings_values_list_data_component@@QBAJXZ",
+      "rva": "0x84AC0E28",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/game_settings_values_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_game_settings_values_list_data_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_game_settings_values_list_data_component@@J$1?set_current_template_category@1@QAAXJ@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84AC0E38",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/game_settings_values_list_data_component.cpp"
+    },
+    {
+      "name": "set_current_template_category@c_game_settings_values_list_data_component",
+      "symbol": "?set_current_template_category@c_game_settings_values_list_data_component@@QAAXJ@Z",
+      "rva": "0x84AC0EA0",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/game_settings_values_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_game_settings_values_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_game_settings_values_list_data_component@@J$1?get_current_option_index@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AC0EB8",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/game_settings_values_list_data_component.cpp"
+    },
+    {
+      "name": "get_current_option_index@c_game_settings_values_list_data_component",
+      "symbol": "?get_current_option_index@c_game_settings_values_list_data_component@@QBAJXZ",
+      "rva": "0x84AC0F00",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/game_settings_values_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_game_settings_values_list_data_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_game_settings_values_list_data_component@@J$1?set_current_option_index@1@QAAXJ@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84AC0F10",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/game_settings_values_list_data_component.cpp"
+    },
+    {
+      "name": "set_current_option_index@c_game_settings_values_list_data_component",
+      "symbol": "?set_current_option_index@c_game_settings_values_list_data_component@@QAAXJ@Z",
+      "rva": "0x84AC0F78",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/game_settings_values_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_game_settings_values_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_game_settings_values_list_data_component@@_N$1?get_visible@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AC0F90",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/game_settings_values_list_data_component.cpp"
+    },
+    {
+      "name": "get_visible@c_game_settings_values_list_data_component",
+      "symbol": "?get_visible@c_game_settings_values_list_data_component@@QBA_NXZ",
+      "rva": "0x84AC0FD8",
+      "size_bytes": 52,
+      "tu_file": "src/source/interfacelib/game_settings_values_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_game_settings_values_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_game_settings_values_list_data_component@@J$1?get_item_count@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AC1010",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/game_settings_values_list_data_component.cpp"
+    },
+    {
+      "name": "get_item_count@c_game_settings_values_list_data_component",
+      "symbol": "?get_item_count@c_game_settings_values_list_data_component@@QBAJXZ",
+      "rva": "0x84AC1058",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/game_settings_values_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_object_component_get_property_element_count@Vc_game_settings_values_list_data_component",
+      "symbol": "??$cui_object_component_get_property_element_count@Vc_game_settings_values_list_data_component@@$1?get_item_count@1@QBAJXZ@@YAJPBX@Z",
+      "rva": "0x84AC1068",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/game_settings_values_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_game_settings_values_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_game_settings_values_list_data_component@@Vc_cui_string_id@@$1?get_item_count@1@QBAJXZ$1?get_item_name@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AC1098",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/game_settings_values_list_data_component.cpp"
+    },
+    {
+      "name": "get_item_name@c_game_settings_values_list_data_component",
+      "symbol": "?get_item_name@c_game_settings_values_list_data_component@@QBA?AVc_cui_string_id@@J@Z",
+      "rva": "0x84AC1120",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/game_settings_values_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_game_settings_values_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_game_settings_values_list_data_component@@Vc_cui_string_id@@$1?get_item_count@1@QBAJXZ$1?get_item_description@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AC1168",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/game_settings_values_list_data_component.cpp"
+    },
+    {
+      "name": "get_item_description@c_game_settings_values_list_data_component",
+      "symbol": "?get_item_description@c_game_settings_values_list_data_component@@QBA?AVc_cui_string_id@@J@Z",
+      "rva": "0x84AC11F0",
+      "size_bytes": 76,
+      "tu_file": "src/source/interfacelib/game_settings_values_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_game_settings_values_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_game_settings_values_list_data_component@@_N$1?get_item_count@1@QBAJXZ$1?get_item_enabled@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AC1240",
+      "size_bytes": 132,
+      "tu_file": "src/source/interfacelib/game_settings_values_list_data_component.cpp"
+    },
+    {
+      "name": "get_item_enabled@c_game_settings_values_list_data_component",
+      "symbol": "?get_item_enabled@c_game_settings_values_list_data_component@@QBA_NJ@Z",
+      "rva": "0x84AC12C8",
+      "size_bytes": 36,
+      "tu_file": "src/source/interfacelib/game_settings_values_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_game_settings_values_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_game_settings_values_list_data_component@@J$1?get_initial_item_index@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AC12F0",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/game_settings_values_list_data_component.cpp"
+    },
+    {
+      "name": "get_initial_item_index@c_game_settings_values_list_data_component",
+      "symbol": "?get_initial_item_index@c_game_settings_values_list_data_component@@QBAJXZ",
+      "rva": "0x84AC1338",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/game_settings_values_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x8508EF98",
+      "size_bytes": 156,
+      "tu_file": "src/source/interfacelib/game_settings_values_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x8508F038",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/game_settings_values_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x8508F068",
+      "size_bytes": 476,
+      "tu_file": "src/source/interfacelib/game_settings_values_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x8508F248",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/game_settings_values_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x8508F260",
+      "size_bytes": 892,
+      "tu_file": "src/source/interfacelib/game_settings_values_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x8508F5E0",
+      "size_bytes": 300,
+      "tu_file": "src/source/interfacelib/game_settings_values_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x8508F710",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/game_settings_values_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x8508F728",
+      "size_bytes": 108,
+      "tu_file": "src/source/interfacelib/game_settings_values_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x8508F798",
+      "size_bytes": 200,
+      "tu_file": "src/source/interfacelib/game_settings_values_list_data_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_game_settings_values_list_data_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_game_settings_values_list_data_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x8508F860",
+      "size_bytes": 52,
+      "tu_file": "src/source/interfacelib/game_settings_values_list_data_component.cpp"
+    }
+  ]
+}

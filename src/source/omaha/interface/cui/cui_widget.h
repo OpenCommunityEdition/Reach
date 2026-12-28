@@ -35,6 +35,8 @@ public:
     bool is_enabled(void) const;
     void set_enabled(bool enabled);
     float get_opacity(void) const;
+    float get_left(void) const;
+    float get_top(void) const;
     float get_width(void) const;
     float get_height(void) const;
     c_shader_base_component * get_shader(void) const;

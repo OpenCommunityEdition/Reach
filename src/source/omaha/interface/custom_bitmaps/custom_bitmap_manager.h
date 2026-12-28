@@ -36,6 +36,7 @@ private:
 class c_custom_bitmap_size
 {
 public:
+    c_custom_bitmap_size(unsigned int width, unsigned int height);
     c_custom_bitmap_size(void);
     bool is_valid(void) const;
     unsigned int get_width(void) const;
@@ -78,6 +79,8 @@ class __declspec(align(8)) c_custom_bitmap_key
 {
 public:
     c_custom_bitmap_key(void) {}
+    c_custom_bitmap_key(c_custom_bitmap_source const & source, c_custom_bitmap_size const & size);
+    c_custom_bitmap_size const & get_size(void) const;
     c_custom_bitmap_source const & get_source(void) const;
     unsigned int get_width(void) const;
     unsigned int get_height(void) const;
@@ -101,6 +104,7 @@ public:
     void get_jpeg_argb_image(s_jpeg_argb_image * out_jpeg_argb_image) const;
     c_custom_bitmap_key const & get_key(void) const;
     long get_reference_count(void) const;
+    void set_ready(bool ready);
     bool is_ready(void) const;
 
 private:
@@ -144,6 +148,7 @@ public:
     c_custom_bitmap_ptr(void);
     c_custom_bitmap_ptr(c_custom_bitmap * custom_bitmap);
     ~c_custom_bitmap_ptr(void);
+    void swap(c_custom_bitmap_ptr & other);
     c_custom_bitmap * operator->(void) const;
     operator t_unspecified_bool(void) const;
 

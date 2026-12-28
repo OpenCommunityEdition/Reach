@@ -34,6 +34,14 @@ class c_jpeg_argb_image :
     public s_jpeg_argb_image
 {
 public:
+    c_jpeg_argb_image(void)
+    {
+        pixels = 0;
+        width = 0;
+        height = 0;
+        pitch = 0;
+    }
+
     c_jpeg_argb_image(unsigned char * buffer_, unsigned int width_, unsigned int height_, unsigned int pitch_)
     {
         assert_tag_debug_untracked_jul_11_2011(73, buffer_);

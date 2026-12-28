@@ -88,5 +88,29 @@ void cui_component_stop_animation(
 
 /* ---------- public code */
 
+#if defined(__CSERIES_ASSERTS_H__) && defined(__CUI_WIDGET_H__)
+inline void cui_component_restart_animation(
+    c_cui_widget * component,
+    long animation_name,
+    bool allow_looping,
+    bool auto_stop,
+    bool recursive)
+{
+    assert_decomp(component, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/cui/animation/cui_component_animation.h", 72);
+    cui_component_restart_animation_at(component, animation_name, component->get_milliseconds(), allow_looping, auto_stop, recursive);
+}
+
+inline void cui_component_start_or_restart_animation(
+    c_cui_widget * component,
+    long animation_name,
+    bool allow_looping,
+    bool auto_stop,
+    bool recursive)
+{
+    assert_decomp(component, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/cui/animation/cui_component_animation.h", 85);
+    cui_component_start_or_restart_animation_at(component, animation_name, component->get_milliseconds(), allow_looping, auto_stop, recursive);
+}
+#endif
+
 #endif // __CUI_COMPONENT_ANIMATION_H__
 

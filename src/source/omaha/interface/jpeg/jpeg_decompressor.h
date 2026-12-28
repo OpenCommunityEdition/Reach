@@ -46,6 +46,8 @@ protected:
 class c_jpeg_decompressor : public c_jpeg_operator
 {
 public:
+    void set_scale(unsigned int scale);
+    bool is_complete(void) const;
     bool read_header(s_jpeg_image_details * out_image_details);
     bool get_image_details(s_jpeg_image_details * out_image_details);
     bool decompress(s_jpeg_argb_image * out_buffer);
@@ -102,5 +104,30 @@ extern "C"
 /* ---------- globals */
 
 /* ---------- public code */
+
+#pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+#undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/jpeg/jpeg_decompressor.h"
+
+inline void c_jpeg_decompressor::set_scale(unsigned int scale)
+{
+    assert_tag_debug_untracked_jul_11_2011(70, scale >= 1 && scale <= 16);
+    m_decompress_info.scale_num = scale;
+}
+
+#pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+
+inline bool c_jpeg_decompressor::is_complete(void) const
+{
+    return m_decompress_info.output_scanline == m_decompress_info.output_height;
+}
+
+inline c_jpeg_source_decompressor::c_jpeg_source_decompressor(
+    c_jpeg_allocator * allocator,
+    c_jpeg_decompression_source * source) :
+    c_jpeg_decompressor(allocator),
+    m_source(source)
+{
+}
 
 #endif // __JPEG_DECOMPRESSOR_H__

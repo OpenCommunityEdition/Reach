@@ -5623,5 +5623,47 @@
     "unique_bodies": 17699,
     "commit_sha": "39ec713e6cc53a84ba2258e22ad3726b4328a339",
     "worktree_cleaned": true
+  },
+  {
+    "ticket_id": "tu16-wave16-batch-31",
+    "timestamp_utc": "2026-12-28T01:06:36.748087+00:00",
+    "worker": "agy",
+    "cluster": "wave16_batch_31",
+    "clusters": [
+      "render_mesh",
+      "exit_experience_pipe_reader_component",
+      "grade_info_component"
+    ],
+    "allowed_files": [
+      "src/source/omaha/render/render_mesh.cpp",
+      "src/source/interfacelib/exit_experience_pipe_reader_component.cpp",
+      "src/source/interfacelib/grade_info_component.cpp"
+    ],
+    "dry_run": false,
+    "status": "REJECTED",
+    "failed_gate": "VERIFIER_GATE",
+    "reason": "Compile failure: src/source/omaha/render/render_fur.cpp: render_fur.cpp\nsrc\\source\\omaha\\render\\render_fur.cpp(43) : error C2065: '_pass_z_only' : undeclared identifier\nsrc\\source\\omaha\\render\\render_fur.cpp(57) : error C2065: '_pass_first_person_lights' : undeclared identifier\nsrc\\source\\omaha\\render\\render_fur.cpp(57) : error C2051: case expression not ",
+    "touched_files": [
+      "src/source/interfacelib/exit_experience_pipe_reader_component.cpp",
+      "src/source/interfacelib/grade_info_component.cpp",
+      "src/source/omaha/render/render_mesh.cpp"
+    ],
+    "total_cost_usd": 0.0,
+    "worker_num_turns": 1,
+    "duration_ms": 193090,
+    "usage": {
+      "input_tokens": 116021,
+      "output_tokens": 33051,
+      "thinking_tokens": 912,
+      "cache_read_tokens": 186538,
+      "total_tokens": 149072
+    },
+    "conversation_id": "f242a962-af67-4fb0-bd8a-04d1a78a96fe",
+    "baseline_verified_text_bytes": 7684948,
+    "after_verified_text_bytes": 7684948,
+    "net_new_verified_text_bytes": 0,
+    "unique_bodies": 0,
+    "commit_sha": null,
+    "worktree_cleaned": true
   }
 ]

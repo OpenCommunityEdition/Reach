@@ -43,7 +43,7 @@ struct s_subpart;
 struct D3DDevice;
 class c_rasterizer_vertex_buffer;
 
-#ifndef __RENDER_OBJECTS_H__
+#ifdef __RENDER_MESH_IMPLEMENTATION__
 enum e_pass
 {
     _pass_default = 0,

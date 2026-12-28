@@ -2,7 +2,29 @@
 
 #include "interfacelib\grade_info_component.h"
 
+#include "interfacelib\cui_bool_property.h"
+#include "omaha\interface\cui\cui_component_description.h"
+#include "omaha\interface\cui\properties\cui_long_property.h"
+#include "omaha\networking\session\network_session_parameter_types.h"
+
 /* ---------- constants */
+
+enum
+{
+    k_grade_info_component_type_name = 0x00100091,
+    k_grade_info_component_category = 9,
+
+    k_grade_info_property_cookie_count = 0x000E02F9,
+    k_grade_info_property_player_grade = 0x000E04B1,
+    k_grade_info_property_player_sub_grade = 0x000E04F2,
+    k_grade_info_property_grade_name = 0x000E028E,
+    k_grade_info_property_grade_image_index = 0x000E028D,
+    k_grade_info_property_grade_cookie_count = 0x000E019F,
+    k_grade_info_property_next_grade_name = 0x000E0463,
+    k_grade_info_property_next_grade_cookie_count = 0x000E0462,
+    k_grade_info_property_next_grade_remaining_cookie_count = 0x000E0464,
+    k_grade_info_property_is_max_grade = 0x000E0420
+};
 
 /* ---------- definitions */
 
@@ -10,229 +32,244 @@
 
 /* ---------- globals */
 
+static s_cui_object_property_table_entry g_grade_info_component_properties[] =
+{
+    {
+        { k_grade_info_property_cookie_count, _cui_property_type_long, 3, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_grade_info_component, long, &c_grade_info_component::get_cookie_count>,
+        cui_set_scalar_property_by_value<c_grade_info_component, long, &c_grade_info_component::set_cookie_count>
+    },
+    {
+        { k_grade_info_property_player_grade, _cui_property_type_long, 3, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_grade_info_component, c_grade_info_component::t_player_grade_enum, &c_grade_info_component::get_player_grade>,
+        cui_set_scalar_property_by_value<c_grade_info_component, c_grade_info_component::t_player_grade_enum, &c_grade_info_component::set_player_grade>
+    },
+    {
+        { k_grade_info_property_player_sub_grade, _cui_property_type_long, 3, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_grade_info_component, c_grade_info_component::t_player_sub_grade_enum, &c_grade_info_component::get_player_sub_grade>,
+        cui_set_scalar_property_by_value<c_grade_info_component, c_grade_info_component::t_player_sub_grade_enum, &c_grade_info_component::set_player_sub_grade>
+    },
+    {
+        { k_grade_info_property_grade_name, _cui_property_type_string_id, 2, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_grade_info_component, c_cui_string_id, &c_grade_info_component::get_grade_name>,
+        NULL
+    },
+    {
+        { k_grade_info_property_grade_image_index, _cui_property_type_long, 2, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_grade_info_component, long, &c_grade_info_component::get_grade_image_index>,
+        NULL
+    },
+    {
+        { k_grade_info_property_grade_cookie_count, _cui_property_type_long, 2, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_grade_info_component, long, &c_grade_info_component::get_grade_cookie_count>,
+        NULL
+    },
+    {
+        { k_grade_info_property_next_grade_name, _cui_property_type_string_id, 2, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_grade_info_component, c_cui_string_id, &c_grade_info_component::get_next_grade_name>,
+        NULL
+    },
+    {
+        { k_grade_info_property_next_grade_cookie_count, _cui_property_type_long, 2, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_grade_info_component, long, &c_grade_info_component::get_next_grade_cookie_count>,
+        NULL
+    },
+    {
+        { k_grade_info_property_next_grade_remaining_cookie_count, _cui_property_type_long, 2, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_grade_info_component, long, &c_grade_info_component::get_next_grade_remaining_cookie_count>,
+        NULL
+    },
+    {
+        { k_grade_info_property_is_max_grade, _cui_property_type_bool, 2, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_grade_info_component, bool, &c_grade_info_component::is_max_grade>,
+        NULL
+    }
+};
+
+s_cui_component_description const c_cui_class_component_description<c_grade_info_component>::g_instance =
+{
+    NULL,
+    k_grade_info_component_type_name,
+    k_grade_info_component_category,
+    cui_component_create<c_grade_info_component>,
+    cui_component_clone<c_grade_info_component>,
+    cui_component_destroy
+};
+
+c_cui_object_property_table c_cui_class_property_table<c_grade_info_component>::g_instance(
+    g_grade_info_component_properties,
+    sizeof(g_grade_info_component_properties) / sizeof(g_grade_info_component_properties[0]));
+
 /* ---------- public code */
+
+c_grade_info_component::c_grade_info_component(void) :
+    c_cui_object_component(
+        c_cui_class_component_description<c_grade_info_component>::get(),
+        c_cui_class_property_table<c_grade_info_component>::get_instance()),
+    m_cookie_count(NONE),
+    m_player_grade(static_cast<e_player_grade>(k_player_grade_count)),
+    m_player_sub_grade(k_player_sub_grade_count),
+    m_grade_name(NONE),
+    m_grade_image_index(NONE),
+    m_grade_cookie_count(0),
+    m_next_grade_name(NONE),
+    m_next_grade_cookie_count(0)
+{
+}
+
+c_grade_info_component::c_grade_info_component(c_grade_info_component const & other) :
+    c_cui_object_component(other),
+    m_cookie_count(other.m_cookie_count),
+    m_player_grade(other.m_player_grade),
+    m_player_sub_grade(other.m_player_sub_grade),
+    m_is_max_grade(other.m_is_max_grade),
+    m_grade_name(other.m_grade_name),
+    m_grade_image_index(other.m_grade_image_index),
+    m_grade_cookie_count(other.m_grade_cookie_count),
+    m_next_grade_name(other.m_next_grade_name),
+    m_next_grade_cookie_count(other.m_next_grade_cookie_count)
+{
+}
+
+long c_grade_info_component::get_cookie_count(void) const
+{
+    return m_cookie_count;
+}
+
+void c_grade_info_component::set_cookie_count(long cookie_count)
+{
+    m_cookie_count = cookie_count;
+    update_cookie_info();
+}
+
+c_grade_info_component::t_player_grade_enum c_grade_info_component::get_player_grade(void) const
+{
+    return m_player_grade;
+}
+
+void c_grade_info_component::set_player_grade(t_player_grade_enum player_grade)
+{
+    m_player_grade = player_grade;
+    update_cookie_info();
+}
+
+c_grade_info_component::t_player_sub_grade_enum c_grade_info_component::get_player_sub_grade(void) const
+{
+    return m_player_sub_grade;
+}
+
+void c_grade_info_component::set_player_sub_grade(t_player_sub_grade_enum player_sub_grade)
+{
+    m_player_sub_grade = player_sub_grade;
+    update_cookie_info();
+}
+
+c_cui_string_id c_grade_info_component::get_grade_name(void) const
+{
+    return m_grade_name;
+}
+
+long c_grade_info_component::get_grade_image_index(void) const
+{
+    return m_grade_image_index;
+}
+
+long c_grade_info_component::get_grade_cookie_count(void) const
+{
+    return m_grade_cookie_count;
+}
+
+c_cui_string_id c_grade_info_component::get_next_grade_name(void) const
+{
+    return m_next_grade_name;
+}
+
+long c_grade_info_component::get_next_grade_cookie_count(void) const
+{
+    return m_next_grade_cookie_count;
+}
+
+long c_grade_info_component::get_next_grade_remaining_cookie_count(void) const
+{
+    return m_next_grade_cookie_count - m_grade_cookie_count;
+}
+
+bool c_grade_info_component::is_max_grade(void) const
+{
+    return m_is_max_grade;
+}
 
 /* ---------- private code */
 
-/* ---------- reverse engineering */
+void c_grade_info_component::update_cookie_info(void)
+{
+    if (get_mode() == _cui_component_mode_running)
+    {
+        m_is_max_grade = false;
+        m_grade_name = NONE;
+        m_grade_cookie_count = 0;
+        m_next_grade_name = NONE;
+        m_next_grade_cookie_count = 0;
+        m_grade_image_index = NONE;
 
-// private: static struct s_cui_component_description const c_cui_class_component_description<class c_grade_info_component>::g_instance; // "?g_instance@?$c_cui_class_component_description@Vc_grade_info_component@@@@0Us_cui_component_description@@B"
-// private: static class c_cui_object_property_table c_cui_class_property_table<class c_grade_info_component>::g_instance; // "?g_instance@?$c_cui_class_property_table@Vc_grade_info_component@@@@0Vc_cui_object_property_table@@A"
+        if (m_cookie_count != NONE)
+        {
+            m_player_grade = player_rewards_get_grade(m_cookie_count);
+            m_player_sub_grade = player_rewards_get_sub_grade(m_cookie_count);
+        }
 
-// public: c_grade_info_component::c_grade_info_component(void);
-// merged_84AC2818;
-// public: virtual c_grade_info_component::~c_grade_info_component(void);
-// protected: void c_grade_info_component::update_cookie_info(void);
-// public: static class c_cui_object_property_table * c_cui_class_property_table<class c_grade_info_component>::get_instance(void);
-// class c_cui_component * cui_component_create<class c_grade_info_component>(void);
-// class c_cui_component * cui_component_clone<class c_grade_info_component>(class c_cui_component const *);
-// bool cui_get_scalar_property_by_return_value<class c_grade_info_component, long, long & (c_grade_info_component::get_cookie_count::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: long c_grade_info_component::get_cookie_count(void) const;
-// bool cui_set_scalar_property_by_value<class c_grade_info_component, long, void & (c_grade_info_component::set_cookie_count::*)(long)>(void *, long, struct s_cui_property_value const *);
-// public: void c_grade_info_component::set_cookie_count(long);
-// ??$cui_get_scalar_property_by_return_value@Vc_grade_info_component@@V?$c_enum@W4e_player_grade@@D$0?0$0BF@Us_default_enum_string_resolver@@@@$1?get_player_grade@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// public: class c_enum<enum e_player_grade, char, -1, 21, struct s_default_enum_string_resolver> c_grade_info_component::get_player_grade(void) const;
-// bool cui_set_scalar_property_by_value<class c_grade_info_component, class c_enum<enum e_player_grade, char, -1, 21, struct s_default_enum_string_resolver>, void & (c_grade_info_component::set_player_grade::*)(class c_enum<enum e_player_grade, char, -1, 21, struct s_default_enum_string_resolver>)>(void *, long, struct s_cui_property_value const *);
-// public: void c_grade_info_component::set_player_grade(class c_enum<enum e_player_grade, char, -1, 21, struct s_default_enum_string_resolver>);
-// ??$cui_get_scalar_property_by_return_value@Vc_grade_info_component@@V?$c_enum@W4e_player_sub_grade@@D$0?0$04Us_default_enum_string_resolver@@@@$1?get_player_sub_grade@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// public: class c_enum<enum e_player_sub_grade, char, -1, 5, struct s_default_enum_string_resolver> c_grade_info_component::get_player_sub_grade(void) const;
-// bool cui_set_scalar_property_by_value<class c_grade_info_component, class c_enum<enum e_player_sub_grade, char, -1, 5, struct s_default_enum_string_resolver>, void & (c_grade_info_component::set_player_sub_grade::*)(class c_enum<enum e_player_sub_grade, char, -1, 5, struct s_default_enum_string_resolver>)>(void *, long, struct s_cui_property_value const *);
-// public: void c_grade_info_component::set_player_sub_grade(class c_enum<enum e_player_sub_grade, char, -1, 5, struct s_default_enum_string_resolver>);
-// ??$cui_get_scalar_property_by_return_value@Vc_grade_info_component@@Vc_cui_string_id@@$1?get_grade_name@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// public: class c_cui_string_id c_grade_info_component::get_grade_name(void) const;
-// bool cui_get_scalar_property_by_return_value<class c_grade_info_component, long, long & (c_grade_info_component::get_grade_image_index::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: long c_grade_info_component::get_grade_image_index(void) const;
-// bool cui_get_scalar_property_by_return_value<class c_grade_info_component, long, long & (c_grade_info_component::get_grade_cookie_count::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: long c_grade_info_component::get_grade_cookie_count(void) const;
-// ??$cui_get_scalar_property_by_return_value@Vc_grade_info_component@@Vc_cui_string_id@@$1?get_next_grade_name@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// public: class c_cui_string_id c_grade_info_component::get_next_grade_name(void) const;
-// bool cui_get_scalar_property_by_return_value<class c_grade_info_component, long, long & (c_grade_info_component::get_next_grade_cookie_count::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: long c_grade_info_component::get_next_grade_cookie_count(void) const;
-// bool cui_get_scalar_property_by_return_value<class c_grade_info_component, long, long & (c_grade_info_component::get_next_grade_remaining_cookie_count::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: long c_grade_info_component::get_next_grade_remaining_cookie_count(void) const;
-// bool cui_get_scalar_property_by_return_value<class c_grade_info_component, bool, bool & (c_grade_info_component::is_max_grade::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_grade_info_component::is_max_grade(void) const;
-// public: c_grade_info_component::c_grade_info_component(class c_grade_info_component const &);
-// bool cui_property_value_get<enum e_player_grade, char, -1, 21, struct s_default_enum_string_resolver>(struct s_cui_property_value const *, class c_enum<enum e_player_grade, char, -1, 21, struct s_default_enum_string_resolver> *);
-// bool cui_property_value_get<enum e_player_sub_grade, char, -1, 5, struct s_default_enum_string_resolver>(struct s_cui_property_value const *, class c_enum<enum e_player_sub_grade, char, -1, 5, struct s_default_enum_string_resolver> *);
+        if (m_player_grade >= _player_grade_0 &&
+            m_player_grade < k_player_grade_count &&
+            m_player_sub_grade >= _player_sub_grade_0 &&
+            m_player_sub_grade < k_player_sub_grade_count)
+        {
+            s_player_sub_grade_definition current_cookie_definition;
+            s_player_sub_grade_definition next_cookie_definition;
+            bool has_current_grade = player_rewards_get_grade_cookie_definition(
+                m_player_grade,
+                m_player_sub_grade,
+                &current_cookie_definition);
+            bool has_next_grade = player_rewards_get_next_grade_cookie_definition(
+                m_player_grade,
+                m_player_sub_grade,
+                &next_cookie_definition);
+            bool exceeds_max_grade = player_rewards_grade_is_or_exceeds_max_grade(
+                m_player_grade,
+                m_player_sub_grade);
 
-//public: c_grade_info_component::c_grade_info_component(void)
-//{
-//    mangled_ppc("??0c_grade_info_component@@QAA@XZ");
-//};
+            if (has_current_grade)
+            {
+                m_grade_name = current_cookie_definition.name;
+                m_grade_cookie_count = m_cookie_count - current_cookie_definition.cookie_threshold;
+                m_grade_image_index = current_cookie_definition.sprite_index;
 
-//merged_84AC2818
-//{
-//    mangled_ppc("merged_84AC2818");
-//};
-
-//public: virtual c_grade_info_component::~c_grade_info_component(void)
-//{
-//    mangled_ppc("??1c_grade_info_component@@UAA@XZ");
-//};
-
-//protected: void c_grade_info_component::update_cookie_info(void)
-//{
-//    mangled_ppc("?update_cookie_info@c_grade_info_component@@IAAXXZ");
-//};
-
-//public: static class c_cui_object_property_table * c_cui_class_property_table<class c_grade_info_component>::get_instance(void)
-//{
-//    mangled_ppc("?get_instance@?$c_cui_class_property_table@Vc_grade_info_component@@@@SAPAVc_cui_object_property_table@@XZ");
-//};
-
-//class c_cui_component * cui_component_create<class c_grade_info_component>(void)
-//{
-//    mangled_ppc("??$cui_component_create@Vc_grade_info_component@@@@YAPAVc_cui_component@@XZ");
-//};
-
-//class c_cui_component * cui_component_clone<class c_grade_info_component>(class c_cui_component const *)
-//{
-//    mangled_ppc("??$cui_component_clone@Vc_grade_info_component@@@@YAPAVc_cui_component@@PBV0@@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_grade_info_component, long, long & (c_grade_info_component::get_cookie_count::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_grade_info_component@@J$1?get_cookie_count@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: long c_grade_info_component::get_cookie_count(void) const
-//{
-//    mangled_ppc("?get_cookie_count@c_grade_info_component@@QBAJXZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_grade_info_component, long, void & (c_grade_info_component::set_cookie_count::*)(long)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_grade_info_component@@J$1?set_cookie_count@1@QAAXJ@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_grade_info_component::set_cookie_count(long)
-//{
-//    mangled_ppc("?set_cookie_count@c_grade_info_component@@QAAXJ@Z");
-//};
-
-//??$cui_get_scalar_property_by_return_value@Vc_grade_info_component@@V?$c_enum@W4e_player_grade@@D$0?0$0BF@Us_default_enum_string_resolver@@@@$1?get_player_grade@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_grade_info_component@@V?$c_enum@W4e_player_grade@@D$0?0$0BF@Us_default_enum_string_resolver@@@@$1?get_player_grade@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_enum<enum e_player_grade, char, -1, 21, struct s_default_enum_string_resolver> c_grade_info_component::get_player_grade(void) const
-//{
-//    mangled_ppc("?get_player_grade@c_grade_info_component@@QBA?AV?$c_enum@W4e_player_grade@@D$0?0$0BF@Us_default_enum_string_resolver@@@@XZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_grade_info_component, class c_enum<enum e_player_grade, char, -1, 21, struct s_default_enum_string_resolver>, void & (c_grade_info_component::set_player_grade::*)(class c_enum<enum e_player_grade, char, -1, 21, struct s_default_enum_string_resolver>)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_grade_info_component@@V?$c_enum@W4e_player_grade@@D$0?0$0BF@Us_default_enum_string_resolver@@@@$1?set_player_grade@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_grade_info_component::set_player_grade(class c_enum<enum e_player_grade, char, -1, 21, struct s_default_enum_string_resolver>)
-//{
-//    mangled_ppc("?set_player_grade@c_grade_info_component@@QAAXV?$c_enum@W4e_player_grade@@D$0?0$0BF@Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//??$cui_get_scalar_property_by_return_value@Vc_grade_info_component@@V?$c_enum@W4e_player_sub_grade@@D$0?0$04Us_default_enum_string_resolver@@@@$1?get_player_sub_grade@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_grade_info_component@@V?$c_enum@W4e_player_sub_grade@@D$0?0$04Us_default_enum_string_resolver@@@@$1?get_player_sub_grade@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_enum<enum e_player_sub_grade, char, -1, 5, struct s_default_enum_string_resolver> c_grade_info_component::get_player_sub_grade(void) const
-//{
-//    mangled_ppc("?get_player_sub_grade@c_grade_info_component@@QBA?AV?$c_enum@W4e_player_sub_grade@@D$0?0$04Us_default_enum_string_resolver@@@@XZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_grade_info_component, class c_enum<enum e_player_sub_grade, char, -1, 5, struct s_default_enum_string_resolver>, void & (c_grade_info_component::set_player_sub_grade::*)(class c_enum<enum e_player_sub_grade, char, -1, 5, struct s_default_enum_string_resolver>)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_grade_info_component@@V?$c_enum@W4e_player_sub_grade@@D$0?0$04Us_default_enum_string_resolver@@@@$1?set_player_sub_grade@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_grade_info_component::set_player_sub_grade(class c_enum<enum e_player_sub_grade, char, -1, 5, struct s_default_enum_string_resolver>)
-//{
-//    mangled_ppc("?set_player_sub_grade@c_grade_info_component@@QAAXV?$c_enum@W4e_player_sub_grade@@D$0?0$04Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//??$cui_get_scalar_property_by_return_value@Vc_grade_info_component@@Vc_cui_string_id@@$1?get_grade_name@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_grade_info_component@@Vc_cui_string_id@@$1?get_grade_name@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_cui_string_id c_grade_info_component::get_grade_name(void) const
-//{
-//    mangled_ppc("?get_grade_name@c_grade_info_component@@QBA?AVc_cui_string_id@@XZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_grade_info_component, long, long & (c_grade_info_component::get_grade_image_index::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_grade_info_component@@J$1?get_grade_image_index@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: long c_grade_info_component::get_grade_image_index(void) const
-//{
-//    mangled_ppc("?get_grade_image_index@c_grade_info_component@@QBAJXZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_grade_info_component, long, long & (c_grade_info_component::get_grade_cookie_count::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_grade_info_component@@J$1?get_grade_cookie_count@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: long c_grade_info_component::get_grade_cookie_count(void) const
-//{
-//    mangled_ppc("?get_grade_cookie_count@c_grade_info_component@@QBAJXZ");
-//};
-
-//??$cui_get_scalar_property_by_return_value@Vc_grade_info_component@@Vc_cui_string_id@@$1?get_next_grade_name@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_grade_info_component@@Vc_cui_string_id@@$1?get_next_grade_name@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_cui_string_id c_grade_info_component::get_next_grade_name(void) const
-//{
-//    mangled_ppc("?get_next_grade_name@c_grade_info_component@@QBA?AVc_cui_string_id@@XZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_grade_info_component, long, long & (c_grade_info_component::get_next_grade_cookie_count::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_grade_info_component@@J$1?get_next_grade_cookie_count@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: long c_grade_info_component::get_next_grade_cookie_count(void) const
-//{
-//    mangled_ppc("?get_next_grade_cookie_count@c_grade_info_component@@QBAJXZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_grade_info_component, long, long & (c_grade_info_component::get_next_grade_remaining_cookie_count::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_grade_info_component@@J$1?get_next_grade_remaining_cookie_count@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: long c_grade_info_component::get_next_grade_remaining_cookie_count(void) const
-//{
-//    mangled_ppc("?get_next_grade_remaining_cookie_count@c_grade_info_component@@QBAJXZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_grade_info_component, bool, bool & (c_grade_info_component::is_max_grade::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_grade_info_component@@_N$1?is_max_grade@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_grade_info_component::is_max_grade(void) const
-//{
-//    mangled_ppc("?is_max_grade@c_grade_info_component@@QBA_NXZ");
-//};
-
-//public: c_grade_info_component::c_grade_info_component(class c_grade_info_component const &)
-//{
-//    mangled_ppc("??0c_grade_info_component@@QAA@ABV0@@Z");
-//};
-
-//bool cui_property_value_get<enum e_player_grade, char, -1, 21, struct s_default_enum_string_resolver>(struct s_cui_property_value const *, class c_enum<enum e_player_grade, char, -1, 21, struct s_default_enum_string_resolver> *)
-//{
-//    mangled_ppc("??$cui_property_value_get@W4e_player_grade@@D$0?0$0BF@Us_default_enum_string_resolver@@@@YA_NPBUs_cui_property_value@@PAV?$c_enum@W4e_player_grade@@D$0?0$0BF@Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//bool cui_property_value_get<enum e_player_sub_grade, char, -1, 5, struct s_default_enum_string_resolver>(struct s_cui_property_value const *, class c_enum<enum e_player_sub_grade, char, -1, 5, struct s_default_enum_string_resolver> *)
-//{
-//    mangled_ppc("??$cui_property_value_get@W4e_player_sub_grade@@D$0?0$04Us_default_enum_string_resolver@@@@YA_NPBUs_cui_property_value@@PAV?$c_enum@W4e_player_sub_grade@@D$0?0$04Us_default_enum_string_resolver@@@@@Z");
-//};
-
+                if (has_next_grade && !exceeds_max_grade)
+                {
+                    m_next_grade_name = next_cookie_definition.name;
+                    m_next_grade_cookie_count =
+                        next_cookie_definition.cookie_threshold - current_cookie_definition.cookie_threshold;
+                    if (next_cookie_definition.cookie_threshold <= m_cookie_count)
+                    {
+                        m_is_max_grade = true;
+                    }
+                }
+                else
+                {
+                    m_next_grade_name = current_cookie_definition.name;
+                    m_next_grade_cookie_count = m_grade_cookie_count;
+                    m_is_max_grade = true;
+                }
+            }
+        }
+    }
+}

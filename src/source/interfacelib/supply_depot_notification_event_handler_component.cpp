@@ -2,7 +2,22 @@
 
 #include "interfacelib\supply_depot_notification_event_handler_component.h"
 
+#include "foundation\baselib\files\file_path.h"
+#include "interfacelib\cui_global_enum_tables.h"
+#include "omaha\game\player_rewards\player_cookie_purchases.h"
+#include "omaha\interface\c_controller.h"
+#include "omaha\interface\c_player_profile.h"
+#include "omaha\interface\cui\cui_component_description.h"
+#include "omaha\interface\cui\cui_screen_manager.h"
+#include "omaha\interface\cui\cui_update_context.h"
+#include "omaha\interface\cui\properties\cui_long_property.h"
+#include "omaha\interface\user_interface_controller.h"
+#include "omaha\math\integer_math.h"
+#include "omaha\networking\session\network_session_parameter_types.h"
+
 /* ---------- constants */
+
+static long const k_supply_depot_notification_min_delay_ms = 500;
 
 /* ---------- definitions */
 
@@ -10,128 +25,158 @@
 
 /* ---------- globals */
 
+bool g_cui_supply_depot_notification_enabled = true;
+
+template c_cui_component * cui_component_create<c_supply_depot_notification_event_handler_component>(void);
+template c_cui_component * cui_component_clone<c_supply_depot_notification_event_handler_component>(c_cui_component const *);
+
+template bool cui_get_scalar_property_by_return_value<
+    c_supply_depot_notification_event_handler_component,
+    c_supply_depot_notification_event_handler_component::t_controller_index_enum,
+    &c_supply_depot_notification_event_handler_component::get_driving_controller_index>(void const *, long, s_cui_property_value *);
+
+template bool cui_set_scalar_property_by_value<
+    c_supply_depot_notification_event_handler_component,
+    c_supply_depot_notification_event_handler_component::t_controller_index_enum,
+    &c_supply_depot_notification_event_handler_component::set_driving_controller_index>(void *, long, s_cui_property_value const *);
+
+static s_cui_object_property_table_entry g_supply_depot_notification_event_handler_component_properties[] =
+{
+    {
+        { 0x000E01F0, _cui_property_type_long, 3, &g_controller_index_enum_table },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_supply_depot_notification_event_handler_component,
+            c_supply_depot_notification_event_handler_component::t_controller_index_enum,
+            &c_supply_depot_notification_event_handler_component::get_driving_controller_index>,
+        cui_set_scalar_property_by_value<
+            c_supply_depot_notification_event_handler_component,
+            c_supply_depot_notification_event_handler_component::t_controller_index_enum,
+            &c_supply_depot_notification_event_handler_component::set_driving_controller_index>
+    }
+};
+
+s_cui_component_description const c_cui_class_component_description<c_supply_depot_notification_event_handler_component>::g_instance =
+{
+    const_cast<s_cui_component_description *>(c_cui_class_component_description<c_dialog_event_handler_component>::get()),
+    0x00100159,
+    13,
+    &cui_component_create<c_supply_depot_notification_event_handler_component>,
+    &cui_component_clone<c_supply_depot_notification_event_handler_component>,
+    &cui_component_destroy
+};
+
+c_cui_object_property_table c_cui_class_property_table<c_supply_depot_notification_event_handler_component>::g_instance(
+    c_cui_class_property_table<c_dialog_event_handler_component>::get_instance(),
+    g_supply_depot_notification_event_handler_component_properties,
+    sizeof(g_supply_depot_notification_event_handler_component_properties) / sizeof(g_supply_depot_notification_event_handler_component_properties[0]));
+
 /* ---------- public code */
+
+c_supply_depot_notification_event_handler_component::c_supply_depot_notification_event_handler_component(void) :
+    c_dialog_event_handler_component(
+        c_cui_class_component_description<c_supply_depot_notification_event_handler_component>::get(),
+        c_cui_class_property_table<c_supply_depot_notification_event_handler_component>::get_instance()),
+    m_delay_ms(1000),
+    m_last_update_ms(0),
+    m_driving_controller_index(k_no_controller),
+    m_notified(false)
+{
+}
+
+c_supply_depot_notification_event_handler_component::c_supply_depot_notification_event_handler_component(c_supply_depot_notification_event_handler_component const & other) :
+    c_dialog_event_handler_component(other),
+    m_delay_ms(other.m_delay_ms),
+    m_last_update_ms(other.m_last_update_ms),
+    m_driving_controller_index(other.m_driving_controller_index),
+    m_notified(other.m_notified)
+{
+}
+
+c_supply_depot_notification_event_handler_component::t_controller_index_enum c_supply_depot_notification_event_handler_component::get_driving_controller_index(void) const
+{
+    return t_controller_index_enum(m_driving_controller_index);
+}
+
+void c_supply_depot_notification_event_handler_component::set_driving_controller_index(t_controller_index_enum controller_index)
+{
+    m_driving_controller_index = controller_index;
+}
 
 /* ---------- private code */
 
-/* ---------- reverse engineering */
+void c_supply_depot_notification_event_handler_component::do_update(c_cui_update_context * update_context)
+{
+    c_dialog_event_handler_component::do_update(update_context);
 
-// bool g_cui_supply_depot_notification_enabled; // "?g_cui_supply_depot_notification_enabled@@3_NA"
-// private: static struct s_cui_component_description const c_cui_class_component_description<class c_supply_depot_notification_event_handler_component>::g_instance; // "?g_instance@?$c_cui_class_component_description@Vc_supply_depot_notification_event_handler_component@@@@0Us_cui_component_description@@B"
-// private: static class c_cui_object_property_table c_cui_class_property_table<class c_supply_depot_notification_event_handler_component>::g_instance; // "?g_instance@?$c_cui_class_property_table@Vc_supply_depot_notification_event_handler_component@@@@0Vc_cui_object_property_table@@A"
+    if (get_mode() == _cui_component_mode_running)
+    {
+        if (m_last_update_ms == 0)
+        {
+            m_last_update_ms = update_context->get_milliseconds();
+        }
+        long elapsed_ms = update_context->get_milliseconds() - m_last_update_ms;
 
-// public: c_supply_depot_notification_event_handler_component::c_supply_depot_notification_event_handler_component(void);
-// public: virtual class c_cui_string_id c_dialog_event_handler_component::get_dialog_name(void) const;
-// merged_849DE568;
-// public: virtual c_supply_depot_notification_event_handler_component::~c_supply_depot_notification_event_handler_component(void);
-// protected: virtual void c_supply_depot_notification_event_handler_component::do_update(class c_cui_update_context *);
-// public: class c_big_flags<256> c_player_profile_interface::get_notified_purchase_flags(void) const;
-// protected: virtual void c_supply_depot_notification_event_handler_component::do_handle_dialog_result(class c_cui_update_context *, struct s_cui_dialog_result *);
-// public: static class c_cui_object_property_table * c_cui_class_property_table<class c_supply_depot_notification_event_handler_component>::get_instance(void);
-// ??$cui_get_scalar_property_by_return_value@Vc_supply_depot_notification_event_handler_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?get_driving_controller_index@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// public: class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver> c_supply_depot_notification_event_handler_component::get_driving_controller_index(void) const;
-// bool cui_set_scalar_property_by_value<class c_supply_depot_notification_event_handler_component, class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>, void & (c_supply_depot_notification_event_handler_component::set_driving_controller_index::*)(class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>)>(void *, long, struct s_cui_property_value const *);
-// public: void c_supply_depot_notification_event_handler_component::set_driving_controller_index(class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>);
-// bool cui_property_value_get<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>(struct s_cui_property_value const *, class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver> *);
-// public: bool c_enum_no_init<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>::in_range(void) const;
-// public: static struct s_cui_component_description const * c_cui_class_component_description<class c_dialog_event_handler_component>::get(void);
-// class c_cui_component * cui_component_create<class c_supply_depot_notification_event_handler_component>(void);
-// class c_cui_component * cui_component_clone<class c_supply_depot_notification_event_handler_component>(class c_cui_component const *);
-// public: c_supply_depot_notification_event_handler_component::c_supply_depot_notification_event_handler_component(class c_supply_depot_notification_event_handler_component const &);
-// public: static class c_cui_object_property_table * c_cui_class_property_table<class c_dialog_event_handler_component>::get_instance(void);
+        if (!m_notified
+            && m_driving_controller_index >= 0
+            && m_driving_controller_index < k_number_of_controllers
+            && g_cui_supply_depot_notification_enabled)
+        {
+            c_cui_screen_manager * screen_manager = cui_screen_manager_get();
+            if (!screen_manager->get_active_in_category(static_cast<e_window_index>(4), static_cast<e_cui_screen_category>(0))
+                && !screen_manager->get_active_in_category(static_cast<e_window_index>(4), static_cast<e_cui_screen_category>(2))
+                && !screen_manager->get_active_in_category(static_cast<e_window_index>(4), static_cast<e_cui_screen_category>(3))
+                && !screen_manager->get_active_in_category(static_cast<e_window_index>(4), static_cast<e_cui_screen_category>(12))
+                && !screen_manager->get_active_in_category(static_cast<e_window_index>(4), static_cast<e_cui_screen_category>(13)))
+            {
+                m_delay_ms = int_max(m_delay_ms - elapsed_ms, 0);
+                if (m_delay_ms <= 0)
+                {
+                    c_controller_interface * controller = controller_get(m_driving_controller_index);
+                    if (controller->in_use()
+                        && !controller->is_unsigned_in_user()
+                        && !controller->is_guest()
+                        && user_interface_controller_get_signed_in_controller_count() == 1)
+                    {
+                        c_player_profile_interface * profile = controller->get_player_profile_interface_writable();
+                        if (profile)
+                        {
+                            c_big_flags<256> notified_flags;
+                            c_big_flags<256> new_items = profile->get_notified_purchase_flags();
+                            cookie_purchase_item_do_auto_buy(m_driving_controller_index);
+                            if (profile && cookie_purchase_item_test_new_items(
+                                m_driving_controller_index,
+                                new_items,
+                                true,
+                                true,
+                                false,
+                                true,
+                                &notified_flags))
+                            {
+                                notified_flags |= new_items;
+                                profile->set_notified_purchase_flags(notified_flags, true);
+                                if (!new_items.is_clear())
+                                {
+                                    show_dialog(m_driving_controller_index, update_context, 0x00060063);
+                                }
+                            }
+                            m_notified = true;
+                        }
+                    }
+                }
+            }
+            else
+            {
+                m_delay_ms = int_min(k_supply_depot_notification_min_delay_ms, m_delay_ms);
+            }
+        }
 
-//public: c_supply_depot_notification_event_handler_component::c_supply_depot_notification_event_handler_component(void)
-//{
-//    mangled_ppc("??0c_supply_depot_notification_event_handler_component@@QAA@XZ");
-//};
+        m_last_update_ms = update_context->get_milliseconds();
+    }
+}
 
-//public: virtual class c_cui_string_id c_dialog_event_handler_component::get_dialog_name(void) const
-//{
-//    mangled_ppc("?get_dialog_name@c_dialog_event_handler_component@@UBA?AVc_cui_string_id@@XZ");
-//};
-
-//merged_849DE568
-//{
-//    mangled_ppc("merged_849DE568");
-//};
-
-//public: virtual c_supply_depot_notification_event_handler_component::~c_supply_depot_notification_event_handler_component(void)
-//{
-//    mangled_ppc("??1c_supply_depot_notification_event_handler_component@@UAA@XZ");
-//};
-
-//protected: virtual void c_supply_depot_notification_event_handler_component::do_update(class c_cui_update_context *)
-//{
-//    mangled_ppc("?do_update@c_supply_depot_notification_event_handler_component@@MAAXPAVc_cui_update_context@@@Z");
-//};
-
-//public: class c_big_flags<256> c_player_profile_interface::get_notified_purchase_flags(void) const
-//{
-//    mangled_ppc("?get_notified_purchase_flags@c_player_profile_interface@@QBA?AV?$c_big_flags@$0BAA@@@XZ");
-//};
-
-//protected: virtual void c_supply_depot_notification_event_handler_component::do_handle_dialog_result(class c_cui_update_context *, struct s_cui_dialog_result *)
-//{
-//    mangled_ppc("?do_handle_dialog_result@c_supply_depot_notification_event_handler_component@@MAAXPAVc_cui_update_context@@PAUs_cui_dialog_result@@@Z");
-//};
-
-//public: static class c_cui_object_property_table * c_cui_class_property_table<class c_supply_depot_notification_event_handler_component>::get_instance(void)
-//{
-//    mangled_ppc("?get_instance@?$c_cui_class_property_table@Vc_supply_depot_notification_event_handler_component@@@@SAPAVc_cui_object_property_table@@XZ");
-//};
-
-//??$cui_get_scalar_property_by_return_value@Vc_supply_depot_notification_event_handler_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?get_driving_controller_index@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_supply_depot_notification_event_handler_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?get_driving_controller_index@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver> c_supply_depot_notification_event_handler_component::get_driving_controller_index(void) const
-//{
-//    mangled_ppc("?get_driving_controller_index@c_supply_depot_notification_event_handler_component@@QBA?AV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@XZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_supply_depot_notification_event_handler_component, class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>, void & (c_supply_depot_notification_event_handler_component::set_driving_controller_index::*)(class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_supply_depot_notification_event_handler_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?set_driving_controller_index@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_supply_depot_notification_event_handler_component::set_driving_controller_index(class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>)
-//{
-//    mangled_ppc("?set_driving_controller_index@c_supply_depot_notification_event_handler_component@@QAAXV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//bool cui_property_value_get<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>(struct s_cui_property_value const *, class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver> *)
-//{
-//    mangled_ppc("??$cui_property_value_get@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@YA_NPBUs_cui_property_value@@PAV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//public: bool c_enum_no_init<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>::in_range(void) const
-//{
-//    mangled_ppc("?in_range@?$c_enum_no_init@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@QBA_NXZ");
-//};
-
-//public: static struct s_cui_component_description const * c_cui_class_component_description<class c_dialog_event_handler_component>::get(void)
-//{
-//    mangled_ppc("?get@?$c_cui_class_component_description@Vc_dialog_event_handler_component@@@@SAPBUs_cui_component_description@@XZ");
-//};
-
-//class c_cui_component * cui_component_create<class c_supply_depot_notification_event_handler_component>(void)
-//{
-//    mangled_ppc("??$cui_component_create@Vc_supply_depot_notification_event_handler_component@@@@YAPAVc_cui_component@@XZ");
-//};
-
-//class c_cui_component * cui_component_clone<class c_supply_depot_notification_event_handler_component>(class c_cui_component const *)
-//{
-//    mangled_ppc("??$cui_component_clone@Vc_supply_depot_notification_event_handler_component@@@@YAPAVc_cui_component@@PBV0@@Z");
-//};
-
-//public: c_supply_depot_notification_event_handler_component::c_supply_depot_notification_event_handler_component(class c_supply_depot_notification_event_handler_component const &)
-//{
-//    mangled_ppc("??0c_supply_depot_notification_event_handler_component@@QAA@ABV0@@Z");
-//};
-
-//public: static class c_cui_object_property_table * c_cui_class_property_table<class c_dialog_event_handler_component>::get_instance(void)
-//{
-//    mangled_ppc("?get_instance@?$c_cui_class_property_table@Vc_dialog_event_handler_component@@@@SAPAVc_cui_object_property_table@@XZ");
-//};
-
+void c_supply_depot_notification_event_handler_component::do_handle_dialog_result(
+    c_cui_update_context * update_context,
+    s_cui_dialog_result * dialog_result)
+{
+}

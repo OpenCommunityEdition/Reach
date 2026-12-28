@@ -102,7 +102,10 @@ public:
     c_cui_static_vector(c_cui_static_vector const & other)
     {
         m_count = 0;
-        *this = other;
+        for (t_element const * element = other.begin(); element != other.end(); ++element)
+        {
+            push_back(*element);
+        }
     }
 
     ~c_cui_static_vector(void)

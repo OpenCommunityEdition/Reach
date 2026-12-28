@@ -15,9 +15,17 @@ enum e_content_task_type
     _content_task_rename = 8,
 };
 
+enum e_content_open_close_async_configuration_flag
+{
+    _content_open_close_async_configuration_flag_dlc = 0,
+    k_content_open_close_async_configuration_flag_count = 1,
+};
+
 /* ---------- definitions */
 
 struct s_content_task_private_data;
+struct s_content_item_platform_handle;
+class c_synchronized_int32;
 
 class c_overlapped_task;
 
@@ -50,6 +58,7 @@ class c_content_task
 public:
     c_content_task(void);
     virtual ~c_content_task(void);
+    bool in_progress(void) const;
     bool is_complete(void) const;
     bool is_complete_and_succeeded(void) const;
     e_controller_index get_controller_index(void) const;

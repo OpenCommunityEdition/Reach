@@ -2,7 +2,25 @@
 
 #include "interfacelib\cancel_active_transfer_component.h"
 
+#include "core\corelib\cseries\cseries_events.h"
+#include "interfacelib\active_transfer_data_component.h"
+#include "interfacelib\dialog_event_handler_component.h"
+#include "omaha\interface\components\input_event_component.h"
+#include "omaha\interface\cui\cui_component_description.h"
+#include "omaha\interface\cui\properties\cui_long_property.h"
+#include "omaha\networking\online\files\online_file_transfer_manager.h"
+#include "omaha\networking\session\network_session_parameter_types.h"
+
 /* ---------- constants */
+
+enum
+{
+    k_cancel_active_transfer_component_type_name = 0x0010001B,
+    k_cancel_active_transfer_component_category = 9,
+    k_cancel_active_transfer_property_data = 0x000E000B,
+    k_cancel_active_transfer_property_item_index = 0x000E034B,
+    k_cancel_active_transfer_dialog_name = 0x00060065,
+};
 
 /* ---------- definitions */
 
@@ -10,115 +28,92 @@
 
 /* ---------- globals */
 
+static s_cui_object_property_table_entry g_cancel_active_transfer_component_properties[] =
+{
+    {
+        { k_cancel_active_transfer_property_data, _cui_property_type_component_ptr, 3, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_cancel_active_transfer_component, c_active_transfer_data_component *, &c_cancel_active_transfer_component::get_data>,
+        cui_set_scalar_property_by_value<c_cancel_active_transfer_component, c_active_transfer_data_component *, &c_cancel_active_transfer_component::set_data>,
+    },
+    {
+        { k_cancel_active_transfer_property_item_index, _cui_property_type_long, 3, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_cancel_active_transfer_component, long, &c_cancel_active_transfer_component::get_item_index>,
+        cui_set_scalar_property_by_value<c_cancel_active_transfer_component, long, &c_cancel_active_transfer_component::set_item_index>,
+    },
+};
+
+s_cui_component_description const c_cui_class_component_description<c_cancel_active_transfer_component>::g_instance =
+{
+    const_cast<s_cui_component_description *>(c_cui_class_component_description<c_event_handler_component>::get()),
+    k_cancel_active_transfer_component_type_name,
+    k_cancel_active_transfer_component_category,
+    &cui_component_create<c_cancel_active_transfer_component>,
+    &cui_component_clone<c_cancel_active_transfer_component>,
+    &cui_component_destroy,
+};
+
+c_cui_object_property_table c_cui_class_property_table<c_cancel_active_transfer_component>::g_instance(
+    c_cui_class_property_table<c_event_handler_component>::get_instance(),
+    g_cancel_active_transfer_component_properties,
+    sizeof(g_cancel_active_transfer_component_properties) / sizeof(g_cancel_active_transfer_component_properties[0]));
+
 /* ---------- public code */
+
+c_cancel_active_transfer_component::c_cancel_active_transfer_component(void) :
+    c_event_handler_component(
+        c_cui_class_component_description<c_cancel_active_transfer_component>::get(),
+        c_cui_class_property_table<c_cancel_active_transfer_component>::get_instance()),
+    m_data(NULL),
+    m_item_index(-1),
+    m_transfer(),
+    m_dialog_reference()
+{
+}
+
+c_cancel_active_transfer_component::c_cancel_active_transfer_component(c_cancel_active_transfer_component const & other) :
+    c_event_handler_component(other),
+    m_data(other.m_data),
+    m_item_index(other.m_item_index),
+    m_transfer(other.m_transfer),
+    m_dialog_reference(other.m_dialog_reference)
+{
+}
 
 /* ---------- private code */
 
-/* ---------- reverse engineering */
+void c_cancel_active_transfer_component::do_update(c_cui_update_context * update_context)
+{
+    c_event_handler_component::do_update(update_context);
+    s_cui_dialog_result dialog_result;
+    if (m_dialog_reference.get_result(&dialog_result) && dialog_result.selection_index == 0)
+    {
+        online_file_transfer_manager_delete_transfer(&m_transfer);
+    }
+}
 
-// private: static struct s_cui_component_description const c_cui_class_component_description<class c_cancel_active_transfer_component>::g_instance; // "?g_instance@?$c_cui_class_component_description@Vc_cancel_active_transfer_component@@@@0Us_cui_component_description@@B"
-// private: static class c_cui_object_property_table c_cui_class_property_table<class c_cancel_active_transfer_component>::g_instance; // "?g_instance@?$c_cui_class_property_table@Vc_cancel_active_transfer_component@@@@0Vc_cui_object_property_table@@A"
-
-// public: c_cancel_active_transfer_component::c_cancel_active_transfer_component(void);
-// merged_84A5A5B8;
-// public: virtual c_cancel_active_transfer_component::~c_cancel_active_transfer_component(void);
-// protected: virtual void c_cancel_active_transfer_component::do_update(class c_cui_update_context *);
-// protected: virtual void c_cancel_active_transfer_component::do_handle_event(class c_cui_update_context *, class c_event_component *);
-// public: static class c_cui_object_property_table * c_cui_class_property_table<class c_cancel_active_transfer_component>::get_instance(void);
-// bool cui_get_scalar_property_by_return_value<class c_cancel_active_transfer_component, class c_active_transfer_data_component *, class c_active_transfer_data_component *& (c_cancel_active_transfer_component::get_data::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: class c_active_transfer_data_component * c_cancel_active_transfer_component::get_data(void) const;
-// bool cui_set_scalar_property_by_value<class c_cancel_active_transfer_component, class c_active_transfer_data_component *, void & (c_cancel_active_transfer_component::set_data::*)(class c_active_transfer_data_component *)>(void *, long, struct s_cui_property_value const *);
-// public: void c_cancel_active_transfer_component::set_data(class c_active_transfer_data_component *);
-// bool cui_get_scalar_property_by_return_value<class c_cancel_active_transfer_component, long, long & (c_cancel_active_transfer_component::get_item_index::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: long c_cancel_active_transfer_component::get_item_index(void) const;
-// bool cui_set_scalar_property_by_value<class c_cancel_active_transfer_component, long, void & (c_cancel_active_transfer_component::set_item_index::*)(long)>(void *, long, struct s_cui_property_value const *);
-// public: void c_cancel_active_transfer_component::set_item_index(long);
-// class c_cui_component * cui_component_create<class c_cancel_active_transfer_component>(void);
-// class c_cui_component * cui_component_clone<class c_cancel_active_transfer_component>(class c_cui_component const *);
-// public: c_cancel_active_transfer_component::c_cancel_active_transfer_component(class c_cancel_active_transfer_component const &);
-
-//public: c_cancel_active_transfer_component::c_cancel_active_transfer_component(void)
-//{
-//    mangled_ppc("??0c_cancel_active_transfer_component@@QAA@XZ");
-//};
-
-//merged_84A5A5B8
-//{
-//    mangled_ppc("merged_84A5A5B8");
-//};
-
-//public: virtual c_cancel_active_transfer_component::~c_cancel_active_transfer_component(void)
-//{
-//    mangled_ppc("??1c_cancel_active_transfer_component@@UAA@XZ");
-//};
-
-//protected: virtual void c_cancel_active_transfer_component::do_update(class c_cui_update_context *)
-//{
-//    mangled_ppc("?do_update@c_cancel_active_transfer_component@@MAAXPAVc_cui_update_context@@@Z");
-//};
-
-//protected: virtual void c_cancel_active_transfer_component::do_handle_event(class c_cui_update_context *, class c_event_component *)
-//{
-//    mangled_ppc("?do_handle_event@c_cancel_active_transfer_component@@MAAXPAVc_cui_update_context@@PAVc_event_component@@@Z");
-//};
-
-//public: static class c_cui_object_property_table * c_cui_class_property_table<class c_cancel_active_transfer_component>::get_instance(void)
-//{
-//    mangled_ppc("?get_instance@?$c_cui_class_property_table@Vc_cancel_active_transfer_component@@@@SAPAVc_cui_object_property_table@@XZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_cancel_active_transfer_component, class c_active_transfer_data_component *, class c_active_transfer_data_component *& (c_cancel_active_transfer_component::get_data::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_cancel_active_transfer_component@@PAVc_active_transfer_data_component@@$1?get_data@1@QBAPAV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_active_transfer_data_component * c_cancel_active_transfer_component::get_data(void) const
-//{
-//    mangled_ppc("?get_data@c_cancel_active_transfer_component@@QBAPAVc_active_transfer_data_component@@XZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_cancel_active_transfer_component, class c_active_transfer_data_component *, void & (c_cancel_active_transfer_component::set_data::*)(class c_active_transfer_data_component *)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_cancel_active_transfer_component@@PAVc_active_transfer_data_component@@$1?set_data@1@QAAXPAV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_cancel_active_transfer_component::set_data(class c_active_transfer_data_component *)
-//{
-//    mangled_ppc("?set_data@c_cancel_active_transfer_component@@QAAXPAVc_active_transfer_data_component@@@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_cancel_active_transfer_component, long, long & (c_cancel_active_transfer_component::get_item_index::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_cancel_active_transfer_component@@J$1?get_item_index@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: long c_cancel_active_transfer_component::get_item_index(void) const
-//{
-//    mangled_ppc("?get_item_index@c_cancel_active_transfer_component@@QBAJXZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_cancel_active_transfer_component, long, void & (c_cancel_active_transfer_component::set_item_index::*)(long)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_cancel_active_transfer_component@@J$1?set_item_index@1@QAAXJ@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_cancel_active_transfer_component::set_item_index(long)
-//{
-//    mangled_ppc("?set_item_index@c_cancel_active_transfer_component@@QAAXJ@Z");
-//};
-
-//class c_cui_component * cui_component_create<class c_cancel_active_transfer_component>(void)
-//{
-//    mangled_ppc("??$cui_component_create@Vc_cancel_active_transfer_component@@@@YAPAVc_cui_component@@XZ");
-//};
-
-//class c_cui_component * cui_component_clone<class c_cancel_active_transfer_component>(class c_cui_component const *)
-//{
-//    mangled_ppc("??$cui_component_clone@Vc_cancel_active_transfer_component@@@@YAPAVc_cui_component@@PBV0@@Z");
-//};
-
-//public: c_cancel_active_transfer_component::c_cancel_active_transfer_component(class c_cancel_active_transfer_component const &)
-//{
-//    mangled_ppc("??0c_cancel_active_transfer_component@@QAA@ABV0@@Z");
-//};
-
+void c_cancel_active_transfer_component::do_handle_event(c_cui_update_context * update_context, c_event_component * event)
+{
+    c_input_event_component const * input_event = cui_dynamic_cast<c_input_event_component const *>(event);
+    if (input_event != NULL &&
+        !m_dialog_reference.is_valid() &&
+        m_data != NULL &&
+        m_item_index >= 0 &&
+        m_item_index < m_data->get_item_count())
+    {
+        m_transfer = m_data->get_item(m_item_index);
+        if (m_transfer.is_valid())
+        {
+            cui_dialog_reference_create(
+                &m_dialog_reference,
+                update_context,
+                input_event->get_controller_index(),
+                k_cancel_active_transfer_dialog_name);
+        }
+        else
+        {
+            generate_event(_event_warning, "cui:cancel_active_transfer_component: transfer invalid; ignoring");
+        }
+    }
+}

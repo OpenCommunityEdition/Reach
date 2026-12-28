@@ -98,6 +98,16 @@ void cui_property_value_set(
     *reinterpret_cast<long *>(property_value->storage) = flags_value.get_unsafe();
 }
 
+template<typename t_enum, typename t_storage, t_storage k_max, typename t_string_resolver>
+void cui_property_value_set(
+    s_cui_property_value * property_value,
+    c_flags<t_enum, t_storage, k_max, t_string_resolver> const & flags_value)
+{
+    assert_tag_debug_untracked_jul_11_2011(315, property_value);
+    property_value->type = _cui_property_type_long;
+    *reinterpret_cast<long *>(property_value->storage) = flags_value.get_unsafe();
+}
+
 extern void cui_property_value_set(s_cui_property_value * property_value, short value);
 extern void cui_property_value_set(s_cui_property_value * property_value, unsigned long value);
 

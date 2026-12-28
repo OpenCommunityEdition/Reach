@@ -89,6 +89,13 @@ public:
         memset(m_results, 0, sizeof(m_results));
     }
 
+    c_verify_strings_task(c_verify_strings_task const & other) :
+        c_verify_strings_task_base(other),
+        m_strings(other.m_strings)
+    {
+        memset(m_results, 0, sizeof(m_results));
+    }
+
     void initialize(e_language language, wchar_t const ** strings, long string_count)
     {
         assert_tag_debug_untracked_jul_11_2011(347, strings);

@@ -89,7 +89,8 @@ struct s_safe_bounds
 struct s_owned_content_item
 {
     s_owned_content_item(void);
-    __declspec(align(8)) s_player_identifier owner;
+    s_owned_content_item(e_controller_index controller_index, s_content_item_platform_handle const & platform_handle);
+    s_player_identifier owner;
     s_content_item_platform_handle platform_handle;
 };
 
@@ -98,6 +99,8 @@ union real_point3d;
 struct real_matrix4x3;
 struct rasterizer_vertex_transparent;
 enum e_alpha_blend_mode;
+struct s_content_enumeration_result;
+extern void user_interface_content_broadcast_addition_change(e_controller_index controller_index, s_content_enumeration_result const & result);
 
 class c_rasterizer_dynamic_geometry
 {

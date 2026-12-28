@@ -1,0 +1,216 @@
+{
+  "cluster": "cancel_active_transfer_component",
+  "description": "source/interfacelib/cancel_active_transfer_component.cpp (29 functions, 4,232B .text)",
+  "tus": [
+    "src/source/interfacelib/cancel_active_transfer_component.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/cancel_active_transfer_component.h",
+    "src/source/omaha/networking/online/files/online_file_transfer_manager.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_cancel_active_transfer_component",
+      "symbol": "??0c_cancel_active_transfer_component@@QAA@XZ",
+      "rva": "0x84A5A530",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/cancel_active_transfer_component.cpp"
+    },
+    {
+      "name": "merged_84A5A5B8",
+      "symbol": "merged_84A5A5B8",
+      "rva": "0x84A5A5B8",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/cancel_active_transfer_component.cpp"
+    },
+    {
+      "name": "1c_cancel_active_transfer_component",
+      "symbol": "??1c_cancel_active_transfer_component@@UAA@XZ",
+      "rva": "0x84A5A600",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/cancel_active_transfer_component.cpp"
+    },
+    {
+      "name": "do_update@c_cancel_active_transfer_component",
+      "symbol": "?do_update@c_cancel_active_transfer_component@@MAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x84A5A638",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/cancel_active_transfer_component.cpp"
+    },
+    {
+      "name": "do_handle_event@c_cancel_active_transfer_component",
+      "symbol": "?do_handle_event@c_cancel_active_transfer_component@@MAAXPAVc_cui_update_context@@PAVc_event_component@@@Z",
+      "rva": "0x84A5A6A8",
+      "size_bytes": 384,
+      "tu_file": "src/source/interfacelib/cancel_active_transfer_component.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_cancel_active_transfer_component",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_cancel_active_transfer_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84A5A828",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/cancel_active_transfer_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_cancel_active_transfer_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_cancel_active_transfer_component@@PAVc_active_transfer_data_component@@$1?get_data@1@QBAPAV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A5A838",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/cancel_active_transfer_component.cpp"
+    },
+    {
+      "name": "get_data@c_cancel_active_transfer_component",
+      "symbol": "?get_data@c_cancel_active_transfer_component@@QBAPAVc_active_transfer_data_component@@XZ",
+      "rva": "0x84A5A880",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/cancel_active_transfer_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_cancel_active_transfer_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_cancel_active_transfer_component@@PAVc_active_transfer_data_component@@$1?set_data@1@QAAXPAV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A5A890",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/cancel_active_transfer_component.cpp"
+    },
+    {
+      "name": "set_data@c_cancel_active_transfer_component",
+      "symbol": "?set_data@c_cancel_active_transfer_component@@QAAXPAVc_active_transfer_data_component@@@Z",
+      "rva": "0x84A5A8F8",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/cancel_active_transfer_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_cancel_active_transfer_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_cancel_active_transfer_component@@J$1?get_item_index@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A5A910",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/cancel_active_transfer_component.cpp"
+    },
+    {
+      "name": "get_item_index@c_cancel_active_transfer_component",
+      "symbol": "?get_item_index@c_cancel_active_transfer_component@@QBAJXZ",
+      "rva": "0x84A5A958",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/cancel_active_transfer_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_cancel_active_transfer_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_cancel_active_transfer_component@@J$1?set_item_index@1@QAAXJ@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A5A968",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/cancel_active_transfer_component.cpp"
+    },
+    {
+      "name": "set_item_index@c_cancel_active_transfer_component",
+      "symbol": "?set_item_index@c_cancel_active_transfer_component@@QAAXJ@Z",
+      "rva": "0x84A5A9D0",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/cancel_active_transfer_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_cancel_active_transfer_component",
+      "symbol": "??$cui_component_create@Vc_cancel_active_transfer_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84A5A9E8",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/cancel_active_transfer_component.cpp"
+    },
+    {
+      "name": "$cui_component_clone@Vc_cancel_active_transfer_component",
+      "symbol": "??$cui_component_clone@Vc_cancel_active_transfer_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84A5AA48",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/cancel_active_transfer_component.cpp"
+    },
+    {
+      "name": "0c_cancel_active_transfer_component",
+      "symbol": "??0c_cancel_active_transfer_component@@QAA@ABV0@@Z",
+      "rva": "0x84A5AAB0",
+      "size_bytes": 144,
+      "tu_file": "src/source/interfacelib/cancel_active_transfer_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x8505F3D0",
+      "size_bytes": 160,
+      "tu_file": "src/source/interfacelib/cancel_active_transfer_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x8505F470",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/cancel_active_transfer_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x8505F4A0",
+      "size_bytes": 480,
+      "tu_file": "src/source/interfacelib/cancel_active_transfer_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x8505F680",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/cancel_active_transfer_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x8505F698",
+      "size_bytes": 896,
+      "tu_file": "src/source/interfacelib/cancel_active_transfer_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x8505FA18",
+      "size_bytes": 304,
+      "tu_file": "src/source/interfacelib/cancel_active_transfer_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x8505FB48",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/cancel_active_transfer_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x8505FB60",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/cancel_active_transfer_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x8505FBD0",
+      "size_bytes": 200,
+      "tu_file": "src/source/interfacelib/cancel_active_transfer_component.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x8505FC98",
+      "size_bytes": 224,
+      "tu_file": "src/source/interfacelib/cancel_active_transfer_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_component_description@Vc_cancel_active_transfer_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_component_description@Vc_cancel_active_transfer_component@@@@0Us_cui_component_description@@B@@YAXXZ",
+      "rva": "0x8505FD78",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/cancel_active_transfer_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_cancel_active_transfer_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_cancel_active_transfer_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x8505FE00",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/cancel_active_transfer_component.cpp"
+    }
+  ]
+}

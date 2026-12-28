@@ -110,6 +110,80 @@ inline void cui_component_start_or_restart_animation(
     assert_decomp(component, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/cui/animation/cui_component_animation.h", 85);
     cui_component_start_or_restart_animation_at(component, animation_name, component->get_milliseconds(), allow_looping, auto_stop, recursive);
 }
+
+template<typename t_predicate>
+void cui_component_start_animation_at(
+    c_cui_widget * component,
+    long animation_name,
+    unsigned long start_milliseconds,
+    bool allow_looping,
+    bool auto_stop,
+    t_predicate predicate)
+{
+    assert_decomp(component, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/cui/animation/cui_component_animation.h", 100);
+    cui_component_start_animation_at(component, animation_name, start_milliseconds, allow_looping, auto_stop, false);
+    for (c_cui_widget * child = component->get_first_child_widget();
+         child != 0;
+         child = component->get_next_child_widget(child))
+    {
+        if (predicate(child))
+        {
+            cui_component_start_animation_at(child, animation_name, start_milliseconds, allow_looping, auto_stop, predicate);
+        }
+    }
+}
+
+template<typename t_predicate>
+void cui_component_start_animation(
+    c_cui_widget * component,
+    long animation_name,
+    bool allow_looping,
+    bool auto_stop,
+    t_predicate predicate)
+{
+    assert_decomp(component, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/cui/animation/cui_component_animation.h", 171);
+    cui_component_start_animation_at(component, animation_name, component->get_milliseconds(), allow_looping, auto_stop, predicate);
+}
+
+template<typename t_predicate>
+void cui_component_finish_animation(
+    c_cui_widget * component,
+    long animation_name,
+    bool allow_looping,
+    bool auto_stop,
+    t_predicate predicate)
+{
+    assert_decomp(component, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/cui/animation/cui_component_animation.h", 213);
+    cui_component_finish_animation(component, animation_name, allow_looping, auto_stop, false);
+    for (c_cui_widget * child = component->get_first_child_widget();
+         child != 0;
+         child = component->get_next_child_widget(child))
+    {
+        if (predicate(child))
+        {
+            cui_component_finish_animation(child, animation_name, allow_looping, auto_stop, predicate);
+        }
+    }
+}
+
+template<typename t_predicate>
+void cui_component_stop_animation(
+    c_cui_widget * component,
+    long animation_name,
+    t_predicate predicate)
+{
+    assert_decomp(component, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/cui/animation/cui_component_animation.h", 233);
+    cui_component_stop_animation(component, animation_name, false);
+    for (c_cui_widget * child = component->get_first_child_widget();
+         child != 0;
+         child = component->get_next_child_widget(child))
+    {
+        if (predicate(child))
+        {
+            cui_component_stop_animation(child, animation_name, predicate);
+        }
+    }
+}
 #endif
 
 #endif // __CUI_COMPONENT_ANIMATION_H__

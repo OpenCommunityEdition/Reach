@@ -15,7 +15,11 @@
 
 struct s_online_file_summary_listing_entry
 {
+    union
+    {
     unsigned char unknown0[8]; // 0x0
+        unsigned __int64 share_id;
+    };
     long screenshot_count; // 0x8
     long film_count; // 0xC
     long game_variant_count; // 0x10
@@ -69,4 +73,5 @@ private:
 /* ---------- public code */
 
 #endif // __ONLINE_FILE_SUMMARY_LISTING_H__
+
 

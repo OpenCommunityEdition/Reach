@@ -105,6 +105,7 @@ public:
     void set_event_type(e_event_type event_type);
     void set_controller_index(e_controller_index controller_index);
     void set_controller_component(e_controller_component component);
+    void set_input_value(short value);
 
 private:
     enum e_flags

@@ -4,6 +4,7 @@
 
 /* ---------- headers */
 
+#include "omaha\interface\cui\cui_input_event.h"
 #include "omaha\interface\cui\cui_screen_reference.h"
 
 /* ---------- constants */
@@ -16,6 +17,16 @@ class c_cui_update_context;
 enum e_controller_index;
 struct s_cui_screen_parameters;
 struct s_cui_dialog_result;
+
+struct s_cui_dialog_result
+{
+    s_cui_dialog_result(void);
+
+    long dialog_name;
+    c_cui_input_event selection_event;
+    long selection_index;
+    long selection_value;
+};
 
 struct s_cui_dialog_parameters
 {

@@ -1,8 +1,43 @@
 /* ---------- headers */
 
-#include "interfacelib\change_content_item_description_component.h"
+#define __WRAPPED_ARRAYS_H_USE_FORWARD_SLASH__
+
+#include <xtl.h>
+
+#include "omaha\interface\components\change_content_item_description_component.h"
+
+#include "core\corelib\cseries\cseries_events.h"
+#include "omaha\interface\c_controller.h"
+#include "omaha\interface\content\user_interface_content.h"
+#include "omaha\interface\cui\properties\cui_component_ptr_property.h"
+#include "omaha\interface\cui\properties\cui_const_wchar_ptr_property.h"
+#include "omaha\interface\cui\properties\cui_long_property.h"
+#include "omaha\interface\user_interface_error_manager.h"
+#include "omaha\interface\user_interface_utilities.h"
+#include "omaha\networking\session\network_session_parameter_types.h"
 
 /* ---------- constants */
+
+enum
+{
+    k_change_content_item_description_component_type_name = 0x0010001F,
+    k_change_content_item_description_component_category = 9,
+
+    k_change_content_item_description_property_content_item_full_data = 0x000E0128,
+    k_change_content_item_description_property_item_index = 0x000E034B,
+    k_change_content_item_description_property_display_description = 0x000E01EA,
+    k_change_content_item_description_property_result_event_component = 0x000E0545,
+
+    k_change_content_item_description_in_progress_title = 0x00020102,
+    k_change_content_item_description_in_progress_message = 0x00020103,
+
+    k_change_content_item_description_error_temp_or_guest_profile = 0x000400A5,
+    k_change_content_item_description_error_success = 0x000400D6,
+    k_change_content_item_description_error_failure = 0x000400D7,
+
+    k_change_content_item_description_event_success = 0x0008009F,
+    k_change_content_item_description_event_failure = 0x000800A0,
+};
 
 /* ---------- definitions */
 
@@ -10,458 +45,212 @@
 
 /* ---------- globals */
 
+static s_cui_object_property_table_entry g_change_content_item_description_component_properties[] =
+{
+    {
+        { k_change_content_item_description_property_content_item_full_data, _cui_property_type_component_ptr, 3, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_change_content_item_description_component, c_content_item_full_data_component *, &c_change_content_item_description_component::get_content_item_full_data>,
+        cui_set_scalar_property_by_value<c_change_content_item_description_component, c_content_item_full_data_component *, &c_change_content_item_description_component::set_content_item_full_data>
+    },
+    {
+        { k_change_content_item_description_property_item_index, _cui_property_type_long, 3, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_change_content_item_description_component, long, &c_change_content_item_description_component::get_item_index>,
+        cui_set_scalar_property_by_value<c_change_content_item_description_component, long, &c_change_content_item_description_component::set_item_index>
+    },
+    {
+        { k_change_content_item_description_property_display_description, _cui_property_type_const_wchar_ptr, 3, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_change_content_item_description_component, wchar_t const *, &c_change_content_item_description_component::get_display_description>,
+        cui_set_scalar_property_by_value<c_change_content_item_description_component, wchar_t const *, &c_change_content_item_description_component::set_display_description>
+    },
+    {
+        { k_change_content_item_description_property_result_event_component, _cui_property_type_component_ptr, 2, NULL },
+        NULL,
+        cui_try_get_scalar_property_by_out_pointer<c_change_content_item_description_component, c_input_event_component *, &c_change_content_item_description_component::get_result_event_component>,
+        NULL
+    },
+};
+
+s_cui_component_description const c_cui_class_component_description<c_change_content_item_description_component>::g_instance =
+{
+    const_cast<s_cui_component_description *>(c_cui_class_component_description<c_event_handler_component>::get()),
+    k_change_content_item_description_component_type_name,
+    k_change_content_item_description_component_category,
+    cui_component_create<c_change_content_item_description_component>,
+    cui_component_clone<c_change_content_item_description_component>,
+    cui_component_destroy
+};
+
+c_cui_object_property_table c_cui_class_property_table<c_change_content_item_description_component>::g_instance(
+    c_cui_class_property_table<c_event_handler_component>::get_instance(),
+    g_change_content_item_description_component_properties,
+    sizeof(g_change_content_item_description_component_properties) / sizeof(g_change_content_item_description_component_properties[0]));
+
 /* ---------- public code */
+
+c_change_content_item_description_component::c_change_content_item_description_component(void) :
+    c_event_handler_component(
+        c_cui_class_component_description<c_change_content_item_description_component>::get(),
+        c_cui_class_property_table<c_change_content_item_description_component>::get_instance()),
+    m_content_item_full_data(NULL),
+    m_item_index(-1),
+    m_display_description(),
+    m_result_event_component(),
+    m_platform_handle(),
+    m_cancel(),
+    m_open_close_task_data(),
+    m_async_task(),
+    m_in_progress_reference()
+{
+}
+
+c_change_content_item_description_component::c_change_content_item_description_component(
+    c_change_content_item_description_component const & other) :
+    c_event_handler_component(other),
+    m_content_item_full_data(other.m_content_item_full_data),
+    m_item_index(other.m_item_index),
+    m_display_description(other.m_display_description),
+    m_result_event_component(),
+    m_platform_handle(),
+    m_cancel(),
+    m_open_close_task_data(),
+    m_async_task(),
+    m_in_progress_reference()
+{
+}
+
+c_change_content_item_description_component::~c_change_content_item_description_component(void)
+{
+    if (m_async_task.is_busy())
+    {
+        m_cancel.set(1);
+        m_async_task.yield_until_done();
+    }
+}
 
 /* ---------- private code */
 
-/* ---------- reverse engineering */
-
-// public: static unsigned int const c_content_item_full_data_component::k_max_item_count; // "?k_max_item_count@c_content_item_full_data_component@@2IB"
-// private: static struct s_cui_component_description const c_cui_class_component_description<class c_change_content_item_description_component>::g_instance; // "?g_instance@?$c_cui_class_component_description@Vc_change_content_item_description_component@@@@0Us_cui_component_description@@B"
-// private: static class c_cui_object_property_table c_cui_class_property_table<class c_change_content_item_description_component>::g_instance; // "?g_instance@?$c_cui_class_property_table@Vc_change_content_item_description_component@@@@0Vc_cui_object_property_table@@A"
-
-// public: c_change_content_item_description_component::c_change_content_item_description_component(void);
-// merged_84A5B998;
-// public: c_change_content_item_description_component::c_change_content_item_description_component(class c_change_content_item_description_component const &);
-// public: virtual c_change_content_item_description_component::~c_change_content_item_description_component(void);
-// protected: virtual void c_change_content_item_description_component::do_update(class c_cui_update_context *);
-// protected: virtual void c_change_content_item_description_component::do_handle_event(class c_cui_update_context *, class c_event_component *);
-// public: class c_cui_input_event const * c_input_event_component::get_input_event(void) const;
-// public: long c_content_item_full_data_component::get_item_count(void) const;
-// public: c_typed_opaque_data<class c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>, 3604, 4>::c_typed_opaque_data<class c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>, 3604, 4>(void);
-// public: c_typed_opaque_data<class c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>, 3604, 4>::~c_typed_opaque_data<class c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>, 3604, 4>(void);
-// public: void c_typed_opaque_data<class c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>, 3604, 4>::destruct(void);
-// public: class c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async> * c_typed_opaque_data<class c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>, 3604, 4>::get(void);
-// public: static class c_cui_object_property_table * c_cui_class_property_table<class c_change_content_item_description_component>::get_instance(void);
-// public: void * c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>::`scalar deleting destructor'(unsigned int);
-// public: c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>::~c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>(void);
-// public: static bool c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>::submit(class c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async> *, class c_synchronized_int32*, class c_async_task<enum e_async_pending_bool> *);
-// private: void c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>::switch_state(enum c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>::e_state);
-// bool cui_get_scalar_property_by_return_value<class c_change_content_item_description_component, class c_content_item_full_data_component *, class c_content_item_full_data_component *& (c_change_content_item_description_component::get_content_item_full_data::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: class c_content_item_full_data_component * c_change_content_item_description_component::get_content_item_full_data(void) const;
-// void cui_property_value_set(struct s_cui_property_value *, class c_content_item_full_data_component *);
-// bool cui_set_scalar_property_by_value<class c_change_content_item_description_component, class c_content_item_full_data_component *, void & (c_change_content_item_description_component::set_content_item_full_data::*)(class c_content_item_full_data_component *)>(void *, long, struct s_cui_property_value const *);
-// public: void c_change_content_item_description_component::set_content_item_full_data(class c_content_item_full_data_component *);
-// bool cui_property_value_get(struct s_cui_property_value const *, class c_content_item_full_data_component **);
-// class c_content_item_full_data_component * cui_dynamic_cast<class c_content_item_full_data_component *>(class c_cui_component *);
-// bool cui_get_scalar_property_by_return_value<class c_change_content_item_description_component, long, long & (c_change_content_item_description_component::get_item_index::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: long c_change_content_item_description_component::get_item_index(void) const;
-// bool cui_set_scalar_property_by_value<class c_change_content_item_description_component, long, void & (c_change_content_item_description_component::set_item_index::*)(long)>(void *, long, struct s_cui_property_value const *);
-// public: void c_change_content_item_description_component::set_item_index(long);
-// bool cui_get_scalar_property_by_return_value<class c_change_content_item_description_component, wchar_t const *, wchar_t const *& (c_change_content_item_description_component::get_display_description::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: wchar_t const * c_change_content_item_description_component::get_display_description(void) const;
-// bool cui_set_scalar_property_by_value<class c_change_content_item_description_component, wchar_t const *, void & (c_change_content_item_description_component::set_display_description::*)(wchar_t const *)>(void *, long, struct s_cui_property_value const *);
-// public: void c_change_content_item_description_component::set_display_description(wchar_t const *);
-// bool cui_try_get_scalar_property_by_out_pointer<class c_change_content_item_description_component, class c_input_event_component *, bool & (c_change_content_item_description_component::get_result_event_component::*)(class c_input_event_component **)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_change_content_item_description_component::get_result_event_component(class c_input_event_component **) const;
-// public: class c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async> * c_typed_opaque_data<class c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>, 3604, 4>::construct<enum e_controller_index, struct s_content_item_platform_handle *, class c_flags<enum e_content_open_close_async_configuration_flag, unsigned char, 1, struct s_default_enum_string_resolver>, class c_saved_game_file_update_metadata_in_content_item_async>(enum e_controller_index, struct s_content_item_platform_handle *, class c_flags<enum e_content_open_close_async_configuration_flag, unsigned char, 1, struct s_default_enum_string_resolver>, class c_saved_game_file_update_metadata_in_content_item_async);
-// public: c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>::c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>(enum e_controller_index, struct s_content_item_platform_handle const *, class c_flags<enum e_content_open_close_async_configuration_flag, unsigned char, 1, struct s_default_enum_string_resolver>, class c_saved_game_file_update_metadata_in_content_item_async const &);
-// private: void c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>::exit_opening(void);
-// private: void c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>::exit_inner(void);
-// private: void c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>::exit_closing(void);
-// private: void c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>::enter_opening(void);
-// private: void c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>::enter_inner(void);
-// private: void c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>::enter_closing(void);
-// class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>, class c_synchronized_int32*>, class c_synchronized_int32*> async_function_make<class c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>, class c_synchronized_int32*>(class c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async> *, class c_synchronized_int32*);
-// bool async_function_submit<enum e_async_pending_bool, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>, class c_synchronized_int32*>, class c_synchronized_int32*> >(class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>, class c_synchronized_int32*>, class c_synchronized_int32*> const &, long, long, class c_async_task<enum e_async_pending_bool> *);
-// public: static class c_content_item_full_data_component * s_cui_dynamic_cast<class c_content_item_full_data_component *>::cast(class c_cui_component *);
-// public: class c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async> * c_opaque_data<class c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>, 3604, 4>::get(void);
-// public: s_async_indirect_function1<class c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>, class c_synchronized_int32*>::s_async_indirect_function1<class c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>, class c_synchronized_int32*>(class c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async> *);
-// public: c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>, class c_synchronized_int32*>, class c_synchronized_int32*>::c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>, class c_synchronized_int32*>, class c_synchronized_int32*>(struct s_async_indirect_function1<class c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>, class c_synchronized_int32*>, class c_synchronized_int32*);
-// public: static bool s_async_task_functions::submit<enum e_async_pending_bool, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>, class c_synchronized_int32*>, class c_synchronized_int32*> >(class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>, class c_synchronized_int32*>, class c_synchronized_int32*> const &, long, long, class c_async_task<enum e_async_pending_bool> *);
-// public: static enum e_async_completion s_async_callback_context<enum e_async_pending_bool, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>, class c_synchronized_int32*>, class c_synchronized_int32*> >::callback(void *);
-// public: s_async_callback_context<enum e_async_pending_bool, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>, class c_synchronized_int32*>, class c_synchronized_int32*> >::s_async_callback_context<enum e_async_pending_bool, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>, class c_synchronized_int32*>, class c_synchronized_int32*> >(class c_async_task<enum e_async_pending_bool> *, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>, class c_synchronized_int32*>, class c_synchronized_int32*> const &);
-// struct s_async_task_id async_task_add<struct s_async_callback_context<enum e_async_pending_bool, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>, class c_synchronized_int32*>, class c_synchronized_int32*> > >(long, struct s_async_callback_context<enum e_async_pending_bool, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>, class c_synchronized_int32*>, class c_synchronized_int32*> > const *, long, enum e_async_completion (*)(void *), class c_async_completion_flag *);
-// public: enum e_async_pending_bool c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>, class c_synchronized_int32*>, class c_synchronized_int32*>::operator()(void);
-// struct s_async_task_id async_task_add_ex<struct s_async_callback_context<enum e_async_pending_bool, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>, class c_synchronized_int32*>, class c_synchronized_int32*> > >(long, struct s_async_callback_context<enum e_async_pending_bool, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>, class c_synchronized_int32*>, class c_synchronized_int32*> > const *, long, enum e_async_completion (*)(void *), class c_async_completion_flag *, enum e_async_block_if_full);
-// public: enum e_async_pending_bool s_async_indirect_function1<class c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>, class c_synchronized_int32*>::operator()(class c_synchronized_int32*);
-// public: enum e_async_pending_bool c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>::operator()(class c_synchronized_int32*);
-// private: enum e_async_pending_bool c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>::update_opening(class c_synchronized_int32*);
-// private: enum e_async_pending_bool c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>::update_inner(class c_synchronized_int32*);
-// private: enum e_async_pending_bool c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>::update_closing(void);
-// class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_saved_game_file_update_metadata_in_content_item_async, class c_synchronized_int32*>, class c_synchronized_int32*> async_function_make<class c_saved_game_file_update_metadata_in_content_item_async, class c_synchronized_int32*>(class c_saved_game_file_update_metadata_in_content_item_async *, class c_synchronized_int32*);
-// bool async_function_submit<bool, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_saved_game_file_update_metadata_in_content_item_async, class c_synchronized_int32*>, class c_synchronized_int32*> >(class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_saved_game_file_update_metadata_in_content_item_async, class c_synchronized_int32*>, class c_synchronized_int32*> const &, long, long, class c_async_task<bool> *);
-// public: s_async_indirect_function1<class c_saved_game_file_update_metadata_in_content_item_async, class c_synchronized_int32*>::s_async_indirect_function1<class c_saved_game_file_update_metadata_in_content_item_async, class c_synchronized_int32*>(class c_saved_game_file_update_metadata_in_content_item_async *);
-// public: c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_saved_game_file_update_metadata_in_content_item_async, class c_synchronized_int32*>, class c_synchronized_int32*>::c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_saved_game_file_update_metadata_in_content_item_async, class c_synchronized_int32*>, class c_synchronized_int32*>(struct s_async_indirect_function1<class c_saved_game_file_update_metadata_in_content_item_async, class c_synchronized_int32*>, class c_synchronized_int32*);
-// public: static bool s_async_task_functions::submit<bool, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_saved_game_file_update_metadata_in_content_item_async, class c_synchronized_int32*>, class c_synchronized_int32*> >(class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_saved_game_file_update_metadata_in_content_item_async, class c_synchronized_int32*>, class c_synchronized_int32*> const &, long, long, class c_async_task<bool> *);
-// public: static enum e_async_completion s_async_callback_context<bool, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_saved_game_file_update_metadata_in_content_item_async, class c_synchronized_int32*>, class c_synchronized_int32*> >::callback(void *);
-// public: s_async_callback_context<bool, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_saved_game_file_update_metadata_in_content_item_async, class c_synchronized_int32*>, class c_synchronized_int32*> >::s_async_callback_context<bool, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_saved_game_file_update_metadata_in_content_item_async, class c_synchronized_int32*>, class c_synchronized_int32*> >(class c_async_task<bool> *, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_saved_game_file_update_metadata_in_content_item_async, class c_synchronized_int32*>, class c_synchronized_int32*> const &);
-// struct s_async_task_id async_task_add<struct s_async_callback_context<bool, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_saved_game_file_update_metadata_in_content_item_async, class c_synchronized_int32*>, class c_synchronized_int32*> > >(long, struct s_async_callback_context<bool, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_saved_game_file_update_metadata_in_content_item_async, class c_synchronized_int32*>, class c_synchronized_int32*> > const *, long, enum e_async_completion (*)(void *), class c_async_completion_flag *);
-// public: enum e_async_pending_bool c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_saved_game_file_update_metadata_in_content_item_async, class c_synchronized_int32*>, class c_synchronized_int32*>::operator()(void);
-// struct s_async_task_id async_task_add_ex<struct s_async_callback_context<bool, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_saved_game_file_update_metadata_in_content_item_async, class c_synchronized_int32*>, class c_synchronized_int32*> > >(long, struct s_async_callback_context<bool, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_saved_game_file_update_metadata_in_content_item_async, class c_synchronized_int32*>, class c_synchronized_int32*> > const *, long, enum e_async_completion (*)(void *), class c_async_completion_flag *, enum e_async_block_if_full);
-// public: enum e_async_pending_bool s_async_indirect_function1<class c_saved_game_file_update_metadata_in_content_item_async, class c_synchronized_int32*>::operator()(class c_synchronized_int32*);
-// public: enum e_async_pending_bool c_saved_game_file_update_metadata_in_content_item_async::operator()(class c_synchronized_int32*);
-// bool cui_property_value_get(struct s_cui_property_value const *, wchar_t const **);
-// class c_cui_component * cui_component_create<class c_change_content_item_description_component>(void);
-// class c_cui_component * cui_component_clone<class c_change_content_item_description_component>(class c_cui_component const *);
-
-//public: c_change_content_item_description_component::c_change_content_item_description_component(void)
-//{
-//    mangled_ppc("??0c_change_content_item_description_component@@QAA@XZ");
-//};
-
-//merged_84A5B998
-//{
-//    mangled_ppc("merged_84A5B998");
-//};
-
-//public: c_change_content_item_description_component::c_change_content_item_description_component(class c_change_content_item_description_component const &)
-//{
-//    mangled_ppc("??0c_change_content_item_description_component@@QAA@ABV0@@Z");
-//};
-
-//public: virtual c_change_content_item_description_component::~c_change_content_item_description_component(void)
-//{
-//    mangled_ppc("??1c_change_content_item_description_component@@UAA@XZ");
-//};
-
-//protected: virtual void c_change_content_item_description_component::do_update(class c_cui_update_context *)
-//{
-//    mangled_ppc("?do_update@c_change_content_item_description_component@@MAAXPAVc_cui_update_context@@@Z");
-//};
-
-//protected: virtual void c_change_content_item_description_component::do_handle_event(class c_cui_update_context *, class c_event_component *)
-//{
-//    mangled_ppc("?do_handle_event@c_change_content_item_description_component@@MAAXPAVc_cui_update_context@@PAVc_event_component@@@Z");
-//};
-
-//public: class c_cui_input_event const * c_input_event_component::get_input_event(void) const
-//{
-//    mangled_ppc("?get_input_event@c_input_event_component@@QBAPBVc_cui_input_event@@XZ");
-//};
-
-//public: long c_content_item_full_data_component::get_item_count(void) const
-//{
-//    mangled_ppc("?get_item_count@c_content_item_full_data_component@@QBAJXZ");
-//};
-
-//public: c_typed_opaque_data<class c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>, 3604, 4>::c_typed_opaque_data<class c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>, 3604, 4>(void)
-//{
-//    mangled_ppc("??0?$c_typed_opaque_data@V?$c_content_open_close_item_async@Vc_saved_game_file_update_metadata_in_content_item_async@@@@$0OBE@$03@@QAA@XZ");
-//};
-
-//public: c_typed_opaque_data<class c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>, 3604, 4>::~c_typed_opaque_data<class c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>, 3604, 4>(void)
-//{
-//    mangled_ppc("??1?$c_typed_opaque_data@V?$c_content_open_close_item_async@Vc_saved_game_file_update_metadata_in_content_item_async@@@@$0OBE@$03@@QAA@XZ");
-//};
-
-//public: void c_typed_opaque_data<class c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>, 3604, 4>::destruct(void)
-//{
-//    mangled_ppc("?destruct@?$c_typed_opaque_data@V?$c_content_open_close_item_async@Vc_saved_game_file_update_metadata_in_content_item_async@@@@$0OBE@$03@@QAAXXZ");
-//};
-
-//public: class c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async> * c_typed_opaque_data<class c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>, 3604, 4>::get(void)
-//{
-//    mangled_ppc("?get@?$c_typed_opaque_data@V?$c_content_open_close_item_async@Vc_saved_game_file_update_metadata_in_content_item_async@@@@$0OBE@$03@@QAAPAV?$c_content_open_close_item_async@Vc_saved_game_file_update_metadata_in_content_item_async@@@@XZ");
-//};
-
-//public: static class c_cui_object_property_table * c_cui_class_property_table<class c_change_content_item_description_component>::get_instance(void)
-//{
-//    mangled_ppc("?get_instance@?$c_cui_class_property_table@Vc_change_content_item_description_component@@@@SAPAVc_cui_object_property_table@@XZ");
-//};
-
-//public: void * c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>::`scalar deleting destructor'(unsigned int)
-//{
-//    mangled_ppc("??_G?$c_content_open_close_item_async@Vc_saved_game_file_update_metadata_in_content_item_async@@@@QAAPAXI@Z");
-//};
-
-//public: c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>::~c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>(void)
-//{
-//    mangled_ppc("??1?$c_content_open_close_item_async@Vc_saved_game_file_update_metadata_in_content_item_async@@@@QAA@XZ");
-//};
-
-//public: static bool c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>::submit(class c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async> *, class c_synchronized_int32*, class c_async_task<enum e_async_pending_bool> *)
-//{
-//    mangled_ppc("?submit@?$c_content_open_close_item_async@Vc_saved_game_file_update_metadata_in_content_item_async@@@@SA_NPAV1@PAVc_synchronized_int32@@PAV?$c_async_task@W4e_async_pending_bool@@@@@Z");
-//};
-
-//private: void c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>::switch_state(enum c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>::e_state)
-//{
-//    mangled_ppc("?switch_state@?$c_content_open_close_item_async@Vc_saved_game_file_update_metadata_in_content_item_async@@@@AAAXW4e_state@1@@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_change_content_item_description_component, class c_content_item_full_data_component *, class c_content_item_full_data_component *& (c_change_content_item_description_component::get_content_item_full_data::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_change_content_item_description_component@@PAVc_content_item_full_data_component@@$1?get_content_item_full_data@1@QBAPAV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_content_item_full_data_component * c_change_content_item_description_component::get_content_item_full_data(void) const
-//{
-//    mangled_ppc("?get_content_item_full_data@c_change_content_item_description_component@@QBAPAVc_content_item_full_data_component@@XZ");
-//};
-
-//void cui_property_value_set(struct s_cui_property_value *, class c_content_item_full_data_component *)
-//{
-//    mangled_ppc("?cui_property_value_set@@YAXPAUs_cui_property_value@@PAVc_content_item_full_data_component@@@Z");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_change_content_item_description_component, class c_content_item_full_data_component *, void & (c_change_content_item_description_component::set_content_item_full_data::*)(class c_content_item_full_data_component *)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_change_content_item_description_component@@PAVc_content_item_full_data_component@@$1?set_content_item_full_data@1@QAAXPAV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_change_content_item_description_component::set_content_item_full_data(class c_content_item_full_data_component *)
-//{
-//    mangled_ppc("?set_content_item_full_data@c_change_content_item_description_component@@QAAXPAVc_content_item_full_data_component@@@Z");
-//};
-
-//bool cui_property_value_get(struct s_cui_property_value const *, class c_content_item_full_data_component **)
-//{
-//    mangled_ppc("?cui_property_value_get@@YA_NPBUs_cui_property_value@@PAPAVc_content_item_full_data_component@@@Z");
-//};
-
-//class c_content_item_full_data_component * cui_dynamic_cast<class c_content_item_full_data_component *>(class c_cui_component *)
-//{
-//    mangled_ppc("??$cui_dynamic_cast@PAVc_content_item_full_data_component@@@@YAPAVc_content_item_full_data_component@@PAVc_cui_component@@@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_change_content_item_description_component, long, long & (c_change_content_item_description_component::get_item_index::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_change_content_item_description_component@@J$1?get_item_index@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: long c_change_content_item_description_component::get_item_index(void) const
-//{
-//    mangled_ppc("?get_item_index@c_change_content_item_description_component@@QBAJXZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_change_content_item_description_component, long, void & (c_change_content_item_description_component::set_item_index::*)(long)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_change_content_item_description_component@@J$1?set_item_index@1@QAAXJ@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_change_content_item_description_component::set_item_index(long)
-//{
-//    mangled_ppc("?set_item_index@c_change_content_item_description_component@@QAAXJ@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_change_content_item_description_component, wchar_t const *, wchar_t const *& (c_change_content_item_description_component::get_display_description::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_change_content_item_description_component@@PB_W$1?get_display_description@1@QBAPB_WXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: wchar_t const * c_change_content_item_description_component::get_display_description(void) const
-//{
-//    mangled_ppc("?get_display_description@c_change_content_item_description_component@@QBAPB_WXZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_change_content_item_description_component, wchar_t const *, void & (c_change_content_item_description_component::set_display_description::*)(wchar_t const *)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_change_content_item_description_component@@PB_W$1?set_display_description@1@QAAXPB_W@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_change_content_item_description_component::set_display_description(wchar_t const *)
-//{
-//    mangled_ppc("?set_display_description@c_change_content_item_description_component@@QAAXPB_W@Z");
-//};
-
-//bool cui_try_get_scalar_property_by_out_pointer<class c_change_content_item_description_component, class c_input_event_component *, bool & (c_change_content_item_description_component::get_result_event_component::*)(class c_input_event_component **)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_scalar_property_by_out_pointer@Vc_change_content_item_description_component@@PAVc_input_event_component@@$1?get_result_event_component@1@QBA_NPAPAV2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_change_content_item_description_component::get_result_event_component(class c_input_event_component **) const
-//{
-//    mangled_ppc("?get_result_event_component@c_change_content_item_description_component@@QBA_NPAPAVc_input_event_component@@@Z");
-//};
-
-//public: class c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async> * c_typed_opaque_data<class c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>, 3604, 4>::construct<enum e_controller_index, struct s_content_item_platform_handle *, class c_flags<enum e_content_open_close_async_configuration_flag, unsigned char, 1, struct s_default_enum_string_resolver>, class c_saved_game_file_update_metadata_in_content_item_async>(enum e_controller_index, struct s_content_item_platform_handle *, class c_flags<enum e_content_open_close_async_configuration_flag, unsigned char, 1, struct s_default_enum_string_resolver>, class c_saved_game_file_update_metadata_in_content_item_async)
-//{
-//    mangled_ppc("??$construct@W4e_controller_index@@PAUs_content_item_platform_handle@@V?$c_flags@W4e_content_open_close_async_configuration_flag@@E$00Us_default_enum_string_resolver@@@@Vc_saved_game_file_update_metadata_in_content_item_async@@@?$c_typed_opaque_data@V?$c_content_open_close_item_async@Vc_saved_game_file_update_metadata_in_content_item_async@@@@$0OBE@$03@@QAAPAV?$c_content_open_close_item_async@Vc_saved_game_file_update_metadata_in_content_item_async@@@@W4e_controller_index@@PAUs_content_item_platform_handle@@V?$c_flags@W4e_content_open_close_async_configuration_flag@@E$00Us_default_enum_string_resolver@@@@Vc_saved_game_file_update_metadata_in_content_item_async@@@Z");
-//};
-
-//public: c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>::c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>(enum e_controller_index, struct s_content_item_platform_handle const *, class c_flags<enum e_content_open_close_async_configuration_flag, unsigned char, 1, struct s_default_enum_string_resolver>, class c_saved_game_file_update_metadata_in_content_item_async const &)
-//{
-//    mangled_ppc("??0?$c_content_open_close_item_async@Vc_saved_game_file_update_metadata_in_content_item_async@@@@QAA@W4e_controller_index@@PBUs_content_item_platform_handle@@V?$c_flags@W4e_content_open_close_async_configuration_flag@@E$00Us_default_enum_string_resolver@@@@ABVc_saved_game_file_update_metadata_in_content_item_async@@@Z");
-//};
-
-//private: void c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>::exit_opening(void)
-//{
-//    mangled_ppc("?exit_opening@?$c_content_open_close_item_async@Vc_saved_game_file_update_metadata_in_content_item_async@@@@AAAXXZ");
-//};
-
-//private: void c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>::exit_inner(void)
-//{
-//    mangled_ppc("?exit_inner@?$c_content_open_close_item_async@Vc_saved_game_file_update_metadata_in_content_item_async@@@@AAAXXZ");
-//};
-
-//private: void c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>::exit_closing(void)
-//{
-//    mangled_ppc("?exit_closing@?$c_content_open_close_item_async@Vc_saved_game_file_update_metadata_in_content_item_async@@@@AAAXXZ");
-//};
-
-//private: void c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>::enter_opening(void)
-//{
-//    mangled_ppc("?enter_opening@?$c_content_open_close_item_async@Vc_saved_game_file_update_metadata_in_content_item_async@@@@AAAXXZ");
-//};
-
-//private: void c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>::enter_inner(void)
-//{
-//    mangled_ppc("?enter_inner@?$c_content_open_close_item_async@Vc_saved_game_file_update_metadata_in_content_item_async@@@@AAAXXZ");
-//};
-
-//private: void c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>::enter_closing(void)
-//{
-//    mangled_ppc("?enter_closing@?$c_content_open_close_item_async@Vc_saved_game_file_update_metadata_in_content_item_async@@@@AAAXXZ");
-//};
-
-//class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>, class c_synchronized_int32*>, class c_synchronized_int32*> async_function_make<class c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>, class c_synchronized_int32*>(class c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async> *, class c_synchronized_int32*)
-//{
-//    mangled_ppc("??$async_function_make@V?$c_content_open_close_item_async@Vc_saved_game_file_update_metadata_in_content_item_async@@@@PAVc_synchronized_int32@@@@YA?AV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_open_close_item_async@Vc_saved_game_file_update_metadata_in_content_item_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@PAV?$c_content_open_close_item_async@Vc_saved_game_file_update_metadata_in_content_item_async@@@@PAVc_synchronized_int32@@@Z");
-//};
-
-//bool async_function_submit<enum e_async_pending_bool, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>, class c_synchronized_int32*>, class c_synchronized_int32*> >(class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>, class c_synchronized_int32*>, class c_synchronized_int32*> const &, long, long, class c_async_task<enum e_async_pending_bool> *)
-//{
-//    mangled_ppc("??$async_function_submit@W4e_async_pending_bool@@V?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_open_close_item_async@Vc_saved_game_file_update_metadata_in_content_item_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@YA_NABV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_open_close_item_async@Vc_saved_game_file_update_metadata_in_content_item_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@JJPAV?$c_async_task@W4e_async_pending_bool@@@@@Z");
-//};
-
-//public: static class c_content_item_full_data_component * s_cui_dynamic_cast<class c_content_item_full_data_component *>::cast(class c_cui_component *)
-//{
-//    mangled_ppc("?cast@?$s_cui_dynamic_cast@PAVc_content_item_full_data_component@@@@SAPAVc_content_item_full_data_component@@PAVc_cui_component@@@Z");
-//};
-
-//public: class c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async> * c_opaque_data<class c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>, 3604, 4>::get(void)
-//{
-//    mangled_ppc("?get@?$c_opaque_data@V?$c_content_open_close_item_async@Vc_saved_game_file_update_metadata_in_content_item_async@@@@$0OBE@$03@@QAAPAV?$c_content_open_close_item_async@Vc_saved_game_file_update_metadata_in_content_item_async@@@@XZ");
-//};
-
-//public: s_async_indirect_function1<class c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>, class c_synchronized_int32*>::s_async_indirect_function1<class c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>, class c_synchronized_int32*>(class c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async> *)
-//{
-//    mangled_ppc("??0?$s_async_indirect_function1@V?$c_content_open_close_item_async@Vc_saved_game_file_update_metadata_in_content_item_async@@@@PAVc_synchronized_int32@@@@QAA@PAV?$c_content_open_close_item_async@Vc_saved_game_file_update_metadata_in_content_item_async@@@@@Z");
-//};
-
-//public: c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>, class c_synchronized_int32*>, class c_synchronized_int32*>::c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>, class c_synchronized_int32*>, class c_synchronized_int32*>(struct s_async_indirect_function1<class c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>, class c_synchronized_int32*>, class c_synchronized_int32*)
-//{
-//    mangled_ppc("??0?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_open_close_item_async@Vc_saved_game_file_update_metadata_in_content_item_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@QAA@U?$s_async_indirect_function1@V?$c_content_open_close_item_async@Vc_saved_game_file_update_metadata_in_content_item_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@Z");
-//};
-
-//public: static bool s_async_task_functions::submit<enum e_async_pending_bool, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>, class c_synchronized_int32*>, class c_synchronized_int32*> >(class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>, class c_synchronized_int32*>, class c_synchronized_int32*> const &, long, long, class c_async_task<enum e_async_pending_bool> *)
-//{
-//    mangled_ppc("??$submit@W4e_async_pending_bool@@V?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_open_close_item_async@Vc_saved_game_file_update_metadata_in_content_item_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@s_async_task_functions@@SA_NABV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_open_close_item_async@Vc_saved_game_file_update_metadata_in_content_item_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@JJPAV?$c_async_task@W4e_async_pending_bool@@@@@Z");
-//};
-
-//public: static enum e_async_completion s_async_callback_context<enum e_async_pending_bool, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>, class c_synchronized_int32*>, class c_synchronized_int32*> >::callback(void *)
-//{
-//    mangled_ppc("?callback@?$s_async_callback_context@W4e_async_pending_bool@@V?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_open_close_item_async@Vc_saved_game_file_update_metadata_in_content_item_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@SA?AW4e_async_completion@@PAX@Z");
-//};
-
-//public: s_async_callback_context<enum e_async_pending_bool, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>, class c_synchronized_int32*>, class c_synchronized_int32*> >::s_async_callback_context<enum e_async_pending_bool, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>, class c_synchronized_int32*>, class c_synchronized_int32*> >(class c_async_task<enum e_async_pending_bool> *, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>, class c_synchronized_int32*>, class c_synchronized_int32*> const &)
-//{
-//    mangled_ppc("??0?$s_async_callback_context@W4e_async_pending_bool@@V?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_open_close_item_async@Vc_saved_game_file_update_metadata_in_content_item_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@QAA@PAV?$c_async_task@W4e_async_pending_bool@@@@ABV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_open_close_item_async@Vc_saved_game_file_update_metadata_in_content_item_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@Z");
-//};
-
-//struct s_async_task_id async_task_add<struct s_async_callback_context<enum e_async_pending_bool, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>, class c_synchronized_int32*>, class c_synchronized_int32*> > >(long, struct s_async_callback_context<enum e_async_pending_bool, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>, class c_synchronized_int32*>, class c_synchronized_int32*> > const *, long, enum e_async_completion (*)(void *), class c_async_completion_flag *)
-//{
-//    mangled_ppc("??$async_task_add@U?$s_async_callback_context@W4e_async_pending_bool@@V?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_open_close_item_async@Vc_saved_game_file_update_metadata_in_content_item_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@@@YA?AUs_async_task_id@@JPBU?$s_async_callback_context@W4e_async_pending_bool@@V?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_open_close_item_async@Vc_saved_game_file_update_metadata_in_content_item_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@@Z");
-//};
-
-//public: enum e_async_pending_bool c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>, class c_synchronized_int32*>, class c_synchronized_int32*>::operator()(void)
-//{
-//    mangled_ppc("??R?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_open_close_item_async@Vc_saved_game_file_update_metadata_in_content_item_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@QAA?AW4e_async_pending_bool@@XZ");
-//};
-
-//struct s_async_task_id async_task_add_ex<struct s_async_callback_context<enum e_async_pending_bool, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>, class c_synchronized_int32*>, class c_synchronized_int32*> > >(long, struct s_async_callback_context<enum e_async_pending_bool, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>, class c_synchronized_int32*>, class c_synchronized_int32*> > const *, long, enum e_async_completion (*)(void *), class c_async_completion_flag *, enum e_async_block_if_full)
-//{
-//    mangled_ppc("??$async_task_add_ex@U?$s_async_callback_context@W4e_async_pending_bool@@V?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_open_close_item_async@Vc_saved_game_file_update_metadata_in_content_item_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@@@YA?AUs_async_task_id@@JPBU?$s_async_callback_context@W4e_async_pending_bool@@V?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_open_close_item_async@Vc_saved_game_file_update_metadata_in_content_item_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@W4e_async_block_if_full@@@Z");
-//};
-
-//public: enum e_async_pending_bool s_async_indirect_function1<class c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>, class c_synchronized_int32*>::operator()(class c_synchronized_int32*)
-//{
-//    mangled_ppc("??R?$s_async_indirect_function1@V?$c_content_open_close_item_async@Vc_saved_game_file_update_metadata_in_content_item_async@@@@PAVc_synchronized_int32@@@@QAA?AW4e_async_pending_bool@@PAVc_synchronized_int32@@@Z");
-//};
-
-//public: enum e_async_pending_bool c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>::operator()(class c_synchronized_int32*)
-//{
-//    mangled_ppc("??R?$c_content_open_close_item_async@Vc_saved_game_file_update_metadata_in_content_item_async@@@@QAA?AW4e_async_pending_bool@@PAVc_synchronized_int32@@@Z");
-//};
-
-//private: enum e_async_pending_bool c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>::update_opening(class c_synchronized_int32*)
-//{
-//    mangled_ppc("?update_opening@?$c_content_open_close_item_async@Vc_saved_game_file_update_metadata_in_content_item_async@@@@AAA?AW4e_async_pending_bool@@PAVc_synchronized_int32@@@Z");
-//};
-
-//private: enum e_async_pending_bool c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>::update_inner(class c_synchronized_int32*)
-//{
-//    mangled_ppc("?update_inner@?$c_content_open_close_item_async@Vc_saved_game_file_update_metadata_in_content_item_async@@@@AAA?AW4e_async_pending_bool@@PAVc_synchronized_int32@@@Z");
-//};
-
-//private: enum e_async_pending_bool c_content_open_close_item_async<class c_saved_game_file_update_metadata_in_content_item_async>::update_closing(void)
-//{
-//    mangled_ppc("?update_closing@?$c_content_open_close_item_async@Vc_saved_game_file_update_metadata_in_content_item_async@@@@AAA?AW4e_async_pending_bool@@XZ");
-//};
-
-//class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_saved_game_file_update_metadata_in_content_item_async, class c_synchronized_int32*>, class c_synchronized_int32*> async_function_make<class c_saved_game_file_update_metadata_in_content_item_async, class c_synchronized_int32*>(class c_saved_game_file_update_metadata_in_content_item_async *, class c_synchronized_int32*)
-//{
-//    mangled_ppc("??$async_function_make@Vc_saved_game_file_update_metadata_in_content_item_async@@PAVc_synchronized_int32@@@@YA?AV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_saved_game_file_update_metadata_in_content_item_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@PAVc_saved_game_file_update_metadata_in_content_item_async@@PAVc_synchronized_int32@@@Z");
-//};
-
-//bool async_function_submit<bool, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_saved_game_file_update_metadata_in_content_item_async, class c_synchronized_int32*>, class c_synchronized_int32*> >(class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_saved_game_file_update_metadata_in_content_item_async, class c_synchronized_int32*>, class c_synchronized_int32*> const &, long, long, class c_async_task<bool> *)
-//{
-//    mangled_ppc("??$async_function_submit@_NV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_saved_game_file_update_metadata_in_content_item_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@YA_NABV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_saved_game_file_update_metadata_in_content_item_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@JJPAV?$c_async_task@_N@@@Z");
-//};
-
-//public: s_async_indirect_function1<class c_saved_game_file_update_metadata_in_content_item_async, class c_synchronized_int32*>::s_async_indirect_function1<class c_saved_game_file_update_metadata_in_content_item_async, class c_synchronized_int32*>(class c_saved_game_file_update_metadata_in_content_item_async *)
-//{
-//    mangled_ppc("??0?$s_async_indirect_function1@Vc_saved_game_file_update_metadata_in_content_item_async@@PAVc_synchronized_int32@@@@QAA@PAVc_saved_game_file_update_metadata_in_content_item_async@@@Z");
-//};
-
-//public: c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_saved_game_file_update_metadata_in_content_item_async, class c_synchronized_int32*>, class c_synchronized_int32*>::c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_saved_game_file_update_metadata_in_content_item_async, class c_synchronized_int32*>, class c_synchronized_int32*>(struct s_async_indirect_function1<class c_saved_game_file_update_metadata_in_content_item_async, class c_synchronized_int32*>, class c_synchronized_int32*)
-//{
-//    mangled_ppc("??0?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_saved_game_file_update_metadata_in_content_item_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@QAA@U?$s_async_indirect_function1@Vc_saved_game_file_update_metadata_in_content_item_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@Z");
-//};
-
-//public: static bool s_async_task_functions::submit<bool, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_saved_game_file_update_metadata_in_content_item_async, class c_synchronized_int32*>, class c_synchronized_int32*> >(class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_saved_game_file_update_metadata_in_content_item_async, class c_synchronized_int32*>, class c_synchronized_int32*> const &, long, long, class c_async_task<bool> *)
-//{
-//    mangled_ppc("??$submit@_NV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_saved_game_file_update_metadata_in_content_item_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@s_async_task_functions@@SA_NABV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_saved_game_file_update_metadata_in_content_item_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@JJPAV?$c_async_task@_N@@@Z");
-//};
-
-//public: static enum e_async_completion s_async_callback_context<bool, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_saved_game_file_update_metadata_in_content_item_async, class c_synchronized_int32*>, class c_synchronized_int32*> >::callback(void *)
-//{
-//    mangled_ppc("?callback@?$s_async_callback_context@_NV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_saved_game_file_update_metadata_in_content_item_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@SA?AW4e_async_completion@@PAX@Z");
-//};
-
-//public: s_async_callback_context<bool, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_saved_game_file_update_metadata_in_content_item_async, class c_synchronized_int32*>, class c_synchronized_int32*> >::s_async_callback_context<bool, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_saved_game_file_update_metadata_in_content_item_async, class c_synchronized_int32*>, class c_synchronized_int32*> >(class c_async_task<bool> *, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_saved_game_file_update_metadata_in_content_item_async, class c_synchronized_int32*>, class c_synchronized_int32*> const &)
-//{
-//    mangled_ppc("??0?$s_async_callback_context@_NV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_saved_game_file_update_metadata_in_content_item_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@QAA@PAV?$c_async_task@_N@@ABV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_saved_game_file_update_metadata_in_content_item_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@Z");
-//};
-
-//struct s_async_task_id async_task_add<struct s_async_callback_context<bool, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_saved_game_file_update_metadata_in_content_item_async, class c_synchronized_int32*>, class c_synchronized_int32*> > >(long, struct s_async_callback_context<bool, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_saved_game_file_update_metadata_in_content_item_async, class c_synchronized_int32*>, class c_synchronized_int32*> > const *, long, enum e_async_completion (*)(void *), class c_async_completion_flag *)
-//{
-//    mangled_ppc("??$async_task_add@U?$s_async_callback_context@_NV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_saved_game_file_update_metadata_in_content_item_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@@@YA?AUs_async_task_id@@JPBU?$s_async_callback_context@_NV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_saved_game_file_update_metadata_in_content_item_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@@Z");
-//};
-
-//public: enum e_async_pending_bool c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_saved_game_file_update_metadata_in_content_item_async, class c_synchronized_int32*>, class c_synchronized_int32*>::operator()(void)
-//{
-//    mangled_ppc("??R?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_saved_game_file_update_metadata_in_content_item_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@QAA?AW4e_async_pending_bool@@XZ");
-//};
-
-//struct s_async_task_id async_task_add_ex<struct s_async_callback_context<bool, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_saved_game_file_update_metadata_in_content_item_async, class c_synchronized_int32*>, class c_synchronized_int32*> > >(long, struct s_async_callback_context<bool, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_saved_game_file_update_metadata_in_content_item_async, class c_synchronized_int32*>, class c_synchronized_int32*> > const *, long, enum e_async_completion (*)(void *), class c_async_completion_flag *, enum e_async_block_if_full)
-//{
-//    mangled_ppc("??$async_task_add_ex@U?$s_async_callback_context@_NV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_saved_game_file_update_metadata_in_content_item_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@@@YA?AUs_async_task_id@@JPBU?$s_async_callback_context@_NV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_saved_game_file_update_metadata_in_content_item_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@W4e_async_block_if_full@@@Z");
-//};
-
-//public: enum e_async_pending_bool s_async_indirect_function1<class c_saved_game_file_update_metadata_in_content_item_async, class c_synchronized_int32*>::operator()(class c_synchronized_int32*)
-//{
-//    mangled_ppc("??R?$s_async_indirect_function1@Vc_saved_game_file_update_metadata_in_content_item_async@@PAVc_synchronized_int32@@@@QAA?AW4e_async_pending_bool@@PAVc_synchronized_int32@@@Z");
-//};
-
-//public: enum e_async_pending_bool c_saved_game_file_update_metadata_in_content_item_async::operator()(class c_synchronized_int32*)
-//{
-//    mangled_ppc("??Rc_saved_game_file_update_metadata_in_content_item_async@@QAA?AW4e_async_pending_bool@@PAVc_synchronized_int32@@@Z");
-//};
-
-//bool cui_property_value_get(struct s_cui_property_value const *, wchar_t const **)
-//{
-//    mangled_ppc("?cui_property_value_get@@YA_NPBUs_cui_property_value@@PAPB_W@Z");
-//};
-
-//class c_cui_component * cui_component_create<class c_change_content_item_description_component>(void)
-//{
-//    mangled_ppc("??$cui_component_create@Vc_change_content_item_description_component@@@@YAPAVc_cui_component@@XZ");
-//};
-
-//class c_cui_component * cui_component_clone<class c_change_content_item_description_component>(class c_cui_component const *)
-//{
-//    mangled_ppc("??$cui_component_clone@Vc_change_content_item_description_component@@@@YAPAVc_cui_component@@PBV0@@Z");
-//};
-
+void c_change_content_item_description_component::do_update(c_cui_update_context * update_context)
+{
+    m_result_event_component.set_event_name(-1);
+    c_event_handler_component::do_update(update_context);
+
+    long error_name;
+    if (m_async_task.is_complete())
+    {
+        bool const succeeded = m_async_task.get_result() != _async_pending_bool_false;
+        error_name = -1;
+        if (succeeded)
+        {
+            user_interface_content_broadcast_metadata_change(
+                m_result_event_component.get_controller_index(),
+                m_platform_handle,
+                m_metadata);
+            error_name = k_change_content_item_description_error_success;
+        }
+        else
+        {
+            error_name = k_change_content_item_description_error_failure;
+        }
+
+        if (error_name != -1)
+        {
+            user_interface_error_manager_get()->post_error(
+                error_name,
+                m_result_event_component.get_controller_index(),
+                false);
+        }
+
+        m_result_event_component.set_event_name(
+            succeeded ? k_change_content_item_description_event_success : k_change_content_item_description_event_failure);
+        m_in_progress_reference.destroy();
+        m_async_task.reset();
+        m_open_close_task_data.destruct();
+    }
+}
+
+void c_change_content_item_description_component::do_handle_event(
+    c_cui_update_context * update_context,
+    c_event_component * event)
+{
+    c_input_event_component const * input_event = cui_dynamic_cast<c_input_event_component const *>(event);
+    if (m_content_item_full_data == NULL)
+    {
+        generate_event(_event_error, "cui:change_content_item_description_component: invalid event");
+    }
+    else if (m_item_index < 0 || m_item_index >= m_content_item_full_data->get_item_count())
+    {
+        generate_event(
+            _event_error,
+            "cui:change_content_item_description_component: item index %d out of range (%d)",
+            m_item_index,
+            m_content_item_full_data->get_item_count());
+    }
+    else if (input_event == NULL)
+    {
+        generate_event(_event_error, "cui:change_content_item_description_component: invalid event");
+    }
+    else if (m_async_task.is_valid())
+    {
+        generate_event(_event_error, "cui:change_content_item_description_component: existing task already in progress");
+    }
+    else
+    {
+        e_controller_index controller_index = input_event->get_controller_index();
+        c_controller_interface * controller = controller_get(controller_index);
+        c_content_item_full_data_component::s_item const * item = m_content_item_full_data->get_item(m_item_index);
+        if (controller->is_unsigned_in_user() || controller->is_guest())
+        {
+            user_interface_error_manager_get()->post_error(
+                k_change_content_item_description_error_temp_or_guest_profile,
+                controller_index,
+                false);
+            generate_event(_event_error, "cui:save_autosave_queue_item_component: Temp and guest profiles cannot save data.");
+        }
+        else if (content_get_controller_state(controller_index) != _content_controller_state_ready)
+        {
+            user_interface_offer_opportunity_to_select_storage_device(controller_index, -1, -1);
+        }
+        else if (item == NULL || !item->metadata_valid)
+        {
+            generate_event(
+                _event_error,
+                "cui:change_content_item_description_component: item %d not available (yet?)",
+                m_item_index);
+        }
+        else
+        {
+            m_platform_handle = item->platform_handle;
+            m_metadata = item->metadata;
+            if (!m_display_description.is_equal(m_metadata.display.description))
+            {
+                content_item_metadata_set_display_description(&m_metadata, m_display_description.get_string());
+                content_item_metadata_create_or_modify(&m_metadata, false, controller_index);
+            }
+
+            m_open_close_task_data.construct(
+                controller_index,
+                &m_platform_handle,
+                c_flags<e_content_open_close_async_configuration_flag, unsigned char, k_content_open_close_async_configuration_flag_count>(),
+                c_saved_game_file_update_metadata_in_content_item_async(&m_metadata));
+            if (t_open_close_task::submit(m_open_close_task_data.get(), &m_cancel, &m_async_task))
+            {
+                cui_in_progress_reference_create(
+                    &m_in_progress_reference,
+                    update_context,
+                    controller_index,
+                    k_change_content_item_description_in_progress_title,
+                    k_change_content_item_description_in_progress_message);
+                m_result_event_component.set_input_event(input_event->get_input_event());
+                m_result_event_component.set_event_name(-1);
+            }
+            else
+            {
+                m_open_close_task_data.destruct();
+                generate_event(_event_error, "cui:change_content_item_description_component: failed to submit task");
+            }
+        }
+    }
+}

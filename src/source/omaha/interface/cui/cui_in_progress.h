@@ -97,5 +97,10 @@ extern bool cui_in_progress_reference_create(c_cui_in_progress_reference * refer
 
 /* ---------- public code */
 
+inline c_cui_in_progress_reference::c_cui_in_progress_reference(c_cui_in_progress_reference const & other)
+    : c_cui_screen_reference(other)
+{
+}
+
 #endif // __CUI_IN_PROGRESS_H__
 

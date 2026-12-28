@@ -6,6 +6,7 @@
 
 #include "core\corelib\cseries\cseries_asserts.h"
 #include "omaha\input\controllers.h"
+#include "omaha\interface\components\input_event_component.h"
 #include "omaha\interface\components\screen_pipe_component.h"
 #include "omaha\interface\cui\cui_component_description.h"
 #include "omaha\interface\cui\cui_input_event.h"
@@ -25,6 +26,8 @@ class c_file_details_pipe :
     public c_cui_screen_pipe
 {
 public:
+    c_file_details_pipe(void);
+
     void set_metadata(s_content_item_metadata const * metadata)
     {
         assert_tag_debug_untracked_jul_11_2011(52, metadata);
@@ -76,6 +79,9 @@ public:
     {
         return static_cast<c_file_details_pipe *>(c_screen_pipe_component::get_pipe());
     }
+
+protected:
+    c_file_details_pipe_component(s_cui_component_description const * description, c_cui_object_property_table * property_table);
 };
 
 class c_file_details_pipe_client_component :
@@ -102,6 +108,16 @@ protected:
 
     e_controller_index m_controller_index;
     c_file_browser_pipe_component * m_file_browser_pipe_component;
+};
+
+class c_file_details_pipe_reader_component :
+    public c_file_details_pipe_client_component
+{
+protected:
+    c_file_details_pipe_reader_component(s_cui_component_description const * description, c_cui_object_property_table * property_table);
+
+    c_input_event_component m_input_event_component;
+    c_input_event_component m_auxiliary_input_event_component;
 };
 
 /* ---------- prototypes */

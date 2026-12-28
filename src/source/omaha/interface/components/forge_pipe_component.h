@@ -42,6 +42,7 @@ public:
     bool get_item_enabled(long stack_index, long item_index) const;
     c_forge_menu_item_base::e_forge_menu_item_type get_item_type(long stack_index, long item_index) const;
     long get_item_action_dialog_name(long stack_index, long item_index) const;
+    void do_item_action(long stack_index, long item_index);
     bool get_item_has_stats(long stack_index, long item_index) const;
     long get_item_stat_cost(long stack_index, long item_index) const;
     long get_item_stat_count_current(long stack_index, long item_index) const;
@@ -89,6 +90,11 @@ class c_cui_long_property_enum_table;
 extern c_cui_long_property_enum_table g_forge_menu_type_enum_table;
 
 /* ---------- public code */
+
+inline c_forge_pipe * c_forge_pipe_component::get_pipe(void) const
+{
+    return reinterpret_cast<c_forge_pipe *>(c_screen_pipe_component::get_pipe());
+}
 
 inline c_enum<e_controller_index, short, k_no_controller, k_any_controller> c_forge_pipe::get_driving_controller_index(void) const
 {

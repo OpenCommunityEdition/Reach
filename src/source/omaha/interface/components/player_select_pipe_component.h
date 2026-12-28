@@ -39,7 +39,7 @@ public:
     {
         if (player_configuration != NULL)
         {
-            memcpy(&m_player_configuration, player_configuration, sizeof(m_player_configuration));
+            m_player_configuration = *player_configuration;
         }
     }
 

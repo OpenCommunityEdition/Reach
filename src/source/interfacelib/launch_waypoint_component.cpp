@@ -2,7 +2,38 @@
 
 #include "interfacelib\launch_waypoint_component.h"
 
+#include "core\corelib\cseries\cseries_events.h"
+#include "omaha\interface\c_controller.h"
+#include "omaha\interface\components\input_event_component.h"
+#include "omaha\interface\components\waypoint_state_component.h"
+#include "omaha\interface\cui\cui_component_description.h"
+#include "omaha\interface\cui\cui_dialog.h"
+#include "omaha\interface\cui\cui_input_event.h"
+#include "omaha\interface\user_interface.h"
+#include "omaha\interface\user_interface_error_manager.h"
+#include "omaha\networking\online\online_guide.h"
+#include "omaha\networking\session\network_session_parameter_types.h"
+#include "omaha\saved_games\content\content_overlapped_tasks.h"
+
 /* ---------- constants */
+
+enum
+{
+    k_launch_waypoint_component_type_name = 0x0010009E,
+    k_launch_waypoint_component_type_category = 9,
+
+    k_launch_waypoint_component_property_waypoint_state = 0x000E06AE,
+
+    k_waypoint_launch_data_version = 1,
+    k_waypoint_launch_data_title_id = 0x4D53085B,
+
+    k_waypoint_error_not_signed_in = 0x000400C7,
+    k_waypoint_error_no_package = 0x000400CE,
+
+    k_waypoint_dialog_name = 0x00060068,
+};
+
+static unsigned __int64 const k_waypoint_marketplace_offer_id = 0x4D5308CEF0000003ULL;
 
 /* ---------- definitions */
 
@@ -10,148 +41,169 @@
 
 /* ---------- globals */
 
+template<>
+s_cui_component_description const c_cui_class_component_description<c_launch_waypoint_component>::g_instance =
+{
+    const_cast<s_cui_component_description *>(c_cui_class_component_description<c_event_handler_component>::get()),
+    k_launch_waypoint_component_type_name,
+    k_launch_waypoint_component_type_category,
+    cui_component_create<c_launch_waypoint_component>,
+    cui_component_clone<c_launch_waypoint_component>,
+    cui_component_destroy,
+};
+
+static s_cui_object_property_table_entry g_launch_waypoint_component_properties[] =
+{
+    {
+        {
+            k_launch_waypoint_component_property_waypoint_state,
+            _cui_property_type_component_ptr,
+            3,
+            0,
+        },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_launch_waypoint_component,
+            c_waypoint_state_component *,
+            &c_launch_waypoint_component::get_waypoint_state>,
+        cui_set_scalar_property_by_value<
+            c_launch_waypoint_component,
+            c_waypoint_state_component *,
+            &c_launch_waypoint_component::set_waypoint_state>,
+    },
+};
+
+template<>
+c_cui_object_property_table c_cui_class_property_table<c_launch_waypoint_component>::g_instance(
+    c_cui_class_property_table<c_event_handler_component>::get_instance(),
+    g_launch_waypoint_component_properties,
+    1);
+
 /* ---------- public code */
+
+s_waypoint_launch_data::s_waypoint_launch_data(void) :
+    version(k_waypoint_launch_data_version),
+    controller_index(0xFF),
+    flags(0),
+    title_id(k_waypoint_launch_data_title_id),
+    reserved(0)
+{
+}
+
+s_waypoint_launch_data::s_waypoint_launch_data(e_controller_index in_controller_index) :
+    version(k_waypoint_launch_data_version),
+    controller_index(static_cast<unsigned char>((in_controller_index >= 0 && in_controller_index < 4) ? in_controller_index : 0xFF)),
+    flags(0),
+    title_id(k_waypoint_launch_data_title_id),
+    reserved(0)
+{
+}
+
+c_launch_waypoint_component::c_launch_waypoint_component(void) :
+    c_event_handler_component(
+        c_cui_class_component_description<c_launch_waypoint_component>::get(),
+        c_cui_class_property_table<c_launch_waypoint_component>::get_instance()),
+    m_waypoint_state(0),
+    m_dialog_reference()
+{
+}
+
+c_launch_waypoint_component::c_launch_waypoint_component(c_launch_waypoint_component const & other) :
+    c_event_handler_component(other),
+    m_waypoint_state(other.m_waypoint_state),
+    m_dialog_reference(other.m_dialog_reference)
+{
+}
+
+c_waypoint_state_component * c_launch_waypoint_component::get_waypoint_state(void) const
+{
+    return m_waypoint_state;
+}
+
+void c_launch_waypoint_component::set_waypoint_state(c_waypoint_state_component * waypoint_state)
+{
+    m_waypoint_state = waypoint_state;
+}
 
 /* ---------- private code */
 
-/* ---------- reverse engineering */
+void c_launch_waypoint_component::do_update(c_cui_update_context * update_context)
+{
+    c_event_handler_component::do_update(update_context);
+    s_cui_dialog_result dialog_result;
+    if (m_dialog_reference.get_result(&dialog_result) && dialog_result.selection_index == 0)
+    {
+        if (m_waypoint_state == 0 || !m_waypoint_state->is_ready())
+        {
+            generate_event(_event_error, "cui:waypoint: no Waypoint State component provided or Waypoint State not ready");
+        }
+        else
+        {
+            e_controller_index controller_index = dialog_result.selection_event.get_controller_index();
+            c_controller_interface * controller = controller_get(controller_index);
+            if (!controller->is_signed_in_to_live() || controller->is_guest())
+            {
+                user_interface_error_manager_get()->post_error(k_waypoint_error_not_signed_in, controller_index, false);
+                generate_event(_event_warning, "cui:waypoint: controller %d not signed in to Live", controller_index);
+            }
+            else
+            {
+                s_content_cross_title_enumeration_result const & enumeration_result = m_waypoint_state->get_enumeration_result();
+                if (enumeration_result.platform_handle.is_valid())
+                {
+                    s_waypoint_launch_data launch_data(controller_index);
+                    XSetLaunchData(&launch_data, sizeof(launch_data));
+                    user_interface_launch_cross_title_image(enumeration_result);
+                    generate_event(_event_warning, "cui:waypoint: hold on to your butts--launching Waypoint", controller_index);
+                }
+                else
+                {
+                    user_interface_error_manager_get()->post_error(k_waypoint_error_no_package, controller_index, false);
+                    generate_event(_event_error, "cui:waypoint: no valid Waypoint package enumerated", controller_index);
+                }
+            }
+        }
+    }
+}
 
-// private: static unsigned int const c_waypoint_state_component::k_max_version_string_length; // "?k_max_version_string_length@c_waypoint_state_component@@0IB"
-// public: static long const c_waypoint_state_component::c_load_version_from_content_item_async::k_async_priority; // "?k_async_priority@c_load_version_from_content_item_async@c_waypoint_state_component@@2JB"
-// public: static long const c_waypoint_state_component::c_load_version_from_content_item_async::k_async_category; // "?k_async_category@c_load_version_from_content_item_async@c_waypoint_state_component@@2JB"
-// public: static long const s_static_string<50>::k_index_not_found; // "?k_index_not_found@?$s_static_string@$0DC@@@2JB"
-// public: static long const s_static_string<50>::k_element_count; // "?k_element_count@?$s_static_string@$0DC@@@2JB"
-// public: static unsigned char const s_waypoint_launch_data::k_type; // "?k_type@s_waypoint_launch_data@@2EB"
-// public: static unsigned char const s_waypoint_launch_data::k_invalid_user_index; // "?k_invalid_user_index@s_waypoint_launch_data@@2EB"
-// public: static unsigned short const s_waypoint_launch_data::k_reserved; // "?k_reserved@s_waypoint_launch_data@@2GB"
-// public: static unsigned long const s_waypoint_launch_data::k_target_article_id; // "?k_target_article_id@s_waypoint_launch_data@@2KB"
-// private: static struct s_cui_component_description const c_cui_class_component_description<class c_launch_waypoint_component>::g_instance; // "?g_instance@?$c_cui_class_component_description@Vc_launch_waypoint_component@@@@0Us_cui_component_description@@B"
-// private: static class c_cui_object_property_table c_cui_class_property_table<class c_launch_waypoint_component>::g_instance; // "?g_instance@?$c_cui_class_property_table@Vc_launch_waypoint_component@@@@0Vc_cui_object_property_table@@A"
-
-// public: s_waypoint_launch_data::s_waypoint_launch_data(void);
-// public: s_waypoint_launch_data::s_waypoint_launch_data(enum e_controller_index);
-// public: c_launch_waypoint_component::c_launch_waypoint_component(void);
-// merged_84ACD7E0;
-// public: virtual c_launch_waypoint_component::~c_launch_waypoint_component(void);
-// protected: virtual void c_launch_waypoint_component::do_update(class c_cui_update_context *);
-// public: bool c_waypoint_state_component::is_ready(void) const;
-// public: struct s_content_cross_title_enumeration_result const & c_waypoint_state_component::get_enumeration_result(void) const;
-// protected: virtual void c_launch_waypoint_component::do_handle_event(class c_cui_update_context *, class c_event_component *);
-// public: static class c_cui_object_property_table * c_cui_class_property_table<class c_launch_waypoint_component>::get_instance(void);
-// bool cui_get_scalar_property_by_return_value<class c_launch_waypoint_component, class c_waypoint_state_component *, class c_waypoint_state_component *& (c_launch_waypoint_component::get_waypoint_state::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: class c_waypoint_state_component * c_launch_waypoint_component::get_waypoint_state(void) const;
-// void cui_property_value_set(struct s_cui_property_value *, class c_waypoint_state_component *);
-// bool cui_set_scalar_property_by_value<class c_launch_waypoint_component, class c_waypoint_state_component *, void & (c_launch_waypoint_component::set_waypoint_state::*)(class c_waypoint_state_component *)>(void *, long, struct s_cui_property_value const *);
-// public: void c_launch_waypoint_component::set_waypoint_state(class c_waypoint_state_component *);
-// bool cui_property_value_get(struct s_cui_property_value const *, class c_waypoint_state_component **);
-// class c_waypoint_state_component * cui_dynamic_cast<class c_waypoint_state_component *>(class c_cui_component *);
-// public: static class c_waypoint_state_component * s_cui_dynamic_cast<class c_waypoint_state_component *>::cast(class c_cui_component *);
-// class c_cui_component * cui_component_create<class c_launch_waypoint_component>(void);
-// class c_cui_component * cui_component_clone<class c_launch_waypoint_component>(class c_cui_component const *);
-// public: c_launch_waypoint_component::c_launch_waypoint_component(class c_launch_waypoint_component const &);
-
-//public: s_waypoint_launch_data::s_waypoint_launch_data(void)
-//{
-//    mangled_ppc("??0s_waypoint_launch_data@@QAA@XZ");
-//};
-
-//public: s_waypoint_launch_data::s_waypoint_launch_data(enum e_controller_index)
-//{
-//    mangled_ppc("??0s_waypoint_launch_data@@QAA@W4e_controller_index@@@Z");
-//};
-
-//public: c_launch_waypoint_component::c_launch_waypoint_component(void)
-//{
-//    mangled_ppc("??0c_launch_waypoint_component@@QAA@XZ");
-//};
-
-//merged_84ACD7E0
-//{
-//    mangled_ppc("merged_84ACD7E0");
-//};
-
-//public: virtual c_launch_waypoint_component::~c_launch_waypoint_component(void)
-//{
-//    mangled_ppc("??1c_launch_waypoint_component@@UAA@XZ");
-//};
-
-//protected: virtual void c_launch_waypoint_component::do_update(class c_cui_update_context *)
-//{
-//    mangled_ppc("?do_update@c_launch_waypoint_component@@MAAXPAVc_cui_update_context@@@Z");
-//};
-
-//public: bool c_waypoint_state_component::is_ready(void) const
-//{
-//    mangled_ppc("?is_ready@c_waypoint_state_component@@QBA_NXZ");
-//};
-
-//public: struct s_content_cross_title_enumeration_result const & c_waypoint_state_component::get_enumeration_result(void) const
-//{
-//    mangled_ppc("?get_enumeration_result@c_waypoint_state_component@@QBAABUs_content_cross_title_enumeration_result@@XZ");
-//};
-
-//protected: virtual void c_launch_waypoint_component::do_handle_event(class c_cui_update_context *, class c_event_component *)
-//{
-//    mangled_ppc("?do_handle_event@c_launch_waypoint_component@@MAAXPAVc_cui_update_context@@PAVc_event_component@@@Z");
-//};
-
-//public: static class c_cui_object_property_table * c_cui_class_property_table<class c_launch_waypoint_component>::get_instance(void)
-//{
-//    mangled_ppc("?get_instance@?$c_cui_class_property_table@Vc_launch_waypoint_component@@@@SAPAVc_cui_object_property_table@@XZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_launch_waypoint_component, class c_waypoint_state_component *, class c_waypoint_state_component *& (c_launch_waypoint_component::get_waypoint_state::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_launch_waypoint_component@@PAVc_waypoint_state_component@@$1?get_waypoint_state@1@QBAPAV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_waypoint_state_component * c_launch_waypoint_component::get_waypoint_state(void) const
-//{
-//    mangled_ppc("?get_waypoint_state@c_launch_waypoint_component@@QBAPAVc_waypoint_state_component@@XZ");
-//};
-
-//void cui_property_value_set(struct s_cui_property_value *, class c_waypoint_state_component *)
-//{
-//    mangled_ppc("?cui_property_value_set@@YAXPAUs_cui_property_value@@PAVc_waypoint_state_component@@@Z");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_launch_waypoint_component, class c_waypoint_state_component *, void & (c_launch_waypoint_component::set_waypoint_state::*)(class c_waypoint_state_component *)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_launch_waypoint_component@@PAVc_waypoint_state_component@@$1?set_waypoint_state@1@QAAXPAV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_launch_waypoint_component::set_waypoint_state(class c_waypoint_state_component *)
-//{
-//    mangled_ppc("?set_waypoint_state@c_launch_waypoint_component@@QAAXPAVc_waypoint_state_component@@@Z");
-//};
-
-//bool cui_property_value_get(struct s_cui_property_value const *, class c_waypoint_state_component **)
-//{
-//    mangled_ppc("?cui_property_value_get@@YA_NPBUs_cui_property_value@@PAPAVc_waypoint_state_component@@@Z");
-//};
-
-//class c_waypoint_state_component * cui_dynamic_cast<class c_waypoint_state_component *>(class c_cui_component *)
-//{
-//    mangled_ppc("??$cui_dynamic_cast@PAVc_waypoint_state_component@@@@YAPAVc_waypoint_state_component@@PAVc_cui_component@@@Z");
-//};
-
-//public: static class c_waypoint_state_component * s_cui_dynamic_cast<class c_waypoint_state_component *>::cast(class c_cui_component *)
-//{
-//    mangled_ppc("?cast@?$s_cui_dynamic_cast@PAVc_waypoint_state_component@@@@SAPAVc_waypoint_state_component@@PAVc_cui_component@@@Z");
-//};
-
-//class c_cui_component * cui_component_create<class c_launch_waypoint_component>(void)
-//{
-//    mangled_ppc("??$cui_component_create@Vc_launch_waypoint_component@@@@YAPAVc_cui_component@@XZ");
-//};
-
-//class c_cui_component * cui_component_clone<class c_launch_waypoint_component>(class c_cui_component const *)
-//{
-//    mangled_ppc("??$cui_component_clone@Vc_launch_waypoint_component@@@@YAPAVc_cui_component@@PBV0@@Z");
-//};
-
-//public: c_launch_waypoint_component::c_launch_waypoint_component(class c_launch_waypoint_component const &)
-//{
-//    mangled_ppc("??0c_launch_waypoint_component@@QAA@ABV0@@Z");
-//};
-
+void c_launch_waypoint_component::do_handle_event(c_cui_update_context * update_context, c_event_component * event)
+{
+    c_input_event_component const * input_event = cui_dynamic_cast<c_input_event_component const *>(event);
+    if (input_event == 0)
+    {
+        generate_event(_event_error, "cui:waypoint: need input event component!");
+    }
+    else if (m_waypoint_state == 0)
+    {
+        generate_event(_event_error, "cui:waypoint: no Waypoint State component provided");
+    }
+    else if (!m_waypoint_state->is_ready())
+    {
+        generate_event(_event_error, "cui:waypoint: Waypoint State not ready!");
+    }
+    else
+    {
+        e_controller_index controller_index = input_event->get_controller_index();
+        c_controller_interface * controller = controller_get(controller_index);
+        if (!controller->is_signed_in_to_live() || controller->is_guest())
+        {
+            user_interface_error_manager_get()->post_error(k_waypoint_error_not_signed_in, controller_index, false);
+            generate_event(_event_warning, "cui:waypoint: controller %d not signed in to Live", controller_index);
+        }
+        else
+        {
+            s_content_cross_title_enumeration_result const & enumeration_result = m_waypoint_state->get_enumeration_result();
+            if (enumeration_result.platform_handle.is_valid())
+            {
+                cui_dialog_reference_create(&m_dialog_reference, update_context, controller_index, k_waypoint_dialog_name);
+            }
+            else
+            {
+                s_waypoint_launch_data launch_data(controller_index);
+                XSetLaunchData(&launch_data, sizeof(launch_data));
+                online_guide_show_marketplace_offer(controller_index, k_waypoint_marketplace_offer_id);
+                generate_event(_event_warning, "cui:waypoint: showing Waypoint Marketplace offer", controller_index);
+            }
+        }
+    }
+}

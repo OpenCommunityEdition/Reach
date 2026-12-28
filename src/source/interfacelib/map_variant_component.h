@@ -4,6 +4,7 @@
 
 /* ---------- headers */
 
+#include "core\corelib\cseries\cseries_asserts.h"
 #include "interfacelib\game_variant_component.h"
 #include "omaha\interface\cui\cui_object_component.h"
 #include "omaha\scenario\scenario_map_variant.h"
@@ -42,6 +43,7 @@ inline c_map_variant * c_map_variant_component::get_variant(void)
 
 inline void c_map_variant_component::set_variant(c_map_variant const * variant)
 {
+    assert_decomp(variant, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/components/map_variant_component.h", 31);
     m_map_variant.rebuild_from(variant);
 }
 

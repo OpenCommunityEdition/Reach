@@ -23,6 +23,7 @@ extern bool online_file_transfer_manager_stop(void);
 extern void online_file_transfer_manager_set_upstream_quota(long bytes_per_second);
 extern bool online_file_transfer_manager_processing_system_transfers(void);
 extern void online_file_transfer_manager_set_test_upstream_quota_override(long bytes_per_second);
+extern void online_file_transfer_manager_delete_transfer(c_online_file_transfer const * transfer);
 
 /* ---------- globals */
 

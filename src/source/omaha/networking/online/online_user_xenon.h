@@ -33,6 +33,7 @@ extern void online_user_dispose(void);
 extern void online_user_update(void);
 extern bool online_user_is_signed_in_to_live(e_controller_index controller_index);
 extern bool online_user_is_signed_in_to_live_immediate(e_controller_index controller_index);
+extern bool online_user_get_content_created_by_xuid_allowed(e_controller_index controller_index, unsigned __int64 xuid);
 extern bool online_user_get_gamertag(e_controller_index controller_index, c_static_wchar_string<16> * out_gamertag);
 
 /* ---------- globals */

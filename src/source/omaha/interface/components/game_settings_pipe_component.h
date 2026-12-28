@@ -35,6 +35,7 @@ public:
     c_game_variant const * get_edited_game_variant(void) const;
     void set_edited_game_variant(c_game_variant const * game_variant);
     c_game_variant const * get_revert_game_variant(void) const;
+    void set_revert_game_variant(c_game_variant const * game_variant);
 
     long get_stack_index(long offset) const;
     long get_submenu_category(long stack_index) const;
@@ -74,6 +75,22 @@ private:
 /* ---------- globals */
 
 /* ---------- public code */
+
+inline void cui_property_value_set(s_cui_property_value * property_value, c_game_settings_pipe_component * value)
+{
+    assert_decomp(property_value, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/components/game_settings_pipe_component.h", 110);
+    property_value->type = _cui_property_type_component_ptr;
+    property_value->component_ptr_value = value;
+}
+
+inline bool cui_property_value_get(s_cui_property_value const * property_value, c_game_settings_pipe_component ** out_value)
+{
+    assert_decomp(property_value, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/components/game_settings_pipe_component.h", 116);
+    assert_decomp(property_value->type == _cui_property_type_component_ptr, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/components/game_settings_pipe_component.h", 117);
+    assert_decomp(out_value, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/components/game_settings_pipe_component.h", 118);
+    *out_value = cui_dynamic_cast<c_game_settings_pipe_component *>(property_value->component_ptr_value);
+    return true;
+}
 
 inline c_game_variant const * c_game_settings_pipe::get_edited_game_variant(void) const
 {

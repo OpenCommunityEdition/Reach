@@ -1,8 +1,26 @@
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\interfacelib\\player_select_pipe_writer_component.cpp"
+
 /* ---------- headers */
 
 #include "interfacelib\player_select_pipe_writer_component.h"
 
+#include "core\corelib\cseries\cseries_asserts.h"
+#include "omaha\interface\components\input_event_component.h"
+#include "omaha\interface\components\player_select_pipe_component.h"
+#include "omaha\interface\cui\cui_component_description.h"
+#include "omaha\interface\cui\properties\cui_component_ptr_property.h"
+#include "omaha\interface\cui\properties\cui_long_property.h"
+#include "omaha\interface\cui\properties\cui_player_configuration_ptr_property.h"
+#include "omaha\interface\cui\properties\cui_player_identifier_property.h"
+#include "omaha\networking\session\network_session_parameter_types.h"
+
 /* ---------- constants */
+
+enum
+{
+    k_player_select_pipe_writer_component_type_name = 0x00100107,
+    k_player_select_pipe_writer_component_category = 13,
+};
 
 /* ---------- definitions */
 
@@ -10,265 +28,192 @@
 
 /* ---------- globals */
 
+static s_cui_object_property_table_entry g_player_select_pipe_writer_component_properties[] =
+{
+    {
+        { 0x000E04B4, _cui_property_type_player_identifier, 1, NULL },
+        NULL,
+        cui_try_get_scalar_property_by_out_pointer<c_player_select_pipe_writer_component, s_player_identifier, &c_player_select_pipe_writer_component::get_player_identifier>,
+        cui_try_set_scalar_property_by_value<c_player_select_pipe_writer_component, s_player_identifier, &c_player_select_pipe_writer_component::set_player_identifier>,
+    },
+    {
+        { 0x000E049D, _cui_property_type_player_configuration_ptr, 1, NULL },
+        NULL,
+        cui_try_get_scalar_property_by_out_pointer<c_player_select_pipe_writer_component, s_player_configuration const *, &c_player_select_pipe_writer_component::get_player_configuration>,
+        cui_try_set_scalar_property_by_value<c_player_select_pipe_writer_component, s_player_configuration const *, &c_player_select_pipe_writer_component::set_player_configuration>,
+    },
+    {
+        { 0x000E04B6, _cui_property_type_long, 1, NULL },
+        NULL,
+        cui_try_get_scalar_property_by_out_pointer<c_player_select_pipe_writer_component, long, &c_player_select_pipe_writer_component::get_player_index>,
+        cui_try_set_scalar_property_by_value<c_player_select_pipe_writer_component, long, &c_player_select_pipe_writer_component::set_player_index>,
+    },
+    {
+        { 0x000E04A2, _cui_property_type_long, 1, NULL },
+        NULL,
+        cui_try_get_scalar_property_by_out_pointer<c_player_select_pipe_writer_component, long, &c_player_select_pipe_writer_component::get_player_count>,
+        cui_try_set_scalar_property_by_value<c_player_select_pipe_writer_component, long, &c_player_select_pipe_writer_component::set_player_count>,
+    },
+    {
+        { 0x000E02FA, _cui_property_type_component_ptr, 1, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_player_select_pipe_writer_component, c_input_event_component *, &c_player_select_pipe_writer_component::get_input_event_component>,
+        cui_try_set_scalar_property_by_value<c_player_select_pipe_writer_component, c_input_event_component *, &c_player_select_pipe_writer_component::set_input_event_component>,
+    },
+    {
+        { 0x000E0618, _cui_property_type_long, 1, NULL },
+        NULL,
+        cui_try_get_scalar_property_by_out_pointer<c_player_select_pipe_writer_component, long, &c_player_select_pipe_writer_component::get_system_link_available_squad_index>,
+        cui_try_set_scalar_property_by_value<c_player_select_pipe_writer_component, long, &c_player_select_pipe_writer_component::set_system_link_available_squad_index>,
+    },
+    {
+        { 0x000E0458, _cui_property_type_long, 1, NULL },
+        NULL,
+        cui_try_get_scalar_property_by_out_pointer<c_player_select_pipe_writer_component, long, &c_player_select_pipe_writer_component::get_network_active_roster_absolute_player_index>,
+        cui_try_set_scalar_property_by_value<c_player_select_pipe_writer_component, long, &c_player_select_pipe_writer_component::set_network_active_roster_absolute_player_index>,
+    },
+};
+
+s_cui_component_description const c_cui_class_component_description<c_player_select_pipe_writer_component>::g_instance =
+{
+    const_cast<s_cui_component_description *>(c_cui_class_component_description<c_screen_pipe_client_component>::get()),
+    k_player_select_pipe_writer_component_type_name,
+    k_player_select_pipe_writer_component_category,
+    cui_component_create<c_player_select_pipe_writer_component>,
+    cui_component_clone<c_player_select_pipe_writer_component>,
+    cui_component_destroy,
+};
+
+c_cui_object_property_table c_cui_class_property_table<c_player_select_pipe_writer_component>::g_instance(
+    c_cui_class_property_table<c_screen_pipe_client_component>::get_instance(),
+    g_player_select_pipe_writer_component_properties,
+    sizeof(g_player_select_pipe_writer_component_properties) / sizeof(g_player_select_pipe_writer_component_properties[0]));
+
 /* ---------- public code */
 
-/* ---------- private code */
+c_player_select_pipe_writer_component::c_player_select_pipe_writer_component(void) :
+    c_screen_pipe_client_component(
+        c_cui_class_component_description<c_player_select_pipe_writer_component>::get(),
+        c_cui_class_property_table<c_player_select_pipe_writer_component>::get_instance())
+{
+}
 
-/* ---------- reverse engineering */
+c_player_select_pipe_writer_component::c_player_select_pipe_writer_component(
+    c_player_select_pipe_writer_component const & other) :
+    c_screen_pipe_client_component(other)
+{
+}
 
-// private: static struct s_cui_component_description const c_cui_class_component_description<class c_player_select_pipe_writer_component>::g_instance; // "?g_instance@?$c_cui_class_component_description@Vc_player_select_pipe_writer_component@@@@0Us_cui_component_description@@B"
-// private: static class c_cui_object_property_table c_cui_class_property_table<class c_player_select_pipe_writer_component>::g_instance; // "?g_instance@?$c_cui_class_property_table@Vc_player_select_pipe_writer_component@@@@0Vc_cui_object_property_table@@A"
+c_player_select_pipe * c_player_select_pipe_writer_component::get_pipe(void) const
+{
+    c_player_select_pipe_component const * pipe_component = cui_dynamic_cast<c_player_select_pipe_component const *>(get_pipe_component());
+    return pipe_component != NULL ? pipe_component->get_pipe() : NULL;
+}
 
-// public: bool c_player_select_pipe_writer_component::set_system_link_available_squad_index(long);
-// public: void c_player_select_pipe::set_system_link_available_squad_index(long);
-// public: class c_player_select_pipe * c_player_select_pipe_writer_component::get_pipe(void) const;
-// public: bool c_player_select_pipe_writer_component::set_network_active_roster_absolute_player_index(long);
-// public: void c_player_select_pipe::set_network_active_roster_absolute_player_index(long);
-// public: c_player_select_pipe_writer_component::c_player_select_pipe_writer_component(void);
-// merged_84B47FD8;
-// public: virtual c_player_select_pipe_writer_component::~c_player_select_pipe_writer_component(void);
-// public: bool c_player_select_pipe_writer_component::set_input_event_component(class c_input_event_component *);
-// public: static class c_cui_object_property_table * c_cui_class_property_table<class c_player_select_pipe_writer_component>::get_instance(void);
-// bool cui_try_get_scalar_property_by_out_pointer<class c_player_select_pipe_writer_component, struct s_player_identifier, bool & (c_player_select_pipe_writer_component::get_player_identifier::*)(struct s_player_identifier *)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_player_select_pipe_writer_component::get_player_identifier(struct s_player_identifier *) const;
-// bool cui_try_set_scalar_property_by_value<class c_player_select_pipe_writer_component, struct s_player_identifier, bool & (c_player_select_pipe_writer_component::set_player_identifier::*)(struct s_player_identifier)>(void *, long, struct s_cui_property_value const *);
-// public: bool c_player_select_pipe_writer_component::set_player_identifier(struct s_player_identifier);
-// public: void c_player_select_pipe::set_player_identifier(struct s_player_identifier);
-// bool cui_try_get_scalar_property_by_out_pointer<class c_player_select_pipe_writer_component, struct s_player_configuration const *, bool & (c_player_select_pipe_writer_component::get_player_configuration::*)(struct s_player_configuration const **)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_player_select_pipe_writer_component::get_player_configuration(struct s_player_configuration const **) const;
-// bool cui_try_set_scalar_property_by_value<class c_player_select_pipe_writer_component, struct s_player_configuration const *, bool & (c_player_select_pipe_writer_component::set_player_configuration::*)(struct s_player_configuration const *)>(void *, long, struct s_cui_property_value const *);
-// public: bool c_player_select_pipe_writer_component::set_player_configuration(struct s_player_configuration const *);
-// public: void c_player_select_pipe::set_player_configuration(struct s_player_configuration const *);
-// bool cui_try_get_scalar_property_by_out_pointer<class c_player_select_pipe_writer_component, long, bool & (c_player_select_pipe_writer_component::get_player_index::*)(long *)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_player_select_pipe_writer_component::get_player_index(long *) const;
-// bool cui_try_set_scalar_property_by_value<class c_player_select_pipe_writer_component, long, bool & (c_player_select_pipe_writer_component::set_player_index::*)(long)>(void *, long, struct s_cui_property_value const *);
-// public: bool c_player_select_pipe_writer_component::set_player_index(long);
-// public: void c_player_select_pipe::set_player_index(long);
-// bool cui_try_get_scalar_property_by_out_pointer<class c_player_select_pipe_writer_component, long, bool & (c_player_select_pipe_writer_component::get_player_count::*)(long *)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_player_select_pipe_writer_component::get_player_count(long *) const;
-// bool cui_try_set_scalar_property_by_value<class c_player_select_pipe_writer_component, long, bool & (c_player_select_pipe_writer_component::set_player_count::*)(long)>(void *, long, struct s_cui_property_value const *);
-// public: bool c_player_select_pipe_writer_component::set_player_count(long);
-// public: void c_player_select_pipe::set_player_count(long);
-// bool cui_get_scalar_property_by_return_value<class c_player_select_pipe_writer_component, class c_input_event_component *, class c_input_event_component *& (c_player_select_pipe_writer_component::get_input_event_component::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: class c_input_event_component * c_player_select_pipe_writer_component::get_input_event_component(void) const;
-// bool cui_try_set_scalar_property_by_value<class c_player_select_pipe_writer_component, class c_input_event_component *, bool & (c_player_select_pipe_writer_component::set_input_event_component::*)(class c_input_event_component *)>(void *, long, struct s_cui_property_value const *);
-// bool cui_try_get_scalar_property_by_out_pointer<class c_player_select_pipe_writer_component, long, bool & (c_player_select_pipe_writer_component::get_system_link_available_squad_index::*)(long *)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_player_select_pipe_writer_component::get_system_link_available_squad_index(long *) const;
-// bool cui_try_set_scalar_property_by_value<class c_player_select_pipe_writer_component, long, bool & (c_player_select_pipe_writer_component::set_system_link_available_squad_index::*)(long)>(void *, long, struct s_cui_property_value const *);
-// bool cui_try_get_scalar_property_by_out_pointer<class c_player_select_pipe_writer_component, long, bool & (c_player_select_pipe_writer_component::get_network_active_roster_absolute_player_index::*)(long *)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_player_select_pipe_writer_component::get_network_active_roster_absolute_player_index(long *) const;
-// bool cui_try_set_scalar_property_by_value<class c_player_select_pipe_writer_component, long, bool & (c_player_select_pipe_writer_component::set_network_active_roster_absolute_player_index::*)(long)>(void *, long, struct s_cui_property_value const *);
-// class c_cui_component * cui_component_create<class c_player_select_pipe_writer_component>(void);
-// class c_cui_component * cui_component_clone<class c_player_select_pipe_writer_component>(class c_cui_component const *);
-// public: c_player_select_pipe_writer_component::c_player_select_pipe_writer_component(class c_player_select_pipe_writer_component const &);
+#pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+#undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/components/player_select_pipe_writer_component.h"
 
-//public: bool c_player_select_pipe_writer_component::set_system_link_available_squad_index(long)
-//{
-//    mangled_ppc("?set_system_link_available_squad_index@c_player_select_pipe_writer_component@@QAA_NJ@Z");
-//};
+bool c_player_select_pipe_writer_component::get_player_identifier(s_player_identifier * out_player_identifier) const
+{
+    assert_tag_debug_untracked_jul_11_2011(53, out_player_identifier);
+    c_player_select_pipe * pipe = get_pipe();
+    return pipe != NULL ? (*out_player_identifier = pipe->get_player_identifier(), 1) : 0;
+}
 
-//public: void c_player_select_pipe::set_system_link_available_squad_index(long)
-//{
-//    mangled_ppc("?set_system_link_available_squad_index@c_player_select_pipe@@QAAXJ@Z");
-//};
+bool c_player_select_pipe_writer_component::set_player_identifier(s_player_identifier player_identifier)
+{
+    c_player_select_pipe * pipe = get_pipe();
+    return pipe != NULL ? (pipe->set_player_identifier(player_identifier), 1) : 0;
+}
 
-//public: class c_player_select_pipe * c_player_select_pipe_writer_component::get_pipe(void) const
-//{
-//    mangled_ppc("?get_pipe@c_player_select_pipe_writer_component@@QBAPAVc_player_select_pipe@@XZ");
-//};
+bool c_player_select_pipe_writer_component::get_player_configuration(s_player_configuration const ** out_player_configuration) const
+{
+    assert_tag_debug_untracked_jul_11_2011(68, out_player_configuration);
+    c_player_select_pipe * pipe = get_pipe();
+    return pipe != NULL ? (*out_player_configuration = pipe->get_player_configuration(), 1) : 0;
+}
 
-//public: bool c_player_select_pipe_writer_component::set_network_active_roster_absolute_player_index(long)
-//{
-//    mangled_ppc("?set_network_active_roster_absolute_player_index@c_player_select_pipe_writer_component@@QAA_NJ@Z");
-//};
+bool c_player_select_pipe_writer_component::set_player_configuration(s_player_configuration const * player_configuration)
+{
+    c_player_select_pipe * pipe = get_pipe();
+    return pipe != NULL ? (pipe->set_player_configuration(player_configuration), 1) : 0;
+}
 
-//public: void c_player_select_pipe::set_network_active_roster_absolute_player_index(long)
-//{
-//    mangled_ppc("?set_network_active_roster_absolute_player_index@c_player_select_pipe@@QAAXJ@Z");
-//};
+bool c_player_select_pipe_writer_component::get_player_index(long * out_player_index) const
+{
+    assert_tag_debug_untracked_jul_11_2011(83, out_player_index);
+    c_player_select_pipe * pipe = get_pipe();
+    return pipe != NULL ? (*out_player_index = pipe->get_player_index(), 1) : 0;
+}
 
-//public: c_player_select_pipe_writer_component::c_player_select_pipe_writer_component(void)
-//{
-//    mangled_ppc("??0c_player_select_pipe_writer_component@@QAA@XZ");
-//};
+bool c_player_select_pipe_writer_component::set_player_index(long player_index)
+{
+    c_player_select_pipe * pipe = get_pipe();
+    return pipe != NULL ? (pipe->set_player_index(player_index), 1) : 0;
+}
 
-//merged_84B47FD8
-//{
-//    mangled_ppc("merged_84B47FD8");
-//};
+bool c_player_select_pipe_writer_component::get_player_count(long * out_player_count) const
+{
+    assert_tag_debug_untracked_jul_11_2011(98, out_player_count);
+    c_player_select_pipe * pipe = get_pipe();
+    return pipe != NULL ? (*out_player_count = pipe->get_player_count(), 1) : 0;
+}
 
-//public: virtual c_player_select_pipe_writer_component::~c_player_select_pipe_writer_component(void)
-//{
-//    mangled_ppc("??1c_player_select_pipe_writer_component@@UAA@XZ");
-//};
+bool c_player_select_pipe_writer_component::set_player_count(long player_count)
+{
+    c_player_select_pipe * pipe = get_pipe();
+    return pipe != NULL ? (pipe->set_player_count(player_count), 1) : 0;
+}
 
-//public: bool c_player_select_pipe_writer_component::set_input_event_component(class c_input_event_component *)
-//{
-//    mangled_ppc("?set_input_event_component@c_player_select_pipe_writer_component@@QAA_NPAVc_input_event_component@@@Z");
-//};
+c_input_event_component * c_player_select_pipe_writer_component::get_input_event_component(void) const
+{
+    return NULL;
+}
 
-//public: static class c_cui_object_property_table * c_cui_class_property_table<class c_player_select_pipe_writer_component>::get_instance(void)
-//{
-//    mangled_ppc("?get_instance@?$c_cui_class_property_table@Vc_player_select_pipe_writer_component@@@@SAPAVc_cui_object_property_table@@XZ");
-//};
+bool c_player_select_pipe_writer_component::set_input_event_component(c_input_event_component * input_event_component)
+{
+    c_player_select_pipe * pipe = get_pipe();
+    bool result = false;
+    if (pipe != NULL)
+    {
+        c_cui_input_event * input_event = pipe->get_input_event();
+        if (input_event_component != NULL)
+        {
+            input_event->set_event_type(input_event_component->get_event_type());
+            input_event->set_controller_index(input_event_component->get_controller_index());
+            input_event->set_controller_component(input_event_component->get_controller_component());
+            input_event->set_input_value(input_event_component->get_input_value());
+        }
+        else
+        {
+            input_event->set_event_type(_event_type_none);
+        }
+        result = true;
+    }
+    return result;
+}
 
-//bool cui_try_get_scalar_property_by_out_pointer<class c_player_select_pipe_writer_component, struct s_player_identifier, bool & (c_player_select_pipe_writer_component::get_player_identifier::*)(struct s_player_identifier *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_scalar_property_by_out_pointer@Vc_player_select_pipe_writer_component@@Us_player_identifier@@$1?get_player_identifier@1@QBA_NPAU2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
+bool c_player_select_pipe_writer_component::get_system_link_available_squad_index(long * out_system_link_available_squad_index) const
+{
+    return false;
+}
 
-//public: bool c_player_select_pipe_writer_component::get_player_identifier(struct s_player_identifier *) const
-//{
-//    mangled_ppc("?get_player_identifier@c_player_select_pipe_writer_component@@QBA_NPAUs_player_identifier@@@Z");
-//};
+bool c_player_select_pipe_writer_component::set_system_link_available_squad_index(long system_link_available_squad_index)
+{
+    c_player_select_pipe * pipe = get_pipe();
+    return pipe != NULL ? (pipe->set_system_link_available_squad_index(system_link_available_squad_index), 1) : 0;
+}
 
-//bool cui_try_set_scalar_property_by_value<class c_player_select_pipe_writer_component, struct s_player_identifier, bool & (c_player_select_pipe_writer_component::set_player_identifier::*)(struct s_player_identifier)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_try_set_scalar_property_by_value@Vc_player_select_pipe_writer_component@@Us_player_identifier@@$1?set_player_identifier@1@QAA_NU2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
+bool c_player_select_pipe_writer_component::get_network_active_roster_absolute_player_index(long * out_network_active_roster_absolute_player_index) const
+{
+    return false;
+}
 
-//public: bool c_player_select_pipe_writer_component::set_player_identifier(struct s_player_identifier)
-//{
-//    mangled_ppc("?set_player_identifier@c_player_select_pipe_writer_component@@QAA_NUs_player_identifier@@@Z");
-//};
+bool c_player_select_pipe_writer_component::set_network_active_roster_absolute_player_index(long network_active_roster_absolute_player_index)
+{
+    c_player_select_pipe * pipe = get_pipe();
+    return pipe != NULL ? (pipe->set_network_active_roster_absolute_player_index(network_active_roster_absolute_player_index), 1) : 0;
+}
 
-//public: void c_player_select_pipe::set_player_identifier(struct s_player_identifier)
-//{
-//    mangled_ppc("?set_player_identifier@c_player_select_pipe@@QAAXUs_player_identifier@@@Z");
-//};
-
-//bool cui_try_get_scalar_property_by_out_pointer<class c_player_select_pipe_writer_component, struct s_player_configuration const *, bool & (c_player_select_pipe_writer_component::get_player_configuration::*)(struct s_player_configuration const **)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_scalar_property_by_out_pointer@Vc_player_select_pipe_writer_component@@PBUs_player_configuration@@$1?get_player_configuration@1@QBA_NPAPBU2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_player_select_pipe_writer_component::get_player_configuration(struct s_player_configuration const **) const
-//{
-//    mangled_ppc("?get_player_configuration@c_player_select_pipe_writer_component@@QBA_NPAPBUs_player_configuration@@@Z");
-//};
-
-//bool cui_try_set_scalar_property_by_value<class c_player_select_pipe_writer_component, struct s_player_configuration const *, bool & (c_player_select_pipe_writer_component::set_player_configuration::*)(struct s_player_configuration const *)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_try_set_scalar_property_by_value@Vc_player_select_pipe_writer_component@@PBUs_player_configuration@@$1?set_player_configuration@1@QAA_NPBU2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_player_select_pipe_writer_component::set_player_configuration(struct s_player_configuration const *)
-//{
-//    mangled_ppc("?set_player_configuration@c_player_select_pipe_writer_component@@QAA_NPBUs_player_configuration@@@Z");
-//};
-
-//public: void c_player_select_pipe::set_player_configuration(struct s_player_configuration const *)
-//{
-//    mangled_ppc("?set_player_configuration@c_player_select_pipe@@QAAXPBUs_player_configuration@@@Z");
-//};
-
-//bool cui_try_get_scalar_property_by_out_pointer<class c_player_select_pipe_writer_component, long, bool & (c_player_select_pipe_writer_component::get_player_index::*)(long *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_scalar_property_by_out_pointer@Vc_player_select_pipe_writer_component@@J$1?get_player_index@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_player_select_pipe_writer_component::get_player_index(long *) const
-//{
-//    mangled_ppc("?get_player_index@c_player_select_pipe_writer_component@@QBA_NPAJ@Z");
-//};
-
-//bool cui_try_set_scalar_property_by_value<class c_player_select_pipe_writer_component, long, bool & (c_player_select_pipe_writer_component::set_player_index::*)(long)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_try_set_scalar_property_by_value@Vc_player_select_pipe_writer_component@@J$1?set_player_index@1@QAA_NJ@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_player_select_pipe_writer_component::set_player_index(long)
-//{
-//    mangled_ppc("?set_player_index@c_player_select_pipe_writer_component@@QAA_NJ@Z");
-//};
-
-//public: void c_player_select_pipe::set_player_index(long)
-//{
-//    mangled_ppc("?set_player_index@c_player_select_pipe@@QAAXJ@Z");
-//};
-
-//bool cui_try_get_scalar_property_by_out_pointer<class c_player_select_pipe_writer_component, long, bool & (c_player_select_pipe_writer_component::get_player_count::*)(long *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_scalar_property_by_out_pointer@Vc_player_select_pipe_writer_component@@J$1?get_player_count@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_player_select_pipe_writer_component::get_player_count(long *) const
-//{
-//    mangled_ppc("?get_player_count@c_player_select_pipe_writer_component@@QBA_NPAJ@Z");
-//};
-
-//bool cui_try_set_scalar_property_by_value<class c_player_select_pipe_writer_component, long, bool & (c_player_select_pipe_writer_component::set_player_count::*)(long)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_try_set_scalar_property_by_value@Vc_player_select_pipe_writer_component@@J$1?set_player_count@1@QAA_NJ@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_player_select_pipe_writer_component::set_player_count(long)
-//{
-//    mangled_ppc("?set_player_count@c_player_select_pipe_writer_component@@QAA_NJ@Z");
-//};
-
-//public: void c_player_select_pipe::set_player_count(long)
-//{
-//    mangled_ppc("?set_player_count@c_player_select_pipe@@QAAXJ@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_player_select_pipe_writer_component, class c_input_event_component *, class c_input_event_component *& (c_player_select_pipe_writer_component::get_input_event_component::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_player_select_pipe_writer_component@@PAVc_input_event_component@@$1?get_input_event_component@1@QBAPAV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_input_event_component * c_player_select_pipe_writer_component::get_input_event_component(void) const
-//{
-//    mangled_ppc("?get_input_event_component@c_player_select_pipe_writer_component@@QBAPAVc_input_event_component@@XZ");
-//};
-
-//bool cui_try_set_scalar_property_by_value<class c_player_select_pipe_writer_component, class c_input_event_component *, bool & (c_player_select_pipe_writer_component::set_input_event_component::*)(class c_input_event_component *)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_try_set_scalar_property_by_value@Vc_player_select_pipe_writer_component@@PAVc_input_event_component@@$1?set_input_event_component@1@QAA_NPAV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//bool cui_try_get_scalar_property_by_out_pointer<class c_player_select_pipe_writer_component, long, bool & (c_player_select_pipe_writer_component::get_system_link_available_squad_index::*)(long *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_scalar_property_by_out_pointer@Vc_player_select_pipe_writer_component@@J$1?get_system_link_available_squad_index@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_player_select_pipe_writer_component::get_system_link_available_squad_index(long *) const
-//{
-//    mangled_ppc("?get_system_link_available_squad_index@c_player_select_pipe_writer_component@@QBA_NPAJ@Z");
-//};
-
-//bool cui_try_set_scalar_property_by_value<class c_player_select_pipe_writer_component, long, bool & (c_player_select_pipe_writer_component::set_system_link_available_squad_index::*)(long)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_try_set_scalar_property_by_value@Vc_player_select_pipe_writer_component@@J$1?set_system_link_available_squad_index@1@QAA_NJ@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//bool cui_try_get_scalar_property_by_out_pointer<class c_player_select_pipe_writer_component, long, bool & (c_player_select_pipe_writer_component::get_network_active_roster_absolute_player_index::*)(long *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_scalar_property_by_out_pointer@Vc_player_select_pipe_writer_component@@J$1?get_network_active_roster_absolute_player_index@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_player_select_pipe_writer_component::get_network_active_roster_absolute_player_index(long *) const
-//{
-//    mangled_ppc("?get_network_active_roster_absolute_player_index@c_player_select_pipe_writer_component@@QBA_NPAJ@Z");
-//};
-
-//bool cui_try_set_scalar_property_by_value<class c_player_select_pipe_writer_component, long, bool & (c_player_select_pipe_writer_component::set_network_active_roster_absolute_player_index::*)(long)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_try_set_scalar_property_by_value@Vc_player_select_pipe_writer_component@@J$1?set_network_active_roster_absolute_player_index@1@QAA_NJ@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//class c_cui_component * cui_component_create<class c_player_select_pipe_writer_component>(void)
-//{
-//    mangled_ppc("??$cui_component_create@Vc_player_select_pipe_writer_component@@@@YAPAVc_cui_component@@XZ");
-//};
-
-//class c_cui_component * cui_component_clone<class c_player_select_pipe_writer_component>(class c_cui_component const *)
-//{
-//    mangled_ppc("??$cui_component_clone@Vc_player_select_pipe_writer_component@@@@YAPAVc_cui_component@@PBV0@@Z");
-//};
-
-//public: c_player_select_pipe_writer_component::c_player_select_pipe_writer_component(class c_player_select_pipe_writer_component const &)
-//{
-//    mangled_ppc("??0c_player_select_pipe_writer_component@@QAA@ABV0@@Z");
-//};
-
+#pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")

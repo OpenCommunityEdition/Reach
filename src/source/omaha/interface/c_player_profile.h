@@ -72,6 +72,8 @@ public:
     void set_generic_bonus(short bonus, bool dirty);
     long get_pending_bonus_value(void) const;
     bool get_map_completed_at_difficulty_level(e_campaign_game_mode mode, long level_index, e_campaign_difficulty_level difficulty) const;
+    bool player_campaign_progress_test_map(short level_index) const;
+    bool player_campaign_progress_test_insertion_point(short level_index, short insertion_index) const;
     c_flags<e_game_skulls, unsigned long, 17> get_campaign_awarded_skull_bitvector(void) const;
     void get_reward_state(s_profile_user_reward_state * out_reward_state) const;
     void set_reward_state(s_profile_user_reward_state const * reward_state, bool dirty);
@@ -93,6 +95,11 @@ public:
     unsigned __int64 get_saved_search_share_id(long saved_search_index) const;
     s_online_file_search_query const * get_saved_search_query(long saved_search_index) const;
     long get_saved_search_count(void) const;
+    bool is_saved_search_storage_full(void) const
+    {
+        return m_saved_search_count == 5;
+    }
+    void add_saved_search(unsigned __int64 timestamp, wchar_t const * name, unsigned __int64 share_id, s_online_file_search_query const * query);
     void delete_saved_search(long saved_search_index);
     wchar_t const * get_saved_search_name(long saved_search_index) const;
     void set_saved_search_name(long saved_search_index, wchar_t const * name, bool dirty);
@@ -118,6 +125,11 @@ public:
     bool test_new_user_experience_flag(e_new_user_experience flag) const;
     c_big_flags<256> get_viewed_purchase_flags(void) const;
     void set_viewed_purchase_flags(c_big_flags<256> viewed_purchase_flags, bool mark_dirty);
+    c_big_flags<256> get_notified_purchase_flags(void) const
+    {
+        return m_notified_purchase_flags;
+    }
+    void set_notified_purchase_flags(c_big_flags<256> notified_purchase_flags, bool mark_dirty);
     bool get_async_io_busy(void) const;
     s_emblem_info get_emblem_info(void) const;
     void set_emblem_info(s_emblem_info const * emblem_info, bool mark_dirty);
@@ -140,6 +152,16 @@ private:
             bool m_recently_advanced_grades; // 0xAE0
             bool m_recently_advanced_sub_grades; // 0xAE1
             unsigned char m_pad_AE2[0xAF4 - 0xAE2];
+        };
+        struct
+        {
+            unsigned char m_data_010_notified[0x754 - 0x010];
+            c_big_flags<256> m_notified_purchase_flags; // 0x754
+        };
+        struct
+        {
+            unsigned char m_data_saved_search[0x830 - 0x010];
+            long m_saved_search_count; // 0x830
         };
     };
     c_flags<e_waypoint_integration_flags, unsigned long, k_waypoint_integration_flags_count> m_waypoint_integration_flags; // 0xAF4

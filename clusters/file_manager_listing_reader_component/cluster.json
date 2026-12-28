@@ -1,0 +1,819 @@
+{
+  "cluster": "file_manager_listing_reader_component",
+  "description": "source/interfacelib/file_manager_listing_reader_component.cpp (115 functions, 13,832B .text)",
+  "tus": [
+    "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/list_item_selectable_list_data_base.h",
+    "src/source/omaha/interface/components/file_manager_listing_component.h",
+    "src/source/omaha/interface/components/file_manager_listing_reader_component.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_file_manager_listing_reader_component",
+      "symbol": "??0c_file_manager_listing_reader_component@@QAA@XZ",
+      "rva": "0x84A985D8",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "get_element_selectable@c_file_manager_listing_reader_component",
+      "symbol": "?get_element_selectable@c_file_manager_listing_reader_component@@UBAJJ@Z",
+      "rva": "0x84A98648",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "is_item_listing@c_file_manager_listing_reader_component",
+      "symbol": "?is_item_listing@c_file_manager_listing_reader_component@@QBA_NJ@Z",
+      "rva": "0x84A98680",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "is_item_forward@c_file_manager_listing_reader_component",
+      "symbol": "?is_item_forward@c_file_manager_listing_reader_component@@QBA_NJ@Z",
+      "rva": "0x84A986F0",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "is_item_back@c_file_manager_listing_reader_component",
+      "symbol": "?is_item_back@c_file_manager_listing_reader_component@@QBA_NJ@Z",
+      "rva": "0x84A98760",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "merged_84A987C0",
+      "symbol": "merged_84A987C0",
+      "rva": "0x84A987C0",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "1c_file_manager_listing_reader_component",
+      "symbol": "??1c_file_manager_listing_reader_component@@UAA@XZ",
+      "rva": "0x84A98808",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "1c_list_item_selectable_list_data_base",
+      "symbol": "??1c_list_item_selectable_list_data_base@@UAA@XZ",
+      "rva": "0x84A98830",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "0c_file_manager_listing_reader_component",
+      "symbol": "??0c_file_manager_listing_reader_component@@QAA@ABV0@@Z",
+      "rva": "0x84A98858",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "get_file_manager_component@c_file_manager_listing_reader_component",
+      "symbol": "?get_file_manager_component@c_file_manager_listing_reader_component@@QBAPAVc_cui_component@@XZ",
+      "rva": "0x84A988B8",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "set_file_manager_component@c_file_manager_listing_reader_component",
+      "symbol": "?set_file_manager_component@c_file_manager_listing_reader_component@@QAAXPAVc_cui_component@@@Z",
+      "rva": "0x84A988E8",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "get_caption@c_file_manager_listing_reader_component",
+      "symbol": "?get_caption@c_file_manager_listing_reader_component@@QBAPB_WXZ",
+      "rva": "0x84A98930",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "get_caption@c_file_manager_listing_component",
+      "symbol": "?get_caption@c_file_manager_listing_component@@QBAPB_WXZ",
+      "rva": "0x84A98980",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "get_category_name@c_file_manager_listing_reader_component",
+      "symbol": "?get_category_name@c_file_manager_listing_reader_component@@QBA?AVc_cui_string_id@@XZ",
+      "rva": "0x84A989B0",
+      "size_bytes": 248,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "get_category@c_file_manager_listing_component",
+      "symbol": "?get_category@c_file_manager_listing_component@@QBA?AV?$c_enum@W4e_content_item_category@@D$0?0$04Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84A98AA8",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "get_enumeration_state@c_file_manager_listing_reader_component",
+      "symbol": "?get_enumeration_state@c_file_manager_listing_reader_component@@QBA?AV?$c_enum@W4e_enumeration_state@c_file_manager_listing_component@@E$0A@$03Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84A98AE0",
+      "size_bytes": 120,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "is_busy@c_file_manager_listing_reader_component",
+      "symbol": "?is_busy@c_file_manager_listing_reader_component@@QBA_NXZ",
+      "rva": "0x84A98B58",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "is_failed@c_file_manager_listing_reader_component",
+      "symbol": "?is_failed@c_file_manager_listing_reader_component@@QBA_NXZ",
+      "rva": "0x84A98BC8",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "is_my_file_share@c_file_manager_listing_reader_component",
+      "symbol": "?is_my_file_share@c_file_manager_listing_reader_component@@QBA_NXZ",
+      "rva": "0x84A98C38",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "page_forward@c_file_manager_listing_reader_component",
+      "symbol": "?page_forward@c_file_manager_listing_reader_component@@QAAXXZ",
+      "rva": "0x84A98C98",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "set_page_index@c_file_manager_listing_component",
+      "symbol": "?set_page_index@c_file_manager_listing_component@@QAAXJ@Z",
+      "rva": "0x84A98CF8",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "page_back@c_file_manager_listing_reader_component",
+      "symbol": "?page_back@c_file_manager_listing_reader_component@@QAAXXZ",
+      "rva": "0x84A98D10",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "can_page_forward@c_file_manager_listing_reader_component",
+      "symbol": "?can_page_forward@c_file_manager_listing_reader_component@@QBA_NXZ",
+      "rva": "0x84A98D70",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "can_page_back@c_file_manager_listing_reader_component",
+      "symbol": "?can_page_back@c_file_manager_listing_reader_component@@QBA_NXZ",
+      "rva": "0x84A98DF8",
+      "size_bytes": 88,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "get_item_index_offset@c_file_manager_listing_reader_component",
+      "symbol": "?get_item_index_offset@c_file_manager_listing_reader_component@@QBAJXZ",
+      "rva": "0x84A98E50",
+      "size_bytes": 160,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "get_display_page_index@c_file_manager_listing_reader_component",
+      "symbol": "?get_display_page_index@c_file_manager_listing_reader_component@@QBAJXZ",
+      "rva": "0x84A98EF0",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "get_page_count@c_file_manager_listing_reader_component",
+      "symbol": "?get_page_count@c_file_manager_listing_reader_component@@QBAJXZ",
+      "rva": "0x84A98F40",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "get_item_count@c_file_manager_listing_reader_component",
+      "symbol": "?get_item_count@c_file_manager_listing_reader_component@@QBAJXZ",
+      "rva": "0x84A98FA0",
+      "size_bytes": 312,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "is_item_new@c_file_manager_listing_reader_component",
+      "symbol": "?is_item_new@c_file_manager_listing_reader_component@@QBA_NJ@Z",
+      "rva": "0x84A990D8",
+      "size_bytes": 120,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "is_item_busy@c_file_manager_listing_reader_component",
+      "symbol": "?is_item_busy@c_file_manager_listing_reader_component@@QBA_NJ@Z",
+      "rva": "0x84A99150",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "get_item_slot_type@c_file_manager_listing_reader_component",
+      "symbol": "?get_item_slot_type@c_file_manager_listing_reader_component@@QBA?AV?$c_enum@W4e_transfer_state@c_file_manager_listing_component@@E$0A@$02Us_default_enum_string_resolver@@@@J@Z",
+      "rva": "0x84A991D8",
+      "size_bytes": 144,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "get_item_file_category@c_file_manager_listing_reader_component",
+      "symbol": "?get_item_file_category@c_file_manager_listing_reader_component@@QBA?AV?$c_enum@W4e_content_item_category@@D$0?0$04Us_default_enum_string_resolver@@@@J@Z",
+      "rva": "0x84A99268",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "get_item_file_type@c_file_manager_listing_reader_component",
+      "symbol": "?get_item_file_type@c_file_manager_listing_reader_component@@QBA?AV?$c_enum@W4e_content_item_type@@D$0?0$07Us_default_enum_string_resolver@@@@J@Z",
+      "rva": "0x84A992F0",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "get_item_action@c_file_manager_listing_reader_component",
+      "symbol": "?get_item_action@c_file_manager_listing_reader_component@@QBA?AVc_cui_string_id@@J@Z",
+      "rva": "0x84A99378",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "get_item_name@c_file_manager_listing_reader_component",
+      "symbol": "?get_item_name@c_file_manager_listing_reader_component@@QBAPB_WJ@Z",
+      "rva": "0x84A99400",
+      "size_bytes": 120,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "get_item_description@c_file_manager_listing_reader_component",
+      "symbol": "?get_item_description@c_file_manager_listing_reader_component@@QBAPB_WJ@Z",
+      "rva": "0x84A99478",
+      "size_bytes": 120,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "is_item_description_blank@c_file_manager_listing_reader_component",
+      "symbol": "?is_item_description_blank@c_file_manager_listing_reader_component@@QBA_NJ@Z",
+      "rva": "0x84A994F0",
+      "size_bytes": 160,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "get_item_authored_by@c_file_manager_listing_reader_component",
+      "symbol": "?get_item_authored_by@c_file_manager_listing_reader_component@@QBAPBDJ@Z",
+      "rva": "0x84A99590",
+      "size_bytes": 120,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "get_item_modified_by@c_file_manager_listing_reader_component",
+      "symbol": "?get_item_modified_by@c_file_manager_listing_reader_component@@QBAPBDJ@Z",
+      "rva": "0x84A99608",
+      "size_bytes": 120,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "get_item_recommended_by@c_file_manager_listing_reader_component",
+      "symbol": "?get_item_recommended_by@c_file_manager_listing_reader_component@@QBAPBDJ@Z",
+      "rva": "0x84A99680",
+      "size_bytes": 120,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "get_item_size@c_file_manager_listing_reader_component",
+      "symbol": "?get_item_size@c_file_manager_listing_reader_component@@QBAJJ@Z",
+      "rva": "0x84A996F8",
+      "size_bytes": 120,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "get_item_date@c_file_manager_listing_reader_component",
+      "symbol": "?get_item_date@c_file_manager_listing_reader_component@@QBAJJ@Z",
+      "rva": "0x84A99770",
+      "size_bytes": 120,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "get_item_length@c_file_manager_listing_reader_component",
+      "symbol": "?get_item_length@c_file_manager_listing_reader_component@@QBAJJ@Z",
+      "rva": "0x84A997E8",
+      "size_bytes": 120,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "get_item_map_id@c_file_manager_listing_reader_component",
+      "symbol": "?get_item_map_id@c_file_manager_listing_reader_component@@QBAJJ@Z",
+      "rva": "0x84A99860",
+      "size_bytes": 120,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "get_item_game_engine_icon_index@c_file_manager_listing_reader_component",
+      "symbol": "?get_item_game_engine_icon_index@c_file_manager_listing_reader_component@@QBADJ@Z",
+      "rva": "0x84A998D8",
+      "size_bytes": 144,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "get_item_bungie_rating@c_file_manager_listing_reader_component",
+      "symbol": "?get_item_bungie_rating@c_file_manager_listing_reader_component@@QBAJJ@Z",
+      "rva": "0x84A99968",
+      "size_bytes": 120,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "get_item_downloads@c_file_manager_listing_reader_component",
+      "symbol": "?get_item_downloads@c_file_manager_listing_reader_component@@QBAJJ@Z",
+      "rva": "0x84A999E0",
+      "size_bytes": 120,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "is_item_transferring@c_file_manager_listing_reader_component",
+      "symbol": "?is_item_transferring@c_file_manager_listing_reader_component@@QBA_NJ@Z",
+      "rva": "0x84A99A58",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "is_item_transfer_type_upload@c_file_manager_listing_reader_component",
+      "symbol": "?is_item_transfer_type_upload@c_file_manager_listing_reader_component@@QBA_NJ@Z",
+      "rva": "0x84A99AA8",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "get_item_transfer_type@c_file_manager_listing_reader_component",
+      "symbol": "?get_item_transfer_type@c_file_manager_listing_reader_component@@QBA?AV?$c_enum@W4e_type@s_online_file_transfer_types@@D$0?0$01Us_default_enum_string_resolver@@@@J@Z",
+      "rva": "0x84A99AE8",
+      "size_bytes": 144,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "get_item_transfer_status@c_file_manager_listing_reader_component",
+      "symbol": "?get_item_transfer_status@c_file_manager_listing_reader_component@@QBA?AV?$c_enum@W4e_status@s_online_file_transfer_types@@D$0?0$06Us_default_enum_string_resolver@@@@J@Z",
+      "rva": "0x84A99B78",
+      "size_bytes": 144,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "get_item_transfer_progress@c_file_manager_listing_reader_component",
+      "symbol": "?get_item_transfer_progress@c_file_manager_listing_reader_component@@QBAJJ@Z",
+      "rva": "0x84A99C08",
+      "size_bytes": 232,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_file_manager_listing_reader_component",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_file_manager_listing_reader_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84A99CF0",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "0?$c_enum@W4e_enumeration_state@c_file_manager_listing_component",
+      "symbol": "??0?$c_enum@W4e_enumeration_state@c_file_manager_listing_component@@E$0A@$03Us_default_enum_string_resolver@@@@QAA@W4e_enumeration_state@c_file_manager_listing_component@@@Z",
+      "rva": "0x84A99D00",
+      "size_bytes": 32,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "B?$c_enum_no_init@W4e_enumeration_state@c_file_manager_listing_component",
+      "symbol": "??B?$c_enum_no_init@W4e_enumeration_state@c_file_manager_listing_component@@E$0A@$03Us_default_enum_string_resolver@@@@QBA?AW4e_enumeration_state@c_file_manager_listing_component@@XZ",
+      "rva": "0x84A99D20",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "8?$c_enum_no_init@W4e_enumeration_state@c_file_manager_listing_component",
+      "symbol": "??8?$c_enum_no_init@W4e_enumeration_state@c_file_manager_listing_component@@E$0A@$03Us_default_enum_string_resolver@@@@QBA_NW4e_enumeration_state@c_file_manager_listing_component@@@Z",
+      "rva": "0x84A99D30",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "0?$c_enum@W4e_transfer_state@c_file_manager_listing_component",
+      "symbol": "??0?$c_enum@W4e_transfer_state@c_file_manager_listing_component@@E$0A@$02Us_default_enum_string_resolver@@@@QAA@W4e_transfer_state@c_file_manager_listing_component@@@Z",
+      "rva": "0x84A99D58",
+      "size_bytes": 32,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "B?$c_enum_no_init@W4e_transfer_state@c_file_manager_listing_component",
+      "symbol": "??B?$c_enum_no_init@W4e_transfer_state@c_file_manager_listing_component@@E$0A@$02Us_default_enum_string_resolver@@@@QBA?AW4e_transfer_state@c_file_manager_listing_component@@XZ",
+      "rva": "0x84A99D78",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_file_manager_listing_reader_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_file_manager_listing_reader_component@@PAVc_cui_component@@$1?get_file_manager_component@1@QBAPAV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A99D88",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_file_manager_listing_reader_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_file_manager_listing_reader_component@@PAVc_cui_component@@$1?set_file_manager_component@1@QAAXPAV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A99DD0",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_file_manager_listing_reader_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_file_manager_listing_reader_component@@V?$c_enum@W4e_enumeration_state@c_file_manager_listing_component@@E$0A@$03Us_default_enum_string_resolver@@@@$1?get_enumeration_state@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A99E38",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_file_manager_listing_reader_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_file_manager_listing_reader_component@@_N$1?is_busy@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A99E88",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_file_manager_listing_reader_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_file_manager_listing_reader_component@@_N$1?is_failed@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A99ED0",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_file_manager_listing_reader_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_file_manager_listing_reader_component@@_N$1?is_my_file_share@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A99F18",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_file_manager_listing_reader_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_file_manager_listing_reader_component@@J$1?get_display_page_index@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A99F60",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_file_manager_listing_reader_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_file_manager_listing_reader_component@@J$1?get_page_count@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A99FA8",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_file_manager_listing_reader_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_file_manager_listing_reader_component@@J$1?get_item_count@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A99FF0",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "$cui_object_component_get_property_element_count@Vc_file_manager_listing_reader_component",
+      "symbol": "??$cui_object_component_get_property_element_count@Vc_file_manager_listing_reader_component@@$1?get_item_count@1@QBAJXZ@@YAJPBX@Z",
+      "rva": "0x84A9A038",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_file_manager_listing_reader_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_file_manager_listing_reader_component@@_N$1?get_item_count@1@QBAJXZ$1?is_item_new@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A9A068",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_file_manager_listing_reader_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_file_manager_listing_reader_component@@_N$1?get_item_count@1@QBAJXZ$1?is_item_busy@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A9A0F0",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_file_manager_listing_reader_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_file_manager_listing_reader_component@@_N$1?get_item_count@1@QBAJXZ$1?is_item_forward@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A9A178",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_file_manager_listing_reader_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_file_manager_listing_reader_component@@_N$1?get_item_count@1@QBAJXZ$1?is_item_back@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A9A200",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_file_manager_listing_reader_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_file_manager_listing_reader_component@@_N$1?get_item_count@1@QBAJXZ$1?is_item_listing@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A9A288",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_file_manager_listing_reader_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_file_manager_listing_reader_component@@V?$c_enum@W4e_transfer_state@c_file_manager_listing_component@@E$0A@$02Us_default_enum_string_resolver@@@@$1?get_item_count@1@QBAJXZ$1?get_item_slot_type@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A9A310",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_file_manager_listing_reader_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_file_manager_listing_reader_component@@V?$c_enum@W4e_content_item_category@@D$0?0$04Us_default_enum_string_resolver@@@@$1?get_item_count@1@QBAJXZ$1?get_item_file_category@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A9A398",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_file_manager_listing_reader_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_file_manager_listing_reader_component@@V?$c_enum@W4e_content_item_type@@D$0?0$07Us_default_enum_string_resolver@@@@$1?get_item_count@1@QBAJXZ$1?get_item_file_type@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A9A420",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_file_manager_listing_reader_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_file_manager_listing_reader_component@@Vc_cui_string_id@@$1?get_item_count@1@QBAJXZ$1?get_item_action@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A9A4A8",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_file_manager_listing_reader_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_file_manager_listing_reader_component@@PB_W$1?get_item_count@1@QBAJXZ$1?get_item_name@1@QBAPB_WJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A9A530",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_file_manager_listing_reader_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_file_manager_listing_reader_component@@PB_W$1?get_item_count@1@QBAJXZ$1?get_item_description@1@QBAPB_WJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A9A5B8",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_file_manager_listing_reader_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_file_manager_listing_reader_component@@_N$1?get_item_count@1@QBAJXZ$1?is_item_description_blank@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A9A640",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_file_manager_listing_reader_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_file_manager_listing_reader_component@@PBD$1?get_item_count@1@QBAJXZ$1?get_item_authored_by@1@QBAPBDJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A9A6C8",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_file_manager_listing_reader_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_file_manager_listing_reader_component@@PBD$1?get_item_count@1@QBAJXZ$1?get_item_modified_by@1@QBAPBDJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A9A750",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_file_manager_listing_reader_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_file_manager_listing_reader_component@@PBD$1?get_item_count@1@QBAJXZ$1?get_item_recommended_by@1@QBAPBDJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A9A7D8",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_file_manager_listing_reader_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_file_manager_listing_reader_component@@J$1?get_item_count@1@QBAJXZ$1?get_item_bungie_rating@1@QBAJJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A9A860",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_file_manager_listing_reader_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_file_manager_listing_reader_component@@J$1?get_item_count@1@QBAJXZ$1?get_item_downloads@1@QBAJJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A9A8E8",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_file_manager_listing_reader_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_file_manager_listing_reader_component@@J$1?get_item_count@1@QBAJXZ$1?get_item_size@1@QBAJJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A9A970",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_file_manager_listing_reader_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_file_manager_listing_reader_component@@J$1?get_item_count@1@QBAJXZ$1?get_item_date@1@QBAJJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A9A9F8",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_file_manager_listing_reader_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_file_manager_listing_reader_component@@J$1?get_item_count@1@QBAJXZ$1?get_item_length@1@QBAJJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A9AA80",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_file_manager_listing_reader_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_file_manager_listing_reader_component@@J$1?get_item_count@1@QBAJXZ$1?get_item_map_id@1@QBAJJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A9AB08",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_file_manager_listing_reader_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_file_manager_listing_reader_component@@D$1?get_item_count@1@QBAJXZ$1?get_item_game_engine_icon_index@1@QBADJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A9AB90",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_file_manager_listing_reader_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_file_manager_listing_reader_component@@_N$1?get_item_count@1@QBAJXZ$1?is_item_transferring@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A9AC18",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_file_manager_listing_reader_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_file_manager_listing_reader_component@@_N$1?get_item_count@1@QBAJXZ$1?is_item_transfer_type_upload@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A9ACA0",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_file_manager_listing_reader_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_file_manager_listing_reader_component@@V?$c_enum@W4e_type@s_online_file_transfer_types@@D$0?0$01Us_default_enum_string_resolver@@@@$1?get_item_count@1@QBAJXZ$1?get_item_transfer_type@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A9AD28",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_file_manager_listing_reader_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_file_manager_listing_reader_component@@V?$c_enum@W4e_status@s_online_file_transfer_types@@D$0?0$06Us_default_enum_string_resolver@@@@$1?get_item_count@1@QBAJXZ$1?get_item_transfer_status@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A9ADB0",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_file_manager_listing_reader_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_file_manager_listing_reader_component@@J$1?get_item_count@1@QBAJXZ$1?get_item_transfer_progress@1@QBAJJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A9AE38",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "$cui_property_value_set@W4e_enumeration_state@c_file_manager_listing_component",
+      "symbol": "??$cui_property_value_set@W4e_enumeration_state@c_file_manager_listing_component@@E$0A@$03Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_enumeration_state@c_file_manager_listing_component@@E$0A@$03Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84A9AEC0",
+      "size_bytes": 144,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "$cui_property_value_set@W4e_transfer_state@c_file_manager_listing_component",
+      "symbol": "??$cui_property_value_set@W4e_transfer_state@c_file_manager_listing_component@@E$0A@$02Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_transfer_state@c_file_manager_listing_component@@E$0A@$02Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84A9AF50",
+      "size_bytes": 144,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_file_manager_listing_reader_component",
+      "symbol": "??$cui_component_create@Vc_file_manager_listing_reader_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84A9AFE0",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "$cui_component_clone@Vc_file_manager_listing_reader_component",
+      "symbol": "??$cui_component_clone@Vc_file_manager_listing_reader_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84A9B040",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x850771A0",
+      "size_bytes": 160,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x85077240",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x85077270",
+      "size_bytes": 480,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x85077450",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x85077468",
+      "size_bytes": 896,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x850777E8",
+      "size_bytes": 304,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x85077918",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x85077930",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x850779A0",
+      "size_bytes": 200,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x85077A68",
+      "size_bytes": 224,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_component_description@Vc_file_manager_listing_reader_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_component_description@Vc_file_manager_listing_reader_component@@@@0Us_cui_component_description@@B@@YAXXZ",
+      "rva": "0x85077B48",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "__Eg_enumeration_state_enum_table",
+      "symbol": "??__Eg_enumeration_state_enum_table@@YAXXZ",
+      "rva": "0x85077BD0",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "__Eg_slot_type_enum_table",
+      "symbol": "??__Eg_slot_type_enum_table@@YAXXZ",
+      "rva": "0x85077C10",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_file_manager_listing_reader_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_file_manager_listing_reader_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x85077C50",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "__Fg_enumeration_state_enum_table",
+      "symbol": "??__Fg_enumeration_state_enum_table@@YAXXZ",
+      "rva": "0x85181BF0",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    },
+    {
+      "name": "__Fg_slot_type_enum_table",
+      "symbol": "??__Fg_slot_type_enum_table@@YAXXZ",
+      "rva": "0x85181C18",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/file_manager_listing_reader_component.cpp"
+    }
+  ]
+}

@@ -21,6 +21,7 @@ public:
     e_storage_device_type get_device_type(void) const;
     unsigned __int64 get_total_storage_bytes(void) const;
     unsigned __int64 get_total_free_bytes(void) const;
+    bool is_valid(void) const;
 };
 
 /* ---------- prototypes */

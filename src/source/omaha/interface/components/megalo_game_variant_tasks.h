@@ -22,7 +22,9 @@ public:
         c_async_task<e_async_pending_bool> * out_task);
 
     c_load_game_variant_from_mglo_async(void);
+    ~c_load_game_variant_from_mglo_async(void) { exit_current_state(); }
     e_async_pending_bool update(s_file_reference * file_reference, c_synchronized_int32 * cancel);
+    c_game_variant const & get_game_variant(void) const { return m_game_variant; }
 
 private:
     enum e_state

@@ -16,6 +16,11 @@
 /* ---------- definitions */
 
 class c_file_browser_catalog_data;
+class c_file_browser_file_details_data;
+class c_file_browser_recommendation_data;
+class c_file_browser_new_item_data;
+class c_file_browser_remote_search_data;
+struct s_online_file_search_query;
 enum e_map_id;
 
 
@@ -23,7 +28,29 @@ class c_file_browser_pipe :
     public c_cui_screen_pipe
 {
 public:
+    enum e_custom_search_defaults
+    {
+        _custom_search_defaults_0 = 0,
+    };
+
     c_file_browser_catalog_data * get_catalog_data(void);
+    c_file_browser_recommendation_data * get_recommendation_data(void)
+    {
+        return reinterpret_cast<c_file_browser_recommendation_data *>(reinterpret_cast<unsigned char *>(this) + 0x2CC68);
+    }
+    c_file_browser_file_details_data const * get_file_details_data(void) const
+    {
+        return reinterpret_cast<c_file_browser_file_details_data const *>(reinterpret_cast<unsigned char const *>(this) + 0x4E248);
+    }
+    c_file_browser_file_details_data * get_file_details_data(void)
+    {
+        return reinterpret_cast<c_file_browser_file_details_data *>(reinterpret_cast<unsigned char *>(this) + 0x4E248);
+    }
+    c_file_browser_remote_search_data * get_remote_search_data(void);
+    c_file_browser_new_item_data * get_new_item_data(void);
+    s_online_file_search_query const * get_custom_search_entry(void) const;
+    void set_custom_search_entry(s_online_file_search_query const * query);
+    void set_custom_search_default_values(e_custom_search_defaults defaults, s_online_file_search_query * query) const;
 
     c_enum<e_controller_index, short, k_no_controller, k_any_controller> get_driving_controller_index(void) const;
     void set_driving_controller_index(c_enum<e_controller_index, short, k_no_controller, k_any_controller> driving_controller_index)

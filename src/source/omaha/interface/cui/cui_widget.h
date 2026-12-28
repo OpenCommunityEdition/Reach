@@ -32,6 +32,7 @@ class c_cui_widget :
 public:
     bool is_enabled(void) const;
     void set_enabled(bool enabled);
+    bool is_focusable(void) const;
     float get_opacity(void) const;
     float get_left(void) const;
     float get_top(void) const;

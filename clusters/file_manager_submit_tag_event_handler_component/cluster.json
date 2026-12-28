@@ -1,0 +1,464 @@
+{
+  "cluster": "file_manager_submit_tag_event_handler_component",
+  "description": "source/omaha/interface/components/file_manager_submit_tag_event_handler_component.cpp (64 functions, 9,760B .text)",
+  "tus": [
+    "src/source/omaha/interface/components/file_manager_submit_tag_event_handler_component.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/components/file_browser_pipe_component.h",
+    "src/source/omaha/interface/components/file_manager_listing_component.h",
+    "src/source/omaha/interface/components/file_manager_submit_tag_event_handler_component.h",
+    "src/source/omaha/interface/cui/cui_in_progress.h",
+    "src/source/omaha/networking/online/online_guide.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_file_manager_submit_tag_event_handler_component",
+      "symbol": "??0c_file_manager_submit_tag_event_handler_component@@QAA@XZ",
+      "rva": "0x84A9C9B0",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/interface/components/file_manager_submit_tag_event_handler_component.cpp"
+    },
+    {
+      "name": "merged_84A9CA90",
+      "symbol": "merged_84A9CA90",
+      "rva": "0x84A9CA90",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/file_manager_submit_tag_event_handler_component.cpp"
+    },
+    {
+      "name": "1c_file_manager_submit_tag_event_handler_component",
+      "symbol": "??1c_file_manager_submit_tag_event_handler_component@@UAA@XZ",
+      "rva": "0x84A9CAD8",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/interface/components/file_manager_submit_tag_event_handler_component.cpp"
+    },
+    {
+      "name": "1?$c_verify_strings_task@$00$0BI",
+      "symbol": "??1?$c_verify_strings_task@$00$0BI@@@UAA@XZ",
+      "rva": "0x84A9CB50",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/file_manager_submit_tag_event_handler_component.cpp"
+    },
+    {
+      "name": "set_file_manager_component@c_file_manager_submit_tag_event_handler_component",
+      "symbol": "?set_file_manager_component@c_file_manager_submit_tag_event_handler_component@@QAAXPAVc_cui_component@@@Z",
+      "rva": "0x84A9CB78",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/file_manager_submit_tag_event_handler_component.cpp"
+    },
+    {
+      "name": "is_busy@c_file_manager_submit_tag_event_handler_component",
+      "symbol": "?is_busy@c_file_manager_submit_tag_event_handler_component@@QBA_NXZ",
+      "rva": "0x84A9CBC0",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/interface/components/file_manager_submit_tag_event_handler_component.cpp"
+    },
+    {
+      "name": "do_update@c_file_manager_submit_tag_event_handler_component",
+      "symbol": "?do_update@c_file_manager_submit_tag_event_handler_component@@MAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x84A9CC78",
+      "size_bytes": 680,
+      "tu_file": "src/source/omaha/interface/components/file_manager_submit_tag_event_handler_component.cpp"
+    },
+    {
+      "name": "get_file_details_data@c_file_browser_pipe",
+      "symbol": "?get_file_details_data@c_file_browser_pipe@@QAAPAVc_file_browser_file_details_data@@XZ",
+      "rva": "0x84A9CF20",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/file_manager_submit_tag_event_handler_component.cpp"
+    },
+    {
+      "name": "do_handle_event@c_file_manager_submit_tag_event_handler_component",
+      "symbol": "?do_handle_event@c_file_manager_submit_tag_event_handler_component@@MAAXPAVc_cui_update_context@@PAVc_event_component@@@Z",
+      "rva": "0x84A9CF38",
+      "size_bytes": 1608,
+      "tu_file": "src/source/omaha/interface/components/file_manager_submit_tag_event_handler_component.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_file_manager_submit_tag_event_handler_component",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_file_manager_submit_tag_event_handler_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84A9D580",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/file_manager_submit_tag_event_handler_component.cpp"
+    },
+    {
+      "name": "trim@?$c_static_wchar_string@$0BI",
+      "symbol": "?trim@?$c_static_wchar_string@$0BI@@@QAAXXZ",
+      "rva": "0x84A9D590",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/file_manager_submit_tag_event_handler_component.cpp"
+    },
+    {
+      "name": "length@?$c_static_wchar_string@$0BI",
+      "symbol": "?length@?$c_static_wchar_string@$0BI@@@QBAJXZ",
+      "rva": "0x84A9D5C0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/file_manager_submit_tag_event_handler_component.cpp"
+    },
+    {
+      "name": "0?$c_verify_strings_task@$00$0BI",
+      "symbol": "??0?$c_verify_strings_task@$00$0BI@@@QAA@XZ",
+      "rva": "0x84A9D5F0",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/components/file_manager_submit_tag_event_handler_component.cpp"
+    },
+    {
+      "name": "initialize@?$c_verify_strings_task@$00$0BI",
+      "symbol": "?initialize@?$c_verify_strings_task@$00$0BI@@@QAAXW4e_language@@PAPB_WJ@Z",
+      "rva": "0x84A9D650",
+      "size_bytes": 328,
+      "tu_file": "src/source/omaha/interface/components/file_manager_submit_tag_event_handler_component.cpp"
+    },
+    {
+      "name": "set@?$c_static_wchar_string@$0BI",
+      "symbol": "?set@?$c_static_wchar_string@$0BI@@@QAAXPB_W@Z",
+      "rva": "0x84A9D798",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/file_manager_submit_tag_event_handler_component.cpp"
+    },
+    {
+      "name": "reset@?$c_verify_strings_task@$00$0BI",
+      "symbol": "?reset@?$c_verify_strings_task@$00$0BI@@@UAAXXZ",
+      "rva": "0x84A9D7D0",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/interface/components/file_manager_submit_tag_event_handler_component.cpp"
+    },
+    {
+      "name": "start@?$c_verify_strings_task@$00$0BI",
+      "symbol": "?start@?$c_verify_strings_task@$00$0BI@@@UAAKPAX@Z",
+      "rva": "0x84A9D850",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/interface/components/file_manager_submit_tag_event_handler_component.cpp"
+    },
+    {
+      "name": "string_passed_verification@?$c_verify_strings_task@$00$0BI",
+      "symbol": "?string_passed_verification@?$c_verify_strings_task@$00$0BI@@@QBA_NJ@Z",
+      "rva": "0x84A9D950",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/interface/components/file_manager_submit_tag_event_handler_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_file_manager_submit_tag_event_handler_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_file_manager_submit_tag_event_handler_component@@PAVc_screen_pipe_component@@$1?get_pipe_component@1@QBAPAV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A9D9C8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/file_manager_submit_tag_event_handler_component.cpp"
+    },
+    {
+      "name": "get_pipe_component@c_file_manager_submit_tag_event_handler_component",
+      "symbol": "?get_pipe_component@c_file_manager_submit_tag_event_handler_component@@QBAPAVc_screen_pipe_component@@XZ",
+      "rva": "0x84A9DA10",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/file_manager_submit_tag_event_handler_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_file_manager_submit_tag_event_handler_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_file_manager_submit_tag_event_handler_component@@PAVc_screen_pipe_component@@$1?set_pipe_component@1@QAAXPAV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A9DA20",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/file_manager_submit_tag_event_handler_component.cpp"
+    },
+    {
+      "name": "set_pipe_component@c_file_manager_submit_tag_event_handler_component",
+      "symbol": "?set_pipe_component@c_file_manager_submit_tag_event_handler_component@@QAAXPAVc_screen_pipe_component@@@Z",
+      "rva": "0x84A9DA88",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/file_manager_submit_tag_event_handler_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_file_manager_submit_tag_event_handler_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_file_manager_submit_tag_event_handler_component@@PAVc_cui_component@@$1?get_file_manager_component@1@QBAPAV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A9DAC0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/file_manager_submit_tag_event_handler_component.cpp"
+    },
+    {
+      "name": "get_file_manager_component@c_file_manager_submit_tag_event_handler_component",
+      "symbol": "?get_file_manager_component@c_file_manager_submit_tag_event_handler_component@@QBAPAVc_cui_component@@XZ",
+      "rva": "0x84A9DB08",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/file_manager_submit_tag_event_handler_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_file_manager_submit_tag_event_handler_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_file_manager_submit_tag_event_handler_component@@PAVc_cui_component@@$1?set_file_manager_component@1@QAAXPAV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A9DB18",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/file_manager_submit_tag_event_handler_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_file_manager_submit_tag_event_handler_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_file_manager_submit_tag_event_handler_component@@J$1?get_file_index@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A9DB80",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/file_manager_submit_tag_event_handler_component.cpp"
+    },
+    {
+      "name": "get_file_index@c_file_manager_submit_tag_event_handler_component",
+      "symbol": "?get_file_index@c_file_manager_submit_tag_event_handler_component@@QBAJXZ",
+      "rva": "0x84A9DBC8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/file_manager_submit_tag_event_handler_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_file_manager_submit_tag_event_handler_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_file_manager_submit_tag_event_handler_component@@J$1?set_file_index@1@QAAXJ@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A9DBD8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/file_manager_submit_tag_event_handler_component.cpp"
+    },
+    {
+      "name": "set_file_index@c_file_manager_submit_tag_event_handler_component",
+      "symbol": "?set_file_index@c_file_manager_submit_tag_event_handler_component@@QAAXJ@Z",
+      "rva": "0x84A9DC40",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/file_manager_submit_tag_event_handler_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_file_manager_submit_tag_event_handler_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_file_manager_submit_tag_event_handler_component@@PB_W$1?get_name@1@QBAPB_WXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A9DC58",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/file_manager_submit_tag_event_handler_component.cpp"
+    },
+    {
+      "name": "get_name@c_file_manager_submit_tag_event_handler_component",
+      "symbol": "?get_name@c_file_manager_submit_tag_event_handler_component@@QBAPB_WXZ",
+      "rva": "0x84A9DCA0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/file_manager_submit_tag_event_handler_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_file_manager_submit_tag_event_handler_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_file_manager_submit_tag_event_handler_component@@PB_W$1?set_name@1@QAAXPB_W@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A9DCD0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/file_manager_submit_tag_event_handler_component.cpp"
+    },
+    {
+      "name": "set_name@c_file_manager_submit_tag_event_handler_component",
+      "symbol": "?set_name@c_file_manager_submit_tag_event_handler_component@@QAAXPB_W@Z",
+      "rva": "0x84A9DD38",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/interface/components/file_manager_submit_tag_event_handler_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_file_manager_submit_tag_event_handler_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_file_manager_submit_tag_event_handler_component@@_N$1?is_busy@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A9DD90",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/file_manager_submit_tag_event_handler_component.cpp"
+    },
+    {
+      "name": "merged_84A9DDD8",
+      "symbol": "merged_84A9DDD8",
+      "rva": "0x84A9DDD8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/file_manager_submit_tag_event_handler_component.cpp"
+    },
+    {
+      "name": "0?$s_static_array@V?$c_static_wchar_string@$0BI",
+      "symbol": "??0?$s_static_array@V?$c_static_wchar_string@$0BI@@@$00@@QAA@XZ",
+      "rva": "0x84A9DE20",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/file_manager_submit_tag_event_handler_component.cpp"
+    },
+    {
+      "name": "begin@?$s_static_array@U_STRING_DATA",
+      "symbol": "?begin@?$s_static_array@U_STRING_DATA@@$00@@QAAPAU_STRING_DATA@@XZ",
+      "rva": "0x84A9DE60",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/file_manager_submit_tag_event_handler_component.cpp"
+    },
+    {
+      "name": "clear@?$c_static_wchar_string@$0BI",
+      "symbol": "?clear@?$c_static_wchar_string@$0BI@@@QAAXXZ",
+      "rva": "0x84A9DE70",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/file_manager_submit_tag_event_handler_component.cpp"
+    },
+    {
+      "name": "trim_start@?$c_static_wchar_string@$0BI",
+      "symbol": "?trim_start@?$c_static_wchar_string@$0BI@@@QAAXXZ",
+      "rva": "0x84A9DE88",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/interface/components/file_manager_submit_tag_event_handler_component.cpp"
+    },
+    {
+      "name": "trim_end@?$c_static_wchar_string@$0BI",
+      "symbol": "?trim_end@?$c_static_wchar_string@$0BI@@@QAAXXZ",
+      "rva": "0x84A9DF90",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/interface/components/file_manager_submit_tag_event_handler_component.cpp"
+    },
+    {
+      "name": "get_buffer@?$c_static_wchar_string@$0BI",
+      "symbol": "?get_buffer@?$c_static_wchar_string@$0BI@@@QAAAAY0BI@_WXZ",
+      "rva": "0x84A9E048",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/file_manager_submit_tag_event_handler_component.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@V?$c_static_wchar_string@$0BI",
+      "symbol": "??$?AJ@?$s_static_array@V?$c_static_wchar_string@$0BI@@@$00@@QAAAAV?$c_static_wchar_string@$0BI@@@J@Z",
+      "rva": "0x84A9E058",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/file_manager_submit_tag_event_handler_component.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@U_STRING_DATA",
+      "symbol": "??$?AJ@?$s_static_array@U_STRING_DATA@@$00@@QAAAAU_STRING_DATA@@J@Z",
+      "rva": "0x84A9E0E0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/file_manager_submit_tag_event_handler_component.cpp"
+    },
+    {
+      "name": "$valid@J@?$s_static_array@V?$c_static_wchar_string@$0BI",
+      "symbol": "??$valid@J@?$s_static_array@V?$c_static_wchar_string@$0BI@@@$00@@SA_NJ@Z",
+      "rva": "0x84A9E168",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/file_manager_submit_tag_event_handler_component.cpp"
+    },
+    {
+      "name": "$valid@J@?$s_static_array@U_STRING_DATA",
+      "symbol": "??$valid@J@?$s_static_array@U_STRING_DATA@@$00@@SA_NJ@Z",
+      "rva": "0x84A9E1A8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/file_manager_submit_tag_event_handler_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_file_manager_submit_tag_event_handler_component",
+      "symbol": "??$cui_component_create@Vc_file_manager_submit_tag_event_handler_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84A9E1E8",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/components/file_manager_submit_tag_event_handler_component.cpp"
+    },
+    {
+      "name": "$cui_component_clone@Vc_file_manager_submit_tag_event_handler_component",
+      "symbol": "??$cui_component_clone@Vc_file_manager_submit_tag_event_handler_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84A9E248",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/file_manager_submit_tag_event_handler_component.cpp"
+    },
+    {
+      "name": "0c_file_manager_submit_tag_event_handler_component",
+      "symbol": "??0c_file_manager_submit_tag_event_handler_component@@QAA@ABV0@@Z",
+      "rva": "0x84A9E2B0",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/interface/components/file_manager_submit_tag_event_handler_component.cpp"
+    },
+    {
+      "name": "0c_cui_in_progress_reference",
+      "symbol": "??0c_cui_in_progress_reference@@QAA@ABV0@@Z",
+      "rva": "0x84A9E3B8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/file_manager_submit_tag_event_handler_component.cpp"
+    },
+    {
+      "name": "0?$c_verify_strings_task@$00$0BI",
+      "symbol": "??0?$c_verify_strings_task@$00$0BI@@@QAA@ABV0@@Z",
+      "rva": "0x84A9E400",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/file_manager_submit_tag_event_handler_component.cpp"
+    },
+    {
+      "name": "0c_verify_strings_task_base",
+      "symbol": "??0c_verify_strings_task_base@@QAA@ABV0@@Z",
+      "rva": "0x84A9E470",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/file_manager_submit_tag_event_handler_component.cpp"
+    },
+    {
+      "name": "0c_overlapped_task",
+      "symbol": "??0c_overlapped_task@@QAA@ABV0@@Z",
+      "rva": "0x84A9E4D8",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/interface/components/file_manager_submit_tag_event_handler_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x850790E0",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/interface/components/file_manager_submit_tag_event_handler_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x85079180",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/file_manager_submit_tag_event_handler_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x850791B0",
+      "size_bytes": 480,
+      "tu_file": "src/source/omaha/interface/components/file_manager_submit_tag_event_handler_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x85079390",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/file_manager_submit_tag_event_handler_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x850793A8",
+      "size_bytes": 896,
+      "tu_file": "src/source/omaha/interface/components/file_manager_submit_tag_event_handler_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x85079728",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/interface/components/file_manager_submit_tag_event_handler_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x85079858",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/file_manager_submit_tag_event_handler_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x85079870",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/file_manager_submit_tag_event_handler_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x850798E0",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/components/file_manager_submit_tag_event_handler_component.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x850799A8",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/interface/components/file_manager_submit_tag_event_handler_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_component_description@Vc_file_manager_submit_tag_event_handler_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_component_description@Vc_file_manager_submit_tag_event_handler_component@@@@0Us_cui_component_description@@B@@YAXXZ",
+      "rva": "0x85079A88",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/file_manager_submit_tag_event_handler_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_file_manager_submit_tag_event_handler_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_file_manager_submit_tag_event_handler_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x85079B10",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/file_manager_submit_tag_event_handler_component.cpp"
+    }
+  ]
+}

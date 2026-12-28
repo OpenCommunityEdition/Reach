@@ -1,0 +1,245 @@
+{
+  "cluster": "launch_waypoint_component",
+  "description": "source/interfacelib/launch_waypoint_component.cpp (33 functions, 6,000B .text)",
+  "tus": [
+    "src/source/interfacelib/launch_waypoint_component.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/launch_waypoint_component.h",
+    "src/source/omaha/interface/components/waypoint_state_component.h",
+    "src/source/omaha/interface/cui/cui_dialog.h"
+  ],
+  "functions": [
+    {
+      "name": "0s_waypoint_launch_data",
+      "symbol": "??0s_waypoint_launch_data@@QAA@XZ",
+      "rva": "0x84ACD6A0",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/launch_waypoint_component.cpp"
+    },
+    {
+      "name": "0s_waypoint_launch_data",
+      "symbol": "??0s_waypoint_launch_data@@QAA@W4e_controller_index@@@Z",
+      "rva": "0x84ACD6F0",
+      "size_bytes": 128,
+      "tu_file": "src/source/interfacelib/launch_waypoint_component.cpp"
+    },
+    {
+      "name": "0c_launch_waypoint_component",
+      "symbol": "??0c_launch_waypoint_component@@QAA@XZ",
+      "rva": "0x84ACD770",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/launch_waypoint_component.cpp"
+    },
+    {
+      "name": "merged_84ACD7E0",
+      "symbol": "merged_84ACD7E0",
+      "rva": "0x84ACD7E0",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/launch_waypoint_component.cpp"
+    },
+    {
+      "name": "1c_launch_waypoint_component",
+      "symbol": "??1c_launch_waypoint_component@@UAA@XZ",
+      "rva": "0x84ACD828",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/launch_waypoint_component.cpp"
+    },
+    {
+      "name": "do_update@c_launch_waypoint_component",
+      "symbol": "?do_update@c_launch_waypoint_component@@MAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x84ACD860",
+      "size_bytes": 808,
+      "tu_file": "src/source/interfacelib/launch_waypoint_component.cpp"
+    },
+    {
+      "name": "is_ready@c_waypoint_state_component",
+      "symbol": "?is_ready@c_waypoint_state_component@@QBA_NXZ",
+      "rva": "0x84ACDB88",
+      "size_bytes": 32,
+      "tu_file": "src/source/interfacelib/launch_waypoint_component.cpp"
+    },
+    {
+      "name": "get_enumeration_result@c_waypoint_state_component",
+      "symbol": "?get_enumeration_result@c_waypoint_state_component@@QBAABUs_content_cross_title_enumeration_result@@XZ",
+      "rva": "0x84ACDBA8",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/launch_waypoint_component.cpp"
+    },
+    {
+      "name": "do_handle_event@c_launch_waypoint_component",
+      "symbol": "?do_handle_event@c_launch_waypoint_component@@MAAXPAVc_cui_update_context@@PAVc_event_component@@@Z",
+      "rva": "0x84ACDBB8",
+      "size_bytes": 912,
+      "tu_file": "src/source/interfacelib/launch_waypoint_component.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_launch_waypoint_component",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_launch_waypoint_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84ACDF48",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/launch_waypoint_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_launch_waypoint_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_launch_waypoint_component@@PAVc_waypoint_state_component@@$1?get_waypoint_state@1@QBAPAV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84ACDF58",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/launch_waypoint_component.cpp"
+    },
+    {
+      "name": "get_waypoint_state@c_launch_waypoint_component",
+      "symbol": "?get_waypoint_state@c_launch_waypoint_component@@QBAPAVc_waypoint_state_component@@XZ",
+      "rva": "0x84ACDFA0",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/launch_waypoint_component.cpp"
+    },
+    {
+      "name": "cui_property_value_set",
+      "symbol": "?cui_property_value_set@@YAXPAUs_cui_property_value@@PAVc_waypoint_state_component@@@Z",
+      "rva": "0x84ACDFB0",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/launch_waypoint_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_launch_waypoint_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_launch_waypoint_component@@PAVc_waypoint_state_component@@$1?set_waypoint_state@1@QAAXPAV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84ACE038",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/launch_waypoint_component.cpp"
+    },
+    {
+      "name": "set_waypoint_state@c_launch_waypoint_component",
+      "symbol": "?set_waypoint_state@c_launch_waypoint_component@@QAAXPAVc_waypoint_state_component@@@Z",
+      "rva": "0x84ACE0A0",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/launch_waypoint_component.cpp"
+    },
+    {
+      "name": "cui_property_value_get",
+      "symbol": "?cui_property_value_get@@YA_NPBUs_cui_property_value@@PAPAVc_waypoint_state_component@@@Z",
+      "rva": "0x84ACE0B8",
+      "size_bytes": 296,
+      "tu_file": "src/source/interfacelib/launch_waypoint_component.cpp"
+    },
+    {
+      "name": "$cui_dynamic_cast@PAVc_waypoint_state_component",
+      "symbol": "??$cui_dynamic_cast@PAVc_waypoint_state_component@@@@YAPAVc_waypoint_state_component@@PAVc_cui_component@@@Z",
+      "rva": "0x84ACE1E0",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/launch_waypoint_component.cpp"
+    },
+    {
+      "name": "cast@?$s_cui_dynamic_cast@PAVc_waypoint_state_component",
+      "symbol": "?cast@?$s_cui_dynamic_cast@PAVc_waypoint_state_component@@@@SAPAVc_waypoint_state_component@@PAVc_cui_component@@@Z",
+      "rva": "0x84ACE208",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/launch_waypoint_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_launch_waypoint_component",
+      "symbol": "??$cui_component_create@Vc_launch_waypoint_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84ACE268",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/launch_waypoint_component.cpp"
+    },
+    {
+      "name": "$cui_component_clone@Vc_launch_waypoint_component",
+      "symbol": "??$cui_component_clone@Vc_launch_waypoint_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84ACE2C8",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/launch_waypoint_component.cpp"
+    },
+    {
+      "name": "0c_launch_waypoint_component",
+      "symbol": "??0c_launch_waypoint_component@@QAA@ABV0@@Z",
+      "rva": "0x84ACE330",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/launch_waypoint_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x85094038",
+      "size_bytes": 160,
+      "tu_file": "src/source/interfacelib/launch_waypoint_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x850940D8",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/launch_waypoint_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x85094108",
+      "size_bytes": 480,
+      "tu_file": "src/source/interfacelib/launch_waypoint_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x850942E8",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/launch_waypoint_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x85094300",
+      "size_bytes": 896,
+      "tu_file": "src/source/interfacelib/launch_waypoint_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x85094680",
+      "size_bytes": 304,
+      "tu_file": "src/source/interfacelib/launch_waypoint_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x850947B0",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/launch_waypoint_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x850947C8",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/launch_waypoint_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x85094838",
+      "size_bytes": 200,
+      "tu_file": "src/source/interfacelib/launch_waypoint_component.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x85094900",
+      "size_bytes": 224,
+      "tu_file": "src/source/interfacelib/launch_waypoint_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_component_description@Vc_launch_waypoint_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_component_description@Vc_launch_waypoint_component@@@@0Us_cui_component_description@@B@@YAXXZ",
+      "rva": "0x850949E0",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/launch_waypoint_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_launch_waypoint_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_launch_waypoint_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x85094A68",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/launch_waypoint_component.cpp"
+    }
+  ]
+}

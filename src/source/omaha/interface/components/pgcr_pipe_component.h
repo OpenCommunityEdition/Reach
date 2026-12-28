@@ -32,6 +32,7 @@ class c_pgcr_pipe_component :
 public:
     c_pgcr_pipe_component(void);
     c_pgcr_pipe_component(c_pgcr_pipe_component const & other);
+    c_pgcr_pipe * get_pipe(void) const;
 
 private:
     virtual c_cui_screen_pipe * do_create_pipe(void);
@@ -51,6 +52,22 @@ inline void c_pgcr_pipe::set_page_index(long page_index)
 inline void c_pgcr_pipe::set_row_index(long row_index)
 {
     m_row_index = row_index;
+}
+
+
+inline long c_pgcr_pipe::get_page_index(void) const
+{
+    return m_page_index;
+}
+
+inline long c_pgcr_pipe::get_row_index(void) const
+{
+    return m_row_index;
+}
+
+inline c_pgcr_pipe * c_pgcr_pipe_component::get_pipe(void) const
+{
+    return static_cast<c_pgcr_pipe *>(c_screen_pipe_component::get_pipe());
 }
 
 #endif // __PGCR_PIPE_COMPONENT_H__

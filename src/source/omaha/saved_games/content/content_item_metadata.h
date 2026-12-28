@@ -184,6 +184,10 @@ extern bool operator==(s_content_item_display_metadata const & lhs, s_content_it
 extern bool operator==(s_content_item_campaign_metadata const & lhs, s_content_item_campaign_metadata const & rhs);
 extern bool operator==(s_content_item_firefight_metadata const & lhs, s_content_item_firefight_metadata const & rhs);
 extern bool operator==(s_content_item_metadata const & lhs, s_content_item_metadata const & rhs);
+inline bool operator!=(s_content_item_metadata const & lhs, s_content_item_metadata const & rhs)
+{
+    return !(lhs == rhs);
+}
 
 extern void content_item_metadata_initialize(s_content_item_metadata * metadata, e_content_item_type type, unsigned long file_size, wchar_t const * display_name, wchar_t const * display_description);
 extern void content_item_metadata_create(s_content_item_metadata * metadata, e_controller_index controller_index);

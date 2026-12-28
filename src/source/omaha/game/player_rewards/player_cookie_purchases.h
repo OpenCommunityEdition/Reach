@@ -59,6 +59,15 @@ extern long cookie_purchase_get_family_item_count(s_purchasable_family_handle fa
 extern s_purchasable_item_handle cookie_purchase_get_family_item_handle(s_purchasable_family_handle family_handle, long item_index);
 extern long cookie_purchase_item_get_absolute_index(s_purchasable_item_handle item_handle);
 extern long cookie_purchase_get_string_id_for_purchase_category(e_purchase_category category);
+extern bool cookie_purchase_item_do_auto_buy(e_controller_index controller_index);
+extern bool cookie_purchase_item_test_new_items(
+    e_controller_index controller_index,
+    c_big_flags<256> notified_flags,
+    bool,
+    bool,
+    bool,
+    bool,
+    c_big_flags<256> * out_new_flags);
 
 /* ---------- globals */
 

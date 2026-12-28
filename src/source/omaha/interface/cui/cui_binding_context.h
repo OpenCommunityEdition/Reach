@@ -37,6 +37,7 @@ public:
     void clear_updated_components();
     void set_component_updated(long component_index, bool updated);
     void update(c_cui_update_context * update_context, c_cui_binding_context * parent);
+    long get_bound_element() const;
 
 private:
     c_cui_binding_context * m_parent;

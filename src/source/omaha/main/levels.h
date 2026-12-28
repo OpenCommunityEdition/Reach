@@ -18,6 +18,12 @@ enum e_level_flags
     k_level_flags_count = 12
 };
 
+enum e_level_insertion_flag
+{
+    _level_insertion_flag_visible = 0,
+    k_level_insertion_flag_count = 1
+};
+
 enum e_language;
 
 /* ---------- definitions */
@@ -32,6 +38,7 @@ struct s_level_datum
     wchar_t name[32]; // 0x008
     union
     {
+        wchar_t description[128];
     unsigned char m_data_048[0x35C - 0x48];
         struct
         {
@@ -43,10 +50,25 @@ struct s_level_datum
     unsigned char m_data_45C[0x46C - 0x45C];
 };
 
+struct s_level_insertion_datum
+{
+    unsigned char m_data_000[2];
+    short insertion_point_count; // 0x002
+    unsigned char m_data_004[4];
+    wchar_t names[12][32]; // 0x008
+    wchar_t descriptions[12][128]; // 0x308
+    unsigned char m_data_F08[0x1508 - 0xF08];
+    c_flags_no_init<e_level_insertion_flag, unsigned char, k_level_insertion_flag_count> flags[12]; // 0x1508
+};
+
 /* ---------- prototypes */
 
 extern long levels_get_campaign_level_index(e_campaign_id campaign_id, e_map_id map_id);
 extern long levels_get_campaign_level_count(e_campaign_id campaign_id);
+extern void levels_get_campaign_map_ids(e_campaign_id campaign_id, e_map_id * map_ids, long * count);
+extern void levels_get_campaign_map_ids(e_campaign_id campaign_id, e_map_id * out_map_ids, long * in_out_count);
+extern void levels_get_firefight_map_ids(e_map_id * out_map_ids, long * in_out_count);
+extern void levels_get_multiplayer_map_ids(e_map_id * out_map_ids, long * in_out_count);
 
 
 extern bool levels_is_dlc_ready(void);
@@ -54,6 +76,7 @@ extern unsigned __int64 levels_get_available_map_mask(void);
 extern long levels_get_map_index(e_map_id map_id);
 extern bool levels_try_and_get_firefight_map(e_map_id map_id, s_level_datum * level_datum);
 extern bool levels_try_and_get_campaign_map(e_map_id map_id, s_level_datum * level_datum);
+extern bool levels_try_and_get_campaign_insertion(e_map_id map_id, s_level_insertion_datum * insertion_datum);
 extern char * levels_get_path(e_campaign_id campaign_id, e_map_id map_id, char * path, long path_length);
 extern wchar_t * levels_get_map_name(e_campaign_id campaign_id, e_map_id map_id, wchar_t * buffer, unsigned int buffer_size);
 

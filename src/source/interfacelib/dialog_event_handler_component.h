@@ -14,16 +14,6 @@
 
 class c_input_event_component;
 
-struct s_cui_dialog_result
-{
-    s_cui_dialog_result(void);
-
-    long dialog_name;
-    c_cui_input_event selection_event;
-    long selection_index;
-    long selection_value;
-};
-
 class c_dialog_event_handler_component : public c_event_handler_component
 {
 public:
@@ -60,6 +50,16 @@ private:
 /* ---------- globals */
 
 /* ---------- public code */
+
+inline void c_dialog_event_handler_component::set_dialog_name(c_cui_string_id dialog_name)
+{
+    m_dialog_name = dialog_name;
+}
+
+inline c_cui_string_id c_dialog_event_handler_component::get_dialog_name(void) const
+{
+    return c_cui_string_id(m_dialog_name);
+}
 
 #endif // __DIALOG_EVENT_HANDLER_COMPONENT_H__
 

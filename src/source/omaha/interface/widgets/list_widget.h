@@ -91,10 +91,6 @@ protected:
     virtual void on_selected_item_decrease(void);
     virtual long get_child_list_item_count(void) const;
     virtual void update_top_item_index(void);
-    virtual bool next_column(void);
-    virtual bool prev_column(void);
-    virtual bool next_row(void);
-    virtual bool prev_row(void);
 
     bool step(long delta, bool wrap);
     bool is_input_press(e_event_type event_type, e_controller_component component);

@@ -16,6 +16,7 @@
 struct s_owned_content_item
 {
     s_owned_content_item(void);
+    s_owned_content_item(e_controller_index controller_index, s_content_item_platform_handle const & handle);
 
     s_player_identifier owner; // 0x00
     s_content_item_platform_handle platform_handle; // 0x08
@@ -56,7 +57,7 @@ inline c_game_variant * c_game_variant_component::get_variant(void)
 inline void c_game_variant_component::set_variant(c_game_variant const * variant)
 {
     assert_decomp(variant, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/components/game_variant_component.h", 31);
-    m_game_variant.copy_from_and_validate(variant);
+    m_game_variant.copy_from_unsafe(variant);
 }
 
 inline void c_game_variant_component::set_owned_content_item(s_owned_content_item const & item)

@@ -4,6 +4,7 @@
 
 /* ---------- headers */
 
+#include "omaha\interface\cui\cui_component_description.h"
 #include "omaha\interface\cui\cui_object_component.h"
 
 /* ---------- constants */

@@ -2060,7 +2060,7 @@
       "category": "frozen_oracle_limitation",
       "blocked_function": "merged_84C3A3E8",
       "rva": "0x84C3A3E8",
-      "reason": "Retail vtables at 0x82507098 and 0x82507274 point to 0x84C3A3E8 and 0x84C3AED0. The original map lists ??_G and ??_E deleting destructors for c_thread_base and c_thread_wrapper at these addresses. XDK 9328 /Od emits 72-byte ??_G definitions with ??_E weak references to them. Frozen symbols expose only merged_84C3A3E8 and merged_84C3AED0. The oracle finds zero COFF definitions for both and rejects vtable slot 0 relocations in ??1c_thread_base@@UAA@XZ at +0x10 and ??0c_thread_wrapper@@QAA@XZ at +0x18."
+      "reason": "44/46: SEH except_data_84C3AAC0 (8B) and filter funclet lbl_84C3AB34 (68B)"
     },
     {
       "tu_file": "src/source/omaha/saved_games/content/content_task.cpp",
@@ -6170,10 +6170,10 @@
     },
     {
       "tu_file": "src/source/interfacelib/nag_message_data_component.cpp",
-      "category": "frozen_oracle_limitation",
+      "category": "compiler_version_codegen_mismatch",
       "blocked_function": "merged_84B07F48",
       "rva": "0x84B07F48",
-      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84B07F48 as ??_Gc_nag_message_data_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84B07F48 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+      "reason": "29/33: 15.00.8153 double-addi fold diff"
     },
     {
       "tu_file": "src/source/interfacelib/timer_event_component.cpp",
@@ -6261,10 +6261,10 @@
     },
     {
       "tu_file": "src/source/interfacelib/player_model_list_data_component.cpp",
-      "category": "frozen_oracle_limitation",
+      "category": "splits_bss_boundary_gap",
       "blocked_function": "merged_84B3C0E0",
       "rva": "0x84B3C0E0",
-      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84B3C0E0 as ??_Gc_player_model_list_data_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84B3C0E0 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+      "reason": "34/35: 4B splits.txt .bss gap at 0x86D15E8C (warning_count)"
     },
     {
       "tu_file": "src/source/interfacelib/trigger_event_component.cpp",
@@ -6457,10 +6457,10 @@
     },
     {
       "tu_file": "src/source/interfacelib/player_model_section_list_data_component.cpp",
-      "category": "frozen_oracle_limitation",
+      "category": "splits_bss_boundary_gap",
       "blocked_function": "merged_84B404F8",
       "rva": "0x84B404F8",
-      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84B404F8 as ??_Gc_player_model_section_list_data_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84B404F8 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+      "reason": "40/41: 4B splits.txt .bss gap at 0x86D1605C (warning_count)"
     },
     {
       "tu_file": "src/source/interfacelib/file_manager_delete_component.cpp",
@@ -6471,17 +6471,17 @@
     },
     {
       "tu_file": "src/source/interfacelib/load_autosave_queue_film_description_component.cpp",
-      "category": "frozen_oracle_limitation",
+      "category": "od_stack_slot_temp_placement",
       "blocked_function": "merged_84AD0088",
       "rva": "0x84AD0088",
-      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84AD0088 as ??_Gc_load_autosave_queue_film_description_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84AD0088 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+      "reason": "40/41: 516B s_saved_film_reference temp SP+0x50 vs SP+0x1A0 in do_update (1192B)"
     },
     {
       "tu_file": "src/source/interfacelib/notify_new_user_bonuses_component.cpp",
-      "category": "frozen_oracle_limitation",
+      "category": "splits_data_boundary_gap",
       "blocked_function": "merged_84B11470",
       "rva": "0x84B11470",
-      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84B11470 as ??_Gc_notify_new_user_bonuses_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84B11470 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+      "reason": "41/42: 4B splits.txt .data gap (s_warned 0x86D13188 vs start 0x86D1318C)"
     },
     {
       "tu_file": "src/source/omaha/memory/rockall_heap.cpp",
@@ -6555,17 +6555,17 @@
     },
     {
       "tu_file": "src/source/interfacelib/saved_search_save_bookmark_event_handler_component.cpp",
-      "category": "frozen_oracle_limitation",
+      "category": "compiler_version_codegen_mismatch",
       "blocked_function": "merged_84B789F8",
       "rva": "0x84B789F8",
-      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84B789F8 as ??_Gc_saved_search_save_bookmark_event_handler_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84B789F8 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+      "reason": "44/45: 15.00.8153 double-addi fold diff"
     },
     {
       "tu_file": "src/source/interfacelib/recommendation_summary_component.cpp",
-      "category": "frozen_oracle_limitation",
+      "category": "splits_bss_boundary_gap",
       "blocked_function": "merged_84B5CA00",
       "rva": "0x84B5CA00",
-      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84B5CA00 as ??_Gc_recommendation_summary_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84B5CA00 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+      "reason": "44/45: 4B splits.txt .bss gap at 0x86D16748 (74/74 insns exact)"
     },
     {
       "tu_file": "src/source/omaha/structures/structure_instance_groups.cpp",
@@ -6681,24 +6681,24 @@
     },
     {
       "tu_file": "src/source/interfacelib/saved_search_summary_component.cpp",
-      "category": "frozen_oracle_limitation",
+      "category": "splits_bss_boundary_gap",
       "blocked_function": "merged_84B7AC18",
       "rva": "0x84B7AC18",
-      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84B7AC18 as ??_Gc_saved_search_summary_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84B7AC18 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+      "reason": "50/51: 4B splits.txt .bss gap at 0x86D16EB4"
     },
     {
       "tu_file": "src/source/interfacelib/predefined_search_summary_component.cpp",
-      "category": "frozen_oracle_limitation",
+      "category": "splits_bss_boundary_gap",
       "blocked_function": "merged_84B4DCF8",
       "rva": "0x84B4DCF8",
-      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84B4DCF8 as ??_Gc_predefined_search_summary_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84B4DCF8 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+      "reason": "50/51: 4B splits.txt .bss gap at 0x86D16478 (insn-exact)"
     },
     {
       "tu_file": "src/source/interfacelib/player_model_base_list_data_component.cpp",
-      "category": "frozen_oracle_limitation",
+      "category": "splits_bss_boundary_gap",
       "blocked_function": "merged_84B39050",
       "rva": "0x84B39050",
-      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84B39050 as ??_Gc_player_model_base_list_data_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84B39050 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+      "reason": "52/53: 4B splits.txt .bss gap at 0x86D15D7C (warning_count)"
     },
     {
       "tu_file": "src/source/interfacelib/load_content_item_map_variant_component.cpp",
@@ -6744,10 +6744,10 @@
     },
     {
       "tu_file": "src/source/interfacelib/player_model_color_list_data_component.cpp",
-      "category": "frozen_oracle_limitation",
+      "category": "splits_bss_boundary_gap",
       "blocked_function": "merged_84B3A568",
       "rva": "0x84B3A568",
-      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84B3A568 as ??_Gc_player_model_color_list_data_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84B3A568 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
+      "reason": "57/58: 4B splits.txt .bss gap at 0x86D15DE8 (60/60 insns exact)"
     },
     {
       "tu_file": "src/source/interfacelib/matchmaking_options_writer_component.cpp",

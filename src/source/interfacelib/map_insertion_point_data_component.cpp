@@ -2,7 +2,29 @@
 
 #include "interfacelib\map_insertion_point_data_component.h"
 
+#include "interfacelib\cui_global_enum_tables.h"
+#include "omaha\cseries\cseries.h"
+#include "omaha\interface\c_controller.h"
+#include "omaha\interface\c_player_profile.h"
+#include "omaha\interface\cui\cui_component_description.h"
+#include "omaha\interface\cui\properties\cui_bool_property.h"
+#include "omaha\interface\cui\properties\cui_const_wchar_ptr_property.h"
+#include "omaha\interface\cui\properties\cui_long_property.h"
+#include "omaha\main\levels.h"
+#include "omaha\networking\session\network_session_parameter_types.h"
+
 /* ---------- constants */
+
+enum
+{
+    k_map_insertion_point_data_component_property_controller_index = 0x000E017E,
+    k_map_insertion_point_data_component_property_map_id = 0x000E03CC,
+    k_map_insertion_point_data_component_property_item_count = 0x000E032F,
+    k_map_insertion_point_data_component_property_item_locked = 0x000E035F,
+    k_map_insertion_point_data_component_property_item_insertion_point_index = 0x000E034C,
+    k_map_insertion_point_data_component_property_item_name = 0x000E036B,
+    k_map_insertion_point_data_component_property_item_description = 0x000E0336,
+};
 
 /* ---------- definitions */
 
@@ -10,289 +32,248 @@
 
 /* ---------- globals */
 
+static s_cui_object_property_table_entry g_map_insertion_point_data_component_properties[] =
+{
+    {
+        {
+            k_map_insertion_point_data_component_property_controller_index,
+            _cui_property_type_long,
+            3,
+            &g_controller_index_enum_table,
+        },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_map_insertion_point_data_component,
+            t_map_insertion_controller_index,
+            &c_map_insertion_point_data_component::get_controller_index>,
+        cui_set_scalar_property_by_value<
+            c_map_insertion_point_data_component,
+            t_map_insertion_controller_index,
+            &c_map_insertion_point_data_component::set_controller_index>,
+    },
+    {
+        {
+            k_map_insertion_point_data_component_property_map_id,
+            _cui_property_type_long,
+            3,
+            0,
+        },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_map_insertion_point_data_component,
+            long,
+            &c_map_insertion_point_data_component::get_map_id>,
+        cui_set_scalar_property_by_value<
+            c_map_insertion_point_data_component,
+            long,
+            &c_map_insertion_point_data_component::set_map_id>,
+    },
+    {
+        {
+            k_map_insertion_point_data_component_property_item_count,
+            _cui_property_type_long,
+            2,
+            0,
+        },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_map_insertion_point_data_component,
+            long,
+            &c_map_insertion_point_data_component::get_item_count>,
+        0,
+    },
+    {
+        {
+            k_map_insertion_point_data_component_property_item_locked,
+            _cui_property_type_bool,
+            2,
+            0,
+        },
+        cui_object_component_get_property_element_count<
+            c_map_insertion_point_data_component,
+            &c_map_insertion_point_data_component::get_item_count>,
+        cui_get_array_property_element_by_return_value<
+            c_map_insertion_point_data_component,
+            bool,
+            &c_map_insertion_point_data_component::get_item_count,
+            &c_map_insertion_point_data_component::get_item_locked>,
+        0,
+    },
+    {
+        {
+            k_map_insertion_point_data_component_property_item_insertion_point_index,
+            _cui_property_type_long,
+            2,
+            0,
+        },
+        cui_object_component_get_property_element_count<
+            c_map_insertion_point_data_component,
+            &c_map_insertion_point_data_component::get_item_count>,
+        cui_get_array_property_element_by_return_value<
+            c_map_insertion_point_data_component,
+            long,
+            &c_map_insertion_point_data_component::get_item_count,
+            &c_map_insertion_point_data_component::get_item_insertion_point_index>,
+        0,
+    },
+    {
+        {
+            k_map_insertion_point_data_component_property_item_name,
+            _cui_property_type_const_wchar_ptr,
+            2,
+            0,
+        },
+        cui_object_component_get_property_element_count<
+            c_map_insertion_point_data_component,
+            &c_map_insertion_point_data_component::get_item_count>,
+        cui_get_array_property_element_by_return_value<
+            c_map_insertion_point_data_component,
+            wchar_t const *,
+            &c_map_insertion_point_data_component::get_item_count,
+            &c_map_insertion_point_data_component::get_item_name>,
+        0,
+    },
+    {
+        {
+            k_map_insertion_point_data_component_property_item_description,
+            _cui_property_type_const_wchar_ptr,
+            2,
+            0,
+        },
+        cui_object_component_get_property_element_count<
+            c_map_insertion_point_data_component,
+            &c_map_insertion_point_data_component::get_item_count>,
+        cui_get_array_property_element_by_return_value<
+            c_map_insertion_point_data_component,
+            wchar_t const *,
+            &c_map_insertion_point_data_component::get_item_count,
+            &c_map_insertion_point_data_component::get_item_description>,
+        0,
+    },
+};
+
+template<>
+c_cui_object_property_table c_cui_class_property_table<c_map_insertion_point_data_component>::g_instance(
+    g_map_insertion_point_data_component_properties,
+    7);
+
 /* ---------- public code */
+
+c_map_insertion_point_data_component::s_item::s_item(wchar_t const * name, wchar_t const * description, short insertion_point_index, bool locked) :
+    m_name(name),
+    m_description(description),
+    m_insertion_point_index(insertion_point_index),
+    m_locked(locked)
+{
+}
+
+c_map_insertion_point_data_component::c_map_insertion_point_data_component(void) :
+    c_cui_object_component(
+        c_cui_class_component_description<c_map_insertion_point_data_component>::get(),
+        c_cui_class_property_table<c_map_insertion_point_data_component>::get_instance()),
+    m_items(),
+    m_controller_index(static_cast<e_controller_index>(NONE)),
+    m_map_id(NONE)
+{
+}
+
+c_map_insertion_point_data_component::c_map_insertion_point_data_component(c_map_insertion_point_data_component const & other) :
+    c_cui_object_component(other),
+    m_items(other.m_items),
+    m_controller_index(other.m_controller_index),
+    m_map_id(other.m_map_id)
+{
+}
+
+template c_cui_component * cui_component_create<c_map_insertion_point_data_component>(void);
+template c_cui_component * cui_component_clone<c_map_insertion_point_data_component>(c_cui_component const *);
+
+t_map_insertion_controller_index c_map_insertion_point_data_component::get_controller_index(void) const
+{
+    return m_controller_index;
+}
+
+void c_map_insertion_point_data_component::set_controller_index(t_map_insertion_controller_index controller_index)
+{
+    m_controller_index = controller_index;
+}
+
+long c_map_insertion_point_data_component::get_map_id(void) const
+{
+    return m_map_id;
+}
+
+void c_map_insertion_point_data_component::set_map_id(long map_id)
+{
+    m_map_id = map_id;
+}
+
+long c_map_insertion_point_data_component::get_item_count(void) const
+{
+    return m_items.size();
+}
+
+bool c_map_insertion_point_data_component::get_item_locked(long index) const
+{
+    return m_items[index].m_locked;
+}
+
+long c_map_insertion_point_data_component::get_item_insertion_point_index(long index) const
+{
+    return m_items[index].m_insertion_point_index;
+}
+
+wchar_t const * c_map_insertion_point_data_component::get_item_name(long index) const
+{
+    return m_items[index].m_name.get_string();
+}
+
+wchar_t const * c_map_insertion_point_data_component::get_item_description(long index) const
+{
+    return m_items[index].m_description.get_string();
+}
 
 /* ---------- private code */
 
-/* ---------- reverse engineering */
-
-// private: static struct s_cui_component_description const c_cui_class_component_description<class c_map_insertion_point_data_component>::g_instance; // "?g_instance@?$c_cui_class_component_description@Vc_map_insertion_point_data_component@@@@0Us_cui_component_description@@B"
-// private: static class c_cui_object_property_table c_cui_class_property_table<class c_map_insertion_point_data_component>::g_instance; // "?g_instance@?$c_cui_class_property_table@Vc_map_insertion_point_data_component@@@@0Vc_cui_object_property_table@@A"
-
-// public: c_map_insertion_point_data_component::s_item::s_item(wchar_t const *, wchar_t const *, short, bool);
-// public: c_map_insertion_point_data_component::c_map_insertion_point_data_component(void);
-// merged_84AE32A0;
-// public: virtual c_map_insertion_point_data_component::~c_map_insertion_point_data_component(void);
-// protected: virtual void c_map_insertion_point_data_component::do_update(class c_cui_update_context *);
-// public: bool c_cui_static_vector<struct c_map_insertion_point_data_component::s_item, 12>::empty(void) const;
-// public: unsigned int c_cui_static_vector<struct c_map_insertion_point_data_component::s_item, 12>::size(void) const;
-// public: static class c_cui_object_property_table * c_cui_class_property_table<class c_map_insertion_point_data_component>::get_instance(void);
-// public: bool c_flags_no_init<enum e_level_insertion_flag, unsigned char, 1, struct s_default_enum_string_resolver>::test(enum e_level_insertion_flag) const;
-// public: c_cui_static_vector<struct c_map_insertion_point_data_component::s_item, 12>::c_cui_static_vector<struct c_map_insertion_point_data_component::s_item, 12>(void);
-// public: c_cui_static_vector<struct c_map_insertion_point_data_component::s_item, 12>::~c_cui_static_vector<struct c_map_insertion_point_data_component::s_item, 12>(void);
-// public: void c_cui_static_vector<struct c_map_insertion_point_data_component::s_item, 12>::push_back(struct c_map_insertion_point_data_component::s_item const &);
-// public: void c_cui_static_vector<struct c_map_insertion_point_data_component::s_item, 12>::clear(void);
-// class c_cui_component * cui_component_create<class c_map_insertion_point_data_component>(void);
-// class c_cui_component * cui_component_clone<class c_map_insertion_point_data_component>(class c_cui_component const *);
-// ??$cui_get_scalar_property_by_return_value@Vc_map_insertion_point_data_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?get_controller_index@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// public: class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver> c_map_insertion_point_data_component::get_controller_index(void) const;
-// bool cui_set_scalar_property_by_value<class c_map_insertion_point_data_component, class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>, void & (c_map_insertion_point_data_component::set_controller_index::*)(class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>)>(void *, long, struct s_cui_property_value const *);
-// public: void c_map_insertion_point_data_component::set_controller_index(class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>);
-// bool cui_get_scalar_property_by_return_value<class c_map_insertion_point_data_component, long, long & (c_map_insertion_point_data_component::get_map_id::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: long c_map_insertion_point_data_component::get_map_id(void) const;
-// bool cui_set_scalar_property_by_value<class c_map_insertion_point_data_component, long, void & (c_map_insertion_point_data_component::set_map_id::*)(long)>(void *, long, struct s_cui_property_value const *);
-// public: void c_map_insertion_point_data_component::set_map_id(long);
-// bool cui_get_scalar_property_by_return_value<class c_map_insertion_point_data_component, long, long & (c_map_insertion_point_data_component::get_item_count::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: long c_map_insertion_point_data_component::get_item_count(void) const;
-// long cui_object_component_get_property_element_count<class c_map_insertion_point_data_component, long & (c_map_insertion_point_data_component::get_item_count::*)(void)>(void const *);
-// bool cui_get_array_property_element_by_return_value<class c_map_insertion_point_data_component, bool, long & (c_map_insertion_point_data_component::get_item_count::*)(void), bool & (c_map_insertion_point_data_component::get_item_locked::*)(long)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_map_insertion_point_data_component::get_item_locked(long) const;
-// public: struct c_map_insertion_point_data_component::s_item const & c_cui_static_vector<struct c_map_insertion_point_data_component::s_item, 12>::operator[](unsigned int) const;
-// public: struct c_map_insertion_point_data_component::s_item const * c_cui_static_vector<struct c_map_insertion_point_data_component::s_item, 12>::data(void) const;
-// bool cui_get_array_property_element_by_return_value<class c_map_insertion_point_data_component, long, long & (c_map_insertion_point_data_component::get_item_count::*)(void), long & (c_map_insertion_point_data_component::get_item_insertion_point_index::*)(long)>(void const *, long, struct s_cui_property_value *);
-// public: long c_map_insertion_point_data_component::get_item_insertion_point_index(long) const;
-// bool cui_get_array_property_element_by_return_value<class c_map_insertion_point_data_component, wchar_t const *, long & (c_map_insertion_point_data_component::get_item_count::*)(void), wchar_t const *& (c_map_insertion_point_data_component::get_item_name::*)(long)>(void const *, long, struct s_cui_property_value *);
-// public: wchar_t const * c_map_insertion_point_data_component::get_item_name(long) const;
-// bool cui_get_array_property_element_by_return_value<class c_map_insertion_point_data_component, wchar_t const *, long & (c_map_insertion_point_data_component::get_item_count::*)(void), wchar_t const *& (c_map_insertion_point_data_component::get_item_description::*)(long)>(void const *, long, struct s_cui_property_value *);
-// public: wchar_t const * c_map_insertion_point_data_component::get_item_description(long) const;
-// public: c_map_insertion_point_data_component::c_map_insertion_point_data_component(class c_map_insertion_point_data_component const &);
-// public: bool c_cui_static_vector<struct c_map_insertion_point_data_component::s_item, 12>::full(void) const;
-// private: struct c_map_insertion_point_data_component::s_item * c_cui_static_vector<struct c_map_insertion_point_data_component::s_item, 12>::get(unsigned int);
-// public: struct c_map_insertion_point_data_component::s_item * c_cui_static_vector<struct c_map_insertion_point_data_component::s_item, 12>::data(void);
-// public: static bool c_flags_no_init<enum e_level_insertion_flag, unsigned char, 1, struct s_default_enum_string_resolver>::valid_bit(enum e_level_insertion_flag);
-// private: static unsigned char c_flags_no_init<enum e_level_insertion_flag, unsigned char, 1, struct s_default_enum_string_resolver>::flag_size_type(enum e_level_insertion_flag);
-// public: c_cui_static_vector<struct c_map_insertion_point_data_component::s_item, 12>::c_cui_static_vector<struct c_map_insertion_point_data_component::s_item, 12>(class c_cui_static_vector<struct c_map_insertion_point_data_component::s_item, 12> const &);
-// public: void c_cui_static_vector<struct c_map_insertion_point_data_component::s_item, 12>::pop_back(void);
-// public: struct c_map_insertion_point_data_component::s_item const * c_cui_static_vector<struct c_map_insertion_point_data_component::s_item, 12>::begin(void) const;
-// public: struct c_map_insertion_point_data_component::s_item const * c_cui_static_vector<struct c_map_insertion_point_data_component::s_item, 12>::end(void) const;
-
-//public: c_map_insertion_point_data_component::s_item::s_item(wchar_t const *, wchar_t const *, short, bool)
-//{
-//    mangled_ppc("??0s_item@c_map_insertion_point_data_component@@QAA@PB_W0F_N@Z");
-//};
-
-//public: c_map_insertion_point_data_component::c_map_insertion_point_data_component(void)
-//{
-//    mangled_ppc("??0c_map_insertion_point_data_component@@QAA@XZ");
-//};
-
-//merged_84AE32A0
-//{
-//    mangled_ppc("merged_84AE32A0");
-//};
-
-//public: virtual c_map_insertion_point_data_component::~c_map_insertion_point_data_component(void)
-//{
-//    mangled_ppc("??1c_map_insertion_point_data_component@@UAA@XZ");
-//};
-
-//protected: virtual void c_map_insertion_point_data_component::do_update(class c_cui_update_context *)
-//{
-//    mangled_ppc("?do_update@c_map_insertion_point_data_component@@MAAXPAVc_cui_update_context@@@Z");
-//};
-
-//public: bool c_cui_static_vector<struct c_map_insertion_point_data_component::s_item, 12>::empty(void) const
-//{
-//    mangled_ppc("?empty@?$c_cui_static_vector@Us_item@c_map_insertion_point_data_component@@$0M@@@QBA_NXZ");
-//};
-
-//public: unsigned int c_cui_static_vector<struct c_map_insertion_point_data_component::s_item, 12>::size(void) const
-//{
-//    mangled_ppc("?size@?$c_cui_static_vector@Us_item@c_map_insertion_point_data_component@@$0M@@@QBAIXZ");
-//};
-
-//public: static class c_cui_object_property_table * c_cui_class_property_table<class c_map_insertion_point_data_component>::get_instance(void)
-//{
-//    mangled_ppc("?get_instance@?$c_cui_class_property_table@Vc_map_insertion_point_data_component@@@@SAPAVc_cui_object_property_table@@XZ");
-//};
-
-//public: bool c_flags_no_init<enum e_level_insertion_flag, unsigned char, 1, struct s_default_enum_string_resolver>::test(enum e_level_insertion_flag) const
-//{
-//    mangled_ppc("?test@?$c_flags_no_init@W4e_level_insertion_flag@@E$00Us_default_enum_string_resolver@@@@QBA_NW4e_level_insertion_flag@@@Z");
-//};
-
-//public: c_cui_static_vector<struct c_map_insertion_point_data_component::s_item, 12>::c_cui_static_vector<struct c_map_insertion_point_data_component::s_item, 12>(void)
-//{
-//    mangled_ppc("??0?$c_cui_static_vector@Us_item@c_map_insertion_point_data_component@@$0M@@@QAA@XZ");
-//};
-
-//public: c_cui_static_vector<struct c_map_insertion_point_data_component::s_item, 12>::~c_cui_static_vector<struct c_map_insertion_point_data_component::s_item, 12>(void)
-//{
-//    mangled_ppc("??1?$c_cui_static_vector@Us_item@c_map_insertion_point_data_component@@$0M@@@QAA@XZ");
-//};
-
-//public: void c_cui_static_vector<struct c_map_insertion_point_data_component::s_item, 12>::push_back(struct c_map_insertion_point_data_component::s_item const &)
-//{
-//    mangled_ppc("?push_back@?$c_cui_static_vector@Us_item@c_map_insertion_point_data_component@@$0M@@@QAAXABUs_item@c_map_insertion_point_data_component@@@Z");
-//};
-
-//public: void c_cui_static_vector<struct c_map_insertion_point_data_component::s_item, 12>::clear(void)
-//{
-//    mangled_ppc("?clear@?$c_cui_static_vector@Us_item@c_map_insertion_point_data_component@@$0M@@@QAAXXZ");
-//};
-
-//class c_cui_component * cui_component_create<class c_map_insertion_point_data_component>(void)
-//{
-//    mangled_ppc("??$cui_component_create@Vc_map_insertion_point_data_component@@@@YAPAVc_cui_component@@XZ");
-//};
-
-//class c_cui_component * cui_component_clone<class c_map_insertion_point_data_component>(class c_cui_component const *)
-//{
-//    mangled_ppc("??$cui_component_clone@Vc_map_insertion_point_data_component@@@@YAPAVc_cui_component@@PBV0@@Z");
-//};
-
-//??$cui_get_scalar_property_by_return_value@Vc_map_insertion_point_data_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?get_controller_index@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_map_insertion_point_data_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?get_controller_index@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver> c_map_insertion_point_data_component::get_controller_index(void) const
-//{
-//    mangled_ppc("?get_controller_index@c_map_insertion_point_data_component@@QBA?AV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@XZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_map_insertion_point_data_component, class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>, void & (c_map_insertion_point_data_component::set_controller_index::*)(class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_map_insertion_point_data_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?set_controller_index@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_map_insertion_point_data_component::set_controller_index(class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>)
-//{
-//    mangled_ppc("?set_controller_index@c_map_insertion_point_data_component@@QAAXV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_map_insertion_point_data_component, long, long & (c_map_insertion_point_data_component::get_map_id::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_map_insertion_point_data_component@@J$1?get_map_id@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: long c_map_insertion_point_data_component::get_map_id(void) const
-//{
-//    mangled_ppc("?get_map_id@c_map_insertion_point_data_component@@QBAJXZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_map_insertion_point_data_component, long, void & (c_map_insertion_point_data_component::set_map_id::*)(long)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_map_insertion_point_data_component@@J$1?set_map_id@1@QAAXJ@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_map_insertion_point_data_component::set_map_id(long)
-//{
-//    mangled_ppc("?set_map_id@c_map_insertion_point_data_component@@QAAXJ@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_map_insertion_point_data_component, long, long & (c_map_insertion_point_data_component::get_item_count::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_map_insertion_point_data_component@@J$1?get_item_count@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: long c_map_insertion_point_data_component::get_item_count(void) const
-//{
-//    mangled_ppc("?get_item_count@c_map_insertion_point_data_component@@QBAJXZ");
-//};
-
-//long cui_object_component_get_property_element_count<class c_map_insertion_point_data_component, long & (c_map_insertion_point_data_component::get_item_count::*)(void)>(void const *)
-//{
-//    mangled_ppc("??$cui_object_component_get_property_element_count@Vc_map_insertion_point_data_component@@$1?get_item_count@1@QBAJXZ@@YAJPBX@Z");
-//};
-
-//bool cui_get_array_property_element_by_return_value<class c_map_insertion_point_data_component, bool, long & (c_map_insertion_point_data_component::get_item_count::*)(void), bool & (c_map_insertion_point_data_component::get_item_locked::*)(long)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_array_property_element_by_return_value@Vc_map_insertion_point_data_component@@_N$1?get_item_count@1@QBAJXZ$1?get_item_locked@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_map_insertion_point_data_component::get_item_locked(long) const
-//{
-//    mangled_ppc("?get_item_locked@c_map_insertion_point_data_component@@QBA_NJ@Z");
-//};
-
-//public: struct c_map_insertion_point_data_component::s_item const & c_cui_static_vector<struct c_map_insertion_point_data_component::s_item, 12>::operator[](unsigned int) const
-//{
-//    mangled_ppc("??A?$c_cui_static_vector@Us_item@c_map_insertion_point_data_component@@$0M@@@QBAABUs_item@c_map_insertion_point_data_component@@I@Z");
-//};
-
-//public: struct c_map_insertion_point_data_component::s_item const * c_cui_static_vector<struct c_map_insertion_point_data_component::s_item, 12>::data(void) const
-//{
-//    mangled_ppc("?data@?$c_cui_static_vector@Us_item@c_map_insertion_point_data_component@@$0M@@@QBAPBUs_item@c_map_insertion_point_data_component@@XZ");
-//};
-
-//bool cui_get_array_property_element_by_return_value<class c_map_insertion_point_data_component, long, long & (c_map_insertion_point_data_component::get_item_count::*)(void), long & (c_map_insertion_point_data_component::get_item_insertion_point_index::*)(long)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_array_property_element_by_return_value@Vc_map_insertion_point_data_component@@J$1?get_item_count@1@QBAJXZ$1?get_item_insertion_point_index@1@QBAJJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: long c_map_insertion_point_data_component::get_item_insertion_point_index(long) const
-//{
-//    mangled_ppc("?get_item_insertion_point_index@c_map_insertion_point_data_component@@QBAJJ@Z");
-//};
-
-//bool cui_get_array_property_element_by_return_value<class c_map_insertion_point_data_component, wchar_t const *, long & (c_map_insertion_point_data_component::get_item_count::*)(void), wchar_t const *& (c_map_insertion_point_data_component::get_item_name::*)(long)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_array_property_element_by_return_value@Vc_map_insertion_point_data_component@@PB_W$1?get_item_count@1@QBAJXZ$1?get_item_name@1@QBAPB_WJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: wchar_t const * c_map_insertion_point_data_component::get_item_name(long) const
-//{
-//    mangled_ppc("?get_item_name@c_map_insertion_point_data_component@@QBAPB_WJ@Z");
-//};
-
-//bool cui_get_array_property_element_by_return_value<class c_map_insertion_point_data_component, wchar_t const *, long & (c_map_insertion_point_data_component::get_item_count::*)(void), wchar_t const *& (c_map_insertion_point_data_component::get_item_description::*)(long)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_array_property_element_by_return_value@Vc_map_insertion_point_data_component@@PB_W$1?get_item_count@1@QBAJXZ$1?get_item_description@1@QBAPB_WJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: wchar_t const * c_map_insertion_point_data_component::get_item_description(long) const
-//{
-//    mangled_ppc("?get_item_description@c_map_insertion_point_data_component@@QBAPB_WJ@Z");
-//};
-
-//public: c_map_insertion_point_data_component::c_map_insertion_point_data_component(class c_map_insertion_point_data_component const &)
-//{
-//    mangled_ppc("??0c_map_insertion_point_data_component@@QAA@ABV0@@Z");
-//};
-
-//public: bool c_cui_static_vector<struct c_map_insertion_point_data_component::s_item, 12>::full(void) const
-//{
-//    mangled_ppc("?full@?$c_cui_static_vector@Us_item@c_map_insertion_point_data_component@@$0M@@@QBA_NXZ");
-//};
-
-//private: struct c_map_insertion_point_data_component::s_item * c_cui_static_vector<struct c_map_insertion_point_data_component::s_item, 12>::get(unsigned int)
-//{
-//    mangled_ppc("?get@?$c_cui_static_vector@Us_item@c_map_insertion_point_data_component@@$0M@@@AAAPAUs_item@c_map_insertion_point_data_component@@I@Z");
-//};
-
-//public: struct c_map_insertion_point_data_component::s_item * c_cui_static_vector<struct c_map_insertion_point_data_component::s_item, 12>::data(void)
-//{
-//    mangled_ppc("?data@?$c_cui_static_vector@Us_item@c_map_insertion_point_data_component@@$0M@@@QAAPAUs_item@c_map_insertion_point_data_component@@XZ");
-//};
-
-//public: static bool c_flags_no_init<enum e_level_insertion_flag, unsigned char, 1, struct s_default_enum_string_resolver>::valid_bit(enum e_level_insertion_flag)
-//{
-//    mangled_ppc("?valid_bit@?$c_flags_no_init@W4e_level_insertion_flag@@E$00Us_default_enum_string_resolver@@@@SA_NW4e_level_insertion_flag@@@Z");
-//};
-
-//private: static unsigned char c_flags_no_init<enum e_level_insertion_flag, unsigned char, 1, struct s_default_enum_string_resolver>::flag_size_type(enum e_level_insertion_flag)
-//{
-//    mangled_ppc("?flag_size_type@?$c_flags_no_init@W4e_level_insertion_flag@@E$00Us_default_enum_string_resolver@@@@CAEW4e_level_insertion_flag@@@Z");
-//};
-
-//public: c_cui_static_vector<struct c_map_insertion_point_data_component::s_item, 12>::c_cui_static_vector<struct c_map_insertion_point_data_component::s_item, 12>(class c_cui_static_vector<struct c_map_insertion_point_data_component::s_item, 12> const &)
-//{
-//    mangled_ppc("??0?$c_cui_static_vector@Us_item@c_map_insertion_point_data_component@@$0M@@@QAA@ABV0@@Z");
-//};
-
-//public: void c_cui_static_vector<struct c_map_insertion_point_data_component::s_item, 12>::pop_back(void)
-//{
-//    mangled_ppc("?pop_back@?$c_cui_static_vector@Us_item@c_map_insertion_point_data_component@@$0M@@@QAAXXZ");
-//};
-
-//public: struct c_map_insertion_point_data_component::s_item const * c_cui_static_vector<struct c_map_insertion_point_data_component::s_item, 12>::begin(void) const
-//{
-//    mangled_ppc("?begin@?$c_cui_static_vector@Us_item@c_map_insertion_point_data_component@@$0M@@@QBAPBUs_item@c_map_insertion_point_data_component@@XZ");
-//};
-
-//public: struct c_map_insertion_point_data_component::s_item const * c_cui_static_vector<struct c_map_insertion_point_data_component::s_item, 12>::end(void) const
-//{
-//    mangled_ppc("?end@?$c_cui_static_vector@Us_item@c_map_insertion_point_data_component@@$0M@@@QBAPBUs_item@c_map_insertion_point_data_component@@XZ");
-//};
-
+void c_map_insertion_point_data_component::do_update(c_cui_update_context * update_context)
+{
+    c_cui_component::do_update(update_context);
+    if (get_mode() == _cui_component_mode_running)
+    {
+        e_map_id map_ids[64];
+        s_level_insertion_datum insertion_datum;
+        long level_index = NONE;
+        long level_count = 64;
+        levels_get_campaign_map_ids(static_cast<e_campaign_id>(1), map_ids, &level_count);
+        for (long map_index = level_count - 1; map_index >= 0; map_index--)
+        {
+            s_level_datum level_datum;
+            if (levels_try_and_get_campaign_map(map_ids[map_index], &level_datum) && level_datum.map_id == m_map_id)
+            {
+                level_index = map_index;
+                break;
+            }
+        }
+        m_items.clear();
+        if (level_index != NONE && m_controller_index >= 0 && m_controller_index < 4)
+        {
+            if (levels_try_and_get_campaign_insertion(static_cast<e_map_id>(m_map_id), &insertion_datum))
+            {
+                c_controller_interface * controller = controller_get(m_controller_index);
+                c_player_profile_interface * profile = controller->get_player_profile_interface_writable();
+                if (profile != 0)
+                {
+                    for (long insertion_index = 0; insertion_index < insertion_datum.insertion_point_count; insertion_index++)
+                    {
+                        if (insertion_datum.flags[insertion_index].test(_level_insertion_flag_visible))
+                        {
+                            bool map_unlocked = (level_index == 0) || profile->player_campaign_progress_test_map(static_cast<short>(level_index));
+                            bool insertion_unlocked = m_items.empty() ? map_unlocked : profile->player_campaign_progress_test_insertion_point(static_cast<short>(level_index), static_cast<short>(insertion_index));
+                            m_items.push_back(s_item(insertion_datum.names[insertion_index], insertion_datum.descriptions[insertion_index], static_cast<short>(insertion_index), !insertion_unlocked));
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

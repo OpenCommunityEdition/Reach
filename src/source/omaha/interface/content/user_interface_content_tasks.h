@@ -46,6 +46,27 @@ public:
     bool has_remaining_items(void) const;
 };
 
+class c_ui_content_open_item_task :
+    public c_content_open_items_task
+{
+public:
+    c_ui_content_open_item_task(s_content_item_platform_handle const * platform_handle, s_static_string<256> const * container_path);
+
+private:
+    c_content_open_items_task::s_input m_input;
+    unsigned char m_buffer[1016];
+};
+
+class c_ui_content_close_item_task :
+    public c_content_close_items_task
+{
+public:
+    c_ui_content_close_item_task(s_content_item_platform_handle const * platform_handle);
+
+private:
+    s_content_item_platform_handle m_platform_handle;
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

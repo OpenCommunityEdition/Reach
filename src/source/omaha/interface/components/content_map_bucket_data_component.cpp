@@ -2,6 +2,25 @@
 
 #include "omaha\interface\components\content_map_bucket_data_component.h"
 
+#include "core\corelib\cseries\cseries_asserts.h"
+#include "foundation\baselib\algorithms\binary_search.h"
+#include "foundation\baselib\algorithms\qsort.h"
+#include "interfacelib\cui_global_enum_tables.h"
+#include "omaha\cseries\language.h"
+#include "omaha\interface\cui\cui_component_description.h"
+#include "omaha\interface\cui\cui_object_component.h"
+#include "omaha\interface\cui\properties\cui_bool_property.h"
+#include "omaha\interface\cui\properties\cui_const_wchar_ptr_property.h"
+#include "omaha\interface\cui\properties\cui_long_property.h"
+#include "omaha\main\levels.h"
+#include "omaha\networking\logic\network_lsp_dlc.h"
+#include "omaha\saved_games\content\content_item_mini_metadata.h"
+#include "omaha\text\unicode.h"
+
+#pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+#undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface\\components\\content_map_bucket_data_component.cpp"
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -10,428 +29,505 @@
 
 /* ---------- globals */
 
+static s_cui_object_property_table_entry g_content_map_bucket_data_component_properties[] =
+{
+    {
+        {
+            0x000E017E,
+            _cui_property_type_long,
+            3,
+            &g_controller_index_enum_table,
+        },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_content_map_bucket_data_component,
+            c_enum<e_controller_index, short, k_no_controller, k_any_controller, s_default_enum_string_resolver>,
+            &c_content_map_bucket_data_component::get_controller_index>,
+        cui_set_scalar_property_by_value<
+            c_content_map_bucket_data_component,
+            c_enum<e_controller_index, short, k_no_controller, k_any_controller, s_default_enum_string_resolver>,
+            &c_content_map_bucket_data_component::set_controller_index>,
+    },
+    {
+        {
+            0x000E0160,
+            _cui_property_type_long,
+            2,
+            &g_content_controller_state_enum_table,
+        },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_content_map_bucket_data_component,
+            c_enum<e_content_controller_state, char, _content_controller_state_none, k_content_controller_state_count, s_default_enum_string_resolver>,
+            &c_content_map_bucket_data_component::get_controller_content_state>,
+        0,
+    },
+    {
+        {
+            0x000E02FE,
+            _cui_property_type_bool,
+            2,
+            0,
+        },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_content_map_bucket_data_component,
+            bool,
+            &c_content_map_bucket_data_component::is_busy>,
+        0,
+    },
+    {
+        {
+            0x000E0059,
+            _cui_property_type_long,
+            2,
+            0,
+        },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_content_map_bucket_data_component,
+            long,
+            &c_content_map_bucket_data_component::get_bucket_count>,
+        0,
+    },
+    {
+        {
+            0x000E0060,
+            _cui_property_type_long,
+            2,
+            0,
+        },
+        cui_object_component_get_property_element_count<
+            c_content_map_bucket_data_component,
+            &c_content_map_bucket_data_component::get_bucket_count>,
+        cui_get_array_property_element_by_return_value<
+            c_content_map_bucket_data_component,
+            long,
+            &c_content_map_bucket_data_component::get_bucket_count,
+            &c_content_map_bucket_data_component::get_bucket_map_id>,
+        0,
+    },
+    {
+        {
+            0x000E0061,
+            _cui_property_type_const_wchar_ptr,
+            2,
+            0,
+        },
+        cui_object_component_get_property_element_count<
+            c_content_map_bucket_data_component,
+            &c_content_map_bucket_data_component::get_bucket_count>,
+        cui_get_array_property_element_by_return_value<
+            c_content_map_bucket_data_component,
+            wchar_t const *,
+            &c_content_map_bucket_data_component::get_bucket_count,
+            &c_content_map_bucket_data_component::get_bucket_name>,
+        0,
+    },
+    {
+        {
+            0x000E005A,
+            _cui_property_type_const_wchar_ptr,
+            2,
+            0,
+        },
+        cui_object_component_get_property_element_count<
+            c_content_map_bucket_data_component,
+            &c_content_map_bucket_data_component::get_bucket_count>,
+        cui_get_array_property_element_by_return_value<
+            c_content_map_bucket_data_component,
+            wchar_t const *,
+            &c_content_map_bucket_data_component::get_bucket_count,
+            &c_content_map_bucket_data_component::get_bucket_description>,
+        0,
+    },
+    {
+        {
+            0x000E005F,
+            _cui_property_type_long,
+            2,
+            0,
+        },
+        cui_object_component_get_property_element_count<
+            c_content_map_bucket_data_component,
+            &c_content_map_bucket_data_component::get_bucket_count>,
+        cui_get_array_property_element_by_return_value<
+            c_content_map_bucket_data_component,
+            unsigned long,
+            &c_content_map_bucket_data_component::get_bucket_count,
+            &c_content_map_bucket_data_component::get_bucket_item_count>,
+        0,
+    },
+};
+
+template<>
+c_cui_object_property_table c_cui_class_property_table<c_content_map_bucket_data_component>::g_instance(
+    c_cui_class_property_table<c_content_item_filter_component>::get_instance(),
+    g_content_map_bucket_data_component_properties,
+    NUMBEROF(g_content_map_bucket_data_component_properties));
+
+static c_cui_component * (*s_force_instantiate_create)(void) = &cui_component_create<c_content_map_bucket_data_component>;
+
 /* ---------- public code */
+
+bool c_content_map_bucket_data_component::s_on_enumerate_content::operator()(
+    s_content_enumeration_result const * enumeration_result)
+{
+    assert_tag_debug_untracked_jul_11_2011(161, enumeration_result);
+    data->on_enumerate_content(*enumeration_result);
+    return true;
+}
+
+void c_content_map_bucket_data_component::c_content_change_listener::handle_addition(
+    e_controller_index controller_index,
+    s_content_enumeration_result const & enumeration_result)
+{
+    if (m_data != 0)
+    {
+        m_data->handle_content_addition(controller_index, enumeration_result);
+    }
+}
+
+void c_content_map_bucket_data_component::c_content_change_listener::handle_deletion(
+    e_controller_index controller_index,
+    s_content_enumeration_result const & enumeration_result)
+{
+    if (m_data != 0)
+    {
+        m_data->handle_content_deletion(controller_index, enumeration_result);
+    }
+}
+
+c_content_map_bucket_data_component::s_bucket::s_bucket(
+    e_map_id map_id_,
+    wchar_t const * name_,
+    wchar_t const * description_) :
+    map_id(map_id_),
+    count(0)
+{
+    assert_tag_debug_untracked_jul_11_2011(189, name_);
+    assert_tag_debug_untracked_jul_11_2011(190, description_);
+    ustrnzcpy(name, name_, NUMBEROF(name));
+    ustrnzcpy(description, description_, NUMBEROF(description));
+}
+
+c_content_map_bucket_data_component::c_content_map_bucket_data_component(void) :
+    c_content_item_filter_component(
+        c_cui_class_component_description<c_content_map_bucket_data_component>::get(),
+        c_cui_class_property_table<c_content_map_bucket_data_component>::get_instance()),
+    m_controller_index(k_no_controller),
+    m_enumerating_controller_index(k_no_controller),
+    m_controller_content_state(_content_controller_state_none),
+    m_buckets(),
+    m_enumerator(),
+    m_content_change_listener()
+{
+    m_content_change_listener.set_data(this);
+}
+
+c_content_map_bucket_data_component::c_content_change_listener::c_content_change_listener(void) :
+    c_ui_content_change_listener(),
+    m_data(0)
+{
+}
+
+void c_content_map_bucket_data_component::c_content_change_listener::set_data(
+    c_content_map_bucket_data_component * data)
+{
+    m_data = data;
+}
+
+c_enum<e_controller_index, short, k_no_controller, k_any_controller, s_default_enum_string_resolver>
+c_content_map_bucket_data_component::get_controller_index(void) const
+{
+    return c_enum<e_controller_index, short, k_no_controller, k_any_controller, s_default_enum_string_resolver>(m_controller_index);
+}
+
+bool c_content_map_bucket_data_component::is_busy(void) const
+{
+    return m_enumerator.is_busy();
+}
+
+void c_content_map_bucket_data_component::set_controller_index(
+    c_enum<e_controller_index, short, k_no_controller, k_any_controller, s_default_enum_string_resolver> controller_index)
+{
+    m_controller_index = controller_index;
+}
+
+c_enum<e_content_controller_state, char, _content_controller_state_none, k_content_controller_state_count, s_default_enum_string_resolver>
+c_content_map_bucket_data_component::get_controller_content_state(void) const
+{
+    return c_enum<e_content_controller_state, char, _content_controller_state_none, k_content_controller_state_count, s_default_enum_string_resolver>(m_controller_content_state);
+}
+
+long c_content_map_bucket_data_component::get_bucket_count(void) const
+{
+    return m_enumerator.is_busy() ? 0 : m_buckets.size();
+}
+
+long c_content_map_bucket_data_component::get_bucket_map_id(long bucket_index) const
+{
+    return m_buckets[bucket_index].map_id;
+}
+
+wchar_t const * c_content_map_bucket_data_component::get_bucket_name(long bucket_index) const
+{
+    return m_buckets[bucket_index].name;
+}
+
+wchar_t const * c_content_map_bucket_data_component::get_bucket_description(long bucket_index) const
+{
+    return m_buckets[bucket_index].description;
+}
+
+unsigned long c_content_map_bucket_data_component::get_bucket_item_count(long bucket_index) const
+{
+    return m_buckets[bucket_index].count;
+}
 
 /* ---------- private code */
 
+void c_content_map_bucket_data_component::do_update(c_cui_update_context * update_context)
+{
+    c_cui_component::do_update(update_context);
+
+    e_content_controller_state controller_content_state =
+        VALID_CONTROLLER(m_controller_index) ?
+            content_get_controller_state(m_controller_index) :
+            _content_controller_state_none;
+
+    if (m_controller_index != m_enumerating_controller_index ||
+        controller_content_state != m_controller_content_state)
+    {
+        m_enumerating_controller_index = m_controller_index;
+        m_controller_content_state = controller_content_state;
+        m_buckets.clear();
+        m_enumerator.reset();
+    }
+
+    if (!m_enumerator.is_busy() &&
+        !m_enumerator.is_complete() &&
+        VALID_CONTROLLER(m_controller_index) &&
+        controller_content_state == _content_controller_state_ready)
+    {
+        initialize_buckets();
+        c_flags<e_content_item_type, unsigned short, k_content_item_type_count> types;
+        types.set(_content_item_type_screenshot, true);
+        types.set(_content_item_type_film, true);
+        types.set(_content_item_type_film_clip, true);
+        types.set(_content_item_type_map_variant, true);
+        types.set(_content_item_type_game_variant, true);
+        m_enumerator.start(m_controller_index, types);
+    }
+
+    if (m_enumerator.update(s_on_enumerate_content(this)))
+    {
+        for (s_bucket * iterator = m_buckets.begin(); iterator != m_buckets.end(); )
+        {
+            if (iterator->count == 0)
+            {
+                iterator = m_buckets.erase(iterator);
+            }
+            else
+            {
+                ++iterator;
+            }
+        }
+        sort_buckets_by_name(m_buckets.begin(), m_buckets.end());
+    }
+}
+
+bool c_content_map_bucket_data_component::compare_bucket_sort_by_map_id(
+    void const * left,
+    void const * right,
+    void const * data)
+{
+    s_bucket const * left_bucket = static_cast<s_bucket const *>(left);
+    s_bucket const * right_bucket = static_cast<s_bucket const *>(right);
+    return left_bucket->map_id > right_bucket->map_id;
+}
+
+long c_content_map_bucket_data_component::compare_bucket_search_by_map_id(
+    void const * key,
+    void const * element,
+    void const * data)
+{
+    e_map_id map_id = static_cast<e_map_id>(reinterpret_cast<long>(key));
+    s_bucket const * bucket = static_cast<s_bucket const *>(element);
+    return map_id - bucket->map_id;
+}
+
+void c_content_map_bucket_data_component::sort_buckets_by_map_id(
+    s_bucket * begin,
+    s_bucket * end)
+{
+    assert_tag_debug_untracked_jul_11_2011(290, end >= begin);
+    unsigned int count = end - begin;
+    if (count != 0)
+    {
+        qsort_elements(begin, count, sizeof(s_bucket), &compare_bucket_sort_by_map_id, 0);
+    }
+}
+
+c_content_map_bucket_data_component::s_bucket * c_content_map_bucket_data_component::find_bucket_by_map_id(
+    s_bucket * begin,
+    s_bucket * end,
+    e_map_id map_id)
+{
+    assert_tag_debug_untracked_jul_11_2011(305, end >= begin);
+    long index = binary_search_elements(
+        reinterpret_cast<void const *>(map_id),
+        begin,
+        end - begin,
+        sizeof(s_bucket),
+        &compare_bucket_search_by_map_id,
+        0);
+    return index != NONE ? begin + index : end;
+}
+
+bool c_content_map_bucket_data_component::compare_bucket_sort_by_name(
+    void const * left,
+    void const * right,
+    void const * data)
+{
+    s_bucket const * left_bucket = static_cast<s_bucket const *>(left);
+    s_bucket const * right_bucket = static_cast<s_bucket const *>(right);
+    return ustrncmp(left_bucket->name, right_bucket->name, NUMBEROF(left_bucket->name)) > 0;
+}
+
+void c_content_map_bucket_data_component::sort_buckets_by_name(
+    s_bucket * begin,
+    s_bucket * end)
+{
+    assert_tag_debug_untracked_jul_11_2011(328, end >= begin);
+    unsigned int count = end - begin;
+    if (count != 0)
+    {
+        qsort_elements(begin, count, sizeof(s_bucket), &compare_bucket_sort_by_name, 0);
+    }
+}
+
+void c_content_map_bucket_data_component::initialize_buckets(void)
+{
+    long const k_max_map_ids = 64;
+    e_map_id map_ids[k_max_map_ids];
+    s_level_datum level_datum;
+    long map_count = k_max_map_ids;
+    e_language language = get_current_language();
+
+    levels_get_campaign_map_ids(_campaign_id_default, map_ids, &map_count);
+    for (long index = 0; index < map_count; ++index)
+    {
+        e_map_id map_id = map_ids[index];
+        if (levels_try_and_get_campaign_map(map_id, &level_datum))
+        {
+            m_buckets.push_back(s_bucket(map_id, level_datum.name, level_datum.description));
+        }
+    }
+
+    map_count = k_max_map_ids;
+    levels_get_firefight_map_ids(map_ids, &map_count);
+    for (long index = 0; index < map_count; ++index)
+    {
+        e_map_id map_id = map_ids[index];
+        if (levels_try_and_get_firefight_map(map_id, &level_datum))
+        {
+            m_buckets.push_back(s_bucket(map_id, level_datum.name, level_datum.description));
+        }
+    }
+
+    map_count = k_max_map_ids;
+    levels_get_multiplayer_map_ids(map_ids, &map_count);
+    for (long index = 0; index < map_count; ++index)
+    {
+        e_map_id map_id = map_ids[index];
+        if (levels_try_and_get_multiplayer_map(map_id, &level_datum))
+        {
+            m_buckets.push_back(s_bucket(map_id, level_datum.name, level_datum.description));
+        }
+    }
+
+    if (network_lsp_dlc_map_manifest_ready())
+    {
+        long map_pack_count = network_lsp_dlc_get_manifest_map_pack_count();
+        for (long map_pack_index = 0; map_pack_index < map_pack_count; ++map_pack_index)
+        {
+            s_network_lsp_dlc_map_pack map_pack;
+            if (network_lsp_dlc_get_manifest_map_pack_data(map_pack_index, &map_pack))
+            {
+                for (long map_index = 0; map_index < map_pack.map_count; ++map_index)
+                {
+                    e_map_id map_id = map_pack.map_ids[map_index];
+                    s_network_lsp_dlc_map dlc_map;
+                    if (!levels_try_and_get_campaign_map(map_id, &level_datum) &&
+                        !levels_try_and_get_firefight_map(map_id, &level_datum) &&
+                        !levels_try_and_get_multiplayer_map(map_id, &level_datum) &&
+                        network_lsp_dlc_get_map_data(map_id, &dlc_map))
+                    {
+                        m_buckets.push_back(s_bucket(map_id, dlc_map.names[language], dlc_map.descriptions[language]));
+                    }
+                }
+            }
+        }
+    }
+
+    sort_buckets_by_map_id(m_buckets.begin(), m_buckets.end());
+}
+
+void c_content_map_bucket_data_component::on_enumerate_content(
+    s_content_enumeration_result const & enumeration_result)
+{
+    if (filter_mini_metadata(&enumeration_result.mini_metadata) &&
+        enumeration_result.mini_metadata.map_id != -1)
+    {
+        s_bucket * iterator = find_bucket_by_map_id(
+            m_buckets.begin(),
+            m_buckets.end(),
+            static_cast<e_map_id>(enumeration_result.mini_metadata.map_id));
+        if (iterator != m_buckets.end())
+        {
+            ++iterator->count;
+        }
+    }
+}
+
+void c_content_map_bucket_data_component::handle_content_addition(
+    e_controller_index controller_index,
+    s_content_enumeration_result const & enumeration_result)
+{
+    if (controller_index == m_controller_index && !m_enumerator.is_busy())
+    {
+        on_enumerate_content(enumeration_result);
+    }
+}
+
+void c_content_map_bucket_data_component::handle_content_deletion(
+    e_controller_index controller_index,
+    s_content_enumeration_result const & enumeration_result)
+{
+    if (controller_index == m_controller_index && !m_enumerator.is_busy())
+    {
+        if (filter_mini_metadata(&enumeration_result.mini_metadata) &&
+            enumeration_result.mini_metadata.map_id != -1)
+        {
+            for (s_bucket * iterator = m_buckets.begin(); iterator != m_buckets.end(); ++iterator)
+            {
+                if (iterator->map_id == enumeration_result.mini_metadata.map_id)
+                {
+                    assert_tag_debug_untracked_jul_11_2011(456, iterator->count);
+                    unsigned long remaining = iterator->count - 1;
+                    iterator->count = remaining;
+                    if (remaining == 0)
+                    {
+                        m_buckets.erase(iterator);
+                    }
+                    break;
+                }
+            }
+        }
+    }
+}
+
+#pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+
 /* ---------- reverse engineering */
-
-// private: static unsigned int const c_content_map_bucket_data_component::k_max_bucket_count; // "?k_max_bucket_count@c_content_map_bucket_data_component@@0IB"
-// private: static struct s_cui_component_description const c_cui_class_component_description<class c_content_map_bucket_data_component>::g_instance; // "?g_instance@?$c_cui_class_component_description@Vc_content_map_bucket_data_component@@@@0Us_cui_component_description@@B"
-// private: static class c_cui_object_property_table c_cui_class_property_table<class c_content_map_bucket_data_component>::g_instance; // "?g_instance@?$c_cui_class_property_table@Vc_content_map_bucket_data_component@@@@0Vc_cui_object_property_table@@A"
-
-// public: bool c_content_map_bucket_data_component::s_on_enumerate_content::operator()(struct s_content_enumeration_result const *);
-// public: virtual void c_content_map_bucket_data_component::c_content_change_listener::handle_addition(enum e_controller_index, struct s_content_enumeration_result const &);
-// public: virtual void c_content_map_bucket_data_component::c_content_change_listener::handle_deletion(enum e_controller_index, struct s_content_enumeration_result const &);
-// public: c_content_map_bucket_data_component::s_bucket::s_bucket(enum e_map_id, wchar_t const *, wchar_t const *);
-// public: c_content_map_bucket_data_component::c_content_map_bucket_data_component(void);
-// public: c_content_map_bucket_data_component::c_content_change_listener::c_content_change_listener(void);
-// public: void c_content_map_bucket_data_component::c_content_change_listener::set_data(class c_content_map_bucket_data_component *);
-// public: virtual class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver> c_content_map_bucket_data_component::get_controller_index(void) const;
-// public: virtual bool c_content_map_bucket_data_component::is_busy(void) const;
-// merged_84A70F18;
-// public: virtual c_content_map_bucket_data_component::c_content_change_listener::~c_content_change_listener(void);
-// merged_84A70F88;
-// public: virtual c_content_map_bucket_data_component::~c_content_map_bucket_data_component(void);
-// protected: virtual void c_content_map_bucket_data_component::do_update(class c_cui_update_context *);
-// public: c_content_map_bucket_data_component::s_on_enumerate_content::s_on_enumerate_content(class c_content_map_bucket_data_component *);
-// private: static bool c_content_map_bucket_data_component::compare_bucket_sort_by_map_id(void const *, void const *, void const *);
-// private: static long c_content_map_bucket_data_component::compare_bucket_search_by_map_id(void const *, void const *, void const *);
-// private: static void c_content_map_bucket_data_component::sort_buckets_by_map_id(struct c_content_map_bucket_data_component::s_bucket *, struct c_content_map_bucket_data_component::s_bucket *);
-// private: static struct c_content_map_bucket_data_component::s_bucket * c_content_map_bucket_data_component::find_bucket_by_map_id(struct c_content_map_bucket_data_component::s_bucket *, struct c_content_map_bucket_data_component::s_bucket *, enum e_map_id);
-// private: static bool c_content_map_bucket_data_component::compare_bucket_sort_by_name(void const *, void const *, void const *);
-// private: static void c_content_map_bucket_data_component::sort_buckets_by_name(struct c_content_map_bucket_data_component::s_bucket *, struct c_content_map_bucket_data_component::s_bucket *);
-// private: void c_content_map_bucket_data_component::initialize_buckets(void);
-// private: void c_content_map_bucket_data_component::on_enumerate_content(struct s_content_enumeration_result const &);
-// private: void c_content_map_bucket_data_component::handle_content_addition(enum e_controller_index, struct s_content_enumeration_result const &);
-// private: void c_content_map_bucket_data_component::handle_content_deletion(enum e_controller_index, struct s_content_enumeration_result const &);
-// public: struct c_content_map_bucket_data_component::s_bucket * c_cui_static_vector<struct c_content_map_bucket_data_component::s_bucket, 178>::begin(void);
-// public: struct c_content_map_bucket_data_component::s_bucket * c_cui_static_vector<struct c_content_map_bucket_data_component::s_bucket, 178>::end(void);
-// public: unsigned int c_cui_static_vector<struct c_content_map_bucket_data_component::s_bucket, 178>::size(void) const;
-// public: static class c_cui_object_property_table * c_cui_class_property_table<class c_content_map_bucket_data_component>::get_instance(void);
-// public: struct c_content_map_bucket_data_component::s_bucket * c_cui_static_vector<struct c_content_map_bucket_data_component::s_bucket, 178>::data(void);
-// public: c_cui_static_vector<struct c_content_map_bucket_data_component::s_bucket, 178>::c_cui_static_vector<struct c_content_map_bucket_data_component::s_bucket, 178>(void);
-// public: c_cui_static_vector<struct c_content_map_bucket_data_component::s_bucket, 178>::~c_cui_static_vector<struct c_content_map_bucket_data_component::s_bucket, 178>(void);
-// public: void c_cui_static_vector<struct c_content_map_bucket_data_component::s_bucket, 178>::push_back(struct c_content_map_bucket_data_component::s_bucket const &);
-// public: struct c_content_map_bucket_data_component::s_bucket * c_cui_static_vector<struct c_content_map_bucket_data_component::s_bucket, 178>::erase(struct c_content_map_bucket_data_component::s_bucket const *);
-// public: void c_cui_static_vector<struct c_content_map_bucket_data_component::s_bucket, 178>::clear(void);
-// class c_cui_component * cui_component_create<class c_content_map_bucket_data_component>(void);
-// ??$cui_get_scalar_property_by_return_value@Vc_content_map_bucket_data_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1??_P_91@$BEM@AA@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// bool cui_set_scalar_property_by_value<class c_content_map_bucket_data_component, class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>, void & (c_content_map_bucket_data_component::set_controller_index::*)(class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>)>(void *, long, struct s_cui_property_value const *);
-// public: void c_content_map_bucket_data_component::set_controller_index(class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>);
-// ??$cui_get_scalar_property_by_return_value@Vc_content_map_bucket_data_component@@V?$c_enum@W4e_content_controller_state@@D$0A@$02Us_default_enum_string_resolver@@@@$1?get_controller_content_state@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// public: class c_enum<enum e_content_controller_state, char, 0, 3, struct s_default_enum_string_resolver> c_content_map_bucket_data_component::get_controller_content_state(void) const;
-// ??$cui_get_scalar_property_by_return_value@Vc_content_map_bucket_data_component@@_N$1??_91@$BFA@AA@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// bool cui_get_scalar_property_by_return_value<class c_content_map_bucket_data_component, long, long & (c_content_map_bucket_data_component::get_bucket_count::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: long c_content_map_bucket_data_component::get_bucket_count(void) const;
-// long cui_object_component_get_property_element_count<class c_content_map_bucket_data_component, long & (c_content_map_bucket_data_component::get_bucket_count::*)(void)>(void const *);
-// bool cui_get_array_property_element_by_return_value<class c_content_map_bucket_data_component, long, long & (c_content_map_bucket_data_component::get_bucket_count::*)(void), long & (c_content_map_bucket_data_component::get_bucket_map_id::*)(long)>(void const *, long, struct s_cui_property_value *);
-// public: long c_content_map_bucket_data_component::get_bucket_map_id(long) const;
-// public: struct c_content_map_bucket_data_component::s_bucket const & c_cui_static_vector<struct c_content_map_bucket_data_component::s_bucket, 178>::operator[](unsigned int) const;
-// public: struct c_content_map_bucket_data_component::s_bucket const * c_cui_static_vector<struct c_content_map_bucket_data_component::s_bucket, 178>::data(void) const;
-// bool cui_get_array_property_element_by_return_value<class c_content_map_bucket_data_component, wchar_t const *, long & (c_content_map_bucket_data_component::get_bucket_count::*)(void), wchar_t const *& (c_content_map_bucket_data_component::get_bucket_name::*)(long)>(void const *, long, struct s_cui_property_value *);
-// public: wchar_t const * c_content_map_bucket_data_component::get_bucket_name(long) const;
-// bool cui_get_array_property_element_by_return_value<class c_content_map_bucket_data_component, wchar_t const *, long & (c_content_map_bucket_data_component::get_bucket_count::*)(void), wchar_t const *& (c_content_map_bucket_data_component::get_bucket_description::*)(long)>(void const *, long, struct s_cui_property_value *);
-// public: wchar_t const * c_content_map_bucket_data_component::get_bucket_description(long) const;
-// bool cui_get_array_property_element_by_return_value<class c_content_map_bucket_data_component, unsigned long, long & (c_content_map_bucket_data_component::get_bucket_count::*)(void), unsigned long & (c_content_map_bucket_data_component::get_bucket_item_count::*)(long)>(void const *, long, struct s_cui_property_value *);
-// public: unsigned long c_content_map_bucket_data_component::get_bucket_item_count(long) const;
-// public: bool c_ui_content_enumerator::update<struct c_content_map_bucket_data_component::s_on_enumerate_content>(struct c_content_map_bucket_data_component::s_on_enumerate_content);
-// public: bool c_cui_static_vector<struct c_content_map_bucket_data_component::s_bucket, 178>::empty(void) const;
-// public: bool c_cui_static_vector<struct c_content_map_bucket_data_component::s_bucket, 178>::full(void) const;
-// private: struct c_content_map_bucket_data_component::s_bucket * c_cui_static_vector<struct c_content_map_bucket_data_component::s_bucket, 178>::get(unsigned int);
-// private: bool c_cui_static_vector<struct c_content_map_bucket_data_component::s_bucket, 178>::position_valid(struct c_content_map_bucket_data_component::s_bucket const *) const;
-// public: struct c_content_map_bucket_data_component::s_bucket const * c_cui_static_vector<struct c_content_map_bucket_data_component::s_bucket, 178>::begin(void) const;
-// public: struct c_content_map_bucket_data_component::s_bucket const * c_cui_static_vector<struct c_content_map_bucket_data_component::s_bucket, 178>::end(void) const;
-// public: void c_cui_static_vector<struct c_content_map_bucket_data_component::s_bucket, 178>::pop_back(void);
-// private: struct c_content_map_bucket_data_component::s_bucket * c_cui_static_vector<struct c_content_map_bucket_data_component::s_bucket, 178>::collapse(struct c_content_map_bucket_data_component::s_bucket const *, struct c_content_map_bucket_data_component::s_bucket const *);
-// private: bool c_ui_content_enumerator::process_results<struct s_content_enumeration_result const *, struct c_content_map_bucket_data_component::s_on_enumerate_content>(struct s_content_enumeration_result const *, struct s_content_enumeration_result const *, struct c_content_map_bucket_data_component::s_on_enumerate_content) const;
-// private: bool c_ui_content_enumerator::process_results<struct s_content_enumeration_result *, struct c_content_map_bucket_data_component::s_on_enumerate_content>(struct s_content_enumeration_result *, struct s_content_enumeration_result *, struct c_content_map_bucket_data_component::s_on_enumerate_content) const;
-// private: struct c_content_map_bucket_data_component::s_bucket * c_cui_static_vector<struct c_content_map_bucket_data_component::s_bucket, 178>::get_mutable_iterator(struct c_content_map_bucket_data_component::s_bucket const *);
-// [thunk]: c_content_map_bucket_data_component::`vcall'{80, {flat}};
-// ??_P_9c_content_map_bucket_data_component@@$BEM@AA;
-
-//public: bool c_content_map_bucket_data_component::s_on_enumerate_content::operator()(struct s_content_enumeration_result const *)
-//{
-//    mangled_ppc("??Rs_on_enumerate_content@c_content_map_bucket_data_component@@QAA_NPBUs_content_enumeration_result@@@Z");
-//};
-
-//public: virtual void c_content_map_bucket_data_component::c_content_change_listener::handle_addition(enum e_controller_index, struct s_content_enumeration_result const &)
-//{
-//    mangled_ppc("?handle_addition@c_content_change_listener@c_content_map_bucket_data_component@@UAAXW4e_controller_index@@ABUs_content_enumeration_result@@@Z");
-//};
-
-//public: virtual void c_content_map_bucket_data_component::c_content_change_listener::handle_deletion(enum e_controller_index, struct s_content_enumeration_result const &)
-//{
-//    mangled_ppc("?handle_deletion@c_content_change_listener@c_content_map_bucket_data_component@@UAAXW4e_controller_index@@ABUs_content_enumeration_result@@@Z");
-//};
-
-//public: c_content_map_bucket_data_component::s_bucket::s_bucket(enum e_map_id, wchar_t const *, wchar_t const *)
-//{
-//    mangled_ppc("??0s_bucket@c_content_map_bucket_data_component@@QAA@W4e_map_id@@PB_W1@Z");
-//};
-
-//public: c_content_map_bucket_data_component::c_content_map_bucket_data_component(void)
-//{
-//    mangled_ppc("??0c_content_map_bucket_data_component@@QAA@XZ");
-//};
-
-//public: c_content_map_bucket_data_component::c_content_change_listener::c_content_change_listener(void)
-//{
-//    mangled_ppc("??0c_content_change_listener@c_content_map_bucket_data_component@@QAA@XZ");
-//};
-
-//public: void c_content_map_bucket_data_component::c_content_change_listener::set_data(class c_content_map_bucket_data_component *)
-//{
-//    mangled_ppc("?set_data@c_content_change_listener@c_content_map_bucket_data_component@@QAAXPAV2@@Z");
-//};
-
-//public: virtual class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver> c_content_map_bucket_data_component::get_controller_index(void) const
-//{
-//    mangled_ppc("?get_controller_index@c_content_map_bucket_data_component@@UBA?AV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@XZ");
-//};
-
-//public: virtual bool c_content_map_bucket_data_component::is_busy(void) const
-//{
-//    mangled_ppc("?is_busy@c_content_map_bucket_data_component@@UBA_NXZ");
-//};
-
-//merged_84A70F18
-//{
-//    mangled_ppc("merged_84A70F18");
-//};
-
-//public: virtual c_content_map_bucket_data_component::c_content_change_listener::~c_content_change_listener(void)
-//{
-//    mangled_ppc("??1c_content_change_listener@c_content_map_bucket_data_component@@UAA@XZ");
-//};
-
-//merged_84A70F88
-//{
-//    mangled_ppc("merged_84A70F88");
-//};
-
-//public: virtual c_content_map_bucket_data_component::~c_content_map_bucket_data_component(void)
-//{
-//    mangled_ppc("??1c_content_map_bucket_data_component@@UAA@XZ");
-//};
-
-//protected: virtual void c_content_map_bucket_data_component::do_update(class c_cui_update_context *)
-//{
-//    mangled_ppc("?do_update@c_content_map_bucket_data_component@@MAAXPAVc_cui_update_context@@@Z");
-//};
-
-//public: c_content_map_bucket_data_component::s_on_enumerate_content::s_on_enumerate_content(class c_content_map_bucket_data_component *)
-//{
-//    mangled_ppc("??0s_on_enumerate_content@c_content_map_bucket_data_component@@QAA@PAV1@@Z");
-//};
-
-//private: static bool c_content_map_bucket_data_component::compare_bucket_sort_by_map_id(void const *, void const *, void const *)
-//{
-//    mangled_ppc("?compare_bucket_sort_by_map_id@c_content_map_bucket_data_component@@CA_NPBX00@Z");
-//};
-
-//private: static long c_content_map_bucket_data_component::compare_bucket_search_by_map_id(void const *, void const *, void const *)
-//{
-//    mangled_ppc("?compare_bucket_search_by_map_id@c_content_map_bucket_data_component@@CAJPBX00@Z");
-//};
-
-//private: static void c_content_map_bucket_data_component::sort_buckets_by_map_id(struct c_content_map_bucket_data_component::s_bucket *, struct c_content_map_bucket_data_component::s_bucket *)
-//{
-//    mangled_ppc("?sort_buckets_by_map_id@c_content_map_bucket_data_component@@CAXPAUs_bucket@1@0@Z");
-//};
-
-//private: static struct c_content_map_bucket_data_component::s_bucket * c_content_map_bucket_data_component::find_bucket_by_map_id(struct c_content_map_bucket_data_component::s_bucket *, struct c_content_map_bucket_data_component::s_bucket *, enum e_map_id)
-//{
-//    mangled_ppc("?find_bucket_by_map_id@c_content_map_bucket_data_component@@CAPAUs_bucket@1@PAU21@0W4e_map_id@@@Z");
-//};
-
-//private: static bool c_content_map_bucket_data_component::compare_bucket_sort_by_name(void const *, void const *, void const *)
-//{
-//    mangled_ppc("?compare_bucket_sort_by_name@c_content_map_bucket_data_component@@CA_NPBX00@Z");
-//};
-
-//private: static void c_content_map_bucket_data_component::sort_buckets_by_name(struct c_content_map_bucket_data_component::s_bucket *, struct c_content_map_bucket_data_component::s_bucket *)
-//{
-//    mangled_ppc("?sort_buckets_by_name@c_content_map_bucket_data_component@@CAXPAUs_bucket@1@0@Z");
-//};
-
-//private: void c_content_map_bucket_data_component::initialize_buckets(void)
-//{
-//    mangled_ppc("?initialize_buckets@c_content_map_bucket_data_component@@AAAXXZ");
-//};
-
-//private: void c_content_map_bucket_data_component::on_enumerate_content(struct s_content_enumeration_result const &)
-//{
-//    mangled_ppc("?on_enumerate_content@c_content_map_bucket_data_component@@AAAXABUs_content_enumeration_result@@@Z");
-//};
-
-//private: void c_content_map_bucket_data_component::handle_content_addition(enum e_controller_index, struct s_content_enumeration_result const &)
-//{
-//    mangled_ppc("?handle_content_addition@c_content_map_bucket_data_component@@AAAXW4e_controller_index@@ABUs_content_enumeration_result@@@Z");
-//};
-
-//private: void c_content_map_bucket_data_component::handle_content_deletion(enum e_controller_index, struct s_content_enumeration_result const &)
-//{
-//    mangled_ppc("?handle_content_deletion@c_content_map_bucket_data_component@@AAAXW4e_controller_index@@ABUs_content_enumeration_result@@@Z");
-//};
-
-//public: struct c_content_map_bucket_data_component::s_bucket * c_cui_static_vector<struct c_content_map_bucket_data_component::s_bucket, 178>::begin(void)
-//{
-//    mangled_ppc("?begin@?$c_cui_static_vector@Us_bucket@c_content_map_bucket_data_component@@$0LC@@@QAAPAUs_bucket@c_content_map_bucket_data_component@@XZ");
-//};
-
-//public: struct c_content_map_bucket_data_component::s_bucket * c_cui_static_vector<struct c_content_map_bucket_data_component::s_bucket, 178>::end(void)
-//{
-//    mangled_ppc("?end@?$c_cui_static_vector@Us_bucket@c_content_map_bucket_data_component@@$0LC@@@QAAPAUs_bucket@c_content_map_bucket_data_component@@XZ");
-//};
-
-//public: unsigned int c_cui_static_vector<struct c_content_map_bucket_data_component::s_bucket, 178>::size(void) const
-//{
-//    mangled_ppc("?size@?$c_cui_static_vector@Us_bucket@c_content_map_bucket_data_component@@$0LC@@@QBAIXZ");
-//};
-
-//public: static class c_cui_object_property_table * c_cui_class_property_table<class c_content_map_bucket_data_component>::get_instance(void)
-//{
-//    mangled_ppc("?get_instance@?$c_cui_class_property_table@Vc_content_map_bucket_data_component@@@@SAPAVc_cui_object_property_table@@XZ");
-//};
-
-//public: struct c_content_map_bucket_data_component::s_bucket * c_cui_static_vector<struct c_content_map_bucket_data_component::s_bucket, 178>::data(void)
-//{
-//    mangled_ppc("?data@?$c_cui_static_vector@Us_bucket@c_content_map_bucket_data_component@@$0LC@@@QAAPAUs_bucket@c_content_map_bucket_data_component@@XZ");
-//};
-
-//public: c_cui_static_vector<struct c_content_map_bucket_data_component::s_bucket, 178>::c_cui_static_vector<struct c_content_map_bucket_data_component::s_bucket, 178>(void)
-//{
-//    mangled_ppc("??0?$c_cui_static_vector@Us_bucket@c_content_map_bucket_data_component@@$0LC@@@QAA@XZ");
-//};
-
-//public: c_cui_static_vector<struct c_content_map_bucket_data_component::s_bucket, 178>::~c_cui_static_vector<struct c_content_map_bucket_data_component::s_bucket, 178>(void)
-//{
-//    mangled_ppc("??1?$c_cui_static_vector@Us_bucket@c_content_map_bucket_data_component@@$0LC@@@QAA@XZ");
-//};
-
-//public: void c_cui_static_vector<struct c_content_map_bucket_data_component::s_bucket, 178>::push_back(struct c_content_map_bucket_data_component::s_bucket const &)
-//{
-//    mangled_ppc("?push_back@?$c_cui_static_vector@Us_bucket@c_content_map_bucket_data_component@@$0LC@@@QAAXABUs_bucket@c_content_map_bucket_data_component@@@Z");
-//};
-
-//public: struct c_content_map_bucket_data_component::s_bucket * c_cui_static_vector<struct c_content_map_bucket_data_component::s_bucket, 178>::erase(struct c_content_map_bucket_data_component::s_bucket const *)
-//{
-//    mangled_ppc("?erase@?$c_cui_static_vector@Us_bucket@c_content_map_bucket_data_component@@$0LC@@@QAAPAUs_bucket@c_content_map_bucket_data_component@@PBU23@@Z");
-//};
-
-//public: void c_cui_static_vector<struct c_content_map_bucket_data_component::s_bucket, 178>::clear(void)
-//{
-//    mangled_ppc("?clear@?$c_cui_static_vector@Us_bucket@c_content_map_bucket_data_component@@$0LC@@@QAAXXZ");
-//};
-
-//class c_cui_component * cui_component_create<class c_content_map_bucket_data_component>(void)
-//{
-//    mangled_ppc("??$cui_component_create@Vc_content_map_bucket_data_component@@@@YAPAVc_cui_component@@XZ");
-//};
-
-//??$cui_get_scalar_property_by_return_value@Vc_content_map_bucket_data_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1??_P_91@$BEM@AA@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_content_map_bucket_data_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1??_P_91@$BEM@AA@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_content_map_bucket_data_component, class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>, void & (c_content_map_bucket_data_component::set_controller_index::*)(class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_content_map_bucket_data_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?set_controller_index@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_content_map_bucket_data_component::set_controller_index(class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>)
-//{
-//    mangled_ppc("?set_controller_index@c_content_map_bucket_data_component@@QAAXV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//??$cui_get_scalar_property_by_return_value@Vc_content_map_bucket_data_component@@V?$c_enum@W4e_content_controller_state@@D$0A@$02Us_default_enum_string_resolver@@@@$1?get_controller_content_state@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_content_map_bucket_data_component@@V?$c_enum@W4e_content_controller_state@@D$0A@$02Us_default_enum_string_resolver@@@@$1?get_controller_content_state@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_enum<enum e_content_controller_state, char, 0, 3, struct s_default_enum_string_resolver> c_content_map_bucket_data_component::get_controller_content_state(void) const
-//{
-//    mangled_ppc("?get_controller_content_state@c_content_map_bucket_data_component@@QBA?AV?$c_enum@W4e_content_controller_state@@D$0A@$02Us_default_enum_string_resolver@@@@XZ");
-//};
-
-//??$cui_get_scalar_property_by_return_value@Vc_content_map_bucket_data_component@@_N$1??_91@$BFA@AA@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_content_map_bucket_data_component@@_N$1??_91@$BFA@AA@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_content_map_bucket_data_component, long, long & (c_content_map_bucket_data_component::get_bucket_count::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_content_map_bucket_data_component@@J$1?get_bucket_count@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: long c_content_map_bucket_data_component::get_bucket_count(void) const
-//{
-//    mangled_ppc("?get_bucket_count@c_content_map_bucket_data_component@@QBAJXZ");
-//};
-
-//long cui_object_component_get_property_element_count<class c_content_map_bucket_data_component, long & (c_content_map_bucket_data_component::get_bucket_count::*)(void)>(void const *)
-//{
-//    mangled_ppc("??$cui_object_component_get_property_element_count@Vc_content_map_bucket_data_component@@$1?get_bucket_count@1@QBAJXZ@@YAJPBX@Z");
-//};
-
-//bool cui_get_array_property_element_by_return_value<class c_content_map_bucket_data_component, long, long & (c_content_map_bucket_data_component::get_bucket_count::*)(void), long & (c_content_map_bucket_data_component::get_bucket_map_id::*)(long)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_array_property_element_by_return_value@Vc_content_map_bucket_data_component@@J$1?get_bucket_count@1@QBAJXZ$1?get_bucket_map_id@1@QBAJJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: long c_content_map_bucket_data_component::get_bucket_map_id(long) const
-//{
-//    mangled_ppc("?get_bucket_map_id@c_content_map_bucket_data_component@@QBAJJ@Z");
-//};
-
-//public: struct c_content_map_bucket_data_component::s_bucket const & c_cui_static_vector<struct c_content_map_bucket_data_component::s_bucket, 178>::operator[](unsigned int) const
-//{
-//    mangled_ppc("??A?$c_cui_static_vector@Us_bucket@c_content_map_bucket_data_component@@$0LC@@@QBAABUs_bucket@c_content_map_bucket_data_component@@I@Z");
-//};
-
-//public: struct c_content_map_bucket_data_component::s_bucket const * c_cui_static_vector<struct c_content_map_bucket_data_component::s_bucket, 178>::data(void) const
-//{
-//    mangled_ppc("?data@?$c_cui_static_vector@Us_bucket@c_content_map_bucket_data_component@@$0LC@@@QBAPBUs_bucket@c_content_map_bucket_data_component@@XZ");
-//};
-
-//bool cui_get_array_property_element_by_return_value<class c_content_map_bucket_data_component, wchar_t const *, long & (c_content_map_bucket_data_component::get_bucket_count::*)(void), wchar_t const *& (c_content_map_bucket_data_component::get_bucket_name::*)(long)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_array_property_element_by_return_value@Vc_content_map_bucket_data_component@@PB_W$1?get_bucket_count@1@QBAJXZ$1?get_bucket_name@1@QBAPB_WJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: wchar_t const * c_content_map_bucket_data_component::get_bucket_name(long) const
-//{
-//    mangled_ppc("?get_bucket_name@c_content_map_bucket_data_component@@QBAPB_WJ@Z");
-//};
-
-//bool cui_get_array_property_element_by_return_value<class c_content_map_bucket_data_component, wchar_t const *, long & (c_content_map_bucket_data_component::get_bucket_count::*)(void), wchar_t const *& (c_content_map_bucket_data_component::get_bucket_description::*)(long)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_array_property_element_by_return_value@Vc_content_map_bucket_data_component@@PB_W$1?get_bucket_count@1@QBAJXZ$1?get_bucket_description@1@QBAPB_WJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: wchar_t const * c_content_map_bucket_data_component::get_bucket_description(long) const
-//{
-//    mangled_ppc("?get_bucket_description@c_content_map_bucket_data_component@@QBAPB_WJ@Z");
-//};
-
-//bool cui_get_array_property_element_by_return_value<class c_content_map_bucket_data_component, unsigned long, long & (c_content_map_bucket_data_component::get_bucket_count::*)(void), unsigned long & (c_content_map_bucket_data_component::get_bucket_item_count::*)(long)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_array_property_element_by_return_value@Vc_content_map_bucket_data_component@@K$1?get_bucket_count@1@QBAJXZ$1?get_bucket_item_count@1@QBAKJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: unsigned long c_content_map_bucket_data_component::get_bucket_item_count(long) const
-//{
-//    mangled_ppc("?get_bucket_item_count@c_content_map_bucket_data_component@@QBAKJ@Z");
-//};
-
-//public: bool c_ui_content_enumerator::update<struct c_content_map_bucket_data_component::s_on_enumerate_content>(struct c_content_map_bucket_data_component::s_on_enumerate_content)
-//{
-//    mangled_ppc("??$update@Us_on_enumerate_content@c_content_map_bucket_data_component@@@c_ui_content_enumerator@@QAA_NUs_on_enumerate_content@c_content_map_bucket_data_component@@@Z");
-//};
-
-//public: bool c_cui_static_vector<struct c_content_map_bucket_data_component::s_bucket, 178>::empty(void) const
-//{
-//    mangled_ppc("?empty@?$c_cui_static_vector@Us_bucket@c_content_map_bucket_data_component@@$0LC@@@QBA_NXZ");
-//};
-
-//public: bool c_cui_static_vector<struct c_content_map_bucket_data_component::s_bucket, 178>::full(void) const
-//{
-//    mangled_ppc("?full@?$c_cui_static_vector@Us_bucket@c_content_map_bucket_data_component@@$0LC@@@QBA_NXZ");
-//};
-
-//private: struct c_content_map_bucket_data_component::s_bucket * c_cui_static_vector<struct c_content_map_bucket_data_component::s_bucket, 178>::get(unsigned int)
-//{
-//    mangled_ppc("?get@?$c_cui_static_vector@Us_bucket@c_content_map_bucket_data_component@@$0LC@@@AAAPAUs_bucket@c_content_map_bucket_data_component@@I@Z");
-//};
-
-//private: bool c_cui_static_vector<struct c_content_map_bucket_data_component::s_bucket, 178>::position_valid(struct c_content_map_bucket_data_component::s_bucket const *) const
-//{
-//    mangled_ppc("?position_valid@?$c_cui_static_vector@Us_bucket@c_content_map_bucket_data_component@@$0LC@@@ABA_NPBUs_bucket@c_content_map_bucket_data_component@@@Z");
-//};
-
-//public: struct c_content_map_bucket_data_component::s_bucket const * c_cui_static_vector<struct c_content_map_bucket_data_component::s_bucket, 178>::begin(void) const
-//{
-//    mangled_ppc("?begin@?$c_cui_static_vector@Us_bucket@c_content_map_bucket_data_component@@$0LC@@@QBAPBUs_bucket@c_content_map_bucket_data_component@@XZ");
-//};
-
-//public: struct c_content_map_bucket_data_component::s_bucket const * c_cui_static_vector<struct c_content_map_bucket_data_component::s_bucket, 178>::end(void) const
-//{
-//    mangled_ppc("?end@?$c_cui_static_vector@Us_bucket@c_content_map_bucket_data_component@@$0LC@@@QBAPBUs_bucket@c_content_map_bucket_data_component@@XZ");
-//};
-
-//public: void c_cui_static_vector<struct c_content_map_bucket_data_component::s_bucket, 178>::pop_back(void)
-//{
-//    mangled_ppc("?pop_back@?$c_cui_static_vector@Us_bucket@c_content_map_bucket_data_component@@$0LC@@@QAAXXZ");
-//};
-
-//private: struct c_content_map_bucket_data_component::s_bucket * c_cui_static_vector<struct c_content_map_bucket_data_component::s_bucket, 178>::collapse(struct c_content_map_bucket_data_component::s_bucket const *, struct c_content_map_bucket_data_component::s_bucket const *)
-//{
-//    mangled_ppc("?collapse@?$c_cui_static_vector@Us_bucket@c_content_map_bucket_data_component@@$0LC@@@AAAPAUs_bucket@c_content_map_bucket_data_component@@PBU23@0@Z");
-//};
-
-//private: bool c_ui_content_enumerator::process_results<struct s_content_enumeration_result const *, struct c_content_map_bucket_data_component::s_on_enumerate_content>(struct s_content_enumeration_result const *, struct s_content_enumeration_result const *, struct c_content_map_bucket_data_component::s_on_enumerate_content) const
-//{
-//    mangled_ppc("??$process_results@PBUs_content_enumeration_result@@Us_on_enumerate_content@c_content_map_bucket_data_component@@@c_ui_content_enumerator@@ABA_NPBUs_content_enumeration_result@@0Us_on_enumerate_content@c_content_map_bucket_data_component@@@Z");
-//};
-
-//private: bool c_ui_content_enumerator::process_results<struct s_content_enumeration_result *, struct c_content_map_bucket_data_component::s_on_enumerate_content>(struct s_content_enumeration_result *, struct s_content_enumeration_result *, struct c_content_map_bucket_data_component::s_on_enumerate_content) const
-//{
-//    mangled_ppc("??$process_results@PAUs_content_enumeration_result@@Us_on_enumerate_content@c_content_map_bucket_data_component@@@c_ui_content_enumerator@@ABA_NPAUs_content_enumeration_result@@0Us_on_enumerate_content@c_content_map_bucket_data_component@@@Z");
-//};
-
-//private: struct c_content_map_bucket_data_component::s_bucket * c_cui_static_vector<struct c_content_map_bucket_data_component::s_bucket, 178>::get_mutable_iterator(struct c_content_map_bucket_data_component::s_bucket const *)
-//{
-//    mangled_ppc("?get_mutable_iterator@?$c_cui_static_vector@Us_bucket@c_content_map_bucket_data_component@@$0LC@@@AAAPAUs_bucket@c_content_map_bucket_data_component@@PBU23@@Z");
-//};
-
-//[thunk]: c_content_map_bucket_data_component::`vcall'{80, {flat}}
-//{
-//    mangled_ppc("??_9c_content_map_bucket_data_component@@$BFA@AA");
-//};
-
-//??_P_9c_content_map_bucket_data_component@@$BEM@AA
-//{
-//    mangled_ppc("??_P_9c_content_map_bucket_data_component@@$BEM@AA");
-//};
-

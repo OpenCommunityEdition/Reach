@@ -4,9 +4,16 @@
 
 /* ---------- headers */
 
+#include "omaha\interface\cui\cui_widget.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
+
+class c_spinner_widget :
+    public c_cui_widget
+{
+};
 
 /* ---------- prototypes */
 

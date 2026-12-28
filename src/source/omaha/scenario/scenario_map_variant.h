@@ -101,8 +101,10 @@ public:
     bool lossily_compare_to(c_map_variant * other);
     void rebuild_from(c_map_variant const * other);
     wchar_t const * get_name(void) const;
+    wchar_t const * get_description(void) const;
     void set_name(wchar_t const * name);
     s_content_item_metadata * get_metadata(void);
+    void set_metadata(s_content_item_metadata const * metadata);
     unsigned __int64 get_unique_id(void) const;
     bool is_built_from_scenario(void) const;
     void create_default(e_map_id map_id);

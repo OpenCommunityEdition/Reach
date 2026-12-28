@@ -19,6 +19,7 @@ struct s_content_enumeration_result;
 class c_ui_content_cache
 {
 public:
+    typedef c_cui_vector<s_content_enumeration_result, c_cui_dynamic_allocator<s_content_enumeration_result> > t_enumeration_results;
     c_ui_content_cache(void);
     ~c_ui_content_cache(void);
 
@@ -32,6 +33,7 @@ public:
     long get_reference_count(void) const;
     void set_controller_index(e_controller_index controller_index);
     void acquire(void);
+    void release(void);
     void resize(unsigned int capacity);
     void invalidate(void);
     bool add(s_content_enumeration_result const & enumeration_result);
@@ -54,6 +56,7 @@ public:
     ~c_ui_content_cache_ptr(void);
 
     void reset(void);
+    void swap(c_ui_content_cache_ptr & other);
     operator t_safe_bool(void) const;
     c_ui_content_cache * operator->(void) const;
 
@@ -272,6 +275,7 @@ bool ui_content_task_submit(e_controller_index controller_index, c_ui_content_ta
 }
 
 extern void user_interface_content_broadcast_deletion_change(e_controller_index controller_index, s_content_enumeration_result const & enumeration_result);
+extern void user_interface_content_broadcast_metadata_change(e_controller_index controller_index, s_content_item_platform_handle const & platform_handle, s_content_item_metadata const & metadata);
 
 /* ---------- globals */
 

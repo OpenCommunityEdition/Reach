@@ -1,0 +1,230 @@
+{
+  "cluster": "pgcr_pipe_reader_component",
+  "description": "source/interfacelib/pgcr_pipe_reader_component.cpp (31 functions, 3,784B .text)",
+  "tus": [
+    "src/source/interfacelib/pgcr_pipe_reader_component.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/pgcr_pipe_reader_component.h",
+    "src/source/omaha/interface/components/pgcr_pipe_component.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_pgcr_pipe_reader_component",
+      "symbol": "??0c_pgcr_pipe_reader_component@@QAA@XZ",
+      "rva": "0x84B33620",
+      "size_bytes": 88,
+      "tu_file": "src/source/interfacelib/pgcr_pipe_reader_component.cpp"
+    },
+    {
+      "name": "merged_84B33678",
+      "symbol": "merged_84B33678",
+      "rva": "0x84B33678",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/pgcr_pipe_reader_component.cpp"
+    },
+    {
+      "name": "1c_pgcr_pipe_reader_component",
+      "symbol": "??1c_pgcr_pipe_reader_component@@UAA@XZ",
+      "rva": "0x84B336C0",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/pgcr_pipe_reader_component.cpp"
+    },
+    {
+      "name": "1c_pgcr_pipe_base_component",
+      "symbol": "??1c_pgcr_pipe_base_component@@UAA@XZ",
+      "rva": "0x84B336E8",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/pgcr_pipe_reader_component.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_pgcr_pipe_reader_component",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_pgcr_pipe_reader_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84B33710",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/pgcr_pipe_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_pgcr_pipe_base_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_pgcr_pipe_base_component@@J$1?get_page_index@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B33720",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/pgcr_pipe_reader_component.cpp"
+    },
+    {
+      "name": "get_page_index@c_pgcr_pipe_base_component",
+      "symbol": "?get_page_index@c_pgcr_pipe_base_component@@QBAJXZ",
+      "rva": "0x84B33768",
+      "size_bytes": 88,
+      "tu_file": "src/source/interfacelib/pgcr_pipe_reader_component.cpp"
+    },
+    {
+      "name": "get_page_index@c_pgcr_pipe",
+      "symbol": "?get_page_index@c_pgcr_pipe@@QBAJXZ",
+      "rva": "0x84B337C0",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/pgcr_pipe_reader_component.cpp"
+    },
+    {
+      "name": "get_pgcr_pipe@c_pgcr_pipe_base_component",
+      "symbol": "?get_pgcr_pipe@c_pgcr_pipe_base_component@@IBAPAVc_pgcr_pipe@@XZ",
+      "rva": "0x84B337D0",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/pgcr_pipe_reader_component.cpp"
+    },
+    {
+      "name": "get_pipe@c_pgcr_pipe_component",
+      "symbol": "?get_pipe@c_pgcr_pipe_component@@QBAPAVc_pgcr_pipe@@XZ",
+      "rva": "0x84B33830",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/pgcr_pipe_reader_component.cpp"
+    },
+    {
+      "name": "$cui_dynamic_cast@PAVc_pgcr_pipe_component",
+      "symbol": "??$cui_dynamic_cast@PAVc_pgcr_pipe_component@@@@YAPAVc_pgcr_pipe_component@@PAVc_cui_component@@@Z",
+      "rva": "0x84B33858",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/pgcr_pipe_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_pgcr_pipe_base_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_pgcr_pipe_base_component@@J$1?get_row_index@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B33880",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/pgcr_pipe_reader_component.cpp"
+    },
+    {
+      "name": "get_row_index@c_pgcr_pipe_base_component",
+      "symbol": "?get_row_index@c_pgcr_pipe_base_component@@QBAJXZ",
+      "rva": "0x84B338C8",
+      "size_bytes": 88,
+      "tu_file": "src/source/interfacelib/pgcr_pipe_reader_component.cpp"
+    },
+    {
+      "name": "get_row_index@c_pgcr_pipe",
+      "symbol": "?get_row_index@c_pgcr_pipe@@QBAJXZ",
+      "rva": "0x84B33920",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/pgcr_pipe_reader_component.cpp"
+    },
+    {
+      "name": "cast@?$s_cui_dynamic_cast@PAVc_pgcr_pipe_component",
+      "symbol": "?cast@?$s_cui_dynamic_cast@PAVc_pgcr_pipe_component@@@@SAPAVc_pgcr_pipe_component@@PAVc_cui_component@@@Z",
+      "rva": "0x84B33930",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/pgcr_pipe_reader_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_pgcr_pipe_reader_component",
+      "symbol": "??$cui_component_create@Vc_pgcr_pipe_reader_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84B33990",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/pgcr_pipe_reader_component.cpp"
+    },
+    {
+      "name": "$cui_component_clone@Vc_pgcr_pipe_reader_component",
+      "symbol": "??$cui_component_clone@Vc_pgcr_pipe_reader_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84B339F0",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/pgcr_pipe_reader_component.cpp"
+    },
+    {
+      "name": "0c_pgcr_pipe_reader_component",
+      "symbol": "??0c_pgcr_pipe_reader_component@@QAA@ABV0@@Z",
+      "rva": "0x84B33A58",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/pgcr_pipe_reader_component.cpp"
+    },
+    {
+      "name": "0c_pgcr_pipe_base_component",
+      "symbol": "??0c_pgcr_pipe_base_component@@QAA@ABV0@@Z",
+      "rva": "0x84B33AA0",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/pgcr_pipe_reader_component.cpp"
+    },
+    {
+      "name": "merged_84B33B08",
+      "symbol": "merged_84B33B08",
+      "rva": "0x84B33B08",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/pgcr_pipe_reader_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x850B84E0",
+      "size_bytes": 160,
+      "tu_file": "src/source/interfacelib/pgcr_pipe_reader_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x850B8580",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/pgcr_pipe_reader_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x850B85B0",
+      "size_bytes": 480,
+      "tu_file": "src/source/interfacelib/pgcr_pipe_reader_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x850B8790",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/pgcr_pipe_reader_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x850B87A8",
+      "size_bytes": 896,
+      "tu_file": "src/source/interfacelib/pgcr_pipe_reader_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x850B8B28",
+      "size_bytes": 304,
+      "tu_file": "src/source/interfacelib/pgcr_pipe_reader_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x850B8C58",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/pgcr_pipe_reader_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x850B8C70",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/pgcr_pipe_reader_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x850B8CE0",
+      "size_bytes": 200,
+      "tu_file": "src/source/interfacelib/pgcr_pipe_reader_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_component_description@Vc_pgcr_pipe_reader_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_component_description@Vc_pgcr_pipe_reader_component@@@@0Us_cui_component_description@@B@@YAXXZ",
+      "rva": "0x850B8DA8",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/pgcr_pipe_reader_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_pgcr_pipe_reader_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_pgcr_pipe_reader_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x850B8E30",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/pgcr_pipe_reader_component.cpp"
+    }
+  ]
+}

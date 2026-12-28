@@ -26,6 +26,7 @@ public:
 protected:
     virtual void do_update(c_cui_update_context * update_context);
     virtual void do_render(c_cui_render_context * render_context) const;
+    void render_bitmap(c_cui_render_context * render_context, real_rectangle2d const * texture_coordinates) const;
 
     s_tag_reference m_bitmap_reference;
     c_cui_animated_value<long> m_sequence_index;

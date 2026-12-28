@@ -38,8 +38,10 @@ public:
     t_input_event_controller_index get_controller_index(void) const;
     void set_controller_index(t_controller_index_enum controller_index);
     t_controller_component_enum get_controller_component(void) const;
+    short get_input_value(void) const;
     void set_controller_component(t_controller_component_enum controller_component);
     c_cui_input_event * get_input_event(void);
+    c_cui_input_event const * get_input_event(void) const { return &m_input_event; }
     void set_input_event(c_cui_input_event const * input_event);
     bool is_consumed(void) const;
     void set_consumed(bool consumed);
@@ -53,6 +55,8 @@ protected:
 /* ---------- globals */
 
 /* ---------- public code */
+
+extern bool cui_property_value_get(s_cui_property_value const * property_value, c_input_event_component ** out_value);
 
 inline void cui_property_value_set(s_cui_property_value * property_value, c_input_event_component * value)
 {

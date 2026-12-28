@@ -1,6 +1,13 @@
 /* ---------- headers */
 
-#include "interfacelib\system_transfer_data_component.h"
+#include "omaha\interface\components\system_transfer_data_component.h"
+
+#include "interfacelib\cui_global_enum_tables.h"
+#include "omaha\interface\cui\cui_component_description.h"
+#include "omaha\interface\cui\cui_update_context.h"
+#include "omaha\interface\cui\properties\cui_long_property.h"
+#include "omaha\networking\online\files\online_file_transfer_manager.h"
+#include "omaha\networking\online\files\online_file_transfer_tracker.h"
 
 /* ---------- constants */
 
@@ -10,115 +17,103 @@
 
 /* ---------- globals */
 
+template c_cui_component * cui_component_create<c_system_transfer_data_component>(void);
+template c_cui_component * cui_component_clone<c_system_transfer_data_component>(c_cui_component const *);
+
+template bool cui_get_scalar_property_by_return_value<
+    c_system_transfer_data_component,
+    long,
+    &c_system_transfer_data_component::get_count>(void const *, long, s_cui_property_value *);
+
+template bool cui_try_get_scalar_property_by_out_pointer<
+    c_system_transfer_data_component,
+    c_system_transfer_data_component::t_transfer_type_enum,
+    &c_system_transfer_data_component::get_type>(void const *, long, s_cui_property_value *);
+
+template bool cui_try_get_scalar_property_by_out_pointer<
+    c_system_transfer_data_component,
+    c_system_transfer_data_component::t_transfer_status_enum,
+    &c_system_transfer_data_component::get_status>(void const *, long, s_cui_property_value *);
+
+template bool cui_try_get_scalar_property_by_out_pointer<
+    c_system_transfer_data_component,
+    long,
+    &c_system_transfer_data_component::get_progress>(void const *, long, s_cui_property_value *);
+
+static s_cui_object_property_table_entry g_system_transfer_data_component_properties[] =
+{
+    {
+        { 0x000E018D, _cui_property_type_long, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_system_transfer_data_component,
+            long,
+            &c_system_transfer_data_component::get_count>,
+        0
+    },
+    {
+        { 0x000E065D, _cui_property_type_long, 2, &g_online_file_transfer_type_enum_table },
+        0,
+        cui_try_get_scalar_property_by_out_pointer<
+            c_system_transfer_data_component,
+            c_system_transfer_data_component::t_transfer_type_enum,
+            &c_system_transfer_data_component::get_type>,
+        0
+    },
+    {
+        { 0x000E0609, _cui_property_type_long, 2, &g_online_file_transfer_status_enum_table },
+        0,
+        cui_try_get_scalar_property_by_out_pointer<
+            c_system_transfer_data_component,
+            c_system_transfer_data_component::t_transfer_status_enum,
+            &c_system_transfer_data_component::get_status>,
+        0
+    },
+    {
+        { 0x000E051E, _cui_property_type_long, 2, 0 },
+        0,
+        cui_try_get_scalar_property_by_out_pointer<
+            c_system_transfer_data_component,
+            long,
+            &c_system_transfer_data_component::get_progress>,
+        0
+    }
+};
+
+c_cui_object_property_table c_cui_class_property_table<c_system_transfer_data_component>::g_instance(
+    g_system_transfer_data_component_properties,
+    sizeof(g_system_transfer_data_component_properties) / sizeof(g_system_transfer_data_component_properties[0]));
+
 /* ---------- public code */
+
+c_system_transfer_data_component::c_system_transfer_data_component(void) :
+    c_cui_object_component(
+        c_cui_class_component_description<c_system_transfer_data_component>::get(),
+        c_cui_class_property_table<c_system_transfer_data_component>::get_instance()),
+    m_count(0),
+    m_transfer()
+{
+}
+
+c_system_transfer_data_component::c_system_transfer_data_component(c_system_transfer_data_component const & other) :
+    c_cui_object_component(other),
+    m_count(other.m_count),
+    m_transfer(other.m_transfer)
+{
+}
 
 /* ---------- private code */
 
-/* ---------- reverse engineering */
+void c_system_transfer_data_component::do_update(c_cui_update_context * update_context)
+{
+    c_cui_component::do_update(update_context);
 
-// private: static struct s_cui_component_description const c_cui_class_component_description<class c_system_transfer_data_component>::g_instance; // "?g_instance@?$c_cui_class_component_description@Vc_system_transfer_data_component@@@@0Us_cui_component_description@@B"
-// private: static class c_cui_object_property_table c_cui_class_property_table<class c_system_transfer_data_component>::g_instance; // "?g_instance@?$c_cui_class_property_table@Vc_system_transfer_data_component@@@@0Vc_cui_object_property_table@@A"
+    c_online_file_transfer_tracker * tracker = online_file_transfer_tracker_get();
+    c_online_file_transfer const * transfer = online_file_transfer_manager_get_transfer();
 
-// public: c_system_transfer_data_component::c_system_transfer_data_component(void);
-// merged_84B99E30;
-// public: virtual c_system_transfer_data_component::~c_system_transfer_data_component(void);
-// protected: virtual void c_system_transfer_data_component::do_update(class c_cui_update_context *);
-// public: unsigned int c_online_file_transfer_tracker::get_system_transfer_count(void) const;
-// public: static class c_cui_object_property_table * c_cui_class_property_table<class c_system_transfer_data_component>::get_instance(void);
-// class c_cui_component * cui_component_create<class c_system_transfer_data_component>(void);
-// class c_cui_component * cui_component_clone<class c_system_transfer_data_component>(class c_cui_component const *);
-// bool cui_get_scalar_property_by_return_value<class c_system_transfer_data_component, long, long & (c_system_transfer_data_component::get_count::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: long c_system_transfer_data_component::get_count(void) const;
-// bool cui_try_get_scalar_property_by_out_pointer<class c_system_transfer_data_component, class c_enum<enum s_online_file_transfer_types::e_type, char, -1, 2, struct s_default_enum_string_resolver>, bool & (c_system_transfer_data_component::get_type::*)(class c_enum<enum s_online_file_transfer_types::e_type, char, -1, 2, struct s_default_enum_string_resolver> *)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_system_transfer_data_component::get_type(class c_enum<enum s_online_file_transfer_types::e_type, char, -1, 2, struct s_default_enum_string_resolver> *) const;
-// bool cui_try_get_scalar_property_by_out_pointer<class c_system_transfer_data_component, class c_enum<enum s_online_file_transfer_types::e_status, char, -1, 7, struct s_default_enum_string_resolver>, bool & (c_system_transfer_data_component::get_status::*)(class c_enum<enum s_online_file_transfer_types::e_status, char, -1, 7, struct s_default_enum_string_resolver> *)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_system_transfer_data_component::get_status(class c_enum<enum s_online_file_transfer_types::e_status, char, -1, 7, struct s_default_enum_string_resolver> *) const;
-// bool cui_try_get_scalar_property_by_out_pointer<class c_system_transfer_data_component, long, bool & (c_system_transfer_data_component::get_progress::*)(long *)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_system_transfer_data_component::get_progress(long *) const;
-// public: c_system_transfer_data_component::c_system_transfer_data_component(class c_system_transfer_data_component const &);
-
-//public: c_system_transfer_data_component::c_system_transfer_data_component(void)
-//{
-//    mangled_ppc("??0c_system_transfer_data_component@@QAA@XZ");
-//};
-
-//merged_84B99E30
-//{
-//    mangled_ppc("merged_84B99E30");
-//};
-
-//public: virtual c_system_transfer_data_component::~c_system_transfer_data_component(void)
-//{
-//    mangled_ppc("??1c_system_transfer_data_component@@UAA@XZ");
-//};
-
-//protected: virtual void c_system_transfer_data_component::do_update(class c_cui_update_context *)
-//{
-//    mangled_ppc("?do_update@c_system_transfer_data_component@@MAAXPAVc_cui_update_context@@@Z");
-//};
-
-//public: unsigned int c_online_file_transfer_tracker::get_system_transfer_count(void) const
-//{
-//    mangled_ppc("?get_system_transfer_count@c_online_file_transfer_tracker@@QBAIXZ");
-//};
-
-//public: static class c_cui_object_property_table * c_cui_class_property_table<class c_system_transfer_data_component>::get_instance(void)
-//{
-//    mangled_ppc("?get_instance@?$c_cui_class_property_table@Vc_system_transfer_data_component@@@@SAPAVc_cui_object_property_table@@XZ");
-//};
-
-//class c_cui_component * cui_component_create<class c_system_transfer_data_component>(void)
-//{
-//    mangled_ppc("??$cui_component_create@Vc_system_transfer_data_component@@@@YAPAVc_cui_component@@XZ");
-//};
-
-//class c_cui_component * cui_component_clone<class c_system_transfer_data_component>(class c_cui_component const *)
-//{
-//    mangled_ppc("??$cui_component_clone@Vc_system_transfer_data_component@@@@YAPAVc_cui_component@@PBV0@@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_system_transfer_data_component, long, long & (c_system_transfer_data_component::get_count::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_system_transfer_data_component@@J$1?get_count@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: long c_system_transfer_data_component::get_count(void) const
-//{
-//    mangled_ppc("?get_count@c_system_transfer_data_component@@QBAJXZ");
-//};
-
-//bool cui_try_get_scalar_property_by_out_pointer<class c_system_transfer_data_component, class c_enum<enum s_online_file_transfer_types::e_type, char, -1, 2, struct s_default_enum_string_resolver>, bool & (c_system_transfer_data_component::get_type::*)(class c_enum<enum s_online_file_transfer_types::e_type, char, -1, 2, struct s_default_enum_string_resolver> *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_scalar_property_by_out_pointer@Vc_system_transfer_data_component@@V?$c_enum@W4e_type@s_online_file_transfer_types@@D$0?0$01Us_default_enum_string_resolver@@@@$1?get_type@1@QBA_NPAV2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_system_transfer_data_component::get_type(class c_enum<enum s_online_file_transfer_types::e_type, char, -1, 2, struct s_default_enum_string_resolver> *) const
-//{
-//    mangled_ppc("?get_type@c_system_transfer_data_component@@QBA_NPAV?$c_enum@W4e_type@s_online_file_transfer_types@@D$0?0$01Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//bool cui_try_get_scalar_property_by_out_pointer<class c_system_transfer_data_component, class c_enum<enum s_online_file_transfer_types::e_status, char, -1, 7, struct s_default_enum_string_resolver>, bool & (c_system_transfer_data_component::get_status::*)(class c_enum<enum s_online_file_transfer_types::e_status, char, -1, 7, struct s_default_enum_string_resolver> *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_scalar_property_by_out_pointer@Vc_system_transfer_data_component@@V?$c_enum@W4e_status@s_online_file_transfer_types@@D$0?0$06Us_default_enum_string_resolver@@@@$1?get_status@1@QBA_NPAV2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_system_transfer_data_component::get_status(class c_enum<enum s_online_file_transfer_types::e_status, char, -1, 7, struct s_default_enum_string_resolver> *) const
-//{
-//    mangled_ppc("?get_status@c_system_transfer_data_component@@QBA_NPAV?$c_enum@W4e_status@s_online_file_transfer_types@@D$0?0$06Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//bool cui_try_get_scalar_property_by_out_pointer<class c_system_transfer_data_component, long, bool & (c_system_transfer_data_component::get_progress::*)(long *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_scalar_property_by_out_pointer@Vc_system_transfer_data_component@@J$1?get_progress@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_system_transfer_data_component::get_progress(long *) const
-//{
-//    mangled_ppc("?get_progress@c_system_transfer_data_component@@QBA_NPAJ@Z");
-//};
-
-//public: c_system_transfer_data_component::c_system_transfer_data_component(class c_system_transfer_data_component const &)
-//{
-//    mangled_ppc("??0c_system_transfer_data_component@@QAA@ABV0@@Z");
-//};
-
+    m_count = tracker ? tracker->get_system_transfer_count() : 0;
+    if (transfer && transfer->is_valid())
+    {
+        m_transfer = *transfer;
+    }
+}

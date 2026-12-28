@@ -1,0 +1,362 @@
+{
+  "cluster": "rename_content_item_component",
+  "description": "Wave 16 mechanical mega-batch: source/interfacelib/rename_content_item_component.cpp (50 funcs, 6136B .text)",
+  "tus": [
+    "src/source/interfacelib/rename_content_item_component.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/rename_content_item_component.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_rename_content_item_component",
+      "symbol": "??0c_rename_content_item_component@@QAA@XZ",
+      "rva": "0x84B5D848",
+      "size_bytes": 148,
+      "tu_file": "src/source/interfacelib/rename_content_item_component.cpp"
+    },
+    {
+      "name": "merged_84B5D8E0",
+      "symbol": "merged_84B5D8E0",
+      "rva": "0x84B5D8E0",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/rename_content_item_component.cpp"
+    },
+    {
+      "name": "1c_rename_content_item_component",
+      "symbol": "??1c_rename_content_item_component@@UAA@XZ",
+      "rva": "0x84B5D928",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/rename_content_item_component.cpp"
+    },
+    {
+      "name": "0c_rename_content_item_component",
+      "symbol": "??0c_rename_content_item_component@@QAA@ABV0@@Z",
+      "rva": "0x84B5D968",
+      "size_bytes": 148,
+      "tu_file": "src/source/interfacelib/rename_content_item_component.cpp"
+    },
+    {
+      "name": "do_update@c_rename_content_item_component",
+      "symbol": "?do_update@c_rename_content_item_component@@MAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x84B5DA00",
+      "size_bytes": 352,
+      "tu_file": "src/source/interfacelib/rename_content_item_component.cpp"
+    },
+    {
+      "name": "do_handle_event@c_rename_content_item_component",
+      "symbol": "?do_handle_event@c_rename_content_item_component@@MAAXPAVc_cui_update_context@@PAVc_event_component@@@Z",
+      "rva": "0x84B5DB60",
+      "size_bytes": 560,
+      "tu_file": "src/source/interfacelib/rename_content_item_component.cpp"
+    },
+    {
+      "name": "0?$c_ui_content_task_pointer@Vc_content_rename_item_task",
+      "symbol": "??0?$c_ui_content_task_pointer@Vc_content_rename_item_task@@@@QAA@XZ",
+      "rva": "0x84B5DD90",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/rename_content_item_component.cpp"
+    },
+    {
+      "name": "1?$c_ui_content_task_pointer@Vc_content_rename_item_task",
+      "symbol": "??1?$c_ui_content_task_pointer@Vc_content_rename_item_task@@@@QAA@XZ",
+      "rva": "0x84B5DDA8",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/rename_content_item_component.cpp"
+    },
+    {
+      "name": "reset@?$c_ui_content_task_pointer@Vc_content_rename_item_task",
+      "symbol": "?reset@?$c_ui_content_task_pointer@Vc_content_rename_item_task@@@@QAAXXZ",
+      "rva": "0x84B5DDD0",
+      "size_bytes": 68,
+      "tu_file": "src/source/interfacelib/rename_content_item_component.cpp"
+    },
+    {
+      "name": "B?$c_ui_content_task_pointer@Vc_content_rename_item_task",
+      "symbol": "??B?$c_ui_content_task_pointer@Vc_content_rename_item_task@@@@QBAP80@BA_NXZXZ",
+      "rva": "0x84B5DE18",
+      "size_bytes": 52,
+      "tu_file": "src/source/interfacelib/rename_content_item_component.cpp"
+    },
+    {
+      "name": "C?$c_ui_content_task_pointer@Vc_content_rename_item_task",
+      "symbol": "??C?$c_ui_content_task_pointer@Vc_content_rename_item_task@@@@QBAPAVc_content_rename_item_task@@XZ",
+      "rva": "0x84B5DE50",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/rename_content_item_component.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_rename_content_item_component",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_rename_content_item_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84B5DE78",
+      "size_bytes": 12,
+      "tu_file": "src/source/interfacelib/rename_content_item_component.cpp"
+    },
+    {
+      "name": "unique@?$c_ui_content_task_pointer@Vc_content_rename_item_task",
+      "symbol": "?unique@?$c_ui_content_task_pointer@Vc_content_rename_item_task@@@@QBA_NXZ",
+      "rva": "0x84B5DE88",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/rename_content_item_component.cpp"
+    },
+    {
+      "name": "get@?$c_ui_content_task_pointer@Vc_content_rename_item_task",
+      "symbol": "?get@?$c_ui_content_task_pointer@Vc_content_rename_item_task@@@@QBAPAVc_content_rename_item_task@@XZ",
+      "rva": "0x84B5DEE8",
+      "size_bytes": 124,
+      "tu_file": "src/source/interfacelib/rename_content_item_component.cpp"
+    },
+    {
+      "name": "release@?$c_ui_content_task_pointer@Vc_content_rename_item_task",
+      "symbol": "?release@?$c_ui_content_task_pointer@Vc_content_rename_item_task@@@@AAAXXZ",
+      "rva": "0x84B5DF68",
+      "size_bytes": 60,
+      "tu_file": "src/source/interfacelib/rename_content_item_component.cpp"
+    },
+    {
+      "name": "get_content_task@?$c_ui_content_task@Vc_content_rename_item_task",
+      "symbol": "?get_content_task@?$c_ui_content_task@Vc_content_rename_item_task@@@@ABAPAVc_content_rename_item_task@@XZ",
+      "rva": "0x84B5DFA8",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/rename_content_item_component.cpp"
+    },
+    {
+      "name": "4?$c_ui_content_task_pointer@Vc_content_rename_item_task",
+      "symbol": "??4?$c_ui_content_task_pointer@Vc_content_rename_item_task@@@@QAAAAV0@ABV0@@Z",
+      "rva": "0x84B5DFD0",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/rename_content_item_component.cpp"
+    },
+    {
+      "name": "swap@?$c_ui_content_task_pointer@Vc_content_rename_item_task",
+      "symbol": "?swap@?$c_ui_content_task_pointer@Vc_content_rename_item_task@@@@QAAXAAV1@@Z",
+      "rva": "0x84B5E020",
+      "size_bytes": 52,
+      "tu_file": "src/source/interfacelib/rename_content_item_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_rename_content_item_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_rename_content_item_component@@PAVc_content_item_data_component_base@@$1?get_content_item_data@1@QBAPAV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B5E058",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/rename_content_item_component.cpp"
+    },
+    {
+      "name": "get_content_item_data@c_rename_content_item_component",
+      "symbol": "?get_content_item_data@c_rename_content_item_component@@QBAPAVc_content_item_data_component_base@@XZ",
+      "rva": "0x84B5E0A0",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/rename_content_item_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_rename_content_item_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_rename_content_item_component@@PAVc_content_item_data_component_base@@$1?set_content_item_data@1@QAAXPAV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B5E0B0",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/rename_content_item_component.cpp"
+    },
+    {
+      "name": "set_content_item_data@c_rename_content_item_component",
+      "symbol": "?set_content_item_data@c_rename_content_item_component@@QAAXPAVc_content_item_data_component_base@@@Z",
+      "rva": "0x84B5E118",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/rename_content_item_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_rename_content_item_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_rename_content_item_component@@J$1?get_item_index@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B5E130",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/rename_content_item_component.cpp"
+    },
+    {
+      "name": "get_item_index@c_rename_content_item_component",
+      "symbol": "?get_item_index@c_rename_content_item_component@@QBAJXZ",
+      "rva": "0x84B5E178",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/rename_content_item_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_rename_content_item_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_rename_content_item_component@@J$1?set_item_index@1@QAAXJ@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B5E188",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/rename_content_item_component.cpp"
+    },
+    {
+      "name": "set_item_index@c_rename_content_item_component",
+      "symbol": "?set_item_index@c_rename_content_item_component@@QAAXJ@Z",
+      "rva": "0x84B5E1F0",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/rename_content_item_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_rename_content_item_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_rename_content_item_component@@PB_W$1?get_display_name@1@QBAPB_WXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B5E208",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/rename_content_item_component.cpp"
+    },
+    {
+      "name": "get_display_name@c_rename_content_item_component",
+      "symbol": "?get_display_name@c_rename_content_item_component@@QBAPB_WXZ",
+      "rva": "0x84B5E250",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/rename_content_item_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_rename_content_item_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_rename_content_item_component@@PB_W$1?set_display_name@1@QAAXPB_W@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B5E280",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/rename_content_item_component.cpp"
+    },
+    {
+      "name": "set_display_name@c_rename_content_item_component",
+      "symbol": "?set_display_name@c_rename_content_item_component@@QAAXPB_W@Z",
+      "rva": "0x84B5E2E8",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/rename_content_item_component.cpp"
+    },
+    {
+      "name": "$ui_content_task_make@Vc_content_rename_item_task",
+      "symbol": "??$ui_content_task_make@Vc_content_rename_item_task@@@@YA?AV?$c_ui_content_task_pointer@Vc_content_rename_item_task@@@@XZ",
+      "rva": "0x84B5E338",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/rename_content_item_component.cpp"
+    },
+    {
+      "name": "0?$c_ui_content_task_pointer@Vc_content_rename_item_task",
+      "symbol": "??0?$c_ui_content_task_pointer@Vc_content_rename_item_task@@@@QAA@ABV0@@Z",
+      "rva": "0x84B5E368",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/rename_content_item_component.cpp"
+    },
+    {
+      "name": "acquire@?$c_ui_content_task_pointer@Vc_content_rename_item_task",
+      "symbol": "?acquire@?$c_ui_content_task_pointer@Vc_content_rename_item_task@@@@AAAXXZ",
+      "rva": "0x84B5E3A8",
+      "size_bytes": 60,
+      "tu_file": "src/source/interfacelib/rename_content_item_component.cpp"
+    },
+    {
+      "name": "$make@Vc_content_rename_item_task",
+      "symbol": "??$make@Vc_content_rename_item_task@@@c_ui_content_task_functions@@SA?AV?$c_ui_content_task_pointer@Vc_content_rename_item_task@@@@XZ",
+      "rva": "0x84B5E3E8",
+      "size_bytes": 196,
+      "tu_file": "src/source/interfacelib/rename_content_item_component.cpp"
+    },
+    {
+      "name": "0?$c_ui_content_task_pointer@Vc_content_rename_item_task",
+      "symbol": "??0?$c_ui_content_task_pointer@Vc_content_rename_item_task@@@@AAA@PAV?$c_ui_content_task@Vc_content_rename_item_task@@@@@Z",
+      "rva": "0x84B5E4B0",
+      "size_bytes": 60,
+      "tu_file": "src/source/interfacelib/rename_content_item_component.cpp"
+    },
+    {
+      "name": "0?$c_ui_content_task@Vc_content_rename_item_task",
+      "symbol": "??0?$c_ui_content_task@Vc_content_rename_item_task@@@@AAA@PAVc_content_rename_item_task@@@Z",
+      "rva": "0x84B5E4F0",
+      "size_bytes": 52,
+      "tu_file": "src/source/interfacelib/rename_content_item_component.cpp"
+    },
+    {
+      "name": "$allocate@Vc_content_rename_item_task",
+      "symbol": "??$allocate@Vc_content_rename_item_task@@@c_ui_content_task_functions@@CA_NPAPAV?$c_ui_content_task@Vc_content_rename_item_task@@@@PAPAVc_content_rename_item_task@@@Z",
+      "rva": "0x84B5E528",
+      "size_bytes": 272,
+      "tu_file": "src/source/interfacelib/rename_content_item_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_rename_content_item_component",
+      "symbol": "??$cui_component_create@Vc_rename_content_item_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84B5E638",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/rename_content_item_component.cpp"
+    },
+    {
+      "name": "$cui_component_clone@Vc_rename_content_item_component",
+      "symbol": "??$cui_component_clone@Vc_rename_content_item_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84B5E698",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/rename_content_item_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x850CD250",
+      "size_bytes": 156,
+      "tu_file": "src/source/interfacelib/rename_content_item_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x850CD2F0",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/rename_content_item_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x850CD320",
+      "size_bytes": 476,
+      "tu_file": "src/source/interfacelib/rename_content_item_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x850CD500",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/rename_content_item_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x850CD518",
+      "size_bytes": 892,
+      "tu_file": "src/source/interfacelib/rename_content_item_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x850CD898",
+      "size_bytes": 300,
+      "tu_file": "src/source/interfacelib/rename_content_item_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x850CD9C8",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/rename_content_item_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x850CD9E0",
+      "size_bytes": 108,
+      "tu_file": "src/source/interfacelib/rename_content_item_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x850CDA50",
+      "size_bytes": 200,
+      "tu_file": "src/source/interfacelib/rename_content_item_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_component_description@Vc_rename_content_item_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_component_description@Vc_rename_content_item_component@@@@0Us_cui_component_description@@B@@YAXXZ",
+      "rva": "0x850CDB18",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/rename_content_item_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_rename_content_item_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_rename_content_item_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x850CDBA0",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/rename_content_item_component.cpp"
+    }
+  ]
+}

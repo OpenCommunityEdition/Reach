@@ -11,6 +11,9 @@
 struct s_cui_property_description
 {
 	long name;
+	long type;
+	unsigned long flags;
+	void * enum_table;
 };
 
 /* ---------- prototypes */

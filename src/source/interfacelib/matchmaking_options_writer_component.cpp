@@ -2,303 +2,271 @@
 
 #include "interfacelib\matchmaking_options_writer_component.h"
 
+#include "interfacelib\matchmaking_options_list_data_component.h"
+#include "omaha\interface\cui\cui_component_description.h"
+#include "omaha\interface\cui\properties\cui_bool_property.h"
+#include "omaha\interface\cui\properties\cui_real_property.h"
+#include "omaha\interface\user_interface_matchmaking.h"
+#include "omaha\networking\logic\network_session_interface.h"
+#include "omaha\networking\network_game_definitions.h"
+#include "omaha\networking\session\network_session_parameter_types.h"
+
 /* ---------- constants */
+
+enum
+{
+    k_property_matchmaking_preference_skill = 0x000E040E,
+    k_property_matchmaking_preference_good_connection = 0x000E040C,
+    k_property_matchmaking_preference_language = 0x000E040D,
+    k_property_social_motivation = 0x000E05CB,
+    k_property_social_motivation_name = 0x000E05CD,
+    k_property_social_tone = 0x000E05D1,
+    k_property_social_tone_name = 0x000E05D3,
+    k_property_social_chattiness = 0x000E05C8,
+    k_property_social_chattiness_name = 0x000E05CA,
+    k_property_social_teamwork = 0x000E05CE,
+    k_property_social_teamwork_name = 0x000E05D0,
+};
 
 /* ---------- definitions */
 
 /* ---------- prototypes */
 
+bool get_preference(e_matchmaking_preference_flags flag);
+bool get_axis(e_network_social_axis axis, float * out_value);
+void set_preference(e_matchmaking_preference_flags flag, bool value);
+void set_axis(e_network_social_axis axis, float value);
+
 /* ---------- globals */
+
+static s_cui_object_property_table_entry g_matchmaking_options_writer_component_properties[] =
+{
+    {
+        { k_property_matchmaking_preference_skill, _cui_property_type_bool, 3, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<c_matchmaking_options_writer_component, bool, &c_matchmaking_options_writer_component::get_matchmaking_preference_skill>,
+        cui_set_scalar_property_by_value<c_matchmaking_options_writer_component, bool, &c_matchmaking_options_writer_component::set_matchmaking_preference_skill>,
+    },
+    {
+        { k_property_matchmaking_preference_good_connection, _cui_property_type_bool, 3, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<c_matchmaking_options_writer_component, bool, &c_matchmaking_options_writer_component::get_matchmaking_preference_good_connection>,
+        cui_set_scalar_property_by_value<c_matchmaking_options_writer_component, bool, &c_matchmaking_options_writer_component::set_matchmaking_preference_good_connection>,
+    },
+    {
+        { k_property_matchmaking_preference_language, _cui_property_type_bool, 3, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<c_matchmaking_options_writer_component, bool, &c_matchmaking_options_writer_component::get_matchmaking_preference_language>,
+        cui_set_scalar_property_by_value<c_matchmaking_options_writer_component, bool, &c_matchmaking_options_writer_component::set_matchmaking_preference_language>,
+    },
+    {
+        { k_property_social_motivation, _cui_property_type_real, 3, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<c_matchmaking_options_writer_component, float, &c_matchmaking_options_writer_component::get_social_motivation>,
+        cui_set_scalar_property_by_value<c_matchmaking_options_writer_component, float, &c_matchmaking_options_writer_component::set_social_motivation>,
+    },
+    {
+        { k_property_social_motivation_name, _cui_property_type_string_id, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<c_matchmaking_options_writer_component, c_cui_string_id, &c_matchmaking_options_writer_component::get_social_motivation_name>,
+        0,
+    },
+    {
+        { k_property_social_tone, _cui_property_type_real, 3, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<c_matchmaking_options_writer_component, float, &c_matchmaking_options_writer_component::get_social_tone>,
+        cui_set_scalar_property_by_value<c_matchmaking_options_writer_component, float, &c_matchmaking_options_writer_component::set_social_tone>,
+    },
+    {
+        { k_property_social_tone_name, _cui_property_type_string_id, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<c_matchmaking_options_writer_component, c_cui_string_id, &c_matchmaking_options_writer_component::get_social_tone_name>,
+        0,
+    },
+    {
+        { k_property_social_chattiness, _cui_property_type_real, 3, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<c_matchmaking_options_writer_component, float, &c_matchmaking_options_writer_component::get_social_chattiness>,
+        cui_set_scalar_property_by_value<c_matchmaking_options_writer_component, float, &c_matchmaking_options_writer_component::set_social_chattiness>,
+    },
+    {
+        { k_property_social_chattiness_name, _cui_property_type_string_id, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<c_matchmaking_options_writer_component, c_cui_string_id, &c_matchmaking_options_writer_component::get_social_chattiness_name>,
+        0,
+    },
+    {
+        { k_property_social_teamwork, _cui_property_type_real, 3, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<c_matchmaking_options_writer_component, float, &c_matchmaking_options_writer_component::get_social_teamwork>,
+        cui_set_scalar_property_by_value<c_matchmaking_options_writer_component, float, &c_matchmaking_options_writer_component::set_social_teamwork>,
+    },
+    {
+        { k_property_social_teamwork_name, _cui_property_type_string_id, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<c_matchmaking_options_writer_component, c_cui_string_id, &c_matchmaking_options_writer_component::get_social_teamwork_name>,
+        0,
+    },
+};
+
+template<>
+c_cui_object_property_table c_cui_class_property_table<c_matchmaking_options_writer_component>::g_instance(
+    g_matchmaking_options_writer_component_properties,
+    11);
 
 /* ---------- public code */
 
-/* ---------- private code */
+bool get_preference(e_matchmaking_preference_flags flag)
+{
+    return user_interface_matchmaking_squad_get_preferences().test(flag);
+}
 
-/* ---------- reverse engineering */
+bool get_axis(e_network_social_axis axis, float * out_value)
+{
+    s_network_social_preferences preferences;
+    bool result = false;
+    *out_value = 0.0f;
+    if (network_session_interface_get_social_preferences(&preferences, true))
+    {
+        *out_value = preferences.axis_values[axis];
+        result = true;
+    }
+    return result;
+}
 
-// private: static struct s_cui_component_description const c_cui_class_component_description<class c_matchmaking_options_writer_component>::g_instance; // "?g_instance@?$c_cui_class_component_description@Vc_matchmaking_options_writer_component@@@@0Us_cui_component_description@@B"
-// private: static class c_cui_object_property_table c_cui_class_property_table<class c_matchmaking_options_writer_component>::g_instance; // "?g_instance@?$c_cui_class_property_table@Vc_matchmaking_options_writer_component@@@@0Vc_cui_object_property_table@@A"
+void set_preference(e_matchmaking_preference_flags flag, bool value)
+{
+    t_matchmaking_preference_flags preferences;
+    preferences = user_interface_matchmaking_squad_get_preferences();
+    if (preferences.test(flag) != value)
+    {
+        preferences.set(flag, value);
+        user_interface_matchmaking_squad_set_preferences(preferences);
+    }
+}
 
-// bool get_preference(enum e_matchmaking_preference_flags);
-// bool get_axis(enum e_network_social_axis, float *);
-// void set_preference(enum e_matchmaking_preference_flags, bool);
-// void set_axis(enum e_network_social_axis, float);
-// public: c_matchmaking_options_writer_component::c_matchmaking_options_writer_component(void);
-// merged_84AE6480;
-// public: virtual c_matchmaking_options_writer_component::~c_matchmaking_options_writer_component(void);
-// public: c_matchmaking_options_writer_component::c_matchmaking_options_writer_component(class c_matchmaking_options_writer_component const &);
-// public: bool c_matchmaking_options_writer_component::get_matchmaking_preference_skill(void) const;
-// public: void c_matchmaking_options_writer_component::set_matchmaking_preference_skill(bool);
-// public: bool c_matchmaking_options_writer_component::get_matchmaking_preference_good_connection(void) const;
-// public: void c_matchmaking_options_writer_component::set_matchmaking_preference_good_connection(bool);
-// public: bool c_matchmaking_options_writer_component::get_matchmaking_preference_language(void) const;
-// public: void c_matchmaking_options_writer_component::set_matchmaking_preference_language(bool);
-// public: float c_matchmaking_options_writer_component::get_social_motivation(void) const;
-// public: void c_matchmaking_options_writer_component::set_social_motivation(float);
-// public: class c_cui_string_id c_matchmaking_options_writer_component::get_social_motivation_name(void) const;
-// public: float c_matchmaking_options_writer_component::get_social_tone(void) const;
-// public: void c_matchmaking_options_writer_component::set_social_tone(float);
-// public: class c_cui_string_id c_matchmaking_options_writer_component::get_social_tone_name(void) const;
-// public: float c_matchmaking_options_writer_component::get_social_chattiness(void) const;
-// public: void c_matchmaking_options_writer_component::set_social_chattiness(float);
-// public: class c_cui_string_id c_matchmaking_options_writer_component::get_social_chattiness_name(void) const;
-// public: float c_matchmaking_options_writer_component::get_social_teamwork(void) const;
-// public: void c_matchmaking_options_writer_component::set_social_teamwork(float);
-// public: class c_cui_string_id c_matchmaking_options_writer_component::get_social_teamwork_name(void) const;
-// public: static class c_cui_object_property_table * c_cui_class_property_table<class c_matchmaking_options_writer_component>::get_instance(void);
-// class c_cui_component * cui_component_create<class c_matchmaking_options_writer_component>(void);
-// class c_cui_component * cui_component_clone<class c_matchmaking_options_writer_component>(class c_cui_component const *);
-// bool cui_get_scalar_property_by_return_value<class c_matchmaking_options_writer_component, bool, bool & (c_matchmaking_options_writer_component::get_matchmaking_preference_skill::*)(void)>(void const *, long, struct s_cui_property_value *);
-// bool cui_set_scalar_property_by_value<class c_matchmaking_options_writer_component, bool, void & (c_matchmaking_options_writer_component::set_matchmaking_preference_skill::*)(bool)>(void *, long, struct s_cui_property_value const *);
-// bool cui_get_scalar_property_by_return_value<class c_matchmaking_options_writer_component, bool, bool & (c_matchmaking_options_writer_component::get_matchmaking_preference_good_connection::*)(void)>(void const *, long, struct s_cui_property_value *);
-// bool cui_set_scalar_property_by_value<class c_matchmaking_options_writer_component, bool, void & (c_matchmaking_options_writer_component::set_matchmaking_preference_good_connection::*)(bool)>(void *, long, struct s_cui_property_value const *);
-// bool cui_get_scalar_property_by_return_value<class c_matchmaking_options_writer_component, bool, bool & (c_matchmaking_options_writer_component::get_matchmaking_preference_language::*)(void)>(void const *, long, struct s_cui_property_value *);
-// bool cui_set_scalar_property_by_value<class c_matchmaking_options_writer_component, bool, void & (c_matchmaking_options_writer_component::set_matchmaking_preference_language::*)(bool)>(void *, long, struct s_cui_property_value const *);
-// bool cui_get_scalar_property_by_return_value<class c_matchmaking_options_writer_component, float, float & (c_matchmaking_options_writer_component::get_social_motivation::*)(void)>(void const *, long, struct s_cui_property_value *);
-// bool cui_set_scalar_property_by_value<class c_matchmaking_options_writer_component, float, void & (c_matchmaking_options_writer_component::set_social_motivation::*)(float)>(void *, long, struct s_cui_property_value const *);
-// ??$cui_get_scalar_property_by_return_value@Vc_matchmaking_options_writer_component@@Vc_cui_string_id@@$1?get_social_motivation_name@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// bool cui_get_scalar_property_by_return_value<class c_matchmaking_options_writer_component, float, float & (c_matchmaking_options_writer_component::get_social_tone::*)(void)>(void const *, long, struct s_cui_property_value *);
-// bool cui_set_scalar_property_by_value<class c_matchmaking_options_writer_component, float, void & (c_matchmaking_options_writer_component::set_social_tone::*)(float)>(void *, long, struct s_cui_property_value const *);
-// ??$cui_get_scalar_property_by_return_value@Vc_matchmaking_options_writer_component@@Vc_cui_string_id@@$1?get_social_tone_name@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// bool cui_get_scalar_property_by_return_value<class c_matchmaking_options_writer_component, float, float & (c_matchmaking_options_writer_component::get_social_chattiness::*)(void)>(void const *, long, struct s_cui_property_value *);
-// bool cui_set_scalar_property_by_value<class c_matchmaking_options_writer_component, float, void & (c_matchmaking_options_writer_component::set_social_chattiness::*)(float)>(void *, long, struct s_cui_property_value const *);
-// ??$cui_get_scalar_property_by_return_value@Vc_matchmaking_options_writer_component@@Vc_cui_string_id@@$1?get_social_chattiness_name@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// bool cui_get_scalar_property_by_return_value<class c_matchmaking_options_writer_component, float, float & (c_matchmaking_options_writer_component::get_social_teamwork::*)(void)>(void const *, long, struct s_cui_property_value *);
-// bool cui_set_scalar_property_by_value<class c_matchmaking_options_writer_component, float, void & (c_matchmaking_options_writer_component::set_social_teamwork::*)(float)>(void *, long, struct s_cui_property_value const *);
-// ??$cui_get_scalar_property_by_return_value@Vc_matchmaking_options_writer_component@@Vc_cui_string_id@@$1?get_social_teamwork_name@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z;
+void set_axis(e_network_social_axis axis, float value)
+{
+    s_network_social_preferences preferences;
+    if (network_session_interface_get_social_preferences(&preferences, true))
+    {
+        if (preferences.axis_values[axis] != value)
+        {
+            preferences.axis_values[axis] = value;
+            network_session_interface_set_social_preferences(&preferences);
+        }
+    }
+}
 
-//bool get_preference(enum e_matchmaking_preference_flags)
-//{
-//    mangled_ppc("?get_preference@@YA_NW4e_matchmaking_preference_flags@@@Z");
-//};
+c_matchmaking_options_writer_component::c_matchmaking_options_writer_component(void) :
+    c_cui_object_component(
+        c_cui_class_component_description<c_matchmaking_options_writer_component>::get(),
+        c_cui_class_property_table<c_matchmaking_options_writer_component>::get_instance())
+{
+}
 
-//bool get_axis(enum e_network_social_axis, float *)
-//{
-//    mangled_ppc("?get_axis@@YA_NW4e_network_social_axis@@PAM@Z");
-//};
+c_matchmaking_options_writer_component::c_matchmaking_options_writer_component(c_matchmaking_options_writer_component const & other) :
+    c_cui_object_component(other)
+{
+}
 
-//void set_preference(enum e_matchmaking_preference_flags, bool)
-//{
-//    mangled_ppc("?set_preference@@YAXW4e_matchmaking_preference_flags@@_N@Z");
-//};
+template c_cui_component * cui_component_create<c_matchmaking_options_writer_component>(void);
+template c_cui_component * cui_component_clone<c_matchmaking_options_writer_component>(c_cui_component const *);
 
-//void set_axis(enum e_network_social_axis, float)
-//{
-//    mangled_ppc("?set_axis@@YAXW4e_network_social_axis@@M@Z");
-//};
+bool c_matchmaking_options_writer_component::get_matchmaking_preference_skill(void) const
+{
+    return get_preference(_matchmaking_preference_flag_0);
+}
 
-//public: c_matchmaking_options_writer_component::c_matchmaking_options_writer_component(void)
-//{
-//    mangled_ppc("??0c_matchmaking_options_writer_component@@QAA@XZ");
-//};
+void c_matchmaking_options_writer_component::set_matchmaking_preference_skill(bool value)
+{
+    set_preference(_matchmaking_preference_flag_0, value);
+}
 
-//merged_84AE6480
-//{
-//    mangled_ppc("merged_84AE6480");
-//};
+bool c_matchmaking_options_writer_component::get_matchmaking_preference_good_connection(void) const
+{
+    return get_preference(_matchmaking_preference_flag_1);
+}
 
-//public: virtual c_matchmaking_options_writer_component::~c_matchmaking_options_writer_component(void)
-//{
-//    mangled_ppc("??1c_matchmaking_options_writer_component@@UAA@XZ");
-//};
+void c_matchmaking_options_writer_component::set_matchmaking_preference_good_connection(bool value)
+{
+    set_preference(_matchmaking_preference_flag_1, value);
+}
 
-//public: c_matchmaking_options_writer_component::c_matchmaking_options_writer_component(class c_matchmaking_options_writer_component const &)
-//{
-//    mangled_ppc("??0c_matchmaking_options_writer_component@@QAA@ABV0@@Z");
-//};
+bool c_matchmaking_options_writer_component::get_matchmaking_preference_language(void) const
+{
+    return get_preference(_matchmaking_preference_flag_2);
+}
 
-//public: bool c_matchmaking_options_writer_component::get_matchmaking_preference_skill(void) const
-//{
-//    mangled_ppc("?get_matchmaking_preference_skill@c_matchmaking_options_writer_component@@QBA_NXZ");
-//};
+void c_matchmaking_options_writer_component::set_matchmaking_preference_language(bool value)
+{
+    set_preference(_matchmaking_preference_flag_2, value);
+}
 
-//public: void c_matchmaking_options_writer_component::set_matchmaking_preference_skill(bool)
-//{
-//    mangled_ppc("?set_matchmaking_preference_skill@c_matchmaking_options_writer_component@@QAAX_N@Z");
-//};
+float c_matchmaking_options_writer_component::get_social_motivation(void) const
+{
+    float value = 0.0f;
+    get_axis(_network_social_axis_motivation, &value);
+    return value;
+}
 
-//public: bool c_matchmaking_options_writer_component::get_matchmaking_preference_good_connection(void) const
-//{
-//    mangled_ppc("?get_matchmaking_preference_good_connection@c_matchmaking_options_writer_component@@QBA_NXZ");
-//};
+void c_matchmaking_options_writer_component::set_social_motivation(float value)
+{
+    set_axis(_network_social_axis_motivation, value);
+}
 
-//public: void c_matchmaking_options_writer_component::set_matchmaking_preference_good_connection(bool)
-//{
-//    mangled_ppc("?set_matchmaking_preference_good_connection@c_matchmaking_options_writer_component@@QAAX_N@Z");
-//};
+c_cui_string_id c_matchmaking_options_writer_component::get_social_motivation_name(void) const
+{
+    return c_cui_string_id(c_matchmaking_options_list_data_component::get_social_motivation_name_for_value(get_social_motivation()));
+}
 
-//public: bool c_matchmaking_options_writer_component::get_matchmaking_preference_language(void) const
-//{
-//    mangled_ppc("?get_matchmaking_preference_language@c_matchmaking_options_writer_component@@QBA_NXZ");
-//};
+float c_matchmaking_options_writer_component::get_social_tone(void) const
+{
+    float value = 0.0f;
+    get_axis(_network_social_axis_tone, &value);
+    return value;
+}
 
-//public: void c_matchmaking_options_writer_component::set_matchmaking_preference_language(bool)
-//{
-//    mangled_ppc("?set_matchmaking_preference_language@c_matchmaking_options_writer_component@@QAAX_N@Z");
-//};
+void c_matchmaking_options_writer_component::set_social_tone(float value)
+{
+    set_axis(_network_social_axis_tone, value);
+}
 
-//public: float c_matchmaking_options_writer_component::get_social_motivation(void) const
-//{
-//    mangled_ppc("?get_social_motivation@c_matchmaking_options_writer_component@@QBAMXZ");
-//};
+c_cui_string_id c_matchmaking_options_writer_component::get_social_tone_name(void) const
+{
+    return c_cui_string_id(c_matchmaking_options_list_data_component::get_social_tone_name_for_value(get_social_tone()));
+}
 
-//public: void c_matchmaking_options_writer_component::set_social_motivation(float)
-//{
-//    mangled_ppc("?set_social_motivation@c_matchmaking_options_writer_component@@QAAXM@Z");
-//};
+float c_matchmaking_options_writer_component::get_social_chattiness(void) const
+{
+    float value = 0.0f;
+    get_axis(_network_social_axis_chattiness, &value);
+    return value;
+}
 
-//public: class c_cui_string_id c_matchmaking_options_writer_component::get_social_motivation_name(void) const
-//{
-//    mangled_ppc("?get_social_motivation_name@c_matchmaking_options_writer_component@@QBA?AVc_cui_string_id@@XZ");
-//};
+void c_matchmaking_options_writer_component::set_social_chattiness(float value)
+{
+    set_axis(_network_social_axis_chattiness, value);
+}
 
-//public: float c_matchmaking_options_writer_component::get_social_tone(void) const
-//{
-//    mangled_ppc("?get_social_tone@c_matchmaking_options_writer_component@@QBAMXZ");
-//};
+c_cui_string_id c_matchmaking_options_writer_component::get_social_chattiness_name(void) const
+{
+    return c_cui_string_id(c_matchmaking_options_list_data_component::get_social_chattiness_name_for_value(get_social_chattiness()));
+}
 
-//public: void c_matchmaking_options_writer_component::set_social_tone(float)
-//{
-//    mangled_ppc("?set_social_tone@c_matchmaking_options_writer_component@@QAAXM@Z");
-//};
+float c_matchmaking_options_writer_component::get_social_teamwork(void) const
+{
+    float value = 0.0f;
+    get_axis(_network_social_axis_teamwork, &value);
+    return value;
+}
 
-//public: class c_cui_string_id c_matchmaking_options_writer_component::get_social_tone_name(void) const
-//{
-//    mangled_ppc("?get_social_tone_name@c_matchmaking_options_writer_component@@QBA?AVc_cui_string_id@@XZ");
-//};
+void c_matchmaking_options_writer_component::set_social_teamwork(float value)
+{
+    set_axis(_network_social_axis_teamwork, value);
+}
 
-//public: float c_matchmaking_options_writer_component::get_social_chattiness(void) const
-//{
-//    mangled_ppc("?get_social_chattiness@c_matchmaking_options_writer_component@@QBAMXZ");
-//};
-
-//public: void c_matchmaking_options_writer_component::set_social_chattiness(float)
-//{
-//    mangled_ppc("?set_social_chattiness@c_matchmaking_options_writer_component@@QAAXM@Z");
-//};
-
-//public: class c_cui_string_id c_matchmaking_options_writer_component::get_social_chattiness_name(void) const
-//{
-//    mangled_ppc("?get_social_chattiness_name@c_matchmaking_options_writer_component@@QBA?AVc_cui_string_id@@XZ");
-//};
-
-//public: float c_matchmaking_options_writer_component::get_social_teamwork(void) const
-//{
-//    mangled_ppc("?get_social_teamwork@c_matchmaking_options_writer_component@@QBAMXZ");
-//};
-
-//public: void c_matchmaking_options_writer_component::set_social_teamwork(float)
-//{
-//    mangled_ppc("?set_social_teamwork@c_matchmaking_options_writer_component@@QAAXM@Z");
-//};
-
-//public: class c_cui_string_id c_matchmaking_options_writer_component::get_social_teamwork_name(void) const
-//{
-//    mangled_ppc("?get_social_teamwork_name@c_matchmaking_options_writer_component@@QBA?AVc_cui_string_id@@XZ");
-//};
-
-//public: static class c_cui_object_property_table * c_cui_class_property_table<class c_matchmaking_options_writer_component>::get_instance(void)
-//{
-//    mangled_ppc("?get_instance@?$c_cui_class_property_table@Vc_matchmaking_options_writer_component@@@@SAPAVc_cui_object_property_table@@XZ");
-//};
-
-//class c_cui_component * cui_component_create<class c_matchmaking_options_writer_component>(void)
-//{
-//    mangled_ppc("??$cui_component_create@Vc_matchmaking_options_writer_component@@@@YAPAVc_cui_component@@XZ");
-//};
-
-//class c_cui_component * cui_component_clone<class c_matchmaking_options_writer_component>(class c_cui_component const *)
-//{
-//    mangled_ppc("??$cui_component_clone@Vc_matchmaking_options_writer_component@@@@YAPAVc_cui_component@@PBV0@@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_matchmaking_options_writer_component, bool, bool & (c_matchmaking_options_writer_component::get_matchmaking_preference_skill::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_matchmaking_options_writer_component@@_N$1?get_matchmaking_preference_skill@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_matchmaking_options_writer_component, bool, void & (c_matchmaking_options_writer_component::set_matchmaking_preference_skill::*)(bool)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_matchmaking_options_writer_component@@_N$1?set_matchmaking_preference_skill@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_matchmaking_options_writer_component, bool, bool & (c_matchmaking_options_writer_component::get_matchmaking_preference_good_connection::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_matchmaking_options_writer_component@@_N$1?get_matchmaking_preference_good_connection@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_matchmaking_options_writer_component, bool, void & (c_matchmaking_options_writer_component::set_matchmaking_preference_good_connection::*)(bool)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_matchmaking_options_writer_component@@_N$1?set_matchmaking_preference_good_connection@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_matchmaking_options_writer_component, bool, bool & (c_matchmaking_options_writer_component::get_matchmaking_preference_language::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_matchmaking_options_writer_component@@_N$1?get_matchmaking_preference_language@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_matchmaking_options_writer_component, bool, void & (c_matchmaking_options_writer_component::set_matchmaking_preference_language::*)(bool)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_matchmaking_options_writer_component@@_N$1?set_matchmaking_preference_language@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_matchmaking_options_writer_component, float, float & (c_matchmaking_options_writer_component::get_social_motivation::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_matchmaking_options_writer_component@@M$1?get_social_motivation@1@QBAMXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_matchmaking_options_writer_component, float, void & (c_matchmaking_options_writer_component::set_social_motivation::*)(float)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_matchmaking_options_writer_component@@M$1?set_social_motivation@1@QAAXM@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//??$cui_get_scalar_property_by_return_value@Vc_matchmaking_options_writer_component@@Vc_cui_string_id@@$1?get_social_motivation_name@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_matchmaking_options_writer_component@@Vc_cui_string_id@@$1?get_social_motivation_name@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_matchmaking_options_writer_component, float, float & (c_matchmaking_options_writer_component::get_social_tone::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_matchmaking_options_writer_component@@M$1?get_social_tone@1@QBAMXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_matchmaking_options_writer_component, float, void & (c_matchmaking_options_writer_component::set_social_tone::*)(float)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_matchmaking_options_writer_component@@M$1?set_social_tone@1@QAAXM@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//??$cui_get_scalar_property_by_return_value@Vc_matchmaking_options_writer_component@@Vc_cui_string_id@@$1?get_social_tone_name@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_matchmaking_options_writer_component@@Vc_cui_string_id@@$1?get_social_tone_name@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_matchmaking_options_writer_component, float, float & (c_matchmaking_options_writer_component::get_social_chattiness::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_matchmaking_options_writer_component@@M$1?get_social_chattiness@1@QBAMXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_matchmaking_options_writer_component, float, void & (c_matchmaking_options_writer_component::set_social_chattiness::*)(float)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_matchmaking_options_writer_component@@M$1?set_social_chattiness@1@QAAXM@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//??$cui_get_scalar_property_by_return_value@Vc_matchmaking_options_writer_component@@Vc_cui_string_id@@$1?get_social_chattiness_name@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_matchmaking_options_writer_component@@Vc_cui_string_id@@$1?get_social_chattiness_name@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_matchmaking_options_writer_component, float, float & (c_matchmaking_options_writer_component::get_social_teamwork::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_matchmaking_options_writer_component@@M$1?get_social_teamwork@1@QBAMXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_matchmaking_options_writer_component, float, void & (c_matchmaking_options_writer_component::set_social_teamwork::*)(float)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_matchmaking_options_writer_component@@M$1?set_social_teamwork@1@QAAXM@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//??$cui_get_scalar_property_by_return_value@Vc_matchmaking_options_writer_component@@Vc_cui_string_id@@$1?get_social_teamwork_name@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_matchmaking_options_writer_component@@Vc_cui_string_id@@$1?get_social_teamwork_name@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
+c_cui_string_id c_matchmaking_options_writer_component::get_social_teamwork_name(void) const
+{
+    return c_cui_string_id(c_matchmaking_options_list_data_component::get_social_teamwork_name_for_value(get_social_teamwork()));
+}

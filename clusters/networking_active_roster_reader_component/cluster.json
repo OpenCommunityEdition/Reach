@@ -1,0 +1,349 @@
+{
+  "cluster": "networking_active_roster_reader_component",
+  "description": "Wave 16 mechanical mega-batch: source/interfacelib/networking_active_roster_reader_component.cpp (48 funcs, 5888B .text)",
+  "tus": [
+    "src/source/interfacelib/networking_active_roster_reader_component.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/networking_active_roster_reader_component.h",
+    "src/source/omaha/networking/logic/network_active_roster_join_manager.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_networking_active_roster_reader_component",
+      "symbol": "??0c_networking_active_roster_reader_component@@QAA@XZ",
+      "rva": "0x84B0A640",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/networking_active_roster_reader_component.cpp"
+    },
+    {
+      "name": "merged_84B0A6C8",
+      "symbol": "merged_84B0A6C8",
+      "rva": "0x84B0A6C8",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/networking_active_roster_reader_component.cpp"
+    },
+    {
+      "name": "1c_networking_active_roster_reader_component",
+      "symbol": "??1c_networking_active_roster_reader_component@@UAA@XZ",
+      "rva": "0x84B0A710",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/networking_active_roster_reader_component.cpp"
+    },
+    {
+      "name": "do_update@c_networking_active_roster_reader_component",
+      "symbol": "?do_update@c_networking_active_roster_reader_component@@MAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x84B0A738",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/networking_active_roster_reader_component.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_networking_active_roster_reader_component",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_networking_active_roster_reader_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84B0A7C0",
+      "size_bytes": 12,
+      "tu_file": "src/source/interfacelib/networking_active_roster_reader_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_networking_active_roster_reader_component",
+      "symbol": "??$cui_component_create@Vc_networking_active_roster_reader_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84B0A7D0",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/networking_active_roster_reader_component.cpp"
+    },
+    {
+      "name": "$cui_component_clone@Vc_networking_active_roster_reader_component",
+      "symbol": "??$cui_component_clone@Vc_networking_active_roster_reader_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84B0A830",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/networking_active_roster_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_networking_active_roster_reader_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_networking_active_roster_reader_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?get_controller_index@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B0A898",
+      "size_bytes": 76,
+      "tu_file": "src/source/interfacelib/networking_active_roster_reader_component.cpp"
+    },
+    {
+      "name": "get_controller_index@c_networking_active_roster_reader_component",
+      "symbol": "?get_controller_index@c_networking_active_roster_reader_component@@QBA?AV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B0A8E8",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/networking_active_roster_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_networking_active_roster_reader_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_networking_active_roster_reader_component@@V?$c_enum@W4e_network_active_roster_mode@@D$0A@$02Us_default_enum_string_resolver@@@@$1?get_roster_mode@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B0A920",
+      "size_bytes": 76,
+      "tu_file": "src/source/interfacelib/networking_active_roster_reader_component.cpp"
+    },
+    {
+      "name": "get_roster_mode@c_networking_active_roster_reader_component",
+      "symbol": "?get_roster_mode@c_networking_active_roster_reader_component@@QBA?AV?$c_enum@W4e_network_active_roster_mode@@D$0A@$02Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B0A970",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/networking_active_roster_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_networking_active_roster_reader_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_networking_active_roster_reader_component@@_N$1?is_incoming_join_in_progress@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B0A9A8",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/networking_active_roster_reader_component.cpp"
+    },
+    {
+      "name": "is_incoming_join_in_progress@c_networking_active_roster_reader_component",
+      "symbol": "?is_incoming_join_in_progress@c_networking_active_roster_reader_component@@QBA_NXZ",
+      "rva": "0x84B0A9F0",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/networking_active_roster_reader_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_networking_active_roster_reader_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_networking_active_roster_reader_component@@V?$c_enum@W4e_network_active_roster_incoming_join_state@@E$0A@$03Us_default_enum_string_resolver@@@@$1?get_incoming_join_state@1@QBA_NPAV2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B0AA00",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/networking_active_roster_reader_component.cpp"
+    },
+    {
+      "name": "get_incoming_join_state@c_networking_active_roster_reader_component",
+      "symbol": "?get_incoming_join_state@c_networking_active_roster_reader_component@@QBA_NPAV?$c_enum@W4e_network_active_roster_incoming_join_state@@E$0A@$03Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84B0AA70",
+      "size_bytes": 172,
+      "tu_file": "src/source/interfacelib/networking_active_roster_reader_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_networking_active_roster_reader_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_networking_active_roster_reader_component@@J$1?get_incoming_join_wait_seconds@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B0AB20",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/networking_active_roster_reader_component.cpp"
+    },
+    {
+      "name": "get_incoming_join_wait_seconds@c_networking_active_roster_reader_component",
+      "symbol": "?get_incoming_join_wait_seconds@c_networking_active_roster_reader_component@@QBA_NPAJ@Z",
+      "rva": "0x84B0AB88",
+      "size_bytes": 172,
+      "tu_file": "src/source/interfacelib/networking_active_roster_reader_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_networking_active_roster_reader_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_networking_active_roster_reader_component@@V?$c_enum@W4e_network_active_roster_incoming_join_failure_type@@E$0A@$04Us_default_enum_string_resolver@@@@$1?get_incoming_join_failure_type@1@QBA_NPAV2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B0AC38",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/networking_active_roster_reader_component.cpp"
+    },
+    {
+      "name": "get_incoming_join_failure_type@c_networking_active_roster_reader_component",
+      "symbol": "?get_incoming_join_failure_type@c_networking_active_roster_reader_component@@QBA_NPAV?$c_enum@W4e_network_active_roster_incoming_join_failure_type@@E$0A@$04Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84B0ACA8",
+      "size_bytes": 172,
+      "tu_file": "src/source/interfacelib/networking_active_roster_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_networking_active_roster_reader_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_networking_active_roster_reader_component@@_N$1?is_outgoing_join_in_progress@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B0AD58",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/networking_active_roster_reader_component.cpp"
+    },
+    {
+      "name": "is_outgoing_join_in_progress@c_networking_active_roster_reader_component",
+      "symbol": "?is_outgoing_join_in_progress@c_networking_active_roster_reader_component@@QBA_NXZ",
+      "rva": "0x84B0ADA0",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/networking_active_roster_reader_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_networking_active_roster_reader_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_networking_active_roster_reader_component@@V?$c_enum@W4e_network_active_roster_outgoing_join_state@@E$0A@$06Us_default_enum_string_resolver@@@@$1?get_outgoing_join_state@1@QBA_NPAV2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B0ADB0",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/networking_active_roster_reader_component.cpp"
+    },
+    {
+      "name": "get_outgoing_join_state@c_networking_active_roster_reader_component",
+      "symbol": "?get_outgoing_join_state@c_networking_active_roster_reader_component@@QBA_NPAV?$c_enum@W4e_network_active_roster_outgoing_join_state@@E$0A@$06Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84B0AE20",
+      "size_bytes": 172,
+      "tu_file": "src/source/interfacelib/networking_active_roster_reader_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_networking_active_roster_reader_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_networking_active_roster_reader_component@@V?$c_enum@W4e_network_active_roster_outgoing_join_failure_type@@E$0A@$07Us_default_enum_string_resolver@@@@$1?get_outgoing_join_failure_type@1@QBA_NPAV2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B0AED0",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/networking_active_roster_reader_component.cpp"
+    },
+    {
+      "name": "get_outgoing_join_failure_type@c_networking_active_roster_reader_component",
+      "symbol": "?get_outgoing_join_failure_type@c_networking_active_roster_reader_component@@QBA_NPAV?$c_enum@W4e_network_active_roster_outgoing_join_failure_type@@E$0A@$07Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84B0AF40",
+      "size_bytes": 172,
+      "tu_file": "src/source/interfacelib/networking_active_roster_reader_component.cpp"
+    },
+    {
+      "name": "0c_networking_active_roster_reader_component",
+      "symbol": "??0c_networking_active_roster_reader_component@@QAA@ABV0@@Z",
+      "rva": "0x84B0AFF0",
+      "size_bytes": 196,
+      "tu_file": "src/source/interfacelib/networking_active_roster_reader_component.cpp"
+    },
+    {
+      "name": "$cui_property_value_set@W4e_network_active_roster_incoming_join_state",
+      "symbol": "??$cui_property_value_set@W4e_network_active_roster_incoming_join_state@@E$0A@$03Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_network_active_roster_incoming_join_state@@E$0A@$03Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84B0B0B8",
+      "size_bytes": 140,
+      "tu_file": "src/source/interfacelib/networking_active_roster_reader_component.cpp"
+    },
+    {
+      "name": "$cui_property_value_set@W4e_network_active_roster_incoming_join_failure_type",
+      "symbol": "??$cui_property_value_set@W4e_network_active_roster_incoming_join_failure_type@@E$0A@$04Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_network_active_roster_incoming_join_failure_type@@E$0A@$04Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84B0B148",
+      "size_bytes": 140,
+      "tu_file": "src/source/interfacelib/networking_active_roster_reader_component.cpp"
+    },
+    {
+      "name": "$cui_property_value_set@W4e_network_active_roster_outgoing_join_state",
+      "symbol": "??$cui_property_value_set@W4e_network_active_roster_outgoing_join_state@@E$0A@$06Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_network_active_roster_outgoing_join_state@@E$0A@$06Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84B0B1D8",
+      "size_bytes": 140,
+      "tu_file": "src/source/interfacelib/networking_active_roster_reader_component.cpp"
+    },
+    {
+      "name": "$cui_property_value_set@W4e_network_active_roster_outgoing_join_failure_type",
+      "symbol": "??$cui_property_value_set@W4e_network_active_roster_outgoing_join_failure_type@@E$0A@$07Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_network_active_roster_outgoing_join_failure_type@@E$0A@$07Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84B0B268",
+      "size_bytes": 140,
+      "tu_file": "src/source/interfacelib/networking_active_roster_reader_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x850A9350",
+      "size_bytes": 156,
+      "tu_file": "src/source/interfacelib/networking_active_roster_reader_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x850A93F0",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/networking_active_roster_reader_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x850A9420",
+      "size_bytes": 476,
+      "tu_file": "src/source/interfacelib/networking_active_roster_reader_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x850A9600",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/networking_active_roster_reader_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x850A9618",
+      "size_bytes": 892,
+      "tu_file": "src/source/interfacelib/networking_active_roster_reader_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x850A9998",
+      "size_bytes": 300,
+      "tu_file": "src/source/interfacelib/networking_active_roster_reader_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x850A9AC8",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/networking_active_roster_reader_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x850A9AE0",
+      "size_bytes": 108,
+      "tu_file": "src/source/interfacelib/networking_active_roster_reader_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x850A9B50",
+      "size_bytes": 200,
+      "tu_file": "src/source/interfacelib/networking_active_roster_reader_component.cpp"
+    },
+    {
+      "name": "__Eg_network_active_roster_incoming_join_state_enum_table",
+      "symbol": "??__Eg_network_active_roster_incoming_join_state_enum_table@@YAXXZ",
+      "rva": "0x850A9C18",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/networking_active_roster_reader_component.cpp"
+    },
+    {
+      "name": "__Eg_network_active_roster_incoming_join_failure_type_enum_table",
+      "symbol": "??__Eg_network_active_roster_incoming_join_failure_type_enum_table@@YAXXZ",
+      "rva": "0x850A9C58",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/networking_active_roster_reader_component.cpp"
+    },
+    {
+      "name": "__Eg_network_active_roster_outgoing_join_state_enum_table",
+      "symbol": "??__Eg_network_active_roster_outgoing_join_state_enum_table@@YAXXZ",
+      "rva": "0x850A9C98",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/networking_active_roster_reader_component.cpp"
+    },
+    {
+      "name": "__Eg_network_active_roster_outgoing_join_failure_type_enum_table",
+      "symbol": "??__Eg_network_active_roster_outgoing_join_failure_type_enum_table@@YAXXZ",
+      "rva": "0x850A9CD8",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/networking_active_roster_reader_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_networking_active_roster_reader_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_networking_active_roster_reader_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x850A9D18",
+      "size_bytes": 52,
+      "tu_file": "src/source/interfacelib/networking_active_roster_reader_component.cpp"
+    },
+    {
+      "name": "__Fg_network_active_roster_incoming_join_state_enum_table",
+      "symbol": "??__Fg_network_active_roster_incoming_join_state_enum_table@@YAXXZ",
+      "rva": "0x85182078",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/networking_active_roster_reader_component.cpp"
+    },
+    {
+      "name": "__Fg_network_active_roster_incoming_join_failure_type_enum_table",
+      "symbol": "??__Fg_network_active_roster_incoming_join_failure_type_enum_table@@YAXXZ",
+      "rva": "0x851820A0",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/networking_active_roster_reader_component.cpp"
+    },
+    {
+      "name": "__Fg_network_active_roster_outgoing_join_state_enum_table",
+      "symbol": "??__Fg_network_active_roster_outgoing_join_state_enum_table@@YAXXZ",
+      "rva": "0x851820C8",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/networking_active_roster_reader_component.cpp"
+    },
+    {
+      "name": "__Fg_network_active_roster_outgoing_join_failure_type_enum_table",
+      "symbol": "??__Fg_network_active_roster_outgoing_join_failure_type_enum_table@@YAXXZ",
+      "rva": "0x851820F0",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/networking_active_roster_reader_component.cpp"
+    }
+  ]
+}

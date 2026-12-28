@@ -1,8 +1,42 @@
 /* ---------- headers */
 
+#define __WRAPPED_ARRAYS_H_USE_FORWARD_SLASH__
+
+#include <xtl.h>
+
 #include "interfacelib\scroll_list_widget.h"
 
+#include "omaha\cseries\cseries.h"
+#include "omaha\interface\cui\animation\cui_component_animation.h"
+#include "omaha\interface\cui\cui_component_description.h"
+#include "omaha\interface\cui\cui_update_context.h"
+#include "omaha\interface\cui\properties\cui_long_property.h"
+#include "interfacelib\list_item_widget.h"
+#include "omaha\math\integer_math.h"
+
 /* ---------- constants */
+
+enum
+{
+    k_scroll_list_widget_type_name = 0x0010012E,
+    k_scroll_list_widget_category = 0x5E,
+
+    k_scroll_list_property_scroll_lock_time_override = 0x000E056D,
+
+    k_scroll_list_anim_top_out = 0x000A000D,
+    k_scroll_list_anim_top_in = 0x000A000E,
+    k_scroll_list_anim_bottom_out = 0x000A000C,
+    k_scroll_list_anim_bottom_in = 0x000A000F,
+    k_scroll_list_anim_mid_up = 0x000A0010,
+    k_scroll_list_anim_mid_down = 0x000A0011,
+};
+
+enum e_scroll_list_direction
+{
+    _scroll_direction_none = 0,
+    _scroll_direction_decrease = 1,
+    _scroll_direction_increase = 2,
+};
 
 /* ---------- definitions */
 
@@ -10,151 +44,247 @@
 
 /* ---------- globals */
 
+static long const k_scroll_list_default_scroll_lock_time = 500;
+
+static s_cui_object_property_table_entry g_scroll_list_widget_properties[] =
+{
+    {
+        { k_scroll_list_property_scroll_lock_time_override, _cui_property_type_long, 3, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_scroll_list_widget, long, &c_scroll_list_widget::get_scroll_lock_time_override>,
+        cui_set_scalar_property_by_value<c_scroll_list_widget, long, &c_scroll_list_widget::set_scroll_lock_time_override>
+    },
+};
+
+s_cui_component_description const c_cui_class_component_description<c_scroll_list_widget>::g_instance =
+{
+    const_cast<s_cui_component_description *>(c_cui_class_component_description<c_list_widget>::get()),
+    k_scroll_list_widget_type_name,
+    k_scroll_list_widget_category,
+    cui_component_create<c_scroll_list_widget>,
+    cui_component_clone<c_scroll_list_widget>,
+    cui_component_destroy
+};
+
+c_cui_object_property_table c_cui_class_property_table<c_scroll_list_widget>::g_instance(
+    c_cui_class_property_table<c_list_widget>::get_instance(),
+    g_scroll_list_widget_properties,
+    sizeof(g_scroll_list_widget_properties) / sizeof(g_scroll_list_widget_properties[0]));
+
 /* ---------- public code */
+
+c_scroll_list_widget::c_scroll_list_widget(void) :
+    c_list_widget(
+        c_cui_class_component_description<c_scroll_list_widget>::get(),
+        c_cui_class_property_table<c_list_widget>::get_instance()),
+    m_scroll_direction(_scroll_direction_none),
+    m_scroll_lock_time_remaining(NONE),
+    m_scroll_lock_time_override(NONE),
+    m_last_update_milliseconds(NONE)
+{
+}
+
+c_scroll_list_widget::c_scroll_list_widget(
+    s_cui_component_description const * description,
+    c_cui_object_property_table * property_table) :
+    c_list_widget(description, property_table),
+    m_scroll_direction(_scroll_direction_none),
+    m_scroll_lock_time_remaining(NONE),
+    m_scroll_lock_time_override(NONE),
+    m_last_update_milliseconds(NONE)
+{
+}
+
+c_scroll_list_widget::c_scroll_list_widget(
+    s_cui_component_description const * description,
+    c_cui_object_property_table * property_table,
+    unsigned long flags) :
+    c_list_widget(description, property_table, flags),
+    m_scroll_direction(_scroll_direction_none),
+    m_scroll_lock_time_remaining(NONE),
+    m_scroll_lock_time_override(NONE),
+    m_last_update_milliseconds(NONE)
+{
+}
+
+c_scroll_list_widget::c_scroll_list_widget(c_scroll_list_widget const & other) :
+    c_list_widget(other),
+    m_scroll_direction(other.m_scroll_direction),
+    m_scroll_lock_time_remaining(other.m_scroll_lock_time_remaining),
+    m_scroll_lock_time_override(other.m_scroll_lock_time_override),
+    m_last_update_milliseconds(other.m_last_update_milliseconds)
+{
+}
+
+c_scroll_list_widget::~c_scroll_list_widget(void)
+{
+}
+
+long c_scroll_list_widget::get_scroll_lock_time_override(void) const
+{
+    return m_scroll_lock_time_override;
+}
+
+void c_scroll_list_widget::set_scroll_lock_time_override(long scroll_lock_time_override)
+{
+    m_scroll_lock_time_override = scroll_lock_time_override;
+}
 
 /* ---------- private code */
 
-/* ---------- reverse engineering */
+bool c_scroll_list_widget::is_scrolling_locked(void)
+{
+    return m_scroll_lock_time_remaining > 0;
+}
 
-// private: static struct s_cui_component_description const c_cui_class_component_description<class c_scroll_list_widget>::g_instance; // "?g_instance@?$c_cui_class_component_description@Vc_scroll_list_widget@@@@0Us_cui_component_description@@B"
-// private: static class c_cui_object_property_table c_cui_class_property_table<class c_scroll_list_widget>::g_instance; // "?g_instance@?$c_cui_class_property_table@Vc_scroll_list_widget@@@@0Vc_cui_object_property_table@@A"
+long c_scroll_list_widget::get_replicate_count(void)
+{
+    return c_list_widget::get_replicate_count() + 1;
+}
 
-// public: c_scroll_list_widget::c_scroll_list_widget(void);
-// protected: virtual bool c_scroll_list_widget::is_scrolling_locked(void);
-// merged_84B83DC8;
-// public: c_scroll_list_widget::c_scroll_list_widget(struct s_cui_component_description const *, class c_cui_object_property_table *);
-// public: c_scroll_list_widget::c_scroll_list_widget(struct s_cui_component_description const *, class c_cui_object_property_table *, unsigned long);
-// public: c_scroll_list_widget::c_scroll_list_widget(class c_scroll_list_widget const &);
-// public: virtual c_scroll_list_widget::~c_scroll_list_widget(void);
-// protected: virtual long c_scroll_list_widget::get_replicate_count(void);
-// protected: virtual long c_scroll_list_widget::get_child_list_item_count(void) const;
-// protected: virtual float c_scroll_list_widget::get_row_initial_position(void);
-// protected: virtual long c_scroll_list_widget::get_bound_index(long);
-// protected: virtual void c_scroll_list_widget::do_update(class c_cui_update_context *);
-// protected: virtual bool c_scroll_list_widget::is_input_next_page(enum e_event_type, enum e_controller_component);
-// protected: virtual bool c_scroll_list_widget::is_input_prev_page(enum e_event_type, enum e_controller_component);
-// protected: virtual void c_scroll_list_widget::on_top_item_increase(void);
-// protected: virtual void c_scroll_list_widget::on_top_item_decrease(void);
-// bool cui_get_scalar_property_by_return_value<class c_scroll_list_widget, long, long & (c_scroll_list_widget::get_scroll_lock_time_override::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: long c_scroll_list_widget::get_scroll_lock_time_override(void) const;
-// bool cui_set_scalar_property_by_value<class c_scroll_list_widget, long, void & (c_scroll_list_widget::set_scroll_lock_time_override::*)(long)>(void *, long, struct s_cui_property_value const *);
-// public: void c_scroll_list_widget::set_scroll_lock_time_override(long);
-// public: class c_list_item_widget * c_cui_component::get_last_child_of_type<class c_list_item_widget>(void) const;
-// class c_cui_component * cui_component_create<class c_scroll_list_widget>(void);
-// class c_cui_component * cui_component_clone<class c_scroll_list_widget>(class c_cui_component const *);
+long c_scroll_list_widget::get_child_list_item_count(void) const
+{
+    return c_list_widget::get_child_list_item_count() - (get_manual_mode() ? 0 : 1);
+}
 
-//public: c_scroll_list_widget::c_scroll_list_widget(void)
-//{
-//    mangled_ppc("??0c_scroll_list_widget@@QAA@XZ");
-//};
+float c_scroll_list_widget::get_row_initial_position(void)
+{
+    return (m_scroll_direction == _scroll_direction_increase && !get_manual_mode()) ? -m_scroll_position : 0.0f;
+}
 
-//protected: virtual bool c_scroll_list_widget::is_scrolling_locked(void)
-//{
-//    mangled_ppc("?is_scrolling_locked@c_scroll_list_widget@@MAA_NXZ");
-//};
+long c_scroll_list_widget::get_bound_index(long index)
+{
+    return ((m_scroll_direction == _scroll_direction_increase && !get_manual_mode()) ? -1 : 0) +
+        c_list_widget::get_bound_index(index);
+}
 
-//merged_84B83DC8
-//{
-//    mangled_ppc("merged_84B83DC8");
-//};
+void c_scroll_list_widget::do_update(c_cui_update_context * update_context)
+{
+    if (m_scroll_lock_time_remaining != NONE)
+    {
+        if (m_last_update_milliseconds != NONE)
+        {
+            m_scroll_lock_time_remaining -= update_context->get_milliseconds() - m_last_update_milliseconds;
+        }
+        m_last_update_milliseconds = update_context->get_milliseconds();
+        if (m_scroll_lock_time_remaining < 0)
+        {
+            m_scroll_lock_time_remaining = NONE;
+        }
+    }
+    c_list_widget::do_update(update_context);
+}
 
-//public: c_scroll_list_widget::c_scroll_list_widget(struct s_cui_component_description const *, class c_cui_object_property_table *)
-//{
-//    mangled_ppc("??0c_scroll_list_widget@@QAA@PBUs_cui_component_description@@PAVc_cui_object_property_table@@@Z");
-//};
+bool c_scroll_list_widget::is_input_next_page(e_event_type event_type, e_controller_component component)
+{
+    return false;
+}
 
-//public: c_scroll_list_widget::c_scroll_list_widget(struct s_cui_component_description const *, class c_cui_object_property_table *, unsigned long)
-//{
-//    mangled_ppc("??0c_scroll_list_widget@@QAA@PBUs_cui_component_description@@PAVc_cui_object_property_table@@K@Z");
-//};
+bool c_scroll_list_widget::is_input_prev_page(e_event_type event_type, e_controller_component component)
+{
+    return false;
+}
 
-//public: c_scroll_list_widget::c_scroll_list_widget(class c_scroll_list_widget const &)
-//{
-//    mangled_ppc("??0c_scroll_list_widget@@QAA@ABV0@@Z");
-//};
+void c_scroll_list_widget::on_top_item_increase(void)
+{
+    c_list_item_widget * first = get_first_child_of_type<c_list_item_widget>();
+    c_list_item_widget * last = get_last_child_of_type<c_list_item_widget>();
+    m_scroll_lock_time_remaining = int_max(0, m_scroll_lock_time_override);
 
-//public: virtual c_scroll_list_widget::~c_scroll_list_widget(void)
-//{
-//    mangled_ppc("??1c_scroll_list_widget@@UAA@XZ");
-//};
+    if (animation_enabled())
+    {
+        for (c_list_item_widget * item = get_first_child_of_type<c_list_item_widget>();
+             item != NULL;
+             item = get_next_child_of_type<c_list_item_widget>(item))
+        {
+            long stop_1;
+            long stop_2;
+            long play;
+            if (item == first)
+            {
+                stop_1 = k_scroll_list_anim_top_out;
+                stop_2 = k_scroll_list_anim_top_in;
+                play = k_scroll_list_anim_top_in;
+            }
+            else if (item == last)
+            {
+                stop_1 = k_scroll_list_anim_bottom_out;
+                stop_2 = k_scroll_list_anim_bottom_in;
+                play = k_scroll_list_anim_bottom_out;
+            }
+            else
+            {
+                stop_1 = k_scroll_list_anim_mid_up;
+                stop_2 = k_scroll_list_anim_mid_down;
+                play = k_scroll_list_anim_mid_up;
+            }
 
-//protected: virtual long c_scroll_list_widget::get_replicate_count(void)
-//{
-//    mangled_ppc("?get_replicate_count@c_scroll_list_widget@@MAAJXZ");
-//};
+            cui_component_stop_animation(item, stop_1, true);
+            cui_component_stop_animation(item, stop_2, true);
+            cui_component_start_animation(item, play, false, true, true);
 
-//protected: virtual long c_scroll_list_widget::get_child_list_item_count(void) const
-//{
-//    mangled_ppc("?get_child_list_item_count@c_scroll_list_widget@@MBAJXZ");
-//};
+            if (m_scroll_lock_time_override == NONE)
+            {
+                m_scroll_lock_time_remaining = int_max<long>(
+                    m_scroll_lock_time_remaining,
+                    cui_component_get_animation_total_milliseconds(item, play, true));
+            }
+        }
+        m_scroll_lock_time_remaining = int_min<long>(m_scroll_lock_time_remaining, k_scroll_list_default_scroll_lock_time);
+        m_last_update_milliseconds = NONE;
+    }
 
-//protected: virtual float c_scroll_list_widget::get_row_initial_position(void)
-//{
-//    mangled_ppc("?get_row_initial_position@c_scroll_list_widget@@MAAMXZ");
-//};
+    m_scroll_direction = _scroll_direction_increase;
+}
 
-//protected: virtual long c_scroll_list_widget::get_bound_index(long)
-//{
-//    mangled_ppc("?get_bound_index@c_scroll_list_widget@@MAAJJ@Z");
-//};
+void c_scroll_list_widget::on_top_item_decrease(void)
+{
+    c_list_item_widget * first = get_first_child_of_type<c_list_item_widget>();
+    c_list_item_widget * last = get_last_child_of_type<c_list_item_widget>();
+    m_scroll_lock_time_remaining = int_max(0, m_scroll_lock_time_override);
 
-//protected: virtual void c_scroll_list_widget::do_update(class c_cui_update_context *)
-//{
-//    mangled_ppc("?do_update@c_scroll_list_widget@@MAAXPAVc_cui_update_context@@@Z");
-//};
+    for (c_list_item_widget * item = get_first_child_of_type<c_list_item_widget>();
+         item != NULL;
+         item = get_next_child_of_type<c_list_item_widget>(item))
+    {
+        if (animation_enabled())
+        {
+            long stop_1;
+            long stop_2;
+            long play;
+            if (item == first)
+            {
+                stop_1 = k_scroll_list_anim_top_out;
+                stop_2 = k_scroll_list_anim_top_in;
+                play = k_scroll_list_anim_top_out;
+            }
+            else if (item == last)
+            {
+                stop_1 = k_scroll_list_anim_bottom_out;
+                stop_2 = k_scroll_list_anim_bottom_in;
+                play = k_scroll_list_anim_bottom_in;
+            }
+            else
+            {
+                stop_1 = k_scroll_list_anim_mid_up;
+                stop_2 = k_scroll_list_anim_mid_down;
+                play = k_scroll_list_anim_mid_down;
+            }
 
-//protected: virtual bool c_scroll_list_widget::is_input_next_page(enum e_event_type, enum e_controller_component)
-//{
-//    mangled_ppc("?is_input_next_page@c_scroll_list_widget@@MAA_NW4e_event_type@@W4e_controller_component@@@Z");
-//};
+            cui_component_stop_animation(item, stop_1, true);
+            cui_component_stop_animation(item, stop_2, true);
+            cui_component_start_animation(item, play, false, true, true);
 
-//protected: virtual bool c_scroll_list_widget::is_input_prev_page(enum e_event_type, enum e_controller_component)
-//{
-//    mangled_ppc("?is_input_prev_page@c_scroll_list_widget@@MAA_NW4e_event_type@@W4e_controller_component@@@Z");
-//};
+            if (m_scroll_lock_time_override == NONE)
+            {
+                m_scroll_lock_time_remaining = int_max<long>(
+                    m_scroll_lock_time_remaining,
+                    cui_component_get_animation_total_milliseconds(item, play, true));
+            }
+        }
+        m_scroll_lock_time_remaining = int_min<long>(m_scroll_lock_time_remaining, k_scroll_list_default_scroll_lock_time);
+        m_last_update_milliseconds = NONE;
+    }
 
-//protected: virtual void c_scroll_list_widget::on_top_item_increase(void)
-//{
-//    mangled_ppc("?on_top_item_increase@c_scroll_list_widget@@MAAXXZ");
-//};
-
-//protected: virtual void c_scroll_list_widget::on_top_item_decrease(void)
-//{
-//    mangled_ppc("?on_top_item_decrease@c_scroll_list_widget@@MAAXXZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_scroll_list_widget, long, long & (c_scroll_list_widget::get_scroll_lock_time_override::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_scroll_list_widget@@J$1?get_scroll_lock_time_override@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: long c_scroll_list_widget::get_scroll_lock_time_override(void) const
-//{
-//    mangled_ppc("?get_scroll_lock_time_override@c_scroll_list_widget@@QBAJXZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_scroll_list_widget, long, void & (c_scroll_list_widget::set_scroll_lock_time_override::*)(long)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_scroll_list_widget@@J$1?set_scroll_lock_time_override@1@QAAXJ@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_scroll_list_widget::set_scroll_lock_time_override(long)
-//{
-//    mangled_ppc("?set_scroll_lock_time_override@c_scroll_list_widget@@QAAXJ@Z");
-//};
-
-//public: class c_list_item_widget * c_cui_component::get_last_child_of_type<class c_list_item_widget>(void) const
-//{
-//    mangled_ppc("??$get_last_child_of_type@Vc_list_item_widget@@@c_cui_component@@QBAPAVc_list_item_widget@@XZ");
-//};
-
-//class c_cui_component * cui_component_create<class c_scroll_list_widget>(void)
-//{
-//    mangled_ppc("??$cui_component_create@Vc_scroll_list_widget@@@@YAPAVc_cui_component@@XZ");
-//};
-
-//class c_cui_component * cui_component_clone<class c_scroll_list_widget>(class c_cui_component const *)
-//{
-//    mangled_ppc("??$cui_component_clone@Vc_scroll_list_widget@@@@YAPAVc_cui_component@@PBV0@@Z");
-//};
-
+    m_scroll_direction = _scroll_direction_decrease;
+}

@@ -1,0 +1,418 @@
+{
+  "cluster": "matchmaking_options_list_data_component",
+  "description": "Wave 16 mechanical mega-batch: source/interfacelib/matchmaking_options_list_data_component.cpp (58 funcs, 6476B .text)",
+  "tus": [
+    "src/source/interfacelib/matchmaking_options_list_data_component.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/matchmaking_options_list_data_component.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_matchmaking_options_list_data_component",
+      "symbol": "??0c_matchmaking_options_list_data_component@@QAA@XZ",
+      "rva": "0x84AE52C8",
+      "size_bytes": 88,
+      "tu_file": "src/source/interfacelib/matchmaking_options_list_data_component.cpp"
+    },
+    {
+      "name": "merged_84AE5320",
+      "symbol": "merged_84AE5320",
+      "rva": "0x84AE5320",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/matchmaking_options_list_data_component.cpp"
+    },
+    {
+      "name": "1c_matchmaking_options_list_data_component",
+      "symbol": "??1c_matchmaking_options_list_data_component@@UAA@XZ",
+      "rva": "0x84AE5368",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/matchmaking_options_list_data_component.cpp"
+    },
+    {
+      "name": "0c_matchmaking_options_list_data_component",
+      "symbol": "??0c_matchmaking_options_list_data_component@@QAA@ABV0@@Z",
+      "rva": "0x84AE5390",
+      "size_bytes": 68,
+      "tu_file": "src/source/interfacelib/matchmaking_options_list_data_component.cpp"
+    },
+    {
+      "name": "get_social_motivation_count@c_matchmaking_options_list_data_component",
+      "symbol": "?get_social_motivation_count@c_matchmaking_options_list_data_component@@QBAJXZ",
+      "rva": "0x84AE53D8",
+      "size_bytes": 12,
+      "tu_file": "src/source/interfacelib/matchmaking_options_list_data_component.cpp"
+    },
+    {
+      "name": "get_social_motivation_name@c_matchmaking_options_list_data_component",
+      "symbol": "?get_social_motivation_name@c_matchmaking_options_list_data_component@@QBA?AVc_cui_string_id@@J@Z",
+      "rva": "0x84AE53E8",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/matchmaking_options_list_data_component.cpp"
+    },
+    {
+      "name": "get_social_motivation@c_matchmaking_options_list_data_component",
+      "symbol": "?get_social_motivation@c_matchmaking_options_list_data_component@@QBAMJ@Z",
+      "rva": "0x84AE5430",
+      "size_bytes": 36,
+      "tu_file": "src/source/interfacelib/matchmaking_options_list_data_component.cpp"
+    },
+    {
+      "name": "get_initial_social_motivation_index@c_matchmaking_options_list_data_component",
+      "symbol": "?get_initial_social_motivation_index@c_matchmaking_options_list_data_component@@QBAJXZ",
+      "rva": "0x84AE5458",
+      "size_bytes": 176,
+      "tu_file": "src/source/interfacelib/matchmaking_options_list_data_component.cpp"
+    },
+    {
+      "name": "get_social_motivation_name_for_value@c_matchmaking_options_list_data_component",
+      "symbol": "?get_social_motivation_name_for_value@c_matchmaking_options_list_data_component@@SAJM@Z",
+      "rva": "0x84AE5508",
+      "size_bytes": 124,
+      "tu_file": "src/source/interfacelib/matchmaking_options_list_data_component.cpp"
+    },
+    {
+      "name": "get_social_tone_count@c_matchmaking_options_list_data_component",
+      "symbol": "?get_social_tone_count@c_matchmaking_options_list_data_component@@QBAJXZ",
+      "rva": "0x84AE5588",
+      "size_bytes": 12,
+      "tu_file": "src/source/interfacelib/matchmaking_options_list_data_component.cpp"
+    },
+    {
+      "name": "get_social_tone_name@c_matchmaking_options_list_data_component",
+      "symbol": "?get_social_tone_name@c_matchmaking_options_list_data_component@@QBA?AVc_cui_string_id@@J@Z",
+      "rva": "0x84AE5598",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/matchmaking_options_list_data_component.cpp"
+    },
+    {
+      "name": "get_social_tone@c_matchmaking_options_list_data_component",
+      "symbol": "?get_social_tone@c_matchmaking_options_list_data_component@@QBAMJ@Z",
+      "rva": "0x84AE55E0",
+      "size_bytes": 36,
+      "tu_file": "src/source/interfacelib/matchmaking_options_list_data_component.cpp"
+    },
+    {
+      "name": "get_initial_social_tone_index@c_matchmaking_options_list_data_component",
+      "symbol": "?get_initial_social_tone_index@c_matchmaking_options_list_data_component@@QBAJXZ",
+      "rva": "0x84AE5608",
+      "size_bytes": 176,
+      "tu_file": "src/source/interfacelib/matchmaking_options_list_data_component.cpp"
+    },
+    {
+      "name": "get_social_tone_name_for_value@c_matchmaking_options_list_data_component",
+      "symbol": "?get_social_tone_name_for_value@c_matchmaking_options_list_data_component@@SAJM@Z",
+      "rva": "0x84AE56B8",
+      "size_bytes": 124,
+      "tu_file": "src/source/interfacelib/matchmaking_options_list_data_component.cpp"
+    },
+    {
+      "name": "get_social_chattiness_count@c_matchmaking_options_list_data_component",
+      "symbol": "?get_social_chattiness_count@c_matchmaking_options_list_data_component@@QBAJXZ",
+      "rva": "0x84AE5738",
+      "size_bytes": 12,
+      "tu_file": "src/source/interfacelib/matchmaking_options_list_data_component.cpp"
+    },
+    {
+      "name": "get_social_chattiness_name@c_matchmaking_options_list_data_component",
+      "symbol": "?get_social_chattiness_name@c_matchmaking_options_list_data_component@@QBA?AVc_cui_string_id@@J@Z",
+      "rva": "0x84AE5748",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/matchmaking_options_list_data_component.cpp"
+    },
+    {
+      "name": "get_social_chattiness@c_matchmaking_options_list_data_component",
+      "symbol": "?get_social_chattiness@c_matchmaking_options_list_data_component@@QBAMJ@Z",
+      "rva": "0x84AE5790",
+      "size_bytes": 36,
+      "tu_file": "src/source/interfacelib/matchmaking_options_list_data_component.cpp"
+    },
+    {
+      "name": "get_initial_social_chattiness_index@c_matchmaking_options_list_data_component",
+      "symbol": "?get_initial_social_chattiness_index@c_matchmaking_options_list_data_component@@QBAJXZ",
+      "rva": "0x84AE57B8",
+      "size_bytes": 176,
+      "tu_file": "src/source/interfacelib/matchmaking_options_list_data_component.cpp"
+    },
+    {
+      "name": "get_social_chattiness_name_for_value@c_matchmaking_options_list_data_component",
+      "symbol": "?get_social_chattiness_name_for_value@c_matchmaking_options_list_data_component@@SAJM@Z",
+      "rva": "0x84AE5868",
+      "size_bytes": 124,
+      "tu_file": "src/source/interfacelib/matchmaking_options_list_data_component.cpp"
+    },
+    {
+      "name": "get_social_teamwork_count@c_matchmaking_options_list_data_component",
+      "symbol": "?get_social_teamwork_count@c_matchmaking_options_list_data_component@@QBAJXZ",
+      "rva": "0x84AE58E8",
+      "size_bytes": 12,
+      "tu_file": "src/source/interfacelib/matchmaking_options_list_data_component.cpp"
+    },
+    {
+      "name": "get_social_teamwork_name@c_matchmaking_options_list_data_component",
+      "symbol": "?get_social_teamwork_name@c_matchmaking_options_list_data_component@@QBA?AVc_cui_string_id@@J@Z",
+      "rva": "0x84AE58F8",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/matchmaking_options_list_data_component.cpp"
+    },
+    {
+      "name": "get_social_teamwork@c_matchmaking_options_list_data_component",
+      "symbol": "?get_social_teamwork@c_matchmaking_options_list_data_component@@QBAMJ@Z",
+      "rva": "0x84AE5940",
+      "size_bytes": 36,
+      "tu_file": "src/source/interfacelib/matchmaking_options_list_data_component.cpp"
+    },
+    {
+      "name": "get_initial_social_teamwork_index@c_matchmaking_options_list_data_component",
+      "symbol": "?get_initial_social_teamwork_index@c_matchmaking_options_list_data_component@@QBAJXZ",
+      "rva": "0x84AE5968",
+      "size_bytes": 176,
+      "tu_file": "src/source/interfacelib/matchmaking_options_list_data_component.cpp"
+    },
+    {
+      "name": "get_social_teamwork_name_for_value@c_matchmaking_options_list_data_component",
+      "symbol": "?get_social_teamwork_name_for_value@c_matchmaking_options_list_data_component@@SAJM@Z",
+      "rva": "0x84AE5A18",
+      "size_bytes": 124,
+      "tu_file": "src/source/interfacelib/matchmaking_options_list_data_component.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_matchmaking_options_list_data_component",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_matchmaking_options_list_data_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84AE5A98",
+      "size_bytes": 12,
+      "tu_file": "src/source/interfacelib/matchmaking_options_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_matchmaking_options_list_data_component",
+      "symbol": "??$cui_component_create@Vc_matchmaking_options_list_data_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84AE5AA8",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/matchmaking_options_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_component_clone@Vc_matchmaking_options_list_data_component",
+      "symbol": "??$cui_component_clone@Vc_matchmaking_options_list_data_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84AE5B08",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/matchmaking_options_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_matchmaking_options_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_matchmaking_options_list_data_component@@J$1?get_social_motivation_count@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AE5B70",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/matchmaking_options_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_object_component_get_property_element_count@Vc_matchmaking_options_list_data_component",
+      "symbol": "??$cui_object_component_get_property_element_count@Vc_matchmaking_options_list_data_component@@$1?get_social_motivation_count@1@QBAJXZ@@YAJPBX@Z",
+      "rva": "0x84AE5BB8",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/matchmaking_options_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_matchmaking_options_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_matchmaking_options_list_data_component@@Vc_cui_string_id@@$1?get_social_motivation_count@1@QBAJXZ$1?get_social_motivation_name@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AE5BE8",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/matchmaking_options_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_matchmaking_options_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_matchmaking_options_list_data_component@@M$1?get_social_motivation_count@1@QBAJXZ$1?get_social_motivation@1@QBAMJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AE5C70",
+      "size_bytes": 128,
+      "tu_file": "src/source/interfacelib/matchmaking_options_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_matchmaking_options_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_matchmaking_options_list_data_component@@J$1?get_initial_social_motivation_index@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AE5CF0",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/matchmaking_options_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_matchmaking_options_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_matchmaking_options_list_data_component@@J$1?get_social_tone_count@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AE5D38",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/matchmaking_options_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_object_component_get_property_element_count@Vc_matchmaking_options_list_data_component",
+      "symbol": "??$cui_object_component_get_property_element_count@Vc_matchmaking_options_list_data_component@@$1?get_social_tone_count@1@QBAJXZ@@YAJPBX@Z",
+      "rva": "0x84AE5D80",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/matchmaking_options_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_matchmaking_options_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_matchmaking_options_list_data_component@@Vc_cui_string_id@@$1?get_social_tone_count@1@QBAJXZ$1?get_social_tone_name@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AE5DB0",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/matchmaking_options_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_matchmaking_options_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_matchmaking_options_list_data_component@@M$1?get_social_tone_count@1@QBAJXZ$1?get_social_tone@1@QBAMJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AE5E38",
+      "size_bytes": 128,
+      "tu_file": "src/source/interfacelib/matchmaking_options_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_matchmaking_options_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_matchmaking_options_list_data_component@@J$1?get_initial_social_tone_index@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AE5EB8",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/matchmaking_options_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_matchmaking_options_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_matchmaking_options_list_data_component@@J$1?get_social_chattiness_count@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AE5F00",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/matchmaking_options_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_object_component_get_property_element_count@Vc_matchmaking_options_list_data_component",
+      "symbol": "??$cui_object_component_get_property_element_count@Vc_matchmaking_options_list_data_component@@$1?get_social_chattiness_count@1@QBAJXZ@@YAJPBX@Z",
+      "rva": "0x84AE5F48",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/matchmaking_options_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_matchmaking_options_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_matchmaking_options_list_data_component@@Vc_cui_string_id@@$1?get_social_chattiness_count@1@QBAJXZ$1?get_social_chattiness_name@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AE5F78",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/matchmaking_options_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_matchmaking_options_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_matchmaking_options_list_data_component@@M$1?get_social_chattiness_count@1@QBAJXZ$1?get_social_chattiness@1@QBAMJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AE6000",
+      "size_bytes": 128,
+      "tu_file": "src/source/interfacelib/matchmaking_options_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_matchmaking_options_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_matchmaking_options_list_data_component@@J$1?get_initial_social_chattiness_index@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AE6080",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/matchmaking_options_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_matchmaking_options_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_matchmaking_options_list_data_component@@J$1?get_social_teamwork_count@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AE60C8",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/matchmaking_options_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_object_component_get_property_element_count@Vc_matchmaking_options_list_data_component",
+      "symbol": "??$cui_object_component_get_property_element_count@Vc_matchmaking_options_list_data_component@@$1?get_social_teamwork_count@1@QBAJXZ@@YAJPBX@Z",
+      "rva": "0x84AE6110",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/matchmaking_options_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_matchmaking_options_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_matchmaking_options_list_data_component@@Vc_cui_string_id@@$1?get_social_teamwork_count@1@QBAJXZ$1?get_social_teamwork_name@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AE6140",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/matchmaking_options_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_matchmaking_options_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_matchmaking_options_list_data_component@@M$1?get_social_teamwork_count@1@QBAJXZ$1?get_social_teamwork@1@QBAMJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AE61C8",
+      "size_bytes": 128,
+      "tu_file": "src/source/interfacelib/matchmaking_options_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_matchmaking_options_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_matchmaking_options_list_data_component@@J$1?get_initial_social_teamwork_index@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AE6248",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/matchmaking_options_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x850A1908",
+      "size_bytes": 156,
+      "tu_file": "src/source/interfacelib/matchmaking_options_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x850A19A8",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/matchmaking_options_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x850A19D8",
+      "size_bytes": 476,
+      "tu_file": "src/source/interfacelib/matchmaking_options_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x850A1BB8",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/matchmaking_options_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x850A1BD0",
+      "size_bytes": 892,
+      "tu_file": "src/source/interfacelib/matchmaking_options_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x850A1F50",
+      "size_bytes": 300,
+      "tu_file": "src/source/interfacelib/matchmaking_options_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x850A2080",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/matchmaking_options_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x850A2098",
+      "size_bytes": 108,
+      "tu_file": "src/source/interfacelib/matchmaking_options_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x850A2108",
+      "size_bytes": 200,
+      "tu_file": "src/source/interfacelib/matchmaking_options_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x850A21D0",
+      "size_bytes": 224,
+      "tu_file": "src/source/interfacelib/matchmaking_options_list_data_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_matchmaking_options_list_data_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_matchmaking_options_list_data_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x850A22B0",
+      "size_bytes": 52,
+      "tu_file": "src/source/interfacelib/matchmaking_options_list_data_component.cpp"
+    }
+  ]
+}

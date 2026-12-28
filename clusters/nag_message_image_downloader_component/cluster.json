@@ -1,0 +1,244 @@
+{
+  "cluster": "nag_message_image_downloader_component",
+  "description": "Wave 16 mechanical mega-batch: source/interfacelib/nag_message_image_downloader_component.cpp (33 funcs, 4644B .text)",
+  "tus": [
+    "src/source/interfacelib/nag_message_image_downloader_component.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/image_downloader_component_base.h",
+    "src/source/interfacelib/nag_message_image_downloader_component.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_nag_message_image_downloader_component",
+      "symbol": "??0c_nag_message_image_downloader_component@@QAA@XZ",
+      "rva": "0x84B08840",
+      "size_bytes": 200,
+      "tu_file": "src/source/interfacelib/nag_message_image_downloader_component.cpp"
+    },
+    {
+      "name": "merged_84B08908",
+      "symbol": "merged_84B08908",
+      "rva": "0x84B08908",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/nag_message_image_downloader_component.cpp"
+    },
+    {
+      "name": "1c_nag_message_image_downloader_component",
+      "symbol": "??1c_nag_message_image_downloader_component@@UAA@XZ",
+      "rva": "0x84B08950",
+      "size_bytes": 52,
+      "tu_file": "src/source/interfacelib/nag_message_image_downloader_component.cpp"
+    },
+    {
+      "name": "1c_image_downloader_component_base",
+      "symbol": "??1c_image_downloader_component_base@@UAA@XZ",
+      "rva": "0x84B08988",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/nag_message_image_downloader_component.cpp"
+    },
+    {
+      "name": "do_initialize@c_nag_message_image_downloader_component",
+      "symbol": "?do_initialize@c_nag_message_image_downloader_component@@MAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x84B089B0",
+      "size_bytes": 236,
+      "tu_file": "src/source/interfacelib/nag_message_image_downloader_component.cpp"
+    },
+    {
+      "name": "do_update@c_nag_message_image_downloader_component",
+      "symbol": "?do_update@c_nag_message_image_downloader_component@@MAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x84B08AA0",
+      "size_bytes": 280,
+      "tu_file": "src/source/interfacelib/nag_message_image_downloader_component.cpp"
+    },
+    {
+      "name": "get_image_data@c_nag_message_image_downloader_component",
+      "symbol": "?get_image_data@c_nag_message_image_downloader_component@@UAA_NPAPBDPAJ@Z",
+      "rva": "0x84B08BB8",
+      "size_bytes": 192,
+      "tu_file": "src/source/interfacelib/nag_message_image_downloader_component.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_nag_message_image_downloader_component",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_nag_message_image_downloader_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84B08C78",
+      "size_bytes": 12,
+      "tu_file": "src/source/interfacelib/nag_message_image_downloader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_nag_message_image_downloader_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_nag_message_image_downloader_component@@J$1?get_nag_message_id@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B08C88",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/nag_message_image_downloader_component.cpp"
+    },
+    {
+      "name": "get_nag_message_id@c_nag_message_image_downloader_component",
+      "symbol": "?get_nag_message_id@c_nag_message_image_downloader_component@@QBAJXZ",
+      "rva": "0x84B08CD0",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/nag_message_image_downloader_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_nag_message_image_downloader_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_nag_message_image_downloader_component@@J$1?set_nag_message_id@1@QAAXJ@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B08CE8",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/nag_message_image_downloader_component.cpp"
+    },
+    {
+      "name": "set_nag_message_id@c_nag_message_image_downloader_component",
+      "symbol": "?set_nag_message_id@c_nag_message_image_downloader_component@@QAAXJ@Z",
+      "rva": "0x84B08D50",
+      "size_bytes": 32,
+      "tu_file": "src/source/interfacelib/nag_message_image_downloader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_nag_message_image_downloader_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_nag_message_image_downloader_component@@_N$1?get_is_global_nag_message@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B08D70",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/nag_message_image_downloader_component.cpp"
+    },
+    {
+      "name": "get_is_global_nag_message@c_nag_message_image_downloader_component",
+      "symbol": "?get_is_global_nag_message@c_nag_message_image_downloader_component@@QBA_NXZ",
+      "rva": "0x84B08DB8",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/nag_message_image_downloader_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_nag_message_image_downloader_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_nag_message_image_downloader_component@@_N$1?set_is_global_nag_message@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B08DD0",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/nag_message_image_downloader_component.cpp"
+    },
+    {
+      "name": "set_is_global_nag_message@c_nag_message_image_downloader_component",
+      "symbol": "?set_is_global_nag_message@c_nag_message_image_downloader_component@@QAAX_N@Z",
+      "rva": "0x84B08E38",
+      "size_bytes": 32,
+      "tu_file": "src/source/interfacelib/nag_message_image_downloader_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_nag_message_image_downloader_component",
+      "symbol": "??$cui_component_create@Vc_nag_message_image_downloader_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84B08E58",
+      "size_bytes": 100,
+      "tu_file": "src/source/interfacelib/nag_message_image_downloader_component.cpp"
+    },
+    {
+      "name": "$cui_component_clone@Vc_nag_message_image_downloader_component",
+      "symbol": "??$cui_component_clone@Vc_nag_message_image_downloader_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84B08EC0",
+      "size_bytes": 108,
+      "tu_file": "src/source/interfacelib/nag_message_image_downloader_component.cpp"
+    },
+    {
+      "name": "0c_nag_message_image_downloader_component",
+      "symbol": "??0c_nag_message_image_downloader_component@@QAA@ABV0@@Z",
+      "rva": "0x84B08F30",
+      "size_bytes": 248,
+      "tu_file": "src/source/interfacelib/nag_message_image_downloader_component.cpp"
+    },
+    {
+      "name": "0c_image_downloader_component_base",
+      "symbol": "??0c_image_downloader_component_base@@QAA@ABV0@@Z",
+      "rva": "0x84B09028",
+      "size_bytes": 68,
+      "tu_file": "src/source/interfacelib/nag_message_image_downloader_component.cpp"
+    },
+    {
+      "name": "0?$c_http_stored_buffer_downloader@$0BJAAA",
+      "symbol": "??0?$c_http_stored_buffer_downloader@$0BJAAA@@@QAA@ABV0@@Z",
+      "rva": "0x84B09070",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/nag_message_image_downloader_component.cpp"
+    },
+    {
+      "name": "merged_84B090D0",
+      "symbol": "merged_84B090D0",
+      "rva": "0x84B090D0",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/nag_message_image_downloader_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x850A7338",
+      "size_bytes": 156,
+      "tu_file": "src/source/interfacelib/nag_message_image_downloader_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x850A73D8",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/nag_message_image_downloader_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x850A7408",
+      "size_bytes": 476,
+      "tu_file": "src/source/interfacelib/nag_message_image_downloader_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x850A75E8",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/nag_message_image_downloader_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x850A7600",
+      "size_bytes": 892,
+      "tu_file": "src/source/interfacelib/nag_message_image_downloader_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x850A7980",
+      "size_bytes": 300,
+      "tu_file": "src/source/interfacelib/nag_message_image_downloader_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x850A7AB0",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/nag_message_image_downloader_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x850A7AC8",
+      "size_bytes": 108,
+      "tu_file": "src/source/interfacelib/nag_message_image_downloader_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x850A7B38",
+      "size_bytes": 200,
+      "tu_file": "src/source/interfacelib/nag_message_image_downloader_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_component_description@Vc_nag_message_image_downloader_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_component_description@Vc_nag_message_image_downloader_component@@@@0Us_cui_component_description@@B@@YAXXZ",
+      "rva": "0x850A7C00",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/nag_message_image_downloader_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_nag_message_image_downloader_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_nag_message_image_downloader_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x850A7C88",
+      "size_bytes": 52,
+      "tu_file": "src/source/interfacelib/nag_message_image_downloader_component.cpp"
+    }
+  ]
+}

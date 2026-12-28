@@ -5,6 +5,7 @@
 /* ---------- headers */
 
 #include "omaha\cseries\cseries.h"
+#include "omaha\interface\components\team_utilities.h"
 #include "omaha\interface\cui\cui_object_component.h"
 
 /* ---------- constants */
@@ -45,6 +46,32 @@ public:
     long get_item_count(void) const;
     c_player const * get_player(long item_index) const;
     c_header const * get_header(long item_index) const;
+    c_team_switch_request_manager * get_team_switch_requestor(void);
+    e_multiplayer_team get_controller_desired_team(e_controller_index controller_index) const;
+    bool request_controller_team_switch_prev(e_controller_index controller_index)
+    {
+        e_multiplayer_team desired_team = get_controller_desired_team(controller_index);
+        bool result = false;
+        if (desired_team != _multiplayer_team_none)
+        {
+            result = m_team_switch_requestor.request_team_switch_prev(controller_index, get_milliseconds(), desired_team);
+        }
+        return result;
+    }
+    bool request_controller_team_switch_next(e_controller_index controller_index)
+    {
+        e_multiplayer_team desired_team = get_controller_desired_team(controller_index);
+        bool result = false;
+        if (desired_team != _multiplayer_team_none)
+        {
+            result = m_team_switch_requestor.request_team_switch_next(controller_index, get_milliseconds(), desired_team);
+        }
+        return result;
+    }
+
+private:
+    unsigned char m_pad_38[0x48 - 0x38];
+    c_team_switch_request_manager m_team_switch_requestor; // 0x48
 };
 
 /* ---------- prototypes */

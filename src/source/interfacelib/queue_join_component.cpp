@@ -1,8 +1,24 @@
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\interfacelib\\queue_join_component.cpp"
+
 /* ---------- headers */
 
 #include "interfacelib\queue_join_component.h"
 
+#include "omaha\game\player_configuration.h"
+#include "omaha\input\controllers.h"
+#include "omaha\interface\cui\cui_component_description.h"
+#include "omaha\interface\cui\properties\cui_player_configuration_ptr_property.h"
+#include "omaha\interface\cui\properties\cui_qword_property.h"
+#include "omaha\networking\logic\network_active_roster_join_manager.h"
+#include "omaha\networking\session\network_session_parameter_types.h"
+
 /* ---------- constants */
+
+enum
+{
+    k_queue_join_component_type_name = 0x00100110,
+    k_queue_join_component_category = 9,
+};
 
 /* ---------- definitions */
 
@@ -10,109 +26,87 @@
 
 /* ---------- globals */
 
+static s_cui_object_property_table_entry g_queue_join_component_properties[] =
+{
+    {
+        { 0x000E06BC, _cui_property_type_qword, 3, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_queue_join_component, unsigned __int64, &c_queue_join_component::get_xuid>,
+        cui_set_scalar_property_by_value<c_queue_join_component, unsigned __int64, &c_queue_join_component::set_xuid>,
+    },
+    {
+        { 0x000E049D, _cui_property_type_player_configuration_ptr, 1, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_queue_join_component, s_player_configuration const *, &c_queue_join_component::get_player_configuration>,
+        cui_set_scalar_property_by_value<c_queue_join_component, s_player_configuration const *, &c_queue_join_component::set_player_configuration>,
+    },
+};
+
+s_cui_component_description const c_cui_class_component_description<c_queue_join_component>::g_instance =
+{
+    const_cast<s_cui_component_description *>(c_cui_class_component_description<c_event_handler_component>::get()),
+    k_queue_join_component_type_name,
+    k_queue_join_component_category,
+    cui_component_create<c_queue_join_component>,
+    cui_component_clone<c_queue_join_component>,
+    cui_component_destroy,
+};
+
+c_cui_object_property_table c_cui_class_property_table<c_queue_join_component>::g_instance(
+    c_cui_class_property_table<c_event_handler_component>::get_instance(),
+    g_queue_join_component_properties,
+    sizeof(g_queue_join_component_properties) / sizeof(g_queue_join_component_properties[0]));
+
 /* ---------- public code */
+
+c_queue_join_component::c_queue_join_component(void) :
+    c_event_handler_component(
+        c_cui_class_component_description<c_queue_join_component>::get(),
+        c_cui_class_property_table<c_queue_join_component>::get_instance()),
+    m_xuid(0),
+    m_gamertag()
+{
+}
+
+c_queue_join_component::c_queue_join_component(c_queue_join_component const & other) :
+    c_event_handler_component(other),
+    m_xuid(other.m_xuid),
+    m_gamertag(other.m_gamertag)
+{
+}
+
+unsigned __int64 c_queue_join_component::get_xuid(void) const
+{
+    return m_xuid;
+}
+
+void c_queue_join_component::set_xuid(unsigned __int64 xuid)
+{
+    m_xuid = xuid;
+}
+
+s_player_configuration const * c_queue_join_component::get_player_configuration(void) const
+{
+    return NULL;
+}
+
+void c_queue_join_component::set_player_configuration(s_player_configuration const * player_configuration)
+{
+    if (player_configuration != NULL)
+    {
+        m_xuid = player_configuration->client.player_xuid;
+        m_gamertag.set(player_configuration->host.name);
+    }
+}
 
 /* ---------- private code */
 
-/* ---------- reverse engineering */
-
-// private: static struct s_cui_component_description const c_cui_class_component_description<class c_queue_join_component>::g_instance; // "?g_instance@?$c_cui_class_component_description@Vc_queue_join_component@@@@0Us_cui_component_description@@B"
-// private: static class c_cui_object_property_table c_cui_class_property_table<class c_queue_join_component>::g_instance; // "?g_instance@?$c_cui_class_property_table@Vc_queue_join_component@@@@0Vc_cui_object_property_table@@A"
-
-// public: c_queue_join_component::c_queue_join_component(void);
-// merged_84B5A230;
-// public: virtual c_queue_join_component::~c_queue_join_component(void);
-// protected: virtual void c_queue_join_component::do_handle_event(class c_cui_update_context *, class c_event_component *);
-// public: static class c_cui_object_property_table * c_cui_class_property_table<class c_queue_join_component>::get_instance(void);
-// bool cui_get_scalar_property_by_return_value<class c_queue_join_component, unsigned __int64, unsigned __int64& (c_queue_join_component::get_xuid::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: unsigned __int64 c_queue_join_component::get_xuid(void) const;
-// bool cui_set_scalar_property_by_value<class c_queue_join_component, unsigned __int64, void & (c_queue_join_component::set_xuid::*)(unsigned __int64)>(void *, long, struct s_cui_property_value const *);
-// public: void c_queue_join_component::set_xuid(unsigned __int64);
-// bool cui_get_scalar_property_by_return_value<class c_queue_join_component, struct s_player_configuration const *, struct s_player_configuration const *& (c_queue_join_component::get_player_configuration::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: struct s_player_configuration const * c_queue_join_component::get_player_configuration(void) const;
-// bool cui_set_scalar_property_by_value<class c_queue_join_component, struct s_player_configuration const *, void & (c_queue_join_component::set_player_configuration::*)(struct s_player_configuration const *)>(void *, long, struct s_cui_property_value const *);
-// public: void c_queue_join_component::set_player_configuration(struct s_player_configuration const *);
-// class c_cui_component * cui_component_create<class c_queue_join_component>(void);
-// class c_cui_component * cui_component_clone<class c_queue_join_component>(class c_cui_component const *);
-// public: c_queue_join_component::c_queue_join_component(class c_queue_join_component const &);
-
-//public: c_queue_join_component::c_queue_join_component(void)
-//{
-//    mangled_ppc("??0c_queue_join_component@@QAA@XZ");
-//};
-
-//merged_84B5A230
-//{
-//    mangled_ppc("merged_84B5A230");
-//};
-
-//public: virtual c_queue_join_component::~c_queue_join_component(void)
-//{
-//    mangled_ppc("??1c_queue_join_component@@UAA@XZ");
-//};
-
-//protected: virtual void c_queue_join_component::do_handle_event(class c_cui_update_context *, class c_event_component *)
-//{
-//    mangled_ppc("?do_handle_event@c_queue_join_component@@MAAXPAVc_cui_update_context@@PAVc_event_component@@@Z");
-//};
-
-//public: static class c_cui_object_property_table * c_cui_class_property_table<class c_queue_join_component>::get_instance(void)
-//{
-//    mangled_ppc("?get_instance@?$c_cui_class_property_table@Vc_queue_join_component@@@@SAPAVc_cui_object_property_table@@XZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_queue_join_component, unsigned __int64, unsigned __int64& (c_queue_join_component::get_xuid::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_queue_join_component@@_K$1?get_xuid@1@QBA_KXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: unsigned __int64 c_queue_join_component::get_xuid(void) const
-//{
-//    mangled_ppc("?get_xuid@c_queue_join_component@@QBA_KXZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_queue_join_component, unsigned __int64, void & (c_queue_join_component::set_xuid::*)(unsigned __int64)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_queue_join_component@@_K$1?set_xuid@1@QAAX_K@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_queue_join_component::set_xuid(unsigned __int64)
-//{
-//    mangled_ppc("?set_xuid@c_queue_join_component@@QAAX_K@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_queue_join_component, struct s_player_configuration const *, struct s_player_configuration const *& (c_queue_join_component::get_player_configuration::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_queue_join_component@@PBUs_player_configuration@@$1?get_player_configuration@1@QBAPBU2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: struct s_player_configuration const * c_queue_join_component::get_player_configuration(void) const
-//{
-//    mangled_ppc("?get_player_configuration@c_queue_join_component@@QBAPBUs_player_configuration@@XZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_queue_join_component, struct s_player_configuration const *, void & (c_queue_join_component::set_player_configuration::*)(struct s_player_configuration const *)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_queue_join_component@@PBUs_player_configuration@@$1?set_player_configuration@1@QAAXPBU2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_queue_join_component::set_player_configuration(struct s_player_configuration const *)
-//{
-//    mangled_ppc("?set_player_configuration@c_queue_join_component@@QAAXPBUs_player_configuration@@@Z");
-//};
-
-//class c_cui_component * cui_component_create<class c_queue_join_component>(void)
-//{
-//    mangled_ppc("??$cui_component_create@Vc_queue_join_component@@@@YAPAVc_cui_component@@XZ");
-//};
-
-//class c_cui_component * cui_component_clone<class c_queue_join_component>(class c_cui_component const *)
-//{
-//    mangled_ppc("??$cui_component_clone@Vc_queue_join_component@@@@YAPAVc_cui_component@@PBV0@@Z");
-//};
-
-//public: c_queue_join_component::c_queue_join_component(class c_queue_join_component const &)
-//{
-//    mangled_ppc("??0c_queue_join_component@@QAA@ABV0@@Z");
-//};
-
+void c_queue_join_component::do_handle_event(c_cui_update_context * update_context, c_event_component * event)
+{
+    if (get_mode() == _cui_component_mode_running)
+    {
+        c_static_string<16> gamertag;
+        gamertag.set_wchar(m_gamertag.get_string());
+        network_active_roster_outgoing_join_request_set(&m_xuid, &gamertag);
+    }
+}

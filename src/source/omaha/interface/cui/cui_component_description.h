@@ -107,5 +107,17 @@ t_component * c_cui_component::get_first_child_of_type(void) const
     return static_cast<t_component *>(get_first_child_of_type(c_cui_class_component_description<t_component>::get()->name));
 }
 
+template<typename t_component>
+t_component * c_cui_component::get_last_child_of_type(void) const
+{
+    return static_cast<t_component *>(get_last_child_of_type(c_cui_class_component_description<t_component>::get()->name));
+}
+
+template<typename t_component>
+t_component * c_cui_component::get_next_child_of_type(c_cui_component const * child) const
+{
+    return static_cast<t_component *>(get_next_child_of_type(child, c_cui_class_component_description<t_component>::get()->name));
+}
+
 #endif // __CUI_COMPONENT_DESCRIPTION_H__
 

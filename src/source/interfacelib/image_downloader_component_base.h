@@ -16,6 +16,11 @@ class c_image_downloader_component_base :
 public:
     virtual bool get_image_data(char const ** out_image_data, long * out_image_size);
 
+    c_image_downloader_component_base(c_image_downloader_component_base const & other) :
+        c_cui_object_component(other)
+    {
+    }
+
 protected:
     c_image_downloader_component_base(
         s_cui_component_description const * description,

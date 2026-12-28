@@ -52,6 +52,7 @@ struct s_network_social_preferences;
 
 struct s_profile_user_reward_state;
 struct s_emblem_info;
+enum e_player_model_choice;
 
 class c_player_profile_interface
 {
@@ -78,6 +79,8 @@ public:
     void set_recently_advanced_sub_grades(bool recently_advanced);
     void set_viewed_daily_challenge(long challenge_set_id);
     void set_viewed_weekly_challenge(long challenge_set_id);
+    long get_last_viewed_daily_challenge_set_id(void) const;
+    long get_last_viewed_weekly_challenge_set_id(void) const;
 
     unsigned __int64 get_file_share_timestamp(void) const;
     void set_file_share_timestamp(unsigned __int64 timestamp, bool dirty);
@@ -90,6 +93,9 @@ public:
     unsigned __int64 get_saved_search_share_id(long saved_search_index) const;
     s_online_file_search_query const * get_saved_search_query(long saved_search_index) const;
     long get_saved_search_count(void) const;
+    void delete_saved_search(long saved_search_index);
+    wchar_t const * get_saved_search_name(long saved_search_index) const;
+    void set_saved_search_name(long saved_search_index, wchar_t const * name, bool dirty);
     void get_social_preferences(s_network_social_preferences * out_preferences) const;
     void set_social_preferences(s_network_social_preferences const * preferences, bool save);
 
@@ -115,6 +121,10 @@ public:
     bool get_async_io_busy(void) const;
     s_emblem_info get_emblem_info(void) const;
     void set_emblem_info(s_emblem_info const * emblem_info, bool mark_dirty);
+    bool get_female_voice_enabled(void) const;
+    void set_female_voice_enabled(bool enabled, bool mark_dirty);
+    e_player_model_choice get_player_model_choice(void) const;
+    void set_player_model_choice(e_player_model_choice model_choice, bool mark_dirty);
 
 private:
     unsigned char m_pad_000[0x00C];

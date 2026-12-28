@@ -49,6 +49,14 @@ struct s_life_cycle_matchmaking_progress;
 struct s_replicated_life_cycle_matchmaking_progress_search_criteria;
 struct s_matchmaking_single_hopper_statistics;
 
+struct s_user_interface_matchmaking_vote :
+    public c_flags<long, unsigned char, 4>
+{
+    s_user_interface_matchmaking_vote(void)
+    {
+    }
+};
+
 /* ---------- prototypes */
 
 extern void user_interface_matchmaking_abort(void);
@@ -71,6 +79,7 @@ extern bool user_interface_squad_get_hopper_statistics(unsigned short hopper_ide
 extern bool user_interface_squad_get_current_hopper_statistics(s_matchmaking_single_hopper_statistics * hopper_statistics);
 extern bool user_interface_squad_set_matchmaking_tip(long matchmaking_tip_index);
 extern long user_interface_squad_get_matchmaking_tip(void);
+extern bool user_interface_group_set_matchmaking_vote(long round_index, s_user_interface_matchmaking_vote const * vote);
 
 /* ---------- globals */
 

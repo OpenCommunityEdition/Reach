@@ -2,7 +2,19 @@
 
 #include "interfacelib\networking_active_roster_reader_component.h"
 
+#include "interfacelib\cui_global_enum_tables.h"
+#include "omaha\interface\cui\cui_component_description.h"
+#include "omaha\interface\cui\properties\cui_bool_property.h"
+#include "omaha\interface\cui\properties\cui_long_property.h"
+#include "omaha\networking\session\network_session_parameter_types.h"
+
 /* ---------- constants */
+
+enum
+{
+    k_networking_active_roster_reader_component_type_name = 0x001000CC,
+    k_networking_active_roster_reader_component_category = 9,
+};
 
 /* ---------- definitions */
 
@@ -10,217 +22,191 @@
 
 /* ---------- globals */
 
+static c_cui_long_property_enum_table::s_entry const g_network_active_roster_incoming_join_state_enum_entries[] =
+{
+    { 0, -1 },
+    { 1, -1 },
+    { 2, -1 },
+    { 3, -1 },
+};
+
+static c_cui_long_property_enum_table g_network_active_roster_incoming_join_state_enum_table(
+    g_network_active_roster_incoming_join_state_enum_entries,
+    sizeof(g_network_active_roster_incoming_join_state_enum_entries) / sizeof(g_network_active_roster_incoming_join_state_enum_entries[0]));
+
+static c_cui_long_property_enum_table::s_entry const g_network_active_roster_incoming_join_failure_type_enum_entries[] =
+{
+    { 0, -1 },
+    { 4, -1 },
+};
+
+static c_cui_long_property_enum_table g_network_active_roster_incoming_join_failure_type_enum_table(
+    g_network_active_roster_incoming_join_failure_type_enum_entries,
+    sizeof(g_network_active_roster_incoming_join_failure_type_enum_entries) / sizeof(g_network_active_roster_incoming_join_failure_type_enum_entries[0]));
+
+static c_cui_long_property_enum_table::s_entry const g_network_active_roster_outgoing_join_state_enum_entries[] =
+{
+    { 0, -1 },
+    { 1, -1 },
+    { 2, -1 },
+    { 3, -1 },
+    { 4, -1 },
+    { 5, -1 },
+    { 6, -1 },
+};
+
+static c_cui_long_property_enum_table g_network_active_roster_outgoing_join_state_enum_table(
+    g_network_active_roster_outgoing_join_state_enum_entries,
+    sizeof(g_network_active_roster_outgoing_join_state_enum_entries) / sizeof(g_network_active_roster_outgoing_join_state_enum_entries[0]));
+
+static c_cui_long_property_enum_table::s_entry const g_network_active_roster_outgoing_join_failure_type_enum_entries[] =
+{
+    { 0, -1 },
+    { 1, -1 },
+    { 2, -1 },
+    { 3, -1 },
+    { 5, -1 },
+    { 6, -1 },
+    { 7, -1 },
+};
+
+static c_cui_long_property_enum_table g_network_active_roster_outgoing_join_failure_type_enum_table(
+    g_network_active_roster_outgoing_join_failure_type_enum_entries,
+    sizeof(g_network_active_roster_outgoing_join_failure_type_enum_entries) / sizeof(g_network_active_roster_outgoing_join_failure_type_enum_entries[0]));
+
+static s_cui_object_property_table_entry g_networking_active_roster_reader_component_properties[] =
+{
+    {
+        { 0x000E017E, _cui_property_type_long, 2, &g_controller_index_enum_table },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_networking_active_roster_reader_component,
+            c_networking_active_roster_reader_component::t_controller_index_enum,
+            &c_networking_active_roster_reader_component::get_controller_index>,
+        0
+    },
+    {
+        { 0x000E0440, _cui_property_type_long, 2, &g_network_active_roster_mode_enum_table },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_networking_active_roster_reader_component,
+            c_networking_active_roster_reader_component::t_roster_mode_enum,
+            &c_networking_active_roster_reader_component::get_roster_mode>,
+        0
+    },
+    {
+        { 0x000E02DF, _cui_property_type_bool, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_networking_active_roster_reader_component,
+            bool,
+            &c_networking_active_roster_reader_component::is_incoming_join_in_progress>,
+        0
+    },
+    {
+        { 0x000E02E0, _cui_property_type_long, 2, &g_network_active_roster_incoming_join_state_enum_table },
+        0,
+        cui_try_get_scalar_property_by_out_pointer<
+            c_networking_active_roster_reader_component,
+            c_networking_active_roster_reader_component::t_incoming_join_state_enum,
+            &c_networking_active_roster_reader_component::get_incoming_join_state>,
+        0
+    },
+    {
+        { 0x000E02E1, _cui_property_type_long, 2, 0 },
+        0,
+        cui_try_get_scalar_property_by_out_pointer<
+            c_networking_active_roster_reader_component,
+            long,
+            &c_networking_active_roster_reader_component::get_incoming_join_wait_seconds>,
+        0
+    },
+    {
+        { 0x000E02DE, _cui_property_type_long, 2, &g_network_active_roster_incoming_join_failure_type_enum_table },
+        0,
+        cui_try_get_scalar_property_by_out_pointer<
+            c_networking_active_roster_reader_component,
+            c_networking_active_roster_reader_component::t_incoming_join_failure_type_enum,
+            &c_networking_active_roster_reader_component::get_incoming_join_failure_type>,
+        0
+    },
+    {
+        { 0x000E0478, _cui_property_type_bool, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_networking_active_roster_reader_component,
+            bool,
+            &c_networking_active_roster_reader_component::is_outgoing_join_in_progress>,
+        0
+    },
+    {
+        { 0x000E0479, _cui_property_type_long, 2, &g_network_active_roster_outgoing_join_state_enum_table },
+        0,
+        cui_try_get_scalar_property_by_out_pointer<
+            c_networking_active_roster_reader_component,
+            c_networking_active_roster_reader_component::t_outgoing_join_state_enum,
+            &c_networking_active_roster_reader_component::get_outgoing_join_state>,
+        0
+    },
+    {
+        { 0x000E0477, _cui_property_type_long, 2, &g_network_active_roster_outgoing_join_failure_type_enum_table },
+        0,
+        cui_try_get_scalar_property_by_out_pointer<
+            c_networking_active_roster_reader_component,
+            c_networking_active_roster_reader_component::t_outgoing_join_failure_type_enum,
+            &c_networking_active_roster_reader_component::get_outgoing_join_failure_type>,
+        0
+    },
+};
+
+s_cui_component_description const c_cui_class_component_description<c_networking_active_roster_reader_component>::g_instance =
+{
+    0,
+    k_networking_active_roster_reader_component_type_name,
+    k_networking_active_roster_reader_component_category,
+    &cui_component_create<c_networking_active_roster_reader_component>,
+    &cui_component_clone<c_networking_active_roster_reader_component>,
+    &cui_component_destroy
+};
+
+c_cui_object_property_table c_cui_class_property_table<c_networking_active_roster_reader_component>::g_instance(
+    g_networking_active_roster_reader_component_properties,
+    sizeof(g_networking_active_roster_reader_component_properties) / sizeof(g_networking_active_roster_reader_component_properties[0]));
+
 /* ---------- public code */
+
+c_networking_active_roster_reader_component::c_networking_active_roster_reader_component(void) :
+    c_cui_object_component(
+        c_cui_class_component_description<c_networking_active_roster_reader_component>::get(),
+        c_cui_class_property_table<c_networking_active_roster_reader_component>::get_instance()),
+    m_controller_index(k_no_controller),
+    m_roster_mode(_network_active_roster_mode_none),
+    m_incoming_join_data(),
+    m_outgoing_join_data()
+{
+}
+
+c_networking_active_roster_reader_component::c_networking_active_roster_reader_component(c_networking_active_roster_reader_component const & other) :
+    c_cui_object_component(other),
+    m_controller_index(other.m_controller_index),
+    m_roster_mode(other.m_roster_mode),
+    m_incoming_join_data(other.m_incoming_join_data),
+    m_incoming_join_in_progress(other.m_incoming_join_in_progress),
+    m_outgoing_join_data(other.m_outgoing_join_data),
+    m_outgoing_join_in_progress(other.m_outgoing_join_in_progress)
+{
+}
 
 /* ---------- private code */
 
-/* ---------- reverse engineering */
-
-// private: static struct s_cui_component_description const c_cui_class_component_description<class c_networking_active_roster_reader_component>::g_instance; // "?g_instance@?$c_cui_class_component_description@Vc_networking_active_roster_reader_component@@@@0Us_cui_component_description@@B"
-// private: static class c_cui_object_property_table c_cui_class_property_table<class c_networking_active_roster_reader_component>::g_instance; // "?g_instance@?$c_cui_class_property_table@Vc_networking_active_roster_reader_component@@@@0Vc_cui_object_property_table@@A"
-
-// public: c_networking_active_roster_reader_component::c_networking_active_roster_reader_component(void);
-// merged_84B0A6C8;
-// public: virtual c_networking_active_roster_reader_component::~c_networking_active_roster_reader_component(void);
-// protected: virtual void c_networking_active_roster_reader_component::do_update(class c_cui_update_context *);
-// public: static class c_cui_object_property_table * c_cui_class_property_table<class c_networking_active_roster_reader_component>::get_instance(void);
-// class c_cui_component * cui_component_create<class c_networking_active_roster_reader_component>(void);
-// class c_cui_component * cui_component_clone<class c_networking_active_roster_reader_component>(class c_cui_component const *);
-// ??$cui_get_scalar_property_by_return_value@Vc_networking_active_roster_reader_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?get_controller_index@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// public: class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver> c_networking_active_roster_reader_component::get_controller_index(void) const;
-// ??$cui_get_scalar_property_by_return_value@Vc_networking_active_roster_reader_component@@V?$c_enum@W4e_network_active_roster_mode@@D$0A@$02Us_default_enum_string_resolver@@@@$1?get_roster_mode@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// public: class c_enum<enum e_network_active_roster_mode, char, 0, 3, struct s_default_enum_string_resolver> c_networking_active_roster_reader_component::get_roster_mode(void) const;
-// bool cui_get_scalar_property_by_return_value<class c_networking_active_roster_reader_component, bool, bool & (c_networking_active_roster_reader_component::is_incoming_join_in_progress::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_networking_active_roster_reader_component::is_incoming_join_in_progress(void) const;
-// bool cui_try_get_scalar_property_by_out_pointer<class c_networking_active_roster_reader_component, class c_enum<enum e_network_active_roster_incoming_join_state, unsigned char, 0, 4, struct s_default_enum_string_resolver>, bool & (c_networking_active_roster_reader_component::get_incoming_join_state::*)(class c_enum<enum e_network_active_roster_incoming_join_state, unsigned char, 0, 4, struct s_default_enum_string_resolver> *)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_networking_active_roster_reader_component::get_incoming_join_state(class c_enum<enum e_network_active_roster_incoming_join_state, unsigned char, 0, 4, struct s_default_enum_string_resolver> *) const;
-// bool cui_try_get_scalar_property_by_out_pointer<class c_networking_active_roster_reader_component, long, bool & (c_networking_active_roster_reader_component::get_incoming_join_wait_seconds::*)(long *)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_networking_active_roster_reader_component::get_incoming_join_wait_seconds(long *) const;
-// bool cui_try_get_scalar_property_by_out_pointer<class c_networking_active_roster_reader_component, class c_enum<enum e_network_active_roster_incoming_join_failure_type, unsigned char, 0, 5, struct s_default_enum_string_resolver>, bool & (c_networking_active_roster_reader_component::get_incoming_join_failure_type::*)(class c_enum<enum e_network_active_roster_incoming_join_failure_type, unsigned char, 0, 5, struct s_default_enum_string_resolver> *)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_networking_active_roster_reader_component::get_incoming_join_failure_type(class c_enum<enum e_network_active_roster_incoming_join_failure_type, unsigned char, 0, 5, struct s_default_enum_string_resolver> *) const;
-// bool cui_get_scalar_property_by_return_value<class c_networking_active_roster_reader_component, bool, bool & (c_networking_active_roster_reader_component::is_outgoing_join_in_progress::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_networking_active_roster_reader_component::is_outgoing_join_in_progress(void) const;
-// bool cui_try_get_scalar_property_by_out_pointer<class c_networking_active_roster_reader_component, class c_enum<enum e_network_active_roster_outgoing_join_state, unsigned char, 0, 7, struct s_default_enum_string_resolver>, bool & (c_networking_active_roster_reader_component::get_outgoing_join_state::*)(class c_enum<enum e_network_active_roster_outgoing_join_state, unsigned char, 0, 7, struct s_default_enum_string_resolver> *)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_networking_active_roster_reader_component::get_outgoing_join_state(class c_enum<enum e_network_active_roster_outgoing_join_state, unsigned char, 0, 7, struct s_default_enum_string_resolver> *) const;
-// bool cui_try_get_scalar_property_by_out_pointer<class c_networking_active_roster_reader_component, class c_enum<enum e_network_active_roster_outgoing_join_failure_type, unsigned char, 0, 8, struct s_default_enum_string_resolver>, bool & (c_networking_active_roster_reader_component::get_outgoing_join_failure_type::*)(class c_enum<enum e_network_active_roster_outgoing_join_failure_type, unsigned char, 0, 8, struct s_default_enum_string_resolver> *)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_networking_active_roster_reader_component::get_outgoing_join_failure_type(class c_enum<enum e_network_active_roster_outgoing_join_failure_type, unsigned char, 0, 8, struct s_default_enum_string_resolver> *) const;
-// public: c_networking_active_roster_reader_component::c_networking_active_roster_reader_component(class c_networking_active_roster_reader_component const &);
-// void cui_property_value_set<enum e_network_active_roster_incoming_join_state, unsigned char, 0, 4, struct s_default_enum_string_resolver>(struct s_cui_property_value *, class c_enum<enum e_network_active_roster_incoming_join_state, unsigned char, 0, 4, struct s_default_enum_string_resolver> const &);
-// void cui_property_value_set<enum e_network_active_roster_incoming_join_failure_type, unsigned char, 0, 5, struct s_default_enum_string_resolver>(struct s_cui_property_value *, class c_enum<enum e_network_active_roster_incoming_join_failure_type, unsigned char, 0, 5, struct s_default_enum_string_resolver> const &);
-// void cui_property_value_set<enum e_network_active_roster_outgoing_join_state, unsigned char, 0, 7, struct s_default_enum_string_resolver>(struct s_cui_property_value *, class c_enum<enum e_network_active_roster_outgoing_join_state, unsigned char, 0, 7, struct s_default_enum_string_resolver> const &);
-// void cui_property_value_set<enum e_network_active_roster_outgoing_join_failure_type, unsigned char, 0, 8, struct s_default_enum_string_resolver>(struct s_cui_property_value *, class c_enum<enum e_network_active_roster_outgoing_join_failure_type, unsigned char, 0, 8, struct s_default_enum_string_resolver> const &);
-// void g_network_active_roster_incoming_join_state_enum_table::`dynamic atexit destructor'(void);
-// void g_network_active_roster_incoming_join_failure_type_enum_table::`dynamic atexit destructor'(void);
-// void g_network_active_roster_outgoing_join_state_enum_table::`dynamic atexit destructor'(void);
-// void g_network_active_roster_outgoing_join_failure_type_enum_table::`dynamic atexit destructor'(void);
-
-//public: c_networking_active_roster_reader_component::c_networking_active_roster_reader_component(void)
-//{
-//    mangled_ppc("??0c_networking_active_roster_reader_component@@QAA@XZ");
-//};
-
-//merged_84B0A6C8
-//{
-//    mangled_ppc("merged_84B0A6C8");
-//};
-
-//public: virtual c_networking_active_roster_reader_component::~c_networking_active_roster_reader_component(void)
-//{
-//    mangled_ppc("??1c_networking_active_roster_reader_component@@UAA@XZ");
-//};
-
-//protected: virtual void c_networking_active_roster_reader_component::do_update(class c_cui_update_context *)
-//{
-//    mangled_ppc("?do_update@c_networking_active_roster_reader_component@@MAAXPAVc_cui_update_context@@@Z");
-//};
-
-//public: static class c_cui_object_property_table * c_cui_class_property_table<class c_networking_active_roster_reader_component>::get_instance(void)
-//{
-//    mangled_ppc("?get_instance@?$c_cui_class_property_table@Vc_networking_active_roster_reader_component@@@@SAPAVc_cui_object_property_table@@XZ");
-//};
-
-//class c_cui_component * cui_component_create<class c_networking_active_roster_reader_component>(void)
-//{
-//    mangled_ppc("??$cui_component_create@Vc_networking_active_roster_reader_component@@@@YAPAVc_cui_component@@XZ");
-//};
-
-//class c_cui_component * cui_component_clone<class c_networking_active_roster_reader_component>(class c_cui_component const *)
-//{
-//    mangled_ppc("??$cui_component_clone@Vc_networking_active_roster_reader_component@@@@YAPAVc_cui_component@@PBV0@@Z");
-//};
-
-//??$cui_get_scalar_property_by_return_value@Vc_networking_active_roster_reader_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?get_controller_index@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_networking_active_roster_reader_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?get_controller_index@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver> c_networking_active_roster_reader_component::get_controller_index(void) const
-//{
-//    mangled_ppc("?get_controller_index@c_networking_active_roster_reader_component@@QBA?AV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@XZ");
-//};
-
-//??$cui_get_scalar_property_by_return_value@Vc_networking_active_roster_reader_component@@V?$c_enum@W4e_network_active_roster_mode@@D$0A@$02Us_default_enum_string_resolver@@@@$1?get_roster_mode@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_networking_active_roster_reader_component@@V?$c_enum@W4e_network_active_roster_mode@@D$0A@$02Us_default_enum_string_resolver@@@@$1?get_roster_mode@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_enum<enum e_network_active_roster_mode, char, 0, 3, struct s_default_enum_string_resolver> c_networking_active_roster_reader_component::get_roster_mode(void) const
-//{
-//    mangled_ppc("?get_roster_mode@c_networking_active_roster_reader_component@@QBA?AV?$c_enum@W4e_network_active_roster_mode@@D$0A@$02Us_default_enum_string_resolver@@@@XZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_networking_active_roster_reader_component, bool, bool & (c_networking_active_roster_reader_component::is_incoming_join_in_progress::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_networking_active_roster_reader_component@@_N$1?is_incoming_join_in_progress@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_networking_active_roster_reader_component::is_incoming_join_in_progress(void) const
-//{
-//    mangled_ppc("?is_incoming_join_in_progress@c_networking_active_roster_reader_component@@QBA_NXZ");
-//};
-
-//bool cui_try_get_scalar_property_by_out_pointer<class c_networking_active_roster_reader_component, class c_enum<enum e_network_active_roster_incoming_join_state, unsigned char, 0, 4, struct s_default_enum_string_resolver>, bool & (c_networking_active_roster_reader_component::get_incoming_join_state::*)(class c_enum<enum e_network_active_roster_incoming_join_state, unsigned char, 0, 4, struct s_default_enum_string_resolver> *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_scalar_property_by_out_pointer@Vc_networking_active_roster_reader_component@@V?$c_enum@W4e_network_active_roster_incoming_join_state@@E$0A@$03Us_default_enum_string_resolver@@@@$1?get_incoming_join_state@1@QBA_NPAV2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_networking_active_roster_reader_component::get_incoming_join_state(class c_enum<enum e_network_active_roster_incoming_join_state, unsigned char, 0, 4, struct s_default_enum_string_resolver> *) const
-//{
-//    mangled_ppc("?get_incoming_join_state@c_networking_active_roster_reader_component@@QBA_NPAV?$c_enum@W4e_network_active_roster_incoming_join_state@@E$0A@$03Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//bool cui_try_get_scalar_property_by_out_pointer<class c_networking_active_roster_reader_component, long, bool & (c_networking_active_roster_reader_component::get_incoming_join_wait_seconds::*)(long *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_scalar_property_by_out_pointer@Vc_networking_active_roster_reader_component@@J$1?get_incoming_join_wait_seconds@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_networking_active_roster_reader_component::get_incoming_join_wait_seconds(long *) const
-//{
-//    mangled_ppc("?get_incoming_join_wait_seconds@c_networking_active_roster_reader_component@@QBA_NPAJ@Z");
-//};
-
-//bool cui_try_get_scalar_property_by_out_pointer<class c_networking_active_roster_reader_component, class c_enum<enum e_network_active_roster_incoming_join_failure_type, unsigned char, 0, 5, struct s_default_enum_string_resolver>, bool & (c_networking_active_roster_reader_component::get_incoming_join_failure_type::*)(class c_enum<enum e_network_active_roster_incoming_join_failure_type, unsigned char, 0, 5, struct s_default_enum_string_resolver> *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_scalar_property_by_out_pointer@Vc_networking_active_roster_reader_component@@V?$c_enum@W4e_network_active_roster_incoming_join_failure_type@@E$0A@$04Us_default_enum_string_resolver@@@@$1?get_incoming_join_failure_type@1@QBA_NPAV2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_networking_active_roster_reader_component::get_incoming_join_failure_type(class c_enum<enum e_network_active_roster_incoming_join_failure_type, unsigned char, 0, 5, struct s_default_enum_string_resolver> *) const
-//{
-//    mangled_ppc("?get_incoming_join_failure_type@c_networking_active_roster_reader_component@@QBA_NPAV?$c_enum@W4e_network_active_roster_incoming_join_failure_type@@E$0A@$04Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_networking_active_roster_reader_component, bool, bool & (c_networking_active_roster_reader_component::is_outgoing_join_in_progress::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_networking_active_roster_reader_component@@_N$1?is_outgoing_join_in_progress@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_networking_active_roster_reader_component::is_outgoing_join_in_progress(void) const
-//{
-//    mangled_ppc("?is_outgoing_join_in_progress@c_networking_active_roster_reader_component@@QBA_NXZ");
-//};
-
-//bool cui_try_get_scalar_property_by_out_pointer<class c_networking_active_roster_reader_component, class c_enum<enum e_network_active_roster_outgoing_join_state, unsigned char, 0, 7, struct s_default_enum_string_resolver>, bool & (c_networking_active_roster_reader_component::get_outgoing_join_state::*)(class c_enum<enum e_network_active_roster_outgoing_join_state, unsigned char, 0, 7, struct s_default_enum_string_resolver> *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_scalar_property_by_out_pointer@Vc_networking_active_roster_reader_component@@V?$c_enum@W4e_network_active_roster_outgoing_join_state@@E$0A@$06Us_default_enum_string_resolver@@@@$1?get_outgoing_join_state@1@QBA_NPAV2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_networking_active_roster_reader_component::get_outgoing_join_state(class c_enum<enum e_network_active_roster_outgoing_join_state, unsigned char, 0, 7, struct s_default_enum_string_resolver> *) const
-//{
-//    mangled_ppc("?get_outgoing_join_state@c_networking_active_roster_reader_component@@QBA_NPAV?$c_enum@W4e_network_active_roster_outgoing_join_state@@E$0A@$06Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//bool cui_try_get_scalar_property_by_out_pointer<class c_networking_active_roster_reader_component, class c_enum<enum e_network_active_roster_outgoing_join_failure_type, unsigned char, 0, 8, struct s_default_enum_string_resolver>, bool & (c_networking_active_roster_reader_component::get_outgoing_join_failure_type::*)(class c_enum<enum e_network_active_roster_outgoing_join_failure_type, unsigned char, 0, 8, struct s_default_enum_string_resolver> *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_scalar_property_by_out_pointer@Vc_networking_active_roster_reader_component@@V?$c_enum@W4e_network_active_roster_outgoing_join_failure_type@@E$0A@$07Us_default_enum_string_resolver@@@@$1?get_outgoing_join_failure_type@1@QBA_NPAV2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_networking_active_roster_reader_component::get_outgoing_join_failure_type(class c_enum<enum e_network_active_roster_outgoing_join_failure_type, unsigned char, 0, 8, struct s_default_enum_string_resolver> *) const
-//{
-//    mangled_ppc("?get_outgoing_join_failure_type@c_networking_active_roster_reader_component@@QBA_NPAV?$c_enum@W4e_network_active_roster_outgoing_join_failure_type@@E$0A@$07Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//public: c_networking_active_roster_reader_component::c_networking_active_roster_reader_component(class c_networking_active_roster_reader_component const &)
-//{
-//    mangled_ppc("??0c_networking_active_roster_reader_component@@QAA@ABV0@@Z");
-//};
-
-//void cui_property_value_set<enum e_network_active_roster_incoming_join_state, unsigned char, 0, 4, struct s_default_enum_string_resolver>(struct s_cui_property_value *, class c_enum<enum e_network_active_roster_incoming_join_state, unsigned char, 0, 4, struct s_default_enum_string_resolver> const &)
-//{
-//    mangled_ppc("??$cui_property_value_set@W4e_network_active_roster_incoming_join_state@@E$0A@$03Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_network_active_roster_incoming_join_state@@E$0A@$03Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//void cui_property_value_set<enum e_network_active_roster_incoming_join_failure_type, unsigned char, 0, 5, struct s_default_enum_string_resolver>(struct s_cui_property_value *, class c_enum<enum e_network_active_roster_incoming_join_failure_type, unsigned char, 0, 5, struct s_default_enum_string_resolver> const &)
-//{
-//    mangled_ppc("??$cui_property_value_set@W4e_network_active_roster_incoming_join_failure_type@@E$0A@$04Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_network_active_roster_incoming_join_failure_type@@E$0A@$04Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//void cui_property_value_set<enum e_network_active_roster_outgoing_join_state, unsigned char, 0, 7, struct s_default_enum_string_resolver>(struct s_cui_property_value *, class c_enum<enum e_network_active_roster_outgoing_join_state, unsigned char, 0, 7, struct s_default_enum_string_resolver> const &)
-//{
-//    mangled_ppc("??$cui_property_value_set@W4e_network_active_roster_outgoing_join_state@@E$0A@$06Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_network_active_roster_outgoing_join_state@@E$0A@$06Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//void cui_property_value_set<enum e_network_active_roster_outgoing_join_failure_type, unsigned char, 0, 8, struct s_default_enum_string_resolver>(struct s_cui_property_value *, class c_enum<enum e_network_active_roster_outgoing_join_failure_type, unsigned char, 0, 8, struct s_default_enum_string_resolver> const &)
-//{
-//    mangled_ppc("??$cui_property_value_set@W4e_network_active_roster_outgoing_join_failure_type@@E$0A@$07Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_network_active_roster_outgoing_join_failure_type@@E$0A@$07Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//void g_network_active_roster_incoming_join_state_enum_table::`dynamic atexit destructor'(void)
-//{
-//    mangled_ppc("??__Fg_network_active_roster_incoming_join_state_enum_table@@YAXXZ");
-//};
-
-//void g_network_active_roster_incoming_join_failure_type_enum_table::`dynamic atexit destructor'(void)
-//{
-//    mangled_ppc("??__Fg_network_active_roster_incoming_join_failure_type_enum_table@@YAXXZ");
-//};
-
-//void g_network_active_roster_outgoing_join_state_enum_table::`dynamic atexit destructor'(void)
-//{
-//    mangled_ppc("??__Fg_network_active_roster_outgoing_join_state_enum_table@@YAXXZ");
-//};
-
-//void g_network_active_roster_outgoing_join_failure_type_enum_table::`dynamic atexit destructor'(void)
-//{
-//    mangled_ppc("??__Fg_network_active_roster_outgoing_join_failure_type_enum_table@@YAXXZ");
-//};
-
+void c_networking_active_roster_reader_component::do_update(c_cui_update_context * update_context)
+{
+    if (!network_active_roster_get_mode(&m_controller_index, &m_roster_mode))
+    {
+        m_controller_index = k_no_controller;
+        m_roster_mode = _network_active_roster_mode_none;
+    }
+    m_incoming_join_in_progress = network_active_roster_incoming_join_in_progress(&m_incoming_join_data);
+    e_network_active_roster_outgoing_join_update_type update_type;
+    m_outgoing_join_in_progress = network_active_roster_outgoing_join_in_progress(&m_outgoing_join_data, &update_type);
+}

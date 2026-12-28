@@ -20,11 +20,7 @@ struct s_cui_overlay_definition;
 struct s_cui_property_definition;
 struct s_cui_property_binding_definition;
 
-struct s_cui_load_property_description : s_cui_property_description
-{
-    e_cui_property_type type;
-    long property_data[2];
-};
+typedef s_cui_property_description s_cui_load_property_description;
 
 class c_cui_load_error
 {

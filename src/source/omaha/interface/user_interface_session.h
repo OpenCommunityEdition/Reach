@@ -119,6 +119,8 @@ extern e_session_game_start_status user_interface_squad_get_game_start_status(
     e_session_game_start_error * error,
     unsigned long * error_player_mask);
 extern bool user_interface_squad_start_countdown_timer(e_controller_index controller_index, long countdown_seconds, long delay_seconds);
+extern long user_interface_squad_get_countdown_timer(void);
+extern e_controller_index user_interface_networking_get_saved_game_controller(void);
 extern long user_interface_squad_get_player_count(void);
 extern s_user_interface_session_player_index * user_interface_squad_get_first_valid_player(s_user_interface_session_player_index * player_index);
 extern s_user_interface_session_player_index * user_interface_squad_get_next_valid_player(s_user_interface_session_player_index * player_index);
@@ -142,5 +144,12 @@ extern e_squad_join_permission user_interface_squad_get_join_permission(void);
 /* ---------- public code */
 
 extern bool user_interface_squad_set_game_variant(c_game_variant const * game_variant, struct s_owned_content_item const & owned_content_item, bool, bool);
+
+extern s_user_interface_session_player_index * user_interface_interactive_get_first_valid_player(s_user_interface_session_player_index * player_index);
+extern s_user_interface_session_player_index * user_interface_interactive_get_next_valid_player(s_user_interface_session_player_index * player_index);
+extern struct s_player_configuration const * user_interface_interactive_session_get_player_data(s_user_interface_session_player_index const * player_index);
+extern bool user_interface_interactive_session_is_player_valid(s_user_interface_session_player_index const * player_index);
+extern bool user_interface_interactive_session_get_party_player_indices(s_user_interface_session_player_index const * player_index, e_life_cycle_session_type session_type, s_user_interface_session_player_index out_player_indices[16], long * out_player_count);
+extern c_game_variant const * user_interface_interactive_session_get_game_variant(void);
 
 #endif // __USER_INTERFACE_SESSION_H__

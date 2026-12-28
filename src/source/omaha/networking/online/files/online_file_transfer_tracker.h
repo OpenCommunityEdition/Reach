@@ -179,6 +179,10 @@ public:
     {
         return m_selected_token;
     }
+    unsigned int get_system_transfer_count(void) const
+    {
+        return m_system_transfer_count;
+    }
 
 private:
     enum

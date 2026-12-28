@@ -1,0 +1,271 @@
+{
+  "cluster": "number_formatter_component",
+  "description": "Wave 16 mechanical mega-batch: source/interfacelib/number_formatter_component.cpp (37 funcs, 4776B .text)",
+  "tus": [
+    "src/source/interfacelib/number_formatter_component.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/number_formatter_component.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_number_formatter_component",
+      "symbol": "??0c_number_formatter_component@@QAA@XZ",
+      "rva": "0x84B135E0",
+      "size_bytes": 152,
+      "tu_file": "src/source/interfacelib/number_formatter_component.cpp"
+    },
+    {
+      "name": "merged_84B13678",
+      "symbol": "merged_84B13678",
+      "rva": "0x84B13678",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/number_formatter_component.cpp"
+    },
+    {
+      "name": "1c_number_formatter_component",
+      "symbol": "??1c_number_formatter_component@@UAA@XZ",
+      "rva": "0x84B136C0",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/number_formatter_component.cpp"
+    },
+    {
+      "name": "set_number@c_number_formatter_component",
+      "symbol": "?set_number@c_number_formatter_component@@QAAXM@Z",
+      "rva": "0x84B136E8",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/number_formatter_component.cpp"
+    },
+    {
+      "name": "format_number@c_number_formatter_component",
+      "symbol": "?format_number@c_number_formatter_component@@IAAXXZ",
+      "rva": "0x84B13720",
+      "size_bytes": 644,
+      "tu_file": "src/source/interfacelib/number_formatter_component.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_number_formatter_component",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_number_formatter_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84B139A8",
+      "size_bytes": 12,
+      "tu_file": "src/source/interfacelib/number_formatter_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_number_formatter_component",
+      "symbol": "??$cui_component_create@Vc_number_formatter_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84B139B8",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/number_formatter_component.cpp"
+    },
+    {
+      "name": "$cui_component_clone@Vc_number_formatter_component",
+      "symbol": "??$cui_component_clone@Vc_number_formatter_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84B13A18",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/number_formatter_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_number_formatter_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_number_formatter_component@@J$1?get_digit_count@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B13A80",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/number_formatter_component.cpp"
+    },
+    {
+      "name": "get_digit_count@c_number_formatter_component",
+      "symbol": "?get_digit_count@c_number_formatter_component@@QBAJXZ",
+      "rva": "0x84B13AC8",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/number_formatter_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_number_formatter_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_number_formatter_component@@J$1?set_digit_count@1@QAAXJ@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B13AD8",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/number_formatter_component.cpp"
+    },
+    {
+      "name": "set_digit_count@c_number_formatter_component",
+      "symbol": "?set_digit_count@c_number_formatter_component@@QAAXJ@Z",
+      "rva": "0x84B13B40",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/number_formatter_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_number_formatter_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_number_formatter_component@@_N$1?get_leading_zeroes@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B13B58",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/number_formatter_component.cpp"
+    },
+    {
+      "name": "get_leading_zeroes@c_number_formatter_component",
+      "symbol": "?get_leading_zeroes@c_number_formatter_component@@QBA_NXZ",
+      "rva": "0x84B13BA0",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/number_formatter_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_number_formatter_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_number_formatter_component@@_N$1?set_leading_zeroes@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B13BB0",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/number_formatter_component.cpp"
+    },
+    {
+      "name": "set_leading_zeroes@c_number_formatter_component",
+      "symbol": "?set_leading_zeroes@c_number_formatter_component@@QAAX_N@Z",
+      "rva": "0x84B13C18",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/number_formatter_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_number_formatter_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_number_formatter_component@@J$1?get_decimal_count@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B13C30",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/number_formatter_component.cpp"
+    },
+    {
+      "name": "get_decimal_count@c_number_formatter_component",
+      "symbol": "?get_decimal_count@c_number_formatter_component@@QBAJXZ",
+      "rva": "0x84B13C78",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/number_formatter_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_number_formatter_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_number_formatter_component@@J$1?set_decimal_count@1@QAAXJ@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B13C88",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/number_formatter_component.cpp"
+    },
+    {
+      "name": "set_decimal_count@c_number_formatter_component",
+      "symbol": "?set_decimal_count@c_number_formatter_component@@QAAXJ@Z",
+      "rva": "0x84B13CF0",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/number_formatter_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_number_formatter_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_number_formatter_component@@PB_W$1?get_number_string@1@QBAPB_WXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B13D08",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/number_formatter_component.cpp"
+    },
+    {
+      "name": "get_number_string@c_number_formatter_component",
+      "symbol": "?get_number_string@c_number_formatter_component@@QBAPB_WXZ",
+      "rva": "0x84B13D50",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/number_formatter_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_number_formatter_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_number_formatter_component@@M$1?get_number@1@QBAMXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B13D80",
+      "size_bytes": 68,
+      "tu_file": "src/source/interfacelib/number_formatter_component.cpp"
+    },
+    {
+      "name": "get_number@c_number_formatter_component",
+      "symbol": "?get_number@c_number_formatter_component@@QBAMXZ",
+      "rva": "0x84B13DC8",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/number_formatter_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_number_formatter_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_number_formatter_component@@M$1?set_number@1@QAAXM@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B13DD8",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/number_formatter_component.cpp"
+    },
+    {
+      "name": "0c_number_formatter_component",
+      "symbol": "??0c_number_formatter_component@@QAA@ABV0@@Z",
+      "rva": "0x84B13E40",
+      "size_bytes": 156,
+      "tu_file": "src/source/interfacelib/number_formatter_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x850AE360",
+      "size_bytes": 156,
+      "tu_file": "src/source/interfacelib/number_formatter_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x850AE400",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/number_formatter_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x850AE430",
+      "size_bytes": 476,
+      "tu_file": "src/source/interfacelib/number_formatter_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x850AE610",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/number_formatter_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x850AE628",
+      "size_bytes": 892,
+      "tu_file": "src/source/interfacelib/number_formatter_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x850AE9A8",
+      "size_bytes": 300,
+      "tu_file": "src/source/interfacelib/number_formatter_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x850AEAD8",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/number_formatter_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x850AEAF0",
+      "size_bytes": 108,
+      "tu_file": "src/source/interfacelib/number_formatter_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x850AEB60",
+      "size_bytes": 200,
+      "tu_file": "src/source/interfacelib/number_formatter_component.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x850AEC28",
+      "size_bytes": 224,
+      "tu_file": "src/source/interfacelib/number_formatter_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_number_formatter_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_number_formatter_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x850AED08",
+      "size_bytes": 52,
+      "tu_file": "src/source/interfacelib/number_formatter_component.cpp"
+    }
+  ]
+}

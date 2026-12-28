@@ -24,6 +24,7 @@ public:
     virtual bool do_set_property(long property_index, long element_index, s_cui_property_value const * value);
 
     c_cui_string_id get_static_data_table_name() const;
+    void set_static_data_table_name(c_cui_string_id table_name);
     s_cui_static_data const * get_static_data_table() const;
     void set_static_data_table(s_cui_static_data const * table);
 
@@ -32,6 +33,35 @@ protected:
     c_static_data_base_component(c_static_data_base_component const & other);
 
 private:
+    static bool get_property_value_from_row_for_long_or_bool(
+        s_cui_properties_definition const * row,
+        s_cui_static_data_column_definition const * column,
+        s_cui_property_value * out_value);
+    static bool get_property_value_from_row_for_real(
+        s_cui_properties_definition const * row,
+        s_cui_static_data_column_definition const * column,
+        s_cui_property_value * out_value);
+    static bool get_property_value_from_row_for_string_id(
+        s_cui_properties_definition const * row,
+        s_cui_static_data_column_definition const * column,
+        s_cui_property_value * out_value);
+    static bool get_property_value_from_row_for_tag_reference(
+        s_cui_properties_definition const * row,
+        s_cui_static_data_column_definition const * column,
+        s_cui_property_value * out_value);
+    static bool get_property_value_from_row_for_string(
+        s_cui_properties_definition const * row,
+        s_cui_static_data_column_definition const * column,
+        s_cui_property_value * out_value);
+    static bool get_property_value_from_row_for_argb_color(
+        s_cui_properties_definition const * row,
+        s_cui_static_data_column_definition const * column,
+        s_cui_property_value * out_value);
+    bool get_property_value_from_row_for_component_ptr(
+        s_cui_properties_definition const * row,
+        s_cui_static_data_column_definition const * column,
+        s_cui_property_value * out_value) const;
+
     long m_table_name;
     s_cui_static_data const * m_table;
 };

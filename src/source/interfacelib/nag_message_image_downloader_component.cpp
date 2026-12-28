@@ -2,7 +2,20 @@
 
 #include "interfacelib\nag_message_image_downloader_component.h"
 
+#include "omaha\cseries\cseries.h"
+#include "omaha\interface\cui\cui_component_description.h"
+#include "omaha\interface\cui\properties\cui_bool_property.h"
+#include "omaha\interface\cui\properties\cui_long_property.h"
+#include "omaha\networking\online\online_url.h"
+#include "omaha\networking\session\network_session_parameter_types.h"
+
 /* ---------- constants */
+
+enum
+{
+    k_nag_message_image_downloader_component_type_name = 0x001000C7,
+    k_nag_message_image_downloader_component_category = 13,
+};
 
 /* ---------- definitions */
 
@@ -10,146 +23,133 @@
 
 /* ---------- globals */
 
+static s_cui_object_property_table_entry g_nag_message_image_downloader_component_properties[] =
+{
+    {
+        { 0x000E0454, _cui_property_type_long, 1, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_nag_message_image_downloader_component,
+            long,
+            &c_nag_message_image_downloader_component::get_nag_message_id>,
+        cui_set_scalar_property_by_value<
+            c_nag_message_image_downloader_component,
+            long,
+            &c_nag_message_image_downloader_component::set_nag_message_id>
+    },
+    {
+        { 0x000E0455, _cui_property_type_bool, 1, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_nag_message_image_downloader_component,
+            bool,
+            &c_nag_message_image_downloader_component::get_is_global_nag_message>,
+        cui_set_scalar_property_by_value<
+            c_nag_message_image_downloader_component,
+            bool,
+            &c_nag_message_image_downloader_component::set_is_global_nag_message>
+    },
+};
+
+s_cui_component_description const c_cui_class_component_description<c_nag_message_image_downloader_component>::g_instance =
+{
+    const_cast<s_cui_component_description *>(c_cui_class_component_description<c_image_downloader_component_base>::get()),
+    k_nag_message_image_downloader_component_type_name,
+    k_nag_message_image_downloader_component_category,
+    &cui_component_create<c_nag_message_image_downloader_component>,
+    &cui_component_clone<c_nag_message_image_downloader_component>,
+    &cui_component_destroy
+};
+
+c_cui_object_property_table c_cui_class_property_table<c_nag_message_image_downloader_component>::g_instance(
+    g_nag_message_image_downloader_component_properties,
+    sizeof(g_nag_message_image_downloader_component_properties) / sizeof(g_nag_message_image_downloader_component_properties[0]));
+
 /* ---------- public code */
+
+c_nag_message_image_downloader_component::c_nag_message_image_downloader_component(void) :
+    c_image_downloader_component_base(
+        c_cui_class_component_description<c_nag_message_image_downloader_component>::get(),
+        c_cui_class_property_table<c_nag_message_image_downloader_component>::get_instance()),
+    m_downloader(),
+    m_is_global_nag_message(true),
+    m_nag_message_id(NONE),
+    m_download_started(false),
+    m_download_complete(false),
+    m_download_succeeded(false)
+{
+}
+
+c_nag_message_image_downloader_component::c_nag_message_image_downloader_component(c_nag_message_image_downloader_component const & other) :
+    c_image_downloader_component_base(other),
+    m_downloader(other.m_downloader),
+    m_is_global_nag_message(other.m_is_global_nag_message),
+    m_nag_message_id(other.m_nag_message_id),
+    m_download_started(other.m_download_started),
+    m_download_complete(other.m_download_complete),
+    m_download_succeeded(other.m_download_succeeded)
+{
+}
+
+bool c_nag_message_image_downloader_component::get_image_data(char const ** out_image_data, long * out_image_size)
+{
+    bool result = false;
+    if (get_mode() == _cui_component_mode_running && m_download_complete && m_download_succeeded)
+    {
+        if (m_downloader.get_data(out_image_data, out_image_size) == _http_download_status_succeeded && *out_image_data != 0)
+        {
+            result = true;
+        }
+        else
+        {
+            m_download_succeeded = false;
+        }
+    }
+    return result;
+}
 
 /* ---------- private code */
 
-/* ---------- reverse engineering */
+void c_nag_message_image_downloader_component::do_initialize(c_cui_update_context * update_context)
+{
+    if (get_mode() == _cui_component_mode_running)
+    {
+        c_downloader_url url;
+        if (m_is_global_nag_message)
+        {
+            online_url_make_global_nag_message_image(&url);
+            m_downloader.set_url(&url);
+            m_download_started = true;
+        }
+        else if (m_nag_message_id != NONE)
+        {
+            online_url_make_user_nag_message_image(&url, m_nag_message_id);
+            m_downloader.set_url(&url);
+            m_download_started = true;
+        }
+    }
+}
 
-// private: static long const c_nag_message_image_downloader_component::k_maximum_nag_message_image_size; // "?k_maximum_nag_message_image_size@c_nag_message_image_downloader_component@@0JB"
-// private: static struct s_cui_component_description const c_cui_class_component_description<class c_nag_message_image_downloader_component>::g_instance; // "?g_instance@?$c_cui_class_component_description@Vc_nag_message_image_downloader_component@@@@0Us_cui_component_description@@B"
-// private: static class c_cui_object_property_table c_cui_class_property_table<class c_nag_message_image_downloader_component>::g_instance; // "?g_instance@?$c_cui_class_property_table@Vc_nag_message_image_downloader_component@@@@0Vc_cui_object_property_table@@A"
-
-// public: c_nag_message_image_downloader_component::c_nag_message_image_downloader_component(void);
-// merged_84B08908;
-// public: virtual c_nag_message_image_downloader_component::~c_nag_message_image_downloader_component(void);
-// public: virtual c_image_downloader_component_base::~c_image_downloader_component_base(void);
-// protected: virtual void c_nag_message_image_downloader_component::do_initialize(class c_cui_update_context *);
-// protected: virtual void c_nag_message_image_downloader_component::do_update(class c_cui_update_context *);
-// public: virtual bool c_nag_message_image_downloader_component::get_image_data(char const **, long *);
-// public: static class c_cui_object_property_table * c_cui_class_property_table<class c_nag_message_image_downloader_component>::get_instance(void);
-// bool cui_get_scalar_property_by_return_value<class c_nag_message_image_downloader_component, long, long & (c_nag_message_image_downloader_component::get_nag_message_id::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: long c_nag_message_image_downloader_component::get_nag_message_id(void) const;
-// bool cui_set_scalar_property_by_value<class c_nag_message_image_downloader_component, long, void & (c_nag_message_image_downloader_component::set_nag_message_id::*)(long)>(void *, long, struct s_cui_property_value const *);
-// public: void c_nag_message_image_downloader_component::set_nag_message_id(long);
-// bool cui_get_scalar_property_by_return_value<class c_nag_message_image_downloader_component, bool, bool & (c_nag_message_image_downloader_component::get_is_global_nag_message::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_nag_message_image_downloader_component::get_is_global_nag_message(void) const;
-// bool cui_set_scalar_property_by_value<class c_nag_message_image_downloader_component, bool, void & (c_nag_message_image_downloader_component::set_is_global_nag_message::*)(bool)>(void *, long, struct s_cui_property_value const *);
-// public: void c_nag_message_image_downloader_component::set_is_global_nag_message(bool);
-// class c_cui_component * cui_component_create<class c_nag_message_image_downloader_component>(void);
-// class c_cui_component * cui_component_clone<class c_nag_message_image_downloader_component>(class c_cui_component const *);
-// public: c_nag_message_image_downloader_component::c_nag_message_image_downloader_component(class c_nag_message_image_downloader_component const &);
-// public: c_image_downloader_component_base::c_image_downloader_component_base(class c_image_downloader_component_base const &);
-// public: c_http_stored_buffer_downloader<102400>::c_http_stored_buffer_downloader<102400>(class c_http_stored_buffer_downloader<102400> const &);
-// merged_84B090D0;
-
-//public: c_nag_message_image_downloader_component::c_nag_message_image_downloader_component(void)
-//{
-//    mangled_ppc("??0c_nag_message_image_downloader_component@@QAA@XZ");
-//};
-
-//merged_84B08908
-//{
-//    mangled_ppc("merged_84B08908");
-//};
-
-//public: virtual c_nag_message_image_downloader_component::~c_nag_message_image_downloader_component(void)
-//{
-//    mangled_ppc("??1c_nag_message_image_downloader_component@@UAA@XZ");
-//};
-
-//public: virtual c_image_downloader_component_base::~c_image_downloader_component_base(void)
-//{
-//    mangled_ppc("??1c_image_downloader_component_base@@UAA@XZ");
-//};
-
-//protected: virtual void c_nag_message_image_downloader_component::do_initialize(class c_cui_update_context *)
-//{
-//    mangled_ppc("?do_initialize@c_nag_message_image_downloader_component@@MAAXPAVc_cui_update_context@@@Z");
-//};
-
-//protected: virtual void c_nag_message_image_downloader_component::do_update(class c_cui_update_context *)
-//{
-//    mangled_ppc("?do_update@c_nag_message_image_downloader_component@@MAAXPAVc_cui_update_context@@@Z");
-//};
-
-//public: virtual bool c_nag_message_image_downloader_component::get_image_data(char const **, long *)
-//{
-//    mangled_ppc("?get_image_data@c_nag_message_image_downloader_component@@UAA_NPAPBDPAJ@Z");
-//};
-
-//public: static class c_cui_object_property_table * c_cui_class_property_table<class c_nag_message_image_downloader_component>::get_instance(void)
-//{
-//    mangled_ppc("?get_instance@?$c_cui_class_property_table@Vc_nag_message_image_downloader_component@@@@SAPAVc_cui_object_property_table@@XZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_nag_message_image_downloader_component, long, long & (c_nag_message_image_downloader_component::get_nag_message_id::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_nag_message_image_downloader_component@@J$1?get_nag_message_id@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: long c_nag_message_image_downloader_component::get_nag_message_id(void) const
-//{
-//    mangled_ppc("?get_nag_message_id@c_nag_message_image_downloader_component@@QBAJXZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_nag_message_image_downloader_component, long, void & (c_nag_message_image_downloader_component::set_nag_message_id::*)(long)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_nag_message_image_downloader_component@@J$1?set_nag_message_id@1@QAAXJ@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_nag_message_image_downloader_component::set_nag_message_id(long)
-//{
-//    mangled_ppc("?set_nag_message_id@c_nag_message_image_downloader_component@@QAAXJ@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_nag_message_image_downloader_component, bool, bool & (c_nag_message_image_downloader_component::get_is_global_nag_message::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_nag_message_image_downloader_component@@_N$1?get_is_global_nag_message@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_nag_message_image_downloader_component::get_is_global_nag_message(void) const
-//{
-//    mangled_ppc("?get_is_global_nag_message@c_nag_message_image_downloader_component@@QBA_NXZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_nag_message_image_downloader_component, bool, void & (c_nag_message_image_downloader_component::set_is_global_nag_message::*)(bool)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_nag_message_image_downloader_component@@_N$1?set_is_global_nag_message@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_nag_message_image_downloader_component::set_is_global_nag_message(bool)
-//{
-//    mangled_ppc("?set_is_global_nag_message@c_nag_message_image_downloader_component@@QAAX_N@Z");
-//};
-
-//class c_cui_component * cui_component_create<class c_nag_message_image_downloader_component>(void)
-//{
-//    mangled_ppc("??$cui_component_create@Vc_nag_message_image_downloader_component@@@@YAPAVc_cui_component@@XZ");
-//};
-
-//class c_cui_component * cui_component_clone<class c_nag_message_image_downloader_component>(class c_cui_component const *)
-//{
-//    mangled_ppc("??$cui_component_clone@Vc_nag_message_image_downloader_component@@@@YAPAVc_cui_component@@PBV0@@Z");
-//};
-
-//public: c_nag_message_image_downloader_component::c_nag_message_image_downloader_component(class c_nag_message_image_downloader_component const &)
-//{
-//    mangled_ppc("??0c_nag_message_image_downloader_component@@QAA@ABV0@@Z");
-//};
-
-//public: c_image_downloader_component_base::c_image_downloader_component_base(class c_image_downloader_component_base const &)
-//{
-//    mangled_ppc("??0c_image_downloader_component_base@@QAA@ABV0@@Z");
-//};
-
-//public: c_http_stored_buffer_downloader<102400>::c_http_stored_buffer_downloader<102400>(class c_http_stored_buffer_downloader<102400> const &)
-//{
-//    mangled_ppc("??0?$c_http_stored_buffer_downloader@$0BJAAA@@@QAA@ABV0@@Z");
-//};
-
-//merged_84B090D0
-//{
-//    mangled_ppc("merged_84B090D0");
-//};
-
+void c_nag_message_image_downloader_component::do_update(c_cui_update_context * update_context)
+{
+    if (get_mode() == _cui_component_mode_running && m_download_started && !m_download_complete)
+    {
+        switch (m_downloader.get_download_status())
+        {
+        case _http_download_status_none:
+        case _http_download_status_pending:
+            m_downloader.update();
+            m_download_complete = false;
+            break;
+        case _http_download_status_failed:
+        case _http_download_status_failed_file_not_found:
+            m_download_complete = true;
+            m_download_succeeded = false;
+            break;
+        case _http_download_status_succeeded:
+            m_download_complete = true;
+            m_download_succeeded = true;
+            break;
+        }
+    }
+}

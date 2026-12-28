@@ -13,6 +13,7 @@
 class c_grid_list_widget :
     public c_list_widget
 {
+    friend class c_mixed_grid_list_widget;
 public:
     c_grid_list_widget(void);
     c_grid_list_widget(s_cui_component_description const * description, c_cui_object_property_table * property_table);

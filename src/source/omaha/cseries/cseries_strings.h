@@ -5,6 +5,7 @@
 /* ---------- headers */
 
 #include "core\corelib\cseries\cseries_string.h"
+#include "omaha\text\static_wchar_string.h"
 
 /* ---------- constants */
 
@@ -24,6 +25,7 @@ struct s_static_string
     }
     char const * get_string(void) const;
     void set(char const * string);
+    void set_wchar(wchar_t const * string);
     void clear(void);
     void null_terminate(void)
     {

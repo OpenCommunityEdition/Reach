@@ -47,6 +47,7 @@ public:
     c_cui_widget * get_next_child_widget(c_cui_widget const * child) const;
     bool animation_enabled(void) const;
     bool dispatch_input_event(c_cui_update_context * update_context, c_cui_input_event * input_event);
+    bool handle_local_input_event(c_cui_update_context * update_context, c_cui_input_event * input_event);
 
 protected:
     c_cui_widget(s_cui_component_description const * description, c_cui_object_property_table * property_table, unsigned long flags);
@@ -74,6 +75,9 @@ protected:
 };
 
 /* ---------- prototypes */
+
+extern void cui_property_value_set(s_cui_property_value * property_value, c_cui_widget * value);
+extern bool cui_property_value_get(s_cui_property_value const * property_value, c_cui_widget ** out_value);
 
 /* ---------- globals */
 

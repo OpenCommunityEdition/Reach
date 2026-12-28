@@ -212,6 +212,7 @@ typedef char s_network_session_status_game_data_size_check[sizeof(s_network_sess
 
 struct s_network_session_status_data_player
 {
+    s_network_session_status_data_player(void);
     unsigned char m_pad_00;
     s_player_identifier player_identifier; // 0x01
     unsigned char m_pad_09[0x30 - 0x09];

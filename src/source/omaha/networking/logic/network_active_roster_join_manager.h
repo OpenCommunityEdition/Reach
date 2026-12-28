@@ -4,9 +4,55 @@
 
 /* ---------- headers */
 
+#include "omaha\cseries\cseries_strings.h"
+
 /* ---------- constants */
 
 enum e_network_active_roster_outgoing_join_update_type;
+
+enum e_network_active_roster_incoming_join_state
+{
+    _network_active_roster_incoming_join_state_0 = 0,
+    _network_active_roster_incoming_join_state_1 = 1,
+    _network_active_roster_incoming_join_state_2 = 2,
+    _network_active_roster_incoming_join_state_3 = 3,
+    k_network_active_roster_incoming_join_state_count = 4
+};
+
+enum e_network_active_roster_incoming_join_failure_type
+{
+    _network_active_roster_incoming_join_failure_type_0 = 0,
+    _network_active_roster_incoming_join_failure_type_1 = 1,
+    _network_active_roster_incoming_join_failure_type_2 = 2,
+    _network_active_roster_incoming_join_failure_type_3 = 3,
+    _network_active_roster_incoming_join_failure_type_4 = 4,
+    k_network_active_roster_incoming_join_failure_type_count = 5
+};
+
+enum e_network_active_roster_outgoing_join_state
+{
+    _network_active_roster_outgoing_join_state_0 = 0,
+    _network_active_roster_outgoing_join_state_1 = 1,
+    _network_active_roster_outgoing_join_state_2 = 2,
+    _network_active_roster_outgoing_join_state_3 = 3,
+    _network_active_roster_outgoing_join_state_4 = 4,
+    _network_active_roster_outgoing_join_state_5 = 5,
+    _network_active_roster_outgoing_join_state_6 = 6,
+    k_network_active_roster_outgoing_join_state_count = 7
+};
+
+enum e_network_active_roster_outgoing_join_failure_type
+{
+    _network_active_roster_outgoing_join_failure_type_0 = 0,
+    _network_active_roster_outgoing_join_failure_type_1 = 1,
+    _network_active_roster_outgoing_join_failure_type_2 = 2,
+    _network_active_roster_outgoing_join_failure_type_3 = 3,
+    _network_active_roster_outgoing_join_failure_type_4 = 4,
+    _network_active_roster_outgoing_join_failure_type_5 = 5,
+    _network_active_roster_outgoing_join_failure_type_6 = 6,
+    _network_active_roster_outgoing_join_failure_type_7 = 7,
+    k_network_active_roster_outgoing_join_failure_type_count = 8
+};
 
 /* ---------- definitions */
 
@@ -52,6 +98,7 @@ extern void network_active_roster_join_manager_notify_outgoing_join(void);
 
 extern bool network_active_roster_outgoing_join_in_progress(s_network_active_roster_outgoing_join_session_data * session_data_out, e_network_active_roster_outgoing_join_update_type * update_type_out);
 extern void network_active_roster_outgoing_join_request_cancel(void);
+extern bool network_active_roster_outgoing_join_request_set(unsigned __int64 const * xuid, c_static_string<16> * gamertag);
 extern bool network_active_roster_incoming_join_in_progress(s_network_active_roster_incoming_join_session_data * session_data_out);
 extern bool network_active_roster_join_manager_initialize(void);
 extern void network_active_roster_join_manager_dispose(void);

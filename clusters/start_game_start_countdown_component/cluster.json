@@ -1,0 +1,293 @@
+{
+  "cluster": "start_game_start_countdown_component",
+  "description": "Wave 16 mechanical mega-batch: source/interfacelib/start_game_start_countdown_component.cpp (40 funcs, 4960B .text)",
+  "tus": [
+    "src/source/interfacelib/start_game_start_countdown_component.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/start_game_start_countdown_component.h",
+    "src/source/omaha/interface/user_interface_session.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_start_game_start_countdown_component",
+      "symbol": "??0c_start_game_start_countdown_component@@QAA@XZ",
+      "rva": "0x84B8A490",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/start_game_start_countdown_component.cpp"
+    },
+    {
+      "name": "merged_84B8A518",
+      "symbol": "merged_84B8A518",
+      "rva": "0x84B8A518",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/start_game_start_countdown_component.cpp"
+    },
+    {
+      "name": "1c_start_game_start_countdown_component",
+      "symbol": "??1c_start_game_start_countdown_component@@UAA@XZ",
+      "rva": "0x84B8A560",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/start_game_start_countdown_component.cpp"
+    },
+    {
+      "name": "do_update@c_start_game_start_countdown_component",
+      "symbol": "?do_update@c_start_game_start_countdown_component@@MAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x84B8A588",
+      "size_bytes": 240,
+      "tu_file": "src/source/interfacelib/start_game_start_countdown_component.cpp"
+    },
+    {
+      "name": "do_handle_event@c_start_game_start_countdown_component",
+      "symbol": "?do_handle_event@c_start_game_start_countdown_component@@MAAXPAVc_cui_update_context@@PAVc_event_component@@@Z",
+      "rva": "0x84B8A678",
+      "size_bytes": 292,
+      "tu_file": "src/source/interfacelib/start_game_start_countdown_component.cpp"
+    },
+    {
+      "name": "get_sound_type@c_start_game_start_countdown_component",
+      "symbol": "?get_sound_type@c_start_game_start_countdown_component@@QBA?AV?$c_enum@W4e_countdown_sound_type@c_start_game_start_countdown_component@@D$0A@$02Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B8A7A0",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/start_game_start_countdown_component.cpp"
+    },
+    {
+      "name": "set_sound_type@c_start_game_start_countdown_component",
+      "symbol": "?set_sound_type@c_start_game_start_countdown_component@@QAAXV?$c_enum@W4e_countdown_sound_type@c_start_game_start_countdown_component@@D$0A@$02Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84B8A7D8",
+      "size_bytes": 52,
+      "tu_file": "src/source/interfacelib/start_game_start_countdown_component.cpp"
+    },
+    {
+      "name": "get_countdown_accelerate_limit@c_start_game_start_countdown_component",
+      "symbol": "?get_countdown_accelerate_limit@c_start_game_start_countdown_component@@QBAJXZ",
+      "rva": "0x84B8A810",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/start_game_start_countdown_component.cpp"
+    },
+    {
+      "name": "set_countdown_accelerate_limit@c_start_game_start_countdown_component",
+      "symbol": "?set_countdown_accelerate_limit@c_start_game_start_countdown_component@@QAAXJ@Z",
+      "rva": "0x84B8A820",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/start_game_start_countdown_component.cpp"
+    },
+    {
+      "name": "get_sound_warn_time@c_start_game_start_countdown_component",
+      "symbol": "?get_sound_warn_time@c_start_game_start_countdown_component@@QBAJXZ",
+      "rva": "0x84B8A838",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/start_game_start_countdown_component.cpp"
+    },
+    {
+      "name": "set_sound_warn_time@c_start_game_start_countdown_component",
+      "symbol": "?set_sound_warn_time@c_start_game_start_countdown_component@@QAAXJ@Z",
+      "rva": "0x84B8A848",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/start_game_start_countdown_component.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_start_game_start_countdown_component",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_start_game_start_countdown_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84B8A860",
+      "size_bytes": 12,
+      "tu_file": "src/source/interfacelib/start_game_start_countdown_component.cpp"
+    },
+    {
+      "name": "0?$c_enum@W4e_countdown_sound_type@c_start_game_start_countdown_component",
+      "symbol": "??0?$c_enum@W4e_countdown_sound_type@c_start_game_start_countdown_component@@D$0A@$02Us_default_enum_string_resolver@@@@QAA@W4e_countdown_sound_type@c_start_game_start_countdown_component@@@Z",
+      "rva": "0x84B8A870",
+      "size_bytes": 32,
+      "tu_file": "src/source/interfacelib/start_game_start_countdown_component.cpp"
+    },
+    {
+      "name": "B?$c_enum_no_init@W4e_countdown_sound_type@c_start_game_start_countdown_component",
+      "symbol": "??B?$c_enum_no_init@W4e_countdown_sound_type@c_start_game_start_countdown_component@@D$0A@$02Us_default_enum_string_resolver@@@@QBA?AW4e_countdown_sound_type@c_start_game_start_countdown_component@@XZ",
+      "rva": "0x84B8A890",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/start_game_start_countdown_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_start_game_start_countdown_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_start_game_start_countdown_component@@V?$c_enum@W4e_countdown_sound_type@c_start_game_start_countdown_component@@D$0A@$02Us_default_enum_string_resolver@@@@$1?get_sound_type@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B8A8A8",
+      "size_bytes": 76,
+      "tu_file": "src/source/interfacelib/start_game_start_countdown_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_start_game_start_countdown_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_start_game_start_countdown_component@@V?$c_enum@W4e_countdown_sound_type@c_start_game_start_countdown_component@@D$0A@$02Us_default_enum_string_resolver@@@@$1?set_sound_type@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B8A8F8",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/start_game_start_countdown_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_start_game_start_countdown_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_start_game_start_countdown_component@@J$1?get_countdown_accelerate_limit@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B8A968",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/start_game_start_countdown_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_start_game_start_countdown_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_start_game_start_countdown_component@@J$1?set_countdown_accelerate_limit@1@QAAXJ@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B8A9B0",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/start_game_start_countdown_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_start_game_start_countdown_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_start_game_start_countdown_component@@J$1?get_sound_warn_time@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B8AA18",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/start_game_start_countdown_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_start_game_start_countdown_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_start_game_start_countdown_component@@J$1?set_sound_warn_time@1@QAAXJ@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B8AA60",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/start_game_start_countdown_component.cpp"
+    },
+    {
+      "name": "0?$c_enum@W4e_countdown_sound_type@c_start_game_start_countdown_component",
+      "symbol": "??0?$c_enum@W4e_countdown_sound_type@c_start_game_start_countdown_component@@D$0A@$02Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x84B8AAC8",
+      "size_bytes": 12,
+      "tu_file": "src/source/interfacelib/start_game_start_countdown_component.cpp"
+    },
+    {
+      "name": "$cui_property_value_set@W4e_countdown_sound_type@c_start_game_start_countdown_component",
+      "symbol": "??$cui_property_value_set@W4e_countdown_sound_type@c_start_game_start_countdown_component@@D$0A@$02Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_countdown_sound_type@c_start_game_start_countdown_component@@D$0A@$02Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84B8AAD8",
+      "size_bytes": 140,
+      "tu_file": "src/source/interfacelib/start_game_start_countdown_component.cpp"
+    },
+    {
+      "name": "$cui_property_value_get@W4e_countdown_sound_type@c_start_game_start_countdown_component",
+      "symbol": "??$cui_property_value_get@W4e_countdown_sound_type@c_start_game_start_countdown_component@@D$0A@$02Us_default_enum_string_resolver@@@@YA_NPBUs_cui_property_value@@PAV?$c_enum@W4e_countdown_sound_type@c_start_game_start_countdown_component@@D$0A@$02Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84B8AB68",
+      "size_bytes": 304,
+      "tu_file": "src/source/interfacelib/start_game_start_countdown_component.cpp"
+    },
+    {
+      "name": "in_range@?$c_enum_no_init@W4e_countdown_sound_type@c_start_game_start_countdown_component",
+      "symbol": "?in_range@?$c_enum_no_init@W4e_countdown_sound_type@c_start_game_start_countdown_component@@D$0A@$02Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x84B8AC98",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/start_game_start_countdown_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_start_game_start_countdown_component",
+      "symbol": "??$cui_component_create@Vc_start_game_start_countdown_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84B8ACE0",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/start_game_start_countdown_component.cpp"
+    },
+    {
+      "name": "$cui_component_clone@Vc_start_game_start_countdown_component",
+      "symbol": "??$cui_component_clone@Vc_start_game_start_countdown_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84B8AD40",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/start_game_start_countdown_component.cpp"
+    },
+    {
+      "name": "0c_start_game_start_countdown_component",
+      "symbol": "??0c_start_game_start_countdown_component@@QAA@ABV0@@Z",
+      "rva": "0x84B8ADA8",
+      "size_bytes": 132,
+      "tu_file": "src/source/interfacelib/start_game_start_countdown_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x850DFAB8",
+      "size_bytes": 156,
+      "tu_file": "src/source/interfacelib/start_game_start_countdown_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x850DFB58",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/start_game_start_countdown_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x850DFB88",
+      "size_bytes": 476,
+      "tu_file": "src/source/interfacelib/start_game_start_countdown_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x850DFD68",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/start_game_start_countdown_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x850DFD80",
+      "size_bytes": 892,
+      "tu_file": "src/source/interfacelib/start_game_start_countdown_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x850E0100",
+      "size_bytes": 300,
+      "tu_file": "src/source/interfacelib/start_game_start_countdown_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x850E0230",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/start_game_start_countdown_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x850E0248",
+      "size_bytes": 108,
+      "tu_file": "src/source/interfacelib/start_game_start_countdown_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x850E02B8",
+      "size_bytes": 200,
+      "tu_file": "src/source/interfacelib/start_game_start_countdown_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_component_description@Vc_start_game_start_countdown_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_component_description@Vc_start_game_start_countdown_component@@@@0Us_cui_component_description@@B@@YAXXZ",
+      "rva": "0x850E0380",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/start_game_start_countdown_component.cpp"
+    },
+    {
+      "name": "__Eg_countdown_sound_type_enum_table",
+      "symbol": "??__Eg_countdown_sound_type_enum_table@@YAXXZ",
+      "rva": "0x850E0408",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/start_game_start_countdown_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_start_game_start_countdown_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_start_game_start_countdown_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x850E0448",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/start_game_start_countdown_component.cpp"
+    },
+    {
+      "name": "__Fg_countdown_sound_type_enum_table",
+      "symbol": "??__Fg_countdown_sound_type_enum_table@@YAXXZ",
+      "rva": "0x85182488",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/start_game_start_countdown_component.cpp"
+    }
+  ]
+}

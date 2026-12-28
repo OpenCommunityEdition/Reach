@@ -55,6 +55,16 @@ inline void c_map_variant_component::set_owned_content_item(s_owned_content_item
     m_owned_content_item = item;
 }
 
+#include "core\corelib\cseries\cseries_asserts.h"
+#include "omaha\interface\cui\cui_property_editor.h"
+
+inline void cui_property_value_set(s_cui_property_value * property_value, c_map_variant_component * value)
+{
+    assert_decomp(property_value, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/components/map_variant_component.h", 59);
+    property_value->type = _cui_property_type_component_ptr;
+    property_value->component_ptr_value = value;
+}
+
 #endif // __MAP_VARIANT_COMPONENT_H__
 
 

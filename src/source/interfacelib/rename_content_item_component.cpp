@@ -1,8 +1,40 @@
 /* ---------- headers */
 
+#define __WRAPPED_ARRAYS_H_USE_FORWARD_SLASH__
+
+#include <xtl.h>
+
 #include "interfacelib\rename_content_item_component.h"
 
+#include "core\corelib\cseries\cseries_events.h"
+#include "omaha\interface\components\content_item_data_component_base.h"
+#include "omaha\interface\components\input_event_component.h"
+#include "omaha\interface\content\user_interface_content.h"
+#include "omaha\interface\cui\cui_component_description.h"
+#include "omaha\interface\cui\properties\cui_component_ptr_property.h"
+#include "omaha\interface\cui\properties\cui_const_wchar_ptr_property.h"
+#include "omaha\interface\cui\properties\cui_long_property.h"
+#include "omaha\interface\user_interface_error_manager.h"
+#include "omaha\networking\session\network_session_parameter_types.h"
+#include "omaha\saved_games\content\content_extensions.h"
+
 /* ---------- constants */
+
+enum
+{
+    k_rename_content_item_component_type_name = 0x00100113,
+    k_rename_content_item_component_category = 9,
+
+    k_rename_content_item_property_content_item_data = 0x000E0126,
+    k_rename_content_item_property_item_index = 0x000E034B,
+    k_rename_content_item_property_display_name = 0x000E01EC,
+
+    k_rename_content_item_in_progress_title = 0x00020118,
+    k_rename_content_item_in_progress_message = 0x00020119,
+
+    k_rename_content_item_error_success = 0x000400B6,
+    k_rename_content_item_error_failure = 0x000400B7,
+};
 
 /* ---------- definitions */
 
@@ -10,248 +42,176 @@
 
 /* ---------- globals */
 
+long const c_rename_content_item_component::k_default_timeout_second_count = 30;
+
+static s_cui_object_property_table_entry g_rename_content_item_component_properties[] =
+{
+    {
+        { k_rename_content_item_property_content_item_data, _cui_property_type_component_ptr, 3, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_rename_content_item_component, c_content_item_data_component_base *, &c_rename_content_item_component::get_content_item_data>,
+        cui_set_scalar_property_by_value<c_rename_content_item_component, c_content_item_data_component_base *, &c_rename_content_item_component::set_content_item_data>
+    },
+    {
+        { k_rename_content_item_property_item_index, _cui_property_type_long, 3, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_rename_content_item_component, long, &c_rename_content_item_component::get_item_index>,
+        cui_set_scalar_property_by_value<c_rename_content_item_component, long, &c_rename_content_item_component::set_item_index>
+    },
+    {
+        { k_rename_content_item_property_display_name, _cui_property_type_const_wchar_ptr, 3, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_rename_content_item_component, wchar_t const *, &c_rename_content_item_component::get_display_name>,
+        cui_set_scalar_property_by_value<c_rename_content_item_component, wchar_t const *, &c_rename_content_item_component::set_display_name>
+    },
+};
+
+s_cui_component_description const c_cui_class_component_description<c_rename_content_item_component>::g_instance =
+{
+    const_cast<s_cui_component_description *>(c_cui_class_component_description<c_event_handler_component>::get()),
+    k_rename_content_item_component_type_name,
+    k_rename_content_item_component_category,
+    cui_component_create<c_rename_content_item_component>,
+    cui_component_clone<c_rename_content_item_component>,
+    cui_component_destroy
+};
+
+c_cui_object_property_table c_cui_class_property_table<c_rename_content_item_component>::g_instance(
+    c_cui_class_property_table<c_event_handler_component>::get_instance(),
+    g_rename_content_item_component_properties,
+    sizeof(g_rename_content_item_component_properties) / sizeof(g_rename_content_item_component_properties[0]));
+
 /* ---------- public code */
+
+c_rename_content_item_component::c_rename_content_item_component(void) :
+    c_event_handler_component(
+        c_cui_class_component_description<c_rename_content_item_component>::get(),
+        c_cui_class_property_table<c_rename_content_item_component>::get_instance()),
+    m_content_item_data(NULL),
+    m_item_index(NONE),
+    m_display_name(),
+    m_rename_task(),
+    m_in_progress_reference()
+{
+}
+
+c_rename_content_item_component::c_rename_content_item_component(
+    c_rename_content_item_component const & other) :
+    c_event_handler_component(other),
+    m_content_item_data(other.m_content_item_data),
+    m_item_index(other.m_item_index),
+    m_display_name(other.m_display_name),
+    m_rename_task(),
+    m_in_progress_reference()
+{
+}
+
+c_content_item_data_component_base * c_rename_content_item_component::get_content_item_data(void) const
+{
+    return m_content_item_data;
+}
+
+void c_rename_content_item_component::set_content_item_data(c_content_item_data_component_base * content_item_data)
+{
+    m_content_item_data = content_item_data;
+}
+
+long c_rename_content_item_component::get_item_index(void) const
+{
+    return m_item_index;
+}
+
+void c_rename_content_item_component::set_item_index(long item_index)
+{
+    m_item_index = item_index;
+}
+
+wchar_t const * c_rename_content_item_component::get_display_name(void) const
+{
+    return m_display_name.get_string();
+}
+
+void c_rename_content_item_component::set_display_name(wchar_t const * display_name)
+{
+    if (display_name != NULL)
+    {
+        m_display_name.set(display_name);
+    }
+    else
+    {
+        m_display_name.clear();
+    }
+}
 
 /* ---------- private code */
 
-/* ---------- reverse engineering */
+void c_rename_content_item_component::do_update(c_cui_update_context * update_context)
+{
+    c_event_handler_component::do_update(update_context);
 
-// private: static long const c_rename_content_item_component::k_default_timeout_second_count; // "?k_default_timeout_second_count@c_rename_content_item_component@@0JB"
-// private: static struct s_cui_component_description const c_cui_class_component_description<class c_rename_content_item_component>::g_instance; // "?g_instance@?$c_cui_class_component_description@Vc_rename_content_item_component@@@@0Us_cui_component_description@@B"
-// private: static class c_cui_object_property_table c_cui_class_property_table<class c_rename_content_item_component>::g_instance; // "?g_instance@?$c_cui_class_property_table@Vc_rename_content_item_component@@@@0Vc_cui_object_property_table@@A"
+    if (m_rename_task && m_rename_task->is_complete())
+    {
+        long error_name = NONE;
+        if (m_rename_task->is_complete_and_succeeded())
+        {
+            error_name = k_rename_content_item_error_success;
+        }
+        else
+        {
+            error_name = k_rename_content_item_error_failure;
+            generate_event(_event_warning, "cui:rename_content_item_component: failed to rename content item");
+        }
 
-// public: c_rename_content_item_component::c_rename_content_item_component(void);
-// merged_84B5D8E0;
-// public: virtual c_rename_content_item_component::~c_rename_content_item_component(void);
-// public: c_rename_content_item_component::c_rename_content_item_component(class c_rename_content_item_component const &);
-// protected: virtual void c_rename_content_item_component::do_update(class c_cui_update_context *);
-// protected: virtual void c_rename_content_item_component::do_handle_event(class c_cui_update_context *, class c_event_component *);
-// public: c_ui_content_task_pointer<class c_content_rename_item_task>::c_ui_content_task_pointer<class c_content_rename_item_task>(void);
-// public: c_ui_content_task_pointer<class c_content_rename_item_task>::~c_ui_content_task_pointer<class c_content_rename_item_task>(void);
-// public: void c_ui_content_task_pointer<class c_content_rename_item_task>::reset(void);
-// public: bool (c_ui_content_task_pointer<class c_content_rename_item_task>::* c_ui_content_task_pointer<class c_content_rename_item_task>::operator bool (c_ui_content_task_pointer<class c_content_rename_item_task>::*)(void) const(void) const)(void) const;
-// public: class c_content_rename_item_task * c_ui_content_task_pointer<class c_content_rename_item_task>::operator->(void) const;
-// public: static class c_cui_object_property_table * c_cui_class_property_table<class c_rename_content_item_component>::get_instance(void);
-// public: bool c_ui_content_task_pointer<class c_content_rename_item_task>::unique(void) const;
-// public: class c_content_rename_item_task * c_ui_content_task_pointer<class c_content_rename_item_task>::get(void) const;
-// private: void c_ui_content_task_pointer<class c_content_rename_item_task>::release(void);
-// private: class c_content_rename_item_task * c_ui_content_task<class c_content_rename_item_task>::get_content_task(void) const;
-// public: class c_ui_content_task_pointer<class c_content_rename_item_task> & c_ui_content_task_pointer<class c_content_rename_item_task>::operator=(class c_ui_content_task_pointer<class c_content_rename_item_task> const &);
-// public: void c_ui_content_task_pointer<class c_content_rename_item_task>::swap(class c_ui_content_task_pointer<class c_content_rename_item_task> &);
-// bool cui_get_scalar_property_by_return_value<class c_rename_content_item_component, class c_content_item_data_component_base *, class c_content_item_data_component_base *& (c_rename_content_item_component::get_content_item_data::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: class c_content_item_data_component_base * c_rename_content_item_component::get_content_item_data(void) const;
-// bool cui_set_scalar_property_by_value<class c_rename_content_item_component, class c_content_item_data_component_base *, void & (c_rename_content_item_component::set_content_item_data::*)(class c_content_item_data_component_base *)>(void *, long, struct s_cui_property_value const *);
-// public: void c_rename_content_item_component::set_content_item_data(class c_content_item_data_component_base *);
-// bool cui_get_scalar_property_by_return_value<class c_rename_content_item_component, long, long & (c_rename_content_item_component::get_item_index::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: long c_rename_content_item_component::get_item_index(void) const;
-// bool cui_set_scalar_property_by_value<class c_rename_content_item_component, long, void & (c_rename_content_item_component::set_item_index::*)(long)>(void *, long, struct s_cui_property_value const *);
-// public: void c_rename_content_item_component::set_item_index(long);
-// bool cui_get_scalar_property_by_return_value<class c_rename_content_item_component, wchar_t const *, wchar_t const *& (c_rename_content_item_component::get_display_name::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: wchar_t const * c_rename_content_item_component::get_display_name(void) const;
-// bool cui_set_scalar_property_by_value<class c_rename_content_item_component, wchar_t const *, void & (c_rename_content_item_component::set_display_name::*)(wchar_t const *)>(void *, long, struct s_cui_property_value const *);
-// public: void c_rename_content_item_component::set_display_name(wchar_t const *);
-// class c_ui_content_task_pointer<class c_content_rename_item_task> ui_content_task_make<class c_content_rename_item_task>(void);
-// public: c_ui_content_task_pointer<class c_content_rename_item_task>::c_ui_content_task_pointer<class c_content_rename_item_task>(class c_ui_content_task_pointer<class c_content_rename_item_task> const &);
-// private: void c_ui_content_task_pointer<class c_content_rename_item_task>::acquire(void);
-// public: static class c_ui_content_task_pointer<class c_content_rename_item_task> c_ui_content_task_functions::make<class c_content_rename_item_task>(void);
-// private: c_ui_content_task_pointer<class c_content_rename_item_task>::c_ui_content_task_pointer<class c_content_rename_item_task>(class c_ui_content_task<class c_content_rename_item_task> *);
-// private: c_ui_content_task<class c_content_rename_item_task>::c_ui_content_task<class c_content_rename_item_task>(class c_content_rename_item_task *);
-// private: static bool c_ui_content_task_functions::allocate<class c_content_rename_item_task>(class c_ui_content_task<class c_content_rename_item_task> **, class c_content_rename_item_task **);
-// class c_cui_component * cui_component_create<class c_rename_content_item_component>(void);
-// class c_cui_component * cui_component_clone<class c_rename_content_item_component>(class c_cui_component const *);
+        user_interface_error_manager_get()->post_error(
+            error_name,
+            m_rename_task->get_controller_index(),
+            false);
+        m_rename_task.reset();
+        m_in_progress_reference.destroy();
+    }
+}
 
-//public: c_rename_content_item_component::c_rename_content_item_component(void)
-//{
-//    mangled_ppc("??0c_rename_content_item_component@@QAA@XZ");
-//};
-
-//merged_84B5D8E0
-//{
-//    mangled_ppc("merged_84B5D8E0");
-//};
-
-//public: virtual c_rename_content_item_component::~c_rename_content_item_component(void)
-//{
-//    mangled_ppc("??1c_rename_content_item_component@@UAA@XZ");
-//};
-
-//public: c_rename_content_item_component::c_rename_content_item_component(class c_rename_content_item_component const &)
-//{
-//    mangled_ppc("??0c_rename_content_item_component@@QAA@ABV0@@Z");
-//};
-
-//protected: virtual void c_rename_content_item_component::do_update(class c_cui_update_context *)
-//{
-//    mangled_ppc("?do_update@c_rename_content_item_component@@MAAXPAVc_cui_update_context@@@Z");
-//};
-
-//protected: virtual void c_rename_content_item_component::do_handle_event(class c_cui_update_context *, class c_event_component *)
-//{
-//    mangled_ppc("?do_handle_event@c_rename_content_item_component@@MAAXPAVc_cui_update_context@@PAVc_event_component@@@Z");
-//};
-
-//public: c_ui_content_task_pointer<class c_content_rename_item_task>::c_ui_content_task_pointer<class c_content_rename_item_task>(void)
-//{
-//    mangled_ppc("??0?$c_ui_content_task_pointer@Vc_content_rename_item_task@@@@QAA@XZ");
-//};
-
-//public: c_ui_content_task_pointer<class c_content_rename_item_task>::~c_ui_content_task_pointer<class c_content_rename_item_task>(void)
-//{
-//    mangled_ppc("??1?$c_ui_content_task_pointer@Vc_content_rename_item_task@@@@QAA@XZ");
-//};
-
-//public: void c_ui_content_task_pointer<class c_content_rename_item_task>::reset(void)
-//{
-//    mangled_ppc("?reset@?$c_ui_content_task_pointer@Vc_content_rename_item_task@@@@QAAXXZ");
-//};
-
-//public: bool (c_ui_content_task_pointer<class c_content_rename_item_task>::* c_ui_content_task_pointer<class c_content_rename_item_task>::operator bool (c_ui_content_task_pointer<class c_content_rename_item_task>::*)(void) const(void) const)(void) const
-//{
-//    mangled_ppc("??B?$c_ui_content_task_pointer@Vc_content_rename_item_task@@@@QBAP80@BA_NXZXZ");
-//};
-
-//public: class c_content_rename_item_task * c_ui_content_task_pointer<class c_content_rename_item_task>::operator->(void) const
-//{
-//    mangled_ppc("??C?$c_ui_content_task_pointer@Vc_content_rename_item_task@@@@QBAPAVc_content_rename_item_task@@XZ");
-//};
-
-//public: static class c_cui_object_property_table * c_cui_class_property_table<class c_rename_content_item_component>::get_instance(void)
-//{
-//    mangled_ppc("?get_instance@?$c_cui_class_property_table@Vc_rename_content_item_component@@@@SAPAVc_cui_object_property_table@@XZ");
-//};
-
-//public: bool c_ui_content_task_pointer<class c_content_rename_item_task>::unique(void) const
-//{
-//    mangled_ppc("?unique@?$c_ui_content_task_pointer@Vc_content_rename_item_task@@@@QBA_NXZ");
-//};
-
-//public: class c_content_rename_item_task * c_ui_content_task_pointer<class c_content_rename_item_task>::get(void) const
-//{
-//    mangled_ppc("?get@?$c_ui_content_task_pointer@Vc_content_rename_item_task@@@@QBAPAVc_content_rename_item_task@@XZ");
-//};
-
-//private: void c_ui_content_task_pointer<class c_content_rename_item_task>::release(void)
-//{
-//    mangled_ppc("?release@?$c_ui_content_task_pointer@Vc_content_rename_item_task@@@@AAAXXZ");
-//};
-
-//private: class c_content_rename_item_task * c_ui_content_task<class c_content_rename_item_task>::get_content_task(void) const
-//{
-//    mangled_ppc("?get_content_task@?$c_ui_content_task@Vc_content_rename_item_task@@@@ABAPAVc_content_rename_item_task@@XZ");
-//};
-
-//public: class c_ui_content_task_pointer<class c_content_rename_item_task> & c_ui_content_task_pointer<class c_content_rename_item_task>::operator=(class c_ui_content_task_pointer<class c_content_rename_item_task> const &)
-//{
-//    mangled_ppc("??4?$c_ui_content_task_pointer@Vc_content_rename_item_task@@@@QAAAAV0@ABV0@@Z");
-//};
-
-//public: void c_ui_content_task_pointer<class c_content_rename_item_task>::swap(class c_ui_content_task_pointer<class c_content_rename_item_task> &)
-//{
-//    mangled_ppc("?swap@?$c_ui_content_task_pointer@Vc_content_rename_item_task@@@@QAAXAAV1@@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_rename_content_item_component, class c_content_item_data_component_base *, class c_content_item_data_component_base *& (c_rename_content_item_component::get_content_item_data::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_rename_content_item_component@@PAVc_content_item_data_component_base@@$1?get_content_item_data@1@QBAPAV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_content_item_data_component_base * c_rename_content_item_component::get_content_item_data(void) const
-//{
-//    mangled_ppc("?get_content_item_data@c_rename_content_item_component@@QBAPAVc_content_item_data_component_base@@XZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_rename_content_item_component, class c_content_item_data_component_base *, void & (c_rename_content_item_component::set_content_item_data::*)(class c_content_item_data_component_base *)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_rename_content_item_component@@PAVc_content_item_data_component_base@@$1?set_content_item_data@1@QAAXPAV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_rename_content_item_component::set_content_item_data(class c_content_item_data_component_base *)
-//{
-//    mangled_ppc("?set_content_item_data@c_rename_content_item_component@@QAAXPAVc_content_item_data_component_base@@@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_rename_content_item_component, long, long & (c_rename_content_item_component::get_item_index::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_rename_content_item_component@@J$1?get_item_index@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: long c_rename_content_item_component::get_item_index(void) const
-//{
-//    mangled_ppc("?get_item_index@c_rename_content_item_component@@QBAJXZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_rename_content_item_component, long, void & (c_rename_content_item_component::set_item_index::*)(long)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_rename_content_item_component@@J$1?set_item_index@1@QAAXJ@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_rename_content_item_component::set_item_index(long)
-//{
-//    mangled_ppc("?set_item_index@c_rename_content_item_component@@QAAXJ@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_rename_content_item_component, wchar_t const *, wchar_t const *& (c_rename_content_item_component::get_display_name::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_rename_content_item_component@@PB_W$1?get_display_name@1@QBAPB_WXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: wchar_t const * c_rename_content_item_component::get_display_name(void) const
-//{
-//    mangled_ppc("?get_display_name@c_rename_content_item_component@@QBAPB_WXZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_rename_content_item_component, wchar_t const *, void & (c_rename_content_item_component::set_display_name::*)(wchar_t const *)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_rename_content_item_component@@PB_W$1?set_display_name@1@QAAXPB_W@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_rename_content_item_component::set_display_name(wchar_t const *)
-//{
-//    mangled_ppc("?set_display_name@c_rename_content_item_component@@QAAXPB_W@Z");
-//};
-
-//class c_ui_content_task_pointer<class c_content_rename_item_task> ui_content_task_make<class c_content_rename_item_task>(void)
-//{
-//    mangled_ppc("??$ui_content_task_make@Vc_content_rename_item_task@@@@YA?AV?$c_ui_content_task_pointer@Vc_content_rename_item_task@@@@XZ");
-//};
-
-//public: c_ui_content_task_pointer<class c_content_rename_item_task>::c_ui_content_task_pointer<class c_content_rename_item_task>(class c_ui_content_task_pointer<class c_content_rename_item_task> const &)
-//{
-//    mangled_ppc("??0?$c_ui_content_task_pointer@Vc_content_rename_item_task@@@@QAA@ABV0@@Z");
-//};
-
-//private: void c_ui_content_task_pointer<class c_content_rename_item_task>::acquire(void)
-//{
-//    mangled_ppc("?acquire@?$c_ui_content_task_pointer@Vc_content_rename_item_task@@@@AAAXXZ");
-//};
-
-//public: static class c_ui_content_task_pointer<class c_content_rename_item_task> c_ui_content_task_functions::make<class c_content_rename_item_task>(void)
-//{
-//    mangled_ppc("??$make@Vc_content_rename_item_task@@@c_ui_content_task_functions@@SA?AV?$c_ui_content_task_pointer@Vc_content_rename_item_task@@@@XZ");
-//};
-
-//private: c_ui_content_task_pointer<class c_content_rename_item_task>::c_ui_content_task_pointer<class c_content_rename_item_task>(class c_ui_content_task<class c_content_rename_item_task> *)
-//{
-//    mangled_ppc("??0?$c_ui_content_task_pointer@Vc_content_rename_item_task@@@@AAA@PAV?$c_ui_content_task@Vc_content_rename_item_task@@@@@Z");
-//};
-
-//private: c_ui_content_task<class c_content_rename_item_task>::c_ui_content_task<class c_content_rename_item_task>(class c_content_rename_item_task *)
-//{
-//    mangled_ppc("??0?$c_ui_content_task@Vc_content_rename_item_task@@@@AAA@PAVc_content_rename_item_task@@@Z");
-//};
-
-//private: static bool c_ui_content_task_functions::allocate<class c_content_rename_item_task>(class c_ui_content_task<class c_content_rename_item_task> **, class c_content_rename_item_task **)
-//{
-//    mangled_ppc("??$allocate@Vc_content_rename_item_task@@@c_ui_content_task_functions@@CA_NPAPAV?$c_ui_content_task@Vc_content_rename_item_task@@@@PAPAVc_content_rename_item_task@@@Z");
-//};
-
-//class c_cui_component * cui_component_create<class c_rename_content_item_component>(void)
-//{
-//    mangled_ppc("??$cui_component_create@Vc_rename_content_item_component@@@@YAPAVc_cui_component@@XZ");
-//};
-
-//class c_cui_component * cui_component_clone<class c_rename_content_item_component>(class c_cui_component const *)
-//{
-//    mangled_ppc("??$cui_component_clone@Vc_rename_content_item_component@@@@YAPAVc_cui_component@@PBV0@@Z");
-//};
-
+void c_rename_content_item_component::do_handle_event(
+    c_cui_update_context * update_context,
+    c_event_component * event)
+{
+    c_input_event_component * input_event = cui_dynamic_cast<c_input_event_component *>(event);
+    s_content_enumeration_result enumeration_result;
+    if (input_event != NULL &&
+        !m_rename_task &&
+        m_content_item_data != NULL &&
+        m_content_item_data->get_content_enumeration_result(m_item_index, &enumeration_result) &&
+        !m_display_name.is_empty())
+    {
+        e_controller_index controller_index = input_event->get_controller_index();
+        m_rename_task = ui_content_task_make<c_content_rename_item_task>();
+        if (m_rename_task)
+        {
+            m_rename_task->initialize(
+                k_default_timeout_second_count,
+                &enumeration_result.platform_handle,
+                &m_display_name,
+                NULL,
+                0,
+                NONE);
+            if (m_rename_task->submit(controller_index))
+            {
+                cui_in_progress_reference_create(
+                    &m_in_progress_reference,
+                    update_context,
+                    controller_index,
+                    k_rename_content_item_in_progress_title,
+                    k_rename_content_item_in_progress_message);
+            }
+            else
+            {
+                user_interface_error_manager_get()->post_error(
+                    k_rename_content_item_error_failure,
+                    controller_index,
+                    true);
+                m_rename_task.reset();
+                generate_event(_event_warning, "cui:rename_content_item_component: failed to submit rename task");
+            }
+        }
+    }
+}

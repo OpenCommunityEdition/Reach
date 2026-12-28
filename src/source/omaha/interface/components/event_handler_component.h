@@ -10,6 +10,7 @@
 #include "omaha\interface\cui\properties\cui_bool_property.h"
 #include "omaha\interface\cui\properties\cui_string_id_property.h"
 #include "omaha\interface\cui\properties\cui_tag_reference_property.h"
+#include "omaha\tag_files\string_ids.h"
 #include "omaha\tag_files\tag_groups.h"
 
 /* ---------- constants */
@@ -88,5 +89,21 @@ private:
 
 /* ---------- public code */
 
+inline bool c_event_handler_component::event_valid(void) const
+{
+    return m_event != NULL
+        && m_event->get_event_name() != k_string_id_invalid
+        && m_event->get_event_name() != _string_id_empty_string;
+}
+
+inline bool c_event_handler_component::test_event(void) const
+{
+    return m_event != NULL
+        && (m_event->get_event_name() == m_test_event_name
+            || m_test_event_name == k_string_id_invalid
+            || m_test_event_name == _string_id_empty_string);
+}
+
 #endif // __EVENT_HANDLER_COMPONENT_H__
+
 

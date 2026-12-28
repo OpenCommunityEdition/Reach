@@ -7,6 +7,10 @@
 #include "omaha\interface\components\event_component.h"
 #include "omaha\interface\cui\cui_input_event.h"
 
+#pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+#undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/components/input_event_component.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -50,5 +54,15 @@ protected:
 
 /* ---------- public code */
 
+inline void cui_property_value_set(s_cui_property_value * property_value, c_input_event_component * value)
+{
+    assert_tag_debug_untracked_jul_11_2011(77, property_value);
+    property_value->type = _cui_property_type_component_ptr;
+    property_value->component_ptr_value = value;
+}
+
+#pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+
 #endif // __INPUT_EVENT_COMPONENT_H__
+
 

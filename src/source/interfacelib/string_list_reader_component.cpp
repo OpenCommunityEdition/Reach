@@ -2,7 +2,27 @@
 
 #include "interfacelib\string_list_reader_component.h"
 
+#include "omaha\cseries\cseries.h"
+#include "omaha\interface\cui\cui_component_description.h"
+#include "omaha\interface\cui\properties\cui_const_wchar_ptr_property.h"
+#include "omaha\interface\cui\properties\cui_string_id_property.h"
+#include "omaha\interface\cui\properties\cui_tag_reference_property.h"
+#include "omaha\text\text_group.h"
+
 /* ---------- constants */
+
+enum
+{
+    k_cui_component_type_string_list_reader = 0x00100154,
+    k_cui_component_category_event_handler = 13,
+    k_cui_property_tag_reference = 0x000E061B,
+    k_cui_property_text_id = 0x000E0636,
+    k_cui_property_text = 0x000E0634,
+    k_cui_property_flag_read = 1,
+    k_cui_property_flag_write = 2,
+    k_cui_property_flag_read_write = 3,
+    k_cui_property_flag_read_only = 2,
+};
 
 /* ---------- definitions */
 
@@ -10,121 +30,115 @@
 
 /* ---------- globals */
 
+static s_cui_object_property_table_entry g_string_list_reader_properties[] =
+{
+    {
+        { k_cui_property_tag_reference, _cui_property_type_tag_reference, k_cui_property_flag_read_write, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<
+            c_string_list_reader_component,
+            s_tag_reference const &,
+            &c_string_list_reader_component::get_tag_reference>,
+        cui_try_set_scalar_property_by_const_reference<
+            c_string_list_reader_component,
+            s_tag_reference,
+            &c_string_list_reader_component::set_tag_reference>,
+    },
+    {
+        { k_cui_property_text_id, _cui_property_type_string_id, k_cui_property_flag_read_write, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<
+            c_string_list_reader_component,
+            c_cui_string_id,
+            &c_string_list_reader_component::get_text_id>,
+        cui_set_scalar_property_by_value<
+            c_string_list_reader_component,
+            c_cui_string_id,
+            &c_string_list_reader_component::set_text_id>,
+    },
+    {
+        { k_cui_property_text, _cui_property_type_const_wchar_ptr, k_cui_property_flag_read_only, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<
+            c_string_list_reader_component,
+            wchar_t const *,
+            &c_string_list_reader_component::get_text>,
+        NULL,
+    },
+};
+
+c_cui_object_property_table c_cui_class_property_table<c_string_list_reader_component>::g_instance(
+    g_string_list_reader_properties,
+    NUMBEROF(g_string_list_reader_properties));
+
+s_cui_component_description const c_cui_class_component_description<c_string_list_reader_component>::g_instance =
+{
+    NULL,
+    k_cui_component_type_string_list_reader,
+    k_cui_component_category_event_handler,
+    &cui_component_create<c_string_list_reader_component>,
+    &cui_component_clone<c_string_list_reader_component>,
+    &cui_component_destroy,
+};
+
 /* ---------- public code */
 
-/* ---------- private code */
+c_string_list_reader_component::c_string_list_reader_component(void) :
+    c_cui_object_component(
+        c_cui_class_component_description<c_string_list_reader_component>::get(),
+        c_cui_class_property_table<c_string_list_reader_component>::get_instance()),
+    m_text_id(NONE),
+    m_text()
+{
+    cui_tag_reference_initialize(&m_tag_reference);
+}
 
-/* ---------- reverse engineering */
+c_string_list_reader_component::c_string_list_reader_component(
+    c_string_list_reader_component const & other) :
+    c_cui_object_component(other),
+    m_tag_reference(other.m_tag_reference),
+    m_text_id(other.m_text_id),
+    m_text(other.m_text)
+{
+}
 
-// private: static struct s_cui_component_description const c_cui_class_component_description<class c_string_list_reader_component>::g_instance; // "?g_instance@?$c_cui_class_component_description@Vc_string_list_reader_component@@@@0Us_cui_component_description@@B"
-// private: static class c_cui_object_property_table c_cui_class_property_table<class c_string_list_reader_component>::g_instance; // "?g_instance@?$c_cui_class_property_table@Vc_string_list_reader_component@@@@0Vc_cui_object_property_table@@A"
+s_tag_reference const & c_string_list_reader_component::get_tag_reference(void) const
+{
+    return m_tag_reference;
+}
 
-// public: c_string_list_reader_component::c_string_list_reader_component(void);
-// merged_84B947E0;
-// public: virtual c_string_list_reader_component::~c_string_list_reader_component(void);
-// public: bool c_string_list_reader_component::set_tag_reference(struct s_tag_reference const &);
-// protected: virtual void c_string_list_reader_component::do_update(class c_cui_update_context *);
-// public: static class c_cui_object_property_table * c_cui_class_property_table<class c_string_list_reader_component>::get_instance(void);
-// class c_cui_component * cui_component_create<class c_string_list_reader_component>(void);
-// class c_cui_component * cui_component_clone<class c_string_list_reader_component>(class c_cui_component const *);
-// bool cui_get_scalar_property_by_return_value<class c_string_list_reader_component, struct s_tag_reference const &, struct s_tag_reference &volatile & (c_string_list_reader_component::get_tag_reference::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: struct s_tag_reference const & c_string_list_reader_component::get_tag_reference(void) const;
-// bool cui_try_set_scalar_property_by_const_reference<class c_string_list_reader_component, struct s_tag_reference, bool & (c_string_list_reader_component::set_tag_reference::*)(struct s_tag_reference const &)>(void *, long, struct s_cui_property_value const *);
-// ??$cui_get_scalar_property_by_return_value@Vc_string_list_reader_component@@Vc_cui_string_id@@$1?get_text_id@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// public: class c_cui_string_id c_string_list_reader_component::get_text_id(void) const;
-// bool cui_set_scalar_property_by_value<class c_string_list_reader_component, class c_cui_string_id, void & (c_string_list_reader_component::set_text_id::*)(class c_cui_string_id)>(void *, long, struct s_cui_property_value const *);
-// public: void c_string_list_reader_component::set_text_id(class c_cui_string_id);
-// bool cui_get_scalar_property_by_return_value<class c_string_list_reader_component, wchar_t const *, wchar_t const *& (c_string_list_reader_component::get_text::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: wchar_t const * c_string_list_reader_component::get_text(void) const;
-// public: c_string_list_reader_component::c_string_list_reader_component(class c_string_list_reader_component const &);
+bool c_string_list_reader_component::set_tag_reference(s_tag_reference const & tag_reference)
+{
+    bool success = false;
+    if (cui_tag_reference_property_valid(get_name(), "c_string_list_reader_component::set_tag_reference", &tag_reference, 'unic'))
+    {
+        m_tag_reference = tag_reference;
+        success = true;
+    }
+    return success;
+}
 
-//public: c_string_list_reader_component::c_string_list_reader_component(void)
-//{
-//    mangled_ppc("??0c_string_list_reader_component@@QAA@XZ");
-//};
+c_cui_string_id c_string_list_reader_component::get_text_id(void) const
+{
+    return m_text_id;
+}
 
-//merged_84B947E0
-//{
-//    mangled_ppc("merged_84B947E0");
-//};
+void c_string_list_reader_component::set_text_id(c_cui_string_id text_id)
+{
+    m_text_id = text_id;
+}
 
-//public: virtual c_string_list_reader_component::~c_string_list_reader_component(void)
-//{
-//    mangled_ppc("??1c_string_list_reader_component@@UAA@XZ");
-//};
+wchar_t const * c_string_list_reader_component::get_text(void) const
+{
+    return m_text.get_string();
+}
 
-//public: bool c_string_list_reader_component::set_tag_reference(struct s_tag_reference const &)
-//{
-//    mangled_ppc("?set_tag_reference@c_string_list_reader_component@@QAA_NABUs_tag_reference@@@Z");
-//};
-
-//protected: virtual void c_string_list_reader_component::do_update(class c_cui_update_context *)
-//{
-//    mangled_ppc("?do_update@c_string_list_reader_component@@MAAXPAVc_cui_update_context@@@Z");
-//};
-
-//public: static class c_cui_object_property_table * c_cui_class_property_table<class c_string_list_reader_component>::get_instance(void)
-//{
-//    mangled_ppc("?get_instance@?$c_cui_class_property_table@Vc_string_list_reader_component@@@@SAPAVc_cui_object_property_table@@XZ");
-//};
-
-//class c_cui_component * cui_component_create<class c_string_list_reader_component>(void)
-//{
-//    mangled_ppc("??$cui_component_create@Vc_string_list_reader_component@@@@YAPAVc_cui_component@@XZ");
-//};
-
-//class c_cui_component * cui_component_clone<class c_string_list_reader_component>(class c_cui_component const *)
-//{
-//    mangled_ppc("??$cui_component_clone@Vc_string_list_reader_component@@@@YAPAVc_cui_component@@PBV0@@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_string_list_reader_component, struct s_tag_reference const &, struct s_tag_reference &volatile & (c_string_list_reader_component::get_tag_reference::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_string_list_reader_component@@ABUs_tag_reference@@$1?get_tag_reference@1@QBAABU2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: struct s_tag_reference const & c_string_list_reader_component::get_tag_reference(void) const
-//{
-//    mangled_ppc("?get_tag_reference@c_string_list_reader_component@@QBAABUs_tag_reference@@XZ");
-//};
-
-//bool cui_try_set_scalar_property_by_const_reference<class c_string_list_reader_component, struct s_tag_reference, bool & (c_string_list_reader_component::set_tag_reference::*)(struct s_tag_reference const &)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_try_set_scalar_property_by_const_reference@Vc_string_list_reader_component@@Us_tag_reference@@$1?set_tag_reference@1@QAA_NABU2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//??$cui_get_scalar_property_by_return_value@Vc_string_list_reader_component@@Vc_cui_string_id@@$1?get_text_id@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_string_list_reader_component@@Vc_cui_string_id@@$1?get_text_id@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_cui_string_id c_string_list_reader_component::get_text_id(void) const
-//{
-//    mangled_ppc("?get_text_id@c_string_list_reader_component@@QBA?AVc_cui_string_id@@XZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_string_list_reader_component, class c_cui_string_id, void & (c_string_list_reader_component::set_text_id::*)(class c_cui_string_id)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_string_list_reader_component@@Vc_cui_string_id@@$1?set_text_id@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_string_list_reader_component::set_text_id(class c_cui_string_id)
-//{
-//    mangled_ppc("?set_text_id@c_string_list_reader_component@@QAAXVc_cui_string_id@@@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_string_list_reader_component, wchar_t const *, wchar_t const *& (c_string_list_reader_component::get_text::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_string_list_reader_component@@PB_W$1?get_text@1@QBAPB_WXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: wchar_t const * c_string_list_reader_component::get_text(void) const
-//{
-//    mangled_ppc("?get_text@c_string_list_reader_component@@QBAPB_WXZ");
-//};
-
-//public: c_string_list_reader_component::c_string_list_reader_component(class c_string_list_reader_component const &)
-//{
-//    mangled_ppc("??0c_string_list_reader_component@@QAA@ABV0@@Z");
-//};
-
+void c_string_list_reader_component::do_update(c_cui_update_context * update_context)
+{
+    c_cui_component::do_update(update_context);
+    m_text.clear();
+    if (m_tag_reference.index != NONE && m_text_id != -1 && m_text_id != 0)
+    {
+        string_list_get_string(m_tag_reference.index, m_text_id, m_text.get_buffer(), 1024, NULL);
+    }
+}

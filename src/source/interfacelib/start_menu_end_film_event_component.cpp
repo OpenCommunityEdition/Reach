@@ -2,7 +2,18 @@
 
 #include "interfacelib\start_menu_end_film_event_component.h"
 
+#include "omaha\interface\cui\cui_component_description.h"
+#include "omaha\networking\session\network_session_parameter_types.h"
+#include "omaha\saved_games\saved_film_manager.h"
+
 /* ---------- constants */
+
+enum
+{
+    k_start_menu_end_film_dialog_name = 0x0006001B,
+    k_start_menu_end_film_event_component_type_name = 0x00100143,
+    k_start_menu_end_film_event_component_category = 13,
+};
 
 /* ---------- definitions */
 
@@ -10,60 +21,44 @@
 
 /* ---------- globals */
 
+s_cui_component_description const c_cui_class_component_description<c_start_menu_end_film_event_component>::g_instance =
+{
+    const_cast<s_cui_component_description *>(c_cui_class_component_description<c_dialog_event_handler_component>::get()),
+    k_start_menu_end_film_event_component_type_name,
+    k_start_menu_end_film_event_component_category,
+    &cui_component_create<c_start_menu_end_film_event_component>,
+    &cui_component_clone<c_start_menu_end_film_event_component>,
+    &cui_component_destroy,
+};
+
 /* ---------- public code */
+
+c_start_menu_end_film_event_component::c_start_menu_end_film_event_component(void) :
+    c_dialog_event_handler_component(
+        c_cui_class_component_description<c_start_menu_end_film_event_component>::get(),
+        c_cui_class_property_table<c_dialog_event_handler_component>::get_instance())
+{
+}
+
+c_start_menu_end_film_event_component::c_start_menu_end_film_event_component(
+    c_start_menu_end_film_event_component const & other) :
+    c_dialog_event_handler_component(other)
+{
+}
+
+c_cui_string_id c_start_menu_end_film_event_component::get_dialog_name(void) const
+{
+    return c_cui_string_id(k_start_menu_end_film_dialog_name);
+}
 
 /* ---------- private code */
 
-/* ---------- reverse engineering */
-
-// private: static struct s_cui_component_description const c_cui_class_component_description<class c_start_menu_end_film_event_component>::g_instance; // "?g_instance@?$c_cui_class_component_description@Vc_start_menu_end_film_event_component@@@@0Us_cui_component_description@@B"
-
-// public: c_start_menu_end_film_event_component::c_start_menu_end_film_event_component(void);
-// merged_84B8CC60;
-// public: virtual c_start_menu_end_film_event_component::~c_start_menu_end_film_event_component(void);
-// public: virtual class c_cui_string_id c_start_menu_end_film_event_component::get_dialog_name(void) const;
-// protected: virtual void c_start_menu_end_film_event_component::do_handle_dialog_result(class c_cui_update_context *, struct s_cui_dialog_result *);
-// class c_cui_component * cui_component_create<class c_start_menu_end_film_event_component>(void);
-// class c_cui_component * cui_component_clone<class c_start_menu_end_film_event_component>(class c_cui_component const *);
-// public: c_start_menu_end_film_event_component::c_start_menu_end_film_event_component(class c_start_menu_end_film_event_component const &);
-
-//public: c_start_menu_end_film_event_component::c_start_menu_end_film_event_component(void)
-//{
-//    mangled_ppc("??0c_start_menu_end_film_event_component@@QAA@XZ");
-//};
-
-//merged_84B8CC60
-//{
-//    mangled_ppc("merged_84B8CC60");
-//};
-
-//public: virtual c_start_menu_end_film_event_component::~c_start_menu_end_film_event_component(void)
-//{
-//    mangled_ppc("??1c_start_menu_end_film_event_component@@UAA@XZ");
-//};
-
-//public: virtual class c_cui_string_id c_start_menu_end_film_event_component::get_dialog_name(void) const
-//{
-//    mangled_ppc("?get_dialog_name@c_start_menu_end_film_event_component@@UBA?AVc_cui_string_id@@XZ");
-//};
-
-//protected: virtual void c_start_menu_end_film_event_component::do_handle_dialog_result(class c_cui_update_context *, struct s_cui_dialog_result *)
-//{
-//    mangled_ppc("?do_handle_dialog_result@c_start_menu_end_film_event_component@@MAAXPAVc_cui_update_context@@PAUs_cui_dialog_result@@@Z");
-//};
-
-//class c_cui_component * cui_component_create<class c_start_menu_end_film_event_component>(void)
-//{
-//    mangled_ppc("??$cui_component_create@Vc_start_menu_end_film_event_component@@@@YAPAVc_cui_component@@XZ");
-//};
-
-//class c_cui_component * cui_component_clone<class c_start_menu_end_film_event_component>(class c_cui_component const *)
-//{
-//    mangled_ppc("??$cui_component_clone@Vc_start_menu_end_film_event_component@@@@YAPAVc_cui_component@@PBV0@@Z");
-//};
-
-//public: c_start_menu_end_film_event_component::c_start_menu_end_film_event_component(class c_start_menu_end_film_event_component const &)
-//{
-//    mangled_ppc("??0c_start_menu_end_film_event_component@@QAA@ABV0@@Z");
-//};
-
+void c_start_menu_end_film_event_component::do_handle_dialog_result(
+    c_cui_update_context * update_context,
+    s_cui_dialog_result * dialog_result)
+{
+    if (get_mode() == _cui_component_mode_running && dialog_result->selection_index == 0)
+    {
+        saved_film_manager_request_end_film();
+    }
+}

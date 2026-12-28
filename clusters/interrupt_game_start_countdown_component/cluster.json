@@ -1,0 +1,76 @@
+{
+  "cluster": "interrupt_game_start_countdown_component",
+  "description": "Wave 16 Mega-Batch 36 (Wave A: 48 pure-additive TUs): source/interfacelib/interrupt_game_start_countdown_component.cpp (9 funcs, 864B .text)",
+  "tus": [
+    "src/source/interfacelib/interrupt_game_start_countdown_component.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/interrupt_game_start_countdown_component.h",
+    "src/source/omaha/interface/user_interface_session.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_interrupt_game_start_countdown_component",
+      "symbol": "??0c_interrupt_game_start_countdown_component@@QAA@XZ",
+      "rva": "0x84ACB008",
+      "size_bytes": 88,
+      "tu_file": "src/source/interfacelib/interrupt_game_start_countdown_component.cpp"
+    },
+    {
+      "name": "merged_84ACB060",
+      "symbol": "merged_84ACB060",
+      "rva": "0x84ACB060",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/interrupt_game_start_countdown_component.cpp"
+    },
+    {
+      "name": "1c_interrupt_game_start_countdown_component",
+      "symbol": "??1c_interrupt_game_start_countdown_component@@UAA@XZ",
+      "rva": "0x84ACB0A8",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/interrupt_game_start_countdown_component.cpp"
+    },
+    {
+      "name": "do_handle_event@c_interrupt_game_start_countdown_component",
+      "symbol": "?do_handle_event@c_interrupt_game_start_countdown_component@@MAAXPAVc_cui_update_context@@PAVc_event_component@@@Z",
+      "rva": "0x84ACB0D0",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/interrupt_game_start_countdown_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_interrupt_game_start_countdown_component",
+      "symbol": "??$cui_component_create@Vc_interrupt_game_start_countdown_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84ACB138",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/interrupt_game_start_countdown_component.cpp"
+    },
+    {
+      "name": "$cui_component_clone@Vc_interrupt_game_start_countdown_component",
+      "symbol": "??$cui_component_clone@Vc_interrupt_game_start_countdown_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84ACB198",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/interrupt_game_start_countdown_component.cpp"
+    },
+    {
+      "name": "0c_interrupt_game_start_countdown_component",
+      "symbol": "??0c_interrupt_game_start_countdown_component@@QAA@ABV0@@Z",
+      "rva": "0x84ACB200",
+      "size_bytes": 68,
+      "tu_file": "src/source/interfacelib/interrupt_game_start_countdown_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x850933D8",
+      "size_bytes": 156,
+      "tu_file": "src/source/interfacelib/interrupt_game_start_countdown_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_component_description@Vc_interrupt_game_start_countdown_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_component_description@Vc_interrupt_game_start_countdown_component@@@@0Us_cui_component_description@@B@@YAXXZ",
+      "rva": "0x85093478",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/interrupt_game_start_countdown_component.cpp"
+    }
+  ]
+}

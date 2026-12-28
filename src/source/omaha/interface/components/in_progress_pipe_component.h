@@ -19,6 +19,8 @@ public:
     c_in_progress_pipe_component(void);
     c_in_progress_pipe_component(c_in_progress_pipe_component const & other);
 
+    c_cui_in_progress_pipe * get_pipe(void) const;
+
 private:
     virtual c_cui_screen_pipe * do_create_pipe(void);
 };
@@ -28,6 +30,11 @@ private:
 /* ---------- globals */
 
 /* ---------- public code */
+
+inline c_cui_in_progress_pipe * c_in_progress_pipe_component::get_pipe(void) const
+{
+    return static_cast<c_cui_in_progress_pipe *>(c_screen_pipe_component::get_pipe());
+}
 
 #endif // __IN_PROGRESS_PIPE_COMPONENT_H__
 

@@ -1,0 +1,62 @@
+{
+  "cluster": "mixed_grid_list_data_base",
+  "description": "Wave 16 Mega-Batch 36 (Wave A: 48 pure-additive TUs): source/interfacelib/mixed_grid_list_data_base.cpp (7 funcs, 380B .text)",
+  "tus": [
+    "src/source/interfacelib/mixed_grid_list_data_base.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/list_item_selectable_list_data_base.h",
+    "src/source/interfacelib/mixed_grid_list_data_base.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_mixed_grid_list_data_base",
+      "symbol": "??0c_mixed_grid_list_data_base@@QAA@PBUs_cui_component_description@@PAVc_cui_object_property_table@@@Z",
+      "rva": "0x84BDA940",
+      "size_bytes": 76,
+      "tu_file": "src/source/interfacelib/mixed_grid_list_data_base.cpp"
+    },
+    {
+      "name": "merged_84BDA990",
+      "symbol": "merged_84BDA990",
+      "rva": "0x84BDA990",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/mixed_grid_list_data_base.cpp"
+    },
+    {
+      "name": "0c_mixed_grid_list_data_base",
+      "symbol": "??0c_mixed_grid_list_data_base@@QAA@ABV0@@Z",
+      "rva": "0x84BDA9D8",
+      "size_bytes": 68,
+      "tu_file": "src/source/interfacelib/mixed_grid_list_data_base.cpp"
+    },
+    {
+      "name": "create@c_mixed_grid_list_data_base",
+      "symbol": "?create@c_mixed_grid_list_data_base@@SAPAVc_cui_component@@XZ",
+      "rva": "0x84BDAA20",
+      "size_bytes": 8,
+      "tu_file": "src/source/interfacelib/mixed_grid_list_data_base.cpp"
+    },
+    {
+      "name": "clone@c_mixed_grid_list_data_base",
+      "symbol": "?clone@c_mixed_grid_list_data_base@@SAPAVc_cui_component@@PBV2@@Z",
+      "rva": "0x84BDAA28",
+      "size_bytes": 12,
+      "tu_file": "src/source/interfacelib/mixed_grid_list_data_base.cpp"
+    },
+    {
+      "name": "destroy@c_mixed_grid_list_data_base",
+      "symbol": "?destroy@c_mixed_grid_list_data_base@@SAXPAVc_cui_component@@@Z",
+      "rva": "0x84BDAA38",
+      "size_bytes": 8,
+      "tu_file": "src/source/interfacelib/mixed_grid_list_data_base.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_component_description@Vc_mixed_grid_list_data_base",
+      "symbol": "??__E?g_instance@?$c_cui_class_component_description@Vc_mixed_grid_list_data_base@@@@0Us_cui_component_description@@B@@YAXXZ",
+      "rva": "0x85104388",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/mixed_grid_list_data_base.cpp"
+    }
+  ]
+}

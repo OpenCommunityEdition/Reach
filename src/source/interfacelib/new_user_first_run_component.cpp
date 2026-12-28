@@ -2,7 +2,23 @@
 
 #include "interfacelib\new_user_first_run_component.h"
 
+#include "omaha\networking\session\network_session_parameter_types.h"
+#include "omaha\interface\components\input_event_component.h"
+#include "omaha\interface\cui\cui_component_description.h"
+#include "omaha\interface\cui\cui_screen_manager.h"
+#include "omaha\interface\user_interface_controller.h"
+
 /* ---------- constants */
+
+enum
+{
+    k_new_user_first_run_component_type_name = 0x001000D2,
+    k_new_user_first_run_component_category = 9,
+    k_new_user_first_run_property_launch_new_user_event = 0x000E045D,
+    k_new_user_first_run_launch_event_name = 0x000200DF,
+    k_cui_screen_category_new_user_blocking_first = 16,
+    k_cui_screen_category_new_user_blocking_second = 15,
+};
 
 /* ---------- definitions */
 
@@ -10,92 +26,91 @@
 
 /* ---------- globals */
 
+bool g_new_user_experience_suppressed;
+
+static s_cui_object_property_table_entry g_new_user_first_run_component_properties[] =
+{
+    {
+        { k_new_user_first_run_property_launch_new_user_event, _cui_property_type_component_ptr, 2, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_new_user_first_run_component, c_input_event_component *, &c_new_user_first_run_component::get_launch_new_user_event>,
+        NULL,
+    },
+};
+
+s_cui_component_description const c_cui_class_component_description<c_new_user_first_run_component>::g_instance =
+{
+    NULL,
+    k_new_user_first_run_component_type_name,
+    k_new_user_first_run_component_category,
+    &cui_component_create<c_new_user_first_run_component>,
+    &cui_component_clone<c_new_user_first_run_component>,
+    &cui_component_destroy,
+};
+
+c_cui_object_property_table c_cui_class_property_table<c_new_user_first_run_component>::g_instance(
+    g_new_user_first_run_component_properties,
+    NUMBEROF(g_new_user_first_run_component_properties));
+
 /* ---------- public code */
+
+c_new_user_first_run_component::c_new_user_first_run_component(void) :
+    c_cui_object_component(
+        c_cui_class_component_description<c_new_user_first_run_component>::get(),
+        c_cui_class_property_table<c_new_user_first_run_component>::get_instance()),
+    m_launch_new_user_event(NULL)
+{
+}
+
+c_new_user_first_run_component::c_new_user_first_run_component(c_new_user_first_run_component const & other) :
+    c_cui_object_component(other),
+    m_launch_new_user_event(other.m_launch_new_user_event)
+{
+}
+
+c_new_user_first_run_component::~c_new_user_first_run_component(void)
+{
+    if (m_launch_new_user_event != NULL)
+    {
+        ui_track_delete(m_launch_new_user_event);
+        m_launch_new_user_event = NULL;
+    }
+}
+
+c_input_event_component * c_new_user_first_run_component::get_launch_new_user_event(void) const
+{
+    return m_launch_new_user_event;
+}
 
 /* ---------- private code */
 
-/* ---------- reverse engineering */
+void c_new_user_first_run_component::do_update(c_cui_update_context * update_context)
+{
+    c_cui_component::do_update(update_context);
 
-// private: static struct s_cui_component_description const c_cui_class_component_description<class c_new_user_first_run_component>::g_instance; // "?g_instance@?$c_cui_class_component_description@Vc_new_user_first_run_component@@@@0Us_cui_component_description@@B"
-// bool g_new_user_experience_suppressed; // "?g_new_user_experience_suppressed@@3_NA"
-// private: static class c_cui_object_property_table c_cui_class_property_table<class c_new_user_first_run_component>::g_instance; // "?g_instance@?$c_cui_class_property_table@Vc_new_user_first_run_component@@@@0Vc_cui_object_property_table@@A"
+    if (!g_new_user_experience_suppressed && get_mode() == _cui_component_mode_running)
+    {
+        if (m_launch_new_user_event != NULL)
+        {
+            ui_track_delete(m_launch_new_user_event);
+            m_launch_new_user_event = NULL;
+        }
 
-// public: c_new_user_first_run_component::c_new_user_first_run_component(void);
-// merged_849EB6A8;
-// public: virtual c_new_user_first_run_component::~c_new_user_first_run_component(void);
-// protected: virtual void c_new_user_first_run_component::do_update(class c_cui_update_context *);
-// public: void c_event_component::set_event_name(class c_cui_string_id);
-// public: static class c_cui_object_property_table * c_cui_class_property_table<class c_new_user_first_run_component>::get_instance(void);
-// class c_cui_component * cui_component_create<class c_new_user_first_run_component>(void);
-// class c_cui_component * cui_component_clone<class c_new_user_first_run_component>(class c_cui_component const *);
-// bool cui_get_scalar_property_by_return_value<class c_new_user_first_run_component, class c_input_event_component *, class c_input_event_component *& (c_new_user_first_run_component::get_launch_new_user_event::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: class c_input_event_component * c_new_user_first_run_component::get_launch_new_user_event(void) const;
-// void cui_property_value_set(struct s_cui_property_value *, class c_input_event_component *);
-// void ui_track_delete<class c_input_event_component>(class c_input_event_component *);
-// public: c_new_user_first_run_component::c_new_user_first_run_component(class c_new_user_first_run_component const &);
-
-//public: c_new_user_first_run_component::c_new_user_first_run_component(void)
-//{
-//    mangled_ppc("??0c_new_user_first_run_component@@QAA@XZ");
-//};
-
-//merged_849EB6A8
-//{
-//    mangled_ppc("merged_849EB6A8");
-//};
-
-//public: virtual c_new_user_first_run_component::~c_new_user_first_run_component(void)
-//{
-//    mangled_ppc("??1c_new_user_first_run_component@@UAA@XZ");
-//};
-
-//protected: virtual void c_new_user_first_run_component::do_update(class c_cui_update_context *)
-//{
-//    mangled_ppc("?do_update@c_new_user_first_run_component@@MAAXPAVc_cui_update_context@@@Z");
-//};
-
-//public: void c_event_component::set_event_name(class c_cui_string_id)
-//{
-//    mangled_ppc("?set_event_name@c_event_component@@QAAXVc_cui_string_id@@@Z");
-//};
-
-//public: static class c_cui_object_property_table * c_cui_class_property_table<class c_new_user_first_run_component>::get_instance(void)
-//{
-//    mangled_ppc("?get_instance@?$c_cui_class_property_table@Vc_new_user_first_run_component@@@@SAPAVc_cui_object_property_table@@XZ");
-//};
-
-//class c_cui_component * cui_component_create<class c_new_user_first_run_component>(void)
-//{
-//    mangled_ppc("??$cui_component_create@Vc_new_user_first_run_component@@@@YAPAVc_cui_component@@XZ");
-//};
-
-//class c_cui_component * cui_component_clone<class c_new_user_first_run_component>(class c_cui_component const *)
-//{
-//    mangled_ppc("??$cui_component_clone@Vc_new_user_first_run_component@@@@YAPAVc_cui_component@@PBV0@@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_new_user_first_run_component, class c_input_event_component *, class c_input_event_component *& (c_new_user_first_run_component::get_launch_new_user_event::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_new_user_first_run_component@@PAVc_input_event_component@@$1?get_launch_new_user_event@1@QBAPAV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_input_event_component * c_new_user_first_run_component::get_launch_new_user_event(void) const
-//{
-//    mangled_ppc("?get_launch_new_user_event@c_new_user_first_run_component@@QBAPAVc_input_event_component@@XZ");
-//};
-
-//void cui_property_value_set(struct s_cui_property_value *, class c_input_event_component *)
-//{
-//    mangled_ppc("?cui_property_value_set@@YAXPAUs_cui_property_value@@PAVc_input_event_component@@@Z");
-//};
-
-//void ui_track_delete<class c_input_event_component>(class c_input_event_component *)
-//{
-//    mangled_ppc("??$ui_track_delete@Vc_input_event_component@@@@YAXPAVc_input_event_component@@@Z");
-//};
-
-//public: c_new_user_first_run_component::c_new_user_first_run_component(class c_new_user_first_run_component const &)
-//{
-//    mangled_ppc("??0c_new_user_first_run_component@@QAA@ABV0@@Z");
-//};
-
+        e_controller_index new_user_controller_index = user_interface_controller_get_new_user_controller_index();
+        c_cui_screen_manager * screen_manager = cui_screen_manager_get();
+        if (VALID_CONTROLLER(new_user_controller_index) &&
+            screen_manager->get_active_in_category(_window_console, static_cast<e_cui_screen_category>(k_cui_screen_category_new_user_blocking_first)) == NULL &&
+            screen_manager->get_active_in_category(_window_console, static_cast<e_cui_screen_category>(k_cui_screen_category_new_user_blocking_second)) == NULL)
+        {
+            c_cui_input_event input_event(
+                _event_type_none,
+                new_user_controller_index,
+                k_number_of_controller_components,
+                0);
+            if (c_input_event_component::create_or_update(&m_launch_new_user_event, &input_event))
+            {
+                m_launch_new_user_event->set_event_name(k_new_user_first_run_launch_event_name);
+            }
+        }
+    }
+}

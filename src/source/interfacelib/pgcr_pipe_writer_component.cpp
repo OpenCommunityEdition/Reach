@@ -2,7 +2,20 @@
 
 #include "interfacelib\pgcr_pipe_writer_component.h"
 
+#include "omaha\interface\cui\cui_component_description.h"
+#include "omaha\interface\cui\properties\cui_long_property.h"
+#include "omaha\networking\session\network_session_parameter_types.h"
+
 /* ---------- constants */
+
+enum
+{
+    k_pgcr_pipe_writer_component_type_name = 0x001000ED,
+    k_pgcr_pipe_writer_component_category = 13,
+
+    k_property_page_index = 0x000E047D,
+    k_property_row_index = 0x000E0550,
+};
 
 /* ---------- definitions */
 
@@ -10,91 +23,49 @@
 
 /* ---------- globals */
 
+static s_cui_object_property_table_entry g_pgcr_pipe_writer_component_properties[] =
+{
+    {
+        { k_property_page_index, _cui_property_type_long, 3, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_pgcr_pipe_base_component, long, &c_pgcr_pipe_base_component::get_page_index>,
+        cui_set_scalar_property_by_value<c_pgcr_pipe_base_component, long, &c_pgcr_pipe_base_component::set_page_index>,
+    },
+    {
+        { k_property_row_index, _cui_property_type_long, 3, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_pgcr_pipe_base_component, long, &c_pgcr_pipe_base_component::get_row_index>,
+        cui_set_scalar_property_by_value<c_pgcr_pipe_base_component, long, &c_pgcr_pipe_base_component::set_row_index>,
+    },
+};
+
+s_cui_component_description const c_cui_class_component_description<c_pgcr_pipe_writer_component>::g_instance =
+{
+    const_cast<s_cui_component_description *>(c_cui_class_component_description<c_screen_pipe_client_component>::get()),
+    k_pgcr_pipe_writer_component_type_name,
+    k_pgcr_pipe_writer_component_category,
+    cui_component_create<c_pgcr_pipe_writer_component>,
+    cui_component_clone<c_pgcr_pipe_writer_component>,
+    cui_component_destroy,
+};
+
+c_cui_object_property_table c_cui_class_property_table<c_pgcr_pipe_writer_component>::g_instance(
+    c_cui_class_property_table<c_screen_pipe_client_component>::get_instance(),
+    g_pgcr_pipe_writer_component_properties,
+    sizeof(g_pgcr_pipe_writer_component_properties) / sizeof(g_pgcr_pipe_writer_component_properties[0]));
+
 /* ---------- public code */
 
+c_pgcr_pipe_writer_component::c_pgcr_pipe_writer_component(void) :
+    c_pgcr_pipe_base_component(
+        c_cui_class_component_description<c_pgcr_pipe_writer_component>::get(),
+        c_cui_class_property_table<c_pgcr_pipe_writer_component>::get_instance())
+{
+}
+
+c_pgcr_pipe_writer_component::c_pgcr_pipe_writer_component(c_pgcr_pipe_writer_component const & other) :
+    c_pgcr_pipe_base_component(other)
+{
+}
+
 /* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// private: static struct s_cui_component_description const c_cui_class_component_description<class c_pgcr_pipe_writer_component>::g_instance; // "?g_instance@?$c_cui_class_component_description@Vc_pgcr_pipe_writer_component@@@@0Us_cui_component_description@@B"
-// private: static class c_cui_object_property_table c_cui_class_property_table<class c_pgcr_pipe_writer_component>::g_instance; // "?g_instance@?$c_cui_class_property_table@Vc_pgcr_pipe_writer_component@@@@0Vc_cui_object_property_table@@A"
-
-// public: c_pgcr_pipe_writer_component::c_pgcr_pipe_writer_component(void);
-// merged_84B33BA8;
-// public: virtual c_pgcr_pipe_writer_component::~c_pgcr_pipe_writer_component(void);
-// public: static class c_cui_object_property_table * c_cui_class_property_table<class c_pgcr_pipe_writer_component>::get_instance(void);
-// bool cui_set_scalar_property_by_value<class c_pgcr_pipe_base_component, long, void & (c_pgcr_pipe_base_component::set_page_index::*)(long)>(void *, long, struct s_cui_property_value const *);
-// public: void c_pgcr_pipe_base_component::set_page_index(long);
-// public: void c_pgcr_pipe::set_page_index(long);
-// bool cui_set_scalar_property_by_value<class c_pgcr_pipe_base_component, long, void & (c_pgcr_pipe_base_component::set_row_index::*)(long)>(void *, long, struct s_cui_property_value const *);
-// public: void c_pgcr_pipe_base_component::set_row_index(long);
-// public: void c_pgcr_pipe::set_row_index(long);
-// class c_cui_component * cui_component_create<class c_pgcr_pipe_writer_component>(void);
-// class c_cui_component * cui_component_clone<class c_pgcr_pipe_writer_component>(class c_cui_component const *);
-// public: c_pgcr_pipe_writer_component::c_pgcr_pipe_writer_component(class c_pgcr_pipe_writer_component const &);
-
-//public: c_pgcr_pipe_writer_component::c_pgcr_pipe_writer_component(void)
-//{
-//    mangled_ppc("??0c_pgcr_pipe_writer_component@@QAA@XZ");
-//};
-
-//merged_84B33BA8
-//{
-//    mangled_ppc("merged_84B33BA8");
-//};
-
-//public: virtual c_pgcr_pipe_writer_component::~c_pgcr_pipe_writer_component(void)
-//{
-//    mangled_ppc("??1c_pgcr_pipe_writer_component@@UAA@XZ");
-//};
-
-//public: static class c_cui_object_property_table * c_cui_class_property_table<class c_pgcr_pipe_writer_component>::get_instance(void)
-//{
-//    mangled_ppc("?get_instance@?$c_cui_class_property_table@Vc_pgcr_pipe_writer_component@@@@SAPAVc_cui_object_property_table@@XZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_pgcr_pipe_base_component, long, void & (c_pgcr_pipe_base_component::set_page_index::*)(long)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_pgcr_pipe_base_component@@J$1?set_page_index@1@QAAXJ@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_pgcr_pipe_base_component::set_page_index(long)
-//{
-//    mangled_ppc("?set_page_index@c_pgcr_pipe_base_component@@QAAXJ@Z");
-//};
-
-//public: void c_pgcr_pipe::set_page_index(long)
-//{
-//    mangled_ppc("?set_page_index@c_pgcr_pipe@@QAAXJ@Z");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_pgcr_pipe_base_component, long, void & (c_pgcr_pipe_base_component::set_row_index::*)(long)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_pgcr_pipe_base_component@@J$1?set_row_index@1@QAAXJ@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_pgcr_pipe_base_component::set_row_index(long)
-//{
-//    mangled_ppc("?set_row_index@c_pgcr_pipe_base_component@@QAAXJ@Z");
-//};
-
-//public: void c_pgcr_pipe::set_row_index(long)
-//{
-//    mangled_ppc("?set_row_index@c_pgcr_pipe@@QAAXJ@Z");
-//};
-
-//class c_cui_component * cui_component_create<class c_pgcr_pipe_writer_component>(void)
-//{
-//    mangled_ppc("??$cui_component_create@Vc_pgcr_pipe_writer_component@@@@YAPAVc_cui_component@@XZ");
-//};
-
-//class c_cui_component * cui_component_clone<class c_pgcr_pipe_writer_component>(class c_cui_component const *)
-//{
-//    mangled_ppc("??$cui_component_clone@Vc_pgcr_pipe_writer_component@@@@YAPAVc_cui_component@@PBV0@@Z");
-//};
-
-//public: c_pgcr_pipe_writer_component::c_pgcr_pipe_writer_component(class c_pgcr_pipe_writer_component const &)
-//{
-//    mangled_ppc("??0c_pgcr_pipe_writer_component@@QAA@ABV0@@Z");
-//};
-

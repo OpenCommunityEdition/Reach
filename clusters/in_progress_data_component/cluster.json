@@ -1,0 +1,133 @@
+{
+  "cluster": "in_progress_data_component",
+  "description": "Wave 16 Mega-Batch 36 (Wave A: 48 pure-additive TUs): source/interfacelib/in_progress_data_component.cpp (17 funcs, 1532B .text)",
+  "tus": [
+    "src/source/interfacelib/in_progress_data_component.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/components/in_progress_data_component.h",
+    "src/source/omaha/interface/components/in_progress_pipe_component.h",
+    "src/source/omaha/interface/cui/cui_in_progress.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_in_progress_data_component",
+      "symbol": "??0c_in_progress_data_component@@QAA@XZ",
+      "rva": "0x84AC6948",
+      "size_bytes": 88,
+      "tu_file": "src/source/interfacelib/in_progress_data_component.cpp"
+    },
+    {
+      "name": "merged_84AC69A0",
+      "symbol": "merged_84AC69A0",
+      "rva": "0x84AC69A0",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/in_progress_data_component.cpp"
+    },
+    {
+      "name": "1c_in_progress_data_component",
+      "symbol": "??1c_in_progress_data_component@@UAA@XZ",
+      "rva": "0x84AC69E8",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/in_progress_data_component.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_in_progress_data_component",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_in_progress_data_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84AC6A10",
+      "size_bytes": 12,
+      "tu_file": "src/source/interfacelib/in_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_in_progress_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_in_progress_data_component@@Vc_cui_string_id@@$1?get_title_text_id@1@QBA_NPAV2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AC6A20",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/in_progress_data_component.cpp"
+    },
+    {
+      "name": "get_title_text_id@c_in_progress_data_component",
+      "symbol": "?get_title_text_id@c_in_progress_data_component@@QBA_NPAVc_cui_string_id@@@Z",
+      "rva": "0x84AC6A90",
+      "size_bytes": 180,
+      "tu_file": "src/source/interfacelib/in_progress_data_component.cpp"
+    },
+    {
+      "name": "get_pipe@c_in_progress_data_component",
+      "symbol": "?get_pipe@c_in_progress_data_component@@ABAPAVc_cui_in_progress_pipe@@XZ",
+      "rva": "0x84AC6B48",
+      "size_bytes": 88,
+      "tu_file": "src/source/interfacelib/in_progress_data_component.cpp"
+    },
+    {
+      "name": "get_pipe@c_in_progress_pipe_component",
+      "symbol": "?get_pipe@c_in_progress_pipe_component@@QBAPAVc_cui_in_progress_pipe@@XZ",
+      "rva": "0x84AC6BA0",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/in_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_dynamic_cast@PBVc_in_progress_pipe_component",
+      "symbol": "??$cui_dynamic_cast@PBVc_in_progress_pipe_component@@@@YAPBVc_in_progress_pipe_component@@PAVc_cui_component@@@Z",
+      "rva": "0x84AC6BC8",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/in_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_in_progress_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_in_progress_data_component@@Vc_cui_string_id@@$1?get_message_text_id@1@QBA_NPAV2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AC6BF0",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/in_progress_data_component.cpp"
+    },
+    {
+      "name": "get_message_text_id@c_in_progress_data_component",
+      "symbol": "?get_message_text_id@c_in_progress_data_component@@QBA_NPAVc_cui_string_id@@@Z",
+      "rva": "0x84AC6C60",
+      "size_bytes": 180,
+      "tu_file": "src/source/interfacelib/in_progress_data_component.cpp"
+    },
+    {
+      "name": "cast@?$s_cui_dynamic_cast@PBVc_in_progress_pipe_component",
+      "symbol": "?cast@?$s_cui_dynamic_cast@PBVc_in_progress_pipe_component@@@@SAPBVc_in_progress_pipe_component@@PBVc_cui_component@@@Z",
+      "rva": "0x84AC6D18",
+      "size_bytes": 92,
+      "tu_file": "src/source/interfacelib/in_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_in_progress_data_component",
+      "symbol": "??$cui_component_create@Vc_in_progress_data_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84AC6D78",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/in_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_component_clone@Vc_in_progress_data_component",
+      "symbol": "??$cui_component_clone@Vc_in_progress_data_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84AC6DD8",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/in_progress_data_component.cpp"
+    },
+    {
+      "name": "0c_in_progress_data_component",
+      "symbol": "??0c_in_progress_data_component@@QAA@ABV0@@Z",
+      "rva": "0x84AC6E40",
+      "size_bytes": 68,
+      "tu_file": "src/source/interfacelib/in_progress_data_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_component_description@Vc_in_progress_data_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_component_description@Vc_in_progress_data_component@@@@0Us_cui_component_description@@B@@YAXXZ",
+      "rva": "0x850931B0",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/in_progress_data_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_in_progress_data_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_in_progress_data_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x85093238",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/in_progress_data_component.cpp"
+    }
+  ]
+}

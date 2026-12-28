@@ -2,7 +2,23 @@
 
 #include "interfacelib\player_boot_component.h"
 
+#include "core\corelib\cseries\cseries_events.h"
+#include "omaha\interface\cui\cui_component_description.h"
+#include "omaha\interface\cui\properties\cui_player_identifier_property.h"
+#include "omaha\interface\user_interface_session.h"
+#include "omaha\networking\session\network_session_parameter_types.h"
+
+#include <string.h>
+
 /* ---------- constants */
+
+enum
+{
+    k_player_boot_component_type_name = 0x001000EF,
+    k_player_boot_component_category = 13,
+    k_player_boot_property_player_identifier = 0x000E04B4,
+    k_player_boot_dialog_name = 0x00060009,
+};
 
 /* ---------- definitions */
 
@@ -10,85 +26,70 @@
 
 /* ---------- globals */
 
+static s_cui_object_property_table_entry g_player_boot_component_properties[] =
+{
+    {
+        { k_player_boot_property_player_identifier, _cui_property_type_player_identifier, 3, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_player_boot_component, s_player_identifier, &c_player_boot_component::get_player_identifier>,
+        cui_set_scalar_property_by_const_reference<c_player_boot_component, s_player_identifier, &c_player_boot_component::set_player_identifier>,
+    },
+};
+
+s_cui_component_description const c_cui_class_component_description<c_player_boot_component>::g_instance =
+{
+    const_cast<s_cui_component_description *>(c_cui_class_component_description<c_dialog_event_handler_component>::get()),
+    k_player_boot_component_type_name,
+    k_player_boot_component_category,
+    &cui_component_create<c_player_boot_component>,
+    &cui_component_clone<c_player_boot_component>,
+    &cui_component_destroy,
+};
+
+c_cui_object_property_table c_cui_class_property_table<c_player_boot_component>::g_instance(
+    c_cui_class_property_table<c_dialog_event_handler_component>::get_instance(),
+    g_player_boot_component_properties,
+    sizeof(g_player_boot_component_properties) / sizeof(g_player_boot_component_properties[0]));
+
 /* ---------- public code */
+
+c_player_boot_component::c_player_boot_component(void) :
+    c_dialog_event_handler_component(
+        k_player_boot_dialog_name,
+        c_cui_class_component_description<c_player_boot_component>::get(),
+        c_cui_class_property_table<c_player_boot_component>::get_instance())
+{
+    memset(&m_player_identifier, 0, sizeof(m_player_identifier));
+}
+
+c_player_boot_component::c_player_boot_component(c_player_boot_component const & other) :
+    c_dialog_event_handler_component(other),
+    m_player_identifier(other.m_player_identifier)
+{
+}
+
+s_player_identifier c_player_boot_component::get_player_identifier(void) const
+{
+    return m_player_identifier;
+}
+
+void c_player_boot_component::set_player_identifier(s_player_identifier const & player_identifier)
+{
+    memcpy(&m_player_identifier, &player_identifier, sizeof(m_player_identifier));
+}
 
 /* ---------- private code */
 
-/* ---------- reverse engineering */
-
-// private: static struct s_cui_component_description const c_cui_class_component_description<class c_player_boot_component>::g_instance; // "?g_instance@?$c_cui_class_component_description@Vc_player_boot_component@@@@0Us_cui_component_description@@B"
-// private: static class c_cui_object_property_table c_cui_class_property_table<class c_player_boot_component>::g_instance; // "?g_instance@?$c_cui_class_property_table@Vc_player_boot_component@@@@0Vc_cui_object_property_table@@A"
-
-// public: c_player_boot_component::c_player_boot_component(void);
-// merged_84B33F60;
-// public: virtual c_player_boot_component::~c_player_boot_component(void);
-// public: struct s_player_identifier c_player_boot_component::get_player_identifier(void) const;
-// public: void c_player_boot_component::set_player_identifier(struct s_player_identifier const &);
-// protected: virtual void c_player_boot_component::do_handle_dialog_result(class c_cui_update_context *, struct s_cui_dialog_result *);
-// public: static class c_cui_object_property_table * c_cui_class_property_table<class c_player_boot_component>::get_instance(void);
-// ??$cui_get_scalar_property_by_return_value@Vc_player_boot_component@@Us_player_identifier@@$1?get_player_identifier@1@QBA?AU2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// bool cui_set_scalar_property_by_const_reference<class c_player_boot_component, struct s_player_identifier, void & (c_player_boot_component::set_player_identifier::*)(struct s_player_identifier const &)>(void *, long, struct s_cui_property_value const *);
-// class c_cui_component * cui_component_create<class c_player_boot_component>(void);
-// class c_cui_component * cui_component_clone<class c_player_boot_component>(class c_cui_component const *);
-// public: c_player_boot_component::c_player_boot_component(class c_player_boot_component const &);
-
-//public: c_player_boot_component::c_player_boot_component(void)
-//{
-//    mangled_ppc("??0c_player_boot_component@@QAA@XZ");
-//};
-
-//merged_84B33F60
-//{
-//    mangled_ppc("merged_84B33F60");
-//};
-
-//public: virtual c_player_boot_component::~c_player_boot_component(void)
-//{
-//    mangled_ppc("??1c_player_boot_component@@UAA@XZ");
-//};
-
-//public: struct s_player_identifier c_player_boot_component::get_player_identifier(void) const
-//{
-//    mangled_ppc("?get_player_identifier@c_player_boot_component@@QBA?AUs_player_identifier@@XZ");
-//};
-
-//public: void c_player_boot_component::set_player_identifier(struct s_player_identifier const &)
-//{
-//    mangled_ppc("?set_player_identifier@c_player_boot_component@@QAAXABUs_player_identifier@@@Z");
-//};
-
-//protected: virtual void c_player_boot_component::do_handle_dialog_result(class c_cui_update_context *, struct s_cui_dialog_result *)
-//{
-//    mangled_ppc("?do_handle_dialog_result@c_player_boot_component@@MAAXPAVc_cui_update_context@@PAUs_cui_dialog_result@@@Z");
-//};
-
-//public: static class c_cui_object_property_table * c_cui_class_property_table<class c_player_boot_component>::get_instance(void)
-//{
-//    mangled_ppc("?get_instance@?$c_cui_class_property_table@Vc_player_boot_component@@@@SAPAVc_cui_object_property_table@@XZ");
-//};
-
-//??$cui_get_scalar_property_by_return_value@Vc_player_boot_component@@Us_player_identifier@@$1?get_player_identifier@1@QBA?AU2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_player_boot_component@@Us_player_identifier@@$1?get_player_identifier@1@QBA?AU2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_set_scalar_property_by_const_reference<class c_player_boot_component, struct s_player_identifier, void & (c_player_boot_component::set_player_identifier::*)(struct s_player_identifier const &)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_const_reference@Vc_player_boot_component@@Us_player_identifier@@$1?set_player_identifier@1@QAAXABU2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//class c_cui_component * cui_component_create<class c_player_boot_component>(void)
-//{
-//    mangled_ppc("??$cui_component_create@Vc_player_boot_component@@@@YAPAVc_cui_component@@XZ");
-//};
-
-//class c_cui_component * cui_component_clone<class c_player_boot_component>(class c_cui_component const *)
-//{
-//    mangled_ppc("??$cui_component_clone@Vc_player_boot_component@@@@YAPAVc_cui_component@@PBV0@@Z");
-//};
-
-//public: c_player_boot_component::c_player_boot_component(class c_player_boot_component const &)
-//{
-//    mangled_ppc("??0c_player_boot_component@@QAA@ABV0@@Z");
-//};
-
+void c_player_boot_component::do_handle_dialog_result(c_cui_update_context * update_context, s_cui_dialog_result * dialog_result)
+{
+    if (get_mode() == _cui_component_mode_running && dialog_result->selection_index == 0)
+    {
+        s_user_interface_session_player_index player_index;
+        if (user_interface_squad_get_player_index(&m_player_identifier, &player_index) &&
+            !user_interface_squad_is_local_player(&player_index) &&
+            !user_interface_squad_boot_player(&player_index))
+        {
+            generate_event(_event_warning, "ui:player_select: failed to boot selected player from our squad!");
+        }
+    }
+}

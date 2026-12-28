@@ -39,6 +39,7 @@ public:
     float get_height(void) const;
     c_shader_base_component * get_shader(void) const;
     void set_left(float left);
+    void set_top(float top);
     void set_focused(bool focused);
     void get_tint_color(argb_color * out_tint_color) const;
     c_cui_animation_manager * get_animation_manager(void);

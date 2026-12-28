@@ -46,6 +46,8 @@ public:
 class c_cui_in_progress_pipe :
     public c_cui_screen_pipe
 {
+    friend class c_in_progress_data_component;
+
 public:
     c_cui_in_progress_pipe(void);
     c_cui_in_progress_pipe(s_cui_in_progress_parameters const & parameters)

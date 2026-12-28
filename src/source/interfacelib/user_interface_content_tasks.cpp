@@ -1,6 +1,8 @@
 /* ---------- headers */
 
-#include "interfacelib\user_interface_content_tasks.h"
+#include "omaha\interface\content\user_interface_content_tasks.h"
+
+#include "omaha\networking\session\network_session_parameter_types.h"
 
 /* ---------- constants */
 
@@ -12,20 +14,14 @@
 
 /* ---------- public code */
 
+c_ui_content_enumerate_items_task_base::~c_ui_content_enumerate_items_task_base(void)
+{
+    dispose();
+}
+
+c_ui_content_enumerate_cross_title_items_task_base::~c_ui_content_enumerate_cross_title_items_task_base(void)
+{
+    dispose();
+}
+
 /* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// public: virtual c_ui_content_enumerate_items_task_base::~c_ui_content_enumerate_items_task_base(void);
-// public: virtual c_ui_content_enumerate_cross_title_items_task_base::~c_ui_content_enumerate_cross_title_items_task_base(void);
-
-//public: virtual c_ui_content_enumerate_items_task_base::~c_ui_content_enumerate_items_task_base(void)
-//{
-//    mangled_ppc("??1c_ui_content_enumerate_items_task_base@@UAA@XZ");
-//};
-
-//public: virtual c_ui_content_enumerate_cross_title_items_task_base::~c_ui_content_enumerate_cross_title_items_task_base(void)
-//{
-//    mangled_ppc("??1c_ui_content_enumerate_cross_title_items_task_base@@UAA@XZ");
-//};
-

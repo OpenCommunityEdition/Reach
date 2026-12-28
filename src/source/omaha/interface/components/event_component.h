@@ -36,5 +36,11 @@ extern void cui_property_value_set(s_cui_property_value * property_value, c_even
 
 /* ---------- public code */
 
+inline void c_event_component::set_event_name(c_cui_string_id event_name)
+{
+    m_event_name = event_name;
+}
+
 #endif // __EVENT_COMPONENT_H__
+
 

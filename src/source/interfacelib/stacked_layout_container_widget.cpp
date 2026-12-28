@@ -2,7 +2,23 @@
 
 #include "interfacelib\stacked_layout_container_widget.h"
 
+#include "core\corelib\cseries\cseries_macros.h"
+#include "omaha\cseries\cseries.h"
+#include "omaha\interface\cui\cui_component_description.h"
+#include "omaha\interface\cui\cui_object_component.h"
+#include "omaha\interface\cui\properties\cui_bool_property.h"
+
 /* ---------- constants */
+
+enum
+{
+    k_stacked_layout_container_widget_type_name = 0x0010013E,
+    k_stacked_layout_container_widget_type_flags = 0x0000001E,
+    k_stacked_layout_container_widget_property_horizontal = 0x000E02D6,
+    k_stacked_layout_container_widget_property_flags = 3,
+
+    _stacked_layout_container_widget_flag_horizontal = 8,
+};
 
 /* ---------- definitions */
 
@@ -10,103 +26,108 @@
 
 /* ---------- globals */
 
+template<>
+s_cui_component_description const c_cui_class_component_description<c_stacked_layout_container_widget>::g_instance =
+{
+    const_cast<s_cui_component_description *>(c_cui_class_component_description<c_cui_container_widget>::get()),
+    k_stacked_layout_container_widget_type_name,
+    k_stacked_layout_container_widget_type_flags,
+    cui_component_create<c_stacked_layout_container_widget>,
+    cui_component_clone<c_stacked_layout_container_widget>,
+    cui_component_destroy,
+};
+
+static s_cui_object_property_table_entry g_stacked_layout_container_widget_properties[] =
+{
+    {
+        {
+            k_stacked_layout_container_widget_property_horizontal,
+            _cui_property_type_bool,
+            k_stacked_layout_container_widget_property_flags,
+            0,
+        },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_stacked_layout_container_widget,
+            bool,
+            &c_stacked_layout_container_widget::is_horizontal>,
+        cui_set_scalar_property_by_value<
+            c_stacked_layout_container_widget,
+            bool,
+            &c_stacked_layout_container_widget::set_horizontal>,
+    },
+};
+
+template<>
+c_cui_object_property_table c_cui_class_property_table<c_stacked_layout_container_widget>::g_instance(
+    c_cui_class_property_table<c_cui_container_widget>::get_instance(),
+    g_stacked_layout_container_widget_properties,
+    NUMBEROF(g_stacked_layout_container_widget_properties));
+
 /* ---------- public code */
+
+c_stacked_layout_container_widget::c_stacked_layout_container_widget(void) :
+    c_cui_container_widget(
+        c_cui_class_component_description<c_stacked_layout_container_widget>::get(),
+        c_cui_class_property_table<c_stacked_layout_container_widget>::get_instance())
+{
+}
+
+c_stacked_layout_container_widget::c_stacked_layout_container_widget(c_stacked_layout_container_widget const & other) :
+    c_cui_container_widget(other)
+{
+}
+
+c_stacked_layout_container_widget::~c_stacked_layout_container_widget(void)
+{
+}
+
+void c_stacked_layout_container_widget::set_orientation(e_orientation orientation)
+{
+    set_flag(_stacked_layout_container_widget_flag_horizontal, orientation == _orientation_horizontal);
+    update_bounds();
+}
+
+bool c_stacked_layout_container_widget::is_vertical(void) const
+{
+    return !test_flag(_stacked_layout_container_widget_flag_horizontal);
+}
+
+bool c_stacked_layout_container_widget::is_horizontal(void) const
+{
+    return test_flag(_stacked_layout_container_widget_flag_horizontal);
+}
+
+void c_stacked_layout_container_widget::set_horizontal(bool horizontal)
+{
+    set_orientation(horizontal ? _orientation_horizontal : _orientation_vertical);
+}
 
 /* ---------- private code */
 
-/* ---------- reverse engineering */
+void c_stacked_layout_container_widget::do_update(c_cui_update_context * update_context)
+{
+    c_cui_widget::do_update(update_context);
+    if (animation_enabled())
+    {
+        update_bounds();
+    }
+}
 
-// private: static struct s_cui_component_description const c_cui_class_component_description<class c_stacked_layout_container_widget>::g_instance; // "?g_instance@?$c_cui_class_component_description@Vc_stacked_layout_container_widget@@@@0Us_cui_component_description@@B"
-// private: static class c_cui_object_property_table c_cui_class_property_table<class c_stacked_layout_container_widget>::g_instance; // "?g_instance@?$c_cui_class_property_table@Vc_stacked_layout_container_widget@@@@0Vc_cui_object_property_table@@A"
-
-// public: c_stacked_layout_container_widget::c_stacked_layout_container_widget(void);
-// merged_84B8A040;
-// public: c_stacked_layout_container_widget::c_stacked_layout_container_widget(class c_stacked_layout_container_widget const &);
-// public: virtual c_stacked_layout_container_widget::~c_stacked_layout_container_widget(void);
-// public: void c_stacked_layout_container_widget::set_orientation(enum c_stacked_layout_container_widget::e_orientation);
-// protected: virtual void c_stacked_layout_container_widget::do_update(class c_cui_update_context *);
-// private: void c_stacked_layout_container_widget::update_bounds(void);
-// public: bool c_stacked_layout_container_widget::is_vertical(void) const;
-// public: static class c_cui_object_property_table * c_cui_class_property_table<class c_stacked_layout_container_widget>::get_instance(void);
-// bool cui_get_scalar_property_by_return_value<class c_stacked_layout_container_widget, bool, bool & (c_stacked_layout_container_widget::is_horizontal::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_stacked_layout_container_widget::is_horizontal(void) const;
-// bool cui_set_scalar_property_by_value<class c_stacked_layout_container_widget, bool, void & (c_stacked_layout_container_widget::set_horizontal::*)(bool)>(void *, long, struct s_cui_property_value const *);
-// public: void c_stacked_layout_container_widget::set_horizontal(bool);
-// class c_cui_component * cui_component_create<class c_stacked_layout_container_widget>(void);
-// class c_cui_component * cui_component_clone<class c_stacked_layout_container_widget>(class c_cui_component const *);
-
-//public: c_stacked_layout_container_widget::c_stacked_layout_container_widget(void)
-//{
-//    mangled_ppc("??0c_stacked_layout_container_widget@@QAA@XZ");
-//};
-
-//merged_84B8A040
-//{
-//    mangled_ppc("merged_84B8A040");
-//};
-
-//public: c_stacked_layout_container_widget::c_stacked_layout_container_widget(class c_stacked_layout_container_widget const &)
-//{
-//    mangled_ppc("??0c_stacked_layout_container_widget@@QAA@ABV0@@Z");
-//};
-
-//public: virtual c_stacked_layout_container_widget::~c_stacked_layout_container_widget(void)
-//{
-//    mangled_ppc("??1c_stacked_layout_container_widget@@UAA@XZ");
-//};
-
-//public: void c_stacked_layout_container_widget::set_orientation(enum c_stacked_layout_container_widget::e_orientation)
-//{
-//    mangled_ppc("?set_orientation@c_stacked_layout_container_widget@@QAAXW4e_orientation@1@@Z");
-//};
-
-//protected: virtual void c_stacked_layout_container_widget::do_update(class c_cui_update_context *)
-//{
-//    mangled_ppc("?do_update@c_stacked_layout_container_widget@@MAAXPAVc_cui_update_context@@@Z");
-//};
-
-//private: void c_stacked_layout_container_widget::update_bounds(void)
-//{
-//    mangled_ppc("?update_bounds@c_stacked_layout_container_widget@@AAAXXZ");
-//};
-
-//public: bool c_stacked_layout_container_widget::is_vertical(void) const
-//{
-//    mangled_ppc("?is_vertical@c_stacked_layout_container_widget@@QBA_NXZ");
-//};
-
-//public: static class c_cui_object_property_table * c_cui_class_property_table<class c_stacked_layout_container_widget>::get_instance(void)
-//{
-//    mangled_ppc("?get_instance@?$c_cui_class_property_table@Vc_stacked_layout_container_widget@@@@SAPAVc_cui_object_property_table@@XZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_stacked_layout_container_widget, bool, bool & (c_stacked_layout_container_widget::is_horizontal::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_stacked_layout_container_widget@@_N$1?is_horizontal@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_stacked_layout_container_widget::is_horizontal(void) const
-//{
-//    mangled_ppc("?is_horizontal@c_stacked_layout_container_widget@@QBA_NXZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_stacked_layout_container_widget, bool, void & (c_stacked_layout_container_widget::set_horizontal::*)(bool)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_stacked_layout_container_widget@@_N$1?set_horizontal@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_stacked_layout_container_widget::set_horizontal(bool)
-//{
-//    mangled_ppc("?set_horizontal@c_stacked_layout_container_widget@@QAAX_N@Z");
-//};
-
-//class c_cui_component * cui_component_create<class c_stacked_layout_container_widget>(void)
-//{
-//    mangled_ppc("??$cui_component_create@Vc_stacked_layout_container_widget@@@@YAPAVc_cui_component@@XZ");
-//};
-
-//class c_cui_component * cui_component_clone<class c_stacked_layout_container_widget>(class c_cui_component const *)
-//{
-//    mangled_ppc("??$cui_component_clone@Vc_stacked_layout_container_widget@@@@YAPAVc_cui_component@@PBV0@@Z");
-//};
-
+void c_stacked_layout_container_widget::update_bounds(void)
+{
+    float position = 0.0f;
+    for (c_cui_widget * child = get_first_child_widget(); child != 0; child = get_next_child_widget(child))
+    {
+        if (is_vertical())
+        {
+            child->set_top(position);
+            position += child->get_height();
+        }
+        else
+        {
+            child->set_left(position);
+            position += child->get_width();
+        }
+    }
+}

@@ -1,0 +1,174 @@
+{
+  "cluster": "mark_challenges_as_viewed_component",
+  "description": "Wave 16 Mega-Batch 36 (Wave A: 48 pure-additive TUs): source/interfacelib/mark_challenges_as_viewed_component.cpp (23 funcs, 3588B .text)",
+  "tus": [
+    "src/source/interfacelib/mark_challenges_as_viewed_component.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/mark_challenges_as_viewed_component.h",
+    "src/source/omaha/interface/c_player_profile.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_mark_challenges_as_viewed_component",
+      "symbol": "??0c_mark_challenges_as_viewed_component@@QAA@XZ",
+      "rva": "0x84AE4460",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/mark_challenges_as_viewed_component.cpp"
+    },
+    {
+      "name": "merged_84AE44D0",
+      "symbol": "merged_84AE44D0",
+      "rva": "0x84AE44D0",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/mark_challenges_as_viewed_component.cpp"
+    },
+    {
+      "name": "1c_mark_challenges_as_viewed_component",
+      "symbol": "??1c_mark_challenges_as_viewed_component@@UAA@XZ",
+      "rva": "0x84AE4518",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/mark_challenges_as_viewed_component.cpp"
+    },
+    {
+      "name": "do_update@c_mark_challenges_as_viewed_component",
+      "symbol": "?do_update@c_mark_challenges_as_viewed_component@@MAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x84AE4540",
+      "size_bytes": 264,
+      "tu_file": "src/source/interfacelib/mark_challenges_as_viewed_component.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_mark_challenges_as_viewed_component",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_mark_challenges_as_viewed_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84AE4648",
+      "size_bytes": 12,
+      "tu_file": "src/source/interfacelib/mark_challenges_as_viewed_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_mark_challenges_as_viewed_component",
+      "symbol": "??$cui_component_create@Vc_mark_challenges_as_viewed_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84AE4658",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/mark_challenges_as_viewed_component.cpp"
+    },
+    {
+      "name": "$cui_component_clone@Vc_mark_challenges_as_viewed_component",
+      "symbol": "??$cui_component_clone@Vc_mark_challenges_as_viewed_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84AE46B8",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/mark_challenges_as_viewed_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_mark_challenges_as_viewed_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_mark_challenges_as_viewed_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?get_driving_controller_index@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AE4720",
+      "size_bytes": 76,
+      "tu_file": "src/source/interfacelib/mark_challenges_as_viewed_component.cpp"
+    },
+    {
+      "name": "get_driving_controller_index@c_mark_challenges_as_viewed_component",
+      "symbol": "?get_driving_controller_index@c_mark_challenges_as_viewed_component@@QBA?AV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84AE4770",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/mark_challenges_as_viewed_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_mark_challenges_as_viewed_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_mark_challenges_as_viewed_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?set_driving_controller_index@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84AE47A8",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/mark_challenges_as_viewed_component.cpp"
+    },
+    {
+      "name": "set_driving_controller_index@c_mark_challenges_as_viewed_component",
+      "symbol": "?set_driving_controller_index@c_mark_challenges_as_viewed_component@@QAAXV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84AE4818",
+      "size_bytes": 52,
+      "tu_file": "src/source/interfacelib/mark_challenges_as_viewed_component.cpp"
+    },
+    {
+      "name": "0c_mark_challenges_as_viewed_component",
+      "symbol": "??0c_mark_challenges_as_viewed_component@@QAA@ABV0@@Z",
+      "rva": "0x84AE4850",
+      "size_bytes": 100,
+      "tu_file": "src/source/interfacelib/mark_challenges_as_viewed_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x8509FB18",
+      "size_bytes": 156,
+      "tu_file": "src/source/interfacelib/mark_challenges_as_viewed_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x8509FBB8",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/mark_challenges_as_viewed_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x8509FBE8",
+      "size_bytes": 476,
+      "tu_file": "src/source/interfacelib/mark_challenges_as_viewed_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x8509FDC8",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/mark_challenges_as_viewed_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x8509FDE0",
+      "size_bytes": 892,
+      "tu_file": "src/source/interfacelib/mark_challenges_as_viewed_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x850A0160",
+      "size_bytes": 300,
+      "tu_file": "src/source/interfacelib/mark_challenges_as_viewed_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x850A0290",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/mark_challenges_as_viewed_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x850A02A8",
+      "size_bytes": 108,
+      "tu_file": "src/source/interfacelib/mark_challenges_as_viewed_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x850A0318",
+      "size_bytes": 200,
+      "tu_file": "src/source/interfacelib/mark_challenges_as_viewed_component.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x850A03E0",
+      "size_bytes": 224,
+      "tu_file": "src/source/interfacelib/mark_challenges_as_viewed_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_mark_challenges_as_viewed_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_mark_challenges_as_viewed_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x850A04C0",
+      "size_bytes": 52,
+      "tu_file": "src/source/interfacelib/mark_challenges_as_viewed_component.cpp"
+    }
+  ]
+}

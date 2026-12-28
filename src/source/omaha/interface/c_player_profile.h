@@ -51,6 +51,7 @@ struct s_online_file_search_query;
 struct s_network_social_preferences;
 
 struct s_profile_user_reward_state;
+struct s_emblem_info;
 
 class c_player_profile_interface
 {
@@ -75,6 +76,8 @@ public:
     void set_reward_state(s_profile_user_reward_state const * reward_state, bool dirty);
     void set_recently_advanced_grades(bool recently_advanced);
     void set_recently_advanced_sub_grades(bool recently_advanced);
+    void set_viewed_daily_challenge(long challenge_set_id);
+    void set_viewed_weekly_challenge(long challenge_set_id);
 
     unsigned __int64 get_file_share_timestamp(void) const;
     void set_file_share_timestamp(unsigned __int64 timestamp, bool dirty);
@@ -109,6 +112,9 @@ public:
     bool test_new_user_experience_flag(e_new_user_experience flag) const;
     c_big_flags<256> get_viewed_purchase_flags(void) const;
     void set_viewed_purchase_flags(c_big_flags<256> viewed_purchase_flags, bool mark_dirty);
+    bool get_async_io_busy(void) const;
+    s_emblem_info get_emblem_info(void) const;
+    void set_emblem_info(s_emblem_info const * emblem_info, bool mark_dirty);
 
 private:
     unsigned char m_pad_000[0x00C];

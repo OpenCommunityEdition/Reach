@@ -43,5 +43,15 @@ private:
 
 /* ---------- public code */
 
+inline void c_pgcr_pipe::set_page_index(long page_index)
+{
+    m_page_index = page_index;
+}
+
+inline void c_pgcr_pipe::set_row_index(long row_index)
+{
+    m_row_index = row_index;
+}
+
 #endif // __PGCR_PIPE_COMPONENT_H__
 

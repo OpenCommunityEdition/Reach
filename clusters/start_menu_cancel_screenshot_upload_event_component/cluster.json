@@ -1,0 +1,75 @@
+{
+  "cluster": "start_menu_cancel_screenshot_upload_event_component",
+  "description": "Wave 16 Mega-Batch 36 (Wave A: 48 pure-additive TUs): source/interfacelib/start_menu_cancel_screenshot_upload_event_component.cpp (9 funcs, 784B .text)",
+  "tus": [
+    "src/source/interfacelib/start_menu_cancel_screenshot_upload_event_component.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/start_menu_cancel_screenshot_upload_event_component.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_start_menu_cancel_screenshot_upload_event_component",
+      "symbol": "??0c_start_menu_cancel_screenshot_upload_event_component@@QAA@XZ",
+      "rva": "0x84B8CA18",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/start_menu_cancel_screenshot_upload_event_component.cpp"
+    },
+    {
+      "name": "merged_84B8CA78",
+      "symbol": "merged_84B8CA78",
+      "rva": "0x84B8CA78",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/start_menu_cancel_screenshot_upload_event_component.cpp"
+    },
+    {
+      "name": "1c_start_menu_cancel_screenshot_upload_event_component",
+      "symbol": "??1c_start_menu_cancel_screenshot_upload_event_component@@UAA@XZ",
+      "rva": "0x84B8CAC0",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/start_menu_cancel_screenshot_upload_event_component.cpp"
+    },
+    {
+      "name": "do_handle_dialog_result@c_start_menu_cancel_screenshot_upload_event_component",
+      "symbol": "?do_handle_dialog_result@c_start_menu_cancel_screenshot_upload_event_component@@MAAXPAVc_cui_update_context@@PAUs_cui_dialog_result@@@Z",
+      "rva": "0x84B8CAE8",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/start_menu_cancel_screenshot_upload_event_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_start_menu_cancel_screenshot_upload_event_component",
+      "symbol": "??$cui_component_create@Vc_start_menu_cancel_screenshot_upload_event_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84B8CAF8",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/start_menu_cancel_screenshot_upload_event_component.cpp"
+    },
+    {
+      "name": "$cui_component_clone@Vc_start_menu_cancel_screenshot_upload_event_component",
+      "symbol": "??$cui_component_clone@Vc_start_menu_cancel_screenshot_upload_event_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84B8CB58",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/start_menu_cancel_screenshot_upload_event_component.cpp"
+    },
+    {
+      "name": "0c_start_menu_cancel_screenshot_upload_event_component",
+      "symbol": "??0c_start_menu_cancel_screenshot_upload_event_component@@QAA@ABV0@@Z",
+      "rva": "0x84B8CBC0",
+      "size_bytes": 68,
+      "tu_file": "src/source/interfacelib/start_menu_cancel_screenshot_upload_event_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x850E1880",
+      "size_bytes": 156,
+      "tu_file": "src/source/interfacelib/start_menu_cancel_screenshot_upload_event_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_component_description@Vc_start_menu_cancel_screenshot_upload_event_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_component_description@Vc_start_menu_cancel_screenshot_upload_event_component@@@@0Us_cui_component_description@@B@@YAXXZ",
+      "rva": "0x850E1920",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/start_menu_cancel_screenshot_upload_event_component.cpp"
+    }
+  ]
+}

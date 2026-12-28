@@ -4,9 +4,23 @@
 
 /* ---------- headers */
 
+#include "interfacelib\dialog_event_handler_component.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
+
+class c_start_menu_end_film_event_component : public c_dialog_event_handler_component
+{
+public:
+    c_start_menu_end_film_event_component(void);
+    c_start_menu_end_film_event_component(c_start_menu_end_film_event_component const & other);
+
+    virtual c_cui_string_id get_dialog_name(void) const;
+
+protected:
+    virtual void do_handle_dialog_result(c_cui_update_context * update_context, s_cui_dialog_result * dialog_result);
+};
 
 /* ---------- prototypes */
 

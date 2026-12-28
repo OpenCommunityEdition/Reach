@@ -1,0 +1,132 @@
+{
+  "cluster": "resume_campaign_component",
+  "description": "Wave 16 Mega-Batch 36 (Wave A: 48 pure-additive TUs): source/interfacelib/resume_campaign_component.cpp (17 funcs, 3372B .text)",
+  "tus": [
+    "src/source/interfacelib/resume_campaign_component.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/resume_campaign_component.h",
+    "src/source/omaha/saved_games/game_state.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_resume_campaign_component",
+      "symbol": "??0c_resume_campaign_component@@QAA@XZ",
+      "rva": "0x84B5EC28",
+      "size_bytes": 100,
+      "tu_file": "src/source/interfacelib/resume_campaign_component.cpp"
+    },
+    {
+      "name": "merged_84B5EC90",
+      "symbol": "merged_84B5EC90",
+      "rva": "0x84B5EC90",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/resume_campaign_component.cpp"
+    },
+    {
+      "name": "1c_resume_campaign_component",
+      "symbol": "??1c_resume_campaign_component@@UAA@XZ",
+      "rva": "0x84B5ECD8",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/resume_campaign_component.cpp"
+    },
+    {
+      "name": "do_handle_event@c_resume_campaign_component",
+      "symbol": "?do_handle_event@c_resume_campaign_component@@MAAXPAVc_cui_update_context@@PAVc_event_component@@@Z",
+      "rva": "0x84B5ED00",
+      "size_bytes": 504,
+      "tu_file": "src/source/interfacelib/resume_campaign_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_resume_campaign_component",
+      "symbol": "??$cui_component_create@Vc_resume_campaign_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84B5EEF8",
+      "size_bytes": 100,
+      "tu_file": "src/source/interfacelib/resume_campaign_component.cpp"
+    },
+    {
+      "name": "$cui_component_clone@Vc_resume_campaign_component",
+      "symbol": "??$cui_component_clone@Vc_resume_campaign_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84B5EF60",
+      "size_bytes": 108,
+      "tu_file": "src/source/interfacelib/resume_campaign_component.cpp"
+    },
+    {
+      "name": "0c_resume_campaign_component",
+      "symbol": "??0c_resume_campaign_component@@QAA@ABV0@@Z",
+      "rva": "0x84B5EFD0",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/resume_campaign_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x850CDCB8",
+      "size_bytes": 156,
+      "tu_file": "src/source/interfacelib/resume_campaign_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x850CDD58",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/resume_campaign_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x850CDD88",
+      "size_bytes": 476,
+      "tu_file": "src/source/interfacelib/resume_campaign_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x850CDF68",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/resume_campaign_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x850CDF80",
+      "size_bytes": 892,
+      "tu_file": "src/source/interfacelib/resume_campaign_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x850CE300",
+      "size_bytes": 300,
+      "tu_file": "src/source/interfacelib/resume_campaign_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x850CE430",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/resume_campaign_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x850CE448",
+      "size_bytes": 108,
+      "tu_file": "src/source/interfacelib/resume_campaign_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x850CE4B8",
+      "size_bytes": 200,
+      "tu_file": "src/source/interfacelib/resume_campaign_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_component_description@Vc_resume_campaign_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_component_description@Vc_resume_campaign_component@@@@0Us_cui_component_description@@B@@YAXXZ",
+      "rva": "0x850CE580",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/resume_campaign_component.cpp"
+    }
+  ]
+}

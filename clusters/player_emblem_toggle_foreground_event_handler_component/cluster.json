@@ -1,0 +1,146 @@
+{
+  "cluster": "player_emblem_toggle_foreground_event_handler_component",
+  "description": "Wave 16 Mega-Batch 36 (Wave A: 48 pure-additive TUs): source/interfacelib/player_emblem_toggle_foreground_event_handler_component.cpp (19 funcs, 3460B .text)",
+  "tus": [
+    "src/source/interfacelib/player_emblem_toggle_foreground_event_handler_component.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/player_emblem_toggle_foreground_event_handler_component.h",
+    "src/source/omaha/interface/c_player_profile.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_player_emblem_toggle_foreground_event_handler_component",
+      "symbol": "??0c_player_emblem_toggle_foreground_event_handler_component@@QAA@XZ",
+      "rva": "0x84B37C28",
+      "size_bytes": 88,
+      "tu_file": "src/source/interfacelib/player_emblem_toggle_foreground_event_handler_component.cpp"
+    },
+    {
+      "name": "merged_84B37C80",
+      "symbol": "merged_84B37C80",
+      "rva": "0x84B37C80",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/player_emblem_toggle_foreground_event_handler_component.cpp"
+    },
+    {
+      "name": "1c_player_emblem_toggle_foreground_event_handler_component",
+      "symbol": "??1c_player_emblem_toggle_foreground_event_handler_component@@UAA@XZ",
+      "rva": "0x84B37CC8",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/player_emblem_toggle_foreground_event_handler_component.cpp"
+    },
+    {
+      "name": "do_handle_event@c_player_emblem_toggle_foreground_event_handler_component",
+      "symbol": "?do_handle_event@c_player_emblem_toggle_foreground_event_handler_component@@MAAXPAVc_cui_update_context@@PAVc_event_component@@@Z",
+      "rva": "0x84B37CF0",
+      "size_bytes": 148,
+      "tu_file": "src/source/interfacelib/player_emblem_toggle_foreground_event_handler_component.cpp"
+    },
+    {
+      "name": "player_emblem_toggle_alternate_emblem_foreground",
+      "symbol": "?player_emblem_toggle_alternate_emblem_foreground@@YAXW4e_controller_index@@@Z",
+      "rva": "0x84B37D88",
+      "size_bytes": 268,
+      "tu_file": "src/source/interfacelib/player_emblem_toggle_foreground_event_handler_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_player_emblem_toggle_foreground_event_handler_component",
+      "symbol": "??$cui_component_create@Vc_player_emblem_toggle_foreground_event_handler_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84B37E98",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/player_emblem_toggle_foreground_event_handler_component.cpp"
+    },
+    {
+      "name": "$cui_component_clone@Vc_player_emblem_toggle_foreground_event_handler_component",
+      "symbol": "??$cui_component_clone@Vc_player_emblem_toggle_foreground_event_handler_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84B37EF8",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/player_emblem_toggle_foreground_event_handler_component.cpp"
+    },
+    {
+      "name": "0c_player_emblem_toggle_foreground_event_handler_component",
+      "symbol": "??0c_player_emblem_toggle_foreground_event_handler_component@@QAA@ABV0@@Z",
+      "rva": "0x84B37F60",
+      "size_bytes": 68,
+      "tu_file": "src/source/interfacelib/player_emblem_toggle_foreground_event_handler_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x850BCFD8",
+      "size_bytes": 156,
+      "tu_file": "src/source/interfacelib/player_emblem_toggle_foreground_event_handler_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x850BD078",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/player_emblem_toggle_foreground_event_handler_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x850BD0A8",
+      "size_bytes": 476,
+      "tu_file": "src/source/interfacelib/player_emblem_toggle_foreground_event_handler_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x850BD288",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/player_emblem_toggle_foreground_event_handler_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x850BD2A0",
+      "size_bytes": 892,
+      "tu_file": "src/source/interfacelib/player_emblem_toggle_foreground_event_handler_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x850BD620",
+      "size_bytes": 300,
+      "tu_file": "src/source/interfacelib/player_emblem_toggle_foreground_event_handler_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x850BD750",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/player_emblem_toggle_foreground_event_handler_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x850BD768",
+      "size_bytes": 108,
+      "tu_file": "src/source/interfacelib/player_emblem_toggle_foreground_event_handler_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x850BD7D8",
+      "size_bytes": 200,
+      "tu_file": "src/source/interfacelib/player_emblem_toggle_foreground_event_handler_component.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x850BD8A0",
+      "size_bytes": 224,
+      "tu_file": "src/source/interfacelib/player_emblem_toggle_foreground_event_handler_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_component_description@Vc_player_emblem_toggle_foreground_event_handler_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_component_description@Vc_player_emblem_toggle_foreground_event_handler_component@@@@0Us_cui_component_description@@B@@YAXXZ",
+      "rva": "0x850BD980",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/player_emblem_toggle_foreground_event_handler_component.cpp"
+    }
+  ]
+}

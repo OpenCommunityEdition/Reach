@@ -2,7 +2,16 @@
 
 #include "interfacelib\tab_widget.h"
 
+#include "omaha\interface\cui\cui_component_description.h"
+#include "omaha\interface\cui\cui_object_component.h"
+
 /* ---------- constants */
+
+enum
+{
+    k_cui_component_type_tab_widget = 0x0010015E,
+    k_cui_component_type_flags_tab_widget = 0x0000005E,
+};
 
 /* ---------- definitions */
 
@@ -10,78 +19,56 @@
 
 /* ---------- globals */
 
+s_cui_component_description const
+    c_cui_class_component_description<c_tab_widget>::g_instance =
+{
+    const_cast<s_cui_component_description *>(c_cui_class_component_description<c_scroll_list_widget>::get()),
+    k_cui_component_type_tab_widget,
+    k_cui_component_type_flags_tab_widget,
+    &cui_component_create<c_tab_widget>,
+    &cui_component_clone<c_tab_widget>,
+    &cui_component_destroy,
+};
+
 /* ---------- public code */
 
-/* ---------- private code */
+c_tab_widget::c_tab_widget(void) :
+    c_scroll_list_widget(
+        c_cui_class_component_description<c_tab_widget>::get(),
+        c_cui_class_property_table<c_scroll_list_widget>::get_instance())
+{
+}
 
-/* ---------- reverse engineering */
+c_tab_widget::c_tab_widget(
+    s_cui_component_description const * description,
+    c_cui_object_property_table * property_table) :
+    c_scroll_list_widget(description, property_table)
+{
+}
 
-// private: static struct s_cui_component_description const c_cui_class_component_description<class c_tab_widget>::g_instance; // "?g_instance@?$c_cui_class_component_description@Vc_tab_widget@@@@0Us_cui_component_description@@B"
+c_tab_widget::c_tab_widget(
+    s_cui_component_description const * description,
+    c_cui_object_property_table * property_table,
+    unsigned long flags) :
+    c_scroll_list_widget(description, property_table, flags)
+{
+}
 
-// public: c_tab_widget::c_tab_widget(void);
-// merged_84B9A530;
-// public: c_tab_widget::c_tab_widget(struct s_cui_component_description const *, class c_cui_object_property_table *);
-// public: c_tab_widget::c_tab_widget(struct s_cui_component_description const *, class c_cui_object_property_table *, unsigned long);
-// public: c_tab_widget::c_tab_widget(class c_tab_widget const &);
-// public: virtual c_tab_widget::~c_tab_widget(void);
-// public: virtual bool c_tab_widget::is_input_next(enum e_event_type, enum e_controller_component);
-// public: virtual bool c_tab_widget::is_input_prev(enum e_event_type, enum e_controller_component);
-// public: static class c_cui_object_property_table * c_cui_class_property_table<class c_scroll_list_widget>::get_instance(void);
-// class c_cui_component * cui_component_create<class c_tab_widget>(void);
-// class c_cui_component * cui_component_clone<class c_tab_widget>(class c_cui_component const *);
+c_tab_widget::c_tab_widget(c_tab_widget const & other) :
+    c_scroll_list_widget(other)
+{
+}
 
-//public: c_tab_widget::c_tab_widget(void)
-//{
-//    mangled_ppc("??0c_tab_widget@@QAA@XZ");
-//};
+c_tab_widget::~c_tab_widget(void)
+{
+}
 
-//merged_84B9A530
-//{
-//    mangled_ppc("merged_84B9A530");
-//};
+bool c_tab_widget::is_input_next(e_event_type event_type, e_controller_component component)
+{
+    return event_type == _event_type_button_press && component == _controller_component_button_right_shoulder;
+}
 
-//public: c_tab_widget::c_tab_widget(struct s_cui_component_description const *, class c_cui_object_property_table *)
-//{
-//    mangled_ppc("??0c_tab_widget@@QAA@PBUs_cui_component_description@@PAVc_cui_object_property_table@@@Z");
-//};
-
-//public: c_tab_widget::c_tab_widget(struct s_cui_component_description const *, class c_cui_object_property_table *, unsigned long)
-//{
-//    mangled_ppc("??0c_tab_widget@@QAA@PBUs_cui_component_description@@PAVc_cui_object_property_table@@K@Z");
-//};
-
-//public: c_tab_widget::c_tab_widget(class c_tab_widget const &)
-//{
-//    mangled_ppc("??0c_tab_widget@@QAA@ABV0@@Z");
-//};
-
-//public: virtual c_tab_widget::~c_tab_widget(void)
-//{
-//    mangled_ppc("??1c_tab_widget@@UAA@XZ");
-//};
-
-//public: virtual bool c_tab_widget::is_input_next(enum e_event_type, enum e_controller_component)
-//{
-//    mangled_ppc("?is_input_next@c_tab_widget@@UAA_NW4e_event_type@@W4e_controller_component@@@Z");
-//};
-
-//public: virtual bool c_tab_widget::is_input_prev(enum e_event_type, enum e_controller_component)
-//{
-//    mangled_ppc("?is_input_prev@c_tab_widget@@UAA_NW4e_event_type@@W4e_controller_component@@@Z");
-//};
-
-//public: static class c_cui_object_property_table * c_cui_class_property_table<class c_scroll_list_widget>::get_instance(void)
-//{
-//    mangled_ppc("?get_instance@?$c_cui_class_property_table@Vc_scroll_list_widget@@@@SAPAVc_cui_object_property_table@@XZ");
-//};
-
-//class c_cui_component * cui_component_create<class c_tab_widget>(void)
-//{
-//    mangled_ppc("??$cui_component_create@Vc_tab_widget@@@@YAPAVc_cui_component@@XZ");
-//};
-
-//class c_cui_component * cui_component_clone<class c_tab_widget>(class c_cui_component const *)
-//{
-//    mangled_ppc("??$cui_component_clone@Vc_tab_widget@@@@YAPAVc_cui_component@@PBV0@@Z");
-//};
-
+bool c_tab_widget::is_input_prev(e_event_type event_type, e_controller_component component)
+{
+    return event_type == _event_type_button_press && component == _controller_component_button_left_shoulder;
+}

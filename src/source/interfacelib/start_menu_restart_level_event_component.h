@@ -4,9 +4,21 @@
 
 /* ---------- headers */
 
+#include "interfacelib\dialog_event_handler_component.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
+
+class c_start_menu_restart_level_event_component : public c_dialog_event_handler_component
+{
+public:
+    c_start_menu_restart_level_event_component(void);
+    c_start_menu_restart_level_event_component(c_start_menu_restart_level_event_component const & other);
+
+protected:
+    virtual void do_handle_dialog_result(c_cui_update_context * update_context, s_cui_dialog_result * dialog_result);
+};
 
 /* ---------- prototypes */
 
@@ -15,4 +27,3 @@
 /* ---------- public code */
 
 #endif // __START_MENU_RESTART_LEVEL_EVENT_COMPONENT_H__
-

@@ -1,0 +1,139 @@
+{
+  "cluster": "rename_event_component",
+  "description": "Wave 16 Mega-Batch 36 (Wave A: 48 pure-additive TUs): source/interfacelib/rename_event_component.cpp (18 funcs, 1508B .text)",
+  "tus": [
+    "src/source/interfacelib/rename_event_component.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/rename_event_component.h",
+    "src/source/omaha/interface/components/event_handler_component.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_rename_event_component",
+      "symbol": "??0c_rename_event_component@@QAA@XZ",
+      "rva": "0x84B5E700",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/rename_event_component.cpp"
+    },
+    {
+      "name": "merged_84B5E770",
+      "symbol": "merged_84B5E770",
+      "rva": "0x84B5E770",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/rename_event_component.cpp"
+    },
+    {
+      "name": "1c_rename_event_component",
+      "symbol": "??1c_rename_event_component@@UAA@XZ",
+      "rva": "0x84B5E7B8",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/rename_event_component.cpp"
+    },
+    {
+      "name": "do_update@c_rename_event_component",
+      "symbol": "?do_update@c_rename_event_component@@MAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x84B5E7E0",
+      "size_bytes": 160,
+      "tu_file": "src/source/interfacelib/rename_event_component.cpp"
+    },
+    {
+      "name": "get_event@c_event_handler_component",
+      "symbol": "?get_event@c_event_handler_component@@QBAPAVc_event_component@@XZ",
+      "rva": "0x84B5E880",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/rename_event_component.cpp"
+    },
+    {
+      "name": "event_valid@c_event_handler_component",
+      "symbol": "?event_valid@c_event_handler_component@@IBA_NXZ",
+      "rva": "0x84B5E890",
+      "size_bytes": 132,
+      "tu_file": "src/source/interfacelib/rename_event_component.cpp"
+    },
+    {
+      "name": "test_event@c_event_handler_component",
+      "symbol": "?test_event@c_event_handler_component@@IBA_NXZ",
+      "rva": "0x84B5E918",
+      "size_bytes": 144,
+      "tu_file": "src/source/interfacelib/rename_event_component.cpp"
+    },
+    {
+      "name": "do_handle_event@c_rename_event_component",
+      "symbol": "?do_handle_event@c_rename_event_component@@MAAXPAVc_cui_update_context@@PAVc_event_component@@@Z",
+      "rva": "0x84B5E9A8",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/rename_event_component.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_rename_event_component",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_rename_event_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84B5E9B8",
+      "size_bytes": 12,
+      "tu_file": "src/source/interfacelib/rename_event_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_rename_event_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_rename_event_component@@Vc_cui_string_id@@$1?get_event_name@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B5E9C8",
+      "size_bytes": 76,
+      "tu_file": "src/source/interfacelib/rename_event_component.cpp"
+    },
+    {
+      "name": "get_event_name@c_rename_event_component",
+      "symbol": "?get_event_name@c_rename_event_component@@QBA?AVc_cui_string_id@@XZ",
+      "rva": "0x84B5EA18",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/rename_event_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_rename_event_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_rename_event_component@@Vc_cui_string_id@@$1?set_event_name@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B5EA50",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/rename_event_component.cpp"
+    },
+    {
+      "name": "set_event_name@c_rename_event_component",
+      "symbol": "?set_event_name@c_rename_event_component@@QAAXVc_cui_string_id@@@Z",
+      "rva": "0x84B5EAC0",
+      "size_bytes": 52,
+      "tu_file": "src/source/interfacelib/rename_event_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_rename_event_component",
+      "symbol": "??$cui_component_create@Vc_rename_event_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84B5EAF8",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/rename_event_component.cpp"
+    },
+    {
+      "name": "$cui_component_clone@Vc_rename_event_component",
+      "symbol": "??$cui_component_clone@Vc_rename_event_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84B5EB58",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/rename_event_component.cpp"
+    },
+    {
+      "name": "0c_rename_event_component",
+      "symbol": "??0c_rename_event_component@@QAA@ABV0@@Z",
+      "rva": "0x84B5EBC0",
+      "size_bytes": 100,
+      "tu_file": "src/source/interfacelib/rename_event_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_component_description@Vc_rename_event_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_component_description@Vc_rename_event_component@@@@0Us_cui_component_description@@B@@YAXXZ",
+      "rva": "0x850CDBE8",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/rename_event_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_rename_event_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_rename_event_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x850CDC70",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/rename_event_component.cpp"
+    }
+  ]
+}

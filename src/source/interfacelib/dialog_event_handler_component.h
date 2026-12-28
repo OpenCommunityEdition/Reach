@@ -28,6 +28,7 @@ class c_dialog_event_handler_component : public c_event_handler_component
 {
 public:
     virtual c_cui_string_id get_dialog_name(void) const;
+    void set_dialog_name(c_cui_string_id dialog_name);
     c_input_event_component * get_dialog_selection_event(void) const;
     c_cui_string_id get_dialog_selection_event_name(void) const;
     c_input_event_component * get_dialog_selection_index_event(void) const;

@@ -34,6 +34,7 @@ enum e_content_controller_state
 struct s_file_reference;
 struct s_content_item_mini_metadata_input;
 struct s_content_enumerate_items_private_data;
+struct s_content_enumerate_cross_title_items_private_data;
 struct s_content_open_items_private_data;
 struct s_content_close_items_private_data;
 struct s_content_create_item_private_data;
@@ -95,6 +96,31 @@ public:
     s_results const * get_results(void) const;
 
     c_typed_opaque_data<s_content_enumerate_items_private_data, 108, 4> m_enumerate_items_data;
+};
+
+struct s_enumerated_cross_title_content_item;
+
+class c_content_enumerate_cross_title_items_task :
+    public c_content_task
+{
+public:
+    struct s_results
+    {
+        long result_count;
+        s_enumerated_cross_title_content_item * results;
+        bool more_results_available;
+    };
+
+    c_content_enumerate_cross_title_items_task(void);
+    virtual ~c_content_enumerate_cross_title_items_task(void);
+    void initialize(
+        c_flags<e_content_origin, unsigned char, k_content_origin_count> origins,
+        unsigned char * const buffer,
+        long buffer_size);
+    void dispose(void);
+    s_results const * get_results(void) const;
+
+    c_typed_opaque_data<s_content_enumerate_cross_title_items_private_data, 108, 4> m_enumerate_cross_title_items_data;
 };
 
 class c_content_open_items_task :

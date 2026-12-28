@@ -2,7 +2,23 @@
 
 #include "interfacelib\matchmaking_histogram_bitmap_widget.h"
 
+#include "omaha\interface\cui\cui_component_description.h"
+#include "omaha\interface\cui\cui_object_component.h"
+#include "omaha\interface\cui\properties\cui_long_property.h"
+#include "omaha\networking\online\online_url.h"
+#include "omaha\networking\session\network_session_parameter_types.h"
+#include "omaha\shell\shell_xenon.h"
+
 /* ---------- constants */
+
+enum
+{
+    k_matchmaking_histogram_bitmap_widget_type_name = 0x001000B8,
+    k_matchmaking_histogram_bitmap_widget_type_category = 10,
+    k_hopper_id_property_name = 0x000E02CD,
+    k_hopper_id_property_flags = 3,
+    k_invalid_hopper_id = 0xFFFF,
+};
 
 /* ---------- definitions */
 
@@ -10,92 +26,107 @@
 
 /* ---------- globals */
 
+static s_cui_object_property_table_entry g_matchmaking_histogram_bitmap_widget_properties[] =
+{
+    {
+        { k_hopper_id_property_name, _cui_property_type_long, k_hopper_id_property_flags, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<c_matchmaking_histogram_bitmap_widget, unsigned short, &c_matchmaking_histogram_bitmap_widget::get_id>,
+        cui_set_scalar_property_by_value<c_matchmaking_histogram_bitmap_widget, unsigned short, &c_matchmaking_histogram_bitmap_widget::set_id>
+    }
+};
+
+s_cui_component_description const c_cui_class_component_description<c_matchmaking_histogram_bitmap_widget>::g_instance =
+{
+    const_cast<s_cui_component_description *>(c_cui_class_component_description<c_custom_bitmap_widget>::get()),
+    k_matchmaking_histogram_bitmap_widget_type_name,
+    k_matchmaking_histogram_bitmap_widget_type_category,
+    &cui_component_create<c_matchmaking_histogram_bitmap_widget>,
+    &cui_component_clone<c_matchmaking_histogram_bitmap_widget>,
+    &cui_component_destroy
+};
+
+c_cui_object_property_table c_cui_class_property_table<c_matchmaking_histogram_bitmap_widget>::g_instance(
+    c_cui_class_property_table<c_custom_bitmap_widget>::get_instance(),
+    g_matchmaking_histogram_bitmap_widget_properties,
+    sizeof(g_matchmaking_histogram_bitmap_widget_properties) / sizeof(g_matchmaking_histogram_bitmap_widget_properties[0]));
+
 /* ---------- public code */
+
+void c_custom_bitmap_ptr::swap(c_custom_bitmap_ptr & other)
+{
+    c_custom_bitmap * temp = m_custom_bitmap;
+    m_custom_bitmap = other.m_custom_bitmap;
+    other.m_custom_bitmap = temp;
+}
+
+c_matchmaking_histogram_bitmap_widget::c_matchmaking_histogram_bitmap_widget(void) :
+    c_buffered_custom_bitmap_widget(
+        c_cui_class_component_description<c_matchmaking_histogram_bitmap_widget>::get(),
+        c_cui_class_property_table<c_matchmaking_histogram_bitmap_widget>::get_instance(),
+        0),
+    m_id(k_invalid_hopper_id),
+    m_needs_load(false),
+    m_downloader()
+{
+}
+
+c_matchmaking_histogram_bitmap_widget::c_matchmaking_histogram_bitmap_widget(c_matchmaking_histogram_bitmap_widget const & other) :
+    c_buffered_custom_bitmap_widget(other),
+    m_id(other.m_id),
+    m_needs_load(!other.get_bitmap()),
+    m_downloader()
+{
+}
+
+unsigned short c_matchmaking_histogram_bitmap_widget::get_id(void) const
+{
+    return m_id;
+}
+
+void c_matchmaking_histogram_bitmap_widget::set_id(unsigned short id)
+{
+    if (id != m_id)
+    {
+        c_custom_bitmap_ptr bitmap;
+        m_id = id;
+        m_downloader.reset();
+        if (m_id != k_invalid_hopper_id)
+        {
+            c_downloader_url url;
+            online_url_make_matchmaking_histogram(&url, m_id);
+            c_custom_bitmap_ptr(custom_bitmap_acquire(get_key(*url.get_url()))).swap(bitmap);
+            if (!bitmap)
+            {
+                m_needs_load = true;
+            }
+        }
+        set_bitmap(bitmap);
+    }
+}
 
 /* ---------- private code */
 
-/* ---------- reverse engineering */
+void c_matchmaking_histogram_bitmap_widget::do_update(c_cui_update_context * update_context)
+{
+    if (get_mode() == _cui_component_mode_running &&
+        shell_has_utility_drive() &&
+        !get_bitmap() &&
+        m_id != k_invalid_hopper_id &&
+        m_needs_load)
+    {
+        c_downloader_url url;
+        char const * buffer = 0;
+        long buffer_size = 0;
+        online_url_make_matchmaking_histogram(&url, m_id);
+        m_downloader.set_url(&url);
+        if (m_downloader.get_data(&buffer, &buffer_size) == _http_download_status_succeeded &&
+            buffer != 0 &&
+            buffer_size != 0)
+        {
+            m_needs_load = !load(buffer, buffer_size, get_key(*url.get_url()));
+        }
+    }
 
-// public: static unsigned int const c_matchmaking_histogram_bitmap_widget::k_buffer_size; // "?k_buffer_size@c_matchmaking_histogram_bitmap_widget@@2IB"
-// private: static struct s_cui_component_description const c_cui_class_component_description<class c_matchmaking_histogram_bitmap_widget>::g_instance; // "?g_instance@?$c_cui_class_component_description@Vc_matchmaking_histogram_bitmap_widget@@@@0Us_cui_component_description@@B"
-// private: static class c_cui_object_property_table c_cui_class_property_table<class c_matchmaking_histogram_bitmap_widget>::g_instance; // "?g_instance@?$c_cui_class_property_table@Vc_matchmaking_histogram_bitmap_widget@@@@0Vc_cui_object_property_table@@A"
-
-// public: c_matchmaking_histogram_bitmap_widget::c_matchmaking_histogram_bitmap_widget(void);
-// merged_84AE4DB0;
-// public: virtual c_matchmaking_histogram_bitmap_widget::~c_matchmaking_histogram_bitmap_widget(void);
-// public: c_matchmaking_histogram_bitmap_widget::c_matchmaking_histogram_bitmap_widget(class c_matchmaking_histogram_bitmap_widget const &);
-// public: void c_matchmaking_histogram_bitmap_widget::set_id(unsigned short);
-// public: void c_custom_bitmap_ptr::swap(class c_custom_bitmap_ptr &);
-// protected: virtual void c_matchmaking_histogram_bitmap_widget::do_update(class c_cui_update_context *);
-// public: static class c_cui_object_property_table * c_cui_class_property_table<class c_matchmaking_histogram_bitmap_widget>::get_instance(void);
-// ??$cui_get_scalar_property_by_return_value@Vc_matchmaking_histogram_bitmap_widget@@G$1?get_id@1@QBAGXZ@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// public: unsigned short c_matchmaking_histogram_bitmap_widget::get_id(void) const;
-// bool cui_set_scalar_property_by_value<class c_matchmaking_histogram_bitmap_widget, unsigned short, void & (c_matchmaking_histogram_bitmap_widget::set_id::*)(unsigned short)>(void *, long, struct s_cui_property_value const *);
-// class c_cui_component * cui_component_create<class c_matchmaking_histogram_bitmap_widget>(void);
-// class c_cui_component * cui_component_clone<class c_matchmaking_histogram_bitmap_widget>(class c_cui_component const *);
-
-//public: c_matchmaking_histogram_bitmap_widget::c_matchmaking_histogram_bitmap_widget(void)
-//{
-//    mangled_ppc("??0c_matchmaking_histogram_bitmap_widget@@QAA@XZ");
-//};
-
-//merged_84AE4DB0
-//{
-//    mangled_ppc("merged_84AE4DB0");
-//};
-
-//public: virtual c_matchmaking_histogram_bitmap_widget::~c_matchmaking_histogram_bitmap_widget(void)
-//{
-//    mangled_ppc("??1c_matchmaking_histogram_bitmap_widget@@UAA@XZ");
-//};
-
-//public: c_matchmaking_histogram_bitmap_widget::c_matchmaking_histogram_bitmap_widget(class c_matchmaking_histogram_bitmap_widget const &)
-//{
-//    mangled_ppc("??0c_matchmaking_histogram_bitmap_widget@@QAA@ABV0@@Z");
-//};
-
-//public: void c_matchmaking_histogram_bitmap_widget::set_id(unsigned short)
-//{
-//    mangled_ppc("?set_id@c_matchmaking_histogram_bitmap_widget@@QAAXG@Z");
-//};
-
-//public: void c_custom_bitmap_ptr::swap(class c_custom_bitmap_ptr &)
-//{
-//    mangled_ppc("?swap@c_custom_bitmap_ptr@@QAAXAAV1@@Z");
-//};
-
-//protected: virtual void c_matchmaking_histogram_bitmap_widget::do_update(class c_cui_update_context *)
-//{
-//    mangled_ppc("?do_update@c_matchmaking_histogram_bitmap_widget@@MAAXPAVc_cui_update_context@@@Z");
-//};
-
-//public: static class c_cui_object_property_table * c_cui_class_property_table<class c_matchmaking_histogram_bitmap_widget>::get_instance(void)
-//{
-//    mangled_ppc("?get_instance@?$c_cui_class_property_table@Vc_matchmaking_histogram_bitmap_widget@@@@SAPAVc_cui_object_property_table@@XZ");
-//};
-
-//??$cui_get_scalar_property_by_return_value@Vc_matchmaking_histogram_bitmap_widget@@G$1?get_id@1@QBAGXZ@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_matchmaking_histogram_bitmap_widget@@G$1?get_id@1@QBAGXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: unsigned short c_matchmaking_histogram_bitmap_widget::get_id(void) const
-//{
-//    mangled_ppc("?get_id@c_matchmaking_histogram_bitmap_widget@@QBAGXZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_matchmaking_histogram_bitmap_widget, unsigned short, void & (c_matchmaking_histogram_bitmap_widget::set_id::*)(unsigned short)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_matchmaking_histogram_bitmap_widget@@G$1?set_id@1@QAAXG@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//class c_cui_component * cui_component_create<class c_matchmaking_histogram_bitmap_widget>(void)
-//{
-//    mangled_ppc("??$cui_component_create@Vc_matchmaking_histogram_bitmap_widget@@@@YAPAVc_cui_component@@XZ");
-//};
-
-//class c_cui_component * cui_component_clone<class c_matchmaking_histogram_bitmap_widget>(class c_cui_component const *)
-//{
-//    mangled_ppc("??$cui_component_clone@Vc_matchmaking_histogram_bitmap_widget@@@@YAPAVc_cui_component@@PBV0@@Z");
-//};
-
+    c_buffered_custom_bitmap_widget::do_update(update_context);
+}

@@ -2,7 +2,25 @@
 
 #include "interfacelib\marketplace_offer_component.h"
 
+#include "core\corelib\cseries\cseries_events.h"
+#include "omaha\cseries\cseries.h"
+#include "omaha\interface\c_controller.h"
+#include "omaha\interface\components\input_event_component.h"
+#include "omaha\interface\cui\cui_component_description.h"
+#include "omaha\interface\cui\properties\cui_qword_property.h"
+#include "omaha\interface\user_interface_error_manager.h"
+#include "omaha\networking\online\online_guide.h"
+#include "omaha\tag_files\string_ids.h"
+
 /* ---------- constants */
+
+enum
+{
+    k_marketplace_offer_component_type_name = 0x001000B7,
+    k_marketplace_offer_component_category = 9,
+    k_marketplace_offer_property_marketplace_offer_id = 0x000E03D1,
+    k_marketplace_offer_error_bad_controller = 0x00040038,
+};
 
 /* ---------- definitions */
 
@@ -10,85 +28,90 @@
 
 /* ---------- globals */
 
+static s_cui_object_property_table_entry g_marketplace_offer_component_properties[] =
+{
+    {
+        { k_marketplace_offer_property_marketplace_offer_id, _cui_property_type_qword, 3, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_marketplace_offer_component, unsigned __int64, &c_marketplace_offer_component::get_marketplace_offer_id>,
+        cui_set_scalar_property_by_value<c_marketplace_offer_component, unsigned __int64, &c_marketplace_offer_component::set_marketplace_offer_id>,
+    },
+};
+
+s_cui_component_description const c_cui_class_component_description<c_marketplace_offer_component>::g_instance =
+{
+    const_cast<s_cui_component_description *>(c_cui_class_component_description<c_event_handler_component>::get()),
+    k_marketplace_offer_component_type_name,
+    k_marketplace_offer_component_category,
+    &cui_component_create<c_marketplace_offer_component>,
+    &cui_component_clone<c_marketplace_offer_component>,
+    &cui_component_destroy,
+};
+
+c_cui_object_property_table c_cui_class_property_table<c_marketplace_offer_component>::g_instance(
+    c_cui_class_property_table<c_event_handler_component>::get_instance(),
+    g_marketplace_offer_component_properties,
+    sizeof(g_marketplace_offer_component_properties) / sizeof(g_marketplace_offer_component_properties[0]));
+
 /* ---------- public code */
+
+c_marketplace_offer_component::c_marketplace_offer_component(void) :
+    c_event_handler_component(
+        c_cui_class_component_description<c_marketplace_offer_component>::get(),
+        c_cui_class_property_table<c_marketplace_offer_component>::get_instance()),
+    m_marketplace_offer_id(0)
+{
+}
+
+c_marketplace_offer_component::c_marketplace_offer_component(c_marketplace_offer_component const & other) :
+    c_event_handler_component(other),
+    m_marketplace_offer_id(other.m_marketplace_offer_id)
+{
+}
+
+unsigned __int64 c_marketplace_offer_component::get_marketplace_offer_id(void) const
+{
+    return m_marketplace_offer_id;
+}
+
+void c_marketplace_offer_component::set_marketplace_offer_id(unsigned __int64 marketplace_offer_id)
+{
+    m_marketplace_offer_id = marketplace_offer_id;
+}
 
 /* ---------- private code */
 
-/* ---------- reverse engineering */
-
-// private: static struct s_cui_component_description const c_cui_class_component_description<class c_marketplace_offer_component>::g_instance; // "?g_instance@?$c_cui_class_component_description@Vc_marketplace_offer_component@@@@0Us_cui_component_description@@B"
-// private: static class c_cui_object_property_table c_cui_class_property_table<class c_marketplace_offer_component>::g_instance; // "?g_instance@?$c_cui_class_property_table@Vc_marketplace_offer_component@@@@0Vc_cui_object_property_table@@A"
-
-// public: c_marketplace_offer_component::c_marketplace_offer_component(void);
-// merged_84AE4920;
-// public: virtual c_marketplace_offer_component::~c_marketplace_offer_component(void);
-// protected: virtual void c_marketplace_offer_component::do_handle_event(class c_cui_update_context *, class c_event_component *);
-// public: static class c_cui_object_property_table * c_cui_class_property_table<class c_marketplace_offer_component>::get_instance(void);
-// bool cui_get_scalar_property_by_return_value<class c_marketplace_offer_component, unsigned __int64, unsigned __int64& (c_marketplace_offer_component::get_marketplace_offer_id::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: unsigned __int64 c_marketplace_offer_component::get_marketplace_offer_id(void) const;
-// bool cui_set_scalar_property_by_value<class c_marketplace_offer_component, unsigned __int64, void & (c_marketplace_offer_component::set_marketplace_offer_id::*)(unsigned __int64)>(void *, long, struct s_cui_property_value const *);
-// public: void c_marketplace_offer_component::set_marketplace_offer_id(unsigned __int64);
-// class c_cui_component * cui_component_create<class c_marketplace_offer_component>(void);
-// class c_cui_component * cui_component_clone<class c_marketplace_offer_component>(class c_cui_component const *);
-// public: c_marketplace_offer_component::c_marketplace_offer_component(class c_marketplace_offer_component const &);
-
-//public: c_marketplace_offer_component::c_marketplace_offer_component(void)
-//{
-//    mangled_ppc("??0c_marketplace_offer_component@@QAA@XZ");
-//};
-
-//merged_84AE4920
-//{
-//    mangled_ppc("merged_84AE4920");
-//};
-
-//public: virtual c_marketplace_offer_component::~c_marketplace_offer_component(void)
-//{
-//    mangled_ppc("??1c_marketplace_offer_component@@UAA@XZ");
-//};
-
-//protected: virtual void c_marketplace_offer_component::do_handle_event(class c_cui_update_context *, class c_event_component *)
-//{
-//    mangled_ppc("?do_handle_event@c_marketplace_offer_component@@MAAXPAVc_cui_update_context@@PAVc_event_component@@@Z");
-//};
-
-//public: static class c_cui_object_property_table * c_cui_class_property_table<class c_marketplace_offer_component>::get_instance(void)
-//{
-//    mangled_ppc("?get_instance@?$c_cui_class_property_table@Vc_marketplace_offer_component@@@@SAPAVc_cui_object_property_table@@XZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_marketplace_offer_component, unsigned __int64, unsigned __int64& (c_marketplace_offer_component::get_marketplace_offer_id::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_marketplace_offer_component@@_K$1?get_marketplace_offer_id@1@QBA_KXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: unsigned __int64 c_marketplace_offer_component::get_marketplace_offer_id(void) const
-//{
-//    mangled_ppc("?get_marketplace_offer_id@c_marketplace_offer_component@@QBA_KXZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_marketplace_offer_component, unsigned __int64, void & (c_marketplace_offer_component::set_marketplace_offer_id::*)(unsigned __int64)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_marketplace_offer_component@@_K$1?set_marketplace_offer_id@1@QAAX_K@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_marketplace_offer_component::set_marketplace_offer_id(unsigned __int64)
-//{
-//    mangled_ppc("?set_marketplace_offer_id@c_marketplace_offer_component@@QAAX_K@Z");
-//};
-
-//class c_cui_component * cui_component_create<class c_marketplace_offer_component>(void)
-//{
-//    mangled_ppc("??$cui_component_create@Vc_marketplace_offer_component@@@@YAPAVc_cui_component@@XZ");
-//};
-
-//class c_cui_component * cui_component_clone<class c_marketplace_offer_component>(class c_cui_component const *)
-//{
-//    mangled_ppc("??$cui_component_clone@Vc_marketplace_offer_component@@@@YAPAVc_cui_component@@PBV0@@Z");
-//};
-
-//public: c_marketplace_offer_component::c_marketplace_offer_component(class c_marketplace_offer_component const &)
-//{
-//    mangled_ppc("??0c_marketplace_offer_component@@QAA@ABV0@@Z");
-//};
-
+void c_marketplace_offer_component::do_handle_event(c_cui_update_context * update_context, c_event_component * event)
+{
+    c_input_event_component * input_event = cui_dynamic_cast<c_input_event_component *>(event);
+    if (m_marketplace_offer_id == 0)
+    {
+        generate_event(_event_warning, "UI:marketplace_offer_component: marketplace offer id is not set or not valid");
+    }
+    if (get_mode() == _cui_component_mode_running && input_event != NULL)
+    {
+        e_controller_index controller_index = input_event->get_controller_index();
+        long error_name = k_string_id_invalid;
+        if (controller_index == k_no_controller)
+        {
+            error_name = k_marketplace_offer_error_bad_controller;
+            controller_index = _controller_0;
+        }
+        else
+        {
+            c_controller_interface * controller = controller_get(controller_index);
+            if (!controller->is_signed_in_to_live() || controller->is_guest())
+            {
+                error_name = k_marketplace_offer_error_bad_controller;
+            }
+            else
+            {
+                online_guide_show_marketplace_offer(controller_index, m_marketplace_offer_id);
+            }
+        }
+        if (error_name != k_string_id_invalid)
+        {
+            user_interface_error_manager_get()->post_error(error_name, controller_index, false);
+        }
+    }
+}

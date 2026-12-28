@@ -11,6 +11,8 @@ enum e_map_id;
 enum e_game_engine_type;
 enum e_language;
 struct s_file_last_modification_date;
+class c_map_variant;
+struct s_owned_content_item;
 
 /* ---------- definitions */
 
@@ -77,6 +79,9 @@ extern void global_preferences_set_last_fonts_modification_date(s_file_last_modi
 extern void global_preferences_flush(void);
 extern bool global_preferences_get_campaign_state(s_global_preferences_campaign_state * out_state);
 extern bool global_preferences_set_campaign_state(s_global_preferences_campaign_state const & state);
+extern bool global_preferences_get_multiplayer_map_variant_owned_content_item(s_owned_content_item * out_item);
+extern bool global_preferences_set_mapeditor_map_variant(c_map_variant const * map_variant, s_owned_content_item const & owned_content_item);
+extern bool global_preferences_set_mapeditor_map_variant(c_map_variant const * variant, s_owned_content_item const & item);
 
 /* ---------- globals */
 

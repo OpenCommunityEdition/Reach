@@ -4,9 +4,23 @@
 
 /* ---------- headers */
 
+#include "omaha\interface\cui\cui_object_component.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
+
+class c_image_downloader_component_base :
+    public c_cui_object_component
+{
+public:
+    virtual bool get_image_data(char const ** out_image_data, long * out_image_size);
+
+protected:
+    c_image_downloader_component_base(
+        s_cui_component_description const * description,
+        c_cui_object_property_table * property_table);
+};
 
 /* ---------- prototypes */
 

@@ -34,6 +34,18 @@ public:
     virtual ~c_ui_content_enumerate_items_task(void);
 };
 
+class c_ui_content_enumerate_cross_title_items_task_base :
+    public c_content_enumerate_cross_title_items_task
+{
+public:
+    c_ui_content_enumerate_cross_title_items_task_base(
+        c_flags<e_content_origin, unsigned char, k_content_origin_count> origins,
+        void * buffer,
+        unsigned int buffer_size);
+    virtual ~c_ui_content_enumerate_cross_title_items_task_base(void);
+    bool has_remaining_items(void) const;
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

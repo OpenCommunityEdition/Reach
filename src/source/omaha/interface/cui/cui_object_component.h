@@ -122,6 +122,19 @@ bool cui_set_scalar_property_by_const_reference(void * object, long element_inde
     return result;
 }
 
+template<typename t_object, typename t_value, bool (t_object::*t_setter)(t_value const &)>
+bool cui_try_set_scalar_property_by_const_reference(void * object, long element_index, s_cui_property_value const * value)
+{
+    t_object * typed_object = static_cast<t_object *>(object);
+    bool result = false;
+    t_value typed_value;
+    if (cui_property_value_get(value, &typed_value))
+    {
+        result = (typed_object->*t_setter)(typed_value);
+    }
+    return result;
+}
+
 template<typename t_object, typename t_value, void (t_object::*t_setter)(t_value)>
 bool cui_set_scalar_property_by_value(void * object, long element_index, s_cui_property_value const * value)
 {

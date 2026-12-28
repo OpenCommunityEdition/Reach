@@ -1,0 +1,97 @@
+{
+  "cluster": "tab_widget",
+  "description": "Wave 16 Mega-Batch 36 (Wave A: 48 pure-additive TUs): source/interfacelib/tab_widget.cpp (12 funcs, 928B .text)",
+  "tus": [
+    "src/source/interfacelib/tab_widget.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/scroll_list_widget.h",
+    "src/source/interfacelib/tab_widget.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_tab_widget",
+      "symbol": "??0c_tab_widget@@QAA@XZ",
+      "rva": "0x84B9A4D8",
+      "size_bytes": 88,
+      "tu_file": "src/source/interfacelib/tab_widget.cpp"
+    },
+    {
+      "name": "merged_84B9A530",
+      "symbol": "merged_84B9A530",
+      "rva": "0x84B9A530",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/tab_widget.cpp"
+    },
+    {
+      "name": "0c_tab_widget",
+      "symbol": "??0c_tab_widget@@QAA@PBUs_cui_component_description@@PAVc_cui_object_property_table@@@Z",
+      "rva": "0x84B9A578",
+      "size_bytes": 76,
+      "tu_file": "src/source/interfacelib/tab_widget.cpp"
+    },
+    {
+      "name": "0c_tab_widget",
+      "symbol": "??0c_tab_widget@@QAA@PBUs_cui_component_description@@PAVc_cui_object_property_table@@K@Z",
+      "rva": "0x84B9A5C8",
+      "size_bytes": 84,
+      "tu_file": "src/source/interfacelib/tab_widget.cpp"
+    },
+    {
+      "name": "0c_tab_widget",
+      "symbol": "??0c_tab_widget@@QAA@ABV0@@Z",
+      "rva": "0x84B9A620",
+      "size_bytes": 68,
+      "tu_file": "src/source/interfacelib/tab_widget.cpp"
+    },
+    {
+      "name": "1c_tab_widget",
+      "symbol": "??1c_tab_widget@@UAA@XZ",
+      "rva": "0x84B9A668",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/tab_widget.cpp"
+    },
+    {
+      "name": "is_input_next@c_tab_widget",
+      "symbol": "?is_input_next@c_tab_widget@@UAA_NW4e_event_type@@W4e_controller_component@@@Z",
+      "rva": "0x84B9A6A0",
+      "size_bytes": 68,
+      "tu_file": "src/source/interfacelib/tab_widget.cpp"
+    },
+    {
+      "name": "is_input_prev@c_tab_widget",
+      "symbol": "?is_input_prev@c_tab_widget@@UAA_NW4e_event_type@@W4e_controller_component@@@Z",
+      "rva": "0x84B9A6E8",
+      "size_bytes": 68,
+      "tu_file": "src/source/interfacelib/tab_widget.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_scroll_list_widget",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_scroll_list_widget@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84B9A730",
+      "size_bytes": 12,
+      "tu_file": "src/source/interfacelib/tab_widget.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_tab_widget",
+      "symbol": "??$cui_component_create@Vc_tab_widget@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84B9A740",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/tab_widget.cpp"
+    },
+    {
+      "name": "$cui_component_clone@Vc_tab_widget",
+      "symbol": "??$cui_component_clone@Vc_tab_widget@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84B9A7A0",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/tab_widget.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_component_description@Vc_tab_widget",
+      "symbol": "??__E?g_instance@?$c_cui_class_component_description@Vc_tab_widget@@@@0Us_cui_component_description@@B@@YAXXZ",
+      "rva": "0x850EC5C0",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/tab_widget.cpp"
+    }
+  ]
+}

@@ -4,6 +4,10 @@
 
 /* ---------- headers */
 
+#ifdef __GAME_STATE_WITH_OPTIONS__
+#include "omaha\game\game_options.h"
+#endif
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -12,7 +16,19 @@ struct s_game_state_header
 {
     s_game_state_header(void);
 
+#ifdef __GAME_STATE_WITH_OPTIONS__
+    union
+    {
+        unsigned long header_data[0x1E720 / sizeof(unsigned long)];
+        struct
+        {
+            unsigned char header_metadata[0x130];
+            s_game_options options;
+        };
+    };
+#else
     unsigned long header_data[0x1E720 / sizeof(unsigned long)];
+#endif
 };
 
 /* ---------- prototypes */
@@ -38,4 +54,3 @@ extern bool game_state_verify_on_write;
 /* ---------- public code */
 
 #endif // __GAME_STATE_H__
-

@@ -1,0 +1,175 @@
+{
+  "cluster": "start_menu_abandon_temp_profile_event_component",
+  "description": "Wave 16 Mega-Batch 36 (Wave A: 48 pure-additive TUs): source/interfacelib/start_menu_abandon_temp_profile_event_component.cpp (23 funcs, 3452B .text)",
+  "tus": [
+    "src/source/interfacelib/start_menu_abandon_temp_profile_event_component.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/dialog_event_handler_component.h",
+    "src/source/interfacelib/start_menu_abandon_temp_profile_event_component.h",
+    "src/source/omaha/interface/user_interface_session.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_start_menu_abandon_temp_profile_event_component",
+      "symbol": "??0c_start_menu_abandon_temp_profile_event_component@@QAA@XZ",
+      "rva": "0x84B8AE30",
+      "size_bytes": 88,
+      "tu_file": "src/source/interfacelib/start_menu_abandon_temp_profile_event_component.cpp"
+    },
+    {
+      "name": "merged_84B8AE88",
+      "symbol": "merged_84B8AE88",
+      "rva": "0x84B8AE88",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/start_menu_abandon_temp_profile_event_component.cpp"
+    },
+    {
+      "name": "1c_start_menu_abandon_temp_profile_event_component",
+      "symbol": "??1c_start_menu_abandon_temp_profile_event_component@@UAA@XZ",
+      "rva": "0x84B8AED0",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/start_menu_abandon_temp_profile_event_component.cpp"
+    },
+    {
+      "name": "do_handle_dialog_result@c_start_menu_abandon_temp_profile_event_component",
+      "symbol": "?do_handle_dialog_result@c_start_menu_abandon_temp_profile_event_component@@MAAXPAVc_cui_update_context@@PAUs_cui_dialog_result@@@Z",
+      "rva": "0x84B8AEF8",
+      "size_bytes": 120,
+      "tu_file": "src/source/interfacelib/start_menu_abandon_temp_profile_event_component.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_start_menu_abandon_temp_profile_event_component",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_start_menu_abandon_temp_profile_event_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84B8AF70",
+      "size_bytes": 12,
+      "tu_file": "src/source/interfacelib/start_menu_abandon_temp_profile_event_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_dialog_event_handler_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_dialog_event_handler_component@@Vc_cui_string_id@@$1??_P_91@$BFA@AA@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B8AF80",
+      "size_bytes": 76,
+      "tu_file": "src/source/interfacelib/start_menu_abandon_temp_profile_event_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_dialog_event_handler_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_dialog_event_handler_component@@Vc_cui_string_id@@$1?set_dialog_name@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B8AFD0",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/start_menu_abandon_temp_profile_event_component.cpp"
+    },
+    {
+      "name": "_P_9c_dialog_event_handler_component",
+      "symbol": "??_P_9c_dialog_event_handler_component@@$BFA@AA",
+      "rva": "0x84B8B040",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/start_menu_abandon_temp_profile_event_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_start_menu_abandon_temp_profile_event_component",
+      "symbol": "??$cui_component_create@Vc_start_menu_abandon_temp_profile_event_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84B8B050",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/start_menu_abandon_temp_profile_event_component.cpp"
+    },
+    {
+      "name": "$cui_component_clone@Vc_start_menu_abandon_temp_profile_event_component",
+      "symbol": "??$cui_component_clone@Vc_start_menu_abandon_temp_profile_event_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84B8B0B0",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/start_menu_abandon_temp_profile_event_component.cpp"
+    },
+    {
+      "name": "0c_start_menu_abandon_temp_profile_event_component",
+      "symbol": "??0c_start_menu_abandon_temp_profile_event_component@@QAA@ABV0@@Z",
+      "rva": "0x84B8B118",
+      "size_bytes": 68,
+      "tu_file": "src/source/interfacelib/start_menu_abandon_temp_profile_event_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x850E0490",
+      "size_bytes": 156,
+      "tu_file": "src/source/interfacelib/start_menu_abandon_temp_profile_event_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x850E0530",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/start_menu_abandon_temp_profile_event_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x850E0560",
+      "size_bytes": 476,
+      "tu_file": "src/source/interfacelib/start_menu_abandon_temp_profile_event_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x850E0740",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/start_menu_abandon_temp_profile_event_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x850E0758",
+      "size_bytes": 892,
+      "tu_file": "src/source/interfacelib/start_menu_abandon_temp_profile_event_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x850E0AD8",
+      "size_bytes": 300,
+      "tu_file": "src/source/interfacelib/start_menu_abandon_temp_profile_event_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x850E0C08",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/start_menu_abandon_temp_profile_event_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x850E0C20",
+      "size_bytes": 108,
+      "tu_file": "src/source/interfacelib/start_menu_abandon_temp_profile_event_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x850E0C90",
+      "size_bytes": 200,
+      "tu_file": "src/source/interfacelib/start_menu_abandon_temp_profile_event_component.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x850E0D58",
+      "size_bytes": 224,
+      "tu_file": "src/source/interfacelib/start_menu_abandon_temp_profile_event_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_component_description@Vc_start_menu_abandon_temp_profile_event_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_component_description@Vc_start_menu_abandon_temp_profile_event_component@@@@0Us_cui_component_description@@B@@YAXXZ",
+      "rva": "0x850E0E38",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/start_menu_abandon_temp_profile_event_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_start_menu_abandon_temp_profile_event_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_start_menu_abandon_temp_profile_event_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x850E0EC0",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/start_menu_abandon_temp_profile_event_component.cpp"
+    }
+  ]
+}

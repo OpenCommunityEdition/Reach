@@ -76,6 +76,7 @@ extern bool user_interface_squad_set_session_advertisement(e_gui_network_session
 extern e_gui_network_session_advertisement_mode user_interface_squad_get_session_advertisement(void);
 
 class c_game_variant;
+struct s_player_identifier;
 
 /* ---------- prototypes */
 
@@ -98,7 +99,9 @@ extern bool user_interface_session_is_verifying_strings(void);
 
 extern bool user_interface_in_matchmaking_pre_game_lobby(void);
 extern void user_interface_leave_sessions(e_user_interface_session_leave_type leave_type, e_user_interface_session_leave_reason leave_reason);
+extern void user_interface_leave_game(void);
 extern e_gui_game_mode user_interface_squad_get_ui_game_mode(void);
+extern bool user_interface_squad_end_game(void);
 extern bool user_interface_squad_local_peer_is_leader(void);
 extern bool user_interface_squad_set_simulation_protocol(e_network_game_simulation_protocol protocol);
 
@@ -119,9 +122,16 @@ extern bool user_interface_squad_start_countdown_timer(e_controller_index contro
 extern long user_interface_squad_get_player_count(void);
 extern s_user_interface_session_player_index * user_interface_squad_get_first_valid_player(s_user_interface_session_player_index * player_index);
 extern s_user_interface_session_player_index * user_interface_squad_get_next_valid_player(s_user_interface_session_player_index * player_index);
+extern bool user_interface_squad_get_player_index(s_player_identifier const * player_identifier, s_user_interface_session_player_index * out_player_index);
+extern bool user_interface_squad_is_local_player(s_user_interface_session_player_index const * player_index);
+extern bool user_interface_squad_boot_player(s_user_interface_session_player_index const * player_index);
+extern bool user_interface_squad_get_player_index(s_player_identifier const * player_identifier, s_user_interface_session_player_index * out_player_index);
+extern bool user_interface_squad_is_local_player(s_user_interface_session_player_index const * player_index);
+extern bool user_interface_squad_delegate_leadership(s_user_interface_session_player_index const * player_index);
 extern e_controller_index user_interface_squad_get_controller_index(s_user_interface_session_player_index const * player_index);
 extern long user_interface_squad_get_local_player_count(void);
 extern bool user_interface_squad_in_or_after_countdown(void);
+extern bool user_interface_squad_stop_countdown_timer(e_controller_index controller_index, long delay_seconds);
 extern long user_interface_squad_get_maximum_player_count(void);
 extern e_network_session_class user_interface_squad_get_session_class(void);
 extern bool user_interface_squad_get_closed(void);

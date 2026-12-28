@@ -152,7 +152,10 @@ private:
 
 /* ---------- prototypes */
 
+extern unsigned long online_guide_show_gamer_card_ui(e_controller_index controller_index, unsigned __int64 xuid);
 extern void online_guide_show_marketplace_offer(e_controller_index controller_index, unsigned __int64 offer_id);
+extern unsigned long online_guide_show_friend_request_ui(e_controller_index controller_index, unsigned __int64 xuid);
+extern unsigned long online_guide_show_player_review_ui(e_controller_index controller_index, unsigned __int64 target_xuid);
 
 /* ---------- globals */
 

@@ -1,0 +1,26 @@
+{
+  "cluster": "image_downloader_component_base",
+  "description": "Wave 16 Mega-Batch 36 (Wave A: 48 pure-additive TUs): source/interfacelib/image_downloader_component_base.cpp (2 funcs, 96B .text)",
+  "tus": [
+    "src/source/interfacelib/image_downloader_component_base.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/image_downloader_component_base.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_image_downloader_component_base",
+      "symbol": "??0c_image_downloader_component_base@@IAA@PBUs_cui_component_description@@PAVc_cui_object_property_table@@@Z",
+      "rva": "0x84BCD470",
+      "size_bytes": 76,
+      "tu_file": "src/source/interfacelib/image_downloader_component_base.cpp"
+    },
+    {
+      "name": "get_image_data@c_image_downloader_component_base",
+      "symbol": "?get_image_data@c_image_downloader_component_base@@UAA_NPAPBDPAJ@Z",
+      "rva": "0x84BCD4C0",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/image_downloader_component_base.cpp"
+    }
+  ]
+}

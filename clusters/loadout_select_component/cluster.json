@@ -1,0 +1,173 @@
+{
+  "cluster": "loadout_select_component",
+  "description": "Wave 16 Mega-Batch 36 (Wave A: 48 pure-additive TUs): source/interfacelib/loadout_select_component.cpp (23 funcs, 1984B .text)",
+  "tus": [
+    "src/source/interfacelib/loadout_select_component.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/loadout_select_component.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_loadout_select_component",
+      "symbol": "??0c_loadout_select_component@@QAA@XZ",
+      "rva": "0x84ADADB8",
+      "size_bytes": 100,
+      "tu_file": "src/source/interfacelib/loadout_select_component.cpp"
+    },
+    {
+      "name": "merged_84ADAE20",
+      "symbol": "merged_84ADAE20",
+      "rva": "0x84ADAE20",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/loadout_select_component.cpp"
+    },
+    {
+      "name": "1c_loadout_select_component",
+      "symbol": "??1c_loadout_select_component@@UAA@XZ",
+      "rva": "0x84ADAE68",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/loadout_select_component.cpp"
+    },
+    {
+      "name": "do_handle_event@c_loadout_select_component",
+      "symbol": "?do_handle_event@c_loadout_select_component@@MAAXPAVc_cui_update_context@@PAVc_event_component@@@Z",
+      "rva": "0x84ADAE90",
+      "size_bytes": 328,
+      "tu_file": "src/source/interfacelib/loadout_select_component.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_loadout_select_component",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_loadout_select_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84ADAFD8",
+      "size_bytes": 12,
+      "tu_file": "src/source/interfacelib/loadout_select_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_loadout_select_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_loadout_select_component@@J$1?get_loadout_index@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84ADAFE8",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/loadout_select_component.cpp"
+    },
+    {
+      "name": "get_loadout_index@c_loadout_select_component",
+      "symbol": "?get_loadout_index@c_loadout_select_component@@QBAJXZ",
+      "rva": "0x84ADB030",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/loadout_select_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_loadout_select_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_loadout_select_component@@J$1?set_loadout_index@1@QAAXJ@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84ADB040",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/loadout_select_component.cpp"
+    },
+    {
+      "name": "set_loadout_index@c_loadout_select_component",
+      "symbol": "?set_loadout_index@c_loadout_select_component@@QAAXJ@Z",
+      "rva": "0x84ADB0A8",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/loadout_select_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_loadout_select_component",
+      "symbol": "??$cui_component_create@Vc_loadout_select_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84ADB0C0",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/loadout_select_component.cpp"
+    },
+    {
+      "name": "$cui_component_clone@Vc_loadout_select_component",
+      "symbol": "??$cui_component_clone@Vc_loadout_select_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84ADB120",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/loadout_select_component.cpp"
+    },
+    {
+      "name": "0c_loadout_select_component",
+      "symbol": "??0c_loadout_select_component@@QAA@ABV0@@Z",
+      "rva": "0x84ADB188",
+      "size_bytes": 84,
+      "tu_file": "src/source/interfacelib/loadout_select_component.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x8509BD70",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/loadout_select_component.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x8509BDA0",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/loadout_select_component.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x8509BDD0",
+      "size_bytes": 360,
+      "tu_file": "src/source/interfacelib/loadout_select_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x8509BF38",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/loadout_select_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x8509BF68",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/loadout_select_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x8509BF98",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/loadout_select_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x8509BFC8",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/loadout_select_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x8509BFF8",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/loadout_select_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x8509C028",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/loadout_select_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_component_description@Vc_loadout_select_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_component_description@Vc_loadout_select_component@@@@0Us_cui_component_description@@B@@YAXXZ",
+      "rva": "0x8509C058",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/loadout_select_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_loadout_select_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_loadout_select_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x8509C0E0",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/loadout_select_component.cpp"
+    }
+  ]
+}

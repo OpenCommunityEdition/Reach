@@ -7502,6 +7502,46 @@
       "size_bytes": 11976,
       "oracle_verdict": "PARTIAL (splits.txt weather_control.cpp .bss boundary at 0x8552713C/0x85527158)",
       "reason": "Parked at 856b404c: 0 non-stack diffs on all 80/80 funcs; 0x84E92928 (56B) blocked by splits.txt placing 0x8552713C/0x85527158 in weather_control.cpp .bss; 5 remaining funcs blocked solely by Rule 7 /Od name-hashed stack-slot order. Probe preserved in SCRATCH/w15/decorator_tag_definitions/."
+    },
+    {
+      "tu_file": "source/interfacelib/file_share_listing_component.cpp",
+      "slug": "file_share_listing_component",
+      "category": "splits_txt_bss_boundary_gap",
+      "matched": 118,
+      "total": 119,
+      "matched_bytes": 14356,
+      "total_bytes": 14660,
+      "reason": "update_internal @ 0x84AA07D0 (304B, 0 non-reloc diffs): function-local static s_no_controller_warning_count at .bss 0x86D11140 sits 4B below splits.txt .data boundary 0x86D11144."
+    },
+    {
+      "tu_file": "source/interfacelib/player_rewards_update_auto_buy_component.cpp",
+      "slug": "player_rewards_update_auto_buy_component",
+      "category": "splits_txt_bss_boundary_gap",
+      "matched": 22,
+      "total": 23,
+      "matched_bytes": 3296,
+      "total_bytes": 3780,
+      "reason": "do_update (484B, 0 non-reloc diffs): function-local static s_no_controller_warning_count at .bss 0x86D162C8 sits 4B below splits.txt .data boundary 0x86D162CC."
+    },
+    {
+      "tu_file": "source/omaha/weather/render_wet.cpp",
+      "slug": "render_wet",
+      "category": "compiler_version_codegen_mismatch",
+      "matched": 28,
+      "total": 29,
+      "matched_bytes": 2128,
+      "total_bytes": 2712,
+      "reason": "submit_wetness_constants_and_textures @ 0x8275B648 (584B, 97.26% NEAR_MATCH, 51/51 relocs OK): XDK 9328 15.00.8153 /Od Bucket-A temp slot swap 0x80 (1.0f) <-> 0x84 (NONE)."
+    },
+    {
+      "tu_file": "source/baselib/platform_tracking_xenon.cpp",
+      "slug": "platform_tracking_xenon",
+      "category": "frozen_oracle_limitation",
+      "matched": 1,
+      "total": 7,
+      "matched_bytes": 56,
+      "total_bytes": 1488,
+      "reason": "7/7 exact logic (0 non-reloc diffs, 0 bad relocs) under frozen b19bdb2e: (1) file-local static __declspec(thread) struct at .tls+0x4A4 (0x86DC54A4) absent from symbols.txt; (2) COFF-side leaf switch jump table in xenon_allocator_type (468B)."
     }
   ],
   "sprint_clusters": [

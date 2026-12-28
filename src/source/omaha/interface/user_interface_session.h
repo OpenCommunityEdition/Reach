@@ -141,4 +141,6 @@ extern e_squad_join_permission user_interface_squad_get_join_permission(void);
 
 /* ---------- public code */
 
+extern bool user_interface_squad_set_game_variant(c_game_variant const * game_variant, struct s_owned_content_item const & owned_content_item, bool, bool);
+
 #endif // __USER_INTERFACE_SESSION_H__

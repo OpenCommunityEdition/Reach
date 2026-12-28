@@ -37,6 +37,8 @@ enum
 
 /* ---------- definitions */
 
+enum e_game_engine_category;
+
 class c_game_engine_custom_variant :
     public c_game_engine_base_variant
 {
@@ -146,6 +148,8 @@ public:
     {
         return m_base_variant_parameters_hidden.test(parameter);
     }
+
+    bool is_base_variant_options_menu_hidden(e_game_engine_category parent_category, e_game_engine_category category) const;
 
     s_player_trait_option const * get_player_trait_option(long player_trait_index) const
     {

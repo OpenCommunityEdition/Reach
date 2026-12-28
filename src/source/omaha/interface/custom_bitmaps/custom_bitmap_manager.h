@@ -16,6 +16,7 @@
 /* ---------- definitions */
 
 class c_custom_bitmap;
+template<long k_maximum_count> class c_static_string;
 
 class c_custom_bitmap_storage
 {
@@ -47,10 +48,15 @@ private:
     unsigned int m_height;
 };
 
-class c_custom_bitmap_source
+class __declspec(align(8)) c_custom_bitmap_source
 {
 public:
     c_custom_bitmap_source(void);
+    c_custom_bitmap_source(s_file_reference const & file_reference);
+    c_custom_bitmap_source(s_content_item_platform_handle const & content_handle);
+    c_custom_bitmap_source(unsigned __int64 file_id);
+    c_custom_bitmap_source(s_static_string<256> const & url);
+    c_custom_bitmap_source(c_static_string<256> const & url);
     bool is_valid(void) const;
     bool operator==(c_custom_bitmap_source const & other) const;
 
@@ -79,7 +85,9 @@ class __declspec(align(8)) c_custom_bitmap_key
 {
 public:
     c_custom_bitmap_key(void) {}
+    c_custom_bitmap_key(c_custom_bitmap_source const & source);
     c_custom_bitmap_key(c_custom_bitmap_source const & source, c_custom_bitmap_size const & size);
+    void set_size(c_custom_bitmap_size const & size);
     c_custom_bitmap_size const & get_size(void) const;
     c_custom_bitmap_source const & get_source(void) const;
     unsigned int get_width(void) const;
@@ -106,6 +114,8 @@ public:
     long get_reference_count(void) const;
     void set_ready(bool ready);
     bool is_ready(void) const;
+    unsigned int get_width(void) const;
+    unsigned int get_height(void) const;
 
 private:
     void acquire(void);
@@ -148,6 +158,9 @@ public:
     c_custom_bitmap_ptr(void);
     c_custom_bitmap_ptr(c_custom_bitmap * custom_bitmap);
     ~c_custom_bitmap_ptr(void);
+    c_custom_bitmap_ptr & operator=(c_custom_bitmap_ptr const & other);
+    c_custom_bitmap * get(void) const;
+    void reset(void);
     void swap(c_custom_bitmap_ptr & other);
     c_custom_bitmap * operator->(void) const;
     operator t_unspecified_bool(void) const;
@@ -171,6 +184,7 @@ extern void custom_bitmap_release_rendererd(c_custom_bitmap * custom_bitmap);
 
 extern void custom_bitmap_acquire(c_custom_bitmap *bitmap);
 extern void custom_bitmap_release(c_custom_bitmap *bitmap);
+extern bool operator!=(c_custom_bitmap_ptr const & lhs, c_custom_bitmap_ptr const & rhs);
 
 /* ---------- globals */
 

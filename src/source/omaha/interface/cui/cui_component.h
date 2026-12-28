@@ -26,6 +26,7 @@ struct s_cui_component_description;
 struct s_cui_component_screen_definition;
 struct s_cui_property_description;
 struct s_cui_property_value;
+class c_cui_binding_context;
 class c_cui_component_context;
 class c_cui_update_context;
 
@@ -151,6 +152,7 @@ extern c_cui_component * cui_component_get_first_descendant(c_cui_component cons
 extern c_cui_component * cui_component_replicate(c_cui_component const * component);
 extern void cui_component_destroy(c_cui_component * component);
 extern long cui_component_get_bound_element(c_cui_component const * component);
+extern c_cui_binding_context * cui_component_get_binding_context(c_cui_component const * component);
 
 template<typename t_component_type>
 t_component_type cui_dynamic_cast(c_cui_component * component);
@@ -183,6 +185,24 @@ c_cui_component * cui_component_clone(c_cui_component const * source)
 inline void c_cui_component::set_parent(c_cui_component * parent)
 {
     m_parent = parent;
+}
+
+inline bool c_cui_component::add_child(c_cui_component * child)
+{
+    assert_decomp(child, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/cui/cui_component.h", 210);
+    assert_decomp(!child->get_parent(), "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/cui/cui_component.h", 211);
+    return do_add_child(child);
+}
+
+inline c_cui_component * c_cui_component::get_last_child() const
+{
+    return do_get_last_child();
+}
+
+inline c_cui_component * c_cui_component::get_prev_child(c_cui_component const * child) const
+{
+    assert_decomp(child, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/cui/cui_component.h", 256);
+    return child->get_prev_sibling();
 }
 
 #endif // __CUI_COMPONENT_H__

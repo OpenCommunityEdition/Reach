@@ -4,6 +4,8 @@
 
 /* ---------- headers */
 
+#include "core\corelib\cseries\cseries_asserts.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -47,6 +49,27 @@ bool cui_binding_scope_compare_sort(c_cui_binding_scope const * scope_a, c_cui_b
 /* ---------- globals */
 
 /* ---------- public code */
+
+inline c_cui_component * c_cui_binding_scope::get_replicator() const
+{
+    return m_replicator;
+}
+
+inline void c_cui_binding_scope::set_replicator(c_cui_component * replicator)
+{
+    m_replicator = replicator;
+}
+
+inline void c_cui_binding_scope::set_root(c_cui_component * root)
+{
+    m_root = root;
+}
+
+inline void c_cui_binding_scope::set_binding_context(c_cui_binding_context * binding_context)
+{
+    assert_decomp(!m_binding_context, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/cui/cui_binding_scope.h", 62);
+    m_binding_context = binding_context;
+}
 
 #endif // __CUI_BINDING_SCOPE_H__
 

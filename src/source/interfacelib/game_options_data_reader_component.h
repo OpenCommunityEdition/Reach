@@ -4,9 +4,17 @@
 
 /* ---------- headers */
 
+#include "interfacelib\game_options_component_base.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
+
+class c_game_options_data_reader_component : public c_game_options_component_base
+{
+public:
+    c_game_options_data_reader_component(void);
+};
 
 /* ---------- prototypes */
 

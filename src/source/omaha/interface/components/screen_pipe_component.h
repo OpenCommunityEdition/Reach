@@ -45,6 +45,7 @@ public:
     }
 
     c_cui_screen_pipe * get_pipe(void) const;
+    void disconnect(void);
 
 protected:
     c_screen_pipe_component(s_cui_component_description const * description, c_cui_object_property_table * property_table);

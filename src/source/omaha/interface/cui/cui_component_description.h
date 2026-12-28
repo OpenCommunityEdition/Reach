@@ -87,6 +87,7 @@ inline t_target cui_dynamic_cast(c_cui_component const * component)
 }
 
 c_cui_component * cui_component_description_create_component(long type);
+c_cui_component * cui_component_description_clone_component(c_cui_component const * component);
 void cui_component_description_destroy_component(c_cui_component * component);
 
 /* ---------- globals */

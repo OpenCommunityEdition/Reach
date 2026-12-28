@@ -29,7 +29,9 @@ enum e_cui_property_relative_composition_type
 
 union argb_color;
 
-class c_cui_property_animator
+template<typename t_value> class c_cui_animated_value;
+
+class __declspec(align(16)) c_cui_property_animator
 {
 public:
     enum e_flags
@@ -45,6 +47,8 @@ public:
     c_cui_property_animator(long property_name, e_cui_property_absolute_composition_type absolute_composition, e_cui_property_relative_composition_type relative_composition, float value, float secondary_value);
     c_cui_property_animator(long property_name, e_cui_property_absolute_composition_type absolute_composition, e_cui_property_relative_composition_type relative_composition, argb_color const * value);
     c_cui_property_animator(long property_name, e_cui_property_absolute_composition_type absolute_composition, e_cui_property_relative_composition_type relative_composition, argb_color const * value, argb_color const * secondary_value);
+
+    void get(c_cui_animated_value<float> * out_value) const;
 
 private:
     void initialize_relative_long(void);

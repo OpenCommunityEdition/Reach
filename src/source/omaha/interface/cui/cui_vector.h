@@ -20,6 +20,9 @@ class c_cui_dynamic_allocator
 template<typename t_element>
 class c_cui_placement_allocator
 {
+public:
+    void deallocate(t_element * pointer, unsigned int count);
+
 private:
     t_element * m_storage;
     unsigned int m_capacity;
@@ -39,6 +42,12 @@ public:
     t_element const * end() const;
     void push_back(t_element const & value);
     void pop_back();
+    bool empty() const;
+    bool full() const;
+    t_element * begin();
+    t_element * end();
+    void clear();
+    t_element * erase(t_element const * position);
 
     t_element & at(unsigned int index)
     {
@@ -70,6 +79,11 @@ public:
     }
 
 private:
+    t_element * get(unsigned int index);
+    t_element * get_mutable_iterator(t_element const * position);
+    bool position_valid(t_element const * position) const;
+    t_element * collapse(t_element const * first, t_element const * last);
+
     t_allocator m_allocator;
     t_element * m_data;
     unsigned int m_capacity;
@@ -337,5 +351,163 @@ t_iterator cui_find(t_iterator first, t_iterator last, t_value const & value)
 /* ---------- globals */
 
 /* ---------- public code */
+
+template<typename t_element>
+inline void c_cui_placement_allocator<t_element>::deallocate(t_element * pointer, unsigned int count)
+{
+}
+
+template<typename t_element, typename t_allocator>
+inline c_cui_vector<t_element, t_allocator>::~c_cui_vector()
+{
+    clear();
+    if (m_data != 0)
+    {
+        m_allocator.deallocate(m_data, m_capacity);
+    }
+}
+
+template<typename t_element, typename t_allocator>
+inline unsigned int c_cui_vector<t_element, t_allocator>::capacity() const
+{
+    return m_capacity;
+}
+
+template<typename t_element, typename t_allocator>
+inline unsigned int c_cui_vector<t_element, t_allocator>::size() const
+{
+    return m_count;
+}
+
+template<typename t_element, typename t_allocator>
+inline bool c_cui_vector<t_element, t_allocator>::empty() const
+{
+    return size() == 0;
+}
+
+template<typename t_element, typename t_allocator>
+inline bool c_cui_vector<t_element, t_allocator>::full() const
+{
+    return size() == capacity();
+}
+
+template<typename t_element, typename t_allocator>
+inline t_element * c_cui_vector<t_element, t_allocator>::data()
+{
+    return m_data;
+}
+
+template<typename t_element, typename t_allocator>
+inline t_element const * c_cui_vector<t_element, t_allocator>::data() const
+{
+    return m_data;
+}
+
+template<typename t_element, typename t_allocator>
+inline t_element * c_cui_vector<t_element, t_allocator>::begin()
+{
+    return data();
+}
+
+template<typename t_element, typename t_allocator>
+inline t_element const * c_cui_vector<t_element, t_allocator>::begin() const
+{
+    return data();
+}
+
+template<typename t_element, typename t_allocator>
+inline t_element * c_cui_vector<t_element, t_allocator>::end()
+{
+    return data() + size();
+}
+
+template<typename t_element, typename t_allocator>
+inline t_element const * c_cui_vector<t_element, t_allocator>::end() const
+{
+    return data() + size();
+}
+
+template<typename t_element, typename t_allocator>
+inline void c_cui_vector<t_element, t_allocator>::push_back(t_element const & value)
+{
+    assert_decomp(!full(), "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/cui/cui_vector.h", 406);
+    new (get(m_count++)) t_element(value);
+}
+
+template<typename t_element, typename t_allocator>
+inline void c_cui_vector<t_element, t_allocator>::pop_back()
+{
+    assert_decomp(!empty(), "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/cui/cui_vector.h", 424);
+    unsigned int last_index = m_count - 1;
+    m_count--;
+    get(last_index)->~t_element();
+}
+
+template<typename t_element, typename t_allocator>
+inline void c_cui_vector<t_element, t_allocator>::clear()
+{
+    while (!empty())
+    {
+        pop_back();
+    }
+}
+
+template<typename t_element, typename t_allocator>
+inline t_element * c_cui_vector<t_element, t_allocator>::erase(t_element const * position)
+{
+    assert_decomp(position_valid(position), "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/cui/cui_vector.h", 562);
+    return collapse(position, position + 1);
+}
+
+template<typename t_element, typename t_allocator>
+inline t_element * c_cui_vector<t_element, t_allocator>::get(unsigned int index)
+{
+    return data() + index;
+}
+
+template<typename t_element, typename t_allocator>
+inline t_element * c_cui_vector<t_element, t_allocator>::get_mutable_iterator(t_element const * position)
+{
+    return const_cast<t_element *>(position);
+}
+
+template<typename t_element, typename t_allocator>
+inline bool c_cui_vector<t_element, t_allocator>::position_valid(t_element const * position) const
+{
+    return position >= begin() && position < end();
+}
+
+template<typename t_element, typename t_allocator>
+inline t_element * c_cui_vector<t_element, t_allocator>::collapse(t_element const * first, t_element const * last)
+{
+    unsigned int count = last - first;
+    t_element * destination = get_mutable_iterator(first);
+    t_element * result = destination;
+    if (count != 0)
+    {
+        while (last != end())
+        {
+            *destination++ = *last++;
+        }
+        while (count != 0)
+        {
+            pop_back();
+            count--;
+        }
+    }
+    return result;
+}
+
+template<typename t_element, typename t_allocator>
+bool cui_vector_push_back(c_cui_vector<t_element, t_allocator> & vector, t_element const & value)
+{
+    bool result = false;
+    if (!vector.full())
+    {
+        vector.push_back(value);
+        result = true;
+    }
+    return result;
+}
 
 #endif // __CUI_VECTOR_H__

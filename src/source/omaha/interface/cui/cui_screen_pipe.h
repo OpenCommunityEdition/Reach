@@ -18,6 +18,7 @@ public:
     c_cui_screen_pipe_endpoint(void);
     static bool connect(c_cui_screen_pipe_endpoint * left_endpoint, c_cui_screen_pipe_endpoint * right_endpoint);
     void connect(c_cui_screen_pipe * pipe);
+    void disconnect(void);
     bool is_open(void) const;
     bool is_connected(void) const;
 

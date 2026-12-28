@@ -39,5 +39,30 @@ private:
 
 /* ---------- public code */
 
+inline c_game_type_component_base::c_game_type_component_base(
+    s_cui_component_description const * description,
+    c_cui_object_property_table * property_table) :
+    c_cui_object_component(description, property_table),
+    m_game_types(),
+    m_current_game_type_index(-1)
+{
+    update_data();
+}
+
+inline long c_game_type_component_base::get_current_game_type_index(void) const
+{
+    return m_current_game_type_index;
+}
+
+inline long c_game_type_component_base::get_item_count(void) const
+{
+    return m_game_types.count();
+}
+
+inline wchar_t const * c_game_type_component_base::get_item_name(long index) const
+{
+    return m_game_types[index];
+}
+
 #endif // __GAME_TYPE_COMPONENT_BASE_H__
 

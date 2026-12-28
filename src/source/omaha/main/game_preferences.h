@@ -87,4 +87,6 @@ extern bool global_preferences_set_mapeditor_map_variant(c_map_variant const * v
 
 /* ---------- public code */
 
+extern bool global_preferences_get_game_variant_owned_content_item(e_game_engine_type game_engine_type, struct s_owned_content_item * out_owned_content_item);
+
 #endif // __GAME_PREFERENCES_H__

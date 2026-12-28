@@ -29,7 +29,6 @@ public:
     };
 
     c_game_options_component_base(c_game_options_component_base const & other);
-
     c_screen_pipe_component * get_pipe_component(void) const;
     void set_pipe_component(c_screen_pipe_component * pipe_component);
     long get_item_count(void) const;
@@ -56,5 +55,30 @@ protected:
 /* ---------- globals */
 
 /* ---------- public code */
+
+inline c_game_options_component_base::c_game_options_component_base(s_cui_component_description const *description, c_cui_object_property_table *property_table) :
+    c_cui_object_component(description, property_table),
+    m_item_count(0),
+    m_pipe_component(NULL)
+{
+}
+
+inline c_game_options_component_base::c_game_options_component_base(c_game_options_component_base const &other) :
+    c_cui_object_component(other),
+    m_options(other.m_options),
+    m_item_count(other.m_item_count),
+    m_pipe_component(other.m_pipe_component)
+{
+}
+
+inline c_screen_pipe_component *c_game_options_component_base::get_pipe_component(void) const
+{
+    return (c_screen_pipe_component *)m_pipe_component;
+}
+
+inline void c_game_options_component_base::set_pipe_component(c_screen_pipe_component *pipe_component)
+{
+    m_pipe_component = (c_cui_component *)pipe_component;
+}
 
 #endif // __GAME_OPTIONS_COMPONENT_BASE_H__

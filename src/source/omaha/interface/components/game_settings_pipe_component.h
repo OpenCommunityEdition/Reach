@@ -5,35 +5,68 @@
 /* ---------- headers */
 
 #include "omaha\game\game_variant.h"
+#include "omaha\interface\components\screen_pipe_component.h"
 #include "omaha\interface\cui\cui_component_description.h"
 
 /* ---------- constants */
 
 /* ---------- definitions */
 
-class c_game_variant;
-
-class c_game_settings_pipe
+class c_game_settings_pipe :
+    public c_cui_screen_pipe
 {
 public:
+    enum
+    {
+        k_max_stack_count = 8,
+    };
+
+    struct s_category_stack_entry
+    {
+        long submenu_category;
+        long template_category;
+        long option_index;
+    };
+
+    c_game_settings_pipe(void);
+    virtual ~c_game_settings_pipe(void);
+
     c_game_variant * get_edited_game_variant(void);
+    c_game_variant const * get_edited_game_variant(void) const;
     void set_edited_game_variant(c_game_variant const * game_variant);
+    c_game_variant const * get_revert_game_variant(void) const;
+
+    long get_stack_index(long offset) const;
+    long get_submenu_category(long stack_index) const;
+    void set_submenu_category(long stack_index, long category);
+    long get_template_category(long stack_index) const;
+    void set_template_category(long stack_index, long category);
+    long get_option_index(long stack_index) const;
+    void set_option_index(long stack_index, long option_index);
+    void ascend(void);
+    void descend(void);
 
 private:
-    void * m_vtable;
-    long m_reference_count;
-    unsigned char m_navigation_stack[0x60];
-    long m_stack_depth;
-    bool m_dirty;
-    bool m_locked;
-    c_game_variant m_revert_game_variant;
-    c_game_variant m_edited_game_variant;
+    s_category_stack_entry m_category_stack[k_max_stack_count]; // 0x08
+    long m_stack_depth;                                         // 0x68
+    bool m_dirty;                                               // 0x6C
+    bool m_locked;                                              // 0x6D
+    c_game_variant m_revert_game_variant;                       // 0x70
+    c_game_variant m_edited_game_variant;                       // 0xF874
 };
 
-class c_game_settings_pipe_component
+class c_game_settings_pipe_component :
+    public c_screen_pipe_component
 {
 public:
+    c_game_settings_pipe_component(void);
+    c_game_settings_pipe_component(c_game_settings_pipe_component const & other);
+
     c_game_settings_pipe * get_pipe(void) const;
+
+private:
+    virtual c_cui_screen_pipe * do_create_pipe(void);
+    virtual void do_update(c_cui_update_context * update_context);
 };
 
 /* ---------- prototypes */
@@ -41,6 +74,11 @@ public:
 /* ---------- globals */
 
 /* ---------- public code */
+
+inline c_game_variant const * c_game_settings_pipe::get_edited_game_variant(void) const
+{
+    return &m_edited_game_variant;
+}
 
 inline void c_game_settings_pipe::set_edited_game_variant(c_game_variant const * game_variant)
 {
@@ -50,18 +88,29 @@ inline void c_game_settings_pipe::set_edited_game_variant(c_game_variant const *
     }
 }
 
-template<>
-struct s_cui_dynamic_cast<c_game_settings_pipe_component *>
+inline c_game_variant const * c_game_settings_pipe::get_revert_game_variant(void) const
 {
-    static c_game_settings_pipe_component * cast(c_cui_component * component)
-    {
-        c_game_settings_pipe_component * result = 0;
-        if (component != 0 && cui_component_is_type(component, c_cui_class_component_description<c_game_settings_pipe_component>::get()->name))
-        {
-            result = reinterpret_cast<c_game_settings_pipe_component *>(component);
-        }
-        return result;
-    }
-};
+    return &m_revert_game_variant;
+}
+
+inline long c_game_settings_pipe::get_submenu_category(long stack_index) const
+{
+    return m_category_stack[stack_index].submenu_category;
+}
+
+inline long c_game_settings_pipe::get_template_category(long stack_index) const
+{
+    return m_category_stack[stack_index].template_category;
+}
+
+inline long c_game_settings_pipe::get_option_index(long stack_index) const
+{
+    return m_category_stack[stack_index].option_index;
+}
+
+inline void c_game_settings_pipe::set_option_index(long stack_index, long option_index)
+{
+    m_category_stack[stack_index].option_index = option_index;
+}
 
 #endif // __GAME_SETTINGS_PIPE_COMPONENT_H__

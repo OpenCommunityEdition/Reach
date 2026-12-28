@@ -5572,5 +5572,56 @@
     "unique_bodies": 17498,
     "commit_sha": "c948c42f60f43b798c59d6ae472068126232270f",
     "worktree_cleaned": true
+  },
+  {
+    "ticket_id": "tu16-wave16-batch-30",
+    "timestamp_utc": "2026-12-28T00:43:27.424637+00:00",
+    "worker": "agy",
+    "cluster": "wave16_batch_30",
+    "clusters": [
+      "firefight_game_variant_data_component",
+      "file_browser_file_details_data",
+      "loadout_list_data_component",
+      "campaign_skull_list_data_component",
+      "file_browser_pipe_writer_component",
+      "hopper_information_data_component"
+    ],
+    "allowed_files": [
+      "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp",
+      "src/source/omaha/interface/components/file_browser_file_details_data.cpp",
+      "src/source/omaha/interface/components/loadout_list_data_component.cpp",
+      "src/source/interfacelib/campaign_skull_list_data_component.cpp",
+      "src/source/interfacelib/file_browser_pipe_writer_component.cpp",
+      "src/source/interfacelib/hopper_information_data_component.cpp"
+    ],
+    "dry_run": false,
+    "status": "ACCEPTED",
+    "failed_gate": null,
+    "reason": "Verifier PASS (39596/39596 BYTE_MATCH, 17699 unique bodies, 7,684,948 net-new .text bytes).",
+    "touched_files": [
+      "src/source/interfacelib/campaign_skull_list_data_component.cpp",
+      "src/source/interfacelib/file_browser_pipe_writer_component.cpp",
+      "src/source/interfacelib/hopper_information_data_component.cpp",
+      "src/source/omaha/interface/components/file_browser_file_details_data.cpp",
+      "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp",
+      "src/source/omaha/interface/components/loadout_list_data_component.cpp"
+    ],
+    "total_cost_usd": 0.0,
+    "worker_num_turns": 1,
+    "duration_ms": 187443,
+    "usage": {
+      "input_tokens": 116090,
+      "output_tokens": 33527,
+      "thinking_tokens": 888,
+      "cache_read_tokens": 102919,
+      "total_tokens": 149617
+    },
+    "conversation_id": "0999387e-353d-44d5-85f2-98770e56d5d7",
+    "baseline_verified_text_bytes": 7625504,
+    "after_verified_text_bytes": 7684948,
+    "net_new_verified_text_bytes": 59444,
+    "unique_bodies": 17699,
+    "commit_sha": "39ec713e6cc53a84ba2258e22ad3726b4328a339",
+    "worktree_cleaned": true
   }
 ]

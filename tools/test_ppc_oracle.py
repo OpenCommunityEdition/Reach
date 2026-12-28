@@ -1073,10 +1073,96 @@ c_tag_resource_persist_manager_simple *make_adj_test(void) { return new c_tag_re
         if not ok23:
             failures.append(f"Test 23: pos={ok23_pos} oob={ok23_neg_oob} self={ok23_neg_self} unaln={ok23_neg_unaln} xa={ok23_xa}")
 
+        # Test 24: (x) REL_REL24 weak-alias follow (??_E -> ??_G) in MI adjustor thunk (@@WBA@) pos/neg
+        wrel_src = r'''
+class hkpShape { public: static void operator delete(void *); virtual ~hkpShape(void) {} long m_pad[3]; };
+class c_base_e { public: virtual ~c_base_e(void) {} };
+class c_mesh_shape : public hkpShape, public c_base_e {
+public:
+    virtual ~c_mesh_shape(void);
+};
+c_mesh_shape::~c_mesh_shape(void) {}
+'''
+        wrel_coff = _compile_snippet(main_root, ctx, tmp_dir, "wrel_test", wrel_src)
+        wrel_uk = [k for k in splits if k.endswith("/mesh_mopp.cpp")][0]
+        wrel_sym = "??_Ec_mesh_shape@@WBA@AAPAXI@Z"
+        wrel_va = 0x83606778
+        wrel_pos = verify_function(pe, splits, anchors, sorted_vas, wrel_uk, wrel_coff, wrel_sym, wrel_va)
+        _, wrel_syms, _ = read_coff(wrel_coff)
+        g_m_off, g_m_sec = next(
+            (val, sec) for _, (nm, val, sec, k) in wrel_syms.items()
+            if nm == "??_Gc_mesh_shape@@UAAPAXI@Z" and sec > 0 and k == 0x20
+        )
+        # Negative 1: 1-word flip inside target ??_Gc_mesh_shape body -> MUST reject!
+        wrel_flip = _patch_coff_section_word(wrel_coff, g_m_sec, g_m_off + 0x20, 0x00000001)
+        wrel_neg_flip = verify_function(pe, splits, anchors, sorted_vas, wrel_uk, wrel_flip, wrel_sym, wrel_va)
+        # Negative 2: swap REL24 callee inside target ??_Gc_mesh_shape (??1 -> ??3) -> MUST reject!
+        wrel_swap = _patch_coff_rel24_symbol(wrel_coff, g_m_sec, "??1c_mesh_shape@@UAA@XZ", "??3@YAXPAX@Z")
+        wrel_neg_swap = verify_function(pe, splits, anchors, sorted_vas, wrel_uk, wrel_swap, wrel_sym, wrel_va)
+        # Negative 3: mutate WBA@ adjustor delta (-16 -> -12) -> MUST reject!
+        w_off, w_sec = next(
+            (val, sec) for _, (nm, val, sec, k) in wrel_syms.items()
+            if nm == wrel_sym and sec > 0 and k == 0x20
+        )
+        wrel_delta = _patch_coff_section_word(wrel_coff, w_sec, w_off, 0x00000004)
+        wrel_neg_delta = verify_function(pe, splits, anchors, sorted_vas, wrel_uk, wrel_delta, wrel_sym, wrel_va)
+        ok24 = (
+            wrel_pos["match_status"] == "BYTE_MATCH"
+            and wrel_pos["size_bytes"] == 8
+            and (not wrel_neg_flip["byte_match"])
+            and (not wrel_neg_swap["byte_match"])
+            and (not wrel_neg_delta["byte_match"])
+        )
+        print(f"[TEST 24: (x) REL24 weak-alias pos/neg   ] {'PASS' if ok24 else 'FAIL'} -> pos={wrel_pos['match_status']}, flip={wrel_neg_flip['match_status']}, swap={wrel_neg_swap['match_status']}, delta={wrel_neg_delta['match_status']}")
+        if not ok24:
+            failures.append(f"Test 24: pos={wrel_pos} flip={wrel_neg_flip} swap={wrel_neg_swap} delta={wrel_neg_delta}")
+
+        # Test 25: (y) VMX128 primary opcodes 4, 5, 6 in bounded_leaf_extent pos/neg
+        vmx_checks = [
+            ("hkVector4_copy", 0x82F7AE18, 0x82F7AE38, 32),   # opcode 4
+            ("hkVector4_setAll3", 0x82F7AE38, 0x82F7AE78, 60),  # opcodes 4, 6
+            ("hkVector4_add4", 0x82F7AE78, 0x82F7AEB0, 56),   # opcodes 4, 5
+        ]
+        vmx_pos_ok = True
+        for _, vva, vstop, vexp in vmx_checks:
+            vraw, _ = pe.read_span(".text", vva, vstop)
+            if bounded_leaf_extent(vraw, 0, len(vraw)) != vexp:
+                vmx_pos_ok = False
+                print(f"    VMX mismatch {vva:#x}: got={bounded_leaf_extent(vraw, 0, len(vraw))} exp={vexp}")
+        # Negative 1: patch opcode 4 word into bl (0x48000005) -> MUST reject!
+        vraw0, _ = pe.read_span(".text", 0x82F7AE18, 0x82F7AE38)
+        vneg_bl = bytearray(vraw0)
+        struct.pack_into(">I", vneg_bl, 0x0C, 0x48000005)
+        vmx_neg_bl = bounded_leaf_extent(bytes(vneg_bl), 0, len(vneg_bl)) is None
+        # Negative 2: patch into invalid primary opcode 1 -> MUST reject!
+        vneg_op1 = bytearray(vraw0)
+        struct.pack_into(">I", vneg_op1, 0x0C, 0x04000000)
+        vmx_neg_op1 = bounded_leaf_extent(bytes(vneg_op1), 0, len(vneg_op1)) is None
+        ok25 = vmx_pos_ok and vmx_neg_bl and vmx_neg_op1
+        print(f"[TEST 25: (y) VMX128 ops 4/5/6 pos/neg   ] {'PASS' if ok25 else 'FAIL'} -> pos={vmx_pos_ok}, bl={vmx_neg_bl}, op1={vmx_neg_op1}")
+        if not ok25:
+            failures.append(f"Test 25: pos={vmx_pos_ok} bl={vmx_neg_bl} op1={vmx_neg_op1}")
+
+        # Test 26: (z) anti_cheat dummy_fixture_hook retail allowlist pos/neg
+        from anti_cheat import BANNED_PATTERNS
+        dpat = BANNED_PATTERNS["dummy_fixture_hook"]
+        ok26 = (
+            dpat.search("dummy_file_data_component") is None
+            and dpat.search("dummy_file_bucket_data_component") is None
+            and dpat.search("dummy_function_hs_dummy_function_0_evaluate") is None
+            and dpat.search("dummy_hook") is not None
+            and dpat.search("dummy_file_data_component_hack") is not None
+            and dpat.search("dummy_file_bucket_data_component_extra") is not None
+            and dpat.search("fixture_stub") is not None
+        )
+        print(f"[TEST 26: (z) anti_cheat dummy_ allowlist] {'PASS' if ok26 else 'FAIL'}")
+        if not ok26:
+            failures.append("Test 26: anti_cheat dummy_fixture_hook allowlist check failed")
+
     if failures:
         print(f"\nOVERALL PPC ORACLE TEST SUITE: FAIL ({len(failures)} failures)")
         return 1
-    print("\nOVERALL PPC ORACLE TEST SUITE: PASS (25/25 positive & negative-control assertions verified)")
+    print("\nOVERALL PPC ORACLE TEST SUITE: PASS (28/28 positive & negative-control assertions verified)")
     return 0
 
 

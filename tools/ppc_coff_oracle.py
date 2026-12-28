@@ -33,6 +33,7 @@ SIGNED_D_FORM = {14, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 48,
 # Standard non-call PowerPC leaf primary opcodes
 LEAF_SAFE_PRIMARY = {
     3,  # twi (compiler division-by-zero checks)
+    4, 5, 6,  # AltiVec / Xbox 360 VMX128 vector ops (non-branching, verified byte-exact)
     7, 8, 10, 11, 12, 13, 14, 15,  # mulli, subfic, cmpli, cmpi, addic, addic., addi, addis
     20, 21, 23, 24, 25, 26, 27, 28, 29,  # rlwimi, rlwinm, rlwnm, ori, oris, xori, xoris, andi., andis.
     30,  # rld* (64-bit rotate)
@@ -1024,6 +1025,71 @@ def _verify_local_coff_payload(
     return True, f"local {lsec.name} payload+relocs verified ({check_len}B, {rel_verified_cnt} ptrs @ {pe_eff:#x})"
 
 
+def _verify_rel24_weak_alias(
+    pe: PPCPEImage,
+    splits: dict[str, list[tuple[str, int, int]]],
+    anchors: dict[str, dict[int, int]],
+    sorted_func_vas: list[int],
+    unit_key: str,
+    coff_bytes: bytes,
+    cand: COFFFunction,
+    target_name: str,
+    addend: int,
+    pe_target: int,
+    seen_weak: frozenset[tuple[str, int]],
+) -> tuple[bool, str]:
+    """Strictly follow COFF weak-external REL24 alias (e.g. ??_E -> ??_G) and verify target byte-exact."""
+    if not cand.weak_aliases or not cand.symbols:
+        return False, ""
+    weak_idxs = [
+        idx
+        for idx in cand.weak_aliases
+        if idx in cand.symbols and cand.symbols[idx][0] == target_name
+    ]
+    if not weak_idxs:
+        return False, ""
+    # Resolve unique alias target symbol name across weak chain(s)
+    alias_names: set[str] = set()
+    for start_idx in weak_idxs:
+        cur_idx = start_idx
+        visited: set[int] = set()
+        while cur_idx in cand.weak_aliases and cur_idx not in visited:
+            visited.add(cur_idx)
+            cur_idx = cand.weak_aliases[cur_idx]
+        if cur_idx in cand.symbols:
+            alias_names.add(cand.symbols[cur_idx][0])
+    if len(alias_names) != 1:
+        return False, f"ambiguous weak alias for '{target_name}': {sorted(alias_names)}"
+    a_name = next(iter(alias_names))
+    atmap = anchors.get(a_name, {})
+    if atmap:
+        if any(((tv + addend) & MASK_ADDRESS) == pe_target for tv in atmap):
+            return True, f"weak alias '{a_name}' anchor verified"
+        return False, f"weak alias '{a_name}' anchor mismatch"
+    if addend != 0 or pe.find_section_for_va(pe_target) != ".text":
+        return False, f"weak alias '{a_name}' unanchored with invalid target/addend ({pe_target:#x}, +{addend:#x})"
+    state_key = (a_name, pe_target)
+    if state_key in seen_weak:
+        return False, f"cyclic weak alias '{a_name}' @ {pe_target:#x}"
+    local_defs = [
+        (dv, ds)
+        for dv, ds, dk in cand.sym_by_name.get(a_name, [])
+        if ds > 0 and dk == 0x20
+    ]
+    if not local_defs:
+        return False, f"weak alias '{a_name}' unanchored with no local .text def"
+    temp_anchors = dict(anchors)
+    temp_anchors[a_name] = {pe_target: 0}
+    res = verify_function(
+        pe, splits, temp_anchors, sorted_func_vas,
+        unit_key, coff_bytes, a_name, pe_target,
+        _seen_weak=seen_weak | {state_key},
+    )
+    if res["match_status"] == "BYTE_MATCH":
+        return True, f"weak alias '{a_name}' verified byte-exact @ {pe_target:#x}"
+    return False, f"weak alias '{a_name}' failed {res['match_status']}: {res['reason']}"
+
+
 def verify_function(
     pe: PPCPEImage,
     splits: dict[str, list[tuple[str, int, int]]],
@@ -1034,6 +1100,7 @@ def verify_function(
     symbol: str,
     target_va: int,
     near_match_threshold_pct: float = 90.0,
+    _seen_weak: frozenset[tuple[str, int]] = frozenset(),
 ) -> dict[str, Any]:
     """Strict relocation-aware verification of one compiled COFF function vs. PE."""
     unit_spans = splits.get(unit_key, [])
@@ -1168,6 +1235,21 @@ def verify_function(
                     anchor_ok = any(((tv + addend) & MASK_ADDRESS) == tramp_target for tv in tmap)
                     if not anchor_ok and addend == 0 and SAVE_REST_HELPER_RE.match(target_name):
                         helper_ok, helper_msg = _verify_ppc_gpr_save_restore_helper(pe, target_name, tramp_target)
+                if not (anchor_ok or helper_ok):
+                    weak_ok, weak_msg = _verify_rel24_weak_alias(
+                        pe, splits, anchors, sorted_func_vas, unit_key, coff_bytes,
+                        cand, target_name, addend, pe_target, _seen_weak,
+                    )
+                    if not weak_ok and tramp_target is not None:
+                        weak_ok, weak_msg = _verify_rel24_weak_alias(
+                            pe, splits, anchors, sorted_func_vas, unit_key, coff_bytes,
+                            cand, target_name, addend, tramp_target, _seen_weak,
+                        )
+                    if weak_ok:
+                        helper_ok = True
+                        helper_msg = weak_msg
+                    elif weak_msg:
+                        helper_msg = weak_msg
             if anchor_ok or helper_ok:
                 resolved_cand[wi] = pw
                 masks[wi] = MASK_DISPLACEMENT

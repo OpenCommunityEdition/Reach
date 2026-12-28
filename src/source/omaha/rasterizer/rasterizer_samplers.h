@@ -31,6 +31,7 @@ public:
     static void set_sampler_address_mode(long sampler_index, e_sampler_address_mode address_u, e_sampler_address_mode address_v, e_sampler_address_mode address_w);
     static void set_sampler_filter_mode(long sampler_index, e_sampler_filter_mode mode);
     static void set_sampler_texture(long sampler_index, c_rasterizer_texture_ref texture);
+    static void clear_sampler_textures(unsigned long mask);
 
     static int g_alpha_test_reference;
     static long x_last_sampler_textures[26];

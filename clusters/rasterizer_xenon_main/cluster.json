@@ -1,0 +1,788 @@
+{
+  "cluster": "rasterizer_xenon_main",
+  "description": "Wave 16 Batch 34 (rasterizer_xenon_main + stale-inc interfacelib): source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp (110 funcs, 17984B .text)",
+  "tus": [
+    "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/user_interface_internal.h",
+    "src/source/omaha/rasterizer/rasterizer_lut_control.h",
+    "src/source/omaha/rasterizer/rasterizer_primitives.h",
+    "src/source/omaha/rasterizer/rasterizer_samplers.h",
+    "src/source/omaha/rasterizer/rasterizer_surfaces.h",
+    "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.h",
+    "src/source/omaha/tag_files/files_windows.h"
+  ],
+  "functions": [
+    {
+      "name": "get_runtime_platform@c_rasterizer",
+      "symbol": "?get_runtime_platform@c_rasterizer@@SA?AW4e_platform@@XZ",
+      "rva": "0x8265C368",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "reinitialize_device@c_rasterizer",
+      "symbol": "?reinitialize_device@c_rasterizer@@SA_NJ@Z",
+      "rva": "0x8265C370",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "Reset@D3DDevice",
+      "symbol": "?Reset@D3DDevice@@QAAJPAU_D3DPRESENT_PARAMETERS_@@@Z",
+      "rva": "0x8265C418",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "initialize_device@c_rasterizer",
+      "symbol": "?initialize_device@c_rasterizer@@CA_N_N0@Z",
+      "rva": "0x8265C448",
+      "size_bytes": 764,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "get_current_thread_index",
+      "symbol": "?get_current_thread_index@@YAJXZ",
+      "rva": "0x8265C748",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "Direct3DCreate9",
+      "symbol": "Direct3DCreate9",
+      "rva": "0x8265C758",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "CreateDevice@Direct3D",
+      "symbol": "?CreateDevice@Direct3D@@SAJIW4_D3DDEVTYPE@@PAXKPAU_D3DPRESENT_PARAMETERS_@@PAPAUD3DDevice@@@Z",
+      "rva": "0x8265C768",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "GetDeviceCaps@D3DDevice",
+      "symbol": "?GetDeviceCaps@D3DDevice@@QAAJPAU_D3DCAPS9@@@Z",
+      "rva": "0x8265C7B8",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "GetDisplayMode@D3DDevice",
+      "symbol": "?GetDisplayMode@D3DDevice@@QAAJIPAU_D3DDISPLAYMODE@@@Z",
+      "rva": "0x8265C7F0",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "command_buffers_initialize",
+      "symbol": "?command_buffers_initialize@@YAXPAUDirect3D@@@Z",
+      "rva": "0x8265C830",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "get_presentation_parameters",
+      "symbol": "?get_presentation_parameters@@YAXAAU_D3DPRESENT_PARAMETERS_@@@Z",
+      "rva": "0x8265C838",
+      "size_bytes": 392,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "release_device@c_rasterizer",
+      "symbol": "?release_device@c_rasterizer@@CAXXZ",
+      "rva": "0x8265C9C0",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "flush_hi_z_stencil@c_rasterizer",
+      "symbol": "?flush_hi_z_stencil@c_rasterizer@@SAX_N@Z",
+      "rva": "0x8265C9C8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "FlushHiZStencil@D3DDevice",
+      "symbol": "?FlushHiZStencil@D3DDevice@@QAAJW4_D3DFHZS_FLUSHTYPE@@@Z",
+      "rva": "0x8265CA08",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "clear@c_rasterizer",
+      "symbol": "?clear@c_rasterizer@@SAXKKMEPBTshort_rectangle2d@@@Z",
+      "rva": "0x8265CA40",
+      "size_bytes": 344,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "Clear@D3DDevice",
+      "symbol": "?Clear@D3DDevice@@QAAJKPBU_D3DRECT@@KKMK@Z",
+      "rva": "0x8265CB98",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "SetRenderState@D3DDevice",
+      "symbol": "?SetRenderState@D3DDevice@@QAAJW4_D3DRENDERSTATETYPE@@K@Z",
+      "rva": "0x8265CBF8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "D3DDevice_SetRenderState",
+      "symbol": "D3DDevice_SetRenderState",
+      "rva": "0x8265CC38",
+      "size_bytes": 3056,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "clear@c_rasterizer",
+      "symbol": "?clear@c_rasterizer@@SAXKKME@Z",
+      "rva": "0x8265D828",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "clearf@c_rasterizer",
+      "symbol": "?clearf@c_rasterizer@@SAXKPBTvector4d@@MK@Z",
+      "rva": "0x8265D870",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "ClearF@D3DDevice",
+      "symbol": "?ClearF@D3DDevice@@QAAJKPBU_D3DRECT@@PBU__vector4@@MK@Z",
+      "rva": "0x8265D910",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "begin_frame@c_rasterizer",
+      "symbol": "?begin_frame@c_rasterizer@@SA_NXZ",
+      "rva": "0x8265D968",
+      "size_bytes": 196,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "get_present_immediate_threshold@c_rasterizer",
+      "symbol": "?get_present_immediate_threshold@c_rasterizer@@SAJXZ",
+      "rva": "0x8265DA30",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "BeginScene@D3DDevice",
+      "symbol": "?BeginScene@D3DDevice@@QAAJXZ",
+      "rva": "0x8265DA40",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "D3DDevice_BeginScene",
+      "symbol": "D3DDevice_BeginScene",
+      "rva": "0x8265DA70",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "SetSamplerState@D3DDevice",
+      "symbol": "?SetSamplerState@D3DDevice@@QAAJKW4_D3DSAMPLERSTATETYPE@@K@Z",
+      "rva": "0x8265DA78",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "D3DDevice_SetSamplerState",
+      "symbol": "D3DDevice_SetSamplerState",
+      "rva": "0x8265DAC0",
+      "size_bytes": 864,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "D3DDevice_SetSamplerState_AddressU_Inline",
+      "symbol": "D3DDevice_SetSamplerState_AddressU_Inline",
+      "rva": "0x8265DE20",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "D3DTag_Index",
+      "symbol": "D3DTag_Index",
+      "rva": "0x8265DEC0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "D3DTag_SamplerMask",
+      "symbol": "D3DTag_SamplerMask",
+      "rva": "0x8265DED0",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "D3DTag_SubsetMask",
+      "symbol": "D3DTag_SubsetMask",
+      "rva": "0x8265DF08",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "D3DTagCollection_Set",
+      "symbol": "D3DTagCollection_Set",
+      "rva": "0x8265DF68",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "D3DDevice_SetSamplerState_AddressV_Inline",
+      "symbol": "D3DDevice_SetSamplerState_AddressV_Inline",
+      "rva": "0x8265DFA0",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "D3DDevice_SetSamplerState_AddressW_Inline",
+      "symbol": "D3DDevice_SetSamplerState_AddressW_Inline",
+      "rva": "0x8265E040",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "D3DDevice_SetSamplerState_MipFilter_Inline",
+      "symbol": "D3DDevice_SetSamplerState_MipFilter_Inline",
+      "rva": "0x8265E0E0",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "D3DDevice_SetSamplerState_BorderColor_Inline",
+      "symbol": "D3DDevice_SetSamplerState_BorderColor_Inline",
+      "rva": "0x8265E188",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "D3DDevice_SetSamplerState_TrilinearThreshold_Inline",
+      "symbol": "D3DDevice_SetSamplerState_TrilinearThreshold_Inline",
+      "rva": "0x8265E238",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "D3DDevice_SetSamplerState_HGradientExpBias_Inline",
+      "symbol": "D3DDevice_SetSamplerState_HGradientExpBias_Inline",
+      "rva": "0x8265E2E0",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "D3DDevice_SetSamplerState_VGradientExpBias_Inline",
+      "symbol": "D3DDevice_SetSamplerState_VGradientExpBias_Inline",
+      "rva": "0x8265E388",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "D3DDevice_SetSamplerState_WhiteBorderColorW_Inline",
+      "symbol": "D3DDevice_SetSamplerState_WhiteBorderColorW_Inline",
+      "rva": "0x8265E430",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "D3DDevice_SetSamplerState_PointBorderEnable_Inline",
+      "symbol": "D3DDevice_SetSamplerState_PointBorderEnable_Inline",
+      "rva": "0x8265E4D8",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "empty_frame@c_rasterizer",
+      "symbol": "?empty_frame@c_rasterizer@@SA_NXZ",
+      "rva": "0x8265E588",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "end_frame_pregame@c_rasterizer",
+      "symbol": "?end_frame_pregame@c_rasterizer@@SA_NXZ",
+      "rva": "0x8265E590",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "Present@D3DDevice",
+      "symbol": "?Present@D3DDevice@@QAAJPBUtagRECT@@0PAX1@Z",
+      "rva": "0x8265E5E0",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "EndScene@D3DDevice",
+      "symbol": "?EndScene@D3DDevice@@QAAJXZ",
+      "rva": "0x8265E620",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "D3DDevice_EndScene",
+      "symbol": "D3DDevice_EndScene",
+      "rva": "0x8265E650",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "end_frame@c_rasterizer",
+      "symbol": "?end_frame@c_rasterizer@@SA_NXZ",
+      "rva": "0x8265E658",
+      "size_bytes": 624,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "resolve@c_surface",
+      "symbol": "?resolve@c_surface@@SAXW4e_surface@@J@Z",
+      "rva": "0x8265E8C8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "get_d3d_texture@c_render_surface",
+      "symbol": "?get_d3d_texture@c_render_surface@@QAAPAUD3DTexture@@XZ",
+      "rva": "0x8265E908",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "get_render_surface@c_render_surfaces_interface",
+      "symbol": "?get_render_surface@c_render_surfaces_interface@@SAPAVc_render_surface@@W4e_surface@@@Z",
+      "rva": "0x8265E918",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "ready@c_render_surfaces_interface",
+      "symbol": "?ready@c_render_surfaces_interface@@SA_NXZ",
+      "rva": "0x8265E958",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "SynchronizeToPresentationInterval@D3DDevice",
+      "symbol": "?SynchronizeToPresentationInterval@D3DDevice@@QAAJXZ",
+      "rva": "0x8265E968",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "Swap@D3DDevice",
+      "symbol": "?Swap@D3DDevice@@QAAJPAUD3DBaseTexture@@PBU_D3DVIDEO_SCALER_PARAMETERS@@@Z",
+      "rva": "0x8265E998",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "get_enqueued_swap_count@c_rasterizer",
+      "symbol": "?get_enqueued_swap_count@c_rasterizer@@SAJXZ",
+      "rva": "0x8265E9D8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "QuerySwapStatus@D3DDevice",
+      "symbol": "?QuerySwapStatus@D3DDevice@@QAAJPAU_D3DSWAP_STATUS@@@Z",
+      "rva": "0x8265EA08",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "get_last_enqueued_swap_index@c_rasterizer",
+      "symbol": "?get_last_enqueued_swap_index@c_rasterizer@@SAJXZ",
+      "rva": "0x8265EA40",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "prepare_for_tag_reload@c_rasterizer",
+      "symbol": "?prepare_for_tag_reload@c_rasterizer@@SAXXZ",
+      "rva": "0x8265EA70",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "set_DAC_LUT_curve@c_rasterizer",
+      "symbol": "?set_DAC_LUT_curve@c_rasterizer@@SAXXZ",
+      "rva": "0x8265EAE8",
+      "size_bytes": 308,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "XGGetGpuFormat",
+      "symbol": "XGGetGpuFormat",
+      "rva": "0x8265EC20",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "get_surface_description@c_render_surface",
+      "symbol": "?get_surface_description@c_render_surface@@QBAABUs_surface_description@@XZ",
+      "rva": "0x8265EC30",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "SetGammaRamp@D3DDevice",
+      "symbol": "?SetGammaRamp@D3DDevice@@QAAXIKPBU_D3DGAMMARAMP@@@Z",
+      "rva": "0x8265EC40",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "SetPWLGamma@D3DDevice",
+      "symbol": "?SetPWLGamma@D3DDevice@@QAAXKPBU_D3DPWLGAMMA@@@Z",
+      "rva": "0x8265EC80",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "rasterizer_set_target",
+      "symbol": "?rasterizer_set_target@@YAXFF_N@Z",
+      "rva": "0x8265ECB8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "rasterizer_wait_complete",
+      "symbol": "?rasterizer_wait_complete@@YA_NXZ",
+      "rva": "0x8265ECC8",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "rasterizer_vblank_callback",
+      "symbol": "?rasterizer_vblank_callback@@YAXPBX@Z",
+      "rva": "0x8265ECD0",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "rasterizer_set_vblank_callback@c_rasterizer",
+      "symbol": "?rasterizer_set_vblank_callback@c_rasterizer@@SAXP6AXPBX@Z@Z",
+      "rva": "0x8265ED08",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "SetVerticalBlankCallback@D3DDevice",
+      "symbol": "?SetVerticalBlankCallback@D3DDevice@@QAAJP6AXPAU_D3DVBLANKDATA@@@Z@Z",
+      "rva": "0x8265ED50",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "rasterizer_device_release_thread@c_rasterizer",
+      "symbol": "?rasterizer_device_release_thread@c_rasterizer@@SAXXZ",
+      "rva": "0x8265ED88",
+      "size_bytes": 248,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "get_device@c_rasterizer",
+      "symbol": "?get_device@c_rasterizer@@SAPAUD3DDevice@@XZ",
+      "rva": "0x8265EE80",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "ReleaseThreadOwnership@D3DDevice",
+      "symbol": "?ReleaseThreadOwnership@D3DDevice@@QAAJXZ",
+      "rva": "0x8265EE90",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "InsertFence@D3DDevice",
+      "symbol": "?InsertFence@D3DDevice@@QAAKXZ",
+      "rva": "0x8265EEC0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "UnsetAll@D3DDevice",
+      "symbol": "?UnsetAll@D3DDevice@@QAAJXZ",
+      "rva": "0x8265EEE8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "rasterizer_device_acquire_thread@c_rasterizer",
+      "symbol": "?rasterizer_device_acquire_thread@c_rasterizer@@SAXXZ",
+      "rva": "0x8265EF18",
+      "size_bytes": 252,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "AcquireThreadOwnership@D3DDevice",
+      "symbol": "?AcquireThreadOwnership@D3DDevice@@QAAJXZ",
+      "rva": "0x8265F018",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "rasterizer_wait_for_idle@c_rasterizer",
+      "symbol": "?rasterizer_wait_for_idle@c_rasterizer@@SAXXZ",
+      "rva": "0x8265F048",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "BlockUntilIdle@D3DDevice",
+      "symbol": "?BlockUntilIdle@D3DDevice@@QAAJXZ",
+      "rva": "0x8265F0C0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "rasterizer_insert_fence@c_rasterizer",
+      "symbol": "?rasterizer_insert_fence@c_rasterizer@@SAKXZ",
+      "rva": "0x8265F0F0",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "rasterizer_block_on_fence@c_rasterizer",
+      "symbol": "?rasterizer_block_on_fence@c_rasterizer@@SAXK@Z",
+      "rva": "0x8265F170",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "BlockOnFence@D3DDevice",
+      "symbol": "?BlockOnFence@D3DDevice@@QAAJK@Z",
+      "rva": "0x8265F1F0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "rasterizer_is_fence_pending@c_rasterizer",
+      "symbol": "?rasterizer_is_fence_pending@c_rasterizer@@SA_NK@Z",
+      "rva": "0x8265F220",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "IsFencePending@D3DDevice",
+      "symbol": "?IsFencePending@D3DDevice@@QAAHK@Z",
+      "rva": "0x8265F2B8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "rasterizer_thread_owns_device@c_rasterizer",
+      "symbol": "?rasterizer_thread_owns_device@c_rasterizer@@SA_NXZ",
+      "rva": "0x8265F2E8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "get_managed_pool_type@c_rasterizer",
+      "symbol": "?get_managed_pool_type@c_rasterizer@@SAKXZ",
+      "rva": "0x8265F330",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "get_managed_mesh_type@c_rasterizer",
+      "symbol": "?get_managed_mesh_type@c_rasterizer@@SAKXZ",
+      "rva": "0x8265F338",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "get_managed_usage@c_rasterizer",
+      "symbol": "?get_managed_usage@c_rasterizer@@SAKXZ",
+      "rva": "0x8265F340",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "prepare_for_fatal_guide_ui@c_rasterizer",
+      "symbol": "?prepare_for_fatal_guide_ui@c_rasterizer@@SAXXZ",
+      "rva": "0x8265F348",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "Suspend@D3DDevice",
+      "symbol": "?Suspend@D3DDevice@@QAAJXZ",
+      "rva": "0x8265F3A8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "rebuild_hi_z@c_rasterizer",
+      "symbol": "?rebuild_hi_z@c_rasterizer@@SAXXZ",
+      "rva": "0x8265F3D8",
+      "size_bytes": 204,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "rasterizer_dump_display_to_dds",
+      "symbol": "?rasterizer_dump_display_to_dds@@YA_NPBD_N@Z",
+      "rva": "0x8265F4A8",
+      "size_bytes": 1800,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "XGAddress2DTiledOffset",
+      "symbol": "XGAddress2DTiledOffset",
+      "rva": "0x8265FBB0",
+      "size_bytes": 332,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "XGLog2LE16",
+      "symbol": "XGLog2LE16",
+      "rva": "0x8265FD00",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "GetLevelDesc@D3DTexture",
+      "symbol": "?GetLevelDesc@D3DTexture@@QAAJIPAU_D3DSURFACE_DESC@@@Z",
+      "rva": "0x8265FD18",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "LockRect@D3DTexture",
+      "symbol": "?LockRect@D3DTexture@@QAAJIPAU_D3DLOCKED_RECT@@PBUtagRECT@@K@Z",
+      "rva": "0x8265FD58",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "UnlockRect@D3DTexture",
+      "symbol": "?UnlockRect@D3DTexture@@QAAJI@Z",
+      "rva": "0x8265FDA8",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "word_rgb_color_to_pixel16_565_pinned",
+      "symbol": "?word_rgb_color_to_pixel16_565_pinned@@YAGPATword_rgb_color@@@Z",
+      "rva": "0x8265FDE0",
+      "size_bytes": 516,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "pixel32_8_8_8_8_gamma2_to_word_rgb_color",
+      "symbol": "?pixel32_8_8_8_8_gamma2_to_word_rgb_color@@YA?ATword_rgb_color@@K@Z",
+      "rva": "0x8265FFE8",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "0?$c_aligned_stored_buffered_file_writer@$0BAAA",
+      "symbol": "??0?$c_aligned_stored_buffered_file_writer@$0BAAA@@@QAA@XZ",
+      "rva": "0x826600E8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "initialize@?$c_aligned_stored_buffered_file_writer@$0BAAA",
+      "symbol": "?initialize@?$c_aligned_stored_buffered_file_writer@$0BAAA@@@QAAXPAUs_file_reference@@@Z",
+      "rva": "0x82660118",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "write@?$c_aligned_stored_buffered_file_writer@$0BAAA",
+      "symbol": "?write@?$c_aligned_stored_buffered_file_writer@$0BAAA@@@QAA_NPBDJ@Z",
+      "rva": "0x82660158",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "flush@?$c_aligned_stored_buffered_file_writer@$0BAAA",
+      "symbol": "?flush@?$c_aligned_stored_buffered_file_writer@$0BAAA@@@QAA_NXZ",
+      "rva": "0x82660190",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84E85A10",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84E85AB0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84E85AE0",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84E85CC0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84E85CD8",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84E86058",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84E86188",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84E861A0",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84E86210",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84E862D8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    }
+  ]
+}

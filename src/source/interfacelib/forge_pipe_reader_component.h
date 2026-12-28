@@ -4,9 +4,18 @@
 
 /* ---------- headers */
 
+#include "interfacelib\forge_pipe_reader_writer_component.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
+
+class c_forge_pipe_reader_component :
+    public c_forge_pipe_reader_writer_component
+{
+public:
+    c_forge_pipe_reader_component(void);
+};
 
 /* ---------- prototypes */
 

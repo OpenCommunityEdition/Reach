@@ -176,5 +176,20 @@ inline void saved_film_manager_preview_snippet_stop(void)
 {
 }
 
+
+inline void saved_film_manager_stop_recording_snippet(void)
+{
+}
+
+
+inline void saved_film_manager_replay_film(void)
+{
+}
+
+
+inline void saved_film_manager_delete_current_snippet(void)
+{
+}
+
 #endif // __SAVED_FILM_MANAGER_H__
 

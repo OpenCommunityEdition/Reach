@@ -40,6 +40,7 @@ public:
 /* ---------- globals */
 
 extern c_rasterizer_LUT_control g_last_LUT_control;
+extern c_rasterizer_LUT_control g_LUT_control;
 
 /* ---------- public code */
 

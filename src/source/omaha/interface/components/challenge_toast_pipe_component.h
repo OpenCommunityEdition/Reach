@@ -6,6 +6,7 @@
 
 #include "omaha\interface\components\screen_pipe_component.h"
 #include "omaha\interface\cui\cui_challenge_toast.h"
+#include "omaha\interface\cui\cui_component_description.h"
 
 /* ---------- constants */
 
@@ -17,7 +18,6 @@ class c_challenge_toast_pipe_component :
 public:
     c_challenge_toast_pipe_component(void);
     c_challenge_toast_pipe_component(c_challenge_toast_pipe_component const & other);
-    virtual ~c_challenge_toast_pipe_component(void);
 
     c_cui_challenge_toast_pipe * get_pipe(void) const
     {

@@ -46,6 +46,29 @@ unsigned long c_aligned_stored_buffered_file_writer<k_buffer_size_val>::get_posi
     return m_writer.get_position();
 }
 
+template<long k_buffer_size_val>
+c_aligned_stored_buffered_file_writer<k_buffer_size_val>::c_aligned_stored_buffered_file_writer(void)
+{
+}
+
+template<long k_buffer_size_val>
+void c_aligned_stored_buffered_file_writer<k_buffer_size_val>::initialize(s_file_reference * file)
+{
+    m_writer.initialize(file, m_write_buffer, k_buffer_size_val);
+}
+
+template<long k_buffer_size_val>
+bool c_aligned_stored_buffered_file_writer<k_buffer_size_val>::write(char const * buffer, long size)
+{
+    return m_writer.write(buffer, size);
+}
+
+template<long k_buffer_size_val>
+bool c_aligned_stored_buffered_file_writer<k_buffer_size_val>::flush(void)
+{
+    return m_writer.flush();
+}
+
 /* ---------- prototypes */
 
 extern bool file_handle_is_valid(s_file_handle file_handle);

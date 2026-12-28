@@ -131,9 +131,30 @@ public:
     static unsigned long bitmap_format_to_hardware_format_pc_unchecked(short format, bool tiled, bool color_srgb, bool alpha_srgb);
     static unsigned long bitmap_format_to_hardware_format(short format, bool tiled, bool color_srgb, bool alpha_srgb);
 
+    static bool reinitialize_device(long presentation_interval);
+    static void flush_hi_z_stencil(bool wait_for_flush);
+    static void clear(unsigned long flags, unsigned long color, float z, unsigned char stencil, short_rectangle2d const * bounds);
+    static long get_present_immediate_threshold(void);
+    static bool empty_frame(void);
+    static bool end_frame_pregame(void);
+    static void set_DAC_LUT_curve(void);
+    static void rasterizer_device_acquire_thread(void);
+    static void rasterizer_wait_for_idle(void);
+    static unsigned long get_managed_mesh_type(void);
+    static void rebuild_hi_z(void);
+    static void get_display_pixel_bounds(short_rectangle2d * bounds);
+    static void cleanup_d3d_states(bool is_tag_reload);
+
+    static long g_triliner_threshold;
+    static long g_present_immediate_threshold;
+
 private:
     friend class c_surface_tiling;
+    static bool initialize_device(bool a1, bool a2);
+    static void release_device(void);
+    static Direct3D * g_direct3d;
     static D3DDevice * g_device;
+    static bool swapped_at_least_once;
 };
 
 /* ---------- prototypes */

@@ -81,12 +81,32 @@ public:
     unsigned long m_maximum_memory_address;
 };
 
+union short_rectangle2d;
+
+class c_surface_group
+{
+public:
+    c_render_surface * get_specialized_surface(e_surface surface);
+
+private:
+    unsigned char m_data[88];
+};
+
 class c_render_surfaces_interface
 {
 public:
     static c_render_surface * get_render_surface(e_surface surface);
     static c_render_surface * get_surface_default(e_surface surface);
+    static long initialize_surfaces(void);
+    static long release_surfaces(void);
+    static bool ready(void);
+
+private:
+    static c_surface_group m_surface_groups[];
+    static bool m_initialized;
 };
+
+union short_rectangle2d;
 
 class c_surface
 {
@@ -98,6 +118,7 @@ public:
     static void set(long target_index, e_surface surface);
     static long get_surface_height(e_surface surface);
     static void resolve(e_surface surface, long index);
+    static void resolve(e_surface surface, long index, short_rectangle2d const * source_rect, long a4, long a5);
     static void set_resolve_surface(long index, e_surface surface);
     static void set_possibly_stale_surface_as_texture(long sampler, e_surface surface);
     static void set_depth_stencil(e_surface surface);

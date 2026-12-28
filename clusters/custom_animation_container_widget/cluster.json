@@ -1,0 +1,489 @@
+{
+  "cluster": "custom_animation_container_widget",
+  "description": "Wave 16 Batch 34 (rasterizer_xenon_main + stale-inc interfacelib): source/interfacelib/custom_animation_container_widget.cpp (68 funcs, 5600B .text)",
+  "tus": [
+    "src/source/interfacelib/custom_animation_container_widget.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/custom_animation_container_widget.h",
+    "src/source/omaha/interface/cui/animation/cui_component_animation.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_custom_animation_container_widget",
+      "symbol": "??0c_custom_animation_container_widget@@QAA@XZ",
+      "rva": "0x84A76210",
+      "size_bytes": 140,
+      "tu_file": "src/source/interfacelib/custom_animation_container_widget.cpp"
+    },
+    {
+      "name": "merged_84A762A0",
+      "symbol": "merged_84A762A0",
+      "rva": "0x84A762A0",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/custom_animation_container_widget.cpp"
+    },
+    {
+      "name": "1c_custom_animation_container_widget",
+      "symbol": "??1c_custom_animation_container_widget@@UAA@XZ",
+      "rva": "0x84A762E8",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/custom_animation_container_widget.cpp"
+    },
+    {
+      "name": "set_trigger@c_custom_animation_container_widget",
+      "symbol": "?set_trigger@c_custom_animation_container_widget@@QAAX_N@Z",
+      "rva": "0x84A76310",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/custom_animation_container_widget.cpp"
+    },
+    {
+      "name": "get_trigger@c_custom_animation_container_widget",
+      "symbol": "?get_trigger@c_custom_animation_container_widget@@QBA_NXZ",
+      "rva": "0x84A76370",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/custom_animation_container_widget.cpp"
+    },
+    {
+      "name": "set_trigger_changed@c_custom_animation_container_widget",
+      "symbol": "?set_trigger_changed@c_custom_animation_container_widget@@AAAX_N@Z",
+      "rva": "0x84A763A0",
+      "size_bytes": 52,
+      "tu_file": "src/source/interfacelib/custom_animation_container_widget.cpp"
+    },
+    {
+      "name": "do_initialize@c_custom_animation_container_widget",
+      "symbol": "?do_initialize@c_custom_animation_container_widget@@MAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x84A763D8",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/custom_animation_container_widget.cpp"
+    },
+    {
+      "name": "do_update@c_custom_animation_container_widget",
+      "symbol": "?do_update@c_custom_animation_container_widget@@MAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x84A76410",
+      "size_bytes": 108,
+      "tu_file": "src/source/interfacelib/custom_animation_container_widget.cpp"
+    },
+    {
+      "name": "get_trigger_changed@c_custom_animation_container_widget",
+      "symbol": "?get_trigger_changed@c_custom_animation_container_widget@@ABA_NXZ",
+      "rva": "0x84A76480",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/custom_animation_container_widget.cpp"
+    },
+    {
+      "name": "execute_play_action@c_custom_animation_container_widget",
+      "symbol": "?execute_play_action@c_custom_animation_container_widget@@AAAXW4e_trigger_action@1@J_N1@Z",
+      "rva": "0x84A764B0",
+      "size_bytes": 204,
+      "tu_file": "src/source/interfacelib/custom_animation_container_widget.cpp"
+    },
+    {
+      "name": "execute_stop_action@c_custom_animation_container_widget",
+      "symbol": "?execute_stop_action@c_custom_animation_container_widget@@AAAXJ_N@Z",
+      "rva": "0x84A76580",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/custom_animation_container_widget.cpp"
+    },
+    {
+      "name": "update_animation_state@c_custom_animation_container_widget",
+      "symbol": "?update_animation_state@c_custom_animation_container_widget@@AAAXXZ",
+      "rva": "0x84A765E0",
+      "size_bytes": 420,
+      "tu_file": "src/source/interfacelib/custom_animation_container_widget.cpp"
+    },
+    {
+      "name": "get_trigger_on_allow_looping@c_custom_animation_container_widget",
+      "symbol": "?get_trigger_on_allow_looping@c_custom_animation_container_widget@@QBA_NXZ",
+      "rva": "0x84A76788",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/custom_animation_container_widget.cpp"
+    },
+    {
+      "name": "get_trigger_on_finish_on_stop@c_custom_animation_container_widget",
+      "symbol": "?get_trigger_on_finish_on_stop@c_custom_animation_container_widget@@QBA_NXZ",
+      "rva": "0x84A767B8",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/custom_animation_container_widget.cpp"
+    },
+    {
+      "name": "get_trigger_on_auto_stop@c_custom_animation_container_widget",
+      "symbol": "?get_trigger_on_auto_stop@c_custom_animation_container_widget@@QBA_NXZ",
+      "rva": "0x84A767E8",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/custom_animation_container_widget.cpp"
+    },
+    {
+      "name": "get_trigger_off_allow_looping@c_custom_animation_container_widget",
+      "symbol": "?get_trigger_off_allow_looping@c_custom_animation_container_widget@@QBA_NXZ",
+      "rva": "0x84A76818",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/custom_animation_container_widget.cpp"
+    },
+    {
+      "name": "get_trigger_off_finish_on_stop@c_custom_animation_container_widget",
+      "symbol": "?get_trigger_off_finish_on_stop@c_custom_animation_container_widget@@QBA_NXZ",
+      "rva": "0x84A76848",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/custom_animation_container_widget.cpp"
+    },
+    {
+      "name": "get_trigger_off_auto_stop@c_custom_animation_container_widget",
+      "symbol": "?get_trigger_off_auto_stop@c_custom_animation_container_widget@@QBA_NXZ",
+      "rva": "0x84A76878",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/custom_animation_container_widget.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_custom_animation_container_widget",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_custom_animation_container_widget@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84A768A8",
+      "size_bytes": 12,
+      "tu_file": "src/source/interfacelib/custom_animation_container_widget.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_custom_animation_container_widget",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_custom_animation_container_widget@@V?$c_enum@W4e_trigger_action@c_custom_animation_container_widget@@D$0A@$03Us_default_enum_string_resolver@@@@$1?get_trigger_on_action@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A768B8",
+      "size_bytes": 76,
+      "tu_file": "src/source/interfacelib/custom_animation_container_widget.cpp"
+    },
+    {
+      "name": "get_trigger_on_action@c_custom_animation_container_widget",
+      "symbol": "?get_trigger_on_action@c_custom_animation_container_widget@@QBA?AV?$c_enum@W4e_trigger_action@c_custom_animation_container_widget@@D$0A@$03Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84A76908",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/custom_animation_container_widget.cpp"
+    },
+    {
+      "name": "0?$c_enum@W4e_trigger_action@c_custom_animation_container_widget",
+      "symbol": "??0?$c_enum@W4e_trigger_action@c_custom_animation_container_widget@@D$0A@$03Us_default_enum_string_resolver@@@@QAA@W4e_trigger_action@c_custom_animation_container_widget@@@Z",
+      "rva": "0x84A76940",
+      "size_bytes": 32,
+      "tu_file": "src/source/interfacelib/custom_animation_container_widget.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_custom_animation_container_widget",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_custom_animation_container_widget@@V?$c_enum@W4e_trigger_action@c_custom_animation_container_widget@@D$0A@$03Us_default_enum_string_resolver@@@@$1?set_trigger_on_action@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A76960",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/custom_animation_container_widget.cpp"
+    },
+    {
+      "name": "set_trigger_on_action@c_custom_animation_container_widget",
+      "symbol": "?set_trigger_on_action@c_custom_animation_container_widget@@QAAXV?$c_enum@W4e_trigger_action@c_custom_animation_container_widget@@D$0A@$03Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84A769D0",
+      "size_bytes": 52,
+      "tu_file": "src/source/interfacelib/custom_animation_container_widget.cpp"
+    },
+    {
+      "name": "B?$c_enum_no_init@W4e_trigger_action@c_custom_animation_container_widget",
+      "symbol": "??B?$c_enum_no_init@W4e_trigger_action@c_custom_animation_container_widget@@D$0A@$03Us_default_enum_string_resolver@@@@QBA?AW4e_trigger_action@c_custom_animation_container_widget@@XZ",
+      "rva": "0x84A76A08",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/custom_animation_container_widget.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_custom_animation_container_widget",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_custom_animation_container_widget@@Vc_cui_string_id@@$1?get_trigger_on_animation_name@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A76A20",
+      "size_bytes": 76,
+      "tu_file": "src/source/interfacelib/custom_animation_container_widget.cpp"
+    },
+    {
+      "name": "get_trigger_on_animation_name@c_custom_animation_container_widget",
+      "symbol": "?get_trigger_on_animation_name@c_custom_animation_container_widget@@QBA?AVc_cui_string_id@@XZ",
+      "rva": "0x84A76A70",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/custom_animation_container_widget.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_custom_animation_container_widget",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_custom_animation_container_widget@@Vc_cui_string_id@@$1?set_trigger_on_animation_name@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A76AA8",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/custom_animation_container_widget.cpp"
+    },
+    {
+      "name": "set_trigger_on_animation_name@c_custom_animation_container_widget",
+      "symbol": "?set_trigger_on_animation_name@c_custom_animation_container_widget@@QAAXVc_cui_string_id@@@Z",
+      "rva": "0x84A76B18",
+      "size_bytes": 52,
+      "tu_file": "src/source/interfacelib/custom_animation_container_widget.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_custom_animation_container_widget",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_custom_animation_container_widget@@_N$1?get_trigger_on_allow_looping@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A76B50",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/custom_animation_container_widget.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_custom_animation_container_widget",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_custom_animation_container_widget@@_N$1?set_trigger_on_allow_looping@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A76B98",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/custom_animation_container_widget.cpp"
+    },
+    {
+      "name": "set_trigger_on_allow_looping@c_custom_animation_container_widget",
+      "symbol": "?set_trigger_on_allow_looping@c_custom_animation_container_widget@@QAAX_N@Z",
+      "rva": "0x84A76C00",
+      "size_bytes": 52,
+      "tu_file": "src/source/interfacelib/custom_animation_container_widget.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_custom_animation_container_widget",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_custom_animation_container_widget@@_N$1?get_trigger_on_finish_on_stop@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A76C38",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/custom_animation_container_widget.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_custom_animation_container_widget",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_custom_animation_container_widget@@_N$1?set_trigger_on_finish_on_stop@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A76C80",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/custom_animation_container_widget.cpp"
+    },
+    {
+      "name": "set_trigger_on_finish_on_stop@c_custom_animation_container_widget",
+      "symbol": "?set_trigger_on_finish_on_stop@c_custom_animation_container_widget@@QAAX_N@Z",
+      "rva": "0x84A76CE8",
+      "size_bytes": 52,
+      "tu_file": "src/source/interfacelib/custom_animation_container_widget.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_custom_animation_container_widget",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_custom_animation_container_widget@@_N$1?get_trigger_on_auto_stop@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A76D20",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/custom_animation_container_widget.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_custom_animation_container_widget",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_custom_animation_container_widget@@_N$1?set_trigger_on_auto_stop@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A76D68",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/custom_animation_container_widget.cpp"
+    },
+    {
+      "name": "set_trigger_on_auto_stop@c_custom_animation_container_widget",
+      "symbol": "?set_trigger_on_auto_stop@c_custom_animation_container_widget@@QAAX_N@Z",
+      "rva": "0x84A76DD0",
+      "size_bytes": 52,
+      "tu_file": "src/source/interfacelib/custom_animation_container_widget.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_custom_animation_container_widget",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_custom_animation_container_widget@@V?$c_enum@W4e_trigger_action@c_custom_animation_container_widget@@D$0A@$03Us_default_enum_string_resolver@@@@$1?get_trigger_off_action@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A76E08",
+      "size_bytes": 76,
+      "tu_file": "src/source/interfacelib/custom_animation_container_widget.cpp"
+    },
+    {
+      "name": "get_trigger_off_action@c_custom_animation_container_widget",
+      "symbol": "?get_trigger_off_action@c_custom_animation_container_widget@@QBA?AV?$c_enum@W4e_trigger_action@c_custom_animation_container_widget@@D$0A@$03Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84A76E58",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/custom_animation_container_widget.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_custom_animation_container_widget",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_custom_animation_container_widget@@V?$c_enum@W4e_trigger_action@c_custom_animation_container_widget@@D$0A@$03Us_default_enum_string_resolver@@@@$1?set_trigger_off_action@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A76E90",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/custom_animation_container_widget.cpp"
+    },
+    {
+      "name": "set_trigger_off_action@c_custom_animation_container_widget",
+      "symbol": "?set_trigger_off_action@c_custom_animation_container_widget@@QAAXV?$c_enum@W4e_trigger_action@c_custom_animation_container_widget@@D$0A@$03Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84A76F00",
+      "size_bytes": 52,
+      "tu_file": "src/source/interfacelib/custom_animation_container_widget.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_custom_animation_container_widget",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_custom_animation_container_widget@@Vc_cui_string_id@@$1?get_trigger_off_animation_name@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A76F38",
+      "size_bytes": 76,
+      "tu_file": "src/source/interfacelib/custom_animation_container_widget.cpp"
+    },
+    {
+      "name": "get_trigger_off_animation_name@c_custom_animation_container_widget",
+      "symbol": "?get_trigger_off_animation_name@c_custom_animation_container_widget@@QBA?AVc_cui_string_id@@XZ",
+      "rva": "0x84A76F88",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/custom_animation_container_widget.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_custom_animation_container_widget",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_custom_animation_container_widget@@Vc_cui_string_id@@$1?set_trigger_off_animation_name@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A76FC0",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/custom_animation_container_widget.cpp"
+    },
+    {
+      "name": "set_trigger_off_animation_name@c_custom_animation_container_widget",
+      "symbol": "?set_trigger_off_animation_name@c_custom_animation_container_widget@@QAAXVc_cui_string_id@@@Z",
+      "rva": "0x84A77030",
+      "size_bytes": 52,
+      "tu_file": "src/source/interfacelib/custom_animation_container_widget.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_custom_animation_container_widget",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_custom_animation_container_widget@@_N$1?get_trigger_off_allow_looping@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A77068",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/custom_animation_container_widget.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_custom_animation_container_widget",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_custom_animation_container_widget@@_N$1?set_trigger_off_allow_looping@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A770B0",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/custom_animation_container_widget.cpp"
+    },
+    {
+      "name": "set_trigger_off_allow_looping@c_custom_animation_container_widget",
+      "symbol": "?set_trigger_off_allow_looping@c_custom_animation_container_widget@@QAAX_N@Z",
+      "rva": "0x84A77118",
+      "size_bytes": 52,
+      "tu_file": "src/source/interfacelib/custom_animation_container_widget.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_custom_animation_container_widget",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_custom_animation_container_widget@@_N$1?get_trigger_off_finish_on_stop@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A77150",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/custom_animation_container_widget.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_custom_animation_container_widget",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_custom_animation_container_widget@@_N$1?set_trigger_off_finish_on_stop@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A77198",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/custom_animation_container_widget.cpp"
+    },
+    {
+      "name": "set_trigger_off_finish_on_stop@c_custom_animation_container_widget",
+      "symbol": "?set_trigger_off_finish_on_stop@c_custom_animation_container_widget@@QAAX_N@Z",
+      "rva": "0x84A77200",
+      "size_bytes": 52,
+      "tu_file": "src/source/interfacelib/custom_animation_container_widget.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_custom_animation_container_widget",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_custom_animation_container_widget@@_N$1?get_trigger_off_auto_stop@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A77238",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/custom_animation_container_widget.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_custom_animation_container_widget",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_custom_animation_container_widget@@_N$1?set_trigger_off_auto_stop@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A77280",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/custom_animation_container_widget.cpp"
+    },
+    {
+      "name": "set_trigger_off_auto_stop@c_custom_animation_container_widget",
+      "symbol": "?set_trigger_off_auto_stop@c_custom_animation_container_widget@@QAAX_N@Z",
+      "rva": "0x84A772E8",
+      "size_bytes": 52,
+      "tu_file": "src/source/interfacelib/custom_animation_container_widget.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_custom_animation_container_widget",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_custom_animation_container_widget@@_N$1?get_trigger@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A77320",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/custom_animation_container_widget.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_custom_animation_container_widget",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_custom_animation_container_widget@@_N$1?set_trigger@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A77368",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/custom_animation_container_widget.cpp"
+    },
+    {
+      "name": "0?$c_enum@W4e_trigger_action@c_custom_animation_container_widget",
+      "symbol": "??0?$c_enum@W4e_trigger_action@c_custom_animation_container_widget@@D$0A@$03Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x84A773D0",
+      "size_bytes": 12,
+      "tu_file": "src/source/interfacelib/custom_animation_container_widget.cpp"
+    },
+    {
+      "name": "$cui_property_value_set@W4e_trigger_action@c_custom_animation_container_widget",
+      "symbol": "??$cui_property_value_set@W4e_trigger_action@c_custom_animation_container_widget@@D$0A@$03Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_trigger_action@c_custom_animation_container_widget@@D$0A@$03Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84A773E0",
+      "size_bytes": 140,
+      "tu_file": "src/source/interfacelib/custom_animation_container_widget.cpp"
+    },
+    {
+      "name": "$cui_property_value_get@W4e_trigger_action@c_custom_animation_container_widget",
+      "symbol": "??$cui_property_value_get@W4e_trigger_action@c_custom_animation_container_widget@@D$0A@$03Us_default_enum_string_resolver@@@@YA_NPBUs_cui_property_value@@PAV?$c_enum@W4e_trigger_action@c_custom_animation_container_widget@@D$0A@$03Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84A77470",
+      "size_bytes": 304,
+      "tu_file": "src/source/interfacelib/custom_animation_container_widget.cpp"
+    },
+    {
+      "name": "in_range@?$c_enum_no_init@W4e_trigger_action@c_custom_animation_container_widget",
+      "symbol": "?in_range@?$c_enum_no_init@W4e_trigger_action@c_custom_animation_container_widget@@D$0A@$03Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x84A775A0",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/custom_animation_container_widget.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_custom_animation_container_widget",
+      "symbol": "??$cui_component_create@Vc_custom_animation_container_widget@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84A775E8",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/custom_animation_container_widget.cpp"
+    },
+    {
+      "name": "$cui_component_clone@Vc_custom_animation_container_widget",
+      "symbol": "??$cui_component_clone@Vc_custom_animation_container_widget@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84A77648",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/custom_animation_container_widget.cpp"
+    },
+    {
+      "name": "0c_custom_animation_container_widget",
+      "symbol": "??0c_custom_animation_container_widget@@QAA@ABV0@@Z",
+      "rva": "0x84A776B0",
+      "size_bytes": 132,
+      "tu_file": "src/source/interfacelib/custom_animation_container_widget.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_component_description@Vc_custom_animation_container_widget",
+      "symbol": "??__E?g_instance@?$c_cui_class_component_description@Vc_custom_animation_container_widget@@@@0Us_cui_component_description@@B@@YAXXZ",
+      "rva": "0x85068008",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/custom_animation_container_widget.cpp"
+    },
+    {
+      "name": "__Eg_trigger_action_enum_table",
+      "symbol": "??__Eg_trigger_action_enum_table@@YAXXZ",
+      "rva": "0x85068090",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/custom_animation_container_widget.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_custom_animation_container_widget",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_custom_animation_container_widget@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x850680D0",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/custom_animation_container_widget.cpp"
+    },
+    {
+      "name": "__Fg_trigger_action_enum_table",
+      "symbol": "??__Fg_trigger_action_enum_table@@YAXXZ",
+      "rva": "0x85181A88",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/custom_animation_container_widget.cpp"
+    }
+  ]
+}

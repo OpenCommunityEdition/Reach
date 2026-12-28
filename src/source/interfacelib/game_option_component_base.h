@@ -70,4 +70,64 @@ t_type int_max(t_type const &a, t_type const &b);
 
 /* ---------- public code */
 
+inline c_game_option_component_base::c_game_option_component_base(
+    s_cui_component_description const * description,
+    c_cui_object_property_table * property_table) :
+    c_cui_object_component(description, property_table),
+    m_option_index(-1),
+    m_numeric_option(false),
+    m_option_locked(false),
+    m_option_name(),
+    m_option_description(),
+    m_item_names(),
+    m_item_descriptions(),
+    m_item_count(0),
+    m_pipe_component(NULL)
+{
+}
+
+inline c_screen_pipe_component * c_game_option_component_base::get_pipe_component(void) const
+{
+    return reinterpret_cast<c_screen_pipe_component *>(m_pipe_component);
+}
+
+inline void c_game_option_component_base::set_pipe_component(c_screen_pipe_component * pipe_component)
+{
+    m_pipe_component = reinterpret_cast<c_cui_component *>(pipe_component);
+}
+
+inline long c_game_option_component_base::get_option_id(void) const
+{
+    return m_option_index;
+}
+
+inline void c_game_option_component_base::set_option_id(long option_id)
+{
+    if (m_option_index != option_id)
+    {
+        m_option_index = option_id;
+        update_data();
+    }
+}
+
+inline bool c_game_option_component_base::is_locked_option(void) const
+{
+    return m_option_locked;
+}
+
+inline bool c_game_option_component_base::is_numeric_option(void) const
+{
+    return m_numeric_option;
+}
+
+inline wchar_t const * c_game_option_component_base::get_option_name(void) const
+{
+    return m_option_name;
+}
+
+inline wchar_t const * c_game_option_component_base::get_option_description(void) const
+{
+    return m_option_description;
+}
+
 #endif // __GAME_OPTION_COMPONENT_BASE_H__

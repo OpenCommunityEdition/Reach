@@ -5803,5 +5803,65 @@
     "unique_bodies": 18006,
     "commit_sha": "a25522896bf61f36ab336bda9a2737ec8278616b",
     "worktree_cleaned": true
+  },
+  {
+    "ticket_id": "tu16-wave16-batch-34",
+    "timestamp_utc": "2026-12-28T03:36:50.542504+00:00",
+    "worker": "agy",
+    "cluster": "wave16_batch_34",
+    "clusters": [
+      "rasterizer_xenon_main",
+      "forge_pipe_reader_component",
+      "custom_animation_container_widget",
+      "game_option_data_reader_component",
+      "film_control_pad_stop_recording_event_handler_component",
+      "film_control_pad_replay_film_event_handler_component",
+      "film_discard_clip_event_handler_component",
+      "alert_pipe_component",
+      "challenge_toast_pipe_component"
+    ],
+    "allowed_files": [
+      "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp",
+      "src/source/interfacelib/forge_pipe_reader_component.cpp",
+      "src/source/interfacelib/custom_animation_container_widget.cpp",
+      "src/source/interfacelib/game_option_data_reader_component.cpp",
+      "src/source/interfacelib/film_control_pad_stop_recording_event_handler_component.cpp",
+      "src/source/interfacelib/film_control_pad_replay_film_event_handler_component.cpp",
+      "src/source/interfacelib/film_discard_clip_event_handler_component.cpp",
+      "src/source/omaha/interface/components/alert_pipe_component.cpp",
+      "src/source/omaha/interface/components/challenge_toast_pipe_component.cpp"
+    ],
+    "dry_run": false,
+    "status": "ACCEPTED",
+    "failed_gate": null,
+    "reason": "Verifier PASS (40884/40884 BYTE_MATCH, 18133 unique bodies, 7,854,148 net-new .text bytes).",
+    "touched_files": [
+      "src/source/interfacelib/custom_animation_container_widget.cpp",
+      "src/source/interfacelib/film_control_pad_replay_film_event_handler_component.cpp",
+      "src/source/interfacelib/film_control_pad_stop_recording_event_handler_component.cpp",
+      "src/source/interfacelib/film_discard_clip_event_handler_component.cpp",
+      "src/source/interfacelib/forge_pipe_reader_component.cpp",
+      "src/source/interfacelib/game_option_data_reader_component.cpp",
+      "src/source/omaha/interface/components/alert_pipe_component.cpp",
+      "src/source/omaha/interface/components/challenge_toast_pipe_component.cpp",
+      "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp"
+    ],
+    "total_cost_usd": 0.0,
+    "worker_num_turns": 1,
+    "duration_ms": 171472,
+    "usage": {
+      "input_tokens": 139301,
+      "output_tokens": 29597,
+      "thinking_tokens": 2026,
+      "cache_read_tokens": 111548,
+      "total_tokens": 168898
+    },
+    "conversation_id": "8eaa5db7-86ff-4aa1-a294-aaa5b3d7ef81",
+    "baseline_verified_text_bytes": 7803532,
+    "after_verified_text_bytes": 7854148,
+    "net_new_verified_text_bytes": 50616,
+    "unique_bodies": 18133,
+    "commit_sha": "4c7f80b1860dfe1f0083f3333ea1896382667a2d",
+    "worktree_cleaned": true
   }
 ]

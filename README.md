@@ -20,20 +20,20 @@ Supported versions:
 
 ## Progress
 
-<!-- progress: updated from clusters/*/cluster-status.json + reach.json -->
+<!-- progress: updated from clusters/*/cluster.json + symbols.txt + reach.json -->
 ### In progress
 
 | Version | Program | Code matched | Functions | TUs complete |
 |---|---|---|--:|--:|
-| **tag_debug_jul11** | `halo3_tag_debug.exe`, Jul 11 2011 (game `source/`) | `██████░░░░░░░░░░░░░░` **30.0%** | 40,399 / 124,842 | 1,125 / 2,063 |
-| **tag_debug_jul11** | `halo3_tag_debug.exe`, Jul 11 2011 (whole exe) | `████░░░░░░░░░░░░░░░░` **21.2%** | 40,399 / 168,924 | 1,125 / 3,807 |
+| **tag_debug_jul11** | `halo3_tag_debug.exe`, Jul 11 2011 (game `source/`) | `████████░░░░░░░░░░░░` **38.7%** | 56,019 / 124,842 | 1,387 / 2,063 |
+| **tag_debug_jul11** | `halo3_tag_debug.exe`, Jul 11 2011 (whole exe) | `█████░░░░░░░░░░░░░░░` **27.4%** | 56,019 / 168,924 | 1,387 / 3,807 |
 
-- **Exact `.text` bytes matched:** `7,788,900 B` (`7.43 MiB`) — `7,509,560 B` across `32,164` sized functions + `279,340 B` across `8,235` verified leaf functions (`18,105` unique bodies).
-  - **Game code (`source/`):** `7,509,560 / 25,052,184` sized bytes (**30.0%**) · `7,788,900 / 26,249,288` split bytes (**29.7%**) · `40,399 / 124,842` functions (**32.4%**).
-  - **Whole executable (incl. XDK, Havok, CRT, third-party):** `7,509,560 / 35,429,960` sized bytes (**21.2%**) · `40,399 / 168,924` functions (**23.9%**).
-- **Breakdown:** `1,125` verified 100%-complete `source/` TUs (`40,174` functions, `7,759,432 B` net-new) + `22` active upstream baseline TUs (`225` functions, `29,468 B` from `ChimpsAtSea/Reach@6da8988`).
-- **Remaining:** `938` game `source/` TUs (`16.73 MiB` sized `.text` / `84,443` functions) plus `1,744` XDK/Havok/third-party TUs (`9.90 MiB` sized `.text`).
-- **Verification:** Compiler-oracle `BYTE_MATCH` verified with XDK 9328 (`cl.exe` v15.00.8153 `/Od`) against `halo3_tag_debug.exe` at commit `c36375fc` (zero padding/alignment bytes counted).
+- **Committed `source/` progress (`1,387` TUs + `22` upstream baseline TUs):**
+  - **Game code (`source/`):** `9,704,740 / 25,052,184` exact `symbols.txt` sized bytes (**38.7%**, `9.26 MiB`) · `56,019 / 124,842` functions (**44.9%**: `44,857` sized + `11,162` leaf) · `1,387 / 2,063` TUs (**67.2%**).
+  - **Whole executable (incl. XDK, Havok, CRT, third-party):** `9,704,740 / 35,429,960` exact `symbols.txt` sized bytes (**27.4%**) · `56,019 / 168,924` functions (**33.2%**).
+- **Local `cluster-status.json` snapshot:** `1,322` full `BYTE_MATCH` TUs + `user_image_widget` (`36/37`) = `50,363` functions / `9,092,392` exact `.text` bytes (`8,768,932` sized = **35.0%** game `source/`, **24.8%** whole exe, `21,324` unique bodies). `64` TUs from Mega-Batches 42–55 (`5,655` manifest funcs) are committed on `main` without refreshed `cluster-status.json` snapshots in this checkout yet.
+- **Remaining:** `676` game `source/` TUs (`14.64 MiB` sized `.text` / `68,823` functions) plus `1,744` XDK/Havok/third-party TUs (`9.90 MiB` sized `.text`).
+- **Verification:** Compiler-oracle `BYTE_MATCH` verified with XDK 9328 (`cl.exe` v15.00.8153 `/Od`) against `halo3_tag_debug.exe` at commit `b837a36e` (zero padding/alignment bytes counted in sized totals; `symbols.txt` sizes used directly for uncommitted-status manifests).
 <!-- /progress -->
 
 ## License

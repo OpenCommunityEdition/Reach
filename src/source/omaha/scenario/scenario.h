@@ -426,6 +426,8 @@ struct scenario
         };
     };
     s_tag_block cubemaps;
+    unsigned char pad_7F0[0x830 - 0x7F0];
+    s_tag_block garbage_collection;
 };
 
 struct scenario_starting_weapon

@@ -90,6 +90,9 @@ enum e_object_recycling_flags
 {
     _object_recycling_candidate_bit = 1,
     _object_recycling_garbage_bit = 1,
+    _object_recycling_visited_bit = 3,
+    _object_recycling_over_age_bit = 4,
+    _object_recycling_visible_bit = 5,
     k_object_recycling_flag_count = 6
 };
 
@@ -478,10 +481,19 @@ struct s_vehicle_data_offsets
     object_header_block_reference vehicle_physics_cache;
 };
 
+struct s_object_recycling_data_offsets
+{
+    unsigned char pad_to_recycling_time[0x14C];
+    long recycling_time;
+    long parent_recycling_group;
+    long next_recycling_group_member;
+};
+
 struct object_datum
 {
     union
     {
+        s_object_recycling_data_offsets recycling;
         s_object_data object;
         s_mover_datum_layout mover;
         s_equipment_datum_layout equipment;

@@ -1,0 +1,629 @@
+{
+  "cluster": "object_recycling",
+  "description": "source/omaha/objects/object_recycling.cpp (88 functions, 25,408B .text)",
+  "tus": [
+    "src/source/omaha/objects/object_recycling.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/objects/objects.h",
+    "src/source/omaha/scenario/scenario.h"
+  ],
+  "functions": [
+    {
+      "name": "__tls_set_g_recycling_groups_allocator",
+      "symbol": "?__tls_set_g_recycling_groups_allocator@@YAXPAX@Z",
+      "rva": "0x82C6B470",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "__tls_set_g_recycling_volumes_allocator",
+      "symbol": "?__tls_set_g_recycling_volumes_allocator@@YAXPAX@Z",
+      "rva": "0x82C6B4A8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "objects_recycling_initialize",
+      "symbol": "?objects_recycling_initialize@@YAXXZ",
+      "rva": "0x82C6B4C0",
+      "size_bytes": 328,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "objects_recycling_dispose",
+      "symbol": "?objects_recycling_dispose@@YAXXZ",
+      "rva": "0x82C6B608",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "objects_recycling_initialize_for_new_map",
+      "symbol": "?objects_recycling_initialize_for_new_map@@YAXXZ",
+      "rva": "0x82C6B610",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "objects_recycling_dispose_from_old_map",
+      "symbol": "?objects_recycling_dispose_from_old_map@@YAXXZ",
+      "rva": "0x82C6B6B0",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "object_recycling_clear_history",
+      "symbol": "?object_recycling_clear_history@@YAXXZ",
+      "rva": "0x82C6B750",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "object_recycling_system_remove_volume",
+      "symbol": "?object_recycling_system_remove_volume@@YAXJ@Z",
+      "rva": "0x82C6B778",
+      "size_bytes": 288,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "object_recycling_group_remove_object",
+      "symbol": "?object_recycling_group_remove_object@@YAXJ@Z",
+      "rva": "0x82C6B898",
+      "size_bytes": 648,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "move_recycling_object_between_groups",
+      "symbol": "?move_recycling_object_between_groups@@YAXJJJJ@Z",
+      "rva": "0x82C6BB20",
+      "size_bytes": 824,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "setup_recycling_workspace",
+      "symbol": "?setup_recycling_workspace@@YAJJPAEJPA_NPADJ@Z",
+      "rva": "0x82C6BE58",
+      "size_bytes": 392,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "objects_recycling_update_membership",
+      "symbol": "?objects_recycling_update_membership@@YAXPAUs_recycling_workspace@@@Z",
+      "rva": "0x82C6BFE0",
+      "size_bytes": 2240,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "objects_recycling_group_process",
+      "symbol": "?objects_recycling_group_process@@YAXPAUs_recycling_workspace@@J@Z",
+      "rva": "0x82C6C8A0",
+      "size_bytes": 2104,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "prepare_recycling_group_list",
+      "symbol": "?prepare_recycling_group_list@@YAXPAUs_recycling_workspace@@@Z",
+      "rva": "0x82C6D0D8",
+      "size_bytes": 1000,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "sort_recycling_entry_list",
+      "symbol": "?sort_recycling_entry_list@@YAXPAUs_recycling_workspace@@@Z",
+      "rva": "0x82C6D4C0",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "sort_recycling_entry_descending",
+      "symbol": "?sort_recycling_entry_descending@@YAHPBX0@Z",
+      "rva": "0x82C6D5C8",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "closest_player_distance_squared",
+      "symbol": "?closest_player_distance_squared@@YAMPBTreal_point3d@@0J@Z",
+      "rva": "0x82C6D640",
+      "size_bytes": 248,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "get_player_head_positions",
+      "symbol": "?get_player_head_positions@@YAJPATreal_point3d@@J@Z",
+      "rva": "0x82C6D738",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "recycle_worst_object_available",
+      "symbol": "?recycle_worst_object_available@@YAJJPAEJPA_NPADJ@Z",
+      "rva": "0x82C6D838",
+      "size_bytes": 832,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "update_recycling_group_list",
+      "symbol": "?update_recycling_group_list@@YAXPAUs_recycling_workspace@@@Z",
+      "rva": "0x82C6DB78",
+      "size_bytes": 616,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "find_worst_object_in_group",
+      "symbol": "?find_worst_object_in_group@@YAJJPBUs_recycling_group@@J@Z",
+      "rva": "0x82C6DDE0",
+      "size_bytes": 480,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "recycling_release_object",
+      "symbol": "?recycling_release_object@@YAXJ@Z",
+      "rva": "0x82C6DFC0",
+      "size_bytes": 456,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "objects_recycling_update",
+      "symbol": "?objects_recycling_update@@YAXW4e_recycling_methods@@@Z",
+      "rva": "0x82C6E188",
+      "size_bytes": 2848,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "objects_recycling_render",
+      "symbol": "?objects_recycling_render@@YAXPAUs_recycling_workspace@@@Z",
+      "rva": "0x82C6ECA8",
+      "size_bytes": 888,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "get_recycling_group_color",
+      "symbol": "?get_recycling_group_color@@YAPBTargb_color@@J@Z",
+      "rva": "0x82C6F020",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "recycling_get_tolerance_flags",
+      "symbol": "?recycling_get_tolerance_flags@@YA?AV?$c_flags@W4e_recycling_tolerance_flag_bits@@K$03Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x82C6F0C8",
+      "size_bytes": 312,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "recycling_get_target_flags",
+      "symbol": "?recycling_get_target_flags@@YA?AV?$c_flags@W4e_recycling_tolerance_flag_bits@@K$03Us_default_enum_string_resolver@@@@V1@@Z",
+      "rva": "0x82C6F200",
+      "size_bytes": 384,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "object_recycling_reset_volume_list",
+      "symbol": "?object_recycling_reset_volume_list@@YAXXZ",
+      "rva": "0x82C6F380",
+      "size_bytes": 352,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "object_recycling_switch_lists",
+      "symbol": "?object_recycling_switch_lists@@YAXJPAJ0@Z",
+      "rva": "0x82C6F4E0",
+      "size_bytes": 1136,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "object_recycling_system_add_volume_by_type",
+      "symbol": "?object_recycling_system_add_volume_by_type@@YAXJJJJ@Z",
+      "rva": "0x82C6F950",
+      "size_bytes": 968,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "object_recycling_system_add_volume",
+      "symbol": "?object_recycling_system_add_volume@@YAXJJJ@Z",
+      "rva": "0x82C6FD18",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "update_active_recycling_volumes",
+      "symbol": "?update_active_recycling_volumes@@YAXPAUs_recycling_workspace@@@Z",
+      "rva": "0x82C6FD58",
+      "size_bytes": 2088,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "object_garbage_time_get",
+      "symbol": "?object_garbage_time_get@@YAJW4e_object_garbage_type@@@Z",
+      "rva": "0x82C70580",
+      "size_bytes": 296,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "postprocess_garbage_collection_globals",
+      "symbol": "?postprocess_garbage_collection_globals@@YAXJ@Z",
+      "rva": "0x82C706A8",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "reserve_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_recycling_volumes_allocator",
+      "symbol": "?reserve_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_recycling_volumes_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z",
+      "rva": "0x82C70780",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "begin@?$c_data_iterator@Us_recycling_group",
+      "symbol": "?begin@?$c_data_iterator@Us_recycling_group@@@@QAAXPAUs_data_array@@@Z",
+      "rva": "0x82C70850",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "next@?$c_data_iterator@Us_recycling_group",
+      "symbol": "?next@?$c_data_iterator@Us_recycling_group@@@@QAA_NXZ",
+      "rva": "0x82C70888",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "get_datum@?$c_data_iterator@Us_recycling_group",
+      "symbol": "?get_datum@?$c_data_iterator@Us_recycling_group@@@@QBAPAUs_recycling_group@@XZ",
+      "rva": "0x82C708D8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "get_index@?$c_data_iterator@Us_recycling_group",
+      "symbol": "?get_index@?$c_data_iterator@Us_recycling_group@@@@QBAJXZ",
+      "rva": "0x82C708E8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "valid@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_recycling_volumes_allocator",
+      "symbol": "?valid@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_recycling_volumes_allocator@@YAXPAX@Z@@QBA_NXZ",
+      "rva": "0x82C708F8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "clear@?$c_flags_no_init@W4e_recycling_tolerance_flag_bits",
+      "symbol": "?clear@?$c_flags_no_init@W4e_recycling_tolerance_flag_bits@@K$03Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x82C70980",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "is_clear@?$c_flags_no_init@W4e_recycling_tolerance_flag_bits",
+      "symbol": "?is_clear@?$c_flags_no_init@W4e_recycling_tolerance_flag_bits@@K$03Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x82C70998",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "test@?$c_flags_no_init@W4e_recycling_tolerance_flag_bits",
+      "symbol": "?test@?$c_flags_no_init@W4e_recycling_tolerance_flag_bits@@K$03Us_default_enum_string_resolver@@@@QBA_NW4e_recycling_tolerance_flag_bits@@@Z",
+      "rva": "0x82C709D8",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "set@?$c_flags_no_init@W4e_recycling_tolerance_flag_bits",
+      "symbol": "?set@?$c_flags_no_init@W4e_recycling_tolerance_flag_bits@@K$03Us_default_enum_string_resolver@@@@QAAXW4e_recycling_tolerance_flag_bits@@_N@Z",
+      "rva": "0x82C70A80",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "get_unsafe@?$c_flags_no_init@W4e_recycling_tolerance_flag_bits",
+      "symbol": "?get_unsafe@?$c_flags_no_init@W4e_recycling_tolerance_flag_bits@@K$03Us_default_enum_string_resolver@@@@QBAKXZ",
+      "rva": "0x82C70B48",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "0?$c_flags@W4e_recycling_tolerance_flag_bits",
+      "symbol": "??0?$c_flags@W4e_recycling_tolerance_flag_bits@@K$03Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x82C70B58",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "valid_bit@?$c_flags_no_init@W4e_recycling_tolerance_flag_bits",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_recycling_tolerance_flag_bits@@K$03Us_default_enum_string_resolver@@@@SA_NW4e_recycling_tolerance_flag_bits@@@Z",
+      "rva": "0x82C70BD8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "flag_size_type@?$c_flags_no_init@W4e_recycling_tolerance_flag_bits",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_recycling_tolerance_flag_bits@@K$03Us_default_enum_string_resolver@@@@CAKW4e_recycling_tolerance_flag_bits@@@Z",
+      "rva": "0x82C70C20",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@W4e_recycling_tolerance_flag_bits",
+      "symbol": "?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@W4e_recycling_tolerance_flag_bits@@K$03Us_default_enum_string_resolver@@@@CAKXZ",
+      "rva": "0x82C70C40",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "make_N_bit_mask_size_type@?$c_flags_no_init@W4e_recycling_tolerance_flag_bits",
+      "symbol": "?make_N_bit_mask_size_type@?$c_flags_no_init@W4e_recycling_tolerance_flag_bits@@K$03Us_default_enum_string_resolver@@@@CAKW4e_recycling_tolerance_flag_bits@@@Z",
+      "rva": "0x82C70C70",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "0?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_recycling_groups_allocator",
+      "symbol": "??0?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_recycling_groups_allocator@@YAXPAX@Z@@QAA@XZ",
+      "rva": "0x82C70C98",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_recycling_groups_allocator",
+      "symbol": "?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_recycling_groups_allocator@@YAXPAX@Z@@UAAPAXIPBDJ000@Z",
+      "rva": "0x82C70CF0",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_recycling_groups_allocator",
+      "symbol": "?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_recycling_groups_allocator@@YAXPAX@Z@@UAAXPAXPBDJ@Z",
+      "rva": "0x82C70D40",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "reserve_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_recycling_groups_allocator",
+      "symbol": "?reserve_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_recycling_groups_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z",
+      "rva": "0x82C70D78",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "free_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_recycling_groups_allocator",
+      "symbol": "?free_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_recycling_groups_allocator@@YAXPAX@Z@@QAAXXZ",
+      "rva": "0x82C70E48",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "valid@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_recycling_groups_allocator",
+      "symbol": "?valid@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_recycling_groups_allocator@@YAXPAX@Z@@QBA_NXZ",
+      "rva": "0x82C70F30",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "0?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_recycling_volumes_allocator",
+      "symbol": "??0?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_recycling_volumes_allocator@@YAXPAX@Z@@QAA@XZ",
+      "rva": "0x82C70FB8",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_recycling_volumes_allocator",
+      "symbol": "?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_recycling_volumes_allocator@@YAXPAX@Z@@UAAPAXIPBDJ000@Z",
+      "rva": "0x82C71010",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_recycling_volumes_allocator",
+      "symbol": "?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_recycling_volumes_allocator@@YAXPAX@Z@@UAAXPAXPBDJ@Z",
+      "rva": "0x82C71060",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "free_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_recycling_volumes_allocator",
+      "symbol": "?free_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_recycling_volumes_allocator@@YAXPAX@Z@@QAAXXZ",
+      "rva": "0x82C71098",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "1?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_recycling_groups_allocator",
+      "symbol": "??1?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_recycling_groups_allocator@@YAXPAX@Z@@QAA@XZ",
+      "rva": "0x82C71180",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "1?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_recycling_volumes_allocator",
+      "symbol": "??1?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_recycling_volumes_allocator@@YAXPAX@Z@@QAA@XZ",
+      "rva": "0x82C71198",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84F30150",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84F30180",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84F301B0",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "__Ek_hint_broadly_facing_dot",
+      "symbol": "??__Ek_hint_broadly_facing_dot@@YAXXZ",
+      "rva": "0x84F30318",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x84F30330",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x84F30360",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x84F30390",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x84F303C0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x84F303F0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x84F30420",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84F30450",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "__Ek_recycling_free_memory_critical",
+      "symbol": "??__Ek_recycling_free_memory_critical@@YAXXZ",
+      "rva": "0x84F30480",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "__Ek_recycling_free_memory_trigger",
+      "symbol": "??__Ek_recycling_free_memory_trigger@@YAXXZ",
+      "rva": "0x84F304A0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "__Ek_recycling_free_memory_target",
+      "symbol": "??__Ek_recycling_free_memory_target@@YAXXZ",
+      "rva": "0x84F304C0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "__Ek_recycling_min_group_distance",
+      "symbol": "??__Ek_recycling_min_group_distance@@YAXXZ",
+      "rva": "0x84F304E0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "__Ek_recycling_min_group_distance_squared",
+      "symbol": "??__Ek_recycling_min_group_distance_squared@@YAXXZ",
+      "rva": "0x84F30500",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "__Eg_object_deletion_timer",
+      "symbol": "??__Eg_object_deletion_timer@@YAXXZ",
+      "rva": "0x84F30520",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "__Eg_recycling_groups_allocator",
+      "symbol": "??__Eg_recycling_groups_allocator@@YAXXZ",
+      "rva": "0x84F30558",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "__Eg_recycling_volumes_allocator",
+      "symbol": "??__Eg_recycling_volumes_allocator@@YAXXZ",
+      "rva": "0x84F30590",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "__Eg_recycling_history_ring",
+      "symbol": "??__Eg_recycling_history_ring@@YAXXZ",
+      "rva": "0x84F305C8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "__Eg_recycling_object_colors",
+      "symbol": "??__Eg_recycling_object_colors@@YAXXZ",
+      "rva": "0x84F30600",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "__Egarbage_collection_block_struct_definition_vtable_shim",
+      "symbol": "??__Egarbage_collection_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84F30678",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "__Fg_object_deletion_timer",
+      "symbol": "??__Fg_object_deletion_timer@@YAXXZ",
+      "rva": "0x8517E380",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "__Fg_recycling_groups_allocator",
+      "symbol": "??__Fg_recycling_groups_allocator@@YAXXZ",
+      "rva": "0x8517E3A8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "__Fg_recycling_volumes_allocator",
+      "symbol": "??__Fg_recycling_volumes_allocator@@YAXXZ",
+      "rva": "0x8517E3D0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    },
+    {
+      "name": "__Fg_recycling_history_ring",
+      "symbol": "??__Fg_recycling_history_ring@@YAXXZ",
+      "rva": "0x8517E3F8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/objects/object_recycling.cpp"
+    }
+  ]
+}

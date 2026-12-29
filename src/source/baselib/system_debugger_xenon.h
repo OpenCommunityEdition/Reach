@@ -14,5 +14,8 @@
 
 /* ---------- public code */
 
+
+extern bool system_is_debugger_present(void);
+
 #endif // __SYSTEM_DEBUGGER_XENON_H__
 

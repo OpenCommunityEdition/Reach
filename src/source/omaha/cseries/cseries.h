@@ -79,6 +79,11 @@ extern "C"
     void * csmemset(void * buffer, int c, unsigned int size);
 }
 
+extern long abs(long value);
+
+template<typename t_type, typename t_min>
+extern t_type int_floor(t_type const & value, t_min const & min_value);
+
 template<typename t_type>
 t_type int_min(t_type const & a, t_type const & b)
 {

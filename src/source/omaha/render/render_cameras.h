@@ -71,6 +71,7 @@ struct s_window_game_state
     c_camera_fx_values m_camera_fx_values;
 };
 
+#ifndef __WEATHER_CONTROL_H__
 struct s_rain_parameters
 {
     unsigned char pad_00[0x10];
@@ -80,6 +81,7 @@ struct s_rain_parameters
     float screen_effect_weight2;
     unsigned char unknown_20[0x128 - 0x20];
 };
+#endif
 
 class c_player_view
 {
@@ -152,6 +154,7 @@ public:
     static void insert_fence_at_beginning_of_frame(void);
 };
 
+#ifndef __RASTERIZER_PERFORMANCE_THROTTLES_H__
 struct s_performance_throttles
 {
     unsigned char m_pad_00[0x38];
@@ -165,6 +168,7 @@ public:
     static void update_current_performance_throttles(void);
     static long get_active_player_window_count(void);
 };
+#endif
 
 /* ---------- prototypes */
 

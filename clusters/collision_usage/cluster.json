@@ -1,0 +1,208 @@
+{
+  "cluster": "collision_usage",
+  "description": "source/omaha/physics/collision_usage.cpp (28 functions, 8,504B .text)",
+  "tus": [
+    "src/source/omaha/physics/collision_usage.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/physics/collision_usage.h"
+  ],
+  "functions": [
+    {
+      "name": "collision_log_initialize",
+      "symbol": "?collision_log_initialize@@YAXXZ",
+      "rva": "0x82FB0738",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/physics/collision_usage.cpp"
+    },
+    {
+      "name": "collision_log_dispose",
+      "symbol": "?collision_log_dispose@@YAXXZ",
+      "rva": "0x82FB0808",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/physics/collision_usage.cpp"
+    },
+    {
+      "name": "collision_log_is_enabled",
+      "symbol": "?collision_log_is_enabled@@YA_NXZ",
+      "rva": "0x82FB0810",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/physics/collision_usage.cpp"
+    },
+    {
+      "name": "collision_log_enable",
+      "symbol": "?collision_log_enable@@YAX_N@Z",
+      "rva": "0x82FB0820",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/physics/collision_usage.cpp"
+    },
+    {
+      "name": "collision_log_begin_frame",
+      "symbol": "?collision_log_begin_frame@@YAXXZ",
+      "rva": "0x82FB0840",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/physics/collision_usage.cpp"
+    },
+    {
+      "name": "collision_log_end_frame",
+      "symbol": "?collision_log_end_frame@@YAXXZ",
+      "rva": "0x82FB0870",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/physics/collision_usage.cpp"
+    },
+    {
+      "name": "collision_log_begin_period",
+      "symbol": "?collision_log_begin_period@@YAXF@Z",
+      "rva": "0x82FB08F0",
+      "size_bytes": 312,
+      "tu_file": "src/source/omaha/physics/collision_usage.cpp"
+    },
+    {
+      "name": "collision_log_end_period",
+      "symbol": "?collision_log_end_period@@YAXXZ",
+      "rva": "0x82FB0A28",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/physics/collision_usage.cpp"
+    },
+    {
+      "name": "collision_log_get_current_period",
+      "symbol": "?collision_log_get_current_period@@YAFXZ",
+      "rva": "0x82FB0B18",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/physics/collision_usage.cpp"
+    },
+    {
+      "name": "collision_log_store_period",
+      "symbol": "?collision_log_store_period@@YAXF@Z",
+      "rva": "0x82FB0BE8",
+      "size_bytes": 864,
+      "tu_file": "src/source/omaha/physics/collision_usage.cpp"
+    },
+    {
+      "name": "collision_log_render",
+      "symbol": "?collision_log_render@@YAXXZ",
+      "rva": "0x82FB0F48",
+      "size_bytes": 2208,
+      "tu_file": "src/source/omaha/physics/collision_usage.cpp"
+    },
+    {
+      "name": "collision_log_compare_users",
+      "symbol": "?collision_log_compare_users@@YAHPBX0@Z",
+      "rva": "0x82FB17E8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/physics/collision_usage.cpp"
+    },
+    {
+      "name": "collision_log_format_usage",
+      "symbol": "?collision_log_format_usage@@YAXPBUcollision_log@@PADJ@Z",
+      "rva": "0x82FB1850",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/physics/collision_usage.cpp"
+    },
+    {
+      "name": "collision_log_start_time",
+      "symbol": "?collision_log_start_time@@YAXPA_J@Z",
+      "rva": "0x82FB18F0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/physics/collision_usage.cpp"
+    },
+    {
+      "name": "collision_log_end_time",
+      "symbol": "?collision_log_end_time@@YAXF_J@Z",
+      "rva": "0x82FB1908",
+      "size_bytes": 384,
+      "tu_file": "src/source/omaha/physics/collision_usage.cpp"
+    },
+    {
+      "name": "collision_log_get_current_user",
+      "symbol": "?collision_log_get_current_user@@YAFF@Z",
+      "rva": "0x82FB1A88",
+      "size_bytes": 912,
+      "tu_file": "src/source/omaha/physics/collision_usage.cpp"
+    },
+    {
+      "name": "collision_log_usage",
+      "symbol": "?collision_log_usage@@YAXF@Z",
+      "rva": "0x82FB1E18",
+      "size_bytes": 328,
+      "tu_file": "src/source/omaha/physics/collision_usage.cpp"
+    },
+    {
+      "name": "collision_log_display",
+      "symbol": "?collision_log_display@@YAXPADJ@Z",
+      "rva": "0x82FB1F60",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/physics/collision_usage.cpp"
+    },
+    {
+      "name": "collision_log_fetch",
+      "symbol": "?collision_log_fetch@@YA_NPAUs_collision_log_data@@@Z",
+      "rva": "0x82FB2010",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/physics/collision_usage.cpp"
+    },
+    {
+      "name": "collision_log_query_functions",
+      "symbol": "?collision_log_query_functions@@YA_NPAPAPBDPAMPAJ@Z",
+      "rva": "0x82FB20F8",
+      "size_bytes": 496,
+      "tu_file": "src/source/omaha/physics/collision_usage.cpp"
+    },
+    {
+      "name": "collision_log_query_users",
+      "symbol": "?collision_log_query_users@@YA_NJPAPAPBDPAMPAJ@Z",
+      "rva": "0x82FB22E8",
+      "size_bytes": 600,
+      "tu_file": "src/source/omaha/physics/collision_usage.cpp"
+    },
+    {
+      "name": "collision_log_function_from_bsp",
+      "symbol": "?collision_log_function_from_bsp@@YAJPBUcollision_bsp@@@Z",
+      "rva": "0x82FB2540",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/physics/collision_usage.cpp"
+    },
+    {
+      "name": "collision_log_function_from_bsp",
+      "symbol": "?collision_log_function_from_bsp@@YAJPBUlarge_collision_bsp@@@Z",
+      "rva": "0x82FB2568",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/physics/collision_usage.cpp"
+    },
+    {
+      "name": "$collision_log_function_from_bsp_internal@Ucollision_bsp",
+      "symbol": "??$collision_log_function_from_bsp_internal@Ucollision_bsp@@@@YAJPBUcollision_bsp@@@Z",
+      "rva": "0x82FB2590",
+      "size_bytes": 296,
+      "tu_file": "src/source/omaha/physics/collision_usage.cpp"
+    },
+    {
+      "name": "$collision_log_function_from_bsp_internal@Ularge_collision_bsp",
+      "symbol": "??$collision_log_function_from_bsp_internal@Ularge_collision_bsp@@@@YAJPBUlarge_collision_bsp@@@Z",
+      "rva": "0x82FB26B8",
+      "size_bytes": 296,
+      "tu_file": "src/source/omaha/physics/collision_usage.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_cutoff",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_cutoff@@YAXXZ",
+      "rva": "0x84F62758",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/physics/collision_usage.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_max",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_max@@YAXXZ",
+      "rva": "0x84F62788",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/physics/collision_usage.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_min",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_min@@YAXXZ",
+      "rva": "0x84F627B8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/physics/collision_usage.cpp"
+    }
+  ]
+}

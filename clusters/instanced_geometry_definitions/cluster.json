@@ -1,0 +1,656 @@
+{
+  "cluster": "instanced_geometry_definitions",
+  "description": "source/omaha/structures/instanced_geometry_definitions.cpp (92 functions, 10,160B .text)",
+  "tus": [
+    "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/structures/instanced_geometry_definitions.h"
+  ],
+  "functions": [
+    {
+      "name": "instanced_geometry_definition_postprocess",
+      "symbol": "?instanced_geometry_definition_postprocess@@YA_NJPAUstructure_instanced_geometry_definition@@_N@Z",
+      "rva": "0x82F79710",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "instanced_geometry_get_lightmapping_policy",
+      "symbol": "?instanced_geometry_get_lightmapping_policy@@YAFPBUstructure_instanced_geometry_instance@@_N@Z",
+      "rva": "0x82F79730",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "lightmapping_policy_get_updated_policy",
+      "symbol": "?lightmapping_policy_get_updated_policy@@YAFF_N@Z",
+      "rva": "0x82F797B0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "structure_bsp_instance_geometry_definition_delete",
+      "symbol": "?structure_bsp_instance_geometry_definition_delete@@YAXPAX@Z",
+      "rva": "0x82F797F8",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "instanced_geometry_definition_fixup_polyhedra_physics",
+      "symbol": "?instanced_geometry_definition_fixup_polyhedra_physics@@YAXPAUstructure_instanced_geometry_definition@@@Z",
+      "rva": "0x82F79800",
+      "size_bytes": 328,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "0c_convex_vertices_shape_with_material",
+      "symbol": "??0c_convex_vertices_shape_with_material@@QAA@VhkFinishLoadedObjectFlag@@JPAUFourVectors@hkpConvexVerticesShape@@PAVhkVector4@@@Z",
+      "rva": "0x82F79948",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "0c_convex_vertices_shape",
+      "symbol": "??0c_convex_vertices_shape@@QAA@VhkFinishLoadedObjectFlag@@JPAUFourVectors@hkpConvexVerticesShape@@PAVhkVector4@@@Z",
+      "rva": "0x82F799A8",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "merged_82F79A20",
+      "symbol": "merged_82F79A20",
+      "rva": "0x82F79A20",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "1c_convex_vertices_shape",
+      "symbol": "??1c_convex_vertices_shape@@UAA@XZ",
+      "rva": "0x82F79A68",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "merged_82F79AE0",
+      "symbol": "merged_82F79AE0",
+      "rva": "0x82F79AE0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "1c_convex_vertices_shape_with_material",
+      "symbol": "??1c_convex_vertices_shape_with_material@@UAA@XZ",
+      "rva": "0x82F79B28",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "instanced_geometry_definition_build_mopp_code",
+      "symbol": "?instanced_geometry_definition_build_mopp_code@@YAXPBUs_structure_bsp_resources@@J@Z",
+      "rva": "0x82F79B50",
+      "size_bytes": 560,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "instanced_geometry_physics_build",
+      "symbol": "?instanced_geometry_physics_build@@YA_NPAUs_instanced_geometry_physics_definition@@PAUs_tag_block@@PBUstructure_bsp@@J@Z",
+      "rva": "0x82F79D80",
+      "size_bytes": 952,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "0c_mopp_bv_tree_shape",
+      "symbol": "??0c_mopp_bv_tree_shape@@QAA@PBVhkpShapeCollection@@PBVhkpMoppCode@@M_N@Z",
+      "rva": "0x82F7A138",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "merged_82F7A1E0",
+      "symbol": "merged_82F7A1E0",
+      "rva": "0x82F7A1E0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "1c_mopp_bv_tree_shape",
+      "symbol": "??1c_mopp_bv_tree_shape@@UAA@XZ",
+      "rva": "0x82F7A228",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "instanced_geometry_physics_fixup",
+      "symbol": "?instanced_geometry_physics_fixup@@YAXPAUs_instanced_geometry_physics_definition@@PBUs_structure_bsp_resources@@J@Z",
+      "rva": "0x82F7A260",
+      "size_bytes": 496,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "0c_mopp_bv_tree_shape",
+      "symbol": "??0c_mopp_bv_tree_shape@@QAA@VhkFinishLoadedObjectFlag@@JPBVhkpShapeCollection@@PBVhkpMoppCode@@@Z",
+      "rva": "0x82F7A450",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "0c_mopp_bv_tree_shape",
+      "symbol": "??0c_mopp_bv_tree_shape@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x82F7A540",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "instanced_geometry_physics_initialize_for_new_bsp",
+      "symbol": "?instanced_geometry_physics_initialize_for_new_bsp@@YAXPAUs_instanced_geometry_physics_definition@@JJ@Z",
+      "rva": "0x82F7A590",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "instanced_geometry_physics_calculate_bounds",
+      "symbol": "?instanced_geometry_physics_calculate_bounds@@YAXPBUs_instanced_geometry_physics_definition@@PBUreal_matrix4x3@@PATreal_rectangle3d@@@Z",
+      "rva": "0x82F7A620",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "push_single_pass_render_distance",
+      "symbol": "?push_single_pass_render_distance@@YAXMJJ@Z",
+      "rva": "0x82F7A710",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "push_single_pass_render_distance@structure_instanced_geometry_instance",
+      "symbol": "?push_single_pass_render_distance@structure_instanced_geometry_instance@@QAAXM@Z",
+      "rva": "0x82F7A818",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "reset_single_pass_render_distance",
+      "symbol": "?reset_single_pass_render_distance@@YAXXZ",
+      "rva": "0x82F7A870",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "get_single_pass_render_distance",
+      "symbol": "?get_single_pass_render_distance@@YAMJJ@Z",
+      "rva": "0x82F7A8A0",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "instanced_geometry_definition_get_physics_primitive_count",
+      "symbol": "?instanced_geometry_definition_get_physics_primitive_count@@YAJPBUs_instanced_geometry_physics_definition@@@Z",
+      "rva": "0x82F7A950",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "getSize@?$hkArrayBase@UFourVectors@hkpConvexVerticesShape",
+      "symbol": "?getSize@?$hkArrayBase@UFourVectors@hkpConvexVerticesShape@@@@QBAHXZ",
+      "rva": "0x82F7AA10",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "getSize@?$hkArrayBase@VhkVector4",
+      "symbol": "?getSize@?$hkArrayBase@VhkVector4@@@@QBAHXZ",
+      "rva": "0x82F7AA20",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "getReferenceCount@hkReferencedObject",
+      "symbol": "?getReferenceCount@hkReferencedObject@@QBAHXZ",
+      "rva": "0x82F7AA30",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "0hkTransform",
+      "symbol": "??0hkTransform@@QAA@XZ",
+      "rva": "0x82F7AA48",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "0hkRotation",
+      "symbol": "??0hkRotation@@QAA@XZ",
+      "rva": "0x82F7AA80",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "0hkMatrix3",
+      "symbol": "??0hkMatrix3@@QAA@XZ",
+      "rva": "0x82F7AAB0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "0hkAabb",
+      "symbol": "??0hkAabb@@QAA@XZ",
+      "rva": "0x82F7AAF8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "3hkpShape",
+      "symbol": "??3hkpShape@@SAXPAX@Z",
+      "rva": "0x82F7AB30",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "getContainer@hkpShape",
+      "symbol": "?getContainer@hkpShape@@UBAPBVhkpShapeContainer@@XZ",
+      "rva": "0x82F7AB88",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "isConvex@hkpShape",
+      "symbol": "?isConvex@hkpShape@@UBA_NXZ",
+      "rva": "0x82F7AB98",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "2hkpSingleShapeContainer",
+      "symbol": "??2hkpSingleShapeContainer@@SAPAXIPAX@Z",
+      "rva": "0x82F7ABA8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "0hkpSingleShapeContainer",
+      "symbol": "??0hkpSingleShapeContainer@@QAA@VhkFinishLoadedObjectFlag@@PBVhkpShape@@@Z",
+      "rva": "0x82F7ABB8",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "0hkpShapeContainer",
+      "symbol": "??0hkpShapeContainer@@QAA@XZ",
+      "rva": "0x82F7AC08",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "isConvex@hkpConvexShape",
+      "symbol": "?isConvex@hkpConvexShape@@UBA_NXZ",
+      "rva": "0x82F7AC28",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "calcSizeForSpu@hkpConvexVerticesShape",
+      "symbol": "?calcSizeForSpu@hkpConvexVerticesShape@@UBAHABUCalcSizeForSpuInput@hkpShape@@H@Z",
+      "rva": "0x82F7AC38",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "calcAabb@hkAabbUtil",
+      "symbol": "?calcAabb@hkAabbUtil@@SAXABVhkTransform@@ABVhkVector4@@1MAAVhkAabb@@@Z",
+      "rva": "0x82F7AC50",
+      "size_bytes": 456,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "0hkVector4",
+      "symbol": "??0hkVector4@@QAA@ABV0@@Z",
+      "rva": "0x82F7AE18",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "setAll3@hkVector4",
+      "symbol": "?setAll3@hkVector4@@QAAXM@Z",
+      "rva": "0x82F7AE38",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "add4@hkVector4",
+      "symbol": "?add4@hkVector4@@QAAXABV1@@Z",
+      "rva": "0x82F7AE78",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "setAdd4@hkVector4",
+      "symbol": "?setAdd4@hkVector4@@QAAXABV1@0@Z",
+      "rva": "0x82F7AEB0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "setMul4@hkVector4",
+      "symbol": "?setMul4@hkVector4@@QAAXABV1@0@Z",
+      "rva": "0x82F7AEF0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "setNeg4@hkVector4",
+      "symbol": "?setNeg4@hkVector4@@QAAXABV1@@Z",
+      "rva": "0x82F7AF30",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "setAbs4@hkVector4",
+      "symbol": "?setAbs4@hkVector4@@QAAXABV1@@Z",
+      "rva": "0x82F7AF70",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "_setTransformedPos@hkVector4",
+      "symbol": "?_setTransformedPos@hkVector4@@QAAXABVhkTransform@@ABV1@@Z",
+      "rva": "0x82F7AFB0",
+      "size_bytes": 480,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "setBroadcast3clobberW@hkVector4",
+      "symbol": "?setBroadcast3clobberW@hkVector4@@QAAXABV1@H@Z",
+      "rva": "0x82F7B190",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "setBroadcast@hkVector4",
+      "symbol": "?setBroadcast@hkVector4@@QAAXABV1@H@Z",
+      "rva": "0x82F7B1C8",
+      "size_bytes": 336,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "getColumn@hkMatrix3",
+      "symbol": "?getColumn@hkMatrix3@@QBAABVhkVector4@@H@Z",
+      "rva": "0x82F7B318",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "getTranslation@hkTransform",
+      "symbol": "?getTranslation@hkTransform@@QBAABVhkVector4@@XZ",
+      "rva": "0x82F7B338",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "getRotation@hkTransform",
+      "symbol": "?getRotation@hkTransform@@QBAABVhkRotation@@XZ",
+      "rva": "0x82F7B348",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "0hkpMoppBvTreeShape",
+      "symbol": "??0hkpMoppBvTreeShape@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x82F7B358",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "getCodeSize@hkpMoppCode",
+      "symbol": "?getCodeSize@hkpMoppCode@@QBAHXZ",
+      "rva": "0x82F7B410",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "0hkpSingleShapeContainer",
+      "symbol": "??0hkpSingleShapeContainer@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x82F7B440",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "0hkMoppBvTreeShapeBase",
+      "symbol": "??0hkMoppBvTreeShapeBase@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x82F7B480",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "0hkpBvTreeShape",
+      "symbol": "??0hkpBvTreeShape@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x82F7B4F0",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "0hkpShape",
+      "symbol": "??0hkpShape@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x82F7B570",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "0hkReferencedObject",
+      "symbol": "??0hkReferencedObject@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x82F7B5E0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "0hkBaseObject",
+      "symbol": "??0hkBaseObject@@QAA@XZ",
+      "rva": "0x82F7B620",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "merged_82F7B640",
+      "symbol": "merged_82F7B640",
+      "rva": "0x82F7B640",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "merged_82F7B688",
+      "symbol": "merged_82F7B688",
+      "rva": "0x82F7B688",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "1hkpBvTreeShape",
+      "symbol": "??1hkpBvTreeShape@@UAA@XZ",
+      "rva": "0x82F7B6D0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "merged_82F7B6F8",
+      "symbol": "merged_82F7B6F8",
+      "rva": "0x82F7B6F8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "1hkMoppBvTreeShapeBase",
+      "symbol": "??1hkMoppBvTreeShapeBase@@UAA@XZ",
+      "rva": "0x82F7B740",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "merged_82F7B788",
+      "symbol": "merged_82F7B788",
+      "rva": "0x82F7B788",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "getContainer@hkpMoppBvTreeShape",
+      "symbol": "?getContainer@hkpMoppBvTreeShape@@UBAPBVhkpShapeContainer@@XZ",
+      "rva": "0x82F7B7D0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "getShapeCollection@hkpMoppBvTreeShape",
+      "symbol": "?getShapeCollection@hkpMoppBvTreeShape@@QBAPBVhkpShapeCollection@@XZ",
+      "rva": "0x82F7B818",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "0?$hkEnum@W4hkpShapeType",
+      "symbol": "??0?$hkEnum@W4hkpShapeType@@I@@QAA@XZ",
+      "rva": "0x82F7B848",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "4?$hkEnum@W4hkpShapeType",
+      "symbol": "??4?$hkEnum@W4hkpShapeType@@I@@QAAXW4hkpShapeType@@@Z",
+      "rva": "0x82F7B858",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "0?$hkEnum@W4BvTreeType@hkpBvTreeShape",
+      "symbol": "??0?$hkEnum@W4BvTreeType@hkpBvTreeShape@@E@@QAA@XZ",
+      "rva": "0x82F7B870",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "4?$hkEnum@W4BvTreeType@hkpBvTreeShape",
+      "symbol": "??4?$hkEnum@W4BvTreeType@hkpBvTreeShape@@E@@QAAXW4BvTreeType@hkpBvTreeShape@@@Z",
+      "rva": "0x82F7B880",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "getSize@?$hkArrayBase@E",
+      "symbol": "?getSize@?$hkArrayBase@E@@QBAHXZ",
+      "rva": "0x82F7B8A0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "begin@?$hkArrayBase@E",
+      "symbol": "?begin@?$hkArrayBase@E@@QBAPBEXZ",
+      "rva": "0x82F7B8B0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "convert_instanced_geometry_instance",
+      "symbol": "?convert_instanced_geometry_instance@@YA_NKPBUs_tag_field@@JJPAX0JJ1@Z",
+      "rva": "0x82F7B8C0",
+      "size_bytes": 384,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_cutoff",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_cutoff@@YAXXZ",
+      "rva": "0x84F5F0D0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_max",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_max@@YAXXZ",
+      "rva": "0x84F5F100",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_min",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_min@@YAXXZ",
+      "rva": "0x84F5F130",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "__Epolyhedron_with_material_block_struct_definition_vtable_shim",
+      "symbol": "??__Epolyhedron_with_material_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84F5F160",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "__Estructure_bsp_instanced_geometry_definition_block_struct_definition_vtable_shim",
+      "symbol": "??__Estructure_bsp_instanced_geometry_definition_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84F5F198",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "__Edecomposed_poop_physics_block_struct_definition_vtable_shim",
+      "symbol": "??__Edecomposed_poop_physics_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84F5F1D0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "__Einstanced_geometry_physics_block_struct_definition_vtable_shim",
+      "symbol": "??__Einstanced_geometry_physics_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84F5F208",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "__Ecubemap_sample_struct_vtable_shim",
+      "symbol": "??__Ecubemap_sample_struct_vtable_shim@@YAXXZ",
+      "rva": "0x84F5F240",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "__Einstanced_geometry_block_field_set",
+      "symbol": "??__Einstanced_geometry_block_field_set@@YAXXZ",
+      "rva": "0x84F5F278",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "__Estructure_bsp_instanced_geometry_instances_block_struct_definition_vtable_shim",
+      "symbol": "??__Estructure_bsp_instanced_geometry_instances_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84F5F328",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "__Estructure_bsp_instanced_geometry_instances_block_struct_definition",
+      "symbol": "??__Estructure_bsp_instanced_geometry_instances_block_struct_definition@@YAXXZ",
+      "rva": "0x84F5F360",
+      "size_bytes": 328,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "__Estructure_bsp_instanced_geometry_instances_without_names_block_struct_definition_vtable_shim",
+      "symbol": "??__Estructure_bsp_instanced_geometry_instances_without_names_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84F5F4A8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "__Estructure_bsp_instanced_geometry_instances_names_block_struct_definition_vtable_shim",
+      "symbol": "??__Estructure_bsp_instanced_geometry_instances_names_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84F5F4E0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    },
+    {
+      "name": "__Eglobal_render_model_instance_placement_block_struct_definition_vtable_shim",
+      "symbol": "??__Eglobal_render_model_instance_placement_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84F5F518",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/structures/instanced_geometry_definitions.cpp"
+    }
+  ]
+}

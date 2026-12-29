@@ -40,7 +40,9 @@ enum e_machine_data_update_bit
 enum e_game_results_statistic
 {
     _game_results_statistic_games_played = 0,
+    _game_results_statistic_score = 5,
     _game_results_statistic_in_round_score = 6,
+    _game_results_statistic_total_score = 7,
     _game_results_statistic_deaths = 10,
     _game_results_statistic_custom_first = 15,
     _game_results_statistic_custom_last = 18,
@@ -99,6 +101,11 @@ struct s_game_results_player_statistics
 {
     s_integer_statistic statistics[0x6B8 / 2]; // 0x0
 }; // 0x6B8
+
+struct s_game_results_team_statistics
+{
+    s_integer_statistic statistics[0x26 / 2]; // 0x0
+}; // 0x26
 
 struct s_game_results_machine_data
 {
@@ -173,6 +180,10 @@ public:
             unsigned char m_pad_03;
             bool valid_for_user_interface; // 0x4
         };
+        struct
+        {
+            bool has_stats; // 0x3
+        };
     };
     c_enum_no_init<e_game_results_game_end_reason, unsigned char, _game_results_game_end_reason_none, k_game_results_game_end_reason_count> game_end_reason; // 0x5
     unsigned char m_pad_00006[0x18 - 0x06];
@@ -206,6 +217,8 @@ public:
         s_game_results_team_data teams[16];
     };
     s_game_results_player_statistics player_statistics[k_maximum_players]; // 0x110C8
+    unsigned char m_pad_17C48[0x191C8 - 0x17C48];
+    s_game_results_team_statistics team_statistics[k_maximum_players]; // 0x191C8
 };
 
 struct s_damage_reporting_info;

@@ -1,232 +1,368 @@
 /* ---------- headers */
 
+#include <xtl.h>
+#include <string.h>
+
 #include "omaha\saved_games\storage_device.h"
+
+#include "core\corelib\cseries\cseries_asserts.h"
+#include "core\corelib\cseries\cseries_events.h"
+#include "omaha\cseries\cseries_strings.h"
+#include "omaha\game\player_rewards\player_grade_definitions.h"
+#include "omaha\interface\c_controller.h"
+#include "omaha\interface\c_player_profile.h"
+#include "omaha\interface\cui\cui_dialog.h"
+#include "omaha\interface\cui\cui_screen_manager.h"
+#include "omaha\interface\cui\cui_screen_parameters.h"
+#include "omaha\interface\user_interface.h"
+#include "omaha\interface\user_interface_error_manager.h"
+#include "omaha\networking\session\network_session_parameter_types.h"
+#include "omaha\saved_games\storage_device_manager.h"
+#include "omaha\scenario\scenario.h"
+#include "omaha\sound\game_sound.h"
+#include "omaha\text\unicode.h"
+
+#pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+#undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\saved_games\\storage_device.cpp"
 
 /* ---------- constants */
 
-/* ---------- definitions */
+enum
+{
+    _string_id_dialog_no_storage_device_chosen = 0x203CB,
+    _string_id_error_invalid_storage_device = 0x40003,
+};
 
 /* ---------- prototypes */
 
-/* ---------- globals */
+extern unsigned long online_guide_show_device_selector_ui(
+    e_controller_index controller_index,
+    unsigned long bytes_requested,
+    bool force_show_ui,
+    unsigned long * device_id,
+    void * overlapped);
+
+extern c_cui_dialog_reference * user_interface_controller_get_no_storage_device_chosen_reference(void);
 
 /* ---------- public code */
 
-/* ---------- private code */
+unsigned long c_storage_device_selector_overlapped_task::start(void * overlapped)
+{
+    unsigned long result = 0;
 
-/* ---------- reverse engineering */
+    assert_tag_debug_untracked_jul_11_2011(34, VALID_CONTROLLER(m_controller_index));
+    assert_tag_debug_untracked_jul_11_2011(35, m_storage_device!=NULL);
+    assert_tag_debug_untracked_jul_11_2011(36, m_device_id!=NULL);
 
-// public: static enum c_cui_input_event::e_flags const c_flags_no_init<enum c_cui_input_event::e_flags, unsigned char, 1, struct s_default_enum_string_resolver>::k_maximum_count; // "?k_maximum_count@?$c_flags_no_init@W4e_flags@c_cui_input_event@@E$00Us_default_enum_string_resolver@@@@2W4e_flags@c_cui_input_event@@B"
-// public: static unsigned int const s_cui_dialog_parameters::k_max_option_count; // "?k_max_option_count@s_cui_dialog_parameters@@2IB"
+    m_storage_device->set_device_selection_cancelled(false);
+    result = online_guide_show_device_selector_ui(
+        m_controller_index,
+        m_bytes_requested,
+        m_force_show_ui,
+        m_device_id,
+        overlapped);
 
-// public: virtual unsigned long c_storage_device_selector_overlapped_task::start(void *);
-// public: void c_storage_device::set_device_selection_cancelled(bool);
-// public: virtual void c_storage_device_selector_overlapped_task::success(unsigned long);
-// public: virtual void c_storage_device_selector_overlapped_task::failure(unsigned long, unsigned long, unsigned long);
-// public: enum e_controller_index c_storage_device_selector_overlapped_task::get_controller_index(void) const;
-// public: void c_storage_device_selector_overlapped_task::initialize(class c_storage_device *, enum e_controller_index, unsigned long, unsigned long *);
-// public: bool c_controller_interface::get_storage_device_selection_performed(void) const;
-// public: bool c_controller_interface::get_always_show_device_selector_ui(void) const;
-// public: c_storage_device::c_storage_device(void);
-// public: c_storage_device_selector_overlapped_task::c_storage_device_selector_overlapped_task(char const *, long);
-// public: virtual char const * c_storage_device_selector_overlapped_task::get_context_string(void) const;
-// merged_8311E330;
-// public: void c_storage_device::select_device(unsigned long);
-// public: enum e_controller_index c_storage_device::get_controller_index(void) const;
-// public: void c_storage_device::storage_device_selection_succeeded(unsigned long);
-// public: bool c_storage_device::is_valid(void) const;
-// public: void c_player_profile_interface::mark_for_update_to_storage(void);
-// public: void c_storage_device::storage_device_selection_failed(void);
-// public: void c_storage_device::storage_device_selection_cancelled(void);
-// public: void c_storage_device::release(void);
-// public: enum e_storage_device_type c_storage_device::get_device_type(void) const;
-// public: unsigned long c_storage_device::get_device_id(void) const;
-// public: unsigned __int64 c_storage_device::get_total_storage_bytes(void) const;
-// public: unsigned __int64 c_storage_device::get_total_free_bytes(void) const;
-// public: wchar_t * c_storage_device::get_display_name(wchar_t *, long) const;
-// public: static bool c_storage_device::get_device_data(unsigned long, enum e_storage_device_type *, unsigned __int64*, unsigned __int64*, wchar_t *, long);
-// public: c_flags<enum c_storage_device::e_storage_device_flag, unsigned char, 2, struct s_default_enum_string_resolver>::c_flags<enum c_storage_device::e_storage_device_flag, unsigned char, 2, struct s_default_enum_string_resolver>(unsigned char);
-// public: void c_flags_no_init<enum c_storage_device::e_storage_device_flag, unsigned char, 2, struct s_default_enum_string_resolver>::set(enum c_storage_device::e_storage_device_flag, bool);
-// public: void c_flags_no_init<enum c_storage_device::e_storage_device_flag, unsigned char, 2, struct s_default_enum_string_resolver>::set_unsafe(unsigned char);
-// public: void c_flags_no_init<enum c_player_profile_interface::e_player_profile_interface_flags, unsigned short, 15, struct s_default_enum_string_resolver>::set(enum c_player_profile_interface::e_player_profile_interface_flags, bool);
-// public: bool c_flags_no_init<enum c_storage_device::e_storage_device_flag, unsigned char, 2, struct s_default_enum_string_resolver>::valid(void) const;
-// public: static bool c_flags_no_init<enum c_player_profile_interface::e_player_profile_interface_flags, unsigned short, 15, struct s_default_enum_string_resolver>::valid_bit(enum c_player_profile_interface::e_player_profile_interface_flags);
-// private: static unsigned short c_flags_no_init<enum c_player_profile_interface::e_player_profile_interface_flags, unsigned short, 15, struct s_default_enum_string_resolver>::flag_size_type(enum c_player_profile_interface::e_player_profile_interface_flags);
-// private: static unsigned char c_flags_no_init<enum c_storage_device::e_storage_device_flag, unsigned char, 2, struct s_default_enum_string_resolver>::make_mask_with_all_valid_bits_on_size_type(void);
-// private: static unsigned char c_flags_no_init<enum c_storage_device::e_storage_device_flag, unsigned char, 2, struct s_default_enum_string_resolver>::make_N_bit_mask_size_type(enum c_storage_device::e_storage_device_flag);
+    return result;
+}
 
-//public: virtual unsigned long c_storage_device_selector_overlapped_task::start(void *)
-//{
-//    mangled_ppc("?start@c_storage_device_selector_overlapped_task@@UAAKPAX@Z");
-//};
+void c_storage_device::set_device_selection_cancelled(bool cancelled)
+{
+    m_flags.set(_storage_device_flag_selection_cancelled, cancelled);
+}
 
-//public: void c_storage_device::set_device_selection_cancelled(bool)
-//{
-//    mangled_ppc("?set_device_selection_cancelled@c_storage_device@@QAAX_N@Z");
-//};
+void c_storage_device_selector_overlapped_task::success(unsigned long return_result)
+{
+    c_overlapped_task::success(return_result);
+    m_storage_device->storage_device_selection_succeeded(return_result);
+}
 
-//public: virtual void c_storage_device_selector_overlapped_task::success(unsigned long)
-//{
-//    mangled_ppc("?success@c_storage_device_selector_overlapped_task@@UAAXK@Z");
-//};
+void c_storage_device_selector_overlapped_task::failure(
+    unsigned long calling_result,
+    unsigned long overlapped_error,
+    unsigned long overlapped_extended_error)
+{
+    if (overlapped_error == ERROR_CANCELLED ||
+        (overlapped_error == ERROR_FUNCTION_FAILED && overlapped_extended_error == ERROR_CANCELLED))
+    {
+        c_cui_dialog_reference * dialog_reference = user_interface_controller_get_no_storage_device_chosen_reference();
+        m_storage_device->storage_device_selection_cancelled();
+        generate_event(_event_message, "storage: user cancelled out of storage device selection");
+        if (!cui_screen_manager_available() || dialog_reference == NULL)
+        {
+            generate_event(_event_error, "storage: Device selector task failed but we couldn't alert the user because we're between levels!");
+        }
+        else
+        {
+            c_game_tag_defense_push_scope outer(false);
+            c_cui_screen_parameters options(_console_window, get_controller_index());
+            c_cui_dialog_parameters dialog_parameters;
+            cui_dialog_parameters_load(_string_id_dialog_no_storage_device_chosen, &dialog_parameters);
+            dialog_parameters.dialog_result_callback = storage_device_manager_handle_dialog_result_message;
+            if (!dialog_reference->create(cui_screen_manager_get(), &options, &dialog_parameters))
+            {
+                generate_event(_event_error, "ui: failed to create dialog reference for storage device opportunity");
+            }
+        }
+    }
+    else
+    {
+        c_overlapped_task::failure(calling_result, overlapped_error, overlapped_extended_error);
+        m_storage_device->storage_device_selection_failed();
+    }
+}
 
-//public: virtual void c_storage_device_selector_overlapped_task::failure(unsigned long, unsigned long, unsigned long)
-//{
-//    mangled_ppc("?failure@c_storage_device_selector_overlapped_task@@UAAXKKK@Z");
-//};
+e_controller_index c_storage_device_selector_overlapped_task::get_controller_index(void) const
+{
+    return m_controller_index;
+}
 
-//public: enum e_controller_index c_storage_device_selector_overlapped_task::get_controller_index(void) const
-//{
-//    mangled_ppc("?get_controller_index@c_storage_device_selector_overlapped_task@@QBA?AW4e_controller_index@@XZ");
-//};
+void c_storage_device_selector_overlapped_task::initialize(
+    c_storage_device * storage_device,
+    e_controller_index controller_index,
+    unsigned long bytes_requested,
+    unsigned long * device_id)
+{
+    assert_tag_debug_untracked_jul_11_2011(105, storage_device!=NULL);
+    assert_tag_debug_untracked_jul_11_2011(106, VALID_CONTROLLER(controller_index) || controller_index==k_no_controller);
+    assert_tag_debug_untracked_jul_11_2011(107, device_id!=NULL);
 
-//public: void c_storage_device_selector_overlapped_task::initialize(class c_storage_device *, enum e_controller_index, unsigned long, unsigned long *)
-//{
-//    mangled_ppc("?initialize@c_storage_device_selector_overlapped_task@@QAAXPAVc_storage_device@@W4e_controller_index@@KPAK@Z");
-//};
+    m_storage_device = storage_device;
+    m_controller_index = controller_index;
+    m_bytes_requested = bytes_requested;
+    m_device_id = device_id;
 
-//public: bool c_controller_interface::get_storage_device_selection_performed(void) const
-//{
-//    mangled_ppc("?get_storage_device_selection_performed@c_controller_interface@@QBA_NXZ");
-//};
+    c_controller_interface * controller = controller_get(controller_index);
+    m_force_show_ui = controller->get_storage_device_selection_performed() || controller->get_always_show_device_selector_ui();
+}
 
-//public: bool c_controller_interface::get_always_show_device_selector_ui(void) const
-//{
-//    mangled_ppc("?get_always_show_device_selector_ui@c_controller_interface@@QBA_NXZ");
-//};
+c_storage_device::c_storage_device(void) :
+    m_flags(0),
+    m_device_id(k_storage_device_invalid_id),
+    m_controller_index(k_no_controller),
+    m_device_selector_task(__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__, 131)
+{
+}
 
-//public: c_storage_device::c_storage_device(void)
-//{
-//    mangled_ppc("??0c_storage_device@@QAA@XZ");
-//};
+c_storage_device_selector_overlapped_task::c_storage_device_selector_overlapped_task(char const * file, long line) :
+    c_overlapped_task(file, line)
+{
+}
 
-//public: c_storage_device_selector_overlapped_task::c_storage_device_selector_overlapped_task(char const *, long)
-//{
-//    mangled_ppc("??0c_storage_device_selector_overlapped_task@@QAA@PBDJ@Z");
-//};
+char const * c_storage_device_selector_overlapped_task::get_context_string(void) const
+{
+    return "XShowDeviceSelectorUI";
+}
 
-//public: virtual char const * c_storage_device_selector_overlapped_task::get_context_string(void) const
-//{
-//    mangled_ppc("?get_context_string@c_storage_device_selector_overlapped_task@@UBAPBDXZ");
-//};
+void c_storage_device::select_device(unsigned long bytes_requested)
+{
+    if (is_being_selected())
+    {
+        generate_event(_event_warning, "storage: already selecting storage device for controller #%d", get_controller_index());
+    }
+    else
+    {
+        release();
+        m_device_selector_task.initialize(this, get_controller_index(), bytes_requested, &m_device_id);
+        if (overlapped_task_start_internal(&m_device_selector_task, __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__, 152))
+        {
+            c_controller_interface * controller = controller_get(get_controller_index());
+            controller->set_storage_device_selection_performed(true);
+        }
+        else
+        {
+            generate_event(_event_error, "storage: failed to start device selector task for controller index #%ld", get_controller_index());
+        }
+    }
+}
 
-//merged_8311E330
-//{
-//    mangled_ppc("merged_8311E330");
-//};
+e_controller_index c_storage_device::get_controller_index(void) const
+{
+    return m_controller_index;
+}
 
-//public: void c_storage_device::select_device(unsigned long)
-//{
-//    mangled_ppc("?select_device@c_storage_device@@QAAXK@Z");
-//};
+void c_storage_device::storage_device_selection_succeeded(unsigned long result)
+{
+    e_storage_device_type batch = _storage_device_type_invalid;
+    unsigned __int64 total_bytes;
+    unsigned __int64 free_bytes;
+    wchar_t first[k_storage_device_max_name_length];
+    bool high;
 
-//public: enum e_controller_index c_storage_device::get_controller_index(void) const
-//{
-//    mangled_ppc("?get_controller_index@c_storage_device@@QBA?AW4e_controller_index@@XZ");
-//};
+    high = get_device_data(
+        get_device_id(),
+        &batch,
+        &total_bytes,
+        &free_bytes,
+        first,
+        k_storage_device_max_name_length);
 
-//public: void c_storage_device::storage_device_selection_succeeded(unsigned long)
-//{
-//    mangled_ppc("?storage_device_selection_succeeded@c_storage_device@@QAAXK@Z");
-//};
+    if (get_is_alpha_version() && batch != _storage_device_type_hard_drive)
+    {
+        user_interface_error_manager_get()->post_error(_string_id_error_invalid_storage_device, get_controller_index(), false);
+        controller_get(get_controller_index())->set_storage_device_selection_performed(false);
+        release();
+        high = false;
+    }
 
-//public: bool c_storage_device::is_valid(void) const
-//{
-//    mangled_ppc("?is_valid@c_storage_device@@QBA_NXZ");
-//};
+    m_flags.set(_storage_device_flag_valid, high);
 
-//public: void c_player_profile_interface::mark_for_update_to_storage(void)
-//{
-//    mangled_ppc("?mark_for_update_to_storage@c_player_profile_interface@@QAAXXZ");
-//};
+    if (is_valid())
+    {
+        c_player_profile_interface * world;
+        c_cui_dialog_reference * dialog_reference;
+        char pending[k_storage_device_max_name_length];
+        long extent;
+        wchar_string_to_ascii_string(first, pending, k_storage_device_max_name_length, &extent);
+        generate_event(_event_status, "storage: mounted storage device '%s' for controller #%d", pending, get_controller_index());
 
-//public: void c_storage_device::storage_device_selection_failed(void)
-//{
-//    mangled_ppc("?storage_device_selection_failed@c_storage_device@@QAAXXZ");
-//};
+        world = controller_get(get_controller_index())->get_player_profile_interface_writable();
+        if (world != NULL)
+        {
+            world->mark_for_update_to_storage();
+        }
 
-//public: void c_storage_device::storage_device_selection_cancelled(void)
-//{
-//    mangled_ppc("?storage_device_selection_cancelled@c_storage_device@@QAAXXZ");
-//};
+        dialog_reference = user_interface_controller_get_no_storage_device_chosen_reference();
+        if (dialog_reference != NULL)
+        {
+            dialog_reference->destroy();
+        }
+    }
+    else
+    {
+        generate_event(_event_warning, "storage: successfully mounted storage device for controller #%d but it appears to be invalid!!!", get_controller_index());
+    }
+}
 
-//public: void c_storage_device::release(void)
-//{
-//    mangled_ppc("?release@c_storage_device@@QAAXXZ");
-//};
+bool c_storage_device::is_valid(void) const
+{
+    return m_flags.test(_storage_device_flag_valid);
+}
 
-//public: enum e_storage_device_type c_storage_device::get_device_type(void) const
-//{
-//    mangled_ppc("?get_device_type@c_storage_device@@QBA?AW4e_storage_device_type@@XZ");
-//};
+void c_storage_device::storage_device_selection_failed(void)
+{
+    if (VALID_CONTROLLER(m_controller_index))
+    {
+        c_controller_interface * controller = controller_get(m_controller_index);
+        controller->set_storage_device_selection_performed(false);
+    }
+    release();
+}
 
-//public: unsigned long c_storage_device::get_device_id(void) const
-//{
-//    mangled_ppc("?get_device_id@c_storage_device@@QBAKXZ");
-//};
+void c_storage_device::storage_device_selection_cancelled(void)
+{
+    release();
+    set_device_selection_cancelled(true);
+}
 
-//public: unsigned __int64 c_storage_device::get_total_storage_bytes(void) const
-//{
-//    mangled_ppc("?get_total_storage_bytes@c_storage_device@@QBA_KXZ");
-//};
+void c_storage_device::release(void)
+{
+    m_flags.set(_storage_device_flag_valid, false);
+    m_device_id = k_storage_device_invalid_id;
+}
 
-//public: unsigned __int64 c_storage_device::get_total_free_bytes(void) const
-//{
-//    mangled_ppc("?get_total_free_bytes@c_storage_device@@QBA_KXZ");
-//};
+e_storage_device_type c_storage_device::get_device_type(void) const
+{
+    e_storage_device_type device_type;
+    if (!get_device_data(get_device_id(), &device_type, NULL, NULL, NULL, 0))
+    {
+        device_type = _storage_device_type_invalid;
+    }
+    return device_type;
+}
 
-//public: wchar_t * c_storage_device::get_display_name(wchar_t *, long) const
-//{
-//    mangled_ppc("?get_display_name@c_storage_device@@QBAPA_WPA_WJ@Z");
-//};
+unsigned long c_storage_device::get_device_id(void) const
+{
+    return m_device_id;
+}
 
-//public: static bool c_storage_device::get_device_data(unsigned long, enum e_storage_device_type *, unsigned __int64*, unsigned __int64*, wchar_t *, long)
-//{
-//    mangled_ppc("?get_device_data@c_storage_device@@SA_NKPAW4e_storage_device_type@@PA_K1PA_WJ@Z");
-//};
+unsigned __int64 c_storage_device::get_total_storage_bytes(void) const
+{
+    unsigned __int64 total_bytes;
+    if (!get_device_data(get_device_id(), NULL, &total_bytes, NULL, NULL, 0))
+    {
+        total_bytes = 0;
+    }
+    return total_bytes;
+}
 
-//public: c_flags<enum c_storage_device::e_storage_device_flag, unsigned char, 2, struct s_default_enum_string_resolver>::c_flags<enum c_storage_device::e_storage_device_flag, unsigned char, 2, struct s_default_enum_string_resolver>(unsigned char)
-//{
-//    mangled_ppc("??0?$c_flags@W4e_storage_device_flag@c_storage_device@@E$01Us_default_enum_string_resolver@@@@QAA@E@Z");
-//};
+unsigned __int64 c_storage_device::get_total_free_bytes(void) const
+{
+    unsigned __int64 free_bytes;
+    if (!get_device_data(get_device_id(), NULL, NULL, &free_bytes, NULL, 0))
+    {
+        free_bytes = 0;
+    }
+    return free_bytes;
+}
 
-//public: void c_flags_no_init<enum c_storage_device::e_storage_device_flag, unsigned char, 2, struct s_default_enum_string_resolver>::set(enum c_storage_device::e_storage_device_flag, bool)
-//{
-//    mangled_ppc("?set@?$c_flags_no_init@W4e_storage_device_flag@c_storage_device@@E$01Us_default_enum_string_resolver@@@@QAAXW4e_storage_device_flag@c_storage_device@@_N@Z");
-//};
+wchar_t * c_storage_device::get_display_name(wchar_t * display_name, long maximum_characters) const
+{
+    assert_tag_debug_untracked_jul_11_2011(320, display_name!=NULL && maximum_characters>0);
+    if (!get_device_data(get_device_id(), NULL, NULL, NULL, display_name, maximum_characters))
+    {
+        *display_name = 0;
+    }
+    return display_name;
+}
 
-//public: void c_flags_no_init<enum c_storage_device::e_storage_device_flag, unsigned char, 2, struct s_default_enum_string_resolver>::set_unsafe(unsigned char)
-//{
-//    mangled_ppc("?set_unsafe@?$c_flags_no_init@W4e_storage_device_flag@c_storage_device@@E$01Us_default_enum_string_resolver@@@@QAAXE@Z");
-//};
+bool c_storage_device::get_device_data(
+    unsigned long device_id,
+    e_storage_device_type * out_device_type,
+    unsigned __int64 * out_total_bytes,
+    unsigned __int64 * out_free_bytes,
+    wchar_t * out_display_name,
+    long display_name_length)
+{
+    bool success = false;
+    if (device_id != k_storage_device_invalid_id)
+    {
+        XDEVICE_DATA device_data = { 0 };
+        device_data.DeviceID = device_id;
+        unsigned long error = XContentGetDeviceData(device_id, &device_data);
+        switch (error)
+        {
+        case ERROR_SUCCESS:
+            success = true;
+            if (out_device_type != NULL)
+            {
+                switch (device_data.DeviceType)
+                {
+                case XCONTENTDEVICETYPE_HDD:
+                    *out_device_type = _storage_device_type_hard_drive;
+                    break;
+                case XCONTENTDEVICETYPE_MU:
+                    *out_device_type = _storage_device_type_none;
+                    break;
+                default:
+                    *out_device_type = _storage_device_type_invalid;
+                    break;
+                }
+            }
+            if (out_total_bytes != NULL)
+            {
+                *out_total_bytes = device_data.ulDeviceBytes;
+            }
+            if (out_free_bytes != NULL)
+            {
+                *out_free_bytes = device_data.ulDeviceFreeBytes;
+            }
+            if (out_display_name != NULL && display_name_length > 0)
+            {
+                ustrnzcpy(out_display_name, device_data.wszFriendlyName, display_name_length);
+            }
+            break;
 
-//public: void c_flags_no_init<enum c_player_profile_interface::e_player_profile_interface_flags, unsigned short, 15, struct s_default_enum_string_resolver>::set(enum c_player_profile_interface::e_player_profile_interface_flags, bool)
-//{
-//    mangled_ppc("?set@?$c_flags_no_init@W4e_player_profile_interface_flags@c_player_profile_interface@@G$0P@Us_default_enum_string_resolver@@@@QAAXW4e_player_profile_interface_flags@c_player_profile_interface@@_N@Z");
-//};
+        case ERROR_DEVICE_NOT_CONNECTED:
+            generate_event(_event_warning, "content_catalogue: XContentGetDeviceData() failed with ERROR_DEVICE_NOT_CONNECTED for device id #%ld", device_id);
+            break;
 
-//public: bool c_flags_no_init<enum c_storage_device::e_storage_device_flag, unsigned char, 2, struct s_default_enum_string_resolver>::valid(void) const
-//{
-//    mangled_ppc("?valid@?$c_flags_no_init@W4e_storage_device_flag@c_storage_device@@E$01Us_default_enum_string_resolver@@@@QBA_NXZ");
-//};
+        default:
+            generate_event(_event_warning, "content_catalogue: XContentGetDeviceData() failed with 0x%08lX for device id #%ld", device_id);
+            break;
+        }
+    }
+    return success;
+}
 
-//public: static bool c_flags_no_init<enum c_player_profile_interface::e_player_profile_interface_flags, unsigned short, 15, struct s_default_enum_string_resolver>::valid_bit(enum c_player_profile_interface::e_player_profile_interface_flags)
-//{
-//    mangled_ppc("?valid_bit@?$c_flags_no_init@W4e_player_profile_interface_flags@c_player_profile_interface@@G$0P@Us_default_enum_string_resolver@@@@SA_NW4e_player_profile_interface_flags@c_player_profile_interface@@@Z");
-//};
-
-//private: static unsigned short c_flags_no_init<enum c_player_profile_interface::e_player_profile_interface_flags, unsigned short, 15, struct s_default_enum_string_resolver>::flag_size_type(enum c_player_profile_interface::e_player_profile_interface_flags)
-//{
-//    mangled_ppc("?flag_size_type@?$c_flags_no_init@W4e_player_profile_interface_flags@c_player_profile_interface@@G$0P@Us_default_enum_string_resolver@@@@CAGW4e_player_profile_interface_flags@c_player_profile_interface@@@Z");
-//};
-
-//private: static unsigned char c_flags_no_init<enum c_storage_device::e_storage_device_flag, unsigned char, 2, struct s_default_enum_string_resolver>::make_mask_with_all_valid_bits_on_size_type(void)
-//{
-//    mangled_ppc("?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@W4e_storage_device_flag@c_storage_device@@E$01Us_default_enum_string_resolver@@@@CAEXZ");
-//};
-
-//private: static unsigned char c_flags_no_init<enum c_storage_device::e_storage_device_flag, unsigned char, 2, struct s_default_enum_string_resolver>::make_N_bit_mask_size_type(enum c_storage_device::e_storage_device_flag)
-//{
-//    mangled_ppc("?make_N_bit_mask_size_type@?$c_flags_no_init@W4e_storage_device_flag@c_storage_device@@E$01Us_default_enum_string_resolver@@@@CAEW4e_storage_device_flag@c_storage_device@@@Z");
-//};
-
+#pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")

@@ -8,6 +8,7 @@
 
 enum
 {
+    _ai_information_none = 0,
     _ai_information_target_knowledge = 3,
 };
 
@@ -32,6 +33,8 @@ struct ai_information_packet
     s_ai_information_data information_data; // 0x08
     unsigned char pad_14[0x20 - 0x14];
 };
+
+#define ai_information_packet_dialogue_index(packet) (*reinterpret_cast<short const *>(&(packet).pad_00))
 
 /* ---------- prototypes */
 

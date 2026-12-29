@@ -34,6 +34,9 @@ enum
 
 /* ---------- definitions */
 
+template<long k_maximum_count>
+class c_static_string;
+
 struct s_player_appearance
 {
     c_flags_no_init<e_player_appearance_flags, unsigned char, k_player_appearance_flags_count> flags; // 0x00
@@ -56,6 +59,7 @@ extern void player_appearance_force_model_area(long area, long selection_name);
 extern void player_appearance_force_model_area_disable(long area);
 
 extern bool player_appearance_valid(s_player_appearance const * appearance);
+extern bool player_appearance_encode_for_sneakernet(s_player_appearance const * appearance, unsigned __int64 const * player_xuid, c_static_string<256> * out_code);
 
 /* ---------- globals */
 

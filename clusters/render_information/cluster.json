@@ -1,0 +1,160 @@
+{
+  "cluster": "render_information",
+  "description": "source/omaha/render/render_information.cpp (21 functions, 8,736B .text)",
+  "tus": [
+    "src/source/omaha/render/render_information.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/render/render_information.h",
+    "src/source/omaha/visibility/visibility_collection_items.h"
+  ],
+  "functions": [
+    {
+      "name": "clear_frame@c_render_information",
+      "symbol": "?clear_frame@c_render_information@@SAXXZ",
+      "rva": "0x826E0590",
+      "size_bytes": 656,
+      "tu_file": "src/source/omaha/render/render_information.cpp"
+    },
+    {
+      "name": "set_attribution@c_render_information",
+      "symbol": "?set_attribution@c_render_information@@SAXW4e_attribution@1@W4e_modifier@1@@Z",
+      "rva": "0x826E0820",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/render/render_information.cpp"
+    },
+    {
+      "name": "add_index_count@c_render_information",
+      "symbol": "?add_index_count@c_render_information@@SAXJ@Z",
+      "rva": "0x826E0848",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/render/render_information.cpp"
+    },
+    {
+      "name": "add_vertex_count@c_render_information",
+      "symbol": "?add_vertex_count@c_render_information@@SAXJ@Z",
+      "rva": "0x826E0910",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/render/render_information.cpp"
+    },
+    {
+      "name": "add_shader_count@c_render_information",
+      "symbol": "?add_shader_count@c_render_information@@SAXJ@Z",
+      "rva": "0x826E09D8",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/render/render_information.cpp"
+    },
+    {
+      "name": "add_shadow_count@c_render_information",
+      "symbol": "?add_shadow_count@c_render_information@@SAXJ@Z",
+      "rva": "0x826E0A90",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/render/render_information.cpp"
+    },
+    {
+      "name": "add_raycast_count@c_render_information",
+      "symbol": "?add_raycast_count@c_render_information@@SAXJ@Z",
+      "rva": "0x826E0B18",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/render/render_information.cpp"
+    },
+    {
+      "name": "pass_to_modifier@c_render_information",
+      "symbol": "?pass_to_modifier@c_render_information@@SA?AW4e_modifier@1@W4e_pass@@@Z",
+      "rva": "0x826E0BA0",
+      "size_bytes": 320,
+      "tu_file": "src/source/omaha/render/render_information.cpp"
+    },
+    {
+      "name": "add_visibility_counters@c_render_information",
+      "symbol": "?add_visibility_counters@c_render_information@@SAXW4e_collection_type@@@Z",
+      "rva": "0x826E0CE0",
+      "size_bytes": 1200,
+      "tu_file": "src/source/omaha/render/render_information.cpp"
+    },
+    {
+      "name": "object_get_type",
+      "symbol": "?object_get_type@@YA?AW4e_object_type@@J@Z",
+      "rva": "0x826E1190",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/render/render_information.cpp"
+    },
+    {
+      "name": "profile_environment_artist_display",
+      "symbol": "?profile_environment_artist_display@@YAXPADJ@Z",
+      "rva": "0x826E11E0",
+      "size_bytes": 3040,
+      "tu_file": "src/source/omaha/render/render_information.cpp"
+    },
+    {
+      "name": "profile_environment_artist_fetch",
+      "symbol": "?profile_environment_artist_fetch@@YAXPAUs_profile_environment_artist_data@@@Z",
+      "rva": "0x826E1DC0",
+      "size_bytes": 1784,
+      "tu_file": "src/source/omaha/render/render_information.cpp"
+    },
+    {
+      "name": "list_iterator_next@?$c_simple_list@Us_visible_object_render_visibility",
+      "symbol": "?list_iterator_next@?$c_simple_list@Us_visible_object_render_visibility@@$0EAA@@@QAAPAUs_visible_object_render_visibility@@PAJ@Z",
+      "rva": "0x826E24B8",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/render/render_information.cpp"
+    },
+    {
+      "name": "list_iterator_new@?$c_simple_list@Us_visible_object_render_visibility",
+      "symbol": "?list_iterator_new@?$c_simple_list@Us_visible_object_render_visibility@@$0EAA@@@QAAPAUs_visible_object_render_visibility@@PAJ@Z",
+      "rva": "0x826E2528",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/render/render_information.cpp"
+    },
+    {
+      "name": "list_iterator_next@?$c_simple_list@Us_visible_instances",
+      "symbol": "?list_iterator_next@?$c_simple_list@Us_visible_instances@@$0CAAA@@@QAAPAUs_visible_instances@@PAJ@Z",
+      "rva": "0x826E2570",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/render/render_information.cpp"
+    },
+    {
+      "name": "list_iterator_new@?$c_simple_list@Us_visible_instances",
+      "symbol": "?list_iterator_new@?$c_simple_list@Us_visible_instances@@$0CAAA@@@QAAPAUs_visible_instances@@PAJ@Z",
+      "rva": "0x826E25E0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/render/render_information.cpp"
+    },
+    {
+      "name": "get_count@?$c_simple_list@Us_visible_clusters",
+      "symbol": "?get_count@?$c_simple_list@Us_visible_clusters@@$0EL@@@QAAJXZ",
+      "rva": "0x826E2628",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/render/render_information.cpp"
+    },
+    {
+      "name": "list_iterator_next@?$c_simple_list@Us_visible_instance_imposter_group",
+      "symbol": "?list_iterator_next@?$c_simple_list@Us_visible_instance_imposter_group@@$0CAA@@@QAAPAUs_visible_instance_imposter_group@@PAJ@Z",
+      "rva": "0x826E2640",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/render/render_information.cpp"
+    },
+    {
+      "name": "list_iterator_new@?$c_simple_list@Us_visible_instance_imposter_group",
+      "symbol": "?list_iterator_new@?$c_simple_list@Us_visible_instance_imposter_group@@$0CAA@@@QAAPAUs_visible_instance_imposter_group@@PAJ@Z",
+      "rva": "0x826E26B0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/render/render_information.cpp"
+    },
+    {
+      "name": "list_iterator_next@?$c_simple_list@Us_visible_instance_imposter",
+      "symbol": "?list_iterator_next@?$c_simple_list@Us_visible_instance_imposter@@$0IAA@@@QAAPAUs_visible_instance_imposter@@PAJ@Z",
+      "rva": "0x826E26F8",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/render/render_information.cpp"
+    },
+    {
+      "name": "list_iterator_new@?$c_simple_list@Us_visible_instance_imposter",
+      "symbol": "?list_iterator_new@?$c_simple_list@Us_visible_instance_imposter@@$0IAA@@@QAAPAUs_visible_instance_imposter@@PAJ@Z",
+      "rva": "0x826E2768",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/render/render_information.cpp"
+    }
+  ]
+}

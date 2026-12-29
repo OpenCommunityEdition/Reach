@@ -53,6 +53,9 @@ enum e_cui_render_command_type
     _cui_render_command_custom_bitmap = 28,
     _cui_render_command_explicitly_shaded_custom_bitmap = 29,
     _cui_render_command_background_blur = 30,
+    _cui_render_command_type_begin_explict_shader = _cui_render_command_begin_explicit_shader,
+    _cui_render_command_type_texture_camera = _cui_render_command_texture_camera,
+    _cui_render_command_type_explicitly_shaded_texture_camera = _cui_render_command_explicitly_shaded_texture_camera,
     k_cui_render_command_type_count = 31,
 };
 
@@ -314,6 +317,83 @@ protected:
     };
     unsigned char * m_write_ptr;
     unsigned char * m_write_end_ptr;
+
+    friend class c_cui_render_buffer_iterator;
+};
+
+inline void const * cui_render_command_get_data(s_cui_render_command_header const * header)
+{
+    return header + 1;
+}
+
+class c_cui_render_buffer_iterator
+{
+public:
+    c_cui_render_buffer_iterator(void) :
+        m_page(NULL),
+        m_read_ptr(NULL)
+    {
+    }
+
+    c_cui_render_buffer_iterator(c_cui_render_buffer_page * page)
+    {
+        read_page(page);
+    }
+
+    bool operator!=(c_cui_render_buffer_iterator const & other) const
+    {
+        return m_page != other.m_page || m_read_ptr != other.m_read_ptr;
+    }
+
+    c_cui_render_buffer_iterator & operator++(void)
+    {
+        s_cui_render_command_header const * header = get_header();
+        unsigned int command_size = sizeof(s_cui_render_command_header) + header->size;
+        if (m_read_ptr + command_size < m_page->m_write_end_ptr)
+        {
+            m_read_ptr += command_size;
+        }
+        else
+        {
+            read_page(m_page->m_next);
+        }
+        return *this;
+    }
+
+    s_cui_render_command_header const * get_header(void) const
+    {
+        assert_tag_debug_untracked_jul_11_2011(200, m_page);
+        assert_tag_debug_untracked_jul_11_2011(201, m_read_ptr);
+        return reinterpret_cast<s_cui_render_command_header const *>(m_read_ptr);
+    }
+
+    s_cui_render_command_header const * operator->(void) const
+    {
+        return get_header();
+    }
+
+    void const * get_data(void) const
+    {
+        return cui_render_command_get_data(get_header());
+    }
+
+private:
+    void read_page(c_cui_render_buffer_page * page)
+    {
+        if (page && page->m_write_end_ptr > page->m_buffer)
+        {
+            m_page = page;
+            m_read_ptr = page->m_buffer;
+        }
+        else
+        {
+            m_page = NULL;
+            m_read_ptr = NULL;
+        }
+    }
+
+    c_cui_render_buffer_page * m_page;
+    unsigned char * m_read_ptr;
 };
 
 class c_cui_render_buffer :
@@ -331,6 +411,16 @@ public:
     bool begin_command(e_cui_render_command_type type, unsigned short size);
     void clear(void);
     void purge(void);
+
+    c_cui_render_buffer_iterator begin(void) const
+    {
+        return c_cui_render_buffer_iterator(get_head());
+    }
+
+    c_cui_render_buffer_iterator end(void) const
+    {
+        return c_cui_render_buffer_iterator();
+    }
 
     template<typename t_element>
     void write(t_element const & value)
@@ -391,6 +481,23 @@ private:
 /* ---------- globals */
 
 /* ---------- public code */
+
+struct s_cui_render_explicit_shader_constant_copy
+{
+    unsigned long values[5];
+};
+
+template<>
+inline void cui_buffer_read<s_cui_render_explicit_shader_constant>(
+    unsigned char const ** buffer_ptr,
+    unsigned int * buffer_size,
+    s_cui_render_explicit_shader_constant * out_value)
+{
+    s_cui_render_explicit_shader_constant const * read_ptr = NULL;
+    cui_buffer_get_read_ptr(buffer_ptr, buffer_size, &read_ptr);
+    *reinterpret_cast<s_cui_render_explicit_shader_constant_copy *>(out_value) =
+        *reinterpret_cast<s_cui_render_explicit_shader_constant_copy const *>(read_ptr);
+}
 
 #pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
 

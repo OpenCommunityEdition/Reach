@@ -265,4 +265,19 @@ bool c_static_wchar_string<k_maximum_count>::is_equal(wchar_t const * string, bo
 
 #pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
 
+template<long k_maximum_count>
+struct s_static_wchar_string
+{
+    void set(wchar_t const * string)
+    {
+        ustrnzcpy(m_string, string, k_maximum_count);
+    }
+
+    wchar_t const * get_string(void) const
+    {
+        return m_string;
+    }
+
+    wchar_t m_string[k_maximum_count];
+};
 #endif // __STATIC_WCHAR_STRING_H__

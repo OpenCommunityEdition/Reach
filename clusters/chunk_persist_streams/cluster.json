@@ -1,0 +1,398 @@
+{
+  "cluster": "chunk_persist_streams",
+  "description": "source/omaha/toolbox/chunk_persist_streams.cpp (55 functions, 7,888B .text)",
+  "tus": [
+    "src/source/omaha/toolbox/chunk_persist_streams.cpp"
+  ],
+  "headers": [
+    "src/source/foundation/threadlib/multithreading/datatypes/reference_count.h",
+    "src/source/omaha/toolbox/chunk_persist_streams.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_persist_chunk_writer",
+      "symbol": "??0c_persist_chunk_writer@@QAA@PAVc_persist_stream@@@Z",
+      "rva": "0x833C7A80",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/toolbox/chunk_persist_streams.cpp"
+    },
+    {
+      "name": "1c_persist_chunk_writer",
+      "symbol": "??1c_persist_chunk_writer@@QAA@XZ",
+      "rva": "0x833C7B48",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/toolbox/chunk_persist_streams.cpp"
+    },
+    {
+      "name": "add_chunk@c_persist_chunk_writer",
+      "symbol": "?add_chunk@c_persist_chunk_writer@@QAAPAVc_persist_stream@@KJK@Z",
+      "rva": "0x833C7BC8",
+      "size_bytes": 512,
+      "tu_file": "src/source/omaha/toolbox/chunk_persist_streams.cpp"
+    },
+    {
+      "name": "close_chunk@c_persist_chunk_writer",
+      "symbol": "?close_chunk@c_persist_chunk_writer@@QAAXPAVc_persist_stream@@@Z",
+      "rva": "0x833C7DC8",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/toolbox/chunk_persist_streams.cpp"
+    },
+    {
+      "name": "abort_chunk@c_persist_chunk_writer",
+      "symbol": "?abort_chunk@c_persist_chunk_writer@@QAAXPAVc_persist_stream@@@Z",
+      "rva": "0x833C7E38",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/toolbox/chunk_persist_streams.cpp"
+    },
+    {
+      "name": "add_variable_chunk@c_persist_chunk_writer",
+      "symbol": "?add_variable_chunk@c_persist_chunk_writer@@QAAPAVc_persist_stream@@XZ",
+      "rva": "0x833C7EA8",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/toolbox/chunk_persist_streams.cpp"
+    },
+    {
+      "name": "commit_variable_chunk@c_persist_chunk_writer",
+      "symbol": "?commit_variable_chunk@c_persist_chunk_writer@@QAA_NKJPAVc_persist_stream@@@Z",
+      "rva": "0x833C7F50",
+      "size_bytes": 608,
+      "tu_file": "src/source/omaha/toolbox/chunk_persist_streams.cpp"
+    },
+    {
+      "name": "abort_variable_chunk@c_persist_chunk_writer",
+      "symbol": "?abort_variable_chunk@c_persist_chunk_writer@@QAAXPAVc_persist_stream@@@Z",
+      "rva": "0x833C81B0",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/toolbox/chunk_persist_streams.cpp"
+    },
+    {
+      "name": "restore@c_persist_chunk_reader",
+      "symbol": "?restore@c_persist_chunk_reader@@QAAXPAVc_persist_stream@@@Z",
+      "rva": "0x833C8268",
+      "size_bytes": 376,
+      "tu_file": "src/source/omaha/toolbox/chunk_persist_streams.cpp"
+    },
+    {
+      "name": "1c_bounded_relative_persist_stream",
+      "symbol": "??1c_bounded_relative_persist_stream@@UAA@XZ",
+      "rva": "0x833C83E0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/toolbox/chunk_persist_streams.cpp"
+    },
+    {
+      "name": "1c_relative_persist_stream_base",
+      "symbol": "??1c_relative_persist_stream_base@@UAA@XZ",
+      "rva": "0x833C8408",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/toolbox/chunk_persist_streams.cpp"
+    },
+    {
+      "name": "0c_persist_chunk_iterator",
+      "symbol": "??0c_persist_chunk_iterator@@QAA@PAVc_persist_stream@@@Z",
+      "rva": "0x833C8430",
+      "size_bytes": 288,
+      "tu_file": "src/source/omaha/toolbox/chunk_persist_streams.cpp"
+    },
+    {
+      "name": "0c_persist_chunk_iterator",
+      "symbol": "??0c_persist_chunk_iterator@@QAA@PAVc_persist_stream@@0@Z",
+      "rva": "0x833C8550",
+      "size_bytes": 512,
+      "tu_file": "src/source/omaha/toolbox/chunk_persist_streams.cpp"
+    },
+    {
+      "name": "1c_persist_chunk_iterator",
+      "symbol": "??1c_persist_chunk_iterator@@QAA@XZ",
+      "rva": "0x833C8750",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/toolbox/chunk_persist_streams.cpp"
+    },
+    {
+      "name": "safe_chunk_header_increment",
+      "symbol": "?safe_chunk_header_increment@@YA_NKK@Z",
+      "rva": "0x833C87C8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/toolbox/chunk_persist_streams.cpp"
+    },
+    {
+      "name": "next@c_persist_chunk_iterator",
+      "symbol": "?next@c_persist_chunk_iterator@@QAA_NXZ",
+      "rva": "0x833C8830",
+      "size_bytes": 504,
+      "tu_file": "src/source/omaha/toolbox/chunk_persist_streams.cpp"
+    },
+    {
+      "name": "done@c_persist_chunk_iterator",
+      "symbol": "?done@c_persist_chunk_iterator@@QBA_NXZ",
+      "rva": "0x833C8A28",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/toolbox/chunk_persist_streams.cpp"
+    },
+    {
+      "name": "get_chunk_header@c_persist_chunk_iterator",
+      "symbol": "?get_chunk_header@c_persist_chunk_iterator@@QBAPBUs_persist_chunk_header@@XZ",
+      "rva": "0x833C8A38",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/toolbox/chunk_persist_streams.cpp"
+    },
+    {
+      "name": "acquire_chunk_stream@c_persist_chunk_iterator",
+      "symbol": "?acquire_chunk_stream@c_persist_chunk_iterator@@QAAPAVc_persist_stream@@XZ",
+      "rva": "0x833C8A48",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/toolbox/chunk_persist_streams.cpp"
+    },
+    {
+      "name": "release_chunk_stream@c_persist_chunk_iterator",
+      "symbol": "?release_chunk_stream@c_persist_chunk_iterator@@QAAXXZ",
+      "rva": "0x833C8A80",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/toolbox/chunk_persist_streams.cpp"
+    },
+    {
+      "name": "open_chunk_stream@c_persist_chunk_iterator",
+      "symbol": "?open_chunk_stream@c_persist_chunk_iterator@@QAAXPAV?$c_typed_opaque_data@Vc_bounded_relative_persist_stream@@$0BI@$03@@@Z",
+      "rva": "0x833C8AB0",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/toolbox/chunk_persist_streams.cpp"
+    },
+    {
+      "name": "0c_bounded_relative_persist_stream",
+      "symbol": "??0c_bounded_relative_persist_stream@@QAA@ABV0@@Z",
+      "rva": "0x833C8B50",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/toolbox/chunk_persist_streams.cpp"
+    },
+    {
+      "name": "merged_833C8BA8",
+      "symbol": "merged_833C8BA8",
+      "rva": "0x833C8BA8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/toolbox/chunk_persist_streams.cpp"
+    },
+    {
+      "name": "0c_relative_persist_stream_base",
+      "symbol": "??0c_relative_persist_stream_base@@QAA@ABV0@@Z",
+      "rva": "0x833C8BF0",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/toolbox/chunk_persist_streams.cpp"
+    },
+    {
+      "name": "merged_833C8C68",
+      "symbol": "merged_833C8C68",
+      "rva": "0x833C8C68",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/toolbox/chunk_persist_streams.cpp"
+    },
+    {
+      "name": "0c_simple_persist_stream_base",
+      "symbol": "??0c_simple_persist_stream_base@@QAA@ABV0@@Z",
+      "rva": "0x833C8CB0",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/toolbox/chunk_persist_streams.cpp"
+    },
+    {
+      "name": "merged_833C8D08",
+      "symbol": "merged_833C8D08",
+      "rva": "0x833C8D08",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/toolbox/chunk_persist_streams.cpp"
+    },
+    {
+      "name": "0c_persist_stream",
+      "symbol": "??0c_persist_stream@@QAA@ABV0@@Z",
+      "rva": "0x833C8D50",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/toolbox/chunk_persist_streams.cpp"
+    },
+    {
+      "name": "0c_scoped_variable_chunk",
+      "symbol": "??0c_scoped_variable_chunk@@QAA@PAVc_persist_chunk_writer@@@Z",
+      "rva": "0x833C8D70",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/toolbox/chunk_persist_streams.cpp"
+    },
+    {
+      "name": "1c_scoped_variable_chunk",
+      "symbol": "??1c_scoped_variable_chunk@@QAA@XZ",
+      "rva": "0x833C8E08",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/toolbox/chunk_persist_streams.cpp"
+    },
+    {
+      "name": "create_chunk@c_scoped_variable_chunk",
+      "symbol": "?create_chunk@c_scoped_variable_chunk@@QAA_NXZ",
+      "rva": "0x833C8E68",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/toolbox/chunk_persist_streams.cpp"
+    },
+    {
+      "name": "get_chunk_stream@c_scoped_variable_chunk",
+      "symbol": "?get_chunk_stream@c_scoped_variable_chunk@@QAAPAVc_persist_stream@@XZ",
+      "rva": "0x833C8F08",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/toolbox/chunk_persist_streams.cpp"
+    },
+    {
+      "name": "commit_chunk@c_scoped_variable_chunk",
+      "symbol": "?commit_chunk@c_scoped_variable_chunk@@QAA_NKJ@Z",
+      "rva": "0x833C8F80",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/toolbox/chunk_persist_streams.cpp"
+    },
+    {
+      "name": "0?$c_typed_opaque_data@Vc_unbounded_relative_persist_stream",
+      "symbol": "??0?$c_typed_opaque_data@Vc_unbounded_relative_persist_stream@@$0BI@$03@@QAA@XZ",
+      "rva": "0x833C9038",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/toolbox/chunk_persist_streams.cpp"
+    },
+    {
+      "name": "1?$c_typed_opaque_data@Vc_unbounded_relative_persist_stream",
+      "symbol": "??1?$c_typed_opaque_data@Vc_unbounded_relative_persist_stream@@$0BI@$03@@QAA@XZ",
+      "rva": "0x833C9050",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/toolbox/chunk_persist_streams.cpp"
+    },
+    {
+      "name": "destruct@?$c_typed_opaque_data@Vc_unbounded_relative_persist_stream",
+      "symbol": "?destruct@?$c_typed_opaque_data@Vc_unbounded_relative_persist_stream@@$0BI@$03@@QAAXXZ",
+      "rva": "0x833C9088",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/toolbox/chunk_persist_streams.cpp"
+    },
+    {
+      "name": "0?$c_typed_opaque_data@Vc_bounded_relative_persist_stream",
+      "symbol": "??0?$c_typed_opaque_data@Vc_bounded_relative_persist_stream@@$0BI@$03@@QAA@XZ",
+      "rva": "0x833C9130",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/toolbox/chunk_persist_streams.cpp"
+    },
+    {
+      "name": "1?$c_typed_opaque_data@Vc_bounded_relative_persist_stream",
+      "symbol": "??1?$c_typed_opaque_data@Vc_bounded_relative_persist_stream@@$0BI@$03@@QAA@XZ",
+      "rva": "0x833C9148",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/toolbox/chunk_persist_streams.cpp"
+    },
+    {
+      "name": "destruct@?$c_typed_opaque_data@Vc_bounded_relative_persist_stream",
+      "symbol": "?destruct@?$c_typed_opaque_data@Vc_bounded_relative_persist_stream@@$0BI@$03@@QAAXXZ",
+      "rva": "0x833C9180",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/toolbox/chunk_persist_streams.cpp"
+    },
+    {
+      "name": "get@?$c_typed_opaque_data@Vc_bounded_relative_persist_stream",
+      "symbol": "?get@?$c_typed_opaque_data@Vc_bounded_relative_persist_stream@@$0BI@$03@@QAAPAVc_bounded_relative_persist_stream@@XZ",
+      "rva": "0x833C9228",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/toolbox/chunk_persist_streams.cpp"
+    },
+    {
+      "name": "0?$c_reference_count@E",
+      "symbol": "??0?$c_reference_count@E@@QAA@XZ",
+      "rva": "0x833C92A0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/toolbox/chunk_persist_streams.cpp"
+    },
+    {
+      "name": "1?$c_reference_count@E",
+      "symbol": "??1?$c_reference_count@E@@QAA@XZ",
+      "rva": "0x833C92B8",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/toolbox/chunk_persist_streams.cpp"
+    },
+    {
+      "name": "acquire@?$c_reference_count@E",
+      "symbol": "?acquire@?$c_reference_count@E@@QAAXXZ",
+      "rva": "0x833C9328",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/toolbox/chunk_persist_streams.cpp"
+    },
+    {
+      "name": "release@?$c_reference_count@E",
+      "symbol": "?release@?$c_reference_count@E@@QAAXXZ",
+      "rva": "0x833C9410",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/toolbox/chunk_persist_streams.cpp"
+    },
+    {
+      "name": "unlocked@?$c_reference_count@E",
+      "symbol": "?unlocked@?$c_reference_count@E@@QBA_NXZ",
+      "rva": "0x833C9498",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/toolbox/chunk_persist_streams.cpp"
+    },
+    {
+      "name": "$write_typed@Us_persist_chunk_header",
+      "symbol": "??$write_typed@Us_persist_chunk_header@@@c_persist_stream@@QAA_NPAUs_persist_chunk_header@@J@Z",
+      "rva": "0x833C94B8",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/toolbox/chunk_persist_streams.cpp"
+    },
+    {
+      "name": "$construct@PAVc_persist_stream",
+      "symbol": "??$construct@PAVc_persist_stream@@K@?$c_typed_opaque_data@Vc_unbounded_relative_persist_stream@@$0BI@$03@@QAAPAVc_unbounded_relative_persist_stream@@PAVc_persist_stream@@K@Z",
+      "rva": "0x833C9510",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/toolbox/chunk_persist_streams.cpp"
+    },
+    {
+      "name": "$read_typed@Us_persist_chunk_header",
+      "symbol": "??$read_typed@Us_persist_chunk_header@@@c_persist_stream@@QAA_NPAUs_persist_chunk_header@@J@Z",
+      "rva": "0x833C95E0",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/toolbox/chunk_persist_streams.cpp"
+    },
+    {
+      "name": "$construct@PAVc_persist_stream",
+      "symbol": "??$construct@PAVc_persist_stream@@KH@?$c_typed_opaque_data@Vc_bounded_relative_persist_stream@@$0BI@$03@@QAAPAVc_bounded_relative_persist_stream@@PAVc_persist_stream@@KH@Z",
+      "rva": "0x833C9638",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/toolbox/chunk_persist_streams.cpp"
+    },
+    {
+      "name": "$construct@PAVc_persist_stream",
+      "symbol": "??$construct@PAVc_persist_stream@@KK@?$c_typed_opaque_data@Vc_bounded_relative_persist_stream@@$0BI@$03@@QAAPAVc_bounded_relative_persist_stream@@PAVc_persist_stream@@KK@Z",
+      "rva": "0x833C9710",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/toolbox/chunk_persist_streams.cpp"
+    },
+    {
+      "name": "$construct@Vc_bounded_relative_persist_stream",
+      "symbol": "??$construct@Vc_bounded_relative_persist_stream@@@?$c_typed_opaque_data@Vc_bounded_relative_persist_stream@@$0BI@$03@@QAAPAVc_bounded_relative_persist_stream@@V1@@Z",
+      "rva": "0x833C97E8",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/toolbox/chunk_persist_streams.cpp"
+    },
+    {
+      "name": "get@?$c_opaque_data@Vc_unbounded_relative_persist_stream",
+      "symbol": "?get@?$c_opaque_data@Vc_unbounded_relative_persist_stream@@$0BI@$03@@QAAPAVc_unbounded_relative_persist_stream@@XZ",
+      "rva": "0x833C98C0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/toolbox/chunk_persist_streams.cpp"
+    },
+    {
+      "name": "get@?$c_opaque_data@Vc_bounded_relative_persist_stream",
+      "symbol": "?get@?$c_opaque_data@Vc_bounded_relative_persist_stream@@$0BI@$03@@QAAPAVc_bounded_relative_persist_stream@@XZ",
+      "rva": "0x833C98E0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/toolbox/chunk_persist_streams.cpp"
+    },
+    {
+      "name": "get_bs_definition@?$c_byte_swap_traits@Us_persist_chunk_header",
+      "symbol": "?get_bs_definition@?$c_byte_swap_traits@Us_persist_chunk_header@@@@SAPAUbyte_swap_definition@@XZ",
+      "rva": "0x833C9900",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/toolbox/chunk_persist_streams.cpp"
+    },
+    {
+      "name": "__E?g_bs_definition@?$c_byte_swap_traits@Us_persist_chunk_header",
+      "symbol": "??__E?g_bs_definition@?$c_byte_swap_traits@Us_persist_chunk_header@@@@2PAUbyte_swap_definition@@A@@YAXXZ",
+      "rva": "0x84FC50F0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/toolbox/chunk_persist_streams.cpp"
+    }
+  ]
+}

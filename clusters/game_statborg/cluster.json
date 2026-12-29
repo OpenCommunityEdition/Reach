@@ -1,0 +1,539 @@
+{
+  "cluster": "game_statborg",
+  "description": "source/omaha/game/game_statborg.cpp (75 functions, 17,840B .text)",
+  "tus": [
+    "src/source/omaha/game/game_statborg.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/game/game_engine_scoring.h",
+    "src/source/omaha/game/game_results.h",
+    "src/source/omaha/game/game_statborg.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_game_statborg",
+      "symbol": "??0c_game_statborg@@QAA@XZ",
+      "rva": "0x830E67A0",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/game/game_statborg.cpp"
+    },
+    {
+      "name": "stats_initialize_for_new_map@c_game_statborg",
+      "symbol": "?stats_initialize_for_new_map@c_game_statborg@@QAAXXZ",
+      "rva": "0x830E6858",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/game/game_statborg.cpp"
+    },
+    {
+      "name": "finalized@c_game_statborg",
+      "symbol": "?finalized@c_game_statborg@@QBA_NXZ",
+      "rva": "0x830E6900",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/game/game_statborg.cpp"
+    },
+    {
+      "name": "stats_start@c_game_statborg",
+      "symbol": "?stats_start@c_game_statborg@@QAAXXZ",
+      "rva": "0x830E6910",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/game/game_statborg.cpp"
+    },
+    {
+      "name": "stats_pause@c_game_statborg",
+      "symbol": "?stats_pause@c_game_statborg@@QAAXXZ",
+      "rva": "0x830E69C0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/game/game_statborg.cpp"
+    },
+    {
+      "name": "stats_reset_for_round_switch@c_game_statborg",
+      "symbol": "?stats_reset_for_round_switch@c_game_statborg@@QAAXXZ",
+      "rva": "0x830E69D8",
+      "size_bytes": 864,
+      "tu_file": "src/source/omaha/game/game_statborg.cpp"
+    },
+    {
+      "name": "stats_promote_to_authority@c_game_statborg",
+      "symbol": "?stats_promote_to_authority@c_game_statborg@@QAAXPBUs_game_statborg_game_results_snapshot@@W4e_game_engine_restoration_type@@@Z",
+      "rva": "0x830E6D38",
+      "size_bytes": 1504,
+      "tu_file": "src/source/omaha/game/game_statborg.cpp"
+    },
+    {
+      "name": "stats_finalize_for_game_end@c_game_statborg",
+      "symbol": "?stats_finalize_for_game_end@c_game_statborg@@QAAXXZ",
+      "rva": "0x830E7318",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/game/game_statborg.cpp"
+    },
+    {
+      "name": "build_statborg_baseline@c_game_statborg",
+      "symbol": "?build_statborg_baseline@c_game_statborg@@SAXJJPAX@Z",
+      "rva": "0x830E7330",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/game_statborg.cpp"
+    },
+    {
+      "name": "build_statborg_update@c_game_statborg",
+      "symbol": "?build_statborg_update@c_game_statborg@@QAAXJPAV?$c_flags@J_K$0EA@Us_default_enum_string_resolver@@@@JPAX@Z",
+      "rva": "0x830E7370",
+      "size_bytes": 368,
+      "tu_file": "src/source/omaha/game/game_statborg.cpp"
+    },
+    {
+      "name": "apply_statborg_update@c_game_statborg",
+      "symbol": "?apply_statborg_update@c_game_statborg@@QAA_NJV?$c_flags@J_K$0EA@Us_default_enum_string_resolver@@@@JPBX@Z",
+      "rva": "0x830E74E0",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/game/game_statborg.cpp"
+    },
+    {
+      "name": "reset_player_stat@c_game_statborg",
+      "symbol": "?reset_player_stat@c_game_statborg@@QAAXJW4e_statborg_entry@@@Z",
+      "rva": "0x830E75E8",
+      "size_bytes": 328,
+      "tu_file": "src/source/omaha/game/game_statborg.cpp"
+    },
+    {
+      "name": "player_stat_max_candidate@c_game_statborg",
+      "symbol": "?player_stat_max_candidate@c_game_statborg@@QAAXJW4e_statborg_entry@@F_N@Z",
+      "rva": "0x830E7730",
+      "size_bytes": 696,
+      "tu_file": "src/source/omaha/game/game_statborg.cpp"
+    },
+    {
+      "name": "adjust_player_stat@c_game_statborg",
+      "symbol": "?adjust_player_stat@c_game_statborg@@QAAXJW4e_statborg_entry@@FJ_N@Z",
+      "rva": "0x830E79E8",
+      "size_bytes": 848,
+      "tu_file": "src/source/omaha/game/game_statborg.cpp"
+    },
+    {
+      "name": "get_player_stat@c_game_statborg",
+      "symbol": "?get_player_stat@c_game_statborg@@QAAFJW4e_statborg_entry@@@Z",
+      "rva": "0x830E7D38",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/game/game_statborg.cpp"
+    },
+    {
+      "name": "set_player_stat@c_game_statborg",
+      "symbol": "?set_player_stat@c_game_statborg@@AAAXJW4e_statborg_entry@@F@Z",
+      "rva": "0x830E7E38",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/game/game_statborg.cpp"
+    },
+    {
+      "name": "reset_team_stat@c_game_statborg",
+      "symbol": "?reset_team_stat@c_game_statborg@@QAAXW4e_multiplayer_team@@W4e_statborg_entry@@@Z",
+      "rva": "0x830E7F40",
+      "size_bytes": 320,
+      "tu_file": "src/source/omaha/game/game_statborg.cpp"
+    },
+    {
+      "name": "team_stat_max_candidate@c_game_statborg",
+      "symbol": "?team_stat_max_candidate@c_game_statborg@@QAAXW4e_multiplayer_team@@W4e_statborg_entry@@F@Z",
+      "rva": "0x830E8080",
+      "size_bytes": 496,
+      "tu_file": "src/source/omaha/game/game_statborg.cpp"
+    },
+    {
+      "name": "adjust_team_stat@c_game_statborg",
+      "symbol": "?adjust_team_stat@c_game_statborg@@QAAXW4e_multiplayer_team@@W4e_statborg_entry@@FJ@Z",
+      "rva": "0x830E8270",
+      "size_bytes": 688,
+      "tu_file": "src/source/omaha/game/game_statborg.cpp"
+    },
+    {
+      "name": "get_team_stat@c_game_statborg",
+      "symbol": "?get_team_stat@c_game_statborg@@QAAFW4e_multiplayer_team@@W4e_statborg_entry@@@Z",
+      "rva": "0x830E8520",
+      "size_bytes": 248,
+      "tu_file": "src/source/omaha/game/game_statborg.cpp"
+    },
+    {
+      "name": "set_team_stat@c_game_statborg",
+      "symbol": "?set_team_stat@c_game_statborg@@AAAXJW4e_statborg_entry@@F@Z",
+      "rva": "0x830E8618",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/game/game_statborg.cpp"
+    },
+    {
+      "name": "get_common_stats@c_game_statborg",
+      "symbol": "?get_common_stats@c_game_statborg@@AAAPAUs_game_statborg_common_stats@@J@Z",
+      "rva": "0x830E8718",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/game/game_statborg.cpp"
+    },
+    {
+      "name": "get_statborg_index_from_player_index@c_game_statborg",
+      "symbol": "?get_statborg_index_from_player_index@c_game_statborg@@AAAJJ@Z",
+      "rva": "0x830E8828",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/game/game_statborg.cpp"
+    },
+    {
+      "name": "get_statborg_index_from_team_index@c_game_statborg",
+      "symbol": "?get_statborg_index_from_team_index@c_game_statborg@@AAAJJ@Z",
+      "rva": "0x830E88C0",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/game/game_statborg.cpp"
+    },
+    {
+      "name": "get_absolute_player_index_from_statborg_index@c_game_statborg",
+      "symbol": "?get_absolute_player_index_from_statborg_index@c_game_statborg@@AAAJJ@Z",
+      "rva": "0x830E8950",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/game/game_statborg.cpp"
+    },
+    {
+      "name": "get_team_index_from_statborg_index@c_game_statborg",
+      "symbol": "?get_team_index_from_statborg_index@c_game_statborg@@AAAJJ@Z",
+      "rva": "0x830E89D0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/game_statborg.cpp"
+    },
+    {
+      "name": "is_player_index@c_game_statborg",
+      "symbol": "?is_player_index@c_game_statborg@@AAA_NJ@Z",
+      "rva": "0x830E8A58",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/game_statborg.cpp"
+    },
+    {
+      "name": "is_team_index@c_game_statborg",
+      "symbol": "?is_team_index@c_game_statborg@@AAA_NJ@Z",
+      "rva": "0x830E8A98",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/game_statborg.cpp"
+    },
+    {
+      "name": "get_player_final_score@c_game_statborg",
+      "symbol": "?get_player_final_score@c_game_statborg@@QAAFJ@Z",
+      "rva": "0x830E8AD8",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/game/game_statborg.cpp"
+    },
+    {
+      "name": "get_team_final_score@c_game_statborg",
+      "symbol": "?get_team_final_score@c_game_statborg@@QAAFW4e_multiplayer_team@@@Z",
+      "rva": "0x830E8BD8",
+      "size_bytes": 248,
+      "tu_file": "src/source/omaha/game/game_statborg.cpp"
+    },
+    {
+      "name": "player_added@c_game_statborg",
+      "symbol": "?player_added@c_game_statborg@@QAAXJ@Z",
+      "rva": "0x830E8CD0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/game_statborg.cpp"
+    },
+    {
+      "name": "player_left@c_game_statborg",
+      "symbol": "?player_left@c_game_statborg@@SAXJ@Z",
+      "rva": "0x830E8D10",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/game/game_statborg.cpp"
+    },
+    {
+      "name": "player_rejoined@c_game_statborg",
+      "symbol": "?player_rejoined@c_game_statborg@@SAXJ@Z",
+      "rva": "0x830E8D18",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/game/game_statborg.cpp"
+    },
+    {
+      "name": "player_deleted@c_game_statborg",
+      "symbol": "?player_deleted@c_game_statborg@@SAXJ@Z",
+      "rva": "0x830E8D20",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/game/game_statborg.cpp"
+    },
+    {
+      "name": "player_changed_indices@c_game_statborg",
+      "symbol": "?player_changed_indices@c_game_statborg@@SAXJJ@Z",
+      "rva": "0x830E8D28",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/game/game_statborg.cpp"
+    },
+    {
+      "name": "player_indices_swapped@c_game_statborg",
+      "symbol": "?player_indices_swapped@c_game_statborg@@QAAXJJ@Z",
+      "rva": "0x830E8D38",
+      "size_bytes": 432,
+      "tu_file": "src/source/omaha/game/game_statborg.cpp"
+    },
+    {
+      "name": "player_changed_teams@c_game_statborg",
+      "symbol": "?player_changed_teams@c_game_statborg@@QAAXJFF@Z",
+      "rva": "0x830E8EE8",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/game/game_statborg.cpp"
+    },
+    {
+      "name": "clear_player_stats@c_game_statborg",
+      "symbol": "?clear_player_stats@c_game_statborg@@QAAXJ@Z",
+      "rva": "0x830E8F38",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/game/game_statborg.cpp"
+    },
+    {
+      "name": "handle_incident@c_game_statborg",
+      "symbol": "?handle_incident@c_game_statborg@@QAAXJJJ@Z",
+      "rva": "0x830E9018",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/game/game_statborg.cpp"
+    },
+    {
+      "name": "record_damage@c_game_statborg",
+      "symbol": "?record_damage@c_game_statborg@@QAAXJMJJW4e_multiplayer_team@@@Z",
+      "rva": "0x830E90C0",
+      "size_bytes": 352,
+      "tu_file": "src/source/omaha/game/game_statborg.cpp"
+    },
+    {
+      "name": "record_player_kill@c_game_statborg",
+      "symbol": "?record_player_kill@c_game_statborg@@AAAXJ@Z",
+      "rva": "0x830E9220",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/game/game_statborg.cpp"
+    },
+    {
+      "name": "record_player_death@c_game_statborg",
+      "symbol": "?record_player_death@c_game_statborg@@AAAXJ@Z",
+      "rva": "0x830E92D0",
+      "size_bytes": 880,
+      "tu_file": "src/source/omaha/game/game_statborg.cpp"
+    },
+    {
+      "name": "record_player_assist@c_game_statborg",
+      "symbol": "?record_player_assist@c_game_statborg@@AAAXJ@Z",
+      "rva": "0x830E9640",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/game/game_statborg.cpp"
+    },
+    {
+      "name": "record_player_spawn@c_game_statborg",
+      "symbol": "?record_player_spawn@c_game_statborg@@QAAXJJM@Z",
+      "rva": "0x830E9750",
+      "size_bytes": 448,
+      "tu_file": "src/source/omaha/game/game_statborg.cpp"
+    },
+    {
+      "name": "reset_spawn_profiler@c_game_statborg",
+      "symbol": "?reset_spawn_profiler@c_game_statborg@@AAAXXZ",
+      "rva": "0x830E9910",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/game/game_statborg.cpp"
+    },
+    {
+      "name": "build_game_results_snapshot@c_game_statborg",
+      "symbol": "?build_game_results_snapshot@c_game_statborg@@QBAXPAUs_game_statborg_game_results_snapshot@@@Z",
+      "rva": "0x830E99F8",
+      "size_bytes": 840,
+      "tu_file": "src/source/omaha/game/game_statborg.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@Us_game_statborg_game_results_player_snapshot",
+      "symbol": "??$?AJ@?$s_static_array@Us_game_statborg_game_results_player_snapshot@@$0BA@@@QBAABUs_game_statborg_game_results_player_snapshot@@J@Z",
+      "rva": "0x830E9D40",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/game_statborg.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@F$02",
+      "symbol": "??$?AJ@?$s_static_array@F$02@@QBAABFJ@Z",
+      "rva": "0x830E9DC8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/game_statborg.cpp"
+    },
+    {
+      "name": "$?AW4e_multiplayer_team",
+      "symbol": "??$?AW4e_multiplayer_team@@@?$s_static_array@Us_game_statborg_game_results_team_snapshot@@$0BA@@@QBAABUs_game_statborg_game_results_team_snapshot@@W4e_multiplayer_team@@@Z",
+      "rva": "0x830E9E50",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/game_statborg.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@Us_game_statborg_game_results_player_snapshot",
+      "symbol": "??$?AJ@?$s_static_array@Us_game_statborg_game_results_player_snapshot@@$0BA@@@QAAAAUs_game_statborg_game_results_player_snapshot@@J@Z",
+      "rva": "0x830E9ED8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/game_statborg.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@F$02",
+      "symbol": "??$?AJ@?$s_static_array@F$02@@QAAAAFJ@Z",
+      "rva": "0x830E9F60",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/game_statborg.cpp"
+    },
+    {
+      "name": "$?AW4e_multiplayer_team",
+      "symbol": "??$?AW4e_multiplayer_team@@@?$s_static_array@Us_game_statborg_game_results_team_snapshot@@$0BA@@@QAAAAUs_game_statborg_game_results_team_snapshot@@W4e_multiplayer_team@@@Z",
+      "rva": "0x830E9FE8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/game_statborg.cpp"
+    },
+    {
+      "name": "$valid@J@?$s_static_array@Us_game_statborg_game_results_player_snapshot",
+      "symbol": "??$valid@J@?$s_static_array@Us_game_statborg_game_results_player_snapshot@@$0BA@@@SA_NJ@Z",
+      "rva": "0x830EA070",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/game_statborg.cpp"
+    },
+    {
+      "name": "$valid@J@?$s_static_array@F$02",
+      "symbol": "??$valid@J@?$s_static_array@F$02@@SA_NJ@Z",
+      "rva": "0x830EA0B0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/game_statborg.cpp"
+    },
+    {
+      "name": "$valid@W4e_multiplayer_team",
+      "symbol": "??$valid@W4e_multiplayer_team@@@?$s_static_array@Us_game_statborg_game_results_team_snapshot@@$0BA@@@SA_NW4e_multiplayer_team@@@Z",
+      "rva": "0x830EA0F0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/game_statborg.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84F76E48",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/game_statborg.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84F76E78",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/game/game_statborg.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84F76F18",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/game_statborg.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84F76F48",
+      "size_bytes": 480,
+      "tu_file": "src/source/omaha/game/game_statborg.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84F77128",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/game/game_statborg.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84F77140",
+      "size_bytes": 896,
+      "tu_file": "src/source/omaha/game/game_statborg.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84F774C0",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/game/game_statborg.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84F775F0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/game/game_statborg.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84F77608",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/game/game_statborg.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84F77678",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/game/game_statborg.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84F77740",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/game_statborg.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84F77780",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/game_statborg.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84F777B0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/game_statborg.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84F777E0",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/game/game_statborg.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x84F77948",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/game_statborg.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x84F77978",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/game_statborg.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x84F779A8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/game_statborg.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x84F779D8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/game_statborg.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x84F77A08",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/game_statborg.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x84F77A38",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/game_statborg.cpp"
+    }
+  ]
+}

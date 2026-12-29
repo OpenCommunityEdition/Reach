@@ -214,6 +214,8 @@ public:
     static short_rectangle2d const * get_last_viewport(void);
     static void restore_last_scissor_rect(void);
     static void end_high_quality_blend(void);
+    static float get_current_exposure(void);
+    static float get_alpha_multiplier(void);
 
     static bool m_use_floating_point_z_buffer;
     static float g_shadow_generate_slope_depth_bias_override;

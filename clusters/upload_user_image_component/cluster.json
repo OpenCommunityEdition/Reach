@@ -1,0 +1,423 @@
+{
+  "cluster": "upload_user_image_component",
+  "description": "source/omaha/interface/components/upload_user_image_component.cpp (58 functions, 10,600B .text)",
+  "tus": [
+    "src/source/omaha/interface/components/upload_user_image_component.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/async/async_helpers.h",
+    "src/source/omaha/interface/c_player_profile.h",
+    "src/source/omaha/interface/components/upload_user_image_component.h",
+    "src/source/omaha/interface/jpeg/jpeg_argb_image.h",
+    "src/source/omaha/interface/widgets/user_image_widget.h",
+    "src/source/omaha/networking/online/files/online_file_transfer.h"
+  ],
+  "functions": [
+    {
+      "name": "submit@c_write_file_async@c_upload_user_image_component",
+      "symbol": "?submit@c_write_file_async@c_upload_user_image_component@@SA_NPAV12@PAUs_file_reference@@PBVc_custom_bitmap_ptr@@PAVc_synchronized_int32@@PAV?$c_async_task@W4e_async_pending_bool@@@@@Z",
+      "rva": "0x84BA3E90",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/upload_user_image_component.cpp"
+    },
+    {
+      "name": "update@c_write_file_async@c_upload_user_image_component",
+      "symbol": "?update@c_write_file_async@c_upload_user_image_component@@QAA?AW4e_async_pending_bool@@PAUs_file_reference@@PBVc_custom_bitmap_ptr@@PAVc_synchronized_int32@@@Z",
+      "rva": "0x84BA3F18",
+      "size_bytes": 568,
+      "tu_file": "src/source/omaha/interface/components/upload_user_image_component.cpp"
+    },
+    {
+      "name": "switch_state@c_write_file_async@c_upload_user_image_component",
+      "symbol": "?switch_state@c_write_file_async@c_upload_user_image_component@@AAAXW4e_state@12@@Z",
+      "rva": "0x84BA4150",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/upload_user_image_component.cpp"
+    },
+    {
+      "name": "create_or_open@c_write_file_async@c_upload_user_image_component",
+      "symbol": "?create_or_open@c_write_file_async@c_upload_user_image_component@@AAA?AW4e_async_pending_bool@@PAUs_file_reference@@@Z",
+      "rva": "0x84BA4168",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/components/upload_user_image_component.cpp"
+    },
+    {
+      "name": "write_start@c_write_file_async@c_upload_user_image_component",
+      "symbol": "?write_start@c_write_file_async@c_upload_user_image_component@@AAAXPBVc_custom_bitmap_ptr@@@Z",
+      "rva": "0x84BA4230",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/interface/components/upload_user_image_component.cpp"
+    },
+    {
+      "name": "0s_user_image_chunk",
+      "symbol": "??0s_user_image_chunk@@QAA@GGG@Z",
+      "rva": "0x84BA4310",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/interface/components/upload_user_image_component.cpp"
+    },
+    {
+      "name": "write_block@c_write_file_async@c_upload_user_image_component",
+      "symbol": "?write_block@c_write_file_async@c_upload_user_image_component@@AAAXPBVc_custom_bitmap_ptr@@@Z",
+      "rva": "0x84BA43B0",
+      "size_bytes": 448,
+      "tu_file": "src/source/omaha/interface/components/upload_user_image_component.cpp"
+    },
+    {
+      "name": "get_size_in_bytes@s_jpeg_argb_image",
+      "symbol": "?get_size_in_bytes@s_jpeg_argb_image@@QAAJXZ",
+      "rva": "0x84BA4570",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/upload_user_image_component.cpp"
+    },
+    {
+      "name": "abgr_to_argb",
+      "symbol": "?abgr_to_argb@@YAKK@Z",
+      "rva": "0x84BA45A0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/upload_user_image_component.cpp"
+    },
+    {
+      "name": "argb_to_rgba",
+      "symbol": "?argb_to_rgba@@YAKK@Z",
+      "rva": "0x84BA45D8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/upload_user_image_component.cpp"
+    },
+    {
+      "name": "write_end@c_write_file_async@c_upload_user_image_component",
+      "symbol": "?write_end@c_write_file_async@c_upload_user_image_component@@AAAXXZ",
+      "rva": "0x84BA4600",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/interface/components/upload_user_image_component.cpp"
+    },
+    {
+      "name": "close_and_delete@c_write_file_async@c_upload_user_image_component",
+      "symbol": "?close_and_delete@c_write_file_async@c_upload_user_image_component@@AAAXPAUs_file_reference@@@Z",
+      "rva": "0x84BA4678",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/upload_user_image_component.cpp"
+    },
+    {
+      "name": "flush_and_close@c_write_file_async@c_upload_user_image_component",
+      "symbol": "?flush_and_close@c_write_file_async@c_upload_user_image_component@@AAAXPAUs_file_reference@@@Z",
+      "rva": "0x84BA46B0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/upload_user_image_component.cpp"
+    },
+    {
+      "name": "0c_upload_user_image_component",
+      "symbol": "??0c_upload_user_image_component@@QAA@XZ",
+      "rva": "0x84BA46F0",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/interface/components/upload_user_image_component.cpp"
+    },
+    {
+      "name": "0c_write_file_async@c_upload_user_image_component",
+      "symbol": "??0c_write_file_async@c_upload_user_image_component@@QAA@XZ",
+      "rva": "0x84BA47C0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/upload_user_image_component.cpp"
+    },
+    {
+      "name": "merged_84BA4808",
+      "symbol": "merged_84BA4808",
+      "rva": "0x84BA4808",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/upload_user_image_component.cpp"
+    },
+    {
+      "name": "0c_upload_user_image_component",
+      "symbol": "??0c_upload_user_image_component@@QAA@ABV0@@Z",
+      "rva": "0x84BA4850",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/components/upload_user_image_component.cpp"
+    },
+    {
+      "name": "1c_upload_user_image_component",
+      "symbol": "??1c_upload_user_image_component@@UAA@XZ",
+      "rva": "0x84BA4918",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/interface/components/upload_user_image_component.cpp"
+    },
+    {
+      "name": "do_update@c_upload_user_image_component",
+      "symbol": "?do_update@c_upload_user_image_component@@MAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x84BA49C0",
+      "size_bytes": 1008,
+      "tu_file": "src/source/omaha/interface/components/upload_user_image_component.cpp"
+    },
+    {
+      "name": "reset@c_custom_bitmap_ptr",
+      "symbol": "?reset@c_custom_bitmap_ptr@@QAAXXZ",
+      "rva": "0x84BA4DB0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/upload_user_image_component.cpp"
+    },
+    {
+      "name": "release_image@c_user_image_widget",
+      "symbol": "?release_image@c_user_image_widget@@QAAXXZ",
+      "rva": "0x84BA4DF8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/upload_user_image_component.cpp"
+    },
+    {
+      "name": "set_delete_upload_source_file@c_online_file_transfer",
+      "symbol": "?set_delete_upload_source_file@c_online_file_transfer@@QAAX_N@Z",
+      "rva": "0x84BA4E28",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/components/upload_user_image_component.cpp"
+    },
+    {
+      "name": "do_handle_event@c_upload_user_image_component",
+      "symbol": "?do_handle_event@c_upload_user_image_component@@MAAXPAVc_cui_update_context@@PAVc_event_component@@@Z",
+      "rva": "0x84BA4EB8",
+      "size_bytes": 1184,
+      "tu_file": "src/source/omaha/interface/components/upload_user_image_component.cpp"
+    },
+    {
+      "name": "get_image@c_user_image_widget",
+      "symbol": "?get_image@c_user_image_widget@@QBAABVc_custom_bitmap_ptr@@XZ",
+      "rva": "0x84BA5358",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/upload_user_image_component.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_upload_user_image_component",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_upload_user_image_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84BA5368",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/upload_user_image_component.cpp"
+    },
+    {
+      "name": "set@?$c_flags_no_init@W4e_flag@s_online_file_transfer_types",
+      "symbol": "?set@?$c_flags_no_init@W4e_flag@s_online_file_transfer_types@@E$00Us_default_enum_string_resolver@@@@QAAXW4e_flag@s_online_file_transfer_types@@_N@Z",
+      "rva": "0x84BA5378",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/interface/components/upload_user_image_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_upload_user_image_component",
+      "symbol": "??$cui_component_create@Vc_upload_user_image_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84BA5450",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/components/upload_user_image_component.cpp"
+    },
+    {
+      "name": "$cui_component_clone@Vc_upload_user_image_component",
+      "symbol": "??$cui_component_clone@Vc_upload_user_image_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84BA54B0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/upload_user_image_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_upload_user_image_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_upload_user_image_component@@PAVc_user_image_widget@@$1?get_user_image_widget@1@QBAPAV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84BA5518",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/upload_user_image_component.cpp"
+    },
+    {
+      "name": "get_user_image_widget@c_upload_user_image_component",
+      "symbol": "?get_user_image_widget@c_upload_user_image_component@@QBAPAVc_user_image_widget@@XZ",
+      "rva": "0x84BA5560",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/upload_user_image_component.cpp"
+    },
+    {
+      "name": "cui_property_value_set",
+      "symbol": "?cui_property_value_set@@YAXPAUs_cui_property_value@@PAVc_user_image_widget@@@Z",
+      "rva": "0x84BA5570",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/upload_user_image_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_upload_user_image_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_upload_user_image_component@@PAVc_user_image_widget@@$1?set_user_image_widget@1@QAAXPAV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84BA55F8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/upload_user_image_component.cpp"
+    },
+    {
+      "name": "set_user_image_widget@c_upload_user_image_component",
+      "symbol": "?set_user_image_widget@c_upload_user_image_component@@QAAXPAVc_user_image_widget@@@Z",
+      "rva": "0x84BA5660",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/upload_user_image_component.cpp"
+    },
+    {
+      "name": "cui_property_value_get",
+      "symbol": "?cui_property_value_get@@YA_NPBUs_cui_property_value@@PAPAVc_user_image_widget@@@Z",
+      "rva": "0x84BA5678",
+      "size_bytes": 296,
+      "tu_file": "src/source/omaha/interface/components/upload_user_image_component.cpp"
+    },
+    {
+      "name": "$cui_dynamic_cast@PAVc_user_image_widget",
+      "symbol": "??$cui_dynamic_cast@PAVc_user_image_widget@@@@YAPAVc_user_image_widget@@PAVc_cui_component@@@Z",
+      "rva": "0x84BA57A0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/upload_user_image_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_upload_user_image_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_upload_user_image_component@@PAVc_input_event_component@@$1?get_result_event_component@1@QBA_NPAPAV2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84BA57C8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/upload_user_image_component.cpp"
+    },
+    {
+      "name": "get_result_event_component@c_upload_user_image_component",
+      "symbol": "?get_result_event_component@c_upload_user_image_component@@QBA_NPAPAVc_input_event_component@@@Z",
+      "rva": "0x84BA5830",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/interface/components/upload_user_image_component.cpp"
+    },
+    {
+      "name": "$async_function_make@W4e_async_pending_bool",
+      "symbol": "??$async_function_make@W4e_async_pending_bool@@Vc_write_file_async@c_upload_user_image_component@@PAUs_file_reference@@PBVc_custom_bitmap_ptr@@PAVc_synchronized_int32@@PAU4@PBV5@PAV6@@@YA?AV?$c_async_member_function3@W4e_async_pending_bool@@P8c_write_file_async@c_upload_user_image_component@@AA?AW41@PAUs_file_reference@@PBVc_custom_bitmap_ptr@@PAVc_synchronized_int32@@@ZV23@PAU4@PBV5@PAV6@@@P8c_write_file_async@c_upload_user_image_component@@AA?AW4e_async_pending_bool@@PAUs_file_reference@@PBVc_custom_bitmap_ptr@@PAVc_synchronized_int32@@@ZPAV12@012@Z",
+      "rva": "0x84BA58E8",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/interface/components/upload_user_image_component.cpp"
+    },
+    {
+      "name": "$async_function_submit@W4e_async_pending_bool",
+      "symbol": "??$async_function_submit@W4e_async_pending_bool@@V?$c_async_member_function3@W4e_async_pending_bool@@P8c_write_file_async@c_upload_user_image_component@@AA?AW41@PAUs_file_reference@@PBVc_custom_bitmap_ptr@@PAVc_synchronized_int32@@@ZV23@PAU4@PBV5@PAV6@@@@@YA_NABV?$c_async_member_function3@W4e_async_pending_bool@@P8c_write_file_async@c_upload_user_image_component@@AA?AW41@PAUs_file_reference@@PBVc_custom_bitmap_ptr@@PAVc_synchronized_int32@@@ZV23@PAU4@PBV5@PAV6@@@JJPAV?$c_async_task@W4e_async_pending_bool@@@@@Z",
+      "rva": "0x84BA5940",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/upload_user_image_component.cpp"
+    },
+    {
+      "name": "cast@?$s_cui_dynamic_cast@PAVc_user_image_widget",
+      "symbol": "?cast@?$s_cui_dynamic_cast@PAVc_user_image_widget@@@@SAPAVc_user_image_widget@@PAVc_cui_component@@@Z",
+      "rva": "0x84BA5980",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/components/upload_user_image_component.cpp"
+    },
+    {
+      "name": "0?$c_async_member_function3@W4e_async_pending_bool",
+      "symbol": "??0?$c_async_member_function3@W4e_async_pending_bool@@P8c_write_file_async@c_upload_user_image_component@@AA?AW41@PAUs_file_reference@@PBVc_custom_bitmap_ptr@@PAVc_synchronized_int32@@@ZV23@PAU4@PBV5@PAV6@@@QAA@P8c_write_file_async@c_upload_user_image_component@@AA?AW4e_async_pending_bool@@PAUs_file_reference@@PBVc_custom_bitmap_ptr@@PAVc_synchronized_int32@@@ZPAV12@012@Z",
+      "rva": "0x84BA59E0",
+      "size_bytes": 280,
+      "tu_file": "src/source/omaha/interface/components/upload_user_image_component.cpp"
+    },
+    {
+      "name": "$submit@W4e_async_pending_bool",
+      "symbol": "??$submit@W4e_async_pending_bool@@V?$c_async_member_function3@W4e_async_pending_bool@@P8c_write_file_async@c_upload_user_image_component@@AA?AW41@PAUs_file_reference@@PBVc_custom_bitmap_ptr@@PAVc_synchronized_int32@@@ZV23@PAU4@PBV5@PAV6@@@@s_async_task_functions@@SA_NABV?$c_async_member_function3@W4e_async_pending_bool@@P8c_write_file_async@c_upload_user_image_component@@AA?AW41@PAUs_file_reference@@PBVc_custom_bitmap_ptr@@PAVc_synchronized_int32@@@ZV23@PAU4@PBV5@PAV6@@@JJPAV?$c_async_task@W4e_async_pending_bool@@@@@Z",
+      "rva": "0x84BA5AF8",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/interface/components/upload_user_image_component.cpp"
+    },
+    {
+      "name": "callback@?$s_async_callback_context@W4e_async_pending_bool",
+      "symbol": "?callback@?$s_async_callback_context@W4e_async_pending_bool@@V?$c_async_member_function3@W4e_async_pending_bool@@P8c_write_file_async@c_upload_user_image_component@@AA?AW41@PAUs_file_reference@@PBVc_custom_bitmap_ptr@@PAVc_synchronized_int32@@@ZV23@PAU4@PBV5@PAV6@@@@@SA?AW4e_async_completion@@PAX@Z",
+      "rva": "0x84BA5C28",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/interface/components/upload_user_image_component.cpp"
+    },
+    {
+      "name": "0?$s_async_callback_context@W4e_async_pending_bool",
+      "symbol": "??0?$s_async_callback_context@W4e_async_pending_bool@@V?$c_async_member_function3@W4e_async_pending_bool@@P8c_write_file_async@c_upload_user_image_component@@AA?AW41@PAUs_file_reference@@PBVc_custom_bitmap_ptr@@PAVc_synchronized_int32@@@ZV23@PAU4@PBV5@PAV6@@@@@QAA@PAV?$c_async_task@W4e_async_pending_bool@@@@ABV?$c_async_member_function3@W4e_async_pending_bool@@P8c_write_file_async@c_upload_user_image_component@@AA?AW41@PAUs_file_reference@@PBVc_custom_bitmap_ptr@@PAVc_synchronized_int32@@@ZV23@PAU4@PBV5@PAV6@@@@Z",
+      "rva": "0x84BA5C80",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/interface/components/upload_user_image_component.cpp"
+    },
+    {
+      "name": "$async_task_add@U?$s_async_callback_context@W4e_async_pending_bool",
+      "symbol": "??$async_task_add@U?$s_async_callback_context@W4e_async_pending_bool@@V?$c_async_member_function3@W4e_async_pending_bool@@P8c_write_file_async@c_upload_user_image_component@@AA?AW41@PAUs_file_reference@@PBVc_custom_bitmap_ptr@@PAVc_synchronized_int32@@@ZV23@PAU4@PBV5@PAV6@@@@@@@YA?AUs_async_task_id@@JPBU?$s_async_callback_context@W4e_async_pending_bool@@V?$c_async_member_function3@W4e_async_pending_bool@@P8c_write_file_async@c_upload_user_image_component@@AA?AW41@PAUs_file_reference@@PBVc_custom_bitmap_ptr@@PAVc_synchronized_int32@@@ZV23@PAU4@PBV5@PAV6@@@@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@@Z",
+      "rva": "0x84BA5CF8",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/interface/components/upload_user_image_component.cpp"
+    },
+    {
+      "name": "R?$c_async_member_function3@W4e_async_pending_bool",
+      "symbol": "??R?$c_async_member_function3@W4e_async_pending_bool@@P8c_write_file_async@c_upload_user_image_component@@AA?AW41@PAUs_file_reference@@PBVc_custom_bitmap_ptr@@PAVc_synchronized_int32@@@ZV23@PAU4@PBV5@PAV6@@@QAA?AW4e_async_pending_bool@@XZ",
+      "rva": "0x84BA5D50",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/components/upload_user_image_component.cpp"
+    },
+    {
+      "name": "$async_task_add_ex@U?$s_async_callback_context@W4e_async_pending_bool",
+      "symbol": "??$async_task_add_ex@U?$s_async_callback_context@W4e_async_pending_bool@@V?$c_async_member_function3@W4e_async_pending_bool@@P8c_write_file_async@c_upload_user_image_component@@AA?AW41@PAUs_file_reference@@PBVc_custom_bitmap_ptr@@PAVc_synchronized_int32@@@ZV23@PAU4@PBV5@PAV6@@@@@@@YA?AUs_async_task_id@@JPBU?$s_async_callback_context@W4e_async_pending_bool@@V?$c_async_member_function3@W4e_async_pending_bool@@P8c_write_file_async@c_upload_user_image_component@@AA?AW41@PAUs_file_reference@@PBVc_custom_bitmap_ptr@@PAVc_synchronized_int32@@@ZV23@PAU4@PBV5@PAV6@@@@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@W4e_async_block_if_full@@@Z",
+      "rva": "0x84BA5DA0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/upload_user_image_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x850EFFB8",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/interface/components/upload_user_image_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x850F0058",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/upload_user_image_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x850F0088",
+      "size_bytes": 480,
+      "tu_file": "src/source/omaha/interface/components/upload_user_image_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x850F0268",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/upload_user_image_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x850F0280",
+      "size_bytes": 896,
+      "tu_file": "src/source/omaha/interface/components/upload_user_image_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x850F0600",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/interface/components/upload_user_image_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x850F0730",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/upload_user_image_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x850F0748",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/upload_user_image_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x850F07B8",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/components/upload_user_image_component.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x850F0880",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/interface/components/upload_user_image_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_upload_user_image_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_upload_user_image_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x850F0960",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/upload_user_image_component.cpp"
+    }
+  ]
+}

@@ -126,6 +126,14 @@ public:
     bool is_ready(void) const;
     unsigned int get_width(void) const;
     unsigned int get_height(void) const;
+    c_rasterizer_texture_ref get_texture_ref(void) const
+    {
+        return m_texture_ref;
+    }
+    D3DTexture * get_texture(void)
+    {
+        return &m_texture;
+    }
 
 private:
     void acquire(void);
@@ -217,6 +225,46 @@ inline c_custom_bitmap_key::c_custom_bitmap_key(c_custom_bitmap_source const & s
 inline c_custom_bitmap * custom_bitmap_allocate(c_custom_bitmap_key const & key)
 {
     return custom_bitmap_allocate(key, key.get_size());
+}
+
+inline unsigned int c_custom_bitmap_size::get_width(void) const
+{
+    return m_width;
+}
+
+inline unsigned int c_custom_bitmap_size::get_height(void) const
+{
+    return m_height;
+}
+
+inline unsigned int c_custom_bitmap_key::get_width(void) const
+{
+    return m_size.get_width();
+}
+
+inline unsigned int c_custom_bitmap_key::get_height(void) const
+{
+    return m_size.get_height();
+}
+
+inline unsigned int c_custom_bitmap::get_width(void) const
+{
+    return m_key.get_width();
+}
+
+inline unsigned int c_custom_bitmap::get_height(void) const
+{
+    return m_key.get_height();
+}
+
+inline bool c_custom_bitmap::is_ready(void) const
+{
+    return m_ready.peek() ? true : false;
+}
+
+inline void c_custom_bitmap::set_ready(bool ready)
+{
+    m_ready.set(ready ? 1 : 0);
 }
 
 #endif // __CUSTOM_BITMAP_MANAGER_H__

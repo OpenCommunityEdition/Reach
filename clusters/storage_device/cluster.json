@@ -1,0 +1,343 @@
+{
+  "cluster": "storage_device",
+  "description": "source/omaha/saved_games/storage_device.cpp (47 functions, 7,952B .text)",
+  "tus": [
+    "src/source/omaha/saved_games/storage_device.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/c_controller.h",
+    "src/source/omaha/interface/c_player_profile.h",
+    "src/source/omaha/saved_games/storage_device.h"
+  ],
+  "functions": [
+    {
+      "name": "start@c_storage_device_selector_overlapped_task",
+      "symbol": "?start@c_storage_device_selector_overlapped_task@@UAAKPAX@Z",
+      "rva": "0x8311DBE0",
+      "size_bytes": 368,
+      "tu_file": "src/source/omaha/saved_games/storage_device.cpp"
+    },
+    {
+      "name": "set_device_selection_cancelled@c_storage_device",
+      "symbol": "?set_device_selection_cancelled@c_storage_device@@QAAX_N@Z",
+      "rva": "0x8311DD50",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/saved_games/storage_device.cpp"
+    },
+    {
+      "name": "success@c_storage_device_selector_overlapped_task",
+      "symbol": "?success@c_storage_device_selector_overlapped_task@@UAAXK@Z",
+      "rva": "0x8311DD88",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/saved_games/storage_device.cpp"
+    },
+    {
+      "name": "failure@c_storage_device_selector_overlapped_task",
+      "symbol": "?failure@c_storage_device_selector_overlapped_task@@UAAXKKK@Z",
+      "rva": "0x8311DDC8",
+      "size_bytes": 632,
+      "tu_file": "src/source/omaha/saved_games/storage_device.cpp"
+    },
+    {
+      "name": "get_controller_index@c_storage_device_selector_overlapped_task",
+      "symbol": "?get_controller_index@c_storage_device_selector_overlapped_task@@QBA?AW4e_controller_index@@XZ",
+      "rva": "0x8311E040",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/saved_games/storage_device.cpp"
+    },
+    {
+      "name": "initialize@c_storage_device_selector_overlapped_task",
+      "symbol": "?initialize@c_storage_device_selector_overlapped_task@@QAAXPAVc_storage_device@@W4e_controller_index@@KPAK@Z",
+      "rva": "0x8311E050",
+      "size_bytes": 440,
+      "tu_file": "src/source/omaha/saved_games/storage_device.cpp"
+    },
+    {
+      "name": "get_storage_device_selection_performed@c_controller_interface",
+      "symbol": "?get_storage_device_selection_performed@c_controller_interface@@QBA_NXZ",
+      "rva": "0x8311E208",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/saved_games/storage_device.cpp"
+    },
+    {
+      "name": "get_always_show_device_selector_ui@c_controller_interface",
+      "symbol": "?get_always_show_device_selector_ui@c_controller_interface@@QBA_NXZ",
+      "rva": "0x8311E238",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/saved_games/storage_device.cpp"
+    },
+    {
+      "name": "0c_storage_device",
+      "symbol": "??0c_storage_device@@QAA@XZ",
+      "rva": "0x8311E268",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/saved_games/storage_device.cpp"
+    },
+    {
+      "name": "0c_storage_device_selector_overlapped_task",
+      "symbol": "??0c_storage_device_selector_overlapped_task@@QAA@PBDJ@Z",
+      "rva": "0x8311E2D0",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/saved_games/storage_device.cpp"
+    },
+    {
+      "name": "get_context_string@c_storage_device_selector_overlapped_task",
+      "symbol": "?get_context_string@c_storage_device_selector_overlapped_task@@UBAPBDXZ",
+      "rva": "0x8311E320",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/saved_games/storage_device.cpp"
+    },
+    {
+      "name": "merged_8311E330",
+      "symbol": "merged_8311E330",
+      "rva": "0x8311E330",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/saved_games/storage_device.cpp"
+    },
+    {
+      "name": "select_device@c_storage_device",
+      "symbol": "?select_device@c_storage_device@@QAAXK@Z",
+      "rva": "0x8311E378",
+      "size_bytes": 440,
+      "tu_file": "src/source/omaha/saved_games/storage_device.cpp"
+    },
+    {
+      "name": "get_controller_index@c_storage_device",
+      "symbol": "?get_controller_index@c_storage_device@@QBA?AW4e_controller_index@@XZ",
+      "rva": "0x8311E530",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/saved_games/storage_device.cpp"
+    },
+    {
+      "name": "storage_device_selection_succeeded@c_storage_device",
+      "symbol": "?storage_device_selection_succeeded@c_storage_device@@QAAXK@Z",
+      "rva": "0x8311E540",
+      "size_bytes": 568,
+      "tu_file": "src/source/omaha/saved_games/storage_device.cpp"
+    },
+    {
+      "name": "is_valid@c_storage_device",
+      "symbol": "?is_valid@c_storage_device@@QBA_NXZ",
+      "rva": "0x8311E778",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/saved_games/storage_device.cpp"
+    },
+    {
+      "name": "mark_for_update_to_storage@c_player_profile_interface",
+      "symbol": "?mark_for_update_to_storage@c_player_profile_interface@@QAAXXZ",
+      "rva": "0x8311E7A8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/saved_games/storage_device.cpp"
+    },
+    {
+      "name": "storage_device_selection_failed@c_storage_device",
+      "symbol": "?storage_device_selection_failed@c_storage_device@@QAAXXZ",
+      "rva": "0x8311E7E8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/saved_games/storage_device.cpp"
+    },
+    {
+      "name": "storage_device_selection_cancelled@c_storage_device",
+      "symbol": "?storage_device_selection_cancelled@c_storage_device@@QAAXXZ",
+      "rva": "0x8311E850",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/saved_games/storage_device.cpp"
+    },
+    {
+      "name": "release@c_storage_device",
+      "symbol": "?release@c_storage_device@@QAAXXZ",
+      "rva": "0x8311E888",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/saved_games/storage_device.cpp"
+    },
+    {
+      "name": "get_device_type@c_storage_device",
+      "symbol": "?get_device_type@c_storage_device@@QBA?AW4e_storage_device_type@@XZ",
+      "rva": "0x8311E8C8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/saved_games/storage_device.cpp"
+    },
+    {
+      "name": "get_device_id@c_storage_device",
+      "symbol": "?get_device_id@c_storage_device@@QBAKXZ",
+      "rva": "0x8311E930",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/saved_games/storage_device.cpp"
+    },
+    {
+      "name": "get_total_storage_bytes@c_storage_device",
+      "symbol": "?get_total_storage_bytes@c_storage_device@@QBA_KXZ",
+      "rva": "0x8311E940",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/saved_games/storage_device.cpp"
+    },
+    {
+      "name": "get_total_free_bytes@c_storage_device",
+      "symbol": "?get_total_free_bytes@c_storage_device@@QBA_KXZ",
+      "rva": "0x8311E9A8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/saved_games/storage_device.cpp"
+    },
+    {
+      "name": "get_display_name@c_storage_device",
+      "symbol": "?get_display_name@c_storage_device@@QBAPA_WPA_WJ@Z",
+      "rva": "0x8311EA10",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/saved_games/storage_device.cpp"
+    },
+    {
+      "name": "get_device_data@c_storage_device",
+      "symbol": "?get_device_data@c_storage_device@@SA_NKPAW4e_storage_device_type@@PA_K1PA_WJ@Z",
+      "rva": "0x8311EAE8",
+      "size_bytes": 592,
+      "tu_file": "src/source/omaha/saved_games/storage_device.cpp"
+    },
+    {
+      "name": "0?$c_flags@W4e_storage_device_flag@c_storage_device",
+      "symbol": "??0?$c_flags@W4e_storage_device_flag@c_storage_device@@E$01Us_default_enum_string_resolver@@@@QAA@E@Z",
+      "rva": "0x8311ED38",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/saved_games/storage_device.cpp"
+    },
+    {
+      "name": "set@?$c_flags_no_init@W4e_storage_device_flag@c_storage_device",
+      "symbol": "?set@?$c_flags_no_init@W4e_storage_device_flag@c_storage_device@@E$01Us_default_enum_string_resolver@@@@QAAXW4e_storage_device_flag@c_storage_device@@_N@Z",
+      "rva": "0x8311ED70",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/saved_games/storage_device.cpp"
+    },
+    {
+      "name": "set_unsafe@?$c_flags_no_init@W4e_storage_device_flag@c_storage_device",
+      "symbol": "?set_unsafe@?$c_flags_no_init@W4e_storage_device_flag@c_storage_device@@E$01Us_default_enum_string_resolver@@@@QAAXE@Z",
+      "rva": "0x8311EE48",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/saved_games/storage_device.cpp"
+    },
+    {
+      "name": "set@?$c_flags_no_init@W4e_player_profile_interface_flags@c_player_profile_interface",
+      "symbol": "?set@?$c_flags_no_init@W4e_player_profile_interface_flags@c_player_profile_interface@@G$0P@Us_default_enum_string_resolver@@@@QAAXW4e_player_profile_interface_flags@c_player_profile_interface@@_N@Z",
+      "rva": "0x8311EED0",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/saved_games/storage_device.cpp"
+    },
+    {
+      "name": "valid@?$c_flags_no_init@W4e_storage_device_flag@c_storage_device",
+      "symbol": "?valid@?$c_flags_no_init@W4e_storage_device_flag@c_storage_device@@E$01Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x8311EFA8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/saved_games/storage_device.cpp"
+    },
+    {
+      "name": "valid_bit@?$c_flags_no_init@W4e_player_profile_interface_flags@c_player_profile_interface",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_player_profile_interface_flags@c_player_profile_interface@@G$0P@Us_default_enum_string_resolver@@@@SA_NW4e_player_profile_interface_flags@c_player_profile_interface@@@Z",
+      "rva": "0x8311F010",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/saved_games/storage_device.cpp"
+    },
+    {
+      "name": "flag_size_type@?$c_flags_no_init@W4e_player_profile_interface_flags@c_player_profile_interface",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_player_profile_interface_flags@c_player_profile_interface@@G$0P@Us_default_enum_string_resolver@@@@CAGW4e_player_profile_interface_flags@c_player_profile_interface@@@Z",
+      "rva": "0x8311F058",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/saved_games/storage_device.cpp"
+    },
+    {
+      "name": "make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@W4e_storage_device_flag@c_storage_device",
+      "symbol": "?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@W4e_storage_device_flag@c_storage_device@@E$01Us_default_enum_string_resolver@@@@CAEXZ",
+      "rva": "0x8311F078",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/saved_games/storage_device.cpp"
+    },
+    {
+      "name": "make_N_bit_mask_size_type@?$c_flags_no_init@W4e_storage_device_flag@c_storage_device",
+      "symbol": "?make_N_bit_mask_size_type@?$c_flags_no_init@W4e_storage_device_flag@c_storage_device@@E$01Us_default_enum_string_resolver@@@@CAEW4e_storage_device_flag@c_storage_device@@@Z",
+      "rva": "0x8311F0A8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/saved_games/storage_device.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84F80C98",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/saved_games/storage_device.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84F80D38",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/saved_games/storage_device.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84F80D68",
+      "size_bytes": 480,
+      "tu_file": "src/source/omaha/saved_games/storage_device.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84F80F48",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/saved_games/storage_device.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84F80F60",
+      "size_bytes": 896,
+      "tu_file": "src/source/omaha/saved_games/storage_device.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84F812E0",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/saved_games/storage_device.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84F81410",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/saved_games/storage_device.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84F81428",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/saved_games/storage_device.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84F81498",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/saved_games/storage_device.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84F81560",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/saved_games/storage_device.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x84F81590",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/saved_games/storage_device.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84F81670",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/saved_games/storage_device.cpp"
+    }
+  ]
+}

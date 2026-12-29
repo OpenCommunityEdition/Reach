@@ -63,6 +63,36 @@ public:
 
     void initialize(s_cui_overlay_camera_definition const * camera_definition, float width, float height);
 
+    real_matrix4x3 const * get_default_camera_matrix(void) const
+    {
+        return m_active_model_view_matrix;
+    }
+
+    real_matrix4x3 const * get_2d_camera_matrix(void) const
+    {
+        return &m_2d_model_view_matrix;
+    }
+
+    real_matrix4x3 const * get_3d_camera_matrix(void) const
+    {
+        return &m_3d_model_view_matrix;
+    }
+
+    float const * get_default_projection_matrix(void) const
+    {
+        return m_active_projection_matrix;
+    }
+
+    float const * get_perspective_projection_matrix(void) const
+    {
+        return m_perspective_projection_matrix;
+    }
+
+    float const * get_orthographic_projection_matrix(void) const
+    {
+        return m_orthographic_projection_matrix;
+    }
+
 private:
     s_cui_render_camera m_camera;
     real_matrix4x3 m_2d_model_view_matrix;
@@ -77,6 +107,16 @@ class c_cui_render_views
 {
 public:
     c_cui_render_views(e_window_index window_index, e_surface surface);
+
+    c_cui_render_view const * get_window_view(void) const
+    {
+        return &m_window_view;
+    }
+
+    c_cui_render_view const * get_offscreen_surface_view(void) const
+    {
+        return &m_surface_view;
+    }
 
 private:
     s_cui_overlay_camera_definition m_camera_definition;

@@ -16,6 +16,7 @@
 /* ---------- definitions */
 
 class c_file_browser_catalog_data;
+class c_file_browser_details_cache;
 class c_file_browser_file_details_data;
 class c_file_browser_recommendation_data;
 class c_file_browser_new_item_data;
@@ -34,6 +35,7 @@ public:
     };
 
     c_file_browser_catalog_data * get_catalog_data(void);
+    c_file_browser_details_cache * get_details_cache(void);
     c_file_browser_recommendation_data * get_recommendation_data(void)
     {
         return reinterpret_cast<c_file_browser_recommendation_data *>(reinterpret_cast<unsigned char *>(this) + 0x2CC68);
@@ -120,6 +122,61 @@ public:
 /* ---------- globals */
 
 /* ---------- public code */
+
+inline s_online_file_search_query const * c_file_browser_pipe::get_custom_search_entry(void) const
+{
+    return reinterpret_cast<s_online_file_search_query const *>(m_pipe_storage + 0x816E8);
+}
+
+inline c_enum<e_controller_index, short, k_no_controller, k_any_controller> c_file_browser_pipe::get_driving_controller_index(void) const
+{
+    return m_driving_controller_index;
+}
+
+inline long c_file_browser_pipe::get_saved_search_index(void) const
+{
+    return m_saved_search_index;
+}
+
+inline long c_file_browser_pipe::get_predefined_search_index(void) const
+{
+    return m_predefined_search_index;
+}
+
+inline unsigned __int64 c_file_browser_pipe::get_share_id(void) const
+{
+    return m_share_id;
+}
+
+inline c_enum<e_content_item_category, char, k_content_item_category_none, k_content_item_category_count> c_file_browser_pipe::get_category_category(void) const
+{
+    return m_category_category;
+}
+
+inline c_enum<e_content_item_category, char, k_content_item_category_none, k_content_item_category_count> c_file_browser_pipe::get_lock_item_category(void) const
+{
+    return m_lock_item_category;
+}
+
+inline e_content_item_category c_file_browser_pipe::get_filter_content_item_category(void) const
+{
+    return m_filter_content_item_category;
+}
+
+inline e_map_id c_file_browser_pipe::get_filter_map_id(void) const
+{
+    return m_filter_map_id;
+}
+
+inline e_game_engine_type c_file_browser_pipe::get_filter_game_engine_type(void) const
+{
+    return m_filter_game_engine_type;
+}
+
+inline char c_file_browser_pipe::get_filter_megalo_category_index(void) const
+{
+    return m_filter_megalo_category_index;
+}
 
 #pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
 #undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__

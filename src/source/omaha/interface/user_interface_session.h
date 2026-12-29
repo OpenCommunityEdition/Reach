@@ -174,4 +174,6 @@ extern bool user_interface_interactive_session_is_player_valid(s_user_interface_
 extern bool user_interface_interactive_session_get_party_player_indices(s_user_interface_session_player_index const * player_index, e_life_cycle_session_type session_type, s_user_interface_session_player_index out_player_indices[16], long * out_player_count);
 extern c_game_variant const * user_interface_interactive_session_get_game_variant(void);
 
+extern bool user_interface_interactive_session_get_player_at_local_controller(e_controller_index controller_index, s_user_interface_session_player_index * out_player_index);
+
 #endif // __USER_INTERFACE_SESSION_H__

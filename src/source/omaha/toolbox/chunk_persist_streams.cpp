@@ -1,347 +1,325 @@
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\toolbox\\chunk_persist_streams.cpp"
+
 /* ---------- headers */
 
 #include "omaha\toolbox\chunk_persist_streams.h"
 
+#include "core\corelib\cseries\cseries_asserts.h"
+#include "core\corelib\cseries\cseries_events.h"
+#include "foundation\baselib\datatypes\static_string.h"
+#include "omaha\memory\byte_swapping.h"
+#include "omaha\memory\persist.h"
+#include "omaha\toolbox\simple_persist_streams.h"
+
+BYTE_SWAP_DEFINITION(s_persist_chunk_header, 1, _4byte, _4byte, _4byte);
+
 /* ---------- constants */
+
+static unsigned long const k_invalid_stream_position = 0xFFFFFFFFUL;
 
 /* ---------- definitions */
 
 /* ---------- prototypes */
 
+bool safe_chunk_header_increment(unsigned long position, unsigned long chunk_size);
+
 /* ---------- globals */
 
 /* ---------- public code */
 
-/* ---------- private code */
+c_persist_chunk_writer::c_persist_chunk_writer(c_persist_stream * persist_stream) :
+    m_persist_stream(persist_stream),
+    m_variable_chunk_available(true)
+{
+    assert_tag_debug_untracked_jul_11_2011(31, m_persist_stream);
+    m_persist_stream->get_absolute_position(&m_stream_position);
+}
 
-/* ---------- reverse engineering */
+c_persist_chunk_writer::~c_persist_chunk_writer(void)
+{
+    assert_tag_debug_untracked_jul_11_2011(41, m_variable_chunk_available);
+}
 
-// public: static long const *const const c_byte_swap_traits<struct s_persist_chunk_header>::g_bs_codes_internal; // "?g_bs_codes_internal@?$c_byte_swap_traits@Us_persist_chunk_header@@@@2QBJB"
-// public: static struct byte_swap_definition c_byte_swap_traits<struct s_persist_chunk_header>::g_bs_definition_internal; // "?g_bs_definition_internal@?$c_byte_swap_traits@Us_persist_chunk_header@@@@2Ubyte_swap_definition@@A"
-// public: static struct byte_swap_definition *c_byte_swap_traits<struct s_persist_chunk_header>::g_bs_definition; // "?g_bs_definition@?$c_byte_swap_traits@Us_persist_chunk_header@@@@2PAUbyte_swap_definition@@A"
+c_persist_stream * c_persist_chunk_writer::add_chunk(unsigned long chunk_tag, long chunk_version, unsigned long chunk_size)
+{
+    assert_tag_debug_untracked_jul_11_2011(51, m_variable_chunk_available);
+    c_persist_stream * chunk_stream = NULL;
+    s_persist_chunk_header chunk_header;
+    chunk_header.chunk_tag = chunk_tag;
+    chunk_header.chunk_version = chunk_version;
+    chunk_header.chunk_size = chunk_size;
+    if (m_persist_stream->seek_absolute(m_stream_position) &&
+        m_persist_stream->write_typed(&chunk_header, 1))
+    {
+        m_stream_position += sizeof(s_persist_chunk_header);
+        chunk_stream = new c_bounded_relative_persist_stream(m_persist_stream, m_stream_position, chunk_size);
+        m_stream_position += chunk_size;
+    }
+    else
+    {
+        s_static_string<5> tag_string;
+        generate_event(_event_warning, "could not write header for variable chunk (%s, %d)", tag_string.from_tag(chunk_tag), chunk_version);
+    }
+    return chunk_stream;
+}
 
-// public: c_persist_chunk_writer::c_persist_chunk_writer(class c_persist_stream *);
-// public: c_persist_chunk_writer::~c_persist_chunk_writer(void);
-// public: class c_persist_stream * c_persist_chunk_writer::add_chunk(unsigned long, long, unsigned long);
-// public: void c_persist_chunk_writer::close_chunk(class c_persist_stream *);
-// public: void c_persist_chunk_writer::abort_chunk(class c_persist_stream *);
-// public: class c_persist_stream * c_persist_chunk_writer::add_variable_chunk(void);
-// public: bool c_persist_chunk_writer::commit_variable_chunk(unsigned long, long, class c_persist_stream *);
-// public: void c_persist_chunk_writer::abort_variable_chunk(class c_persist_stream *);
-// public: void c_persist_chunk_reader::restore(class c_persist_stream *);
-// public: virtual c_bounded_relative_persist_stream::~c_bounded_relative_persist_stream(void);
-// public: virtual c_relative_persist_stream_base::~c_relative_persist_stream_base(void);
-// public: c_persist_chunk_iterator::c_persist_chunk_iterator(class c_persist_stream *);
-// public: c_persist_chunk_iterator::c_persist_chunk_iterator(class c_persist_stream *, class c_persist_stream *);
-// public: c_persist_chunk_iterator::~c_persist_chunk_iterator(void);
-// bool safe_chunk_header_increment(unsigned long, unsigned long);
-// public: bool c_persist_chunk_iterator::next(void);
-// public: bool c_persist_chunk_iterator::done(void) const;
-// public: struct s_persist_chunk_header const * c_persist_chunk_iterator::get_chunk_header(void) const;
-// public: class c_persist_stream * c_persist_chunk_iterator::acquire_chunk_stream(void);
-// public: void c_persist_chunk_iterator::release_chunk_stream(void);
-// public: void c_persist_chunk_iterator::open_chunk_stream(class c_typed_opaque_data<class c_bounded_relative_persist_stream, 24, 4> *);
-// public: c_bounded_relative_persist_stream::c_bounded_relative_persist_stream(class c_bounded_relative_persist_stream const &);
-// merged_833C8BA8;
-// public: c_relative_persist_stream_base::c_relative_persist_stream_base(class c_relative_persist_stream_base const &);
-// merged_833C8C68;
-// public: c_simple_persist_stream_base::c_simple_persist_stream_base(class c_simple_persist_stream_base const &);
-// merged_833C8D08;
-// public: c_persist_stream::c_persist_stream(class c_persist_stream const &);
-// public: c_scoped_variable_chunk::c_scoped_variable_chunk(class c_persist_chunk_writer *);
-// public: c_scoped_variable_chunk::~c_scoped_variable_chunk(void);
-// public: bool c_scoped_variable_chunk::create_chunk(void);
-// public: class c_persist_stream * c_scoped_variable_chunk::get_chunk_stream(void);
-// public: bool c_scoped_variable_chunk::commit_chunk(unsigned long, long);
-// public: c_typed_opaque_data<class c_unbounded_relative_persist_stream, 24, 4>::c_typed_opaque_data<class c_unbounded_relative_persist_stream, 24, 4>(void);
-// public: c_typed_opaque_data<class c_unbounded_relative_persist_stream, 24, 4>::~c_typed_opaque_data<class c_unbounded_relative_persist_stream, 24, 4>(void);
-// public: void c_typed_opaque_data<class c_unbounded_relative_persist_stream, 24, 4>::destruct(void);
-// public: c_typed_opaque_data<class c_bounded_relative_persist_stream, 24, 4>::c_typed_opaque_data<class c_bounded_relative_persist_stream, 24, 4>(void);
-// public: c_typed_opaque_data<class c_bounded_relative_persist_stream, 24, 4>::~c_typed_opaque_data<class c_bounded_relative_persist_stream, 24, 4>(void);
-// public: void c_typed_opaque_data<class c_bounded_relative_persist_stream, 24, 4>::destruct(void);
-// public: class c_bounded_relative_persist_stream * c_typed_opaque_data<class c_bounded_relative_persist_stream, 24, 4>::get(void);
-// public: c_reference_count<unsigned char>::c_reference_count<unsigned char>(void);
-// public: c_reference_count<unsigned char>::~c_reference_count<unsigned char>(void);
-// public: void c_reference_count<unsigned char>::acquire(void);
-// public: void c_reference_count<unsigned char>::release(void);
-// public: bool c_reference_count<unsigned char>::unlocked(void) const;
-// public: bool c_persist_stream::write_typed<struct s_persist_chunk_header>(struct s_persist_chunk_header *, long);
-// public: class c_unbounded_relative_persist_stream * c_typed_opaque_data<class c_unbounded_relative_persist_stream, 24, 4>::construct<class c_persist_stream *, unsigned long>(class c_persist_stream *, unsigned long);
-// public: bool c_persist_stream::read_typed<struct s_persist_chunk_header>(struct s_persist_chunk_header *, long);
-// public: class c_bounded_relative_persist_stream * c_typed_opaque_data<class c_bounded_relative_persist_stream, 24, 4>::construct<class c_persist_stream *, unsigned long, int>(class c_persist_stream *, unsigned long, int);
-// public: class c_bounded_relative_persist_stream * c_typed_opaque_data<class c_bounded_relative_persist_stream, 24, 4>::construct<class c_persist_stream *, unsigned long, unsigned long>(class c_persist_stream *, unsigned long, unsigned long);
-// public: class c_bounded_relative_persist_stream * c_typed_opaque_data<class c_bounded_relative_persist_stream, 24, 4>::construct<class c_bounded_relative_persist_stream>(class c_bounded_relative_persist_stream);
-// public: class c_unbounded_relative_persist_stream * c_opaque_data<class c_unbounded_relative_persist_stream, 24, 4>::get(void);
-// public: class c_bounded_relative_persist_stream * c_opaque_data<class c_bounded_relative_persist_stream, 24, 4>::get(void);
-// public: static struct byte_swap_definition * c_byte_swap_traits<struct s_persist_chunk_header>::get_bs_definition(void);
+void c_persist_chunk_writer::close_chunk(c_persist_stream * chunk_stream)
+{
+    delete chunk_stream;
+}
 
-//public: c_persist_chunk_writer::c_persist_chunk_writer(class c_persist_stream *)
-//{
-//    mangled_ppc("??0c_persist_chunk_writer@@QAA@PAVc_persist_stream@@@Z");
-//};
+void c_persist_chunk_writer::abort_chunk(c_persist_stream * chunk_stream)
+{
+    delete chunk_stream;
+}
 
-//public: c_persist_chunk_writer::~c_persist_chunk_writer(void)
-//{
-//    mangled_ppc("??1c_persist_chunk_writer@@QAA@XZ");
-//};
+c_persist_stream * c_persist_chunk_writer::add_variable_chunk(void)
+{
+    assert_tag_debug_untracked_jul_11_2011(94, m_variable_chunk_available);
+    c_persist_stream * chunk_stream = m_variable_chunk_stream.construct(
+        m_persist_stream,
+        m_stream_position + sizeof(s_persist_chunk_header));
+    m_variable_chunk_available = false;
+    return chunk_stream;
+}
 
-//public: class c_persist_stream * c_persist_chunk_writer::add_chunk(unsigned long, long, unsigned long)
-//{
-//    mangled_ppc("?add_chunk@c_persist_chunk_writer@@QAAPAVc_persist_stream@@KJK@Z");
-//};
+bool c_persist_chunk_writer::commit_variable_chunk(unsigned long chunk_tag, long chunk_version, c_persist_stream * chunk_stream)
+{
+    assert_tag_debug_untracked_jul_11_2011(107, !m_variable_chunk_available);
+    bool success = false;
+    unsigned long chunk_size;
+    if (chunk_stream->get_total_size(&chunk_size))
+    {
+        s_persist_chunk_header chunk_header;
+        chunk_header.chunk_tag = chunk_tag;
+        chunk_header.chunk_version = chunk_version;
+        chunk_header.chunk_size = chunk_size;
+        if (m_persist_stream->seek_absolute(m_stream_position) &&
+            m_persist_stream->write_typed(&chunk_header, 1))
+        {
+            m_stream_position += sizeof(s_persist_chunk_header);
+            m_stream_position += chunk_size;
+            success = m_persist_stream->seek_absolute(m_stream_position);
+        }
+        else
+        {
+            s_static_string<5> tag_string;
+            generate_event(_event_warning, "could not write header for variable chunk (%s, %d)", tag_string.from_tag(chunk_tag), chunk_version);
+        }
+    }
+    else
+    {
+        halt_tag_debug_untracked_jul_11_2011(136, "unreachable");
+    }
+    m_variable_chunk_stream.destruct();
+    m_variable_chunk_available = true;
+    return success;
+}
 
-//public: void c_persist_chunk_writer::close_chunk(class c_persist_stream *)
-//{
-//    mangled_ppc("?close_chunk@c_persist_chunk_writer@@QAAXPAVc_persist_stream@@@Z");
-//};
+void c_persist_chunk_writer::abort_variable_chunk(c_persist_stream * chunk_stream)
+{
+    assert_tag_debug_untracked_jul_11_2011(148, !m_variable_chunk_available);
+    m_variable_chunk_stream.destruct();
+    m_variable_chunk_available = true;
+    m_persist_stream->seek_absolute(m_stream_position);
+}
 
-//public: void c_persist_chunk_writer::abort_chunk(class c_persist_stream *)
-//{
-//    mangled_ppc("?abort_chunk@c_persist_chunk_writer@@QAAXPAVc_persist_stream@@@Z");
-//};
+void c_persist_chunk_reader::restore(c_persist_stream * persist_stream)
+{
+    assert_tag_debug_untracked_jul_11_2011(161, persist_stream);
+    unsigned long total_size;
+    if (persist_stream->get_total_size(&total_size))
+    {
+        unsigned long position = 0;
+        while (position < total_size)
+        {
+            if (persist_stream->seek_absolute(position))
+            {
+                s_persist_chunk_header chunk_header;
+                if (persist_stream->read_typed(&chunk_header, 1))
+                {
+                    position += sizeof(s_persist_chunk_header);
+                    if (position + chunk_header.chunk_size <= total_size)
+                    {
+                        c_bounded_relative_persist_stream chunk_stream(persist_stream, position, chunk_header.chunk_size);
+                        process_chunk(chunk_header.chunk_tag, chunk_header.chunk_version, &chunk_stream);
+                        position += chunk_header.chunk_size;
+                    }
+                    else
+                    {
+                        break;
+                    }
+                }
+            }
+        }
+    }
+}
 
-//public: class c_persist_stream * c_persist_chunk_writer::add_variable_chunk(void)
-//{
-//    mangled_ppc("?add_variable_chunk@c_persist_chunk_writer@@QAAPAVc_persist_stream@@XZ");
-//};
+c_persist_chunk_iterator::c_persist_chunk_iterator(c_persist_stream * persist_stream) :
+    m_root_stream(persist_stream),
+    m_parent_stream(persist_stream),
+    m_chunk_list_stream(persist_stream),
+    m_chunk_list_base_position(0),
+    m_done(false)
+{
+    assert_tag_debug_untracked_jul_11_2011(201, m_chunk_list_stream);
+    m_chunk_list_stream->get_absolute_position(&m_chunk_list_position);
+    m_chunk_stream.construct(m_parent_stream, k_invalid_stream_position, 0);
+}
 
-//public: bool c_persist_chunk_writer::commit_variable_chunk(unsigned long, long, class c_persist_stream *)
-//{
-//    mangled_ppc("?commit_variable_chunk@c_persist_chunk_writer@@QAA_NKJPAVc_persist_stream@@@Z");
-//};
+c_persist_chunk_iterator::c_persist_chunk_iterator(c_persist_stream * parent_stream, c_persist_stream * root_stream) :
+    m_root_stream(root_stream),
+    m_parent_stream(parent_stream),
+    m_chunk_list_base_position(0),
+    m_done(false)
+{
+    unsigned long parent_offset;
+    bool root_stream_check = root_stream->get_position_relative_to_stream(parent_stream, &parent_offset);
+    assert_tag_debug_untracked_jul_11_2011(218, root_stream_check);
+    unsigned long total_size = 0;
+    root_stream->get_total_size(&total_size);
+    root_stream->get_absolute_position(&m_chunk_list_base_position);
+    m_chunk_list_stream_storage.construct(parent_stream, parent_offset, total_size - m_chunk_list_base_position);
+    m_chunk_list_stream = m_chunk_list_stream_storage.get();
+    assert_tag_debug_untracked_jul_11_2011(227, m_chunk_list_stream);
+    m_chunk_list_stream->get_absolute_position(&m_chunk_list_position);
+    m_chunk_stream.construct(m_parent_stream, k_invalid_stream_position, 0);
+}
 
-//public: void c_persist_chunk_writer::abort_variable_chunk(class c_persist_stream *)
-//{
-//    mangled_ppc("?abort_variable_chunk@c_persist_chunk_writer@@QAAXPAVc_persist_stream@@@Z");
-//};
+c_persist_chunk_iterator::~c_persist_chunk_iterator(void)
+{
+    m_root_stream->seek_absolute(m_chunk_list_base_position + m_chunk_list_position);
+}
 
-//public: void c_persist_chunk_reader::restore(class c_persist_stream *)
-//{
-//    mangled_ppc("?restore@c_persist_chunk_reader@@QAAXPAVc_persist_stream@@@Z");
-//};
+bool safe_chunk_header_increment(unsigned long position, unsigned long chunk_size)
+{
+    bool safe = (position < position + sizeof(s_persist_chunk_header)) &&
+        (position + sizeof(s_persist_chunk_header) <= position + sizeof(s_persist_chunk_header) + chunk_size);
+    return safe;
+}
 
-//public: virtual c_bounded_relative_persist_stream::~c_bounded_relative_persist_stream(void)
-//{
-//    mangled_ppc("??1c_bounded_relative_persist_stream@@UAA@XZ");
-//};
+bool c_persist_chunk_iterator::next(void)
+{
+    assert_tag_debug_untracked_jul_11_2011(256, m_chunk_stream_reference_count.unlocked());
+    bool found = false;
+    if (!m_done)
+    {
+        s_persist_chunk_header chunk_header;
+        if (m_chunk_list_stream->seek_absolute(m_chunk_list_position) &&
+            m_chunk_list_stream->read_typed(&chunk_header, 1) &&
+            safe_chunk_header_increment(m_chunk_list_position, chunk_header.chunk_size))
+        {
+            m_chunk_header = chunk_header;
+            m_chunk_stream.destruct();
+            unsigned long ancestor_position;
+            bool ancestor_position_success = m_chunk_list_stream->get_position_relative_to_stream(m_parent_stream, &ancestor_position);
+            assert_tag_debug_untracked_jul_11_2011(278, ancestor_position_success);
+            m_chunk_stream.construct(m_parent_stream, ancestor_position, chunk_header.chunk_size);
+            m_chunk_list_position += sizeof(s_persist_chunk_header) + chunk_header.chunk_size;
+            found = true;
+        }
+        else
+        {
+            m_done = true;
+        }
+    }
+    return found;
+}
 
-//public: virtual c_relative_persist_stream_base::~c_relative_persist_stream_base(void)
-//{
-//    mangled_ppc("??1c_relative_persist_stream_base@@UAA@XZ");
-//};
+bool c_persist_chunk_iterator::done(void) const
+{
+    return m_done;
+}
 
-//public: c_persist_chunk_iterator::c_persist_chunk_iterator(class c_persist_stream *)
-//{
-//    mangled_ppc("??0c_persist_chunk_iterator@@QAA@PAVc_persist_stream@@@Z");
-//};
+s_persist_chunk_header const * c_persist_chunk_iterator::get_chunk_header(void) const
+{
+    return &m_chunk_header;
+}
 
-//public: c_persist_chunk_iterator::c_persist_chunk_iterator(class c_persist_stream *, class c_persist_stream *)
-//{
-//    mangled_ppc("??0c_persist_chunk_iterator@@QAA@PAVc_persist_stream@@0@Z");
-//};
+c_persist_stream * c_persist_chunk_iterator::acquire_chunk_stream(void)
+{
+    m_chunk_stream_reference_count.acquire();
+    return m_chunk_stream.get();
+}
 
-//public: c_persist_chunk_iterator::~c_persist_chunk_iterator(void)
-//{
-//    mangled_ppc("??1c_persist_chunk_iterator@@QAA@XZ");
-//};
+void c_persist_chunk_iterator::release_chunk_stream(void)
+{
+    m_chunk_stream_reference_count.release();
+}
 
-//bool safe_chunk_header_increment(unsigned long, unsigned long)
-//{
-//    mangled_ppc("?safe_chunk_header_increment@@YA_NKK@Z");
-//};
+void c_persist_chunk_iterator::open_chunk_stream(c_typed_opaque_data<c_bounded_relative_persist_stream, 24, 4> * out_chunk_stream)
+{
+    assert_tag_debug_untracked_jul_11_2011(324, out_chunk_stream);
+    out_chunk_stream->construct(*m_chunk_stream.get());
+}
 
-//public: bool c_persist_chunk_iterator::next(void)
-//{
-//    mangled_ppc("?next@c_persist_chunk_iterator@@QAA_NXZ");
-//};
+c_scoped_variable_chunk::c_scoped_variable_chunk(c_persist_chunk_writer * chunk_writer) :
+    m_chunk_created(false),
+    m_chunk_writer(chunk_writer),
+    m_chunk_stream(NULL)
+{
+    assert_tag_debug_untracked_jul_11_2011(338, chunk_writer);
+}
 
-//public: bool c_persist_chunk_iterator::done(void) const
-//{
-//    mangled_ppc("?done@c_persist_chunk_iterator@@QBA_NXZ");
-//};
+c_scoped_variable_chunk::~c_scoped_variable_chunk(void)
+{
+    if (!m_chunk_created && m_chunk_stream)
+    {
+        m_chunk_writer->abort_variable_chunk(m_chunk_stream);
+        m_chunk_stream = NULL;
+    }
+}
 
-//public: struct s_persist_chunk_header const * c_persist_chunk_iterator::get_chunk_header(void) const
-//{
-//    mangled_ppc("?get_chunk_header@c_persist_chunk_iterator@@QBAPBUs_persist_chunk_header@@XZ");
-//};
+bool c_scoped_variable_chunk::create_chunk(void)
+{
+    if (!(m_chunk_stream == NULL) && !assert_handle("m_persist_stream==NULL", __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__, 357))
+    {
+        if (assert_is_debugger_present())
+        {
+            __debugbreak();
+        }
+        else
+        {
+            assert_halt();
+        }
+    }
+    m_chunk_stream = m_chunk_writer->add_variable_chunk();
+    return m_chunk_stream != NULL;
+}
 
-//public: class c_persist_stream * c_persist_chunk_iterator::acquire_chunk_stream(void)
-//{
-//    mangled_ppc("?acquire_chunk_stream@c_persist_chunk_iterator@@QAAPAVc_persist_stream@@XZ");
-//};
+c_persist_stream * c_scoped_variable_chunk::get_chunk_stream(void)
+{
+    if (!(m_chunk_stream != NULL) && !assert_handle("m_persist_stream!=NULL", __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__, 367))
+    {
+        if (assert_is_debugger_present())
+        {
+            __debugbreak();
+        }
+        else
+        {
+            assert_halt();
+        }
+    }
+    return m_chunk_stream;
+}
 
-//public: void c_persist_chunk_iterator::release_chunk_stream(void)
-//{
-//    mangled_ppc("?release_chunk_stream@c_persist_chunk_iterator@@QAAXXZ");
-//};
-
-//public: void c_persist_chunk_iterator::open_chunk_stream(class c_typed_opaque_data<class c_bounded_relative_persist_stream, 24, 4> *)
-//{
-//    mangled_ppc("?open_chunk_stream@c_persist_chunk_iterator@@QAAXPAV?$c_typed_opaque_data@Vc_bounded_relative_persist_stream@@$0BI@$03@@@Z");
-//};
-
-//public: c_bounded_relative_persist_stream::c_bounded_relative_persist_stream(class c_bounded_relative_persist_stream const &)
-//{
-//    mangled_ppc("??0c_bounded_relative_persist_stream@@QAA@ABV0@@Z");
-//};
-
-//merged_833C8BA8
-//{
-//    mangled_ppc("merged_833C8BA8");
-//};
-
-//public: c_relative_persist_stream_base::c_relative_persist_stream_base(class c_relative_persist_stream_base const &)
-//{
-//    mangled_ppc("??0c_relative_persist_stream_base@@QAA@ABV0@@Z");
-//};
-
-//merged_833C8C68
-//{
-//    mangled_ppc("merged_833C8C68");
-//};
-
-//public: c_simple_persist_stream_base::c_simple_persist_stream_base(class c_simple_persist_stream_base const &)
-//{
-//    mangled_ppc("??0c_simple_persist_stream_base@@QAA@ABV0@@Z");
-//};
-
-//merged_833C8D08
-//{
-//    mangled_ppc("merged_833C8D08");
-//};
-
-//public: c_persist_stream::c_persist_stream(class c_persist_stream const &)
-//{
-//    mangled_ppc("??0c_persist_stream@@QAA@ABV0@@Z");
-//};
-
-//public: c_scoped_variable_chunk::c_scoped_variable_chunk(class c_persist_chunk_writer *)
-//{
-//    mangled_ppc("??0c_scoped_variable_chunk@@QAA@PAVc_persist_chunk_writer@@@Z");
-//};
-
-//public: c_scoped_variable_chunk::~c_scoped_variable_chunk(void)
-//{
-//    mangled_ppc("??1c_scoped_variable_chunk@@QAA@XZ");
-//};
-
-//public: bool c_scoped_variable_chunk::create_chunk(void)
-//{
-//    mangled_ppc("?create_chunk@c_scoped_variable_chunk@@QAA_NXZ");
-//};
-
-//public: class c_persist_stream * c_scoped_variable_chunk::get_chunk_stream(void)
-//{
-//    mangled_ppc("?get_chunk_stream@c_scoped_variable_chunk@@QAAPAVc_persist_stream@@XZ");
-//};
-
-//public: bool c_scoped_variable_chunk::commit_chunk(unsigned long, long)
-//{
-//    mangled_ppc("?commit_chunk@c_scoped_variable_chunk@@QAA_NKJ@Z");
-//};
-
-//public: c_typed_opaque_data<class c_unbounded_relative_persist_stream, 24, 4>::c_typed_opaque_data<class c_unbounded_relative_persist_stream, 24, 4>(void)
-//{
-//    mangled_ppc("??0?$c_typed_opaque_data@Vc_unbounded_relative_persist_stream@@$0BI@$03@@QAA@XZ");
-//};
-
-//public: c_typed_opaque_data<class c_unbounded_relative_persist_stream, 24, 4>::~c_typed_opaque_data<class c_unbounded_relative_persist_stream, 24, 4>(void)
-//{
-//    mangled_ppc("??1?$c_typed_opaque_data@Vc_unbounded_relative_persist_stream@@$0BI@$03@@QAA@XZ");
-//};
-
-//public: void c_typed_opaque_data<class c_unbounded_relative_persist_stream, 24, 4>::destruct(void)
-//{
-//    mangled_ppc("?destruct@?$c_typed_opaque_data@Vc_unbounded_relative_persist_stream@@$0BI@$03@@QAAXXZ");
-//};
-
-//public: c_typed_opaque_data<class c_bounded_relative_persist_stream, 24, 4>::c_typed_opaque_data<class c_bounded_relative_persist_stream, 24, 4>(void)
-//{
-//    mangled_ppc("??0?$c_typed_opaque_data@Vc_bounded_relative_persist_stream@@$0BI@$03@@QAA@XZ");
-//};
-
-//public: c_typed_opaque_data<class c_bounded_relative_persist_stream, 24, 4>::~c_typed_opaque_data<class c_bounded_relative_persist_stream, 24, 4>(void)
-//{
-//    mangled_ppc("??1?$c_typed_opaque_data@Vc_bounded_relative_persist_stream@@$0BI@$03@@QAA@XZ");
-//};
-
-//public: void c_typed_opaque_data<class c_bounded_relative_persist_stream, 24, 4>::destruct(void)
-//{
-//    mangled_ppc("?destruct@?$c_typed_opaque_data@Vc_bounded_relative_persist_stream@@$0BI@$03@@QAAXXZ");
-//};
-
-//public: class c_bounded_relative_persist_stream * c_typed_opaque_data<class c_bounded_relative_persist_stream, 24, 4>::get(void)
-//{
-//    mangled_ppc("?get@?$c_typed_opaque_data@Vc_bounded_relative_persist_stream@@$0BI@$03@@QAAPAVc_bounded_relative_persist_stream@@XZ");
-//};
-
-//public: c_reference_count<unsigned char>::c_reference_count<unsigned char>(void)
-//{
-//    mangled_ppc("??0?$c_reference_count@E@@QAA@XZ");
-//};
-
-//public: c_reference_count<unsigned char>::~c_reference_count<unsigned char>(void)
-//{
-//    mangled_ppc("??1?$c_reference_count@E@@QAA@XZ");
-//};
-
-//public: void c_reference_count<unsigned char>::acquire(void)
-//{
-//    mangled_ppc("?acquire@?$c_reference_count@E@@QAAXXZ");
-//};
-
-//public: void c_reference_count<unsigned char>::release(void)
-//{
-//    mangled_ppc("?release@?$c_reference_count@E@@QAAXXZ");
-//};
-
-//public: bool c_reference_count<unsigned char>::unlocked(void) const
-//{
-//    mangled_ppc("?unlocked@?$c_reference_count@E@@QBA_NXZ");
-//};
-
-//public: bool c_persist_stream::write_typed<struct s_persist_chunk_header>(struct s_persist_chunk_header *, long)
-//{
-//    mangled_ppc("??$write_typed@Us_persist_chunk_header@@@c_persist_stream@@QAA_NPAUs_persist_chunk_header@@J@Z");
-//};
-
-//public: class c_unbounded_relative_persist_stream * c_typed_opaque_data<class c_unbounded_relative_persist_stream, 24, 4>::construct<class c_persist_stream *, unsigned long>(class c_persist_stream *, unsigned long)
-//{
-//    mangled_ppc("??$construct@PAVc_persist_stream@@K@?$c_typed_opaque_data@Vc_unbounded_relative_persist_stream@@$0BI@$03@@QAAPAVc_unbounded_relative_persist_stream@@PAVc_persist_stream@@K@Z");
-//};
-
-//public: bool c_persist_stream::read_typed<struct s_persist_chunk_header>(struct s_persist_chunk_header *, long)
-//{
-//    mangled_ppc("??$read_typed@Us_persist_chunk_header@@@c_persist_stream@@QAA_NPAUs_persist_chunk_header@@J@Z");
-//};
-
-//public: class c_bounded_relative_persist_stream * c_typed_opaque_data<class c_bounded_relative_persist_stream, 24, 4>::construct<class c_persist_stream *, unsigned long, int>(class c_persist_stream *, unsigned long, int)
-//{
-//    mangled_ppc("??$construct@PAVc_persist_stream@@KH@?$c_typed_opaque_data@Vc_bounded_relative_persist_stream@@$0BI@$03@@QAAPAVc_bounded_relative_persist_stream@@PAVc_persist_stream@@KH@Z");
-//};
-
-//public: class c_bounded_relative_persist_stream * c_typed_opaque_data<class c_bounded_relative_persist_stream, 24, 4>::construct<class c_persist_stream *, unsigned long, unsigned long>(class c_persist_stream *, unsigned long, unsigned long)
-//{
-//    mangled_ppc("??$construct@PAVc_persist_stream@@KK@?$c_typed_opaque_data@Vc_bounded_relative_persist_stream@@$0BI@$03@@QAAPAVc_bounded_relative_persist_stream@@PAVc_persist_stream@@KK@Z");
-//};
-
-//public: class c_bounded_relative_persist_stream * c_typed_opaque_data<class c_bounded_relative_persist_stream, 24, 4>::construct<class c_bounded_relative_persist_stream>(class c_bounded_relative_persist_stream)
-//{
-//    mangled_ppc("??$construct@Vc_bounded_relative_persist_stream@@@?$c_typed_opaque_data@Vc_bounded_relative_persist_stream@@$0BI@$03@@QAAPAVc_bounded_relative_persist_stream@@V1@@Z");
-//};
-
-//public: class c_unbounded_relative_persist_stream * c_opaque_data<class c_unbounded_relative_persist_stream, 24, 4>::get(void)
-//{
-//    mangled_ppc("?get@?$c_opaque_data@Vc_unbounded_relative_persist_stream@@$0BI@$03@@QAAPAVc_unbounded_relative_persist_stream@@XZ");
-//};
-
-//public: class c_bounded_relative_persist_stream * c_opaque_data<class c_bounded_relative_persist_stream, 24, 4>::get(void)
-//{
-//    mangled_ppc("?get@?$c_opaque_data@Vc_bounded_relative_persist_stream@@$0BI@$03@@QAAPAVc_bounded_relative_persist_stream@@XZ");
-//};
-
-//public: static struct byte_swap_definition * c_byte_swap_traits<struct s_persist_chunk_header>::get_bs_definition(void)
-//{
-//    mangled_ppc("?get_bs_definition@?$c_byte_swap_traits@Us_persist_chunk_header@@@@SAPAUbyte_swap_definition@@XZ");
-//};
-
+bool c_scoped_variable_chunk::commit_chunk(unsigned long chunk_tag, long chunk_version)
+{
+    if (!(m_chunk_stream != NULL) && !assert_handle("m_persist_stream!=NULL", __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__, 376))
+    {
+        if (assert_is_debugger_present())
+        {
+            __debugbreak();
+        }
+        else
+        {
+            assert_halt();
+        }
+    }
+    bool success = m_chunk_writer->commit_variable_chunk(chunk_tag, chunk_version, m_chunk_stream);
+    if (success)
+    {
+        m_chunk_stream = NULL;
+    }
+    return success;
+}

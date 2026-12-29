@@ -1,0 +1,215 @@
+{
+  "cluster": "online_statistics_xenon",
+  "description": "source/omaha/networking/online/online_statistics_xenon.cpp (29 functions, 9,056B .text)",
+  "tus": [
+    "src/source/omaha/networking/online/online_statistics_xenon.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/networking/online/online_statistics_xenon_internal.h"
+  ],
+  "functions": [
+    {
+      "name": "online_statistics_initialize",
+      "symbol": "?online_statistics_initialize@@YAXXZ",
+      "rva": "0x82AB6088",
+      "size_bytes": 440,
+      "tu_file": "src/source/omaha/networking/online/online_statistics_xenon.cpp"
+    },
+    {
+      "name": "0c_statistics_query_overlapped_task",
+      "symbol": "??0c_statistics_query_overlapped_task@@QAA@PBDJ@Z",
+      "rva": "0x82AB6240",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/networking/online/online_statistics_xenon.cpp"
+    },
+    {
+      "name": "get_context_string@c_statistics_query_overlapped_task",
+      "symbol": "?get_context_string@c_statistics_query_overlapped_task@@UBAPBDXZ",
+      "rva": "0x82AB6290",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/online/online_statistics_xenon.cpp"
+    },
+    {
+      "name": "start@c_statistics_query_overlapped_task",
+      "symbol": "?start@c_statistics_query_overlapped_task@@UAAKPAX@Z",
+      "rva": "0x82AB62A0",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/networking/online/online_statistics_xenon.cpp"
+    },
+    {
+      "name": "merged_82AB6358",
+      "symbol": "merged_82AB6358",
+      "rva": "0x82AB6358",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/networking/online/online_statistics_xenon.cpp"
+    },
+    {
+      "name": "1c_statistics_query_overlapped_task",
+      "symbol": "??1c_statistics_query_overlapped_task@@UAA@XZ",
+      "rva": "0x82AB63A0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/online/online_statistics_xenon.cpp"
+    },
+    {
+      "name": "0c_statistics_write_overlapped_task",
+      "symbol": "??0c_statistics_write_overlapped_task@@QAA@PBDJ@Z",
+      "rva": "0x82AB63C8",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/networking/online/online_statistics_xenon.cpp"
+    },
+    {
+      "name": "get_context_string@c_statistics_write_overlapped_task",
+      "symbol": "?get_context_string@c_statistics_write_overlapped_task@@UBAPBDXZ",
+      "rva": "0x82AB6418",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/online/online_statistics_xenon.cpp"
+    },
+    {
+      "name": "start@c_statistics_write_overlapped_task",
+      "symbol": "?start@c_statistics_write_overlapped_task@@UAAKPAX@Z",
+      "rva": "0x82AB6428",
+      "size_bytes": 760,
+      "tu_file": "src/source/omaha/networking/online/online_statistics_xenon.cpp"
+    },
+    {
+      "name": "merged_82AB6720",
+      "symbol": "merged_82AB6720",
+      "rva": "0x82AB6720",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/networking/online/online_statistics_xenon.cpp"
+    },
+    {
+      "name": "1c_statistics_write_overlapped_task",
+      "symbol": "??1c_statistics_write_overlapped_task@@UAA@XZ",
+      "rva": "0x82AB6768",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/online/online_statistics_xenon.cpp"
+    },
+    {
+      "name": "online_statistics_dispose",
+      "symbol": "?online_statistics_dispose@@YAXXZ",
+      "rva": "0x82AB6790",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/networking/online/online_statistics_xenon.cpp"
+    },
+    {
+      "name": "online_stats_query_initiate",
+      "symbol": "?online_stats_query_initiate@@YA_NW4e_controller_index@@JPB_KJPBUs_online_stat_query@@@Z",
+      "rva": "0x82AB6868",
+      "size_bytes": 1168,
+      "tu_file": "src/source/omaha/networking/online/online_statistics_xenon.cpp"
+    },
+    {
+      "name": "initialize@c_statistics_query_overlapped_task",
+      "symbol": "?initialize@c_statistics_query_overlapped_task@@QAAXJPB_KJPBU_XUSER_STATS_SPEC@@@Z",
+      "rva": "0x82AB6CF8",
+      "size_bytes": 368,
+      "tu_file": "src/source/omaha/networking/online/online_statistics_xenon.cpp"
+    },
+    {
+      "name": "online_stats_query_get_status",
+      "symbol": "?online_stats_query_get_status@@YA?AW4e_online_stats_query_status@@W4e_controller_index@@@Z",
+      "rva": "0x82AB6E68",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/networking/online/online_statistics_xenon.cpp"
+    },
+    {
+      "name": "online_stats_query_get_results",
+      "symbol": "?online_stats_query_get_results@@YA_NW4e_controller_index@@PAUs_online_stat_query_result@@@Z",
+      "rva": "0x82AB6F98",
+      "size_bytes": 1248,
+      "tu_file": "src/source/omaha/networking/online/online_statistics_xenon.cpp"
+    },
+    {
+      "name": "online_global_stats_write_initiate",
+      "symbol": "?online_global_stats_write_initiate@@YA_NPAXJPBUs_online_stat_write@@@Z",
+      "rva": "0x82AB7478",
+      "size_bytes": 792,
+      "tu_file": "src/source/omaha/networking/online/online_statistics_xenon.cpp"
+    },
+    {
+      "name": "initialize@c_statistics_write_overlapped_task",
+      "symbol": "?initialize@c_statistics_write_overlapped_task@@QAAXPAX_KJPBUs_internal_leaderboard_write@@@Z",
+      "rva": "0x82AB7790",
+      "size_bytes": 408,
+      "tu_file": "src/source/omaha/networking/online/online_statistics_xenon.cpp"
+    },
+    {
+      "name": "online_global_stats_write_get_status",
+      "symbol": "?online_global_stats_write_get_status@@YA?AW4e_online_stats_write_status@@XZ",
+      "rva": "0x82AB7928",
+      "size_bytes": 288,
+      "tu_file": "src/source/omaha/networking/online/online_statistics_xenon.cpp"
+    },
+    {
+      "name": "online_stats_write_initiate",
+      "symbol": "?online_stats_write_initiate@@YA_NJPAX_KJPBUs_online_stat_write@@@Z",
+      "rva": "0x82AB7A48",
+      "size_bytes": 832,
+      "tu_file": "src/source/omaha/networking/online/online_statistics_xenon.cpp"
+    },
+    {
+      "name": "online_stats_write_get_status",
+      "symbol": "?online_stats_write_get_status@@YA?AW4e_online_stats_write_status@@J@Z",
+      "rva": "0x82AB7D88",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/networking/online/online_statistics_xenon.cpp"
+    },
+    {
+      "name": "online_user_reset_stats_synchronous",
+      "symbol": "?online_user_reset_stats_synchronous@@YAXW4e_online_leaderboard_id@@J@Z",
+      "rva": "0x82AB7EB8",
+      "size_bytes": 328,
+      "tu_file": "src/source/omaha/networking/online/online_statistics_xenon.cpp"
+    },
+    {
+      "name": "online_reset_stats_synchronous",
+      "symbol": "?online_reset_stats_synchronous@@YAXW4e_online_leaderboard_id@@@Z",
+      "rva": "0x82AB8000",
+      "size_bytes": 312,
+      "tu_file": "src/source/omaha/networking/online/online_statistics_xenon.cpp"
+    },
+    {
+      "name": "$?AW4e_controller_index",
+      "symbol": "??$?AW4e_controller_index@@@?$s_static_array@PAVc_statistics_query_overlapped_task@@$03@@QAAAAPAVc_statistics_query_overlapped_task@@W4e_controller_index@@@Z",
+      "rva": "0x82AB8138",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/online/online_statistics_xenon.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@PAVc_statistics_write_overlapped_task",
+      "symbol": "??$?AJ@?$s_static_array@PAVc_statistics_write_overlapped_task@@$0BA@@@QAAAAPAVc_statistics_write_overlapped_task@@J@Z",
+      "rva": "0x82AB81C0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/online/online_statistics_xenon.cpp"
+    },
+    {
+      "name": "$overlapped_track_delete@Vc_statistics_write_overlapped_task",
+      "symbol": "??$overlapped_track_delete@Vc_statistics_write_overlapped_task@@@@YAXPAVc_statistics_write_overlapped_task@@@Z",
+      "rva": "0x82AB8248",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/networking/online/online_statistics_xenon.cpp"
+    },
+    {
+      "name": "$overlapped_track_delete@Vc_statistics_query_overlapped_task",
+      "symbol": "??$overlapped_track_delete@Vc_statistics_query_overlapped_task@@@@YAXPAVc_statistics_query_overlapped_task@@@Z",
+      "rva": "0x82AB82D8",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/networking/online/online_statistics_xenon.cpp"
+    },
+    {
+      "name": "$valid@W4e_controller_index",
+      "symbol": "??$valid@W4e_controller_index@@@?$s_static_array@PAVc_statistics_query_overlapped_task@@$03@@SA_NW4e_controller_index@@@Z",
+      "rva": "0x82AB8368",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/online/online_statistics_xenon.cpp"
+    },
+    {
+      "name": "$valid@J@?$s_static_array@PAVc_statistics_write_overlapped_task",
+      "symbol": "??$valid@J@?$s_static_array@PAVc_statistics_write_overlapped_task@@$0BA@@@SA_NJ@Z",
+      "rva": "0x82AB83A8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/online/online_statistics_xenon.cpp"
+    }
+  ]
+}

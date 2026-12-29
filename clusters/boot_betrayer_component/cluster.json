@@ -1,0 +1,254 @@
+{
+  "cluster": "boot_betrayer_component",
+  "description": "source/interfacelib/boot_betrayer_component.cpp (34 functions, 3,576B .text)",
+  "tus": [
+    "src/source/interfacelib/boot_betrayer_component.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/boot_betrayer_component.h",
+    "src/source/omaha/game/players.h",
+    "src/source/omaha/interface/components/input_event_component.h",
+    "src/source/omaha/interface/cui/properties/cui_player_identifier_property.h",
+    "src/source/omaha/interface/user_interface_session.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_boot_betrayer_component",
+      "symbol": "??0c_boot_betrayer_component@@QAA@XZ",
+      "rva": "0x84A55118",
+      "size_bytes": 144,
+      "tu_file": "src/source/interfacelib/boot_betrayer_component.cpp"
+    },
+    {
+      "name": "merged_84A551A8",
+      "symbol": "merged_84A551A8",
+      "rva": "0x84A551A8",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/boot_betrayer_component.cpp"
+    },
+    {
+      "name": "1c_boot_betrayer_component",
+      "symbol": "??1c_boot_betrayer_component@@UAA@XZ",
+      "rva": "0x84A551F0",
+      "size_bytes": 88,
+      "tu_file": "src/source/interfacelib/boot_betrayer_component.cpp"
+    },
+    {
+      "name": "1c_event_handler_component",
+      "symbol": "??1c_event_handler_component@@UAA@XZ",
+      "rva": "0x84A55248",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/boot_betrayer_component.cpp"
+    },
+    {
+      "name": "do_update@c_boot_betrayer_component",
+      "symbol": "?do_update@c_boot_betrayer_component@@MAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x84A55270",
+      "size_bytes": 128,
+      "tu_file": "src/source/interfacelib/boot_betrayer_component.cpp"
+    },
+    {
+      "name": "do_handle_event@c_boot_betrayer_component",
+      "symbol": "?do_handle_event@c_boot_betrayer_component@@MAAXPAVc_cui_update_context@@PAVc_event_component@@@Z",
+      "rva": "0x84A552F0",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/boot_betrayer_component.cpp"
+    },
+    {
+      "name": "get_controller_index@c_input_event_component",
+      "symbol": "?get_controller_index@c_input_event_component@@QBA?AV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84A55378",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/boot_betrayer_component.cpp"
+    },
+    {
+      "name": "boot_player",
+      "symbol": "?boot_player@@YAXW4e_controller_index@@Us_player_identifier@@@Z",
+      "rva": "0x84A553B8",
+      "size_bytes": 584,
+      "tu_file": "src/source/interfacelib/boot_betrayer_component.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_boot_betrayer_component",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_boot_betrayer_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84A55600",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/boot_betrayer_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_boot_betrayer_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_boot_betrayer_component@@Us_player_identifier@@$1?get_player_identifier@1@QBA?AU2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A55610",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/boot_betrayer_component.cpp"
+    },
+    {
+      "name": "get_player_identifier@c_boot_betrayer_component",
+      "symbol": "?get_player_identifier@c_boot_betrayer_component@@QBA?AUs_player_identifier@@XZ",
+      "rva": "0x84A55660",
+      "size_bytes": 32,
+      "tu_file": "src/source/interfacelib/boot_betrayer_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_boot_betrayer_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_boot_betrayer_component@@Us_player_identifier@@$1?set_player_identifier@1@QAAXU2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A55680",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/boot_betrayer_component.cpp"
+    },
+    {
+      "name": "set_player_identifier@c_boot_betrayer_component",
+      "symbol": "?set_player_identifier@c_boot_betrayer_component@@QAAXUs_player_identifier@@@Z",
+      "rva": "0x84A556E8",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/boot_betrayer_component.cpp"
+    },
+    {
+      "name": "$cui_dynamic_cast@PBVc_input_event_component",
+      "symbol": "??$cui_dynamic_cast@PBVc_input_event_component@@@@YAPBVc_input_event_component@@PAVc_cui_component@@@Z",
+      "rva": "0x84A55750",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/boot_betrayer_component.cpp"
+    },
+    {
+      "name": "cast@?$s_cui_dynamic_cast@PBVc_input_event_component",
+      "symbol": "?cast@?$s_cui_dynamic_cast@PBVc_input_event_component@@@@SAPBVc_input_event_component@@PBVc_cui_component@@@Z",
+      "rva": "0x84A55778",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/boot_betrayer_component.cpp"
+    },
+    {
+      "name": "cui_property_value_get",
+      "symbol": "?cui_property_value_get@@YA_NPBUs_cui_property_value@@PAUs_player_identifier@@@Z",
+      "rva": "0x84A557D8",
+      "size_bytes": 296,
+      "tu_file": "src/source/interfacelib/boot_betrayer_component.cpp"
+    },
+    {
+      "name": "get@?$c_cui_class_component_description@Vc_event_handler_component",
+      "symbol": "?get@?$c_cui_class_component_description@Vc_event_handler_component@@@@SAPBUs_cui_component_description@@XZ",
+      "rva": "0x84A55900",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/boot_betrayer_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_boot_betrayer_component",
+      "symbol": "??$cui_component_create@Vc_boot_betrayer_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84A55910",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/boot_betrayer_component.cpp"
+    },
+    {
+      "name": "$cui_component_clone@Vc_boot_betrayer_component",
+      "symbol": "??$cui_component_clone@Vc_boot_betrayer_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84A55970",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/boot_betrayer_component.cpp"
+    },
+    {
+      "name": "0c_boot_betrayer_component",
+      "symbol": "??0c_boot_betrayer_component@@QAA@ABV0@@Z",
+      "rva": "0x84A559D8",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/boot_betrayer_component.cpp"
+    },
+    {
+      "name": "0c_cui_dialog_reference",
+      "symbol": "??0c_cui_dialog_reference@@QAA@ABV0@@Z",
+      "rva": "0x84A55A60",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/boot_betrayer_component.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_event_handler_component",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_event_handler_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84A55AA8",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/boot_betrayer_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x8505CE50",
+      "size_bytes": 160,
+      "tu_file": "src/source/interfacelib/boot_betrayer_component.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x8505CEF0",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/boot_betrayer_component.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x8505CF20",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/boot_betrayer_component.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x8505CF50",
+      "size_bytes": 360,
+      "tu_file": "src/source/interfacelib/boot_betrayer_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x8505D0B8",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/boot_betrayer_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x8505D0E8",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/boot_betrayer_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x8505D118",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/boot_betrayer_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x8505D148",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/boot_betrayer_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x8505D178",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/boot_betrayer_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x8505D1A8",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/boot_betrayer_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_component_description@Vc_boot_betrayer_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_component_description@Vc_boot_betrayer_component@@@@0Us_cui_component_description@@B@@YAXXZ",
+      "rva": "0x8505D1D8",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/boot_betrayer_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_boot_betrayer_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_boot_betrayer_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x8505D260",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/boot_betrayer_component.cpp"
+    }
+  ]
+}

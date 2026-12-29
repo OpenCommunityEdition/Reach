@@ -72,6 +72,19 @@ enum e_button_remapping_failure_reason;
 class c_player_profile_interface
 {
 public:
+    enum e_player_profile_interface_flags
+    {
+        _player_profile_interface_flag_dirty_7 = 7,
+        _player_profile_interface_flag_dirty_9 = 9,
+        k_player_profile_interface_flags_count = 15
+    };
+
+    void mark_for_update_to_storage(void)
+    {
+        reinterpret_cast<c_flags<e_player_profile_interface_flags, unsigned short, k_player_profile_interface_flags_count> *>(m_pad_000)->set(_player_profile_interface_flag_dirty_7, true);
+        reinterpret_cast<c_flags<e_player_profile_interface_flags, unsigned short, k_player_profile_interface_flags_count> *>(m_pad_000)->set(_player_profile_interface_flag_dirty_9, true);
+    }
+
     e_controller_index get_controller_index(void) const
     {
         return m_controller_index;
@@ -168,6 +181,8 @@ public:
     wchar_t const * get_desired_service_tag(void) const;
     void set_desired_service_tag(wchar_t const * service_tag, bool mark_dirty);
     void set_player_appearance(s_player_appearance const * appearance, bool mark_dirty);
+    bool has_appearance_changed_recently(void) const;
+    void set_appearance_changed_recently(bool changed);
     void set_voice_mute_setting(e_voice_mute_setting setting, bool mark_dirty);
     void set_voice_output_setting(e_voice_output_setting setting, bool mark_dirty);
     void set_voice_matchmaking_setting(e_voice_matchmaking_setting setting, bool mark_dirty);

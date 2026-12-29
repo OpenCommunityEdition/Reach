@@ -19,6 +19,7 @@ class c_reference_count
 {
 public:
     c_reference_count(void);
+    ~c_reference_count(void);
     void acquire(void);
     void release(void);
     bool locked(void) const;
@@ -38,6 +39,12 @@ template<typename t_type>
 c_reference_count<t_type>::c_reference_count(void) :
     m_reference_count(0)
 {
+}
+
+template<typename t_type>
+c_reference_count<t_type>::~c_reference_count(void)
+{
+    assert_tag_debug_untracked_jul_11_2011(200, m_reference_count==0);
 }
 
 template<typename t_type>

@@ -106,6 +106,17 @@ struct s_render_object_info
             s_visibility_object_values object_values;
             s_lod_alphas lod_alphas;
         };
+        struct
+        {
+            unsigned char pad_ri_00[0x04];
+            long model_index;
+            long imposter_index;
+            unsigned char pad_ri_0C[0x79 - 0x0C];
+            unsigned char object_alpha;
+            unsigned char pad_ri_7A;
+            unsigned char imposter_alpha;
+            unsigned char pad_ri_7C[0x8C - 0x7C];
+        };
     };
 };
 
@@ -141,7 +152,16 @@ struct s_visible_instances
 {
     s_visible_instances(void);
 
+    union
+    {
     unsigned char data[0x08];
+        struct
+        {
+            unsigned char pad_vi_00[5];
+            unsigned char visible_flag;
+            unsigned char pad_vi_06[2];
+        };
+    };
 };
 
 struct s_visible_clusters
@@ -194,6 +214,8 @@ public:
         *m_count = m_markers[m_marker_count];
         m_marker_count--;
     }
+
+    short get_stack_start(void);
 
 private:
     short m_markers[k_maximum_item_markers];
@@ -268,6 +290,34 @@ public:
     short m_count;
     t_type m_elements[k_maximum_count];
 };
+
+template<typename t_type, long k_maximum_count>
+t_type * c_simple_list<t_type, k_maximum_count>::list_iterator_new(long * iterator)
+{
+    *iterator = m_marker.get_stack_start() - 1;
+    return list_iterator_next(iterator);
+}
+
+template<typename t_type, long k_maximum_count>
+t_type * c_simple_list<t_type, k_maximum_count>::list_iterator_next(long * iterator)
+{
+    if (*iterator < m_count - 1)
+    {
+        (*iterator)++;
+        return &m_elements[*iterator];
+    }
+    else
+    {
+        *iterator = NONE;
+        return NULL;
+    }
+}
+
+template<typename t_type, long k_maximum_count>
+long c_simple_list<t_type, k_maximum_count>::get_count(void)
+{
+    return m_count;
+}
 
 struct s_visible_items
 {

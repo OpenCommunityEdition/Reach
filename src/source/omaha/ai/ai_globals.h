@@ -63,6 +63,7 @@ struct s_ai_globals_data
 
 extern s_ai_globals_data * ai_globals_try_and_get_data(s_ai_globals_definition const * definition);
 extern bool ai_globals_actor_dialogue_enabled(long actor_index);
+extern bool ai_globals_dialogue_enabled(void);
 extern bool ai_globals_actor_dialogue_effect_enabled(long actor_index);
 
 /* ---------- globals */

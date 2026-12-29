@@ -14,5 +14,8 @@
 
 /* ---------- public code */
 
+
+extern void havok_convex_decomposition_render_debug(void);
+
 #endif // __HAVOK_CONVEX_DECOMPOSITION_H__
 

@@ -26,6 +26,8 @@ public:
     c_xml_tag_parser(t_char const * tag_text);
     virtual ~c_xml_tag_parser(void);
     t_char const * get_tag_text(void);
+    static bool xml_get_string_attribute(t_char const * input, t_char const * attribute_name, t_char * out_value, long max_length);
+    static bool xml_get_hexidecimal_attribute(t_char const * input, t_char const * attribute_name, unsigned long * out_value);
 
 private:
     t_char const * m_tag_text;

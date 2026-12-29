@@ -1,0 +1,244 @@
+{
+  "cluster": "user_interface_html_text_parsers",
+  "description": "source/omaha/interface/user_interface_html_text_parsers.cpp (33 functions, 7,744B .text)",
+  "tus": [
+    "src/source/omaha/interface/user_interface_html_text_parsers.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/text/unicode.h",
+    "src/source/omaha/text/xml_parser.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_html_comment_game_tag_parser",
+      "symbol": "??0c_html_comment_game_tag_parser@@QAA@XZ",
+      "rva": "0x84BDC778",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/user_interface_html_text_parsers.cpp"
+    },
+    {
+      "name": "merged_84BDC7C0",
+      "symbol": "merged_84BDC7C0",
+      "rva": "0x84BDC7C0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/user_interface_html_text_parsers.cpp"
+    },
+    {
+      "name": "parse_tag@c_html_comment_game_tag_parser",
+      "symbol": "?parse_tag@c_html_comment_game_tag_parser@@UAA_NPB_WPAJPA_WJ1@Z",
+      "rva": "0x84BDC808",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/interface/user_interface_html_text_parsers.cpp"
+    },
+    {
+      "name": "0c_html_line_break_game_tag_parser",
+      "symbol": "??0c_html_line_break_game_tag_parser@@QAA@XZ",
+      "rva": "0x84BDC8C0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/user_interface_html_text_parsers.cpp"
+    },
+    {
+      "name": "merged_84BDC908",
+      "symbol": "merged_84BDC908",
+      "rva": "0x84BDC908",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/user_interface_html_text_parsers.cpp"
+    },
+    {
+      "name": "parse_tag@c_html_line_break_game_tag_parser",
+      "symbol": "?parse_tag@c_html_line_break_game_tag_parser@@UAA_NPB_WPAJPA_WJ1@Z",
+      "rva": "0x84BDC950",
+      "size_bytes": 480,
+      "tu_file": "src/source/omaha/interface/user_interface_html_text_parsers.cpp"
+    },
+    {
+      "name": "0c_html_paragraph_game_tag_parser",
+      "symbol": "??0c_html_paragraph_game_tag_parser@@QAA@XZ",
+      "rva": "0x84BDCB30",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/user_interface_html_text_parsers.cpp"
+    },
+    {
+      "name": "merged_84BDCB78",
+      "symbol": "merged_84BDCB78",
+      "rva": "0x84BDCB78",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/user_interface_html_text_parsers.cpp"
+    },
+    {
+      "name": "parse_tag@c_html_paragraph_game_tag_parser",
+      "symbol": "?parse_tag@c_html_paragraph_game_tag_parser@@UAA_NPB_WPAJPA_WJ1@Z",
+      "rva": "0x84BDCBC0",
+      "size_bytes": 824,
+      "tu_file": "src/source/omaha/interface/user_interface_html_text_parsers.cpp"
+    },
+    {
+      "name": "0c_html_paragraph_close_game_tag_parser",
+      "symbol": "??0c_html_paragraph_close_game_tag_parser@@QAA@XZ",
+      "rva": "0x84BDCEF8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/user_interface_html_text_parsers.cpp"
+    },
+    {
+      "name": "merged_84BDCF40",
+      "symbol": "merged_84BDCF40",
+      "rva": "0x84BDCF40",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/user_interface_html_text_parsers.cpp"
+    },
+    {
+      "name": "parse_tag@c_html_paragraph_close_game_tag_parser",
+      "symbol": "?parse_tag@c_html_paragraph_close_game_tag_parser@@UAA_NPB_WPAJPA_WJ1@Z",
+      "rva": "0x84BDCF88",
+      "size_bytes": 488,
+      "tu_file": "src/source/omaha/interface/user_interface_html_text_parsers.cpp"
+    },
+    {
+      "name": "0c_html_div_game_tag_parser",
+      "symbol": "??0c_html_div_game_tag_parser@@QAA@XZ",
+      "rva": "0x84BDD170",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/user_interface_html_text_parsers.cpp"
+    },
+    {
+      "name": "merged_84BDD1B8",
+      "symbol": "merged_84BDD1B8",
+      "rva": "0x84BDD1B8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/user_interface_html_text_parsers.cpp"
+    },
+    {
+      "name": "parse_tag@c_html_div_game_tag_parser",
+      "symbol": "?parse_tag@c_html_div_game_tag_parser@@UAA_NPB_WPAJPA_WJ1@Z",
+      "rva": "0x84BDD200",
+      "size_bytes": 816,
+      "tu_file": "src/source/omaha/interface/user_interface_html_text_parsers.cpp"
+    },
+    {
+      "name": "0c_html_div_close_game_tag_parser",
+      "symbol": "??0c_html_div_close_game_tag_parser@@QAA@XZ",
+      "rva": "0x84BDD530",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/user_interface_html_text_parsers.cpp"
+    },
+    {
+      "name": "merged_84BDD578",
+      "symbol": "merged_84BDD578",
+      "rva": "0x84BDD578",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/user_interface_html_text_parsers.cpp"
+    },
+    {
+      "name": "parse_tag@c_html_div_close_game_tag_parser",
+      "symbol": "?parse_tag@c_html_div_close_game_tag_parser@@UAA_NPB_WPAJPA_WJ1@Z",
+      "rva": "0x84BDD5C0",
+      "size_bytes": 480,
+      "tu_file": "src/source/omaha/interface/user_interface_html_text_parsers.cpp"
+    },
+    {
+      "name": "0c_html_font_game_tag_parser",
+      "symbol": "??0c_html_font_game_tag_parser@@QAA@XZ",
+      "rva": "0x84BDD7A0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/user_interface_html_text_parsers.cpp"
+    },
+    {
+      "name": "merged_84BDD7E8",
+      "symbol": "merged_84BDD7E8",
+      "rva": "0x84BDD7E8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/user_interface_html_text_parsers.cpp"
+    },
+    {
+      "name": "parse_tag@c_html_font_game_tag_parser",
+      "symbol": "?parse_tag@c_html_font_game_tag_parser@@UAA_NPB_WPAJPA_WJ1@Z",
+      "rva": "0x84BDD830",
+      "size_bytes": 952,
+      "tu_file": "src/source/omaha/interface/user_interface_html_text_parsers.cpp"
+    },
+    {
+      "name": "0c_html_font_close_game_tag_parser",
+      "symbol": "??0c_html_font_close_game_tag_parser@@QAA@XZ",
+      "rva": "0x84BDDBE8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/user_interface_html_text_parsers.cpp"
+    },
+    {
+      "name": "merged_84BDDC30",
+      "symbol": "merged_84BDDC30",
+      "rva": "0x84BDDC30",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/user_interface_html_text_parsers.cpp"
+    },
+    {
+      "name": "parse_tag@c_html_font_close_game_tag_parser",
+      "symbol": "?parse_tag@c_html_font_close_game_tag_parser@@UAA_NPB_WPAJPA_WJ1@Z",
+      "rva": "0x84BDDC78",
+      "size_bytes": 472,
+      "tu_file": "src/source/omaha/interface/user_interface_html_text_parsers.cpp"
+    },
+    {
+      "name": "0c_color_game_tag_parser",
+      "symbol": "??0c_color_game_tag_parser@@QAA@XZ",
+      "rva": "0x84BDDE50",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/user_interface_html_text_parsers.cpp"
+    },
+    {
+      "name": "merged_84BDDE98",
+      "symbol": "merged_84BDDE98",
+      "rva": "0x84BDDE98",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/user_interface_html_text_parsers.cpp"
+    },
+    {
+      "name": "parse_tag@c_color_game_tag_parser",
+      "symbol": "?parse_tag@c_color_game_tag_parser@@UAA_NPB_WPAJPA_WJ1@Z",
+      "rva": "0x84BDDEE0",
+      "size_bytes": 728,
+      "tu_file": "src/source/omaha/interface/user_interface_html_text_parsers.cpp"
+    },
+    {
+      "name": "0c_color_close_game_tag_parser",
+      "symbol": "??0c_color_close_game_tag_parser@@QAA@XZ",
+      "rva": "0x84BDE1B8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/user_interface_html_text_parsers.cpp"
+    },
+    {
+      "name": "merged_84BDE200",
+      "symbol": "merged_84BDE200",
+      "rva": "0x84BDE200",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/user_interface_html_text_parsers.cpp"
+    },
+    {
+      "name": "parse_tag@c_color_close_game_tag_parser",
+      "symbol": "?parse_tag@c_color_close_game_tag_parser@@UAA_NPB_WPAJPA_WJ1@Z",
+      "rva": "0x84BDE248",
+      "size_bytes": 472,
+      "tu_file": "src/source/omaha/interface/user_interface_html_text_parsers.cpp"
+    },
+    {
+      "name": "build_unicode_font_change_sequence",
+      "symbol": "?build_unicode_font_change_sequence@@YA_NW4e_font_id@@PA_WJ@Z",
+      "rva": "0x84BDE420",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/interface/user_interface_html_text_parsers.cpp"
+    },
+    {
+      "name": "build_unicode_color_change_sequence",
+      "symbol": "?build_unicode_color_change_sequence@@YA_NKPA_WJ@Z",
+      "rva": "0x84BDE478",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/interface/user_interface_html_text_parsers.cpp"
+    },
+    {
+      "name": "get_html_alignment_change",
+      "symbol": "?get_html_alignment_change@@YA_NPB_WPAW4e_text_justification@@@Z",
+      "rva": "0x84BDE4D0",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/interface/user_interface_html_text_parsers.cpp"
+    }
+  ]
+}

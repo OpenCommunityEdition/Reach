@@ -1,0 +1,186 @@
+{
+  "cluster": "ai_dialogue_queue",
+  "description": "source/omaha/ai/ai_dialogue_queue.cpp (24 functions, 9,016B .text)",
+  "tus": [
+    "src/source/omaha/ai/ai_dialogue_queue.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/ai/ai_dialogue.h",
+    "src/source/omaha/ai/ai_dialogue_definitions.h",
+    "src/source/omaha/ai/ai_dialogue_queue.h",
+    "src/source/omaha/ai/ai_globals.h",
+    "src/source/omaha/ai/ai_information.h",
+    "src/source/omaha/ai/clump.h",
+    "src/source/omaha/cseries/cseries.h"
+  ],
+  "functions": [
+    {
+      "name": "ai_dialogue_initialize_queues",
+      "symbol": "?ai_dialogue_initialize_queues@@YAXXZ",
+      "rva": "0x8389B248",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/ai/ai_dialogue_queue.cpp"
+    },
+    {
+      "name": "ai_dialogue_queue_unit_vocalization_weight",
+      "symbol": "?ai_dialogue_queue_unit_vocalization_weight@@YAMJF@Z",
+      "rva": "0x8389B2C0",
+      "size_bytes": 448,
+      "tu_file": "src/source/omaha/ai/ai_dialogue_queue.cpp"
+    },
+    {
+      "name": "ai_queue_dialogue",
+      "symbol": "?ai_queue_dialogue@@YAJPBVc_dialogue_event@@JFJJJJPBUai_information_packet@@@Z",
+      "rva": "0x8389B480",
+      "size_bytes": 1064,
+      "tu_file": "src/source/omaha/ai/ai_dialogue_queue.cpp"
+    },
+    {
+      "name": "queue_add_record",
+      "symbol": "?queue_add_record@@YA_NPAUteam_dialogue_state@@J@Z",
+      "rva": "0x8389B8A8",
+      "size_bytes": 1056,
+      "tu_file": "src/source/omaha/ai/ai_dialogue_queue.cpp"
+    },
+    {
+      "name": "queued_vocalization_push_back",
+      "symbol": "?queued_vocalization_push_back@@YAXPBUs_vocalization_record@@PAU1@@Z",
+      "rva": "0x8389BCC8",
+      "size_bytes": 712,
+      "tu_file": "src/source/omaha/ai/ai_dialogue_queue.cpp"
+    },
+    {
+      "name": "ai_dialogue_queue_update",
+      "symbol": "?ai_dialogue_queue_update@@YAXXZ",
+      "rva": "0x8389BF90",
+      "size_bytes": 672,
+      "tu_file": "src/source/omaha/ai/ai_dialogue_queue.cpp"
+    },
+    {
+      "name": "dialogue_still_desirable",
+      "symbol": "?dialogue_still_desirable@@YA_NPBUai_dialogue_definitions@@JPA_N@Z",
+      "rva": "0x8389C230",
+      "size_bytes": 792,
+      "tu_file": "src/source/omaha/ai/ai_dialogue_queue.cpp"
+    },
+    {
+      "name": "high_priority_record",
+      "symbol": "?high_priority_record@@YA_NJ@Z",
+      "rva": "0x8389C548",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/ai/ai_dialogue_queue.cpp"
+    },
+    {
+      "name": "ai_dialogue_queue_vocalization_notify",
+      "symbol": "?ai_dialogue_queue_vocalization_notify@@YAXJJPAUai_information_packet@@@Z",
+      "rva": "0x8389C5A8",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/ai/ai_dialogue_queue.cpp"
+    },
+    {
+      "name": "ai_dialogue_queue_vocalization_finished",
+      "symbol": "?ai_dialogue_queue_vocalization_finished@@YAXJJ@Z",
+      "rva": "0x8389C618",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/ai/ai_dialogue_queue.cpp"
+    },
+    {
+      "name": "queue_remove_record",
+      "symbol": "?queue_remove_record@@YA_NPAUteam_dialogue_state@@J@Z",
+      "rva": "0x8389C6A8",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/ai/ai_dialogue_queue.cpp"
+    },
+    {
+      "name": "record_delete",
+      "symbol": "?record_delete@@YAXJ@Z",
+      "rva": "0x8389C7D8",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/ai/ai_dialogue_queue.cpp"
+    },
+    {
+      "name": "multi_deletion_mark",
+      "symbol": "?multi_deletion_mark@@YAXPAUteam_dialogue_state@@J@Z",
+      "rva": "0x8389C898",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/ai/ai_dialogue_queue.cpp"
+    },
+    {
+      "name": "multi_deletion_remove_marked",
+      "symbol": "?multi_deletion_remove_marked@@YAXPAUteam_dialogue_state@@@Z",
+      "rva": "0x8389C9A0",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/ai/ai_dialogue_queue.cpp"
+    },
+    {
+      "name": "ai_dialogue_queue_vocalization_interrupted",
+      "symbol": "?ai_dialogue_queue_vocalization_interrupted@@YAXJJ@Z",
+      "rva": "0x8389CA68",
+      "size_bytes": 248,
+      "tu_file": "src/source/omaha/ai/ai_dialogue_queue.cpp"
+    },
+    {
+      "name": "ai_dialogue_queue_handle_unit_death",
+      "symbol": "?ai_dialogue_queue_handle_unit_death@@YAXJ@Z",
+      "rva": "0x8389CB60",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/ai/ai_dialogue_queue.cpp"
+    },
+    {
+      "name": "ai_dialogue_queue_handle_object_deleted",
+      "symbol": "?ai_dialogue_queue_handle_object_deleted@@YAXJ@Z",
+      "rva": "0x8389CC40",
+      "size_bytes": 496,
+      "tu_file": "src/source/omaha/ai/ai_dialogue_queue.cpp"
+    },
+    {
+      "name": "ai_dialogue_queue_obsess",
+      "symbol": "?ai_dialogue_queue_obsess@@YAXJ@Z",
+      "rva": "0x8389CE30",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/ai/ai_dialogue_queue.cpp"
+    },
+    {
+      "name": "ai_dialogue_queue_flush",
+      "symbol": "?ai_dialogue_queue_flush@@YAXF@Z",
+      "rva": "0x8389CEC8",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/ai/ai_dialogue_queue.cpp"
+    },
+    {
+      "name": "ai_dialogue_queue_next_vocalization_for_unit",
+      "symbol": "?ai_dialogue_queue_next_vocalization_for_unit@@YAPAUs_vocalization_record@@J@Z",
+      "rva": "0x8389CF70",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/ai/ai_dialogue_queue.cpp"
+    },
+    {
+      "name": "ai_dialogue_render_queue",
+      "symbol": "?ai_dialogue_render_queue@@YAXXZ",
+      "rva": "0x8389D060",
+      "size_bytes": 856,
+      "tu_file": "src/source/omaha/ai/ai_dialogue_queue.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x85003308",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/ai/ai_dialogue_queue.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x85003338",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/ai/ai_dialogue_queue.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x85003368",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/ai/ai_dialogue_queue.cpp"
+    }
+  ]
+}

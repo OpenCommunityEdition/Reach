@@ -1,0 +1,61 @@
+{
+  "cluster": "render_view_stack",
+  "description": "source/omaha/render/views/render_view_stack.cpp (7 functions, 1,080B .text)",
+  "tus": [
+    "src/source/omaha/render/views/render_view_stack.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/render/views/render_view_stack.h"
+  ],
+  "functions": [
+    {
+      "name": "begin@c_view_stack",
+      "symbol": "?begin@c_view_stack@@SAXPAV1@P6AXXZ@Z",
+      "rva": "0x82721860",
+      "size_bytes": 320,
+      "tu_file": "src/source/omaha/render/views/render_view_stack.cpp"
+    },
+    {
+      "name": "end@c_view_stack",
+      "symbol": "?end@c_view_stack@@SAXXZ",
+      "rva": "0x827219A0",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/render/views/render_view_stack.cpp"
+    },
+    {
+      "name": "top@c_view_stack",
+      "symbol": "?top@c_view_stack@@SAPAV1@XZ",
+      "rva": "0x82721AA8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/render/views/render_view_stack.cpp"
+    },
+    {
+      "name": "bottom@c_view_stack",
+      "symbol": "?bottom@c_view_stack@@SAPAV1@XZ",
+      "rva": "0x82721AE0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/render/views/render_view_stack.cpp"
+    },
+    {
+      "name": "abort_current_view_stack@c_view_stack",
+      "symbol": "?abort_current_view_stack@c_view_stack@@SAXXZ",
+      "rva": "0x82721B08",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/render/views/render_view_stack.cpp"
+    },
+    {
+      "name": "get_current_stack_level@c_view_stack",
+      "symbol": "?get_current_stack_level@c_view_stack@@SAJXZ",
+      "rva": "0x82721B18",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/render/views/render_view_stack.cpp"
+    },
+    {
+      "name": "get_matrix@c_view_stack",
+      "symbol": "?get_matrix@c_view_stack@@QAAXPAUreal_matrix4x3@@@Z",
+      "rva": "0x82721B28",
+      "size_bytes": 368,
+      "tu_file": "src/source/omaha/render/views/render_view_stack.cpp"
+    }
+  ]
+}

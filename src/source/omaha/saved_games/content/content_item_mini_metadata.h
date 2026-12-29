@@ -65,4 +65,6 @@ extern void mini_metadata_decode(c_bitstream * packet, s_content_item_mini_metad
 
 /* ---------- public code */
 
+extern char content_item_mini_metadata_get_game_engine_icon_index(s_content_item_mini_metadata const * mini_metadata);
+
 #endif // __CONTENT_ITEM_MINI_METADATA_H__

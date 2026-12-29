@@ -118,6 +118,73 @@ inline void cui_buffer_write_length_encoded_char_string(unsigned char ** buffer_
     *buffer_size -= string_data_size;
 }
 
+template<typename T>
+inline void cui_buffer_get_read_ptr(unsigned char const ** buffer_ptr, unsigned int * buffer_size, T const ** out_read_ptr)
+{
+    assert_tag_debug_untracked_jul_11_2011(100, buffer_ptr);
+    assert_tag_debug_untracked_jul_11_2011(101, buffer_size);
+    assert_tag_debug_untracked_jul_11_2011(102, out_read_ptr);
+    assert_tag_debug_untracked_jul_11_2011(103, *buffer_size >= sizeof(T));
+
+    *out_read_ptr = reinterpret_cast<T const *>(*buffer_ptr);
+    *buffer_ptr += sizeof(T);
+    *buffer_size -= sizeof(T);
+}
+
+template<typename T>
+inline void cui_buffer_read(unsigned char const ** buffer_ptr, unsigned int * buffer_size, T * out_value)
+{
+    T const * read_ptr = NULL;
+    cui_buffer_get_read_ptr(buffer_ptr, buffer_size, &read_ptr);
+    *out_value = *read_ptr;
+}
+
+inline void cui_buffer_read_length_encoded_wchar_string(unsigned char const ** buffer_ptr, unsigned int * buffer_size, wchar_t const ** out_string, unsigned int * out_length)
+{
+    assert_tag_debug_untracked_jul_11_2011(212, buffer_ptr);
+    assert_tag_debug_untracked_jul_11_2011(213, buffer_size);
+    assert_tag_debug_untracked_jul_11_2011(214, out_string);
+    assert_tag_debug_untracked_jul_11_2011(215, *buffer_size >= sizeof(size_t));
+
+    unsigned int length = 0;
+    cui_buffer_read(buffer_ptr, buffer_size, &length);
+    if (out_length)
+    {
+        *out_length = length;
+    }
+
+    unsigned int string_size = cui_buffer_get_length_encoded_wchar_string_size(length);
+    unsigned int remaining_size = string_size - sizeof(unsigned int);
+    assert_tag_debug_untracked_jul_11_2011(229, *buffer_size >= remaining_size);
+
+    *out_string = reinterpret_cast<wchar_t const *>(*buffer_ptr);
+    *buffer_ptr += remaining_size;
+    *buffer_size -= remaining_size;
+}
+
+inline void cui_buffer_read_length_encoded_char_string(unsigned char const ** buffer_ptr, unsigned int * buffer_size, char const ** out_string, unsigned int * out_length)
+{
+    assert_tag_debug_untracked_jul_11_2011(303, buffer_ptr);
+    assert_tag_debug_untracked_jul_11_2011(304, buffer_size);
+    assert_tag_debug_untracked_jul_11_2011(305, out_string);
+    assert_tag_debug_untracked_jul_11_2011(306, *buffer_size >= sizeof(size_t));
+
+    unsigned int length = 0;
+    cui_buffer_read(buffer_ptr, buffer_size, &length);
+    if (out_length)
+    {
+        *out_length = length;
+    }
+
+    unsigned int string_size = cui_buffer_get_length_encoded_char_string_size(length);
+    unsigned int remaining_size = string_size - sizeof(unsigned int);
+    assert_tag_debug_untracked_jul_11_2011(320, *buffer_size >= remaining_size);
+
+    *out_string = reinterpret_cast<char const *>(*buffer_ptr);
+    *buffer_ptr += remaining_size;
+    *buffer_size -= remaining_size;
+}
+
 #pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
 
 #endif // __CUI_BUFFER_H__

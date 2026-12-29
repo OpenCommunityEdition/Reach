@@ -11,6 +11,14 @@
 enum
 {
     k_dialogue_type_count = 156,
+    _dialogue_curse = 107,
+    _dialogue_threaten = 108,
+    _dialogue_strike = 113,
+    _dialogue_gloat = 118,
+    _dialogue_betray = 130,
+    _dialogue_forgive = 131,
+    _dialogue_reanimate = 143,
+    k_dialogue_priority_count = 16,
 };
 
 enum
@@ -47,6 +55,20 @@ struct vocalization_pattern
     short subject_actor_type;
     short subject_type;
     long subject_ai_type_name;
+};
+
+struct vocalization
+{
+    unsigned char pad0[0x06];
+    short priority;
+    unsigned char pad8[0x12 - 0x08];
+    short max_combat_status;
+    unsigned char pad14[0x1C - 0x14];
+    float allowable_queue_delay;
+    float pre_delay;
+    float notification_delay;
+    float post_delay;
+    unsigned char pad2C[0x64 - 0x2C];
 };
 
 struct vocalization_definition

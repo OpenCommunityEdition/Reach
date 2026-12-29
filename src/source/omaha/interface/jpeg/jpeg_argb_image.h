@@ -16,6 +16,8 @@ struct s_jpeg_argb_image
     unsigned int width;
     unsigned int height;
     unsigned int pitch;
+
+    long get_size_in_bytes(void);
 };
 
 struct s_jpeg_const_argb_image

@@ -46,6 +46,37 @@ public:
     void release_alias_surface(void);
     void release_alias_texture(void);
 
+    unsigned int get_surface_count(void) const
+    {
+        return m_surface_allocations.count();
+    }
+
+    unsigned int get_texture_count(void) const
+    {
+        return m_texture_allocations.count();
+    }
+
+    s_texture_allocation * get_texture(unsigned int index)
+    {
+        return &m_texture_allocations[index];
+    }
+
+    void release_surfaces(unsigned int count)
+    {
+        for (unsigned int i = 0; i < count; ++i)
+        {
+            release_surface();
+        }
+    }
+
+    void release_textures(unsigned int count)
+    {
+        for (unsigned int i = 0; i < count; ++i)
+        {
+            release_texture();
+        }
+    }
+
 private:
     enum
     {

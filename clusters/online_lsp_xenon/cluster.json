@@ -1,0 +1,215 @@
+{
+  "cluster": "online_lsp_xenon",
+  "description": "source/omaha/networking/online/online_lsp_xenon.cpp (29 functions, 6,352B .text)",
+  "tus": [
+    "src/source/omaha/networking/online/online_lsp_xenon.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/networking/online/online_lsp_xenon_internal.h"
+  ],
+  "functions": [
+    {
+      "name": "online_lsp_initialize",
+      "symbol": "?online_lsp_initialize@@YAXXZ",
+      "rva": "0x82924518",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/networking/online/online_lsp_xenon.cpp"
+    },
+    {
+      "name": "0c_lsp_search_task",
+      "symbol": "??0c_lsp_search_task@@QAA@PBDJ@Z",
+      "rva": "0x82924608",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/networking/online/online_lsp_xenon.cpp"
+    },
+    {
+      "name": "get_context_string@c_lsp_search_task",
+      "symbol": "?get_context_string@c_lsp_search_task@@UBAPBDXZ",
+      "rva": "0x82924678",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/online/online_lsp_xenon.cpp"
+    },
+    {
+      "name": "start@c_lsp_search_task",
+      "symbol": "?start@c_lsp_search_task@@UAAKPAX@Z",
+      "rva": "0x82924688",
+      "size_bytes": 592,
+      "tu_file": "src/source/omaha/networking/online/online_lsp_xenon.cpp"
+    },
+    {
+      "name": "is_result_successful@c_lsp_search_task",
+      "symbol": "?is_result_successful@c_lsp_search_task@@UAA_NKKK@Z",
+      "rva": "0x829248D8",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/networking/online/online_lsp_xenon.cpp"
+    },
+    {
+      "name": "success@c_lsp_search_task",
+      "symbol": "?success@c_lsp_search_task@@UAAXK@Z",
+      "rva": "0x82924958",
+      "size_bytes": 440,
+      "tu_file": "src/source/omaha/networking/online/online_lsp_xenon.cpp"
+    },
+    {
+      "name": "complete@c_lsp_search_task",
+      "symbol": "?complete@c_lsp_search_task@@UAAXXZ",
+      "rva": "0x82924B10",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/networking/online/online_lsp_xenon.cpp"
+    },
+    {
+      "name": "reset@c_lsp_search_task",
+      "symbol": "?reset@c_lsp_search_task@@UAAXXZ",
+      "rva": "0x82924B90",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/networking/online/online_lsp_xenon.cpp"
+    },
+    {
+      "name": "merged_82924C68",
+      "symbol": "merged_82924C68",
+      "rva": "0x82924C68",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/networking/online/online_lsp_xenon.cpp"
+    },
+    {
+      "name": "1c_lsp_search_task",
+      "symbol": "??1c_lsp_search_task@@UAA@XZ",
+      "rva": "0x82924CB0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/online/online_lsp_xenon.cpp"
+    },
+    {
+      "name": "online_lsp_dispose",
+      "symbol": "?online_lsp_dispose@@YAXXZ",
+      "rva": "0x82924CD8",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/networking/online/online_lsp_xenon.cpp"
+    },
+    {
+      "name": "online_lsp_update",
+      "symbol": "?online_lsp_update@@YAXXZ",
+      "rva": "0x82924D30",
+      "size_bytes": 928,
+      "tu_file": "src/source/omaha/networking/online/online_lsp_xenon.cpp"
+    },
+    {
+      "name": "get_found_server_count@c_lsp_search_task",
+      "symbol": "?get_found_server_count@c_lsp_search_task@@QBAJXZ",
+      "rva": "0x829250D0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/online/online_lsp_xenon.cpp"
+    },
+    {
+      "name": "online_lsp_service_available",
+      "symbol": "?online_lsp_service_available@@YA_NXZ",
+      "rva": "0x829250E0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/online/online_lsp_xenon.cpp"
+    },
+    {
+      "name": "online_lsp_get_state",
+      "symbol": "?online_lsp_get_state@@YA?AW4e_online_lsp_state@@XZ",
+      "rva": "0x82925108",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/online/online_lsp_xenon.cpp"
+    },
+    {
+      "name": "online_lsp_begin_search",
+      "symbol": "?online_lsp_begin_search@@YA_NXZ",
+      "rva": "0x82925118",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/networking/online/online_lsp_xenon.cpp"
+    },
+    {
+      "name": "online_lsp_reset",
+      "symbol": "?online_lsp_reset@@YAXXZ",
+      "rva": "0x82925130",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/networking/online/online_lsp_xenon.cpp"
+    },
+    {
+      "name": "online_lsp_deactivate_server",
+      "symbol": "?online_lsp_deactivate_server@@YAXJ@Z",
+      "rva": "0x82925188",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/networking/online/online_lsp_xenon.cpp"
+    },
+    {
+      "name": "online_lsp_get_server_count",
+      "symbol": "?online_lsp_get_server_count@@YAKXZ",
+      "rva": "0x82925208",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/networking/online/online_lsp_xenon.cpp"
+    },
+    {
+      "name": "online_lsp_get_server_description",
+      "symbol": "?online_lsp_get_server_description@@YA_NJPAV?$c_static_string@$0MI@@@@Z",
+      "rva": "0x82925288",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/networking/online/online_lsp_xenon.cpp"
+    },
+    {
+      "name": "get_found_server@c_lsp_search_task",
+      "symbol": "?get_found_server@c_lsp_search_task@@QAAPBUXTITLE_SERVER_INFO@@J@Z",
+      "rva": "0x829252F0",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/networking/online/online_lsp_xenon.cpp"
+    },
+    {
+      "name": "online_lsp_activate_and_retrieve_server",
+      "symbol": "?online_lsp_activate_and_retrieve_server@@YA_NHPAJ@Z",
+      "rva": "0x82925388",
+      "size_bytes": 816,
+      "tu_file": "src/source/omaha/networking/online/online_lsp_xenon.cpp"
+    },
+    {
+      "name": "online_lsp_get_server_ip",
+      "symbol": "?online_lsp_get_server_ip@@YA_NJPAJ@Z",
+      "rva": "0x829256B8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/networking/online/online_lsp_xenon.cpp"
+    },
+    {
+      "name": "reset_immediate",
+      "symbol": "?reset_immediate@@YAXXZ",
+      "rva": "0x82925720",
+      "size_bytes": 320,
+      "tu_file": "src/source/omaha/networking/online/online_lsp_xenon.cpp"
+    },
+    {
+      "name": "shuffle_query_results",
+      "symbol": "?shuffle_query_results@@YAXPAUXTITLE_SERVER_INFO@@K@Z",
+      "rva": "0x82925860",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/networking/online/online_lsp_xenon.cpp"
+    },
+    {
+      "name": "register_server",
+      "symbol": "?register_server@@YA_NPBUXTITLE_SERVER_INFO@@PAJ@Z",
+      "rva": "0x82925948",
+      "size_bytes": 376,
+      "tu_file": "src/source/omaha/networking/online/online_lsp_xenon.cpp"
+    },
+    {
+      "name": "unregister_all_servers",
+      "symbol": "?unregister_all_servers@@YAXXZ",
+      "rva": "0x82925AC0",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/networking/online/online_lsp_xenon.cpp"
+    },
+    {
+      "name": "unregister_server",
+      "symbol": "?unregister_server@@YAXJ@Z",
+      "rva": "0x82925B10",
+      "size_bytes": 584,
+      "tu_file": "src/source/omaha/networking/online/online_lsp_xenon.cpp"
+    },
+    {
+      "name": "$overlapped_track_delete@Vc_lsp_search_task",
+      "symbol": "??$overlapped_track_delete@Vc_lsp_search_task@@@@YAXPAVc_lsp_search_task@@@Z",
+      "rva": "0x82925D58",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/networking/online/online_lsp_xenon.cpp"
+    }
+  ]
+}

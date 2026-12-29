@@ -58,6 +58,8 @@ class c_cui_alert_pipe :
     public c_cui_screen_pipe
 {
     friend class c_close_alert_component;
+    friend class c_alert_pipe_client_component;
+    friend class c_alert_data_component;
 
 public:
     c_cui_alert_pipe(void);

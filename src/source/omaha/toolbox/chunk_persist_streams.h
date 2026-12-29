@@ -42,6 +42,14 @@ private:
     c_typed_opaque_data<c_unbounded_relative_persist_stream, 24, 4> m_variable_chunk_stream;
 };
 
+
+class c_persist_chunk_reader
+{
+public:
+    virtual void process_chunk(unsigned long chunk_tag, long chunk_version, c_persist_stream * chunk_stream) = 0;
+    void restore(c_persist_stream * persist_stream);
+};
+
 class c_persist_chunk_iterator
 {
 public:

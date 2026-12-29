@@ -45,4 +45,6 @@ extern int uvsnzprintf(wchar_t * string, long size, wchar_t const * format, char
 
 /* ---------- public code */
 
+extern void unicode_set_font_change_character_sequence(enum e_font_id font_id, wchar_t * const out_sequence);
+extern void unicode_set_color_change_character_sequence(unsigned long color, wchar_t * const out_sequence);
 #endif // __UNICODE_H__

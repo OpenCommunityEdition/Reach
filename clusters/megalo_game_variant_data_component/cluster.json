@@ -1,0 +1,1162 @@
+{
+  "cluster": "megalo_game_variant_data_component",
+  "description": "source/omaha/interface/components/megalo_game_variant_data_component.cpp (164 functions, 24,328B .text)",
+  "tus": [
+    "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/components/megalo_game_variant_data_component.h",
+    "src/source/omaha/saved_games/content/content_item_mini_metadata.h",
+    "src/source/omaha/text/static_wchar_string.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_item@c_megalo_game_variant_data_component",
+      "symbol": "??0c_item@c_megalo_game_variant_data_component@@QAA@W4e_game_engine_type@@PB_W1D@Z",
+      "rva": "0x84AF80D0",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "0c_item@c_megalo_game_variant_data_component",
+      "symbol": "??0c_item@c_megalo_game_variant_data_component@@QAA@JPB_W0D@Z",
+      "rva": "0x84AF8238",
+      "size_bytes": 368,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "0c_item@c_megalo_game_variant_data_component",
+      "symbol": "??0c_item@c_megalo_game_variant_data_component@@QAA@PBDPB_W1D@Z",
+      "rva": "0x84AF83A8",
+      "size_bytes": 352,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "0c_item@c_megalo_game_variant_data_component",
+      "symbol": "??0c_item@c_megalo_game_variant_data_component@@QAA@ABUs_content_enumeration_result@@@Z",
+      "rva": "0x84AF8508",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "get_name@c_item@c_megalo_game_variant_data_component",
+      "symbol": "?get_name@c_item@c_megalo_game_variant_data_component@@QBAPB_WXZ",
+      "rva": "0x84AF8560",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "get_description@c_item@c_megalo_game_variant_data_component",
+      "symbol": "?get_description@c_item@c_megalo_game_variant_data_component@@QBAPB_WXZ",
+      "rva": "0x84AF8618",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "get_game_engine_icon_index@c_item@c_megalo_game_variant_data_component",
+      "symbol": "?get_game_engine_icon_index@c_item@c_megalo_game_variant_data_component@@QBADXZ",
+      "rva": "0x84AF86B8",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "get_file_reference@c_item@c_megalo_game_variant_data_component",
+      "symbol": "?get_file_reference@c_item@c_megalo_game_variant_data_component@@QBAXPAUs_file_reference@@@Z",
+      "rva": "0x84AF8760",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "is_mglo_file@c_item@c_megalo_game_variant_data_component",
+      "symbol": "?is_mglo_file@c_item@c_megalo_game_variant_data_component@@QBA_NXZ",
+      "rva": "0x84AF8818",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "update@c_enumerate_mglo_file_async@c_megalo_game_variant_data_component",
+      "symbol": "?update@c_enumerate_mglo_file_async@c_megalo_game_variant_data_component@@QAA?AW4e_async_pending_bool@@PAUs_file_reference@@PAVc_synchronized_int32@@@Z",
+      "rva": "0x84AF8838",
+      "size_bytes": 544,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "Rs_on_enumerate_content@c_megalo_game_variant_data_component",
+      "symbol": "??Rs_on_enumerate_content@c_megalo_game_variant_data_component@@QAA_NPBUs_content_enumeration_result@@@Z",
+      "rva": "0x84AF8A58",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "handle_addition@c_content_change_listener@c_megalo_game_variant_data_component",
+      "symbol": "?handle_addition@c_content_change_listener@c_megalo_game_variant_data_component@@UAAXW4e_controller_index@@ABUs_content_enumeration_result@@@Z",
+      "rva": "0x84AF8AD8",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "handle_deletion@c_content_change_listener@c_megalo_game_variant_data_component",
+      "symbol": "?handle_deletion@c_content_change_listener@c_megalo_game_variant_data_component@@UAAXW4e_controller_index@@ABUs_content_enumeration_result@@@Z",
+      "rva": "0x84AF8B28",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "0c_megalo_game_variant_data_component",
+      "symbol": "??0c_megalo_game_variant_data_component@@QAA@XZ",
+      "rva": "0x84AF8B78",
+      "size_bytes": 296,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "0c_content_change_listener@c_megalo_game_variant_data_component",
+      "symbol": "??0c_content_change_listener@c_megalo_game_variant_data_component@@QAA@XZ",
+      "rva": "0x84AF8CA0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "set_data@c_content_change_listener@c_megalo_game_variant_data_component",
+      "symbol": "?set_data@c_content_change_listener@c_megalo_game_variant_data_component@@QAAXPAV2@@Z",
+      "rva": "0x84AF8CE8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "merged_84AF8D00",
+      "symbol": "merged_84AF8D00",
+      "rva": "0x84AF8D00",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "1c_content_change_listener@c_megalo_game_variant_data_component",
+      "symbol": "??1c_content_change_listener@c_megalo_game_variant_data_component@@UAA@XZ",
+      "rva": "0x84AF8D48",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "merged_84AF8D70",
+      "symbol": "merged_84AF8D70",
+      "rva": "0x84AF8D70",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "0<unnamed-type-m_mglo_file_enumeration>@c_megalo_game_variant_data_component",
+      "symbol": "??0<unnamed-type-m_mglo_file_enumeration>@c_megalo_game_variant_data_component@@QAA@XZ",
+      "rva": "0x84AF8DB8",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "1c_megalo_game_variant_data_component",
+      "symbol": "??1c_megalo_game_variant_data_component@@UAA@XZ",
+      "rva": "0x84AF8E10",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "1<unnamed-type-m_mglo_file_enumeration>@c_megalo_game_variant_data_component",
+      "symbol": "??1<unnamed-type-m_mglo_file_enumeration>@c_megalo_game_variant_data_component@@QAA@XZ",
+      "rva": "0x84AF8EE0",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "get_controller_index@c_megalo_game_variant_data_component",
+      "symbol": "?get_controller_index@c_megalo_game_variant_data_component@@UBA?AV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84AF8F30",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "is_busy@c_megalo_game_variant_data_component",
+      "symbol": "?is_busy@c_megalo_game_variant_data_component@@UBA_NXZ",
+      "rva": "0x84AF8F68",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "get_item_count@c_megalo_game_variant_data_component",
+      "symbol": "?get_item_count@c_megalo_game_variant_data_component@@UBAJXZ",
+      "rva": "0x84AF8FF8",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "get_default_game_variant@c_megalo_game_variant_data_component",
+      "symbol": "?get_default_game_variant@c_megalo_game_variant_data_component@@UBA_NJPAVc_game_variant@@@Z",
+      "rva": "0x84AF9078",
+      "size_bytes": 800,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "is_default@c_item@c_megalo_game_variant_data_component",
+      "symbol": "?is_default@c_item@c_megalo_game_variant_data_component@@QBA_NXZ",
+      "rva": "0x84AF9398",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "is_tag_mglo@c_item@c_megalo_game_variant_data_component",
+      "symbol": "?is_tag_mglo@c_item@c_megalo_game_variant_data_component@@QBA_NXZ",
+      "rva": "0x84AF93B8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "get_game_engine_type@c_item@c_megalo_game_variant_data_component",
+      "symbol": "?get_game_engine_type@c_item@c_megalo_game_variant_data_component@@QBA?AW4e_game_engine_type@@XZ",
+      "rva": "0x84AF93D8",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "get_definition_index@c_item@c_megalo_game_variant_data_component",
+      "symbol": "?get_definition_index@c_item@c_megalo_game_variant_data_component@@QBAJXZ",
+      "rva": "0x84AF9458",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "get_content_enumeration_result@c_megalo_game_variant_data_component",
+      "symbol": "?get_content_enumeration_result@c_megalo_game_variant_data_component@@UBA_NJPAUs_content_enumeration_result@@@Z",
+      "rva": "0x84AF94D8",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "is_content_item@c_item@c_megalo_game_variant_data_component",
+      "symbol": "?is_content_item@c_item@c_megalo_game_variant_data_component@@QBA_NXZ",
+      "rva": "0x84AF95C8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "get_content_enumeration_result@c_item@c_megalo_game_variant_data_component",
+      "symbol": "?get_content_enumeration_result@c_item@c_megalo_game_variant_data_component@@QBAABUs_content_enumeration_result@@XZ",
+      "rva": "0x84AF95E8",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "get_mglo_file_reference@c_megalo_game_variant_data_component",
+      "symbol": "?get_mglo_file_reference@c_megalo_game_variant_data_component@@UBA_NJPAUs_file_reference@@@Z",
+      "rva": "0x84AF9668",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "get_item_modification_author_gamertag@c_megalo_game_variant_data_component",
+      "symbol": "?get_item_modification_author_gamertag@c_megalo_game_variant_data_component@@QBAPBDJ@Z",
+      "rva": "0x84AF9748",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "do_update@c_megalo_game_variant_data_component",
+      "symbol": "?do_update@c_megalo_game_variant_data_component@@MAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x84AF97D0",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "compare_items@c_megalo_game_variant_data_component",
+      "symbol": "?compare_items@c_megalo_game_variant_data_component@@CAJPBVc_item@1@0@Z",
+      "rva": "0x84AF98D0",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "is_built_in@c_item@c_megalo_game_variant_data_component",
+      "symbol": "?is_built_in@c_item@c_megalo_game_variant_data_component@@QBA_NXZ",
+      "rva": "0x84AF9988",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "compare_items_sort@c_megalo_game_variant_data_component",
+      "symbol": "?compare_items_sort@c_megalo_game_variant_data_component@@CA_NPBX00@Z",
+      "rva": "0x84AF9A00",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "sort_items@c_megalo_game_variant_data_component",
+      "symbol": "?sort_items@c_megalo_game_variant_data_component@@CAXPAVc_item@1@0@Z",
+      "rva": "0x84AF9A68",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "add_sandbox_item@c_megalo_game_variant_data_component",
+      "symbol": "?add_sandbox_item@c_megalo_game_variant_data_component@@AAAXXZ",
+      "rva": "0x84AF9B20",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "update_enumerate_tag_mglos@c_megalo_game_variant_data_component",
+      "symbol": "?update_enumerate_tag_mglos@c_megalo_game_variant_data_component@@AAAXXZ",
+      "rva": "0x84AF9BF8",
+      "size_bytes": 1000,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "update_enumerate_mglo_files@c_megalo_game_variant_data_component",
+      "symbol": "?update_enumerate_mglo_files@c_megalo_game_variant_data_component@@AAAXXZ",
+      "rva": "0x84AF9FE0",
+      "size_bytes": 576,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "0c_enumerate_mglo_file_async@c_megalo_game_variant_data_component",
+      "symbol": "??0c_enumerate_mglo_file_async@c_megalo_game_variant_data_component@@QAA@PAV1@@Z",
+      "rva": "0x84AFA220",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "1c_enumerate_mglo_file_async@c_megalo_game_variant_data_component",
+      "symbol": "??1c_enumerate_mglo_file_async@c_megalo_game_variant_data_component@@QAA@XZ",
+      "rva": "0x84AFA2B0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "update_enumerate_content_items@c_megalo_game_variant_data_component",
+      "symbol": "?update_enumerate_content_items@c_megalo_game_variant_data_component@@AAAXXZ",
+      "rva": "0x84AFA2E0",
+      "size_bytes": 464,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "0s_on_enumerate_content@c_megalo_game_variant_data_component",
+      "symbol": "??0s_on_enumerate_content@c_megalo_game_variant_data_component@@QAA@PAV1@@Z",
+      "rva": "0x84AFA4B0",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "restart_content_item_enumeration@c_megalo_game_variant_data_component",
+      "symbol": "?restart_content_item_enumeration@c_megalo_game_variant_data_component@@AAAXXZ",
+      "rva": "0x84AFA530",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "on_enumerate_content@c_megalo_game_variant_data_component",
+      "symbol": "?on_enumerate_content@c_megalo_game_variant_data_component@@AAA_NABUs_content_enumeration_result@@@Z",
+      "rva": "0x84AFA5D8",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "handle_content_addition@c_megalo_game_variant_data_component",
+      "symbol": "?handle_content_addition@c_megalo_game_variant_data_component@@AAAXW4e_controller_index@@ABUs_content_enumeration_result@@@Z",
+      "rva": "0x84AFA670",
+      "size_bytes": 384,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "handle_content_deletion@c_megalo_game_variant_data_component",
+      "symbol": "?handle_content_deletion@c_megalo_game_variant_data_component@@AAAXW4e_controller_index@@ABUs_content_enumeration_result@@@Z",
+      "rva": "0x84AFA7F0",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "size@?$c_cui_static_vector@Vc_item@c_megalo_game_variant_data_component",
+      "symbol": "?size@?$c_cui_static_vector@Vc_item@c_megalo_game_variant_data_component@@$0IE@@@QBAIXZ",
+      "rva": "0x84AFA958",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "full@?$c_cui_static_vector@Vc_item@c_megalo_game_variant_data_component",
+      "symbol": "?full@?$c_cui_static_vector@Vc_item@c_megalo_game_variant_data_component@@$0IE@@@QBA_NXZ",
+      "rva": "0x84AFA970",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "begin@?$c_cui_static_vector@Vc_item@c_megalo_game_variant_data_component",
+      "symbol": "?begin@?$c_cui_static_vector@Vc_item@c_megalo_game_variant_data_component@@$0IE@@@QAAPAVc_item@c_megalo_game_variant_data_component@@XZ",
+      "rva": "0x84AFA9A8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "end@?$c_cui_static_vector@Vc_item@c_megalo_game_variant_data_component",
+      "symbol": "?end@?$c_cui_static_vector@Vc_item@c_megalo_game_variant_data_component@@$0IE@@@QAAPAVc_item@c_megalo_game_variant_data_component@@XZ",
+      "rva": "0x84AFA9D0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "A?$c_cui_static_vector@Vc_item@c_megalo_game_variant_data_component",
+      "symbol": "??A?$c_cui_static_vector@Vc_item@c_megalo_game_variant_data_component@@$0IE@@@QBAABVc_item@c_megalo_game_variant_data_component@@I@Z",
+      "rva": "0x84AFAA18",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "0?$c_typed_opaque_data@V?$c_find_files_async@Vc_enumerate_mglo_file_async@c_megalo_game_variant_data_component",
+      "symbol": "??0?$c_typed_opaque_data@V?$c_find_files_async@Vc_enumerate_mglo_file_async@c_megalo_game_variant_data_component@@@@$0CEODA@$07@@QAA@XZ",
+      "rva": "0x84AFAAA8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "1?$c_typed_opaque_data@V?$c_find_files_async@Vc_enumerate_mglo_file_async@c_megalo_game_variant_data_component",
+      "symbol": "??1?$c_typed_opaque_data@V?$c_find_files_async@Vc_enumerate_mglo_file_async@c_megalo_game_variant_data_component@@@@$0CEODA@$07@@QAA@XZ",
+      "rva": "0x84AFAAC8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "destruct@?$c_typed_opaque_data@V?$c_find_files_async@Vc_enumerate_mglo_file_async@c_megalo_game_variant_data_component",
+      "symbol": "?destruct@?$c_typed_opaque_data@V?$c_find_files_async@Vc_enumerate_mglo_file_async@c_megalo_game_variant_data_component@@@@$0CEODA@$07@@QAAXXZ",
+      "rva": "0x84AFAB08",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "get@?$c_typed_opaque_data@V?$c_find_files_async@Vc_enumerate_mglo_file_async@c_megalo_game_variant_data_component",
+      "symbol": "?get@?$c_typed_opaque_data@V?$c_find_files_async@Vc_enumerate_mglo_file_async@c_megalo_game_variant_data_component@@@@$0CEODA@$07@@QAAPAV?$c_find_files_async@Vc_enumerate_mglo_file_async@c_megalo_game_variant_data_component@@@@XZ",
+      "rva": "0x84AFABB0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_megalo_game_variant_data_component",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_megalo_game_variant_data_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84AFAC38",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "_G?$c_find_files_async@Vc_enumerate_mglo_file_async@c_megalo_game_variant_data_component",
+      "symbol": "??_G?$c_find_files_async@Vc_enumerate_mglo_file_async@c_megalo_game_variant_data_component@@@@QAAPAXI@Z",
+      "rva": "0x84AFAC48",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "1?$c_find_files_async@Vc_enumerate_mglo_file_async@c_megalo_game_variant_data_component",
+      "symbol": "??1?$c_find_files_async@Vc_enumerate_mglo_file_async@c_megalo_game_variant_data_component@@@@QAA@XZ",
+      "rva": "0x84AFAC90",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "data@?$c_cui_static_vector@Vc_item@c_megalo_game_variant_data_component",
+      "symbol": "?data@?$c_cui_static_vector@Vc_item@c_megalo_game_variant_data_component@@$0IE@@@QAAPAVc_item@c_megalo_game_variant_data_component@@XZ",
+      "rva": "0x84AFACC0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "data@?$c_cui_static_vector@Vc_item@c_megalo_game_variant_data_component",
+      "symbol": "?data@?$c_cui_static_vector@Vc_item@c_megalo_game_variant_data_component@@$0IE@@@QBAPBVc_item@c_megalo_game_variant_data_component@@XZ",
+      "rva": "0x84AFACD0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "set@?$s_static_wchar_string@$0CA",
+      "symbol": "?set@?$s_static_wchar_string@$0CA@@@QAAXPB_W@Z",
+      "rva": "0x84AFACE0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "get_string@?$s_static_wchar_string@$0CA",
+      "symbol": "?get_string@?$s_static_wchar_string@$0CA@@@QBAPB_WXZ",
+      "rva": "0x84AFAD18",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "set@?$s_static_wchar_string@$0IA",
+      "symbol": "?set@?$s_static_wchar_string@$0IA@@@QAAXPB_W@Z",
+      "rva": "0x84AFAD28",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "get_string@?$s_static_wchar_string@$0IA",
+      "symbol": "?get_string@?$s_static_wchar_string@$0IA@@@QBAPB_WXZ",
+      "rva": "0x84AFAD60",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "set@?$s_static_wchar_string@$0EE",
+      "symbol": "?set@?$s_static_wchar_string@$0EE@@@QAAXPB_W@Z",
+      "rva": "0x84AFAD70",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "get_string@?$s_static_wchar_string@$0EE",
+      "symbol": "?get_string@?$s_static_wchar_string@$0EE@@@QBAPB_WXZ",
+      "rva": "0x84AFADA8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "set@?$s_static_string@$0CE",
+      "symbol": "?set@?$s_static_string@$0CE@@@QAAXPBD@Z",
+      "rva": "0x84AFADB8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "get_string@?$s_static_string@$0CE",
+      "symbol": "?get_string@?$s_static_string@$0CE@@@QBAPBDXZ",
+      "rva": "0x84AFADF0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "submit@?$c_find_files_async@Vc_enumerate_mglo_file_async@c_megalo_game_variant_data_component",
+      "symbol": "?submit@?$c_find_files_async@Vc_enumerate_mglo_file_async@c_megalo_game_variant_data_component@@@@SA_NPAV1@KPAUs_file_reference@@PBDPAVc_synchronized_int32@@PAV?$c_async_task@W4e_async_completion@@@@@Z",
+      "rva": "0x84AFAE00",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "exit_current_state@?$c_find_files_async@Vc_enumerate_mglo_file_async@c_megalo_game_variant_data_component",
+      "symbol": "?exit_current_state@?$c_find_files_async@Vc_enumerate_mglo_file_async@c_megalo_game_variant_data_component@@@@AAAXXZ",
+      "rva": "0x84AFAE90",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "0?$c_cui_static_vector@Vc_item@c_megalo_game_variant_data_component",
+      "symbol": "??0?$c_cui_static_vector@Vc_item@c_megalo_game_variant_data_component@@$0IE@@@QAA@XZ",
+      "rva": "0x84AFAF78",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "1?$c_cui_static_vector@Vc_item@c_megalo_game_variant_data_component",
+      "symbol": "??1?$c_cui_static_vector@Vc_item@c_megalo_game_variant_data_component@@$0IE@@@QAA@XZ",
+      "rva": "0x84AFAF98",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "push_back@?$c_cui_static_vector@Vc_item@c_megalo_game_variant_data_component",
+      "symbol": "?push_back@?$c_cui_static_vector@Vc_item@c_megalo_game_variant_data_component@@$0IE@@@QAAXABVc_item@c_megalo_game_variant_data_component@@@Z",
+      "rva": "0x84AFAFC0",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "erase@?$c_cui_static_vector@Vc_item@c_megalo_game_variant_data_component",
+      "symbol": "?erase@?$c_cui_static_vector@Vc_item@c_megalo_game_variant_data_component@@$0IE@@@QAAPAVc_item@c_megalo_game_variant_data_component@@PBV23@0@Z",
+      "rva": "0x84AFB0C0",
+      "size_bytes": 312,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "erase@?$c_cui_static_vector@Vc_item@c_megalo_game_variant_data_component",
+      "symbol": "?erase@?$c_cui_static_vector@Vc_item@c_megalo_game_variant_data_component@@$0IE@@@QAAPAVc_item@c_megalo_game_variant_data_component@@PBV23@@Z",
+      "rva": "0x84AFB1F8",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_megalo_game_variant_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_megalo_game_variant_data_component@@D$1?get_filter_category_index@1@QBADXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AFB288",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "get_filter_category_index@c_megalo_game_variant_data_component",
+      "symbol": "?get_filter_category_index@c_megalo_game_variant_data_component@@QBADXZ",
+      "rva": "0x84AFB2D0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_megalo_game_variant_data_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_megalo_game_variant_data_component@@D$1?set_filter_category_index@1@QAAXD@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84AFB2E0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "set_filter_category_index@c_megalo_game_variant_data_component",
+      "symbol": "?set_filter_category_index@c_megalo_game_variant_data_component@@QAAXD@Z",
+      "rva": "0x84AFB348",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_megalo_game_variant_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_megalo_game_variant_data_component@@_N$1?get_show_built_ins@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AFB360",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "get_show_built_ins@c_megalo_game_variant_data_component",
+      "symbol": "?get_show_built_ins@c_megalo_game_variant_data_component@@QBA_NXZ",
+      "rva": "0x84AFB3A8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_megalo_game_variant_data_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_megalo_game_variant_data_component@@_N$1?set_show_built_ins@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84AFB3B8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "set_show_built_ins@c_megalo_game_variant_data_component",
+      "symbol": "?set_show_built_ins@c_megalo_game_variant_data_component@@QAAX_N@Z",
+      "rva": "0x84AFB420",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_megalo_game_variant_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_megalo_game_variant_data_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1??_P_91@$BEM@AA@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AFB438",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_megalo_game_variant_data_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_megalo_game_variant_data_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?set_controller_index@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84AFB488",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "set_controller_index@c_megalo_game_variant_data_component",
+      "symbol": "?set_controller_index@c_megalo_game_variant_data_component@@QAAXV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84AFB4F8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_megalo_game_variant_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_megalo_game_variant_data_component@@V?$c_enum@W4e_content_controller_state@@D$0A@$02Us_default_enum_string_resolver@@@@$1?get_controller_content_state@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AFB530",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "get_controller_content_state@c_megalo_game_variant_data_component",
+      "symbol": "?get_controller_content_state@c_megalo_game_variant_data_component@@QBA?AV?$c_enum@W4e_content_controller_state@@D$0A@$02Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84AFB580",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_megalo_game_variant_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_megalo_game_variant_data_component@@_N$1??_91@$BFA@AA@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AFB5B8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_megalo_game_variant_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_megalo_game_variant_data_component@@J$1??_91@$BFE@AA@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AFB600",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "$cui_object_component_get_property_element_count@Vc_megalo_game_variant_data_component",
+      "symbol": "??$cui_object_component_get_property_element_count@Vc_megalo_game_variant_data_component@@$1??_91@$BFE@AA@@YAJPBX@Z",
+      "rva": "0x84AFB648",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_megalo_game_variant_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_megalo_game_variant_data_component@@_N$1??_91@$BFE@AA$1?is_item_built_in@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AFB678",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "is_item_built_in@c_megalo_game_variant_data_component",
+      "symbol": "?is_item_built_in@c_megalo_game_variant_data_component@@QBA_NJ@Z",
+      "rva": "0x84AFB700",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_megalo_game_variant_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_megalo_game_variant_data_component@@PBD$1??_91@$BFE@AA$1?get_item_modification_author_gamertag@1@QBAPBDJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AFB738",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_megalo_game_variant_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_megalo_game_variant_data_component@@PB_W$1??_91@$BFE@AA$1?get_item_name@1@QBAPB_WJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AFB7C0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "get_item_name@c_megalo_game_variant_data_component",
+      "symbol": "?get_item_name@c_megalo_game_variant_data_component@@QBAPB_WJ@Z",
+      "rva": "0x84AFB848",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_megalo_game_variant_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_megalo_game_variant_data_component@@PB_W$1??_91@$BFE@AA$1?get_item_description@1@QBAPB_WJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AFB880",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "get_item_description@c_megalo_game_variant_data_component",
+      "symbol": "?get_item_description@c_megalo_game_variant_data_component@@QBAPB_WJ@Z",
+      "rva": "0x84AFB908",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_megalo_game_variant_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_megalo_game_variant_data_component@@D$1??_91@$BFE@AA$1?get_item_game_engine_icon_index@1@QBADJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AFB940",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "get_item_game_engine_icon_index@c_megalo_game_variant_data_component",
+      "symbol": "?get_item_game_engine_icon_index@c_megalo_game_variant_data_component@@QBADJ@Z",
+      "rva": "0x84AFB9C8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "$construct@PAVc_enumerate_mglo_file_async@c_megalo_game_variant_data_component",
+      "symbol": "??$construct@PAVc_enumerate_mglo_file_async@c_megalo_game_variant_data_component@@@?$c_typed_opaque_data@V?$c_find_files_async@Vc_enumerate_mglo_file_async@c_megalo_game_variant_data_component@@@@$0CEODA@$07@@QAAPAV?$c_find_files_async@Vc_enumerate_mglo_file_async@c_megalo_game_variant_data_component@@@@PAVc_enumerate_mglo_file_async@c_megalo_game_variant_data_component@@@Z",
+      "rva": "0x84AFBA00",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "$update@Us_on_enumerate_content@c_megalo_game_variant_data_component",
+      "symbol": "??$update@Us_on_enumerate_content@c_megalo_game_variant_data_component@@@c_ui_content_enumerator@@QAA_NUs_on_enumerate_content@c_megalo_game_variant_data_component@@@Z",
+      "rva": "0x84AFBAE8",
+      "size_bytes": 800,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "$cui_static_vector_push_back@Vc_item@c_megalo_game_variant_data_component",
+      "symbol": "??$cui_static_vector_push_back@Vc_item@c_megalo_game_variant_data_component@@$0IE@@@YA_NAAV?$c_cui_static_vector@Vc_item@c_megalo_game_variant_data_component@@$0IE@@@ABVc_item@c_megalo_game_variant_data_component@@@Z",
+      "rva": "0x84AFBE08",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "get@?$c_cui_static_vector@Vc_item@c_megalo_game_variant_data_component",
+      "symbol": "?get@?$c_cui_static_vector@Vc_item@c_megalo_game_variant_data_component@@$0IE@@@AAAPAVc_item@c_megalo_game_variant_data_component@@I@Z",
+      "rva": "0x84AFBE60",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "iterator_valid@?$c_cui_static_vector@Vc_item@c_megalo_game_variant_data_component",
+      "symbol": "?iterator_valid@?$c_cui_static_vector@Vc_item@c_megalo_game_variant_data_component@@$0IE@@@ABA_NPBVc_item@c_megalo_game_variant_data_component@@@Z",
+      "rva": "0x84AFBE98",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "position_valid@?$c_cui_static_vector@Vc_item@c_megalo_game_variant_data_component",
+      "symbol": "?position_valid@?$c_cui_static_vector@Vc_item@c_megalo_game_variant_data_component@@$0IE@@@ABA_NPBVc_item@c_megalo_game_variant_data_component@@@Z",
+      "rva": "0x84AFBF00",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "begin@?$c_cui_static_vector@Vc_item@c_megalo_game_variant_data_component",
+      "symbol": "?begin@?$c_cui_static_vector@Vc_item@c_megalo_game_variant_data_component@@$0IE@@@QBAPBVc_item@c_megalo_game_variant_data_component@@XZ",
+      "rva": "0x84AFBF68",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "end@?$c_cui_static_vector@Vc_item@c_megalo_game_variant_data_component",
+      "symbol": "?end@?$c_cui_static_vector@Vc_item@c_megalo_game_variant_data_component@@$0IE@@@QBAPBVc_item@c_megalo_game_variant_data_component@@XZ",
+      "rva": "0x84AFBF90",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "0?$c_find_files_async@Vc_enumerate_mglo_file_async@c_megalo_game_variant_data_component",
+      "symbol": "??0?$c_find_files_async@Vc_enumerate_mglo_file_async@c_megalo_game_variant_data_component@@@@QAA@PBVc_enumerate_mglo_file_async@c_megalo_game_variant_data_component@@@Z",
+      "rva": "0x84AFBFD8",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "0c_enumerate_mglo_file_async@c_megalo_game_variant_data_component",
+      "symbol": "??0c_enumerate_mglo_file_async@c_megalo_game_variant_data_component@@QAA@ABV01@@Z",
+      "rva": "0x84AFC038",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "update@?$c_find_files_async@Vc_enumerate_mglo_file_async@c_megalo_game_variant_data_component",
+      "symbol": "?update@?$c_find_files_async@Vc_enumerate_mglo_file_async@c_megalo_game_variant_data_component@@@@QAA?AW4e_async_completion@@KPAUs_file_reference@@PBDPAVc_synchronized_int32@@@Z",
+      "rva": "0x84AFC080",
+      "size_bytes": 504,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "$async_function_make@W4e_async_completion",
+      "symbol": "??$async_function_make@W4e_async_completion@@V?$c_find_files_async@Vc_enumerate_mglo_file_async@c_megalo_game_variant_data_component@@@@KPAUs_file_reference@@PBDPAVc_synchronized_int32@@KPAU3@PBDPAV4@@@YA?AV?$c_async_member_function4@W4e_async_completion@@P8?$c_find_files_async@Vc_enumerate_mglo_file_async@c_megalo_game_variant_data_component@@@@AA?AW41@KPAUs_file_reference@@PBDPAVc_synchronized_int32@@@ZV2@KPAU3@PBDPAV4@@@P8?$c_find_files_async@Vc_enumerate_mglo_file_async@c_megalo_game_variant_data_component@@@@AA?AW4e_async_completion@@KPAUs_file_reference@@PBDPAVc_synchronized_int32@@@ZPAV1@K012@Z",
+      "rva": "0x84AFC278",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "$async_function_submit@W4e_async_completion",
+      "symbol": "??$async_function_submit@W4e_async_completion@@V?$c_async_member_function4@W4e_async_completion@@P8?$c_find_files_async@Vc_enumerate_mglo_file_async@c_megalo_game_variant_data_component@@@@AA?AW41@KPAUs_file_reference@@PBDPAVc_synchronized_int32@@@ZV2@KPAU3@PBDPAV4@@@@@YA_NABV?$c_async_member_function4@W4e_async_completion@@P8?$c_find_files_async@Vc_enumerate_mglo_file_async@c_megalo_game_variant_data_component@@@@AA?AW41@KPAUs_file_reference@@PBDPAVc_synchronized_int32@@@ZV2@KPAU3@PBDPAV4@@@JJPAV?$c_async_task@W4e_async_completion@@@@@Z",
+      "rva": "0x84AFC2D8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "clear@?$c_cui_static_vector@Vc_item@c_megalo_game_variant_data_component",
+      "symbol": "?clear@?$c_cui_static_vector@Vc_item@c_megalo_game_variant_data_component@@$0IE@@@QAAXXZ",
+      "rva": "0x84AFC318",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "collapse@?$c_cui_static_vector@Vc_item@c_megalo_game_variant_data_component",
+      "symbol": "?collapse@?$c_cui_static_vector@Vc_item@c_megalo_game_variant_data_component@@$0IE@@@AAAPAVc_item@c_megalo_game_variant_data_component@@PBV23@0@Z",
+      "rva": "0x84AFC358",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "get@?$c_opaque_data@V?$c_find_files_async@Vc_enumerate_mglo_file_async@c_megalo_game_variant_data_component",
+      "symbol": "?get@?$c_opaque_data@V?$c_find_files_async@Vc_enumerate_mglo_file_async@c_megalo_game_variant_data_component@@@@$0CEODA@$07@@QAAPAV?$c_find_files_async@Vc_enumerate_mglo_file_async@c_megalo_game_variant_data_component@@@@XZ",
+      "rva": "0x84AFC428",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "$process_results@PBUs_content_enumeration_result",
+      "symbol": "??$process_results@PBUs_content_enumeration_result@@Us_on_enumerate_content@c_megalo_game_variant_data_component@@@c_ui_content_enumerator@@ABA_NPBUs_content_enumeration_result@@0Us_on_enumerate_content@c_megalo_game_variant_data_component@@@Z",
+      "rva": "0x84AFC448",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "$process_results@PAUs_content_enumeration_result",
+      "symbol": "??$process_results@PAUs_content_enumeration_result@@Us_on_enumerate_content@c_megalo_game_variant_data_component@@@c_ui_content_enumerator@@ABA_NPAUs_content_enumeration_result@@0Us_on_enumerate_content@c_megalo_game_variant_data_component@@@Z",
+      "rva": "0x84AFC4F8",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "switch_state@?$c_find_files_async@Vc_enumerate_mglo_file_async@c_megalo_game_variant_data_component",
+      "symbol": "?switch_state@?$c_find_files_async@Vc_enumerate_mglo_file_async@c_megalo_game_variant_data_component@@@@AAAXW4e_state@1@@Z",
+      "rva": "0x84AFC5A8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "empty@?$c_cui_static_vector@Vc_item@c_megalo_game_variant_data_component",
+      "symbol": "?empty@?$c_cui_static_vector@Vc_item@c_megalo_game_variant_data_component@@$0IE@@@QBA_NXZ",
+      "rva": "0x84AFC5C8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "get_mutable_iterator@?$c_cui_static_vector@Vc_item@c_megalo_game_variant_data_component",
+      "symbol": "?get_mutable_iterator@?$c_cui_static_vector@Vc_item@c_megalo_game_variant_data_component@@$0IE@@@AAAPAVc_item@c_megalo_game_variant_data_component@@PBV23@@Z",
+      "rva": "0x84AFC600",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "can_exit_current_state@?$c_find_files_async@Vc_enumerate_mglo_file_async@c_megalo_game_variant_data_component",
+      "symbol": "?can_exit_current_state@?$c_find_files_async@Vc_enumerate_mglo_file_async@c_megalo_game_variant_data_component@@@@ABA_NXZ",
+      "rva": "0x84AFC610",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "enter_desired_state@?$c_find_files_async@Vc_enumerate_mglo_file_async@c_megalo_game_variant_data_component",
+      "symbol": "?enter_desired_state@?$c_find_files_async@Vc_enumerate_mglo_file_async@c_megalo_game_variant_data_component@@@@AAAXXZ",
+      "rva": "0x84AFC700",
+      "size_bytes": 408,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "update_start@?$c_find_files_async@Vc_enumerate_mglo_file_async@c_megalo_game_variant_data_component",
+      "symbol": "?update_start@?$c_find_files_async@Vc_enumerate_mglo_file_async@c_megalo_game_variant_data_component@@@@AAA?AW4e_async_completion@@KPAUs_file_reference@@PBD@Z",
+      "rva": "0x84AFC898",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "update_next@?$c_find_files_async@Vc_enumerate_mglo_file_async@c_megalo_game_variant_data_component",
+      "symbol": "?update_next@?$c_find_files_async@Vc_enumerate_mglo_file_async@c_megalo_game_variant_data_component@@@@AAAXXZ",
+      "rva": "0x84AFC980",
+      "size_bytes": 248,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "update_inner@?$c_find_files_async@Vc_enumerate_mglo_file_async@c_megalo_game_variant_data_component",
+      "symbol": "?update_inner@?$c_find_files_async@Vc_enumerate_mglo_file_async@c_megalo_game_variant_data_component@@@@AAAXPAVc_synchronized_int32@@@Z",
+      "rva": "0x84AFCA78",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "update_finish@?$c_find_files_async@Vc_enumerate_mglo_file_async@c_megalo_game_variant_data_component",
+      "symbol": "?update_finish@?$c_find_files_async@Vc_enumerate_mglo_file_async@c_megalo_game_variant_data_component@@@@AAA?AW4e_async_completion@@XZ",
+      "rva": "0x84AFCB48",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "0?$c_async_member_function4@W4e_async_completion",
+      "symbol": "??0?$c_async_member_function4@W4e_async_completion@@P8?$c_find_files_async@Vc_enumerate_mglo_file_async@c_megalo_game_variant_data_component@@@@AA?AW41@KPAUs_file_reference@@PBDPAVc_synchronized_int32@@@ZV2@KPAU3@PBDPAV4@@@QAA@P8?$c_find_files_async@Vc_enumerate_mglo_file_async@c_megalo_game_variant_data_component@@@@AA?AW4e_async_completion@@KPAUs_file_reference@@PBDPAVc_synchronized_int32@@@ZPAV1@K012@Z",
+      "rva": "0x84AFCC00",
+      "size_bytes": 296,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "$submit@W4e_async_completion",
+      "symbol": "??$submit@W4e_async_completion@@V?$c_async_member_function4@W4e_async_completion@@P8?$c_find_files_async@Vc_enumerate_mglo_file_async@c_megalo_game_variant_data_component@@@@AA?AW41@KPAUs_file_reference@@PBDPAVc_synchronized_int32@@@ZV2@KPAU3@PBDPAV4@@@@s_async_task_functions@@SA_NABV?$c_async_member_function4@W4e_async_completion@@P8?$c_find_files_async@Vc_enumerate_mglo_file_async@c_megalo_game_variant_data_component@@@@AA?AW41@KPAUs_file_reference@@PBDPAVc_synchronized_int32@@@ZV2@KPAU3@PBDPAV4@@@JJPAV?$c_async_task@W4e_async_completion@@@@@Z",
+      "rva": "0x84AFCD28",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "pop_back@?$c_cui_static_vector@Vc_item@c_megalo_game_variant_data_component",
+      "symbol": "?pop_back@?$c_cui_static_vector@Vc_item@c_megalo_game_variant_data_component@@$0IE@@@QAAXXZ",
+      "rva": "0x84AFCE58",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "$async_function_make@W4e_async_pending_bool",
+      "symbol": "??$async_function_make@W4e_async_pending_bool@@Vc_enumerate_mglo_file_async@c_megalo_game_variant_data_component@@PAUs_file_reference@@PAVc_synchronized_int32@@PAU4@PAV5@@@YA?AV?$c_async_member_function2@W4e_async_pending_bool@@P8c_enumerate_mglo_file_async@c_megalo_game_variant_data_component@@AA?AW41@PAUs_file_reference@@PAVc_synchronized_int32@@@ZV23@PAU4@PAV5@@@P8c_enumerate_mglo_file_async@c_megalo_game_variant_data_component@@AA?AW4e_async_pending_bool@@PAUs_file_reference@@PAVc_synchronized_int32@@@ZPAV12@01@Z",
+      "rva": "0x84AFCF18",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "$async_function_submit@_NV?$c_async_member_function2@W4e_async_pending_bool",
+      "symbol": "??$async_function_submit@_NV?$c_async_member_function2@W4e_async_pending_bool@@P8c_enumerate_mglo_file_async@c_megalo_game_variant_data_component@@AA?AW41@PAUs_file_reference@@PAVc_synchronized_int32@@@ZV23@PAU4@PAV5@@@@@YA_NABV?$c_async_member_function2@W4e_async_pending_bool@@P8c_enumerate_mglo_file_async@c_megalo_game_variant_data_component@@AA?AW41@PAUs_file_reference@@PAVc_synchronized_int32@@@ZV23@PAU4@PAV5@@@JJPAV?$c_async_task@_N@@@Z",
+      "rva": "0x84AFCF68",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "callback@?$s_async_callback_context@W4e_async_completion",
+      "symbol": "?callback@?$s_async_callback_context@W4e_async_completion@@V?$c_async_member_function4@W4e_async_completion@@P8?$c_find_files_async@Vc_enumerate_mglo_file_async@c_megalo_game_variant_data_component@@@@AA?AW41@KPAUs_file_reference@@PBDPAVc_synchronized_int32@@@ZV2@KPAU3@PBDPAV4@@@@@SA?AW4e_async_completion@@PAX@Z",
+      "rva": "0x84AFCFA8",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "0?$s_async_callback_context@W4e_async_completion",
+      "symbol": "??0?$s_async_callback_context@W4e_async_completion@@V?$c_async_member_function4@W4e_async_completion@@P8?$c_find_files_async@Vc_enumerate_mglo_file_async@c_megalo_game_variant_data_component@@@@AA?AW41@KPAUs_file_reference@@PBDPAVc_synchronized_int32@@@ZV2@KPAU3@PBDPAV4@@@@@QAA@PAV?$c_async_task@W4e_async_completion@@@@ABV?$c_async_member_function4@W4e_async_completion@@P8?$c_find_files_async@Vc_enumerate_mglo_file_async@c_megalo_game_variant_data_component@@@@AA?AW41@KPAUs_file_reference@@PBDPAVc_synchronized_int32@@@ZV2@KPAU3@PBDPAV4@@@@Z",
+      "rva": "0x84AFD000",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "$async_task_add@U?$s_async_callback_context@W4e_async_completion",
+      "symbol": "??$async_task_add@U?$s_async_callback_context@W4e_async_completion@@V?$c_async_member_function4@W4e_async_completion@@P8?$c_find_files_async@Vc_enumerate_mglo_file_async@c_megalo_game_variant_data_component@@@@AA?AW41@KPAUs_file_reference@@PBDPAVc_synchronized_int32@@@ZV2@KPAU3@PBDPAV4@@@@@@@YA?AUs_async_task_id@@JPBU?$s_async_callback_context@W4e_async_completion@@V?$c_async_member_function4@W4e_async_completion@@P8?$c_find_files_async@Vc_enumerate_mglo_file_async@c_megalo_game_variant_data_component@@@@AA?AW41@KPAUs_file_reference@@PBDPAVc_synchronized_int32@@@ZV2@KPAU3@PBDPAV4@@@@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@@Z",
+      "rva": "0x84AFD078",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "0?$c_async_member_function2@W4e_async_pending_bool",
+      "symbol": "??0?$c_async_member_function2@W4e_async_pending_bool@@P8c_enumerate_mglo_file_async@c_megalo_game_variant_data_component@@AA?AW41@PAUs_file_reference@@PAVc_synchronized_int32@@@ZV23@PAU4@PAV5@@@QAA@P8c_enumerate_mglo_file_async@c_megalo_game_variant_data_component@@AA?AW4e_async_pending_bool@@PAUs_file_reference@@PAVc_synchronized_int32@@@ZPAV12@01@Z",
+      "rva": "0x84AFD0D0",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "$submit@_NV?$c_async_member_function2@W4e_async_pending_bool",
+      "symbol": "??$submit@_NV?$c_async_member_function2@W4e_async_pending_bool@@P8c_enumerate_mglo_file_async@c_megalo_game_variant_data_component@@AA?AW41@PAUs_file_reference@@PAVc_synchronized_int32@@@ZV23@PAU4@PAV5@@@@s_async_task_functions@@SA_NABV?$c_async_member_function2@W4e_async_pending_bool@@P8c_enumerate_mglo_file_async@c_megalo_game_variant_data_component@@AA?AW41@PAUs_file_reference@@PAVc_synchronized_int32@@@ZV23@PAU4@PAV5@@@JJPAV?$c_async_task@_N@@@Z",
+      "rva": "0x84AFD1D8",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "R?$c_async_member_function4@W4e_async_completion",
+      "symbol": "??R?$c_async_member_function4@W4e_async_completion@@P8?$c_find_files_async@Vc_enumerate_mglo_file_async@c_megalo_game_variant_data_component@@@@AA?AW41@KPAUs_file_reference@@PBDPAVc_synchronized_int32@@@ZV2@KPAU3@PBDPAV4@@@QAA?AW4e_async_completion@@XZ",
+      "rva": "0x84AFD308",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "$async_task_add_ex@U?$s_async_callback_context@W4e_async_completion",
+      "symbol": "??$async_task_add_ex@U?$s_async_callback_context@W4e_async_completion@@V?$c_async_member_function4@W4e_async_completion@@P8?$c_find_files_async@Vc_enumerate_mglo_file_async@c_megalo_game_variant_data_component@@@@AA?AW41@KPAUs_file_reference@@PBDPAVc_synchronized_int32@@@ZV2@KPAU3@PBDPAV4@@@@@@@YA?AUs_async_task_id@@JPBU?$s_async_callback_context@W4e_async_completion@@V?$c_async_member_function4@W4e_async_completion@@P8?$c_find_files_async@Vc_enumerate_mglo_file_async@c_megalo_game_variant_data_component@@@@AA?AW41@KPAUs_file_reference@@PBDPAVc_synchronized_int32@@@ZV2@KPAU3@PBDPAV4@@@@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@W4e_async_block_if_full@@@Z",
+      "rva": "0x84AFD360",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "callback@?$s_async_callback_context@_NV?$c_async_member_function2@W4e_async_pending_bool",
+      "symbol": "?callback@?$s_async_callback_context@_NV?$c_async_member_function2@W4e_async_pending_bool@@P8c_enumerate_mglo_file_async@c_megalo_game_variant_data_component@@AA?AW41@PAUs_file_reference@@PAVc_synchronized_int32@@@ZV23@PAU4@PAV5@@@@@SA?AW4e_async_completion@@PAX@Z",
+      "rva": "0x84AFD3C8",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "0?$s_async_callback_context@_NV?$c_async_member_function2@W4e_async_pending_bool",
+      "symbol": "??0?$s_async_callback_context@_NV?$c_async_member_function2@W4e_async_pending_bool@@P8c_enumerate_mglo_file_async@c_megalo_game_variant_data_component@@AA?AW41@PAUs_file_reference@@PAVc_synchronized_int32@@@ZV23@PAU4@PAV5@@@@@QAA@PAV?$c_async_task@_N@@ABV?$c_async_member_function2@W4e_async_pending_bool@@P8c_enumerate_mglo_file_async@c_megalo_game_variant_data_component@@AA?AW41@PAUs_file_reference@@PAVc_synchronized_int32@@@ZV23@PAU4@PAV5@@@@Z",
+      "rva": "0x84AFD438",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "$async_task_add@U?$s_async_callback_context@_NV?$c_async_member_function2@W4e_async_pending_bool",
+      "symbol": "??$async_task_add@U?$s_async_callback_context@_NV?$c_async_member_function2@W4e_async_pending_bool@@P8c_enumerate_mglo_file_async@c_megalo_game_variant_data_component@@AA?AW41@PAUs_file_reference@@PAVc_synchronized_int32@@@ZV23@PAU4@PAV5@@@@@@@YA?AUs_async_task_id@@JPBU?$s_async_callback_context@_NV?$c_async_member_function2@W4e_async_pending_bool@@P8c_enumerate_mglo_file_async@c_megalo_game_variant_data_component@@AA?AW41@PAUs_file_reference@@PAVc_synchronized_int32@@@ZV23@PAU4@PAV5@@@@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@@Z",
+      "rva": "0x84AFD4B0",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "R?$c_async_member_function2@W4e_async_pending_bool",
+      "symbol": "??R?$c_async_member_function2@W4e_async_pending_bool@@P8c_enumerate_mglo_file_async@c_megalo_game_variant_data_component@@AA?AW41@PAUs_file_reference@@PAVc_synchronized_int32@@@ZV23@PAU4@PAV5@@@QAA?AW4e_async_pending_bool@@XZ",
+      "rva": "0x84AFD508",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "$async_task_add_ex@U?$s_async_callback_context@_NV?$c_async_member_function2@W4e_async_pending_bool",
+      "symbol": "??$async_task_add_ex@U?$s_async_callback_context@_NV?$c_async_member_function2@W4e_async_pending_bool@@P8c_enumerate_mglo_file_async@c_megalo_game_variant_data_component@@AA?AW41@PAUs_file_reference@@PAVc_synchronized_int32@@@ZV23@PAU4@PAV5@@@@@@@YA?AUs_async_task_id@@JPBU?$s_async_callback_context@_NV?$c_async_member_function2@W4e_async_pending_bool@@P8c_enumerate_mglo_file_async@c_megalo_game_variant_data_component@@AA?AW41@PAUs_file_reference@@PAVc_synchronized_int32@@@ZV23@PAU4@PAV5@@@@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@W4e_async_block_if_full@@@Z",
+      "rva": "0x84AFD550",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "_9c_megalo_game_variant_data_component",
+      "symbol": "??_9c_megalo_game_variant_data_component@@$BFA@AA",
+      "rva": "0x84AFD5B8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "_P_9c_megalo_game_variant_data_component",
+      "symbol": "??_P_9c_megalo_game_variant_data_component@@$BEM@AA",
+      "rva": "0x84AFD5C8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "_9c_megalo_game_variant_data_component",
+      "symbol": "??_9c_megalo_game_variant_data_component@@$BFE@AA",
+      "rva": "0x84AFD5D8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_megalo_game_variant_data_component",
+      "symbol": "??$cui_component_create@Vc_megalo_game_variant_data_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84AFD5E8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x850A5588",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x850A5628",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x850A5658",
+      "size_bytes": 480,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x850A5838",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x850A5850",
+      "size_bytes": 896,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x850A5BD0",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x850A5D00",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x850A5D18",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x850A5D88",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_component_description@Vc_megalo_game_variant_data_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_component_description@Vc_megalo_game_variant_data_component@@@@0Us_cui_component_description@@B@@YAXXZ",
+      "rva": "0x850A5E50",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_megalo_game_variant_data_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_megalo_game_variant_data_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x850A5ED8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/megalo_game_variant_data_component.cpp"
+    }
+  ]
+}

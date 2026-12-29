@@ -1,0 +1,281 @@
+{
+  "cluster": "alert_data_component",
+  "description": "source/interfacelib/alert_data_component.cpp (38 functions, 4,120B .text)",
+  "tus": [
+    "src/source/interfacelib/alert_data_component.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/components/alert_data_component.h",
+    "src/source/omaha/interface/components/alert_pipe_client_component.h",
+    "src/source/omaha/interface/components/alert_pipe_component.h",
+    "src/source/omaha/interface/cui/cui_alert.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_alert_data_component",
+      "symbol": "??0c_alert_data_component@@QAA@XZ",
+      "rva": "0x84A4A900",
+      "size_bytes": 88,
+      "tu_file": "src/source/interfacelib/alert_data_component.cpp"
+    },
+    {
+      "name": "merged_84A4A958",
+      "symbol": "merged_84A4A958",
+      "rva": "0x84A4A958",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/alert_data_component.cpp"
+    },
+    {
+      "name": "1c_alert_data_component",
+      "symbol": "??1c_alert_data_component@@UAA@XZ",
+      "rva": "0x84A4A9A0",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/alert_data_component.cpp"
+    },
+    {
+      "name": "1c_alert_pipe_client_component",
+      "symbol": "??1c_alert_pipe_client_component@@UAA@XZ",
+      "rva": "0x84A4A9C8",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/alert_data_component.cpp"
+    },
+    {
+      "name": "do_update@c_alert_data_component",
+      "symbol": "?do_update@c_alert_data_component@@MAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x84A4A9F0",
+      "size_bytes": 232,
+      "tu_file": "src/source/interfacelib/alert_data_component.cpp"
+    },
+    {
+      "name": "get_pipe@c_alert_pipe_client_component",
+      "symbol": "?get_pipe@c_alert_pipe_client_component@@QBAPAVc_cui_alert_pipe@@XZ",
+      "rva": "0x84A4AAD8",
+      "size_bytes": 88,
+      "tu_file": "src/source/interfacelib/alert_data_component.cpp"
+    },
+    {
+      "name": "get_pipe@c_alert_pipe_component",
+      "symbol": "?get_pipe@c_alert_pipe_component@@QBAPAVc_cui_alert_pipe@@XZ",
+      "rva": "0x84A4AB30",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/alert_data_component.cpp"
+    },
+    {
+      "name": "get_screen@c_cui_update_context",
+      "symbol": "?get_screen@c_cui_update_context@@QBAPAVc_cui_screen_widget@@XZ",
+      "rva": "0x84A4AB58",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/alert_data_component.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_alert_data_component",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_alert_data_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84A4AB68",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/alert_data_component.cpp"
+    },
+    {
+      "name": "$cui_dynamic_cast@PBVc_alert_pipe_component",
+      "symbol": "??$cui_dynamic_cast@PBVc_alert_pipe_component@@@@YAPBVc_alert_pipe_component@@PAVc_cui_component@@@Z",
+      "rva": "0x84A4AB78",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/alert_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_alert_pipe_client_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_alert_pipe_client_component@@Vc_cui_string_id@@$1?get_name@1@QBA_NPAV2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A4ABA0",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/alert_data_component.cpp"
+    },
+    {
+      "name": "get_name@c_alert_pipe_client_component",
+      "symbol": "?get_name@c_alert_pipe_client_component@@QBA_NPAVc_cui_string_id@@@Z",
+      "rva": "0x84A4AC10",
+      "size_bytes": 184,
+      "tu_file": "src/source/interfacelib/alert_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_alert_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_alert_data_component@@Vc_cui_string_id@@$1?get_title_text_id@1@QBA_NPAV2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A4ACC8",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/alert_data_component.cpp"
+    },
+    {
+      "name": "get_title_text_id@c_alert_data_component",
+      "symbol": "?get_title_text_id@c_alert_data_component@@QBA_NPAVc_cui_string_id@@@Z",
+      "rva": "0x84A4AD38",
+      "size_bytes": 216,
+      "tu_file": "src/source/interfacelib/alert_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_alert_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_alert_data_component@@Vc_cui_string_id@@$1?get_message_text_id@1@QBA_NPAV2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A4AE10",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/alert_data_component.cpp"
+    },
+    {
+      "name": "get_message_text_id@c_alert_data_component",
+      "symbol": "?get_message_text_id@c_alert_data_component@@QBA_NPAVc_cui_string_id@@@Z",
+      "rva": "0x84A4AE80",
+      "size_bytes": 216,
+      "tu_file": "src/source/interfacelib/alert_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_alert_pipe_client_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_alert_pipe_client_component@@V?$c_enum@W4e_gui_error_category@@E$0A@$03Us_default_enum_string_resolver@@@@$1?get_category@1@QBA_NPAV2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A4AF58",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/alert_data_component.cpp"
+    },
+    {
+      "name": "get_category@c_alert_pipe_client_component",
+      "symbol": "?get_category@c_alert_pipe_client_component@@QBA_NPAV?$c_enum@W4e_gui_error_category@@E$0A@$03Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84A4AFC8",
+      "size_bytes": 184,
+      "tu_file": "src/source/interfacelib/alert_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_alert_pipe_client_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_alert_pipe_client_component@@V?$c_enum@W4e_gui_error_icon@@E$0A@$04Us_default_enum_string_resolver@@@@$1?get_icon@1@QBA_NPAV2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A4B080",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/alert_data_component.cpp"
+    },
+    {
+      "name": "get_icon@c_alert_pipe_client_component",
+      "symbol": "?get_icon@c_alert_pipe_client_component@@QBA_NPAV?$c_enum@W4e_gui_error_icon@@E$0A@$04Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84A4B0F0",
+      "size_bytes": 184,
+      "tu_file": "src/source/interfacelib/alert_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_alert_pipe_client_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_alert_pipe_client_component@@_N$1?get_auto_dismiss_enabled@1@QBA_NPA_N@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A4B1A8",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/alert_data_component.cpp"
+    },
+    {
+      "name": "get_auto_dismiss_enabled@c_alert_pipe_client_component",
+      "symbol": "?get_auto_dismiss_enabled@c_alert_pipe_client_component@@QBA_NPA_N@Z",
+      "rva": "0x84A4B210",
+      "size_bytes": 184,
+      "tu_file": "src/source/interfacelib/alert_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_alert_pipe_client_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_alert_pipe_client_component@@_N$1?get_show_spinner@1@QBA_NPA_N@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A4B2C8",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/alert_data_component.cpp"
+    },
+    {
+      "name": "get_show_spinner@c_alert_pipe_client_component",
+      "symbol": "?get_show_spinner@c_alert_pipe_client_component@@QBA_NPA_N@Z",
+      "rva": "0x84A4B330",
+      "size_bytes": 184,
+      "tu_file": "src/source/interfacelib/alert_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_alert_pipe_client_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_alert_pipe_client_component@@PB_W$1?get_title_text@1@QBAPB_WXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A4B3E8",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/alert_data_component.cpp"
+    },
+    {
+      "name": "get_title_text@c_alert_pipe_client_component",
+      "symbol": "?get_title_text@c_alert_pipe_client_component@@QBAPB_WXZ",
+      "rva": "0x84A4B430",
+      "size_bytes": 88,
+      "tu_file": "src/source/interfacelib/alert_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_alert_pipe_client_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_alert_pipe_client_component@@PB_W$1?get_message_text@1@QBAPB_WXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A4B488",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/alert_data_component.cpp"
+    },
+    {
+      "name": "get_message_text@c_alert_pipe_client_component",
+      "symbol": "?get_message_text@c_alert_pipe_client_component@@QBAPB_WXZ",
+      "rva": "0x84A4B4D0",
+      "size_bytes": 88,
+      "tu_file": "src/source/interfacelib/alert_data_component.cpp"
+    },
+    {
+      "name": "cast@?$s_cui_dynamic_cast@PBVc_alert_pipe_component",
+      "symbol": "?cast@?$s_cui_dynamic_cast@PBVc_alert_pipe_component@@@@SAPBVc_alert_pipe_component@@PBVc_cui_component@@@Z",
+      "rva": "0x84A4B528",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/alert_data_component.cpp"
+    },
+    {
+      "name": "$cui_property_value_set@W4e_gui_error_category",
+      "symbol": "??$cui_property_value_set@W4e_gui_error_category@@E$0A@$03Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_gui_error_category@@E$0A@$03Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84A4B588",
+      "size_bytes": 144,
+      "tu_file": "src/source/interfacelib/alert_data_component.cpp"
+    },
+    {
+      "name": "$cui_property_value_set@W4e_gui_error_icon",
+      "symbol": "??$cui_property_value_set@W4e_gui_error_icon@@E$0A@$04Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_gui_error_icon@@E$0A@$04Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84A4B618",
+      "size_bytes": 144,
+      "tu_file": "src/source/interfacelib/alert_data_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_alert_data_component",
+      "symbol": "??$cui_component_create@Vc_alert_data_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84A4B6A8",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/alert_data_component.cpp"
+    },
+    {
+      "name": "$cui_component_clone@Vc_alert_data_component",
+      "symbol": "??$cui_component_clone@Vc_alert_data_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84A4B708",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/alert_data_component.cpp"
+    },
+    {
+      "name": "0c_alert_data_component",
+      "symbol": "??0c_alert_data_component@@QAA@ABV0@@Z",
+      "rva": "0x84A4B770",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/alert_data_component.cpp"
+    },
+    {
+      "name": "0c_alert_pipe_client_component",
+      "symbol": "??0c_alert_pipe_client_component@@QAA@ABV0@@Z",
+      "rva": "0x84A4B7B8",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/alert_data_component.cpp"
+    },
+    {
+      "name": "merged_84A4B800",
+      "symbol": "merged_84A4B800",
+      "rva": "0x84A4B800",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/alert_data_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_component_description@Vc_alert_data_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_component_description@Vc_alert_data_component@@@@0Us_cui_component_description@@B@@YAXXZ",
+      "rva": "0x85059148",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/alert_data_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_alert_data_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_alert_data_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x850591D0",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/alert_data_component.cpp"
+    }
+  ]
+}

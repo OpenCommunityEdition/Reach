@@ -22,6 +22,8 @@ struct clump_datum
     unsigned char pad_02[0x10C - 0x02];
 };
 
+#define clump_dialogue_state_get(clump) (*reinterpret_cast<enum e_dialogue_state const *>((clump)->pad_02 + (0x58 - 0x02)))
+
 struct actor_prop_ref_iterator
 {
     long prop_ref_index;

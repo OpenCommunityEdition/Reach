@@ -339,4 +339,6 @@ extern float g_objective_dead_cam_respawning_respawn_time_on_player_seconds;
 
 /* ---------- public code */
 
+extern void game_engine_boot_player(long booted_player_index, long booting_player_index);
+
 #endif // __PLAYERS_H__

@@ -120,6 +120,8 @@ public:
     static void draw_indexed_primitive(c_rasterizer_index_buffer const * indices, long base_vertex_index, long num_vertices, long min_index, long index_count);
     static void draw_indexed_tessellated_primitive(c_rasterizer_index_buffer const * indices, e_tessellation_primitive_type tessellation_primitive_type, long base_vertex_index, long min_index, long index_count);
     static unsigned long rasterizer_insert_fence(void);
+    static unsigned long insert_fence(void);
+    static void block_on_fence(unsigned long fence);
     static void rasterizer_block_on_fence(unsigned long fence);
     static bool rasterizer_is_fence_pending(unsigned long fence);
     static bool is_fence_pending(unsigned long fence);

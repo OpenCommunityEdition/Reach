@@ -75,6 +75,11 @@ inline void c_input_event_component::set_controller_index(t_controller_index_enu
     m_input_event.set_controller_index(controller_index);
 }
 
+inline t_input_event_controller_index c_input_event_component::get_controller_index(void) const
+{
+    return m_input_event.get_controller_index();
+}
+
 #pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
 
 #endif // __INPUT_EVENT_COMPONENT_H__

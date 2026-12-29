@@ -245,6 +245,12 @@ struct s_network_session_status_data_game_details
             unsigned char m_pad_78[0x1000 - 0x78];                                          // 0x78
             s_network_session_status_game_data game_data;                                   // 0x1000
         };
+        struct
+        {
+            unsigned char m_pad_58_presence[0x1060 - 0x58];                                 // 0x58
+            long session_status_value;                                                      // 0x1060
+            bool in_matchmaking;                                                            // 0x1064
+        };
     };
 };
 

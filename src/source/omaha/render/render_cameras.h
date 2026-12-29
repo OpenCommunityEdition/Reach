@@ -9,6 +9,7 @@
 #include "omaha\math\real_math.h"
 
 #include "omaha\render\camera_fx_settings.h"
+#include "omaha\rasterizer\rasterizer_projection.h"
 
 /* ---------- definitions */
 
@@ -133,9 +134,20 @@ public:
                 vector4d m_world_to_screen_rows[4];
             } m_view;
         };
+        struct
+        {
+            unsigned char m_reserved_0000[0x480];
+            s_rasterizer_projection m_rasterizer_projection;
+            unsigned char m_reserved_0744[0x890 - 0x750];
+            XMMATRIX m_previous_world_to_projective;
+        };
+        struct
+        {
+            unsigned char m_reserved_to_A24[0xA24];
+            float m_camera_move_distance;
+            unsigned char m_reserved_A28[0x8];
+        };
     };
-    float m_camera_move_distance;
-    unsigned char m_reserved_A28[0x8];
 
     static c_player_view x_global_player_views[4];
 };

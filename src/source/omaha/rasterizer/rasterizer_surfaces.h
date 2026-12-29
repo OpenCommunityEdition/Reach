@@ -130,6 +130,7 @@ public:
     static e_surface get_surface_accum_LDR(bool hdr);
     static void set_surface_as_texture(long sampler_index, e_surface surface);
     static void set_surface_as_vertex_texture(long sampler_index, e_surface surface);
+    static bool surface_valid(e_surface surface);
 
     static e_screen_resolution g_screen_resolution;
     static e_screen_resolution g_screen_resolution_debug;

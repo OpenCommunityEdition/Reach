@@ -5,6 +5,8 @@
 /* ---------- headers */
 
 #include "omaha\cseries\cseries_strings.h"
+#include "foundation\baselib\datatypes\static_array.h"
+#include "omaha\networking\transport\transport_security.h"
 
 /* ---------- constants */
 
@@ -75,6 +77,33 @@ struct s_network_active_roster_outgoing_join_session_data
     unsigned __int64 m_data[596];
 };
 
+struct s_network_active_roster_outgoing_join_queued_join_lsp_request
+{
+    unsigned __int64 xuid; // 0x00
+    s_transport_secure_identifier session_id; // 0x08
+    long player_count; // 0x10
+    long reserved_14; // 0x14
+}; // 0x18
+
+#pragma pack(push, 1)
+struct s_network_active_roster_outgoing_join_queued_join_lsp_response
+{
+    s_network_active_roster_outgoing_join_queued_join_lsp_response(void);
+
+    unsigned char result; // 0x00
+    unsigned __int64 session_token; // 0x01..0x08
+    unsigned char reserved_09[3]; // 0x09
+    long response_value; // 0x0C
+}; // 0x10
+#pragma pack(pop)
+
+struct s_network_active_roster_incoming_join_queued_join_lsp_data
+{
+    long player_count; // 0x00
+    unsigned char reserved_04[4]; // 0x04
+    s_static_array<unsigned __int64, 16> players; // 0x08
+}; // 0x88
+
 struct s_network_active_roster_incoming_join_session_data
 {
     s_network_active_roster_incoming_join_session_data(void);
@@ -100,6 +129,11 @@ extern bool network_active_roster_outgoing_join_in_progress(s_network_active_ros
 extern void network_active_roster_outgoing_join_request_cancel(void);
 extern bool network_active_roster_outgoing_join_request_set(unsigned __int64 const * xuid, c_static_string<16> * gamertag);
 extern bool network_active_roster_incoming_join_in_progress(s_network_active_roster_incoming_join_session_data * session_data_out);
+extern bool network_active_roster_outgoing_join_get_squad_host_queued_join_lsp_request(s_network_active_roster_outgoing_join_queued_join_lsp_request * request_out);
+extern void network_active_roster_outgoing_queued_join_notify_response(s_network_active_roster_outgoing_join_queued_join_lsp_request const * request, s_network_active_roster_outgoing_join_queued_join_lsp_response const * response);
+extern bool network_active_roster_incoming_join_failed(void);
+extern bool network_active_roster_incoming_join_state_desires_heartbeat(void);
+extern void network_active_roster_incoming_join_notify_expected_players(s_network_active_roster_incoming_join_queued_join_lsp_data const * expected_players, bool incoming_join_failed);
 extern bool network_active_roster_join_manager_initialize(void);
 extern void network_active_roster_join_manager_dispose(void);
 extern void network_active_roster_join_manager_update(void);

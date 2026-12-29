@@ -63,6 +63,7 @@ public:
 
     c_rasterizer_texture_ref const get_default_texture_rasterizer_texture_ref(long index) const;
     s_tag_reference const * get_default_performance_throttles_ref(void) const;
+    friend void update_motion_blur_globals(c_rasterizer_globals * globals);
 
 private:
     union

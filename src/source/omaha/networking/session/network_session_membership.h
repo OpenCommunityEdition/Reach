@@ -340,6 +340,7 @@ public:
     s_network_session_player const * get_player(long player_index) const;
     s_network_session_player const * get_player_from_peer(long peer_index, e_output_user_index user_index) const;
     bool is_player_valid(long player_index) const;
+    bool is_player_established(long player_index) const;
     s_player_identifier const * get_player_identifier(long player_index) const;
     long get_first_player(void) const;
     long get_next_player(long player_index) const;

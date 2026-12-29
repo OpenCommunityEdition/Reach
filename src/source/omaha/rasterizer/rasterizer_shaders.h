@@ -67,6 +67,7 @@ enum e_entry_point
 class c_rasterizer_vertex_buffer;
 class c_rasterizer_pixel_shader;
 class c_rasterizer_vertex_shader;
+class c_rasterizer_pixel_shader;
 class c_rasterizer_compiled_vertex_shader;
 class c_rasterizer_constant_table_definition;
 class c_rasterizer_stream_constant;
@@ -83,6 +84,7 @@ public:
     static bool set_explicit_shaders(long shader_index, e_vertex_type vertex_type, e_transfer_vector_vertex_types transfer_type, e_entry_point entry_point);
     static void set_vertex_shader_constant(long start_register, long vector_count, vector4d const * constants);
     static void set_vertex_shader_constant_bool(long start_register, long count, int const * data);
+    static void set_pixel_shader_constant_int(long start_register, long count, int const * data);
     static void set_pixel_shader_constant_bool(long start_register, long count, int const * data);
     static void begin_vertex_shader_constant(long start_register, long vector_count, vector4d ** constant_address);
     static void end_vertex_shader_constant(void);

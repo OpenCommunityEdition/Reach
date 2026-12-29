@@ -23,6 +23,8 @@ extern void clear_snapshot_settings(void);
 extern void screenshot_get_object_imposter_settings(long * model_index, char * tag_name, char * base_filename);
 extern bool screenshot_should_render_object_thumbnails(void);
 extern void screenshot_get_object_thumbnail_settings(long * model_index, char * config_filename, char * output_filename);
+extern bool screenshot_allow_antialias_blur(void);
+extern void screenshot_get_scales(float * scale_x, float * scale_y);
 
 /* ---------- globals */
 

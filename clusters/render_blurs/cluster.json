@@ -1,0 +1,235 @@
+{
+  "cluster": "render_blurs",
+  "description": "source/omaha/render/render_blurs.cpp (31 functions, 7,600B .text)",
+  "tus": [
+    "src/source/omaha/render/render_blurs.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/main/main_screenshot.h",
+    "src/source/omaha/rasterizer/rasterizer_global_definitions.h",
+    "src/source/omaha/rasterizer/rasterizer_shaders.h",
+    "src/source/omaha/rasterizer/rasterizer_surface_declarations.h",
+    "src/source/omaha/rasterizer/rasterizer_surfaces.h",
+    "src/source/omaha/render/render_blurs.h",
+    "src/source/omaha/render/render_cameras.h"
+  ],
+  "functions": [
+    {
+      "name": "clear_last_frame_state@c_blur",
+      "symbol": "?clear_last_frame_state@c_blur@@QAAXXZ",
+      "rva": "0x82776E30",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/render/render_blurs.cpp"
+    },
+    {
+      "name": "shift_projection_matrix_for_antialiasing@c_blur",
+      "symbol": "?shift_projection_matrix_for_antialiasing@c_blur@@SAXPAUrender_projection@@@Z",
+      "rva": "0x82776E60",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/render/render_blurs.cpp"
+    },
+    {
+      "name": "end_view@c_blur",
+      "symbol": "?end_view@c_blur@@QAAXPAUrender_projection@@PBUrender_camera@@@Z",
+      "rva": "0x82776F18",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/render/render_blurs.cpp"
+    },
+    {
+      "name": "setup_for_camera@c_blur",
+      "symbol": "?setup_for_camera@c_blur@@QAAXPBUrender_camera@@J_N1@Z",
+      "rva": "0x82776F38",
+      "size_bytes": 1504,
+      "tu_file": "src/source/omaha/render/render_blurs.cpp"
+    },
+    {
+      "name": "setup_general_view_constants@c_blur",
+      "symbol": "?setup_general_view_constants@c_blur@@QAAXXZ",
+      "rva": "0x82777518",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/render/render_blurs.cpp"
+    },
+    {
+      "name": "setup_object_constants@c_blur",
+      "symbol": "?setup_object_constants@c_blur@@SAXPBTvector3d@@J_N1@Z",
+      "rva": "0x82777550",
+      "size_bytes": 864,
+      "tu_file": "src/source/omaha/render/render_blurs.cpp"
+    },
+    {
+      "name": "apply_first_person_weapon_speed_adjust@c_screenspace_antialias_scale_hack",
+      "symbol": "?apply_first_person_weapon_speed_adjust@c_screenspace_antialias_scale_hack@@SAMM@Z",
+      "rva": "0x827778B0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/render/render_blurs.cpp"
+    },
+    {
+      "name": "apply_special_object_speed_adjust@c_screenspace_antialias_scale_hack",
+      "symbol": "?apply_special_object_speed_adjust@c_screenspace_antialias_scale_hack@@SAMM@Z",
+      "rva": "0x827778F0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/render/render_blurs.cpp"
+    },
+    {
+      "name": "setup_decorator_constants@c_blur",
+      "symbol": "?setup_decorator_constants@c_blur@@SAXXZ",
+      "rva": "0x82777930",
+      "size_bytes": 392,
+      "tu_file": "src/source/omaha/render/render_blurs.cpp"
+    },
+    {
+      "name": "setup_imposter_constants@c_blur",
+      "symbol": "?setup_imposter_constants@c_blur@@SAXXZ",
+      "rva": "0x82777AB8",
+      "size_bytes": 368,
+      "tu_file": "src/source/omaha/render/render_blurs.cpp"
+    },
+    {
+      "name": "get_default_alpha_clear_value@c_blur",
+      "symbol": "?get_default_alpha_clear_value@c_blur@@QAAEXZ",
+      "rva": "0x82777C28",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/render/render_blurs.cpp"
+    },
+    {
+      "name": "update_motion_blur_globals",
+      "symbol": "?update_motion_blur_globals@@YAXPAVc_rasterizer_globals@@@Z",
+      "rva": "0x82777D38",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/render/render_blurs.cpp"
+    },
+    {
+      "name": "set_motion_blur_parameters",
+      "symbol": "?set_motion_blur_parameters@@YAXW4e_output_user_index@@PATvector4d@@@Z",
+      "rva": "0x82777D90",
+      "size_bytes": 1168,
+      "tu_file": "src/source/omaha/render/render_blurs.cpp"
+    },
+    {
+      "name": "draw_full_window_displacement_and_motion_blur@c_blur",
+      "symbol": "?draw_full_window_displacement_and_motion_blur@c_blur@@QAAXW4e_output_user_index@@PBTshort_rectangle2d@@PBTvector3d@@@Z",
+      "rva": "0x82778220",
+      "size_bytes": 1240,
+      "tu_file": "src/source/omaha/render/render_blurs.cpp"
+    },
+    {
+      "name": "D3DDevice_SetPixelShaderConstantF",
+      "symbol": "D3DDevice_SetPixelShaderConstantF",
+      "rva": "0x827786F8",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/render/render_blurs.cpp"
+    },
+    {
+      "name": "D3DTag_ShaderConstantMask",
+      "symbol": "D3DTag_ShaderConstantMask",
+      "rva": "0x82778798",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/render/render_blurs.cpp"
+    },
+    {
+      "name": "D3DTag_SubsetMask",
+      "symbol": "D3DTag_SubsetMask",
+      "rva": "0x827787E8",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/render/render_blurs.cpp"
+    },
+    {
+      "name": "D3DDevice_SetPixelShaderConstantF1",
+      "symbol": "D3DDevice_SetPixelShaderConstantF1",
+      "rva": "0x82778848",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/render/render_blurs.cpp"
+    },
+    {
+      "name": "D3DVECTOR4_SetX",
+      "symbol": "D3DVECTOR4_SetX",
+      "rva": "0x82778938",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/render/render_blurs.cpp"
+    },
+    {
+      "name": "D3DVECTOR4_SetY",
+      "symbol": "D3DVECTOR4_SetY",
+      "rva": "0x82778950",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/render/render_blurs.cpp"
+    },
+    {
+      "name": "D3DVECTOR4_SetZ",
+      "symbol": "D3DVECTOR4_SetZ",
+      "rva": "0x82778968",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/render/render_blurs.cpp"
+    },
+    {
+      "name": "D3DVECTOR4_SetW",
+      "symbol": "D3DVECTOR4_SetW",
+      "rva": "0x82778980",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/render/render_blurs.cpp"
+    },
+    {
+      "name": "D3DTag_Index",
+      "symbol": "D3DTag_Index",
+      "rva": "0x82778998",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/render/render_blurs.cpp"
+    },
+    {
+      "name": "D3DTagCollection_Set",
+      "symbol": "D3DTagCollection_Set",
+      "rva": "0x827789A8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/render/render_blurs.cpp"
+    },
+    {
+      "name": "double_vector3d_from_real_vector3d",
+      "symbol": "?double_vector3d_from_real_vector3d@@YAPATreal64_vector3d@@PAT1@PBTvector3d@@@Z",
+      "rva": "0x827789E0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/render/render_blurs.cpp"
+    },
+    {
+      "name": "normalize3d",
+      "symbol": "?normalize3d@@YANPATreal64_vector3d@@@Z",
+      "rva": "0x82778A20",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/render/render_blurs.cpp"
+    },
+    {
+      "name": "scale_vector3d",
+      "symbol": "?scale_vector3d@@YAPATreal64_vector3d@@PBT1@NPAT1@@Z",
+      "rva": "0x82778AA0",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/render/render_blurs.cpp"
+    },
+    {
+      "name": "magnitude3d",
+      "symbol": "?magnitude3d@@YANPBTreal64_vector3d@@@Z",
+      "rva": "0x82778B00",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/render/render_blurs.cpp"
+    },
+    {
+      "name": "square_root",
+      "symbol": "?square_root@@YANN@Z",
+      "rva": "0x82778B30",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/render/render_blurs.cpp"
+    },
+    {
+      "name": "magnitude_squared3d",
+      "symbol": "?magnitude_squared3d@@YANPBTreal64_vector3d@@@Z",
+      "rva": "0x82778B40",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/render/render_blurs.cpp"
+    },
+    {
+      "name": "dot_product3d",
+      "symbol": "?dot_product3d@@YANPBTreal64_vector3d@@0@Z",
+      "rva": "0x82778B90",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/render/render_blurs.cpp"
+    }
+  ]
+}

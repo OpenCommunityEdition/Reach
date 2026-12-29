@@ -32,6 +32,8 @@ enum e_surface
     _surface_cheap_particle_velocity = 83,
     _surface_cheap_particle_state = 84,
     _surface_screen_fog_lut = 86,
+    _surface_window_31 = 31,
+    _surface_window_32 = 32,
 };
 
 /* ---------- definitions */

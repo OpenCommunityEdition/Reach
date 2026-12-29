@@ -25,6 +25,9 @@ public:
     bool request_team_switch_next(e_controller_index controller_index, unsigned long current_time, e_multiplayer_team game_team);
     void immediate_switch(e_controller_index controller_index, unsigned long current_time, e_multiplayer_team game_team, e_multiplayer_team new_team);
     bool is_controller_switching_teams(e_controller_index controller_index) const;
+    bool is_request_valid(e_controller_index controller_index) const;
+    long get_window_milliseconds(void) const;
+    void set_window_milliseconds(long window_milliseconds);
     c_enum_no_init<e_multiplayer_team, char, _multiplayer_team_none, k_network_multiplayer_team_maximum> get_requested_team(e_controller_index controller_index) const;
     void update(void);
     void update_request(e_controller_index controller_index, unsigned long current_time, e_multiplayer_team game_team);
@@ -48,7 +51,6 @@ class c_multiplayer_team_names
 {
 public:
     void update(c_game_variant const * game_variant);
-    c_multiplayer_team_names(void);
     wchar_t const * get(e_multiplayer_team team) const
     {
         return m_teams[team].name.get_string();

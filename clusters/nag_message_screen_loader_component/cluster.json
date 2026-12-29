@@ -1,0 +1,364 @@
+{
+  "cluster": "nag_message_screen_loader_component",
+  "description": "source/omaha/interface/components/nag_message_screen_loader_component.cpp (50 functions, 9,136B .text)",
+  "tus": [
+    "src/source/omaha/interface/components/nag_message_screen_loader_component.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/components/nag_message_screen_loader_component.h",
+    "src/source/omaha/interface/cui/cui_screen_reference.h",
+    "src/source/omaha/networking/logic/storage/network_http_buffer_downloader.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_nag_message_screen_loader_component",
+      "symbol": "??0c_nag_message_screen_loader_component@@QAA@XZ",
+      "rva": "0x849DCAD0",
+      "size_bytes": 344,
+      "tu_file": "src/source/omaha/interface/components/nag_message_screen_loader_component.cpp"
+    },
+    {
+      "name": "merged_849DCC28",
+      "symbol": "merged_849DCC28",
+      "rva": "0x849DCC28",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/nag_message_screen_loader_component.cpp"
+    },
+    {
+      "name": "0c_cui_nag_message_screen_reference",
+      "symbol": "??0c_cui_nag_message_screen_reference@@QAA@XZ",
+      "rva": "0x849DCC70",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/nag_message_screen_loader_component.cpp"
+    },
+    {
+      "name": "1c_nag_message_screen_loader_component",
+      "symbol": "??1c_nag_message_screen_loader_component@@UAA@XZ",
+      "rva": "0x849DCCB0",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/components/nag_message_screen_loader_component.cpp"
+    },
+    {
+      "name": "1?$c_http_blf_simple_downloader@Us_nag_message",
+      "symbol": "??1?$c_http_blf_simple_downloader@Us_nag_message@@@@QAA@XZ",
+      "rva": "0x849DCD00",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/nag_message_screen_loader_component.cpp"
+    },
+    {
+      "name": "1c_cui_nag_message_screen_reference",
+      "symbol": "??1c_cui_nag_message_screen_reference@@QAA@XZ",
+      "rva": "0x849DCD28",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/nag_message_screen_loader_component.cpp"
+    },
+    {
+      "name": "1?$c_http_stored_buffer_downloader@$0BCEF",
+      "symbol": "??1?$c_http_stored_buffer_downloader@$0BCEF@@@UAA@XZ",
+      "rva": "0x849DCD50",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/nag_message_screen_loader_component.cpp"
+    },
+    {
+      "name": "do_update@c_nag_message_screen_loader_component",
+      "symbol": "?do_update@c_nag_message_screen_loader_component@@MAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x849DCD78",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/nag_message_screen_loader_component.cpp"
+    },
+    {
+      "name": "update_player_info@c_nag_message_screen_loader_component",
+      "symbol": "?update_player_info@c_nag_message_screen_loader_component@@AAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x849DCDE0",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/interface/components/nag_message_screen_loader_component.cpp"
+    },
+    {
+      "name": "update_global_nag_message@c_nag_message_screen_loader_component",
+      "symbol": "?update_global_nag_message@c_nag_message_screen_loader_component@@AAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x849DCEF0",
+      "size_bytes": 1104,
+      "tu_file": "src/source/omaha/interface/components/nag_message_screen_loader_component.cpp"
+    },
+    {
+      "name": "get_last_global_nag_message_id@c_player_profile_interface",
+      "symbol": "?get_last_global_nag_message_id@c_player_profile_interface@@QBAJXZ",
+      "rva": "0x849DD340",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/nag_message_screen_loader_component.cpp"
+    },
+    {
+      "name": "get_last_global_nag_message_view_count@c_player_profile_interface",
+      "symbol": "?get_last_global_nag_message_view_count@c_player_profile_interface@@QBAJXZ",
+      "rva": "0x849DD350",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/nag_message_screen_loader_component.cpp"
+    },
+    {
+      "name": "update_per_user_nag_message@c_nag_message_screen_loader_component",
+      "symbol": "?update_per_user_nag_message@c_nag_message_screen_loader_component@@AAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x849DD360",
+      "size_bytes": 1024,
+      "tu_file": "src/source/omaha/interface/components/nag_message_screen_loader_component.cpp"
+    },
+    {
+      "name": "get_last_per_user_nag_message_id@c_player_profile_interface",
+      "symbol": "?get_last_per_user_nag_message_id@c_player_profile_interface@@QBAJXZ",
+      "rva": "0x849DD760",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/nag_message_screen_loader_component.cpp"
+    },
+    {
+      "name": "get_last_per_user_nag_message_view_count@c_player_profile_interface",
+      "symbol": "?get_last_per_user_nag_message_view_count@c_player_profile_interface@@QBAJXZ",
+      "rva": "0x849DD770",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/nag_message_screen_loader_component.cpp"
+    },
+    {
+      "name": "get_user_nag_message_viewed@c_controller_interface",
+      "symbol": "?get_user_nag_message_viewed@c_controller_interface@@QBA_NXZ",
+      "rva": "0x849DD780",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/nag_message_screen_loader_component.cpp"
+    },
+    {
+      "name": "set_user_nag_message_viewed@c_controller_interface",
+      "symbol": "?set_user_nag_message_viewed@c_controller_interface@@QAAX_N@Z",
+      "rva": "0x849DD7B0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/nag_message_screen_loader_component.cpp"
+    },
+    {
+      "name": "update_player_profiles@c_nag_message_screen_loader_component",
+      "symbol": "?update_player_profiles@c_nag_message_screen_loader_component@@AAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x849DD7E8",
+      "size_bytes": 368,
+      "tu_file": "src/source/omaha/interface/components/nag_message_screen_loader_component.cpp"
+    },
+    {
+      "name": "advance_controller_index@c_nag_message_screen_loader_component",
+      "symbol": "?advance_controller_index@c_nag_message_screen_loader_component@@AAAXXZ",
+      "rva": "0x849DD958",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/components/nag_message_screen_loader_component.cpp"
+    },
+    {
+      "name": "initialize_nag_message_parameters_from_blf_data",
+      "symbol": "?initialize_nag_message_parameters_from_blf_data@@YAXPBUs_nag_message@@PAUs_cui_nag_message_parameters@@_N@Z",
+      "rva": "0x849DD9A8",
+      "size_bytes": 736,
+      "tu_file": "src/source/omaha/interface/components/nag_message_screen_loader_component.cpp"
+    },
+    {
+      "name": "update_downloader",
+      "symbol": "?update_downloader@@YAXPAV?$c_http_blf_simple_downloader@Us_nag_message@@@@PAPBUs_nag_message@@PA_N22@Z",
+      "rva": "0x849DDC88",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/interface/components/nag_message_screen_loader_component.cpp"
+    },
+    {
+      "name": "0?$c_http_blf_simple_downloader@Us_nag_message",
+      "symbol": "??0?$c_http_blf_simple_downloader@Us_nag_message@@@@QAA@XZ",
+      "rva": "0x849DDD90",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/nag_message_screen_loader_component.cpp"
+    },
+    {
+      "name": "set_url@?$c_http_blf_simple_downloader@Us_nag_message",
+      "symbol": "?set_url@?$c_http_blf_simple_downloader@Us_nag_message@@@@QAA_NPBVc_downloader_url@@@Z",
+      "rva": "0x849DDDC0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/nag_message_screen_loader_component.cpp"
+    },
+    {
+      "name": "get_download_status@?$c_http_blf_simple_downloader@Us_nag_message",
+      "symbol": "?get_download_status@?$c_http_blf_simple_downloader@Us_nag_message@@@@QBA?AW4e_download_status@@XZ",
+      "rva": "0x849DDDF0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/nag_message_screen_loader_component.cpp"
+    },
+    {
+      "name": "update@?$c_http_blf_simple_downloader@Us_nag_message",
+      "symbol": "?update@?$c_http_blf_simple_downloader@Us_nag_message@@@@QAAXXZ",
+      "rva": "0x849DDE18",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/nag_message_screen_loader_component.cpp"
+    },
+    {
+      "name": "get_data@?$c_http_blf_simple_downloader@Us_nag_message",
+      "symbol": "?get_data@?$c_http_blf_simple_downloader@Us_nag_message@@@@QAA?AW4e_download_status@@PAPBUs_nag_message@@PAJ@Z",
+      "rva": "0x849DDE40",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/interface/components/nag_message_screen_loader_component.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_nag_message_screen_loader_component",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_nag_message_screen_loader_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x849DDF30",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/nag_message_screen_loader_component.cpp"
+    },
+    {
+      "name": "0?$c_http_stored_buffer_downloader@$0BCEF",
+      "symbol": "??0?$c_http_stored_buffer_downloader@$0BCEF@@@QAA@XZ",
+      "rva": "0x849DDF40",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/nag_message_screen_loader_component.cpp"
+    },
+    {
+      "name": "merged_849DDF88",
+      "symbol": "merged_849DDF88",
+      "rva": "0x849DDF88",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/nag_message_screen_loader_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_nag_message_screen_loader_component",
+      "symbol": "??$cui_component_create@Vc_nag_message_screen_loader_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x849DDFD0",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/components/nag_message_screen_loader_component.cpp"
+    },
+    {
+      "name": "$cui_component_clone@Vc_nag_message_screen_loader_component",
+      "symbol": "??$cui_component_clone@Vc_nag_message_screen_loader_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x849DE030",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/nag_message_screen_loader_component.cpp"
+    },
+    {
+      "name": "$?AW4e_controller_index",
+      "symbol": "??$?AW4e_controller_index@@@?$s_static_array@Us_user_nag_message_info@@$03@@QAAAAUs_user_nag_message_info@@W4e_controller_index@@@Z",
+      "rva": "0x849DE098",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/nag_message_screen_loader_component.cpp"
+    },
+    {
+      "name": "0c_nag_message_screen_loader_component",
+      "symbol": "??0c_nag_message_screen_loader_component@@QAA@ABV0@@Z",
+      "rva": "0x849DE120",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/interface/components/nag_message_screen_loader_component.cpp"
+    },
+    {
+      "name": "0?$c_http_blf_simple_downloader@Us_nag_message",
+      "symbol": "??0?$c_http_blf_simple_downloader@Us_nag_message@@@@QAA@ABV0@@Z",
+      "rva": "0x849DE208",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/nag_message_screen_loader_component.cpp"
+    },
+    {
+      "name": "0c_cui_nag_message_screen_reference",
+      "symbol": "??0c_cui_nag_message_screen_reference@@QAA@ABV0@@Z",
+      "rva": "0x849DE240",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/nag_message_screen_loader_component.cpp"
+    },
+    {
+      "name": "0?$c_http_stored_buffer_downloader@$0BCEF",
+      "symbol": "??0?$c_http_stored_buffer_downloader@$0BCEF@@@QAA@ABV0@@Z",
+      "rva": "0x849DE288",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/components/nag_message_screen_loader_component.cpp"
+    },
+    {
+      "name": "0c_http_buffer_downloader",
+      "symbol": "??0c_http_buffer_downloader@@QAA@ABV0@@Z",
+      "rva": "0x849DE2E8",
+      "size_bytes": 312,
+      "tu_file": "src/source/omaha/interface/components/nag_message_screen_loader_component.cpp"
+    },
+    {
+      "name": "$valid@W4e_controller_index",
+      "symbol": "??$valid@W4e_controller_index@@@?$s_static_array@Us_user_nag_message_info@@$03@@SA_NW4e_controller_index@@@Z",
+      "rva": "0x849DE420",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/nag_message_screen_loader_component.cpp"
+    },
+    {
+      "name": "0c_cui_screen_reference",
+      "symbol": "??0c_cui_screen_reference@@QAA@ABV0@@Z",
+      "rva": "0x849DE460",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/nag_message_screen_loader_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x850479E8",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/interface/components/nag_message_screen_loader_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x85047A88",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/nag_message_screen_loader_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x85047AB8",
+      "size_bytes": 480,
+      "tu_file": "src/source/omaha/interface/components/nag_message_screen_loader_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x85047C98",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/nag_message_screen_loader_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x85047CB0",
+      "size_bytes": 896,
+      "tu_file": "src/source/omaha/interface/components/nag_message_screen_loader_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x85048030",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/interface/components/nag_message_screen_loader_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x85048160",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/nag_message_screen_loader_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x85048178",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/nag_message_screen_loader_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x850481E8",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/components/nag_message_screen_loader_component.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x850482B0",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/interface/components/nag_message_screen_loader_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_nag_message_screen_loader_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_nag_message_screen_loader_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x85048390",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/nag_message_screen_loader_component.cpp"
+    }
+  ]
+}

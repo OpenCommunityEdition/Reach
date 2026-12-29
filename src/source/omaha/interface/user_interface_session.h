@@ -176,4 +176,14 @@ extern c_game_variant const * user_interface_interactive_session_get_game_varian
 
 extern bool user_interface_interactive_session_get_player_at_local_controller(e_controller_index controller_index, s_user_interface_session_player_index * out_player_index);
 
+extern bool user_interface_interactive_session_is_squad(void);
+extern bool user_interface_interactive_session_is_posse(void);
+extern bool user_interface_interactive_session_is_group(void);
+extern long user_interface_interactive_session_get_player_join_sequence_number(s_user_interface_session_player_index const * player_index);
+extern bool user_interface_interactive_session_get_leader_player_index(s_user_interface_session_player_index * out_player_index);
+extern unsigned __int64 user_interface_interactive_session_get_player_party_nonce(s_user_interface_session_player_index const * player_index);
+extern long user_interface_posse_get_player_count(void);
+extern long user_interface_group_get_player_count(void);
+extern bool user_interface_squad_can_new_user_join(enum e_output_user_index user_index);
+
 #endif // __USER_INTERFACE_SESSION_H__

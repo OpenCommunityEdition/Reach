@@ -4,6 +4,8 @@
 
 /* ---------- headers */
 
+#include <string.h>
+
 #include "omaha\memory\static_arrays.h"
 #include "omaha\simulation\game_interface\simulation_game_entities.h"
 
@@ -17,14 +19,21 @@ enum
 /* ---------- definitions */
 
 class c_bitstream;
+struct s_simulation_view_telemetry_data;
 
 typedef c_flags_no_init<long, unsigned __int64, 64, s_default_enum_string_resolver> t_simulation_entity_update_mask_no_init;
 typedef c_flags<long, unsigned __int64, 64, s_default_enum_string_resolver> t_simulation_entity_update_mask;
 
 struct s_entity_update_encode_data
 {
-    s_entity_update_encode_data(void);
-    void set_entity_index(long index);
+    s_entity_update_encode_data(void)
+    {
+        memset(this, 0, sizeof(*this));
+    }
+    void set_entity_index(long index)
+    {
+        entity_index = index;
+    }
 
     bool is_creation;
     t_simulation_entity_update_mask update_mask;
@@ -42,7 +51,10 @@ struct s_entity_update_encode_data
 
 struct s_entity_update_decode_data
 {
-    s_entity_update_decode_data(void);
+    s_entity_update_decode_data(void)
+    {
+        memset(this, 0, sizeof(*this));
+    }
 
     bool is_creation;
     t_simulation_entity_update_mask * update_mask;
@@ -51,6 +63,29 @@ struct s_entity_update_decode_data
     c_bitstream * bitstream;
     bool m_unknown_14;
     e_simulation_entity_type entity_type;
+};
+
+struct s_entity_evaluate_update_inputs
+{
+    s_entity_evaluate_update_inputs(void)
+    {
+        memset(this, 0, sizeof(*this));
+    }
+
+    t_simulation_entity_update_mask update_mask; // 0x00
+    unsigned long update_timestamp; // 0x08
+    s_simulation_view_telemetry_data const * telemetry_data; // 0x0C
+    void const * state_data; // 0x10
+};
+
+struct s_entity_evaluate_update_outputs
+{
+    s_entity_evaluate_update_outputs(void)
+    {
+        memset(this, 0, sizeof(*this));
+    }
+
+    bool m_unused; // 0x00
 };
 
 class c_entity_update_encode_helper

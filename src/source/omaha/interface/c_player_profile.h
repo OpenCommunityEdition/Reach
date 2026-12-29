@@ -79,6 +79,24 @@ public:
         k_player_profile_interface_flags_count = 15
     };
 
+    long get_last_global_nag_message_id(void) const
+    {
+        return *reinterpret_cast<long const *>(reinterpret_cast<unsigned char const *>(this) + 0xABC);
+    }
+    long get_last_per_user_nag_message_id(void) const
+    {
+        return *reinterpret_cast<long const *>(reinterpret_cast<unsigned char const *>(this) + 0xAC0);
+    }
+    long get_last_global_nag_message_view_count(void) const
+    {
+        return *reinterpret_cast<long const *>(reinterpret_cast<unsigned char const *>(this) + 0xAC4);
+    }
+    long get_last_per_user_nag_message_view_count(void) const
+    {
+        return *reinterpret_cast<long const *>(reinterpret_cast<unsigned char const *>(this) + 0xAC8);
+    }
+    void set_viewed_global_nag_message(long message_id);
+    void set_viewed_per_user_nag_message(long message_id);
     void mark_for_update_to_storage(void)
     {
         reinterpret_cast<c_flags<e_player_profile_interface_flags, unsigned short, k_player_profile_interface_flags_count> *>(m_pad_000)->set(_player_profile_interface_flag_dirty_7, true);

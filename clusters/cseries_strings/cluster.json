@@ -1,0 +1,237 @@
+{
+  "cluster": "cseries_strings",
+  "description": "source/omaha/cseries/cseries_strings.cpp (32 functions, 2,960B .text)",
+  "tus": [
+    "src/source/omaha/cseries/cseries_strings.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/cseries/cseries_strings.h",
+    "src/source/omaha/memory/wrapped_arrays.h"
+  ],
+  "functions": [
+    {
+      "name": "find_string_end",
+      "symbol": "?find_string_end@@YAPBDPBD0@Z",
+      "rva": "0x82DA5F98",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/cseries/cseries_strings.cpp"
+    },
+    {
+      "name": "find_string_end_not_in_delimiter",
+      "symbol": "?find_string_end_not_in_delimiter@@YAPBDPBD0@Z",
+      "rva": "0x82DA6078",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/cseries/cseries_strings.cpp"
+    },
+    {
+      "name": "string_terminate_at_first_delimiter",
+      "symbol": "?string_terminate_at_first_delimiter@@YAXPADPBD@Z",
+      "rva": "0x82DA6158",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/cseries/cseries_strings.cpp"
+    },
+    {
+      "name": "string_is_not_empty",
+      "symbol": "?string_is_not_empty@@YA_NPBD@Z",
+      "rva": "0x82DA61A0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/cseries/cseries_strings.cpp"
+    },
+    {
+      "name": "string_list_find",
+      "symbol": "?string_list_find@@YAJPBDJQBQBD@Z",
+      "rva": "0x82DA61E0",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/cseries/cseries_strings.cpp"
+    },
+    {
+      "name": "string_list_find_explicit",
+      "symbol": "?string_list_find_explicit@@YAJABV?$c_wrapped_array@$$CBD@@ABV?$c_wrapped_array@PBD@@@Z",
+      "rva": "0x82DA6270",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/cseries/cseries_strings.cpp"
+    },
+    {
+      "name": "string_replace_character",
+      "symbol": "?string_replace_character@@YAXPADDD@Z",
+      "rva": "0x82DA6350",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/cseries/cseries_strings.cpp"
+    },
+    {
+      "name": "strchr",
+      "symbol": "?strchr@@YAPADPADH@Z",
+      "rva": "0x82DA63C0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/cseries/cseries_strings.cpp"
+    },
+    {
+      "name": "string_copy_until_delimiter",
+      "symbol": "?string_copy_until_delimiter@@YAXV?$c_wrapped_array@D@@PBD1@Z",
+      "rva": "0x82DA63F0",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/cseries/cseries_strings.cpp"
+    },
+    {
+      "name": "string_copy_bounded",
+      "symbol": "?string_copy_bounded@@YAXV?$c_wrapped_array@D@@V?$c_wrapped_array@$$CBD@@@Z",
+      "rva": "0x82DA6460",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/cseries/cseries_strings.cpp"
+    },
+    {
+      "name": "parse_flags_string",
+      "symbol": "?parse_flags_string@@YAXPBDABV?$c_wrapped_array@PBD@@Vc_wrapped_flags@@@Z",
+      "rva": "0x82DA6568",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/cseries/cseries_strings.cpp"
+    },
+    {
+      "name": "set@?$c_bit_vector_operator_interface@Vc_wrapped_flags",
+      "symbol": "?set@?$c_bit_vector_operator_interface@Vc_wrapped_flags@@@@QAAXJ_N@Z",
+      "rva": "0x82DA6658",
+      "size_bytes": 312,
+      "tu_file": "src/source/omaha/cseries/cseries_strings.cpp"
+    },
+    {
+      "name": "count@?$c_wrapped_array_no_init@PBD",
+      "symbol": "?count@?$c_wrapped_array_no_init@PBD@@QBAJXZ",
+      "rva": "0x82DA6790",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/cseries/cseries_strings.cpp"
+    },
+    {
+      "name": "A?$c_array_operator_interface@V?$c_wrapped_array_no_init@PBD",
+      "symbol": "??A?$c_array_operator_interface@V?$c_wrapped_array_no_init@PBD@@PBD@@QBAABQBDJ@Z",
+      "rva": "0x82DA67A0",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/cseries/cseries_strings.cpp"
+    },
+    {
+      "name": "0?$c_wrapped_array@$$CBD",
+      "symbol": "??0?$c_wrapped_array@$$CBD@@QAA@PBD0@Z",
+      "rva": "0x82DA6838",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/cseries/cseries_strings.cpp"
+    },
+    {
+      "name": "begin@?$c_wrapped_array_no_init@$$CBD",
+      "symbol": "?begin@?$c_wrapped_array_no_init@$$CBD@@QBAPBDXZ",
+      "rva": "0x82DA6880",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/cseries/cseries_strings.cpp"
+    },
+    {
+      "name": "count@?$c_wrapped_array_no_init@$$CBD",
+      "symbol": "?count@?$c_wrapped_array_no_init@$$CBD@@QBAJXZ",
+      "rva": "0x82DA6890",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/cseries/cseries_strings.cpp"
+    },
+    {
+      "name": "get_elements@?$c_array_operator_interface@V?$c_wrapped_array_no_init@$$CBD",
+      "symbol": "?get_elements@?$c_array_operator_interface@V?$c_wrapped_array_no_init@$$CBD@@$$CBD@@QBAPBDXZ",
+      "rva": "0x82DA68A0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/cseries/cseries_strings.cpp"
+    },
+    {
+      "name": "verify_index@?$c_bit_vector_operator_interface@Vc_wrapped_flags",
+      "symbol": "?verify_index@?$c_bit_vector_operator_interface@Vc_wrapped_flags@@@@ABA_NK@Z",
+      "rva": "0x82DA68C8",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/cseries/cseries_strings.cpp"
+    },
+    {
+      "name": "get_bit_storage@?$c_bit_vector_operator_interface@Vc_wrapped_flags",
+      "symbol": "?get_bit_storage@?$c_bit_vector_operator_interface@Vc_wrapped_flags@@@@AAAPAKXZ",
+      "rva": "0x82DA6928",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/cseries/cseries_strings.cpp"
+    },
+    {
+      "name": "get_bit_storage@c_wrapped_flags",
+      "symbol": "?get_bit_storage@c_wrapped_flags@@AAAPAKXZ",
+      "rva": "0x82DA6958",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/cseries/cseries_strings.cpp"
+    },
+    {
+      "name": "get_super_class@?$c_recursive_template_pattern@Vc_wrapped_flags",
+      "symbol": "?get_super_class@?$c_recursive_template_pattern@Vc_wrapped_flags@@@@QAAPAVc_wrapped_flags@@XZ",
+      "rva": "0x82DA6968",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/cseries/cseries_strings.cpp"
+    },
+    {
+      "name": "begin@?$c_wrapped_array_no_init@PBD",
+      "symbol": "?begin@?$c_wrapped_array_no_init@PBD@@QBAPBQBDXZ",
+      "rva": "0x82DA6978",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/cseries/cseries_strings.cpp"
+    },
+    {
+      "name": "valid_index@?$c_array_operator_interface@V?$c_wrapped_array_no_init@PBD",
+      "symbol": "?valid_index@?$c_array_operator_interface@V?$c_wrapped_array_no_init@PBD@@PBD@@QBA_NJ@Z",
+      "rva": "0x82DA6988",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/cseries/cseries_strings.cpp"
+    },
+    {
+      "name": "get_super_class@?$c_recursive_template_pattern@V?$c_wrapped_array_no_init@PBD",
+      "symbol": "?get_super_class@?$c_recursive_template_pattern@V?$c_wrapped_array_no_init@PBD@@@@QBAPBV?$c_wrapped_array_no_init@PBD@@XZ",
+      "rva": "0x82DA69C8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/cseries/cseries_strings.cpp"
+    },
+    {
+      "name": "set_elements@?$c_wrapped_array_no_init@$$CBD",
+      "symbol": "?set_elements@?$c_wrapped_array_no_init@$$CBD@@QAAXPBDJ@Z",
+      "rva": "0x82DA69D8",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/cseries/cseries_strings.cpp"
+    },
+    {
+      "name": "begin@?$c_array_operator_interface@V?$c_wrapped_array_no_init@$$CBD",
+      "symbol": "?begin@?$c_array_operator_interface@V?$c_wrapped_array_no_init@$$CBD@@$$CBD@@QBAPBDXZ",
+      "rva": "0x82DA6A68",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/cseries/cseries_strings.cpp"
+    },
+    {
+      "name": "bit_count@?$c_bit_vector_operator_interface@Vc_wrapped_flags",
+      "symbol": "?bit_count@?$c_bit_vector_operator_interface@Vc_wrapped_flags@@@@QBAJXZ",
+      "rva": "0x82DA6A98",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/cseries/cseries_strings.cpp"
+    },
+    {
+      "name": "bit_count@c_wrapped_flags",
+      "symbol": "?bit_count@c_wrapped_flags@@QBAJXZ",
+      "rva": "0x82DA6AC8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/cseries/cseries_strings.cpp"
+    },
+    {
+      "name": "count@?$c_array_operator_interface@V?$c_wrapped_array_no_init@PBD",
+      "symbol": "?count@?$c_array_operator_interface@V?$c_wrapped_array_no_init@PBD@@PBD@@QBAJXZ",
+      "rva": "0x82DA6AD8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/cseries/cseries_strings.cpp"
+    },
+    {
+      "name": "get_super_class@?$c_recursive_template_pattern@V?$c_wrapped_array_no_init@$$CBD",
+      "symbol": "?get_super_class@?$c_recursive_template_pattern@V?$c_wrapped_array_no_init@$$CBD@@@@QBAPBV?$c_wrapped_array_no_init@$$CBD@@XZ",
+      "rva": "0x82DA6B08",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/cseries/cseries_strings.cpp"
+    },
+    {
+      "name": "get_super_class@?$c_recursive_template_pattern@Vc_wrapped_flags",
+      "symbol": "?get_super_class@?$c_recursive_template_pattern@Vc_wrapped_flags@@@@QBAPBVc_wrapped_flags@@XZ",
+      "rva": "0x82DA6B18",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/cseries/cseries_strings.cpp"
+    }
+  ]
+}

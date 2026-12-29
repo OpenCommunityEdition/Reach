@@ -4,10 +4,17 @@
 
 /* ---------- headers */
 
+#include "omaha\cseries\cseries.h"
+#include "core\corelib\cseries\cseries_macros.h"
+#include "core\corelib\cseries\cseries_asserts.h"
 #include "foundation\baselib\datatypes\static_array.h"
 #include "omaha\memory\static_arrays.h"
 #include "omaha\networking\replication\replication_entity.h"
 #include "omaha\simulation\game_interface\simulation_game_entities.h"
+
+#pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+#undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\networking\\replication\\replication_entity_manager.h"
 
 /* ---------- constants */
 
@@ -15,6 +22,13 @@ enum
 {
     k_network_maximum_views_per_simulation = 15,
 };
+
+#ifndef ENTITY_INDEX_TO_ABSOLUTE_INDEX
+#define ENTITY_INDEX_TO_ABSOLUTE_INDEX(entity_index) ((entity_index) & k_replication_entity_index_mask)
+#endif
+#ifndef ENTITY_INDEX_TO_SEED
+#define ENTITY_INDEX_TO_SEED(entity_index) (static_cast<unsigned long>(entity_index) >> k_replication_entity_seed_shift)
+#endif
 
 /* ---------- definitions */
 
@@ -37,7 +51,20 @@ public:
     void set_entity_dirty(long entity_index, c_flags<long, unsigned __int64, 64, s_default_enum_string_resolver> update_mask);
     void register_view(long view_index, c_replication_entity_manager_view * view);
     void deregister_view(long view_index);
-    bool is_entity_being_deleted(long entity_index) const;
+    bool is_entity_local(long entity_index) const
+    {
+        s_replication_entity_data * entity = get_entity(entity_index);
+        return entity->flags.test(_replication_entity_local_flag);
+    }
+    bool is_entity_allocated(long entity_index) const
+    {
+        return try_and_get_entity(entity_index) != NULL;
+    }
+    bool is_entity_being_deleted(long entity_index) const
+    {
+        s_replication_entity_data * entity = get_entity(entity_index);
+        return entity->flags.test(_replication_entity_marked_for_deletion_flag);
+    }
     void validate(void) const;
     void dump_state(void) const;
     void make_all_local(void);
@@ -46,8 +73,30 @@ public:
     long rotate_entity_index(long entity_index);
 
 private:
-    s_replication_entity_data * get_entity(long entity_index) const;
-    s_replication_entity_data * try_and_get_entity(long entity_index) const;
+    s_replication_entity_data * get_entity(long entity_index) const
+    {
+        long absolute_index = ENTITY_INDEX_TO_ABSOLUTE_INDEX(entity_index);
+        s_replication_entity_data * entity = const_cast<s_replication_entity_data *>(&m_entity_data[absolute_index]);
+        assert_tag_debug_untracked_jul_11_2011(180, entity_index!=NONE);
+        assert_tag_debug_untracked_jul_11_2011(181, absolute_index>=0 && absolute_index<NUMBEROF(m_entity_data));
+        assert_tag_debug_untracked_jul_11_2011(182, entity->flags.test(_replication_entity_allocated_flag));
+        assert_tag_debug_untracked_jul_11_2011(183, entity->seed==ENTITY_INDEX_TO_SEED(entity_index));
+        return entity;
+    }
+    s_replication_entity_data * try_and_get_entity(long entity_index) const
+    {
+        long absolute_index = ENTITY_INDEX_TO_ABSOLUTE_INDEX(entity_index);
+        s_replication_entity_data * result = NULL;
+        if (VALID_INDEX(absolute_index, NUMBEROF(m_entity_data)))
+        {
+            s_replication_entity_data * entity = const_cast<s_replication_entity_data *>(&m_entity_data[absolute_index]);
+            if (entity->flags.test(_replication_entity_allocated_flag) && entity->seed == ENTITY_INDEX_TO_SEED(entity_index))
+            {
+                result = entity;
+            }
+        }
+        return result;
+    }
     void notify_delete_remote_entity(long entity_index, bool deletion_from_entity_collision);
     void notify_creation_sent(long entity_index);
     void write_update_description_to_string(
@@ -77,5 +126,7 @@ private:
 /* ---------- globals */
 
 /* ---------- public code */
+
+#pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
 
 #endif // __REPLICATION_ENTITY_MANAGER_H__

@@ -38,7 +38,10 @@ class c_replication_outgoing_event
 
 public:
     void validate(void) const;
-    long get_type(void) const;
+    long get_type(void) const
+    {
+        return m_type;
+    }
 
     void set_type(long type)
     {

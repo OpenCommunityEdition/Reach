@@ -158,6 +158,7 @@ extern union argb_color const * global_real_argb_salmon;
 extern union rgb_color const * global_real_rgb_white;
 extern union rgb_color const * global_real_rgb_red;
 extern union rgb_color const * global_real_rgb_green;
+extern union rgb_color const * global_real_rgb_pink;
 
 /* ---------- public code */
 

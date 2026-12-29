@@ -80,9 +80,16 @@ public:
     static void set_debug_parameters(bool const * display_errors);
     long get_space_used_in_bits(void) const;
     long get_space_used_in_bytes(void) const;
-    long get_space_left_in_bits(void) const;
+    long get_space_left_in_bits(void) const
+    {
+        assert_tag_debug_untracked_jul_11_2011(835, writing());
+        return m_data_size_bytes * CHAR_BITS - get_space_used_in_bits();
+    }
     long get_current_stream_bit_position(void) const;
-    bool read_only_for_consistency(void) const;
+    bool read_only_for_consistency(void) const
+    {
+        return m_read_mode == 4;
+    }
     bool begin_consistency_check(void);
     void finish_consistency_check(void);
     void push_position(void);
@@ -354,7 +361,11 @@ private:
     unsigned char * m_data_max; // 0x4
     long m_data_size_bytes; // 0x8
     long m_state; // 0xC
-    unsigned char m_data10[0x08];
+    union
+    {
+        long m_read_mode;
+        unsigned char m_data10[0x08];
+    };
     s_bitstream_position m_position; // 0x18
     long m_potential_space_used_in_bits; // 0x38
     bool m_error_occurred; // 0x3C

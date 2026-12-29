@@ -1175,6 +1175,20 @@ void c_big_flags_typed_no_init<t_enum, k_bit_count>::invert(void)
     assert_tag_debug_untracked_jul_11_2011(2523, valid());
 }
 
+template<typename t_enum, typename t_storage, t_storage k_max, typename t_string_resolver>
+bool c_flags_no_init<t_enum, t_storage, k_max, t_string_resolver>::any_flagged_outside_range(t_enum first_bit, t_enum last_bit) const
+{
+#line 1829
+    assert_tag_debug_untracked_jul_11_2011(1829, valid_bit(first_bit) && valid_bit(last_bit) && (first_bit <= last_bit));
+    c_flags_no_init mask;
+    c_flags_no_init outside;
+    mask = make_mask_from_range(first_bit, last_bit);
+    outside = *this & ~mask;
+    return !outside.is_clear();
+}
+
 #pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+
+
 
 #endif // __STATIC_ARRAYS_H__

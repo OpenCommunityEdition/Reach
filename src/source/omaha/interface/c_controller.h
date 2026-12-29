@@ -15,6 +15,7 @@
 enum e_controller_state_flags
 {
     _controller_state_flag_unsigned_in_user = 2,
+    _controller_state_flag_user_nag_message_viewed = 5,
     _controller_state_flag_storage_device_selection_performed = 3,
     _controller_state_flag_always_show_device_selector_ui = 4,
     k_controller_state_flag_count = 21
@@ -63,6 +64,14 @@ public:
     bool is_attached(void) const;
     bool is_allowed_communications(bool * friends_only) const;
     void set_storage_device_selection_performed(bool performed);
+    bool get_user_nag_message_viewed(void) const
+    {
+        return reinterpret_cast<c_flags<e_controller_state_flags, unsigned long, k_controller_state_flag_count> const *>(m_data)->test(_controller_state_flag_user_nag_message_viewed);
+    }
+    void set_user_nag_message_viewed(bool viewed)
+    {
+        reinterpret_cast<c_flags<e_controller_state_flags, unsigned long, k_controller_state_flag_count> *>(m_data)->set(_controller_state_flag_user_nag_message_viewed, viewed);
+    }
     bool get_storage_device_selection_performed(void) const
     {
         return reinterpret_cast<c_flags<e_controller_state_flags, unsigned long, k_controller_state_flag_count> const *>(m_data)->test(_controller_state_flag_storage_device_selection_performed);

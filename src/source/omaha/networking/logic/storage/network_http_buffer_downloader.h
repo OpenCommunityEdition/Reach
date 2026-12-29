@@ -35,6 +35,28 @@ class c_http_buffer_downloader
 public:
     c_http_buffer_downloader(void);
     c_http_buffer_downloader(char * buffer, long buffer_length);
+    c_http_buffer_downloader(c_http_buffer_downloader const & other)
+    {
+        struct s_copy_280 { unsigned char bytes[280]; };
+        struct s_copy_20 { unsigned char bytes[20]; };
+        struct s_copy_312 { unsigned char bytes[312]; };
+        struct s_copy_1024 { unsigned char bytes[1024]; };
+        struct s_copy_flag { bool value; };
+        *reinterpret_cast<s_copy_flag *>(m_data) = *reinterpret_cast<s_copy_flag const *>(other.m_data);
+        *reinterpret_cast<s_copy_280 *>(m_data + 0x004) = *reinterpret_cast<s_copy_280 const *>(other.m_data + 0x004);
+        *reinterpret_cast<s_copy_20 *>(m_data + 0x11C) = *reinterpret_cast<s_copy_20 const *>(other.m_data + 0x11C);
+        *reinterpret_cast<s_copy_312 *>(m_data + 0x130) = *reinterpret_cast<s_copy_312 const *>(other.m_data + 0x130);
+        *reinterpret_cast<s_copy_1024 *>(m_data + 0x268) = *reinterpret_cast<s_copy_1024 const *>(other.m_data + 0x268);
+        *reinterpret_cast<unsigned long *>(m_data + 0x668) = *reinterpret_cast<unsigned long const *>(other.m_data + 0x668);
+        *reinterpret_cast<unsigned long *>(m_data + 0x66C) = *reinterpret_cast<unsigned long const *>(other.m_data + 0x66C);
+        *reinterpret_cast<unsigned long *>(m_data + 0x670) = *reinterpret_cast<unsigned long const *>(other.m_data + 0x670);
+        *reinterpret_cast<unsigned long *>(m_data + 0x674) = *reinterpret_cast<unsigned long const *>(other.m_data + 0x674);
+        *reinterpret_cast<unsigned long *>(m_data + 0x678) = *reinterpret_cast<unsigned long const *>(other.m_data + 0x678);
+        *reinterpret_cast<unsigned long *>(m_data + 0x67C) = *reinterpret_cast<unsigned long const *>(other.m_data + 0x67C);
+        *reinterpret_cast<unsigned long *>(m_data + 0x680) = *reinterpret_cast<unsigned long const *>(other.m_data + 0x680);
+        *reinterpret_cast<unsigned long *>(m_data + 0x684) = *reinterpret_cast<unsigned long const *>(other.m_data + 0x684);
+        *reinterpret_cast<unsigned long *>(m_data + 0x688) = *reinterpret_cast<unsigned long const *>(other.m_data + 0x688);
+    }
     virtual ~c_http_buffer_downloader(void);
     void set_download_buffer(char * buffer, long buffer_length);
     bool set_url(c_downloader_url const * url);
@@ -67,6 +89,8 @@ public:
     ~c_http_blf_simple_downloader(void);
 
     bool set_url(c_downloader_url const * url);
+    e_download_status get_download_status(void) const;
+    void update(void);
     e_download_status get_data(t_type const ** out_data, long * out_data_length);
 
 private:
@@ -140,6 +164,18 @@ template<typename t_type>
 bool c_http_blf_simple_downloader<t_type>::set_url(c_downloader_url const * url)
 {
     return m_downloader.set_url(url);
+}
+
+template<typename t_type>
+e_download_status c_http_blf_simple_downloader<t_type>::get_download_status(void) const
+{
+    return m_downloader.get_download_status();
+}
+
+template<typename t_type>
+void c_http_blf_simple_downloader<t_type>::update(void)
+{
+    m_downloader.update();
 }
 
 template<typename t_type>

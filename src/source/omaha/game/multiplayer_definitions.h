@@ -86,7 +86,16 @@ struct s_multiplayer_constants
 
 struct s_multiplayer_universal_globals_definition
 {
+    union
+    {
     unsigned char m_pad[0x2c];
+        struct
+        {
+            s_tag_reference random_player_names; // 0x00
+            s_tag_reference team_names; // 0x10
+            s_tag_block team_colors; // 0x20
+        };
+    };
     s_tag_reference multiplayer_text;
     union
     {

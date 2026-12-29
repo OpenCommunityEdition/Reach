@@ -60,6 +60,13 @@ extern void player_appearance_force_model_area_disable(long area);
 
 extern bool player_appearance_valid(s_player_appearance const * appearance);
 extern bool player_appearance_encode_for_sneakernet(s_player_appearance const * appearance, unsigned __int64 const * player_xuid, c_static_string<256> * out_code);
+extern long player_profile_number_of_available_primary_colors(void);
+extern long player_profile_get_random_good_color(void);
+extern long player_profile_get_random_color(void);
+extern union rgb_color player_profile_get_rgb_color(long color_index);
+extern union rgb_color player_visor_get_rgb_color_tertiary(long visor_color_index);
+extern union rgb_color player_visor_get_rgb_color_quaternary(long visor_color_index);
+extern bool elite_specular_get_rgb_color_tertiary(union rgb_color * out_tertiary, union rgb_color * out_quaternary);
 
 /* ---------- globals */
 

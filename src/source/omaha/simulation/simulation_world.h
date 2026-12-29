@@ -13,6 +13,8 @@
 #undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
 #define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\simulation\\simulation_world.h"
 
+#include "omaha\simulation\simulation_event_handler.h"
+
 /* ---------- constants */
 
 enum e_simulation_world_type
@@ -68,8 +70,24 @@ struct s_simulation_update_history_element
 class c_simulation_distributed_world
 {
 public:
+    union
+    {
+        struct
+        {
     c_replication_entity_manager m_entity_manager; // 0x0
     c_replication_event_manager m_event_manager; // 0x305C
+        };
+        struct
+        {
+            unsigned char m_pad_to_entity_database[0x50B0];
+            c_simulation_entity_database m_entity_database; // 0x50B0
+        };
+        struct
+        {
+            unsigned char m_pad_to_event_handler[0x15140];
+            c_simulation_event_handler m_event_handler; // 0x15140
+        };
+    };
 };
 
 struct s_simulation_world_view_iterator
@@ -213,7 +231,11 @@ public:
 private:
     unsigned char m_pad_00[0x04];
     c_simulation_distributed_world * m_distributed_world; // 0x04
+    union
+    {
     unsigned char m_pad_08[0x18 - 0x08];
+        e_simulation_world_type m_world_type; // 0x08
+    };
     e_simulation_world_state m_state;
 };
 
@@ -223,6 +245,33 @@ extern c_simulation_world * simulation_get_world_if_exists(void);
 
 extern void simulation_add_view_to_world(e_simulation_view_type view_type, s_machine_identifier const * machine_identifier, long machine_index, char const * machine_name);
 extern void simulation_remove_view_from_world(c_simulation_view * view);
+
+inline bool c_simulation_world::exists(void) const
+{
+    return m_world_type != _simulation_world_type_none;
+}
+
+inline bool c_simulation_world::is_distributed(void) const
+{
+    assert_tag_debug_untracked_jul_11_2011(881, exists());
+    return m_world_type == _simulation_world_type_distributed_authority || m_world_type == _simulation_world_type_distributed_client;
+}
+
+inline c_simulation_entity_database * c_simulation_world::get_entity_database(void)
+{
+    assert_tag_debug_untracked_jul_11_2011(962, exists());
+    assert_tag_debug_untracked_jul_11_2011(963, is_distributed());
+    assert_tag_debug_untracked_jul_11_2011(964, m_distributed_world);
+    return &m_distributed_world->m_entity_database;
+}
+
+inline c_simulation_event_handler * c_simulation_world::get_event_handler(void)
+{
+    assert_tag_debug_untracked_jul_11_2011(971, exists());
+    assert_tag_debug_untracked_jul_11_2011(972, is_distributed());
+    assert_tag_debug_untracked_jul_11_2011(973, m_distributed_world);
+    return &m_distributed_world->m_event_handler;
+}
 
 /* ---------- globals */
 

@@ -13,6 +13,8 @@
 #undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
 #define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\simulation\\simulation_type_collection.h"
 
+#include "omaha\simulation\simulation_event_definition.h"
+
 /* ---------- constants */
 
 enum
@@ -75,10 +77,24 @@ public:
     void clear_types(void);
     void finish_types(long entity_type_count, long event_type_count);
     void register_entity_definition(e_simulation_entity_type entity_type, c_simulation_entity_definition * entity_definition);
-    c_simulation_entity_definition * get_entity_definition(e_simulation_entity_type entity_type) const;
+    c_simulation_entity_definition * get_entity_definition(e_simulation_entity_type entity_type) const
+    {
+        assert_tag_debug_untracked_jul_11_2011(129, entity_type>=0 && entity_type<m_entity_type_count);
+        c_simulation_entity_definition * entity_definition = m_entity_definitions[entity_type];
+        assert_tag_debug_untracked_jul_11_2011(132, entity_definition!=NULL);
+        assert_tag_debug_untracked_jul_11_2011(133, entity_definition->entity_type()==entity_type);
+        return entity_definition;
+    }
     char const * get_entity_type_name(e_simulation_entity_type entity_type) const;
     void register_event_definition(e_simulation_event_type event_type, c_simulation_event_definition * event_definition);
-    c_simulation_event_definition * get_event_definition(e_simulation_event_type event_type) const;
+    c_simulation_event_definition * get_event_definition(e_simulation_event_type event_type) const
+    {
+        assert_tag_debug_untracked_jul_11_2011(106, event_type>=0 && event_type<m_event_type_count);
+        c_simulation_event_definition * event_definition = m_event_definitions[event_type];
+        assert_tag_debug_untracked_jul_11_2011(109, event_definition!=NULL);
+        assert_tag_debug_untracked_jul_11_2011(110, event_definition->event_type()==event_type);
+        return event_definition;
+    }
     char const * get_event_type_name(e_simulation_event_type event_type) const;
 
     long get_event_definition_count(void) const

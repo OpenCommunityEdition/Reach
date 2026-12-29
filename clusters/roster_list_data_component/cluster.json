@@ -1,0 +1,1455 @@
+{
+  "cluster": "roster_list_data_component",
+  "description": "source/omaha/interface/components/roster_list_data_component.cpp (206 functions, 28,488B .text)",
+  "tus": [
+    "src/source/omaha/interface/components/roster_list_data_component.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/components/roster_list_data_component.h",
+    "src/source/omaha/interface/components/team_utilities.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_roster_list_data_component",
+      "symbol": "??0c_roster_list_data_component@@QAA@XZ",
+      "rva": "0x84B5F030",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "merged_84B5F118",
+      "symbol": "merged_84B5F118",
+      "rva": "0x84B5F118",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "0?$s_static_array@Us_item@c_roster_list_data_component",
+      "symbol": "??0?$s_static_array@Us_item@c_roster_list_data_component@@$0BA@@@QAA@XZ",
+      "rva": "0x84B5F160",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "1c_roster_list_data_component",
+      "symbol": "??1c_roster_list_data_component@@UAA@XZ",
+      "rva": "0x84B5F1A0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "0s_item@c_roster_list_data_component",
+      "symbol": "??0s_item@c_roster_list_data_component@@QAA@XZ",
+      "rva": "0x84B5F1C8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "0<unnamed-type-player>@s_item@c_roster_list_data_component",
+      "symbol": "??0<unnamed-type-player>@s_item@c_roster_list_data_component@@QAA@XZ",
+      "rva": "0x84B5F1F8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "do_update@c_roster_list_data_component",
+      "symbol": "?do_update@c_roster_list_data_component@@MAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x84B5F228",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "update_items_for_configuring_match_anonymous_opponents@c_roster_list_data_component",
+      "symbol": "?update_items_for_configuring_match_anonymous_opponents@c_roster_list_data_component@@AAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x84B5F278",
+      "size_bytes": 752,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "update_items@c_roster_list_data_component",
+      "symbol": "?update_items@c_roster_list_data_component@@AAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x84B5F568",
+      "size_bytes": 1216,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "clear_items@c_roster_list_data_component",
+      "symbol": "?clear_items@c_roster_list_data_component@@AAAXXZ",
+      "rva": "0x84B5FA28",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "get_controller_desired_team@c_roster_list_data_component",
+      "symbol": "?get_controller_desired_team@c_roster_list_data_component@@QBA?AW4e_multiplayer_team@@W4e_controller_index@@@Z",
+      "rva": "0x84B5FA48",
+      "size_bytes": 312,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "squad_item_compare_sort@c_roster_list_data_component",
+      "symbol": "?squad_item_compare_sort@c_roster_list_data_component@@CA_NPBX00@Z",
+      "rva": "0x84B5FB80",
+      "size_bytes": 616,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "group_item_compare_sort@c_roster_list_data_component",
+      "symbol": "?group_item_compare_sort@c_roster_list_data_component@@CA_NPBX00@Z",
+      "rva": "0x84B5FDE8",
+      "size_bytes": 328,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "add_item@c_roster_list_data_component",
+      "symbol": "?add_item@c_roster_list_data_component@@AAAPAUs_item@1@PAVc_cui_update_context@@W4e_item_type@1@PBUs_player_identifier@@PBUs_player_configuration@@W4e_controller_index@@W4e_user_interface_voice_state@@W4e_status@1@@Z",
+      "rva": "0x84B5FF30",
+      "size_bytes": 944,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "update_item_with_interactive_session_state@c_roster_list_data_component",
+      "symbol": "?update_item_with_interactive_session_state@c_roster_list_data_component@@AAAXPAUs_item@1@@Z",
+      "rva": "0x84B602E0",
+      "size_bytes": 328,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "update_item_with_group_session_state@c_roster_list_data_component",
+      "symbol": "?update_item_with_group_session_state@c_roster_list_data_component@@AAAXPAUs_item@1@@Z",
+      "rva": "0x84B60428",
+      "size_bytes": 248,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "update_locally_joinable_items@c_roster_list_data_component",
+      "symbol": "?update_locally_joinable_items@c_roster_list_data_component@@AAAXXZ",
+      "rva": "0x84B60520",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "update_matchmaking_items@c_roster_list_data_component",
+      "symbol": "?update_matchmaking_items@c_roster_list_data_component@@AAAXXZ",
+      "rva": "0x84B605F0",
+      "size_bytes": 496,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "update_sort_grouping@c_roster_list_data_component",
+      "symbol": "?update_sort_grouping@c_roster_list_data_component@@AAAXXZ",
+      "rva": "0x84B607E0",
+      "size_bytes": 504,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "get_player_experience@c_roster_list_data_component",
+      "symbol": "?get_player_experience@c_roster_list_data_component@@QBAJJ@Z",
+      "rva": "0x84B609D8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "get_player_skill@c_roster_list_data_component",
+      "symbol": "?get_player_skill@c_roster_list_data_component@@QBAJJ@Z",
+      "rva": "0x84B60A10",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "players_in_same_party_and_team@c_roster_list_data_component",
+      "symbol": "?players_in_same_party_and_team@c_roster_list_data_component@@ABA_NPBUs_item@1@0@Z",
+      "rva": "0x84B60A48",
+      "size_bytes": 488,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "get_player_primary_emblem_color@c_roster_list_data_component",
+      "symbol": "?get_player_primary_emblem_color@c_roster_list_data_component@@QBAXJPATargb_color@@@Z",
+      "rva": "0x84B60C30",
+      "size_bytes": 312,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "get_player_secondary_emblem_color@c_roster_list_data_component",
+      "symbol": "?get_player_secondary_emblem_color@c_roster_list_data_component@@QBAXJPATargb_color@@@Z",
+      "rva": "0x84B60D68",
+      "size_bytes": 312,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "get_player_background_emblem_color@c_roster_list_data_component",
+      "symbol": "?get_player_background_emblem_color@c_roster_list_data_component@@QBAXJPATargb_color@@@Z",
+      "rva": "0x84B60EA0",
+      "size_bytes": 312,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "get_player_configuration@c_roster_list_data_component",
+      "symbol": "?get_player_configuration@c_roster_list_data_component@@QBAPBUs_player_configuration@@J@Z",
+      "rva": "0x84B60FD8",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "get_emblem_info@c_roster_list_data_component",
+      "symbol": "?get_emblem_info@c_roster_list_data_component@@QBA_NJPAUs_emblem_info@@@Z",
+      "rva": "0x84B61038",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "get_player_identifier@c_roster_list_data_component",
+      "symbol": "?get_player_identifier@c_roster_list_data_component@@QBA_NJPAUs_player_identifier@@@Z",
+      "rva": "0x84B610B0",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "get_player_ringspeak_bitmap_frame@c_roster_list_data_component",
+      "symbol": "?get_player_ringspeak_bitmap_frame@c_roster_list_data_component@@QBAJJ@Z",
+      "rva": "0x84B61128",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_roster_list_data_component",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_roster_list_data_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84B611A8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@Us_item@c_roster_list_data_component",
+      "symbol": "??$?AJ@?$s_static_array@Us_item@c_roster_list_data_component@@$0BA@@@QBAABUs_item@c_roster_list_data_component@@J@Z",
+      "rva": "0x84B611B8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_roster_list_data_component",
+      "symbol": "??$cui_component_create@Vc_roster_list_data_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84B61240",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_component_clone@Vc_roster_list_data_component",
+      "symbol": "??$cui_component_clone@Vc_roster_list_data_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84B612A0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_roster_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_roster_list_data_component@@J$1?get_team_switch_duration@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B61308",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "get_team_switch_duration@c_roster_list_data_component",
+      "symbol": "?get_team_switch_duration@c_roster_list_data_component@@QBAJXZ",
+      "rva": "0x84B61350",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_roster_list_data_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_roster_list_data_component@@J$1?set_team_switch_duration@1@QAAXJ@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B61380",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "set_team_switch_duration@c_roster_list_data_component",
+      "symbol": "?set_team_switch_duration@c_roster_list_data_component@@QAAXJ@Z",
+      "rva": "0x84B613E8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_roster_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_roster_list_data_component@@_N$1?get_show_skill@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B61420",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "get_show_skill@c_roster_list_data_component",
+      "symbol": "?get_show_skill@c_roster_list_data_component@@QBA_NXZ",
+      "rva": "0x84B61468",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_roster_list_data_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_roster_list_data_component@@_N$1?set_show_skill@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B61478",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "set_show_skill@c_roster_list_data_component",
+      "symbol": "?set_show_skill@c_roster_list_data_component@@QAAX_N@Z",
+      "rva": "0x84B614E0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_roster_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_roster_list_data_component@@J$1?get_player_count@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B614F8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "get_player_count@c_roster_list_data_component",
+      "symbol": "?get_player_count@c_roster_list_data_component@@QBAJXZ",
+      "rva": "0x84B61540",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_roster_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_roster_list_data_component@@J$1?get_item_count@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B61550",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "get_item_count@c_roster_list_data_component",
+      "symbol": "?get_item_count@c_roster_list_data_component@@QBAJXZ",
+      "rva": "0x84B61598",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_object_component_get_property_element_count@Vc_roster_list_data_component",
+      "symbol": "??$cui_object_component_get_property_element_count@Vc_roster_list_data_component@@$1?get_item_count@1@QBAJXZ@@YAJPBX@Z",
+      "rva": "0x84B615A8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component@@V?$c_enum@W4e_item_type@c_roster_list_data_component@@E$0A@$04Us_default_enum_string_resolver@@@@$1?get_item_count@1@QBAJXZ$1?get_item_type@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B615D8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "get_item_type@c_roster_list_data_component",
+      "symbol": "?get_item_type@c_roster_list_data_component@@QBA?AV?$c_enum@W4e_item_type@c_roster_list_data_component@@E$0A@$04Us_default_enum_string_resolver@@@@J@Z",
+      "rva": "0x84B61660",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "0?$c_enum@W4e_item_type@c_roster_list_data_component",
+      "symbol": "??0?$c_enum@W4e_item_type@c_roster_list_data_component@@E$0A@$04Us_default_enum_string_resolver@@@@QAA@W4e_item_type@c_roster_list_data_component@@@Z",
+      "rva": "0x84B616A8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component@@Vc_cui_string_id@@$1?get_item_count@1@QBAJXZ$1?get_item_type_string@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B616C8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "get_item_type_string@c_roster_list_data_component",
+      "symbol": "?get_item_type_string@c_roster_list_data_component@@QBA?AVc_cui_string_id@@J@Z",
+      "rva": "0x84B61750",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component@@PBUs_player_configuration@@$1?get_item_count@1@QBAJXZ$1?get_player_configuration@1@QBAPBU2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B61808",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_array_property_element_by_out_pointer@Vc_roster_list_data_component",
+      "symbol": "??$cui_try_get_array_property_element_by_out_pointer@Vc_roster_list_data_component@@Us_emblem_info@@$1?get_item_count@1@QBAJXZ$1?get_emblem_info@1@QBA_NJPAU2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B61890",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_array_property_element_by_out_pointer@Vc_roster_list_data_component",
+      "symbol": "??$cui_try_get_array_property_element_by_out_pointer@Vc_roster_list_data_component@@Us_player_identifier@@$1?get_item_count@1@QBAJXZ$1?get_player_identifier@1@QBA_NJPAU2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B61928",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component@@_N$1?get_item_count@1@QBAJXZ$1?is_player_item@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B619C0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "is_player_item@c_roster_list_data_component",
+      "symbol": "?is_player_item@c_roster_list_data_component@@QBA_NJ@Z",
+      "rva": "0x84B61A48",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component@@_N$1?get_item_count@1@QBAJXZ$1?is_searching_for_player_item@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B61A90",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "is_searching_for_player_item@c_roster_list_data_component",
+      "symbol": "?is_searching_for_player_item@c_roster_list_data_component@@QBA_NJ@Z",
+      "rva": "0x84B61B18",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component@@_N$1?get_item_count@1@QBAJXZ$1?is_player_found_item@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B61B60",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "is_player_found_item@c_roster_list_data_component",
+      "symbol": "?is_player_found_item@c_roster_list_data_component@@QBA_NJ@Z",
+      "rva": "0x84B61BE8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component@@_N$1?get_item_count@1@QBAJXZ$1?is_locally_joinable_item@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B61C30",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "is_locally_joinable_item@c_roster_list_data_component",
+      "symbol": "?is_locally_joinable_item@c_roster_list_data_component@@QBA_NJ@Z",
+      "rva": "0x84B61CB8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component@@V?$c_enum_no_init@W4e_multiplayer_team@@D$0?0$0BA@Us_default_enum_string_resolver@@@@$1?get_item_count@1@QBAJXZ$1?get_player_team@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B61D00",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "get_player_team@c_roster_list_data_component",
+      "symbol": "?get_player_team@c_roster_list_data_component@@QBA?AV?$c_enum_no_init@W4e_multiplayer_team@@D$0?0$0BA@Us_default_enum_string_resolver@@@@J@Z",
+      "rva": "0x84B61D88",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component@@_N$1?get_item_count@1@QBAJXZ$1?is_player_switching_teams@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B61DD0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "is_player_switching_teams@c_roster_list_data_component",
+      "symbol": "?is_player_switching_teams@c_roster_list_data_component@@QBA_NJ@Z",
+      "rva": "0x84B61E58",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component@@V?$c_enum_no_init@W4e_multiplayer_team@@D$0?0$0BA@Us_default_enum_string_resolver@@@@$1?get_item_count@1@QBAJXZ$1?get_player_desired_team@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B61F28",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "get_player_desired_team@c_roster_list_data_component",
+      "symbol": "?get_player_desired_team@c_roster_list_data_component@@QBA?AV?$c_enum_no_init@W4e_multiplayer_team@@D$0?0$0BA@Us_default_enum_string_resolver@@@@J@Z",
+      "rva": "0x84B61FB0",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_out_pointer@Vc_roster_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_out_pointer@Vc_roster_list_data_component@@Targb_color@@$1?get_item_count@1@QBAJXZ$1?get_player_base_text_tint_color@1@QBAXJPAT2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B62078",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "get_player_base_text_tint_color@c_roster_list_data_component",
+      "symbol": "?get_player_base_text_tint_color@c_roster_list_data_component@@QBAXJPATargb_color@@@Z",
+      "rva": "0x84B62100",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_out_pointer@Vc_roster_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_out_pointer@Vc_roster_list_data_component@@Targb_color@@$1?get_item_count@1@QBAJXZ$1?get_player_base_bitmap_tint_color@1@QBAXJPAT2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B621D8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "get_player_base_bitmap_tint_color@c_roster_list_data_component",
+      "symbol": "?get_player_base_bitmap_tint_color@c_roster_list_data_component@@QBAXJPATargb_color@@@Z",
+      "rva": "0x84B62260",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_out_pointer@Vc_roster_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_out_pointer@Vc_roster_list_data_component@@Targb_color@@$1?get_item_count@1@QBAJXZ$1?get_player_team_text_tint_color@1@QBAXJPAT2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B62338",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "get_player_team_text_tint_color@c_roster_list_data_component",
+      "symbol": "?get_player_team_text_tint_color@c_roster_list_data_component@@QBAXJPATargb_color@@@Z",
+      "rva": "0x84B623C0",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_out_pointer@Vc_roster_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_out_pointer@Vc_roster_list_data_component@@Targb_color@@$1?get_item_count@1@QBAJXZ$1?get_player_team_bitmap_tint_color@1@QBAXJPAT2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B62498",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "get_player_team_bitmap_tint_color@c_roster_list_data_component",
+      "symbol": "?get_player_team_bitmap_tint_color@c_roster_list_data_component@@QBAXJPATargb_color@@@Z",
+      "rva": "0x84B62520",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_out_pointer@Vc_roster_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_out_pointer@Vc_roster_list_data_component@@Targb_color@@$1?get_item_count@1@QBAJXZ$1?get_player_text_tint_color@1@QBAXJPAT2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B625F8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "get_player_text_tint_color@c_roster_list_data_component",
+      "symbol": "?get_player_text_tint_color@c_roster_list_data_component@@QBAXJPATargb_color@@@Z",
+      "rva": "0x84B62680",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_out_pointer@Vc_roster_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_out_pointer@Vc_roster_list_data_component@@Targb_color@@$1?get_item_count@1@QBAJXZ$1?get_player_bitmap_tint_color@1@QBAXJPAT2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B626E0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "get_player_bitmap_tint_color@c_roster_list_data_component",
+      "symbol": "?get_player_bitmap_tint_color@c_roster_list_data_component@@QBAXJPATargb_color@@@Z",
+      "rva": "0x84B62768",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component@@V?$c_flags_no_init@W4e_emblem_info_flags@@E$02Us_default_enum_string_resolver@@@@$1?get_item_count@1@QBAJXZ$1?get_player_emblem_flags@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B627C8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "get_player_emblem_flags@c_roster_list_data_component",
+      "symbol": "?get_player_emblem_flags@c_roster_list_data_component@@QBA?AV?$c_flags_no_init@W4e_emblem_info_flags@@E$02Us_default_enum_string_resolver@@@@J@Z",
+      "rva": "0x84B62850",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component@@J$1?get_item_count@1@QBAJXZ$1?get_player_foreground_emblem_index@1@QBAJJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B62898",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "get_player_foreground_emblem_index@c_roster_list_data_component",
+      "symbol": "?get_player_foreground_emblem_index@c_roster_list_data_component@@QBAJJ@Z",
+      "rva": "0x84B62920",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component@@J$1?get_item_count@1@QBAJXZ$1?get_player_background_emblem_index@1@QBAJJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B62958",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "get_player_background_emblem_index@c_roster_list_data_component",
+      "symbol": "?get_player_background_emblem_index@c_roster_list_data_component@@QBAJJ@Z",
+      "rva": "0x84B629E0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_out_pointer@Vc_roster_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_out_pointer@Vc_roster_list_data_component@@Targb_color@@$1?get_item_count@1@QBAJXZ$1?get_player_primary_emblem_color@1@QBAXJPAT2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B62A18",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_out_pointer@Vc_roster_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_out_pointer@Vc_roster_list_data_component@@Targb_color@@$1?get_item_count@1@QBAJXZ$1?get_player_secondary_emblem_color@1@QBAXJPAT2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B62AA0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_out_pointer@Vc_roster_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_out_pointer@Vc_roster_list_data_component@@Targb_color@@$1?get_item_count@1@QBAJXZ$1?get_player_background_emblem_color@1@QBAXJPAT2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B62B28",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?get_item_count@1@QBAJXZ$1?get_player_controller_index@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B62BB0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "get_player_controller_index@c_roster_list_data_component",
+      "symbol": "?get_player_controller_index@c_roster_list_data_component@@QBA?AV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@J@Z",
+      "rva": "0x84B62C38",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component@@V?$c_enum@W4e_user_interface_voice_state@@D$0A@$04Us_default_enum_string_resolver@@@@$1?get_item_count@1@QBAJXZ$1?get_player_voice_state@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B62C80",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "get_player_voice_state@c_roster_list_data_component",
+      "symbol": "?get_player_voice_state@c_roster_list_data_component@@QBA?AV?$c_enum@W4e_user_interface_voice_state@@D$0A@$04Us_default_enum_string_resolver@@@@J@Z",
+      "rva": "0x84B62D08",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component@@_N$1?get_item_count@1@QBAJXZ$1?get_player_voice_present@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B62D50",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "get_player_voice_present@c_roster_list_data_component",
+      "symbol": "?get_player_voice_present@c_roster_list_data_component@@QBA_NJ@Z",
+      "rva": "0x84B62DD8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component@@_N$1?get_item_count@1@QBAJXZ$1?get_player_voice_absent@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B62E20",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "get_player_voice_absent@c_roster_list_data_component",
+      "symbol": "?get_player_voice_absent@c_roster_list_data_component@@QBA_NJ@Z",
+      "rva": "0x84B62EA8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component@@_N$1?get_item_count@1@QBAJXZ$1?is_player_voice_quiet@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B62EF0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "is_player_voice_quiet@c_roster_list_data_component",
+      "symbol": "?is_player_voice_quiet@c_roster_list_data_component@@QBA_NJ@Z",
+      "rva": "0x84B62F78",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component@@_N$1?get_item_count@1@QBAJXZ$1?is_player_voice_speaking@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B62FC0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "is_player_voice_speaking@c_roster_list_data_component",
+      "symbol": "?is_player_voice_speaking@c_roster_list_data_component@@QBA_NJ@Z",
+      "rva": "0x84B63048",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component@@_N$1?get_item_count@1@QBAJXZ$1?is_player_voice_in_private_chat@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B63090",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "is_player_voice_in_private_chat@c_roster_list_data_component",
+      "symbol": "?is_player_voice_in_private_chat@c_roster_list_data_component@@QBA_NJ@Z",
+      "rva": "0x84B63118",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component@@V?$c_enum@W4e_status@c_roster_list_data_component@@E$0A@$01Us_default_enum_string_resolver@@@@$1?get_item_count@1@QBAJXZ$1?get_player_status@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B63160",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "get_player_status@c_roster_list_data_component",
+      "symbol": "?get_player_status@c_roster_list_data_component@@QBA?AV?$c_enum@W4e_status@c_roster_list_data_component@@E$0A@$01Us_default_enum_string_resolver@@@@J@Z",
+      "rva": "0x84B631E8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "0?$c_enum@W4e_status@c_roster_list_data_component",
+      "symbol": "??0?$c_enum@W4e_status@c_roster_list_data_component@@E$0A@$01Us_default_enum_string_resolver@@@@QAA@W4e_status@c_roster_list_data_component@@@Z",
+      "rva": "0x84B63230",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component@@_N$1?get_item_count@1@QBAJXZ$1?is_player_status_error@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B63250",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "is_player_status_error@c_roster_list_data_component",
+      "symbol": "?is_player_status_error@c_roster_list_data_component@@QBA_NJ@Z",
+      "rva": "0x84B632D8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component@@J$1?get_item_count@1@QBAJXZ$1?get_player_experience@1@QBAJJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B63320",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component@@J$1?get_item_count@1@QBAJXZ$1?get_player_skill@1@QBAJJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B633A8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component@@_N$1?get_item_count@1@QBAJXZ$1?is_player_registered_bungienet_user@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B63430",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "is_player_registered_bungienet_user@c_roster_list_data_component",
+      "symbol": "?is_player_registered_bungienet_user@c_roster_list_data_component@@QBA_NJ@Z",
+      "rva": "0x84B634B8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component@@_N$1?get_item_count@1@QBAJXZ$1?is_player_bungie_pro_member@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B634F8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "is_player_bungie_pro_member@c_roster_list_data_component",
+      "symbol": "?is_player_bungie_pro_member@c_roster_list_data_component@@QBA_NJ@Z",
+      "rva": "0x84B63580",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component@@_N$1?get_item_count@1@QBAJXZ$1?is_player_bungie_staff@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B635C0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "is_player_bungie_staff@c_roster_list_data_component",
+      "symbol": "?is_player_bungie_staff@c_roster_list_data_component@@QBA_NJ@Z",
+      "rva": "0x84B63648",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component@@J$1?get_item_count@1@QBAJXZ$1?get_player_background_bitmap_frame@1@QBAJJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B63688",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "get_player_background_bitmap_frame@c_roster_list_data_component",
+      "symbol": "?get_player_background_bitmap_frame@c_roster_list_data_component@@QBAJJ@Z",
+      "rva": "0x84B63710",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component@@_N$1?get_item_count@1@QBAJXZ$1?get_player_bungienet_user_community0@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B63750",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "get_player_bungienet_user_community0@c_roster_list_data_component",
+      "symbol": "?get_player_bungienet_user_community0@c_roster_list_data_component@@QBA_NJ@Z",
+      "rva": "0x84B637D8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component@@_N$1?get_item_count@1@QBAJXZ$1?get_player_bungienet_user_community1@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B63818",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "get_player_bungienet_user_community1@c_roster_list_data_component",
+      "symbol": "?get_player_bungienet_user_community1@c_roster_list_data_component@@QBA_NJ@Z",
+      "rva": "0x84B638A0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component@@_N$1?get_item_count@1@QBAJXZ$1?get_player_bungienet_user_community2@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B638E0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "get_player_bungienet_user_community2@c_roster_list_data_component",
+      "symbol": "?get_player_bungienet_user_community2@c_roster_list_data_component@@QBA_NJ@Z",
+      "rva": "0x84B63968",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component@@V?$c_enum_no_init@W4e_player_model_choice@@D$0A@$01Us_default_enum_string_resolver@@@@$1?get_item_count@1@QBAJXZ$1?get_player_model_choice@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B639A8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "get_player_model_choice@c_roster_list_data_component",
+      "symbol": "?get_player_model_choice@c_roster_list_data_component@@QBA?AV?$c_enum_no_init@W4e_player_model_choice@@D$0A@$01Us_default_enum_string_resolver@@@@J@Z",
+      "rva": "0x84B63A30",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component@@Vc_cui_string_id@@$1?get_item_count@1@QBAJXZ$1?get_player_model_choice_string@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B63A78",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "get_player_model_choice_string@c_roster_list_data_component",
+      "symbol": "?get_player_model_choice_string@c_roster_list_data_component@@QBA?AVc_cui_string_id@@J@Z",
+      "rva": "0x84B63B00",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component@@PB_W$1?get_item_count@1@QBAJXZ$1?get_player_name@1@QBAPB_WJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B63B98",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "get_player_name@c_roster_list_data_component",
+      "symbol": "?get_player_name@c_roster_list_data_component@@QBAPB_WJ@Z",
+      "rva": "0x84B63C20",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component@@PB_W$1?get_item_count@1@QBAJXZ$1?get_player_service_tag@1@QBAPB_WJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B63C58",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "get_player_service_tag@c_roster_list_data_component",
+      "symbol": "?get_player_service_tag@c_roster_list_data_component@@QBAPB_WJ@Z",
+      "rva": "0x84B63CE0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component@@_K$1?get_item_count@1@QBAJXZ$1?get_player_xuid@1@QBA_KJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B63D18",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "get_player_xuid@c_roster_list_data_component",
+      "symbol": "?get_player_xuid@c_roster_list_data_component@@QBA_KJ@Z",
+      "rva": "0x84B63DA0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component@@J$1?get_item_count@1@QBAJXZ$1?get_player_ringspeak_bitmap_frame@1@QBAJJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B63DD8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component@@_N$1?get_item_count@1@QBAJXZ$1?get_player_ringspeak_bitmap_visible@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B63E60",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "get_player_ringspeak_bitmap_visible@c_roster_list_data_component",
+      "symbol": "?get_player_ringspeak_bitmap_visible@c_roster_list_data_component@@QBA_NJ@Z",
+      "rva": "0x84B63EE8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_roster_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_roster_list_data_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?get_controller_index@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B63F30",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "get_controller_index@c_roster_list_data_component",
+      "symbol": "?get_controller_index@c_roster_list_data_component@@QBA?AV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B63F80",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_roster_list_data_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_roster_list_data_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?set_controller_index@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B63FB8",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "set_controller_index@c_roster_list_data_component",
+      "symbol": "?set_controller_index@c_roster_list_data_component@@QAAXV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84B64028",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component@@_N$1?get_item_count@1@QBAJXZ$1?is_player_arena_unavailable@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B64060",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "is_player_arena_unavailable@c_roster_list_data_component",
+      "symbol": "?is_player_arena_unavailable@c_roster_list_data_component@@QBA_NJ@Z",
+      "rva": "0x84B640E8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "is_player_arena_statistics_available@c_roster_list_data_component",
+      "symbol": "?is_player_arena_statistics_available@c_roster_list_data_component@@QBA_NJ@Z",
+      "rva": "0x84B64170",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component@@_N$1?get_item_count@1@QBAJXZ$1?is_player_arena_statistics_available@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B641F8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component@@_N$1?get_item_count@1@QBAJXZ$1?is_player_arena_tier_available@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B64280",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "is_player_arena_tier_available@c_roster_list_data_component",
+      "symbol": "?is_player_arena_tier_available@c_roster_list_data_component@@QBA_NJ@Z",
+      "rva": "0x84B64308",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component@@_N$1?get_item_count@1@QBAJXZ$1?is_player_arena_day_rating_progress_available@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B64390",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "is_player_arena_day_rating_progress_available@c_roster_list_data_component",
+      "symbol": "?is_player_arena_day_rating_progress_available@c_roster_list_data_component@@QBA_NJ@Z",
+      "rva": "0x84B64418",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "is_player_arena_day_rating_available@c_roster_list_data_component",
+      "symbol": "?is_player_arena_day_rating_available@c_roster_list_data_component@@QBA_NJ@Z",
+      "rva": "0x84B64480",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component@@_N$1?get_item_count@1@QBAJXZ$1?is_player_arena_day_rating_available@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B64508",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component@@J$1?get_item_count@1@QBAJXZ$1?get_player_arena_tier@1@QBAJJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B64590",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "get_player_arena_tier@c_roster_list_data_component",
+      "symbol": "?get_player_arena_tier@c_roster_list_data_component@@QBAJJ@Z",
+      "rva": "0x84B64618",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component@@J$1?get_item_count@1@QBAJXZ$1?get_player_arena_day_rating_progress@1@QBAJJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B64688",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "get_player_arena_day_rating_progress@c_roster_list_data_component",
+      "symbol": "?get_player_arena_day_rating_progress@c_roster_list_data_component@@QBAJJ@Z",
+      "rva": "0x84B64710",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component@@J$1?get_item_count@1@QBAJXZ$1?get_player_arena_day_rating_progress_max@1@QBAJJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B64780",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "get_player_arena_day_rating_progress_max@c_roster_list_data_component",
+      "symbol": "?get_player_arena_day_rating_progress_max@c_roster_list_data_component@@QBAJJ@Z",
+      "rva": "0x84B64808",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component@@J$1?get_item_count@1@QBAJXZ$1?get_player_arena_day_rating@1@QBAJJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B64878",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "get_player_arena_day_rating@c_roster_list_data_component",
+      "symbol": "?get_player_arena_day_rating@c_roster_list_data_component@@QBAJJ@Z",
+      "rva": "0x84B64900",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component@@V?$c_enum@W4e_player_grade@@D$0?0$0BF@Us_default_enum_string_resolver@@@@$1?get_item_count@1@QBAJXZ$1?get_player_grade@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B64970",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "get_player_grade@c_roster_list_data_component",
+      "symbol": "?get_player_grade@c_roster_list_data_component@@QBA?AV?$c_enum@W4e_player_grade@@D$0?0$0BF@Us_default_enum_string_resolver@@@@J@Z",
+      "rva": "0x84B649F8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component@@V?$c_enum@W4e_player_sub_grade@@D$0?0$04Us_default_enum_string_resolver@@@@$1?get_item_count@1@QBAJXZ$1?get_player_sub_grade@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B64A40",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "get_player_sub_grade@c_roster_list_data_component",
+      "symbol": "?get_player_sub_grade@c_roster_list_data_component@@QBA?AV?$c_enum@W4e_player_sub_grade@@D$0?0$04Us_default_enum_string_resolver@@@@J@Z",
+      "rva": "0x84B64AC8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component@@_N$1?get_item_count@1@QBAJXZ$1?get_recent_grade_advancement@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B64B10",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "get_recent_grade_advancement@c_roster_list_data_component",
+      "symbol": "?get_recent_grade_advancement@c_roster_list_data_component@@QBA_NJ@Z",
+      "rva": "0x84B64B98",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_roster_list_data_component@@_N$1?get_item_count@1@QBAJXZ$1?get_recent_sub_grade_advancement@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B64BD8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "get_recent_sub_grade_advancement@c_roster_list_data_component",
+      "symbol": "?get_recent_sub_grade_advancement@c_roster_list_data_component@@QBA_NJ@Z",
+      "rva": "0x84B64C60",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@W4e_multiplayer_team",
+      "symbol": "??$?AJ@?$s_static_array@W4e_multiplayer_team@@$0BA@@@QAAAAW4e_multiplayer_team@@J@Z",
+      "rva": "0x84B64CA0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@Us_item@c_roster_list_data_component",
+      "symbol": "??$?AJ@?$s_static_array@Us_item@c_roster_list_data_component@@$0BA@@@QAAAAUs_item@c_roster_list_data_component@@J@Z",
+      "rva": "0x84B64D28",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "0c_roster_list_data_component",
+      "symbol": "??0c_roster_list_data_component@@QAA@ABV0@@Z",
+      "rva": "0x84B64DB0",
+      "size_bytes": 312,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$valid@J@?$s_static_array@Us_item@c_roster_list_data_component",
+      "symbol": "??$valid@J@?$s_static_array@Us_item@c_roster_list_data_component@@$0BA@@@SA_NJ@Z",
+      "rva": "0x84B64EE8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_property_value_set@W4e_item_type@c_roster_list_data_component",
+      "symbol": "??$cui_property_value_set@W4e_item_type@c_roster_list_data_component@@E$0A@$04Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_item_type@c_roster_list_data_component@@E$0A@$04Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84B64F28",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_property_value_set@W4e_status@c_roster_list_data_component",
+      "symbol": "??$cui_property_value_set@W4e_status@c_roster_list_data_component@@E$0A@$01Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_status@c_roster_list_data_component@@E$0A@$01Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84B64FB8",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "$valid@J@?$s_static_array@W4e_multiplayer_team",
+      "symbol": "??$valid@J@?$s_static_array@W4e_multiplayer_team@@$0BA@@@SA_NJ@Z",
+      "rva": "0x84B65048",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "B?$c_enum_no_init@W4e_item_type@c_roster_list_data_component",
+      "symbol": "??B?$c_enum_no_init@W4e_item_type@c_roster_list_data_component@@E$0A@$04Us_default_enum_string_resolver@@@@QBA?AW4e_item_type@c_roster_list_data_component@@XZ",
+      "rva": "0x84B65088",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "B?$c_enum_no_init@W4e_status@c_roster_list_data_component",
+      "symbol": "??B?$c_enum_no_init@W4e_status@c_roster_list_data_component@@E$0A@$01Us_default_enum_string_resolver@@@@QBA?AW4e_status@c_roster_list_data_component@@XZ",
+      "rva": "0x84B65098",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x850CE608",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x850CE6A8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x850CE6D8",
+      "size_bytes": 480,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x850CE8B8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x850CE8D0",
+      "size_bytes": 896,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x850CEC50",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x850CED80",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x850CED98",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x850CEE08",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x850CEED0",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x850CEFB0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x850CEFE0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x850CF010",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x850CF178",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x850CF1A8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x850CF1D8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x850CF208",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x850CF238",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x850CF268",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "__Eg_item_type_enum_table",
+      "symbol": "??__Eg_item_type_enum_table@@YAXXZ",
+      "rva": "0x850CF298",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "__Eg_item_type_string_enum_table",
+      "symbol": "??__Eg_item_type_string_enum_table@@YAXXZ",
+      "rva": "0x850CF2D8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "__Eg_player_status_enum_table",
+      "symbol": "??__Eg_player_status_enum_table@@YAXXZ",
+      "rva": "0x850CF318",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "__Eg_player_model_choice_enum_table",
+      "symbol": "??__Eg_player_model_choice_enum_table@@YAXXZ",
+      "rva": "0x850CF358",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "__Eg_player_model_choice_string_enum_table",
+      "symbol": "??__Eg_player_model_choice_string_enum_table@@YAXXZ",
+      "rva": "0x850CF398",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_roster_list_data_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_roster_list_data_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x850CF3D8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "__Fg_item_type_enum_table",
+      "symbol": "??__Fg_item_type_enum_table@@YAXXZ",
+      "rva": "0x85182258",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "__Fg_item_type_string_enum_table",
+      "symbol": "??__Fg_item_type_string_enum_table@@YAXXZ",
+      "rva": "0x85182280",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "__Fg_player_status_enum_table",
+      "symbol": "??__Fg_player_status_enum_table@@YAXXZ",
+      "rva": "0x851822A8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "__Fg_player_model_choice_enum_table",
+      "symbol": "??__Fg_player_model_choice_enum_table@@YAXXZ",
+      "rva": "0x851822D0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    },
+    {
+      "name": "__Fg_player_model_choice_string_enum_table",
+      "symbol": "??__Fg_player_model_choice_string_enum_table@@YAXXZ",
+      "rva": "0x851822F8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/roster_list_data_component.cpp"
+    }
+  ]
+}

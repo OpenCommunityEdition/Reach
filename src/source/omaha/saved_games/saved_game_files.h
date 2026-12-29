@@ -54,6 +54,7 @@ extern void saved_game_files_delete_campaign_save(enum e_controller_index contro
 /* ---------- public code */
 
 extern bool saved_game_files_controller_campaign_save_enumeration_in_progress(enum e_controller_index controller_index);
+extern bool saved_game_files_enumeration_in_progress(void);
 
 extern bool saved_game_files_get_tracked_campaign_save_owner(enum e_controller_index * out_controller_index, struct s_player_identifier * out_player_identifier);
 

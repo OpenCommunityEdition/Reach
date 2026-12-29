@@ -32,7 +32,11 @@ struct s_network_globals
     bool m_use_experimental_packets; // 0x013
     unsigned char m_pad_014[0x02D - 0x014];
     bool m_skip_countdown; // 0x02D
+    union
+    {
     unsigned char m_pad_02E[0x03A - 0x02E];
+        bool ignore_version_checking;
+    };
     bool m_matchmaking_force_no_joining; // 0x03A
     unsigned char m_pad_03B[0x03E - 0x03B];
     bool m_matchmaking_allow_early_start; // 0x03E

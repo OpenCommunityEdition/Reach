@@ -106,4 +106,15 @@ private:
 
 /* ---------- public code */
 
+inline c_network_time_statistics::c_network_time_statistics(void) :
+    m_period_duration_msec(0),
+    m_interval_duration_msec(0),
+    m_period_inverse_seconds(0.0f)
+{
+}
+
+inline c_network_time_statistics::~c_network_time_statistics(void)
+{
+}
+
 #endif // __NETWORK_STATISTICS_H__

@@ -591,6 +591,7 @@ public:
 
 private:
 	unsigned long const * get_bit_storage(void) const;
+	unsigned long * get_bit_storage(void);
 
 	void * m_bit_storage;
 	long m_bit_count;
@@ -601,6 +602,57 @@ inline void c_wrapped_flags::set_bits(void * storage, unsigned long bit_count)
 	assert_tag_debug_untracked_jul_11_2011(1225, storage || bit_count==0);
 	m_bit_storage = storage;
 	m_bit_count = bit_count;
+}
+
+inline long c_wrapped_flags::bit_count(void) const
+{
+	return m_bit_count;
+}
+
+inline unsigned long * c_wrapped_flags::get_bit_storage(void)
+{
+	return static_cast<unsigned long *>(m_bit_storage);
+}
+
+template<typename t_interface>
+void c_bit_vector_operator_interface<t_interface>::set(long index, bool value)
+{
+#line 1148
+	assert_tag_debug_untracked_jul_11_2011(1148, verify_index(index));
+	unsigned long * flag_words = get_bit_storage();
+	unsigned long flags;
+	unsigned long set_bits;
+	unsigned long clear_value;
+	if (value)
+	{
+		set_bits = flag_words[index >> k_int32_bits_bits] | (1 << (index & (k_int32_bits - 1)));
+		flag_words[index >> k_int32_bits_bits] = set_bits;
+		flags = set_bits;
+	}
+	else
+	{
+		clear_value = flag_words[index >> k_int32_bits_bits] & ~(1 << (index & (k_int32_bits - 1)));
+		flag_words[index >> k_int32_bits_bits] = clear_value;
+		flags = clear_value;
+	}
+}
+
+template<typename t_interface>
+long c_bit_vector_operator_interface<t_interface>::bit_count(void) const
+{
+	return get_super_class()->bit_count();
+}
+
+template<typename t_interface>
+bool c_bit_vector_operator_interface<t_interface>::verify_index(unsigned long index) const
+{
+	return index >= 0 && index < static_cast<unsigned long>(bit_count());
+}
+
+template<typename t_interface>
+unsigned long * c_bit_vector_operator_interface<t_interface>::get_bit_storage(void)
+{
+	return get_super_class()->get_bit_storage();
 }
 
 class c_const_wrapped_flags :

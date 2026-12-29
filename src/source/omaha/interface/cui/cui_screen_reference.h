@@ -19,6 +19,7 @@ class c_cui_screen_reference
 {
 public:
     c_cui_screen_reference(void);
+    c_cui_screen_reference(c_cui_screen_reference const &) : m_endpoint() {}
     ~c_cui_screen_reference(void);
     bool is_valid(void) const;
     void destroy(void);
@@ -41,7 +42,7 @@ protected:
     c_cui_screen_pipe * get_pipe(void) const;
 
 private:
-    virtual c_cui_screen_pipe * do_create_pipe(void const * data);
+    virtual c_cui_screen_pipe * do_create_pipe(void const * data) = 0;
     bool initialize_screen(
         c_cui_screen_manager * screen_manager,
         c_cui_screen_widget * screen_widget,

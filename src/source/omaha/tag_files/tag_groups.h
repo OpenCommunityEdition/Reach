@@ -175,4 +175,9 @@ inline c_tag_index::c_tag_index(long index) :
 {
 }
 
+inline c_tag_index::operator long(void) const
+{
+    return m_index;
+}
+
 #endif // __TAG_GROUPS_H__

@@ -1,0 +1,1943 @@
+{
+  "cluster": "beam_gpu",
+  "description": "source/omaha/gpu_particle/beam_gpu.cpp (274 functions, 35,584B .text)",
+  "tus": [
+    "src/source/omaha/gpu_particle/beam_gpu.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/effects/beam_definitions.h",
+    "src/source/omaha/effects/beam_states.h",
+    "src/source/omaha/effects/beams.h",
+    "src/source/omaha/gpu_particle/beam_gpu.h",
+    "src/source/omaha/gpu_particle/common_gpu.h",
+    "src/source/omaha/memory/data_debug.h",
+    "src/source/omaha/rasterizer/rasterizer_constant_table.h",
+    "src/source/omaha/rasterizer/rasterizer_global_definitions.h",
+    "src/source/omaha/rasterizer/rasterizer_profile.h",
+    "src/source/omaha/rasterizer/rasterizer_shader_definitions.h",
+    "src/source/omaha/rasterizer/rasterizer_shaders.h",
+    "src/source/omaha/rasterizer/rasterizer_stream_constant.h",
+    "src/source/omaha/render_methods/render_method_types.h",
+    "src/source/omaha/tag_files/tag_groups.h"
+  ],
+  "functions": [
+    {
+      "name": "shell_initialize@c_beam_gpu",
+      "symbol": "?shell_initialize@c_beam_gpu@@SAXXZ",
+      "rva": "0x826ADFF0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "initialize_for_game@c_beam_gpu",
+      "symbol": "?initialize_for_game@c_beam_gpu@@SAXXZ",
+      "rva": "0x826AE010",
+      "size_bytes": 648,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "get_buffer_size@s_gpu_buffer_base",
+      "symbol": "?get_buffer_size@s_gpu_buffer_base@@QBAKXZ",
+      "rva": "0x826AE298",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "get_buffer_alignment_bits@s_gpu_buffer_base",
+      "symbol": "?get_buffer_alignment_bits@s_gpu_buffer_base@@QBAKXZ",
+      "rva": "0x826AE2E8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "get_buffer_size@s_overall_storage@s_pc_proxy@c_beam_gpu",
+      "symbol": "?get_buffer_size@s_overall_storage@s_pc_proxy@c_beam_gpu@@SAKXZ",
+      "rva": "0x826AE2F8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "get_buffer_alignment_bits@s_overall_storage@s_pc_proxy@c_beam_gpu",
+      "symbol": "?get_buffer_alignment_bits@s_overall_storage@s_pc_proxy@c_beam_gpu@@SAKXZ",
+      "rva": "0x826AE308",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "initialize_for_map@c_beam_gpu",
+      "symbol": "?initialize_for_map@c_beam_gpu@@SAXXZ",
+      "rva": "0x826AE310",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "dispose_from_map@c_beam_gpu",
+      "symbol": "?dispose_from_map@c_beam_gpu@@SAXXZ",
+      "rva": "0x826AE3F8",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "dispose_from_game@c_beam_gpu",
+      "symbol": "?dispose_from_game@c_beam_gpu@@SAXXZ",
+      "rva": "0x826AE4E0",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "reset@c_beam_gpu",
+      "symbol": "?reset@c_beam_gpu@@SAXXZ",
+      "rva": "0x826AE5C8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "create@c_beam_gpu",
+      "symbol": "?create@c_beam_gpu@@SAJEJ@Z",
+      "rva": "0x826AE5F0",
+      "size_bytes": 1048,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "get@c_beam_gpu",
+      "symbol": "?get@c_beam_gpu@@SAPAV1@J@Z",
+      "rva": "0x826AEA08",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "get_max_profile_count@c_beam_definition",
+      "symbol": "?get_max_profile_count@c_beam_definition@@QBAKXZ",
+      "rva": "0x826AEA40",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "get_name@c_beam",
+      "symbol": "?get_name@c_beam@@QBAPBDXZ",
+      "rva": "0x826AEA50",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "get_name@c_beam_system",
+      "symbol": "?get_name@c_beam_system@@QBAPBDXZ",
+      "rva": "0x826AEA80",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "Bc_tag_index",
+      "symbol": "??Bc_tag_index@@QBAJXZ",
+      "rva": "0x826AEAB0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "get_parent_system@c_beam_location",
+      "symbol": "?get_parent_system@c_beam_location@@QBAPBVc_beam_system@@XZ",
+      "rva": "0x826AEAC0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "get@c_beam_system",
+      "symbol": "?get@c_beam_system@@SAPAV1@J@Z",
+      "rva": "0x826AEAF0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "get_definition@c_beam",
+      "symbol": "?get_definition@c_beam@@QBAPBVc_beam_definition@@XZ",
+      "rva": "0x826AEB28",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "get_beam_definition@c_beam_system_definition",
+      "symbol": "?get_beam_definition@c_beam_system_definition@@QBAPBVc_beam_definition@@J@Z",
+      "rva": "0x826AEB70",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "get_definition@c_beam_system",
+      "symbol": "?get_definition@c_beam_system@@QBAPBVc_beam_system_definition@@XZ",
+      "rva": "0x826AEBA8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "get@c_beam_system_definition",
+      "symbol": "?get@c_beam_system_definition@@SAPBV1@J@Z",
+      "rva": "0x826AEBD8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "get@c_beam",
+      "symbol": "?get@c_beam@@SAPAV1@J@Z",
+      "rva": "0x826AEC08",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "get_parent_location@c_beam",
+      "symbol": "?get_parent_location@c_beam@@QBAPBVc_beam_location@@XZ",
+      "rva": "0x826AEC40",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "get@c_beam_location",
+      "symbol": "?get@c_beam_location@@SAPAV1@J@Z",
+      "rva": "0x826AEC70",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "destroy@c_beam_gpu",
+      "symbol": "?destroy@c_beam_gpu@@SAXJ@Z",
+      "rva": "0x826AECA8",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "get_name@c_beam_gpu",
+      "symbol": "?get_name@c_beam_gpu@@QBAPBDXZ",
+      "rva": "0x826AED38",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "get_profile_name@c_beam_gpu",
+      "symbol": "?get_profile_name@c_beam_gpu@@QBAPBDXZ",
+      "rva": "0x826AED68",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "create@s_row@c_beam_gpu",
+      "symbol": "?create@s_row@c_beam_gpu@@SAJEJ@Z",
+      "rva": "0x826AED98",
+      "size_bytes": 368,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "get@s_row@c_beam_gpu",
+      "symbol": "?get@s_row@c_beam_gpu@@SAPAU12@J@Z",
+      "rva": "0x826AEF08",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "try_get@s_row@c_beam_gpu",
+      "symbol": "?try_get@s_row@c_beam_gpu@@SAPAU12@J@Z",
+      "rva": "0x826AEF40",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "destroy@s_row@c_beam_gpu",
+      "symbol": "?destroy@s_row@c_beam_gpu@@SAXJ_N@Z",
+      "rva": "0x826AEF78",
+      "size_bytes": 512,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "initialize_layout@c_beam_gpu",
+      "symbol": "?initialize_layout@c_beam_gpu@@CAXXZ",
+      "rva": "0x826AF178",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "initialize_data_buffers@c_beam_gpu",
+      "symbol": "?initialize_data_buffers@c_beam_gpu@@CAXXZ",
+      "rva": "0x826AF1B0",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "initialize_gamestate_data_buffers@c_beam_gpu",
+      "symbol": "?initialize_gamestate_data_buffers@c_beam_gpu@@CAXXZ",
+      "rva": "0x826AF1B8",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "create_in_place@s_gpu_buffer_base",
+      "symbol": "?create_in_place@s_gpu_buffer_base@@QAAXPAX@Z",
+      "rva": "0x826AF258",
+      "size_bytes": 312,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "initialize_shaders@c_beam_gpu",
+      "symbol": "?initialize_shaders@c_beam_gpu@@CAXXZ",
+      "rva": "0x826AF390",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "dispose_shaders@c_beam_gpu",
+      "symbol": "?dispose_shaders@c_beam_gpu@@CAXXZ",
+      "rva": "0x826AF3B8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "frame_advance_all@c_beam_gpu",
+      "symbol": "?frame_advance_all@c_beam_gpu@@SAXM@Z",
+      "rva": "0x826AF3F0",
+      "size_bytes": 336,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "0c_beam_states",
+      "symbol": "??0c_beam_states@@QAA@XZ",
+      "rva": "0x826AF540",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "frame_advance@c_beam_gpu",
+      "symbol": "?frame_advance@c_beam_gpu@@AAAXMPAVc_beam_states@@@Z",
+      "rva": "0x826AF5A0",
+      "size_bytes": 512,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "get_profile_count@c_beam",
+      "symbol": "?get_profile_count@c_beam@@QBAJXZ",
+      "rva": "0x826AF7A0",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "get_capped_length@c_beam",
+      "symbol": "?get_capped_length@c_beam@@QBAMXZ",
+      "rva": "0x826AF7F0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "get_profile_density@c_beam",
+      "symbol": "?get_profile_density@c_beam@@QBAMXZ",
+      "rva": "0x826AF800",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "render@c_beam_gpu",
+      "symbol": "?render@c_beam_gpu@@QBAXPBVc_beam_states@@@Z",
+      "rva": "0x826AF810",
+      "size_bytes": 1432,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "get_double_sided@c_beam_definition",
+      "symbol": "?get_double_sided@c_beam_definition@@QBA_NXZ",
+      "rva": "0x826AFDA8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "get_fogged@c_beam_definition",
+      "symbol": "?get_fogged@c_beam_definition@@QBA_NXZ",
+      "rva": "0x826AFDD0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "get_shader@c_beam_definition",
+      "symbol": "?get_shader@c_beam_definition@@QBAPBVc_render_method_shader_beam@@XZ",
+      "rva": "0x826AFDF8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "get_profile_type@c_beam_definition",
+      "symbol": "?get_profile_type@c_beam_definition@@QBAEXZ",
+      "rva": "0x826AFE08",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "get_ngon_sides@c_beam_definition",
+      "symbol": "?get_ngon_sides@c_beam_definition@@QBAEXZ",
+      "rva": "0x826AFE18",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "get_definition_tag_index@c_beam_system",
+      "symbol": "?get_definition_tag_index@c_beam_system@@QBAJXZ",
+      "rva": "0x826AFE28",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "D3DDevice_SetPixelShaderConstantF",
+      "symbol": "D3DDevice_SetPixelShaderConstantF",
+      "rva": "0x826AFE58",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "D3DTag_ShaderConstantMask",
+      "symbol": "D3DTag_ShaderConstantMask",
+      "rva": "0x826AFEF8",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "D3DTag_SubsetMask",
+      "symbol": "D3DTag_SubsetMask",
+      "rva": "0x826AFF48",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "D3DDevice_SetPixelShaderConstantF1",
+      "symbol": "D3DDevice_SetPixelShaderConstantF1",
+      "rva": "0x826AFFA8",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "D3DVECTOR4_SetX",
+      "symbol": "D3DVECTOR4_SetX",
+      "rva": "0x826B0098",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "D3DVECTOR4_SetY",
+      "symbol": "D3DVECTOR4_SetY",
+      "rva": "0x826B00B0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "D3DVECTOR4_SetZ",
+      "symbol": "D3DVECTOR4_SetZ",
+      "rva": "0x826B00C8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "D3DVECTOR4_SetW",
+      "symbol": "D3DVECTOR4_SetW",
+      "rva": "0x826B00E0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "D3DTag_Index",
+      "symbol": "D3DTag_Index",
+      "rva": "0x826B00F8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "D3DTagCollection_Set",
+      "symbol": "D3DTagCollection_Set",
+      "rva": "0x826B0108",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "reserve_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_x_gamestate_storage_manager@c_beam_gpu",
+      "symbol": "?reserve_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_x_gamestate_storage_manager@c_beam_gpu@@CAXPAX@Z@@QAAPAXPBD0IJ@Z",
+      "rva": "0x826B0140",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "__tls_set_x_gamestate_storage_manager@c_beam_gpu",
+      "symbol": "?__tls_set_x_gamestate_storage_manager@c_beam_gpu@@CAXPAX@Z",
+      "rva": "0x826B0210",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "initialize@?$s_gpu_shader_pair@Us_update_vertex_shader_constant_list@c_beam_gpu",
+      "symbol": "?initialize@?$s_gpu_shader_pair@Us_update_vertex_shader_constant_list@c_beam_gpu@@Us_gpu_empty_constant_list@@@@QAAXXZ",
+      "rva": "0x826B0268",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "dispose@?$s_gpu_shader_pair@Us_update_vertex_shader_constant_list@c_beam_gpu",
+      "symbol": "?dispose@?$s_gpu_shader_pair@Us_update_vertex_shader_constant_list@c_beam_gpu@@Us_gpu_empty_constant_list@@@@QAAXXZ",
+      "rva": "0x826B02A0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "set_shader_pair@?$s_gpu_shader_pair@Us_update_vertex_shader_constant_list@c_beam_gpu",
+      "symbol": "?set_shader_pair@?$s_gpu_shader_pair@Us_update_vertex_shader_constant_list@c_beam_gpu@@Us_gpu_empty_constant_list@@@@QAAXXZ",
+      "rva": "0x826B02D8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "unset_shader_pair@?$s_gpu_shader_pair@Us_update_vertex_shader_constant_list@c_beam_gpu",
+      "symbol": "?unset_shader_pair@?$s_gpu_shader_pair@Us_update_vertex_shader_constant_list@c_beam_gpu@@Us_gpu_empty_constant_list@@@@QAAXXZ",
+      "rva": "0x826B0310",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "get_constant_table@?$s_gpu_vertex_shader@Us_update_vertex_shader_constant_list@c_beam_gpu",
+      "symbol": "?get_constant_table@?$s_gpu_vertex_shader@Us_update_vertex_shader_constant_list@c_beam_gpu@@@@QBAPBU?$s_gpu_constant_table@Us_update_vertex_shader_constant_list@c_beam_gpu@@@@XZ",
+      "rva": "0x826B0348",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "initialize@?$s_gpu_global_vertex_shader@Us_render_vertex_shader_constant_list@c_beam_gpu",
+      "symbol": "?initialize@?$s_gpu_global_vertex_shader@Us_render_vertex_shader_constant_list@c_beam_gpu@@@@QAAXPBUs_tag_reference@@@Z",
+      "rva": "0x826B0358",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "get_constant_table@?$s_gpu_global_vertex_shader@Us_render_vertex_shader_constant_list@c_beam_gpu",
+      "symbol": "?get_constant_table@?$s_gpu_global_vertex_shader@Us_render_vertex_shader_constant_list@c_beam_gpu@@@@QBAPBU?$s_gpu_constant_table@Us_render_vertex_shader_constant_list@c_beam_gpu@@@@XZ",
+      "rva": "0x826B03A0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "is_initialized@?$s_gpu_global_shader@Us_render_vertex_shader_constant_list@c_beam_gpu",
+      "symbol": "?is_initialized@?$s_gpu_global_shader@Us_render_vertex_shader_constant_list@c_beam_gpu@@@@QBA_NXZ",
+      "rva": "0x826B03B0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "dispose@?$s_gpu_global_shader@Us_render_vertex_shader_constant_list@c_beam_gpu",
+      "symbol": "?dispose@?$s_gpu_global_shader@Us_render_vertex_shader_constant_list@c_beam_gpu@@@@QAAXXZ",
+      "rva": "0x826B03D0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "begin@?$c_data_iterator@Vc_beam_gpu",
+      "symbol": "?begin@?$c_data_iterator@Vc_beam_gpu@@@@QAAXPAUs_data_array@@@Z",
+      "rva": "0x826B03E8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "next@?$c_data_iterator@Vc_beam_gpu",
+      "symbol": "?next@?$c_data_iterator@Vc_beam_gpu@@@@QAA_NXZ",
+      "rva": "0x826B0420",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "get_datum@?$c_data_iterator@Vc_beam_gpu",
+      "symbol": "?get_datum@?$c_data_iterator@Vc_beam_gpu@@@@QBAPAVc_beam_gpu@@XZ",
+      "rva": "0x826B0470",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "0?$c_render_section_scope@Vc_beam_gpu",
+      "symbol": "??0?$c_render_section_scope@Vc_beam_gpu@@@@QAA@PBVc_beam_gpu@@@Z",
+      "rva": "0x826B0480",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "1?$c_render_section_scope@Vc_beam_gpu",
+      "symbol": "??1?$c_render_section_scope@Vc_beam_gpu@@@@QAA@XZ",
+      "rva": "0x826B0510",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "valid@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_x_gamestate_storage_manager@c_beam_gpu",
+      "symbol": "?valid@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_x_gamestate_storage_manager@c_beam_gpu@@CAXPAX@Z@@QBA_NXZ",
+      "rva": "0x826B0548",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "initialize@?$s_gpu_vertex_shader@Us_update_vertex_shader_constant_list@c_beam_gpu",
+      "symbol": "?initialize@?$s_gpu_vertex_shader@Us_update_vertex_shader_constant_list@c_beam_gpu@@@@QAAXXZ",
+      "rva": "0x826B05D0",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "set_shader@?$s_gpu_vertex_shader@Us_update_vertex_shader_constant_list@c_beam_gpu",
+      "symbol": "?set_shader@?$s_gpu_vertex_shader@Us_update_vertex_shader_constant_list@c_beam_gpu@@@@QAA_NXZ",
+      "rva": "0x826B0678",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "own_constants@s_gpu_constant_table_base",
+      "symbol": "?own_constants@s_gpu_constant_table_base@@QBAXXZ",
+      "rva": "0x826B06D8",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "own_constants@c_rasterizer_constant_table_definition",
+      "symbol": "?own_constants@c_rasterizer_constant_table_definition@@QBAXPBVc_rasterizer_constant_definition@@@Z",
+      "rva": "0x826B0788",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "own_vertex_shader_constants@c_rasterizer_constant_definition",
+      "symbol": "?own_vertex_shader_constants@c_rasterizer_constant_definition@@QBAXXZ",
+      "rva": "0x826B07D0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "own_vertex_shader_constants@c_rasterizer_shaders",
+      "symbol": "?own_vertex_shader_constants@c_rasterizer_shaders@@SAXJJ@Z",
+      "rva": "0x826B0818",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "get_register_start@c_rasterizer_constant_definition",
+      "symbol": "?get_register_start@c_rasterizer_constant_definition@@QBAKXZ",
+      "rva": "0x826B08B0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "get_register_count@c_rasterizer_constant_definition",
+      "symbol": "?get_register_count@c_rasterizer_constant_definition@@QBAKXZ",
+      "rva": "0x826B08C0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "own_pixel_shader_constants@c_rasterizer_constant_definition",
+      "symbol": "?own_pixel_shader_constants@c_rasterizer_constant_definition@@QBAXXZ",
+      "rva": "0x826B08D0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "own_pixel_shader_constants@c_rasterizer_shaders",
+      "symbol": "?own_pixel_shader_constants@c_rasterizer_shaders@@SAXJJ@Z",
+      "rva": "0x826B0918",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "GpuOwnVertexShaderConstantF@D3DDevice",
+      "symbol": "?GpuOwnVertexShaderConstantF@D3DDevice@@QAAXKK@Z",
+      "rva": "0x826B09B0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "D3DDevice_GpuOwnVertexShaderConstantF",
+      "symbol": "D3DDevice_GpuOwnVertexShaderConstantF",
+      "rva": "0x826B09E8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "D3DTagCollection_Clear",
+      "symbol": "D3DTagCollection_Clear",
+      "rva": "0x826B0A50",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "D3DDevice_GpuOwnPixelShaderConstantF",
+      "symbol": "D3DDevice_GpuOwnPixelShaderConstantF",
+      "rva": "0x826B0A90",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "unset_shader@?$s_gpu_vertex_shader@Us_update_vertex_shader_constant_list@c_beam_gpu",
+      "symbol": "?unset_shader@?$s_gpu_vertex_shader@Us_update_vertex_shader_constant_list@c_beam_gpu@@@@QAAXXZ",
+      "rva": "0x826B0AF8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "disown_constants@s_gpu_constant_table_base",
+      "symbol": "?disown_constants@s_gpu_constant_table_base@@QBAXXZ",
+      "rva": "0x826B0B28",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "disown_constants@c_rasterizer_constant_table_definition",
+      "symbol": "?disown_constants@c_rasterizer_constant_table_definition@@QBAXPBVc_rasterizer_constant_definition@@@Z",
+      "rva": "0x826B0BD8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "disown_vertex_shader_constants@c_rasterizer_constant_definition",
+      "symbol": "?disown_vertex_shader_constants@c_rasterizer_constant_definition@@QBAXXZ",
+      "rva": "0x826B0C20",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "disown_vertex_shader_constants@c_rasterizer_shaders",
+      "symbol": "?disown_vertex_shader_constants@c_rasterizer_shaders@@SAXJJ@Z",
+      "rva": "0x826B0C68",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "disown_pixel_shader_constants@c_rasterizer_constant_definition",
+      "symbol": "?disown_pixel_shader_constants@c_rasterizer_constant_definition@@QBAXXZ",
+      "rva": "0x826B0D00",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "disown_pixel_shader_constants@c_rasterizer_shaders",
+      "symbol": "?disown_pixel_shader_constants@c_rasterizer_shaders@@SAXJJ@Z",
+      "rva": "0x826B0D48",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "GpuDisownVertexShaderConstantF@D3DDevice",
+      "symbol": "?GpuDisownVertexShaderConstantF@D3DDevice@@QAAXKK@Z",
+      "rva": "0x826B0DE0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "D3DDevice_GpuDisownVertexShaderConstantF",
+      "symbol": "D3DDevice_GpuDisownVertexShaderConstantF",
+      "rva": "0x826B0E18",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "D3DDevice_GpuDisownPixelShaderConstantF",
+      "symbol": "D3DDevice_GpuDisownPixelShaderConstantF",
+      "rva": "0x826B0E80",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "dispose@?$s_gpu_shader@Us_update_vertex_shader_constant_list@c_beam_gpu",
+      "symbol": "?dispose@?$s_gpu_shader@Us_update_vertex_shader_constant_list@c_beam_gpu@@@@QAAXXZ",
+      "rva": "0x826B0EE8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "initialize@?$s_gpu_pixel_shader@Us_gpu_empty_constant_list",
+      "symbol": "?initialize@?$s_gpu_pixel_shader@Us_gpu_empty_constant_list@@@@QAAXXZ",
+      "rva": "0x826B0F00",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "set_shader@?$s_gpu_pixel_shader@Us_gpu_empty_constant_list",
+      "symbol": "?set_shader@?$s_gpu_pixel_shader@Us_gpu_empty_constant_list@@@@QAA_NXZ",
+      "rva": "0x826B0FA8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "unset_shader@?$s_gpu_pixel_shader@Us_gpu_empty_constant_list",
+      "symbol": "?unset_shader@?$s_gpu_pixel_shader@Us_gpu_empty_constant_list@@@@QAAXXZ",
+      "rva": "0x826B0FF0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "dispose@?$s_gpu_shader@Us_gpu_empty_constant_list",
+      "symbol": "?dispose@?$s_gpu_shader@Us_gpu_empty_constant_list@@@@QAAXXZ",
+      "rva": "0x826B1020",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "initialize_constant_table@?$s_gpu_global_vertex_shader@Us_render_vertex_shader_constant_list@c_beam_gpu",
+      "symbol": "?initialize_constant_table@?$s_gpu_global_vertex_shader@Us_render_vertex_shader_constant_list@c_beam_gpu@@@@AAAPBVc_rasterizer_constant_table_definition@@XZ",
+      "rva": "0x826B1038",
+      "size_bytes": 480,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "get@c_render_method_definition",
+      "symbol": "?get@c_render_method_definition@@SAPBV1@J@Z",
+      "rva": "0x826B1218",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "get_shared_vertex_shader_reference@c_render_method_definition",
+      "symbol": "?get_shared_vertex_shader_reference@c_render_method_definition@@QBAPBUs_tag_reference@@XZ",
+      "rva": "0x826B1248",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "initialize@?$s_gpu_global_shader@Us_render_vertex_shader_constant_list@c_beam_gpu",
+      "symbol": "?initialize@?$s_gpu_global_shader@Us_render_vertex_shader_constant_list@c_beam_gpu@@@@QAAXPBVc_rasterizer_constant_table_definition@@@Z",
+      "rva": "0x826B1258",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "initialize_constant_table@?$s_gpu_vertex_shader@Us_update_vertex_shader_constant_list@c_beam_gpu",
+      "symbol": "?initialize_constant_table@?$s_gpu_vertex_shader@Us_update_vertex_shader_constant_list@c_beam_gpu@@@@AAAPBVc_rasterizer_constant_table_definition@@XZ",
+      "rva": "0x826B1290",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "initialize@?$s_gpu_shader@Us_update_vertex_shader_constant_list@c_beam_gpu",
+      "symbol": "?initialize@?$s_gpu_shader@Us_update_vertex_shader_constant_list@c_beam_gpu@@@@QAAXPBVc_rasterizer_constant_table_definition@@@Z",
+      "rva": "0x826B12F8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "initialize_constant_table@?$s_gpu_pixel_shader@Us_gpu_empty_constant_list",
+      "symbol": "?initialize_constant_table@?$s_gpu_pixel_shader@Us_gpu_empty_constant_list@@@@AAAPBVc_rasterizer_constant_table_definition@@XZ",
+      "rva": "0x826B1330",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "initialize@?$s_gpu_shader@Us_gpu_empty_constant_list",
+      "symbol": "?initialize@?$s_gpu_shader@Us_gpu_empty_constant_list@@@@QAAXPBVc_rasterizer_constant_table_definition@@@Z",
+      "rva": "0x826B1380",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "initialize@?$s_gpu_constant_table@Us_render_vertex_shader_constant_list@c_beam_gpu",
+      "symbol": "?initialize@?$s_gpu_constant_table@Us_render_vertex_shader_constant_list@c_beam_gpu@@@@QAAXPBVc_rasterizer_constant_table_definition@@@Z",
+      "rva": "0x826B13B8",
+      "size_bytes": 496,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "get_constant_definition@c_rasterizer_constant_table_definition",
+      "symbol": "?get_constant_definition@c_rasterizer_constant_table_definition@@QBAPBVc_rasterizer_constant_definition@@J@Z",
+      "rva": "0x826B15A8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "initialize@?$s_gpu_constant_table@Us_update_vertex_shader_constant_list@c_beam_gpu",
+      "symbol": "?initialize@?$s_gpu_constant_table@Us_update_vertex_shader_constant_list@c_beam_gpu@@@@QAAXPBVc_rasterizer_constant_table_definition@@@Z",
+      "rva": "0x826B15E0",
+      "size_bytes": 496,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "initialize@?$s_gpu_constant_table@Us_gpu_empty_constant_list",
+      "symbol": "?initialize@?$s_gpu_constant_table@Us_gpu_empty_constant_list@@@@QAAXPBVc_rasterizer_constant_table_definition@@@Z",
+      "rva": "0x826B17D0",
+      "size_bytes": 496,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "initialize@?$s_gpu_layout@$0BN@W4e_state@c_beam_gpu",
+      "symbol": "?initialize@?$s_gpu_layout@$0BN@W4e_state@c_beam_gpu@@@@QAAXW4e_vertex_type@@PAUs_gpu_buffer_base@@@Z",
+      "rva": "0x826B19C0",
+      "size_bytes": 2456,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "initialize_data_buffers@?$s_gpu_layout@$0BN@W4e_state@c_beam_gpu",
+      "symbol": "?initialize_data_buffers@?$s_gpu_layout@$0BN@W4e_state@c_beam_gpu@@@@QAAXPAUs_gpu_buffer_base@@@Z",
+      "rva": "0x826B2358",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "$data_dump@Vc_beam_gpu",
+      "symbol": "??$data_dump@Vc_beam_gpu@@@@YAXPBUs_data_array@@PBDW4e_event_level@@@Z",
+      "rva": "0x826B2440",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "$set_memexport@Us_update_vertex_shader_constant_list@c_beam_gpu",
+      "symbol": "??$set_memexport@Us_update_vertex_shader_constant_list@c_beam_gpu@@@?$s_gpu_layout@$0BN@W4e_state@c_beam_gpu@@@@QAAXPBU?$s_gpu_constant_table@Us_update_vertex_shader_constant_list@c_beam_gpu@@@@@Z",
+      "rva": "0x826B2480",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "$set_struct@Tvector4d",
+      "symbol": "??$set_struct@Tvector4d@@@?$s_gpu_constant_table@Us_update_vertex_shader_constant_list@c_beam_gpu@@@@QBAXW4e_index@s_update_vertex_shader_constant_list@c_beam_gpu@@PBTvector4d@@@Z",
+      "rva": "0x826B24B8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "$set_shader_functions@Us_update_vertex_shader_constant_list@c_beam_gpu",
+      "symbol": "??$set_shader_functions@Us_update_vertex_shader_constant_list@c_beam_gpu@@@c_beam_gpu@@ABAXPBU?$s_gpu_constant_table@Us_update_vertex_shader_constant_list@c_beam_gpu@@@@@Z",
+      "rva": "0x826B24F0",
+      "size_bytes": 432,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "get_gpu_function_data@c_beam_definition",
+      "symbol": "?get_gpu_function_data@c_beam_definition@@QBAPAY0BA@$$CBMXZ",
+      "rva": "0x826B26A0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "get_functions@s_gpu_data@c_beam_definition",
+      "symbol": "?get_functions@s_gpu_data@c_beam_definition@@QBAPAY0BA@$$CBMXZ",
+      "rva": "0x826B26D0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "get_gpu_color_data@c_beam_definition",
+      "symbol": "?get_gpu_color_data@c_beam_definition@@QBAPAY03$$CBMXZ",
+      "rva": "0x826B26E0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "get_colors@s_gpu_data@c_beam_definition",
+      "symbol": "?get_colors@s_gpu_data@c_beam_definition@@QBAPAY03$$CBMXZ",
+      "rva": "0x826B2710",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "get_gpu_property_data@c_beam_definition",
+      "symbol": "?get_gpu_property_data@c_beam_definition@@QBAPAY03$$CBMXZ",
+      "rva": "0x826B2720",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "get_properties@s_gpu_data@c_beam_definition",
+      "symbol": "?get_properties@s_gpu_data@c_beam_definition@@QBAPAY03$$CBMXZ",
+      "rva": "0x826B2750",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "get_gpu_function_count@c_beam_definition",
+      "symbol": "?get_gpu_function_count@c_beam_definition@@QBAJXZ",
+      "rva": "0x826B2760",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "get_function_count@s_gpu_data@c_beam_definition",
+      "symbol": "?get_function_count@s_gpu_data@c_beam_definition@@QBAJXZ",
+      "rva": "0x826B2790",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "get_gpu_color_count@c_beam_definition",
+      "symbol": "?get_gpu_color_count@c_beam_definition@@QBAJXZ",
+      "rva": "0x826B27A0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "get_color_count@s_gpu_data@c_beam_definition",
+      "symbol": "?get_color_count@s_gpu_data@c_beam_definition@@QBAJXZ",
+      "rva": "0x826B27D0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "get_gpu_property_count@c_beam_definition",
+      "symbol": "?get_gpu_property_count@c_beam_definition@@QBAJXZ",
+      "rva": "0x826B27E0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "get_property_count@s_gpu_data@c_beam_definition",
+      "symbol": "?get_property_count@s_gpu_data@c_beam_definition@@QBAJXZ",
+      "rva": "0x826B2810",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "$set_shader_state@Us_update_vertex_shader_constant_list@c_beam_gpu",
+      "symbol": "??$set_shader_state@Us_update_vertex_shader_constant_list@c_beam_gpu@@@c_beam_gpu@@ABAXPBU?$s_gpu_constant_table@Us_update_vertex_shader_constant_list@c_beam_gpu@@@@PBVc_beam_states@@J@Z",
+      "rva": "0x826B2820",
+      "size_bytes": 1152,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "get_state_value@c_beam_states",
+      "symbol": "?get_state_value@c_beam_states@@QBAMJ@Z",
+      "rva": "0x826B2CA0",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "get_used_states@c_beam_definition",
+      "symbol": "?get_used_states@c_beam_definition@@QBAKXZ",
+      "rva": "0x826B2D38",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "get_appearance_flags@c_beam_definition",
+      "symbol": "?get_appearance_flags@c_beam_definition@@QBAKXZ",
+      "rva": "0x826B2D48",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "get_uv_tiling_rate@c_beam_definition",
+      "symbol": "?get_uv_tiling_rate@c_beam_definition@@QBAPBTvector2d@@XZ",
+      "rva": "0x826B2D58",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "get_uv_scroll_rate@c_beam_definition",
+      "symbol": "?get_uv_scroll_rate@c_beam_definition@@QBAPBTvector2d@@XZ",
+      "rva": "0x826B2D68",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "get_origin_fade_range@c_beam_definition",
+      "symbol": "?get_origin_fade_range@c_beam_definition@@QBA?BMXZ",
+      "rva": "0x826B2D78",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "get_origin_fade_cutoff@c_beam_definition",
+      "symbol": "?get_origin_fade_cutoff@c_beam_definition@@QBA?BMXZ",
+      "rva": "0x826B2D88",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "get_edge_fade_range@c_beam_definition",
+      "symbol": "?get_edge_fade_range@c_beam_definition@@QBA?BMXZ",
+      "rva": "0x826B2D98",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "get_edge_fade_cutoff@c_beam_definition",
+      "symbol": "?get_edge_fade_cutoff@c_beam_definition@@QBA?BMXZ",
+      "rva": "0x826B2DA8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "get_angle_fade_range@c_beam_definition",
+      "symbol": "?get_angle_fade_range@c_beam_definition@@QBA?BMXZ",
+      "rva": "0x826B2DB8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "get_angle_fade_cutoff@c_beam_definition",
+      "symbol": "?get_angle_fade_cutoff@c_beam_definition@@QBA?BMXZ",
+      "rva": "0x826B2DC8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "get_origin@c_beam_location",
+      "symbol": "?get_origin@c_beam_location@@QBAPBTreal_point3d@@XZ",
+      "rva": "0x826B2DD8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "get_direction@c_beam_location",
+      "symbol": "?get_direction@c_beam_location@@QBAPBTvector3d@@XZ",
+      "rva": "0x826B2DE8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "get_uncapped_length@c_beam",
+      "symbol": "?get_uncapped_length@c_beam@@QBAMXZ",
+      "rva": "0x826B2DF8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "get_offset@c_beam",
+      "symbol": "?get_offset@c_beam@@QBAMXZ",
+      "rva": "0x826B2E08",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "$set_shader_strip@Us_update_vertex_shader_constant_list@c_beam_gpu",
+      "symbol": "??$set_shader_strip@Us_update_vertex_shader_constant_list@c_beam_gpu@@@c_beam_gpu@@ABAXPBU?$s_gpu_constant_table@Us_update_vertex_shader_constant_list@c_beam_gpu@@@@@Z",
+      "rva": "0x826B2E18",
+      "size_bytes": 384,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "$set_shader_state@Us_render_vertex_shader_constant_list@c_beam_gpu",
+      "symbol": "??$set_shader_state@Us_render_vertex_shader_constant_list@c_beam_gpu@@@c_beam_gpu@@ABAXPBU?$s_gpu_constant_table@Us_render_vertex_shader_constant_list@c_beam_gpu@@@@PBVc_beam_states@@J@Z",
+      "rva": "0x826B2F98",
+      "size_bytes": 1152,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "$set_shader_strip@Us_render_vertex_shader_constant_list@c_beam_gpu",
+      "symbol": "??$set_shader_strip@Us_render_vertex_shader_constant_list@c_beam_gpu@@@c_beam_gpu@@ABAXPBU?$s_gpu_constant_table@Us_render_vertex_shader_constant_list@c_beam_gpu@@@@@Z",
+      "rva": "0x826B3418",
+      "size_bytes": 384,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "$data_dump@Vc_beam_gpu",
+      "symbol": "??$data_dump@Vc_beam_gpu@@@@YAXPBUs_data_array@@PBDW4e_event_level@@_N@Z",
+      "rva": "0x826B3598",
+      "size_bytes": 560,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "$set_struct@Us_memexport_set@?$s_gpu_layout@$0BN@W4e_state@c_beam_gpu",
+      "symbol": "??$set_struct@Us_memexport_set@?$s_gpu_layout@$0BN@W4e_state@c_beam_gpu@@@@@?$s_gpu_constant_table@Us_update_vertex_shader_constant_list@c_beam_gpu@@@@QBAXW4e_index@s_update_vertex_shader_constant_list@c_beam_gpu@@PBUs_memexport_set@?$s_gpu_layout@$0BN@W4e_state@c_beam_gpu@@@@@Z",
+      "rva": "0x826B37C8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "$set_struct@Tvector4d",
+      "symbol": "??$set_struct@Tvector4d@@@s_gpu_constant_table_base@@QBAXKPBTvector4d@@@Z",
+      "rva": "0x826B3800",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "set_struct@s_gpu_constant_table_base",
+      "symbol": "?set_struct@s_gpu_constant_table_base@@QBAXPBUs_constant@1@PBX@Z",
+      "rva": "0x826B3908",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "set_constants@c_rasterizer_constant_table_definition",
+      "symbol": "?set_constants@c_rasterizer_constant_table_definition@@QBAXPBVc_rasterizer_constant_definition@@PBX@Z",
+      "rva": "0x826B3990",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "set_vertex_shader_constants@c_rasterizer_constant_definition",
+      "symbol": "?set_vertex_shader_constants@c_rasterizer_constant_definition@@QBAXPBX@Z",
+      "rva": "0x826B39E8",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "set_pixel_shader_constants@c_rasterizer_constant_definition",
+      "symbol": "?set_pixel_shader_constants@c_rasterizer_constant_definition@@QBAXPBX@Z",
+      "rva": "0x826B3A40",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "set_constants_direct@c_rasterizer_constant_table_definition",
+      "symbol": "?set_constants_direct@c_rasterizer_constant_table_definition@@QBAXPBVc_rasterizer_constant_definition@@PBX@Z",
+      "rva": "0x826B3A98",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "set_vertex_shader_constants_direct@c_rasterizer_constant_definition",
+      "symbol": "?set_vertex_shader_constants_direct@c_rasterizer_constant_definition@@QBAXPBX@Z",
+      "rva": "0x826B3AF0",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "set_pixel_shader_constants_direct@c_rasterizer_constant_definition",
+      "symbol": "?set_pixel_shader_constants_direct@c_rasterizer_constant_definition@@QBAXPBX@Z",
+      "rva": "0x826B3B68",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "begin_pixel_shader_constant@c_rasterizer_shaders",
+      "symbol": "?begin_pixel_shader_constant@c_rasterizer_shaders@@SAXJJPAPATvector4d@@@Z",
+      "rva": "0x826B3BE0",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "end_pixel_shader_constant@c_rasterizer_shaders",
+      "symbol": "?end_pixel_shader_constant@c_rasterizer_shaders@@SAXXZ",
+      "rva": "0x826B3CB8",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "D3DDevice_GpuEndShaderConstantF4",
+      "symbol": "D3DDevice_GpuEndShaderConstantF4",
+      "rva": "0x826B3D28",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "$set_struct_partial@$$BY0BA@$$CBM@?$s_gpu_constant_table@Us_update_vertex_shader_constant_list@c_beam_gpu",
+      "symbol": "??$set_struct_partial@$$BY0BA@$$CBM@?$s_gpu_constant_table@Us_update_vertex_shader_constant_list@c_beam_gpu@@@@QBAXW4e_index@s_update_vertex_shader_constant_list@c_beam_gpu@@KPAY0BA@$$CBM@Z",
+      "rva": "0x826B3D50",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "$set_struct_partial@$$BY03$$CBM@?$s_gpu_constant_table@Us_update_vertex_shader_constant_list@c_beam_gpu",
+      "symbol": "??$set_struct_partial@$$BY03$$CBM@?$s_gpu_constant_table@Us_update_vertex_shader_constant_list@c_beam_gpu@@@@QBAXW4e_index@s_update_vertex_shader_constant_list@c_beam_gpu@@KPAY03$$CBM@Z",
+      "rva": "0x826B3D90",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "$set_struct@Us_overall_state@?CG@???$set_shader_state@Us_update_vertex_shader_constant_list@c_beam_gpu",
+      "symbol": "??$set_struct@Us_overall_state@?CG@???$set_shader_state@Us_update_vertex_shader_constant_list@c_beam_gpu@@@c_beam_gpu@@ABAXPBU?$s_gpu_constant_table@Us_update_vertex_shader_constant_list@c_beam_gpu@@@@PBVc_beam_states@@J@Z@@?$s_gpu_constant_table@Us_update_vertex_shader_constant_list@c_beam_gpu@@@@QBAXW4e_index@s_update_vertex_shader_constant_list@c_beam_gpu@@PBUs_overall_state@?CG@???$set_shader_state@Us_update_vertex_shader_constant_list@c_beam_gpu@@@3@ABAXPBU0@PBVc_beam_states@@J@Z@@Z",
+      "rva": "0x826B3DD0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "$set_struct@Us_strip@?1???$set_shader_strip@Us_update_vertex_shader_constant_list@c_beam_gpu",
+      "symbol": "??$set_struct@Us_strip@?1???$set_shader_strip@Us_update_vertex_shader_constant_list@c_beam_gpu@@@c_beam_gpu@@ABAXPBU?$s_gpu_constant_table@Us_update_vertex_shader_constant_list@c_beam_gpu@@@@@Z@@?$s_gpu_constant_table@Us_update_vertex_shader_constant_list@c_beam_gpu@@@@QBAXW4e_index@s_update_vertex_shader_constant_list@c_beam_gpu@@PBUs_strip@?1???$set_shader_strip@Us_update_vertex_shader_constant_list@c_beam_gpu@@@3@ABAXPBU0@@Z@@Z",
+      "rva": "0x826B3E08",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "$set_struct@Us_overall_state@?CG@???$set_shader_state@Us_render_vertex_shader_constant_list@c_beam_gpu",
+      "symbol": "??$set_struct@Us_overall_state@?CG@???$set_shader_state@Us_render_vertex_shader_constant_list@c_beam_gpu@@@c_beam_gpu@@ABAXPBU?$s_gpu_constant_table@Us_render_vertex_shader_constant_list@c_beam_gpu@@@@PBVc_beam_states@@J@Z@@?$s_gpu_constant_table@Us_render_vertex_shader_constant_list@c_beam_gpu@@@@QBAXW4e_index@s_render_vertex_shader_constant_list@c_beam_gpu@@PBUs_overall_state@?CG@???$set_shader_state@Us_render_vertex_shader_constant_list@c_beam_gpu@@@3@ABAXPBU0@PBVc_beam_states@@J@Z@@Z",
+      "rva": "0x826B3E40",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "$set_struct@Us_strip@?1???$set_shader_strip@Us_render_vertex_shader_constant_list@c_beam_gpu",
+      "symbol": "??$set_struct@Us_strip@?1???$set_shader_strip@Us_render_vertex_shader_constant_list@c_beam_gpu@@@c_beam_gpu@@ABAXPBU?$s_gpu_constant_table@Us_render_vertex_shader_constant_list@c_beam_gpu@@@@@Z@@?$s_gpu_constant_table@Us_render_vertex_shader_constant_list@c_beam_gpu@@@@QBAXW4e_index@s_render_vertex_shader_constant_list@c_beam_gpu@@PBUs_strip@?1???$set_shader_strip@Us_render_vertex_shader_constant_list@c_beam_gpu@@@3@ABAXPBU0@@Z@@Z",
+      "rva": "0x826B3E78",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "get_string@?$s_static_string@$0CA",
+      "symbol": "?get_string@?$s_static_string@$0CA@@@QBAPBDXZ",
+      "rva": "0x826B3EB0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "$set_struct@Us_memexport_set@?$s_gpu_layout@$0BN@W4e_state@c_beam_gpu",
+      "symbol": "??$set_struct@Us_memexport_set@?$s_gpu_layout@$0BN@W4e_state@c_beam_gpu@@@@@s_gpu_constant_table_base@@QBAXKPBUs_memexport_set@?$s_gpu_layout@$0BN@W4e_state@c_beam_gpu@@@@@Z",
+      "rva": "0x826B3EC0",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "$set_struct_partial@$$BY0BA@$$CBM@s_gpu_constant_table_base",
+      "symbol": "??$set_struct_partial@$$BY0BA@$$CBM@s_gpu_constant_table_base@@QBAXKKPAY0BA@$$CBM@Z",
+      "rva": "0x826B3FC8",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "restrict@c_rasterizer_constant_definition",
+      "symbol": "?restrict@c_rasterizer_constant_definition@@QAAXJ@Z",
+      "rva": "0x826B40A0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "$set_struct_partial@$$BY03$$CBM@s_gpu_constant_table_base",
+      "symbol": "??$set_struct_partial@$$BY03$$CBM@s_gpu_constant_table_base@@QBAXKKPAY03$$CBM@Z",
+      "rva": "0x826B4128",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "$set_struct@Us_overall_state@?CG@???$set_shader_state@Us_update_vertex_shader_constant_list@c_beam_gpu",
+      "symbol": "??$set_struct@Us_overall_state@?CG@???$set_shader_state@Us_update_vertex_shader_constant_list@c_beam_gpu@@@c_beam_gpu@@ABAXPBU?$s_gpu_constant_table@Us_update_vertex_shader_constant_list@c_beam_gpu@@@@PBVc_beam_states@@J@Z@@s_gpu_constant_table_base@@QBAXKPBUs_overall_state@?CG@???$set_shader_state@Us_update_vertex_shader_constant_list@c_beam_gpu@@@c_beam_gpu@@ABAXPBU?$s_gpu_constant_table@Us_update_vertex_shader_constant_list@c_beam_gpu@@@@PBVc_beam_states@@J@Z@@Z",
+      "rva": "0x826B4200",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "$set_struct@Us_strip@?1???$set_shader_strip@Us_update_vertex_shader_constant_list@c_beam_gpu",
+      "symbol": "??$set_struct@Us_strip@?1???$set_shader_strip@Us_update_vertex_shader_constant_list@c_beam_gpu@@@c_beam_gpu@@ABAXPBU?$s_gpu_constant_table@Us_update_vertex_shader_constant_list@c_beam_gpu@@@@@Z@@s_gpu_constant_table_base@@QBAXKPBUs_strip@?1???$set_shader_strip@Us_update_vertex_shader_constant_list@c_beam_gpu@@@c_beam_gpu@@ABAXPBU?$s_gpu_constant_table@Us_update_vertex_shader_constant_list@c_beam_gpu@@@@@Z@@Z",
+      "rva": "0x826B4308",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "$set_struct@Us_overall_state@?CG@???$set_shader_state@Us_render_vertex_shader_constant_list@c_beam_gpu",
+      "symbol": "??$set_struct@Us_overall_state@?CG@???$set_shader_state@Us_render_vertex_shader_constant_list@c_beam_gpu@@@c_beam_gpu@@ABAXPBU?$s_gpu_constant_table@Us_render_vertex_shader_constant_list@c_beam_gpu@@@@PBVc_beam_states@@J@Z@@s_gpu_constant_table_base@@QBAXKPBUs_overall_state@?CG@???$set_shader_state@Us_render_vertex_shader_constant_list@c_beam_gpu@@@c_beam_gpu@@ABAXPBU?$s_gpu_constant_table@Us_render_vertex_shader_constant_list@c_beam_gpu@@@@PBVc_beam_states@@J@Z@@Z",
+      "rva": "0x826B4410",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "$set_struct@Us_strip@?1???$set_shader_strip@Us_render_vertex_shader_constant_list@c_beam_gpu",
+      "symbol": "??$set_struct@Us_strip@?1???$set_shader_strip@Us_render_vertex_shader_constant_list@c_beam_gpu@@@c_beam_gpu@@ABAXPBU?$s_gpu_constant_table@Us_render_vertex_shader_constant_list@c_beam_gpu@@@@@Z@@s_gpu_constant_table_base@@QBAXKPBUs_strip@?1???$set_shader_strip@Us_render_vertex_shader_constant_list@c_beam_gpu@@@c_beam_gpu@@ABAXPBU?$s_gpu_constant_table@Us_render_vertex_shader_constant_list@c_beam_gpu@@@@@Z@@Z",
+      "rva": "0x826B4518",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "0c_profile_render_section_scope",
+      "symbol": "??0c_profile_render_section_scope@@QAA@PBDW4e_rasterizer_profile_elements@@@Z",
+      "rva": "0x826B4620",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "1c_profile_render_section_scope",
+      "symbol": "??1c_profile_render_section_scope@@QAA@XZ",
+      "rva": "0x826B46D8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "0?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_x_data_array_manager@c_beam_gpu",
+      "symbol": "??0?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_x_data_array_manager@c_beam_gpu@@CAXPAX@Z@@QAA@XZ",
+      "rva": "0x826B4718",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_x_data_array_manager@c_beam_gpu",
+      "symbol": "?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_x_data_array_manager@c_beam_gpu@@CAXPAX@Z@@UAAPAXIPBDJ000@Z",
+      "rva": "0x826B4770",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_x_data_array_manager@c_beam_gpu",
+      "symbol": "?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_x_data_array_manager@c_beam_gpu@@CAXPAX@Z@@UAAXPAXPBDJ@Z",
+      "rva": "0x826B47C0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "reserve_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_x_data_array_manager@c_beam_gpu",
+      "symbol": "?reserve_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_x_data_array_manager@c_beam_gpu@@CAXPAX@Z@@QAAPAXPBD0IJ@Z",
+      "rva": "0x826B47F8",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "__tls_set_x_data_array_manager@c_beam_gpu",
+      "symbol": "?__tls_set_x_data_array_manager@c_beam_gpu@@CAXPAX@Z",
+      "rva": "0x826B48C8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "free_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_x_data_array_manager@c_beam_gpu",
+      "symbol": "?free_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_x_data_array_manager@c_beam_gpu@@CAXPAX@Z@@QAAXXZ",
+      "rva": "0x826B4900",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "valid@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_x_data_array_manager@c_beam_gpu",
+      "symbol": "?valid@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_x_data_array_manager@c_beam_gpu@@CAXPAX@Z@@QBA_NXZ",
+      "rva": "0x826B49E8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "0?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_x_data_array_manager@s_row@c_beam_gpu",
+      "symbol": "??0?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_x_data_array_manager@s_row@c_beam_gpu@@SAXPAX@Z@@QAA@XZ",
+      "rva": "0x826B4A70",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_x_data_array_manager@s_row@c_beam_gpu",
+      "symbol": "?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_x_data_array_manager@s_row@c_beam_gpu@@SAXPAX@Z@@UAAPAXIPBDJ000@Z",
+      "rva": "0x826B4AC8",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_x_data_array_manager@s_row@c_beam_gpu",
+      "symbol": "?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_x_data_array_manager@s_row@c_beam_gpu@@SAXPAX@Z@@UAAXPAXPBDJ@Z",
+      "rva": "0x826B4B18",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "reserve_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_x_data_array_manager@s_row@c_beam_gpu",
+      "symbol": "?reserve_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_x_data_array_manager@s_row@c_beam_gpu@@SAXPAX@Z@@QAAPAXPBD0IJ@Z",
+      "rva": "0x826B4B50",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "__tls_set_x_data_array_manager@s_row@c_beam_gpu",
+      "symbol": "?__tls_set_x_data_array_manager@s_row@c_beam_gpu@@SAXPAX@Z",
+      "rva": "0x826B4C20",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "free_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_x_data_array_manager@s_row@c_beam_gpu",
+      "symbol": "?free_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_x_data_array_manager@s_row@c_beam_gpu@@SAXPAX@Z@@QAAXXZ",
+      "rva": "0x826B4C58",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "valid@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_x_data_array_manager@s_row@c_beam_gpu",
+      "symbol": "?valid@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_x_data_array_manager@s_row@c_beam_gpu@@SAXPAX@Z@@QBA_NXZ",
+      "rva": "0x826B4D40",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "0?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_x_gamestate_storage_manager@c_beam_gpu",
+      "symbol": "??0?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_x_gamestate_storage_manager@c_beam_gpu@@CAXPAX@Z@@QAA@XZ",
+      "rva": "0x826B4DC8",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_x_gamestate_storage_manager@c_beam_gpu",
+      "symbol": "?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_x_gamestate_storage_manager@c_beam_gpu@@CAXPAX@Z@@UAAPAXIPBDJ000@Z",
+      "rva": "0x826B4E20",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_x_gamestate_storage_manager@c_beam_gpu",
+      "symbol": "?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_x_gamestate_storage_manager@c_beam_gpu@@CAXPAX@Z@@UAAXPAXPBDJ@Z",
+      "rva": "0x826B4E70",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "free_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_x_gamestate_storage_manager@c_beam_gpu",
+      "symbol": "?free_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_x_gamestate_storage_manager@c_beam_gpu@@CAXPAX@Z@@QAAXXZ",
+      "rva": "0x826B4EA8",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "0?$s_gpu_buffer@$0BN@$0BA@$0KA",
+      "symbol": "??0?$s_gpu_buffer@$0BN@$0BA@$0KA@@@QAA@XZ",
+      "rva": "0x826B4F90",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "0s_gpu_buffer_base",
+      "symbol": "??0s_gpu_buffer_base@@QAA@W4e_vertex_buffer_declaration@@KK@Z",
+      "rva": "0x826B4FC8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "0s_layout@c_beam_gpu",
+      "symbol": "??0s_layout@c_beam_gpu@@QAA@XZ",
+      "rva": "0x826B5008",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "0?$s_gpu_storage@Tvector4d",
+      "symbol": "??0?$s_gpu_storage@Tvector4d@@$0A@$0CG@$06$01$02$0BKCDKG@$0?0@@QAA@ABW4e_rasterizer_vertex_attribute@@ABK@Z",
+      "rva": "0x826B5108",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "0s_gpu_storage_interface",
+      "symbol": "??0s_gpu_storage_interface@@QAA@ABW4e_rasterizer_vertex_attribute@@ABK@Z",
+      "rva": "0x826B5158",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "get_size@?$s_gpu_storage@Tvector4d",
+      "symbol": "?get_size@?$s_gpu_storage@Tvector4d@@$0A@$0CG@$06$01$02$0BKCDKG@$0?0@@UBAIXZ",
+      "rva": "0x826B51A0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "get_vertex_format@?$s_gpu_storage@Tvector4d",
+      "symbol": "?get_vertex_format@?$s_gpu_storage@Tvector4d@@$0A@$0CG@$06$01$02$0BKCDKG@$0?0@@UBAJXZ",
+      "rva": "0x826B51B0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "get_d3d_type@?$s_gpu_storage@Tvector4d",
+      "symbol": "?get_d3d_type@?$s_gpu_storage@Tvector4d@@$0A@$0CG@$06$01$02$0BKCDKG@$0?0@@UBAJXZ",
+      "rva": "0x826B51C0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "0?$s_gpu_storage@_K$0A@$0CA@$06$00$0BA@$0BKCDGA@$04",
+      "symbol": "??0?$s_gpu_storage@_K$0A@$0CA@$06$00$0BA@$0BKCDGA@$04@@QAA@ABW4e_rasterizer_vertex_attribute@@ABK@Z",
+      "rva": "0x826B51D0",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "get_size@?$s_gpu_storage@_K$0A@$0CA@$06$00$0BA@$0BKCDGA@$04",
+      "symbol": "?get_size@?$s_gpu_storage@_K$0A@$0CA@$06$00$0BA@$0BKCDGA@$04@@UBAIXZ",
+      "rva": "0x826B5220",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "get_vertex_format@?$s_gpu_storage@_K$0A@$0CA@$06$00$0BA@$0BKCDGA@$04",
+      "symbol": "?get_vertex_format@?$s_gpu_storage@_K$0A@$0CA@$06$00$0BA@$0BKCDGA@$04@@UBAJXZ",
+      "rva": "0x826B5230",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "get_d3d_type@?$s_gpu_storage@_K$0A@$0CA@$06$00$0BA@$0BKCDGA@$04",
+      "symbol": "?get_d3d_type@?$s_gpu_storage@_K$0A@$0CA@$06$00$0BA@$0BKCDGA@$04@@UBAJXZ",
+      "rva": "0x826B5240",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "0?$s_gpu_storage@_K$0A@$0BK@$0A@$00$09$0BKCAFK@$0?0",
+      "symbol": "??0?$s_gpu_storage@_K$0A@$0BK@$0A@$00$09$0BKCAFK@$0?0@@QAA@ABW4e_rasterizer_vertex_attribute@@ABK@Z",
+      "rva": "0x826B5250",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "get_size@?$s_gpu_storage@_K$0A@$0BK@$0A@$00$09$0BKCAFK@$0?0",
+      "symbol": "?get_size@?$s_gpu_storage@_K$0A@$0BK@$0A@$00$09$0BKCAFK@$0?0@@UBAIXZ",
+      "rva": "0x826B52A0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "get_vertex_format@?$s_gpu_storage@_K$0A@$0BK@$0A@$00$09$0BKCAFK@$0?0",
+      "symbol": "?get_vertex_format@?$s_gpu_storage@_K$0A@$0BK@$0A@$00$09$0BKCAFK@$0?0@@UBAJXZ",
+      "rva": "0x826B52B0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "get_d3d_type@?$s_gpu_storage@_K$0A@$0BK@$0A@$00$09$0BKCAFK@$0?0",
+      "symbol": "?get_d3d_type@?$s_gpu_storage@_K$0A@$0BK@$0A@$00$09$0BKCAFK@$0?0@@UBAJXZ",
+      "rva": "0x826B52C0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "0?$s_gpu_storage@K$00$05$0A@$01$05$0BICIIG@$0A",
+      "symbol": "??0?$s_gpu_storage@K$00$05$0A@$01$05$0BICIIG@$0A@@@QAA@ABW4e_rasterizer_vertex_attribute@@ABK@Z",
+      "rva": "0x826B52D0",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "get_size@?$s_gpu_storage@K$00$05$0A@$01$05$0BICIIG@$0A",
+      "symbol": "?get_size@?$s_gpu_storage@K$00$05$0A@$01$05$0BICIIG@$0A@@@UBAIXZ",
+      "rva": "0x826B5320",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "get_vertex_format@?$s_gpu_storage@K$00$05$0A@$01$05$0BICIIG@$0A",
+      "symbol": "?get_vertex_format@?$s_gpu_storage@K$00$05$0A@$01$05$0BICIIG@$0A@@@UBAJXZ",
+      "rva": "0x826B5330",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "get_d3d_type@?$s_gpu_storage@K$00$05$0A@$01$05$0BICIIG@$0A",
+      "symbol": "?get_d3d_type@?$s_gpu_storage@K$00$05$0A@$01$05$0BICIIG@$0A@@@UBAJXZ",
+      "rva": "0x826B5340",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "0?$s_gpu_layout@$0BN@W4e_state@c_beam_gpu",
+      "symbol": "??0?$s_gpu_layout@$0BN@W4e_state@c_beam_gpu@@@@QAA@XZ",
+      "rva": "0x826B5350",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "initialize_layout@?$s_gpu_storage@Tvector4d",
+      "symbol": "?initialize_layout@?$s_gpu_storage@Tvector4d@@$0A@$0CG@$06$01$02$0BKCDKG@$0?0@@UAAXKK@Z",
+      "rva": "0x826B5370",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "initialize_data_buffers@?$s_gpu_storage@Tvector4d",
+      "symbol": "?initialize_data_buffers@?$s_gpu_storage@Tvector4d@@$0A@$0CG@$06$01$02$0BKCDKG@$0?0@@UAAXXZ",
+      "rva": "0x826B5470",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "fill@?$s_gpu_storage@Tvector4d",
+      "symbol": "?fill@?$s_gpu_storage@Tvector4d@@$0A@$0CG@$06$01$02$0BKCDKG@$0?0@@UAAXABU__vector4@@@Z",
+      "rva": "0x826B54E0",
+      "size_bytes": 448,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "write_lock@s_gpu_buffer_base",
+      "symbol": "?write_lock@s_gpu_buffer_base@@QAAXXZ",
+      "rva": "0x826B56A0",
+      "size_bytes": 288,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "unlock@s_gpu_buffer_base",
+      "symbol": "?unlock@s_gpu_buffer_base@@QAAXXZ",
+      "rva": "0x826B57C0",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "get_bits@s_gpu_buffer_base",
+      "symbol": "?get_bits@s_gpu_buffer_base@@QAAPAXXZ",
+      "rva": "0x826B5850",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "pack@?$s_gpu_storage@Tvector4d",
+      "symbol": "?pack@?$s_gpu_storage@Tvector4d@@$0A@$0CG@$06$01$02$0BKCDKG@$0?0@@SA?ATvector4d@@ABU__vector4@@@Z",
+      "rva": "0x826B58F8",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "IsBusy@D3DResource",
+      "symbol": "?IsBusy@D3DResource@@QAAHXZ",
+      "rva": "0x826B5958",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "fill@?$s_gpu_storage@Tvector4d",
+      "symbol": "?fill@?$s_gpu_storage@Tvector4d@@$0A@$0CG@$06$01$02$0BKCDKG@$0?0@@UAAXGABU__vector4@@@Z",
+      "rva": "0x826B5980",
+      "size_bytes": 456,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "initialize_layout@?$s_gpu_storage@_K$0A@$0CA@$06$00$0BA@$0BKCDGA@$04",
+      "symbol": "?initialize_layout@?$s_gpu_storage@_K$0A@$0CA@$06$00$0BA@$0BKCDGA@$04@@UAAXKK@Z",
+      "rva": "0x826B5B48",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "initialize_data_buffers@?$s_gpu_storage@_K$0A@$0CA@$06$00$0BA@$0BKCDGA@$04",
+      "symbol": "?initialize_data_buffers@?$s_gpu_storage@_K$0A@$0CA@$06$00$0BA@$0BKCDGA@$04@@UAAXXZ",
+      "rva": "0x826B5C48",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "fill@?$s_gpu_storage@_K$0A@$0CA@$06$00$0BA@$0BKCDGA@$04",
+      "symbol": "?fill@?$s_gpu_storage@_K$0A@$0CA@$06$00$0BA@$0BKCDGA@$04@@UAAXABU__vector4@@@Z",
+      "rva": "0x826B5CB8",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "pack@?$s_gpu_storage@_K$0A@$0CA@$06$00$0BA@$0BKCDGA@$04",
+      "symbol": "?pack@?$s_gpu_storage@_K$0A@$0CA@$06$00$0BA@$0BKCDGA@$04@@SA_KABU__vector4@@@Z",
+      "rva": "0x826B5D90",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "fill@?$s_gpu_storage@_K$0A@$0CA@$06$00$0BA@$0BKCDGA@$04",
+      "symbol": "?fill@?$s_gpu_storage@_K$0A@$0CA@$06$00$0BA@$0BKCDGA@$04@@UAAXGABU__vector4@@@Z",
+      "rva": "0x826B5DD8",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "initialize_layout@?$s_gpu_storage@_K$0A@$0BK@$0A@$00$09$0BKCAFK@$0?0",
+      "symbol": "?initialize_layout@?$s_gpu_storage@_K$0A@$0BK@$0A@$00$09$0BKCAFK@$0?0@@UAAXKK@Z",
+      "rva": "0x826B5EC0",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "initialize_data_buffers@?$s_gpu_storage@_K$0A@$0BK@$0A@$00$09$0BKCAFK@$0?0",
+      "symbol": "?initialize_data_buffers@?$s_gpu_storage@_K$0A@$0BK@$0A@$00$09$0BKCAFK@$0?0@@UAAXXZ",
+      "rva": "0x826B5FC0",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "fill@?$s_gpu_storage@_K$0A@$0BK@$0A@$00$09$0BKCAFK@$0?0",
+      "symbol": "?fill@?$s_gpu_storage@_K$0A@$0BK@$0A@$00$09$0BKCAFK@$0?0@@UAAXABU__vector4@@@Z",
+      "rva": "0x826B6030",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "pack@?$s_gpu_storage@_K$0A@$0BK@$0A@$00$09$0BKCAFK@$0?0",
+      "symbol": "?pack@?$s_gpu_storage@_K$0A@$0BK@$0A@$00$09$0BKCAFK@$0?0@@SA_KABU__vector4@@@Z",
+      "rva": "0x826B6108",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "fill@?$s_gpu_storage@_K$0A@$0BK@$0A@$00$09$0BKCAFK@$0?0",
+      "symbol": "?fill@?$s_gpu_storage@_K$0A@$0BK@$0A@$00$09$0BKCAFK@$0?0@@UAAXGABU__vector4@@@Z",
+      "rva": "0x826B6168",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "initialize_layout@?$s_gpu_storage@K$00$05$0A@$01$05$0BICIIG@$0A",
+      "symbol": "?initialize_layout@?$s_gpu_storage@K$00$05$0A@$01$05$0BICIIG@$0A@@@UAAXKK@Z",
+      "rva": "0x826B6250",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "initialize_data_buffers@?$s_gpu_storage@K$00$05$0A@$01$05$0BICIIG@$0A",
+      "symbol": "?initialize_data_buffers@?$s_gpu_storage@K$00$05$0A@$01$05$0BICIIG@$0A@@@UAAXXZ",
+      "rva": "0x826B6350",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "fill@?$s_gpu_storage@K$00$05$0A@$01$05$0BICIIG@$0A",
+      "symbol": "?fill@?$s_gpu_storage@K$00$05$0A@$01$05$0BICIIG@$0A@@@UAAXABU__vector4@@@Z",
+      "rva": "0x826B63C0",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "pack@?$s_gpu_storage@K$00$05$0A@$01$05$0BICIIG@$0A",
+      "symbol": "?pack@?$s_gpu_storage@K$00$05$0A@$01$05$0BICIIG@$0A@@@SAKABU__vector4@@@Z",
+      "rva": "0x826B6498",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "fill@?$s_gpu_storage@K$00$05$0A@$01$05$0BICIIG@$0A",
+      "symbol": "?fill@?$s_gpu_storage@K$00$05$0A@$01$05$0BICIIG@$0A@@@UAAXGABU__vector4@@@Z",
+      "rva": "0x826B6510",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "0?$s_gpu_shader_pair@Us_update_vertex_shader_constant_list@c_beam_gpu",
+      "symbol": "??0?$s_gpu_shader_pair@Us_update_vertex_shader_constant_list@c_beam_gpu@@Us_gpu_empty_constant_list@@@@QAA@W4e_explicit_shader@c_rasterizer_globals@@W4e_vertex_type@@@Z",
+      "rva": "0x826B65F8",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "0?$s_gpu_vertex_shader@Us_update_vertex_shader_constant_list@c_beam_gpu",
+      "symbol": "??0?$s_gpu_vertex_shader@Us_update_vertex_shader_constant_list@c_beam_gpu@@@@QAA@W4e_explicit_shader@c_rasterizer_globals@@W4e_vertex_type@@@Z",
+      "rva": "0x826B6648",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "0?$s_gpu_pixel_shader@Us_gpu_empty_constant_list",
+      "symbol": "??0?$s_gpu_pixel_shader@Us_gpu_empty_constant_list@@@@QAA@W4e_explicit_shader@c_rasterizer_globals@@@Z",
+      "rva": "0x826B6690",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "0?$s_gpu_shader@Us_update_vertex_shader_constant_list@c_beam_gpu",
+      "symbol": "??0?$s_gpu_shader@Us_update_vertex_shader_constant_list@c_beam_gpu@@@@QAA@W4e_explicit_shader@c_rasterizer_globals@@@Z",
+      "rva": "0x826B66C8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "0?$s_gpu_shader@Us_gpu_empty_constant_list",
+      "symbol": "??0?$s_gpu_shader@Us_gpu_empty_constant_list@@@@QAA@W4e_explicit_shader@c_rasterizer_globals@@@Z",
+      "rva": "0x826B6708",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "0?$s_gpu_constant_table@Us_update_vertex_shader_constant_list@c_beam_gpu",
+      "symbol": "??0?$s_gpu_constant_table@Us_update_vertex_shader_constant_list@c_beam_gpu@@@@QAA@XZ",
+      "rva": "0x826B6748",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "0s_gpu_constant_table_base",
+      "symbol": "??0s_gpu_constant_table_base@@QAA@PAUs_constant@0@K@Z",
+      "rva": "0x826B6780",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "0?$s_gpu_constant_table@Us_gpu_empty_constant_list",
+      "symbol": "??0?$s_gpu_constant_table@Us_gpu_empty_constant_list@@@@QAA@XZ",
+      "rva": "0x826B67B8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "0?$s_gpu_global_vertex_shader@Us_render_vertex_shader_constant_list@c_beam_gpu",
+      "symbol": "??0?$s_gpu_global_vertex_shader@Us_render_vertex_shader_constant_list@c_beam_gpu@@@@QAA@W4e_vertex_type@@@Z",
+      "rva": "0x826B67F0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "0?$s_gpu_global_shader@Us_render_vertex_shader_constant_list@c_beam_gpu",
+      "symbol": "??0?$s_gpu_global_shader@Us_render_vertex_shader_constant_list@c_beam_gpu@@@@QAA@XZ",
+      "rva": "0x826B6830",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "0?$s_gpu_constant_table@Us_render_vertex_shader_constant_list@c_beam_gpu",
+      "symbol": "??0?$s_gpu_constant_table@Us_render_vertex_shader_constant_list@c_beam_gpu@@@@QAA@XZ",
+      "rva": "0x826B6870",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "1?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_x_data_array_manager@c_beam_gpu",
+      "symbol": "??1?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_x_data_array_manager@c_beam_gpu@@CAXPAX@Z@@QAA@XZ",
+      "rva": "0x826B68A8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "1?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_x_data_array_manager@s_row@c_beam_gpu",
+      "symbol": "??1?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_x_data_array_manager@s_row@c_beam_gpu@@SAXPAX@Z@@QAA@XZ",
+      "rva": "0x826B68C0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "1?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_x_gamestate_storage_manager@c_beam_gpu",
+      "symbol": "??1?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_x_gamestate_storage_manager@c_beam_gpu@@CAXPAX@Z@@QAA@XZ",
+      "rva": "0x826B68D8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "__Ek_longer_than_instant_event_duration",
+      "symbol": "??__Ek_longer_than_instant_event_duration@@YAXXZ",
+      "rva": "0x84E89B30",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "__E?x_data_array_manager@c_beam_gpu",
+      "symbol": "??__E?x_data_array_manager@c_beam_gpu@@0V?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_x_data_array_manager@c_beam_gpu@@CAXPAX@Z@@A@@YAXXZ",
+      "rva": "0x84E89B60",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "__E?x_data_array_manager@s_row@c_beam_gpu",
+      "symbol": "??__E?x_data_array_manager@s_row@c_beam_gpu@@2V?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_x_data_array_manager@s_row@c_beam_gpu@@SAXPAX@Z@@A@@YAXXZ",
+      "rva": "0x84E89B98",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "__E?x_gamestate_storage_manager@c_beam_gpu",
+      "symbol": "??__E?x_gamestate_storage_manager@c_beam_gpu@@0V?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_x_gamestate_storage_manager@c_beam_gpu@@CAXPAX@Z@@A@@YAXXZ",
+      "rva": "0x84E89BD0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "__E?x_overall_storage@c_beam_gpu",
+      "symbol": "??__E?x_overall_storage@c_beam_gpu@@0U?$s_gpu_buffer@$0BN@$0BA@$0KA@@@A@@YAXXZ",
+      "rva": "0x84E89C08",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "__E?x_layout@c_beam_gpu",
+      "symbol": "??__E?x_layout@c_beam_gpu@@0Us_layout@1@A@@YAXXZ",
+      "rva": "0x84E89C30",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "__E?x_update_shader_pair@c_beam_gpu",
+      "symbol": "??__E?x_update_shader_pair@c_beam_gpu@@0U?$s_gpu_shader_pair@Us_update_vertex_shader_constant_list@c_beam_gpu@@Us_gpu_empty_constant_list@@@@A@@YAXXZ",
+      "rva": "0x84E89C58",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "__E?x_render_vertex_shader@c_beam_gpu",
+      "symbol": "??__E?x_render_vertex_shader@c_beam_gpu@@0U?$s_gpu_global_vertex_shader@Us_render_vertex_shader_constant_list@c_beam_gpu@@@@A@@YAXXZ",
+      "rva": "0x84E89C88",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "__F?x_data_array_manager@c_beam_gpu",
+      "symbol": "??__F?x_data_array_manager@c_beam_gpu@@0V?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_x_data_array_manager@c_beam_gpu@@CAXPAX@Z@@A@@YAXXZ",
+      "rva": "0x8517D4F8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "__F?x_data_array_manager@s_row@c_beam_gpu",
+      "symbol": "??__F?x_data_array_manager@s_row@c_beam_gpu@@2V?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_x_data_array_manager@s_row@c_beam_gpu@@SAXPAX@Z@@A@@YAXXZ",
+      "rva": "0x8517D520",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    },
+    {
+      "name": "__F?x_gamestate_storage_manager@c_beam_gpu",
+      "symbol": "??__F?x_gamestate_storage_manager@c_beam_gpu@@0V?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_x_gamestate_storage_manager@c_beam_gpu@@CAXPAX@Z@@A@@YAXXZ",
+      "rva": "0x8517D548",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/gpu_particle/beam_gpu.cpp"
+    }
+  ]
+}

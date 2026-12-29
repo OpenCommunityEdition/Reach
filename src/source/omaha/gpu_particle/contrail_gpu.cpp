@@ -61,24 +61,6 @@ inline c_contrail_definition const * c_contrail::get_definition(void) const
     return system_definition->get_contrail_definition(m_definition_block_index);
 }
 
-template<typename t_owner>
-c_render_section_scope<t_owner>::c_render_section_scope(t_owner const * owner)
-{
-    if (render_debug_pix_events)
-    {
-        PIXBeginNamedEvent(g_rasterizer_profile_pix_colors[0], owner->get_profile_name());
-    }
-}
-
-template<typename t_owner>
-c_render_section_scope<t_owner>::~c_render_section_scope(void)
-{
-    if (render_debug_pix_events)
-    {
-        PIXEndNamedEvent();
-    }
-}
-
 template<typename t_datum>
 void data_dump(s_data_array const * data, char const * prefix, e_event_level level);
 

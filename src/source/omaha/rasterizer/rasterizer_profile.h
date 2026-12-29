@@ -154,4 +154,43 @@ extern unsigned long g_rasterizer_profile_pix_colors[k_rasterizer_profile_elemen
         PIXEndNamedEvent(); \
     }
 
+
+class c_profile_render_section_scope
+{
+public:
+    c_profile_render_section_scope(char const * name, e_rasterizer_profile_elements element)
+        : m_element(element)
+    {
+        RASTERIZER_PIX_BEGIN_EVENT(g_rasterizer_profile_pix_colors[m_element], name);
+        rasterizer_profile_start_element_timer(m_element);
+    }
+    ~c_profile_render_section_scope(void)
+    {
+        rasterizer_profile_stop_element_timer(m_element);
+        RASTERIZER_PIX_END_EVENT();
+    }
+private:
+    e_rasterizer_profile_elements m_element;
+};
+
+template<typename t_owner>
+class c_render_section_scope
+{
+public:
+    c_render_section_scope(t_owner const * owner)
+    {
+        if (render_debug_pix_events)
+        {
+            PIXBeginNamedEvent(g_rasterizer_profile_pix_colors[0], owner->get_profile_name());
+        }
+    }
+    ~c_render_section_scope(void)
+    {
+        if (render_debug_pix_events)
+        {
+            PIXEndNamedEvent();
+        }
+    }
+};
+
 #endif // __RASTERIZER_PROFILE_H__

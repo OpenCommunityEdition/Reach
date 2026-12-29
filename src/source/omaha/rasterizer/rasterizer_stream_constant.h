@@ -4,6 +4,8 @@
 
 /* ---------- headers */
 
+#include "omaha\math\real_math.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -27,6 +29,7 @@ public:
         GPUSURFACENUMBER number,
         GPUCOLORFORMAT format,
         GPUENDIAN128 endian);
+    vector4d m_data;
 };
 
 #endif // __RASTERIZER_STREAM_CONSTANT_H__

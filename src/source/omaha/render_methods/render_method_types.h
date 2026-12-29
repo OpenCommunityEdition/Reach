@@ -52,6 +52,10 @@ public:
     short get_category_count(void) const;
     s_render_method_definition_category const *get_category(short category_index) const;
     bool use_automatic_macros(void) const;
+    s_tag_reference const * get_shared_vertex_shader_reference(void) const
+    {
+        return reinterpret_cast<s_tag_reference const *>(reinterpret_cast<unsigned char const *>(this) + 0x44);
+    }
 };
 
 struct s_render_method_postprocess_definition
@@ -289,6 +293,11 @@ void render_method_shader_set_color_parameter(s_render_method_parameter *, long,
 /* ---------- globals */
 
 /* ---------- public code */
+
+inline c_render_method_definition const *c_render_method_definition::get(long index)
+{
+    return static_cast<c_render_method_definition const *>(tag_get('rmdf', index));
+}
 
 #endif // __RENDER_METHOD_TYPES_H__
 

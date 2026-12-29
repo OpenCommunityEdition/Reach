@@ -38,7 +38,19 @@ public:
         s_tag_reference pixel_shader;
     };
 
+    enum e_explicit_shader
+    {
+        _shader_contrail_spawn = 43,
+        _shader_contrail_update = 44,
+        _shader_particle_spawn = 45,
+        _shader_particle_update = 46,
+        _shader_beam_update = 69,
+        _shader_debug_beam = 157,
+    };
+
     s_explicit_shader const * get_explicit_shaders(long shader_index) const;
+    s_tag_reference const * get_explicit_vertex_shader_ref(long shader_index) const;
+    s_tag_reference const * get_explicit_pixel_shader_ref(long shader_index) const;
     static char const * get_explicit_shader_name(long shader_index);
     static bool rasterizer_globals_postprocess(long tag_index, bool new_tag);
 

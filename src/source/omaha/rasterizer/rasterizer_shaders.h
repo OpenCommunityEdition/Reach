@@ -6,6 +6,7 @@
 
 #include "omaha\math\real_math.h"
 #include "omaha\rasterizer\rasterizer_primitives.h"
+#include "core\corelib\cseries\cseries_asserts.h"
 
 /* ---------- constants */
 
@@ -64,6 +65,10 @@ enum e_entry_point
 
 class c_rasterizer_vertex_buffer;
 class c_rasterizer_pixel_shader;
+class c_rasterizer_vertex_shader;
+class c_rasterizer_compiled_vertex_shader;
+class c_rasterizer_constant_table_definition;
+class c_rasterizer_stream_constant;
 union vector4d;
 
 class c_rasterizer_shaders
@@ -86,6 +91,13 @@ public:
     static void set_stream(class c_rasterizer_stream_constant * stream, c_rasterizer_vertex_buffer * buffer, unsigned long offset_in_bytes, GPUSURFACESWAP swap, GPUSURFACENUMBER number, GPUCOLORFORMAT format, GPUENDIAN128 endian);
     static bool begin_export(long export_index, c_rasterizer_vertex_buffer * buffer);
     static bool end_export(long export_index, c_rasterizer_vertex_buffer * buffer);
+    static void own_vertex_shader_constants(long start_register, long count);
+    static void disown_vertex_shader_constants(long start_register, long count);
+    static void own_pixel_shader_constants(long start_register, long count);
+    static void disown_pixel_shader_constants(long start_register, long count);
+    static void begin_pixel_shader_constant(long start_register, long vector_count, vector4d ** constant_address);
+    static void end_pixel_shader_constant(void);
+    static c_rasterizer_constant_table_definition const * get_shader_constant_table(c_rasterizer_pixel_shader const * shader, e_platform platform, e_entry_point entry_point, long a4);
     static bool set_explicit_pixel_shader(long shader_index, e_entry_point entry_point);
     static e_gpr_allocation get_gprs_allocation(s_gpr_allocation * allocation);
     static e_gpr_allocation set_gprs_allocation(e_gpr_allocation allocation);
@@ -100,6 +112,52 @@ public:
 
 /* ---------- globals */
 
+extern bool g_own_shader_constants;
+
 /* ---------- public code */
+
+
+#pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+#undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\rasterizer\\rasterizer_shaders.h"
+
+inline void c_rasterizer_shaders::own_vertex_shader_constants(long start_register, long count)
+{
+    assert_tag_debug_untracked_jul_11_2011(233, c_rasterizer::get_device());
+    c_rasterizer::get_device()->GpuOwnVertexShaderConstantF(start_register, count);
+}
+
+inline void c_rasterizer_shaders::disown_vertex_shader_constants(long start_register, long count)
+{
+    assert_tag_debug_untracked_jul_11_2011(239, c_rasterizer::get_device());
+    c_rasterizer::get_device()->GpuDisownVertexShaderConstantF(start_register, count);
+}
+
+inline void c_rasterizer_shaders::own_pixel_shader_constants(long start_register, long count)
+{
+    assert_tag_debug_untracked_jul_11_2011(264, c_rasterizer::get_device());
+    c_rasterizer::get_device()->GpuOwnPixelShaderConstantF(start_register, count);
+}
+
+inline void c_rasterizer_shaders::disown_pixel_shader_constants(long start_register, long count)
+{
+    assert_tag_debug_untracked_jul_11_2011(270, c_rasterizer::get_device());
+    c_rasterizer::get_device()->GpuDisownPixelShaderConstantF(start_register, count);
+}
+
+inline void c_rasterizer_shaders::begin_pixel_shader_constant(long start_register, long vector_count, vector4d ** constant_address)
+{
+    assert_tag_debug_untracked_jul_11_2011(276, c_rasterizer::get_device());
+    c_rasterizer::get_device()->GpuBeginPixelShaderConstantF4(start_register, reinterpret_cast<XMVECTOR **>(constant_address), vector_count);
+    assert_tag_debug_untracked_jul_11_2011(278, constant_address);
+}
+
+inline void c_rasterizer_shaders::end_pixel_shader_constant(void)
+{
+    assert_tag_debug_untracked_jul_11_2011(283, c_rasterizer::get_device());
+    c_rasterizer::get_device()->GpuEndPixelShaderConstantF4();
+}
+
+#pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
 
 #endif // __RASTERIZER_SHADERS_H__

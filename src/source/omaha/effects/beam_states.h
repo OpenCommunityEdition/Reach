@@ -1,6 +1,8 @@
 #ifndef __BEAM_STATES_H__
 #define __BEAM_STATES_H__
 #pragma once
+#include "core\corelib\cseries\cseries_asserts.h"
+#include "core\corelib\cseries\cseries_macros.h"
 
 /* ---------- headers */
 
@@ -75,5 +77,28 @@ private:
 /* ---------- globals */
 
 /* ---------- public code */
+
+
+#pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+#undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "c:\\sd\\reach\\publishing\\main\\shared\\engine\\source\\omaha\\effects\\beam_states.h"
+
+inline c_beam_states::c_beam_states(void)
+    : m_beam_system(NULL)
+    , m_beam_location(NULL)
+    , m_beam(NULL)
+    , m_valid_states(FLAG(_invalid))
+    , m_used_states(x_force_used_states)
+{
+    m_state_values[_invalid] = 0.0f;
+}
+
+inline float c_beam_states::get_state_value(long state_index) const
+{
+    vassert_tag_debug_untracked_jul_11_2011(86, TEST_BIT(m_valid_states, state_index), "Tried to query a beam state which has not been calculated.");
+    return m_state_values[state_index];
+}
+
+#pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
 
 #endif // __BEAM_STATES_H__

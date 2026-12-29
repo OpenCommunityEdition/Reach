@@ -15,13 +15,6 @@
 /* ---------- definitions */
 
 struct s_data_array;
-class c_render_method
-{
-};
-
-class c_render_method_shader_contrail : public c_render_method
-{
-};
 
 struct s_render_time
 {
@@ -232,21 +225,6 @@ private:
     float m_state_values[k_total_count];
     unsigned long m_valid_states;
     unsigned long m_used_states;
-};
-
-class c_profile_render_section_scope
-{
-public:
-    c_profile_render_section_scope(char const * name, e_rasterizer_profile_elements element);
-    ~c_profile_render_section_scope(void);
-};
-
-template<typename t_owner>
-class c_render_section_scope
-{
-public:
-    c_render_section_scope(t_owner const * owner);
-    ~c_render_section_scope(void);
 };
 
 class c_contrail_gpu

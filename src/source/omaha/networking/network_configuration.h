@@ -1297,6 +1297,12 @@ struct s_network_configuration_strings
 
 struct s_network_configuration
 {
+    enum
+    {
+        k_chunk_type = 'netc',
+        k_chunk_major_version = 241,
+    };
+
     s_network_configuration_header header; // 0x0000
     s_host_selection_configuration host_selection; // 0x000C
     s_network_configuration_sub_0470_group sub_0470_group;

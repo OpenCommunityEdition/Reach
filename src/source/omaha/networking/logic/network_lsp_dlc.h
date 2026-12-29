@@ -38,6 +38,7 @@ struct s_network_lsp_dlc_map
 extern bool network_lsp_dlc_initialize(void);
 extern void network_lsp_dlc_dispose(void);
 extern void network_lsp_dlc_update(void);
+extern bool network_lsp_dlc_notify_changed(void);
 extern bool network_lsp_dlc_map_manifest_ready(void);
 extern long network_lsp_dlc_get_manifest_map_pack_count(void);
 extern bool network_lsp_dlc_get_manifest_map_pack_data(long map_pack_index, s_network_lsp_dlc_map_pack * out_map_pack);

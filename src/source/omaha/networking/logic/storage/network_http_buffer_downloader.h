@@ -65,6 +65,7 @@ public:
     void reset(void);
     void update(void);
     e_download_status get_data(char const ** out_data, long * out_data_length);
+    long get_attempt_index(void) const;
 
 private:
     unsigned char m_data[0x68C];
@@ -91,6 +92,8 @@ public:
     bool set_url(c_downloader_url const * url);
     e_download_status get_download_status(void) const;
     void update(void);
+    void reset(void);
+    long get_attempt_index(void) const;
     e_download_status get_data(t_type const ** out_data, long * out_data_length);
 
 private:
@@ -164,6 +167,23 @@ template<typename t_type>
 bool c_http_blf_simple_downloader<t_type>::set_url(c_downloader_url const * url)
 {
     return m_downloader.set_url(url);
+}
+
+inline long c_http_buffer_downloader::get_attempt_index(void) const
+{
+    return *reinterpret_cast<long const *>(m_data + 0x688);
+}
+
+template<typename t_type>
+void c_http_blf_simple_downloader<t_type>::reset(void)
+{
+    m_downloader.reset();
+}
+
+template<typename t_type>
+long c_http_blf_simple_downloader<t_type>::get_attempt_index(void) const
+{
+    return m_downloader.get_attempt_index();
 }
 
 template<typename t_type>

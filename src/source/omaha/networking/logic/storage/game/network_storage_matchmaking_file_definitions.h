@@ -129,6 +129,11 @@ struct s_hopper_query_latency_desirability_configuration
 
 struct s_hopper_query_configuration
 {
+    s_hopper_query_configuration(void)
+    {
+        memset(this, 0, sizeof(*this));
+    }
+
     union
     {
         unsigned long unknown0;
@@ -196,7 +201,21 @@ struct s_hopper_jackpot_configuration
     long maximum; // 0x8
 };
 
-struct s_hopper_voting_configuration;
+struct s_hopper_voting_configuration
+{
+    s_hopper_voting_configuration(void)
+    {
+        memset(this, 0, sizeof(*this));
+    }
+
+    long number_of_displayed_voting_categories; // 0x0
+    long number_of_votes_per_peer; // 0x4
+    long number_of_allowed_voting_rounds; // 0x8
+    long number_of_allowed_veto_rounds; // 0xC
+    long number_of_allowed_load_failures; // 0x10
+    long voting_time_seconds; // 0x14
+    c_flags<e_hopper_voting_configuration_flags, unsigned char, 3> flags; // 0x18
+};
 extern e_multiplayer_team operator++(e_multiplayer_team & value, int);
 
 struct s_hopper_universal_configuration
@@ -237,13 +256,7 @@ struct s_hopper_universal_configuration
     long hopper_access_bit; // 0x80
     long account_type_access; // 0x84
     unsigned char padding88[0x10];
-    unsigned long unknown98;
-    unsigned long unknown9C;
-    unsigned long unknownA0;
-    unsigned long unknownA4;
-    unsigned long unknownA8;
-    unsigned long unknownAC;
-    unsigned char paddingB0[4];
+    s_hopper_voting_configuration voting_configuration; // 0x98
     bool is_hopper_ranked; // 0xB4
     bool arbitrated; // 0xB5
     unsigned char paddingB6[1];
@@ -301,7 +314,7 @@ struct s_hopper_universal_configuration
     unsigned char padding12D[3];
     long unknown130;
     s_static_array<s_hopper_query_configuration, 4> queries; // 0x134 (592B -> 0x384)
-    c_enum_no_init<e_hopper_game_type, unsigned char, _hopper_game_type_none, k_hopper_game_type_count> games_game_type; // 0x384
+    c_enum<e_hopper_game_type, unsigned char, _hopper_game_type_none, k_hopper_game_type_count> games_game_type; // 0x384
     unsigned char padding385[3];
     union
     {
@@ -611,6 +624,12 @@ struct s_hopper_category
 
 struct s_hopper_configuration_table
 {
+    enum
+    {
+        k_chunk_type = 'mhcf',
+        k_chunk_major_version = 27,
+    };
+
     s_hopper_configuration_table(void);
 
     unsigned long unknown0;
@@ -629,6 +648,12 @@ struct s_game_hopper_description
 
 struct s_game_hopper_description_table
 {
+    enum
+    {
+        k_chunk_type = 'mhdf',
+        k_chunk_major_version = 3,
+    };
+
     long hopper_description_count; // 0x0
     s_game_hopper_description hopper_descriptions[k_hopper_description_count]; // 0x4
 }; // 16900B
@@ -693,22 +718,6 @@ struct s_game_set
 
     long game_entry_count; // 0x0
     s_game_set_entry entries[k_game_set_entry_count]; // 0x4 (54272B -> 0xD404)
-};
-
-struct s_hopper_voting_configuration
-{
-    s_hopper_voting_configuration(void)
-    {
-        memset(this, 0, sizeof(*this));
-    }
-
-    long number_of_displayed_voting_categories; // 0x0
-    long number_of_votes_per_peer; // 0x4
-    long number_of_allowed_voting_rounds; // 0x8
-    long number_of_allowed_veto_rounds; // 0xC
-    long number_of_allowed_load_failures; // 0x10
-    long voting_time_seconds; // 0x14
-    c_flags<e_hopper_voting_configuration_flags, unsigned char, 3> flags; // 0x18
 };
 
 class c_bitstream;

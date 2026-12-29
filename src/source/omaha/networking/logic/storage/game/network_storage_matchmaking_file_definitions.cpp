@@ -596,12 +596,12 @@ void multiplayer_game_hopper_byte_swap_BE(
         BSWAP_IN_PLACE(universal->unknown7C);
         BSWAP_IN_PLACE(universal->hopper_access_bit);
         BSWAP_IN_PLACE(universal->account_type_access);
-        BSWAP_IN_PLACE(universal->unknown98);
-        BSWAP_IN_PLACE(universal->unknown9C);
-        BSWAP_IN_PLACE(universal->unknownA0);
-        BSWAP_IN_PLACE(universal->unknownA4);
-        BSWAP_IN_PLACE(universal->unknownA8);
-        BSWAP_IN_PLACE(universal->unknownAC);
+        BSWAP_IN_PLACE(universal->voting_configuration.number_of_displayed_voting_categories);
+        BSWAP_IN_PLACE(universal->voting_configuration.number_of_votes_per_peer);
+        BSWAP_IN_PLACE(universal->voting_configuration.number_of_allowed_voting_rounds);
+        BSWAP_IN_PLACE(universal->voting_configuration.number_of_allowed_veto_rounds);
+        BSWAP_IN_PLACE(universal->voting_configuration.number_of_allowed_load_failures);
+        BSWAP_IN_PLACE(universal->voting_configuration.voting_time_seconds);
         BSWAP_IN_PLACE(universal->arena_season_start);
         BSWAP_IN_PLACE(universal->arena_season_end);
         BSWAP_IN_PLACE(universal->unknownC8);

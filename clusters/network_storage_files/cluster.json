@@ -1,0 +1,2740 @@
+{
+  "cluster": "network_storage_files",
+  "description": "source/omaha/networking/logic/storage/network_storage_files.cpp (389 functions, 38,912B .text)",
+  "tus": [
+    "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/networking/logic/network_banhammer.h",
+    "src/source/omaha/networking/logic/network_lsp_dlc.h",
+    "src/source/omaha/networking/logic/storage/game/network_storage_matchmaking_file_definitions.h",
+    "src/source/omaha/networking/logic/storage/network_http_buffer_downloader.h",
+    "src/source/omaha/networking/logic/storage/network_storage_files.h",
+    "src/source/omaha/networking/network_configuration.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_network_storage_file_base",
+      "symbol": "??0c_network_storage_file_base@@QAA@XZ",
+      "rva": "0x8292A310",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "initialize_title_file@c_network_storage_file_base",
+      "symbol": "?initialize_title_file@c_network_storage_file_base@@QAAXPBDP6AXPAVc_downloader_url@@@ZW4e_network_storage_file_update_permission@@KKP6A_NXZ@Z",
+      "rva": "0x8292A3B8",
+      "size_bytes": 312,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "initialize_user_file@c_network_storage_file_base",
+      "symbol": "?initialize_user_file@c_network_storage_file_base@@QAAXPBDP6AXPAVc_downloader_url@@_K@ZW4e_network_storage_file_update_permission@@KK@Z",
+      "rva": "0x8292A4F0",
+      "size_bytes": 296,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "initialize_machine_file@c_network_storage_file_base",
+      "symbol": "?initialize_machine_file@c_network_storage_file_base@@QAAXPBDP6AXPAVc_downloader_url@@_K@ZW4e_network_storage_file_update_permission@@KK@Z",
+      "rva": "0x8292A618",
+      "size_bytes": 296,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "set_force_refresh_time_threshold_ms@c_network_storage_file_base",
+      "symbol": "?set_force_refresh_time_threshold_ms@c_network_storage_file_base@@QAAXK@Z",
+      "rva": "0x8292A740",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "set_force_fail_staleness_time_threshold_ms@c_network_storage_file_base",
+      "symbol": "?set_force_fail_staleness_time_threshold_ms@c_network_storage_file_base@@QAAXK@Z",
+      "rva": "0x8292A758",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "reset@c_network_storage_file_base",
+      "symbol": "?reset@c_network_storage_file_base@@QAAXXZ",
+      "rva": "0x8292A770",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "set_forced_download_pending@c_network_storage_file_base",
+      "symbol": "?set_forced_download_pending@c_network_storage_file_base@@QAAX_N@Z",
+      "rva": "0x8292A7B0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "update@c_network_storage_file_base",
+      "symbol": "?update@c_network_storage_file_base@@QAAX_KPBVc_downloader_url@@@Z",
+      "rva": "0x8292A7E8",
+      "size_bytes": 2336,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "get_description@c_network_storage_file_base",
+      "symbol": "?get_description@c_network_storage_file_base@@QBAPBDXZ",
+      "rva": "0x8292B108",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "network_time_get",
+      "symbol": "?network_time_get@@YAKXZ",
+      "rva": "0x8292B138",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "network_time_get_exact",
+      "symbol": "?network_time_get_exact@@YAKXZ",
+      "rva": "0x8292B188",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "network_time_since",
+      "symbol": "?network_time_since@@YAJK@Z",
+      "rva": "0x8292B1A8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "network_time_difference_msec",
+      "symbol": "?network_time_difference_msec@@YAJKK@Z",
+      "rva": "0x8292B1D8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "can_start@c_network_storage_file_base",
+      "symbol": "?can_start@c_network_storage_file_base@@QBA_NXZ",
+      "rva": "0x8292B1F0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "build_title_url@c_network_storage_file_base",
+      "symbol": "?build_title_url@c_network_storage_file_base@@QBAXPAVc_downloader_url@@@Z",
+      "rva": "0x8292B258",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "get_type@c_network_storage_file_base",
+      "symbol": "?get_type@c_network_storage_file_base@@QBA?AW4e_network_storage_file_type@@XZ",
+      "rva": "0x8292B2E0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "build_machine_url@c_network_storage_file_base",
+      "symbol": "?build_machine_url@c_network_storage_file_base@@QBAX_KPAVc_downloader_url@@@Z",
+      "rva": "0x8292B2F0",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "build_user_url@c_network_storage_file_base",
+      "symbol": "?build_user_url@c_network_storage_file_base@@QBAX_KPAVc_downloader_url@@@Z",
+      "rva": "0x8292B380",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "get_time_milliseconds_since_last_successful_download@c_network_storage_file_base",
+      "symbol": "?get_time_milliseconds_since_last_successful_download@c_network_storage_file_base@@QBAKXZ",
+      "rva": "0x8292B410",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "reset_internal@c_network_storage_file_base",
+      "symbol": "?reset_internal@c_network_storage_file_base@@AAAXXZ",
+      "rva": "0x8292B490",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "initialize@c_network_storage_title_files",
+      "symbol": "?initialize@c_network_storage_title_files@@QAAXXZ",
+      "rva": "0x8292B4E0",
+      "size_bytes": 1200,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "update@c_network_storage_title_files",
+      "symbol": "?update@c_network_storage_title_files@@QAAXXZ",
+      "rva": "0x8292B990",
+      "size_bytes": 328,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "initialize@c_network_storage_machine_files",
+      "symbol": "?initialize@c_network_storage_machine_files@@QAAXXZ",
+      "rva": "0x8292BAD8",
+      "size_bytes": 296,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "update@c_network_storage_machine_files",
+      "symbol": "?update@c_network_storage_machine_files@@QAAXXZ",
+      "rva": "0x8292BC00",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "initialize@c_network_storage_user_files",
+      "symbol": "?initialize@c_network_storage_user_files@@QAAXXZ",
+      "rva": "0x8292BC78",
+      "size_bytes": 432,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "update@c_network_storage_user_files",
+      "symbol": "?update@c_network_storage_user_files@@QAAXXZ",
+      "rva": "0x8292BE28",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "network_storage_files_initialize",
+      "symbol": "?network_storage_files_initialize@@YAXXZ",
+      "rva": "0x8292BEB0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "network_storage_files_dispose",
+      "symbol": "?network_storage_files_dispose@@YAXXZ",
+      "rva": "0x8292BED8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "network_storage_files_update",
+      "symbol": "?network_storage_files_update@@YAXXZ",
+      "rva": "0x8292BEF8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "network_storage_files_get_title_files",
+      "symbol": "?network_storage_files_get_title_files@@YAPAUs_network_storage_title_files@@XZ",
+      "rva": "0x8292BF30",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "network_storage_files_get_machine_files",
+      "symbol": "?network_storage_files_get_machine_files@@YAPAUs_network_storage_machine_files@@XZ",
+      "rva": "0x8292BF48",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "network_storage_files_get_user_files",
+      "symbol": "?network_storage_files_get_user_files@@YAPAUs_network_storage_user_files@@_K@Z",
+      "rva": "0x8292BF60",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "network_storage_files_display_file_names",
+      "symbol": "?network_storage_files_display_file_names@@YAXXZ",
+      "rva": "0x8292C040",
+      "size_bytes": 944,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "network_storage_files_force_download",
+      "symbol": "?network_storage_files_force_download@@YAXPBD@Z",
+      "rva": "0x8292C3F0",
+      "size_bytes": 848,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "network_storage_files_notify_machine_file_requires_download",
+      "symbol": "?network_storage_files_notify_machine_file_requires_download@@YAXXZ",
+      "rva": "0x8292C740",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "network_storage_files_notify_user_file_requires_download",
+      "symbol": "?network_storage_files_notify_user_file_requires_download@@YAXW4e_controller_index@@@Z",
+      "rva": "0x8292C7F8",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "create_configuration_file",
+      "symbol": "?create_configuration_file@@YA_NPBDPBXJ@Z",
+      "rva": "0x8292C960",
+      "size_bytes": 664,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "network_storage_files_initialize_user_files",
+      "symbol": "?network_storage_files_initialize_user_files@@YAXXZ",
+      "rva": "0x8292CBF8",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "network_storage_files_dispose_user_files",
+      "symbol": "?network_storage_files_dispose_user_files@@YAXXZ",
+      "rva": "0x8292CC48",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "network_storage_files_initialize_user",
+      "symbol": "?network_storage_files_initialize_user@@YAXW4e_controller_index@@@Z",
+      "rva": "0x8292CC68",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "network_storage_files_reset_user",
+      "symbol": "?network_storage_files_reset_user@@YAXW4e_controller_index@@@Z",
+      "rva": "0x8292CCB0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "network_storage_files_initialize_machine_files",
+      "symbol": "?network_storage_files_initialize_machine_files@@YAXXZ",
+      "rva": "0x8292CD38",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "network_storage_files_initialize_machine",
+      "symbol": "?network_storage_files_initialize_machine@@YAXXZ",
+      "rva": "0x8292CD58",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "network_storage_files_reset_machine",
+      "symbol": "?network_storage_files_reset_machine@@YAXXZ",
+      "rva": "0x8292CD90",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "network_storage_files_initialize_title_files",
+      "symbol": "?network_storage_files_initialize_title_files@@YAXXZ",
+      "rva": "0x8292CE20",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "network_storage_files_update_user_files",
+      "symbol": "?network_storage_files_update_user_files@@YAXXZ",
+      "rva": "0x8292CE50",
+      "size_bytes": 344,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "controller_should_be_monitored@c_network_storage_files_controller_monitor",
+      "symbol": "?controller_should_be_monitored@c_network_storage_files_controller_monitor@@UAA_NW4e_controller_index@@V?$c_flags@W4e_controller_monitor_flags@@E$02Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x8292CFA8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "handle_controller_sign_in@c_network_storage_files_controller_monitor",
+      "symbol": "?handle_controller_sign_in@c_network_storage_files_controller_monitor@@UAAXW4e_controller_index@@@Z",
+      "rva": "0x8292D030",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "handle_controller_sign_out@c_network_storage_files_controller_monitor",
+      "symbol": "?handle_controller_sign_out@c_network_storage_files_controller_monitor@@UAAXW4e_controller_index@@@Z",
+      "rva": "0x8292D0C8",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "network_storage_files_register_online_user_notification",
+      "symbol": "?network_storage_files_register_online_user_notification@@YAXXZ",
+      "rva": "0x8292D168",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "0c_network_storage_files_controller_monitor",
+      "symbol": "??0c_network_storage_files_controller_monitor@@QAA@XZ",
+      "rva": "0x8292D1C8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "network_storage_files_unregister_online_user_notification",
+      "symbol": "?network_storage_files_unregister_online_user_notification@@YAXXZ",
+      "rva": "0x8292D208",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "network_storage_files_update_machine_files",
+      "symbol": "?network_storage_files_update_machine_files@@YAXXZ",
+      "rva": "0x8292D280",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "network_storage_files_update_machine",
+      "symbol": "?network_storage_files_update_machine@@YAXXZ",
+      "rva": "0x8292D3B0",
+      "size_bytes": 320,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "network_storage_files_update_title_files",
+      "symbol": "?network_storage_files_update_title_files@@YAXXZ",
+      "rva": "0x8292D4F0",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "network_storage_files_can_start_map_manifest",
+      "symbol": "?network_storage_files_can_start_map_manifest@@YA_NXZ",
+      "rva": "0x8292D5F8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "get@c_network_storage_file_online_file_manifest",
+      "symbol": "?get@c_network_storage_file_online_file_manifest@@QBAPBUs_online_file_manifest_runtime@@XZ",
+      "rva": "0x8292D630",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "data_make_valid@c_network_storage_file_online_file_manifest",
+      "symbol": "?data_make_valid@c_network_storage_file_online_file_manifest@@MAA_N_N@Z",
+      "rva": "0x8292D6B0",
+      "size_bytes": 288,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "get_data@?$c_http_blf_simple_downloader@Us_online_file_manifest",
+      "symbol": "?get_data@?$c_http_blf_simple_downloader@Us_online_file_manifest@@@@QAA?AW4e_download_status@@PAPBUs_online_file_manifest@@PAJ@Z",
+      "rva": "0x8292D7D0",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "get_count@?$s_static_array@PAVc_network_storage_file_base",
+      "symbol": "?get_count@?$s_static_array@PAVc_network_storage_file_base@@$07@@SAJXZ",
+      "rva": "0x8292D8C0",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "set_all@?$s_static_array@PAVc_network_storage_file_base",
+      "symbol": "?set_all@?$s_static_array@PAVc_network_storage_file_base@@$07@@QAAXABQAVc_network_storage_file_base@@@Z",
+      "rva": "0x8292D8C8",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "get_count@?$s_static_array@PAVc_network_storage_file_base",
+      "symbol": "?get_count@?$s_static_array@PAVc_network_storage_file_base@@$00@@SAJXZ",
+      "rva": "0x8292D918",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "set_all@?$s_static_array@PAVc_network_storage_file_base",
+      "symbol": "?set_all@?$s_static_array@PAVc_network_storage_file_base@@$00@@QAAXABQAVc_network_storage_file_base@@@Z",
+      "rva": "0x8292D920",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "get_count@?$s_static_array@PAVc_network_storage_file_base",
+      "symbol": "?get_count@?$s_static_array@PAVc_network_storage_file_base@@$01@@SAJXZ",
+      "rva": "0x8292D970",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "set_all@?$s_static_array@PAVc_network_storage_file_base",
+      "symbol": "?set_all@?$s_static_array@PAVc_network_storage_file_base@@$01@@QAAXABQAVc_network_storage_file_base@@@Z",
+      "rva": "0x8292D978",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "clear@?$c_flags_no_init@W4e_network_storage_file_flags",
+      "symbol": "?clear@?$c_flags_no_init@W4e_network_storage_file_flags@@E$02Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x8292D9C8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "test@?$c_flags_no_init@W4e_network_storage_file_flags",
+      "symbol": "?test@?$c_flags_no_init@W4e_network_storage_file_flags@@E$02Us_default_enum_string_resolver@@@@QBA_NW4e_network_storage_file_flags@@@Z",
+      "rva": "0x8292D9E0",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "set@?$c_flags_no_init@W4e_network_storage_file_flags",
+      "symbol": "?set@?$c_flags_no_init@W4e_network_storage_file_flags@@E$02Us_default_enum_string_resolver@@@@QAAXW4e_network_storage_file_flags@@_N@Z",
+      "rva": "0x8292DA98",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "0?$c_flags@W4e_network_storage_file_flags",
+      "symbol": "??0?$c_flags@W4e_network_storage_file_flags@@E$02Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x8292DB70",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "clear@?$c_flags_no_init@W4e_network_storage_file_machine_flags",
+      "symbol": "?clear@?$c_flags_no_init@W4e_network_storage_file_machine_flags@@E$00Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x8292DBF0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "test@?$c_flags_no_init@W4e_network_storage_file_machine_flags",
+      "symbol": "?test@?$c_flags_no_init@W4e_network_storage_file_machine_flags@@E$00Us_default_enum_string_resolver@@@@QBA_NW4e_network_storage_file_machine_flags@@@Z",
+      "rva": "0x8292DC08",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "set@?$c_flags_no_init@W4e_network_storage_file_machine_flags",
+      "symbol": "?set@?$c_flags_no_init@W4e_network_storage_file_machine_flags@@E$00Us_default_enum_string_resolver@@@@QAAXW4e_network_storage_file_machine_flags@@_N@Z",
+      "rva": "0x8292DCC0",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "$?AW4e_network_storage_title_file",
+      "symbol": "??$?AW4e_network_storage_title_file@@@?$s_static_array@PAVc_network_storage_file_base@@$07@@QAAAAPAVc_network_storage_file_base@@W4e_network_storage_title_file@@@Z",
+      "rva": "0x8292DD98",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@PAVc_network_storage_file_base",
+      "symbol": "??$?AJ@?$s_static_array@PAVc_network_storage_file_base@@$07@@QAAAAPAVc_network_storage_file_base@@J@Z",
+      "rva": "0x8292DE20",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "$?AW4e_network_storage_machine_file",
+      "symbol": "??$?AW4e_network_storage_machine_file@@@?$s_static_array@PAVc_network_storage_file_base@@$00@@QAAAAPAVc_network_storage_file_base@@W4e_network_storage_machine_file@@@Z",
+      "rva": "0x8292DEA8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@PAVc_network_storage_file_base",
+      "symbol": "??$?AJ@?$s_static_array@PAVc_network_storage_file_base@@$00@@QAAAAPAVc_network_storage_file_base@@J@Z",
+      "rva": "0x8292DF30",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "$?AW4e_network_storage_user_file",
+      "symbol": "??$?AW4e_network_storage_user_file@@@?$s_static_array@PAVc_network_storage_file_base@@$01@@QAAAAPAVc_network_storage_file_base@@W4e_network_storage_user_file@@@Z",
+      "rva": "0x8292DFB8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@PAVc_network_storage_file_base",
+      "symbol": "??$?AJ@?$s_static_array@PAVc_network_storage_file_base@@$01@@QAAAAPAVc_network_storage_file_base@@J@Z",
+      "rva": "0x8292E040",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "$?AV?$c_enum@W4e_controller_index",
+      "symbol": "??$?AV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@@?$s_static_array@Us_network_storage_file_user_data@@$03@@QAAAAUs_network_storage_file_user_data@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x8292E0C8",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "$?AH@?$s_static_array@Us_network_storage_file_user_data",
+      "symbol": "??$?AH@?$s_static_array@Us_network_storage_file_user_data@@$03@@QAAAAUs_network_storage_file_user_data@@H@Z",
+      "rva": "0x8292E160",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@PAVc_network_storage_file_base",
+      "symbol": "??$?AJ@?$s_static_array@PAVc_network_storage_file_base@@$01@@QBAABQAVc_network_storage_file_base@@J@Z",
+      "rva": "0x8292E1F0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "$?AW4e_controller_index",
+      "symbol": "??$?AW4e_controller_index@@@?$s_static_array@Us_network_storage_file_user_data@@$03@@QAAAAUs_network_storage_file_user_data@@W4e_controller_index@@@Z",
+      "rva": "0x8292E278",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "$?AW4e_network_storage_user_file",
+      "symbol": "??$?AW4e_network_storage_user_file@@@?$s_static_array@PAVc_network_storage_file_base@@$01@@QBAABQAVc_network_storage_file_base@@W4e_network_storage_user_file@@@Z",
+      "rva": "0x8292E308",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "is_clear@?$c_flags_no_init@W4e_network_storage_file_flags",
+      "symbol": "?is_clear@?$c_flags_no_init@W4e_network_storage_file_flags@@E$02Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x8292E390",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "valid_bit@?$c_flags_no_init@W4e_network_storage_file_flags",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_network_storage_file_flags@@E$02Us_default_enum_string_resolver@@@@SA_NW4e_network_storage_file_flags@@@Z",
+      "rva": "0x8292E3E0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "flag_size_type@?$c_flags_no_init@W4e_network_storage_file_flags",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_network_storage_file_flags@@E$02Us_default_enum_string_resolver@@@@CAEW4e_network_storage_file_flags@@@Z",
+      "rva": "0x8292E428",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "valid_bit@?$c_flags_no_init@W4e_network_storage_file_machine_flags",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_network_storage_file_machine_flags@@E$00Us_default_enum_string_resolver@@@@SA_NW4e_network_storage_file_machine_flags@@@Z",
+      "rva": "0x8292E448",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "flag_size_type@?$c_flags_no_init@W4e_network_storage_file_machine_flags",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_network_storage_file_machine_flags@@E$00Us_default_enum_string_resolver@@@@CAEW4e_network_storage_file_machine_flags@@@Z",
+      "rva": "0x8292E490",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "$valid@W4e_network_storage_title_file",
+      "symbol": "??$valid@W4e_network_storage_title_file@@@?$s_static_array@PAVc_network_storage_file_base@@$07@@SA_NW4e_network_storage_title_file@@@Z",
+      "rva": "0x8292E4B0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "$valid@J@?$s_static_array@PAVc_network_storage_file_base",
+      "symbol": "??$valid@J@?$s_static_array@PAVc_network_storage_file_base@@$07@@SA_NJ@Z",
+      "rva": "0x8292E4F0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "$valid@W4e_network_storage_machine_file",
+      "symbol": "??$valid@W4e_network_storage_machine_file@@@?$s_static_array@PAVc_network_storage_file_base@@$00@@SA_NW4e_network_storage_machine_file@@@Z",
+      "rva": "0x8292E530",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "$valid@J@?$s_static_array@PAVc_network_storage_file_base",
+      "symbol": "??$valid@J@?$s_static_array@PAVc_network_storage_file_base@@$00@@SA_NJ@Z",
+      "rva": "0x8292E570",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "$valid@W4e_network_storage_user_file",
+      "symbol": "??$valid@W4e_network_storage_user_file@@@?$s_static_array@PAVc_network_storage_file_base@@$01@@SA_NW4e_network_storage_user_file@@@Z",
+      "rva": "0x8292E5B0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "$valid@J@?$s_static_array@PAVc_network_storage_file_base",
+      "symbol": "??$valid@J@?$s_static_array@PAVc_network_storage_file_base@@$01@@SA_NJ@Z",
+      "rva": "0x8292E5F0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "$valid@V?$c_enum@W4e_controller_index",
+      "symbol": "??$valid@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@@?$s_static_array@Us_network_storage_file_user_data@@$03@@SA_NV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x8292E630",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "$valid@H@?$s_static_array@Us_network_storage_file_user_data",
+      "symbol": "??$valid@H@?$s_static_array@Us_network_storage_file_user_data@@$03@@SA_NH@Z",
+      "rva": "0x8292E690",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "$valid@W4e_controller_index",
+      "symbol": "??$valid@W4e_controller_index@@@?$s_static_array@Us_network_storage_file_user_data@@$03@@SA_NW4e_controller_index@@@Z",
+      "rva": "0x8292E6D0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@W4e_network_storage_file_flags",
+      "symbol": "?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@W4e_network_storage_file_flags@@E$02Us_default_enum_string_resolver@@@@CAEXZ",
+      "rva": "0x8292E710",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "make_N_bit_mask_size_type@?$c_flags_no_init@W4e_network_storage_file_flags",
+      "symbol": "?make_N_bit_mask_size_type@?$c_flags_no_init@W4e_network_storage_file_flags@@E$02Us_default_enum_string_resolver@@@@CAEW4e_network_storage_file_flags@@@Z",
+      "rva": "0x8292E740",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "0s_network_storage_file_globals",
+      "symbol": "??0s_network_storage_file_globals@@QAA@XZ",
+      "rva": "0x8292E770",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "0?$s_static_array@Us_network_storage_file_user_data",
+      "symbol": "??0?$s_static_array@Us_network_storage_file_user_data@@$03@@QAA@XZ",
+      "rva": "0x8292E7E8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "0s_network_storage_file_machine_data",
+      "symbol": "??0s_network_storage_file_machine_data@@QAA@XZ",
+      "rva": "0x8292E828",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "0c_network_storage_title_files",
+      "symbol": "??0c_network_storage_title_files@@QAA@XZ",
+      "rva": "0x8292E858",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "0c_network_storage_machine_files",
+      "symbol": "??0c_network_storage_machine_files@@QAA@XZ",
+      "rva": "0x8292E888",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "0s_network_storage_file_user_data",
+      "symbol": "??0s_network_storage_file_user_data@@QAA@XZ",
+      "rva": "0x8292E8B8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "0s_network_storage_title_files",
+      "symbol": "??0s_network_storage_title_files@@QAA@XZ",
+      "rva": "0x8292E8E8",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "0s_network_storage_machine_files",
+      "symbol": "??0s_network_storage_machine_files@@QAA@XZ",
+      "rva": "0x8292E9A0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "0c_network_storage_user_files",
+      "symbol": "??0c_network_storage_user_files@@QAA@XZ",
+      "rva": "0x8292E9D0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "0?$c_network_storage_file_network_configuration@Us_network_configuration",
+      "symbol": "??0?$c_network_storage_file_network_configuration@Us_network_configuration@@@@QAA@XZ",
+      "rva": "0x8292EA00",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "0c_network_storage_file_online_file_manifest",
+      "symbol": "??0c_network_storage_file_online_file_manifest@@QAA@XZ",
+      "rva": "0x8292EA40",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "0?$c_network_storage_dlc_manifest@Us_network_lsp_dlc_map_manifest",
+      "symbol": "??0?$c_network_storage_dlc_manifest@Us_network_lsp_dlc_map_manifest@@@@QAA@XZ",
+      "rva": "0x8292EA80",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "0?$c_network_storage_file_matchmaking_hopper_configurations@Us_hopper_configuration_table",
+      "symbol": "??0?$c_network_storage_file_matchmaking_hopper_configurations@Us_hopper_configuration_table@@@@QAA@XZ",
+      "rva": "0x8292EAC0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "0?$c_network_storage_file_matchmaking_hopper_descriptions@Us_game_hopper_description_table",
+      "symbol": "??0?$c_network_storage_file_matchmaking_hopper_descriptions@Us_game_hopper_description_table@@@@QAA@XZ",
+      "rva": "0x8292EB00",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "0?$c_network_storage_file_machine@$0CDCJ",
+      "symbol": "??0?$c_network_storage_file_machine@$0CDCJ@@@QAA@XZ",
+      "rva": "0x8292EB40",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "0s_network_storage_user_files",
+      "symbol": "??0s_network_storage_user_files@@QAA@XZ",
+      "rva": "0x8292EB80",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "0?$c_network_storage_file_user@$0CLBF",
+      "symbol": "??0?$c_network_storage_file_user@$0CLBF@@@QAA@XZ",
+      "rva": "0x8292EBB8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "0?$c_network_storage_file_recent_players@Us_files_user_recent_players",
+      "symbol": "??0?$c_network_storage_file_recent_players@Us_files_user_recent_players@@@@QAA@XZ",
+      "rva": "0x8292EBF8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "0?$c_blf_simple_network_storage_file_without_storage@Us_online_file_manifest",
+      "symbol": "??0?$c_blf_simple_network_storage_file_without_storage@Us_online_file_manifest@@@@QAA@XZ",
+      "rva": "0x8292EC38",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "notify_download_complete@?$c_blf_simple_network_storage_file_without_storage@Us_online_file_manifest",
+      "symbol": "?notify_download_complete@?$c_blf_simple_network_storage_file_without_storage@Us_online_file_manifest@@@@MAA_N_K_N@Z",
+      "rva": "0x8292EC80",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "notify_download_failed@?$c_blf_simple_network_storage_file_without_storage@Us_online_file_manifest",
+      "symbol": "?notify_download_failed@?$c_blf_simple_network_storage_file_without_storage@Us_online_file_manifest@@@@MAAX_K@Z",
+      "rva": "0x8292EC98",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "update_downloader@?$c_blf_simple_network_storage_file_without_storage@Us_online_file_manifest",
+      "symbol": "?update_downloader@?$c_blf_simple_network_storage_file_without_storage@Us_online_file_manifest@@@@EAAXXZ",
+      "rva": "0x8292ECA8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "get_downloader_status@?$c_blf_simple_network_storage_file_without_storage@Us_online_file_manifest",
+      "symbol": "?get_downloader_status@?$c_blf_simple_network_storage_file_without_storage@Us_online_file_manifest@@@@EAA?AW4e_download_status@@XZ",
+      "rva": "0x8292ECD8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "set_url@?$c_blf_simple_network_storage_file_without_storage@Us_online_file_manifest",
+      "symbol": "?set_url@?$c_blf_simple_network_storage_file_without_storage@Us_online_file_manifest@@@@EAA_NPBVc_downloader_url@@@Z",
+      "rva": "0x8292ED10",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "reset_downloader@?$c_blf_simple_network_storage_file_without_storage@Us_online_file_manifest",
+      "symbol": "?reset_downloader@?$c_blf_simple_network_storage_file_without_storage@Us_online_file_manifest@@@@EAAXXZ",
+      "rva": "0x8292ED48",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "get_attempt_index@?$c_blf_simple_network_storage_file_without_storage@Us_online_file_manifest",
+      "symbol": "?get_attempt_index@?$c_blf_simple_network_storage_file_without_storage@Us_online_file_manifest@@@@EBAJXZ",
+      "rva": "0x8292ED78",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "0?$c_stored_buffer_network_storage_file@$0CDCJ",
+      "symbol": "??0?$c_stored_buffer_network_storage_file@$0CDCJ@@@QAA@XZ",
+      "rva": "0x8292EDA8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "data_make_valid@?$c_stored_buffer_network_storage_file@$0CDCJ",
+      "symbol": "?data_make_valid@?$c_stored_buffer_network_storage_file@$0CDCJ@@@MAA_N_N@Z",
+      "rva": "0x8292EE10",
+      "size_bytes": 352,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "notify_download_complete@?$c_stored_buffer_network_storage_file@$0CDCJ",
+      "symbol": "?notify_download_complete@?$c_stored_buffer_network_storage_file@$0CDCJ@@@MAA_N_K_N@Z",
+      "rva": "0x8292EF70",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "notify_download_failed@?$c_stored_buffer_network_storage_file@$0CDCJ",
+      "symbol": "?notify_download_failed@?$c_stored_buffer_network_storage_file@$0CDCJ@@@MAAX_K@Z",
+      "rva": "0x8292EF88",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "get_downloader_status@?$c_stored_buffer_network_storage_file@$0CDCJ",
+      "symbol": "?get_downloader_status@?$c_stored_buffer_network_storage_file@$0CDCJ@@@MAA?AW4e_download_status@@XZ",
+      "rva": "0x8292EF98",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "update_downloader@?$c_stored_buffer_network_storage_file@$0CDCJ",
+      "symbol": "?update_downloader@?$c_stored_buffer_network_storage_file@$0CDCJ@@@EAAXXZ",
+      "rva": "0x8292EFD0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "set_url@?$c_stored_buffer_network_storage_file@$0CDCJ",
+      "symbol": "?set_url@?$c_stored_buffer_network_storage_file@$0CDCJ@@@EAA_NPBVc_downloader_url@@@Z",
+      "rva": "0x8292F000",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "reset_downloader@?$c_stored_buffer_network_storage_file@$0CDCJ",
+      "symbol": "?reset_downloader@?$c_stored_buffer_network_storage_file@$0CDCJ@@@EAAXXZ",
+      "rva": "0x8292F038",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "get_attempt_index@?$c_stored_buffer_network_storage_file@$0CDCJ",
+      "symbol": "?get_attempt_index@?$c_stored_buffer_network_storage_file@$0CDCJ@@@EBAJXZ",
+      "rva": "0x8292F068",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "get_attempt_index@c_http_buffer_downloader",
+      "symbol": "?get_attempt_index@c_http_buffer_downloader@@QBAJXZ",
+      "rva": "0x8292F098",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "notify_download_complete@?$c_network_storage_file_machine@$0CDCJ",
+      "symbol": "?notify_download_complete@?$c_network_storage_file_machine@$0CDCJ@@@EAA_N_K_N@Z",
+      "rva": "0x8292F0A8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "notify_download_failed@?$c_network_storage_file_machine@$0CDCJ",
+      "symbol": "?notify_download_failed@?$c_network_storage_file_machine@$0CDCJ@@@EAAX_K@Z",
+      "rva": "0x8292F0E8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "0?$c_blf_simple_network_storage_file@Us_map_file_manifest",
+      "symbol": "??0?$c_blf_simple_network_storage_file@Us_map_file_manifest@@@@QAA@XZ",
+      "rva": "0x8292F128",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "notify_download_complete@?$c_blf_simple_network_storage_file_without_storage@Us_map_file_manifest",
+      "symbol": "?notify_download_complete@?$c_blf_simple_network_storage_file_without_storage@Us_map_file_manifest@@@@MAA_N_K_N@Z",
+      "rva": "0x8292F168",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "notify_download_failed@?$c_blf_simple_network_storage_file_without_storage@Us_map_file_manifest",
+      "symbol": "?notify_download_failed@?$c_blf_simple_network_storage_file_without_storage@Us_map_file_manifest@@@@MAAX_K@Z",
+      "rva": "0x8292F180",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "update_downloader@?$c_blf_simple_network_storage_file_without_storage@Us_map_file_manifest",
+      "symbol": "?update_downloader@?$c_blf_simple_network_storage_file_without_storage@Us_map_file_manifest@@@@EAAXXZ",
+      "rva": "0x8292F190",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "get_downloader_status@?$c_blf_simple_network_storage_file_without_storage@Us_map_file_manifest",
+      "symbol": "?get_downloader_status@?$c_blf_simple_network_storage_file_without_storage@Us_map_file_manifest@@@@EAA?AW4e_download_status@@XZ",
+      "rva": "0x8292F1C0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "set_url@?$c_blf_simple_network_storage_file_without_storage@Us_map_file_manifest",
+      "symbol": "?set_url@?$c_blf_simple_network_storage_file_without_storage@Us_map_file_manifest@@@@EAA_NPBVc_downloader_url@@@Z",
+      "rva": "0x8292F1F8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "reset_downloader@?$c_blf_simple_network_storage_file_without_storage@Us_map_file_manifest",
+      "symbol": "?reset_downloader@?$c_blf_simple_network_storage_file_without_storage@Us_map_file_manifest@@@@EAAXXZ",
+      "rva": "0x8292F230",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "get_attempt_index@?$c_blf_simple_network_storage_file_without_storage@Us_map_file_manifest",
+      "symbol": "?get_attempt_index@?$c_blf_simple_network_storage_file_without_storage@Us_map_file_manifest@@@@EBAJXZ",
+      "rva": "0x8292F260",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "data_make_valid@?$c_blf_simple_network_storage_file@Us_map_file_manifest",
+      "symbol": "?data_make_valid@?$c_blf_simple_network_storage_file@Us_map_file_manifest@@@@MAA_N_N@Z",
+      "rva": "0x8292F290",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "notify_download_failed@?$c_blf_simple_network_storage_file_without_storage@Us_network_configuration",
+      "symbol": "?notify_download_failed@?$c_blf_simple_network_storage_file_without_storage@Us_network_configuration@@@@MAAX_K@Z",
+      "rva": "0x8292F398",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "update_downloader@?$c_blf_simple_network_storage_file_without_storage@Us_network_configuration",
+      "symbol": "?update_downloader@?$c_blf_simple_network_storage_file_without_storage@Us_network_configuration@@@@EAAXXZ",
+      "rva": "0x8292F3A8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "get_downloader_status@?$c_blf_simple_network_storage_file_without_storage@Us_network_configuration",
+      "symbol": "?get_downloader_status@?$c_blf_simple_network_storage_file_without_storage@Us_network_configuration@@@@EAA?AW4e_download_status@@XZ",
+      "rva": "0x8292F3D8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "set_url@?$c_blf_simple_network_storage_file_without_storage@Us_network_configuration",
+      "symbol": "?set_url@?$c_blf_simple_network_storage_file_without_storage@Us_network_configuration@@@@EAA_NPBVc_downloader_url@@@Z",
+      "rva": "0x8292F410",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "reset_downloader@?$c_blf_simple_network_storage_file_without_storage@Us_network_configuration",
+      "symbol": "?reset_downloader@?$c_blf_simple_network_storage_file_without_storage@Us_network_configuration@@@@EAAXXZ",
+      "rva": "0x8292F448",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "get_attempt_index@?$c_blf_simple_network_storage_file_without_storage@Us_network_configuration",
+      "symbol": "?get_attempt_index@?$c_blf_simple_network_storage_file_without_storage@Us_network_configuration@@@@EBAJXZ",
+      "rva": "0x8292F478",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "0?$c_blf_simple_network_storage_file@Us_network_configuration",
+      "symbol": "??0?$c_blf_simple_network_storage_file@Us_network_configuration@@@@QAA@XZ",
+      "rva": "0x8292F4A8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "notify_download_complete@?$c_blf_simple_network_storage_file_without_storage@Us_network_configuration",
+      "symbol": "?notify_download_complete@?$c_blf_simple_network_storage_file_without_storage@Us_network_configuration@@@@MAA_N_K_N@Z",
+      "rva": "0x8292F4E8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "data_make_valid@?$c_blf_simple_network_storage_file@Us_network_configuration",
+      "symbol": "?data_make_valid@?$c_blf_simple_network_storage_file@Us_network_configuration@@@@MAA_N_N@Z",
+      "rva": "0x8292F500",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "notify_download_complete@?$c_network_storage_file_network_configuration@Us_network_configuration",
+      "symbol": "?notify_download_complete@?$c_network_storage_file_network_configuration@Us_network_configuration@@@@EAA_N_K_N@Z",
+      "rva": "0x8292F600",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "notify_download_failed@?$c_blf_simple_network_storage_file_without_storage@Us_network_lsp_dlc_map_manifest",
+      "symbol": "?notify_download_failed@?$c_blf_simple_network_storage_file_without_storage@Us_network_lsp_dlc_map_manifest@@@@MAAX_K@Z",
+      "rva": "0x8292F688",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "update_downloader@?$c_blf_simple_network_storage_file_without_storage@Us_network_lsp_dlc_map_manifest",
+      "symbol": "?update_downloader@?$c_blf_simple_network_storage_file_without_storage@Us_network_lsp_dlc_map_manifest@@@@EAAXXZ",
+      "rva": "0x8292F698",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "get_downloader_status@?$c_blf_simple_network_storage_file_without_storage@Us_network_lsp_dlc_map_manifest",
+      "symbol": "?get_downloader_status@?$c_blf_simple_network_storage_file_without_storage@Us_network_lsp_dlc_map_manifest@@@@EAA?AW4e_download_status@@XZ",
+      "rva": "0x8292F6C8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "set_url@?$c_blf_simple_network_storage_file_without_storage@Us_network_lsp_dlc_map_manifest",
+      "symbol": "?set_url@?$c_blf_simple_network_storage_file_without_storage@Us_network_lsp_dlc_map_manifest@@@@EAA_NPBVc_downloader_url@@@Z",
+      "rva": "0x8292F700",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "reset_downloader@?$c_blf_simple_network_storage_file_without_storage@Us_network_lsp_dlc_map_manifest",
+      "symbol": "?reset_downloader@?$c_blf_simple_network_storage_file_without_storage@Us_network_lsp_dlc_map_manifest@@@@EAAXXZ",
+      "rva": "0x8292F738",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "get_attempt_index@?$c_blf_simple_network_storage_file_without_storage@Us_network_lsp_dlc_map_manifest",
+      "symbol": "?get_attempt_index@?$c_blf_simple_network_storage_file_without_storage@Us_network_lsp_dlc_map_manifest@@@@EBAJXZ",
+      "rva": "0x8292F768",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "0?$c_blf_simple_network_storage_file@Us_network_lsp_dlc_map_manifest",
+      "symbol": "??0?$c_blf_simple_network_storage_file@Us_network_lsp_dlc_map_manifest@@@@QAA@XZ",
+      "rva": "0x8292F798",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "0s_network_lsp_dlc_map_manifest",
+      "symbol": "??0s_network_lsp_dlc_map_manifest@@QAA@XZ",
+      "rva": "0x8292F7E8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "notify_download_complete@?$c_blf_simple_network_storage_file_without_storage@Us_network_lsp_dlc_map_manifest",
+      "symbol": "?notify_download_complete@?$c_blf_simple_network_storage_file_without_storage@Us_network_lsp_dlc_map_manifest@@@@MAA_N_K_N@Z",
+      "rva": "0x8292F818",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "data_make_valid@?$c_blf_simple_network_storage_file@Us_network_lsp_dlc_map_manifest",
+      "symbol": "?data_make_valid@?$c_blf_simple_network_storage_file@Us_network_lsp_dlc_map_manifest@@@@MAA_N_N@Z",
+      "rva": "0x8292F830",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "notify_download_complete@?$c_network_storage_dlc_manifest@Us_network_lsp_dlc_map_manifest",
+      "symbol": "?notify_download_complete@?$c_network_storage_dlc_manifest@Us_network_lsp_dlc_map_manifest@@@@EAA_N_K_N@Z",
+      "rva": "0x8292F938",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "0?$c_blf_simple_network_storage_file@Us_files_user_banhammer_messages",
+      "symbol": "??0?$c_blf_simple_network_storage_file@Us_files_user_banhammer_messages@@@@QAA@XZ",
+      "rva": "0x8292F978",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "notify_download_complete@?$c_blf_simple_network_storage_file_without_storage@Us_files_user_banhammer_messages",
+      "symbol": "?notify_download_complete@?$c_blf_simple_network_storage_file_without_storage@Us_files_user_banhammer_messages@@@@MAA_N_K_N@Z",
+      "rva": "0x8292F9B8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "notify_download_failed@?$c_blf_simple_network_storage_file_without_storage@Us_files_user_banhammer_messages",
+      "symbol": "?notify_download_failed@?$c_blf_simple_network_storage_file_without_storage@Us_files_user_banhammer_messages@@@@MAAX_K@Z",
+      "rva": "0x8292F9D0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "update_downloader@?$c_blf_simple_network_storage_file_without_storage@Us_files_user_banhammer_messages",
+      "symbol": "?update_downloader@?$c_blf_simple_network_storage_file_without_storage@Us_files_user_banhammer_messages@@@@EAAXXZ",
+      "rva": "0x8292F9E0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "get_downloader_status@?$c_blf_simple_network_storage_file_without_storage@Us_files_user_banhammer_messages",
+      "symbol": "?get_downloader_status@?$c_blf_simple_network_storage_file_without_storage@Us_files_user_banhammer_messages@@@@EAA?AW4e_download_status@@XZ",
+      "rva": "0x8292FA10",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "set_url@?$c_blf_simple_network_storage_file_without_storage@Us_files_user_banhammer_messages",
+      "symbol": "?set_url@?$c_blf_simple_network_storage_file_without_storage@Us_files_user_banhammer_messages@@@@EAA_NPBVc_downloader_url@@@Z",
+      "rva": "0x8292FA48",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "reset_downloader@?$c_blf_simple_network_storage_file_without_storage@Us_files_user_banhammer_messages",
+      "symbol": "?reset_downloader@?$c_blf_simple_network_storage_file_without_storage@Us_files_user_banhammer_messages@@@@EAAXXZ",
+      "rva": "0x8292FA80",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "get_attempt_index@?$c_blf_simple_network_storage_file_without_storage@Us_files_user_banhammer_messages",
+      "symbol": "?get_attempt_index@?$c_blf_simple_network_storage_file_without_storage@Us_files_user_banhammer_messages@@@@EBAJXZ",
+      "rva": "0x8292FAB0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "data_make_valid@?$c_blf_simple_network_storage_file@Us_files_user_banhammer_messages",
+      "symbol": "?data_make_valid@?$c_blf_simple_network_storage_file@Us_files_user_banhammer_messages@@@@MAA_N_N@Z",
+      "rva": "0x8292FAE0",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "notify_download_failed@?$c_blf_simple_network_storage_file_without_storage@Us_hopper_configuration_table",
+      "symbol": "?notify_download_failed@?$c_blf_simple_network_storage_file_without_storage@Us_hopper_configuration_table@@@@MAAX_K@Z",
+      "rva": "0x8292FBE0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "update_downloader@?$c_blf_simple_network_storage_file_without_storage@Us_hopper_configuration_table",
+      "symbol": "?update_downloader@?$c_blf_simple_network_storage_file_without_storage@Us_hopper_configuration_table@@@@EAAXXZ",
+      "rva": "0x8292FBF0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "get_downloader_status@?$c_blf_simple_network_storage_file_without_storage@Us_hopper_configuration_table",
+      "symbol": "?get_downloader_status@?$c_blf_simple_network_storage_file_without_storage@Us_hopper_configuration_table@@@@EAA?AW4e_download_status@@XZ",
+      "rva": "0x8292FC20",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "set_url@?$c_blf_simple_network_storage_file_without_storage@Us_hopper_configuration_table",
+      "symbol": "?set_url@?$c_blf_simple_network_storage_file_without_storage@Us_hopper_configuration_table@@@@EAA_NPBVc_downloader_url@@@Z",
+      "rva": "0x8292FC58",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "reset_downloader@?$c_blf_simple_network_storage_file_without_storage@Us_hopper_configuration_table",
+      "symbol": "?reset_downloader@?$c_blf_simple_network_storage_file_without_storage@Us_hopper_configuration_table@@@@EAAXXZ",
+      "rva": "0x8292FC90",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "get_attempt_index@?$c_blf_simple_network_storage_file_without_storage@Us_hopper_configuration_table",
+      "symbol": "?get_attempt_index@?$c_blf_simple_network_storage_file_without_storage@Us_hopper_configuration_table@@@@EBAJXZ",
+      "rva": "0x8292FCC0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "0?$c_blf_simple_network_storage_file@Us_hopper_configuration_table",
+      "symbol": "??0?$c_blf_simple_network_storage_file@Us_hopper_configuration_table@@@@QAA@XZ",
+      "rva": "0x8292FCF0",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "notify_download_complete@?$c_blf_simple_network_storage_file_without_storage@Us_hopper_configuration_table",
+      "symbol": "?notify_download_complete@?$c_blf_simple_network_storage_file_without_storage@Us_hopper_configuration_table@@@@MAA_N_K_N@Z",
+      "rva": "0x8292FD40",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "data_make_valid@?$c_blf_simple_network_storage_file@Us_hopper_configuration_table",
+      "symbol": "?data_make_valid@?$c_blf_simple_network_storage_file@Us_hopper_configuration_table@@@@MAA_N_N@Z",
+      "rva": "0x8292FD58",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "notify_download_complete@?$c_network_storage_file_matchmaking_hopper_configurations@Us_hopper_configuration_table",
+      "symbol": "?notify_download_complete@?$c_network_storage_file_matchmaking_hopper_configurations@Us_hopper_configuration_table@@@@EAA_N_K_N@Z",
+      "rva": "0x8292FE60",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "data_make_valid@?$c_network_storage_file_matchmaking_hopper_configurations@Us_hopper_configuration_table",
+      "symbol": "?data_make_valid@?$c_network_storage_file_matchmaking_hopper_configurations@Us_hopper_configuration_table@@@@EAA_N_N@Z",
+      "rva": "0x8292FEA0",
+      "size_bytes": 296,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "notify_download_complete@?$c_blf_simple_network_storage_file_without_storage@Us_game_hopper_description_table",
+      "symbol": "?notify_download_complete@?$c_blf_simple_network_storage_file_without_storage@Us_game_hopper_description_table@@@@MAA_N_K_N@Z",
+      "rva": "0x8292FFC8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "notify_download_failed@?$c_blf_simple_network_storage_file_without_storage@Us_game_hopper_description_table",
+      "symbol": "?notify_download_failed@?$c_blf_simple_network_storage_file_without_storage@Us_game_hopper_description_table@@@@MAAX_K@Z",
+      "rva": "0x8292FFE0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "update_downloader@?$c_blf_simple_network_storage_file_without_storage@Us_game_hopper_description_table",
+      "symbol": "?update_downloader@?$c_blf_simple_network_storage_file_without_storage@Us_game_hopper_description_table@@@@EAAXXZ",
+      "rva": "0x8292FFF0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "get_downloader_status@?$c_blf_simple_network_storage_file_without_storage@Us_game_hopper_description_table",
+      "symbol": "?get_downloader_status@?$c_blf_simple_network_storage_file_without_storage@Us_game_hopper_description_table@@@@EAA?AW4e_download_status@@XZ",
+      "rva": "0x82930020",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "set_url@?$c_blf_simple_network_storage_file_without_storage@Us_game_hopper_description_table",
+      "symbol": "?set_url@?$c_blf_simple_network_storage_file_without_storage@Us_game_hopper_description_table@@@@EAA_NPBVc_downloader_url@@@Z",
+      "rva": "0x82930058",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "reset_downloader@?$c_blf_simple_network_storage_file_without_storage@Us_game_hopper_description_table",
+      "symbol": "?reset_downloader@?$c_blf_simple_network_storage_file_without_storage@Us_game_hopper_description_table@@@@EAAXXZ",
+      "rva": "0x82930090",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "get_attempt_index@?$c_blf_simple_network_storage_file_without_storage@Us_game_hopper_description_table",
+      "symbol": "?get_attempt_index@?$c_blf_simple_network_storage_file_without_storage@Us_game_hopper_description_table@@@@EBAJXZ",
+      "rva": "0x829300C0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "0?$c_blf_simple_network_storage_file@Us_game_hopper_description_table",
+      "symbol": "??0?$c_blf_simple_network_storage_file@Us_game_hopper_description_table@@@@QAA@XZ",
+      "rva": "0x829300F0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "data_make_valid@?$c_blf_simple_network_storage_file@Us_game_hopper_description_table",
+      "symbol": "?data_make_valid@?$c_blf_simple_network_storage_file@Us_game_hopper_description_table@@@@MAA_N_N@Z",
+      "rva": "0x82930130",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "data_make_valid@?$c_network_storage_file_matchmaking_hopper_descriptions@Us_game_hopper_description_table",
+      "symbol": "?data_make_valid@?$c_network_storage_file_matchmaking_hopper_descriptions@Us_game_hopper_description_table@@@@EAA_N_N@Z",
+      "rva": "0x82930230",
+      "size_bytes": 288,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "0?$c_blf_simple_network_storage_file@Us_online_population_statistics_blf_chunk",
+      "symbol": "??0?$c_blf_simple_network_storage_file@Us_online_population_statistics_blf_chunk@@@@QAA@XZ",
+      "rva": "0x82930350",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "notify_download_complete@?$c_blf_simple_network_storage_file_without_storage@Us_online_population_statistics_blf_chunk",
+      "symbol": "?notify_download_complete@?$c_blf_simple_network_storage_file_without_storage@Us_online_population_statistics_blf_chunk@@@@MAA_N_K_N@Z",
+      "rva": "0x82930390",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "notify_download_failed@?$c_blf_simple_network_storage_file_without_storage@Us_online_population_statistics_blf_chunk",
+      "symbol": "?notify_download_failed@?$c_blf_simple_network_storage_file_without_storage@Us_online_population_statistics_blf_chunk@@@@MAAX_K@Z",
+      "rva": "0x829303A8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "update_downloader@?$c_blf_simple_network_storage_file_without_storage@Us_online_population_statistics_blf_chunk",
+      "symbol": "?update_downloader@?$c_blf_simple_network_storage_file_without_storage@Us_online_population_statistics_blf_chunk@@@@EAAXXZ",
+      "rva": "0x829303B8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "get_downloader_status@?$c_blf_simple_network_storage_file_without_storage@Us_online_population_statistics_blf_chunk",
+      "symbol": "?get_downloader_status@?$c_blf_simple_network_storage_file_without_storage@Us_online_population_statistics_blf_chunk@@@@EAA?AW4e_download_status@@XZ",
+      "rva": "0x829303E8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "set_url@?$c_blf_simple_network_storage_file_without_storage@Us_online_population_statistics_blf_chunk",
+      "symbol": "?set_url@?$c_blf_simple_network_storage_file_without_storage@Us_online_population_statistics_blf_chunk@@@@EAA_NPBVc_downloader_url@@@Z",
+      "rva": "0x82930420",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "reset_downloader@?$c_blf_simple_network_storage_file_without_storage@Us_online_population_statistics_blf_chunk",
+      "symbol": "?reset_downloader@?$c_blf_simple_network_storage_file_without_storage@Us_online_population_statistics_blf_chunk@@@@EAAXXZ",
+      "rva": "0x82930458",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "get_attempt_index@?$c_blf_simple_network_storage_file_without_storage@Us_online_population_statistics_blf_chunk",
+      "symbol": "?get_attempt_index@?$c_blf_simple_network_storage_file_without_storage@Us_online_population_statistics_blf_chunk@@@@EBAJXZ",
+      "rva": "0x82930488",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "data_make_valid@?$c_blf_simple_network_storage_file@Us_online_population_statistics_blf_chunk",
+      "symbol": "?data_make_valid@?$c_blf_simple_network_storage_file@Us_online_population_statistics_blf_chunk@@@@MAA_N_N@Z",
+      "rva": "0x829304B8",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "0?$c_stored_buffer_network_storage_file@$0CLBF",
+      "symbol": "??0?$c_stored_buffer_network_storage_file@$0CLBF@@@QAA@XZ",
+      "rva": "0x829305B8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "data_make_valid@?$c_stored_buffer_network_storage_file@$0CLBF",
+      "symbol": "?data_make_valid@?$c_stored_buffer_network_storage_file@$0CLBF@@@MAA_N_N@Z",
+      "rva": "0x82930620",
+      "size_bytes": 352,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "notify_download_complete@?$c_stored_buffer_network_storage_file@$0CLBF",
+      "symbol": "?notify_download_complete@?$c_stored_buffer_network_storage_file@$0CLBF@@@MAA_N_K_N@Z",
+      "rva": "0x82930780",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "notify_download_failed@?$c_stored_buffer_network_storage_file@$0CLBF",
+      "symbol": "?notify_download_failed@?$c_stored_buffer_network_storage_file@$0CLBF@@@MAAX_K@Z",
+      "rva": "0x82930798",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "get_downloader_status@?$c_stored_buffer_network_storage_file@$0CLBF",
+      "symbol": "?get_downloader_status@?$c_stored_buffer_network_storage_file@$0CLBF@@@MAA?AW4e_download_status@@XZ",
+      "rva": "0x829307A8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "update_downloader@?$c_stored_buffer_network_storage_file@$0CLBF",
+      "symbol": "?update_downloader@?$c_stored_buffer_network_storage_file@$0CLBF@@@EAAXXZ",
+      "rva": "0x829307E0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "set_url@?$c_stored_buffer_network_storage_file@$0CLBF",
+      "symbol": "?set_url@?$c_stored_buffer_network_storage_file@$0CLBF@@@EAA_NPBVc_downloader_url@@@Z",
+      "rva": "0x82930810",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "reset_downloader@?$c_stored_buffer_network_storage_file@$0CLBF",
+      "symbol": "?reset_downloader@?$c_stored_buffer_network_storage_file@$0CLBF@@@EAAXXZ",
+      "rva": "0x82930848",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "get_attempt_index@?$c_stored_buffer_network_storage_file@$0CLBF",
+      "symbol": "?get_attempt_index@?$c_stored_buffer_network_storage_file@$0CLBF@@@EBAJXZ",
+      "rva": "0x82930878",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "notify_download_complete@?$c_network_storage_file_user@$0CLBF",
+      "symbol": "?notify_download_complete@?$c_network_storage_file_user@$0CLBF@@@EAA_N_K_N@Z",
+      "rva": "0x829308A8",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "notify_download_failed@?$c_network_storage_file_user@$0CLBF",
+      "symbol": "?notify_download_failed@?$c_network_storage_file_user@$0CLBF@@@EAAX_K@Z",
+      "rva": "0x829309A8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "notify_download_complete@?$c_blf_simple_network_storage_file_without_storage@Us_files_user_recent_players",
+      "symbol": "?notify_download_complete@?$c_blf_simple_network_storage_file_without_storage@Us_files_user_recent_players@@@@MAA_N_K_N@Z",
+      "rva": "0x829309D8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "notify_download_failed@?$c_blf_simple_network_storage_file_without_storage@Us_files_user_recent_players",
+      "symbol": "?notify_download_failed@?$c_blf_simple_network_storage_file_without_storage@Us_files_user_recent_players@@@@MAAX_K@Z",
+      "rva": "0x829309F0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "update_downloader@?$c_blf_simple_network_storage_file_without_storage@Us_files_user_recent_players",
+      "symbol": "?update_downloader@?$c_blf_simple_network_storage_file_without_storage@Us_files_user_recent_players@@@@EAAXXZ",
+      "rva": "0x82930A00",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "get_downloader_status@?$c_blf_simple_network_storage_file_without_storage@Us_files_user_recent_players",
+      "symbol": "?get_downloader_status@?$c_blf_simple_network_storage_file_without_storage@Us_files_user_recent_players@@@@EAA?AW4e_download_status@@XZ",
+      "rva": "0x82930A30",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "set_url@?$c_blf_simple_network_storage_file_without_storage@Us_files_user_recent_players",
+      "symbol": "?set_url@?$c_blf_simple_network_storage_file_without_storage@Us_files_user_recent_players@@@@EAA_NPBVc_downloader_url@@@Z",
+      "rva": "0x82930A68",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "reset_downloader@?$c_blf_simple_network_storage_file_without_storage@Us_files_user_recent_players",
+      "symbol": "?reset_downloader@?$c_blf_simple_network_storage_file_without_storage@Us_files_user_recent_players@@@@EAAXXZ",
+      "rva": "0x82930AA0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "get_attempt_index@?$c_blf_simple_network_storage_file_without_storage@Us_files_user_recent_players",
+      "symbol": "?get_attempt_index@?$c_blf_simple_network_storage_file_without_storage@Us_files_user_recent_players@@@@EBAJXZ",
+      "rva": "0x82930AD0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "0?$c_blf_simple_network_storage_file@Us_files_user_recent_players",
+      "symbol": "??0?$c_blf_simple_network_storage_file@Us_files_user_recent_players@@@@QAA@XZ",
+      "rva": "0x82930B00",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "data_make_valid@?$c_blf_simple_network_storage_file@Us_files_user_recent_players",
+      "symbol": "?data_make_valid@?$c_blf_simple_network_storage_file@Us_files_user_recent_players@@@@MAA_N_N@Z",
+      "rva": "0x82930B40",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "data_make_valid@?$c_network_storage_file_recent_players@Us_files_user_recent_players",
+      "symbol": "?data_make_valid@?$c_network_storage_file_recent_players@Us_files_user_recent_players@@@@EAA_N_N@Z",
+      "rva": "0x82930C40",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "0?$c_flags@W4e_network_storage_file_machine_flags",
+      "symbol": "??0?$c_flags@W4e_network_storage_file_machine_flags@@E$00Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x82930CC8",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "0s_hopper_configuration_table",
+      "symbol": "??0s_hopper_configuration_table@@QAA@XZ",
+      "rva": "0x82930D48",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "0c_hopper_configuration",
+      "symbol": "??0c_hopper_configuration@@QAA@XZ",
+      "rva": "0x82930D88",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "0s_hopper_universal_configuration",
+      "symbol": "??0s_hopper_universal_configuration@@QAA@XZ",
+      "rva": "0x82930DB8",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "0?$s_static_array@Us_hopper_query_configuration",
+      "symbol": "??0?$s_static_array@Us_hopper_query_configuration@@$03@@QAA@XZ",
+      "rva": "0x82930E10",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "0s_hopper_query_configuration",
+      "symbol": "??0s_hopper_query_configuration@@QAA@XZ",
+      "rva": "0x82930E50",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "0?$c_http_blf_simple_downloader@Us_online_file_manifest",
+      "symbol": "??0?$c_http_blf_simple_downloader@Us_online_file_manifest@@@@QAA@XZ",
+      "rva": "0x82930E88",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "reset@?$c_http_blf_simple_downloader@Us_online_file_manifest",
+      "symbol": "?reset@?$c_http_blf_simple_downloader@Us_online_file_manifest@@@@QAAXXZ",
+      "rva": "0x82930EB8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "set_url@?$c_http_blf_simple_downloader@Us_online_file_manifest",
+      "symbol": "?set_url@?$c_http_blf_simple_downloader@Us_online_file_manifest@@@@QAA_NPBVc_downloader_url@@@Z",
+      "rva": "0x82930EE0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "get_attempt_index@?$c_http_blf_simple_downloader@Us_online_file_manifest",
+      "symbol": "?get_attempt_index@?$c_http_blf_simple_downloader@Us_online_file_manifest@@@@QBAJXZ",
+      "rva": "0x82930F10",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "update@?$c_http_blf_simple_downloader@Us_online_file_manifest",
+      "symbol": "?update@?$c_http_blf_simple_downloader@Us_online_file_manifest@@@@QAAXXZ",
+      "rva": "0x82930F38",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "0?$c_http_stored_buffer_downloader@$0CDCJ",
+      "symbol": "??0?$c_http_stored_buffer_downloader@$0CDCJ@@@QAA@XZ",
+      "rva": "0x82930F60",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "reset@?$c_http_blf_simple_downloader@Us_map_file_manifest",
+      "symbol": "?reset@?$c_http_blf_simple_downloader@Us_map_file_manifest@@@@QAAXXZ",
+      "rva": "0x82930FA8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "set_url@?$c_http_blf_simple_downloader@Us_map_file_manifest",
+      "symbol": "?set_url@?$c_http_blf_simple_downloader@Us_map_file_manifest@@@@QAA_NPBVc_downloader_url@@@Z",
+      "rva": "0x82930FD0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "get_attempt_index@?$c_http_blf_simple_downloader@Us_map_file_manifest",
+      "symbol": "?get_attempt_index@?$c_http_blf_simple_downloader@Us_map_file_manifest@@@@QBAJXZ",
+      "rva": "0x82931000",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "update@?$c_http_blf_simple_downloader@Us_map_file_manifest",
+      "symbol": "?update@?$c_http_blf_simple_downloader@Us_map_file_manifest@@@@QAAXXZ",
+      "rva": "0x82931028",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "get_data@?$c_http_blf_simple_downloader@Us_map_file_manifest",
+      "symbol": "?get_data@?$c_http_blf_simple_downloader@Us_map_file_manifest@@@@QAA?AW4e_download_status@@PAPBUs_map_file_manifest@@PAJ@Z",
+      "rva": "0x82931050",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "reset@?$c_http_blf_simple_downloader@Us_network_configuration",
+      "symbol": "?reset@?$c_http_blf_simple_downloader@Us_network_configuration@@@@QAAXXZ",
+      "rva": "0x82931140",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "set_url@?$c_http_blf_simple_downloader@Us_network_configuration",
+      "symbol": "?set_url@?$c_http_blf_simple_downloader@Us_network_configuration@@@@QAA_NPBVc_downloader_url@@@Z",
+      "rva": "0x82931168",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "get_attempt_index@?$c_http_blf_simple_downloader@Us_network_configuration",
+      "symbol": "?get_attempt_index@?$c_http_blf_simple_downloader@Us_network_configuration@@@@QBAJXZ",
+      "rva": "0x82931198",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "update@?$c_http_blf_simple_downloader@Us_network_configuration",
+      "symbol": "?update@?$c_http_blf_simple_downloader@Us_network_configuration@@@@QAAXXZ",
+      "rva": "0x829311C0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "get_data@?$c_http_blf_simple_downloader@Us_network_configuration",
+      "symbol": "?get_data@?$c_http_blf_simple_downloader@Us_network_configuration@@@@QAA?AW4e_download_status@@PAPBUs_network_configuration@@PAJ@Z",
+      "rva": "0x829311E8",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "reset@?$c_http_blf_simple_downloader@Us_network_lsp_dlc_map_manifest",
+      "symbol": "?reset@?$c_http_blf_simple_downloader@Us_network_lsp_dlc_map_manifest@@@@QAAXXZ",
+      "rva": "0x829312D8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "set_url@?$c_http_blf_simple_downloader@Us_network_lsp_dlc_map_manifest",
+      "symbol": "?set_url@?$c_http_blf_simple_downloader@Us_network_lsp_dlc_map_manifest@@@@QAA_NPBVc_downloader_url@@@Z",
+      "rva": "0x82931300",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "get_attempt_index@?$c_http_blf_simple_downloader@Us_network_lsp_dlc_map_manifest",
+      "symbol": "?get_attempt_index@?$c_http_blf_simple_downloader@Us_network_lsp_dlc_map_manifest@@@@QBAJXZ",
+      "rva": "0x82931330",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "update@?$c_http_blf_simple_downloader@Us_network_lsp_dlc_map_manifest",
+      "symbol": "?update@?$c_http_blf_simple_downloader@Us_network_lsp_dlc_map_manifest@@@@QAAXXZ",
+      "rva": "0x82931358",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "get_data@?$c_http_blf_simple_downloader@Us_network_lsp_dlc_map_manifest",
+      "symbol": "?get_data@?$c_http_blf_simple_downloader@Us_network_lsp_dlc_map_manifest@@@@QAA?AW4e_download_status@@PAPBUs_network_lsp_dlc_map_manifest@@PAJ@Z",
+      "rva": "0x82931380",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "reset@?$c_http_blf_simple_downloader@Us_files_user_banhammer_messages",
+      "symbol": "?reset@?$c_http_blf_simple_downloader@Us_files_user_banhammer_messages@@@@QAAXXZ",
+      "rva": "0x82931470",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "set_url@?$c_http_blf_simple_downloader@Us_files_user_banhammer_messages",
+      "symbol": "?set_url@?$c_http_blf_simple_downloader@Us_files_user_banhammer_messages@@@@QAA_NPBVc_downloader_url@@@Z",
+      "rva": "0x82931498",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "get_attempt_index@?$c_http_blf_simple_downloader@Us_files_user_banhammer_messages",
+      "symbol": "?get_attempt_index@?$c_http_blf_simple_downloader@Us_files_user_banhammer_messages@@@@QBAJXZ",
+      "rva": "0x829314C8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "update@?$c_http_blf_simple_downloader@Us_files_user_banhammer_messages",
+      "symbol": "?update@?$c_http_blf_simple_downloader@Us_files_user_banhammer_messages@@@@QAAXXZ",
+      "rva": "0x829314F0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "get_data@?$c_http_blf_simple_downloader@Us_files_user_banhammer_messages",
+      "symbol": "?get_data@?$c_http_blf_simple_downloader@Us_files_user_banhammer_messages@@@@QAA?AW4e_download_status@@PAPBUs_files_user_banhammer_messages@@PAJ@Z",
+      "rva": "0x82931518",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "reset@?$c_http_blf_simple_downloader@Us_hopper_configuration_table",
+      "symbol": "?reset@?$c_http_blf_simple_downloader@Us_hopper_configuration_table@@@@QAAXXZ",
+      "rva": "0x82931608",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "set_url@?$c_http_blf_simple_downloader@Us_hopper_configuration_table",
+      "symbol": "?set_url@?$c_http_blf_simple_downloader@Us_hopper_configuration_table@@@@QAA_NPBVc_downloader_url@@@Z",
+      "rva": "0x82931630",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "get_attempt_index@?$c_http_blf_simple_downloader@Us_hopper_configuration_table",
+      "symbol": "?get_attempt_index@?$c_http_blf_simple_downloader@Us_hopper_configuration_table@@@@QBAJXZ",
+      "rva": "0x82931660",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "update@?$c_http_blf_simple_downloader@Us_hopper_configuration_table",
+      "symbol": "?update@?$c_http_blf_simple_downloader@Us_hopper_configuration_table@@@@QAAXXZ",
+      "rva": "0x82931688",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "get_data@?$c_http_blf_simple_downloader@Us_hopper_configuration_table",
+      "symbol": "?get_data@?$c_http_blf_simple_downloader@Us_hopper_configuration_table@@@@QAA?AW4e_download_status@@PAPBUs_hopper_configuration_table@@PAJ@Z",
+      "rva": "0x829316B0",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "reset@?$c_http_blf_simple_downloader@Us_game_hopper_description_table",
+      "symbol": "?reset@?$c_http_blf_simple_downloader@Us_game_hopper_description_table@@@@QAAXXZ",
+      "rva": "0x829317A0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "set_url@?$c_http_blf_simple_downloader@Us_game_hopper_description_table",
+      "symbol": "?set_url@?$c_http_blf_simple_downloader@Us_game_hopper_description_table@@@@QAA_NPBVc_downloader_url@@@Z",
+      "rva": "0x829317C8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "get_attempt_index@?$c_http_blf_simple_downloader@Us_game_hopper_description_table",
+      "symbol": "?get_attempt_index@?$c_http_blf_simple_downloader@Us_game_hopper_description_table@@@@QBAJXZ",
+      "rva": "0x829317F8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "update@?$c_http_blf_simple_downloader@Us_game_hopper_description_table",
+      "symbol": "?update@?$c_http_blf_simple_downloader@Us_game_hopper_description_table@@@@QAAXXZ",
+      "rva": "0x82931820",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "get_data@?$c_http_blf_simple_downloader@Us_game_hopper_description_table",
+      "symbol": "?get_data@?$c_http_blf_simple_downloader@Us_game_hopper_description_table@@@@QAA?AW4e_download_status@@PAPBUs_game_hopper_description_table@@PAJ@Z",
+      "rva": "0x82931848",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "reset@?$c_http_blf_simple_downloader@Us_online_population_statistics_blf_chunk",
+      "symbol": "?reset@?$c_http_blf_simple_downloader@Us_online_population_statistics_blf_chunk@@@@QAAXXZ",
+      "rva": "0x82931938",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "set_url@?$c_http_blf_simple_downloader@Us_online_population_statistics_blf_chunk",
+      "symbol": "?set_url@?$c_http_blf_simple_downloader@Us_online_population_statistics_blf_chunk@@@@QAA_NPBVc_downloader_url@@@Z",
+      "rva": "0x82931960",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "get_attempt_index@?$c_http_blf_simple_downloader@Us_online_population_statistics_blf_chunk",
+      "symbol": "?get_attempt_index@?$c_http_blf_simple_downloader@Us_online_population_statistics_blf_chunk@@@@QBAJXZ",
+      "rva": "0x82931990",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "update@?$c_http_blf_simple_downloader@Us_online_population_statistics_blf_chunk",
+      "symbol": "?update@?$c_http_blf_simple_downloader@Us_online_population_statistics_blf_chunk@@@@QAAXXZ",
+      "rva": "0x829319B8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "get_data@?$c_http_blf_simple_downloader@Us_online_population_statistics_blf_chunk",
+      "symbol": "?get_data@?$c_http_blf_simple_downloader@Us_online_population_statistics_blf_chunk@@@@QAA?AW4e_download_status@@PAPBUs_online_population_statistics_blf_chunk@@PAJ@Z",
+      "rva": "0x829319E0",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "0?$c_http_stored_buffer_downloader@$0CLBF",
+      "symbol": "??0?$c_http_stored_buffer_downloader@$0CLBF@@@QAA@XZ",
+      "rva": "0x82931AD0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "reset@?$c_http_blf_simple_downloader@Us_files_user_recent_players",
+      "symbol": "?reset@?$c_http_blf_simple_downloader@Us_files_user_recent_players@@@@QAAXXZ",
+      "rva": "0x82931B18",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "set_url@?$c_http_blf_simple_downloader@Us_files_user_recent_players",
+      "symbol": "?set_url@?$c_http_blf_simple_downloader@Us_files_user_recent_players@@@@QAA_NPBVc_downloader_url@@@Z",
+      "rva": "0x82931B40",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "get_attempt_index@?$c_http_blf_simple_downloader@Us_files_user_recent_players",
+      "symbol": "?get_attempt_index@?$c_http_blf_simple_downloader@Us_files_user_recent_players@@@@QBAJXZ",
+      "rva": "0x82931B70",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "update@?$c_http_blf_simple_downloader@Us_files_user_recent_players",
+      "symbol": "?update@?$c_http_blf_simple_downloader@Us_files_user_recent_players@@@@QAAXXZ",
+      "rva": "0x82931B98",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "get_data@?$c_http_blf_simple_downloader@Us_files_user_recent_players",
+      "symbol": "?get_data@?$c_http_blf_simple_downloader@Us_files_user_recent_players@@@@QAA?AW4e_download_status@@PAPBUs_files_user_recent_players@@PAJ@Z",
+      "rva": "0x82931BC0",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "merged_82931CB0",
+      "symbol": "merged_82931CB0",
+      "rva": "0x82931CB0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "1?$c_http_stored_buffer_downloader@$0CDCJ",
+      "symbol": "??1?$c_http_stored_buffer_downloader@$0CDCJ@@@UAA@XZ",
+      "rva": "0x82931CF8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "merged_82931D20",
+      "symbol": "merged_82931D20",
+      "rva": "0x82931D20",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "1?$c_http_stored_buffer_downloader@$0CLBF",
+      "symbol": "??1?$c_http_stored_buffer_downloader@$0CLBF@@@UAA@XZ",
+      "rva": "0x82931D68",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "0?$c_http_stored_buffer_downloader@$0DKKB",
+      "symbol": "??0?$c_http_stored_buffer_downloader@$0DKKB@@@QAA@XZ",
+      "rva": "0x82931D90",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "merged_82931DD8",
+      "symbol": "merged_82931DD8",
+      "rva": "0x82931DD8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "1?$c_http_stored_buffer_downloader@$0DKKB",
+      "symbol": "??1?$c_http_stored_buffer_downloader@$0DKKB@@@UAA@XZ",
+      "rva": "0x82931E20",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "0?$c_blf_simple_network_storage_file_without_storage@Us_map_file_manifest",
+      "symbol": "??0?$c_blf_simple_network_storage_file_without_storage@Us_map_file_manifest@@@@QAA@XZ",
+      "rva": "0x82931E48",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "0?$c_blf_simple_network_storage_file_without_storage@Us_network_configuration",
+      "symbol": "??0?$c_blf_simple_network_storage_file_without_storage@Us_network_configuration@@@@QAA@XZ",
+      "rva": "0x82931E90",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "0?$c_blf_simple_network_storage_file_without_storage@Us_network_lsp_dlc_map_manifest",
+      "symbol": "??0?$c_blf_simple_network_storage_file_without_storage@Us_network_lsp_dlc_map_manifest@@@@QAA@XZ",
+      "rva": "0x82931ED8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "0?$c_blf_simple_network_storage_file_without_storage@Us_files_user_banhammer_messages",
+      "symbol": "??0?$c_blf_simple_network_storage_file_without_storage@Us_files_user_banhammer_messages@@@@QAA@XZ",
+      "rva": "0x82931F20",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "0?$c_blf_simple_network_storage_file_without_storage@Us_hopper_configuration_table",
+      "symbol": "??0?$c_blf_simple_network_storage_file_without_storage@Us_hopper_configuration_table@@@@QAA@XZ",
+      "rva": "0x82931F68",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "0?$c_blf_simple_network_storage_file_without_storage@Us_game_hopper_description_table",
+      "symbol": "??0?$c_blf_simple_network_storage_file_without_storage@Us_game_hopper_description_table@@@@QAA@XZ",
+      "rva": "0x82931FB0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "0?$c_blf_simple_network_storage_file_without_storage@Us_online_population_statistics_blf_chunk",
+      "symbol": "??0?$c_blf_simple_network_storage_file_without_storage@Us_online_population_statistics_blf_chunk@@@@QAA@XZ",
+      "rva": "0x82931FF8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "0?$c_blf_simple_network_storage_file_without_storage@Us_files_user_recent_players",
+      "symbol": "??0?$c_blf_simple_network_storage_file_without_storage@Us_files_user_recent_players@@@@QAA@XZ",
+      "rva": "0x82932040",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "is_clear@?$c_flags_no_init@W4e_network_storage_file_machine_flags",
+      "symbol": "?is_clear@?$c_flags_no_init@W4e_network_storage_file_machine_flags@@E$00Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x82932088",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "0?$c_http_blf_simple_downloader@Us_map_file_manifest",
+      "symbol": "??0?$c_http_blf_simple_downloader@Us_map_file_manifest@@@@QAA@XZ",
+      "rva": "0x829320D8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "0?$c_http_blf_simple_downloader@Us_network_configuration",
+      "symbol": "??0?$c_http_blf_simple_downloader@Us_network_configuration@@@@QAA@XZ",
+      "rva": "0x82932108",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "0?$c_http_blf_simple_downloader@Us_network_lsp_dlc_map_manifest",
+      "symbol": "??0?$c_http_blf_simple_downloader@Us_network_lsp_dlc_map_manifest@@@@QAA@XZ",
+      "rva": "0x82932138",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "0?$c_http_blf_simple_downloader@Us_files_user_banhammer_messages",
+      "symbol": "??0?$c_http_blf_simple_downloader@Us_files_user_banhammer_messages@@@@QAA@XZ",
+      "rva": "0x82932168",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "0?$c_http_blf_simple_downloader@Us_hopper_configuration_table",
+      "symbol": "??0?$c_http_blf_simple_downloader@Us_hopper_configuration_table@@@@QAA@XZ",
+      "rva": "0x82932198",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "0?$c_http_blf_simple_downloader@Us_game_hopper_description_table",
+      "symbol": "??0?$c_http_blf_simple_downloader@Us_game_hopper_description_table@@@@QAA@XZ",
+      "rva": "0x829321C8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "0?$c_http_blf_simple_downloader@Us_online_population_statistics_blf_chunk",
+      "symbol": "??0?$c_http_blf_simple_downloader@Us_online_population_statistics_blf_chunk@@@@QAA@XZ",
+      "rva": "0x829321F8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "0?$c_http_blf_simple_downloader@Us_files_user_recent_players",
+      "symbol": "??0?$c_http_blf_simple_downloader@Us_files_user_recent_players@@@@QAA@XZ",
+      "rva": "0x82932228",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "0?$c_http_stored_buffer_downloader@$0IIKB",
+      "symbol": "??0?$c_http_stored_buffer_downloader@$0IIKB@@@QAA@XZ",
+      "rva": "0x82932258",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "0?$c_http_stored_buffer_downloader@$0CKPB",
+      "symbol": "??0?$c_http_stored_buffer_downloader@$0CKPB@@@QAA@XZ",
+      "rva": "0x829322A8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "0?$c_http_stored_buffer_downloader@$0PNKB",
+      "symbol": "??0?$c_http_stored_buffer_downloader@$0PNKB@@@QAA@XZ",
+      "rva": "0x829322F0",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "0?$c_http_stored_buffer_downloader@$0CIKB",
+      "symbol": "??0?$c_http_stored_buffer_downloader@$0CIKB@@@QAA@XZ",
+      "rva": "0x82932340",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "0?$c_http_stored_buffer_downloader@$0JHOF",
+      "symbol": "??0?$c_http_stored_buffer_downloader@$0JHOF@@@QAA@XZ",
+      "rva": "0x82932388",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "0?$c_http_stored_buffer_downloader@$0EKKB",
+      "symbol": "??0?$c_http_stored_buffer_downloader@$0EKKB@@@QAA@XZ",
+      "rva": "0x829323D8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "0?$c_http_stored_buffer_downloader@$0BAKL",
+      "symbol": "??0?$c_http_stored_buffer_downloader@$0BAKL@@@QAA@XZ",
+      "rva": "0x82932420",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "0?$c_http_stored_buffer_downloader@$0BHKB",
+      "symbol": "??0?$c_http_stored_buffer_downloader@$0BHKB@@@QAA@XZ",
+      "rva": "0x82932468",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "merged_829324B0",
+      "symbol": "merged_829324B0",
+      "rva": "0x829324B0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "1?$c_http_stored_buffer_downloader@$0IIKB",
+      "symbol": "??1?$c_http_stored_buffer_downloader@$0IIKB@@@UAA@XZ",
+      "rva": "0x829324F8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "merged_82932520",
+      "symbol": "merged_82932520",
+      "rva": "0x82932520",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "1?$c_http_stored_buffer_downloader@$0CKPB",
+      "symbol": "??1?$c_http_stored_buffer_downloader@$0CKPB@@@UAA@XZ",
+      "rva": "0x82932568",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "merged_82932590",
+      "symbol": "merged_82932590",
+      "rva": "0x82932590",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "1?$c_http_stored_buffer_downloader@$0PNKB",
+      "symbol": "??1?$c_http_stored_buffer_downloader@$0PNKB@@@UAA@XZ",
+      "rva": "0x829325D8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "merged_82932600",
+      "symbol": "merged_82932600",
+      "rva": "0x82932600",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "1?$c_http_stored_buffer_downloader@$0CIKB",
+      "symbol": "??1?$c_http_stored_buffer_downloader@$0CIKB@@@UAA@XZ",
+      "rva": "0x82932648",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "merged_82932670",
+      "symbol": "merged_82932670",
+      "rva": "0x82932670",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "1?$c_http_stored_buffer_downloader@$0JHOF",
+      "symbol": "??1?$c_http_stored_buffer_downloader@$0JHOF@@@UAA@XZ",
+      "rva": "0x829326B8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "merged_829326E0",
+      "symbol": "merged_829326E0",
+      "rva": "0x829326E0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "1?$c_http_stored_buffer_downloader@$0EKKB",
+      "symbol": "??1?$c_http_stored_buffer_downloader@$0EKKB@@@UAA@XZ",
+      "rva": "0x82932728",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "merged_82932750",
+      "symbol": "merged_82932750",
+      "rva": "0x82932750",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "1?$c_http_stored_buffer_downloader@$0BAKL",
+      "symbol": "??1?$c_http_stored_buffer_downloader@$0BAKL@@@UAA@XZ",
+      "rva": "0x82932798",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "merged_829327C0",
+      "symbol": "merged_829327C0",
+      "rva": "0x829327C0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "1?$c_http_stored_buffer_downloader@$0BHKB",
+      "symbol": "??1?$c_http_stored_buffer_downloader@$0BHKB@@@UAA@XZ",
+      "rva": "0x82932808",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@W4e_network_storage_file_machine_flags",
+      "symbol": "?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@W4e_network_storage_file_machine_flags@@E$00Us_default_enum_string_resolver@@@@CAEXZ",
+      "rva": "0x82932830",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "make_N_bit_mask_size_type@?$c_flags_no_init@W4e_network_storage_file_machine_flags",
+      "symbol": "?make_N_bit_mask_size_type@?$c_flags_no_init@W4e_network_storage_file_machine_flags@@E$00Us_default_enum_string_resolver@@@@CAEW4e_network_storage_file_machine_flags@@@Z",
+      "rva": "0x82932860",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "1s_network_storage_file_globals",
+      "symbol": "??1s_network_storage_file_globals@@QAA@XZ",
+      "rva": "0x82932890",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "1?$s_static_array@Us_network_storage_file_user_data",
+      "symbol": "??1?$s_static_array@Us_network_storage_file_user_data@@$03@@QAA@XZ",
+      "rva": "0x829328E8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "1c_network_storage_title_files",
+      "symbol": "??1c_network_storage_title_files@@QAA@XZ",
+      "rva": "0x82932928",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "1c_network_storage_machine_files",
+      "symbol": "??1c_network_storage_machine_files@@QAA@XZ",
+      "rva": "0x82932950",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "1s_network_storage_file_user_data",
+      "symbol": "??1s_network_storage_file_user_data@@QAA@XZ",
+      "rva": "0x82932978",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "1s_network_storage_title_files",
+      "symbol": "??1s_network_storage_title_files@@QAA@XZ",
+      "rva": "0x829329A0",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "1s_network_storage_machine_files",
+      "symbol": "??1s_network_storage_machine_files@@QAA@XZ",
+      "rva": "0x82932A58",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "1c_network_storage_user_files",
+      "symbol": "??1c_network_storage_user_files@@QAA@XZ",
+      "rva": "0x82932A80",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "1?$c_blf_simple_network_storage_file@Us_map_file_manifest",
+      "symbol": "??1?$c_blf_simple_network_storage_file@Us_map_file_manifest@@@@QAA@XZ",
+      "rva": "0x82932AA8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "1?$c_network_storage_file_network_configuration@Us_network_configuration",
+      "symbol": "??1?$c_network_storage_file_network_configuration@Us_network_configuration@@@@QAA@XZ",
+      "rva": "0x82932AD0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "1c_network_storage_file_online_file_manifest",
+      "symbol": "??1c_network_storage_file_online_file_manifest@@QAA@XZ",
+      "rva": "0x82932AF8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "1?$c_network_storage_dlc_manifest@Us_network_lsp_dlc_map_manifest",
+      "symbol": "??1?$c_network_storage_dlc_manifest@Us_network_lsp_dlc_map_manifest@@@@QAA@XZ",
+      "rva": "0x82932B20",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "1?$c_blf_simple_network_storage_file@Us_files_user_banhammer_messages",
+      "symbol": "??1?$c_blf_simple_network_storage_file@Us_files_user_banhammer_messages@@@@QAA@XZ",
+      "rva": "0x82932B48",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "1?$c_network_storage_file_matchmaking_hopper_configurations@Us_hopper_configuration_table",
+      "symbol": "??1?$c_network_storage_file_matchmaking_hopper_configurations@Us_hopper_configuration_table@@@@QAA@XZ",
+      "rva": "0x82932B70",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "1?$c_network_storage_file_matchmaking_hopper_descriptions@Us_game_hopper_description_table",
+      "symbol": "??1?$c_network_storage_file_matchmaking_hopper_descriptions@Us_game_hopper_description_table@@@@QAA@XZ",
+      "rva": "0x82932B98",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "1?$c_blf_simple_network_storage_file@Us_online_population_statistics_blf_chunk",
+      "symbol": "??1?$c_blf_simple_network_storage_file@Us_online_population_statistics_blf_chunk@@@@QAA@XZ",
+      "rva": "0x82932BC0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "1?$c_network_storage_file_machine@$0CDCJ",
+      "symbol": "??1?$c_network_storage_file_machine@$0CDCJ@@@QAA@XZ",
+      "rva": "0x82932BE8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "1s_network_storage_user_files",
+      "symbol": "??1s_network_storage_user_files@@QAA@XZ",
+      "rva": "0x82932C10",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "1?$c_blf_simple_network_storage_file_without_storage@Us_map_file_manifest",
+      "symbol": "??1?$c_blf_simple_network_storage_file_without_storage@Us_map_file_manifest@@@@QAA@XZ",
+      "rva": "0x82932C48",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "1?$c_blf_simple_network_storage_file@Us_network_configuration",
+      "symbol": "??1?$c_blf_simple_network_storage_file@Us_network_configuration@@@@QAA@XZ",
+      "rva": "0x82932C78",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "1?$c_blf_simple_network_storage_file_without_storage@Us_online_file_manifest",
+      "symbol": "??1?$c_blf_simple_network_storage_file_without_storage@Us_online_file_manifest@@@@QAA@XZ",
+      "rva": "0x82932CA0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "1?$c_blf_simple_network_storage_file@Us_network_lsp_dlc_map_manifest",
+      "symbol": "??1?$c_blf_simple_network_storage_file@Us_network_lsp_dlc_map_manifest@@@@QAA@XZ",
+      "rva": "0x82932CD0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "1?$c_blf_simple_network_storage_file_without_storage@Us_files_user_banhammer_messages",
+      "symbol": "??1?$c_blf_simple_network_storage_file_without_storage@Us_files_user_banhammer_messages@@@@QAA@XZ",
+      "rva": "0x82932CF8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "1?$c_blf_simple_network_storage_file@Us_hopper_configuration_table",
+      "symbol": "??1?$c_blf_simple_network_storage_file@Us_hopper_configuration_table@@@@QAA@XZ",
+      "rva": "0x82932D28",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "1?$c_blf_simple_network_storage_file@Us_game_hopper_description_table",
+      "symbol": "??1?$c_blf_simple_network_storage_file@Us_game_hopper_description_table@@@@QAA@XZ",
+      "rva": "0x82932D50",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "1?$c_blf_simple_network_storage_file_without_storage@Us_online_population_statistics_blf_chunk",
+      "symbol": "??1?$c_blf_simple_network_storage_file_without_storage@Us_online_population_statistics_blf_chunk@@@@QAA@XZ",
+      "rva": "0x82932D78",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "1?$c_stored_buffer_network_storage_file@$0CDCJ",
+      "symbol": "??1?$c_stored_buffer_network_storage_file@$0CDCJ@@@QAA@XZ",
+      "rva": "0x82932DA8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "1?$c_network_storage_file_user@$0CLBF",
+      "symbol": "??1?$c_network_storage_file_user@$0CLBF@@@QAA@XZ",
+      "rva": "0x82932DD8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "1?$c_network_storage_file_recent_players@Us_files_user_recent_players",
+      "symbol": "??1?$c_network_storage_file_recent_players@Us_files_user_recent_players@@@@QAA@XZ",
+      "rva": "0x82932E00",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "1?$c_http_blf_simple_downloader@Us_map_file_manifest",
+      "symbol": "??1?$c_http_blf_simple_downloader@Us_map_file_manifest@@@@QAA@XZ",
+      "rva": "0x82932E28",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "1?$c_blf_simple_network_storage_file_without_storage@Us_network_configuration",
+      "symbol": "??1?$c_blf_simple_network_storage_file_without_storage@Us_network_configuration@@@@QAA@XZ",
+      "rva": "0x82932E50",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "1?$c_http_blf_simple_downloader@Us_online_file_manifest",
+      "symbol": "??1?$c_http_blf_simple_downloader@Us_online_file_manifest@@@@QAA@XZ",
+      "rva": "0x82932E80",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "1?$c_blf_simple_network_storage_file_without_storage@Us_network_lsp_dlc_map_manifest",
+      "symbol": "??1?$c_blf_simple_network_storage_file_without_storage@Us_network_lsp_dlc_map_manifest@@@@QAA@XZ",
+      "rva": "0x82932EA8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "1?$c_http_blf_simple_downloader@Us_files_user_banhammer_messages",
+      "symbol": "??1?$c_http_blf_simple_downloader@Us_files_user_banhammer_messages@@@@QAA@XZ",
+      "rva": "0x82932ED8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "1?$c_blf_simple_network_storage_file_without_storage@Us_hopper_configuration_table",
+      "symbol": "??1?$c_blf_simple_network_storage_file_without_storage@Us_hopper_configuration_table@@@@QAA@XZ",
+      "rva": "0x82932F00",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "1?$c_blf_simple_network_storage_file_without_storage@Us_game_hopper_description_table",
+      "symbol": "??1?$c_blf_simple_network_storage_file_without_storage@Us_game_hopper_description_table@@@@QAA@XZ",
+      "rva": "0x82932F30",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "1?$c_http_blf_simple_downloader@Us_online_population_statistics_blf_chunk",
+      "symbol": "??1?$c_http_blf_simple_downloader@Us_online_population_statistics_blf_chunk@@@@QAA@XZ",
+      "rva": "0x82932F60",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "1?$c_stored_buffer_network_storage_file@$0CLBF",
+      "symbol": "??1?$c_stored_buffer_network_storage_file@$0CLBF@@@QAA@XZ",
+      "rva": "0x82932F88",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "1?$c_blf_simple_network_storage_file@Us_files_user_recent_players",
+      "symbol": "??1?$c_blf_simple_network_storage_file@Us_files_user_recent_players@@@@QAA@XZ",
+      "rva": "0x82932FB8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "1?$c_http_blf_simple_downloader@Us_network_configuration",
+      "symbol": "??1?$c_http_blf_simple_downloader@Us_network_configuration@@@@QAA@XZ",
+      "rva": "0x82932FE0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "1?$c_http_blf_simple_downloader@Us_network_lsp_dlc_map_manifest",
+      "symbol": "??1?$c_http_blf_simple_downloader@Us_network_lsp_dlc_map_manifest@@@@QAA@XZ",
+      "rva": "0x82933008",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "1?$c_http_blf_simple_downloader@Us_hopper_configuration_table",
+      "symbol": "??1?$c_http_blf_simple_downloader@Us_hopper_configuration_table@@@@QAA@XZ",
+      "rva": "0x82933030",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "1?$c_http_blf_simple_downloader@Us_game_hopper_description_table",
+      "symbol": "??1?$c_http_blf_simple_downloader@Us_game_hopper_description_table@@@@QAA@XZ",
+      "rva": "0x82933058",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "1?$c_blf_simple_network_storage_file_without_storage@Us_files_user_recent_players",
+      "symbol": "??1?$c_blf_simple_network_storage_file_without_storage@Us_files_user_recent_players@@@@QAA@XZ",
+      "rva": "0x82933080",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "1?$c_http_blf_simple_downloader@Us_files_user_recent_players",
+      "symbol": "??1?$c_http_blf_simple_downloader@Us_files_user_recent_players@@@@QAA@XZ",
+      "rva": "0x829330B0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84EC4530",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84EC45D0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84EC4600",
+      "size_bytes": 480,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84EC47E0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84EC47F8",
+      "size_bytes": 896,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84EC4B78",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84EC4CA8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84EC4CC0",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84EC4D30",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84EC4DF8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x84EC4E28",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "__Eg_network_storage_file_globals",
+      "symbol": "??__Eg_network_storage_file_globals@@YAXXZ",
+      "rva": "0x84EC4F08",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    },
+    {
+      "name": "__Fg_network_storage_file_globals",
+      "symbol": "??__Fg_network_storage_file_globals@@YAXXZ",
+      "rva": "0x8517DBB0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/storage/network_storage_files.cpp"
+    }
+  ]
+}

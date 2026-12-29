@@ -13,6 +13,7 @@
 #undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
 #define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\simulation\\simulation_world.h"
 
+#include "omaha\simulation\simulation_entity_database.h"
 #include "omaha\simulation\simulation_event_handler.h"
 
 /* ---------- constants */

@@ -318,6 +318,7 @@ public:
         assert_tag_debug_untracked_jul_11_2011(485, is_upload());
         return m_flags.test(_flag_delete_upload_source_file);
     }
+    void set_delete_upload_source_file(bool delete_source_file);
 
     void get_upload_source_filename(s_static_string<256> * out_filename) const;
     void get_upload_source_file_reference(s_file_reference * out_file_reference) const;

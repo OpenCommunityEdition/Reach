@@ -59,13 +59,6 @@ struct s_simulation_priority_globals
     s_static_array<long, k_simulation_priority_machine_count> last_pass_count; // 0x8C
 }; // 0xCC
 
-struct s_entity_evaluate_update_inputs
-{
-    c_flags<long, unsigned __int64, 64, s_default_enum_string_resolver> update_flags; // 0x00
-    unsigned long last_update_timestamp;                                      // 0x08
-    s_simulation_view_telemetry_data const * telemetry_data;                  // 0x0C
-}; // 0x10
-
 class c_simulation_game_engine_player_entity_definition
 {
 public:
@@ -440,9 +433,9 @@ float simulation_calculate_entity_update_priority(
     {
         bool override_priority = false;
         float priority_bonus = 0.0f;
-        long msec_since_update = network_time_since(update_inputs->last_update_timestamp);
+        long msec_since_update = network_time_since(update_inputs->update_timestamp);
         bool controlled_by_remote_player = false;
-        c_flags<long, unsigned __int64, 64, s_default_enum_string_resolver> update_flags = update_inputs->update_flags;
+        c_flags<long, unsigned __int64, 64, s_default_enum_string_resolver> update_flags = update_inputs->update_mask;
 
         relevance = simulation_calculate_entity_relevance(
             1,
@@ -462,7 +455,7 @@ float simulation_calculate_entity_update_priority(
                 &priority);
         }
 
-        if (is_game_object && update_inputs->update_flags.test(9))
+        if (is_game_object && update_inputs->update_mask.test(9))
         {
             priority_bonus += entity_config->extra_40;
         }

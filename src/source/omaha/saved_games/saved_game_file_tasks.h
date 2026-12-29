@@ -365,6 +365,8 @@ private:
 class c_saved_game_file_load_buffer_from_content_item_async : public c_saved_game_file_load_buffer_async
 {
 public:
+    static long const k_async_priority = 6;
+    static long const k_async_category = 4;
     typedef e_async_pending_bool t_async_result;
 
     c_saved_game_file_load_buffer_from_content_item_async(void * buffer, unsigned int buffer_size, unsigned int block_size);
@@ -381,6 +383,8 @@ private:
 class c_saved_game_file_load_metadata_from_content_item_async : public c_saved_game_file_load_metadata_async
 {
 public:
+    static long const k_async_priority = 6;
+    static long const k_async_category = 4;
     typedef e_async_pending_bool t_async_result;
 
     c_saved_game_file_load_metadata_from_content_item_async(s_content_item_metadata * metadata);
@@ -398,6 +402,8 @@ private:
 class c_saved_game_file_update_metadata_in_content_item_async : public c_saved_game_file_update_metadata_async
 {
 public:
+    static long const k_async_priority = 6;
+    static long const k_async_category = 4;
     typedef e_async_pending_bool t_async_result;
 
     c_saved_game_file_update_metadata_in_content_item_async(s_content_item_metadata const * metadata);

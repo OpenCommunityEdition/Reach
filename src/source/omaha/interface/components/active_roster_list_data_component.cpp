@@ -1,6 +1,38 @@
 /* ---------- headers */
 
 #include "omaha\interface\components\active_roster_list_data_component.h"
+#include "omaha\networking\network_time.h"
+
+extern unsigned long system_milliseconds(void);
+
+inline unsigned long network_time_get_exact(void)
+{
+    return system_milliseconds();
+}
+
+inline unsigned long network_time_get(void)
+{
+    unsigned long result;
+    if (network_time_globals.clock_paused)
+    {
+        result = network_time_globals.time;
+    }
+    else
+    {
+        result = network_time_get_exact();
+    }
+    return result;
+}
+
+inline long network_time_difference_msec(unsigned long start_time, unsigned long end_time)
+{
+    return static_cast<long>(end_time - start_time);
+}
+
+inline long network_time_since(unsigned long timestamp)
+{
+    return network_time_difference_msec(timestamp, network_time_get());
+}
 
 #include "core\corelib\cseries\cseries_asserts.h"
 #include "core\corelib\cseries\cseries_events.h"

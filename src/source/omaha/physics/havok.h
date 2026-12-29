@@ -420,8 +420,11 @@ protected:
 class hkpMoppBvTreeShape : public hkpShape
 {
 public:
-    hkpMoppCode const * getMoppCode(void) const;
+    hkpMoppCode const * getMoppCode(void) const { return m_code; }
     hkpShapeCollection const * getShapeCollection(void) const;
+
+    unsigned long m_bvTreeType;
+    hkpMoppCode const * m_code;
 };
 
 class hkpSphereRepShape : public hkpShape

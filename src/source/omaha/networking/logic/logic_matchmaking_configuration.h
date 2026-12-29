@@ -68,6 +68,18 @@ extern e_session_game_start_error multiplayer_game_is_playable(
     bool a3,
     c_network_session_membership const * membership,
     c_flags<long, unsigned long, 16> * player_mask_out);
+extern e_network_file_load_status multiplayer_game_hopper_game_set_load_status(void);
+extern long multiplayer_game_hopper_compute_skill_match_delta(void);
+extern void multiplayer_game_hopper_normalize_mu(float mu, float * normalized_out);
+extern void multiplayer_game_hopper_normalize_skill(long skill, float * normalized_out);
+extern void multiplayer_game_hopper_normalize_locality_x(float locality_x, float * normalized_out);
+extern void multiplayer_game_hopper_normalize_locality_y(float locality_y, float * normalized_out);
+extern void multiplayer_game_hopper_normalize_locality_z(float locality_z, float * normalized_out);
+extern void multiplayer_game_hopper_normalize_player_grade(enum e_player_grade grade, float * normalized_out);
+extern void multiplayer_game_hopper_normalize_dlc_pack(bool has_dlc, float * normalized_out);
+extern void multiplayer_game_hopper_normalize_social_axis(float value, float * normalized_out);
+extern void multiplayer_game_hopper_normalize_language(e_language language, float * normalized_out);
+extern void multiplayer_game_hopper_normalize_guest(bool has_guests, float * normalized_out);
 
 /* ---------- globals */
 

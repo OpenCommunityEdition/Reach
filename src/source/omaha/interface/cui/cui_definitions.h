@@ -424,6 +424,14 @@ bool cui_definitions_get_component_template(
     s_cui_component_screen_definition const ** out_template_screen_definition,
     s_cui_component_definition const ** out_template_component_definition);
 
+struct s_cui_animation_component_property_real_definition const * cui_definitions_find_animation_component_property_real(
+    s_tag_block const * animation_component_property_reals_block,
+    long name);
+
+struct s_cui_animation_component_property_argb_color_definition const * cui_definitions_find_animation_component_property_argb_color(
+    s_tag_block const * animation_component_property_argb_colors_block,
+    long name);
+
 s_cui_animation_component_definition const * cui_definitions_find_overlay_animation_component(
     s_tag_block const * overlays,
     long resolution_name,

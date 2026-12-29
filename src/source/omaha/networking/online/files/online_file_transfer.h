@@ -206,7 +206,12 @@ public:
         assert_tag_debug_untracked_jul_11_2011(397, is_download());
         return m_id.download.target == _download_target_file;
     }
-    unsigned __int64 get_download_file_id(void) const;
+    unsigned __int64 get_download_file_id(void) const
+    {
+#line 385
+        assert_tag_debug_untracked_jul_11_2011(385, is_download());
+        return m_id.download.metadata.general.unique_id;
+    }
     void set_status_pending(void)
     {
         assert_tag_debug_untracked_jul_11_2011(435, is_upload() || is_download());
@@ -218,13 +223,101 @@ public:
         assert_tag_debug_untracked_jul_11_2011(471, is_upload() || is_download());
         m_status = _status_failed;
     }
+    e_owner get_owner(void) const
+    {
+        return m_id.owner;
+    }
+    bool is_status_uploading(void) const
+    {
+        return m_status == _status_uploading;
+    }
+    bool is_status_decompressing(void) const
+    {
+        return m_status == _status_decompressing;
+    }
+    bool is_status_complete(void) const
+    {
+        return m_status == _status_complete;
+    }
+    bool is_status_failed(void) const
+    {
+        return m_status == _status_failed;
+    }
+    bool is_upload_target_share(void) const
+    {
+        assert_tag_debug_untracked_jul_11_2011(355, is_upload());
+        return m_id.upload.target == _upload_target_share;
+    }
+    bool is_upload_target_recent_screenshots(void) const
+    {
+        assert_tag_debug_untracked_jul_11_2011(361, is_upload());
+        return m_id.upload.target == _upload_target_recent_screenshots;
+    }
+    bool is_upload_target_user_image(void) const
+    {
+        assert_tag_debug_untracked_jul_11_2011(367, is_upload());
+        return m_id.upload.target == _upload_target_user_image;
+    }
+    unsigned __int64 get_upload_share_id(void) const
+    {
+        assert_tag_debug_untracked_jul_11_2011(373, is_upload() && is_upload_target_share());
+        return m_id.upload.share_id;
+    }
+    unsigned __int64 get_download_share_id(void) const
+    {
+        assert_tag_debug_untracked_jul_11_2011(379, is_download());
+        return m_id.download.share_id;
+    }
+    bool is_download_from_auto_queue(void) const
+    {
+        assert_tag_debug_untracked_jul_11_2011(409, is_download());
+        return m_id.download.flags.test(_download_flag_from_auto_queue);
+    }
+    unsigned __int64 get_upload_file_id(void) const
+    {
+        assert_tag_debug_untracked_jul_11_2011(422, is_upload());
+        return m_upload_file_id;
+    }
+    void set_upload_file_id(unsigned __int64 upload_file_id)
+    {
+        assert_tag_debug_untracked_jul_11_2011(429, is_upload());
+        m_upload_file_id = upload_file_id;
+    }
+    void set_status_compressing(void)
+    {
+        assert_tag_debug_untracked_jul_11_2011(441, is_upload());
+        m_status = _status_compressing;
+    }
+    void set_status_uploading(void)
+    {
+        assert_tag_debug_untracked_jul_11_2011(447, is_upload());
+        m_status = _status_uploading;
+    }
+    void set_status_downloading(void)
+    {
+        assert_tag_debug_untracked_jul_11_2011(453, is_download());
+        m_status = _status_downloading;
+    }
+    void set_status_decompressing(void)
+    {
+        assert_tag_debug_untracked_jul_11_2011(459, is_download());
+        m_status = _status_decompressing;
+    }
+    void set_status_complete(void)
+    {
+        assert_tag_debug_untracked_jul_11_2011(465, is_upload() || is_download());
+        m_status = _status_complete;
+    }
+    void set_progress(float progress)
+    {
+        m_progress = progress;
+    }
     bool get_delete_upload_source_file(void) const
     {
 #line 485
         assert_tag_debug_untracked_jul_11_2011(485, is_upload());
         return m_flags.test(_flag_delete_upload_source_file);
     }
-    void set_delete_upload_source_file(bool delete_source_file);
 
     void get_upload_source_filename(s_static_string<256> * out_filename) const;
     void get_upload_source_file_reference(s_file_reference * out_file_reference) const;
@@ -268,7 +361,10 @@ private:
 /* ---------- prototypes */
 
 extern bool operator==(s_online_file_transfer_id const & lhs, s_online_file_transfer_id const & rhs);
-extern bool operator!=(s_online_file_transfer_id const & lhs, s_online_file_transfer_id const & rhs);
+inline bool operator!=(s_online_file_transfer_id const & lhs, s_online_file_transfer_id const & rhs)
+{
+    return !(lhs == rhs);
+}
 extern bool operator<(c_online_file_transfer const & lhs, c_online_file_transfer const & rhs);
 extern void online_file_transfer_get_root_directory_reference(s_file_reference * out_directory_reference);
 extern void online_file_transfer_get_records_directory_reference(s_file_reference * out_directory_reference);

@@ -1,0 +1,236 @@
+{
+  "cluster": "space_fighter_camera",
+  "description": "source/blamlib/space_fighter_camera.cpp (31 functions, 7,008B .text)",
+  "tus": [
+    "src/source/blamlib/space_fighter_camera.cpp"
+  ],
+  "headers": [
+    "src/source/blamlib/space_fighter_camera.h",
+    "src/source/omaha/camera/camera.h",
+    "src/source/omaha/game/game.h",
+    "src/source/omaha/game/player_control.h",
+    "src/source/omaha/math/matrix_math.h",
+    "src/source/omaha/math/real_math.h",
+    "src/source/omaha/units/unit_definitions.h",
+    "src/source/omaha/units/units.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_space_fighter_camera",
+      "symbol": "??0c_space_fighter_camera@@QAA@XZ",
+      "rva": "0x834947A0",
+      "size_bytes": 64,
+      "tu_file": "src/source/blamlib/space_fighter_camera.cpp"
+    },
+    {
+      "name": "get_type@c_space_fighter_camera",
+      "symbol": "?get_type@c_space_fighter_camera@@UBA?AW4e_camera_mode@@XZ",
+      "rva": "0x834947E0",
+      "size_bytes": 16,
+      "tu_file": "src/source/blamlib/space_fighter_camera.cpp"
+    },
+    {
+      "name": "get_perspective@c_space_fighter_camera",
+      "symbol": "?get_perspective@c_space_fighter_camera@@UBA?AW4e_director_perspective@@XZ",
+      "rva": "0x834947F0",
+      "size_bytes": 16,
+      "tu_file": "src/source/blamlib/space_fighter_camera.cpp"
+    },
+    {
+      "name": "should_draw_reticule@c_space_fighter_camera",
+      "symbol": "?should_draw_reticule@c_space_fighter_camera@@UBA_NXZ",
+      "rva": "0x83494800",
+      "size_bytes": 16,
+      "tu_file": "src/source/blamlib/space_fighter_camera.cpp"
+    },
+    {
+      "name": "0c_space_fighter_camera",
+      "symbol": "??0c_space_fighter_camera@@QAA@J@Z",
+      "rva": "0x83494810",
+      "size_bytes": 272,
+      "tu_file": "src/source/blamlib/space_fighter_camera.cpp"
+    },
+    {
+      "name": "update@c_space_fighter_camera",
+      "symbol": "?update@c_space_fighter_camera@@UAAXW4e_output_user_index@@MPAUs_observer_command@@@Z",
+      "rva": "0x83494920",
+      "size_bytes": 2064,
+      "tu_file": "src/source/blamlib/space_fighter_camera.cpp"
+    },
+    {
+      "name": "assemble_screen_effects@c_space_fighter_camera",
+      "symbol": "?assemble_screen_effects@c_space_fighter_camera@@UAAXPAVc_global_screen_effect_state@@@Z",
+      "rva": "0x83495130",
+      "size_bytes": 392,
+      "tu_file": "src/source/blamlib/space_fighter_camera.cpp"
+    },
+    {
+      "name": "space_fighter_camera_compute_acceleration",
+      "symbol": "?space_fighter_camera_compute_acceleration@@YAXPATvector3d@@PBT1@111JPBUs_unit_camera_acceleration@@@Z",
+      "rva": "0x834952B8",
+      "size_bytes": 1008,
+      "tu_file": "src/source/blamlib/space_fighter_camera.cpp"
+    },
+    {
+      "name": "__Ek_cosine45",
+      "symbol": "??__Ek_cosine45@@YAXXZ",
+      "rva": "0x84FD6B08",
+      "size_bytes": 24,
+      "tu_file": "src/source/blamlib/space_fighter_camera.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84FD6B20",
+      "size_bytes": 48,
+      "tu_file": "src/source/blamlib/space_fighter_camera.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84FD6B50",
+      "size_bytes": 48,
+      "tu_file": "src/source/blamlib/space_fighter_camera.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84FD6B80",
+      "size_bytes": 360,
+      "tu_file": "src/source/blamlib/space_fighter_camera.cpp"
+    },
+    {
+      "name": "__Ek_horizontal_field_of_view_min",
+      "symbol": "??__Ek_horizontal_field_of_view_min@@YAXXZ",
+      "rva": "0x84FD6CE8",
+      "size_bytes": 32,
+      "tu_file": "src/source/blamlib/space_fighter_camera.cpp"
+    },
+    {
+      "name": "__Ek_horizontal_field_of_view_max",
+      "symbol": "??__Ek_horizontal_field_of_view_max@@YAXXZ",
+      "rva": "0x84FD6D08",
+      "size_bytes": 32,
+      "tu_file": "src/source/blamlib/space_fighter_camera.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x84FD6D28",
+      "size_bytes": 48,
+      "tu_file": "src/source/blamlib/space_fighter_camera.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x84FD6D58",
+      "size_bytes": 48,
+      "tu_file": "src/source/blamlib/space_fighter_camera.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x84FD6D88",
+      "size_bytes": 48,
+      "tu_file": "src/source/blamlib/space_fighter_camera.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x84FD6DB8",
+      "size_bytes": 48,
+      "tu_file": "src/source/blamlib/space_fighter_camera.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x84FD6DE8",
+      "size_bytes": 48,
+      "tu_file": "src/source/blamlib/space_fighter_camera.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x84FD6E18",
+      "size_bytes": 48,
+      "tu_file": "src/source/blamlib/space_fighter_camera.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84FD6E48",
+      "size_bytes": 48,
+      "tu_file": "src/source/blamlib/space_fighter_camera.cpp"
+    },
+    {
+      "name": "__Ek_vehicle_suspension_inverse_ray_test_overcast_factor",
+      "symbol": "??__Ek_vehicle_suspension_inverse_ray_test_overcast_factor@@YAXXZ",
+      "rva": "0x84FD6E78",
+      "size_bytes": 32,
+      "tu_file": "src/source/blamlib/space_fighter_camera.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84FD6E98",
+      "size_bytes": 160,
+      "tu_file": "src/source/blamlib/space_fighter_camera.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84FD6F38",
+      "size_bytes": 48,
+      "tu_file": "src/source/blamlib/space_fighter_camera.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84FD6F68",
+      "size_bytes": 480,
+      "tu_file": "src/source/blamlib/space_fighter_camera.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84FD7148",
+      "size_bytes": 24,
+      "tu_file": "src/source/blamlib/space_fighter_camera.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84FD7160",
+      "size_bytes": 896,
+      "tu_file": "src/source/blamlib/space_fighter_camera.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84FD74E0",
+      "size_bytes": 304,
+      "tu_file": "src/source/blamlib/space_fighter_camera.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84FD7610",
+      "size_bytes": 24,
+      "tu_file": "src/source/blamlib/space_fighter_camera.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84FD7628",
+      "size_bytes": 112,
+      "tu_file": "src/source/blamlib/space_fighter_camera.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84FD7698",
+      "size_bytes": 200,
+      "tu_file": "src/source/blamlib/space_fighter_camera.cpp"
+    }
+  ]
+}

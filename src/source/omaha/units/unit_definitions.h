@@ -46,6 +46,16 @@ struct s_unit_camera_track
     s_tag_reference screen_effect; // 0x10
 };
 
+struct s_unit_camera_acceleration_displacement_function
+{
+    signed char input_variable;       // 0x00
+    unsigned char pad_01[3];          // 0x01
+    unsigned char mapping[0x14];      // 0x04
+    float maximum_value;              // 0x18
+    float camera_scale_axial;         // 0x1C
+    float camera_scale_perpendicular; // 0x20
+};
+
 struct s_unit_camera_acceleration
 {
     float maximum_velocity;
@@ -82,6 +92,11 @@ struct unit_seat
             long in_seat_string_id; // 0x1C
             unsigned char pad_20[0xF4 - 0x20];
             long enter_seat_string_id; // 0xF4
+        };
+        struct
+        {
+            unsigned char pad_08_70[0x70 - 0x08];
+            s_unit_camera camera; // 0x70
         };
     unsigned char pad_08[0x13C - 0x08];
     };

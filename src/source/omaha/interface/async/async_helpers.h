@@ -630,4 +630,9 @@ c_async_member_function3<t_result, t_result (t_object::*)(t_param0, t_param1, t_
         arg2);
 }
 
+inline void c_async_task_base::set_priority(long priority)
+{
+    async_task_change_priority(m_task_id, priority);
+}
+
 #endif // __ASYNC_HELPERS_H__

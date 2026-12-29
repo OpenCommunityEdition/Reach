@@ -4,9 +4,19 @@
 
 /* ---------- headers */
 
+#include "omaha\physics\havok.h"
+#include "omaha\tag_files\tag_groups.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
+
+struct s_havok_mopp_code_definition
+{
+    unsigned char unknown_00[0x28];
+    s_tag_data mopp_code;
+    unsigned char unknown_3C[0x40 - 0x3C];
+};
 
 /* ---------- prototypes */
 

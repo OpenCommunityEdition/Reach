@@ -555,6 +555,15 @@ public:
     c_enum<e_hopper_game_type, unsigned char, 0, k_hopper_game_type_count> get_games_game_type(void) const;
     float get_trueskill_beta_performance_variation(void) const;
     s_hopper_voting_configuration const * get_voting_configuration(void) const;
+    long get_minimum_local_player_count(void) const;
+    long get_maximum_local_player_count(void) const;
+    long get_minimum_party_size(void) const;
+    long get_maximum_party_size(void) const;
+    long get_maximum_team_count(void) const;
+    long get_maximum_team_imbalance(void) const;
+    enum e_undersized_party_split_permissions get_undersized_party_split_permissions(void) const;
+    bool is_big_squad_restriction_enabled(void) const;
+    long get_big_squad_size_threshold(void) const;
 };
 
 inline bool c_hopper_configuration::is_team_matching_enabled(void) const

@@ -42,7 +42,15 @@ struct structure_instanced_geometry_instance
     real_rectangle3d bounds;
     real_point3d bounding_sphere_center;
     float bounding_sphere_radius;
-    unsigned char unknown_74[0xA0 - 0x74];
+    union
+    {
+        unsigned char unknown_74[0xA0 - 0x74];
+        struct
+        {
+            unsigned char unknown_74_to_bsp_physics[0x88 - 0x74];
+            s_tag_block bsp_physics; // 0x88
+        };
+    };
 
     void push_single_pass_render_distance(float distance);
 };
@@ -52,6 +60,11 @@ struct structure_instanced_geometry_definition
     union
     {
     unsigned char unknown_00[0x144];
+        struct
+        {
+            unsigned char unknown_00_to_mopp_codes[0xEC];
+            s_tag_block mopp_codes; // 0xEC
+        };
         struct
         {
             unsigned char collision_data[0xE0];

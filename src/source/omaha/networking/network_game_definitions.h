@@ -101,6 +101,7 @@ extern c_game_engine const * current_game_engine(void);
 
 extern char const * network_game_start_error_to_string(e_session_game_start_error error);
 extern char const * network_game_start_warning_to_string(e_session_game_start_warning warning);
+extern bool network_social_preferences_valid(s_network_social_preferences const * preferences);
 extern void matchmaking_evaluate_session_composition_host_quality(
     c_network_session_membership const * membership,
     long * out_good_host_count,

@@ -4,11 +4,22 @@
 
 /* ---------- headers */
 
+#include "core\corelib\cseries\cseries_asserts.h"
 #include "omaha\math\color_math.h"
+#include "omaha\memory\static_arrays.h"
 #include "omaha\math\function_definitions.h"
 #include "omaha\tag_files\tag_groups.h"
 
 /* ---------- constants */
+
+enum e_cui_animation_property_composition_type
+{
+    _cui_animation_property_composition_relative_to_current = 0,
+    _cui_animation_property_composition_absolute_to_screen,
+    _cui_animation_property_composition_absolute_to_parent,
+
+    k_cui_animation_property_composition_type_count
+};
 
 /* ---------- definitions */
 
@@ -71,6 +82,12 @@ extern bool cui_property_animation_animate_argb_color(
 /* ---------- globals */
 
 /* ---------- public code */
+
+inline bool cui_property_animation_is_looping(struct s_cui_animation_component_property_definition const * definition)
+{
+    assert_decomp(definition, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/cui/animation/cui_property_animation.h", 19);
+    return static_cast<bool>(reinterpret_cast<unsigned char const *>(&definition->property_type)[2] & 1);
+}
 
 #endif // __CUI_PROPERTY_ANIMATION_H__
 

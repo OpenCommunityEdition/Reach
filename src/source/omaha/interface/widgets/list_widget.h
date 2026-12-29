@@ -54,6 +54,9 @@ public:
     virtual bool has_items_below_view(void) const;
 
     bool get_wrap(void) const;
+    long get_selected_item_index(void) const;
+    void set_initial_selected_item_index(long index);
+    void set_selected_item_index(long index);
     bool get_manual_mode(void) const;
     bool is_vertical(void) const;
     c_enum<e_input_mode, unsigned char, _input_mode_default, k_input_mode_count> get_alternate_input_mode(void) const;

@@ -36,6 +36,8 @@
 
 /* ---------- definitions */
 
+#include <vectorintrinsics.h>
+
 class __declspec(align(16)) hkVector4
 {
 public:
@@ -349,5 +351,27 @@ private:
 /* ---------- globals */
 
 /* ---------- public code */
+
+#pragma push_macro("HK_FILE")
+#undef HK_FILE
+#define HK_FILE "C:\\SD\\Reach\\Publishing\\Main\\shared\\libraries\\havok\\source\\Common/Base/Container/Array/hkArray.inl"
+template<typename t_type>
+inline t_type const & hkArrayBase<t_type>::operator[](int i) const
+{
+    if (i < 0 || i >= m_size)
+    {
+        if (hkSingleton<hkError>::getInstance().message(
+            hkError::MESSAGE_ASSERT,
+            0x264718F3,
+            "i >= 0 && i < m_size",
+            HK_FILE,
+            21))
+        {
+            __debugbreak();
+        }
+    }
+    return m_data[i];
+}
+#pragma pop_macro("HK_FILE")
 
 #endif // __HAVOK_BASE_H__

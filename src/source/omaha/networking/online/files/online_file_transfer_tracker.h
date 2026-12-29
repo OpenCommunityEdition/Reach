@@ -162,9 +162,23 @@ public:
     c_online_file_transfer_tracker(void);
     ~c_online_file_transfer_tracker(void);
 
-    bool is_busy(void) const;
+    bool is_busy(void) const
+    {
+        return m_commit_task.is_valid() || m_select_task.is_valid();
+    }
     bool enqueue_insert(c_online_file_transfer const & transfer);
-    bool enqueue_update(c_online_file_transfer const & transfer);
+    bool enqueue_update(c_online_file_transfer const & transfer)
+    {
+        return enqueue_commit(s_commit::_type_update, transfer);
+    }
+    bool enqueue_delete(c_online_file_transfer const & transfer)
+    {
+        return enqueue_commit(s_commit::_type_delete, transfer);
+    }
+    c_online_file_transfer const * get_selected_transfer(void) const
+    {
+        return &m_selected_transfer;
+    }
     long get_max_priority(void) const
     {
         return m_max_priority;

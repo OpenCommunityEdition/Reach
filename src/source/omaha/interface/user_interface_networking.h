@@ -80,6 +80,10 @@ struct s_user_interface_networking_globals
 
 /* ---------- prototypes */
 
+struct s_content_item_metadata;
+extern void user_interface_networking_notify_file_upload_complete(e_controller_index controller_index, s_content_item_metadata const * metadata);
+extern void user_interface_networking_notify_file_download_complete(s_content_item_metadata const * metadata);
+
 extern void user_interface_set_desired_multiplayer_mode(e_desired_multiplayer_mode desired_mode);
 extern void user_interface_initialize_coop_game_settings(void);
 

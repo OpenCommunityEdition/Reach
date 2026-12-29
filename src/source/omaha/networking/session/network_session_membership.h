@@ -350,6 +350,9 @@ public:
         return get_peer(peer_index)->connection_state >= _network_session_peer_state_joined;
     }
     void pack_player_array(void);
+    unsigned __int64 get_player_xuid(long player_index) const;
+    void validate_peer_host_party_masks(void) const;
+    c_flags_no_init<e_dlc_map_pack, unsigned char, k_dlc_map_pack_count> get_available_dlc_map_pack_mask(void) const;
     c_flags<long, unsigned long, 16> get_player_incompatible_determinism_mask(long determinism_version) const;
     unsigned __int64 get_available_map_mask(void) const
     {

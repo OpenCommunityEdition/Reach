@@ -18,6 +18,7 @@ struct s_cui_property_value;
 union argb_color;
 extern void cui_property_value_set(s_cui_property_value * property_value, argb_color const & value);
 extern bool cui_property_value_get(s_cui_property_value const * property_value, argb_color * out_value);
+extern void cui_property_value_set_argb_color(s_cui_property_value * property_value, argb_color const * value);
 
 /* ---------- globals */
 

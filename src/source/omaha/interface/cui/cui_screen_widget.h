@@ -31,6 +31,7 @@ public:
     void set_screen_name(long name);
     bool on_load_complete();
     e_window_index get_window_index(void) const;
+    long get_tag_index(void) const;
     c_cui_widget * get_focused_widget(void) const;
     bool transfer_focus(c_cui_widget * widget);
     void close(void);

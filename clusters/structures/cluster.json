@@ -1,0 +1,389 @@
+{
+  "cluster": "structures",
+  "description": "source/omaha/structures/structures.cpp (53 functions, 9,656B .text)",
+  "tus": [
+    "src/source/omaha/structures/structures.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/physics/havok_mopp_code_definitions.h",
+    "src/source/omaha/scenario/scenario_pvs.h",
+    "src/source/omaha/structures/cluster_reference_packed.h",
+    "src/source/omaha/structures/structure_bsp_definitions.h",
+    "src/source/omaha/structures/structure_seams.h",
+    "src/source/omaha/structures/structures.h",
+    "src/source/omaha/visibility/visibility_cluster_portal_iterator.h"
+  ],
+  "functions": [
+    {
+      "name": "structures_initialize",
+      "symbol": "?structures_initialize@@YAXXZ",
+      "rva": "0x82F6AC08",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/structures/structures.cpp"
+    },
+    {
+      "name": "structures_dispose",
+      "symbol": "?structures_dispose@@YAXXZ",
+      "rva": "0x82F6AC10",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/structures/structures.cpp"
+    },
+    {
+      "name": "structures_initialize_for_new_map",
+      "symbol": "?structures_initialize_for_new_map@@YAXXZ",
+      "rva": "0x82F6AC18",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/structures/structures.cpp"
+    },
+    {
+      "name": "structures_dispose_from_old_map",
+      "symbol": "?structures_dispose_from_old_map@@YAXXZ",
+      "rva": "0x82F6AC20",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/structures/structures.cpp"
+    },
+    {
+      "name": "structures_initialize_for_new_structure_bsp",
+      "symbol": "?structures_initialize_for_new_structure_bsp@@YAXK@Z",
+      "rva": "0x82F6AC28",
+      "size_bytes": 288,
+      "tu_file": "src/source/omaha/structures/structures.cpp"
+    },
+    {
+      "name": "structures_dispose_from_old_structure_bsp",
+      "symbol": "?structures_dispose_from_old_structure_bsp@@YAXK@Z",
+      "rva": "0x82F6AD48",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/structures/structures.cpp"
+    },
+    {
+      "name": "structures_prepare_for_new_zone_set",
+      "symbol": "?structures_prepare_for_new_zone_set@@YAXKK@Z",
+      "rva": "0x82F6AD80",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/structures/structures.cpp"
+    },
+    {
+      "name": "structures_attach_resources_to_bsp_zone",
+      "symbol": "?structures_attach_resources_to_bsp_zone@@YAXJJPAVc_game_system_resource_registrar@@@Z",
+      "rva": "0x82F6AD90",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/structures/structures.cpp"
+    },
+    {
+      "name": "structures_prepare_for_non_bsp_zone_set_switch",
+      "symbol": "?structures_prepare_for_non_bsp_zone_set_switch@@YAXPBUs_game_non_bsp_zone_set@@0PAVc_scenario_resource_registry@@@Z",
+      "rva": "0x82F6ADA0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/structures/structures.cpp"
+    },
+    {
+      "name": "structures_initialize_for_new_non_bsp_zone_set",
+      "symbol": "?structures_initialize_for_new_non_bsp_zone_set@@YAXPBUs_game_non_bsp_zone_set@@@Z",
+      "rva": "0x82F6ADD0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/structures/structures.cpp"
+    },
+    {
+      "name": "structures_dispose_from_old_non_bsp_zone_set",
+      "symbol": "?structures_dispose_from_old_non_bsp_zone_set@@YAXPBUs_game_non_bsp_zone_set@@@Z",
+      "rva": "0x82F6ADF8",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/structures/structures.cpp"
+    },
+    {
+      "name": "structures_context_cache_load_from_game_state",
+      "symbol": "?structures_context_cache_load_from_game_state@@YAXJ@Z",
+      "rva": "0x82F6AE00",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/structures/structures.cpp"
+    },
+    {
+      "name": "structures_context_cache_initialize",
+      "symbol": "?structures_context_cache_initialize@@YAXXZ",
+      "rva": "0x82F6AE28",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/structures/structures.cpp"
+    },
+    {
+      "name": "structures_context_cache_dirty",
+      "symbol": "?structures_context_cache_dirty@@YAXXZ",
+      "rva": "0x82F6AEE8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/structures/structures.cpp"
+    },
+    {
+      "name": "structure_context_build",
+      "symbol": "?structure_context_build@@YAXJPAUstructure_context@@@Z",
+      "rva": "0x82F6AF28",
+      "size_bytes": 984,
+      "tu_file": "src/source/omaha/structures/structures.cpp"
+    },
+    {
+      "name": "scenario_portal_context_build",
+      "symbol": "?scenario_portal_context_build@@YAXPAUs_scenario_portal_context@@PAV?$s_static_array@Ustructure_context@@$0BA@@@@Z",
+      "rva": "0x82F6B300",
+      "size_bytes": 792,
+      "tu_file": "src/source/omaha/structures/structures.cpp"
+    },
+    {
+      "name": "cluster_reference_packed_get",
+      "symbol": "?cluster_reference_packed_get@@YAJJJ@Z",
+      "rva": "0x82F6B618",
+      "size_bytes": 248,
+      "tu_file": "src/source/omaha/structures/structures.cpp"
+    },
+    {
+      "name": "0c_cluster_portal_iterator",
+      "symbol": "??0c_cluster_portal_iterator@@QAA@J@Z",
+      "rva": "0x82F6B710",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/structures/structures.cpp"
+    },
+    {
+      "name": "0c_seam_connected_cluster_references_iterator",
+      "symbol": "??0c_seam_connected_cluster_references_iterator@@QAA@KVc_seam_connected_cluster_references@@@Z",
+      "rva": "0x82F6B780",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/structures/structures.cpp"
+    },
+    {
+      "name": "0c_seam_connected_cluster_references",
+      "symbol": "??0c_seam_connected_cluster_references@@QAA@ABV0@@Z",
+      "rva": "0x82F6B7C8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/structures/structures.cpp"
+    },
+    {
+      "name": "init@c_cluster_portal_iterator",
+      "symbol": "?init@c_cluster_portal_iterator@@QBAJXZ",
+      "rva": "0x82F6B7F8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/structures/structures.cpp"
+    },
+    {
+      "name": "next@c_seam_connected_cluster_references_iterator",
+      "symbol": "?next@c_seam_connected_cluster_references_iterator@@QBAJJ@Z",
+      "rva": "0x82F6B860",
+      "size_bytes": 288,
+      "tu_file": "src/source/omaha/structures/structures.cpp"
+    },
+    {
+      "name": "count@c_seam_connected_cluster_references",
+      "symbol": "?count@c_seam_connected_cluster_references@@ABAJXZ",
+      "rva": "0x82F6B980",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/structures/structures.cpp"
+    },
+    {
+      "name": "get@c_seam_connected_cluster_references",
+      "symbol": "?get@c_seam_connected_cluster_references@@ABA?BUs_cluster_reference@@J@Z",
+      "rva": "0x82F6B990",
+      "size_bytes": 248,
+      "tu_file": "src/source/omaha/structures/structures.cpp"
+    },
+    {
+      "name": "get_count@c_seam_connected_cluster_references_iterator",
+      "symbol": "?get_count@c_seam_connected_cluster_references_iterator@@QBAJXZ",
+      "rva": "0x82F6BA88",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/structures/structures.cpp"
+    },
+    {
+      "name": "next@c_cluster_portal_iterator",
+      "symbol": "?next@c_cluster_portal_iterator@@QBAJJ@Z",
+      "rva": "0x82F6BAB0",
+      "size_bytes": 744,
+      "tu_file": "src/source/omaha/structures/structures.cpp"
+    },
+    {
+      "name": "get@c_seam_connected_cluster_references_iterator",
+      "symbol": "?get@c_seam_connected_cluster_references_iterator@@QBA?AUs_cluster_reference@@J@Z",
+      "rva": "0x82F6BD98",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/structures/structures.cpp"
+    },
+    {
+      "name": "get_cluster_reference@c_cluster_portal_iterator",
+      "symbol": "?get_cluster_reference@c_cluster_portal_iterator@@QBAJJ@Z",
+      "rva": "0x82F6BDD8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/structures/structures.cpp"
+    },
+    {
+      "name": "get_portal_index@c_cluster_portal_iterator",
+      "symbol": "?get_portal_index@c_cluster_portal_iterator@@QBAJJ@Z",
+      "rva": "0x82F6BE20",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/structures/structures.cpp"
+    },
+    {
+      "name": "pack_indices@c_cluster_portal_iterator",
+      "symbol": "?pack_indices@c_cluster_portal_iterator@@CAJJJ@Z",
+      "rva": "0x82F6BED8",
+      "size_bytes": 416,
+      "tu_file": "src/source/omaha/structures/structures.cpp"
+    },
+    {
+      "name": "unpack_cluster_reference_index@c_cluster_portal_iterator",
+      "symbol": "?unpack_cluster_reference_index@c_cluster_portal_iterator@@CAJJ@Z",
+      "rva": "0x82F6C078",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/structures/structures.cpp"
+    },
+    {
+      "name": "unpack_cluster_portal_index@c_cluster_portal_iterator",
+      "symbol": "?unpack_cluster_portal_index@c_cluster_portal_iterator@@CAJJ@Z",
+      "rva": "0x82F6C088",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/structures/structures.cpp"
+    },
+    {
+      "name": "scenario_portal_context_get",
+      "symbol": "?scenario_portal_context_get@@YAPBUs_scenario_portal_context@@XZ",
+      "rva": "0x82F6C098",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/structures/structures.cpp"
+    },
+    {
+      "name": "structures_context_cache_validate",
+      "symbol": "?structures_context_cache_validate@@YAXXZ",
+      "rva": "0x82F6C110",
+      "size_bytes": 1824,
+      "tu_file": "src/source/omaha/structures/structures.cpp"
+    },
+    {
+      "name": "0?$s_static_array@Ustructure_context",
+      "symbol": "??0?$s_static_array@Ustructure_context@@$0BA@@@QAA@XZ",
+      "rva": "0x82F6C830",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/structures/structures.cpp"
+    },
+    {
+      "name": "0structure_context",
+      "symbol": "??0structure_context@@QAA@XZ",
+      "rva": "0x82F6C870",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/structures/structures.cpp"
+    },
+    {
+      "name": "structure_context_get",
+      "symbol": "?structure_context_get@@YAPBUstructure_context@@JPAV?$s_static_array@J$0BBI@@@@Z",
+      "rva": "0x82F6C8A0",
+      "size_bytes": 528,
+      "tu_file": "src/source/omaha/structures/structures.cpp"
+    },
+    {
+      "name": "structure_distance_to_portal",
+      "symbol": "?structure_distance_to_portal@@YAMPBUstructure_bsp@@PBUcluster_portal@@PBTreal_point3d@@@Z",
+      "rva": "0x82F6CAB0",
+      "size_bytes": 312,
+      "tu_file": "src/source/omaha/structures/structures.cpp"
+    },
+    {
+      "name": "structure_distance_to_closest_portal",
+      "symbol": "?structure_distance_to_closest_portal@@YAMPBTreal_point3d@@Us_cluster_reference@@@Z",
+      "rva": "0x82F6CBE8",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/structures/structures.cpp"
+    },
+    {
+      "name": "A?$hkArrayBase@E",
+      "symbol": "??A?$hkArrayBase@E@@QBAABEH@Z",
+      "rva": "0x82F6CCF0",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/structures/structures.cpp"
+    },
+    {
+      "name": "$element@J@?$s_static_array@Ustructure_context",
+      "symbol": "??$element@J@?$s_static_array@Ustructure_context@@$0BA@@@QAAAAUstructure_context@@J@Z",
+      "rva": "0x82F6CD90",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/structures/structures.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@F$0BAA",
+      "symbol": "??$?AJ@?$s_static_array@F$0BAA@@@QAAAAFJ@Z",
+      "rva": "0x82F6CE18",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/structures/structures.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@Us_portal_list@s_scenario_portal_context",
+      "symbol": "??$?AJ@?$s_static_array@Us_portal_list@s_scenario_portal_context@@$0IAA@@@QAAAAUs_portal_list@s_scenario_portal_context@@J@Z",
+      "rva": "0x82F6CEA0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/structures/structures.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@Us_portal_and_cluster_reference@s_scenario_portal_context",
+      "symbol": "??$?AJ@?$s_static_array@Us_portal_and_cluster_reference@s_scenario_portal_context@@$0CAAA@@@QAAAAUs_portal_and_cluster_reference@s_scenario_portal_context@@J@Z",
+      "rva": "0x82F6CF28",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/structures/structures.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@Ustructure_context",
+      "symbol": "??$?AJ@?$s_static_array@Ustructure_context@@$0BA@@@QAAAAUstructure_context@@J@Z",
+      "rva": "0x82F6CFB0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/structures/structures.cpp"
+    },
+    {
+      "name": "$valid@J@?$s_static_array@Ustructure_context",
+      "symbol": "??$valid@J@?$s_static_array@Ustructure_context@@$0BA@@@SA_NJ@Z",
+      "rva": "0x82F6D038",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/structures/structures.cpp"
+    },
+    {
+      "name": "$valid@J@?$s_static_array@Us_portal_list@s_scenario_portal_context",
+      "symbol": "??$valid@J@?$s_static_array@Us_portal_list@s_scenario_portal_context@@$0IAA@@@SA_NJ@Z",
+      "rva": "0x82F6D078",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/structures/structures.cpp"
+    },
+    {
+      "name": "$valid@J@?$s_static_array@Us_portal_and_cluster_reference@s_scenario_portal_context",
+      "symbol": "??$valid@J@?$s_static_array@Us_portal_and_cluster_reference@s_scenario_portal_context@@$0CAAA@@@SA_NJ@Z",
+      "rva": "0x82F6D0B8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/structures/structures.cpp"
+    },
+    {
+      "name": "getMoppCode@hkpMoppBvTreeShape",
+      "symbol": "?getMoppCode@hkpMoppBvTreeShape@@QBAPBVhkpMoppCode@@XZ",
+      "rva": "0x82F6D0F8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/structures/structures.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_cutoff",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_cutoff@@YAXXZ",
+      "rva": "0x84F5EDB0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/structures/structures.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_max",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_max@@YAXXZ",
+      "rva": "0x84F5EDE0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/structures/structures.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_min",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_min@@YAXXZ",
+      "rva": "0x84F5EE10",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/structures/structures.cpp"
+    },
+    {
+      "name": "__Eg_structure_contexts",
+      "symbol": "??__Eg_structure_contexts@@YAXXZ",
+      "rva": "0x84F5EE40",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/structures/structures.cpp"
+    }
+  ]
+}

@@ -12,10 +12,12 @@ enum
 {
     STRUCTURE_BSP_TAG = 'sbsp',
     MAXIMUM_CLUSTERS_PER_STRUCTURE = 255,
+    k_maximum_clusters_per_structure = 256,
 };
 
 struct s_collision_kd_hierarchy_static;
 struct s_structure_bsp_resources;
+struct pathfinding_data;
 
 struct s_structure_material
 {
@@ -166,5 +168,15 @@ struct structure_bsp
 };
 
 extern long structure_bsp_get_instance_name(structure_bsp const * bsp, long instance_index);
+
+struct s_instanced_geometry_physics_definition
+{
+    unsigned char unknown_00[0x70];
+};
+
+extern void instanced_geometry_physics_initialize_for_new_bsp(s_instanced_geometry_physics_definition * physics_def, long structure_bsp_index, long instance_index);
+extern pathfinding_data * pathfinding_data_get_from_resources(short structure_bsp_index);
+
+#define structure_bsp_get_resources(bsp) ((bsp)->resource_interface.get_resources())
 
 #endif // __STRUCTURE_BSP_DEFINITIONS_H__

@@ -2,168 +2,190 @@
 
 #include "omaha\interface\cui\animation\cui_animation.h"
 
+#include "core\corelib\cseries\cseries_asserts.h"
+#include "omaha\interface\cui\animation\cui_property_animation.h"
+#include "omaha\interface\cui\animation\cui_property_animator.h"
+#include "omaha\interface\cui\cui_definitions.h"
+
+#pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+#undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface\\cui\\animation\\cui_animation.cpp"
+
 /* ---------- constants */
 
 /* ---------- definitions */
 
 /* ---------- prototypes */
 
+void animate_and_composite_long(
+    struct s_cui_animation_component_property_real_definition const * property_definition,
+    unsigned long start_milliseconds,
+    unsigned long elapsed_milliseconds,
+    bool allow_looping,
+    class c_cui_property_animator * property_animator);
+
+void animate_and_composite_real(
+    struct s_cui_animation_component_property_real_definition const * property_definition,
+    unsigned long start_milliseconds,
+    unsigned long elapsed_milliseconds,
+    bool allow_looping,
+    class c_cui_property_animator * property_animator);
+
+void animate_and_composite_argb_color(
+    struct s_cui_animation_component_property_argb_color_definition const * property_definition,
+    unsigned long start_milliseconds,
+    unsigned long elapsed_milliseconds,
+    bool allow_looping,
+    class c_cui_property_animator * property_animator);
+
 /* ---------- globals */
 
 /* ---------- public code */
 
+void cui_component_animation_animate(
+    struct s_cui_animation_component_definition const * definition,
+    unsigned long start_milliseconds,
+    unsigned long current_milliseconds,
+    bool allow_looping,
+    class c_cui_property_animator * const * property_animators,
+    unsigned int property_animator_count,
+    bool * out_finished,
+    bool * out_looping)
+{
+    assert_tag_debug_untracked_jul_11_2011(109, definition);
+    assert_tag_debug_untracked_jul_11_2011(110, property_animators);
+    assert_tag_debug_untracked_jul_11_2011(111, out_finished);
+    assert_tag_debug_untracked_jul_11_2011(112, out_looping);
+
+    unsigned long elapsed_milliseconds = current_milliseconds - start_milliseconds;
+    bool finished = elapsed_milliseconds >= static_cast<unsigned long>(definition->total_milliseconds);
+    bool loop = allow_looping || !finished;
+    *out_finished &= finished;
+
+    for (unsigned int index = 0; index < property_animator_count; ++index)
+    {
+        c_cui_property_animator * property_animator = property_animators[index];
+        switch (property_animator->get_property_type())
+        {
+        case _cui_property_type_long:
+            {
+                s_cui_animation_component_property_real_definition const * property_definition =
+                    cui_definitions_find_animation_component_property_real(&definition->real_properties, property_animator->get_property_name());
+                if (property_definition != NULL)
+                {
+                    bool property_looping = cui_property_animation_is_looping(property_definition);
+                    animate_and_composite_long(property_definition, start_milliseconds, elapsed_milliseconds, loop, property_animator);
+                    *out_looping &= allow_looping && property_looping && finished;
+                }
+            }
+            break;
+
+        case _cui_property_type_real:
+            {
+                s_cui_animation_component_property_real_definition const * property_definition =
+                    cui_definitions_find_animation_component_property_real(&definition->real_properties, property_animator->get_property_name());
+                if (property_definition != NULL)
+                {
+                    bool property_looping = cui_property_animation_is_looping(property_definition);
+                    animate_and_composite_real(property_definition, start_milliseconds, elapsed_milliseconds, loop, property_animator);
+                    *out_looping &= allow_looping && property_looping && finished;
+                }
+            }
+            break;
+
+        case _cui_property_type_argb_color:
+            {
+                s_cui_animation_component_property_argb_color_definition const * property_definition =
+                    cui_definitions_find_animation_component_property_argb_color(&definition->argb_color_properties, property_animator->get_property_name());
+                if (property_definition != NULL)
+                {
+                    bool property_looping = cui_property_animation_is_looping(property_definition);
+                    animate_and_composite_argb_color(property_definition, start_milliseconds, elapsed_milliseconds, loop, property_animator);
+                    *out_looping &= allow_looping && property_looping && finished;
+                }
+            }
+            break;
+        }
+    }
+}
+
 /* ---------- private code */
 
-/* ---------- reverse engineering */
+void animate_and_composite_long(
+    struct s_cui_animation_component_property_real_definition const * property_definition,
+    unsigned long start_milliseconds,
+    unsigned long elapsed_milliseconds,
+    bool allow_looping,
+    class c_cui_property_animator * property_animator)
+{
+    bool is_absolute = static_cast<e_cui_animation_property_composition_type>(*reinterpret_cast<c_enum_no_init<e_cui_animation_property_composition_type, short, _cui_animation_property_composition_relative_to_current, k_cui_animation_property_composition_type_count> const *>(&property_definition->property_type)) != _cui_animation_property_composition_relative_to_current;
+    long initial_value = is_absolute ? property_animator->get_absolute_long() : property_animator->get_initial_relative_long();
+    long value = 0;
+    if (cui_property_animation_animate_long(property_definition, elapsed_milliseconds, allow_looping, initial_value, &value))
+    {
+        if (is_absolute)
+        {
+            property_animator->composite_absolute_long(start_milliseconds, value);
+        }
+        else
+        {
+            property_animator->composite_relative_long(value);
+        }
+    }
+}
 
-// void cui_component_animation_animate(struct s_cui_animation_component_definition const *, unsigned long, unsigned long, bool, class c_cui_property_animator *const *, unsigned int, bool *, bool *);
-// bool cui_property_animation_is_looping(struct s_cui_animation_component_property_definition const *);
-// public: long c_cui_property_animator::get_property_name(void) const;
-// public: enum e_cui_property_type c_cui_property_animator::get_property_type(void) const;
-// void animate_and_composite_long(struct s_cui_animation_component_property_real_definition const *, unsigned long, unsigned long, bool, class c_cui_property_animator *);
-// public: long c_cui_property_animator::get_initial_relative_long(void) const;
-// public: bool c_cui_property_animator::composite_absolute_long(unsigned long, long);
-// private: void c_cui_property_animator::set_absolute_long(long);
-// public: bool c_cui_property_animator::composite_relative_long(long);
-// private: void c_cui_property_animator::set_relative_long(long);
-// private: bool c_cui_property_animator::should_overwrite_absolute(unsigned long) const;
-// void animate_and_composite_real(struct s_cui_animation_component_property_real_definition const *, unsigned long, unsigned long, bool, class c_cui_property_animator *);
-// public: float c_cui_property_animator::get_initial_relative_real(void) const;
-// public: bool c_cui_property_animator::composite_absolute_real(unsigned long, float);
-// private: void c_cui_property_animator::set_absolute_real(float);
-// public: bool c_cui_property_animator::composite_relative_real(float);
-// private: void c_cui_property_animator::set_relative_real(float);
-// void animate_and_composite_argb_color(struct s_cui_animation_component_property_argb_color_definition const *, unsigned long, unsigned long, bool, class c_cui_property_animator *);
-// public: void c_cui_property_animator::get_initial_relative_argb_color(union argb_color *) const;
-// public: bool c_cui_property_animator::composite_absolute_argb_color(unsigned long, union argb_color const *);
-// public: bool c_cui_property_animator::composite_relative_argb_color(union argb_color const *);
-// private: void c_cui_property_animator::set_absolute_argb_color(union argb_color const *);
-// public: enum e_cui_animation_property_composition_type c_enum_no_init<enum e_cui_animation_property_composition_type, short, 0, 3, struct s_default_enum_string_resolver>::operator enum e_cui_animation_property_composition_type(void) const;
-// public: bool c_enum_no_init<enum e_cui_property_absolute_composition_type, unsigned char, 0, 2, struct s_default_enum_string_resolver>::operator==(enum e_cui_property_absolute_composition_type) const;
-// public: bool c_flags_no_init<enum c_cui_property_animator::e_flags, unsigned char, 1, struct s_default_enum_string_resolver>::test(enum c_cui_property_animator::e_flags) const;
+void animate_and_composite_real(
+    struct s_cui_animation_component_property_real_definition const * property_definition,
+    unsigned long start_milliseconds,
+    unsigned long elapsed_milliseconds,
+    bool allow_looping,
+    class c_cui_property_animator * property_animator)
+{
+    bool is_absolute = static_cast<e_cui_animation_property_composition_type>(*reinterpret_cast<c_enum_no_init<e_cui_animation_property_composition_type, short, _cui_animation_property_composition_relative_to_current, k_cui_animation_property_composition_type_count> const *>(&property_definition->property_type)) != _cui_animation_property_composition_relative_to_current;
+    float initial_value = is_absolute ? property_animator->get_absolute_real() : property_animator->get_initial_relative_real();
+    float value = 0.0f;
+    if (cui_property_animation_animate_real(property_definition, elapsed_milliseconds, allow_looping, initial_value, &value))
+    {
+        if (is_absolute)
+        {
+            property_animator->composite_absolute_real(start_milliseconds, value);
+        }
+        else
+        {
+            property_animator->composite_relative_real(value);
+        }
+    }
+}
 
-//void cui_component_animation_animate(struct s_cui_animation_component_definition const *, unsigned long, unsigned long, bool, class c_cui_property_animator *const *, unsigned int, bool *, bool *)
-//{
-//    mangled_ppc("?cui_component_animation_animate@@YAXPBUs_cui_animation_component_definition@@KK_NPBQAVc_cui_property_animator@@IPA_N3@Z");
-//};
+void animate_and_composite_argb_color(
+    struct s_cui_animation_component_property_argb_color_definition const * property_definition,
+    unsigned long start_milliseconds,
+    unsigned long elapsed_milliseconds,
+    bool allow_looping,
+    class c_cui_property_animator * property_animator)
+{
+    bool is_absolute = static_cast<e_cui_animation_property_composition_type>(*reinterpret_cast<c_enum_no_init<e_cui_animation_property_composition_type, short, _cui_animation_property_composition_relative_to_current, k_cui_animation_property_composition_type_count> const *>(&property_definition->property_type)) != _cui_animation_property_composition_relative_to_current;
+    argb_color initial_value;
+    if (is_absolute)
+    {
+        property_animator->get_absolute_argb_color(&initial_value);
+    }
+    else
+    {
+        property_animator->get_initial_relative_argb_color(&initial_value);
+    }
+    argb_color value;
+    if (cui_property_animation_animate_argb_color(property_definition, elapsed_milliseconds, allow_looping, &initial_value, &value))
+    {
+        if (is_absolute)
+        {
+            property_animator->composite_absolute_argb_color(start_milliseconds, &value);
+        }
+        else
+        {
+            property_animator->composite_relative_argb_color(&value);
+        }
+    }
+}
 
-//bool cui_property_animation_is_looping(struct s_cui_animation_component_property_definition const *)
-//{
-//    mangled_ppc("?cui_property_animation_is_looping@@YA_NPBUs_cui_animation_component_property_definition@@@Z");
-//};
-
-//public: long c_cui_property_animator::get_property_name(void) const
-//{
-//    mangled_ppc("?get_property_name@c_cui_property_animator@@QBAJXZ");
-//};
-
-//public: enum e_cui_property_type c_cui_property_animator::get_property_type(void) const
-//{
-//    mangled_ppc("?get_property_type@c_cui_property_animator@@QBA?AW4e_cui_property_type@@XZ");
-//};
-
-//void animate_and_composite_long(struct s_cui_animation_component_property_real_definition const *, unsigned long, unsigned long, bool, class c_cui_property_animator *)
-//{
-//    mangled_ppc("?animate_and_composite_long@@YAXPBUs_cui_animation_component_property_real_definition@@KK_NPAVc_cui_property_animator@@@Z");
-//};
-
-//public: long c_cui_property_animator::get_initial_relative_long(void) const
-//{
-//    mangled_ppc("?get_initial_relative_long@c_cui_property_animator@@QBAJXZ");
-//};
-
-//public: bool c_cui_property_animator::composite_absolute_long(unsigned long, long)
-//{
-//    mangled_ppc("?composite_absolute_long@c_cui_property_animator@@QAA_NKJ@Z");
-//};
-
-//private: void c_cui_property_animator::set_absolute_long(long)
-//{
-//    mangled_ppc("?set_absolute_long@c_cui_property_animator@@AAAXJ@Z");
-//};
-
-//public: bool c_cui_property_animator::composite_relative_long(long)
-//{
-//    mangled_ppc("?composite_relative_long@c_cui_property_animator@@QAA_NJ@Z");
-//};
-
-//private: void c_cui_property_animator::set_relative_long(long)
-//{
-//    mangled_ppc("?set_relative_long@c_cui_property_animator@@AAAXJ@Z");
-//};
-
-//private: bool c_cui_property_animator::should_overwrite_absolute(unsigned long) const
-//{
-//    mangled_ppc("?should_overwrite_absolute@c_cui_property_animator@@ABA_NK@Z");
-//};
-
-//void animate_and_composite_real(struct s_cui_animation_component_property_real_definition const *, unsigned long, unsigned long, bool, class c_cui_property_animator *)
-//{
-//    mangled_ppc("?animate_and_composite_real@@YAXPBUs_cui_animation_component_property_real_definition@@KK_NPAVc_cui_property_animator@@@Z");
-//};
-
-//public: float c_cui_property_animator::get_initial_relative_real(void) const
-//{
-//    mangled_ppc("?get_initial_relative_real@c_cui_property_animator@@QBAMXZ");
-//};
-
-//public: bool c_cui_property_animator::composite_absolute_real(unsigned long, float)
-//{
-//    mangled_ppc("?composite_absolute_real@c_cui_property_animator@@QAA_NKM@Z");
-//};
-
-//private: void c_cui_property_animator::set_absolute_real(float)
-//{
-//    mangled_ppc("?set_absolute_real@c_cui_property_animator@@AAAXM@Z");
-//};
-
-//public: bool c_cui_property_animator::composite_relative_real(float)
-//{
-//    mangled_ppc("?composite_relative_real@c_cui_property_animator@@QAA_NM@Z");
-//};
-
-//private: void c_cui_property_animator::set_relative_real(float)
-//{
-//    mangled_ppc("?set_relative_real@c_cui_property_animator@@AAAXM@Z");
-//};
-
-//void animate_and_composite_argb_color(struct s_cui_animation_component_property_argb_color_definition const *, unsigned long, unsigned long, bool, class c_cui_property_animator *)
-//{
-//    mangled_ppc("?animate_and_composite_argb_color@@YAXPBUs_cui_animation_component_property_argb_color_definition@@KK_NPAVc_cui_property_animator@@@Z");
-//};
-
-//public: void c_cui_property_animator::get_initial_relative_argb_color(union argb_color *) const
-//{
-//    mangled_ppc("?get_initial_relative_argb_color@c_cui_property_animator@@QBAXPATargb_color@@@Z");
-//};
-
-//public: bool c_cui_property_animator::composite_absolute_argb_color(unsigned long, union argb_color const *)
-//{
-//    mangled_ppc("?composite_absolute_argb_color@c_cui_property_animator@@QAA_NKPBTargb_color@@@Z");
-//};
-
-//public: bool c_cui_property_animator::composite_relative_argb_color(union argb_color const *)
-//{
-//    mangled_ppc("?composite_relative_argb_color@c_cui_property_animator@@QAA_NPBTargb_color@@@Z");
-//};
-
-//private: void c_cui_property_animator::set_absolute_argb_color(union argb_color const *)
-//{
-//    mangled_ppc("?set_absolute_argb_color@c_cui_property_animator@@AAAXPBTargb_color@@@Z");
-//};
-
-//public: enum e_cui_animation_property_composition_type c_enum_no_init<enum e_cui_animation_property_composition_type, short, 0, 3, struct s_default_enum_string_resolver>::operator enum e_cui_animation_property_composition_type(void) const
-//{
-//    mangled_ppc("??B?$c_enum_no_init@W4e_cui_animation_property_composition_type@@F$0A@$02Us_default_enum_string_resolver@@@@QBA?AW4e_cui_animation_property_composition_type@@XZ");
-//};
-
-//public: bool c_enum_no_init<enum e_cui_property_absolute_composition_type, unsigned char, 0, 2, struct s_default_enum_string_resolver>::operator==(enum e_cui_property_absolute_composition_type) const
-//{
-//    mangled_ppc("??8?$c_enum_no_init@W4e_cui_property_absolute_composition_type@@E$0A@$01Us_default_enum_string_resolver@@@@QBA_NW4e_cui_property_absolute_composition_type@@@Z");
-//};
-
-//public: bool c_flags_no_init<enum c_cui_property_animator::e_flags, unsigned char, 1, struct s_default_enum_string_resolver>::test(enum c_cui_property_animator::e_flags) const
-//{
-//    mangled_ppc("?test@?$c_flags_no_init@W4e_flags@c_cui_property_animator@@E$00Us_default_enum_string_resolver@@@@QBA_NW4e_flags@c_cui_property_animator@@@Z");
-//};
-
+#pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")

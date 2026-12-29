@@ -16,6 +16,8 @@ struct s_cui_property_value;
 
 bool cui_property_value_get(s_cui_property_value const * property_value, float * out_value);
 void cui_property_value_set(s_cui_property_value * property_value, float value);
+float cui_property_value_get_real(s_cui_property_value const * property_value);
+void cui_property_value_set_real(s_cui_property_value * property_value, float value);
 
 /* ---------- globals */
 

@@ -85,6 +85,7 @@ private:
     friend class c_tracked_target_camera;
     friend class c_sandbox_camera;
     friend class c_static_camera;
+    friend class c_space_fighter_camera;
 
     enum e_base_camera_flags
     {

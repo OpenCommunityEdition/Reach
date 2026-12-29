@@ -18,8 +18,10 @@
 enum e_network_session_matchmaking_composition_flags
 {
     _network_session_matchmaking_composition_has_guests_bit = 0,
+    _network_session_matchmaking_composition_mixed_skill_bit = 1,
     _network_session_matchmaking_composition_big_party_bit = 2,
     _network_session_matchmaking_composition_team_matching_bit = 3,
+    _network_session_matchmaking_composition_has_teams_bit = 4,
     _network_session_matchmaking_composition_valid_bit = 5,
     k_network_session_matchmaking_composition_flags_count = 6,
 };
@@ -35,6 +37,26 @@ enum e_dlc_map_pack
 enum e_network_session_matchmaking_composition_build_result
 {
     _network_session_matchmaking_composition_build_result_none = 0,
+    _network_session_matchmaking_composition_build_result_all_peers_not_established = 1,
+    _network_session_matchmaking_composition_build_result_session_state_not_ready = 2,
+    _network_session_matchmaking_composition_build_result_no_hopper_configuration = 3,
+    _network_session_matchmaking_composition_build_result_hopper_mismatch = 4,
+    _network_session_matchmaking_composition_build_result_no_game_set = 5,
+    _network_session_matchmaking_composition_build_result_session_not_ready_no_stats = 6,
+    _network_session_matchmaking_composition_build_result_session_not_ready_banned = 7,
+    _network_session_matchmaking_composition_build_result_session_not_ready_quit_banned = 8,
+    _network_session_matchmaking_composition_build_result_session_not_ready_no_controller = 9,
+    _network_session_matchmaking_composition_build_result_invalid_player_count = 10,
+    _network_session_matchmaking_composition_build_result_invalid_local_player_count = 11,
+    _network_session_matchmaking_composition_build_result_invalid_party_composition = 12,
+    _network_session_matchmaking_composition_build_result_guests_not_allowed = 13,
+    _network_session_matchmaking_composition_build_result_cant_pick_teams = 14,
+    _network_session_matchmaking_composition_build_result_cant_even_out_teams = 15,
+    _network_session_matchmaking_composition_build_result_big_party_no_rabble_yet = 16,
+    _network_session_matchmaking_composition_build_result_big_party_teams_exceed_imbalance = 17,
+    _network_session_matchmaking_composition_build_result_big_party_count_exceeds_teams = 18,
+    _network_session_matchmaking_composition_build_result_no_signed_in_local_players = 19,
+    _network_session_matchmaking_composition_build_result_invalid_skill_range = 20,
     _network_session_matchmaking_composition_build_result_success = 21,
     k_network_session_matchmaking_composition_build_result_count
 };
@@ -43,6 +65,7 @@ enum e_network_session_matchmaking_composition_build_flags
 {
     _network_session_matchmaking_composition_build_team_matchmaking_bit = 0,
     _network_session_matchmaking_composition_build_player_team_indices_bit = 1,
+    _network_session_matchmaking_composition_build_skip_party_validation_bit = 2,
     k_network_session_matchmaking_composition_build_flags_count = 3
 };
 
@@ -129,8 +152,20 @@ struct s_network_session_matchmaking_composition
     long m_unknown_9AC[3]; // 0x9AC
 }; // 0x9B8
 
+enum e_composition_slot_source
+{
+    _composition_slot_none = 0,
+    _composition_slot_primary_party = 1,
+    _composition_slot_secondary_party = 2,
+    _composition_slot_peer = 3,
+    k_composition_slot_source_count
+};
+
 /* ---------- prototypes */
 
+extern char const * network_session_matchmaking_composition_get_build_result_string(e_network_session_matchmaking_composition_build_result result);
+extern void network_matchmaking_session_properties_encode(class c_bitstream * stream, s_matchmaking_session_properties const * session_properties);
+extern bool network_matchmaking_session_properties_decode(class c_bitstream * stream, s_matchmaking_session_properties * session_properties);
 extern void network_session_matchmaking_composition_build_weighted_properties_normalized_values(s_matchmaking_session_properties const * session_properties, s_matchmaking_session_weighted_properties * weighted_properties_out);
 extern e_network_session_matchmaking_composition_build_result network_session_build_matchmaking_composition(
     t_network_session_matchmaking_composition_build_flags build_flags,

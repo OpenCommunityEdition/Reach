@@ -1,0 +1,1747 @@
+{
+  "cluster": "online_file_transfer_manager",
+  "description": "source/omaha/networking/online/files/online_file_transfer_manager.cpp (247 functions, 35,688B .text)",
+  "tus": [
+    "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/content/user_interface_content_tasks.h",
+    "src/source/omaha/interface/user_interface_networking.h",
+    "src/source/omaha/networking/online/files/online_file_transfer.h",
+    "src/source/omaha/networking/online/files/online_file_transfer_manager_private.h",
+    "src/source/omaha/networking/online/files/online_file_transfer_tasks.h",
+    "src/source/omaha/networking/online/files/online_file_transfer_tracker.h",
+    "src/source/omaha/networking/tools/network_blf_compress.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_compress_content_item_to_utility_drive_async",
+      "symbol": "??0c_compress_content_item_to_utility_drive_async@@QAA@PAUs_network_blf_zlib_parameters@@PAXI1IPAUs_file_reference@@@Z",
+      "rva": "0x82AD8960",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "initialize@c_compress_content_item_to_utility_drive_async",
+      "symbol": "?initialize@c_compress_content_item_to_utility_drive_async@@QAAPAV1@PBUs_content_item_mini_metadata@@PAUs_opened_content_item@@@Z",
+      "rva": "0x82AD89C8",
+      "size_bytes": 336,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "0c_decompress_to_content_item_async",
+      "symbol": "??0c_decompress_to_content_item_async@@QAA@PAUs_network_blf_zlib_parameters@@PAXI1IPAUs_file_reference@@@Z",
+      "rva": "0x82AD8B18",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "initialize@c_decompress_to_content_item_async",
+      "symbol": "?initialize@c_decompress_to_content_item_async@@QAAPAV1@PBUs_content_item_mini_metadata@@PAUs_opened_content_item@@@Z",
+      "rva": "0x82AD8B80",
+      "size_bytes": 336,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "0c_online_file_transfer_manager",
+      "symbol": "??0c_online_file_transfer_manager@@QAA@PAVc_online_file_transfer_tracker@@PAVc_http_client@@@Z",
+      "rva": "0x82AD8CD0",
+      "size_bytes": 440,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "0s_network_blf_zlib_parameters",
+      "symbol": "??0s_network_blf_zlib_parameters@@QAA@XZ",
+      "rva": "0x82AD8E88",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "1c_online_file_transfer_manager",
+      "symbol": "??1c_online_file_transfer_manager@@QAA@XZ",
+      "rva": "0x82AD8EB8",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "set_priority@c_async_task_base",
+      "symbol": "?set_priority@c_async_task_base@@QAAXJ@Z",
+      "rva": "0x82AD8F80",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "stop@c_online_file_transfer_manager",
+      "symbol": "?stop@c_online_file_transfer_manager@@QAAXXZ",
+      "rva": "0x82AD8FB8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "exit_current_state@c_online_file_transfer_manager",
+      "symbol": "?exit_current_state@c_online_file_transfer_manager@@AAAXXZ",
+      "rva": "0x82AD9020",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "update@c_online_file_transfer_manager",
+      "symbol": "?update@c_online_file_transfer_manager@@QAAXXZ",
+      "rva": "0x82AD90D0",
+      "size_bytes": 728,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "9@YA_NABUs_online_file_transfer_id",
+      "symbol": "??9@YA_NABUs_online_file_transfer_id@@0@Z",
+      "rva": "0x82AD93A8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "get_id@c_online_file_transfer",
+      "symbol": "?get_id@c_online_file_transfer@@QBAABUs_online_file_transfer_id@@XZ",
+      "rva": "0x82AD93E8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "get_selected_transfer@c_online_file_transfer_tracker",
+      "symbol": "?get_selected_transfer@c_online_file_transfer_tracker@@QBAPBVc_online_file_transfer@@XZ",
+      "rva": "0x82AD93F8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "delete_transfer@c_online_file_transfer_manager",
+      "symbol": "?delete_transfer@c_online_file_transfer_manager@@QAAXPBVc_online_file_transfer@@@Z",
+      "rva": "0x82AD9408",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "enqueue_delete@c_online_file_transfer_tracker",
+      "symbol": "?enqueue_delete@c_online_file_transfer_tracker@@QAA_NABVc_online_file_transfer@@@Z",
+      "rva": "0x82AD94B8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "update_idle@c_online_file_transfer_manager",
+      "symbol": "?update_idle@c_online_file_transfer_manager@@AAAXXZ",
+      "rva": "0x82AD94F0",
+      "size_bytes": 632,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "is_status_uploading@c_online_file_transfer",
+      "symbol": "?is_status_uploading@c_online_file_transfer@@QBA_NXZ",
+      "rva": "0x82AD9768",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "is_status_decompressing@c_online_file_transfer",
+      "symbol": "?is_status_decompressing@c_online_file_transfer@@QBA_NXZ",
+      "rva": "0x82AD9798",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "is_status_complete@c_online_file_transfer",
+      "symbol": "?is_status_complete@c_online_file_transfer@@QBA_NXZ",
+      "rva": "0x82AD97C8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "is_status_failed@c_online_file_transfer",
+      "symbol": "?is_status_failed@c_online_file_transfer@@QBA_NXZ",
+      "rva": "0x82AD97F8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "is_busy@c_online_file_transfer_tracker",
+      "symbol": "?is_busy@c_online_file_transfer_tracker@@QBA_NXZ",
+      "rva": "0x82AD9828",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "switch_state@c_online_file_transfer_manager",
+      "symbol": "?switch_state@c_online_file_transfer_manager@@AAAXW4e_state@1@@Z",
+      "rva": "0x82AD9898",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "enter_compress_file@c_online_file_transfer_manager",
+      "symbol": "?enter_compress_file@c_online_file_transfer_manager@@AAA_NXZ",
+      "rva": "0x82AD98B0",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "set_status_compressing@c_online_file_transfer",
+      "symbol": "?set_status_compressing@c_online_file_transfer@@QAAXXZ",
+      "rva": "0x82AD9990",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "network_blf_zlib_parameters_valid",
+      "symbol": "?network_blf_zlib_parameters_valid@@YA_NABUs_network_blf_zlib_parameters@@@Z",
+      "rva": "0x82AD9A18",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "update_compress_file@c_online_file_transfer_manager",
+      "symbol": "?update_compress_file@c_online_file_transfer_manager@@AAAXXZ",
+      "rva": "0x82AD9A60",
+      "size_bytes": 928,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "set_progress@c_online_file_transfer",
+      "symbol": "?set_progress@c_online_file_transfer@@QAAXM@Z",
+      "rva": "0x82AD9E00",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "set_status_uploading@c_online_file_transfer",
+      "symbol": "?set_status_uploading@c_online_file_transfer@@QAAXXZ",
+      "rva": "0x82AD9E18",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "enqueue_update@c_online_file_transfer_tracker",
+      "symbol": "?enqueue_update@c_online_file_transfer_tracker@@QAA_NABVc_online_file_transfer@@@Z",
+      "rva": "0x82AD9EA0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "get_progress@c_network_blf_compress_to_utility_drive_async",
+      "symbol": "?get_progress@c_network_blf_compress_to_utility_drive_async@@QBAMXZ",
+      "rva": "0x82AD9ED8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "exit_compress_file@c_online_file_transfer_manager",
+      "symbol": "?exit_compress_file@c_online_file_transfer_manager@@AAAXXZ",
+      "rva": "0x82AD9EE8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "enter_compress_content_item@c_online_file_transfer_manager",
+      "symbol": "?enter_compress_content_item@c_online_file_transfer_manager@@AAA_NXZ",
+      "rva": "0x82AD9F18",
+      "size_bytes": 432,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "update_compress_content_item@c_online_file_transfer_manager",
+      "symbol": "?update_compress_content_item@c_online_file_transfer_manager@@AAAXXZ",
+      "rva": "0x82ADA0C8",
+      "size_bytes": 920,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "get_progress@c_compress_content_item_to_utility_drive_async",
+      "symbol": "?get_progress@c_compress_content_item_to_utility_drive_async@@QBAMXZ",
+      "rva": "0x82ADA460",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "exit_compress_content_item@c_online_file_transfer_manager",
+      "symbol": "?exit_compress_content_item@c_online_file_transfer_manager@@AAAXXZ",
+      "rva": "0x82ADA488",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "_G?$c_content_open_close_item_async@Vc_compress_content_item_to_utility_drive_async",
+      "symbol": "??_G?$c_content_open_close_item_async@Vc_compress_content_item_to_utility_drive_async@@@@QAAPAXI@Z",
+      "rva": "0x82ADA4C0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "enter_upload@c_online_file_transfer_manager",
+      "symbol": "?enter_upload@c_online_file_transfer_manager@@AAA_NXZ",
+      "rva": "0x82ADA508",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "update_upload@c_online_file_transfer_manager",
+      "symbol": "?update_upload@c_online_file_transfer_manager@@AAAXXZ",
+      "rva": "0x82ADA610",
+      "size_bytes": 2488,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "is_upload_target_share@c_online_file_transfer",
+      "symbol": "?is_upload_target_share@c_online_file_transfer@@QBA_NXZ",
+      "rva": "0x82ADAFC8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "is_upload_target_recent_screenshots@c_online_file_transfer",
+      "symbol": "?is_upload_target_recent_screenshots@c_online_file_transfer@@QBA_NXZ",
+      "rva": "0x82ADB050",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "is_upload_target_user_image@c_online_file_transfer",
+      "symbol": "?is_upload_target_user_image@c_online_file_transfer@@QBA_NXZ",
+      "rva": "0x82ADB0D8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "get_upload_share_id@c_online_file_transfer",
+      "symbol": "?get_upload_share_id@c_online_file_transfer@@QBA_KXZ",
+      "rva": "0x82ADB160",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "get_upload_file_id@c_online_file_transfer",
+      "symbol": "?get_upload_file_id@c_online_file_transfer@@QBA_KXZ",
+      "rva": "0x82ADB1F0",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "set_upload_file_id@c_online_file_transfer",
+      "symbol": "?set_upload_file_id@c_online_file_transfer@@QAAX_K@Z",
+      "rva": "0x82ADB270",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "set_status_complete@c_online_file_transfer",
+      "symbol": "?set_status_complete@c_online_file_transfer@@QAAXXZ",
+      "rva": "0x82ADB2F8",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "0s_online_file_transfer_upload_parameters",
+      "symbol": "??0s_online_file_transfer_upload_parameters@@QAA@XZ",
+      "rva": "0x82ADB390",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "0s_online_file_transfer_upload_parameters",
+      "symbol": "??0s_online_file_transfer_upload_parameters@@QAA@_K0W4e_content_item_type@@K@Z",
+      "rva": "0x82ADB3F0",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "0s_online_file_transfer_upload_parameters",
+      "symbol": "??0s_online_file_transfer_upload_parameters@@QAA@_K00W4e_content_item_type@@K0@Z",
+      "rva": "0x82ADB460",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "0s_online_file_transfer_upload_parameters",
+      "symbol": "??0s_online_file_transfer_upload_parameters@@QAA@_K@Z",
+      "rva": "0x82ADB4D8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "get_error@c_online_file_transfer_async_base",
+      "symbol": "?get_error@c_online_file_transfer_async_base@@QBA?AW4e_error@1@XZ",
+      "rva": "0x82ADB540",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "get_error_state@c_online_file_transfer_upload_async",
+      "symbol": "?get_error_state@c_online_file_transfer_upload_async@@QBA?AW4e_state@1@XZ",
+      "rva": "0x82ADB550",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "get_server_file_id@c_online_file_transfer_upload_async",
+      "symbol": "?get_server_file_id@c_online_file_transfer_upload_async@@QBA_KXZ",
+      "rva": "0x82ADB560",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "get_progress@c_online_file_transfer_upload_async",
+      "symbol": "?get_progress@c_online_file_transfer_upload_async@@QBAMXZ",
+      "rva": "0x82ADB570",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "get_http_response_code@c_online_file_transfer_upload_async",
+      "symbol": "?get_http_response_code@c_online_file_transfer_upload_async@@QBAJXZ",
+      "rva": "0x82ADB580",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "exit_upload@c_online_file_transfer_manager",
+      "symbol": "?exit_upload@c_online_file_transfer_manager@@AAAXXZ",
+      "rva": "0x82ADB590",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "enter_download@c_online_file_transfer_manager",
+      "symbol": "?enter_download@c_online_file_transfer_manager@@AAA_NXZ",
+      "rva": "0x82ADB5C0",
+      "size_bytes": 280,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "set_status_downloading@c_online_file_transfer",
+      "symbol": "?set_status_downloading@c_online_file_transfer@@QAAXXZ",
+      "rva": "0x82ADB6D8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "update_download@c_online_file_transfer_manager",
+      "symbol": "?update_download@c_online_file_transfer_manager@@AAAXXZ",
+      "rva": "0x82ADB760",
+      "size_bytes": 1208,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "get_download_share_id@c_online_file_transfer",
+      "symbol": "?get_download_share_id@c_online_file_transfer@@QBA_KXZ",
+      "rva": "0x82ADBC18",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "get_download_file_id@c_online_file_transfer",
+      "symbol": "?get_download_file_id@c_online_file_transfer@@QBA_KXZ",
+      "rva": "0x82ADBC98",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "is_download_from_auto_queue@c_online_file_transfer",
+      "symbol": "?is_download_from_auto_queue@c_online_file_transfer@@QBA_NXZ",
+      "rva": "0x82ADBD18",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "set_status_decompressing@c_online_file_transfer",
+      "symbol": "?set_status_decompressing@c_online_file_transfer@@QAAXXZ",
+      "rva": "0x82ADBDA0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "0s_online_file_transfer_download_parameters",
+      "symbol": "??0s_online_file_transfer_download_parameters@@QAA@_K00_N@Z",
+      "rva": "0x82ADBE28",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "get_error_state@c_online_file_transfer_download_with_client_async",
+      "symbol": "?get_error_state@c_online_file_transfer_download_with_client_async@@QBA?AW4e_state@1@XZ",
+      "rva": "0x82ADBE78",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "get_progress@c_online_file_transfer_download_with_client_async",
+      "symbol": "?get_progress@c_online_file_transfer_download_with_client_async@@QBAMXZ",
+      "rva": "0x82ADBE88",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "exit_download@c_online_file_transfer_manager",
+      "symbol": "?exit_download@c_online_file_transfer_manager@@AAAXXZ",
+      "rva": "0x82ADBE98",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "enter_decompress_file@c_online_file_transfer_manager",
+      "symbol": "?enter_decompress_file@c_online_file_transfer_manager@@AAA_NXZ",
+      "rva": "0x82ADBEC8",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "update_decompress_file@c_online_file_transfer_manager",
+      "symbol": "?update_decompress_file@c_online_file_transfer_manager@@AAAXXZ",
+      "rva": "0x82ADBFA0",
+      "size_bytes": 960,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "get_progress@c_network_blf_decompress_to_utility_drive_async",
+      "symbol": "?get_progress@c_network_blf_decompress_to_utility_drive_async@@QBAMXZ",
+      "rva": "0x82ADC360",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "exit_decompress_file@c_online_file_transfer_manager",
+      "symbol": "?exit_decompress_file@c_online_file_transfer_manager@@AAAXXZ",
+      "rva": "0x82ADC370",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "enter_decompress_content_item@c_online_file_transfer_manager",
+      "symbol": "?enter_decompress_content_item@c_online_file_transfer_manager@@AAA_NXZ",
+      "rva": "0x82ADC3A0",
+      "size_bytes": 312,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "update_decompress_content_item@c_online_file_transfer_manager",
+      "symbol": "?update_decompress_content_item@c_online_file_transfer_manager@@AAAXXZ",
+      "rva": "0x82ADC4D8",
+      "size_bytes": 1104,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "get_progress@c_decompress_to_content_item_async",
+      "symbol": "?get_progress@c_decompress_to_content_item_async@@QBAMXZ",
+      "rva": "0x82ADC928",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "get_progress@c_network_blf_decompress_async",
+      "symbol": "?get_progress@c_network_blf_decompress_async@@QBAMXZ",
+      "rva": "0x82ADC950",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "0s_content_enumeration_result",
+      "symbol": "??0s_content_enumeration_result@@QAA@XZ",
+      "rva": "0x82ADC960",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "exit_decompress_content_item@c_online_file_transfer_manager",
+      "symbol": "?exit_decompress_content_item@c_online_file_transfer_manager@@AAAXXZ",
+      "rva": "0x82ADC998",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "_G?$c_content_create_close_item_async@Vc_decompress_to_content_item_async",
+      "symbol": "??_G?$c_content_create_close_item_async@Vc_decompress_to_content_item_async@@@@QAAPAXI@Z",
+      "rva": "0x82ADC9D0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "online_file_transfer_manager_memory_initialize",
+      "symbol": "?online_file_transfer_manager_memory_initialize@@YAXW4e_map_memory_configuration@@@Z",
+      "rva": "0x82ADCA18",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "online_file_transfer_manager_memory_dispose",
+      "symbol": "?online_file_transfer_manager_memory_dispose@@YAXXZ",
+      "rva": "0x82ADCA78",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "online_file_transfer_manager_update",
+      "symbol": "?online_file_transfer_manager_update@@YAXXZ",
+      "rva": "0x82ADCAB8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "online_file_transfer_manager_start",
+      "symbol": "?online_file_transfer_manager_start@@YA_NXZ",
+      "rva": "0x82ADCB00",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "start@c_online_file_transfer_manager",
+      "symbol": "?start@c_online_file_transfer_manager@@QAAXXZ",
+      "rva": "0x82ADCB58",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "online_file_transfer_manager_stop",
+      "symbol": "?online_file_transfer_manager_stop@@YA_NXZ",
+      "rva": "0x82ADCB70",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "online_file_transfer_manager_set_upstream_quota",
+      "symbol": "?online_file_transfer_manager_set_upstream_quota@@YAXJ@Z",
+      "rva": "0x82ADCBC8",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "online_file_transfer_manager_processing_system_transfers",
+      "symbol": "?online_file_transfer_manager_processing_system_transfers@@YA_NXZ",
+      "rva": "0x82ADCC40",
+      "size_bytes": 248,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "is_running@c_online_file_transfer_manager",
+      "symbol": "?is_running@c_online_file_transfer_manager@@QBA_NXZ",
+      "rva": "0x82ADCD38",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "get_transfer@c_online_file_transfer_manager",
+      "symbol": "?get_transfer@c_online_file_transfer_manager@@QBAPBVc_online_file_transfer@@XZ",
+      "rva": "0x82ADCD48",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "online_file_transfer_manager_get_transfer",
+      "symbol": "?online_file_transfer_manager_get_transfer@@YAPBVc_online_file_transfer@@XZ",
+      "rva": "0x82ADCD58",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "online_file_transfer_manager_delete_transfer",
+      "symbol": "?online_file_transfer_manager_delete_transfer@@YAXPBVc_online_file_transfer@@@Z",
+      "rva": "0x82ADCDB0",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "online_file_transfer_manager_set_test_upstream_quota_override",
+      "symbol": "?online_file_transfer_manager_set_test_upstream_quota_override@@YAXJ@Z",
+      "rva": "0x82ADCF18",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "get_transfer_controller_index",
+      "symbol": "?get_transfer_controller_index@@YA?AW4e_controller_index@@ABVc_online_file_transfer@@@Z",
+      "rva": "0x82ADCF58",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "get_owner@c_online_file_transfer",
+      "symbol": "?get_owner@c_online_file_transfer@@QBA?AW4e_owner@s_online_file_transfer_types@@XZ",
+      "rva": "0x82ADD010",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "8?$c_enum_no_init@W4e_status@s_online_file_transfer_types",
+      "symbol": "??8?$c_enum_no_init@W4e_status@s_online_file_transfer_types@@D$0?0$06Us_default_enum_string_resolver@@@@QBA_NW4e_status@s_online_file_transfer_types@@@Z",
+      "rva": "0x82ADD040",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "1?$c_content_open_close_item_async@Vc_compress_content_item_to_utility_drive_async",
+      "symbol": "??1?$c_content_open_close_item_async@Vc_compress_content_item_to_utility_drive_async@@@@QAA@XZ",
+      "rva": "0x82ADD070",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "get_inner_function@?$c_content_open_close_item_async@Vc_compress_content_item_to_utility_drive_async",
+      "symbol": "?get_inner_function@?$c_content_open_close_item_async@Vc_compress_content_item_to_utility_drive_async@@@@QAAAAVc_compress_content_item_to_utility_drive_async@@XZ",
+      "rva": "0x82ADD0A0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "1?$c_content_create_close_item_async@Vc_decompress_to_content_item_async",
+      "symbol": "??1?$c_content_create_close_item_async@Vc_decompress_to_content_item_async@@@@QAA@XZ",
+      "rva": "0x82ADD0B0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "get_platform_handle@?$c_content_create_close_item_async@Vc_decompress_to_content_item_async",
+      "symbol": "?get_platform_handle@?$c_content_create_close_item_async@Vc_decompress_to_content_item_async@@@@QBAPBUs_content_item_platform_handle@@XZ",
+      "rva": "0x82ADD0E0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "get_inner_function@?$c_content_create_close_item_async@Vc_decompress_to_content_item_async",
+      "symbol": "?get_inner_function@?$c_content_create_close_item_async@Vc_decompress_to_content_item_async@@@@QAAAAVc_decompress_to_content_item_async@@XZ",
+      "rva": "0x82ADD0F0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "destruct@?$c_typed_opaque_data@Vc_online_file_transfer_manager",
+      "symbol": "?destruct@?$c_typed_opaque_data@Vc_online_file_transfer_manager@@$0EGFI@$07@@QAAXXZ",
+      "rva": "0x82ADD100",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "get@?$c_typed_opaque_data@Vc_online_file_transfer_manager",
+      "symbol": "?get@?$c_typed_opaque_data@Vc_online_file_transfer_manager@@$0EGFI@$07@@QAAPAVc_online_file_transfer_manager@@XZ",
+      "rva": "0x82ADD190",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "get_const@?$c_typed_opaque_data@Vc_online_file_transfer_manager",
+      "symbol": "?get_const@?$c_typed_opaque_data@Vc_online_file_transfer_manager@@$0EGFI@$07@@QBAPBVc_online_file_transfer_manager@@XZ",
+      "rva": "0x82ADD208",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "alive@?$c_typed_opaque_data@Vc_online_file_transfer_manager",
+      "symbol": "?alive@?$c_typed_opaque_data@Vc_online_file_transfer_manager@@$0EGFI@$07@@QBA_NXZ",
+      "rva": "0x82ADD280",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "_Gc_online_file_transfer_manager",
+      "symbol": "??_Gc_online_file_transfer_manager@@QAAPAXI@Z",
+      "rva": "0x82ADD2A0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "get@?$c_opaque_data@U_XCONTENT_DATA",
+      "symbol": "?get@?$c_opaque_data@U_XCONTENT_DATA@@$0BDE@$03@@QAAPAU_XCONTENT_DATA@@XZ",
+      "rva": "0x82ADD2E8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "test@?$c_flags_no_init@W4e_download_flag@s_online_file_transfer_types",
+      "symbol": "?test@?$c_flags_no_init@W4e_download_flag@s_online_file_transfer_types@@E$00Us_default_enum_string_resolver@@@@QBA_NW4e_download_flag@s_online_file_transfer_types@@@Z",
+      "rva": "0x82ADD308",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "0?$c_flags@W4e_content_open_close_async_configuration_flag",
+      "symbol": "??0?$c_flags@W4e_content_open_close_async_configuration_flag@@E$00Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x82ADD3C0",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "submit@?$c_content_open_close_item_async@Vc_compress_content_item_to_utility_drive_async",
+      "symbol": "?submit@?$c_content_open_close_item_async@Vc_compress_content_item_to_utility_drive_async@@@@SA_NPAV1@PAVc_synchronized_int32@@PAV?$c_async_task@W4e_async_pending_bool@@@@@Z",
+      "rva": "0x82ADD440",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "0?$c_content_open_close_item_async@Vc_compress_content_item_to_utility_drive_async",
+      "symbol": "??0?$c_content_open_close_item_async@Vc_compress_content_item_to_utility_drive_async@@@@QAA@W4e_controller_index@@PBUs_content_item_platform_handle@@V?$c_flags@W4e_content_open_close_async_configuration_flag@@E$00Us_default_enum_string_resolver@@@@ABVc_compress_content_item_to_utility_drive_async@@@Z",
+      "rva": "0x82ADD4B0",
+      "size_bytes": 336,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "switch_state@?$c_content_open_close_item_async@Vc_compress_content_item_to_utility_drive_async",
+      "symbol": "?switch_state@?$c_content_open_close_item_async@Vc_compress_content_item_to_utility_drive_async@@@@AAAXW4e_state@1@@Z",
+      "rva": "0x82ADD600",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "submit@?$c_content_create_close_item_async@Vc_decompress_to_content_item_async",
+      "symbol": "?submit@?$c_content_create_close_item_async@Vc_decompress_to_content_item_async@@@@SA_NPAV1@PAVc_synchronized_int32@@PAV?$c_async_task@W4e_async_pending_bool@@@@@Z",
+      "rva": "0x82ADD6D8",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "0?$c_content_create_close_item_async@Vc_decompress_to_content_item_async",
+      "symbol": "??0?$c_content_create_close_item_async@Vc_decompress_to_content_item_async@@@@QAA@W4e_controller_index@@PBUs_content_item_mini_metadata@@PBV?$c_static_wchar_string@$0IA@@@I_NABVc_decompress_to_content_item_async@@@Z",
+      "rva": "0x82ADD748",
+      "size_bytes": 440,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "switch_state@?$c_content_create_close_item_async@Vc_decompress_to_content_item_async",
+      "symbol": "?switch_state@?$c_content_create_close_item_async@Vc_decompress_to_content_item_async@@@@AAAXW4e_state@1@@Z",
+      "rva": "0x82ADD900",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "get@?$c_opaque_data@Vc_network_blf_compress_to_utility_drive_async",
+      "symbol": "?get@?$c_opaque_data@Vc_network_blf_compress_to_utility_drive_async@@$0BAJA@$03@@QAAPAVc_network_blf_compress_to_utility_drive_async@@XZ",
+      "rva": "0x82ADDA08",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "get@?$c_opaque_data@V?$c_content_open_close_item_async@Vc_compress_content_item_to_utility_drive_async",
+      "symbol": "?get@?$c_opaque_data@V?$c_content_open_close_item_async@Vc_compress_content_item_to_utility_drive_async@@@@$0BOJM@$03@@QAAPAV?$c_content_open_close_item_async@Vc_compress_content_item_to_utility_drive_async@@@@XZ",
+      "rva": "0x82ADDA28",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "get@?$c_opaque_data@Vc_online_file_transfer_upload_async",
+      "symbol": "?get@?$c_opaque_data@Vc_online_file_transfer_upload_async@@$0OBA@$07@@QAAPAVc_online_file_transfer_upload_async@@XZ",
+      "rva": "0x82ADDA48",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "get@?$c_opaque_data@Vc_online_file_transfer_download_with_client_async",
+      "symbol": "?get@?$c_opaque_data@Vc_online_file_transfer_download_with_client_async@@$0BMFI@$07@@QAAPAVc_online_file_transfer_download_with_client_async@@XZ",
+      "rva": "0x82ADDA68",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "get@?$c_opaque_data@Vc_network_blf_decompress_to_utility_drive_async",
+      "symbol": "?get@?$c_opaque_data@Vc_network_blf_decompress_to_utility_drive_async@@$0BAII@$03@@QAAPAVc_network_blf_decompress_to_utility_drive_async@@XZ",
+      "rva": "0x82ADDA88",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "get@?$c_opaque_data@V?$c_content_create_close_item_async@Vc_decompress_to_content_item_async",
+      "symbol": "?get@?$c_opaque_data@V?$c_content_create_close_item_async@Vc_decompress_to_content_item_async@@@@$0BFDA@$07@@QAAPAV?$c_content_create_close_item_async@Vc_decompress_to_content_item_async@@@@XZ",
+      "rva": "0x82ADDAA8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "0?$c_static_wchar_string@$0IA",
+      "symbol": "??0?$c_static_wchar_string@$0IA@@@QAA@XZ",
+      "rva": "0x82ADDAC8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "set@?$c_static_wchar_string@$0IA",
+      "symbol": "?set@?$c_static_wchar_string@$0IA@@@QAAXPB_W@Z",
+      "rva": "0x82ADDAE0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "$construct@PAVc_online_file_transfer_tracker",
+      "symbol": "??$construct@PAVc_online_file_transfer_tracker@@PAVc_http_client@@@?$c_typed_opaque_data@Vc_online_file_transfer_manager@@$0EGFI@$07@@QAAPAVc_online_file_transfer_manager@@PAVc_online_file_transfer_tracker@@PAVc_http_client@@@Z",
+      "rva": "0x82ADDB18",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "0s_opened_content_item",
+      "symbol": "??0s_opened_content_item@@QAA@XZ",
+      "rva": "0x82ADDBE8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "0c_decompress_to_content_item_async",
+      "symbol": "??0c_decompress_to_content_item_async@@QAA@ABV0@@Z",
+      "rva": "0x82ADDC28",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "clear@?$c_flags_no_init@W4e_content_open_close_async_configuration_flag",
+      "symbol": "?clear@?$c_flags_no_init@W4e_content_open_close_async_configuration_flag@@E$00Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x82ADDC88",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "is_clear@?$c_flags_no_init@W4e_content_open_close_async_configuration_flag",
+      "symbol": "?is_clear@?$c_flags_no_init@W4e_content_open_close_async_configuration_flag@@E$00Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x82ADDCA0",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "exit_opening@?$c_content_open_close_item_async@Vc_compress_content_item_to_utility_drive_async",
+      "symbol": "?exit_opening@?$c_content_open_close_item_async@Vc_compress_content_item_to_utility_drive_async@@@@AAAXXZ",
+      "rva": "0x82ADDCF0",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "exit_inner@?$c_content_open_close_item_async@Vc_compress_content_item_to_utility_drive_async",
+      "symbol": "?exit_inner@?$c_content_open_close_item_async@Vc_compress_content_item_to_utility_drive_async@@@@AAAXXZ",
+      "rva": "0x82ADDDA8",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "exit_closing@?$c_content_open_close_item_async@Vc_compress_content_item_to_utility_drive_async",
+      "symbol": "?exit_closing@?$c_content_open_close_item_async@Vc_compress_content_item_to_utility_drive_async@@@@AAAXXZ",
+      "rva": "0x82ADDE50",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "enter_opening@?$c_content_open_close_item_async@Vc_compress_content_item_to_utility_drive_async",
+      "symbol": "?enter_opening@?$c_content_open_close_item_async@Vc_compress_content_item_to_utility_drive_async@@@@AAAXXZ",
+      "rva": "0x82ADDF08",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "0c_ui_content_open_item_task",
+      "symbol": "??0c_ui_content_open_item_task@@QAA@PBUs_content_item_platform_handle@@PBV?$s_static_string@$0BAA@@@@Z",
+      "rva": "0x82ADDF78",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "merged_82ADE080",
+      "symbol": "merged_82ADE080",
+      "rva": "0x82ADE080",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "0s_input@c_content_open_items_task",
+      "symbol": "??0s_input@c_content_open_items_task@@QAA@XZ",
+      "rva": "0x82ADE0C8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "1c_ui_content_open_item_task",
+      "symbol": "??1c_ui_content_open_item_task@@UAA@XZ",
+      "rva": "0x82ADE0F8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "enter_inner@?$c_content_open_close_item_async@Vc_compress_content_item_to_utility_drive_async",
+      "symbol": "?enter_inner@?$c_content_open_close_item_async@Vc_compress_content_item_to_utility_drive_async@@@@AAAXXZ",
+      "rva": "0x82ADE120",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "enter_closing@?$c_content_open_close_item_async@Vc_compress_content_item_to_utility_drive_async",
+      "symbol": "?enter_closing@?$c_content_open_close_item_async@Vc_compress_content_item_to_utility_drive_async@@@@AAAXXZ",
+      "rva": "0x82ADE188",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "0c_ui_content_close_item_task",
+      "symbol": "??0c_ui_content_close_item_task@@QAA@PBUs_content_item_platform_handle@@@Z",
+      "rva": "0x82ADE1F8",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "merged_82ADE2B8",
+      "symbol": "merged_82ADE2B8",
+      "rva": "0x82ADE2B8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "1c_ui_content_close_item_task",
+      "symbol": "??1c_ui_content_close_item_task@@UAA@XZ",
+      "rva": "0x82ADE300",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "$async_function_make@V?$c_content_open_close_item_async@Vc_compress_content_item_to_utility_drive_async",
+      "symbol": "??$async_function_make@V?$c_content_open_close_item_async@Vc_compress_content_item_to_utility_drive_async@@@@PAVc_synchronized_int32@@@@YA?AV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_open_close_item_async@Vc_compress_content_item_to_utility_drive_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@PAV?$c_content_open_close_item_async@Vc_compress_content_item_to_utility_drive_async@@@@PAVc_synchronized_int32@@@Z",
+      "rva": "0x82ADE328",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "$async_function_submit@W4e_async_pending_bool",
+      "symbol": "??$async_function_submit@W4e_async_pending_bool@@V?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_open_close_item_async@Vc_compress_content_item_to_utility_drive_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@YA_NABV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_open_close_item_async@Vc_compress_content_item_to_utility_drive_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@JJPAV?$c_async_task@W4e_async_pending_bool@@@@@Z",
+      "rva": "0x82ADE378",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "exit_creating@?$c_content_create_close_item_async@Vc_decompress_to_content_item_async",
+      "symbol": "?exit_creating@?$c_content_create_close_item_async@Vc_decompress_to_content_item_async@@@@AAAXXZ",
+      "rva": "0x82ADE3B8",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "exit_inner@?$c_content_create_close_item_async@Vc_decompress_to_content_item_async",
+      "symbol": "?exit_inner@?$c_content_create_close_item_async@Vc_decompress_to_content_item_async@@@@AAAXXZ",
+      "rva": "0x82ADE470",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "exit_closing@?$c_content_create_close_item_async@Vc_decompress_to_content_item_async",
+      "symbol": "?exit_closing@?$c_content_create_close_item_async@Vc_decompress_to_content_item_async@@@@AAAXXZ",
+      "rva": "0x82ADE518",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "exit_deleting@?$c_content_create_close_item_async@Vc_decompress_to_content_item_async",
+      "symbol": "?exit_deleting@?$c_content_create_close_item_async@Vc_decompress_to_content_item_async@@@@AAAXXZ",
+      "rva": "0x82ADE5D0",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "enter_creating@?$c_content_create_close_item_async@Vc_decompress_to_content_item_async",
+      "symbol": "?enter_creating@?$c_content_create_close_item_async@Vc_decompress_to_content_item_async@@@@AAAXXZ",
+      "rva": "0x82ADE688",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "0c_ui_content_create_item_task",
+      "symbol": "??0c_ui_content_create_item_task@@QAA@PBUs_content_item_mini_metadata@@PBV?$c_static_wchar_string@$0IA@@@I@Z",
+      "rva": "0x82ADE708",
+      "size_bytes": 248,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "merged_82ADE800",
+      "symbol": "merged_82ADE800",
+      "rva": "0x82ADE800",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "1c_ui_content_create_item_task",
+      "symbol": "??1c_ui_content_create_item_task@@UAA@XZ",
+      "rva": "0x82ADE848",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "enter_inner@?$c_content_create_close_item_async@Vc_decompress_to_content_item_async",
+      "symbol": "?enter_inner@?$c_content_create_close_item_async@Vc_decompress_to_content_item_async@@@@AAAXXZ",
+      "rva": "0x82ADE870",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "enter_closing@?$c_content_create_close_item_async@Vc_decompress_to_content_item_async",
+      "symbol": "?enter_closing@?$c_content_create_close_item_async@Vc_decompress_to_content_item_async@@@@AAAXXZ",
+      "rva": "0x82ADE8D8",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "enter_deleting@?$c_content_create_close_item_async@Vc_decompress_to_content_item_async",
+      "symbol": "?enter_deleting@?$c_content_create_close_item_async@Vc_decompress_to_content_item_async@@@@AAAXXZ",
+      "rva": "0x82ADE948",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "$async_function_make@V?$c_content_create_close_item_async@Vc_decompress_to_content_item_async",
+      "symbol": "??$async_function_make@V?$c_content_create_close_item_async@Vc_decompress_to_content_item_async@@@@PAVc_synchronized_int32@@@@YA?AV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_create_close_item_async@Vc_decompress_to_content_item_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@PAV?$c_content_create_close_item_async@Vc_decompress_to_content_item_async@@@@PAVc_synchronized_int32@@@Z",
+      "rva": "0x82ADE9C0",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "$async_function_submit@W4e_async_pending_bool",
+      "symbol": "??$async_function_submit@W4e_async_pending_bool@@V?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_create_close_item_async@Vc_decompress_to_content_item_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@YA_NABV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_create_close_item_async@Vc_decompress_to_content_item_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@JJPAV?$c_async_task@W4e_async_pending_bool@@@@@Z",
+      "rva": "0x82ADEA10",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "get@?$c_opaque_data@Vc_online_file_transfer_manager",
+      "symbol": "?get@?$c_opaque_data@Vc_online_file_transfer_manager@@$0EGFI@$07@@QAAPAVc_online_file_transfer_manager@@XZ",
+      "rva": "0x82ADEA50",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "0?$c_flags@W4e_opened_content_item_flag@s_opened_content_item",
+      "symbol": "??0?$c_flags@W4e_opened_content_item_flag@s_opened_content_item@@E$02Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x82ADEA70",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "_G?$c_async_task@_N",
+      "symbol": "??_G?$c_async_task@_N@@QAAPAXI@Z",
+      "rva": "0x82ADEAF0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "1?$c_async_task@_N",
+      "symbol": "??1?$c_async_task@_N@@QAA@XZ",
+      "rva": "0x82ADEB38",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "0?$c_async_task@_N",
+      "symbol": "??0?$c_async_task@_N@@QAA@XZ",
+      "rva": "0x82ADEB60",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "0?$s_async_indirect_function1@V?$c_content_open_close_item_async@Vc_compress_content_item_to_utility_drive_async",
+      "symbol": "??0?$s_async_indirect_function1@V?$c_content_open_close_item_async@Vc_compress_content_item_to_utility_drive_async@@@@PAVc_synchronized_int32@@@@QAA@PAV?$c_content_open_close_item_async@Vc_compress_content_item_to_utility_drive_async@@@@@Z",
+      "rva": "0x82ADEB90",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "0?$s_async_indirect_function1@V?$c_content_create_close_item_async@Vc_decompress_to_content_item_async",
+      "symbol": "??0?$s_async_indirect_function1@V?$c_content_create_close_item_async@Vc_decompress_to_content_item_async@@@@PAVc_synchronized_int32@@@@QAA@PAV?$c_content_create_close_item_async@Vc_decompress_to_content_item_async@@@@@Z",
+      "rva": "0x82ADEC18",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "clear@?$c_flags_no_init@W4e_opened_content_item_flag@s_opened_content_item",
+      "symbol": "?clear@?$c_flags_no_init@W4e_opened_content_item_flag@s_opened_content_item@@E$02Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x82ADECA0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "is_clear@?$c_flags_no_init@W4e_opened_content_item_flag@s_opened_content_item",
+      "symbol": "?is_clear@?$c_flags_no_init@W4e_opened_content_item_flag@s_opened_content_item@@E$02Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x82ADECB8",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@W4e_content_open_close_async_configuration_flag",
+      "symbol": "?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@W4e_content_open_close_async_configuration_flag@@E$00Us_default_enum_string_resolver@@@@CAEXZ",
+      "rva": "0x82ADED08",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "get@?$c_opaque_data@Vc_ui_content_open_item_task",
+      "symbol": "?get@?$c_opaque_data@Vc_ui_content_open_item_task@@$0IPI@$03@@QAAPAVc_ui_content_open_item_task@@XZ",
+      "rva": "0x82ADED38",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "get@?$c_opaque_data@V?$c_async_task@_N",
+      "symbol": "?get@?$c_opaque_data@V?$c_async_task@_N@@$0BA@$03@@QAAPAV?$c_async_task@_N@@XZ",
+      "rva": "0x82ADED58",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "get@?$c_opaque_data@Vc_ui_content_close_item_task",
+      "symbol": "?get@?$c_opaque_data@Vc_ui_content_close_item_task@@$0DOM@$03@@QAAPAVc_ui_content_close_item_task@@XZ",
+      "rva": "0x82ADED78",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "0?$c_async_function1@W4e_async_pending_bool",
+      "symbol": "??0?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_open_close_item_async@Vc_compress_content_item_to_utility_drive_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@QAA@U?$s_async_indirect_function1@V?$c_content_open_close_item_async@Vc_compress_content_item_to_utility_drive_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@Z",
+      "rva": "0x82ADED98",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "$submit@W4e_async_pending_bool",
+      "symbol": "??$submit@W4e_async_pending_bool@@V?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_open_close_item_async@Vc_compress_content_item_to_utility_drive_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@s_async_task_functions@@SA_NABV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_open_close_item_async@Vc_compress_content_item_to_utility_drive_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@JJPAV?$c_async_task@W4e_async_pending_bool@@@@@Z",
+      "rva": "0x82ADEDC8",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "get@?$c_opaque_data@Vc_ui_content_create_item_task",
+      "symbol": "?get@?$c_opaque_data@Vc_ui_content_create_item_task@@$0PJI@$07@@QAAPAVc_ui_content_create_item_task@@XZ",
+      "rva": "0x82ADEEF8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "get@?$c_opaque_data@Vc_content_delete_item_task",
+      "symbol": "?get@?$c_opaque_data@Vc_content_delete_item_task@@$0DNE@$03@@QAAPAVc_content_delete_item_task@@XZ",
+      "rva": "0x82ADEF18",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "0?$c_async_function1@W4e_async_pending_bool",
+      "symbol": "??0?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_create_close_item_async@Vc_decompress_to_content_item_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@QAA@U?$s_async_indirect_function1@V?$c_content_create_close_item_async@Vc_decompress_to_content_item_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@Z",
+      "rva": "0x82ADEF38",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "$submit@W4e_async_pending_bool",
+      "symbol": "??$submit@W4e_async_pending_bool@@V?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_create_close_item_async@Vc_decompress_to_content_item_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@s_async_task_functions@@SA_NABV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_create_close_item_async@Vc_decompress_to_content_item_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@JJPAV?$c_async_task@W4e_async_pending_bool@@@@@Z",
+      "rva": "0x82ADEF68",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@W4e_opened_content_item_flag@s_opened_content_item",
+      "symbol": "?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@W4e_opened_content_item_flag@s_opened_content_item@@E$02Us_default_enum_string_resolver@@@@CAEXZ",
+      "rva": "0x82ADF098",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "make_N_bit_mask_size_type@?$c_flags_no_init@W4e_content_open_close_async_configuration_flag",
+      "symbol": "?make_N_bit_mask_size_type@?$c_flags_no_init@W4e_content_open_close_async_configuration_flag@@E$00Us_default_enum_string_resolver@@@@CAEW4e_content_open_close_async_configuration_flag@@@Z",
+      "rva": "0x82ADF0C8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "callback@?$s_async_callback_context@W4e_async_pending_bool",
+      "symbol": "?callback@?$s_async_callback_context@W4e_async_pending_bool@@V?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_open_close_item_async@Vc_compress_content_item_to_utility_drive_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@SA?AW4e_async_completion@@PAX@Z",
+      "rva": "0x82ADF0F8",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "0?$s_async_callback_context@W4e_async_pending_bool",
+      "symbol": "??0?$s_async_callback_context@W4e_async_pending_bool@@V?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_open_close_item_async@Vc_compress_content_item_to_utility_drive_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@QAA@PAV?$c_async_task@W4e_async_pending_bool@@@@ABV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_open_close_item_async@Vc_compress_content_item_to_utility_drive_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@Z",
+      "rva": "0x82ADF150",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "$async_task_add@U?$s_async_callback_context@W4e_async_pending_bool",
+      "symbol": "??$async_task_add@U?$s_async_callback_context@W4e_async_pending_bool@@V?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_open_close_item_async@Vc_compress_content_item_to_utility_drive_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@@@YA?AUs_async_task_id@@JPBU?$s_async_callback_context@W4e_async_pending_bool@@V?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_open_close_item_async@Vc_compress_content_item_to_utility_drive_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@@Z",
+      "rva": "0x82ADF180",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "callback@?$s_async_callback_context@W4e_async_pending_bool",
+      "symbol": "?callback@?$s_async_callback_context@W4e_async_pending_bool@@V?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_create_close_item_async@Vc_decompress_to_content_item_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@SA?AW4e_async_completion@@PAX@Z",
+      "rva": "0x82ADF1D8",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "0?$s_async_callback_context@W4e_async_pending_bool",
+      "symbol": "??0?$s_async_callback_context@W4e_async_pending_bool@@V?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_create_close_item_async@Vc_decompress_to_content_item_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@QAA@PAV?$c_async_task@W4e_async_pending_bool@@@@ABV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_create_close_item_async@Vc_decompress_to_content_item_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@Z",
+      "rva": "0x82ADF230",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "$async_task_add@U?$s_async_callback_context@W4e_async_pending_bool",
+      "symbol": "??$async_task_add@U?$s_async_callback_context@W4e_async_pending_bool@@V?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_create_close_item_async@Vc_decompress_to_content_item_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@@@YA?AUs_async_task_id@@JPBU?$s_async_callback_context@W4e_async_pending_bool@@V?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_create_close_item_async@Vc_decompress_to_content_item_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@@Z",
+      "rva": "0x82ADF260",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "make_N_bit_mask_size_type@?$c_flags_no_init@W4e_opened_content_item_flag@s_opened_content_item",
+      "symbol": "?make_N_bit_mask_size_type@?$c_flags_no_init@W4e_opened_content_item_flag@s_opened_content_item@@E$02Us_default_enum_string_resolver@@@@CAEW4e_opened_content_item_flag@s_opened_content_item@@@Z",
+      "rva": "0x82ADF2B8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "R?$c_async_function1@W4e_async_pending_bool",
+      "symbol": "??R?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_open_close_item_async@Vc_compress_content_item_to_utility_drive_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@QAA?AW4e_async_pending_bool@@XZ",
+      "rva": "0x82ADF2E8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "$async_task_add_ex@U?$s_async_callback_context@W4e_async_pending_bool",
+      "symbol": "??$async_task_add_ex@U?$s_async_callback_context@W4e_async_pending_bool@@V?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_open_close_item_async@Vc_compress_content_item_to_utility_drive_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@@@YA?AUs_async_task_id@@JPBU?$s_async_callback_context@W4e_async_pending_bool@@V?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_open_close_item_async@Vc_compress_content_item_to_utility_drive_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@W4e_async_block_if_full@@@Z",
+      "rva": "0x82ADF318",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "R?$c_async_function1@W4e_async_pending_bool",
+      "symbol": "??R?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_create_close_item_async@Vc_decompress_to_content_item_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@QAA?AW4e_async_pending_bool@@XZ",
+      "rva": "0x82ADF380",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "$async_task_add_ex@U?$s_async_callback_context@W4e_async_pending_bool",
+      "symbol": "??$async_task_add_ex@U?$s_async_callback_context@W4e_async_pending_bool@@V?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_create_close_item_async@Vc_decompress_to_content_item_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@@@YA?AUs_async_task_id@@JPBU?$s_async_callback_context@W4e_async_pending_bool@@V?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_create_close_item_async@Vc_decompress_to_content_item_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@W4e_async_block_if_full@@@Z",
+      "rva": "0x82ADF3B0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "R?$s_async_indirect_function1@V?$c_content_open_close_item_async@Vc_compress_content_item_to_utility_drive_async",
+      "symbol": "??R?$s_async_indirect_function1@V?$c_content_open_close_item_async@Vc_compress_content_item_to_utility_drive_async@@@@PAVc_synchronized_int32@@@@QAA?AW4e_async_pending_bool@@PAVc_synchronized_int32@@@Z",
+      "rva": "0x82ADF418",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "R?$s_async_indirect_function1@V?$c_content_create_close_item_async@Vc_decompress_to_content_item_async",
+      "symbol": "??R?$s_async_indirect_function1@V?$c_content_create_close_item_async@Vc_decompress_to_content_item_async@@@@PAVc_synchronized_int32@@@@QAA?AW4e_async_pending_bool@@PAVc_synchronized_int32@@@Z",
+      "rva": "0x82ADF450",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "R?$c_content_open_close_item_async@Vc_compress_content_item_to_utility_drive_async",
+      "symbol": "??R?$c_content_open_close_item_async@Vc_compress_content_item_to_utility_drive_async@@@@QAA?AW4e_async_pending_bool@@PAVc_synchronized_int32@@@Z",
+      "rva": "0x82ADF488",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "R?$c_content_create_close_item_async@Vc_decompress_to_content_item_async",
+      "symbol": "??R?$c_content_create_close_item_async@Vc_decompress_to_content_item_async@@@@QAA?AW4e_async_pending_bool@@PAVc_synchronized_int32@@@Z",
+      "rva": "0x82ADF520",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "update_opening@?$c_content_open_close_item_async@Vc_compress_content_item_to_utility_drive_async",
+      "symbol": "?update_opening@?$c_content_open_close_item_async@Vc_compress_content_item_to_utility_drive_async@@@@AAA?AW4e_async_pending_bool@@PAVc_synchronized_int32@@@Z",
+      "rva": "0x82ADF5D8",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "valid@s_opened_content_item",
+      "symbol": "?valid@s_opened_content_item@@QBA_NXZ",
+      "rva": "0x82ADF740",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "test@?$c_flags_no_init@W4e_opened_content_item_flag@s_opened_content_item",
+      "symbol": "?test@?$c_flags_no_init@W4e_opened_content_item_flag@s_opened_content_item@@E$02Us_default_enum_string_resolver@@@@QBA_NW4e_opened_content_item_flag@s_opened_content_item@@@Z",
+      "rva": "0x82ADF770",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "valid_bit@?$c_flags_no_init@W4e_opened_content_item_flag@s_opened_content_item",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_opened_content_item_flag@s_opened_content_item@@E$02Us_default_enum_string_resolver@@@@SA_NW4e_opened_content_item_flag@s_opened_content_item@@@Z",
+      "rva": "0x82ADF828",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "flag_size_type@?$c_flags_no_init@W4e_opened_content_item_flag@s_opened_content_item",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_opened_content_item_flag@s_opened_content_item@@E$02Us_default_enum_string_resolver@@@@CAEW4e_opened_content_item_flag@s_opened_content_item@@@Z",
+      "rva": "0x82ADF870",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "update_inner@?$c_content_open_close_item_async@Vc_compress_content_item_to_utility_drive_async",
+      "symbol": "?update_inner@?$c_content_open_close_item_async@Vc_compress_content_item_to_utility_drive_async@@@@AAA?AW4e_async_pending_bool@@PAVc_synchronized_int32@@@Z",
+      "rva": "0x82ADF890",
+      "size_bytes": 432,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "update_closing@?$c_content_open_close_item_async@Vc_compress_content_item_to_utility_drive_async",
+      "symbol": "?update_closing@?$c_content_open_close_item_async@Vc_compress_content_item_to_utility_drive_async@@@@AAA?AW4e_async_pending_bool@@XZ",
+      "rva": "0x82ADFA40",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "update_creating@?$c_content_create_close_item_async@Vc_decompress_to_content_item_async",
+      "symbol": "?update_creating@?$c_content_create_close_item_async@Vc_decompress_to_content_item_async@@@@AAA?AW4e_async_pending_bool@@PAVc_synchronized_int32@@@Z",
+      "rva": "0x82ADFAF8",
+      "size_bytes": 248,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "update_inner@?$c_content_create_close_item_async@Vc_decompress_to_content_item_async",
+      "symbol": "?update_inner@?$c_content_create_close_item_async@Vc_decompress_to_content_item_async@@@@AAA?AW4e_async_pending_bool@@PAVc_synchronized_int32@@@Z",
+      "rva": "0x82ADFBF0",
+      "size_bytes": 288,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "update_closing@?$c_content_create_close_item_async@Vc_decompress_to_content_item_async",
+      "symbol": "?update_closing@?$c_content_create_close_item_async@Vc_decompress_to_content_item_async@@@@AAA?AW4e_async_pending_bool@@XZ",
+      "rva": "0x82ADFD10",
+      "size_bytes": 280,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "update_deleting@?$c_content_create_close_item_async@Vc_decompress_to_content_item_async",
+      "symbol": "?update_deleting@?$c_content_create_close_item_async@Vc_decompress_to_content_item_async@@@@AAA?AW4e_async_pending_bool@@XZ",
+      "rva": "0x82ADFE28",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "get_result@?$c_async_task@_N",
+      "symbol": "?get_result@?$c_async_task@_N@@QBAAB_NXZ",
+      "rva": "0x82ADFF18",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "test@?$c_flags_no_init@W4e_content_open_close_async_configuration_flag",
+      "symbol": "?test@?$c_flags_no_init@W4e_content_open_close_async_configuration_flag@@E$00Us_default_enum_string_resolver@@@@QBA_NW4e_content_open_close_async_configuration_flag@@@Z",
+      "rva": "0x82ADFF98",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "$async_function_make@Vc_compress_content_item_to_utility_drive_async",
+      "symbol": "??$async_function_make@Vc_compress_content_item_to_utility_drive_async@@PAVc_synchronized_int32@@@@YA?AV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_compress_content_item_to_utility_drive_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@PAVc_compress_content_item_to_utility_drive_async@@PAVc_synchronized_int32@@@Z",
+      "rva": "0x82AE0050",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "$async_function_submit@_NV?$c_async_function1@W4e_async_pending_bool",
+      "symbol": "??$async_function_submit@_NV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_compress_content_item_to_utility_drive_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@YA_NABV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_compress_content_item_to_utility_drive_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@JJPAV?$c_async_task@_N@@@Z",
+      "rva": "0x82AE00A0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "$async_function_make@Vc_decompress_to_content_item_async",
+      "symbol": "??$async_function_make@Vc_decompress_to_content_item_async@@PAVc_synchronized_int32@@@@YA?AV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_decompress_to_content_item_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@PAVc_decompress_to_content_item_async@@PAVc_synchronized_int32@@@Z",
+      "rva": "0x82AE00E0",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "$async_function_submit@_NV?$c_async_function1@W4e_async_pending_bool",
+      "symbol": "??$async_function_submit@_NV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_decompress_to_content_item_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@YA_NABV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_decompress_to_content_item_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@JJPAV?$c_async_task@_N@@@Z",
+      "rva": "0x82AE0130",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "0?$s_async_indirect_function1@Vc_compress_content_item_to_utility_drive_async",
+      "symbol": "??0?$s_async_indirect_function1@Vc_compress_content_item_to_utility_drive_async@@PAVc_synchronized_int32@@@@QAA@PAVc_compress_content_item_to_utility_drive_async@@@Z",
+      "rva": "0x82AE0170",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "0?$s_async_indirect_function1@Vc_decompress_to_content_item_async",
+      "symbol": "??0?$s_async_indirect_function1@Vc_decompress_to_content_item_async@@PAVc_synchronized_int32@@@@QAA@PAVc_decompress_to_content_item_async@@@Z",
+      "rva": "0x82AE01F8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "valid_bit@?$c_flags_no_init@W4e_content_open_close_async_configuration_flag",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_content_open_close_async_configuration_flag@@E$00Us_default_enum_string_resolver@@@@SA_NW4e_content_open_close_async_configuration_flag@@@Z",
+      "rva": "0x82AE0280",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "flag_size_type@?$c_flags_no_init@W4e_content_open_close_async_configuration_flag",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_content_open_close_async_configuration_flag@@E$00Us_default_enum_string_resolver@@@@CAEW4e_content_open_close_async_configuration_flag@@@Z",
+      "rva": "0x82AE02C8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "0?$c_async_function1@W4e_async_pending_bool",
+      "symbol": "??0?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_compress_content_item_to_utility_drive_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@QAA@U?$s_async_indirect_function1@Vc_compress_content_item_to_utility_drive_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@Z",
+      "rva": "0x82AE02E8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "$submit@_NV?$c_async_function1@W4e_async_pending_bool",
+      "symbol": "??$submit@_NV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_compress_content_item_to_utility_drive_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@s_async_task_functions@@SA_NABV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_compress_content_item_to_utility_drive_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@JJPAV?$c_async_task@_N@@@Z",
+      "rva": "0x82AE0318",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "0?$c_async_function1@W4e_async_pending_bool",
+      "symbol": "??0?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_decompress_to_content_item_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@QAA@U?$s_async_indirect_function1@Vc_decompress_to_content_item_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@Z",
+      "rva": "0x82AE0448",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "$submit@_NV?$c_async_function1@W4e_async_pending_bool",
+      "symbol": "??$submit@_NV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_decompress_to_content_item_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@s_async_task_functions@@SA_NABV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_decompress_to_content_item_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@JJPAV?$c_async_task@_N@@@Z",
+      "rva": "0x82AE0478",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "callback@?$s_async_callback_context@_NV?$c_async_function1@W4e_async_pending_bool",
+      "symbol": "?callback@?$s_async_callback_context@_NV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_compress_content_item_to_utility_drive_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@SA?AW4e_async_completion@@PAX@Z",
+      "rva": "0x82AE05A8",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "0?$s_async_callback_context@_NV?$c_async_function1@W4e_async_pending_bool",
+      "symbol": "??0?$s_async_callback_context@_NV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_compress_content_item_to_utility_drive_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@QAA@PAV?$c_async_task@_N@@ABV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_compress_content_item_to_utility_drive_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@Z",
+      "rva": "0x82AE0618",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "$async_task_add@U?$s_async_callback_context@_NV?$c_async_function1@W4e_async_pending_bool",
+      "symbol": "??$async_task_add@U?$s_async_callback_context@_NV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_compress_content_item_to_utility_drive_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@@@YA?AUs_async_task_id@@JPBU?$s_async_callback_context@_NV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_compress_content_item_to_utility_drive_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@@Z",
+      "rva": "0x82AE0648",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "callback@?$s_async_callback_context@_NV?$c_async_function1@W4e_async_pending_bool",
+      "symbol": "?callback@?$s_async_callback_context@_NV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_decompress_to_content_item_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@SA?AW4e_async_completion@@PAX@Z",
+      "rva": "0x82AE06A0",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "0?$s_async_callback_context@_NV?$c_async_function1@W4e_async_pending_bool",
+      "symbol": "??0?$s_async_callback_context@_NV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_decompress_to_content_item_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@QAA@PAV?$c_async_task@_N@@ABV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_decompress_to_content_item_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@Z",
+      "rva": "0x82AE0710",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "$async_task_add@U?$s_async_callback_context@_NV?$c_async_function1@W4e_async_pending_bool",
+      "symbol": "??$async_task_add@U?$s_async_callback_context@_NV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_decompress_to_content_item_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@@@YA?AUs_async_task_id@@JPBU?$s_async_callback_context@_NV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_decompress_to_content_item_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@@Z",
+      "rva": "0x82AE0740",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "set_result@?$c_async_task@_N",
+      "symbol": "?set_result@?$c_async_task@_N@@QAAXAB_N@Z",
+      "rva": "0x82AE0798",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "R?$c_async_function1@W4e_async_pending_bool",
+      "symbol": "??R?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_compress_content_item_to_utility_drive_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@QAA?AW4e_async_pending_bool@@XZ",
+      "rva": "0x82AE07B8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "$async_task_add_ex@U?$s_async_callback_context@_NV?$c_async_function1@W4e_async_pending_bool",
+      "symbol": "??$async_task_add_ex@U?$s_async_callback_context@_NV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_compress_content_item_to_utility_drive_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@@@YA?AUs_async_task_id@@JPBU?$s_async_callback_context@_NV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_compress_content_item_to_utility_drive_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@W4e_async_block_if_full@@@Z",
+      "rva": "0x82AE07E8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "R?$c_async_function1@W4e_async_pending_bool",
+      "symbol": "??R?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_decompress_to_content_item_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@QAA?AW4e_async_pending_bool@@XZ",
+      "rva": "0x82AE0850",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "$async_task_add_ex@U?$s_async_callback_context@_NV?$c_async_function1@W4e_async_pending_bool",
+      "symbol": "??$async_task_add_ex@U?$s_async_callback_context@_NV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_decompress_to_content_item_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@@@YA?AUs_async_task_id@@JPBU?$s_async_callback_context@_NV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_decompress_to_content_item_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@W4e_async_block_if_full@@@Z",
+      "rva": "0x82AE0880",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "R?$s_async_indirect_function1@Vc_compress_content_item_to_utility_drive_async",
+      "symbol": "??R?$s_async_indirect_function1@Vc_compress_content_item_to_utility_drive_async@@PAVc_synchronized_int32@@@@QAA?AW4e_async_pending_bool@@PAVc_synchronized_int32@@@Z",
+      "rva": "0x82AE08E8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "Rc_compress_content_item_to_utility_drive_async",
+      "symbol": "??Rc_compress_content_item_to_utility_drive_async@@QAA?AW4e_async_pending_bool@@PAVc_synchronized_int32@@@Z",
+      "rva": "0x82AE0920",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "R?$s_async_indirect_function1@Vc_decompress_to_content_item_async",
+      "symbol": "??R?$s_async_indirect_function1@Vc_decompress_to_content_item_async@@PAVc_synchronized_int32@@@@QAA?AW4e_async_pending_bool@@PAVc_synchronized_int32@@@Z",
+      "rva": "0x82AE0960",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "Rc_decompress_to_content_item_async",
+      "symbol": "??Rc_decompress_to_content_item_async@@QAA?AW4e_async_pending_bool@@PAVc_synchronized_int32@@@Z",
+      "rva": "0x82AE0998",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "0?$c_typed_opaque_data@Vc_online_file_transfer_manager",
+      "symbol": "??0?$c_typed_opaque_data@Vc_online_file_transfer_manager@@$0EGFI@$07@@QAA@XZ",
+      "rva": "0x82AE09D8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "1?$c_typed_opaque_data@Vc_online_file_transfer_manager",
+      "symbol": "??1?$c_typed_opaque_data@Vc_online_file_transfer_manager@@$0EGFI@$07@@QAA@XZ",
+      "rva": "0x82AE09F0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84F18370",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84F18410",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84F18440",
+      "size_bytes": 480,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84F18620",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84F18638",
+      "size_bytes": 896,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84F189B8",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84F18AE8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84F18B00",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84F18B70",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84F18C38",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x84F18C68",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84F18D48",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "__Eg_http_client",
+      "symbol": "??__Eg_http_client@@YAXXZ",
+      "rva": "0x84F18D88",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "__Eg_transfer_manager",
+      "symbol": "??__Eg_transfer_manager@@YAXXZ",
+      "rva": "0x84F18DB0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    },
+    {
+      "name": "__Fg_transfer_manager",
+      "symbol": "??__Fg_transfer_manager@@YAXXZ",
+      "rva": "0x8517DEF8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_manager.cpp"
+    }
+  ]
+}

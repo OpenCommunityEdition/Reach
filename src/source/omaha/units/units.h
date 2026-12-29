@@ -298,21 +298,38 @@ struct unit_datum
     {
         struct
         {
-            unsigned char pad_000_to_F0[0xF0];
-            s_damage_owner damage_owner; // 0xF0
+            unsigned char pad_000_to_74[0x74];
+            vector3d angular_velocity; // 0x74
+            unsigned char pad_080_to_208[0x208 - 0x80];
+            vector3d camera_desired_aiming_vector; // 0x208
+            unsigned char pad_214_to_250[0x250 - 0x214];
+            float camera_roll; // 0x250
+            unsigned char pad_254_to_3B8[0x3B8 - 0x254];
+            vector3d seat_acceleration; // 0x3B8
         };
-#ifdef __OBJECTS_H__
-        s_object_data object; // 0x0, for units that include objects.h before this header
-#endif
         struct
         {
-    long definition_index; // 0x0
-    unsigned char pad_004[0x14 - 0x04];
-    long parent_object_index; // 0x14
-    unsigned char object_and_mover_data[0x1B8 - 0x18];
+            union
+            {
+                struct
+                {
+                    unsigned char pad_000_to_F0[0xF0];
+                    s_damage_owner damage_owner; // 0xF0
+                };
+#ifdef __OBJECTS_H__
+                s_object_data object; // 0x0, for units that include objects.h before this header
+#endif
+                struct
+                {
+                    long definition_index; // 0x0
+                    unsigned char pad_004[0x14 - 0x04];
+                    long parent_object_index; // 0x14
+                    unsigned char object_and_mover_data[0x1B8 - 0x18];
+                };
+            };
+            s_unit_data unit; // 0x1B8
         };
     };
-    s_unit_data unit; // 0x1B8
 };
 
 struct biped_datum;

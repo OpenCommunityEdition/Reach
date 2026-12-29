@@ -62,12 +62,20 @@ struct s_opened_content_item
         k_opened_content_item_flag_count = 3,
     };
 
-    s_opened_content_item(void);
-    bool valid(void) const;
+    s_opened_content_item(void) :
+        m_flags()
+    {
+    }
+    bool valid(void) const
+    {
+        return m_flags.test(_opened_content_item_valid_bit);
+    }
     bool corrupt(void) const;
     s_content_item_metadata const * get_metadata(void) const;
 
-    unsigned char m_unknown_000[696];
+    unsigned long m_unknown_000;
+    c_flags<e_opened_content_item_flag, unsigned char, k_opened_content_item_flag_count> m_flags;
+    unsigned char m_unknown_005[696 - 5];
     s_content_item_platform_handle platform_handle;
 };
 
@@ -138,7 +146,9 @@ class c_content_open_items_task :
 public:
     struct s_input
     {
-        s_input(void);
+        s_input(void)
+        {
+        }
 
         s_content_item_platform_handle platform_handle;
         s_static_string<256> container_path;
@@ -243,5 +253,7 @@ extern c_static_string<256> content_item_platform_handle_to_string(s_content_ite
 /* ---------- globals */
 
 /* ---------- public code */
+
+extern void content_build_raw_container_name_from_container_name(char * const out_raw_container_name, c_static_string<43> const * container_name);
 
 #endif // __CONTENT_H__

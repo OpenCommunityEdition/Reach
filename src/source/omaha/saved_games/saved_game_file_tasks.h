@@ -347,6 +347,8 @@ private:
 class c_saved_game_file_save_buffer_to_content_item_async : public c_saved_game_file_save_buffer_async
 {
 public:
+    static long const k_async_priority = 6;
+    static long const k_async_category = 4;
     typedef e_async_pending_bool t_async_result;
 
     c_saved_game_file_save_buffer_to_content_item_async(void * buffer, unsigned int buffer_size, unsigned int block_size);
@@ -413,6 +415,8 @@ private:
 class c_saved_game_file_copy_to_content_item_async : public c_saved_game_file_copy_async
 {
 public:
+    static long const k_async_priority = 6;
+    static long const k_async_category = 4;
     typedef e_async_pending_bool t_async_result;
 
     c_saved_game_file_copy_to_content_item_async(void * block_buffer, unsigned int block_buffer_size, s_file_reference * source_file_reference);
@@ -664,8 +668,8 @@ private:
                 (cancel == NULL || cancel->peek() == 0) &&
                 async_function_submit(
                     async_function_make(m_inner_task.initialize(&mini_metadata, &m_opened_content_item), cancel),
-                    6,
-                    4,
+                    t_inner_task::k_async_priority,
+                    t_inner_task::k_async_category,
                     task)))
             {
                 m_succeeded = false;
@@ -701,6 +705,9 @@ private:
     e_controller_index m_controller_index;
     s_content_item_platform_handle const * m_platform_handle;
     c_flags<e_content_open_close_async_configuration_flag, unsigned char, k_content_open_close_async_configuration_flag_count> m_flags;
+public:
+    t_inner_task & get_inner_function(void) { return m_inner_task; }
+protected:
     t_inner_task m_inner_task;
     e_state m_state;
     s_opened_content_item m_opened_content_item;
@@ -946,6 +953,9 @@ private:
 
     e_controller_index m_controller_index;
     s_content_cross_title_enumeration_result const * m_enumeration_result;
+public:
+    t_inner_task & get_inner_function(void) { return m_inner_task; }
+protected:
     t_inner_task m_inner_task;
     e_state m_state;
     s_opened_content_item m_opened_content_item;
@@ -1215,8 +1225,8 @@ private:
             if ((cancel != NULL && cancel->peek() != 0) ||
                 !async_function_submit(
                     async_function_make(m_task.initialize(m_mini_metadata, &m_opened_content_item), cancel),
-                    6,
-                    4,
+                    t_task::k_async_priority,
+                    t_task::k_async_category,
                     task))
             {
                 m_succeeded = false;
@@ -1294,6 +1304,9 @@ private:
     c_static_wchar_string<128> const * m_display_name; // 0x008
     unsigned int m_content_size; // 0x00C
     bool m_delete_on_failure; // 0x010
+public:
+    t_task & get_inner_function(void) { return m_task; }
+protected:
     t_task m_task; // 0x014
     e_state m_state; // 0x13C
     s_opened_content_item m_opened_content_item; // 0x140
@@ -1892,6 +1905,9 @@ private:
         return result;
     }
 
+public:
+    t_inner_task & get_inner_function(void) { return m_inner_task; }
+protected:
     t_inner_task m_inner_task;
     e_state m_current_state;
     e_state m_desired_state;

@@ -35,3 +35,9 @@ Supported versions:
 - **Remaining:** `938` game `source/` TUs (`16.73 MiB` sized `.text` / `84,443` functions) plus `1,744` XDK/Havok/third-party TUs (`9.90 MiB` sized `.text`).
 - **Verification:** Compiler-oracle `BYTE_MATCH` verified with XDK 9328 (`cl.exe` v15.00.8153 `/Od`) against `halo3_tag_debug.exe` at commit `c36375fc` (zero padding/alignment bytes counted).
 <!-- /progress -->
+
+## License
+
+Code owned by the project is licensed under the [GNU Affero General Public License, version 3 only](LICENSE) (`AGPL-3.0-only`).
+
+Third-party material retains its original terms. The [Jeff Template](https://github.com/rjkiv/jeff-template) files retain their [original GPLv3 license](LICENSES/Jeff-Template-GPL-3.0.txt). This license does not grant rights to game assets or proprietary SDKs.

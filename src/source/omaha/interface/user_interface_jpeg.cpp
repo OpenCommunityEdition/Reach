@@ -2,6 +2,12 @@
 
 #include "omaha\interface\user_interface_jpeg.h"
 
+#include "omaha\interface\jpeg\jpeg.h"
+#include "omaha\interface\user_interface_memory.h"
+
+#undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface\\user_interface_jpeg.cpp"
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -12,68 +18,71 @@
 
 /* ---------- public code */
 
+unsigned int c_user_interface_jpeg_allocator::initialize(void)
+{
+    return m_available_memory;
+}
+
+void c_user_interface_jpeg_allocator::shutdown(void)
+{
+}
+
+void * c_user_interface_jpeg_allocator::allocate_small(unsigned int size)
+{
+    return user_interface_malloc_tracked(size, __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__, 29);
+}
+
+void c_user_interface_jpeg_allocator::deallocate_small(void * buffer, unsigned int size)
+{
+    user_interface_free(buffer);
+}
+
+void * c_user_interface_jpeg_allocator::allocate_large(unsigned int size)
+{
+    return user_interface_malloc_tracked(size, __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__, 42);
+}
+
+void c_user_interface_jpeg_allocator::deallocate_large(void * buffer, unsigned int size)
+{
+    user_interface_free(buffer);
+}
+
+unsigned int c_user_interface_jpeg_allocator::get_available_bytes(
+    unsigned int minimum_bytes_needed,
+    unsigned int maximum_bytes_needed,
+    unsigned int bytes_already_allocated)
+{
+    return minimum_bytes_needed;
+}
+
+bool user_interface_jpeg_compress_to_file(
+    s_jpeg_const_argb_image const * image,
+    char const * comment,
+    unsigned int comment_length,
+    char const * filename)
+{
+    c_user_interface_jpeg_allocator allocator;
+    return jpeg_compress_to_file(&allocator, image, comment, comment_length, filename);
+}
+
+bool user_interface_jpeg_compress_to_buffer(
+    s_jpeg_const_argb_image const * image,
+    char const * comment,
+    unsigned int comment_length,
+    unsigned char * out_buffer,
+    unsigned int * in_out_size)
+{
+    c_user_interface_jpeg_allocator allocator;
+    return jpeg_compress_to_buffer(&allocator, image, comment, comment_length, out_buffer, in_out_size);
+}
+
+bool user_interface_jpeg_read_image_details_from_buffer(
+    unsigned char const * buffer,
+    unsigned int buffer_size,
+    s_jpeg_image_details * out_image_details)
+{
+    c_user_interface_jpeg_allocator allocator;
+    return jpeg_read_image_details_from_buffer(&allocator, buffer, buffer_size, out_image_details);
+}
+
 /* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// public: virtual unsigned int c_user_interface_jpeg_allocator::initialize(void);
-// public: virtual void c_user_interface_jpeg_allocator::shutdown(void);
-// public: virtual void * c_user_interface_jpeg_allocator::allocate_small(unsigned int);
-// public: virtual void c_user_interface_jpeg_allocator::deallocate_small(void *, unsigned int);
-// public: virtual void * c_user_interface_jpeg_allocator::allocate_large(unsigned int);
-// public: virtual void c_user_interface_jpeg_allocator::deallocate_large(void *, unsigned int);
-// public: virtual unsigned int c_user_interface_jpeg_allocator::get_available_bytes(unsigned int, unsigned int, unsigned int);
-// bool user_interface_jpeg_compress_to_file(struct s_jpeg_const_argb_image const *, char const *, unsigned int, char const *);
-// bool user_interface_jpeg_compress_to_buffer(struct s_jpeg_const_argb_image const *, char const *, unsigned int, unsigned char *, unsigned int *);
-// bool user_interface_jpeg_read_image_details_from_buffer(unsigned char const *, unsigned int, struct s_jpeg_image_details *);
-
-//public: virtual unsigned int c_user_interface_jpeg_allocator::initialize(void)
-//{
-//    mangled_ppc("?initialize@c_user_interface_jpeg_allocator@@UAAIXZ");
-//};
-
-//public: virtual void c_user_interface_jpeg_allocator::shutdown(void)
-//{
-//    mangled_ppc("?shutdown@c_user_interface_jpeg_allocator@@UAAXXZ");
-//};
-
-//public: virtual void * c_user_interface_jpeg_allocator::allocate_small(unsigned int)
-//{
-//    mangled_ppc("?allocate_small@c_user_interface_jpeg_allocator@@UAAPAXI@Z");
-//};
-
-//public: virtual void c_user_interface_jpeg_allocator::deallocate_small(void *, unsigned int)
-//{
-//    mangled_ppc("?deallocate_small@c_user_interface_jpeg_allocator@@UAAXPAXI@Z");
-//};
-
-//public: virtual void * c_user_interface_jpeg_allocator::allocate_large(unsigned int)
-//{
-//    mangled_ppc("?allocate_large@c_user_interface_jpeg_allocator@@UAAPAXI@Z");
-//};
-
-//public: virtual void c_user_interface_jpeg_allocator::deallocate_large(void *, unsigned int)
-//{
-//    mangled_ppc("?deallocate_large@c_user_interface_jpeg_allocator@@UAAXPAXI@Z");
-//};
-
-//public: virtual unsigned int c_user_interface_jpeg_allocator::get_available_bytes(unsigned int, unsigned int, unsigned int)
-//{
-//    mangled_ppc("?get_available_bytes@c_user_interface_jpeg_allocator@@UAAIIII@Z");
-//};
-
-//bool user_interface_jpeg_compress_to_file(struct s_jpeg_const_argb_image const *, char const *, unsigned int, char const *)
-//{
-//    mangled_ppc("?user_interface_jpeg_compress_to_file@@YA_NPBUs_jpeg_const_argb_image@@PBDI1@Z");
-//};
-
-//bool user_interface_jpeg_compress_to_buffer(struct s_jpeg_const_argb_image const *, char const *, unsigned int, unsigned char *, unsigned int *)
-//{
-//    mangled_ppc("?user_interface_jpeg_compress_to_buffer@@YA_NPBUs_jpeg_const_argb_image@@PBDIPAEPAI@Z");
-//};
-
-//bool user_interface_jpeg_read_image_details_from_buffer(unsigned char const *, unsigned int, struct s_jpeg_image_details *)
-//{
-//    mangled_ppc("?user_interface_jpeg_read_image_details_from_buffer@@YA_NPBEIPAUs_jpeg_image_details@@@Z");
-//};
-

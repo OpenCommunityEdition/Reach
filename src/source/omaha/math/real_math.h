@@ -383,6 +383,7 @@ extern inline real_point3d * rectangle3d_center(real_rectangle3d const * bounds,
 //};
 
 extern inline float square_root(float x);
+extern float reciprocal_square_root(float x);
 //inline  float square_root(float x)
 //{
 //    mangled_ppc("?square_root@@YAMM@Z");

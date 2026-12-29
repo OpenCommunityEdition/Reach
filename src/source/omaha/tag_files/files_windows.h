@@ -10,6 +10,7 @@ enum
 {
     _permission_read_bit = 1 << 0,
     _permission_write_bit = 1 << 1,
+    _file_open_temporary_bit = 5,
 };
 
 /* ---------- definitions */
@@ -84,6 +85,9 @@ extern unsigned long file_get_position(s_file_reference const * reference);
 extern bool file_set_position(s_file_reference * reference, unsigned long position, bool suppress_errors);
 extern bool file_read_from_position(s_file_reference * reference, unsigned long position, unsigned long size, bool print_error, void * buffer);
 extern unsigned long file_get_eof(s_file_reference const * reference);
+extern bool file_set_eof(s_file_reference * reference, unsigned long size);
+extern bool file_write_to_position(s_file_reference * reference, unsigned long position, unsigned long size, void const * buffer);
+extern bool file_reference_create_temporary(s_file_reference * reference);
 
 /* ---------- globals */
 

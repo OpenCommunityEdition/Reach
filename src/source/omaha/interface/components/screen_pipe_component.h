@@ -98,5 +98,10 @@ inline void cui_property_value_set(s_cui_property_value * property_value, c_scre
     property_value->component_ptr_value = screen_pipe_component;
 }
 
+inline bool c_screen_pipe_component::is_open(void) const
+{
+    return m_endpoint.is_open();
+}
+
 #endif // __SCREEN_PIPE_COMPONENT_H__
 

@@ -345,6 +345,17 @@ struct unit_seat_source
     unit_seat const * seat; // 0x8
 };
 
+struct unit_passenger_iterator
+{
+    long unit_index;
+    long passenger_unit_index;
+    short passenger_seat_index;
+    long next_child_index;
+};
+
+extern void unit_passenger_iterator_new(long unit_index, unit_passenger_iterator * iterator);
+extern struct unit_datum * unit_passenger_iterator_next(unit_passenger_iterator * iterator);
+
 class c_multi_unit_passenger_iterator
 {
 private:

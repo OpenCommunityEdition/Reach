@@ -983,7 +983,7 @@ template<typename t_enum, long k_bit_count>
 c_big_flags_typed_no_init<t_enum, k_bit_count> & c_big_flags_typed_no_init<t_enum, k_bit_count>::operator>>=(long shift)
 {
     long chunk_shift = static_cast<unsigned long>(shift) / 32;
-    long bit_shift = shift - (chunk_shift << 5);
+    long bit_offset = shift - (chunk_shift << 5);
     if (chunk_shift > 0)
     {
         for (long chunk_index = 0; chunk_index < k_flag_chunk_count; chunk_index++)
@@ -998,20 +998,20 @@ c_big_flags_typed_no_init<t_enum, k_bit_count> & c_big_flags_typed_no_init<t_enu
             }
         }
     }
-    if (bit_shift > 0)
+    if (bit_offset > 0)
     {
         for (long chunk_index = 0; chunk_index < k_flag_chunk_count; chunk_index++)
         {
             if (chunk_index < k_flag_chunk_count - 1)
             {
-                long carry_shift = 32 - bit_shift;
-                unsigned long carry_mask = static_cast<unsigned long>((__int64(1) << bit_shift) - 1);
-                unsigned long carry = (m_storage[chunk_index + 1] & carry_mask) << carry_shift;
-                m_storage[chunk_index] = (m_storage[chunk_index] >> bit_shift) | carry;
+                long carry_shift = 32 - bit_offset;
+                unsigned long shift_mask = static_cast<unsigned long>((__int64(1) << bit_offset) - 1);
+                unsigned long carry = (m_storage[chunk_index + 1] & shift_mask) << carry_shift;
+                m_storage[chunk_index] = (m_storage[chunk_index] >> bit_offset) | carry;
             }
             else
             {
-                m_storage[chunk_index] >>= bit_shift;
+                m_storage[chunk_index] >>= bit_offset;
             }
         }
     }

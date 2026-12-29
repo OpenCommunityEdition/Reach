@@ -145,6 +145,8 @@ public:
     long get_constraint_count(void) const;
     void get_rigid_body_center_of_mass(long rigid_body_index, real_point3d * center_of_mass) const;
     void get_rigid_body_transform(long rigid_body_index, real_matrix4x3 * transform) const;
+    void get_rigid_body_transform_direct(long rigid_body_index, real_matrix4x3 * transform) const;
+    hkpRigidBody * construct_proxy_rigid_body(long rigid_body_index);
     void get_rigid_body_linear_velocity(long rigid_body_index, vector3d * linear_velocity) const;
     void get_rigid_body_angular_velocity(long rigid_body_index, vector3d * angular_velocity) const;
     void get_rigid_body_inverse_inertia_tensor(long rigid_body_index, matrix3x3 * inverse_inertia_tensor) const;

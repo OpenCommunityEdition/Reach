@@ -1,0 +1,80 @@
+{
+  "cluster": "user_interface_jpeg",
+  "description": "source/omaha/interface/user_interface_jpeg.cpp (10 functions, 544B .text)",
+  "tus": [
+    "src/source/omaha/interface/user_interface_jpeg.cpp"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "initialize@c_user_interface_jpeg_allocator",
+      "symbol": "?initialize@c_user_interface_jpeg_allocator@@UAAIXZ",
+      "rva": "0x84BD7620",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/user_interface_jpeg.cpp"
+    },
+    {
+      "name": "shutdown@c_user_interface_jpeg_allocator",
+      "symbol": "?shutdown@c_user_interface_jpeg_allocator@@UAAXXZ",
+      "rva": "0x84BD7630",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/interface/user_interface_jpeg.cpp"
+    },
+    {
+      "name": "allocate_small@c_user_interface_jpeg_allocator",
+      "symbol": "?allocate_small@c_user_interface_jpeg_allocator@@UAAPAXI@Z",
+      "rva": "0x84BD7638",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/user_interface_jpeg.cpp"
+    },
+    {
+      "name": "deallocate_small@c_user_interface_jpeg_allocator",
+      "symbol": "?deallocate_small@c_user_interface_jpeg_allocator@@UAAXPAXI@Z",
+      "rva": "0x84BD7670",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/user_interface_jpeg.cpp"
+    },
+    {
+      "name": "allocate_large@c_user_interface_jpeg_allocator",
+      "symbol": "?allocate_large@c_user_interface_jpeg_allocator@@UAAPAXI@Z",
+      "rva": "0x84BD76A0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/user_interface_jpeg.cpp"
+    },
+    {
+      "name": "deallocate_large@c_user_interface_jpeg_allocator",
+      "symbol": "?deallocate_large@c_user_interface_jpeg_allocator@@UAAXPAXI@Z",
+      "rva": "0x84BD76D8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/user_interface_jpeg.cpp"
+    },
+    {
+      "name": "get_available_bytes@c_user_interface_jpeg_allocator",
+      "symbol": "?get_available_bytes@c_user_interface_jpeg_allocator@@UAAIIII@Z",
+      "rva": "0x84BD7708",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/user_interface_jpeg.cpp"
+    },
+    {
+      "name": "user_interface_jpeg_compress_to_file",
+      "symbol": "?user_interface_jpeg_compress_to_file@@YA_NPBUs_jpeg_const_argb_image@@PBDI1@Z",
+      "rva": "0x84BD7720",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/user_interface_jpeg.cpp"
+    },
+    {
+      "name": "user_interface_jpeg_compress_to_buffer",
+      "symbol": "?user_interface_jpeg_compress_to_buffer@@YA_NPBUs_jpeg_const_argb_image@@PBDIPAEPAI@Z",
+      "rva": "0x84BD7780",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/user_interface_jpeg.cpp"
+    },
+    {
+      "name": "user_interface_jpeg_read_image_details_from_buffer",
+      "symbol": "?user_interface_jpeg_read_image_details_from_buffer@@YA_NPBEIPAUs_jpeg_image_details@@@Z",
+      "rva": "0x84BD77E8",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/interface/user_interface_jpeg.cpp"
+    }
+  ]
+}

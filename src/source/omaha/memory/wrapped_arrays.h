@@ -577,6 +577,7 @@ public:
 		m_bit_count(0)
 	{
 	}
+	c_wrapped_flags(void * bits, unsigned long max_bit_count);
 
 	long bit_count(void) const;
 	void set_bits(void * bits, unsigned long max_bit_count);
@@ -601,6 +602,21 @@ inline void c_wrapped_flags::set_bits(void * storage, unsigned long bit_count)
 	m_bit_storage = storage;
 	m_bit_count = bit_count;
 }
+
+class c_const_wrapped_flags :
+	public c_bit_vector_operator_interface<c_wrapped_flags>
+{
+public:
+	c_const_wrapped_flags(void const * bits, unsigned long max_bit_count) :
+		m_bit_storage(bits),
+		m_bit_count(max_bit_count)
+	{
+	}
+
+private:
+	void const * m_bit_storage;
+	long m_bit_count;
+};
 
 
 template<typename t_element, long k_maximum_count>

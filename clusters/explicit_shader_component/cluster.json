@@ -1,0 +1,285 @@
+{
+  "cluster": "explicit_shader_component",
+  "description": "source/interfacelib/explicit_shader_component.cpp (39 functions, 5,544B .text)",
+  "tus": [
+    "src/source/interfacelib/explicit_shader_component.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/explicit_shader_component.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_explicit_shader_component",
+      "symbol": "??0c_explicit_shader_component@@QAA@XZ",
+      "rva": "0x84A88EC0",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/explicit_shader_component.cpp"
+    },
+    {
+      "name": "merged_84A88F48",
+      "symbol": "merged_84A88F48",
+      "rva": "0x84A88F48",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/explicit_shader_component.cpp"
+    },
+    {
+      "name": "1c_explicit_shader_component",
+      "symbol": "??1c_explicit_shader_component@@UAA@XZ",
+      "rva": "0x84A88F90",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/explicit_shader_component.cpp"
+    },
+    {
+      "name": "1c_shader_base_component",
+      "symbol": "??1c_shader_base_component@@UAA@XZ",
+      "rva": "0x84A88FB8",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/explicit_shader_component.cpp"
+    },
+    {
+      "name": "set_shader_name@c_explicit_shader_component",
+      "symbol": "?set_shader_name@c_explicit_shader_component@@QAA_NVc_cui_string_id@@@Z",
+      "rva": "0x84A88FE0",
+      "size_bytes": 1176,
+      "tu_file": "src/source/interfacelib/explicit_shader_component.cpp"
+    },
+    {
+      "name": "get_shader_index@c_explicit_shader_component",
+      "symbol": "?get_shader_index@c_explicit_shader_component@@QBAJXZ",
+      "rva": "0x84A89478",
+      "size_bytes": 152,
+      "tu_file": "src/source/interfacelib/explicit_shader_component.cpp"
+    },
+    {
+      "name": "make_shader_property@c_explicit_shader_component",
+      "symbol": "?make_shader_property@c_explicit_shader_component@@AAAXJJJW4e_cui_property_type@@PBDJ11@Z",
+      "rva": "0x84A89510",
+      "size_bytes": 200,
+      "tu_file": "src/source/interfacelib/explicit_shader_component.cpp"
+    },
+    {
+      "name": "get_additional_texture_ref@c_explicit_shader_component",
+      "symbol": "?get_additional_texture_ref@c_explicit_shader_component@@QBA?AVc_rasterizer_texture_ref@@XZ",
+      "rva": "0x84A895D8",
+      "size_bytes": 304,
+      "tu_file": "src/source/interfacelib/explicit_shader_component.cpp"
+    },
+    {
+      "name": "get_outputs@c_explicit_shader_component",
+      "symbol": "?get_outputs@c_explicit_shader_component@@QBAXPAV?$c_static_sized_dynamic_array@Us_cui_render_explicit_shader_constant@@$0O@@@@Z",
+      "rva": "0x84A89708",
+      "size_bytes": 552,
+      "tu_file": "src/source/interfacelib/explicit_shader_component.cpp"
+    },
+    {
+      "name": "do_get_property_count@c_explicit_shader_component",
+      "symbol": "?do_get_property_count@c_explicit_shader_component@@UBAJXZ",
+      "rva": "0x84A89930",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/explicit_shader_component.cpp"
+    },
+    {
+      "name": "do_get_property_index@c_explicit_shader_component",
+      "symbol": "?do_get_property_index@c_explicit_shader_component@@UBAJJ@Z",
+      "rva": "0x84A89978",
+      "size_bytes": 200,
+      "tu_file": "src/source/interfacelib/explicit_shader_component.cpp"
+    },
+    {
+      "name": "do_get_property_description@c_explicit_shader_component",
+      "symbol": "?do_get_property_description@c_explicit_shader_component@@UBA_NJPAUs_cui_property_description@@@Z",
+      "rva": "0x84A89A40",
+      "size_bytes": 272,
+      "tu_file": "src/source/interfacelib/explicit_shader_component.cpp"
+    },
+    {
+      "name": "do_get_property_element_count@c_explicit_shader_component",
+      "symbol": "?do_get_property_element_count@c_explicit_shader_component@@UBAJJ@Z",
+      "rva": "0x84A89B50",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/explicit_shader_component.cpp"
+    },
+    {
+      "name": "do_get_property@c_explicit_shader_component",
+      "symbol": "?do_get_property@c_explicit_shader_component@@UBA_NJJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A89BA0",
+      "size_bytes": 272,
+      "tu_file": "src/source/interfacelib/explicit_shader_component.cpp"
+    },
+    {
+      "name": "do_set_property@c_explicit_shader_component",
+      "symbol": "?do_set_property@c_explicit_shader_component@@UAA_NJJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A89CB0",
+      "size_bytes": 272,
+      "tu_file": "src/source/interfacelib/explicit_shader_component.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_explicit_shader_component",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_explicit_shader_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84A89DC0",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/explicit_shader_component.cpp"
+    },
+    {
+      "name": "clear@?$c_static_sized_dynamic_array@Us_cui_render_explicit_shader_constant",
+      "symbol": "?clear@?$c_static_sized_dynamic_array@Us_cui_render_explicit_shader_constant@@$0O@@@QAAXXZ",
+      "rva": "0x84A89DD0",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/explicit_shader_component.cpp"
+    },
+    {
+      "name": "resize@?$c_static_sized_dynamic_array@Us_cui_render_explicit_shader_constant",
+      "symbol": "?resize@?$c_static_sized_dynamic_array@Us_cui_render_explicit_shader_constant@@$0O@@@QAAXJ@Z",
+      "rva": "0x84A89E00",
+      "size_bytes": 144,
+      "tu_file": "src/source/interfacelib/explicit_shader_component.cpp"
+    },
+    {
+      "name": "get_count@?$s_static_array@Us_cui_render_explicit_shader_constant",
+      "symbol": "?get_count@?$s_static_array@Us_cui_render_explicit_shader_constant@@$0O@@@SAJXZ",
+      "rva": "0x84A89E90",
+      "size_bytes": 8,
+      "tu_file": "src/source/interfacelib/explicit_shader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_explicit_shader_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_explicit_shader_component@@Vc_cui_string_id@@$1?get_shader_name@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A89E98",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/explicit_shader_component.cpp"
+    },
+    {
+      "name": "get_shader_name@c_explicit_shader_component",
+      "symbol": "?get_shader_name@c_explicit_shader_component@@QBA?AVc_cui_string_id@@XZ",
+      "rva": "0x84A89EE8",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/explicit_shader_component.cpp"
+    },
+    {
+      "name": "$cui_try_set_scalar_property_by_value@Vc_explicit_shader_component",
+      "symbol": "??$cui_try_set_scalar_property_by_value@Vc_explicit_shader_component@@Vc_cui_string_id@@$1?set_shader_name@1@QAA_NV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A89F20",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/explicit_shader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_explicit_shader_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_explicit_shader_component@@J$1?get_additional_bitmap_sequence_index@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A89F90",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/explicit_shader_component.cpp"
+    },
+    {
+      "name": "get_additional_bitmap_sequence_index@c_explicit_shader_component",
+      "symbol": "?get_additional_bitmap_sequence_index@c_explicit_shader_component@@QBAJXZ",
+      "rva": "0x84A89FD8",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/explicit_shader_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_explicit_shader_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_explicit_shader_component@@J$1?set_additional_bitmap_sequence_index@1@QAAXJ@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A89FE8",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/explicit_shader_component.cpp"
+    },
+    {
+      "name": "set_additional_bitmap_sequence_index@c_explicit_shader_component",
+      "symbol": "?set_additional_bitmap_sequence_index@c_explicit_shader_component@@QAAXJ@Z",
+      "rva": "0x84A8A050",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/explicit_shader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_explicit_shader_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_explicit_shader_component@@J$1?get_additional_bitmap_frame_index@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A8A068",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/explicit_shader_component.cpp"
+    },
+    {
+      "name": "get_additional_bitmap_frame_index@c_explicit_shader_component",
+      "symbol": "?get_additional_bitmap_frame_index@c_explicit_shader_component@@QBAJXZ",
+      "rva": "0x84A8A0B0",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/explicit_shader_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_explicit_shader_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_explicit_shader_component@@J$1?set_additional_bitmap_frame_index@1@QAAXJ@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A8A0C0",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/explicit_shader_component.cpp"
+    },
+    {
+      "name": "set_additional_bitmap_frame_index@c_explicit_shader_component",
+      "symbol": "?set_additional_bitmap_frame_index@c_explicit_shader_component@@QAAXJ@Z",
+      "rva": "0x84A8A128",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/explicit_shader_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_explicit_shader_component",
+      "symbol": "??$cui_component_create@Vc_explicit_shader_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84A8A140",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/explicit_shader_component.cpp"
+    },
+    {
+      "name": "$cui_component_clone@Vc_explicit_shader_component",
+      "symbol": "??$cui_component_clone@Vc_explicit_shader_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84A8A1A0",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/explicit_shader_component.cpp"
+    },
+    {
+      "name": "0c_explicit_shader_component",
+      "symbol": "??0c_explicit_shader_component@@QAA@ABV0@@Z",
+      "rva": "0x84A8A208",
+      "size_bytes": 168,
+      "tu_file": "src/source/interfacelib/explicit_shader_component.cpp"
+    },
+    {
+      "name": "0c_shader_base_component",
+      "symbol": "??0c_shader_base_component@@QAA@ABV0@@Z",
+      "rva": "0x84A8A2B0",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/explicit_shader_component.cpp"
+    },
+    {
+      "name": "merged_84A8A2F8",
+      "symbol": "merged_84A8A2F8",
+      "rva": "0x84A8A2F8",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/explicit_shader_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_component_description@Vc_explicit_shader_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_component_description@Vc_explicit_shader_component@@@@0Us_cui_component_description@@B@@YAXXZ",
+      "rva": "0x850710F8",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/explicit_shader_component.cpp"
+    },
+    {
+      "name": "__Eg_shader_name_enum_table",
+      "symbol": "??__Eg_shader_name_enum_table@@YAXXZ",
+      "rva": "0x85071180",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/explicit_shader_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_explicit_shader_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_explicit_shader_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x850711C0",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/explicit_shader_component.cpp"
+    },
+    {
+      "name": "__Fg_shader_name_enum_table",
+      "symbol": "??__Fg_shader_name_enum_table@@YAXXZ",
+      "rva": "0x85181B50",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/explicit_shader_component.cpp"
+    }
+  ]
+}

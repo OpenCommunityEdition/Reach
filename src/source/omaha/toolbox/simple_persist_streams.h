@@ -6,6 +6,7 @@
 
 #include "omaha\memory\persist.h"
 #include "omaha\memory\wrapped_arrays.h"
+#include "omaha\memory\array.h"
 #include "omaha\tag_files\files.h"
 
 /* ---------- constants */
@@ -84,7 +85,6 @@ class c_positional_stream_base :
 public:
     c_positional_stream_base(void);
     c_positional_stream_base(unsigned long position);
-    virtual ~c_positional_stream_base(void);
     virtual bool read(void * buffer, unsigned long size);
     virtual bool write(void const * buffer, unsigned long size);
     virtual bool write_extend_to_position(void);
@@ -105,7 +105,6 @@ class c_read_only_memory_stream :
 {
 public:
     c_read_only_memory_stream(c_basic_buffer<void const> buffer);
-    virtual ~c_read_only_memory_stream(void);
     virtual bool get_total_size(unsigned long * out_total_size);
 
 private:
@@ -163,7 +162,6 @@ class c_unbounded_relative_persist_stream :
 {
 public:
     c_unbounded_relative_persist_stream(c_persist_stream * parent_stream, unsigned long base_position);
-    virtual ~c_unbounded_relative_persist_stream(void);
     virtual bool get_total_size(unsigned long * out_total_size);
     virtual bool write_extend_to_position(void);
 
@@ -172,6 +170,92 @@ protected:
 
 private:
     unsigned long m_maximum_position;
+};
+
+class c_quantum_canary_unbounded_relative_persist_stream :
+    public c_unbounded_relative_persist_stream
+{
+public:
+    c_quantum_canary_unbounded_relative_persist_stream(c_persist_stream * parent_stream, unsigned long base_position);
+    virtual bool seek_relative(long offset);
+    virtual bool seek_absolute(unsigned long offset);
+
+protected:
+    virtual bool validate_range(unsigned long position, long size);
+
+private:
+    void synchronize_position(void);
+};
+
+class c_memory_persist_stream :
+    public c_simple_persist_stream_base
+{
+public:
+    c_memory_persist_stream(void * buffer, unsigned long size);
+    c_memory_persist_stream(c_basic_buffer<void> buffer);
+    virtual bool read(void * buffer, unsigned long size);
+    virtual bool write(void const * buffer, unsigned long size);
+    virtual bool write_extend_to_position(void);
+    virtual bool seek_relative(long offset);
+    virtual bool seek_absolute(unsigned long offset);
+    virtual bool get_absolute_position(unsigned long * out_position);
+    virtual bool get_total_size(unsigned long * out_total_size);
+    unsigned long get_position(void) const;
+
+private:
+    c_basic_buffer<void> m_memory_stream;
+    unsigned long m_position;
+};
+
+class c_write_verify_persist_stream :
+    public c_simple_persist_stream_base
+{
+public:
+    c_write_verify_persist_stream(c_basic_buffer<void const> verify_buffer);
+    virtual bool read(void * buffer, unsigned long size);
+    virtual bool write(void const * buffer, unsigned long size);
+    virtual bool write_extend_to_position(void);
+    virtual bool seek_relative(long offset);
+    virtual bool seek_absolute(unsigned long offset);
+    virtual bool get_absolute_position(unsigned long * out_position);
+    virtual bool get_total_size(unsigned long * out_total_size);
+
+private:
+    c_basic_buffer<void const> m_verify_buffer;
+    unsigned long m_position;
+};
+
+class c_dynamic_memory_persist_stream :
+    public c_simple_persist_stream_base
+{
+public:
+    c_dynamic_memory_persist_stream(array_template<unsigned char> * buffer, bool growable);
+    array_template<unsigned char> const & get_buffer(void) const;
+    virtual bool read(void * buffer, unsigned long size);
+    virtual bool write(void const * buffer, unsigned long size);
+    virtual bool write_extend_to_position(void);
+    virtual bool seek_relative(long offset);
+    virtual bool seek_absolute(unsigned long offset);
+    virtual bool get_absolute_position(unsigned long * out_position);
+    virtual bool get_total_size(unsigned long * out_total_size);
+
+private:
+    bool ensure_buffer_size(unsigned long required_size);
+
+    array_template<unsigned char> * m_buffer;
+    unsigned long m_position;
+    unsigned long m_total_size;
+    bool m_growable;
+};
+
+class c_simple_array_persist_stream :
+    public c_dynamic_memory_persist_stream
+{
+public:
+    c_simple_array_persist_stream(void);
+
+private:
+    array_template<unsigned char> m_array;
 };
 
 /* ---------- prototypes */

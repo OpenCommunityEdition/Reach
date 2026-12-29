@@ -33,6 +33,8 @@ extern c_static_string<256> cache_file_get_path(char const * map_name);
 extern void cache_file_get_instance_bounds_from_header(
 	s_cache_file_loaded_tags_header const * header,
 	s_cache_file_tag_instance_bounds * bounds);
+extern long cache_file_get_global_tag_index_from_header(s_cache_file_loaded_tags_header const * header, unsigned long group_tag);
+extern void * cache_file_get_tag_from_header(s_cache_file_loaded_tags_header const * header, unsigned long group_tag, long tag_index);
 
 /* ---------- globals */
 

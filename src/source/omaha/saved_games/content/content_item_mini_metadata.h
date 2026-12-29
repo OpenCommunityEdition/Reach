@@ -4,7 +4,9 @@
 
 /* ---------- headers */
 
+#include "core\corelib\cseries\cseries_asserts.h"
 #include "foundation\baselib\datatypes\static_string.h"
+#include "omaha\game\game_engine_list.h"
 #include "omaha\memory\static_arrays.h"
 #include "omaha\saved_games\content\content_item_metadata.h"
 
@@ -66,5 +68,15 @@ extern void mini_metadata_decode(c_bitstream * packet, s_content_item_mini_metad
 /* ---------- public code */
 
 extern char content_item_mini_metadata_get_game_engine_icon_index(s_content_item_mini_metadata const * mini_metadata);
+
+inline char content_item_mini_metadata_get_game_engine_icon_index(
+    s_content_item_mini_metadata const * mini_metadata)
+{
+    assert_decomp(
+        mini_metadata,
+        "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\saved_games/content/content_item_mini_metadata.h",
+        107);
+    return mini_metadata->game_engine_type == _game_engine_type_survival ? 37 : mini_metadata->game_engine_icon_index;
+}
 
 #endif // __CONTENT_ITEM_MINI_METADATA_H__

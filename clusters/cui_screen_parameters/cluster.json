@@ -1,0 +1,54 @@
+{
+  "cluster": "cui_screen_parameters",
+  "description": "source/omaha/interface/cui/cui_screen_parameters.cpp (6 functions, 920B .text)",
+  "tus": [
+    "src/source/omaha/interface/cui/cui_screen_parameters.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/cui/cui_screen_parameters.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_cui_screen_parameters",
+      "symbol": "??0c_cui_screen_parameters@@QAA@W4e_window_index@@W4e_controller_index@@@Z",
+      "rva": "0x8495A498",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/cui/cui_screen_parameters.cpp"
+    },
+    {
+      "name": "0c_cui_screen_parameters",
+      "symbol": "??0c_cui_screen_parameters@@QAA@W4e_window_index@@V?$c_flags@W4e_controller_index@@E$03Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x8495A4D8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/cui/cui_screen_parameters.cpp"
+    },
+    {
+      "name": "cui_screen_parameters_set_defaults",
+      "symbol": "?cui_screen_parameters_set_defaults@@YAXPAUs_cui_screen_parameters@@W4e_window_index@@W4e_controller_index@@@Z",
+      "rva": "0x8495A518",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/interface/cui/cui_screen_parameters.cpp"
+    },
+    {
+      "name": "cui_screen_parameters_set_defaults",
+      "symbol": "?cui_screen_parameters_set_defaults@@YAXPAUs_cui_screen_parameters@@W4e_window_index@@V?$c_flags@W4e_controller_index@@E$03Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x8495A5E8",
+      "size_bytes": 288,
+      "tu_file": "src/source/omaha/interface/cui/cui_screen_parameters.cpp"
+    },
+    {
+      "name": "set_all@?$c_flags_no_init@W4e_controller_index",
+      "symbol": "?set_all@?$c_flags_no_init@W4e_controller_index@@E$03Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x8495A708",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/cui/cui_screen_parameters.cpp"
+    },
+    {
+      "name": "make_mask_from_range@?$c_flags_no_init@W4e_controller_index",
+      "symbol": "?make_mask_from_range@?$c_flags_no_init@W4e_controller_index@@E$03Us_default_enum_string_resolver@@@@SA?AV1@W4e_controller_index@@0@Z",
+      "rva": "0x8495A748",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/interface/cui/cui_screen_parameters.cpp"
+    }
+  ]
+}

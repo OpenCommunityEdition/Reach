@@ -37,6 +37,8 @@ public:
 
     c_cui_render_context(c_cui_screen_widget * screen, c_cui_render_buffer * buffer);
 
+    c_cui_screen_widget * get_screen(void) const;
+    void set_screen(c_cui_screen_widget * screen);
     bool evaluate_string(c_cui_component const * component, long string_id, wchar_t * buffer, unsigned int buffer_size);
     void add_resource(void (* release_proc)(void *), void * resource) const;
     void render_begin_container(long name) const;
@@ -110,6 +112,17 @@ inline void c_cui_render_context::set_tint_color(argb_color const * tint_color)
 {
     assert_decomp(tint_color, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/cui/cui_render_context.h", 150);
     m_color_tint = *tint_color;
+}
+
+inline c_cui_screen_widget * c_cui_render_context::get_screen(void) const
+{
+    return m_screen;
+}
+
+inline void c_cui_render_context::set_screen(c_cui_screen_widget * screen)
+{
+    assert_decomp(screen, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/cui/cui_render_context.h", 51);
+    m_screen = screen;
 }
 
 #endif // __CUI_RENDER_CONTEXT_H__

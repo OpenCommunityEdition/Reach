@@ -76,6 +76,70 @@ class hkpCollidable;
 class hkBool;
 class hkAabb;
 class hkVector4Comparison;
+class hkSimdReal
+{
+public:
+    hkSimdReal(void);
+    hkSimdReal(float const & r);
+    operator float(void) const;
+    __vector4 & getQuad(void);
+    __vector4 const & getQuad(void) const;
+
+    hkVector4 m_real;
+};
+
+class hkVector4Comparison
+{
+public:
+    enum Mask
+    {
+        MASK_NONE = 0,
+        MASK_W = 1,
+        MASK_Z = 2,
+        MASK_ZW = 3,
+        MASK_Y = 4,
+        MASK_YW = 5,
+        MASK_YZ = 6,
+        MASK_YZW = 7,
+        MASK_X = 8,
+        MASK_XW = 9,
+        MASK_XZ = 10,
+        MASK_XZW = 11,
+        MASK_XY = 12,
+        MASK_XYW = 13,
+        MASK_XYZ = 14,
+        MASK_XYZW = 15,
+    };
+
+    int anyIsSet(Mask m = MASK_XYZW) const;
+
+    __vector4 m_mask;
+    static __vector4 const s_maskFromBits[16];
+};
+
+class hkQuaternion
+{
+public:
+    hkQuaternion(void);
+    float const & operator()(int i) const;
+    hkVector4 const & getImag(void) const;
+    void set(class hkRotation const & r);
+    void setMulInverse(hkQuaternion const & q0, hkQuaternion const & q1);
+    void normalize(void);
+    float getAngle(void) const;
+    hkBool hasValidAxis(void) const;
+    void getAxis(hkVector4 & axis) const;
+
+    hkVector4 m_vec;
+};
+
+namespace hkMath
+{
+    float fabs(float r);
+    float acos(float r);
+}
+
+extern __vector4 const hkQuadRealMinusHalf;
 struct hkpShapeRayCastInput;
 struct hkpShapeRayCastOutput;
 struct hkpShapeRayBundleCastInput;
@@ -94,6 +158,7 @@ class hkpEntity : public hkpWorldObject
 {
 public:
     int getNumConstraints(void) const;
+    hkBool isActive(void) const;
 };
 
 class hkpRigidBodyCinfo
@@ -141,6 +206,8 @@ class hkTransform
 public:
     hkTransform(void);
     hkVector4 const & getTranslation(void) const;
+    hkVector4 & getTranslation(void);
+    hkRotation & getRotation(void);
 
     hkRotation m_rotation;
     hkVector4 m_translation;
@@ -205,6 +272,12 @@ public:
     hkVector4 const & getLinearVelocity(void) const;
     hkVector4 const & getAngularVelocity(void) const;
     hkpMotion::MotionType getMotionType(void) const;
+    void setTransform(hkTransform const & transform);
+    void setLinearVelocity(hkVector4 const & newVel);
+    void setAngularVelocity(hkVector4 const & newVel);
+    hkVector4 const & getCenterOfMassLocal(void) const;
+    hkVector4 const & getCenterOfMassInWorld(void) const;
+    hkQuaternion const & getRotation(void) const;
 };
 
 enum hkpShapeType
@@ -535,6 +608,8 @@ extern void havok_object_delete(long object_index);
 
 /* ---------- globals */
 
+extern void havok_world_add_entity(hkpEntity * entity, bool start_asleep);
+extern void havok_world_remove_entity(hkpEntity * entity);
 extern hkpWorld * g_havok_world;
 
 /* ---------- public code */

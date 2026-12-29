@@ -1,6 +1,30 @@
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\game\\megalogamengine\\megalogamengine_trigger.cpp"
+
 /* ---------- headers */
 
 #include "omaha\game\megalogamengine\megalogamengine_trigger.h"
+
+#include <algorithm>
+
+#include "blamlib\megalogamengine.h"
+#include "blamlib\megalogamengine_debugging.h"
+#include "blamlib\megalogamengine_map_objects.h"
+#include "core\corelib\cseries\cseries_asserts.h"
+#include "core\corelib\cseries\cseries_events.h"
+#include "core\corelib\cseries\cseries_macros.h"
+#include "omaha\game\game_engine_megalo.h"
+#include "omaha\game\megalogamengine\megalogamengine_actions.h"
+#include "omaha\game\megalogamengine\megalogamengine_conditions.h"
+#include "omaha\game\megalogamengine\megalogamengine_internal.h"
+#include "omaha\game\player_control.h"
+#include "omaha\game\player_rewards\player_grade_definitions.h"
+#include "omaha\game\players.h"
+#include "omaha\math\random_math.h"
+#include "omaha\memory\bitstream.h"
+#include "omaha\objects\multiplayer_game_objects.h"
+#include "omaha\objects\object_iterators.h"
+#include "omaha\objects\objects.h"
+#include "omaha\units\units.h"
 
 /* ---------- constants */
 
@@ -10,277 +34,268 @@
 
 /* ---------- globals */
 
+bool megalo_filter_iteration_enabled = true;
+long g_megalo_objects_deleted_this_trigger = 0;
+
 /* ---------- public code */
+
+int megalo_random_player_generator(int max_value)
+{
+    return _random_range(get_random_seed_address(), "megalo-random-player", __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__, 41, 0, static_cast<short>(max_value));
+}
+
+void c_trigger::update(s_custom_game_engine_definition const * definition) const
+{
+    long saved_deleted_object_count = g_megalo_objects_deleted_this_trigger;
+
+    switch (static_cast<e_trigger_execution_mode>(m_execution_mode))
+    {
+    case _trigger_execution_mode_for_each_player:
+        {
+            c_player_in_game_iterator iterator;
+
+            iterator.begin();
+            while (iterator.next())
+            {
+                get_custom_game_engine_globals()->current_player = iterator.get_index();
+                execute(definition);
+            }
+        }
+        break;
+
+    case _trigger_execution_mode_for_each_player_randomly:
+        {
+            c_static_stack<long, 16> players;
+            c_player_in_game_iterator iterator;
+
+            iterator.begin();
+            while (iterator.next())
+            {
+                players.push_back(iterator.get_index());
+            }
+
+            std::random_shuffle(players.begin(), players.end(), megalo_random_player_generator);
+
+            for (long player_slot = 0; player_slot < players.count(); player_slot++)
+            {
+                get_custom_game_engine_globals()->current_player = players[player_slot];
+                execute(definition);
+            }
+        }
+        break;
+
+    case _trigger_execution_mode_general:
+        execute(definition);
+        break;
+
+    case _trigger_execution_mode_for_each_object:
+        {
+            c_object_iterator<object_datum> iterator;
+
+            iterator.begin(k_multiplayer_object_type_mask, 0);
+            while (iterator.next())
+            {
+                get_custom_game_engine_globals()->current_object = iterator.get_index();
+                execute(definition);
+            }
+        }
+        break;
+
+    case _trigger_execution_mode_for_each_team:
+        {
+            for (e_multiplayer_team_designator team_designator = _multiplayer_team_designator_0;
+                team_designator < k_multiplayer_team_designator_count;
+                ++team_designator)
+            {
+                get_custom_game_engine_globals()->current_team = team_designator;
+                execute(definition);
+            }
+        }
+        break;
+
+    case _trigger_execution_mode_for_each_filtered_object:
+        {
+            if (megalo_filter_iteration_enabled)
+            {
+                long object_index = get_custom_game_engine_globals()->get_first_filtered_object_index(m_object_filter_index);
+
+                while (object_index != NONE)
+                {
+                    get_custom_game_engine_globals()->current_object = object_index;
+
+                    object_datum const * object = static_cast<object_datum const *>(object_get_and_verify_type(object_index, _object_mask_all));
+                    s_multiplayer_object_properties const * properties = static_cast<s_multiplayer_object_properties const *>(object_header_block_get(object_index, &object->object.multiplayer));
+
+                    object_index = properties->next_filtered_object_indices[m_object_filter_index];
+                    execute(definition);
+                }
+            }
+            else
+            {
+                c_object_iterator<object_datum> iterator;
+
+                iterator.begin(k_multiplayer_object_type_mask, 0);
+                while (iterator.next())
+                {
+                    get_custom_game_engine_globals()->current_object = iterator.get_index();
+                    execute(definition);
+                }
+            }
+        }
+        break;
+
+    default:
+        halt_tag_debug_untracked_jul_11_2011(159, "unreachable");
+        break;
+    }
+
+    long deleted_object_count = g_megalo_objects_deleted_this_trigger - saved_deleted_object_count;
+    if (deleted_object_count > 10)
+    {
+        long trigger_index = this - definition->m_triggers.get_elements();
+
+        generate_event(_event_error, "megalogamengine: trigger index %d just deleted %d objects", trigger_index, deleted_object_count);
+    }
+
+    g_megalo_objects_deleted_this_trigger = saved_deleted_object_count;
+}
+
+c_trigger::c_trigger(void)
+{
+    m_execution_mode = _trigger_execution_mode_general;
+    m_type = _trigger_type_normal;
+    m_object_filter_index = NONE;
+    first_condition = 0;
+    condition_count = 0;
+    first_action = 0;
+    action_count = 0;
+}
+
+bool c_trigger::is_valid(s_custom_game_engine_definition const * definition) const
+{
+    bool valid = m_execution_mode.in_range();
+    valid = valid && m_type.in_range();
+
+    if (m_type == _trigger_type_initialization ||
+        m_type == _trigger_type_local_initialization ||
+        m_type == _trigger_type_host_migration ||
+        m_type == _trigger_type_pregame)
+    {
+        valid = valid && m_execution_mode == _trigger_execution_mode_general;
+    }
+
+    if (m_execution_mode == _trigger_execution_mode_for_each_filtered_object)
+    {
+        valid = valid && VALID_INDEX(m_object_filter_index, definition->m_object_filters.count());
+    }
+    else
+    {
+        valid = valid && m_object_filter_index == NONE;
+    }
+
+    valid = valid && first_condition + condition_count <= definition->m_conditions.count();
+    valid = valid && first_action + action_count <= definition->m_actions.count();
+
+    return valid;
+}
+
+void c_trigger::encode(c_bitstream * packet) const
+{
+    packet->write_enum("execution-mode", m_execution_mode);
+    packet->write_enum("trigger-type", m_type);
+
+    if (m_execution_mode == _trigger_execution_mode_for_each_filtered_object)
+    {
+        packet->write_index<k_maximum_megalo_object_filters>("object-filter-index", m_object_filter_index);
+    }
+
+    packet->write_integer("first-condition", first_condition, BITSTREAM_BIT_COUNT_FOR_MAX(512));
+    packet->write_integer("condition-count", condition_count, BITSTREAM_BIT_COUNT_FOR_MAX(513));
+    packet->write_integer("first-action", first_action, BITSTREAM_BIT_COUNT_FOR_MAX(1024));
+    packet->write_integer("action-count", action_count, BITSTREAM_BIT_COUNT_FOR_MAX(1025));
+}
+
+void c_trigger::decode(c_bitstream * packet)
+{
+    packet->read_enum("execution-mode", &m_execution_mode);
+    packet->read_enum("trigger-type", &m_type);
+
+    if (m_execution_mode == _trigger_execution_mode_for_each_filtered_object)
+    {
+        m_object_filter_index = static_cast<char>(packet->read_index<k_maximum_megalo_object_filters>("object-filter-index"));
+    }
+    else
+    {
+        m_object_filter_index = NONE;
+    }
+
+    first_condition = static_cast<unsigned short>(packet->read_integer("first-condition", BITSTREAM_BIT_COUNT_FOR_MAX(512)));
+    condition_count = static_cast<unsigned short>(packet->read_integer("condition-count", BITSTREAM_BIT_COUNT_FOR_MAX(513)));
+    first_action = static_cast<unsigned short>(packet->read_integer("first-action", BITSTREAM_BIT_COUNT_FOR_MAX(1024)));
+    action_count = static_cast<unsigned short>(packet->read_integer("action-count", BITSTREAM_BIT_COUNT_FOR_MAX(1025)));
+}
 
 /* ---------- private code */
 
-/* ---------- reverse engineering */
+void c_trigger::execute(s_custom_game_engine_definition const * definition) const
+{
+    long condition_index = 0;
 
-// bool megalo_filter_iteration_enabled; // "?megalo_filter_iteration_enabled@@3_NA"
-// long g_megalo_objects_deleted_this_trigger; // "?g_megalo_objects_deleted_this_trigger@@3JA"
+    megalogamengine_log_trigger_execution(this - definition->m_triggers.get_elements());
 
-// int megalo_random_player_generator(int);
-// public: void c_trigger::update(struct s_custom_game_engine_definition const *) const;
-// private: void c_trigger::execute(struct s_custom_game_engine_definition const *) const;
-// public: c_trigger::c_trigger(void);
-// public: bool c_trigger::is_valid(struct s_custom_game_engine_definition const *) const;
-// public: void c_trigger::encode(class c_bitstream *) const;
-// public: void c_trigger::decode(class c_bitstream *);
-// private: class c_condition const * c_trigger::get_condition(long, struct s_custom_game_engine_definition const *) const;
-// private: class c_action const * c_trigger::get_action(long, struct s_custom_game_engine_definition const *) const;
-// public: c_enum<enum e_trigger_execution_mode, unsigned char, 0, 6, struct s_default_enum_string_resolver>::c_enum<enum e_trigger_execution_mode, unsigned char, 0, 6, struct s_default_enum_string_resolver>(void);
-// public: c_enum<enum e_trigger_execution_mode, unsigned char, 0, 6, struct s_default_enum_string_resolver>::c_enum<enum e_trigger_execution_mode, unsigned char, 0, 6, struct s_default_enum_string_resolver>(enum e_trigger_execution_mode);
-// public: enum e_trigger_execution_mode c_enum_no_init<enum e_trigger_execution_mode, unsigned char, 0, 6, struct s_default_enum_string_resolver>::operator enum e_trigger_execution_mode(void) const;
-// public: bool c_enum_no_init<enum e_trigger_execution_mode, unsigned char, 0, 6, struct s_default_enum_string_resolver>::operator==(enum e_trigger_execution_mode) const;
-// public: bool c_enum_no_init<enum e_trigger_execution_mode, unsigned char, 0, 6, struct s_default_enum_string_resolver>::in_range(void) const;
-// public: c_enum<enum e_trigger_type, unsigned char, 0, 8, struct s_default_enum_string_resolver>::c_enum<enum e_trigger_type, unsigned char, 0, 8, struct s_default_enum_string_resolver>(void);
-// public: c_enum<enum e_trigger_type, unsigned char, 0, 8, struct s_default_enum_string_resolver>::c_enum<enum e_trigger_type, unsigned char, 0, 8, struct s_default_enum_string_resolver>(enum e_trigger_type);
-// public: bool c_enum_no_init<enum e_trigger_type, unsigned char, 0, 8, struct s_default_enum_string_resolver>::in_range(void) const;
-// public: class c_trigger const * c_static_stack<class c_trigger, 320>::get_elements(void) const;
-// public: long c_static_stack<class c_condition, 512>::count(void) const;
-// public: class c_condition const & c_static_stack<class c_condition, 512>::operator[](long) const;
-// public: long c_static_stack<class c_action, 1024>::count(void) const;
-// public: class c_action const & c_static_stack<class c_action, 1024>::operator[](long) const;
-// public: long * c_static_stack<long, 16>::begin(void);
-// public: long * c_static_stack<long, 16>::end(void);
-// public: bool c_static_stack<class c_condition, 512>::valid(long) const;
-// public: bool c_static_stack<class c_action, 1024>::valid(long) const;
-// public: bool c_static_stack<class c_condition, 512>::valid(void) const;
-// public: bool c_static_stack<class c_action, 1024>::valid(void) const;
-// void std::random_shuffle<long *, int (int)>(long *, long *, int (&)(int));
-// public: void c_bitstream::write_enum<class c_enum<enum e_trigger_execution_mode, unsigned char, 0, 6, struct s_default_enum_string_resolver> >(char const *, class c_enum<enum e_trigger_execution_mode, unsigned char, 0, 6, struct s_default_enum_string_resolver>);
-// public: void c_bitstream::write_enum<class c_enum<enum e_trigger_type, unsigned char, 0, 8, struct s_default_enum_string_resolver> >(char const *, class c_enum<enum e_trigger_type, unsigned char, 0, 8, struct s_default_enum_string_resolver>);
-// public: void c_bitstream::read_enum<class c_enum<enum e_trigger_execution_mode, unsigned char, 0, 6, struct s_default_enum_string_resolver> >(char const *, class c_enum<enum e_trigger_execution_mode, unsigned char, 0, 6, struct s_default_enum_string_resolver> *);
-// public: void c_bitstream::read_enum<class c_enum<enum e_trigger_type, unsigned char, 0, 8, struct s_default_enum_string_resolver> >(char const *, class c_enum<enum e_trigger_type, unsigned char, 0, 8, struct s_default_enum_string_resolver> *);
-// public: void c_enum_no_init<enum e_trigger_execution_mode, unsigned char, 0, 6, struct s_default_enum_string_resolver>::set_raw_value(unsigned char);
-// public: enum e_trigger_type c_enum_no_init<enum e_trigger_type, unsigned char, 0, 8, struct s_default_enum_string_resolver>::operator enum e_trigger_type(void) const;
-// public: void c_enum_no_init<enum e_trigger_type, unsigned char, 0, 8, struct s_default_enum_string_resolver>::set_raw_value(unsigned char);
-// void std::_Random_shuffle<long *, int (int), int>(long *, long *, int (&)(int), int *);
-// long required_encoding_bits_for_enum<class c_enum<enum e_trigger_execution_mode, unsigned char, 0, 6, struct s_default_enum_string_resolver> >(class c_enum<enum e_trigger_execution_mode, unsigned char, 0, 6, struct s_default_enum_string_resolver>);
-// long required_encoding_bits_for_enum<class c_enum<enum e_trigger_type, unsigned char, 0, 8, struct s_default_enum_string_resolver> >(class c_enum<enum e_trigger_type, unsigned char, 0, 8, struct s_default_enum_string_resolver>);
-// public: static enum e_trigger_execution_mode c_enum_no_init<enum e_trigger_execution_mode, unsigned char, 0, 6, struct s_default_enum_string_resolver>::cast_to_enum<int>(int);
-// public: static unsigned char c_enum_no_init<enum e_trigger_execution_mode, unsigned char, 0, 6, struct s_default_enum_string_resolver>::cast_to_storage<unsigned long>(unsigned long);
-// public: static enum e_trigger_type c_enum_no_init<enum e_trigger_type, unsigned char, 0, 8, struct s_default_enum_string_resolver>::cast_to_enum<int>(int);
-// public: static unsigned char c_enum_no_init<enum e_trigger_type, unsigned char, 0, 8, struct s_default_enum_string_resolver>::cast_to_storage<unsigned long>(unsigned long);
-// void std::_Debug_pointer<int (int)>(int (*)(int), wchar_t const *, unsigned int);
+    if (!megalo_filter_iteration_enabled && m_execution_mode == _trigger_execution_mode_for_each_filtered_object)
+    {
+        if (!definition->m_object_filters[m_object_filter_index].object_matches_filter(get_custom_game_engine_globals()->current_object))
+        {
+            return;
+        }
+    }
 
-//int megalo_random_player_generator(int)
-//{
-//    mangled_ppc("?megalo_random_player_generator@@YAHH@Z");
-//};
+    for (long action_index = 0; action_index < action_count; action_index++)
+    {
+        long current_union_group = NONE;
+        bool conditions_satisfied = true;
 
-//public: void c_trigger::update(struct s_custom_game_engine_definition const *) const
-//{
-//    mangled_ppc("?update@c_trigger@@QBAXPBUs_custom_game_engine_definition@@@Z");
-//};
+        while (condition_index < condition_count && get_condition(condition_index, definition)->m_execute_before_action <= action_index)
+        {
+            c_condition const * condition = get_condition(condition_index, definition);
 
-//private: void c_trigger::execute(struct s_custom_game_engine_definition const *) const
-//{
-//    mangled_ppc("?execute@c_trigger@@ABAXPBUs_custom_game_engine_definition@@@Z");
-//};
+            if (condition->m_union_group != current_union_group)
+            {
+                if (!conditions_satisfied)
+                {
+                    return;
+                }
 
-//public: c_trigger::c_trigger(void)
-//{
-//    mangled_ppc("??0c_trigger@@QAA@XZ");
-//};
+                current_union_group = condition->m_union_group;
+                conditions_satisfied = false;
+            }
 
-//public: bool c_trigger::is_valid(struct s_custom_game_engine_definition const *) const
-//{
-//    mangled_ppc("?is_valid@c_trigger@@QBA_NPBUs_custom_game_engine_definition@@@Z");
-//};
+            if (condition->evaluate())
+            {
+                conditions_satisfied = true;
+            }
 
-//public: void c_trigger::encode(class c_bitstream *) const
-//{
-//    mangled_ppc("?encode@c_trigger@@QBAXPAVc_bitstream@@@Z");
-//};
+            condition_index++;
+        }
 
-//public: void c_trigger::decode(class c_bitstream *)
-//{
-//    mangled_ppc("?decode@c_trigger@@QAAXPAVc_bitstream@@@Z");
-//};
+        if (!conditions_satisfied)
+        {
+            return;
+        }
 
-//private: class c_condition const * c_trigger::get_condition(long, struct s_custom_game_engine_definition const *) const
-//{
-//    mangled_ppc("?get_condition@c_trigger@@ABAPBVc_condition@@JPBUs_custom_game_engine_definition@@@Z");
-//};
+        get_action(action_index, definition)->execute();
+    }
+}
 
-//private: class c_action const * c_trigger::get_action(long, struct s_custom_game_engine_definition const *) const
-//{
-//    mangled_ppc("?get_action@c_trigger@@ABAPBVc_action@@JPBUs_custom_game_engine_definition@@@Z");
-//};
+c_condition const * c_trigger::get_condition(long condition_index, s_custom_game_engine_definition const * definition) const
+{
+    assert_tag_debug_untracked_jul_11_2011(333, VALID_INDEX(condition_index, condition_count));
+    return &definition->m_conditions[first_condition + condition_index];
+}
 
-//public: c_enum<enum e_trigger_execution_mode, unsigned char, 0, 6, struct s_default_enum_string_resolver>::c_enum<enum e_trigger_execution_mode, unsigned char, 0, 6, struct s_default_enum_string_resolver>(void)
-//{
-//    mangled_ppc("??0?$c_enum@W4e_trigger_execution_mode@@E$0A@$05Us_default_enum_string_resolver@@@@QAA@XZ");
-//};
-
-//public: c_enum<enum e_trigger_execution_mode, unsigned char, 0, 6, struct s_default_enum_string_resolver>::c_enum<enum e_trigger_execution_mode, unsigned char, 0, 6, struct s_default_enum_string_resolver>(enum e_trigger_execution_mode)
-//{
-//    mangled_ppc("??0?$c_enum@W4e_trigger_execution_mode@@E$0A@$05Us_default_enum_string_resolver@@@@QAA@W4e_trigger_execution_mode@@@Z");
-//};
-
-//public: enum e_trigger_execution_mode c_enum_no_init<enum e_trigger_execution_mode, unsigned char, 0, 6, struct s_default_enum_string_resolver>::operator enum e_trigger_execution_mode(void) const
-//{
-//    mangled_ppc("??B?$c_enum_no_init@W4e_trigger_execution_mode@@E$0A@$05Us_default_enum_string_resolver@@@@QBA?AW4e_trigger_execution_mode@@XZ");
-//};
-
-//public: bool c_enum_no_init<enum e_trigger_execution_mode, unsigned char, 0, 6, struct s_default_enum_string_resolver>::operator==(enum e_trigger_execution_mode) const
-//{
-//    mangled_ppc("??8?$c_enum_no_init@W4e_trigger_execution_mode@@E$0A@$05Us_default_enum_string_resolver@@@@QBA_NW4e_trigger_execution_mode@@@Z");
-//};
-
-//public: bool c_enum_no_init<enum e_trigger_execution_mode, unsigned char, 0, 6, struct s_default_enum_string_resolver>::in_range(void) const
-//{
-//    mangled_ppc("?in_range@?$c_enum_no_init@W4e_trigger_execution_mode@@E$0A@$05Us_default_enum_string_resolver@@@@QBA_NXZ");
-//};
-
-//public: c_enum<enum e_trigger_type, unsigned char, 0, 8, struct s_default_enum_string_resolver>::c_enum<enum e_trigger_type, unsigned char, 0, 8, struct s_default_enum_string_resolver>(void)
-//{
-//    mangled_ppc("??0?$c_enum@W4e_trigger_type@@E$0A@$07Us_default_enum_string_resolver@@@@QAA@XZ");
-//};
-
-//public: c_enum<enum e_trigger_type, unsigned char, 0, 8, struct s_default_enum_string_resolver>::c_enum<enum e_trigger_type, unsigned char, 0, 8, struct s_default_enum_string_resolver>(enum e_trigger_type)
-//{
-//    mangled_ppc("??0?$c_enum@W4e_trigger_type@@E$0A@$07Us_default_enum_string_resolver@@@@QAA@W4e_trigger_type@@@Z");
-//};
-
-//public: bool c_enum_no_init<enum e_trigger_type, unsigned char, 0, 8, struct s_default_enum_string_resolver>::in_range(void) const
-//{
-//    mangled_ppc("?in_range@?$c_enum_no_init@W4e_trigger_type@@E$0A@$07Us_default_enum_string_resolver@@@@QBA_NXZ");
-//};
-
-//public: class c_trigger const * c_static_stack<class c_trigger, 320>::get_elements(void) const
-//{
-//    mangled_ppc("?get_elements@?$c_static_stack@Vc_trigger@@$0BEA@@@QBAPBVc_trigger@@XZ");
-//};
-
-//public: long c_static_stack<class c_condition, 512>::count(void) const
-//{
-//    mangled_ppc("?count@?$c_static_stack@Vc_condition@@$0CAA@@@QBAJXZ");
-//};
-
-//public: class c_condition const & c_static_stack<class c_condition, 512>::operator[](long) const
-//{
-//    mangled_ppc("??A?$c_static_stack@Vc_condition@@$0CAA@@@QBAABVc_condition@@J@Z");
-//};
-
-//public: long c_static_stack<class c_action, 1024>::count(void) const
-//{
-//    mangled_ppc("?count@?$c_static_stack@Vc_action@@$0EAA@@@QBAJXZ");
-//};
-
-//public: class c_action const & c_static_stack<class c_action, 1024>::operator[](long) const
-//{
-//    mangled_ppc("??A?$c_static_stack@Vc_action@@$0EAA@@@QBAABVc_action@@J@Z");
-//};
-
-//public: long * c_static_stack<long, 16>::begin(void)
-//{
-//    mangled_ppc("?begin@?$c_static_stack@J$0BA@@@QAAPAJXZ");
-//};
-
-//public: long * c_static_stack<long, 16>::end(void)
-//{
-//    mangled_ppc("?end@?$c_static_stack@J$0BA@@@QAAPAJXZ");
-//};
-
-//public: bool c_static_stack<class c_condition, 512>::valid(long) const
-//{
-//    mangled_ppc("?valid@?$c_static_stack@Vc_condition@@$0CAA@@@QBA_NJ@Z");
-//};
-
-//public: bool c_static_stack<class c_action, 1024>::valid(long) const
-//{
-//    mangled_ppc("?valid@?$c_static_stack@Vc_action@@$0EAA@@@QBA_NJ@Z");
-//};
-
-//public: bool c_static_stack<class c_condition, 512>::valid(void) const
-//{
-//    mangled_ppc("?valid@?$c_static_stack@Vc_condition@@$0CAA@@@QBA_NXZ");
-//};
-
-//public: bool c_static_stack<class c_action, 1024>::valid(void) const
-//{
-//    mangled_ppc("?valid@?$c_static_stack@Vc_action@@$0EAA@@@QBA_NXZ");
-//};
-
-//void std::random_shuffle<long *, int (int)>(long *, long *, int (&)(int))
-//{
-//    mangled_ppc("??$random_shuffle@PAJ$$A6AHH@Z@std@@YAXPAJ0A6AHH@Z@Z");
-//};
-
-//public: void c_bitstream::write_enum<class c_enum<enum e_trigger_execution_mode, unsigned char, 0, 6, struct s_default_enum_string_resolver> >(char const *, class c_enum<enum e_trigger_execution_mode, unsigned char, 0, 6, struct s_default_enum_string_resolver>)
-//{
-//    mangled_ppc("??$write_enum@V?$c_enum@W4e_trigger_execution_mode@@E$0A@$05Us_default_enum_string_resolver@@@@@c_bitstream@@QAAXPBDV?$c_enum@W4e_trigger_execution_mode@@E$0A@$05Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//public: void c_bitstream::write_enum<class c_enum<enum e_trigger_type, unsigned char, 0, 8, struct s_default_enum_string_resolver> >(char const *, class c_enum<enum e_trigger_type, unsigned char, 0, 8, struct s_default_enum_string_resolver>)
-//{
-//    mangled_ppc("??$write_enum@V?$c_enum@W4e_trigger_type@@E$0A@$07Us_default_enum_string_resolver@@@@@c_bitstream@@QAAXPBDV?$c_enum@W4e_trigger_type@@E$0A@$07Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//public: void c_bitstream::read_enum<class c_enum<enum e_trigger_execution_mode, unsigned char, 0, 6, struct s_default_enum_string_resolver> >(char const *, class c_enum<enum e_trigger_execution_mode, unsigned char, 0, 6, struct s_default_enum_string_resolver> *)
-//{
-//    mangled_ppc("??$read_enum@V?$c_enum@W4e_trigger_execution_mode@@E$0A@$05Us_default_enum_string_resolver@@@@@c_bitstream@@QAAXPBDPAV?$c_enum@W4e_trigger_execution_mode@@E$0A@$05Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//public: void c_bitstream::read_enum<class c_enum<enum e_trigger_type, unsigned char, 0, 8, struct s_default_enum_string_resolver> >(char const *, class c_enum<enum e_trigger_type, unsigned char, 0, 8, struct s_default_enum_string_resolver> *)
-//{
-//    mangled_ppc("??$read_enum@V?$c_enum@W4e_trigger_type@@E$0A@$07Us_default_enum_string_resolver@@@@@c_bitstream@@QAAXPBDPAV?$c_enum@W4e_trigger_type@@E$0A@$07Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//public: void c_enum_no_init<enum e_trigger_execution_mode, unsigned char, 0, 6, struct s_default_enum_string_resolver>::set_raw_value(unsigned char)
-//{
-//    mangled_ppc("?set_raw_value@?$c_enum_no_init@W4e_trigger_execution_mode@@E$0A@$05Us_default_enum_string_resolver@@@@QAAXE@Z");
-//};
-
-//public: enum e_trigger_type c_enum_no_init<enum e_trigger_type, unsigned char, 0, 8, struct s_default_enum_string_resolver>::operator enum e_trigger_type(void) const
-//{
-//    mangled_ppc("??B?$c_enum_no_init@W4e_trigger_type@@E$0A@$07Us_default_enum_string_resolver@@@@QBA?AW4e_trigger_type@@XZ");
-//};
-
-//public: void c_enum_no_init<enum e_trigger_type, unsigned char, 0, 8, struct s_default_enum_string_resolver>::set_raw_value(unsigned char)
-//{
-//    mangled_ppc("?set_raw_value@?$c_enum_no_init@W4e_trigger_type@@E$0A@$07Us_default_enum_string_resolver@@@@QAAXE@Z");
-//};
-
-//void std::_Random_shuffle<long *, int (int), int>(long *, long *, int (&)(int), int *)
-//{
-//    mangled_ppc("??$_Random_shuffle@PAJ$$A6AHH@ZH@std@@YAXPAJ0A6AHH@ZPAH@Z");
-//};
-
-//long required_encoding_bits_for_enum<class c_enum<enum e_trigger_execution_mode, unsigned char, 0, 6, struct s_default_enum_string_resolver> >(class c_enum<enum e_trigger_execution_mode, unsigned char, 0, 6, struct s_default_enum_string_resolver>)
-//{
-//    mangled_ppc("??$required_encoding_bits_for_enum@V?$c_enum@W4e_trigger_execution_mode@@E$0A@$05Us_default_enum_string_resolver@@@@@@YAJV?$c_enum@W4e_trigger_execution_mode@@E$0A@$05Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//long required_encoding_bits_for_enum<class c_enum<enum e_trigger_type, unsigned char, 0, 8, struct s_default_enum_string_resolver> >(class c_enum<enum e_trigger_type, unsigned char, 0, 8, struct s_default_enum_string_resolver>)
-//{
-//    mangled_ppc("??$required_encoding_bits_for_enum@V?$c_enum@W4e_trigger_type@@E$0A@$07Us_default_enum_string_resolver@@@@@@YAJV?$c_enum@W4e_trigger_type@@E$0A@$07Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//public: static enum e_trigger_execution_mode c_enum_no_init<enum e_trigger_execution_mode, unsigned char, 0, 6, struct s_default_enum_string_resolver>::cast_to_enum<int>(int)
-//{
-//    mangled_ppc("??$cast_to_enum@H@?$c_enum_no_init@W4e_trigger_execution_mode@@E$0A@$05Us_default_enum_string_resolver@@@@SA?AW4e_trigger_execution_mode@@H@Z");
-//};
-
-//public: static unsigned char c_enum_no_init<enum e_trigger_execution_mode, unsigned char, 0, 6, struct s_default_enum_string_resolver>::cast_to_storage<unsigned long>(unsigned long)
-//{
-//    mangled_ppc("??$cast_to_storage@K@?$c_enum_no_init@W4e_trigger_execution_mode@@E$0A@$05Us_default_enum_string_resolver@@@@SAEK@Z");
-//};
-
-//public: static enum e_trigger_type c_enum_no_init<enum e_trigger_type, unsigned char, 0, 8, struct s_default_enum_string_resolver>::cast_to_enum<int>(int)
-//{
-//    mangled_ppc("??$cast_to_enum@H@?$c_enum_no_init@W4e_trigger_type@@E$0A@$07Us_default_enum_string_resolver@@@@SA?AW4e_trigger_type@@H@Z");
-//};
-
-//public: static unsigned char c_enum_no_init<enum e_trigger_type, unsigned char, 0, 8, struct s_default_enum_string_resolver>::cast_to_storage<unsigned long>(unsigned long)
-//{
-//    mangled_ppc("??$cast_to_storage@K@?$c_enum_no_init@W4e_trigger_type@@E$0A@$07Us_default_enum_string_resolver@@@@SAEK@Z");
-//};
-
-//void std::_Debug_pointer<int (int)>(int (*)(int), wchar_t const *, unsigned int)
-//{
-//    mangled_ppc("??$_Debug_pointer@$$A6AHH@Z@std@@YAXP6AHH@ZPB_WI@Z");
-//};
-
+c_action const * c_trigger::get_action(long action_index, s_custom_game_engine_definition const * definition) const
+{
+    assert_tag_debug_untracked_jul_11_2011(342, VALID_INDEX(action_index, action_count));
+    return &definition->m_actions[first_action + action_index];
+}

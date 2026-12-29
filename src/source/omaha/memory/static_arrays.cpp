@@ -2,1423 +2,227 @@
 
 #include "omaha\memory\static_arrays.h"
 
+#include "omaha\cseries\cseries.h"
+
+extern long int_max(long a, int b);
+
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\memory\\static_arrays.cpp"
+
 /* ---------- constants */
 
 /* ---------- definitions */
 
 /* ---------- prototypes */
 
+template<typename t_enum, typename t_storage, t_enum t_maximum_count>
+void c_flags_test_helper(void);
+
+template<typename t_flags>
+void test_left_shift(long first_bit, long last_bit, long shift);
+
+template<typename t_flags>
+void test_right_shift(long first_bit, long last_bit, long shift);
+
+void c_flags_test(void);
+void flags_shifting_test(void);
+void flags_test(void);
+void static_arrays_test(void);
+
 /* ---------- globals */
 
 /* ---------- public code */
 
+template<typename t_enum, typename t_storage, t_enum t_maximum_count>
+void c_flags_test_helper(void)
+{
+    c_flags<t_enum, t_storage, t_maximum_count> flags;
+#line 17
+    assert_tag_debug_untracked_jul_11_2011(17, flags.is_clear());
+#line 18
+    assert_tag_debug_untracked_jul_11_2011(18, flags.valid());
+    for (t_enum flag_index = 0; flag_index < t_maximum_count; flag_index++)
+    {
+#line 21
+        assert_tag_debug_untracked_jul_11_2011(21, !flags.test(flag_index));
+        flags.set(flag_index, true);
+#line 23
+        assert_tag_debug_untracked_jul_11_2011(23, flags.test(flag_index));
+    }
+#line 25
+    assert_tag_debug_untracked_jul_11_2011(25, flags.valid());
+#line 26
+    assert_tag_debug_untracked_jul_11_2011(26, flags.count_set()==t_maximum_count);
+
+    if (t_maximum_count < sizeof(t_storage) * 8)
+    {
+        flags.set_really_unsafe(static_cast<t_storage>(-1));
+#line 30
+        assert_tag_debug_untracked_jul_11_2011(30, !flags.valid());
+    }
+
+    flags.clear();
+#line 33
+    assert_tag_debug_untracked_jul_11_2011(33, flags.is_clear());
+#line 34
+    assert_tag_debug_untracked_jul_11_2011(34, flags.valid());
+    for (long flag_index = 0; flag_index < t_maximum_count; flag_index++)
+    {
+#line 37
+        assert_tag_debug_untracked_jul_11_2011(37, !flags.test(flag_index));
+    }
+}
+
+void c_flags_test(void)
+{
+    c_flags_test_helper<long, unsigned long, 7>();
+    c_flags_test_helper<long, unsigned long, 8>();
+    c_flags_test_helper<long, unsigned long, 9>();
+    c_flags_test_helper<long, unsigned long, 16>();
+    c_flags_test_helper<long, unsigned long, 17>();
+    c_flags_test_helper<long, unsigned long, 31>();
+    c_flags_test_helper<long, unsigned long, 32>();
+    c_flags_test_helper<__int64, unsigned __int64, 16>();
+    c_flags_test_helper<__int64, unsigned __int64, 17>();
+    c_flags_test_helper<__int64, unsigned __int64, 32>();
+    c_flags_test_helper<__int64, unsigned __int64, 33>();
+    c_flags_test_helper<__int64, unsigned __int64, 63>();
+    c_flags_test_helper<__int64, unsigned __int64, 64>();
+}
+
+template<typename t_flags>
+void test_left_shift(long first_bit, long last_bit, long shift)
+{
+    t_flags flags;
+    flags.clear();
+    flags.set_range(first_bit, last_bit, true);
+    flags <<= shift;
+
+    {
+        t_flags flags_post_shift_test;
+        long shifted_first = first_bit + shift;
+        long shifted_last = int_min<long>(last_bit + shift, t_flags::k_maximum_count - 1);
+        if (shifted_first < t_flags::k_maximum_count)
+        {
+            flags_post_shift_test.set_range(shifted_first, shifted_last, true);
+        }
+#line 85
+        assert_tag_debug_untracked_jul_11_2011(85, flags == flags_post_shift_test);
+    }
+}
+
+template<typename t_flags>
+void test_right_shift(long first_bit, long last_bit, long shift)
+{
+    t_flags flags;
+    flags.clear();
+    flags.set_range(first_bit, last_bit, true);
+    flags >>= shift;
+
+    {
+        t_flags flags_post_shift_test;
+        long shifted_first = int_max(first_bit - shift, 0);
+        long shifted_last = last_bit - shift;
+        if (shifted_last >= 0)
+        {
+            flags_post_shift_test.set_range(shifted_first, shifted_last, true);
+        }
+#line 112
+        assert_tag_debug_untracked_jul_11_2011(112, flags == flags_post_shift_test);
+    }
+}
+
+void flags_shifting_test(void)
+{
+    test_left_shift<c_flags<long, unsigned long, 32> >(8, 16, 4);
+    test_left_shift<c_flags<long, unsigned long, 32> >(0, 31, 0);
+    test_left_shift<c_flags<long, unsigned long, 32> >(0, 31, 1);
+    test_left_shift<c_flags<long, unsigned long, 32> >(0, 31, 31);
+    test_left_shift<c_flags<long, unsigned long, 32> >(0, 31, 32);
+    test_left_shift<c_flags<long, unsigned long, 32> >(0, 1, 31);
+    test_left_shift<c_flags<long, unsigned long, 32> >(0, 1, 32);
+    test_left_shift<c_flags<long, unsigned long, 32> >(0, 1, 0);
+    test_left_shift<c_flags<long, unsigned __int64, 48> >(0, 32, 32);
+    test_left_shift<c_flags<long, unsigned __int64, 48> >(0, 32, 20);
+    test_left_shift<c_flags<long, unsigned __int64, 64> >(0, 63, 0);
+    test_left_shift<c_flags<long, unsigned __int64, 64> >(0, 63, 1);
+    test_left_shift<c_flags<long, unsigned __int64, 64> >(0, 63, 63);
+    test_left_shift<c_flags<long, unsigned __int64, 64> >(0, 63, 64);
+    test_left_shift<c_flags<long, unsigned __int64, 64> >(0, 7, 56);
+
+    test_right_shift<c_flags<long, unsigned long, 32> >(8, 16, 4);
+    test_right_shift<c_flags<long, unsigned long, 32> >(0, 31, 0);
+    test_right_shift<c_flags<long, unsigned long, 32> >(0, 31, 1);
+    test_right_shift<c_flags<long, unsigned long, 32> >(0, 31, 31);
+    test_right_shift<c_flags<long, unsigned long, 32> >(0, 31, 32);
+    test_right_shift<c_flags<long, unsigned long, 32> >(0, 1, 31);
+    test_right_shift<c_flags<long, unsigned long, 32> >(0, 1, 32);
+    test_right_shift<c_flags<long, unsigned long, 32> >(0, 1, 0);
+    test_right_shift<c_flags<long, unsigned __int64, 48> >(0, 32, 32);
+    test_right_shift<c_flags<long, unsigned __int64, 48> >(0, 32, 20);
+    test_right_shift<c_flags<long, unsigned __int64, 64> >(0, 63, 0);
+    test_right_shift<c_flags<long, unsigned __int64, 64> >(0, 63, 1);
+    test_right_shift<c_flags<long, unsigned __int64, 64> >(0, 63, 63);
+    test_right_shift<c_flags<long, unsigned __int64, 64> >(0, 63, 64);
+    test_right_shift<c_flags<long, unsigned __int64, 64> >(0, 7, 56);
+    test_right_shift<c_flags<long, unsigned __int64, 64> >(62, 63, 0);
+    test_right_shift<c_flags<long, unsigned __int64, 64> >(62, 63, 1);
+    test_right_shift<c_flags<long, unsigned __int64, 64> >(62, 63, 62);
+    test_right_shift<c_flags<long, unsigned __int64, 64> >(62, 63, 63);
+    test_right_shift<c_flags<long, unsigned __int64, 64> >(62, 63, 64);
+
+    test_left_shift<c_big_flags<32> >(8, 16, 4);
+    test_left_shift<c_big_flags<32> >(0, 31, 0);
+    test_left_shift<c_big_flags<32> >(0, 31, 1);
+    test_left_shift<c_big_flags<32> >(0, 31, 31);
+    test_left_shift<c_big_flags<32> >(0, 31, 32);
+    test_left_shift<c_big_flags<32> >(0, 1, 31);
+    test_left_shift<c_big_flags<32> >(0, 1, 32);
+    test_left_shift<c_big_flags<32> >(0, 1, 0);
+    test_left_shift<c_big_flags<48> >(0, 32, 32);
+    test_left_shift<c_big_flags<48> >(0, 32, 20);
+    test_left_shift<c_big_flags<64> >(0, 63, 0);
+    test_left_shift<c_big_flags<64> >(0, 63, 1);
+    test_left_shift<c_big_flags<64> >(0, 63, 63);
+    test_left_shift<c_big_flags<64> >(0, 63, 64);
+    test_left_shift<c_big_flags<64> >(0, 7, 56);
+    test_left_shift<c_big_flags<1000> >(512, 999, 200);
+    test_left_shift<c_big_flags<1000> >(512, 999, 200);
+    test_left_shift<c_big_flags<1000> >(512, 999, 200);
+
+    test_right_shift<c_big_flags<32> >(8, 16, 4);
+    test_right_shift<c_big_flags<32> >(0, 31, 0);
+    test_right_shift<c_big_flags<32> >(0, 31, 1);
+    test_right_shift<c_big_flags<32> >(0, 31, 31);
+    test_right_shift<c_big_flags<32> >(0, 31, 32);
+    test_right_shift<c_big_flags<32> >(0, 1, 31);
+    test_right_shift<c_big_flags<32> >(0, 1, 32);
+    test_right_shift<c_big_flags<32> >(0, 1, 0);
+    test_right_shift<c_big_flags<48> >(0, 32, 32);
+    test_right_shift<c_big_flags<48> >(0, 32, 20);
+    test_right_shift<c_big_flags<64> >(0, 63, 0);
+    test_right_shift<c_big_flags<64> >(0, 63, 1);
+    test_right_shift<c_big_flags<64> >(0, 63, 63);
+    test_right_shift<c_big_flags<64> >(0, 63, 64);
+    test_right_shift<c_big_flags<64> >(0, 7, 56);
+    test_right_shift<c_big_flags<64> >(62, 63, 0);
+    test_right_shift<c_big_flags<64> >(62, 63, 1);
+    test_right_shift<c_big_flags<64> >(62, 63, 62);
+    test_right_shift<c_big_flags<64> >(62, 63, 63);
+    test_right_shift<c_big_flags<64> >(62, 63, 64);
+    test_right_shift<c_big_flags<1000> >(250, 350, 100);
+    test_right_shift<c_big_flags<1000> >(250, 250, 200);
+    test_right_shift<c_big_flags<1000> >(512, 999, 200);
+}
+
+void flags_test(void)
+{
+    c_flags_test();
+    flags_shifting_test();
+}
+
+void static_arrays_test(void)
+{
+    flags_test();
+}
+
 /* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// public: static long const c_flags_no_init<long, unsigned long, 7, struct s_default_enum_string_resolver>::k_maximum_count; // "?k_maximum_count@?$c_flags_no_init@JK$06Us_default_enum_string_resolver@@@@2JB"
-// public: static long const c_flags_no_init<long, unsigned long, 8, struct s_default_enum_string_resolver>::k_maximum_count; // "?k_maximum_count@?$c_flags_no_init@JK$07Us_default_enum_string_resolver@@@@2JB"
-// public: static long const c_flags_no_init<long, unsigned long, 9, struct s_default_enum_string_resolver>::k_maximum_count; // "?k_maximum_count@?$c_flags_no_init@JK$08Us_default_enum_string_resolver@@@@2JB"
-// public: static long const c_flags_no_init<long, unsigned long, 17, struct s_default_enum_string_resolver>::k_maximum_count; // "?k_maximum_count@?$c_flags_no_init@JK$0BB@Us_default_enum_string_resolver@@@@2JB"
-// public: static long const c_flags_no_init<long, unsigned long, 31, struct s_default_enum_string_resolver>::k_maximum_count; // "?k_maximum_count@?$c_flags_no_init@JK$0BP@Us_default_enum_string_resolver@@@@2JB"
-// public: static __int64const c_flags_no_init<__int64, unsigned __int64, 16, struct s_default_enum_string_resolver>::k_maximum_count; // "?k_maximum_count@?$c_flags_no_init@_J_K$0BA@Us_default_enum_string_resolver@@@@2_JB"
-// public: static __int64const c_flags_no_init<__int64, unsigned __int64, 17, struct s_default_enum_string_resolver>::k_maximum_count; // "?k_maximum_count@?$c_flags_no_init@_J_K$0BB@Us_default_enum_string_resolver@@@@2_JB"
-// public: static __int64const c_flags_no_init<__int64, unsigned __int64, 32, struct s_default_enum_string_resolver>::k_maximum_count; // "?k_maximum_count@?$c_flags_no_init@_J_K$0CA@Us_default_enum_string_resolver@@@@2_JB"
-// public: static __int64const c_flags_no_init<__int64, unsigned __int64, 33, struct s_default_enum_string_resolver>::k_maximum_count; // "?k_maximum_count@?$c_flags_no_init@_J_K$0CB@Us_default_enum_string_resolver@@@@2_JB"
-// public: static __int64const c_flags_no_init<__int64, unsigned __int64, 63, struct s_default_enum_string_resolver>::k_maximum_count; // "?k_maximum_count@?$c_flags_no_init@_J_K$0DP@Us_default_enum_string_resolver@@@@2_JB"
-// public: static __int64const c_flags_no_init<__int64, unsigned __int64, 64, struct s_default_enum_string_resolver>::k_maximum_count; // "?k_maximum_count@?$c_flags_no_init@_J_K$0EA@Us_default_enum_string_resolver@@@@2_JB"
-// public: static long const c_flags_no_init<long, unsigned __int64, 48, struct s_default_enum_string_resolver>::k_maximum_count; // "?k_maximum_count@?$c_flags_no_init@J_K$0DA@Us_default_enum_string_resolver@@@@2JB"
-// public: static long const c_big_flags_typed_no_init<long, 48>::k_maximum_count; // "?k_maximum_count@?$c_big_flags_typed_no_init@J$0DA@@@2JB"
-// public: static long const c_big_flags_typed_no_init<long, 48>::k_flag_chunk_count; // "?k_flag_chunk_count@?$c_big_flags_typed_no_init@J$0DA@@@2JB"
-// public: static long const c_big_flags_typed_no_init<long, 1000>::k_maximum_count; // "?k_maximum_count@?$c_big_flags_typed_no_init@J$0DOI@@@2JB"
-// public: static long const c_big_flags_typed_no_init<long, 1000>::k_flag_chunk_count; // "?k_flag_chunk_count@?$c_big_flags_typed_no_init@J$0DOI@@@2JB"
-// long volatile `public: void __cdecl c_big_flags_typed_no_init<long, 48>::clear(void)'::`35'::x_event_category_index; // "?x_event_category_index@?CD@??clear@?$c_big_flags_typed_no_init@J$0DA@@@QAAXXZ@4JC"
-// long volatile `public: void __cdecl c_big_flags_typed_no_init<long, 1000>::clear(void)'::`35'::x_event_category_index; // "?x_event_category_index@?CD@??clear@?$c_big_flags_typed_no_init@J$0DOI@@@QAAXXZ@4JC"
-
-// void c_flags_test(void);
-// void flags_shifting_test(void);
-// void flags_test(void);
-// void static_arrays_test(void);
-// void c_flags_test_helper<long, unsigned long, 7>(void);
-// void c_flags_test_helper<long, unsigned long, 8>(void);
-// void c_flags_test_helper<long, unsigned long, 9>(void);
-// void c_flags_test_helper<long, unsigned long, 16>(void);
-// void c_flags_test_helper<long, unsigned long, 17>(void);
-// void c_flags_test_helper<long, unsigned long, 31>(void);
-// void c_flags_test_helper<long, unsigned long, 32>(void);
-// void c_flags_test_helper<__int64, unsigned __int64, 16>(void);
-// void c_flags_test_helper<__int64, unsigned __int64, 17>(void);
-// void c_flags_test_helper<__int64, unsigned __int64, 32>(void);
-// void c_flags_test_helper<__int64, unsigned __int64, 33>(void);
-// void c_flags_test_helper<__int64, unsigned __int64, 63>(void);
-// void c_flags_test_helper<__int64, unsigned __int64, 64>(void);
-// void test_left_shift<class c_flags<long, unsigned long, 32, struct s_default_enum_string_resolver> >(long, long, long);
-// void test_left_shift<class c_flags<long, unsigned __int64, 48, struct s_default_enum_string_resolver> >(long, long, long);
-// void test_left_shift<class c_flags<long, unsigned __int64, 64, struct s_default_enum_string_resolver> >(long, long, long);
-// void test_right_shift<class c_flags<long, unsigned long, 32, struct s_default_enum_string_resolver> >(long, long, long);
-// void test_right_shift<class c_flags<long, unsigned __int64, 48, struct s_default_enum_string_resolver> >(long, long, long);
-// void test_right_shift<class c_flags<long, unsigned __int64, 64, struct s_default_enum_string_resolver> >(long, long, long);
-// void test_left_shift<class c_big_flags<32> >(long, long, long);
-// void test_left_shift<class c_big_flags<48> >(long, long, long);
-// void test_left_shift<class c_big_flags<64> >(long, long, long);
-// void test_left_shift<class c_big_flags<1000> >(long, long, long);
-// void test_right_shift<class c_big_flags<32> >(long, long, long);
-// void test_right_shift<class c_big_flags<48> >(long, long, long);
-// void test_right_shift<class c_big_flags<64> >(long, long, long);
-// void test_right_shift<class c_big_flags<1000> >(long, long, long);
-// public: c_big_flags<48>::c_big_flags<48>(void);
-// public: c_big_flags<1000>::c_big_flags<1000>(void);
-// public: void c_flags_no_init<long, unsigned long, 7, struct s_default_enum_string_resolver>::clear(void);
-// public: bool c_flags_no_init<long, unsigned long, 7, struct s_default_enum_string_resolver>::is_clear(void) const;
-// public: bool c_flags_no_init<long, unsigned long, 7, struct s_default_enum_string_resolver>::test(long) const;
-// public: void c_flags_no_init<long, unsigned long, 7, struct s_default_enum_string_resolver>::set(long, bool);
-// public: long c_flags_no_init<long, unsigned long, 7, struct s_default_enum_string_resolver>::count_set(void) const;
-// public: bool c_flags_no_init<long, unsigned long, 7, struct s_default_enum_string_resolver>::valid(void) const;
-// public: void c_flags_no_init<long, unsigned long, 7, struct s_default_enum_string_resolver>::set_really_unsafe(unsigned long);
-// public: c_flags<long, unsigned long, 7, struct s_default_enum_string_resolver>::c_flags<long, unsigned long, 7, struct s_default_enum_string_resolver>(void);
-// public: void c_flags_no_init<long, unsigned long, 8, struct s_default_enum_string_resolver>::clear(void);
-// public: bool c_flags_no_init<long, unsigned long, 8, struct s_default_enum_string_resolver>::is_clear(void) const;
-// public: bool c_flags_no_init<long, unsigned long, 8, struct s_default_enum_string_resolver>::test(long) const;
-// public: void c_flags_no_init<long, unsigned long, 8, struct s_default_enum_string_resolver>::set(long, bool);
-// public: long c_flags_no_init<long, unsigned long, 8, struct s_default_enum_string_resolver>::count_set(void) const;
-// public: bool c_flags_no_init<long, unsigned long, 8, struct s_default_enum_string_resolver>::valid(void) const;
-// public: void c_flags_no_init<long, unsigned long, 8, struct s_default_enum_string_resolver>::set_really_unsafe(unsigned long);
-// public: c_flags<long, unsigned long, 8, struct s_default_enum_string_resolver>::c_flags<long, unsigned long, 8, struct s_default_enum_string_resolver>(void);
-// public: void c_flags_no_init<long, unsigned long, 9, struct s_default_enum_string_resolver>::clear(void);
-// public: bool c_flags_no_init<long, unsigned long, 9, struct s_default_enum_string_resolver>::is_clear(void) const;
-// public: bool c_flags_no_init<long, unsigned long, 9, struct s_default_enum_string_resolver>::test(long) const;
-// public: void c_flags_no_init<long, unsigned long, 9, struct s_default_enum_string_resolver>::set(long, bool);
-// public: long c_flags_no_init<long, unsigned long, 9, struct s_default_enum_string_resolver>::count_set(void) const;
-// public: bool c_flags_no_init<long, unsigned long, 9, struct s_default_enum_string_resolver>::valid(void) const;
-// public: void c_flags_no_init<long, unsigned long, 9, struct s_default_enum_string_resolver>::set_really_unsafe(unsigned long);
-// public: c_flags<long, unsigned long, 9, struct s_default_enum_string_resolver>::c_flags<long, unsigned long, 9, struct s_default_enum_string_resolver>(void);
-// public: void c_flags_no_init<long, unsigned long, 16, struct s_default_enum_string_resolver>::set_really_unsafe(unsigned long);
-// public: void c_flags_no_init<long, unsigned long, 17, struct s_default_enum_string_resolver>::clear(void);
-// public: bool c_flags_no_init<long, unsigned long, 17, struct s_default_enum_string_resolver>::is_clear(void) const;
-// public: bool c_flags_no_init<long, unsigned long, 17, struct s_default_enum_string_resolver>::test(long) const;
-// public: void c_flags_no_init<long, unsigned long, 17, struct s_default_enum_string_resolver>::set(long, bool);
-// public: long c_flags_no_init<long, unsigned long, 17, struct s_default_enum_string_resolver>::count_set(void) const;
-// public: bool c_flags_no_init<long, unsigned long, 17, struct s_default_enum_string_resolver>::valid(void) const;
-// public: void c_flags_no_init<long, unsigned long, 17, struct s_default_enum_string_resolver>::set_really_unsafe(unsigned long);
-// public: c_flags<long, unsigned long, 17, struct s_default_enum_string_resolver>::c_flags<long, unsigned long, 17, struct s_default_enum_string_resolver>(void);
-// public: void c_flags_no_init<long, unsigned long, 31, struct s_default_enum_string_resolver>::clear(void);
-// public: bool c_flags_no_init<long, unsigned long, 31, struct s_default_enum_string_resolver>::is_clear(void) const;
-// public: bool c_flags_no_init<long, unsigned long, 31, struct s_default_enum_string_resolver>::test(long) const;
-// public: void c_flags_no_init<long, unsigned long, 31, struct s_default_enum_string_resolver>::set(long, bool);
-// public: long c_flags_no_init<long, unsigned long, 31, struct s_default_enum_string_resolver>::count_set(void) const;
-// public: bool c_flags_no_init<long, unsigned long, 31, struct s_default_enum_string_resolver>::valid(void) const;
-// public: void c_flags_no_init<long, unsigned long, 31, struct s_default_enum_string_resolver>::set_really_unsafe(unsigned long);
-// public: c_flags<long, unsigned long, 31, struct s_default_enum_string_resolver>::c_flags<long, unsigned long, 31, struct s_default_enum_string_resolver>(void);
-// public: void c_flags_no_init<long, unsigned long, 32, struct s_default_enum_string_resolver>::set_range(long, long, bool);
-// public: bool c_flags_no_init<long, unsigned long, 32, struct s_default_enum_string_resolver>::operator==(class c_flags_no_init<long, unsigned long, 32, struct s_default_enum_string_resolver> const &) const;
-// public: class c_flags_no_init<long, unsigned long, 32, struct s_default_enum_string_resolver> & c_flags_no_init<long, unsigned long, 32, struct s_default_enum_string_resolver>::operator<<=(long);
-// public: class c_flags_no_init<long, unsigned long, 32, struct s_default_enum_string_resolver> & c_flags_no_init<long, unsigned long, 32, struct s_default_enum_string_resolver>::operator>>=(long);
-// public: void c_flags_no_init<long, unsigned long, 32, struct s_default_enum_string_resolver>::set_really_unsafe(unsigned long);
-// public: void c_flags_no_init<__int64, unsigned __int64, 16, struct s_default_enum_string_resolver>::clear(void);
-// public: bool c_flags_no_init<__int64, unsigned __int64, 16, struct s_default_enum_string_resolver>::is_clear(void) const;
-// public: bool c_flags_no_init<__int64, unsigned __int64, 16, struct s_default_enum_string_resolver>::test(__int64) const;
-// public: void c_flags_no_init<__int64, unsigned __int64, 16, struct s_default_enum_string_resolver>::set(__int64, bool);
-// public: long c_flags_no_init<__int64, unsigned __int64, 16, struct s_default_enum_string_resolver>::count_set(void) const;
-// public: bool c_flags_no_init<__int64, unsigned __int64, 16, struct s_default_enum_string_resolver>::valid(void) const;
-// public: void c_flags_no_init<__int64, unsigned __int64, 16, struct s_default_enum_string_resolver>::set_really_unsafe(unsigned __int64);
-// public: c_flags<__int64, unsigned __int64, 16, struct s_default_enum_string_resolver>::c_flags<__int64, unsigned __int64, 16, struct s_default_enum_string_resolver>(void);
-// public: void c_flags_no_init<__int64, unsigned __int64, 17, struct s_default_enum_string_resolver>::clear(void);
-// public: bool c_flags_no_init<__int64, unsigned __int64, 17, struct s_default_enum_string_resolver>::is_clear(void) const;
-// public: bool c_flags_no_init<__int64, unsigned __int64, 17, struct s_default_enum_string_resolver>::test(__int64) const;
-// public: void c_flags_no_init<__int64, unsigned __int64, 17, struct s_default_enum_string_resolver>::set(__int64, bool);
-// public: long c_flags_no_init<__int64, unsigned __int64, 17, struct s_default_enum_string_resolver>::count_set(void) const;
-// public: bool c_flags_no_init<__int64, unsigned __int64, 17, struct s_default_enum_string_resolver>::valid(void) const;
-// public: void c_flags_no_init<__int64, unsigned __int64, 17, struct s_default_enum_string_resolver>::set_really_unsafe(unsigned __int64);
-// public: c_flags<__int64, unsigned __int64, 17, struct s_default_enum_string_resolver>::c_flags<__int64, unsigned __int64, 17, struct s_default_enum_string_resolver>(void);
-// public: void c_flags_no_init<__int64, unsigned __int64, 32, struct s_default_enum_string_resolver>::clear(void);
-// public: bool c_flags_no_init<__int64, unsigned __int64, 32, struct s_default_enum_string_resolver>::is_clear(void) const;
-// public: bool c_flags_no_init<__int64, unsigned __int64, 32, struct s_default_enum_string_resolver>::test(__int64) const;
-// public: void c_flags_no_init<__int64, unsigned __int64, 32, struct s_default_enum_string_resolver>::set(__int64, bool);
-// public: long c_flags_no_init<__int64, unsigned __int64, 32, struct s_default_enum_string_resolver>::count_set(void) const;
-// public: bool c_flags_no_init<__int64, unsigned __int64, 32, struct s_default_enum_string_resolver>::valid(void) const;
-// public: void c_flags_no_init<__int64, unsigned __int64, 32, struct s_default_enum_string_resolver>::set_really_unsafe(unsigned __int64);
-// public: c_flags<__int64, unsigned __int64, 32, struct s_default_enum_string_resolver>::c_flags<__int64, unsigned __int64, 32, struct s_default_enum_string_resolver>(void);
-// public: void c_flags_no_init<__int64, unsigned __int64, 33, struct s_default_enum_string_resolver>::clear(void);
-// public: bool c_flags_no_init<__int64, unsigned __int64, 33, struct s_default_enum_string_resolver>::is_clear(void) const;
-// public: bool c_flags_no_init<__int64, unsigned __int64, 33, struct s_default_enum_string_resolver>::test(__int64) const;
-// public: void c_flags_no_init<__int64, unsigned __int64, 33, struct s_default_enum_string_resolver>::set(__int64, bool);
-// public: long c_flags_no_init<__int64, unsigned __int64, 33, struct s_default_enum_string_resolver>::count_set(void) const;
-// public: bool c_flags_no_init<__int64, unsigned __int64, 33, struct s_default_enum_string_resolver>::valid(void) const;
-// public: void c_flags_no_init<__int64, unsigned __int64, 33, struct s_default_enum_string_resolver>::set_really_unsafe(unsigned __int64);
-// public: c_flags<__int64, unsigned __int64, 33, struct s_default_enum_string_resolver>::c_flags<__int64, unsigned __int64, 33, struct s_default_enum_string_resolver>(void);
-// public: void c_flags_no_init<__int64, unsigned __int64, 63, struct s_default_enum_string_resolver>::clear(void);
-// public: bool c_flags_no_init<__int64, unsigned __int64, 63, struct s_default_enum_string_resolver>::is_clear(void) const;
-// public: bool c_flags_no_init<__int64, unsigned __int64, 63, struct s_default_enum_string_resolver>::test(__int64) const;
-// public: void c_flags_no_init<__int64, unsigned __int64, 63, struct s_default_enum_string_resolver>::set(__int64, bool);
-// public: long c_flags_no_init<__int64, unsigned __int64, 63, struct s_default_enum_string_resolver>::count_set(void) const;
-// public: bool c_flags_no_init<__int64, unsigned __int64, 63, struct s_default_enum_string_resolver>::valid(void) const;
-// public: void c_flags_no_init<__int64, unsigned __int64, 63, struct s_default_enum_string_resolver>::set_really_unsafe(unsigned __int64);
-// public: c_flags<__int64, unsigned __int64, 63, struct s_default_enum_string_resolver>::c_flags<__int64, unsigned __int64, 63, struct s_default_enum_string_resolver>(void);
-// public: void c_flags_no_init<__int64, unsigned __int64, 64, struct s_default_enum_string_resolver>::clear(void);
-// public: bool c_flags_no_init<__int64, unsigned __int64, 64, struct s_default_enum_string_resolver>::is_clear(void) const;
-// public: bool c_flags_no_init<__int64, unsigned __int64, 64, struct s_default_enum_string_resolver>::test(__int64) const;
-// public: void c_flags_no_init<__int64, unsigned __int64, 64, struct s_default_enum_string_resolver>::set(__int64, bool);
-// public: long c_flags_no_init<__int64, unsigned __int64, 64, struct s_default_enum_string_resolver>::count_set(void) const;
-// public: bool c_flags_no_init<__int64, unsigned __int64, 64, struct s_default_enum_string_resolver>::valid(void) const;
-// public: void c_flags_no_init<__int64, unsigned __int64, 64, struct s_default_enum_string_resolver>::set_really_unsafe(unsigned __int64);
-// public: c_flags<__int64, unsigned __int64, 64, struct s_default_enum_string_resolver>::c_flags<__int64, unsigned __int64, 64, struct s_default_enum_string_resolver>(void);
-// public: void c_flags_no_init<long, unsigned __int64, 48, struct s_default_enum_string_resolver>::clear(void);
-// public: void c_flags_no_init<long, unsigned __int64, 48, struct s_default_enum_string_resolver>::set_range(long, long, bool);
-// public: bool c_flags_no_init<long, unsigned __int64, 48, struct s_default_enum_string_resolver>::operator==(class c_flags_no_init<long, unsigned __int64, 48, struct s_default_enum_string_resolver> const &) const;
-// public: class c_flags_no_init<long, unsigned __int64, 48, struct s_default_enum_string_resolver> & c_flags_no_init<long, unsigned __int64, 48, struct s_default_enum_string_resolver>::operator<<=(long);
-// public: class c_flags_no_init<long, unsigned __int64, 48, struct s_default_enum_string_resolver> & c_flags_no_init<long, unsigned __int64, 48, struct s_default_enum_string_resolver>::operator>>=(long);
-// public: c_flags<long, unsigned __int64, 48, struct s_default_enum_string_resolver>::c_flags<long, unsigned __int64, 48, struct s_default_enum_string_resolver>(void);
-// public: class c_flags_no_init<long, unsigned __int64, 64, struct s_default_enum_string_resolver> & c_flags_no_init<long, unsigned __int64, 64, struct s_default_enum_string_resolver>::operator>>=(long);
-// public: void c_big_flags_typed_no_init<long, 32>::set_range(long, long, bool);
-// public: bool c_big_flags_typed_no_init<long, 32>::operator==(class c_big_flags_typed_no_init<long, 32> const &) const;
-// public: class c_big_flags_typed_no_init<long, 32> & c_big_flags_typed_no_init<long, 32>::operator<<=(long);
-// public: class c_big_flags_typed_no_init<long, 32> & c_big_flags_typed_no_init<long, 32>::operator>>=(long);
-// public: void c_big_flags_typed_no_init<long, 48>::clear(void);
-// public: void c_big_flags_typed_no_init<long, 48>::set_range(long, long, bool);
-// public: bool c_big_flags_typed_no_init<long, 48>::operator==(class c_big_flags_typed_no_init<long, 48> const &) const;
-// public: class c_big_flags_typed_no_init<long, 48> & c_big_flags_typed_no_init<long, 48>::operator<<=(long);
-// public: class c_big_flags_typed_no_init<long, 48> & c_big_flags_typed_no_init<long, 48>::operator>>=(long);
-// public: c_big_flags_typed<long, 48>::c_big_flags_typed<long, 48>(void);
-// public: bool c_big_flags_typed_no_init<long, 64>::operator==(class c_big_flags_typed_no_init<long, 64> const &) const;
-// public: class c_big_flags_typed_no_init<long, 64> & c_big_flags_typed_no_init<long, 64>::operator>>=(long);
-// public: void c_big_flags_typed_no_init<long, 1000>::clear(void);
-// public: void c_big_flags_typed_no_init<long, 1000>::set_range(long, long, bool);
-// public: bool c_big_flags_typed_no_init<long, 1000>::operator==(class c_big_flags_typed_no_init<long, 1000> const &) const;
-// public: class c_big_flags_typed_no_init<long, 1000> & c_big_flags_typed_no_init<long, 1000>::operator<<=(long);
-// public: class c_big_flags_typed_no_init<long, 1000> & c_big_flags_typed_no_init<long, 1000>::operator>>=(long);
-// public: c_big_flags_typed<long, 1000>::c_big_flags_typed<long, 1000>(void);
-// public: static bool c_flags_no_init<long, unsigned long, 7, struct s_default_enum_string_resolver>::valid_bit(long);
-// private: static unsigned long c_flags_no_init<long, unsigned long, 7, struct s_default_enum_string_resolver>::flag_size_type(long);
-// private: static unsigned long c_flags_no_init<long, unsigned long, 7, struct s_default_enum_string_resolver>::make_mask_with_all_valid_bits_on_size_type(void);
-// public: static bool c_flags_no_init<long, unsigned long, 8, struct s_default_enum_string_resolver>::valid_bit(long);
-// private: static unsigned long c_flags_no_init<long, unsigned long, 8, struct s_default_enum_string_resolver>::flag_size_type(long);
-// private: static unsigned long c_flags_no_init<long, unsigned long, 8, struct s_default_enum_string_resolver>::make_mask_with_all_valid_bits_on_size_type(void);
-// public: static bool c_flags_no_init<long, unsigned long, 9, struct s_default_enum_string_resolver>::valid_bit(long);
-// private: static unsigned long c_flags_no_init<long, unsigned long, 9, struct s_default_enum_string_resolver>::flag_size_type(long);
-// private: static unsigned long c_flags_no_init<long, unsigned long, 9, struct s_default_enum_string_resolver>::make_mask_with_all_valid_bits_on_size_type(void);
-// public: static bool c_flags_no_init<long, unsigned long, 17, struct s_default_enum_string_resolver>::valid_bit(long);
-// private: static unsigned long c_flags_no_init<long, unsigned long, 17, struct s_default_enum_string_resolver>::flag_size_type(long);
-// private: static unsigned long c_flags_no_init<long, unsigned long, 17, struct s_default_enum_string_resolver>::make_mask_with_all_valid_bits_on_size_type(void);
-// public: static bool c_flags_no_init<long, unsigned long, 31, struct s_default_enum_string_resolver>::valid_bit(long);
-// private: static unsigned long c_flags_no_init<long, unsigned long, 31, struct s_default_enum_string_resolver>::flag_size_type(long);
-// private: static unsigned long c_flags_no_init<long, unsigned long, 31, struct s_default_enum_string_resolver>::make_mask_with_all_valid_bits_on_size_type(void);
-// public: class c_flags_no_init<long, unsigned long, 32, struct s_default_enum_string_resolver> c_flags_no_init<long, unsigned long, 32, struct s_default_enum_string_resolver>::operator~(void) const;
-// public: class c_flags_no_init<long, unsigned long, 32, struct s_default_enum_string_resolver> & c_flags_no_init<long, unsigned long, 32, struct s_default_enum_string_resolver>::operator&=(class c_flags_no_init<long, unsigned long, 32, struct s_default_enum_string_resolver> const &);
-// public: class c_flags_no_init<long, unsigned long, 32, struct s_default_enum_string_resolver> & c_flags_no_init<long, unsigned long, 32, struct s_default_enum_string_resolver>::operator|=(class c_flags_no_init<long, unsigned long, 32, struct s_default_enum_string_resolver> const &);
-// public: static bool c_flags_no_init<__int64, unsigned __int64, 16, struct s_default_enum_string_resolver>::valid_bit(__int64);
-// private: static unsigned __int64 c_flags_no_init<__int64, unsigned __int64, 16, struct s_default_enum_string_resolver>::flag_size_type(__int64);
-// private: static unsigned __int64 c_flags_no_init<__int64, unsigned __int64, 16, struct s_default_enum_string_resolver>::make_mask_with_all_valid_bits_on_size_type(void);
-// public: static bool c_flags_no_init<__int64, unsigned __int64, 17, struct s_default_enum_string_resolver>::valid_bit(__int64);
-// private: static unsigned __int64 c_flags_no_init<__int64, unsigned __int64, 17, struct s_default_enum_string_resolver>::flag_size_type(__int64);
-// private: static unsigned __int64 c_flags_no_init<__int64, unsigned __int64, 17, struct s_default_enum_string_resolver>::make_mask_with_all_valid_bits_on_size_type(void);
-// public: static bool c_flags_no_init<__int64, unsigned __int64, 32, struct s_default_enum_string_resolver>::valid_bit(__int64);
-// private: static unsigned __int64 c_flags_no_init<__int64, unsigned __int64, 32, struct s_default_enum_string_resolver>::flag_size_type(__int64);
-// private: static unsigned __int64 c_flags_no_init<__int64, unsigned __int64, 32, struct s_default_enum_string_resolver>::make_mask_with_all_valid_bits_on_size_type(void);
-// public: static bool c_flags_no_init<__int64, unsigned __int64, 33, struct s_default_enum_string_resolver>::valid_bit(__int64);
-// private: static unsigned __int64 c_flags_no_init<__int64, unsigned __int64, 33, struct s_default_enum_string_resolver>::flag_size_type(__int64);
-// private: static unsigned __int64 c_flags_no_init<__int64, unsigned __int64, 33, struct s_default_enum_string_resolver>::make_mask_with_all_valid_bits_on_size_type(void);
-// public: static bool c_flags_no_init<__int64, unsigned __int64, 63, struct s_default_enum_string_resolver>::valid_bit(__int64);
-// private: static unsigned __int64 c_flags_no_init<__int64, unsigned __int64, 63, struct s_default_enum_string_resolver>::flag_size_type(__int64);
-// private: static unsigned __int64 c_flags_no_init<__int64, unsigned __int64, 63, struct s_default_enum_string_resolver>::make_mask_with_all_valid_bits_on_size_type(void);
-// public: static bool c_flags_no_init<__int64, unsigned __int64, 64, struct s_default_enum_string_resolver>::valid_bit(__int64);
-// private: static unsigned __int64 c_flags_no_init<__int64, unsigned __int64, 64, struct s_default_enum_string_resolver>::flag_size_type(__int64);
-// private: static unsigned __int64 c_flags_no_init<__int64, unsigned __int64, 64, struct s_default_enum_string_resolver>::make_mask_with_all_valid_bits_on_size_type(void);
-// public: bool c_flags_no_init<long, unsigned __int64, 48, struct s_default_enum_string_resolver>::is_clear(void) const;
-// public: class c_flags_no_init<long, unsigned __int64, 48, struct s_default_enum_string_resolver> c_flags_no_init<long, unsigned __int64, 48, struct s_default_enum_string_resolver>::operator~(void) const;
-// public: class c_flags_no_init<long, unsigned __int64, 48, struct s_default_enum_string_resolver> & c_flags_no_init<long, unsigned __int64, 48, struct s_default_enum_string_resolver>::operator&=(class c_flags_no_init<long, unsigned __int64, 48, struct s_default_enum_string_resolver> const &);
-// public: class c_flags_no_init<long, unsigned __int64, 48, struct s_default_enum_string_resolver> & c_flags_no_init<long, unsigned __int64, 48, struct s_default_enum_string_resolver>::operator|=(class c_flags_no_init<long, unsigned __int64, 48, struct s_default_enum_string_resolver> const &);
-// public: static class c_flags_no_init<long, unsigned __int64, 48, struct s_default_enum_string_resolver> c_flags_no_init<long, unsigned __int64, 48, struct s_default_enum_string_resolver>::make_mask_from_range(long, long);
-// public: static bool c_flags_no_init<long, unsigned __int64, 48, struct s_default_enum_string_resolver>::valid_bit(long);
-// public: bool c_flags_no_init<long, unsigned __int64, 48, struct s_default_enum_string_resolver>::valid(void) const;
-// private: static unsigned __int64 c_flags_no_init<long, unsigned __int64, 48, struct s_default_enum_string_resolver>::make_mask_with_all_valid_bits_on_size_type(void);
-// protected: void c_big_flags_typed_no_init<long, 32>::make_valid(void);
-// protected: static unsigned long c_big_flags_typed_no_init<long, 32>::get_mask_of_first_slice_of_chunk_inclusive(long);
-// public: bool c_big_flags_typed_no_init<long, 48>::is_clear(void) const;
-// public: static bool c_big_flags_typed_no_init<long, 48>::valid_bit(long);
-// public: bool c_big_flags_typed_no_init<long, 48>::valid(void) const;
-// protected: static long c_big_flags_typed_no_init<long, 48>::bit_index_to_flag_chunk_index(long);
-// protected: void c_big_flags_typed_no_init<long, 48>::make_valid(void);
-// protected: static unsigned long c_big_flags_typed_no_init<long, 48>::get_mask_of_first_slice_of_chunk_inclusive(long);
-// protected: static unsigned long c_big_flags_typed_no_init<long, 48>::get_mask_of_second_slice_of_chunk_inclusive(long);
-// public: bool c_big_flags_typed_no_init<long, 1000>::is_clear(void) const;
-// public: static bool c_big_flags_typed_no_init<long, 1000>::valid_bit(long);
-// public: bool c_big_flags_typed_no_init<long, 1000>::valid(void) const;
-// protected: static long c_big_flags_typed_no_init<long, 1000>::bit_index_to_flag_chunk_index(long);
-// protected: void c_big_flags_typed_no_init<long, 1000>::make_valid(void);
-// protected: static unsigned long c_big_flags_typed_no_init<long, 1000>::get_mask_of_first_slice_of_chunk_inclusive(long);
-// protected: static unsigned long c_big_flags_typed_no_init<long, 1000>::get_mask_of_second_slice_of_chunk_inclusive(long);
-// private: static unsigned long c_flags_no_init<long, unsigned long, 7, struct s_default_enum_string_resolver>::make_N_bit_mask_size_type(long);
-// private: static unsigned long c_flags_no_init<long, unsigned long, 8, struct s_default_enum_string_resolver>::make_N_bit_mask_size_type(long);
-// private: static unsigned long c_flags_no_init<long, unsigned long, 9, struct s_default_enum_string_resolver>::make_N_bit_mask_size_type(long);
-// private: static unsigned long c_flags_no_init<long, unsigned long, 17, struct s_default_enum_string_resolver>::make_N_bit_mask_size_type(long);
-// private: static unsigned long c_flags_no_init<long, unsigned long, 31, struct s_default_enum_string_resolver>::make_N_bit_mask_size_type(long);
-// private: static unsigned __int64 c_flags_no_init<__int64, unsigned __int64, 16, struct s_default_enum_string_resolver>::make_N_bit_mask_size_type(__int64);
-// private: static unsigned __int64 c_flags_no_init<__int64, unsigned __int64, 17, struct s_default_enum_string_resolver>::make_N_bit_mask_size_type(__int64);
-// private: static unsigned __int64 c_flags_no_init<__int64, unsigned __int64, 32, struct s_default_enum_string_resolver>::make_N_bit_mask_size_type(__int64);
-// private: static unsigned __int64 c_flags_no_init<__int64, unsigned __int64, 33, struct s_default_enum_string_resolver>::make_N_bit_mask_size_type(__int64);
-// private: static unsigned __int64 c_flags_no_init<__int64, unsigned __int64, 63, struct s_default_enum_string_resolver>::make_N_bit_mask_size_type(__int64);
-// private: static unsigned __int64 c_flags_no_init<__int64, unsigned __int64, 64, struct s_default_enum_string_resolver>::make_N_bit_mask_size_type(__int64);
-// public: void c_flags_no_init<long, unsigned __int64, 48, struct s_default_enum_string_resolver>::set_unsafe(unsigned __int64);
-// private: static unsigned __int64 c_flags_no_init<long, unsigned __int64, 48, struct s_default_enum_string_resolver>::make_N_bit_mask_size_type(long);
-// protected: static long c_big_flags_typed_no_init<long, 48>::flag_chunk_index_to_bit_index(long);
-// protected: static unsigned long c_big_flags_typed_no_init<long, 48>::get_valid_mask_of_last_chunk(void);
-// protected: static long c_big_flags_typed_no_init<long, 1000>::flag_chunk_index_to_bit_index(long);
-// protected: static unsigned long c_big_flags_typed_no_init<long, 1000>::get_valid_mask_of_last_chunk(void);
-// protected: static unsigned long c_big_flags_typed_no_init<long, 48>::get_mask_of_first_slice_of_chunk_exclusive(long);
-// protected: static unsigned long c_big_flags_typed_no_init<long, 1000>::get_mask_of_first_slice_of_chunk_exclusive(long);
-
-//void c_flags_test(void)
-//{
-//    mangled_ppc("?c_flags_test@@YAXXZ");
-//};
-
-//void flags_shifting_test(void)
-//{
-//    mangled_ppc("?flags_shifting_test@@YAXXZ");
-//};
-
-//void flags_test(void)
-//{
-//    mangled_ppc("?flags_test@@YAXXZ");
-//};
-
-//void static_arrays_test(void)
-//{
-//    mangled_ppc("?static_arrays_test@@YAXXZ");
-//};
-
-//void c_flags_test_helper<long, unsigned long, 7>(void)
-//{
-//    mangled_ppc("??$c_flags_test_helper@JK$06@@YAXXZ");
-//};
-
-//void c_flags_test_helper<long, unsigned long, 8>(void)
-//{
-//    mangled_ppc("??$c_flags_test_helper@JK$07@@YAXXZ");
-//};
-
-//void c_flags_test_helper<long, unsigned long, 9>(void)
-//{
-//    mangled_ppc("??$c_flags_test_helper@JK$08@@YAXXZ");
-//};
-
-//void c_flags_test_helper<long, unsigned long, 16>(void)
-//{
-//    mangled_ppc("??$c_flags_test_helper@JK$0BA@@@YAXXZ");
-//};
-
-//void c_flags_test_helper<long, unsigned long, 17>(void)
-//{
-//    mangled_ppc("??$c_flags_test_helper@JK$0BB@@@YAXXZ");
-//};
-
-//void c_flags_test_helper<long, unsigned long, 31>(void)
-//{
-//    mangled_ppc("??$c_flags_test_helper@JK$0BP@@@YAXXZ");
-//};
-
-//void c_flags_test_helper<long, unsigned long, 32>(void)
-//{
-//    mangled_ppc("??$c_flags_test_helper@JK$0CA@@@YAXXZ");
-//};
-
-//void c_flags_test_helper<__int64, unsigned __int64, 16>(void)
-//{
-//    mangled_ppc("??$c_flags_test_helper@_J_K$0BA@@@YAXXZ");
-//};
-
-//void c_flags_test_helper<__int64, unsigned __int64, 17>(void)
-//{
-//    mangled_ppc("??$c_flags_test_helper@_J_K$0BB@@@YAXXZ");
-//};
-
-//void c_flags_test_helper<__int64, unsigned __int64, 32>(void)
-//{
-//    mangled_ppc("??$c_flags_test_helper@_J_K$0CA@@@YAXXZ");
-//};
-
-//void c_flags_test_helper<__int64, unsigned __int64, 33>(void)
-//{
-//    mangled_ppc("??$c_flags_test_helper@_J_K$0CB@@@YAXXZ");
-//};
-
-//void c_flags_test_helper<__int64, unsigned __int64, 63>(void)
-//{
-//    mangled_ppc("??$c_flags_test_helper@_J_K$0DP@@@YAXXZ");
-//};
-
-//void c_flags_test_helper<__int64, unsigned __int64, 64>(void)
-//{
-//    mangled_ppc("??$c_flags_test_helper@_J_K$0EA@@@YAXXZ");
-//};
-
-//void test_left_shift<class c_flags<long, unsigned long, 32, struct s_default_enum_string_resolver> >(long, long, long)
-//{
-//    mangled_ppc("??$test_left_shift@V?$c_flags@JK$0CA@Us_default_enum_string_resolver@@@@@@YAXJJJ@Z");
-//};
-
-//void test_left_shift<class c_flags<long, unsigned __int64, 48, struct s_default_enum_string_resolver> >(long, long, long)
-//{
-//    mangled_ppc("??$test_left_shift@V?$c_flags@J_K$0DA@Us_default_enum_string_resolver@@@@@@YAXJJJ@Z");
-//};
-
-//void test_left_shift<class c_flags<long, unsigned __int64, 64, struct s_default_enum_string_resolver> >(long, long, long)
-//{
-//    mangled_ppc("??$test_left_shift@V?$c_flags@J_K$0EA@Us_default_enum_string_resolver@@@@@@YAXJJJ@Z");
-//};
-
-//void test_right_shift<class c_flags<long, unsigned long, 32, struct s_default_enum_string_resolver> >(long, long, long)
-//{
-//    mangled_ppc("??$test_right_shift@V?$c_flags@JK$0CA@Us_default_enum_string_resolver@@@@@@YAXJJJ@Z");
-//};
-
-//void test_right_shift<class c_flags<long, unsigned __int64, 48, struct s_default_enum_string_resolver> >(long, long, long)
-//{
-//    mangled_ppc("??$test_right_shift@V?$c_flags@J_K$0DA@Us_default_enum_string_resolver@@@@@@YAXJJJ@Z");
-//};
-
-//void test_right_shift<class c_flags<long, unsigned __int64, 64, struct s_default_enum_string_resolver> >(long, long, long)
-//{
-//    mangled_ppc("??$test_right_shift@V?$c_flags@J_K$0EA@Us_default_enum_string_resolver@@@@@@YAXJJJ@Z");
-//};
-
-//void test_left_shift<class c_big_flags<32> >(long, long, long)
-//{
-//    mangled_ppc("??$test_left_shift@V?$c_big_flags@$0CA@@@@@YAXJJJ@Z");
-//};
-
-//void test_left_shift<class c_big_flags<48> >(long, long, long)
-//{
-//    mangled_ppc("??$test_left_shift@V?$c_big_flags@$0DA@@@@@YAXJJJ@Z");
-//};
-
-//void test_left_shift<class c_big_flags<64> >(long, long, long)
-//{
-//    mangled_ppc("??$test_left_shift@V?$c_big_flags@$0EA@@@@@YAXJJJ@Z");
-//};
-
-//void test_left_shift<class c_big_flags<1000> >(long, long, long)
-//{
-//    mangled_ppc("??$test_left_shift@V?$c_big_flags@$0DOI@@@@@YAXJJJ@Z");
-//};
-
-//void test_right_shift<class c_big_flags<32> >(long, long, long)
-//{
-//    mangled_ppc("??$test_right_shift@V?$c_big_flags@$0CA@@@@@YAXJJJ@Z");
-//};
-
-//void test_right_shift<class c_big_flags<48> >(long, long, long)
-//{
-//    mangled_ppc("??$test_right_shift@V?$c_big_flags@$0DA@@@@@YAXJJJ@Z");
-//};
-
-//void test_right_shift<class c_big_flags<64> >(long, long, long)
-//{
-//    mangled_ppc("??$test_right_shift@V?$c_big_flags@$0EA@@@@@YAXJJJ@Z");
-//};
-
-//void test_right_shift<class c_big_flags<1000> >(long, long, long)
-//{
-//    mangled_ppc("??$test_right_shift@V?$c_big_flags@$0DOI@@@@@YAXJJJ@Z");
-//};
-
-//public: c_big_flags<48>::c_big_flags<48>(void)
-//{
-//    mangled_ppc("??0?$c_big_flags@$0DA@@@QAA@XZ");
-//};
-
-//public: c_big_flags<1000>::c_big_flags<1000>(void)
-//{
-//    mangled_ppc("??0?$c_big_flags@$0DOI@@@QAA@XZ");
-//};
-
-//public: void c_flags_no_init<long, unsigned long, 7, struct s_default_enum_string_resolver>::clear(void)
-//{
-//    mangled_ppc("?clear@?$c_flags_no_init@JK$06Us_default_enum_string_resolver@@@@QAAXXZ");
-//};
-
-//public: bool c_flags_no_init<long, unsigned long, 7, struct s_default_enum_string_resolver>::is_clear(void) const
-//{
-//    mangled_ppc("?is_clear@?$c_flags_no_init@JK$06Us_default_enum_string_resolver@@@@QBA_NXZ");
-//};
-
-//public: bool c_flags_no_init<long, unsigned long, 7, struct s_default_enum_string_resolver>::test(long) const
-//{
-//    mangled_ppc("?test@?$c_flags_no_init@JK$06Us_default_enum_string_resolver@@@@QBA_NJ@Z");
-//};
-
-//public: void c_flags_no_init<long, unsigned long, 7, struct s_default_enum_string_resolver>::set(long, bool)
-//{
-//    mangled_ppc("?set@?$c_flags_no_init@JK$06Us_default_enum_string_resolver@@@@QAAXJ_N@Z");
-//};
-
-//public: long c_flags_no_init<long, unsigned long, 7, struct s_default_enum_string_resolver>::count_set(void) const
-//{
-//    mangled_ppc("?count_set@?$c_flags_no_init@JK$06Us_default_enum_string_resolver@@@@QBAJXZ");
-//};
-
-//public: bool c_flags_no_init<long, unsigned long, 7, struct s_default_enum_string_resolver>::valid(void) const
-//{
-//    mangled_ppc("?valid@?$c_flags_no_init@JK$06Us_default_enum_string_resolver@@@@QBA_NXZ");
-//};
-
-//public: void c_flags_no_init<long, unsigned long, 7, struct s_default_enum_string_resolver>::set_really_unsafe(unsigned long)
-//{
-//    mangled_ppc("?set_really_unsafe@?$c_flags_no_init@JK$06Us_default_enum_string_resolver@@@@QAAXK@Z");
-//};
-
-//public: c_flags<long, unsigned long, 7, struct s_default_enum_string_resolver>::c_flags<long, unsigned long, 7, struct s_default_enum_string_resolver>(void)
-//{
-//    mangled_ppc("??0?$c_flags@JK$06Us_default_enum_string_resolver@@@@QAA@XZ");
-//};
-
-//public: void c_flags_no_init<long, unsigned long, 8, struct s_default_enum_string_resolver>::clear(void)
-//{
-//    mangled_ppc("?clear@?$c_flags_no_init@JK$07Us_default_enum_string_resolver@@@@QAAXXZ");
-//};
-
-//public: bool c_flags_no_init<long, unsigned long, 8, struct s_default_enum_string_resolver>::is_clear(void) const
-//{
-//    mangled_ppc("?is_clear@?$c_flags_no_init@JK$07Us_default_enum_string_resolver@@@@QBA_NXZ");
-//};
-
-//public: bool c_flags_no_init<long, unsigned long, 8, struct s_default_enum_string_resolver>::test(long) const
-//{
-//    mangled_ppc("?test@?$c_flags_no_init@JK$07Us_default_enum_string_resolver@@@@QBA_NJ@Z");
-//};
-
-//public: void c_flags_no_init<long, unsigned long, 8, struct s_default_enum_string_resolver>::set(long, bool)
-//{
-//    mangled_ppc("?set@?$c_flags_no_init@JK$07Us_default_enum_string_resolver@@@@QAAXJ_N@Z");
-//};
-
-//public: long c_flags_no_init<long, unsigned long, 8, struct s_default_enum_string_resolver>::count_set(void) const
-//{
-//    mangled_ppc("?count_set@?$c_flags_no_init@JK$07Us_default_enum_string_resolver@@@@QBAJXZ");
-//};
-
-//public: bool c_flags_no_init<long, unsigned long, 8, struct s_default_enum_string_resolver>::valid(void) const
-//{
-//    mangled_ppc("?valid@?$c_flags_no_init@JK$07Us_default_enum_string_resolver@@@@QBA_NXZ");
-//};
-
-//public: void c_flags_no_init<long, unsigned long, 8, struct s_default_enum_string_resolver>::set_really_unsafe(unsigned long)
-//{
-//    mangled_ppc("?set_really_unsafe@?$c_flags_no_init@JK$07Us_default_enum_string_resolver@@@@QAAXK@Z");
-//};
-
-//public: c_flags<long, unsigned long, 8, struct s_default_enum_string_resolver>::c_flags<long, unsigned long, 8, struct s_default_enum_string_resolver>(void)
-//{
-//    mangled_ppc("??0?$c_flags@JK$07Us_default_enum_string_resolver@@@@QAA@XZ");
-//};
-
-//public: void c_flags_no_init<long, unsigned long, 9, struct s_default_enum_string_resolver>::clear(void)
-//{
-//    mangled_ppc("?clear@?$c_flags_no_init@JK$08Us_default_enum_string_resolver@@@@QAAXXZ");
-//};
-
-//public: bool c_flags_no_init<long, unsigned long, 9, struct s_default_enum_string_resolver>::is_clear(void) const
-//{
-//    mangled_ppc("?is_clear@?$c_flags_no_init@JK$08Us_default_enum_string_resolver@@@@QBA_NXZ");
-//};
-
-//public: bool c_flags_no_init<long, unsigned long, 9, struct s_default_enum_string_resolver>::test(long) const
-//{
-//    mangled_ppc("?test@?$c_flags_no_init@JK$08Us_default_enum_string_resolver@@@@QBA_NJ@Z");
-//};
-
-//public: void c_flags_no_init<long, unsigned long, 9, struct s_default_enum_string_resolver>::set(long, bool)
-//{
-//    mangled_ppc("?set@?$c_flags_no_init@JK$08Us_default_enum_string_resolver@@@@QAAXJ_N@Z");
-//};
-
-//public: long c_flags_no_init<long, unsigned long, 9, struct s_default_enum_string_resolver>::count_set(void) const
-//{
-//    mangled_ppc("?count_set@?$c_flags_no_init@JK$08Us_default_enum_string_resolver@@@@QBAJXZ");
-//};
-
-//public: bool c_flags_no_init<long, unsigned long, 9, struct s_default_enum_string_resolver>::valid(void) const
-//{
-//    mangled_ppc("?valid@?$c_flags_no_init@JK$08Us_default_enum_string_resolver@@@@QBA_NXZ");
-//};
-
-//public: void c_flags_no_init<long, unsigned long, 9, struct s_default_enum_string_resolver>::set_really_unsafe(unsigned long)
-//{
-//    mangled_ppc("?set_really_unsafe@?$c_flags_no_init@JK$08Us_default_enum_string_resolver@@@@QAAXK@Z");
-//};
-
-//public: c_flags<long, unsigned long, 9, struct s_default_enum_string_resolver>::c_flags<long, unsigned long, 9, struct s_default_enum_string_resolver>(void)
-//{
-//    mangled_ppc("??0?$c_flags@JK$08Us_default_enum_string_resolver@@@@QAA@XZ");
-//};
-
-//public: void c_flags_no_init<long, unsigned long, 16, struct s_default_enum_string_resolver>::set_really_unsafe(unsigned long)
-//{
-//    mangled_ppc("?set_really_unsafe@?$c_flags_no_init@JK$0BA@Us_default_enum_string_resolver@@@@QAAXK@Z");
-//};
-
-//public: void c_flags_no_init<long, unsigned long, 17, struct s_default_enum_string_resolver>::clear(void)
-//{
-//    mangled_ppc("?clear@?$c_flags_no_init@JK$0BB@Us_default_enum_string_resolver@@@@QAAXXZ");
-//};
-
-//public: bool c_flags_no_init<long, unsigned long, 17, struct s_default_enum_string_resolver>::is_clear(void) const
-//{
-//    mangled_ppc("?is_clear@?$c_flags_no_init@JK$0BB@Us_default_enum_string_resolver@@@@QBA_NXZ");
-//};
-
-//public: bool c_flags_no_init<long, unsigned long, 17, struct s_default_enum_string_resolver>::test(long) const
-//{
-//    mangled_ppc("?test@?$c_flags_no_init@JK$0BB@Us_default_enum_string_resolver@@@@QBA_NJ@Z");
-//};
-
-//public: void c_flags_no_init<long, unsigned long, 17, struct s_default_enum_string_resolver>::set(long, bool)
-//{
-//    mangled_ppc("?set@?$c_flags_no_init@JK$0BB@Us_default_enum_string_resolver@@@@QAAXJ_N@Z");
-//};
-
-//public: long c_flags_no_init<long, unsigned long, 17, struct s_default_enum_string_resolver>::count_set(void) const
-//{
-//    mangled_ppc("?count_set@?$c_flags_no_init@JK$0BB@Us_default_enum_string_resolver@@@@QBAJXZ");
-//};
-
-//public: bool c_flags_no_init<long, unsigned long, 17, struct s_default_enum_string_resolver>::valid(void) const
-//{
-//    mangled_ppc("?valid@?$c_flags_no_init@JK$0BB@Us_default_enum_string_resolver@@@@QBA_NXZ");
-//};
-
-//public: void c_flags_no_init<long, unsigned long, 17, struct s_default_enum_string_resolver>::set_really_unsafe(unsigned long)
-//{
-//    mangled_ppc("?set_really_unsafe@?$c_flags_no_init@JK$0BB@Us_default_enum_string_resolver@@@@QAAXK@Z");
-//};
-
-//public: c_flags<long, unsigned long, 17, struct s_default_enum_string_resolver>::c_flags<long, unsigned long, 17, struct s_default_enum_string_resolver>(void)
-//{
-//    mangled_ppc("??0?$c_flags@JK$0BB@Us_default_enum_string_resolver@@@@QAA@XZ");
-//};
-
-//public: void c_flags_no_init<long, unsigned long, 31, struct s_default_enum_string_resolver>::clear(void)
-//{
-//    mangled_ppc("?clear@?$c_flags_no_init@JK$0BP@Us_default_enum_string_resolver@@@@QAAXXZ");
-//};
-
-//public: bool c_flags_no_init<long, unsigned long, 31, struct s_default_enum_string_resolver>::is_clear(void) const
-//{
-//    mangled_ppc("?is_clear@?$c_flags_no_init@JK$0BP@Us_default_enum_string_resolver@@@@QBA_NXZ");
-//};
-
-//public: bool c_flags_no_init<long, unsigned long, 31, struct s_default_enum_string_resolver>::test(long) const
-//{
-//    mangled_ppc("?test@?$c_flags_no_init@JK$0BP@Us_default_enum_string_resolver@@@@QBA_NJ@Z");
-//};
-
-//public: void c_flags_no_init<long, unsigned long, 31, struct s_default_enum_string_resolver>::set(long, bool)
-//{
-//    mangled_ppc("?set@?$c_flags_no_init@JK$0BP@Us_default_enum_string_resolver@@@@QAAXJ_N@Z");
-//};
-
-//public: long c_flags_no_init<long, unsigned long, 31, struct s_default_enum_string_resolver>::count_set(void) const
-//{
-//    mangled_ppc("?count_set@?$c_flags_no_init@JK$0BP@Us_default_enum_string_resolver@@@@QBAJXZ");
-//};
-
-//public: bool c_flags_no_init<long, unsigned long, 31, struct s_default_enum_string_resolver>::valid(void) const
-//{
-//    mangled_ppc("?valid@?$c_flags_no_init@JK$0BP@Us_default_enum_string_resolver@@@@QBA_NXZ");
-//};
-
-//public: void c_flags_no_init<long, unsigned long, 31, struct s_default_enum_string_resolver>::set_really_unsafe(unsigned long)
-//{
-//    mangled_ppc("?set_really_unsafe@?$c_flags_no_init@JK$0BP@Us_default_enum_string_resolver@@@@QAAXK@Z");
-//};
-
-//public: c_flags<long, unsigned long, 31, struct s_default_enum_string_resolver>::c_flags<long, unsigned long, 31, struct s_default_enum_string_resolver>(void)
-//{
-//    mangled_ppc("??0?$c_flags@JK$0BP@Us_default_enum_string_resolver@@@@QAA@XZ");
-//};
-
-//public: void c_flags_no_init<long, unsigned long, 32, struct s_default_enum_string_resolver>::set_range(long, long, bool)
-//{
-//    mangled_ppc("?set_range@?$c_flags_no_init@JK$0CA@Us_default_enum_string_resolver@@@@QAAXJJ_N@Z");
-//};
-
-//public: bool c_flags_no_init<long, unsigned long, 32, struct s_default_enum_string_resolver>::operator==(class c_flags_no_init<long, unsigned long, 32, struct s_default_enum_string_resolver> const &) const
-//{
-//    mangled_ppc("??8?$c_flags_no_init@JK$0CA@Us_default_enum_string_resolver@@@@QBA_NABV0@@Z");
-//};
-
-//public: class c_flags_no_init<long, unsigned long, 32, struct s_default_enum_string_resolver> & c_flags_no_init<long, unsigned long, 32, struct s_default_enum_string_resolver>::operator<<=(long)
-//{
-//    mangled_ppc("??_3?$c_flags_no_init@JK$0CA@Us_default_enum_string_resolver@@@@QAAAAV0@J@Z");
-//};
-
-//public: class c_flags_no_init<long, unsigned long, 32, struct s_default_enum_string_resolver> & c_flags_no_init<long, unsigned long, 32, struct s_default_enum_string_resolver>::operator>>=(long)
-//{
-//    mangled_ppc("??_2?$c_flags_no_init@JK$0CA@Us_default_enum_string_resolver@@@@QAAAAV0@J@Z");
-//};
-
-//public: void c_flags_no_init<long, unsigned long, 32, struct s_default_enum_string_resolver>::set_really_unsafe(unsigned long)
-//{
-//    mangled_ppc("?set_really_unsafe@?$c_flags_no_init@JK$0CA@Us_default_enum_string_resolver@@@@QAAXK@Z");
-//};
-
-//public: void c_flags_no_init<__int64, unsigned __int64, 16, struct s_default_enum_string_resolver>::clear(void)
-//{
-//    mangled_ppc("?clear@?$c_flags_no_init@_J_K$0BA@Us_default_enum_string_resolver@@@@QAAXXZ");
-//};
-
-//public: bool c_flags_no_init<__int64, unsigned __int64, 16, struct s_default_enum_string_resolver>::is_clear(void) const
-//{
-//    mangled_ppc("?is_clear@?$c_flags_no_init@_J_K$0BA@Us_default_enum_string_resolver@@@@QBA_NXZ");
-//};
-
-//public: bool c_flags_no_init<__int64, unsigned __int64, 16, struct s_default_enum_string_resolver>::test(__int64) const
-//{
-//    mangled_ppc("?test@?$c_flags_no_init@_J_K$0BA@Us_default_enum_string_resolver@@@@QBA_N_J@Z");
-//};
-
-//public: void c_flags_no_init<__int64, unsigned __int64, 16, struct s_default_enum_string_resolver>::set(__int64, bool)
-//{
-//    mangled_ppc("?set@?$c_flags_no_init@_J_K$0BA@Us_default_enum_string_resolver@@@@QAAX_J_N@Z");
-//};
-
-//public: long c_flags_no_init<__int64, unsigned __int64, 16, struct s_default_enum_string_resolver>::count_set(void) const
-//{
-//    mangled_ppc("?count_set@?$c_flags_no_init@_J_K$0BA@Us_default_enum_string_resolver@@@@QBAJXZ");
-//};
-
-//public: bool c_flags_no_init<__int64, unsigned __int64, 16, struct s_default_enum_string_resolver>::valid(void) const
-//{
-//    mangled_ppc("?valid@?$c_flags_no_init@_J_K$0BA@Us_default_enum_string_resolver@@@@QBA_NXZ");
-//};
-
-//public: void c_flags_no_init<__int64, unsigned __int64, 16, struct s_default_enum_string_resolver>::set_really_unsafe(unsigned __int64)
-//{
-//    mangled_ppc("?set_really_unsafe@?$c_flags_no_init@_J_K$0BA@Us_default_enum_string_resolver@@@@QAAX_K@Z");
-//};
-
-//public: c_flags<__int64, unsigned __int64, 16, struct s_default_enum_string_resolver>::c_flags<__int64, unsigned __int64, 16, struct s_default_enum_string_resolver>(void)
-//{
-//    mangled_ppc("??0?$c_flags@_J_K$0BA@Us_default_enum_string_resolver@@@@QAA@XZ");
-//};
-
-//public: void c_flags_no_init<__int64, unsigned __int64, 17, struct s_default_enum_string_resolver>::clear(void)
-//{
-//    mangled_ppc("?clear@?$c_flags_no_init@_J_K$0BB@Us_default_enum_string_resolver@@@@QAAXXZ");
-//};
-
-//public: bool c_flags_no_init<__int64, unsigned __int64, 17, struct s_default_enum_string_resolver>::is_clear(void) const
-//{
-//    mangled_ppc("?is_clear@?$c_flags_no_init@_J_K$0BB@Us_default_enum_string_resolver@@@@QBA_NXZ");
-//};
-
-//public: bool c_flags_no_init<__int64, unsigned __int64, 17, struct s_default_enum_string_resolver>::test(__int64) const
-//{
-//    mangled_ppc("?test@?$c_flags_no_init@_J_K$0BB@Us_default_enum_string_resolver@@@@QBA_N_J@Z");
-//};
-
-//public: void c_flags_no_init<__int64, unsigned __int64, 17, struct s_default_enum_string_resolver>::set(__int64, bool)
-//{
-//    mangled_ppc("?set@?$c_flags_no_init@_J_K$0BB@Us_default_enum_string_resolver@@@@QAAX_J_N@Z");
-//};
-
-//public: long c_flags_no_init<__int64, unsigned __int64, 17, struct s_default_enum_string_resolver>::count_set(void) const
-//{
-//    mangled_ppc("?count_set@?$c_flags_no_init@_J_K$0BB@Us_default_enum_string_resolver@@@@QBAJXZ");
-//};
-
-//public: bool c_flags_no_init<__int64, unsigned __int64, 17, struct s_default_enum_string_resolver>::valid(void) const
-//{
-//    mangled_ppc("?valid@?$c_flags_no_init@_J_K$0BB@Us_default_enum_string_resolver@@@@QBA_NXZ");
-//};
-
-//public: void c_flags_no_init<__int64, unsigned __int64, 17, struct s_default_enum_string_resolver>::set_really_unsafe(unsigned __int64)
-//{
-//    mangled_ppc("?set_really_unsafe@?$c_flags_no_init@_J_K$0BB@Us_default_enum_string_resolver@@@@QAAX_K@Z");
-//};
-
-//public: c_flags<__int64, unsigned __int64, 17, struct s_default_enum_string_resolver>::c_flags<__int64, unsigned __int64, 17, struct s_default_enum_string_resolver>(void)
-//{
-//    mangled_ppc("??0?$c_flags@_J_K$0BB@Us_default_enum_string_resolver@@@@QAA@XZ");
-//};
-
-//public: void c_flags_no_init<__int64, unsigned __int64, 32, struct s_default_enum_string_resolver>::clear(void)
-//{
-//    mangled_ppc("?clear@?$c_flags_no_init@_J_K$0CA@Us_default_enum_string_resolver@@@@QAAXXZ");
-//};
-
-//public: bool c_flags_no_init<__int64, unsigned __int64, 32, struct s_default_enum_string_resolver>::is_clear(void) const
-//{
-//    mangled_ppc("?is_clear@?$c_flags_no_init@_J_K$0CA@Us_default_enum_string_resolver@@@@QBA_NXZ");
-//};
-
-//public: bool c_flags_no_init<__int64, unsigned __int64, 32, struct s_default_enum_string_resolver>::test(__int64) const
-//{
-//    mangled_ppc("?test@?$c_flags_no_init@_J_K$0CA@Us_default_enum_string_resolver@@@@QBA_N_J@Z");
-//};
-
-//public: void c_flags_no_init<__int64, unsigned __int64, 32, struct s_default_enum_string_resolver>::set(__int64, bool)
-//{
-//    mangled_ppc("?set@?$c_flags_no_init@_J_K$0CA@Us_default_enum_string_resolver@@@@QAAX_J_N@Z");
-//};
-
-//public: long c_flags_no_init<__int64, unsigned __int64, 32, struct s_default_enum_string_resolver>::count_set(void) const
-//{
-//    mangled_ppc("?count_set@?$c_flags_no_init@_J_K$0CA@Us_default_enum_string_resolver@@@@QBAJXZ");
-//};
-
-//public: bool c_flags_no_init<__int64, unsigned __int64, 32, struct s_default_enum_string_resolver>::valid(void) const
-//{
-//    mangled_ppc("?valid@?$c_flags_no_init@_J_K$0CA@Us_default_enum_string_resolver@@@@QBA_NXZ");
-//};
-
-//public: void c_flags_no_init<__int64, unsigned __int64, 32, struct s_default_enum_string_resolver>::set_really_unsafe(unsigned __int64)
-//{
-//    mangled_ppc("?set_really_unsafe@?$c_flags_no_init@_J_K$0CA@Us_default_enum_string_resolver@@@@QAAX_K@Z");
-//};
-
-//public: c_flags<__int64, unsigned __int64, 32, struct s_default_enum_string_resolver>::c_flags<__int64, unsigned __int64, 32, struct s_default_enum_string_resolver>(void)
-//{
-//    mangled_ppc("??0?$c_flags@_J_K$0CA@Us_default_enum_string_resolver@@@@QAA@XZ");
-//};
-
-//public: void c_flags_no_init<__int64, unsigned __int64, 33, struct s_default_enum_string_resolver>::clear(void)
-//{
-//    mangled_ppc("?clear@?$c_flags_no_init@_J_K$0CB@Us_default_enum_string_resolver@@@@QAAXXZ");
-//};
-
-//public: bool c_flags_no_init<__int64, unsigned __int64, 33, struct s_default_enum_string_resolver>::is_clear(void) const
-//{
-//    mangled_ppc("?is_clear@?$c_flags_no_init@_J_K$0CB@Us_default_enum_string_resolver@@@@QBA_NXZ");
-//};
-
-//public: bool c_flags_no_init<__int64, unsigned __int64, 33, struct s_default_enum_string_resolver>::test(__int64) const
-//{
-//    mangled_ppc("?test@?$c_flags_no_init@_J_K$0CB@Us_default_enum_string_resolver@@@@QBA_N_J@Z");
-//};
-
-//public: void c_flags_no_init<__int64, unsigned __int64, 33, struct s_default_enum_string_resolver>::set(__int64, bool)
-//{
-//    mangled_ppc("?set@?$c_flags_no_init@_J_K$0CB@Us_default_enum_string_resolver@@@@QAAX_J_N@Z");
-//};
-
-//public: long c_flags_no_init<__int64, unsigned __int64, 33, struct s_default_enum_string_resolver>::count_set(void) const
-//{
-//    mangled_ppc("?count_set@?$c_flags_no_init@_J_K$0CB@Us_default_enum_string_resolver@@@@QBAJXZ");
-//};
-
-//public: bool c_flags_no_init<__int64, unsigned __int64, 33, struct s_default_enum_string_resolver>::valid(void) const
-//{
-//    mangled_ppc("?valid@?$c_flags_no_init@_J_K$0CB@Us_default_enum_string_resolver@@@@QBA_NXZ");
-//};
-
-//public: void c_flags_no_init<__int64, unsigned __int64, 33, struct s_default_enum_string_resolver>::set_really_unsafe(unsigned __int64)
-//{
-//    mangled_ppc("?set_really_unsafe@?$c_flags_no_init@_J_K$0CB@Us_default_enum_string_resolver@@@@QAAX_K@Z");
-//};
-
-//public: c_flags<__int64, unsigned __int64, 33, struct s_default_enum_string_resolver>::c_flags<__int64, unsigned __int64, 33, struct s_default_enum_string_resolver>(void)
-//{
-//    mangled_ppc("??0?$c_flags@_J_K$0CB@Us_default_enum_string_resolver@@@@QAA@XZ");
-//};
-
-//public: void c_flags_no_init<__int64, unsigned __int64, 63, struct s_default_enum_string_resolver>::clear(void)
-//{
-//    mangled_ppc("?clear@?$c_flags_no_init@_J_K$0DP@Us_default_enum_string_resolver@@@@QAAXXZ");
-//};
-
-//public: bool c_flags_no_init<__int64, unsigned __int64, 63, struct s_default_enum_string_resolver>::is_clear(void) const
-//{
-//    mangled_ppc("?is_clear@?$c_flags_no_init@_J_K$0DP@Us_default_enum_string_resolver@@@@QBA_NXZ");
-//};
-
-//public: bool c_flags_no_init<__int64, unsigned __int64, 63, struct s_default_enum_string_resolver>::test(__int64) const
-//{
-//    mangled_ppc("?test@?$c_flags_no_init@_J_K$0DP@Us_default_enum_string_resolver@@@@QBA_N_J@Z");
-//};
-
-//public: void c_flags_no_init<__int64, unsigned __int64, 63, struct s_default_enum_string_resolver>::set(__int64, bool)
-//{
-//    mangled_ppc("?set@?$c_flags_no_init@_J_K$0DP@Us_default_enum_string_resolver@@@@QAAX_J_N@Z");
-//};
-
-//public: long c_flags_no_init<__int64, unsigned __int64, 63, struct s_default_enum_string_resolver>::count_set(void) const
-//{
-//    mangled_ppc("?count_set@?$c_flags_no_init@_J_K$0DP@Us_default_enum_string_resolver@@@@QBAJXZ");
-//};
-
-//public: bool c_flags_no_init<__int64, unsigned __int64, 63, struct s_default_enum_string_resolver>::valid(void) const
-//{
-//    mangled_ppc("?valid@?$c_flags_no_init@_J_K$0DP@Us_default_enum_string_resolver@@@@QBA_NXZ");
-//};
-
-//public: void c_flags_no_init<__int64, unsigned __int64, 63, struct s_default_enum_string_resolver>::set_really_unsafe(unsigned __int64)
-//{
-//    mangled_ppc("?set_really_unsafe@?$c_flags_no_init@_J_K$0DP@Us_default_enum_string_resolver@@@@QAAX_K@Z");
-//};
-
-//public: c_flags<__int64, unsigned __int64, 63, struct s_default_enum_string_resolver>::c_flags<__int64, unsigned __int64, 63, struct s_default_enum_string_resolver>(void)
-//{
-//    mangled_ppc("??0?$c_flags@_J_K$0DP@Us_default_enum_string_resolver@@@@QAA@XZ");
-//};
-
-//public: void c_flags_no_init<__int64, unsigned __int64, 64, struct s_default_enum_string_resolver>::clear(void)
-//{
-//    mangled_ppc("?clear@?$c_flags_no_init@_J_K$0EA@Us_default_enum_string_resolver@@@@QAAXXZ");
-//};
-
-//public: bool c_flags_no_init<__int64, unsigned __int64, 64, struct s_default_enum_string_resolver>::is_clear(void) const
-//{
-//    mangled_ppc("?is_clear@?$c_flags_no_init@_J_K$0EA@Us_default_enum_string_resolver@@@@QBA_NXZ");
-//};
-
-//public: bool c_flags_no_init<__int64, unsigned __int64, 64, struct s_default_enum_string_resolver>::test(__int64) const
-//{
-//    mangled_ppc("?test@?$c_flags_no_init@_J_K$0EA@Us_default_enum_string_resolver@@@@QBA_N_J@Z");
-//};
-
-//public: void c_flags_no_init<__int64, unsigned __int64, 64, struct s_default_enum_string_resolver>::set(__int64, bool)
-//{
-//    mangled_ppc("?set@?$c_flags_no_init@_J_K$0EA@Us_default_enum_string_resolver@@@@QAAX_J_N@Z");
-//};
-
-//public: long c_flags_no_init<__int64, unsigned __int64, 64, struct s_default_enum_string_resolver>::count_set(void) const
-//{
-//    mangled_ppc("?count_set@?$c_flags_no_init@_J_K$0EA@Us_default_enum_string_resolver@@@@QBAJXZ");
-//};
-
-//public: bool c_flags_no_init<__int64, unsigned __int64, 64, struct s_default_enum_string_resolver>::valid(void) const
-//{
-//    mangled_ppc("?valid@?$c_flags_no_init@_J_K$0EA@Us_default_enum_string_resolver@@@@QBA_NXZ");
-//};
-
-//public: void c_flags_no_init<__int64, unsigned __int64, 64, struct s_default_enum_string_resolver>::set_really_unsafe(unsigned __int64)
-//{
-//    mangled_ppc("?set_really_unsafe@?$c_flags_no_init@_J_K$0EA@Us_default_enum_string_resolver@@@@QAAX_K@Z");
-//};
-
-//public: c_flags<__int64, unsigned __int64, 64, struct s_default_enum_string_resolver>::c_flags<__int64, unsigned __int64, 64, struct s_default_enum_string_resolver>(void)
-//{
-//    mangled_ppc("??0?$c_flags@_J_K$0EA@Us_default_enum_string_resolver@@@@QAA@XZ");
-//};
-
-//public: void c_flags_no_init<long, unsigned __int64, 48, struct s_default_enum_string_resolver>::clear(void)
-//{
-//    mangled_ppc("?clear@?$c_flags_no_init@J_K$0DA@Us_default_enum_string_resolver@@@@QAAXXZ");
-//};
-
-//public: void c_flags_no_init<long, unsigned __int64, 48, struct s_default_enum_string_resolver>::set_range(long, long, bool)
-//{
-//    mangled_ppc("?set_range@?$c_flags_no_init@J_K$0DA@Us_default_enum_string_resolver@@@@QAAXJJ_N@Z");
-//};
-
-//public: bool c_flags_no_init<long, unsigned __int64, 48, struct s_default_enum_string_resolver>::operator==(class c_flags_no_init<long, unsigned __int64, 48, struct s_default_enum_string_resolver> const &) const
-//{
-//    mangled_ppc("??8?$c_flags_no_init@J_K$0DA@Us_default_enum_string_resolver@@@@QBA_NABV0@@Z");
-//};
-
-//public: class c_flags_no_init<long, unsigned __int64, 48, struct s_default_enum_string_resolver> & c_flags_no_init<long, unsigned __int64, 48, struct s_default_enum_string_resolver>::operator<<=(long)
-//{
-//    mangled_ppc("??_3?$c_flags_no_init@J_K$0DA@Us_default_enum_string_resolver@@@@QAAAAV0@J@Z");
-//};
-
-//public: class c_flags_no_init<long, unsigned __int64, 48, struct s_default_enum_string_resolver> & c_flags_no_init<long, unsigned __int64, 48, struct s_default_enum_string_resolver>::operator>>=(long)
-//{
-//    mangled_ppc("??_2?$c_flags_no_init@J_K$0DA@Us_default_enum_string_resolver@@@@QAAAAV0@J@Z");
-//};
-
-//public: c_flags<long, unsigned __int64, 48, struct s_default_enum_string_resolver>::c_flags<long, unsigned __int64, 48, struct s_default_enum_string_resolver>(void)
-//{
-//    mangled_ppc("??0?$c_flags@J_K$0DA@Us_default_enum_string_resolver@@@@QAA@XZ");
-//};
-
-//public: class c_flags_no_init<long, unsigned __int64, 64, struct s_default_enum_string_resolver> & c_flags_no_init<long, unsigned __int64, 64, struct s_default_enum_string_resolver>::operator>>=(long)
-//{
-//    mangled_ppc("??_2?$c_flags_no_init@J_K$0EA@Us_default_enum_string_resolver@@@@QAAAAV0@J@Z");
-//};
-
-//public: void c_big_flags_typed_no_init<long, 32>::set_range(long, long, bool)
-//{
-//    mangled_ppc("?set_range@?$c_big_flags_typed_no_init@J$0CA@@@QAAXJJ_N@Z");
-//};
-
-//public: bool c_big_flags_typed_no_init<long, 32>::operator==(class c_big_flags_typed_no_init<long, 32> const &) const
-//{
-//    mangled_ppc("??8?$c_big_flags_typed_no_init@J$0CA@@@QBA_NABV0@@Z");
-//};
-
-//public: class c_big_flags_typed_no_init<long, 32> & c_big_flags_typed_no_init<long, 32>::operator<<=(long)
-//{
-//    mangled_ppc("??_3?$c_big_flags_typed_no_init@J$0CA@@@QAAAAV0@J@Z");
-//};
-
-//public: class c_big_flags_typed_no_init<long, 32> & c_big_flags_typed_no_init<long, 32>::operator>>=(long)
-//{
-//    mangled_ppc("??_2?$c_big_flags_typed_no_init@J$0CA@@@QAAAAV0@J@Z");
-//};
-
-//public: void c_big_flags_typed_no_init<long, 48>::clear(void)
-//{
-//    mangled_ppc("?clear@?$c_big_flags_typed_no_init@J$0DA@@@QAAXXZ");
-//};
-
-//public: void c_big_flags_typed_no_init<long, 48>::set_range(long, long, bool)
-//{
-//    mangled_ppc("?set_range@?$c_big_flags_typed_no_init@J$0DA@@@QAAXJJ_N@Z");
-//};
-
-//public: bool c_big_flags_typed_no_init<long, 48>::operator==(class c_big_flags_typed_no_init<long, 48> const &) const
-//{
-//    mangled_ppc("??8?$c_big_flags_typed_no_init@J$0DA@@@QBA_NABV0@@Z");
-//};
-
-//public: class c_big_flags_typed_no_init<long, 48> & c_big_flags_typed_no_init<long, 48>::operator<<=(long)
-//{
-//    mangled_ppc("??_3?$c_big_flags_typed_no_init@J$0DA@@@QAAAAV0@J@Z");
-//};
-
-//public: class c_big_flags_typed_no_init<long, 48> & c_big_flags_typed_no_init<long, 48>::operator>>=(long)
-//{
-//    mangled_ppc("??_2?$c_big_flags_typed_no_init@J$0DA@@@QAAAAV0@J@Z");
-//};
-
-//public: c_big_flags_typed<long, 48>::c_big_flags_typed<long, 48>(void)
-//{
-//    mangled_ppc("??0?$c_big_flags_typed@J$0DA@@@QAA@XZ");
-//};
-
-//public: bool c_big_flags_typed_no_init<long, 64>::operator==(class c_big_flags_typed_no_init<long, 64> const &) const
-//{
-//    mangled_ppc("??8?$c_big_flags_typed_no_init@J$0EA@@@QBA_NABV0@@Z");
-//};
-
-//public: class c_big_flags_typed_no_init<long, 64> & c_big_flags_typed_no_init<long, 64>::operator>>=(long)
-//{
-//    mangled_ppc("??_2?$c_big_flags_typed_no_init@J$0EA@@@QAAAAV0@J@Z");
-//};
-
-//public: void c_big_flags_typed_no_init<long, 1000>::clear(void)
-//{
-//    mangled_ppc("?clear@?$c_big_flags_typed_no_init@J$0DOI@@@QAAXXZ");
-//};
-
-//public: void c_big_flags_typed_no_init<long, 1000>::set_range(long, long, bool)
-//{
-//    mangled_ppc("?set_range@?$c_big_flags_typed_no_init@J$0DOI@@@QAAXJJ_N@Z");
-//};
-
-//public: bool c_big_flags_typed_no_init<long, 1000>::operator==(class c_big_flags_typed_no_init<long, 1000> const &) const
-//{
-//    mangled_ppc("??8?$c_big_flags_typed_no_init@J$0DOI@@@QBA_NABV0@@Z");
-//};
-
-//public: class c_big_flags_typed_no_init<long, 1000> & c_big_flags_typed_no_init<long, 1000>::operator<<=(long)
-//{
-//    mangled_ppc("??_3?$c_big_flags_typed_no_init@J$0DOI@@@QAAAAV0@J@Z");
-//};
-
-//public: class c_big_flags_typed_no_init<long, 1000> & c_big_flags_typed_no_init<long, 1000>::operator>>=(long)
-//{
-//    mangled_ppc("??_2?$c_big_flags_typed_no_init@J$0DOI@@@QAAAAV0@J@Z");
-//};
-
-//public: c_big_flags_typed<long, 1000>::c_big_flags_typed<long, 1000>(void)
-//{
-//    mangled_ppc("??0?$c_big_flags_typed@J$0DOI@@@QAA@XZ");
-//};
-
-//public: static bool c_flags_no_init<long, unsigned long, 7, struct s_default_enum_string_resolver>::valid_bit(long)
-//{
-//    mangled_ppc("?valid_bit@?$c_flags_no_init@JK$06Us_default_enum_string_resolver@@@@SA_NJ@Z");
-//};
-
-//private: static unsigned long c_flags_no_init<long, unsigned long, 7, struct s_default_enum_string_resolver>::flag_size_type(long)
-//{
-//    mangled_ppc("?flag_size_type@?$c_flags_no_init@JK$06Us_default_enum_string_resolver@@@@CAKJ@Z");
-//};
-
-//private: static unsigned long c_flags_no_init<long, unsigned long, 7, struct s_default_enum_string_resolver>::make_mask_with_all_valid_bits_on_size_type(void)
-//{
-//    mangled_ppc("?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@JK$06Us_default_enum_string_resolver@@@@CAKXZ");
-//};
-
-//public: static bool c_flags_no_init<long, unsigned long, 8, struct s_default_enum_string_resolver>::valid_bit(long)
-//{
-//    mangled_ppc("?valid_bit@?$c_flags_no_init@JK$07Us_default_enum_string_resolver@@@@SA_NJ@Z");
-//};
-
-//private: static unsigned long c_flags_no_init<long, unsigned long, 8, struct s_default_enum_string_resolver>::flag_size_type(long)
-//{
-//    mangled_ppc("?flag_size_type@?$c_flags_no_init@JK$07Us_default_enum_string_resolver@@@@CAKJ@Z");
-//};
-
-//private: static unsigned long c_flags_no_init<long, unsigned long, 8, struct s_default_enum_string_resolver>::make_mask_with_all_valid_bits_on_size_type(void)
-//{
-//    mangled_ppc("?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@JK$07Us_default_enum_string_resolver@@@@CAKXZ");
-//};
-
-//public: static bool c_flags_no_init<long, unsigned long, 9, struct s_default_enum_string_resolver>::valid_bit(long)
-//{
-//    mangled_ppc("?valid_bit@?$c_flags_no_init@JK$08Us_default_enum_string_resolver@@@@SA_NJ@Z");
-//};
-
-//private: static unsigned long c_flags_no_init<long, unsigned long, 9, struct s_default_enum_string_resolver>::flag_size_type(long)
-//{
-//    mangled_ppc("?flag_size_type@?$c_flags_no_init@JK$08Us_default_enum_string_resolver@@@@CAKJ@Z");
-//};
-
-//private: static unsigned long c_flags_no_init<long, unsigned long, 9, struct s_default_enum_string_resolver>::make_mask_with_all_valid_bits_on_size_type(void)
-//{
-//    mangled_ppc("?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@JK$08Us_default_enum_string_resolver@@@@CAKXZ");
-//};
-
-//public: static bool c_flags_no_init<long, unsigned long, 17, struct s_default_enum_string_resolver>::valid_bit(long)
-//{
-//    mangled_ppc("?valid_bit@?$c_flags_no_init@JK$0BB@Us_default_enum_string_resolver@@@@SA_NJ@Z");
-//};
-
-//private: static unsigned long c_flags_no_init<long, unsigned long, 17, struct s_default_enum_string_resolver>::flag_size_type(long)
-//{
-//    mangled_ppc("?flag_size_type@?$c_flags_no_init@JK$0BB@Us_default_enum_string_resolver@@@@CAKJ@Z");
-//};
-
-//private: static unsigned long c_flags_no_init<long, unsigned long, 17, struct s_default_enum_string_resolver>::make_mask_with_all_valid_bits_on_size_type(void)
-//{
-//    mangled_ppc("?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@JK$0BB@Us_default_enum_string_resolver@@@@CAKXZ");
-//};
-
-//public: static bool c_flags_no_init<long, unsigned long, 31, struct s_default_enum_string_resolver>::valid_bit(long)
-//{
-//    mangled_ppc("?valid_bit@?$c_flags_no_init@JK$0BP@Us_default_enum_string_resolver@@@@SA_NJ@Z");
-//};
-
-//private: static unsigned long c_flags_no_init<long, unsigned long, 31, struct s_default_enum_string_resolver>::flag_size_type(long)
-//{
-//    mangled_ppc("?flag_size_type@?$c_flags_no_init@JK$0BP@Us_default_enum_string_resolver@@@@CAKJ@Z");
-//};
-
-//private: static unsigned long c_flags_no_init<long, unsigned long, 31, struct s_default_enum_string_resolver>::make_mask_with_all_valid_bits_on_size_type(void)
-//{
-//    mangled_ppc("?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@JK$0BP@Us_default_enum_string_resolver@@@@CAKXZ");
-//};
-
-//public: class c_flags_no_init<long, unsigned long, 32, struct s_default_enum_string_resolver> c_flags_no_init<long, unsigned long, 32, struct s_default_enum_string_resolver>::operator~(void) const
-//{
-//    mangled_ppc("??S?$c_flags_no_init@JK$0CA@Us_default_enum_string_resolver@@@@QBA?AV0@XZ");
-//};
-
-//public: class c_flags_no_init<long, unsigned long, 32, struct s_default_enum_string_resolver> & c_flags_no_init<long, unsigned long, 32, struct s_default_enum_string_resolver>::operator&=(class c_flags_no_init<long, unsigned long, 32, struct s_default_enum_string_resolver> const &)
-//{
-//    mangled_ppc("??_4?$c_flags_no_init@JK$0CA@Us_default_enum_string_resolver@@@@QAAAAV0@ABV0@@Z");
-//};
-
-//public: class c_flags_no_init<long, unsigned long, 32, struct s_default_enum_string_resolver> & c_flags_no_init<long, unsigned long, 32, struct s_default_enum_string_resolver>::operator|=(class c_flags_no_init<long, unsigned long, 32, struct s_default_enum_string_resolver> const &)
-//{
-//    mangled_ppc("??_5?$c_flags_no_init@JK$0CA@Us_default_enum_string_resolver@@@@QAAAAV0@ABV0@@Z");
-//};
-
-//public: static bool c_flags_no_init<__int64, unsigned __int64, 16, struct s_default_enum_string_resolver>::valid_bit(__int64)
-//{
-//    mangled_ppc("?valid_bit@?$c_flags_no_init@_J_K$0BA@Us_default_enum_string_resolver@@@@SA_N_J@Z");
-//};
-
-//private: static unsigned __int64 c_flags_no_init<__int64, unsigned __int64, 16, struct s_default_enum_string_resolver>::flag_size_type(__int64)
-//{
-//    mangled_ppc("?flag_size_type@?$c_flags_no_init@_J_K$0BA@Us_default_enum_string_resolver@@@@CA_K_J@Z");
-//};
-
-//private: static unsigned __int64 c_flags_no_init<__int64, unsigned __int64, 16, struct s_default_enum_string_resolver>::make_mask_with_all_valid_bits_on_size_type(void)
-//{
-//    mangled_ppc("?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@_J_K$0BA@Us_default_enum_string_resolver@@@@CA_KXZ");
-//};
-
-//public: static bool c_flags_no_init<__int64, unsigned __int64, 17, struct s_default_enum_string_resolver>::valid_bit(__int64)
-//{
-//    mangled_ppc("?valid_bit@?$c_flags_no_init@_J_K$0BB@Us_default_enum_string_resolver@@@@SA_N_J@Z");
-//};
-
-//private: static unsigned __int64 c_flags_no_init<__int64, unsigned __int64, 17, struct s_default_enum_string_resolver>::flag_size_type(__int64)
-//{
-//    mangled_ppc("?flag_size_type@?$c_flags_no_init@_J_K$0BB@Us_default_enum_string_resolver@@@@CA_K_J@Z");
-//};
-
-//private: static unsigned __int64 c_flags_no_init<__int64, unsigned __int64, 17, struct s_default_enum_string_resolver>::make_mask_with_all_valid_bits_on_size_type(void)
-//{
-//    mangled_ppc("?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@_J_K$0BB@Us_default_enum_string_resolver@@@@CA_KXZ");
-//};
-
-//public: static bool c_flags_no_init<__int64, unsigned __int64, 32, struct s_default_enum_string_resolver>::valid_bit(__int64)
-//{
-//    mangled_ppc("?valid_bit@?$c_flags_no_init@_J_K$0CA@Us_default_enum_string_resolver@@@@SA_N_J@Z");
-//};
-
-//private: static unsigned __int64 c_flags_no_init<__int64, unsigned __int64, 32, struct s_default_enum_string_resolver>::flag_size_type(__int64)
-//{
-//    mangled_ppc("?flag_size_type@?$c_flags_no_init@_J_K$0CA@Us_default_enum_string_resolver@@@@CA_K_J@Z");
-//};
-
-//private: static unsigned __int64 c_flags_no_init<__int64, unsigned __int64, 32, struct s_default_enum_string_resolver>::make_mask_with_all_valid_bits_on_size_type(void)
-//{
-//    mangled_ppc("?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@_J_K$0CA@Us_default_enum_string_resolver@@@@CA_KXZ");
-//};
-
-//public: static bool c_flags_no_init<__int64, unsigned __int64, 33, struct s_default_enum_string_resolver>::valid_bit(__int64)
-//{
-//    mangled_ppc("?valid_bit@?$c_flags_no_init@_J_K$0CB@Us_default_enum_string_resolver@@@@SA_N_J@Z");
-//};
-
-//private: static unsigned __int64 c_flags_no_init<__int64, unsigned __int64, 33, struct s_default_enum_string_resolver>::flag_size_type(__int64)
-//{
-//    mangled_ppc("?flag_size_type@?$c_flags_no_init@_J_K$0CB@Us_default_enum_string_resolver@@@@CA_K_J@Z");
-//};
-
-//private: static unsigned __int64 c_flags_no_init<__int64, unsigned __int64, 33, struct s_default_enum_string_resolver>::make_mask_with_all_valid_bits_on_size_type(void)
-//{
-//    mangled_ppc("?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@_J_K$0CB@Us_default_enum_string_resolver@@@@CA_KXZ");
-//};
-
-//public: static bool c_flags_no_init<__int64, unsigned __int64, 63, struct s_default_enum_string_resolver>::valid_bit(__int64)
-//{
-//    mangled_ppc("?valid_bit@?$c_flags_no_init@_J_K$0DP@Us_default_enum_string_resolver@@@@SA_N_J@Z");
-//};
-
-//private: static unsigned __int64 c_flags_no_init<__int64, unsigned __int64, 63, struct s_default_enum_string_resolver>::flag_size_type(__int64)
-//{
-//    mangled_ppc("?flag_size_type@?$c_flags_no_init@_J_K$0DP@Us_default_enum_string_resolver@@@@CA_K_J@Z");
-//};
-
-//private: static unsigned __int64 c_flags_no_init<__int64, unsigned __int64, 63, struct s_default_enum_string_resolver>::make_mask_with_all_valid_bits_on_size_type(void)
-//{
-//    mangled_ppc("?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@_J_K$0DP@Us_default_enum_string_resolver@@@@CA_KXZ");
-//};
-
-//public: static bool c_flags_no_init<__int64, unsigned __int64, 64, struct s_default_enum_string_resolver>::valid_bit(__int64)
-//{
-//    mangled_ppc("?valid_bit@?$c_flags_no_init@_J_K$0EA@Us_default_enum_string_resolver@@@@SA_N_J@Z");
-//};
-
-//private: static unsigned __int64 c_flags_no_init<__int64, unsigned __int64, 64, struct s_default_enum_string_resolver>::flag_size_type(__int64)
-//{
-//    mangled_ppc("?flag_size_type@?$c_flags_no_init@_J_K$0EA@Us_default_enum_string_resolver@@@@CA_K_J@Z");
-//};
-
-//private: static unsigned __int64 c_flags_no_init<__int64, unsigned __int64, 64, struct s_default_enum_string_resolver>::make_mask_with_all_valid_bits_on_size_type(void)
-//{
-//    mangled_ppc("?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@_J_K$0EA@Us_default_enum_string_resolver@@@@CA_KXZ");
-//};
-
-//public: bool c_flags_no_init<long, unsigned __int64, 48, struct s_default_enum_string_resolver>::is_clear(void) const
-//{
-//    mangled_ppc("?is_clear@?$c_flags_no_init@J_K$0DA@Us_default_enum_string_resolver@@@@QBA_NXZ");
-//};
-
-//public: class c_flags_no_init<long, unsigned __int64, 48, struct s_default_enum_string_resolver> c_flags_no_init<long, unsigned __int64, 48, struct s_default_enum_string_resolver>::operator~(void) const
-//{
-//    mangled_ppc("??S?$c_flags_no_init@J_K$0DA@Us_default_enum_string_resolver@@@@QBA?AV0@XZ");
-//};
-
-//public: class c_flags_no_init<long, unsigned __int64, 48, struct s_default_enum_string_resolver> & c_flags_no_init<long, unsigned __int64, 48, struct s_default_enum_string_resolver>::operator&=(class c_flags_no_init<long, unsigned __int64, 48, struct s_default_enum_string_resolver> const &)
-//{
-//    mangled_ppc("??_4?$c_flags_no_init@J_K$0DA@Us_default_enum_string_resolver@@@@QAAAAV0@ABV0@@Z");
-//};
-
-//public: class c_flags_no_init<long, unsigned __int64, 48, struct s_default_enum_string_resolver> & c_flags_no_init<long, unsigned __int64, 48, struct s_default_enum_string_resolver>::operator|=(class c_flags_no_init<long, unsigned __int64, 48, struct s_default_enum_string_resolver> const &)
-//{
-//    mangled_ppc("??_5?$c_flags_no_init@J_K$0DA@Us_default_enum_string_resolver@@@@QAAAAV0@ABV0@@Z");
-//};
-
-//public: static class c_flags_no_init<long, unsigned __int64, 48, struct s_default_enum_string_resolver> c_flags_no_init<long, unsigned __int64, 48, struct s_default_enum_string_resolver>::make_mask_from_range(long, long)
-//{
-//    mangled_ppc("?make_mask_from_range@?$c_flags_no_init@J_K$0DA@Us_default_enum_string_resolver@@@@SA?AV1@JJ@Z");
-//};
-
-//public: static bool c_flags_no_init<long, unsigned __int64, 48, struct s_default_enum_string_resolver>::valid_bit(long)
-//{
-//    mangled_ppc("?valid_bit@?$c_flags_no_init@J_K$0DA@Us_default_enum_string_resolver@@@@SA_NJ@Z");
-//};
-
-//public: bool c_flags_no_init<long, unsigned __int64, 48, struct s_default_enum_string_resolver>::valid(void) const
-//{
-//    mangled_ppc("?valid@?$c_flags_no_init@J_K$0DA@Us_default_enum_string_resolver@@@@QBA_NXZ");
-//};
-
-//private: static unsigned __int64 c_flags_no_init<long, unsigned __int64, 48, struct s_default_enum_string_resolver>::make_mask_with_all_valid_bits_on_size_type(void)
-//{
-//    mangled_ppc("?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@J_K$0DA@Us_default_enum_string_resolver@@@@CA_KXZ");
-//};
-
-//protected: void c_big_flags_typed_no_init<long, 32>::make_valid(void)
-//{
-//    mangled_ppc("?make_valid@?$c_big_flags_typed_no_init@J$0CA@@@IAAXXZ");
-//};
-
-//protected: static unsigned long c_big_flags_typed_no_init<long, 32>::get_mask_of_first_slice_of_chunk_inclusive(long)
-//{
-//    mangled_ppc("?get_mask_of_first_slice_of_chunk_inclusive@?$c_big_flags_typed_no_init@J$0CA@@@KAKJ@Z");
-//};
-
-//public: bool c_big_flags_typed_no_init<long, 48>::is_clear(void) const
-//{
-//    mangled_ppc("?is_clear@?$c_big_flags_typed_no_init@J$0DA@@@QBA_NXZ");
-//};
-
-//public: static bool c_big_flags_typed_no_init<long, 48>::valid_bit(long)
-//{
-//    mangled_ppc("?valid_bit@?$c_big_flags_typed_no_init@J$0DA@@@SA_NJ@Z");
-//};
-
-//public: bool c_big_flags_typed_no_init<long, 48>::valid(void) const
-//{
-//    mangled_ppc("?valid@?$c_big_flags_typed_no_init@J$0DA@@@QBA_NXZ");
-//};
-
-//protected: static long c_big_flags_typed_no_init<long, 48>::bit_index_to_flag_chunk_index(long)
-//{
-//    mangled_ppc("?bit_index_to_flag_chunk_index@?$c_big_flags_typed_no_init@J$0DA@@@KAJJ@Z");
-//};
-
-//protected: void c_big_flags_typed_no_init<long, 48>::make_valid(void)
-//{
-//    mangled_ppc("?make_valid@?$c_big_flags_typed_no_init@J$0DA@@@IAAXXZ");
-//};
-
-//protected: static unsigned long c_big_flags_typed_no_init<long, 48>::get_mask_of_first_slice_of_chunk_inclusive(long)
-//{
-//    mangled_ppc("?get_mask_of_first_slice_of_chunk_inclusive@?$c_big_flags_typed_no_init@J$0DA@@@KAKJ@Z");
-//};
-
-//protected: static unsigned long c_big_flags_typed_no_init<long, 48>::get_mask_of_second_slice_of_chunk_inclusive(long)
-//{
-//    mangled_ppc("?get_mask_of_second_slice_of_chunk_inclusive@?$c_big_flags_typed_no_init@J$0DA@@@KAKJ@Z");
-//};
-
-//public: bool c_big_flags_typed_no_init<long, 1000>::is_clear(void) const
-//{
-//    mangled_ppc("?is_clear@?$c_big_flags_typed_no_init@J$0DOI@@@QBA_NXZ");
-//};
-
-//public: static bool c_big_flags_typed_no_init<long, 1000>::valid_bit(long)
-//{
-//    mangled_ppc("?valid_bit@?$c_big_flags_typed_no_init@J$0DOI@@@SA_NJ@Z");
-//};
-
-//public: bool c_big_flags_typed_no_init<long, 1000>::valid(void) const
-//{
-//    mangled_ppc("?valid@?$c_big_flags_typed_no_init@J$0DOI@@@QBA_NXZ");
-//};
-
-//protected: static long c_big_flags_typed_no_init<long, 1000>::bit_index_to_flag_chunk_index(long)
-//{
-//    mangled_ppc("?bit_index_to_flag_chunk_index@?$c_big_flags_typed_no_init@J$0DOI@@@KAJJ@Z");
-//};
-
-//protected: void c_big_flags_typed_no_init<long, 1000>::make_valid(void)
-//{
-//    mangled_ppc("?make_valid@?$c_big_flags_typed_no_init@J$0DOI@@@IAAXXZ");
-//};
-
-//protected: static unsigned long c_big_flags_typed_no_init<long, 1000>::get_mask_of_first_slice_of_chunk_inclusive(long)
-//{
-//    mangled_ppc("?get_mask_of_first_slice_of_chunk_inclusive@?$c_big_flags_typed_no_init@J$0DOI@@@KAKJ@Z");
-//};
-
-//protected: static unsigned long c_big_flags_typed_no_init<long, 1000>::get_mask_of_second_slice_of_chunk_inclusive(long)
-//{
-//    mangled_ppc("?get_mask_of_second_slice_of_chunk_inclusive@?$c_big_flags_typed_no_init@J$0DOI@@@KAKJ@Z");
-//};
-
-//private: static unsigned long c_flags_no_init<long, unsigned long, 7, struct s_default_enum_string_resolver>::make_N_bit_mask_size_type(long)
-//{
-//    mangled_ppc("?make_N_bit_mask_size_type@?$c_flags_no_init@JK$06Us_default_enum_string_resolver@@@@CAKJ@Z");
-//};
-
-//private: static unsigned long c_flags_no_init<long, unsigned long, 8, struct s_default_enum_string_resolver>::make_N_bit_mask_size_type(long)
-//{
-//    mangled_ppc("?make_N_bit_mask_size_type@?$c_flags_no_init@JK$07Us_default_enum_string_resolver@@@@CAKJ@Z");
-//};
-
-//private: static unsigned long c_flags_no_init<long, unsigned long, 9, struct s_default_enum_string_resolver>::make_N_bit_mask_size_type(long)
-//{
-//    mangled_ppc("?make_N_bit_mask_size_type@?$c_flags_no_init@JK$08Us_default_enum_string_resolver@@@@CAKJ@Z");
-//};
-
-//private: static unsigned long c_flags_no_init<long, unsigned long, 17, struct s_default_enum_string_resolver>::make_N_bit_mask_size_type(long)
-//{
-//    mangled_ppc("?make_N_bit_mask_size_type@?$c_flags_no_init@JK$0BB@Us_default_enum_string_resolver@@@@CAKJ@Z");
-//};
-
-//private: static unsigned long c_flags_no_init<long, unsigned long, 31, struct s_default_enum_string_resolver>::make_N_bit_mask_size_type(long)
-//{
-//    mangled_ppc("?make_N_bit_mask_size_type@?$c_flags_no_init@JK$0BP@Us_default_enum_string_resolver@@@@CAKJ@Z");
-//};
-
-//private: static unsigned __int64 c_flags_no_init<__int64, unsigned __int64, 16, struct s_default_enum_string_resolver>::make_N_bit_mask_size_type(__int64)
-//{
-//    mangled_ppc("?make_N_bit_mask_size_type@?$c_flags_no_init@_J_K$0BA@Us_default_enum_string_resolver@@@@CA_K_J@Z");
-//};
-
-//private: static unsigned __int64 c_flags_no_init<__int64, unsigned __int64, 17, struct s_default_enum_string_resolver>::make_N_bit_mask_size_type(__int64)
-//{
-//    mangled_ppc("?make_N_bit_mask_size_type@?$c_flags_no_init@_J_K$0BB@Us_default_enum_string_resolver@@@@CA_K_J@Z");
-//};
-
-//private: static unsigned __int64 c_flags_no_init<__int64, unsigned __int64, 32, struct s_default_enum_string_resolver>::make_N_bit_mask_size_type(__int64)
-//{
-//    mangled_ppc("?make_N_bit_mask_size_type@?$c_flags_no_init@_J_K$0CA@Us_default_enum_string_resolver@@@@CA_K_J@Z");
-//};
-
-//private: static unsigned __int64 c_flags_no_init<__int64, unsigned __int64, 33, struct s_default_enum_string_resolver>::make_N_bit_mask_size_type(__int64)
-//{
-//    mangled_ppc("?make_N_bit_mask_size_type@?$c_flags_no_init@_J_K$0CB@Us_default_enum_string_resolver@@@@CA_K_J@Z");
-//};
-
-//private: static unsigned __int64 c_flags_no_init<__int64, unsigned __int64, 63, struct s_default_enum_string_resolver>::make_N_bit_mask_size_type(__int64)
-//{
-//    mangled_ppc("?make_N_bit_mask_size_type@?$c_flags_no_init@_J_K$0DP@Us_default_enum_string_resolver@@@@CA_K_J@Z");
-//};
-
-//private: static unsigned __int64 c_flags_no_init<__int64, unsigned __int64, 64, struct s_default_enum_string_resolver>::make_N_bit_mask_size_type(__int64)
-//{
-//    mangled_ppc("?make_N_bit_mask_size_type@?$c_flags_no_init@_J_K$0EA@Us_default_enum_string_resolver@@@@CA_K_J@Z");
-//};
-
-//public: void c_flags_no_init<long, unsigned __int64, 48, struct s_default_enum_string_resolver>::set_unsafe(unsigned __int64)
-//{
-//    mangled_ppc("?set_unsafe@?$c_flags_no_init@J_K$0DA@Us_default_enum_string_resolver@@@@QAAX_K@Z");
-//};
-
-//private: static unsigned __int64 c_flags_no_init<long, unsigned __int64, 48, struct s_default_enum_string_resolver>::make_N_bit_mask_size_type(long)
-//{
-//    mangled_ppc("?make_N_bit_mask_size_type@?$c_flags_no_init@J_K$0DA@Us_default_enum_string_resolver@@@@CA_KJ@Z");
-//};
-
-//protected: static long c_big_flags_typed_no_init<long, 48>::flag_chunk_index_to_bit_index(long)
-//{
-//    mangled_ppc("?flag_chunk_index_to_bit_index@?$c_big_flags_typed_no_init@J$0DA@@@KAJJ@Z");
-//};
-
-//protected: static unsigned long c_big_flags_typed_no_init<long, 48>::get_valid_mask_of_last_chunk(void)
-//{
-//    mangled_ppc("?get_valid_mask_of_last_chunk@?$c_big_flags_typed_no_init@J$0DA@@@KAKXZ");
-//};
-
-//protected: static long c_big_flags_typed_no_init<long, 1000>::flag_chunk_index_to_bit_index(long)
-//{
-//    mangled_ppc("?flag_chunk_index_to_bit_index@?$c_big_flags_typed_no_init@J$0DOI@@@KAJJ@Z");
-//};
-
-//protected: static unsigned long c_big_flags_typed_no_init<long, 1000>::get_valid_mask_of_last_chunk(void)
-//{
-//    mangled_ppc("?get_valid_mask_of_last_chunk@?$c_big_flags_typed_no_init@J$0DOI@@@KAKXZ");
-//};
-
-//protected: static unsigned long c_big_flags_typed_no_init<long, 48>::get_mask_of_first_slice_of_chunk_exclusive(long)
-//{
-//    mangled_ppc("?get_mask_of_first_slice_of_chunk_exclusive@?$c_big_flags_typed_no_init@J$0DA@@@KAKJ@Z");
-//};
-
-//protected: static unsigned long c_big_flags_typed_no_init<long, 1000>::get_mask_of_first_slice_of_chunk_exclusive(long)
-//{
-//    mangled_ppc("?get_mask_of_first_slice_of_chunk_exclusive@?$c_big_flags_typed_no_init@J$0DOI@@@KAKJ@Z");
-//};
-

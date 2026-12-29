@@ -1,0 +1,206 @@
+{
+  "cluster": "game_heat",
+  "description": "source/omaha/game/game_heat.cpp (28 functions, 3,776B .text)",
+  "tus": [
+    "src/source/omaha/game/game_heat.cpp"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "__tls_set_g_game_heat_globals_allocator",
+      "symbol": "?__tls_set_g_game_heat_globals_allocator@@YAXPAX@Z",
+      "rva": "0x83432490",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/game/game_heat.cpp"
+    },
+    {
+      "name": "player_heat_get",
+      "symbol": "?player_heat_get@@YAPAUs_game_heat_player_globals@@J@Z",
+      "rva": "0x834324A8",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/game/game_heat.cpp"
+    },
+    {
+      "name": "game_heat_initialize",
+      "symbol": "?game_heat_initialize@@YAXXZ",
+      "rva": "0x83432538",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/game/game_heat.cpp"
+    },
+    {
+      "name": "game_heat_dispose",
+      "symbol": "?game_heat_dispose@@YAXXZ",
+      "rva": "0x834325F0",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/game/game_heat.cpp"
+    },
+    {
+      "name": "game_heat_initialize_for_new_map",
+      "symbol": "?game_heat_initialize_for_new_map@@YAXXZ",
+      "rva": "0x834325F8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/game_heat.cpp"
+    },
+    {
+      "name": "game_heat_dispose_from_old_map",
+      "symbol": "?game_heat_dispose_from_old_map@@YAXXZ",
+      "rva": "0x83432630",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/game/game_heat.cpp"
+    },
+    {
+      "name": "game_heat_update",
+      "symbol": "?game_heat_update@@YAXXZ",
+      "rva": "0x83432638",
+      "size_bytes": 632,
+      "tu_file": "src/source/omaha/game/game_heat.cpp"
+    },
+    {
+      "name": "player_award_heat",
+      "symbol": "?player_award_heat@@YAXJJ@Z",
+      "rva": "0x834328B0",
+      "size_bytes": 432,
+      "tu_file": "src/source/omaha/game/game_heat.cpp"
+    },
+    {
+      "name": "player_can_modify_heat",
+      "symbol": "?player_can_modify_heat@@YA_NJ@Z",
+      "rva": "0x83432A60",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/game/game_heat.cpp"
+    },
+    {
+      "name": "game_heat_set_player_on_fire",
+      "symbol": "?game_heat_set_player_on_fire@@YAXJ@Z",
+      "rva": "0x83432AC8",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/game/game_heat.cpp"
+    },
+    {
+      "name": "player_heat_is_on_betrayal_penalty",
+      "symbol": "?player_heat_is_on_betrayal_penalty@@YA_NJ@Z",
+      "rva": "0x83432B60",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/game/game_heat.cpp"
+    },
+    {
+      "name": "player_heat_is_on_fire",
+      "symbol": "?player_heat_is_on_fire@@YA_NJ@Z",
+      "rva": "0x83432BC8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/game/game_heat.cpp"
+    },
+    {
+      "name": "player_get_heat",
+      "symbol": "?player_get_heat@@YAMJ@Z",
+      "rva": "0x83432C30",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/game/game_heat.cpp"
+    },
+    {
+      "name": "reserve_memory@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_game_heat_globals_allocator",
+      "symbol": "?reserve_memory@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_game_heat_globals_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z",
+      "rva": "0x83432D18",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/game/game_heat.cpp"
+    },
+    {
+      "name": "valid@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_game_heat_globals_allocator",
+      "symbol": "?valid@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_game_heat_globals_allocator@@YAXPAX@Z@@QBA_NXZ",
+      "rva": "0x83432DE8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/game_heat.cpp"
+    },
+    {
+      "name": "test@?$c_flags_no_init@W4e_player_heat_flags",
+      "symbol": "?test@?$c_flags_no_init@W4e_player_heat_flags@@J$01Us_default_enum_string_resolver@@@@QBA_NW4e_player_heat_flags@@@Z",
+      "rva": "0x83432E70",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/game/game_heat.cpp"
+    },
+    {
+      "name": "set@?$c_flags_no_init@W4e_player_heat_flags",
+      "symbol": "?set@?$c_flags_no_init@W4e_player_heat_flags@@J$01Us_default_enum_string_resolver@@@@QAAXW4e_player_heat_flags@@_N@Z",
+      "rva": "0x83432F18",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/game/game_heat.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@Us_game_heat_player_globals",
+      "symbol": "??$?AJ@?$s_static_array@Us_game_heat_player_globals@@$0BA@@@QAAAAUs_game_heat_player_globals@@J@Z",
+      "rva": "0x83432FE0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/game_heat.cpp"
+    },
+    {
+      "name": "valid_bit@?$c_flags_no_init@W4e_player_heat_flags",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_player_heat_flags@@J$01Us_default_enum_string_resolver@@@@SA_NW4e_player_heat_flags@@@Z",
+      "rva": "0x83433068",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/game/game_heat.cpp"
+    },
+    {
+      "name": "flag_size_type@?$c_flags_no_init@W4e_player_heat_flags",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_player_heat_flags@@J$01Us_default_enum_string_resolver@@@@CAJW4e_player_heat_flags@@@Z",
+      "rva": "0x834330B0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/game/game_heat.cpp"
+    },
+    {
+      "name": "$valid@J@?$s_static_array@Us_game_heat_player_globals",
+      "symbol": "??$valid@J@?$s_static_array@Us_game_heat_player_globals@@$0BA@@@SA_NJ@Z",
+      "rva": "0x834330D0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/game_heat.cpp"
+    },
+    {
+      "name": "0?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_game_heat_globals_allocator",
+      "symbol": "??0?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_game_heat_globals_allocator@@YAXPAX@Z@@QAA@XZ",
+      "rva": "0x83433110",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/game/game_heat.cpp"
+    },
+    {
+      "name": "allocate@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_game_heat_globals_allocator",
+      "symbol": "?allocate@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_game_heat_globals_allocator@@YAXPAX@Z@@UAAPAXIPBDJ000@Z",
+      "rva": "0x83433168",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/game/game_heat.cpp"
+    },
+    {
+      "name": "deallocate@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_game_heat_globals_allocator",
+      "symbol": "?deallocate@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_game_heat_globals_allocator@@YAXPAX@Z@@UAAXPAXPBDJ@Z",
+      "rva": "0x834331B8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/game_heat.cpp"
+    },
+    {
+      "name": "free_memory@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_game_heat_globals_allocator",
+      "symbol": "?free_memory@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_game_heat_globals_allocator@@YAXPAX@Z@@QAAXXZ",
+      "rva": "0x834331F0",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/game/game_heat.cpp"
+    },
+    {
+      "name": "1?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_game_heat_globals_allocator",
+      "symbol": "??1?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_game_heat_globals_allocator@@YAXPAX@Z@@QAA@XZ",
+      "rva": "0x834332D8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/game/game_heat.cpp"
+    },
+    {
+      "name": "__Eg_game_heat_globals_allocator",
+      "symbol": "??__Eg_game_heat_globals_allocator@@YAXXZ",
+      "rva": "0x84FCC9A0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/game_heat.cpp"
+    },
+    {
+      "name": "__Fg_game_heat_globals_allocator",
+      "symbol": "??__Fg_game_heat_globals_allocator@@YAXXZ",
+      "rva": "0x85180628",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/game/game_heat.cpp"
+    }
+  ]
+}

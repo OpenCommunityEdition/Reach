@@ -20,6 +20,7 @@ class c_cui_update_context
 {
 public:
     c_cui_update_context(unsigned long current_milliseconds, c_cui_screen_manager * screen_manager, c_cui_screen_widget * root_screen);
+    c_cui_update_context(c_cui_update_context const & other, c_cui_screen_widget * screen);
 
     unsigned long get_milliseconds(void) const;
     e_window_index get_window_index(void) const;
@@ -56,5 +57,18 @@ private:
 /* ---------- globals */
 
 /* ---------- public code */
+
+#include "core\corelib\cseries\cseries_asserts.h"
+
+inline c_cui_update_context::c_cui_update_context(c_cui_update_context const & other, c_cui_screen_widget * screen) :
+    m_current_milliseconds(other.m_current_milliseconds),
+    m_screen_manager(other.m_screen_manager),
+    m_root_screen(screen)
+{
+    if (!m_root_screen && !assert_handle("m_screen", "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/cui/cui_update_context.h", 79))
+    {
+        if (assert_is_debugger_present()) { __debugbreak(); } else { assert_halt(); }
+    }
+}
 
 #endif // __CUI_UPDATE_CONTEXT_H__

@@ -1,0 +1,1627 @@
+{
+  "cluster": "static_arrays",
+  "description": "source/omaha/memory/static_arrays.cpp (231 functions, 44,040B .text)",
+  "tus": [
+    "src/source/omaha/memory/static_arrays.cpp"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "c_flags_test",
+      "symbol": "?c_flags_test@@YAXXZ",
+      "rva": "0x83349138",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "flags_shifting_test",
+      "symbol": "?flags_shifting_test@@YAXXZ",
+      "rva": "0x83349188",
+      "size_bytes": 1248,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "flags_test",
+      "symbol": "?flags_test@@YAXXZ",
+      "rva": "0x83349668",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "static_arrays_test",
+      "symbol": "?static_arrays_test@@YAXXZ",
+      "rva": "0x83349690",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "$c_flags_test_helper@JK$06",
+      "symbol": "??$c_flags_test_helper@JK$06@@YAXXZ",
+      "rva": "0x833496B0",
+      "size_bytes": 1000,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "$c_flags_test_helper@JK$07",
+      "symbol": "??$c_flags_test_helper@JK$07@@YAXXZ",
+      "rva": "0x83349A98",
+      "size_bytes": 1000,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "$c_flags_test_helper@JK$08",
+      "symbol": "??$c_flags_test_helper@JK$08@@YAXXZ",
+      "rva": "0x83349E80",
+      "size_bytes": 1000,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "$c_flags_test_helper@JK$0BA",
+      "symbol": "??$c_flags_test_helper@JK$0BA@@@YAXXZ",
+      "rva": "0x8334A268",
+      "size_bytes": 1000,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "$c_flags_test_helper@JK$0BB",
+      "symbol": "??$c_flags_test_helper@JK$0BB@@@YAXXZ",
+      "rva": "0x8334A650",
+      "size_bytes": 1000,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "$c_flags_test_helper@JK$0BP",
+      "symbol": "??$c_flags_test_helper@JK$0BP@@@YAXXZ",
+      "rva": "0x8334AA38",
+      "size_bytes": 1000,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "$c_flags_test_helper@JK$0CA",
+      "symbol": "??$c_flags_test_helper@JK$0CA@@@YAXXZ",
+      "rva": "0x8334AE20",
+      "size_bytes": 1008,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "$c_flags_test_helper@_J_K$0BA",
+      "symbol": "??$c_flags_test_helper@_J_K$0BA@@@YAXXZ",
+      "rva": "0x8334B210",
+      "size_bytes": 1016,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "$c_flags_test_helper@_J_K$0BB",
+      "symbol": "??$c_flags_test_helper@_J_K$0BB@@@YAXXZ",
+      "rva": "0x8334B608",
+      "size_bytes": 1016,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "$c_flags_test_helper@_J_K$0CA",
+      "symbol": "??$c_flags_test_helper@_J_K$0CA@@@YAXXZ",
+      "rva": "0x8334BA00",
+      "size_bytes": 1016,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "$c_flags_test_helper@_J_K$0CB",
+      "symbol": "??$c_flags_test_helper@_J_K$0CB@@@YAXXZ",
+      "rva": "0x8334BDF8",
+      "size_bytes": 1016,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "$c_flags_test_helper@_J_K$0DP",
+      "symbol": "??$c_flags_test_helper@_J_K$0DP@@@YAXXZ",
+      "rva": "0x8334C1F0",
+      "size_bytes": 1016,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "$c_flags_test_helper@_J_K$0EA",
+      "symbol": "??$c_flags_test_helper@_J_K$0EA@@@YAXXZ",
+      "rva": "0x8334C5E8",
+      "size_bytes": 1016,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "$test_left_shift@V?$c_flags@JK$0CA@Us_default_enum_string_resolver",
+      "symbol": "??$test_left_shift@V?$c_flags@JK$0CA@Us_default_enum_string_resolver@@@@@@YAXJJJ@Z",
+      "rva": "0x8334C9E0",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "$test_left_shift@V?$c_flags@J_K$0DA@Us_default_enum_string_resolver",
+      "symbol": "??$test_left_shift@V?$c_flags@J_K$0DA@Us_default_enum_string_resolver@@@@@@YAXJJJ@Z",
+      "rva": "0x8334CAF0",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "$test_left_shift@V?$c_flags@J_K$0EA@Us_default_enum_string_resolver",
+      "symbol": "??$test_left_shift@V?$c_flags@J_K$0EA@Us_default_enum_string_resolver@@@@@@YAXJJJ@Z",
+      "rva": "0x8334CC00",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "$test_right_shift@V?$c_flags@JK$0CA@Us_default_enum_string_resolver",
+      "symbol": "??$test_right_shift@V?$c_flags@JK$0CA@Us_default_enum_string_resolver@@@@@@YAXJJJ@Z",
+      "rva": "0x8334CD10",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "$test_right_shift@V?$c_flags@J_K$0DA@Us_default_enum_string_resolver",
+      "symbol": "??$test_right_shift@V?$c_flags@J_K$0DA@Us_default_enum_string_resolver@@@@@@YAXJJJ@Z",
+      "rva": "0x8334CE10",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "$test_right_shift@V?$c_flags@J_K$0EA@Us_default_enum_string_resolver",
+      "symbol": "??$test_right_shift@V?$c_flags@J_K$0EA@Us_default_enum_string_resolver@@@@@@YAXJJJ@Z",
+      "rva": "0x8334CF10",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "$test_left_shift@V?$c_big_flags@$0CA",
+      "symbol": "??$test_left_shift@V?$c_big_flags@$0CA@@@@@YAXJJJ@Z",
+      "rva": "0x8334D010",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "$test_left_shift@V?$c_big_flags@$0DA",
+      "symbol": "??$test_left_shift@V?$c_big_flags@$0DA@@@@@YAXJJJ@Z",
+      "rva": "0x8334D120",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "$test_left_shift@V?$c_big_flags@$0EA",
+      "symbol": "??$test_left_shift@V?$c_big_flags@$0EA@@@@@YAXJJJ@Z",
+      "rva": "0x8334D230",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "$test_left_shift@V?$c_big_flags@$0DOI",
+      "symbol": "??$test_left_shift@V?$c_big_flags@$0DOI@@@@@YAXJJJ@Z",
+      "rva": "0x8334D340",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "$test_right_shift@V?$c_big_flags@$0CA",
+      "symbol": "??$test_right_shift@V?$c_big_flags@$0CA@@@@@YAXJJJ@Z",
+      "rva": "0x8334D450",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "$test_right_shift@V?$c_big_flags@$0DA",
+      "symbol": "??$test_right_shift@V?$c_big_flags@$0DA@@@@@YAXJJJ@Z",
+      "rva": "0x8334D550",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "$test_right_shift@V?$c_big_flags@$0EA",
+      "symbol": "??$test_right_shift@V?$c_big_flags@$0EA@@@@@YAXJJJ@Z",
+      "rva": "0x8334D650",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "$test_right_shift@V?$c_big_flags@$0DOI",
+      "symbol": "??$test_right_shift@V?$c_big_flags@$0DOI@@@@@YAXJJJ@Z",
+      "rva": "0x8334D750",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "0?$c_big_flags@$0DA",
+      "symbol": "??0?$c_big_flags@$0DA@@@QAA@XZ",
+      "rva": "0x8334D850",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "0?$c_big_flags@$0DOI",
+      "symbol": "??0?$c_big_flags@$0DOI@@@QAA@XZ",
+      "rva": "0x8334D880",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "clear@?$c_flags_no_init@JK$06Us_default_enum_string_resolver",
+      "symbol": "?clear@?$c_flags_no_init@JK$06Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x8334D8B0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "is_clear@?$c_flags_no_init@JK$06Us_default_enum_string_resolver",
+      "symbol": "?is_clear@?$c_flags_no_init@JK$06Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x8334D8C8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "test@?$c_flags_no_init@JK$06Us_default_enum_string_resolver",
+      "symbol": "?test@?$c_flags_no_init@JK$06Us_default_enum_string_resolver@@@@QBA_NJ@Z",
+      "rva": "0x8334D908",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "set@?$c_flags_no_init@JK$06Us_default_enum_string_resolver",
+      "symbol": "?set@?$c_flags_no_init@JK$06Us_default_enum_string_resolver@@@@QAAXJ_N@Z",
+      "rva": "0x8334D9B0",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "count_set@?$c_flags_no_init@JK$06Us_default_enum_string_resolver",
+      "symbol": "?count_set@?$c_flags_no_init@JK$06Us_default_enum_string_resolver@@@@QBAJXZ",
+      "rva": "0x8334DA78",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "valid@?$c_flags_no_init@JK$06Us_default_enum_string_resolver",
+      "symbol": "?valid@?$c_flags_no_init@JK$06Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x8334DAE8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "set_really_unsafe@?$c_flags_no_init@JK$06Us_default_enum_string_resolver",
+      "symbol": "?set_really_unsafe@?$c_flags_no_init@JK$06Us_default_enum_string_resolver@@@@QAAXK@Z",
+      "rva": "0x8334DB50",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "0?$c_flags@JK$06Us_default_enum_string_resolver",
+      "symbol": "??0?$c_flags@JK$06Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x8334DB68",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "clear@?$c_flags_no_init@JK$07Us_default_enum_string_resolver",
+      "symbol": "?clear@?$c_flags_no_init@JK$07Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x8334DBE8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "is_clear@?$c_flags_no_init@JK$07Us_default_enum_string_resolver",
+      "symbol": "?is_clear@?$c_flags_no_init@JK$07Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x8334DC00",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "test@?$c_flags_no_init@JK$07Us_default_enum_string_resolver",
+      "symbol": "?test@?$c_flags_no_init@JK$07Us_default_enum_string_resolver@@@@QBA_NJ@Z",
+      "rva": "0x8334DC40",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "set@?$c_flags_no_init@JK$07Us_default_enum_string_resolver",
+      "symbol": "?set@?$c_flags_no_init@JK$07Us_default_enum_string_resolver@@@@QAAXJ_N@Z",
+      "rva": "0x8334DCE8",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "count_set@?$c_flags_no_init@JK$07Us_default_enum_string_resolver",
+      "symbol": "?count_set@?$c_flags_no_init@JK$07Us_default_enum_string_resolver@@@@QBAJXZ",
+      "rva": "0x8334DDB0",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "valid@?$c_flags_no_init@JK$07Us_default_enum_string_resolver",
+      "symbol": "?valid@?$c_flags_no_init@JK$07Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x8334DE20",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "set_really_unsafe@?$c_flags_no_init@JK$07Us_default_enum_string_resolver",
+      "symbol": "?set_really_unsafe@?$c_flags_no_init@JK$07Us_default_enum_string_resolver@@@@QAAXK@Z",
+      "rva": "0x8334DE88",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "0?$c_flags@JK$07Us_default_enum_string_resolver",
+      "symbol": "??0?$c_flags@JK$07Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x8334DEA0",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "clear@?$c_flags_no_init@JK$08Us_default_enum_string_resolver",
+      "symbol": "?clear@?$c_flags_no_init@JK$08Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x8334DF20",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "is_clear@?$c_flags_no_init@JK$08Us_default_enum_string_resolver",
+      "symbol": "?is_clear@?$c_flags_no_init@JK$08Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x8334DF38",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "test@?$c_flags_no_init@JK$08Us_default_enum_string_resolver",
+      "symbol": "?test@?$c_flags_no_init@JK$08Us_default_enum_string_resolver@@@@QBA_NJ@Z",
+      "rva": "0x8334DF78",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "set@?$c_flags_no_init@JK$08Us_default_enum_string_resolver",
+      "symbol": "?set@?$c_flags_no_init@JK$08Us_default_enum_string_resolver@@@@QAAXJ_N@Z",
+      "rva": "0x8334E020",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "count_set@?$c_flags_no_init@JK$08Us_default_enum_string_resolver",
+      "symbol": "?count_set@?$c_flags_no_init@JK$08Us_default_enum_string_resolver@@@@QBAJXZ",
+      "rva": "0x8334E0E8",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "valid@?$c_flags_no_init@JK$08Us_default_enum_string_resolver",
+      "symbol": "?valid@?$c_flags_no_init@JK$08Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x8334E158",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "set_really_unsafe@?$c_flags_no_init@JK$08Us_default_enum_string_resolver",
+      "symbol": "?set_really_unsafe@?$c_flags_no_init@JK$08Us_default_enum_string_resolver@@@@QAAXK@Z",
+      "rva": "0x8334E1C0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "0?$c_flags@JK$08Us_default_enum_string_resolver",
+      "symbol": "??0?$c_flags@JK$08Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x8334E1D8",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "set_really_unsafe@?$c_flags_no_init@JK$0BA@Us_default_enum_string_resolver",
+      "symbol": "?set_really_unsafe@?$c_flags_no_init@JK$0BA@Us_default_enum_string_resolver@@@@QAAXK@Z",
+      "rva": "0x8334E258",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "clear@?$c_flags_no_init@JK$0BB@Us_default_enum_string_resolver",
+      "symbol": "?clear@?$c_flags_no_init@JK$0BB@Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x8334E270",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "is_clear@?$c_flags_no_init@JK$0BB@Us_default_enum_string_resolver",
+      "symbol": "?is_clear@?$c_flags_no_init@JK$0BB@Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x8334E288",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "test@?$c_flags_no_init@JK$0BB@Us_default_enum_string_resolver",
+      "symbol": "?test@?$c_flags_no_init@JK$0BB@Us_default_enum_string_resolver@@@@QBA_NJ@Z",
+      "rva": "0x8334E2C8",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "set@?$c_flags_no_init@JK$0BB@Us_default_enum_string_resolver",
+      "symbol": "?set@?$c_flags_no_init@JK$0BB@Us_default_enum_string_resolver@@@@QAAXJ_N@Z",
+      "rva": "0x8334E370",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "count_set@?$c_flags_no_init@JK$0BB@Us_default_enum_string_resolver",
+      "symbol": "?count_set@?$c_flags_no_init@JK$0BB@Us_default_enum_string_resolver@@@@QBAJXZ",
+      "rva": "0x8334E438",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "valid@?$c_flags_no_init@JK$0BB@Us_default_enum_string_resolver",
+      "symbol": "?valid@?$c_flags_no_init@JK$0BB@Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x8334E4A8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "set_really_unsafe@?$c_flags_no_init@JK$0BB@Us_default_enum_string_resolver",
+      "symbol": "?set_really_unsafe@?$c_flags_no_init@JK$0BB@Us_default_enum_string_resolver@@@@QAAXK@Z",
+      "rva": "0x8334E510",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "0?$c_flags@JK$0BB@Us_default_enum_string_resolver",
+      "symbol": "??0?$c_flags@JK$0BB@Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x8334E528",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "clear@?$c_flags_no_init@JK$0BP@Us_default_enum_string_resolver",
+      "symbol": "?clear@?$c_flags_no_init@JK$0BP@Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x8334E5A8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "is_clear@?$c_flags_no_init@JK$0BP@Us_default_enum_string_resolver",
+      "symbol": "?is_clear@?$c_flags_no_init@JK$0BP@Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x8334E5C0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "test@?$c_flags_no_init@JK$0BP@Us_default_enum_string_resolver",
+      "symbol": "?test@?$c_flags_no_init@JK$0BP@Us_default_enum_string_resolver@@@@QBA_NJ@Z",
+      "rva": "0x8334E600",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "set@?$c_flags_no_init@JK$0BP@Us_default_enum_string_resolver",
+      "symbol": "?set@?$c_flags_no_init@JK$0BP@Us_default_enum_string_resolver@@@@QAAXJ_N@Z",
+      "rva": "0x8334E6A8",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "count_set@?$c_flags_no_init@JK$0BP@Us_default_enum_string_resolver",
+      "symbol": "?count_set@?$c_flags_no_init@JK$0BP@Us_default_enum_string_resolver@@@@QBAJXZ",
+      "rva": "0x8334E770",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "valid@?$c_flags_no_init@JK$0BP@Us_default_enum_string_resolver",
+      "symbol": "?valid@?$c_flags_no_init@JK$0BP@Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x8334E7E0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "set_really_unsafe@?$c_flags_no_init@JK$0BP@Us_default_enum_string_resolver",
+      "symbol": "?set_really_unsafe@?$c_flags_no_init@JK$0BP@Us_default_enum_string_resolver@@@@QAAXK@Z",
+      "rva": "0x8334E848",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "0?$c_flags@JK$0BP@Us_default_enum_string_resolver",
+      "symbol": "??0?$c_flags@JK$0BP@Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x8334E860",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "set_range@?$c_flags_no_init@JK$0CA@Us_default_enum_string_resolver",
+      "symbol": "?set_range@?$c_flags_no_init@JK$0CA@Us_default_enum_string_resolver@@@@QAAXJJ_N@Z",
+      "rva": "0x8334E8E0",
+      "size_bytes": 344,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "8?$c_flags_no_init@JK$0CA@Us_default_enum_string_resolver",
+      "symbol": "??8?$c_flags_no_init@JK$0CA@Us_default_enum_string_resolver@@@@QBA_NABV0@@Z",
+      "rva": "0x8334EA38",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "_3?$c_flags_no_init@JK$0CA@Us_default_enum_string_resolver",
+      "symbol": "??_3?$c_flags_no_init@JK$0CA@Us_default_enum_string_resolver@@@@QAAAAV0@J@Z",
+      "rva": "0x8334EA68",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "_2?$c_flags_no_init@JK$0CA@Us_default_enum_string_resolver",
+      "symbol": "??_2?$c_flags_no_init@JK$0CA@Us_default_enum_string_resolver@@@@QAAAAV0@J@Z",
+      "rva": "0x8334EB30",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "set_really_unsafe@?$c_flags_no_init@JK$0CA@Us_default_enum_string_resolver",
+      "symbol": "?set_really_unsafe@?$c_flags_no_init@JK$0CA@Us_default_enum_string_resolver@@@@QAAXK@Z",
+      "rva": "0x8334EBE0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "clear@?$c_flags_no_init@_J_K$0BA@Us_default_enum_string_resolver",
+      "symbol": "?clear@?$c_flags_no_init@_J_K$0BA@Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x8334EBF8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "is_clear@?$c_flags_no_init@_J_K$0BA@Us_default_enum_string_resolver",
+      "symbol": "?is_clear@?$c_flags_no_init@_J_K$0BA@Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x8334EC10",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "test@?$c_flags_no_init@_J_K$0BA@Us_default_enum_string_resolver",
+      "symbol": "?test@?$c_flags_no_init@_J_K$0BA@Us_default_enum_string_resolver@@@@QBA_N_J@Z",
+      "rva": "0x8334EC68",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "set@?$c_flags_no_init@_J_K$0BA@Us_default_enum_string_resolver",
+      "symbol": "?set@?$c_flags_no_init@_J_K$0BA@Us_default_enum_string_resolver@@@@QAAX_J_N@Z",
+      "rva": "0x8334ED20",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "count_set@?$c_flags_no_init@_J_K$0BA@Us_default_enum_string_resolver",
+      "symbol": "?count_set@?$c_flags_no_init@_J_K$0BA@Us_default_enum_string_resolver@@@@QBAJXZ",
+      "rva": "0x8334EDE8",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "valid@?$c_flags_no_init@_J_K$0BA@Us_default_enum_string_resolver",
+      "symbol": "?valid@?$c_flags_no_init@_J_K$0BA@Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x8334EE60",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "set_really_unsafe@?$c_flags_no_init@_J_K$0BA@Us_default_enum_string_resolver",
+      "symbol": "?set_really_unsafe@?$c_flags_no_init@_J_K$0BA@Us_default_enum_string_resolver@@@@QAAX_K@Z",
+      "rva": "0x8334EEE0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "0?$c_flags@_J_K$0BA@Us_default_enum_string_resolver",
+      "symbol": "??0?$c_flags@_J_K$0BA@Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x8334EEF8",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "clear@?$c_flags_no_init@_J_K$0BB@Us_default_enum_string_resolver",
+      "symbol": "?clear@?$c_flags_no_init@_J_K$0BB@Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x8334EF78",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "is_clear@?$c_flags_no_init@_J_K$0BB@Us_default_enum_string_resolver",
+      "symbol": "?is_clear@?$c_flags_no_init@_J_K$0BB@Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x8334EF90",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "test@?$c_flags_no_init@_J_K$0BB@Us_default_enum_string_resolver",
+      "symbol": "?test@?$c_flags_no_init@_J_K$0BB@Us_default_enum_string_resolver@@@@QBA_N_J@Z",
+      "rva": "0x8334EFE8",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "set@?$c_flags_no_init@_J_K$0BB@Us_default_enum_string_resolver",
+      "symbol": "?set@?$c_flags_no_init@_J_K$0BB@Us_default_enum_string_resolver@@@@QAAX_J_N@Z",
+      "rva": "0x8334F0A0",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "count_set@?$c_flags_no_init@_J_K$0BB@Us_default_enum_string_resolver",
+      "symbol": "?count_set@?$c_flags_no_init@_J_K$0BB@Us_default_enum_string_resolver@@@@QBAJXZ",
+      "rva": "0x8334F168",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "valid@?$c_flags_no_init@_J_K$0BB@Us_default_enum_string_resolver",
+      "symbol": "?valid@?$c_flags_no_init@_J_K$0BB@Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x8334F1E0",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "set_really_unsafe@?$c_flags_no_init@_J_K$0BB@Us_default_enum_string_resolver",
+      "symbol": "?set_really_unsafe@?$c_flags_no_init@_J_K$0BB@Us_default_enum_string_resolver@@@@QAAX_K@Z",
+      "rva": "0x8334F260",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "0?$c_flags@_J_K$0BB@Us_default_enum_string_resolver",
+      "symbol": "??0?$c_flags@_J_K$0BB@Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x8334F278",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "clear@?$c_flags_no_init@_J_K$0CA@Us_default_enum_string_resolver",
+      "symbol": "?clear@?$c_flags_no_init@_J_K$0CA@Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x8334F2F8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "is_clear@?$c_flags_no_init@_J_K$0CA@Us_default_enum_string_resolver",
+      "symbol": "?is_clear@?$c_flags_no_init@_J_K$0CA@Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x8334F310",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "test@?$c_flags_no_init@_J_K$0CA@Us_default_enum_string_resolver",
+      "symbol": "?test@?$c_flags_no_init@_J_K$0CA@Us_default_enum_string_resolver@@@@QBA_N_J@Z",
+      "rva": "0x8334F368",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "set@?$c_flags_no_init@_J_K$0CA@Us_default_enum_string_resolver",
+      "symbol": "?set@?$c_flags_no_init@_J_K$0CA@Us_default_enum_string_resolver@@@@QAAX_J_N@Z",
+      "rva": "0x8334F420",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "count_set@?$c_flags_no_init@_J_K$0CA@Us_default_enum_string_resolver",
+      "symbol": "?count_set@?$c_flags_no_init@_J_K$0CA@Us_default_enum_string_resolver@@@@QBAJXZ",
+      "rva": "0x8334F4E8",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "valid@?$c_flags_no_init@_J_K$0CA@Us_default_enum_string_resolver",
+      "symbol": "?valid@?$c_flags_no_init@_J_K$0CA@Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x8334F560",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "set_really_unsafe@?$c_flags_no_init@_J_K$0CA@Us_default_enum_string_resolver",
+      "symbol": "?set_really_unsafe@?$c_flags_no_init@_J_K$0CA@Us_default_enum_string_resolver@@@@QAAX_K@Z",
+      "rva": "0x8334F5E0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "0?$c_flags@_J_K$0CA@Us_default_enum_string_resolver",
+      "symbol": "??0?$c_flags@_J_K$0CA@Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x8334F5F8",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "clear@?$c_flags_no_init@_J_K$0CB@Us_default_enum_string_resolver",
+      "symbol": "?clear@?$c_flags_no_init@_J_K$0CB@Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x8334F678",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "is_clear@?$c_flags_no_init@_J_K$0CB@Us_default_enum_string_resolver",
+      "symbol": "?is_clear@?$c_flags_no_init@_J_K$0CB@Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x8334F690",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "test@?$c_flags_no_init@_J_K$0CB@Us_default_enum_string_resolver",
+      "symbol": "?test@?$c_flags_no_init@_J_K$0CB@Us_default_enum_string_resolver@@@@QBA_N_J@Z",
+      "rva": "0x8334F6E8",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "set@?$c_flags_no_init@_J_K$0CB@Us_default_enum_string_resolver",
+      "symbol": "?set@?$c_flags_no_init@_J_K$0CB@Us_default_enum_string_resolver@@@@QAAX_J_N@Z",
+      "rva": "0x8334F7A0",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "count_set@?$c_flags_no_init@_J_K$0CB@Us_default_enum_string_resolver",
+      "symbol": "?count_set@?$c_flags_no_init@_J_K$0CB@Us_default_enum_string_resolver@@@@QBAJXZ",
+      "rva": "0x8334F868",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "valid@?$c_flags_no_init@_J_K$0CB@Us_default_enum_string_resolver",
+      "symbol": "?valid@?$c_flags_no_init@_J_K$0CB@Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x8334F8E0",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "set_really_unsafe@?$c_flags_no_init@_J_K$0CB@Us_default_enum_string_resolver",
+      "symbol": "?set_really_unsafe@?$c_flags_no_init@_J_K$0CB@Us_default_enum_string_resolver@@@@QAAX_K@Z",
+      "rva": "0x8334F960",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "0?$c_flags@_J_K$0CB@Us_default_enum_string_resolver",
+      "symbol": "??0?$c_flags@_J_K$0CB@Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x8334F978",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "clear@?$c_flags_no_init@_J_K$0DP@Us_default_enum_string_resolver",
+      "symbol": "?clear@?$c_flags_no_init@_J_K$0DP@Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x8334F9F8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "is_clear@?$c_flags_no_init@_J_K$0DP@Us_default_enum_string_resolver",
+      "symbol": "?is_clear@?$c_flags_no_init@_J_K$0DP@Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x8334FA10",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "test@?$c_flags_no_init@_J_K$0DP@Us_default_enum_string_resolver",
+      "symbol": "?test@?$c_flags_no_init@_J_K$0DP@Us_default_enum_string_resolver@@@@QBA_N_J@Z",
+      "rva": "0x8334FA68",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "set@?$c_flags_no_init@_J_K$0DP@Us_default_enum_string_resolver",
+      "symbol": "?set@?$c_flags_no_init@_J_K$0DP@Us_default_enum_string_resolver@@@@QAAX_J_N@Z",
+      "rva": "0x8334FB20",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "count_set@?$c_flags_no_init@_J_K$0DP@Us_default_enum_string_resolver",
+      "symbol": "?count_set@?$c_flags_no_init@_J_K$0DP@Us_default_enum_string_resolver@@@@QBAJXZ",
+      "rva": "0x8334FBE8",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "valid@?$c_flags_no_init@_J_K$0DP@Us_default_enum_string_resolver",
+      "symbol": "?valid@?$c_flags_no_init@_J_K$0DP@Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x8334FC60",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "set_really_unsafe@?$c_flags_no_init@_J_K$0DP@Us_default_enum_string_resolver",
+      "symbol": "?set_really_unsafe@?$c_flags_no_init@_J_K$0DP@Us_default_enum_string_resolver@@@@QAAX_K@Z",
+      "rva": "0x8334FCE0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "0?$c_flags@_J_K$0DP@Us_default_enum_string_resolver",
+      "symbol": "??0?$c_flags@_J_K$0DP@Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x8334FCF8",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "clear@?$c_flags_no_init@_J_K$0EA@Us_default_enum_string_resolver",
+      "symbol": "?clear@?$c_flags_no_init@_J_K$0EA@Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x8334FD78",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "is_clear@?$c_flags_no_init@_J_K$0EA@Us_default_enum_string_resolver",
+      "symbol": "?is_clear@?$c_flags_no_init@_J_K$0EA@Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x8334FD90",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "test@?$c_flags_no_init@_J_K$0EA@Us_default_enum_string_resolver",
+      "symbol": "?test@?$c_flags_no_init@_J_K$0EA@Us_default_enum_string_resolver@@@@QBA_N_J@Z",
+      "rva": "0x8334FDE8",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "set@?$c_flags_no_init@_J_K$0EA@Us_default_enum_string_resolver",
+      "symbol": "?set@?$c_flags_no_init@_J_K$0EA@Us_default_enum_string_resolver@@@@QAAX_J_N@Z",
+      "rva": "0x8334FEA0",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "count_set@?$c_flags_no_init@_J_K$0EA@Us_default_enum_string_resolver",
+      "symbol": "?count_set@?$c_flags_no_init@_J_K$0EA@Us_default_enum_string_resolver@@@@QBAJXZ",
+      "rva": "0x8334FF68",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "valid@?$c_flags_no_init@_J_K$0EA@Us_default_enum_string_resolver",
+      "symbol": "?valid@?$c_flags_no_init@_J_K$0EA@Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x8334FFE0",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "set_really_unsafe@?$c_flags_no_init@_J_K$0EA@Us_default_enum_string_resolver",
+      "symbol": "?set_really_unsafe@?$c_flags_no_init@_J_K$0EA@Us_default_enum_string_resolver@@@@QAAX_K@Z",
+      "rva": "0x83350060",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "0?$c_flags@_J_K$0EA@Us_default_enum_string_resolver",
+      "symbol": "??0?$c_flags@_J_K$0EA@Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x83350078",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "clear@?$c_flags_no_init@J_K$0DA@Us_default_enum_string_resolver",
+      "symbol": "?clear@?$c_flags_no_init@J_K$0DA@Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x833500F8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "set_range@?$c_flags_no_init@J_K$0DA@Us_default_enum_string_resolver",
+      "symbol": "?set_range@?$c_flags_no_init@J_K$0DA@Us_default_enum_string_resolver@@@@QAAXJJ_N@Z",
+      "rva": "0x83350110",
+      "size_bytes": 344,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "8?$c_flags_no_init@J_K$0DA@Us_default_enum_string_resolver",
+      "symbol": "??8?$c_flags_no_init@J_K$0DA@Us_default_enum_string_resolver@@@@QBA_NABV0@@Z",
+      "rva": "0x83350268",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "_3?$c_flags_no_init@J_K$0DA@Us_default_enum_string_resolver",
+      "symbol": "??_3?$c_flags_no_init@J_K$0DA@Us_default_enum_string_resolver@@@@QAAAAV0@J@Z",
+      "rva": "0x833502A8",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "_2?$c_flags_no_init@J_K$0DA@Us_default_enum_string_resolver",
+      "symbol": "??_2?$c_flags_no_init@J_K$0DA@Us_default_enum_string_resolver@@@@QAAAAV0@J@Z",
+      "rva": "0x83350378",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "0?$c_flags@J_K$0DA@Us_default_enum_string_resolver",
+      "symbol": "??0?$c_flags@J_K$0DA@Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x83350430",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "_2?$c_flags_no_init@J_K$0EA@Us_default_enum_string_resolver",
+      "symbol": "??_2?$c_flags_no_init@J_K$0EA@Us_default_enum_string_resolver@@@@QAAAAV0@J@Z",
+      "rva": "0x833504B0",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "set_range@?$c_big_flags_typed_no_init@J$0CA",
+      "symbol": "?set_range@?$c_big_flags_typed_no_init@J$0CA@@@QAAXJJ_N@Z",
+      "rva": "0x83350568",
+      "size_bytes": 976,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "8?$c_big_flags_typed_no_init@J$0CA",
+      "symbol": "??8?$c_big_flags_typed_no_init@J$0CA@@@QBA_NABV0@@Z",
+      "rva": "0x83350938",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "_3?$c_big_flags_typed_no_init@J$0CA",
+      "symbol": "??_3?$c_big_flags_typed_no_init@J$0CA@@@QAAAAV0@J@Z",
+      "rva": "0x833509C8",
+      "size_bytes": 544,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "_2?$c_big_flags_typed_no_init@J$0CA",
+      "symbol": "??_2?$c_big_flags_typed_no_init@J$0CA@@@QAAAAV0@J@Z",
+      "rva": "0x83350BE8",
+      "size_bytes": 536,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "clear@?$c_big_flags_typed_no_init@J$0DA",
+      "symbol": "?clear@?$c_big_flags_typed_no_init@J$0DA@@@QAAXXZ",
+      "rva": "0x83350E00",
+      "size_bytes": 512,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "set_range@?$c_big_flags_typed_no_init@J$0DA",
+      "symbol": "?set_range@?$c_big_flags_typed_no_init@J$0DA@@@QAAXJJ_N@Z",
+      "rva": "0x83351000",
+      "size_bytes": 976,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "8?$c_big_flags_typed_no_init@J$0DA",
+      "symbol": "??8?$c_big_flags_typed_no_init@J$0DA@@@QBA_NABV0@@Z",
+      "rva": "0x833513D0",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "_3?$c_big_flags_typed_no_init@J$0DA",
+      "symbol": "??_3?$c_big_flags_typed_no_init@J$0DA@@@QAAAAV0@J@Z",
+      "rva": "0x83351460",
+      "size_bytes": 544,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "_2?$c_big_flags_typed_no_init@J$0DA",
+      "symbol": "??_2?$c_big_flags_typed_no_init@J$0DA@@@QAAAAV0@J@Z",
+      "rva": "0x83351680",
+      "size_bytes": 536,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "0?$c_big_flags_typed@J$0DA",
+      "symbol": "??0?$c_big_flags_typed@J$0DA@@@QAA@XZ",
+      "rva": "0x83351898",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "8?$c_big_flags_typed_no_init@J$0EA",
+      "symbol": "??8?$c_big_flags_typed_no_init@J$0EA@@@QBA_NABV0@@Z",
+      "rva": "0x83351918",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "_2?$c_big_flags_typed_no_init@J$0EA",
+      "symbol": "??_2?$c_big_flags_typed_no_init@J$0EA@@@QAAAAV0@J@Z",
+      "rva": "0x833519A8",
+      "size_bytes": 536,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "clear@?$c_big_flags_typed_no_init@J$0DOI",
+      "symbol": "?clear@?$c_big_flags_typed_no_init@J$0DOI@@@QAAXXZ",
+      "rva": "0x83351BC0",
+      "size_bytes": 512,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "set_range@?$c_big_flags_typed_no_init@J$0DOI",
+      "symbol": "?set_range@?$c_big_flags_typed_no_init@J$0DOI@@@QAAXJJ_N@Z",
+      "rva": "0x83351DC0",
+      "size_bytes": 976,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "8?$c_big_flags_typed_no_init@J$0DOI",
+      "symbol": "??8?$c_big_flags_typed_no_init@J$0DOI@@@QBA_NABV0@@Z",
+      "rva": "0x83352190",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "_3?$c_big_flags_typed_no_init@J$0DOI",
+      "symbol": "??_3?$c_big_flags_typed_no_init@J$0DOI@@@QAAAAV0@J@Z",
+      "rva": "0x83352220",
+      "size_bytes": 544,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "_2?$c_big_flags_typed_no_init@J$0DOI",
+      "symbol": "??_2?$c_big_flags_typed_no_init@J$0DOI@@@QAAAAV0@J@Z",
+      "rva": "0x83352440",
+      "size_bytes": 536,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "0?$c_big_flags_typed@J$0DOI",
+      "symbol": "??0?$c_big_flags_typed@J$0DOI@@@QAA@XZ",
+      "rva": "0x83352658",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "valid_bit@?$c_flags_no_init@JK$06Us_default_enum_string_resolver",
+      "symbol": "?valid_bit@?$c_flags_no_init@JK$06Us_default_enum_string_resolver@@@@SA_NJ@Z",
+      "rva": "0x833526D8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "flag_size_type@?$c_flags_no_init@JK$06Us_default_enum_string_resolver",
+      "symbol": "?flag_size_type@?$c_flags_no_init@JK$06Us_default_enum_string_resolver@@@@CAKJ@Z",
+      "rva": "0x83352720",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@JK$06Us_default_enum_string_resolver",
+      "symbol": "?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@JK$06Us_default_enum_string_resolver@@@@CAKXZ",
+      "rva": "0x83352740",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "valid_bit@?$c_flags_no_init@JK$07Us_default_enum_string_resolver",
+      "symbol": "?valid_bit@?$c_flags_no_init@JK$07Us_default_enum_string_resolver@@@@SA_NJ@Z",
+      "rva": "0x83352770",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "flag_size_type@?$c_flags_no_init@JK$07Us_default_enum_string_resolver",
+      "symbol": "?flag_size_type@?$c_flags_no_init@JK$07Us_default_enum_string_resolver@@@@CAKJ@Z",
+      "rva": "0x833527B8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@JK$07Us_default_enum_string_resolver",
+      "symbol": "?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@JK$07Us_default_enum_string_resolver@@@@CAKXZ",
+      "rva": "0x833527D8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "valid_bit@?$c_flags_no_init@JK$08Us_default_enum_string_resolver",
+      "symbol": "?valid_bit@?$c_flags_no_init@JK$08Us_default_enum_string_resolver@@@@SA_NJ@Z",
+      "rva": "0x83352808",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "flag_size_type@?$c_flags_no_init@JK$08Us_default_enum_string_resolver",
+      "symbol": "?flag_size_type@?$c_flags_no_init@JK$08Us_default_enum_string_resolver@@@@CAKJ@Z",
+      "rva": "0x83352850",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@JK$08Us_default_enum_string_resolver",
+      "symbol": "?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@JK$08Us_default_enum_string_resolver@@@@CAKXZ",
+      "rva": "0x83352870",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "valid_bit@?$c_flags_no_init@JK$0BB@Us_default_enum_string_resolver",
+      "symbol": "?valid_bit@?$c_flags_no_init@JK$0BB@Us_default_enum_string_resolver@@@@SA_NJ@Z",
+      "rva": "0x833528A0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "flag_size_type@?$c_flags_no_init@JK$0BB@Us_default_enum_string_resolver",
+      "symbol": "?flag_size_type@?$c_flags_no_init@JK$0BB@Us_default_enum_string_resolver@@@@CAKJ@Z",
+      "rva": "0x833528E8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@JK$0BB@Us_default_enum_string_resolver",
+      "symbol": "?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@JK$0BB@Us_default_enum_string_resolver@@@@CAKXZ",
+      "rva": "0x83352908",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "valid_bit@?$c_flags_no_init@JK$0BP@Us_default_enum_string_resolver",
+      "symbol": "?valid_bit@?$c_flags_no_init@JK$0BP@Us_default_enum_string_resolver@@@@SA_NJ@Z",
+      "rva": "0x83352938",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "flag_size_type@?$c_flags_no_init@JK$0BP@Us_default_enum_string_resolver",
+      "symbol": "?flag_size_type@?$c_flags_no_init@JK$0BP@Us_default_enum_string_resolver@@@@CAKJ@Z",
+      "rva": "0x83352980",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@JK$0BP@Us_default_enum_string_resolver",
+      "symbol": "?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@JK$0BP@Us_default_enum_string_resolver@@@@CAKXZ",
+      "rva": "0x833529A0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "S?$c_flags_no_init@JK$0CA@Us_default_enum_string_resolver",
+      "symbol": "??S?$c_flags_no_init@JK$0CA@Us_default_enum_string_resolver@@@@QBA?AV0@XZ",
+      "rva": "0x833529D0",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "_4?$c_flags_no_init@JK$0CA@Us_default_enum_string_resolver",
+      "symbol": "??_4?$c_flags_no_init@JK$0CA@Us_default_enum_string_resolver@@@@QAAAAV0@ABV0@@Z",
+      "rva": "0x83352A28",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "_5?$c_flags_no_init@JK$0CA@Us_default_enum_string_resolver",
+      "symbol": "??_5?$c_flags_no_init@JK$0CA@Us_default_enum_string_resolver@@@@QAAAAV0@ABV0@@Z",
+      "rva": "0x83352AC0",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "valid_bit@?$c_flags_no_init@_J_K$0BA@Us_default_enum_string_resolver",
+      "symbol": "?valid_bit@?$c_flags_no_init@_J_K$0BA@Us_default_enum_string_resolver@@@@SA_N_J@Z",
+      "rva": "0x83352B58",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "flag_size_type@?$c_flags_no_init@_J_K$0BA@Us_default_enum_string_resolver",
+      "symbol": "?flag_size_type@?$c_flags_no_init@_J_K$0BA@Us_default_enum_string_resolver@@@@CA_K_J@Z",
+      "rva": "0x83352BA0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@_J_K$0BA@Us_default_enum_string_resolver",
+      "symbol": "?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@_J_K$0BA@Us_default_enum_string_resolver@@@@CA_KXZ",
+      "rva": "0x83352BC0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "valid_bit@?$c_flags_no_init@_J_K$0BB@Us_default_enum_string_resolver",
+      "symbol": "?valid_bit@?$c_flags_no_init@_J_K$0BB@Us_default_enum_string_resolver@@@@SA_N_J@Z",
+      "rva": "0x83352BF0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "flag_size_type@?$c_flags_no_init@_J_K$0BB@Us_default_enum_string_resolver",
+      "symbol": "?flag_size_type@?$c_flags_no_init@_J_K$0BB@Us_default_enum_string_resolver@@@@CA_K_J@Z",
+      "rva": "0x83352C38",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@_J_K$0BB@Us_default_enum_string_resolver",
+      "symbol": "?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@_J_K$0BB@Us_default_enum_string_resolver@@@@CA_KXZ",
+      "rva": "0x83352C58",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "valid_bit@?$c_flags_no_init@_J_K$0CA@Us_default_enum_string_resolver",
+      "symbol": "?valid_bit@?$c_flags_no_init@_J_K$0CA@Us_default_enum_string_resolver@@@@SA_N_J@Z",
+      "rva": "0x83352C88",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "flag_size_type@?$c_flags_no_init@_J_K$0CA@Us_default_enum_string_resolver",
+      "symbol": "?flag_size_type@?$c_flags_no_init@_J_K$0CA@Us_default_enum_string_resolver@@@@CA_K_J@Z",
+      "rva": "0x83352CD0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@_J_K$0CA@Us_default_enum_string_resolver",
+      "symbol": "?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@_J_K$0CA@Us_default_enum_string_resolver@@@@CA_KXZ",
+      "rva": "0x83352CF0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "valid_bit@?$c_flags_no_init@_J_K$0CB@Us_default_enum_string_resolver",
+      "symbol": "?valid_bit@?$c_flags_no_init@_J_K$0CB@Us_default_enum_string_resolver@@@@SA_N_J@Z",
+      "rva": "0x83352D20",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "flag_size_type@?$c_flags_no_init@_J_K$0CB@Us_default_enum_string_resolver",
+      "symbol": "?flag_size_type@?$c_flags_no_init@_J_K$0CB@Us_default_enum_string_resolver@@@@CA_K_J@Z",
+      "rva": "0x83352D68",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@_J_K$0CB@Us_default_enum_string_resolver",
+      "symbol": "?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@_J_K$0CB@Us_default_enum_string_resolver@@@@CA_KXZ",
+      "rva": "0x83352D88",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "valid_bit@?$c_flags_no_init@_J_K$0DP@Us_default_enum_string_resolver",
+      "symbol": "?valid_bit@?$c_flags_no_init@_J_K$0DP@Us_default_enum_string_resolver@@@@SA_N_J@Z",
+      "rva": "0x83352DB8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "flag_size_type@?$c_flags_no_init@_J_K$0DP@Us_default_enum_string_resolver",
+      "symbol": "?flag_size_type@?$c_flags_no_init@_J_K$0DP@Us_default_enum_string_resolver@@@@CA_K_J@Z",
+      "rva": "0x83352E00",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@_J_K$0DP@Us_default_enum_string_resolver",
+      "symbol": "?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@_J_K$0DP@Us_default_enum_string_resolver@@@@CA_KXZ",
+      "rva": "0x83352E20",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "valid_bit@?$c_flags_no_init@_J_K$0EA@Us_default_enum_string_resolver",
+      "symbol": "?valid_bit@?$c_flags_no_init@_J_K$0EA@Us_default_enum_string_resolver@@@@SA_N_J@Z",
+      "rva": "0x83352E50",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "flag_size_type@?$c_flags_no_init@_J_K$0EA@Us_default_enum_string_resolver",
+      "symbol": "?flag_size_type@?$c_flags_no_init@_J_K$0EA@Us_default_enum_string_resolver@@@@CA_K_J@Z",
+      "rva": "0x83352E98",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@_J_K$0EA@Us_default_enum_string_resolver",
+      "symbol": "?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@_J_K$0EA@Us_default_enum_string_resolver@@@@CA_KXZ",
+      "rva": "0x83352EB8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "is_clear@?$c_flags_no_init@J_K$0DA@Us_default_enum_string_resolver",
+      "symbol": "?is_clear@?$c_flags_no_init@J_K$0DA@Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x83352EE8",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "S?$c_flags_no_init@J_K$0DA@Us_default_enum_string_resolver",
+      "symbol": "??S?$c_flags_no_init@J_K$0DA@Us_default_enum_string_resolver@@@@QBA?AV0@XZ",
+      "rva": "0x83352F40",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "_4?$c_flags_no_init@J_K$0DA@Us_default_enum_string_resolver",
+      "symbol": "??_4?$c_flags_no_init@J_K$0DA@Us_default_enum_string_resolver@@@@QAAAAV0@ABV0@@Z",
+      "rva": "0x83352F98",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "_5?$c_flags_no_init@J_K$0DA@Us_default_enum_string_resolver",
+      "symbol": "??_5?$c_flags_no_init@J_K$0DA@Us_default_enum_string_resolver@@@@QAAAAV0@ABV0@@Z",
+      "rva": "0x83353030",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "make_mask_from_range@?$c_flags_no_init@J_K$0DA@Us_default_enum_string_resolver",
+      "symbol": "?make_mask_from_range@?$c_flags_no_init@J_K$0DA@Us_default_enum_string_resolver@@@@SA?AV1@JJ@Z",
+      "rva": "0x833530C8",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "valid_bit@?$c_flags_no_init@J_K$0DA@Us_default_enum_string_resolver",
+      "symbol": "?valid_bit@?$c_flags_no_init@J_K$0DA@Us_default_enum_string_resolver@@@@SA_NJ@Z",
+      "rva": "0x833531B0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "valid@?$c_flags_no_init@J_K$0DA@Us_default_enum_string_resolver",
+      "symbol": "?valid@?$c_flags_no_init@J_K$0DA@Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x833531F8",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@J_K$0DA@Us_default_enum_string_resolver",
+      "symbol": "?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@J_K$0DA@Us_default_enum_string_resolver@@@@CA_KXZ",
+      "rva": "0x83353278",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "make_valid@?$c_big_flags_typed_no_init@J$0CA",
+      "symbol": "?make_valid@?$c_big_flags_typed_no_init@J$0CA@@@IAAXXZ",
+      "rva": "0x833532A8",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "get_mask_of_first_slice_of_chunk_inclusive@?$c_big_flags_typed_no_init@J$0CA",
+      "symbol": "?get_mask_of_first_slice_of_chunk_inclusive@?$c_big_flags_typed_no_init@J$0CA@@@KAKJ@Z",
+      "rva": "0x83353318",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "is_clear@?$c_big_flags_typed_no_init@J$0DA",
+      "symbol": "?is_clear@?$c_big_flags_typed_no_init@J$0DA@@@QBA_NXZ",
+      "rva": "0x83353390",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "valid_bit@?$c_big_flags_typed_no_init@J$0DA",
+      "symbol": "?valid_bit@?$c_big_flags_typed_no_init@J$0DA@@@SA_NJ@Z",
+      "rva": "0x833533F8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "valid@?$c_big_flags_typed_no_init@J$0DA",
+      "symbol": "?valid@?$c_big_flags_typed_no_init@J$0DA@@@QBA_NXZ",
+      "rva": "0x83353440",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "bit_index_to_flag_chunk_index@?$c_big_flags_typed_no_init@J$0DA",
+      "symbol": "?bit_index_to_flag_chunk_index@?$c_big_flags_typed_no_init@J$0DA@@@KAJJ@Z",
+      "rva": "0x833534D8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "make_valid@?$c_big_flags_typed_no_init@J$0DA",
+      "symbol": "?make_valid@?$c_big_flags_typed_no_init@J$0DA@@@IAAXXZ",
+      "rva": "0x833534E8",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "get_mask_of_first_slice_of_chunk_inclusive@?$c_big_flags_typed_no_init@J$0DA",
+      "symbol": "?get_mask_of_first_slice_of_chunk_inclusive@?$c_big_flags_typed_no_init@J$0DA@@@KAKJ@Z",
+      "rva": "0x83353558",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "get_mask_of_second_slice_of_chunk_inclusive@?$c_big_flags_typed_no_init@J$0DA",
+      "symbol": "?get_mask_of_second_slice_of_chunk_inclusive@?$c_big_flags_typed_no_init@J$0DA@@@KAKJ@Z",
+      "rva": "0x833535D0",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "is_clear@?$c_big_flags_typed_no_init@J$0DOI",
+      "symbol": "?is_clear@?$c_big_flags_typed_no_init@J$0DOI@@@QBA_NXZ",
+      "rva": "0x83353668",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "valid_bit@?$c_big_flags_typed_no_init@J$0DOI",
+      "symbol": "?valid_bit@?$c_big_flags_typed_no_init@J$0DOI@@@SA_NJ@Z",
+      "rva": "0x833536D0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "valid@?$c_big_flags_typed_no_init@J$0DOI",
+      "symbol": "?valid@?$c_big_flags_typed_no_init@J$0DOI@@@QBA_NXZ",
+      "rva": "0x83353718",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "bit_index_to_flag_chunk_index@?$c_big_flags_typed_no_init@J$0DOI",
+      "symbol": "?bit_index_to_flag_chunk_index@?$c_big_flags_typed_no_init@J$0DOI@@@KAJJ@Z",
+      "rva": "0x833537B0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "make_valid@?$c_big_flags_typed_no_init@J$0DOI",
+      "symbol": "?make_valid@?$c_big_flags_typed_no_init@J$0DOI@@@IAAXXZ",
+      "rva": "0x833537C0",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "get_mask_of_first_slice_of_chunk_inclusive@?$c_big_flags_typed_no_init@J$0DOI",
+      "symbol": "?get_mask_of_first_slice_of_chunk_inclusive@?$c_big_flags_typed_no_init@J$0DOI@@@KAKJ@Z",
+      "rva": "0x83353830",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "get_mask_of_second_slice_of_chunk_inclusive@?$c_big_flags_typed_no_init@J$0DOI",
+      "symbol": "?get_mask_of_second_slice_of_chunk_inclusive@?$c_big_flags_typed_no_init@J$0DOI@@@KAKJ@Z",
+      "rva": "0x833538A8",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "make_N_bit_mask_size_type@?$c_flags_no_init@JK$06Us_default_enum_string_resolver",
+      "symbol": "?make_N_bit_mask_size_type@?$c_flags_no_init@JK$06Us_default_enum_string_resolver@@@@CAKJ@Z",
+      "rva": "0x83353940",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "make_N_bit_mask_size_type@?$c_flags_no_init@JK$07Us_default_enum_string_resolver",
+      "symbol": "?make_N_bit_mask_size_type@?$c_flags_no_init@JK$07Us_default_enum_string_resolver@@@@CAKJ@Z",
+      "rva": "0x83353968",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "make_N_bit_mask_size_type@?$c_flags_no_init@JK$08Us_default_enum_string_resolver",
+      "symbol": "?make_N_bit_mask_size_type@?$c_flags_no_init@JK$08Us_default_enum_string_resolver@@@@CAKJ@Z",
+      "rva": "0x83353990",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "make_N_bit_mask_size_type@?$c_flags_no_init@JK$0BB@Us_default_enum_string_resolver",
+      "symbol": "?make_N_bit_mask_size_type@?$c_flags_no_init@JK$0BB@Us_default_enum_string_resolver@@@@CAKJ@Z",
+      "rva": "0x833539B8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "make_N_bit_mask_size_type@?$c_flags_no_init@JK$0BP@Us_default_enum_string_resolver",
+      "symbol": "?make_N_bit_mask_size_type@?$c_flags_no_init@JK$0BP@Us_default_enum_string_resolver@@@@CAKJ@Z",
+      "rva": "0x833539E0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "make_N_bit_mask_size_type@?$c_flags_no_init@_J_K$0BA@Us_default_enum_string_resolver",
+      "symbol": "?make_N_bit_mask_size_type@?$c_flags_no_init@_J_K$0BA@Us_default_enum_string_resolver@@@@CA_K_J@Z",
+      "rva": "0x83353A08",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "make_N_bit_mask_size_type@?$c_flags_no_init@_J_K$0BB@Us_default_enum_string_resolver",
+      "symbol": "?make_N_bit_mask_size_type@?$c_flags_no_init@_J_K$0BB@Us_default_enum_string_resolver@@@@CA_K_J@Z",
+      "rva": "0x83353A30",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "make_N_bit_mask_size_type@?$c_flags_no_init@_J_K$0CA@Us_default_enum_string_resolver",
+      "symbol": "?make_N_bit_mask_size_type@?$c_flags_no_init@_J_K$0CA@Us_default_enum_string_resolver@@@@CA_K_J@Z",
+      "rva": "0x83353A58",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "make_N_bit_mask_size_type@?$c_flags_no_init@_J_K$0CB@Us_default_enum_string_resolver",
+      "symbol": "?make_N_bit_mask_size_type@?$c_flags_no_init@_J_K$0CB@Us_default_enum_string_resolver@@@@CA_K_J@Z",
+      "rva": "0x83353A80",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "make_N_bit_mask_size_type@?$c_flags_no_init@_J_K$0DP@Us_default_enum_string_resolver",
+      "symbol": "?make_N_bit_mask_size_type@?$c_flags_no_init@_J_K$0DP@Us_default_enum_string_resolver@@@@CA_K_J@Z",
+      "rva": "0x83353AA8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "make_N_bit_mask_size_type@?$c_flags_no_init@_J_K$0EA@Us_default_enum_string_resolver",
+      "symbol": "?make_N_bit_mask_size_type@?$c_flags_no_init@_J_K$0EA@Us_default_enum_string_resolver@@@@CA_K_J@Z",
+      "rva": "0x83353AD0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "set_unsafe@?$c_flags_no_init@J_K$0DA@Us_default_enum_string_resolver",
+      "symbol": "?set_unsafe@?$c_flags_no_init@J_K$0DA@Us_default_enum_string_resolver@@@@QAAX_K@Z",
+      "rva": "0x83353AF8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "make_N_bit_mask_size_type@?$c_flags_no_init@J_K$0DA@Us_default_enum_string_resolver",
+      "symbol": "?make_N_bit_mask_size_type@?$c_flags_no_init@J_K$0DA@Us_default_enum_string_resolver@@@@CA_KJ@Z",
+      "rva": "0x83353B80",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "flag_chunk_index_to_bit_index@?$c_big_flags_typed_no_init@J$0DA",
+      "symbol": "?flag_chunk_index_to_bit_index@?$c_big_flags_typed_no_init@J$0DA@@@KAJJ@Z",
+      "rva": "0x83353BB0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "get_valid_mask_of_last_chunk@?$c_big_flags_typed_no_init@J$0DA",
+      "symbol": "?get_valid_mask_of_last_chunk@?$c_big_flags_typed_no_init@J$0DA@@@KAKXZ",
+      "rva": "0x83353BC0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "flag_chunk_index_to_bit_index@?$c_big_flags_typed_no_init@J$0DOI",
+      "symbol": "?flag_chunk_index_to_bit_index@?$c_big_flags_typed_no_init@J$0DOI@@@KAJJ@Z",
+      "rva": "0x83353C00",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "get_valid_mask_of_last_chunk@?$c_big_flags_typed_no_init@J$0DOI",
+      "symbol": "?get_valid_mask_of_last_chunk@?$c_big_flags_typed_no_init@J$0DOI@@@KAKXZ",
+      "rva": "0x83353C10",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "get_mask_of_first_slice_of_chunk_exclusive@?$c_big_flags_typed_no_init@J$0DA",
+      "symbol": "?get_mask_of_first_slice_of_chunk_exclusive@?$c_big_flags_typed_no_init@J$0DA@@@KAKJ@Z",
+      "rva": "0x83353C50",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    },
+    {
+      "name": "get_mask_of_first_slice_of_chunk_exclusive@?$c_big_flags_typed_no_init@J$0DOI",
+      "symbol": "?get_mask_of_first_slice_of_chunk_exclusive@?$c_big_flags_typed_no_init@J$0DOI@@@KAKJ@Z",
+      "rva": "0x83353CC8",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/memory/static_arrays.cpp"
+    }
+  ]
+}

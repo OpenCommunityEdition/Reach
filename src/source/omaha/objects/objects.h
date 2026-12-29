@@ -62,6 +62,7 @@ enum e_object_physics_flags
     _object_physics_at_rest_bit = 10,
     _object_physics_in_water_bit = 11,
     _object_physics_has_havok_shape_phantoms_bit = 14,
+    _object_has_proxy_bit = 15,
     k_object_physics_flag_count = 28,
 };
 

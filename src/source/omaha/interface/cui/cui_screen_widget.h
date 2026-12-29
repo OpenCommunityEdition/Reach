@@ -6,6 +6,7 @@
 
 #include "omaha\input\controllers.h"
 #include "omaha\interface\cui\cui_definitions.h"
+#include "omaha\interface\cui\cui_property_editor.h"
 #include "omaha\interface\cui\cui_widget.h"
 #include "omaha\networking\session\network_session_parameter_types.h"
 #include "omaha\memory\static_arrays.h"
@@ -42,6 +43,12 @@ public:
     bool is_controller_index_input(e_controller_index controller_index) const;
     bool get_recognize_unsigned_in_input(void) const;
     void set_close_on_sign_out(bool close_on_sign_out);
+    void set_subscreen(bool subscreen);
+    void set_window_index(e_window_index window_index);
+    long get_theme_name(void) const;
+    c_flags<e_controller_index, unsigned char, k_number_of_controllers, s_default_enum_string_resolver> get_input_controller_mask(void) const;
+    void set_input_controller_mask(c_flags<e_controller_index, unsigned char, k_number_of_controllers, s_default_enum_string_resolver> mask);
+    bool is_dead(void) const;
     c_enum<e_cui_screen_category, long, _cui_screen_category_none, k_cui_screen_category_count> get_category(void) const;
     s_tag_reference const & get_music_override_reference(void) const;
     bool get_always_play_music(void) const;
@@ -107,6 +114,18 @@ inline c_cui_container_widget * cui_screen_get_root_container(c_cui_screen_widge
         280);
     c_cui_container_widget * root_container = screen->get_root_container();
     return root_container ? root_container : reinterpret_cast<c_cui_container_widget *>(screen);
+}
+
+inline void c_cui_screen_widget::set_subscreen(bool subscreen)
+{
+    set_flag(16, subscreen);
+}
+
+inline void cui_property_value_set(s_cui_property_value * property_value, c_cui_screen_widget * screen_widget)
+{
+    assert_decomp(property_value, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/cui/cui_screen_widget.h", 303);
+    property_value->type = _cui_property_type_component_ptr;
+    property_value->component_ptr_value = screen_widget;
 }
 
 #endif // __CUI_SCREEN_WIDGET_H__

@@ -1,0 +1,839 @@
+{
+  "cluster": "simple_persist_streams",
+  "description": "source/omaha/toolbox/simple_persist_streams.cpp (118 functions, 16,288B .text)",
+  "tus": [
+    "src/source/omaha/toolbox/simple_persist_streams.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/tag_files/files_windows.h",
+    "src/source/omaha/toolbox/simple_persist_streams.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_simple_persist_stream_base",
+      "symbol": "??0c_simple_persist_stream_base@@QAA@XZ",
+      "rva": "0x833D8C08",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "0c_simple_persist_stream_base",
+      "symbol": "??0c_simple_persist_stream_base@@QAA@_N@Z",
+      "rva": "0x833D8C50",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "needs_byteswapping@c_simple_persist_stream_base",
+      "symbol": "?needs_byteswapping@c_simple_persist_stream_base@@UAA_NXZ",
+      "rva": "0x833D8CA0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "set_needs_byteswapping@c_simple_persist_stream_base",
+      "symbol": "?set_needs_byteswapping@c_simple_persist_stream_base@@UAAX_N@Z",
+      "rva": "0x833D8CB0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "0c_used_size_only_stream",
+      "symbol": "??0c_used_size_only_stream@@QAA@XZ",
+      "rva": "0x833D8CC8",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "merged_833D8D28",
+      "symbol": "merged_833D8D28",
+      "rva": "0x833D8D28",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "read@c_used_size_only_stream",
+      "symbol": "?read@c_used_size_only_stream@@UAA_NPAXK@Z",
+      "rva": "0x833D8D70",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "write@c_used_size_only_stream",
+      "symbol": "?write@c_used_size_only_stream@@UAA_NPBXK@Z",
+      "rva": "0x833D8DE0",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "write_extend_to_position@c_used_size_only_stream",
+      "symbol": "?write_extend_to_position@c_used_size_only_stream@@UAA_NXZ",
+      "rva": "0x833D8E70",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "seek_relative@c_used_size_only_stream",
+      "symbol": "?seek_relative@c_used_size_only_stream@@UAA_NJ@Z",
+      "rva": "0x833D8EC0",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "seek_absolute@c_used_size_only_stream",
+      "symbol": "?seek_absolute@c_used_size_only_stream@@UAA_NK@Z",
+      "rva": "0x833D8F10",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "get_absolute_position@c_used_size_only_stream",
+      "symbol": "?get_absolute_position@c_used_size_only_stream@@UAA_NPAK@Z",
+      "rva": "0x833D8F30",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "get_total_size@c_used_size_only_stream",
+      "symbol": "?get_total_size@c_used_size_only_stream@@UAA_NPAK@Z",
+      "rva": "0x833D8FB8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "get_used_size@c_used_size_only_stream",
+      "symbol": "?get_used_size@c_used_size_only_stream@@QBAKXZ",
+      "rva": "0x833D9040",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "0c_simple_file_persist_stream",
+      "symbol": "??0c_simple_file_persist_stream@@QAA@PBUs_file_reference@@K@Z",
+      "rva": "0x833D9050",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "merged_833D9118",
+      "symbol": "merged_833D9118",
+      "rva": "0x833D9118",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "0c_simple_file_persist_stream",
+      "symbol": "??0c_simple_file_persist_stream@@QAA@PBUs_file_reference@@KPA_K@Z",
+      "rva": "0x833D9160",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "0c_simple_file_persist_stream",
+      "symbol": "??0c_simple_file_persist_stream@@QAA@PBDK@Z",
+      "rva": "0x833D9228",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "0c_simple_file_persist_stream",
+      "symbol": "??0c_simple_file_persist_stream@@QAA@K@Z",
+      "rva": "0x833D92A8",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "0c_simple_file_persist_stream",
+      "symbol": "??0c_simple_file_persist_stream@@QAA@PBUs_file_reference@@PBDK@Z",
+      "rva": "0x833D9368",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "0c_simple_file_persist_stream",
+      "symbol": "??0c_simple_file_persist_stream@@QAA@PBUs_file_reference@@PBDKPA_K@Z",
+      "rva": "0x833D9408",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "1c_simple_file_persist_stream",
+      "symbol": "??1c_simple_file_persist_stream@@UAA@XZ",
+      "rva": "0x833D94A8",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "read@c_simple_file_persist_stream",
+      "symbol": "?read@c_simple_file_persist_stream@@UAA_NPAXK@Z",
+      "rva": "0x833D94F8",
+      "size_bytes": 464,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "write@c_simple_file_persist_stream",
+      "symbol": "?write@c_simple_file_persist_stream@@UAA_NPBXK@Z",
+      "rva": "0x833D96C8",
+      "size_bytes": 408,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "write_extend_to_position@c_simple_file_persist_stream",
+      "symbol": "?write_extend_to_position@c_simple_file_persist_stream@@UAA_NXZ",
+      "rva": "0x833D9860",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "seek_relative@c_simple_file_persist_stream",
+      "symbol": "?seek_relative@c_simple_file_persist_stream@@UAA_NJ@Z",
+      "rva": "0x833D98D0",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "seek_absolute@c_simple_file_persist_stream",
+      "symbol": "?seek_absolute@c_simple_file_persist_stream@@UAA_NK@Z",
+      "rva": "0x833D99A8",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "get_absolute_position@c_simple_file_persist_stream",
+      "symbol": "?get_absolute_position@c_simple_file_persist_stream@@UAA_NPAK@Z",
+      "rva": "0x833D9A70",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "get_total_size@c_simple_file_persist_stream",
+      "symbol": "?get_total_size@c_simple_file_persist_stream@@UAA_NPAK@Z",
+      "rva": "0x833D9AB0",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "close@c_simple_file_persist_stream",
+      "symbol": "?close@c_simple_file_persist_stream@@QAA_NXZ",
+      "rva": "0x833D9B20",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "open@c_simple_file_persist_stream",
+      "symbol": "?open@c_simple_file_persist_stream@@QAA_NK@Z",
+      "rva": "0x833D9B98",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "get_position@c_simple_file_persist_stream",
+      "symbol": "?get_position@c_simple_file_persist_stream@@QBAKXZ",
+      "rva": "0x833D9C40",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "set_eof@c_simple_file_persist_stream",
+      "symbol": "?set_eof@c_simple_file_persist_stream@@QAA_NK@Z",
+      "rva": "0x833D9CB8",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "get_file_reference@c_simple_file_persist_stream",
+      "symbol": "?get_file_reference@c_simple_file_persist_stream@@QAAXPAUs_file_reference@@@Z",
+      "rva": "0x833D9D28",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "get_file_reference_const@c_simple_file_persist_stream",
+      "symbol": "?get_file_reference_const@c_simple_file_persist_stream@@QBAPBUs_file_reference@@XZ",
+      "rva": "0x833D9DA8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "0c_relative_persist_stream_base",
+      "symbol": "??0c_relative_persist_stream_base@@QAA@PAVc_persist_stream@@K@Z",
+      "rva": "0x833D9DB8",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "read@c_relative_persist_stream_base",
+      "symbol": "?read@c_relative_persist_stream_base@@UAA_NPAXK@Z",
+      "rva": "0x833D9E98",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "write@c_relative_persist_stream_base",
+      "symbol": "?write@c_relative_persist_stream_base@@UAA_NPBXK@Z",
+      "rva": "0x833D9FA0",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "reserve_write@c_relative_persist_stream_base",
+      "symbol": "?reserve_write@c_relative_persist_stream_base@@UAA_NKK@Z",
+      "rva": "0x833DA0A8",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "seek_relative@c_relative_persist_stream_base",
+      "symbol": "?seek_relative@c_relative_persist_stream_base@@UAA_NJ@Z",
+      "rva": "0x833DA108",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "seek_absolute@c_relative_persist_stream_base",
+      "symbol": "?seek_absolute@c_relative_persist_stream_base@@UAA_NK@Z",
+      "rva": "0x833DA190",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "get_absolute_position@c_relative_persist_stream_base",
+      "symbol": "?get_absolute_position@c_relative_persist_stream_base@@UAA_NPAK@Z",
+      "rva": "0x833DA200",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "get_position_relative_to_stream@c_relative_persist_stream_base",
+      "symbol": "?get_position_relative_to_stream@c_relative_persist_stream_base@@UAA_NPAVc_persist_stream@@PAK@Z",
+      "rva": "0x833DA220",
+      "size_bytes": 400,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "get_absolute_position_relative_to_stream@c_relative_persist_stream_base",
+      "symbol": "?get_absolute_position_relative_to_stream@c_relative_persist_stream_base@@UAA_NPAVc_persist_stream@@KPAK@Z",
+      "rva": "0x833DA3B0",
+      "size_bytes": 352,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "get_local_position@c_relative_persist_stream_base",
+      "symbol": "?get_local_position@c_relative_persist_stream_base@@IBAKXZ",
+      "rva": "0x833DA510",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "get_parent_relative_position@c_relative_persist_stream_base",
+      "symbol": "?get_parent_relative_position@c_relative_persist_stream_base@@IBAKXZ",
+      "rva": "0x833DA520",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "get_ancestor_stream@c_relative_persist_stream_base",
+      "symbol": "?get_ancestor_stream@c_relative_persist_stream_base@@UAAPAVc_persist_stream@@XZ",
+      "rva": "0x833DA540",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "get_parent_stream@c_relative_persist_stream_base",
+      "symbol": "?get_parent_stream@c_relative_persist_stream_base@@QAAPAVc_persist_stream@@XZ",
+      "rva": "0x833DA550",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "0c_bounded_relative_persist_stream",
+      "symbol": "??0c_bounded_relative_persist_stream@@QAA@PAVc_persist_stream@@KK@Z",
+      "rva": "0x833DA560",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "validate_range@c_bounded_relative_persist_stream",
+      "symbol": "?validate_range@c_bounded_relative_persist_stream@@MAA_NKJ@Z",
+      "rva": "0x833DA5C0",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "get_total_size@c_bounded_relative_persist_stream",
+      "symbol": "?get_total_size@c_bounded_relative_persist_stream@@UAA_NPAK@Z",
+      "rva": "0x833DA620",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "write_extend_to_position@c_bounded_relative_persist_stream",
+      "symbol": "?write_extend_to_position@c_bounded_relative_persist_stream@@UAA_NXZ",
+      "rva": "0x833DA640",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "0c_unbounded_relative_persist_stream",
+      "symbol": "??0c_unbounded_relative_persist_stream@@QAA@PAVc_persist_stream@@K@Z",
+      "rva": "0x833DA680",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "merged_833DA6D8",
+      "symbol": "merged_833DA6D8",
+      "rva": "0x833DA6D8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "1c_unbounded_relative_persist_stream",
+      "symbol": "??1c_unbounded_relative_persist_stream@@UAA@XZ",
+      "rva": "0x833DA720",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "validate_range@c_unbounded_relative_persist_stream",
+      "symbol": "?validate_range@c_unbounded_relative_persist_stream@@MAA_NKJ@Z",
+      "rva": "0x833DA748",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "get_total_size@c_unbounded_relative_persist_stream",
+      "symbol": "?get_total_size@c_unbounded_relative_persist_stream@@UAA_NPAK@Z",
+      "rva": "0x833DA7A8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "write_extend_to_position@c_unbounded_relative_persist_stream",
+      "symbol": "?write_extend_to_position@c_unbounded_relative_persist_stream@@UAA_NXZ",
+      "rva": "0x833DA7C8",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "0c_quantum_canary_unbounded_relative_persist_stream",
+      "symbol": "??0c_quantum_canary_unbounded_relative_persist_stream@@QAA@PAVc_persist_stream@@K@Z",
+      "rva": "0x833DA868",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "merged_833DA8C0",
+      "symbol": "merged_833DA8C0",
+      "rva": "0x833DA8C0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "1c_quantum_canary_unbounded_relative_persist_stream",
+      "symbol": "??1c_quantum_canary_unbounded_relative_persist_stream@@UAA@XZ",
+      "rva": "0x833DA908",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "validate_range@c_quantum_canary_unbounded_relative_persist_stream",
+      "symbol": "?validate_range@c_quantum_canary_unbounded_relative_persist_stream@@MAA_NKJ@Z",
+      "rva": "0x833DA930",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "seek_relative@c_quantum_canary_unbounded_relative_persist_stream",
+      "symbol": "?seek_relative@c_quantum_canary_unbounded_relative_persist_stream@@UAA_NJ@Z",
+      "rva": "0x833DAA08",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "seek_absolute@c_quantum_canary_unbounded_relative_persist_stream",
+      "symbol": "?seek_absolute@c_quantum_canary_unbounded_relative_persist_stream@@UAA_NK@Z",
+      "rva": "0x833DAA58",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "synchronize_position@c_quantum_canary_unbounded_relative_persist_stream",
+      "symbol": "?synchronize_position@c_quantum_canary_unbounded_relative_persist_stream@@AAAXXZ",
+      "rva": "0x833DAAA8",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "0c_memory_persist_stream",
+      "symbol": "??0c_memory_persist_stream@@QAA@PAXK@Z",
+      "rva": "0x833DAB48",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "merged_833DABB0",
+      "symbol": "merged_833DABB0",
+      "rva": "0x833DABB0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "0c_memory_persist_stream",
+      "symbol": "??0c_memory_persist_stream@@QAA@V?$c_basic_buffer@X@@@Z",
+      "rva": "0x833DABF8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "read@c_memory_persist_stream",
+      "symbol": "?read@c_memory_persist_stream@@UAA_NPAXK@Z",
+      "rva": "0x833DAC60",
+      "size_bytes": 472,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "write@c_memory_persist_stream",
+      "symbol": "?write@c_memory_persist_stream@@UAA_NPBXK@Z",
+      "rva": "0x833DAE38",
+      "size_bytes": 488,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "write_extend_to_position@c_memory_persist_stream",
+      "symbol": "?write_extend_to_position@c_memory_persist_stream@@UAA_NXZ",
+      "rva": "0x833DB020",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "seek_relative@c_memory_persist_stream",
+      "symbol": "?seek_relative@c_memory_persist_stream@@UAA_NJ@Z",
+      "rva": "0x833DB078",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "seek_absolute@c_memory_persist_stream",
+      "symbol": "?seek_absolute@c_memory_persist_stream@@UAA_NK@Z",
+      "rva": "0x833DB1E0",
+      "size_bytes": 328,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "get_absolute_position@c_memory_persist_stream",
+      "symbol": "?get_absolute_position@c_memory_persist_stream@@UAA_NPAK@Z",
+      "rva": "0x833DB328",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "get_total_size@c_memory_persist_stream",
+      "symbol": "?get_total_size@c_memory_persist_stream@@UAA_NPAK@Z",
+      "rva": "0x833DB3B0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "get_position@c_memory_persist_stream",
+      "symbol": "?get_position@c_memory_persist_stream@@QBAKXZ",
+      "rva": "0x833DB438",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "0c_write_verify_persist_stream",
+      "symbol": "??0c_write_verify_persist_stream@@QAA@V?$c_basic_buffer@$$CBX@@@Z",
+      "rva": "0x833DB448",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "merged_833DB4B0",
+      "symbol": "merged_833DB4B0",
+      "rva": "0x833DB4B0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "1c_write_verify_persist_stream",
+      "symbol": "??1c_write_verify_persist_stream@@UAA@XZ",
+      "rva": "0x833DB4F8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "read@c_write_verify_persist_stream",
+      "symbol": "?read@c_write_verify_persist_stream@@UAA_NPAXK@Z",
+      "rva": "0x833DB520",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "write@c_write_verify_persist_stream",
+      "symbol": "?write@c_write_verify_persist_stream@@UAA_NPBXK@Z",
+      "rva": "0x833DB598",
+      "size_bytes": 560,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "write_extend_to_position@c_write_verify_persist_stream",
+      "symbol": "?write_extend_to_position@c_write_verify_persist_stream@@UAA_NXZ",
+      "rva": "0x833DB7C8",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "seek_relative@c_write_verify_persist_stream",
+      "symbol": "?seek_relative@c_write_verify_persist_stream@@UAA_NJ@Z",
+      "rva": "0x833DB818",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "seek_absolute@c_write_verify_persist_stream",
+      "symbol": "?seek_absolute@c_write_verify_persist_stream@@UAA_NK@Z",
+      "rva": "0x833DB980",
+      "size_bytes": 328,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "get_absolute_position@c_write_verify_persist_stream",
+      "symbol": "?get_absolute_position@c_write_verify_persist_stream@@UAA_NPAK@Z",
+      "rva": "0x833DBAC8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "get_total_size@c_write_verify_persist_stream",
+      "symbol": "?get_total_size@c_write_verify_persist_stream@@UAA_NPAK@Z",
+      "rva": "0x833DBB50",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "0c_positional_stream_base",
+      "symbol": "??0c_positional_stream_base@@QAA@XZ",
+      "rva": "0x833DBBD8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "merged_833DBC20",
+      "symbol": "merged_833DBC20",
+      "rva": "0x833DBC20",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "1c_positional_stream_base",
+      "symbol": "??1c_positional_stream_base@@UAA@XZ",
+      "rva": "0x833DBC68",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "0c_positional_stream_base",
+      "symbol": "??0c_positional_stream_base@@QAA@K@Z",
+      "rva": "0x833DBC90",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "read@c_positional_stream_base",
+      "symbol": "?read@c_positional_stream_base@@UAA_NPAXK@Z",
+      "rva": "0x833DBCE0",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "write@c_positional_stream_base",
+      "symbol": "?write@c_positional_stream_base@@UAA_NPBXK@Z",
+      "rva": "0x833DBD80",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "write_extend_to_position@c_positional_stream_base",
+      "symbol": "?write_extend_to_position@c_positional_stream_base@@UAA_NXZ",
+      "rva": "0x833DBE20",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "seek_relative@c_positional_stream_base",
+      "symbol": "?seek_relative@c_positional_stream_base@@UAA_NJ@Z",
+      "rva": "0x833DBE60",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "seek_absolute@c_positional_stream_base",
+      "symbol": "?seek_absolute@c_positional_stream_base@@UAA_NK@Z",
+      "rva": "0x833DBEB0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "get_absolute_position@c_positional_stream_base",
+      "symbol": "?get_absolute_position@c_positional_stream_base@@UAA_NPAK@Z",
+      "rva": "0x833DBED0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "0c_read_only_memory_stream",
+      "symbol": "??0c_read_only_memory_stream@@QAA@V?$c_basic_buffer@$$CBX@@@Z",
+      "rva": "0x833DBF58",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "merged_833DBFB0",
+      "symbol": "merged_833DBFB0",
+      "rva": "0x833DBFB0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "1c_read_only_memory_stream",
+      "symbol": "??1c_read_only_memory_stream@@UAA@XZ",
+      "rva": "0x833DBFF8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "get_total_size@c_read_only_memory_stream",
+      "symbol": "?get_total_size@c_read_only_memory_stream@@UAA_NPAK@Z",
+      "rva": "0x833DC020",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "read_from_position@c_read_only_memory_stream",
+      "symbol": "?read_from_position@c_read_only_memory_stream@@EAA_NV?$c_basic_buffer@X@@K@Z",
+      "rva": "0x833DC0A8",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "write_to_position@c_read_only_memory_stream",
+      "symbol": "?write_to_position@c_read_only_memory_stream@@EAA_NV?$c_basic_buffer@$$CBX@@K@Z",
+      "rva": "0x833DC170",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "write_extend_to_position@c_read_only_memory_stream",
+      "symbol": "?write_extend_to_position@c_read_only_memory_stream@@EAA_NK@Z",
+      "rva": "0x833DC1E0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "0c_dynamic_memory_persist_stream",
+      "symbol": "??0c_dynamic_memory_persist_stream@@QAA@PAU?$array_template@E@@_N@Z",
+      "rva": "0x833DC248",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "merged_833DC2C0",
+      "symbol": "merged_833DC2C0",
+      "rva": "0x833DC2C0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "1c_dynamic_memory_persist_stream",
+      "symbol": "??1c_dynamic_memory_persist_stream@@UAA@XZ",
+      "rva": "0x833DC308",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "get_buffer@c_dynamic_memory_persist_stream",
+      "symbol": "?get_buffer@c_dynamic_memory_persist_stream@@QBAABU?$array_template@E@@XZ",
+      "rva": "0x833DC330",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "read@c_dynamic_memory_persist_stream",
+      "symbol": "?read@c_dynamic_memory_persist_stream@@UAA_NPAXK@Z",
+      "rva": "0x833DC340",
+      "size_bytes": 464,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "write@c_dynamic_memory_persist_stream",
+      "symbol": "?write@c_dynamic_memory_persist_stream@@UAA_NPBXK@Z",
+      "rva": "0x833DC510",
+      "size_bytes": 456,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "write_extend_to_position@c_dynamic_memory_persist_stream",
+      "symbol": "?write_extend_to_position@c_dynamic_memory_persist_stream@@UAA_NXZ",
+      "rva": "0x833DC6D8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "seek_relative@c_dynamic_memory_persist_stream",
+      "symbol": "?seek_relative@c_dynamic_memory_persist_stream@@UAA_NJ@Z",
+      "rva": "0x833DC708",
+      "size_bytes": 280,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "seek_absolute@c_dynamic_memory_persist_stream",
+      "symbol": "?seek_absolute@c_dynamic_memory_persist_stream@@UAA_NK@Z",
+      "rva": "0x833DC820",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "get_absolute_position@c_dynamic_memory_persist_stream",
+      "symbol": "?get_absolute_position@c_dynamic_memory_persist_stream@@UAA_NPAK@Z",
+      "rva": "0x833DC900",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "get_total_size@c_dynamic_memory_persist_stream",
+      "symbol": "?get_total_size@c_dynamic_memory_persist_stream@@UAA_NPAK@Z",
+      "rva": "0x833DC988",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "ensure_buffer_size@c_dynamic_memory_persist_stream",
+      "symbol": "?ensure_buffer_size@c_dynamic_memory_persist_stream@@AAA_NK@Z",
+      "rva": "0x833DCA10",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "0c_simple_array_persist_stream",
+      "symbol": "??0c_simple_array_persist_stream@@QAA@XZ",
+      "rva": "0x833DCAD0",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "merged_833DCB28",
+      "symbol": "merged_833DCB28",
+      "rva": "0x833DCB28",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    },
+    {
+      "name": "1c_simple_array_persist_stream",
+      "symbol": "??1c_simple_array_persist_stream@@UAA@XZ",
+      "rva": "0x833DCB70",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/toolbox/simple_persist_streams.cpp"
+    }
+  ]
+}

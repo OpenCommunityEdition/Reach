@@ -29,6 +29,7 @@ struct s_physics_model_instance
 /* ---------- prototypes */
 
 extern bool physics_model_instance_new(s_physics_model_instance * instance, long object_index);
+extern void render_debug_physics_shape(class hkpShape const * shape, real_matrix4x3 const * transform, union argb_color const * color);
 
 /* ---------- globals */
 

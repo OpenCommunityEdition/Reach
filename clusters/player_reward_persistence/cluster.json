@@ -1,0 +1,1158 @@
+{
+  "cluster": "player_reward_persistence",
+  "description": "source/omaha/game/player_rewards/internal/player_reward_persistence.cpp (164 functions, 33,168B .text)",
+  "tus": [
+    "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "reward_persistence_initialize",
+      "symbol": "?reward_persistence_initialize@@YAXP6AXW4e_controller_index@@J@Z@Z",
+      "rva": "0x8352A260",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "reward_persistence_dispose",
+      "symbol": "?reward_persistence_dispose@@YAXXZ",
+      "rva": "0x8352A2D0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "reward_persistence_update",
+      "symbol": "?reward_persistence_update@@YAXXZ",
+      "rva": "0x8352A318",
+      "size_bytes": 384,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "reward_persistence_game_ended",
+      "symbol": "?reward_persistence_game_ended@@YAXXZ",
+      "rva": "0x8352A498",
+      "size_bytes": 576,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "reward_persistence_sync_with_lsp",
+      "symbol": "?reward_persistence_sync_with_lsp@@YAXXZ",
+      "rva": "0x8352A6D8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "reward_persistence_write_to_profile",
+      "symbol": "?reward_persistence_write_to_profile@@YAXXZ",
+      "rva": "0x8352A6F8",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "reward_persistence_notify_network_configuration_changed",
+      "symbol": "?reward_persistence_notify_network_configuration_changed@@YAXXZ",
+      "rva": "0x8352A7A8",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "reward_persistence_notify_local_box_quit",
+      "symbol": "?reward_persistence_notify_local_box_quit@@YAXXZ",
+      "rva": "0x8352A7B0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "reward_persistence_set_commendation_definition_checksum",
+      "symbol": "?reward_persistence_set_commendation_definition_checksum@@YAXK@Z",
+      "rva": "0x8352A818",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "reward_persistence_set_purchase_definition_checksum",
+      "symbol": "?reward_persistence_set_purchase_definition_checksum@@YAXK@Z",
+      "rva": "0x8352A8A0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "reward_persistence_get_commendation_definition_checksum",
+      "symbol": "?reward_persistence_get_commendation_definition_checksum@@YAKXZ",
+      "rva": "0x8352A928",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "reward_persistence_get_purchase_definition_checksum",
+      "symbol": "?reward_persistence_get_purchase_definition_checksum@@YAKXZ",
+      "rva": "0x8352A9A8",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "reward_persistence_add_cookies",
+      "symbol": "?reward_persistence_add_cookies@@YAJW4e_controller_index@@J_N@Z",
+      "rva": "0x8352AA28",
+      "size_bytes": 1720,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "reward_persistence_get_cookie_total",
+      "symbol": "?reward_persistence_get_cookie_total@@YAJW4e_controller_index@@@Z",
+      "rva": "0x8352B0E0",
+      "size_bytes": 352,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "reward_persistence_cookie_purchasable_item_buy",
+      "symbol": "?reward_persistence_cookie_purchasable_item_buy@@YA_NW4e_controller_index@@J@Z",
+      "rva": "0x8352B240",
+      "size_bytes": 1064,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "reward_persistence_cookie_purchasable_item_owned",
+      "symbol": "?reward_persistence_cookie_purchasable_item_owned@@YA_NW4e_controller_index@@J@Z",
+      "rva": "0x8352B668",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "reward_persistence_cookie_purchasable_item_force_owned",
+      "symbol": "?reward_persistence_cookie_purchasable_item_force_owned@@YA_NW4e_controller_index@@J@Z",
+      "rva": "0x8352B718",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "reward_persistence_cookie_purchasable_item_forced_visible_and_purchasable",
+      "symbol": "?reward_persistence_cookie_purchasable_item_forced_visible_and_purchasable@@YA_NW4e_controller_index@@J@Z",
+      "rva": "0x8352B788",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "reward_persistence_cookie_purchasable_item_bypassed",
+      "symbol": "?reward_persistence_cookie_purchasable_item_bypassed@@YA_NW4e_controller_index@@J@Z",
+      "rva": "0x8352B7F8",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "reward_persistence_cookie_purchasable_item_granted_by_LSP_or_DLC",
+      "symbol": "?reward_persistence_cookie_purchasable_item_granted_by_LSP_or_DLC@@YA_NW4e_controller_index@@J@Z",
+      "rva": "0x8352B868",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "reward_persistence_cookie_purchasable_item_granted_by_LSP",
+      "symbol": "?reward_persistence_cookie_purchasable_item_granted_by_LSP@@YA_NW4e_controller_index@@J@Z",
+      "rva": "0x8352B8D8",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "reward_persistence_cookie_purchasable_item_granted_by_DLC",
+      "symbol": "?reward_persistence_cookie_purchasable_item_granted_by_DLC@@YA_NW4e_controller_index@@J@Z",
+      "rva": "0x8352B948",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "reward_persistence_cookie_purchasable_item_banned",
+      "symbol": "?reward_persistence_cookie_purchasable_item_banned@@YA_NW4e_controller_index@@J@Z",
+      "rva": "0x8352B978",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "reward_persistence_commendation_increment",
+      "symbol": "?reward_persistence_commendation_increment@@YA_NW4e_controller_index@@J@Z",
+      "rva": "0x8352B9E8",
+      "size_bytes": 920,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "reward_persistence_commendation_get_progress",
+      "symbol": "?reward_persistence_commendation_get_progress@@YAJW4e_controller_index@@J@Z",
+      "rva": "0x8352BD80",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "reward_persistence_controller_has_synced_with_lsp",
+      "symbol": "?reward_persistence_controller_has_synced_with_lsp@@YA_NW4e_controller_index@@@Z",
+      "rva": "0x8352BE90",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "reward_persistence_controller_is_online_user",
+      "symbol": "?reward_persistence_controller_is_online_user@@YA_NW4e_controller_index@@@Z",
+      "rva": "0x8352BEE8",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "reward_persistence_notify_controller_wants_to_become_online_rewards_player",
+      "symbol": "?reward_persistence_notify_controller_wants_to_become_online_rewards_player@@YAXW4e_controller_index@@@Z",
+      "rva": "0x8352BF40",
+      "size_bytes": 320,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "reward_persistence_extract_current_reward_state",
+      "symbol": "?reward_persistence_extract_current_reward_state@@YAXW4e_controller_index@@PAUs_persistent_reward_state@@@Z",
+      "rva": "0x8352C080",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "reward_persistence_get_purchasable_items_percentage_owned",
+      "symbol": "?reward_persistence_get_purchasable_items_percentage_owned@@YAEW4e_controller_index@@@Z",
+      "rva": "0x8352C158",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "reward_persistence_dump_current_reward_state_hs",
+      "symbol": "?reward_persistence_dump_current_reward_state_hs@@YAXXZ",
+      "rva": "0x8352C1A8",
+      "size_bytes": 1656,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "reward_persistence_reinitialize_reward_state_from_storage_hs",
+      "symbol": "?reward_persistence_reinitialize_reward_state_from_storage_hs@@YAXW4e_controller_index@@@Z",
+      "rva": "0x8352C820",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "reward_persistence_commendation_set_progress",
+      "symbol": "?reward_persistence_commendation_set_progress@@YAXW4e_controller_index@@JJ@Z",
+      "rva": "0x8352C920",
+      "size_bytes": 416,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "reward_persistence_reset_reward_state_hs",
+      "symbol": "?reward_persistence_reset_reward_state_hs@@YAXW4e_controller_index@@@Z",
+      "rva": "0x8352CAC0",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "reward_persistence_set_purchase_state_hs",
+      "symbol": "?reward_persistence_set_purchase_state_hs@@YAXW4e_controller_index@@JJ@Z",
+      "rva": "0x8352CBD0",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "reward_persistence_update_controller",
+      "symbol": "?reward_persistence_update_controller@@YAXW4e_controller_index@@@Z",
+      "rva": "0x8352CC50",
+      "size_bytes": 920,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "reward_persistence_build_and_start_lsp_sync",
+      "symbol": "?reward_persistence_build_and_start_lsp_sync@@YAXW4e_controller_index@@@Z",
+      "rva": "0x8352CFE8",
+      "size_bytes": 576,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "0s_lsp_upload_reward_state",
+      "symbol": "??0s_lsp_upload_reward_state@@QAA@XZ",
+      "rva": "0x8352D228",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "lsp_sync_completed_callback",
+      "symbol": "?lsp_sync_completed_callback@@YAXV?$c_enum@W4e_lsp_download_completed_result@@E$0A@$01Us_default_enum_string_resolver@@@@W4e_controller_index@@PBUs_lsp_upload_reward_state@@PBUs_lsp_download_reward_state@@@Z",
+      "rva": "0x8352D268",
+      "size_bytes": 2840,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "compare_purchases_for_highest_rank_and_cost",
+      "symbol": "?compare_purchases_for_highest_rank_and_cost@@YA_NPBX00@Z",
+      "rva": "0x8352DD80",
+      "size_bytes": 656,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "get_total_cost_of_items",
+      "symbol": "?get_total_cost_of_items@@YAJW4e_controller_index@@PBUs_persistent_purchase_state@@@Z",
+      "rva": "0x8352E010",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "lsp_sync_failing_callback",
+      "symbol": "?lsp_sync_failing_callback@@YAXW4e_controller_index@@J@Z",
+      "rva": "0x8352E0F8",
+      "size_bytes": 368,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "controller_reward_state_get_if_ready",
+      "symbol": "?controller_reward_state_get_if_ready@@YAPAUs_controller_reward_state@@W4e_controller_index@@@Z",
+      "rva": "0x8352E268",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "controller_reward_state_get",
+      "symbol": "?controller_reward_state_get@@YAPAUs_controller_reward_state@@W4e_controller_index@@@Z",
+      "rva": "0x8352E2C8",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "controller_reward_state_try_and_get",
+      "symbol": "?controller_reward_state_try_and_get@@YAPAUs_controller_reward_state@@W4e_controller_index@@@Z",
+      "rva": "0x8352E348",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "persistent_reward_state_add_cookies",
+      "symbol": "?persistent_reward_state_add_cookies@@YAXPAUs_persistent_cookie_state@@J@Z",
+      "rva": "0x8352E458",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "persistent_reward_state_record_purchase",
+      "symbol": "?persistent_reward_state_record_purchase@@YAXPAUs_persistent_purchase_state@@J@Z",
+      "rva": "0x8352E530",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "persistent_reward_state_increment_commendation",
+      "symbol": "?persistent_reward_state_increment_commendation@@YAXPAUs_persistent_reward_state@@J@Z",
+      "rva": "0x8352E578",
+      "size_bytes": 288,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "reward_persistence_reward_state_read_from_profile",
+      "symbol": "?reward_persistence_reward_state_read_from_profile@@YAX_KPAUs_controller_reward_state@@PAVc_player_profile_interface@@@Z",
+      "rva": "0x8352E698",
+      "size_bytes": 552,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "get_controller_index@c_player_profile_interface",
+      "symbol": "?get_controller_index@c_player_profile_interface@@QBA?AW4e_controller_index@@XZ",
+      "rva": "0x8352E8C0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "0s_profile_user_reward_state",
+      "symbol": "??0s_profile_user_reward_state@@QAA@XZ",
+      "rva": "0x8352E8D0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "reward_persistence_record_last_read_canary_state",
+      "symbol": "?reward_persistence_record_last_read_canary_state@@YAXPAUs_controller_reward_state@@PBUs_profile_user_reward_state@@@Z",
+      "rva": "0x8352E900",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "reward_persistence_reward_state_write_to_profile",
+      "symbol": "?reward_persistence_reward_state_write_to_profile@@YAX_KPAUs_controller_reward_state@@PAVc_player_profile_interface@@@Z",
+      "rva": "0x8352EA10",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "reward_persistence_compute_canary1",
+      "symbol": "?reward_persistence_compute_canary1@@YA_J_JJ@Z",
+      "rva": "0x8352EB20",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "reward_persistence_compute_canary2",
+      "symbol": "?reward_persistence_compute_canary2@@YAJ_KJ@Z",
+      "rva": "0x8352EBB0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "reward_persistence_update_time_tracking",
+      "symbol": "?reward_persistence_update_time_tracking@@YAXPAUs_controller_reward_state@@@Z",
+      "rva": "0x8352EBF8",
+      "size_bytes": 424,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "reward_persistence_controller_can_earn_online_rewards",
+      "symbol": "?reward_persistence_controller_can_earn_online_rewards@@YA_NW4e_controller_index@@@Z",
+      "rva": "0x8352EDA0",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "get_days_since_january_1_2000_local_time",
+      "symbol": "?get_days_since_january_1_2000_local_time@@YAJXZ",
+      "rva": "0x8352EDF8",
+      "size_bytes": 760,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "reward_persistence_apply_persistent_state_delta",
+      "symbol": "?reward_persistence_apply_persistent_state_delta@@YAXPAUs_persistent_reward_state@@PBU1@PBUs_persistent_reward_state_delta@@@Z",
+      "rva": "0x8352F0F0",
+      "size_bytes": 576,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "reward_persistence_subtract_persistent_states",
+      "symbol": "?reward_persistence_subtract_persistent_states@@YAXPAUs_persistent_reward_state_delta@@PBUs_persistent_reward_state@@1@Z",
+      "rva": "0x8352F330",
+      "size_bytes": 536,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "get_purchase_property_flags",
+      "symbol": "?get_purchase_property_flags@@YAPAV?$c_flags_no_init@W4e_purchase_property@@E$04Us_default_enum_string_resolver@@@@PAUs_persistent_purchase_state@@J@Z",
+      "rva": "0x8352F548",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "get_purchase_property_flags_const",
+      "symbol": "?get_purchase_property_flags_const@@YAPBV?$c_flags_no_init@W4e_purchase_property@@E$04Us_default_enum_string_resolver@@@@PBUs_persistent_purchase_state@@J@Z",
+      "rva": "0x8352F5A0",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "get_purchase_property_flags_for_controller_const",
+      "symbol": "?get_purchase_property_flags_for_controller_const@@YAPBV?$c_flags_no_init@W4e_purchase_property@@E$04Us_default_enum_string_resolver@@@@W4e_controller_index@@J@Z",
+      "rva": "0x8352F5F8",
+      "size_bytes": 368,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "reward_persistence_verify_definition_checksums_are_valid",
+      "symbol": "?reward_persistence_verify_definition_checksums_are_valid@@YAXXZ",
+      "rva": "0x8352F768",
+      "size_bytes": 376,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "reward_persistence_set_reward_state_from_LSP",
+      "symbol": "?reward_persistence_set_reward_state_from_LSP@@YAXW4e_controller_index@@PBUs_pending_lsp_authenticated_user_state@@@Z",
+      "rva": "0x8352F8E0",
+      "size_bytes": 288,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "purchasable_item_owned_through_dlc",
+      "symbol": "?purchasable_item_owned_through_dlc@@YA_NW4e_controller_index@@J@Z",
+      "rva": "0x8352FA00",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "purchasable_item_owned_through_waypoint",
+      "symbol": "?purchasable_item_owned_through_waypoint@@YA_NW4e_controller_index@@J@Z",
+      "rva": "0x8352FA90",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "0s_waypoint_controller_data",
+      "symbol": "??0s_waypoint_controller_data@@QAA@XZ",
+      "rva": "0x8352FB70",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "update_cached_purchasable_items_percentage_owned",
+      "symbol": "?update_cached_purchasable_items_percentage_owned@@YAXW4e_controller_index@@@Z",
+      "rva": "0x8352FBA0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "reward_persistence_controller_sanitize_owned_purchases",
+      "symbol": "?reward_persistence_controller_sanitize_owned_purchases@@YAXW4e_controller_index@@@Z",
+      "rva": "0x8352FBE8",
+      "size_bytes": 576,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "controller_should_be_monitored@c_reward_persistence_controller_monitor",
+      "symbol": "?controller_should_be_monitored@c_reward_persistence_controller_monitor@@UAA_NW4e_controller_index@@V?$c_flags@W4e_controller_monitor_flags@@E$02Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x8352FE28",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "handle_controller_sign_in@c_reward_persistence_controller_monitor",
+      "symbol": "?handle_controller_sign_in@c_reward_persistence_controller_monitor@@UAAXW4e_controller_index@@@Z",
+      "rva": "0x8352FEB0",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "handle_controller_sign_out@c_reward_persistence_controller_monitor",
+      "symbol": "?handle_controller_sign_out@c_reward_persistence_controller_monitor@@UAAXW4e_controller_index@@@Z",
+      "rva": "0x8352FF90",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "get_count@?$s_static_array@Us_persistent_per_commendation_state",
+      "symbol": "?get_count@?$s_static_array@Us_persistent_per_commendation_state@@$0IA@@@SAJXZ",
+      "rva": "0x83530058",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "get_count@?$s_static_array@V?$c_flags_no_init@W4e_purchase_property",
+      "symbol": "?get_count@?$s_static_array@V?$c_flags_no_init@W4e_purchase_property@@E$04Us_default_enum_string_resolver@@@@$0BAA@@@SAJXZ",
+      "rva": "0x83530060",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "full@?$c_static_stack@F$0BAA",
+      "symbol": "?full@?$c_static_stack@F$0BAA@@@QBA_NXZ",
+      "rva": "0x83530068",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "count@?$c_static_stack@F$0BAA",
+      "symbol": "?count@?$c_static_stack@F$0BAA@@@QBAJXZ",
+      "rva": "0x835300F8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "resize@?$c_static_stack@F$0BAA",
+      "symbol": "?resize@?$c_static_stack@F$0BAA@@@QAAXJ@Z",
+      "rva": "0x83530108",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "push_back@?$c_static_stack@F$0BAA",
+      "symbol": "?push_back@?$c_static_stack@F$0BAA@@@QAAXABF@Z",
+      "rva": "0x83530190",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "A?$c_static_stack@F$0BAA",
+      "symbol": "??A?$c_static_stack@F$0BAA@@@QAAAAFJ@Z",
+      "rva": "0x835301D8",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "0?$c_static_stack@F$0BAA",
+      "symbol": "??0?$c_static_stack@F$0BAA@@@QAA@XZ",
+      "rva": "0x83530268",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "0?$c_enum@W4e_persistent_rewards_state_source",
+      "symbol": "??0?$c_enum@W4e_persistent_rewards_state_source@@E$0A@$02Us_default_enum_string_resolver@@@@QAA@W4e_persistent_rewards_state_source@@@Z",
+      "rva": "0x83530280",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "B?$c_enum_no_init@W4e_persistent_rewards_state_source",
+      "symbol": "??B?$c_enum_no_init@W4e_persistent_rewards_state_source@@E$0A@$02Us_default_enum_string_resolver@@@@QBA?AW4e_persistent_rewards_state_source@@XZ",
+      "rva": "0x835302A0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "8?$c_enum_no_init@W4e_persistent_rewards_state_source",
+      "symbol": "??8?$c_enum_no_init@W4e_persistent_rewards_state_source@@E$0A@$02Us_default_enum_string_resolver@@@@QBA_NW4e_persistent_rewards_state_source@@@Z",
+      "rva": "0x835302B0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "8?$c_enum_no_init@W4e_lsp_download_completed_result",
+      "symbol": "??8?$c_enum_no_init@W4e_lsp_download_completed_result@@E$0A@$01Us_default_enum_string_resolver@@@@QBA_NW4e_lsp_download_completed_result@@@Z",
+      "rva": "0x835302D8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "count@?$c_static_stack@J$0BAA",
+      "symbol": "?count@?$c_static_stack@J$0BAA@@@QBAJXZ",
+      "rva": "0x83530300",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "push_back@?$c_static_stack@J$0BAA",
+      "symbol": "?push_back@?$c_static_stack@J$0BAA@@@QAAXABJ@Z",
+      "rva": "0x83530310",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "A?$c_static_stack@J$0BAA",
+      "symbol": "??A?$c_static_stack@J$0BAA@@@QAAAAJJ@Z",
+      "rva": "0x83530358",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "get_elements@?$c_static_stack@J$0BAA",
+      "symbol": "?get_elements@?$c_static_stack@J$0BAA@@@QAAPAJXZ",
+      "rva": "0x835303E8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "0?$c_static_stack@J$0BAA",
+      "symbol": "??0?$c_static_stack@J$0BAA@@@QAA@XZ",
+      "rva": "0x835303F8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "valid@?$c_static_stack@F$0BAA",
+      "symbol": "?valid@?$c_static_stack@F$0BAA@@@QBA_NXZ",
+      "rva": "0x83530410",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "valid@?$c_static_stack@F$0BAA",
+      "symbol": "?valid@?$c_static_stack@F$0BAA@@@QBA_NJ@Z",
+      "rva": "0x83530458",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "push@?$c_static_stack@F$0BAA",
+      "symbol": "?push@?$c_static_stack@F$0BAA@@@QAAJXZ",
+      "rva": "0x83530510",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "get@?$c_static_stack@F$0BAA",
+      "symbol": "?get@?$c_static_stack@F$0BAA@@@QAAPAFJ@Z",
+      "rva": "0x835305A8",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "valid@?$c_static_stack@J$0BAA",
+      "symbol": "?valid@?$c_static_stack@J$0BAA@@@QBA_NJ@Z",
+      "rva": "0x83530638",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "push@?$c_static_stack@J$0BAA",
+      "symbol": "?push@?$c_static_stack@J$0BAA@@@QAAJXZ",
+      "rva": "0x835306F0",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "get@?$c_static_stack@J$0BAA",
+      "symbol": "?get@?$c_static_stack@J$0BAA@@@QAAPAJJ@Z",
+      "rva": "0x83530788",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "valid@?$c_static_stack@J$0BAA",
+      "symbol": "?valid@?$c_static_stack@J$0BAA@@@QBA_NXZ",
+      "rva": "0x83530818",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "full@?$c_static_stack@J$0BAA",
+      "symbol": "?full@?$c_static_stack@J$0BAA@@@QBA_NXZ",
+      "rva": "0x83530860",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "clear@?$c_flags_no_init@W4e_purchase_property",
+      "symbol": "?clear@?$c_flags_no_init@W4e_purchase_property@@E$04Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x835308F0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "test@?$c_flags_no_init@W4e_purchase_property",
+      "symbol": "?test@?$c_flags_no_init@W4e_purchase_property@@E$04Us_default_enum_string_resolver@@@@QBA_NW4e_purchase_property@@@Z",
+      "rva": "0x83530908",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "set@?$c_flags_no_init@W4e_purchase_property",
+      "symbol": "?set@?$c_flags_no_init@W4e_purchase_property@@E$04Us_default_enum_string_resolver@@@@QAAXW4e_purchase_property@@_N@Z",
+      "rva": "0x835309C0",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "_6?$c_flags_no_init@W4e_purchase_property",
+      "symbol": "??_6?$c_flags_no_init@W4e_purchase_property@@E$04Us_default_enum_string_resolver@@@@QAAAAV0@ABV0@@Z",
+      "rva": "0x83530A98",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "set_unsafe@?$c_flags_no_init@W4e_purchase_property",
+      "symbol": "?set_unsafe@?$c_flags_no_init@W4e_purchase_property@@E$04Us_default_enum_string_resolver@@@@QAAXE@Z",
+      "rva": "0x83530B38",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "test@?$c_flags_no_init@W4e_player_reward_flag",
+      "symbol": "?test@?$c_flags_no_init@W4e_player_reward_flag@@K$01Us_default_enum_string_resolver@@@@QBA_NW4e_player_reward_flag@@@Z",
+      "rva": "0x83530BC0",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "set@?$c_flags_no_init@W4e_player_reward_flag",
+      "symbol": "?set@?$c_flags_no_init@W4e_player_reward_flag@@K$01Us_default_enum_string_resolver@@@@QAAXW4e_player_reward_flag@@_N@Z",
+      "rva": "0x83530C68",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "0?$c_flags@W4e_player_reward_flag",
+      "symbol": "??0?$c_flags@W4e_player_reward_flag@@K$01Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x83530D30",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "test@?$c_flags_no_init@W4e_cookie_purchase_flags",
+      "symbol": "?test@?$c_flags_no_init@W4e_cookie_purchase_flags@@E$04Us_default_enum_string_resolver@@@@QBA_NW4e_cookie_purchase_flags@@@Z",
+      "rva": "0x83530DB0",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "count_set@?$c_flags_no_init@W4e_waypoint_profile_unlock_flags",
+      "symbol": "?count_set@?$c_flags_no_init@W4e_waypoint_profile_unlock_flags@@G$0BA@Us_default_enum_string_resolver@@@@QBAJXZ",
+      "rva": "0x83530E68",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "get_unsafe@?$c_flags_no_init@W4e_waypoint_profile_unlock_flags",
+      "symbol": "?get_unsafe@?$c_flags_no_init@W4e_waypoint_profile_unlock_flags@@G$0BA@Us_default_enum_string_resolver@@@@QBAGXZ",
+      "rva": "0x83530EE0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "0?$c_flags@W4e_waypoint_profile_unlock_flags",
+      "symbol": "??0?$c_flags@W4e_waypoint_profile_unlock_flags@@G$0BA@Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x83530EF0",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "$zero_and_reconstruct@Us_reward_persistence_globals",
+      "symbol": "??$zero_and_reconstruct@Us_reward_persistence_globals@@@@YAXPAUs_reward_persistence_globals@@@Z",
+      "rva": "0x83530F70",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@Us_persistent_per_commendation_state",
+      "symbol": "??$?AJ@?$s_static_array@Us_persistent_per_commendation_state@@$0IA@@@QBAABUs_persistent_per_commendation_state@@J@Z",
+      "rva": "0x83530FA8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "$?AW4e_controller_index",
+      "symbol": "??$?AW4e_controller_index@@@?$s_static_array@Us_controller_reward_state@@$03@@QAAAAUs_controller_reward_state@@W4e_controller_index@@@Z",
+      "rva": "0x83531030",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@Us_persistent_per_commendation_state",
+      "symbol": "??$?AJ@?$s_static_array@Us_persistent_per_commendation_state@@$0IA@@@QAAAAUs_persistent_per_commendation_state@@J@Z",
+      "rva": "0x835310B8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@V?$c_flags_no_init@W4e_purchase_property",
+      "symbol": "??$?AJ@?$s_static_array@V?$c_flags_no_init@W4e_purchase_property@@E$04Us_default_enum_string_resolver@@@@$0BAA@@@QAAAAV?$c_flags_no_init@W4e_purchase_property@@E$04Us_default_enum_string_resolver@@@@J@Z",
+      "rva": "0x83531140",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@V?$c_flags_no_init@W4e_purchase_property",
+      "symbol": "??$?AJ@?$s_static_array@V?$c_flags_no_init@W4e_purchase_property@@E$04Us_default_enum_string_resolver@@@@$0BAA@@@QBAABV?$c_flags_no_init@W4e_purchase_property@@E$04Us_default_enum_string_resolver@@@@J@Z",
+      "rva": "0x835311C8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "$zero_and_reconstruct@Us_controller_reward_state",
+      "symbol": "??$zero_and_reconstruct@Us_controller_reward_state@@@@YAXPAUs_controller_reward_state@@@Z",
+      "rva": "0x83531250",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "valid_bit@?$c_flags_no_init@W4e_purchase_property",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_purchase_property@@E$04Us_default_enum_string_resolver@@@@SA_NW4e_purchase_property@@@Z",
+      "rva": "0x83531288",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "valid@?$c_flags_no_init@W4e_purchase_property",
+      "symbol": "?valid@?$c_flags_no_init@W4e_purchase_property@@E$04Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x835312D0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "flag_size_type@?$c_flags_no_init@W4e_purchase_property",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_purchase_property@@E$04Us_default_enum_string_resolver@@@@CAEW4e_purchase_property@@@Z",
+      "rva": "0x83531338",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "clear@?$c_flags_no_init@W4e_player_reward_flag",
+      "symbol": "?clear@?$c_flags_no_init@W4e_player_reward_flag@@K$01Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x83531358",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "is_clear@?$c_flags_no_init@W4e_player_reward_flag",
+      "symbol": "?is_clear@?$c_flags_no_init@W4e_player_reward_flag@@K$01Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x83531370",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "valid_bit@?$c_flags_no_init@W4e_player_reward_flag",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_player_reward_flag@@K$01Us_default_enum_string_resolver@@@@SA_NW4e_player_reward_flag@@@Z",
+      "rva": "0x835313B0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "flag_size_type@?$c_flags_no_init@W4e_player_reward_flag",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_player_reward_flag@@K$01Us_default_enum_string_resolver@@@@CAKW4e_player_reward_flag@@@Z",
+      "rva": "0x835313F8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "valid_bit@?$c_flags_no_init@W4e_cookie_purchase_flags",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_cookie_purchase_flags@@E$04Us_default_enum_string_resolver@@@@SA_NW4e_cookie_purchase_flags@@@Z",
+      "rva": "0x83531418",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "flag_size_type@?$c_flags_no_init@W4e_cookie_purchase_flags",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_cookie_purchase_flags@@E$04Us_default_enum_string_resolver@@@@CAEW4e_cookie_purchase_flags@@@Z",
+      "rva": "0x83531460",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "clear@?$c_flags_no_init@W4e_waypoint_profile_unlock_flags",
+      "symbol": "?clear@?$c_flags_no_init@W4e_waypoint_profile_unlock_flags@@G$0BA@Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x83531480",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "is_clear@?$c_flags_no_init@W4e_waypoint_profile_unlock_flags",
+      "symbol": "?is_clear@?$c_flags_no_init@W4e_waypoint_profile_unlock_flags@@G$0BA@Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x83531498",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "$reconstruct@Us_reward_persistence_globals",
+      "symbol": "??$reconstruct@Us_reward_persistence_globals@@@@YAXPAUs_reward_persistence_globals@@@Z",
+      "rva": "0x835314E8",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "0s_reward_persistence_globals",
+      "symbol": "??0s_reward_persistence_globals@@QAA@XZ",
+      "rva": "0x83531540",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "0?$s_static_array@Us_controller_reward_state",
+      "symbol": "??0?$s_static_array@Us_controller_reward_state@@$03@@QAA@XZ",
+      "rva": "0x83531580",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "0c_reward_persistence_controller_monitor",
+      "symbol": "??0c_reward_persistence_controller_monitor@@QAA@XZ",
+      "rva": "0x835315C0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "0s_controller_reward_state",
+      "symbol": "??0s_controller_reward_state@@QAA@XZ",
+      "rva": "0x83531600",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "0s_user_reward_state",
+      "symbol": "??0s_user_reward_state@@QAA@XZ",
+      "rva": "0x83531648",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "0s_pending_lsp_authenticated_user_state",
+      "symbol": "??0s_pending_lsp_authenticated_user_state@@QAA@XZ",
+      "rva": "0x83531688",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "0?$c_enum@W4e_persistent_rewards_state_source",
+      "symbol": "??0?$c_enum@W4e_persistent_rewards_state_source@@E$0A@$02Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x835316B8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "$valid@J@?$s_static_array@Us_persistent_per_commendation_state",
+      "symbol": "??$valid@J@?$s_static_array@Us_persistent_per_commendation_state@@$0IA@@@SA_NJ@Z",
+      "rva": "0x835316C8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "$valid@W4e_controller_index",
+      "symbol": "??$valid@W4e_controller_index@@@?$s_static_array@Us_controller_reward_state@@$03@@SA_NW4e_controller_index@@@Z",
+      "rva": "0x83531708",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "$valid@J@?$s_static_array@V?$c_flags_no_init@W4e_purchase_property",
+      "symbol": "??$valid@J@?$s_static_array@V?$c_flags_no_init@W4e_purchase_property@@E$04Us_default_enum_string_resolver@@@@$0BAA@@@SA_NJ@Z",
+      "rva": "0x83531748",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "$reconstruct@Us_controller_reward_state",
+      "symbol": "??$reconstruct@Us_controller_reward_state@@@@YAXPAUs_controller_reward_state@@@Z",
+      "rva": "0x83531788",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@W4e_purchase_property",
+      "symbol": "?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@W4e_purchase_property@@E$04Us_default_enum_string_resolver@@@@CAEXZ",
+      "rva": "0x835317E0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@W4e_player_reward_flag",
+      "symbol": "?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@W4e_player_reward_flag@@K$01Us_default_enum_string_resolver@@@@CAKXZ",
+      "rva": "0x83531810",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@W4e_waypoint_profile_unlock_flags",
+      "symbol": "?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@W4e_waypoint_profile_unlock_flags@@G$0BA@Us_default_enum_string_resolver@@@@CAGXZ",
+      "rva": "0x83531840",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "make_N_bit_mask_size_type@?$c_flags_no_init@W4e_purchase_property",
+      "symbol": "?make_N_bit_mask_size_type@?$c_flags_no_init@W4e_purchase_property@@E$04Us_default_enum_string_resolver@@@@CAEW4e_purchase_property@@@Z",
+      "rva": "0x83531870",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "make_N_bit_mask_size_type@?$c_flags_no_init@W4e_player_reward_flag",
+      "symbol": "?make_N_bit_mask_size_type@?$c_flags_no_init@W4e_player_reward_flag@@K$01Us_default_enum_string_resolver@@@@CAKW4e_player_reward_flag@@@Z",
+      "rva": "0x835318A0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "make_N_bit_mask_size_type@?$c_flags_no_init@W4e_waypoint_profile_unlock_flags",
+      "symbol": "?make_N_bit_mask_size_type@?$c_flags_no_init@W4e_waypoint_profile_unlock_flags@@G$0BA@Us_default_enum_string_resolver@@@@CAGW4e_waypoint_profile_unlock_flags@@@Z",
+      "rva": "0x835318C8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "difftime",
+      "symbol": "difftime",
+      "rva": "0x835318F8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "ctime_s",
+      "symbol": "ctime_s",
+      "rva": "0x83531928",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "mktime",
+      "symbol": "mktime",
+      "rva": "0x83531960",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "time",
+      "symbol": "time",
+      "rva": "0x83531988",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84FE2358",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84FE23F8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84FE2428",
+      "size_bytes": 480,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84FE2608",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84FE2620",
+      "size_bytes": 896,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84FE29A0",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84FE2AD0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84FE2AE8",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84FE2B58",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84FE2C20",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x84FE2C50",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84FE2D30",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    },
+    {
+      "name": "__Eg_reward_persistence_globals",
+      "symbol": "??__Eg_reward_persistence_globals@@YAXXZ",
+      "rva": "0x84FE2D70",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/game/player_rewards/internal/player_reward_persistence.cpp"
+    }
+  ]
+}

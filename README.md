@@ -40,4 +40,4 @@ Supported versions:
 
 Code owned by the project is licensed under the [GNU Affero General Public License, version 3 only](LICENSE) (`AGPL-3.0-only`).
 
-Third-party material retains its original terms. The [Jeff Template](https://github.com/rjkiv/jeff-template) files retain their [original GPLv3 license](LICENSES/Jeff-Template-GPL-3.0.txt). This license does not grant rights to game assets or proprietary SDKs.
+Third-party material retains its original terms. The project uses [Jeff Template](https://github.com/rjkiv/jeff-template), originally released under [CC0 1.0](https://github.com/rjkiv/jeff-template/blob/b18cafdda14018bded39bf1d9ad6246f6b491fd3/LICENSE). This license does not grant rights to game assets or proprietary SDKs.

@@ -401,6 +401,22 @@ c_async_function1<t_result, t_result (*)(t_function_arg0), t_arg0> async_functio
     return c_async_function1<t_result, t_result (*)(t_function_arg0), t_arg0>(function, arg0);
 }
 
+template<typename t_result, typename t_arg0, typename t_arg1, typename t_arg2, typename t_arg3, typename t_function_arg0, typename t_function_arg1, typename t_function_arg2, typename t_function_arg3>
+c_async_function4<t_result, t_result (*)(t_function_arg0, t_function_arg1, t_function_arg2, t_function_arg3), t_arg0, t_arg1, t_arg2, t_arg3> async_function_make(
+    t_result (*function)(t_function_arg0, t_function_arg1, t_function_arg2, t_function_arg3),
+    t_arg0 arg0,
+    t_arg1 arg1,
+    t_arg2 arg2,
+    t_arg3 arg3)
+{
+    return c_async_function4<t_result, t_result (*)(t_function_arg0, t_function_arg1, t_function_arg2, t_function_arg3), t_arg0, t_arg1, t_arg2, t_arg3>(
+        function,
+        arg0,
+        arg1,
+        arg2,
+        arg3);
+}
+
 template<typename t_class, typename t_arg0, typename t_arg1, typename t_arg2, typename t_arg3>
 c_async_function4<enum e_async_pending_bool, s_async_indirect_function4<t_class, t_arg0, t_arg1, t_arg2, t_arg3>, t_arg0, t_arg1, t_arg2, t_arg3> async_function_make(
     t_class * object,
@@ -477,6 +493,91 @@ inline void c_async_task_base::reset(void)
 #pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
     m_task_id = k_invalid_async_task_id;
     m_completion_flag.set(false);
+}
+
+
+template<typename t_result, typename t_func, typename t_arg0, typename t_arg1, typename t_arg2>
+class c_async_function3
+{
+public:
+    c_async_function3(t_func function, t_arg0 arg0, t_arg1 arg1, t_arg2 arg2) :
+        m_function(function),
+        m_arg0(arg0),
+        m_arg1(arg1),
+        m_arg2(arg2)
+    {
+    }
+
+    typedef t_result t_function_result;
+
+    t_result operator()(void)
+    {
+        return m_function(m_arg0, m_arg1, m_arg2);
+    }
+
+    t_func m_function;
+    t_arg0 m_arg0;
+    t_arg1 m_arg1;
+    t_arg2 m_arg2;
+};
+
+template<typename t_result, typename t_member_function, typename t_object, typename t_arg0, typename t_arg1, typename t_arg2, typename t_arg3>
+class c_async_member_function4
+{
+public:
+    c_async_member_function4(t_member_function member_function, t_object * object, t_arg0 arg0, t_arg1 arg1, t_arg2 arg2, t_arg3 arg3) :
+        m_member_function(member_function),
+        m_object(object),
+        m_arg0(arg0),
+        m_arg1(arg1),
+        m_arg2(arg2),
+        m_arg3(arg3)
+    {
+#pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+#undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/async/async_helpers.h"
+        assert_tag_debug_untracked_jul_11_2011(1133, m_member_function);
+        assert_tag_debug_untracked_jul_11_2011(1134, m_object);
+#pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+    }
+
+    typedef t_result t_function_result;
+
+    t_result operator()(void)
+    {
+        return (m_object->*m_member_function)(m_arg0, m_arg1, m_arg2, m_arg3);
+    }
+
+    t_member_function m_member_function;
+    t_object * m_object;
+    t_arg0 m_arg0;
+    t_arg1 m_arg1;
+    t_arg2 m_arg2;
+    t_arg3 m_arg3;
+};
+
+template<typename t_result, typename t_func_arg0, typename t_func_arg1, typename t_func_arg2, typename t_arg0, typename t_arg1, typename t_arg2>
+c_async_function3<t_result, t_result (*)(t_func_arg0, t_func_arg1, t_func_arg2), t_arg0, t_arg1, t_arg2> async_function_make(
+    t_result (*function)(t_func_arg0, t_func_arg1, t_func_arg2),
+    t_arg0 arg0,
+    t_arg1 arg1,
+    t_arg2 arg2)
+{
+    return c_async_function3<t_result, t_result (*)(t_func_arg0, t_func_arg1, t_func_arg2), t_arg0, t_arg1, t_arg2>(
+        function, arg0, arg1, arg2);
+}
+
+template<typename t_result, typename t_object, typename t_param0, typename t_param1, typename t_param2, typename t_param3, typename t_arg0, typename t_arg1, typename t_arg2, typename t_arg3>
+c_async_member_function4<t_result, t_result (t_object::*)(t_param0, t_param1, t_param2, t_param3), t_object, t_arg0, t_arg1, t_arg2, t_arg3> async_function_make(
+    t_result (t_object::*member_function)(t_param0, t_param1, t_param2, t_param3),
+    t_object * object,
+    t_arg0 arg0,
+    t_arg1 arg1,
+    t_arg2 arg2,
+    t_arg3 arg3)
+{
+    return c_async_member_function4<t_result, t_result (t_object::*)(t_param0, t_param1, t_param2, t_param3), t_object, t_arg0, t_arg1, t_arg2, t_arg3>(
+        member_function, object, arg0, arg1, arg2, arg3);
 }
 
 #endif // __ASYNC_HELPERS_H__

@@ -19,6 +19,8 @@
 /* ---------- definitions */
 
 struct s_player_configuration;
+class c_cui_string_id;
+class c_controller_interface;
 
 class c_profile_data_component_base :
     public c_cui_object_component
@@ -33,7 +35,29 @@ protected:
     virtual void do_update(c_cui_update_context * context);
 
 public:
-    virtual ~c_profile_data_component_base(void);
+    c_profile_data_component_base(c_profile_data_component_base const & other);
+    wchar_t const * get_service_tag_validated(void) const;
+    wchar_t const * get_display_name(void) const;
+    bool is_temporary_profile(void) const;
+    bool is_guest_profile(void) const;
+    bool is_temporary_or_guest_profile(void) const;
+    bool is_signed_into_live(void) const;
+    bool is_live_account(void) const;
+    bool is_live_enabled(void) const;
+    bool has_storage_device(void) const;
+    bool has_utility_drive(void) const;
+    bool can_use_recent_files(void) const;
+    bool can_use_local_content(void) const;
+    bool can_use_file_shares(void) const;
+    bool can_use_any_content(void) const;
+    long get_total_cookie_count(void) const;
+    long get_cookie_count(void) const;
+    long get_cookie_progress(void) const;
+    long get_cookie_target(void) const;
+    unsigned __int64 get_player_xuid(void) const;
+    c_cui_string_id get_grade_name(void) const;
+    c_cui_string_id get_next_grade_name(void) const;
+    bool get_has_new_supply_depot_items(void) const;
 
     c_enum<e_controller_index, short, k_no_controller, k_any_controller> get_controller_index(void) const;
     void set_controller_index(c_enum<e_controller_index, short, k_no_controller, k_any_controller> controller_index);
@@ -213,6 +237,9 @@ public:
 private:
     c_player_profile_interface const * get_profile(void) const;
     c_player_profile_interface * get_profile_writable(void) const;
+    void update_player_configuration(void);
+    argb_color index_to_emblem_color(long color_index) const;
+    c_controller_interface * get_controller_interface(void) const;
 
     unsigned char m_profile_data[0x128 - 0x38];
 };

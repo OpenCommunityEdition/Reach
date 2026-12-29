@@ -1,0 +1,545 @@
+{
+  "cluster": "load_content_item_film_description_component",
+  "description": "source/interfacelib/load_content_item_film_description_component.cpp (76 functions, 11,784B .text)",
+  "tus": [
+    "src/source/interfacelib/load_content_item_film_description_component.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/load_content_item_film_description_component.h",
+    "src/source/omaha/saved_games/saved_film.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_load_content_item_film_description_component",
+      "symbol": "??0c_load_content_item_film_description_component@@QAA@XZ",
+      "rva": "0x84AD2BC8",
+      "size_bytes": 256,
+      "tu_file": "src/source/interfacelib/load_content_item_film_description_component.cpp"
+    },
+    {
+      "name": "merged_84AD2CC8",
+      "symbol": "merged_84AD2CC8",
+      "rva": "0x84AD2CC8",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/load_content_item_film_description_component.cpp"
+    },
+    {
+      "name": "0c_load_content_item_film_description_component",
+      "symbol": "??0c_load_content_item_film_description_component@@QAA@ABV0@@Z",
+      "rva": "0x84AD2D10",
+      "size_bytes": 240,
+      "tu_file": "src/source/interfacelib/load_content_item_film_description_component.cpp"
+    },
+    {
+      "name": "1c_load_content_item_film_description_component",
+      "symbol": "??1c_load_content_item_film_description_component@@UAA@XZ",
+      "rva": "0x84AD2E00",
+      "size_bytes": 240,
+      "tu_file": "src/source/interfacelib/load_content_item_film_description_component.cpp"
+    },
+    {
+      "name": "do_update@c_load_content_item_film_description_component",
+      "symbol": "?do_update@c_load_content_item_film_description_component@@MAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x84AD2EF0",
+      "size_bytes": 1192,
+      "tu_file": "src/source/interfacelib/load_content_item_film_description_component.cpp"
+    },
+    {
+      "name": "do_handle_event@c_load_content_item_film_description_component",
+      "symbol": "?do_handle_event@c_load_content_item_film_description_component@@MAAXPAVc_cui_update_context@@PAVc_event_component@@@Z",
+      "rva": "0x84AD3398",
+      "size_bytes": 664,
+      "tu_file": "src/source/interfacelib/load_content_item_film_description_component.cpp"
+    },
+    {
+      "name": "0?$c_typed_opaque_data@V?$c_content_open_close_item_async@Vc_saved_game_file_load_buffer_from_content_item_async",
+      "symbol": "??0?$c_typed_opaque_data@V?$c_content_open_close_item_async@Vc_saved_game_file_load_buffer_from_content_item_async@@@@$0OBM@$03@@QAA@XZ",
+      "rva": "0x84AD3630",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/load_content_item_film_description_component.cpp"
+    },
+    {
+      "name": "1?$c_typed_opaque_data@V?$c_content_open_close_item_async@Vc_saved_game_file_load_buffer_from_content_item_async",
+      "symbol": "??1?$c_typed_opaque_data@V?$c_content_open_close_item_async@Vc_saved_game_file_load_buffer_from_content_item_async@@@@$0OBM@$03@@QAA@XZ",
+      "rva": "0x84AD3648",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/load_content_item_film_description_component.cpp"
+    },
+    {
+      "name": "destruct@?$c_typed_opaque_data@V?$c_content_open_close_item_async@Vc_saved_game_file_load_buffer_from_content_item_async",
+      "symbol": "?destruct@?$c_typed_opaque_data@V?$c_content_open_close_item_async@Vc_saved_game_file_load_buffer_from_content_item_async@@@@$0OBM@$03@@QAAXXZ",
+      "rva": "0x84AD3680",
+      "size_bytes": 144,
+      "tu_file": "src/source/interfacelib/load_content_item_film_description_component.cpp"
+    },
+    {
+      "name": "get@?$c_typed_opaque_data@V?$c_content_open_close_item_async@Vc_saved_game_file_load_buffer_from_content_item_async",
+      "symbol": "?get@?$c_typed_opaque_data@V?$c_content_open_close_item_async@Vc_saved_game_file_load_buffer_from_content_item_async@@@@$0OBM@$03@@QAAPAV?$c_content_open_close_item_async@Vc_saved_game_file_load_buffer_from_content_item_async@@@@XZ",
+      "rva": "0x84AD3710",
+      "size_bytes": 120,
+      "tu_file": "src/source/interfacelib/load_content_item_film_description_component.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_load_content_item_film_description_component",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_load_content_item_film_description_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84AD3788",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/load_content_item_film_description_component.cpp"
+    },
+    {
+      "name": "_G?$c_content_open_close_item_async@Vc_saved_game_file_load_buffer_from_content_item_async",
+      "symbol": "??_G?$c_content_open_close_item_async@Vc_saved_game_file_load_buffer_from_content_item_async@@@@QAAPAXI@Z",
+      "rva": "0x84AD3798",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/load_content_item_film_description_component.cpp"
+    },
+    {
+      "name": "1?$c_content_open_close_item_async@Vc_saved_game_file_load_buffer_from_content_item_async",
+      "symbol": "??1?$c_content_open_close_item_async@Vc_saved_game_file_load_buffer_from_content_item_async@@@@QAA@XZ",
+      "rva": "0x84AD37E0",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/load_content_item_film_description_component.cpp"
+    },
+    {
+      "name": "submit@?$c_content_open_close_item_async@Vc_saved_game_file_load_buffer_from_content_item_async",
+      "symbol": "?submit@?$c_content_open_close_item_async@Vc_saved_game_file_load_buffer_from_content_item_async@@@@SA_NPAV1@PAVc_synchronized_int32@@PAV?$c_async_task@W4e_async_pending_bool@@@@@Z",
+      "rva": "0x84AD3810",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/load_content_item_film_description_component.cpp"
+    },
+    {
+      "name": "switch_state@?$c_content_open_close_item_async@Vc_saved_game_file_load_buffer_from_content_item_async",
+      "symbol": "?switch_state@?$c_content_open_close_item_async@Vc_saved_game_file_load_buffer_from_content_item_async@@@@AAAXW4e_state@1@@Z",
+      "rva": "0x84AD3880",
+      "size_bytes": 216,
+      "tu_file": "src/source/interfacelib/load_content_item_film_description_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_load_content_item_film_description_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_load_content_item_film_description_component@@PAVc_content_item_data_component_base@@$1?get_content_item_data@1@QBAPAV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AD3958",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/load_content_item_film_description_component.cpp"
+    },
+    {
+      "name": "get_content_item_data@c_load_content_item_film_description_component",
+      "symbol": "?get_content_item_data@c_load_content_item_film_description_component@@QBAPAVc_content_item_data_component_base@@XZ",
+      "rva": "0x84AD39A0",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/load_content_item_film_description_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_load_content_item_film_description_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_load_content_item_film_description_component@@PAVc_content_item_data_component_base@@$1?set_content_item_data@1@QAAXPAV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84AD39B0",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/load_content_item_film_description_component.cpp"
+    },
+    {
+      "name": "set_content_item_data@c_load_content_item_film_description_component",
+      "symbol": "?set_content_item_data@c_load_content_item_film_description_component@@QAAXPAVc_content_item_data_component_base@@@Z",
+      "rva": "0x84AD3A18",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/load_content_item_film_description_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_load_content_item_film_description_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_load_content_item_film_description_component@@J$1?get_item_index@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AD3A30",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/load_content_item_film_description_component.cpp"
+    },
+    {
+      "name": "get_item_index@c_load_content_item_film_description_component",
+      "symbol": "?get_item_index@c_load_content_item_film_description_component@@QBAJXZ",
+      "rva": "0x84AD3A78",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/load_content_item_film_description_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_load_content_item_film_description_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_load_content_item_film_description_component@@J$1?set_item_index@1@QAAXJ@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84AD3A88",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/load_content_item_film_description_component.cpp"
+    },
+    {
+      "name": "set_item_index@c_load_content_item_film_description_component",
+      "symbol": "?set_item_index@c_load_content_item_film_description_component@@QAAXJ@Z",
+      "rva": "0x84AD3AF0",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/load_content_item_film_description_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_load_content_item_film_description_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_load_content_item_film_description_component@@PAVc_film_description_component@@$1?get_film_description_component@1@QBAPAV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AD3B08",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/load_content_item_film_description_component.cpp"
+    },
+    {
+      "name": "get_film_description_component@c_load_content_item_film_description_component",
+      "symbol": "?get_film_description_component@c_load_content_item_film_description_component@@QBAPAVc_film_description_component@@XZ",
+      "rva": "0x84AD3B50",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/load_content_item_film_description_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_load_content_item_film_description_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_load_content_item_film_description_component@@PAVc_input_event_component@@$1?get_result_event_component@1@QBA_NPAPAV2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AD3B68",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/load_content_item_film_description_component.cpp"
+    },
+    {
+      "name": "get_result_event_component@c_load_content_item_film_description_component",
+      "symbol": "?get_result_event_component@c_load_content_item_film_description_component@@QBA_NPAPAVc_input_event_component@@@Z",
+      "rva": "0x84AD3BD0",
+      "size_bytes": 200,
+      "tu_file": "src/source/interfacelib/load_content_item_film_description_component.cpp"
+    },
+    {
+      "name": "$construct@W4e_controller_index",
+      "symbol": "??$construct@W4e_controller_index@@PAUs_content_item_platform_handle@@V?$c_flags@W4e_content_open_close_async_configuration_flag@@E$00Us_default_enum_string_resolver@@@@Vc_saved_game_file_load_buffer_from_content_item_async@@@?$c_typed_opaque_data@V?$c_content_open_close_item_async@Vc_saved_game_file_load_buffer_from_content_item_async@@@@$0OBM@$03@@QAAPAV?$c_content_open_close_item_async@Vc_saved_game_file_load_buffer_from_content_item_async@@@@W4e_controller_index@@PAUs_content_item_platform_handle@@V?$c_flags@W4e_content_open_close_async_configuration_flag@@E$00Us_default_enum_string_resolver@@@@Vc_saved_game_file_load_buffer_from_content_item_async@@@Z",
+      "rva": "0x84AD3C98",
+      "size_bytes": 240,
+      "tu_file": "src/source/interfacelib/load_content_item_film_description_component.cpp"
+    },
+    {
+      "name": "0?$c_content_open_close_item_async@Vc_saved_game_file_load_buffer_from_content_item_async",
+      "symbol": "??0?$c_content_open_close_item_async@Vc_saved_game_file_load_buffer_from_content_item_async@@@@QAA@W4e_controller_index@@PBUs_content_item_platform_handle@@V?$c_flags@W4e_content_open_close_async_configuration_flag@@E$00Us_default_enum_string_resolver@@@@ABVc_saved_game_file_load_buffer_from_content_item_async@@@Z",
+      "rva": "0x84AD3D88",
+      "size_bytes": 336,
+      "tu_file": "src/source/interfacelib/load_content_item_film_description_component.cpp"
+    },
+    {
+      "name": "exit_opening@?$c_content_open_close_item_async@Vc_saved_game_file_load_buffer_from_content_item_async",
+      "symbol": "?exit_opening@?$c_content_open_close_item_async@Vc_saved_game_file_load_buffer_from_content_item_async@@@@AAAXXZ",
+      "rva": "0x84AD3ED8",
+      "size_bytes": 184,
+      "tu_file": "src/source/interfacelib/load_content_item_film_description_component.cpp"
+    },
+    {
+      "name": "exit_inner@?$c_content_open_close_item_async@Vc_saved_game_file_load_buffer_from_content_item_async",
+      "symbol": "?exit_inner@?$c_content_open_close_item_async@Vc_saved_game_file_load_buffer_from_content_item_async@@@@AAAXXZ",
+      "rva": "0x84AD3F90",
+      "size_bytes": 168,
+      "tu_file": "src/source/interfacelib/load_content_item_film_description_component.cpp"
+    },
+    {
+      "name": "exit_closing@?$c_content_open_close_item_async@Vc_saved_game_file_load_buffer_from_content_item_async",
+      "symbol": "?exit_closing@?$c_content_open_close_item_async@Vc_saved_game_file_load_buffer_from_content_item_async@@@@AAAXXZ",
+      "rva": "0x84AD4038",
+      "size_bytes": 184,
+      "tu_file": "src/source/interfacelib/load_content_item_film_description_component.cpp"
+    },
+    {
+      "name": "enter_opening@?$c_content_open_close_item_async@Vc_saved_game_file_load_buffer_from_content_item_async",
+      "symbol": "?enter_opening@?$c_content_open_close_item_async@Vc_saved_game_file_load_buffer_from_content_item_async@@@@AAAXXZ",
+      "rva": "0x84AD40F0",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/load_content_item_film_description_component.cpp"
+    },
+    {
+      "name": "enter_inner@?$c_content_open_close_item_async@Vc_saved_game_file_load_buffer_from_content_item_async",
+      "symbol": "?enter_inner@?$c_content_open_close_item_async@Vc_saved_game_file_load_buffer_from_content_item_async@@@@AAAXXZ",
+      "rva": "0x84AD4160",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/load_content_item_film_description_component.cpp"
+    },
+    {
+      "name": "enter_closing@?$c_content_open_close_item_async@Vc_saved_game_file_load_buffer_from_content_item_async",
+      "symbol": "?enter_closing@?$c_content_open_close_item_async@Vc_saved_game_file_load_buffer_from_content_item_async@@@@AAAXXZ",
+      "rva": "0x84AD41C8",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/load_content_item_film_description_component.cpp"
+    },
+    {
+      "name": "$async_function_make@V?$c_content_open_close_item_async@Vc_saved_game_file_load_buffer_from_content_item_async",
+      "symbol": "??$async_function_make@V?$c_content_open_close_item_async@Vc_saved_game_file_load_buffer_from_content_item_async@@@@PAVc_synchronized_int32@@@@YA?AV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_open_close_item_async@Vc_saved_game_file_load_buffer_from_content_item_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@PAV?$c_content_open_close_item_async@Vc_saved_game_file_load_buffer_from_content_item_async@@@@PAVc_synchronized_int32@@@Z",
+      "rva": "0x84AD4238",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/load_content_item_film_description_component.cpp"
+    },
+    {
+      "name": "$async_function_submit@W4e_async_pending_bool",
+      "symbol": "??$async_function_submit@W4e_async_pending_bool@@V?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_open_close_item_async@Vc_saved_game_file_load_buffer_from_content_item_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@YA_NABV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_open_close_item_async@Vc_saved_game_file_load_buffer_from_content_item_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@JJPAV?$c_async_task@W4e_async_pending_bool@@@@@Z",
+      "rva": "0x84AD4288",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/load_content_item_film_description_component.cpp"
+    },
+    {
+      "name": "get@?$c_opaque_data@V?$c_content_open_close_item_async@Vc_saved_game_file_load_buffer_from_content_item_async",
+      "symbol": "?get@?$c_opaque_data@V?$c_content_open_close_item_async@Vc_saved_game_file_load_buffer_from_content_item_async@@@@$0OBM@$03@@QAAPAV?$c_content_open_close_item_async@Vc_saved_game_file_load_buffer_from_content_item_async@@@@XZ",
+      "rva": "0x84AD42C8",
+      "size_bytes": 32,
+      "tu_file": "src/source/interfacelib/load_content_item_film_description_component.cpp"
+    },
+    {
+      "name": "0?$s_async_indirect_function1@V?$c_content_open_close_item_async@Vc_saved_game_file_load_buffer_from_content_item_async",
+      "symbol": "??0?$s_async_indirect_function1@V?$c_content_open_close_item_async@Vc_saved_game_file_load_buffer_from_content_item_async@@@@PAVc_synchronized_int32@@@@QAA@PAV?$c_content_open_close_item_async@Vc_saved_game_file_load_buffer_from_content_item_async@@@@@Z",
+      "rva": "0x84AD42E8",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/load_content_item_film_description_component.cpp"
+    },
+    {
+      "name": "0?$c_async_function1@W4e_async_pending_bool",
+      "symbol": "??0?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_open_close_item_async@Vc_saved_game_file_load_buffer_from_content_item_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@QAA@U?$s_async_indirect_function1@V?$c_content_open_close_item_async@Vc_saved_game_file_load_buffer_from_content_item_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@Z",
+      "rva": "0x84AD4370",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/load_content_item_film_description_component.cpp"
+    },
+    {
+      "name": "$submit@W4e_async_pending_bool",
+      "symbol": "??$submit@W4e_async_pending_bool@@V?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_open_close_item_async@Vc_saved_game_file_load_buffer_from_content_item_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@s_async_task_functions@@SA_NABV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_open_close_item_async@Vc_saved_game_file_load_buffer_from_content_item_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@JJPAV?$c_async_task@W4e_async_pending_bool@@@@@Z",
+      "rva": "0x84AD43A0",
+      "size_bytes": 304,
+      "tu_file": "src/source/interfacelib/load_content_item_film_description_component.cpp"
+    },
+    {
+      "name": "callback@?$s_async_callback_context@W4e_async_pending_bool",
+      "symbol": "?callback@?$s_async_callback_context@W4e_async_pending_bool@@V?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_open_close_item_async@Vc_saved_game_file_load_buffer_from_content_item_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@SA?AW4e_async_completion@@PAX@Z",
+      "rva": "0x84AD44D0",
+      "size_bytes": 88,
+      "tu_file": "src/source/interfacelib/load_content_item_film_description_component.cpp"
+    },
+    {
+      "name": "0?$s_async_callback_context@W4e_async_pending_bool",
+      "symbol": "??0?$s_async_callback_context@W4e_async_pending_bool@@V?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_open_close_item_async@Vc_saved_game_file_load_buffer_from_content_item_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@QAA@PAV?$c_async_task@W4e_async_pending_bool@@@@ABV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_open_close_item_async@Vc_saved_game_file_load_buffer_from_content_item_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@Z",
+      "rva": "0x84AD4528",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/load_content_item_film_description_component.cpp"
+    },
+    {
+      "name": "$async_task_add@U?$s_async_callback_context@W4e_async_pending_bool",
+      "symbol": "??$async_task_add@U?$s_async_callback_context@W4e_async_pending_bool@@V?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_open_close_item_async@Vc_saved_game_file_load_buffer_from_content_item_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@@@YA?AUs_async_task_id@@JPBU?$s_async_callback_context@W4e_async_pending_bool@@V?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_open_close_item_async@Vc_saved_game_file_load_buffer_from_content_item_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@@Z",
+      "rva": "0x84AD4558",
+      "size_bytes": 88,
+      "tu_file": "src/source/interfacelib/load_content_item_film_description_component.cpp"
+    },
+    {
+      "name": "R?$c_async_function1@W4e_async_pending_bool",
+      "symbol": "??R?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_open_close_item_async@Vc_saved_game_file_load_buffer_from_content_item_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@QAA?AW4e_async_pending_bool@@XZ",
+      "rva": "0x84AD45B0",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/load_content_item_film_description_component.cpp"
+    },
+    {
+      "name": "$async_task_add_ex@U?$s_async_callback_context@W4e_async_pending_bool",
+      "symbol": "??$async_task_add_ex@U?$s_async_callback_context@W4e_async_pending_bool@@V?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_open_close_item_async@Vc_saved_game_file_load_buffer_from_content_item_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@@@YA?AUs_async_task_id@@JPBU?$s_async_callback_context@W4e_async_pending_bool@@V?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_open_close_item_async@Vc_saved_game_file_load_buffer_from_content_item_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@W4e_async_block_if_full@@@Z",
+      "rva": "0x84AD45E0",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/load_content_item_film_description_component.cpp"
+    },
+    {
+      "name": "R?$s_async_indirect_function1@V?$c_content_open_close_item_async@Vc_saved_game_file_load_buffer_from_content_item_async",
+      "symbol": "??R?$s_async_indirect_function1@V?$c_content_open_close_item_async@Vc_saved_game_file_load_buffer_from_content_item_async@@@@PAVc_synchronized_int32@@@@QAA?AW4e_async_pending_bool@@PAVc_synchronized_int32@@@Z",
+      "rva": "0x84AD4648",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/load_content_item_film_description_component.cpp"
+    },
+    {
+      "name": "R?$c_content_open_close_item_async@Vc_saved_game_file_load_buffer_from_content_item_async",
+      "symbol": "??R?$c_content_open_close_item_async@Vc_saved_game_file_load_buffer_from_content_item_async@@@@QAA?AW4e_async_pending_bool@@PAVc_synchronized_int32@@@Z",
+      "rva": "0x84AD4680",
+      "size_bytes": 152,
+      "tu_file": "src/source/interfacelib/load_content_item_film_description_component.cpp"
+    },
+    {
+      "name": "update_opening@?$c_content_open_close_item_async@Vc_saved_game_file_load_buffer_from_content_item_async",
+      "symbol": "?update_opening@?$c_content_open_close_item_async@Vc_saved_game_file_load_buffer_from_content_item_async@@@@AAA?AW4e_async_pending_bool@@PAVc_synchronized_int32@@@Z",
+      "rva": "0x84AD4718",
+      "size_bytes": 360,
+      "tu_file": "src/source/interfacelib/load_content_item_film_description_component.cpp"
+    },
+    {
+      "name": "update_inner@?$c_content_open_close_item_async@Vc_saved_game_file_load_buffer_from_content_item_async",
+      "symbol": "?update_inner@?$c_content_open_close_item_async@Vc_saved_game_file_load_buffer_from_content_item_async@@@@AAA?AW4e_async_pending_bool@@PAVc_synchronized_int32@@@Z",
+      "rva": "0x84AD4880",
+      "size_bytes": 432,
+      "tu_file": "src/source/interfacelib/load_content_item_film_description_component.cpp"
+    },
+    {
+      "name": "update_closing@?$c_content_open_close_item_async@Vc_saved_game_file_load_buffer_from_content_item_async",
+      "symbol": "?update_closing@?$c_content_open_close_item_async@Vc_saved_game_file_load_buffer_from_content_item_async@@@@AAA?AW4e_async_pending_bool@@XZ",
+      "rva": "0x84AD4A30",
+      "size_bytes": 184,
+      "tu_file": "src/source/interfacelib/load_content_item_film_description_component.cpp"
+    },
+    {
+      "name": "$async_function_make@Vc_saved_game_file_load_buffer_from_content_item_async",
+      "symbol": "??$async_function_make@Vc_saved_game_file_load_buffer_from_content_item_async@@PAVc_synchronized_int32@@@@YA?AV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_saved_game_file_load_buffer_from_content_item_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@PAVc_saved_game_file_load_buffer_from_content_item_async@@PAVc_synchronized_int32@@@Z",
+      "rva": "0x84AD4AE8",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/load_content_item_film_description_component.cpp"
+    },
+    {
+      "name": "$async_function_submit@_NV?$c_async_function1@W4e_async_pending_bool",
+      "symbol": "??$async_function_submit@_NV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_saved_game_file_load_buffer_from_content_item_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@YA_NABV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_saved_game_file_load_buffer_from_content_item_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@JJPAV?$c_async_task@_N@@@Z",
+      "rva": "0x84AD4B38",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/load_content_item_film_description_component.cpp"
+    },
+    {
+      "name": "0?$s_async_indirect_function1@Vc_saved_game_file_load_buffer_from_content_item_async",
+      "symbol": "??0?$s_async_indirect_function1@Vc_saved_game_file_load_buffer_from_content_item_async@@PAVc_synchronized_int32@@@@QAA@PAVc_saved_game_file_load_buffer_from_content_item_async@@@Z",
+      "rva": "0x84AD4B78",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/load_content_item_film_description_component.cpp"
+    },
+    {
+      "name": "0?$c_async_function1@W4e_async_pending_bool",
+      "symbol": "??0?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_saved_game_file_load_buffer_from_content_item_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@QAA@U?$s_async_indirect_function1@Vc_saved_game_file_load_buffer_from_content_item_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@Z",
+      "rva": "0x84AD4C00",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/load_content_item_film_description_component.cpp"
+    },
+    {
+      "name": "$submit@_NV?$c_async_function1@W4e_async_pending_bool",
+      "symbol": "??$submit@_NV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_saved_game_file_load_buffer_from_content_item_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@s_async_task_functions@@SA_NABV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_saved_game_file_load_buffer_from_content_item_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@JJPAV?$c_async_task@_N@@@Z",
+      "rva": "0x84AD4C30",
+      "size_bytes": 304,
+      "tu_file": "src/source/interfacelib/load_content_item_film_description_component.cpp"
+    },
+    {
+      "name": "callback@?$s_async_callback_context@_NV?$c_async_function1@W4e_async_pending_bool",
+      "symbol": "?callback@?$s_async_callback_context@_NV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_saved_game_file_load_buffer_from_content_item_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@SA?AW4e_async_completion@@PAX@Z",
+      "rva": "0x84AD4D60",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/load_content_item_film_description_component.cpp"
+    },
+    {
+      "name": "0?$s_async_callback_context@_NV?$c_async_function1@W4e_async_pending_bool",
+      "symbol": "??0?$s_async_callback_context@_NV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_saved_game_file_load_buffer_from_content_item_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@QAA@PAV?$c_async_task@_N@@ABV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_saved_game_file_load_buffer_from_content_item_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@Z",
+      "rva": "0x84AD4DD0",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/load_content_item_film_description_component.cpp"
+    },
+    {
+      "name": "$async_task_add@U?$s_async_callback_context@_NV?$c_async_function1@W4e_async_pending_bool",
+      "symbol": "??$async_task_add@U?$s_async_callback_context@_NV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_saved_game_file_load_buffer_from_content_item_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@@@YA?AUs_async_task_id@@JPBU?$s_async_callback_context@_NV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_saved_game_file_load_buffer_from_content_item_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@@Z",
+      "rva": "0x84AD4E00",
+      "size_bytes": 88,
+      "tu_file": "src/source/interfacelib/load_content_item_film_description_component.cpp"
+    },
+    {
+      "name": "R?$c_async_function1@W4e_async_pending_bool",
+      "symbol": "??R?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_saved_game_file_load_buffer_from_content_item_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@QAA?AW4e_async_pending_bool@@XZ",
+      "rva": "0x84AD4E58",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/load_content_item_film_description_component.cpp"
+    },
+    {
+      "name": "$async_task_add_ex@U?$s_async_callback_context@_NV?$c_async_function1@W4e_async_pending_bool",
+      "symbol": "??$async_task_add_ex@U?$s_async_callback_context@_NV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_saved_game_file_load_buffer_from_content_item_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@@@YA?AUs_async_task_id@@JPBU?$s_async_callback_context@_NV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_saved_game_file_load_buffer_from_content_item_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@W4e_async_block_if_full@@@Z",
+      "rva": "0x84AD4E88",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/load_content_item_film_description_component.cpp"
+    },
+    {
+      "name": "R?$s_async_indirect_function1@Vc_saved_game_file_load_buffer_from_content_item_async",
+      "symbol": "??R?$s_async_indirect_function1@Vc_saved_game_file_load_buffer_from_content_item_async@@PAVc_synchronized_int32@@@@QAA?AW4e_async_pending_bool@@PAVc_synchronized_int32@@@Z",
+      "rva": "0x84AD4EF0",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/load_content_item_film_description_component.cpp"
+    },
+    {
+      "name": "Rc_saved_game_file_load_buffer_from_content_item_async",
+      "symbol": "??Rc_saved_game_file_load_buffer_from_content_item_async@@QAA?AW4e_async_pending_bool@@PAVc_synchronized_int32@@@Z",
+      "rva": "0x84AD4F28",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/load_content_item_film_description_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_load_content_item_film_description_component",
+      "symbol": "??$cui_component_create@Vc_load_content_item_film_description_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84AD4F60",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/load_content_item_film_description_component.cpp"
+    },
+    {
+      "name": "$cui_component_clone@Vc_load_content_item_film_description_component",
+      "symbol": "??$cui_component_clone@Vc_load_content_item_film_description_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84AD4FC8",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/load_content_item_film_description_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x85098888",
+      "size_bytes": 160,
+      "tu_file": "src/source/interfacelib/load_content_item_film_description_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x85098928",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/load_content_item_film_description_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x85098958",
+      "size_bytes": 480,
+      "tu_file": "src/source/interfacelib/load_content_item_film_description_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x85098B38",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/load_content_item_film_description_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x85098B50",
+      "size_bytes": 896,
+      "tu_file": "src/source/interfacelib/load_content_item_film_description_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x85098ED0",
+      "size_bytes": 304,
+      "tu_file": "src/source/interfacelib/load_content_item_film_description_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x85099000",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/load_content_item_film_description_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x85099018",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/load_content_item_film_description_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x85099088",
+      "size_bytes": 200,
+      "tu_file": "src/source/interfacelib/load_content_item_film_description_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_component_description@Vc_load_content_item_film_description_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_component_description@Vc_load_content_item_film_description_component@@@@0Us_cui_component_description@@B@@YAXXZ",
+      "rva": "0x85099150",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/load_content_item_film_description_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_load_content_item_film_description_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_load_content_item_film_description_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x850991D8",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/load_content_item_film_description_component.cpp"
+    }
+  ]
+}

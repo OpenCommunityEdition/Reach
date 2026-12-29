@@ -36,6 +36,7 @@ public:
     void set_edited_game_variant(c_game_variant const * game_variant);
     c_game_variant const * get_revert_game_variant(void) const;
     void set_revert_game_variant(c_game_variant const * game_variant);
+    void revert(void);
 
     long get_stack_index(long offset) const;
     long get_submenu_category(long stack_index) const;
@@ -83,12 +84,12 @@ inline void cui_property_value_set(s_cui_property_value * property_value, c_game
     property_value->component_ptr_value = value;
 }
 
-inline bool cui_property_value_get(s_cui_property_value const * property_value, c_game_settings_pipe_component ** out_value)
+inline bool cui_property_value_get(s_cui_property_value const * property_value, c_game_settings_pipe_component ** out_game_settings_pipe_component)
 {
-    assert_decomp(property_value, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/components/game_settings_pipe_component.h", 116);
-    assert_decomp(property_value->type == _cui_property_type_component_ptr, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/components/game_settings_pipe_component.h", 117);
-    assert_decomp(out_value, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/components/game_settings_pipe_component.h", 118);
-    *out_value = cui_dynamic_cast<c_game_settings_pipe_component *>(property_value->component_ptr_value);
+    assert_decomp(property_value, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/components/game_settings_pipe_component.h", 98);
+    assert_decomp(property_value->type == _cui_property_type_component_ptr, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/components/game_settings_pipe_component.h", 99);
+    assert_decomp(out_game_settings_pipe_component, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/components/game_settings_pipe_component.h", 100);
+    *out_game_settings_pipe_component = cui_dynamic_cast<c_game_settings_pipe_component *>(property_value->component_ptr_value);
     return true;
 }
 
@@ -108,6 +109,17 @@ inline void c_game_settings_pipe::set_edited_game_variant(c_game_variant const *
 inline c_game_variant const * c_game_settings_pipe::get_revert_game_variant(void) const
 {
     return &m_revert_game_variant;
+}
+
+inline void c_game_settings_pipe::set_revert_game_variant(c_game_variant const * game_variant)
+{
+    m_revert_game_variant.copy_from_unsafe(game_variant);
+}
+
+inline void c_game_settings_pipe::revert(void)
+{
+    m_edited_game_variant.copy_from_unsafe(&m_revert_game_variant);
+    m_locked = true;
 }
 
 inline long c_game_settings_pipe::get_submenu_category(long stack_index) const

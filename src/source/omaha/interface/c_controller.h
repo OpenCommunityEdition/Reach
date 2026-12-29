@@ -60,6 +60,7 @@ public:
     bool is_unsigned_in_user(void) const;
     bool is_attached(void) const;
     bool is_allowed_communications(bool * friends_only) const;
+    bool is_allowed_online_multiplayer_gaming(void) const;
     bool is_signed_in_to_live(void) const;
     bool is_signed_in_to_machine(void) const;
     bool is_gold_live(void) const;
@@ -71,6 +72,7 @@ public:
     c_player_profile_interface * get_player_profile_interface_writable(void);
     c_player_profile_interface const * get_player_profile_interface(void) const;
     bool player_profile_interface_has_valid_contents(void) const;
+    bool storage_device_valid(void);
     bool controller_has_achievement(e_achievement achievement) const;
 
     unsigned long get_tab_timer(e_gamepad_stick stick);

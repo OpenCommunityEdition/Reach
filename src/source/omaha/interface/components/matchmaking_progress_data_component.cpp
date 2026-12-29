@@ -2,6 +2,22 @@
 
 #include "omaha\interface\components\matchmaking_progress_data_component.h"
 
+#include "core\corelib\cseries\cseries_asserts.h"
+#include "omaha\interface\cui\cui_component_description.h"
+#include "omaha\interface\cui\cui_update_context.h"
+#include "omaha\interface\cui\properties\cui_bool_property.h"
+#include "omaha\interface\cui\properties\cui_const_wchar_ptr_property.h"
+#include "omaha\interface\cui\properties\cui_long_property.h"
+#include "omaha\interface\cui\properties\cui_string_id_property.h"
+#include "omaha\interface\user_interface.h"
+#include "omaha\networking\session\network_session_parameters.h"
+
+#include <string.h>
+
+#pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+#undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface\\components\\matchmaking_progress_data_component.cpp"
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -10,1693 +26,1001 @@
 
 /* ---------- globals */
 
+static c_cui_long_property_enum_table::s_entry const g_filter_mode_enum_entries[] =
+{
+    { 0, -1 },
+    { 1, -1 },
+    { 2, -1 },
+};
+
+static c_cui_long_property_enum_table g_filter_mode_enum_table(
+    g_filter_mode_enum_entries,
+    NUMBEROF(g_filter_mode_enum_entries));
+
+static c_cui_long_property_enum_table::s_entry const g_life_cycle_matchmaking_progress_type_enum_entries[] =
+{
+    { 0, -1 },
+    { 1, -1 },
+    { 2, -1 },
+    { 3, -1 },
+    { 4, -1 },
+    { 5, -1 },
+};
+
+static c_cui_long_property_enum_table g_life_cycle_matchmaking_progress_type_enum_table(
+    g_life_cycle_matchmaking_progress_type_enum_entries,
+    NUMBEROF(g_life_cycle_matchmaking_progress_type_enum_entries));
+
+static c_cui_long_property_enum_table::s_entry const g_matchmaking_search_stage_enum_entries[] =
+{
+    { 0, -1 },
+    { 1, -1 },
+};
+
+static c_cui_long_property_enum_table g_matchmaking_search_stage_enum_table(
+    g_matchmaking_search_stage_enum_entries,
+    NUMBEROF(g_matchmaking_search_stage_enum_entries));
+
+static c_cui_long_property_enum_table::s_entry const g_matchmaking_post_match_posse_formation_enum_entries[] =
+{
+    { 0, 0x000800AF },
+    { 1, 0x000800B0 },
+    { 2, 0x000800B1 },
+    { 3, 0x000800B2 },
+};
+
+static c_cui_long_property_enum_table g_matchmaking_post_match_posse_formation_enum_table(
+    g_matchmaking_post_match_posse_formation_enum_entries,
+    NUMBEROF(g_matchmaking_post_match_posse_formation_enum_entries));
+
+static c_cui_string_id_property_enum_table::s_entry const g_matchmaking_search_stage_string_enum_entries[] =
+{
+    { 0x0008004B },
+    { 0x0008004C },
+    { 0x0008004D },
+};
+
+static c_cui_string_id_property_enum_table g_matchmaking_search_stage_string_enum_table(
+    g_matchmaking_search_stage_string_enum_entries,
+    NUMBEROF(g_matchmaking_search_stage_string_enum_entries));
+
+static c_cui_string_id_property_enum_table::s_entry const g_assembling_status_string_enum_entries[] =
+{
+    { 0x00080053 },
+    { 0x00080054 },
+    { 0x00080055 },
+    { 0x00080056 },
+    { 0x00080057 },
+};
+
+static c_cui_string_id_property_enum_table g_assembling_status_string_enum_table(
+    g_assembling_status_string_enum_entries,
+    NUMBEROF(g_assembling_status_string_enum_entries));
+
+static c_cui_string_id_property_enum_table::s_entry const g_searching_status_string_enum_entries[] =
+{
+    { 0x0008004E },
+    { 0x0008004F },
+    { 0x00080050 },
+    { 0x00080051 },
+    { 0x00080052 },
+};
+
+static c_cui_string_id_property_enum_table g_searching_status_string_enum_table(
+    g_searching_status_string_enum_entries,
+    NUMBEROF(g_searching_status_string_enum_entries));
+
+static c_cui_string_id_property_enum_table::s_entry const g_status_string_enum_entries[] =
+{
+    { 0x00080053 },
+    { 0x00080054 },
+    { 0x00080055 },
+    { 0x00080056 },
+    { 0x00080057 },
+    { 0x0008004E },
+    { 0x0008004F },
+    { 0x00080050 },
+    { 0x00080051 },
+    { 0x00080052 },
+};
+
+static c_cui_string_id_property_enum_table g_status_string_enum_table(
+    g_status_string_enum_entries,
+    NUMBEROF(g_status_string_enum_entries));
+
+static c_cui_long_property_enum_table::s_entry const g_configuring_state_enum_entries[] =
+{
+    { 0, -1 },
+    { 1, -1 },
+    { 2, -1 },
+    { 3, -1 },
+    { 4, -1 },
+    { 5, -1 },
+    { 6, -1 },
+};
+
+static c_cui_long_property_enum_table g_configuring_state_enum_table(
+    g_configuring_state_enum_entries,
+    NUMBEROF(g_configuring_state_enum_entries));
+
+static s_cui_object_property_table_entry g_matchmaking_progress_data_component_properties[] =
+{
+    // 0
+    {
+        { 0x000E002A, _cui_property_type_long, 2, 0 },
+        0,
+        cui_try_get_scalar_property_by_out_pointer<c_matchmaking_progress_data_component, long, &c_matchmaking_progress_data_component::get_assembling_give_up_timer_max_seconds>,
+        0
+    },
+    // 1
+    {
+        { 0x000E002B, _cui_property_type_long, 2, 0 },
+        0,
+        cui_try_get_scalar_property_by_out_pointer<c_matchmaking_progress_data_component, long, &c_matchmaking_progress_data_component::get_assembling_give_up_timer_minutes>,
+        0
+    },
+    // 2
+    {
+        { 0x000E002C, _cui_property_type_long, 2, 0 },
+        0,
+        cui_try_get_scalar_property_by_out_pointer<c_matchmaking_progress_data_component, long, &c_matchmaking_progress_data_component::get_assembling_give_up_timer_seconds>,
+        0
+    },
+    // 3
+    {
+        { 0x000E002D, _cui_property_type_long, 2, 0 },
+        0,
+        cui_try_get_scalar_property_by_out_pointer<c_matchmaking_progress_data_component, long, &c_matchmaking_progress_data_component::get_assembling_give_up_timer_total_seconds>,
+        0
+    },
+    // 4
+    {
+        { 0x000E002E, _cui_property_type_long, 2, 0 },
+        0,
+        cui_try_get_scalar_property_by_out_pointer<c_matchmaking_progress_data_component, long, &c_matchmaking_progress_data_component::get_assembling_optional_additional_player_count>,
+        0
+    },
+    // 5
+    {
+        { 0x000E002F, _cui_property_type_long, 2, 0 },
+        0,
+        cui_try_get_scalar_property_by_out_pointer<c_matchmaking_progress_data_component, long, &c_matchmaking_progress_data_component::get_assembling_required_additional_player_count>,
+        0
+    },
+    // 6
+    {
+        { 0x000E0030, _cui_property_type_string_id, 2, &g_assembling_status_string_enum_table },
+        0,
+        cui_try_get_scalar_property_by_out_pointer<c_matchmaking_progress_data_component, c_cui_string_id, &c_matchmaking_progress_data_component::get_assembling_status_string>,
+        0
+    },
+    // 7
+    {
+        { 0x000E0112, _cui_property_type_bool, 2, 0 },
+        0,
+        cui_try_get_scalar_property_by_out_pointer<c_matchmaking_progress_data_component, bool, &c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<_life_cycle_matchmaking_progress_configuring_match, bool, &c_matchmaking_progress_data_component::get_configuring_allow_vote_changing> >,
+        0
+    },
+    // 8
+    {
+        { 0x000E0113, _cui_property_type_long, 2, 0 },
+        0,
+        cui_try_get_scalar_property_by_out_pointer<c_matchmaking_progress_data_component, long, &c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<_life_cycle_matchmaking_progress_configuring_match, long, &c_matchmaking_progress_data_component::get_configuring_countdown_timer_minutes> >,
+        0
+    },
+    // 9
+    {
+        { 0x000E0114, _cui_property_type_long, 2, 0 },
+        0,
+        cui_try_get_scalar_property_by_out_pointer<c_matchmaking_progress_data_component, long, &c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<_life_cycle_matchmaking_progress_configuring_match, long, &c_matchmaking_progress_data_component::get_configuring_countdown_timer_seconds> >,
+        0
+    },
+    // 10
+    {
+        { 0x000E0115, _cui_property_type_long, 2, 0 },
+        0,
+        cui_try_get_scalar_property_by_out_pointer<c_matchmaking_progress_data_component, long, &c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<_life_cycle_matchmaking_progress_configuring_match, long, &c_matchmaking_progress_data_component::get_configuring_countdown_timer_total_seconds> >,
+        0
+    },
+    // 11
+    {
+        { 0x000E0116, _cui_property_type_long, 2, 0 },
+        0,
+        cui_try_get_scalar_property_by_out_pointer<c_matchmaking_progress_data_component, long, &c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<_life_cycle_matchmaking_progress_configuring_match, long, &c_matchmaking_progress_data_component::get_configuring_map_load_progress> >,
+        0
+    },
+    // 12
+    {
+        { 0x000E0117, _cui_property_type_long, 2, 0 },
+        0,
+        cui_try_get_scalar_property_by_out_pointer<c_matchmaking_progress_data_component, long, &c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<_life_cycle_matchmaking_progress_configuring_match, long, &c_matchmaking_progress_data_component::get_configuring_max_allowed_vote_count> >,
+        0
+    },
+    // 13
+    {
+        { 0x000E0118, _cui_property_type_long, 2, &g_configuring_state_enum_table },
+        0,
+        cui_try_get_scalar_property_by_out_pointer<c_matchmaking_progress_data_component, c_matchmaking_progress_data_component::t_configuring_state, &c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<_life_cycle_matchmaking_progress_configuring_match, c_matchmaking_progress_data_component::t_configuring_state, &c_matchmaking_progress_data_component::get_configuring_state> >,
+        0
+    },
+    // 14
+    {
+        { 0x000E0119, _cui_property_type_bool, 2, 0 },
+        0,
+        cui_try_get_scalar_property_by_out_pointer<c_matchmaking_progress_data_component, bool, &c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<_life_cycle_matchmaking_progress_configuring_match, bool, &c_matchmaking_progress_data_component::is_configuring_state_countdown> >,
+        0
+    },
+    // 15
+    {
+        { 0x000E011A, _cui_property_type_bool, 2, 0 },
+        0,
+        cui_try_get_scalar_property_by_out_pointer<c_matchmaking_progress_data_component, bool, &c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<_life_cycle_matchmaking_progress_configuring_match, bool, &c_matchmaking_progress_data_component::is_configuring_state_game_start_countdown> >,
+        0
+    },
+    // 16
+    {
+        { 0x000E011B, _cui_property_type_bool, 2, 0 },
+        0,
+        cui_try_get_scalar_property_by_out_pointer<c_matchmaking_progress_data_component, bool, &c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<_life_cycle_matchmaking_progress_configuring_match, bool, &c_matchmaking_progress_data_component::is_configuring_state_load_failure_countdown> >,
+        0
+    },
+    // 17
+    {
+        { 0x000E011C, _cui_property_type_bool, 2, 0 },
+        0,
+        cui_try_get_scalar_property_by_out_pointer<c_matchmaking_progress_data_component, bool, &c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<_life_cycle_matchmaking_progress_configuring_match, bool, &c_matchmaking_progress_data_component::is_configuring_state_loading> >,
+        0
+    },
+    // 18
+    {
+        { 0x000E011D, _cui_property_type_bool, 2, 0 },
+        0,
+        cui_try_get_scalar_property_by_out_pointer<c_matchmaking_progress_data_component, bool, &c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<_life_cycle_matchmaking_progress_configuring_match, bool, &c_matchmaking_progress_data_component::is_configuring_state_loading_majority> >,
+        0
+    },
+    // 19
+    {
+        { 0x000E011E, _cui_property_type_bool, 2, 0 },
+        0,
+        cui_try_get_scalar_property_by_out_pointer<c_matchmaking_progress_data_component, bool, &c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<_life_cycle_matchmaking_progress_configuring_match, bool, &c_matchmaking_progress_data_component::is_configuring_state_loading_no_majority> >,
+        0
+    },
+    // 20
+    {
+        { 0x000E011F, _cui_property_type_bool, 2, 0 },
+        0,
+        cui_try_get_scalar_property_by_out_pointer<c_matchmaking_progress_data_component, bool, &c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<_life_cycle_matchmaking_progress_configuring_match, bool, &c_matchmaking_progress_data_component::is_configuring_state_none> >,
+        0
+    },
+    // 21
+    {
+        { 0x000E0120, _cui_property_type_bool, 2, 0 },
+        0,
+        cui_try_get_scalar_property_by_out_pointer<c_matchmaking_progress_data_component, bool, &c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<_life_cycle_matchmaking_progress_configuring_match, bool, &c_matchmaking_progress_data_component::is_configuring_state_not_voting> >,
+        0
+    },
+    // 22
+    {
+        { 0x000E0121, _cui_property_type_bool, 2, 0 },
+        0,
+        cui_try_get_scalar_property_by_out_pointer<c_matchmaking_progress_data_component, bool, &c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<_life_cycle_matchmaking_progress_configuring_match, bool, &c_matchmaking_progress_data_component::is_configuring_state_veto_countdown> >,
+        0
+    },
+    // 23
+    {
+        { 0x000E0122, _cui_property_type_bool, 2, 0 },
+        0,
+        cui_try_get_scalar_property_by_out_pointer<c_matchmaking_progress_data_component, bool, &c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<_life_cycle_matchmaking_progress_configuring_match, bool, &c_matchmaking_progress_data_component::is_configuring_state_voting> >,
+        0
+    },
+    // 24
+    {
+        { 0x000E0123, _cui_property_type_bool, 2, 0 },
+        0,
+        cui_try_get_scalar_property_by_out_pointer<c_matchmaking_progress_data_component, bool, &c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<_life_cycle_matchmaking_progress_configuring_match, bool, &c_matchmaking_progress_data_component::is_configuring_state_voting_round_countdown> >,
+        0
+    },
+    // 25
+    {
+        { 0x000E0124, _cui_property_type_long, 2, 0 },
+        0,
+        cui_try_get_scalar_property_by_out_pointer<c_matchmaking_progress_data_component, long, &c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<_life_cycle_matchmaking_progress_configuring_match, long, &c_matchmaking_progress_data_component::get_configuring_voted_option_index> >,
+        0
+    },
+    // 26
+    {
+        { 0x000E0125, _cui_property_type_long, 2, 0 },
+        0,
+        cui_try_get_scalar_property_by_out_pointer<c_matchmaking_progress_data_component, long, &c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<_life_cycle_matchmaking_progress_configuring_match, long, &c_matchmaking_progress_data_component::get_configuring_voting_round_index> >,
+        0
+    },
+    // 27
+    {
+        { 0x000E01A0, _cui_property_type_long, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<c_matchmaking_progress_data_component, long, &c_matchmaking_progress_data_component::get_current_group_player_count>,
+        0
+    },
+    // 28
+    {
+        { 0x000E01B9, _cui_property_type_long, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<c_matchmaking_progress_data_component, long, &c_matchmaking_progress_data_component::get_current_squad_player_count>,
+        0
+    },
+    // 29
+    {
+        { 0x000E0226, _cui_property_type_long, 3, &g_filter_mode_enum_table },
+        0,
+        cui_get_scalar_property_by_return_value<c_matchmaking_progress_data_component, c_matchmaking_progress_data_component::t_filter_mode, &c_matchmaking_progress_data_component::get_filter_mode>,
+        cui_set_scalar_property_by_value<c_matchmaking_progress_data_component, c_matchmaking_progress_data_component::t_filter_mode, &c_matchmaking_progress_data_component::set_filter_mode>
+    },
+    // 30
+    {
+        { 0x000E02CE, _cui_property_type_const_wchar_ptr, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<c_matchmaking_progress_data_component, wchar_t const *, &c_matchmaking_progress_data_component::get_hopper_name>,
+        0
+    },
+    // 31
+    {
+        { 0x000E02D3, _cui_property_type_bool, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<c_matchmaking_progress_data_component, bool, &c_matchmaking_progress_data_component::is_hopper_skill_not_visible>,
+        0
+    },
+    // 32
+    {
+        { 0x000E02D0, _cui_property_type_bool, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<c_matchmaking_progress_data_component, bool, &c_matchmaking_progress_data_component::is_hopper_not_team_based>,
+        0
+    },
+    // 33
+    {
+        { 0x000E02D4, _cui_property_type_bool, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<c_matchmaking_progress_data_component, bool, &c_matchmaking_progress_data_component::is_hopper_skill_visible>,
+        0
+    },
+    // 34
+    {
+        { 0x000E02D5, _cui_property_type_bool, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<c_matchmaking_progress_data_component, bool, &c_matchmaking_progress_data_component::is_hopper_team_based>,
+        0
+    },
+    // 35
+    {
+        { 0x000E0505, _cui_property_type_bool, 2, 0 },
+        0,
+        cui_try_get_scalar_property_by_out_pointer<c_matchmaking_progress_data_component, bool, &c_matchmaking_progress_data_component::is_post_match_countdown>,
+        0
+    },
+    // 36
+    {
+        { 0x000E0506, _cui_property_type_long, 2, 0 },
+        0,
+        cui_try_get_scalar_property_by_out_pointer<c_matchmaking_progress_data_component, long, &c_matchmaking_progress_data_component::get_post_match_countdown_timer_minutes>,
+        0
+    },
+    // 37
+    {
+        { 0x000E0507, _cui_property_type_long, 2, 0 },
+        0,
+        cui_try_get_scalar_property_by_out_pointer<c_matchmaking_progress_data_component, long, &c_matchmaking_progress_data_component::get_post_match_countdown_timer_seconds>,
+        0
+    },
+    // 38
+    {
+        { 0x000E0508, _cui_property_type_long, 2, 0 },
+        0,
+        cui_try_get_scalar_property_by_out_pointer<c_matchmaking_progress_data_component, long, &c_matchmaking_progress_data_component::get_post_match_countdown_timer_total_seconds>,
+        0
+    },
+    // 39
+    {
+        { 0x000E0509, _cui_property_type_long, 2, &g_matchmaking_post_match_posse_formation_enum_table },
+        0,
+        cui_try_get_scalar_property_by_out_pointer<c_matchmaking_progress_data_component, c_matchmaking_progress_data_component::t_posse_formation, &c_matchmaking_progress_data_component::get_post_match_posse_formation>,
+        0
+    },
+    // 40
+    {
+        { 0x000E0573, _cui_property_type_long, 2, 0 },
+        0,
+        cui_try_get_scalar_property_by_out_pointer<c_matchmaking_progress_data_component, long, &c_matchmaking_progress_data_component::get_searching_contacted_session_count>,
+        0
+    },
+    // 41
+    {
+        { 0x000E0575, _cui_property_type_long, 2, 0 },
+        0,
+        cui_try_get_scalar_property_by_out_pointer<c_matchmaking_progress_data_component, long, &c_matchmaking_progress_data_component::get_searching_max_party_size>,
+        0
+    },
+    // 42
+    {
+        { 0x000E0577, _cui_property_type_long, 2, 0 },
+        0,
+        cui_try_get_scalar_property_by_out_pointer<c_matchmaking_progress_data_component, long, &c_matchmaking_progress_data_component::get_searching_min_party_size>,
+        0
+    },
+    // 43
+    {
+        { 0x000E0579, _cui_property_type_bool, 2, 0 },
+        0,
+        cui_try_get_scalar_property_by_out_pointer<c_matchmaking_progress_data_component, bool, &c_matchmaking_progress_data_component::get_searching_party_big_and_mixed>,
+        0
+    },
+    // 44
+    {
+        { 0x000E057A, _cui_property_type_long, 2, 0 },
+        0,
+        cui_try_get_scalar_property_by_out_pointer<c_matchmaking_progress_data_component, long, &c_matchmaking_progress_data_component::get_searching_potential_session_count>,
+        0
+    },
+    // 45
+    {
+        { 0x000E057B, _cui_property_type_long, 2, &g_matchmaking_search_stage_enum_table },
+        0,
+        cui_try_get_scalar_property_by_out_pointer<c_matchmaking_progress_data_component, c_matchmaking_progress_data_component::t_search_stage, &c_matchmaking_progress_data_component::get_searching_stage>,
+        0
+    },
+    // 46
+    {
+        { 0x000E057C, _cui_property_type_string_id, 2, &g_matchmaking_search_stage_string_enum_table },
+        0,
+        cui_try_get_scalar_property_by_out_pointer<c_matchmaking_progress_data_component, c_cui_string_id, &c_matchmaking_progress_data_component::get_searching_stage_string>,
+        0
+    },
+    // 47
+    {
+        { 0x000E057D, _cui_property_type_string_id, 2, &g_searching_status_string_enum_table },
+        0,
+        cui_try_get_scalar_property_by_out_pointer<c_matchmaking_progress_data_component, c_cui_string_id, &c_matchmaking_progress_data_component::get_searching_status_string>,
+        0
+    },
+    // 48
+    {
+        { 0x000E060A, _cui_property_type_string_id, 2, &g_status_string_enum_table },
+        0,
+        cui_try_get_scalar_property_by_out_pointer<c_matchmaking_progress_data_component, c_cui_string_id, &c_matchmaking_progress_data_component::get_status_string>,
+        0
+    },
+    // 49
+    {
+        { 0x000E065D, _cui_property_type_long, 2, &g_life_cycle_matchmaking_progress_type_enum_table },
+        0,
+        cui_get_scalar_property_by_return_value<c_matchmaking_progress_data_component, c_matchmaking_progress_data_component::t_progress_type, &c_matchmaking_progress_data_component::get_type>,
+        0
+    },
+    // 50
+    {
+        { 0x000E065E, _cui_property_type_bool, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<c_matchmaking_progress_data_component, bool, &c_matchmaking_progress_data_component::is_type_assembling_match>,
+        0
+    },
+    // 51
+    {
+        { 0x000E065F, _cui_property_type_bool, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<c_matchmaking_progress_data_component, bool, &c_matchmaking_progress_data_component::is_type_configuring_match>,
+        0
+    },
+    // 52
+    {
+        { 0x000E0663, _cui_property_type_bool, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<c_matchmaking_progress_data_component, bool, &c_matchmaking_progress_data_component::is_type_not_none>,
+        0
+    },
+    // 53
+    {
+        { 0x000E0660, _cui_property_type_bool, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<c_matchmaking_progress_data_component, bool, &c_matchmaking_progress_data_component::is_type_none>,
+        0
+    },
+    // 54
+    {
+        { 0x000E0661, _cui_property_type_bool, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<c_matchmaking_progress_data_component, bool, &c_matchmaking_progress_data_component::is_type_not_assembling_match>,
+        0
+    },
+    // 55
+    {
+        { 0x000E0662, _cui_property_type_bool, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<c_matchmaking_progress_data_component, bool, &c_matchmaking_progress_data_component::is_type_not_configuring_match>,
+        0
+    },
+    // 56
+    {
+        { 0x000E0663, _cui_property_type_bool, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<c_matchmaking_progress_data_component, bool, &c_matchmaking_progress_data_component::is_type_not_none>,
+        0
+    },
+    // 57
+    {
+        { 0x000E0664, _cui_property_type_bool, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<c_matchmaking_progress_data_component, bool, &c_matchmaking_progress_data_component::is_type_not_post_match>,
+        0
+    },
+    // 58
+    {
+        { 0x000E0665, _cui_property_type_bool, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<c_matchmaking_progress_data_component, bool, &c_matchmaking_progress_data_component::is_type_not_searching_for_match>,
+        0
+    },
+    // 59
+    {
+        { 0x000E0667, _cui_property_type_bool, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<c_matchmaking_progress_data_component, bool, &c_matchmaking_progress_data_component::is_type_post_match>,
+        0
+    },
+    // 60
+    {
+        { 0x000E0666, _cui_property_type_bool, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<c_matchmaking_progress_data_component, bool, &c_matchmaking_progress_data_component::is_type_not_setting_up_match>,
+        0
+    },
+    // 61
+    {
+        { 0x000E0668, _cui_property_type_bool, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<c_matchmaking_progress_data_component, bool, &c_matchmaking_progress_data_component::is_type_searching_for_match>,
+        0
+    },
+    // 62
+    {
+        { 0x000E0669, _cui_property_type_bool, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<c_matchmaking_progress_data_component, bool, &c_matchmaking_progress_data_component::is_type_setting_up_match>,
+        0
+    },
+    // 63
+    {
+        { 0x000E068F, _cui_property_type_const_wchar_ptr, 2, 0 },
+        0,
+        cui_try_get_scalar_property_by_out_pointer<c_matchmaking_progress_data_component, wchar_t const *, &c_matchmaking_progress_data_component::try_get_voting_description_scalar_property<wchar_t const *, &c_matchmaking_progress_data_component::get_voted_game_variant_author> >,
+        0
+    },
+    // 64
+    {
+        { 0x000E0690, _cui_property_type_const_wchar_ptr, 2, 0 },
+        0,
+        cui_try_get_scalar_property_by_out_pointer<c_matchmaking_progress_data_component, wchar_t const *, &c_matchmaking_progress_data_component::try_get_voting_description_scalar_property<wchar_t const *, &c_matchmaking_progress_data_component::get_voted_game_variant_description> >,
+        0
+    },
+    // 65
+    {
+        { 0x000E0691, _cui_property_type_const_wchar_ptr, 2, 0 },
+        0,
+        cui_try_get_scalar_property_by_out_pointer<c_matchmaking_progress_data_component, wchar_t const *, &c_matchmaking_progress_data_component::try_get_voting_description_scalar_property<wchar_t const *, &c_matchmaking_progress_data_component::get_voted_game_variant_display_name> >,
+        0
+    },
+    // 66
+    {
+        { 0x000E0692, _cui_property_type_long, 2, 0 },
+        0,
+        cui_try_get_scalar_property_by_out_pointer<c_matchmaking_progress_data_component, long, &c_matchmaking_progress_data_component::try_get_voting_description_scalar_property<long, &c_matchmaking_progress_data_component::get_voted_map_id> >,
+        0
+    },
+    // 67
+    {
+        { 0x000E0693, _cui_property_type_const_wchar_ptr, 2, 0 },
+        0,
+        cui_try_get_scalar_property_by_out_pointer<c_matchmaking_progress_data_component, wchar_t const *, &c_matchmaking_progress_data_component::try_get_voting_description_scalar_property<wchar_t const *, &c_matchmaking_progress_data_component::get_voted_map_variant_author> >,
+        0
+    },
+    // 68
+    {
+        { 0x000E0694, _cui_property_type_const_wchar_ptr, 2, 0 },
+        0,
+        cui_try_get_scalar_property_by_out_pointer<c_matchmaking_progress_data_component, wchar_t const *, &c_matchmaking_progress_data_component::try_get_voting_description_scalar_property<wchar_t const *, &c_matchmaking_progress_data_component::get_voted_map_variant_description> >,
+        0
+    },
+    // 69
+    {
+        { 0x000E0695, _cui_property_type_const_wchar_ptr, 2, 0 },
+        0,
+        cui_try_get_scalar_property_by_out_pointer<c_matchmaking_progress_data_component, wchar_t const *, &c_matchmaking_progress_data_component::try_get_voting_description_scalar_property<wchar_t const *, &c_matchmaking_progress_data_component::get_voted_map_variant_display_name> >,
+        0
+    },
+    // 70
+    {
+        { 0x000E0697, _cui_property_type_long, 2, 0 },
+        0,
+        cui_try_get_scalar_property_by_out_pointer<c_matchmaking_progress_data_component, long, &c_matchmaking_progress_data_component::try_get_voting_result_scalar_property<long, &c_matchmaking_progress_data_component::get_voting_local_vote_count> >,
+        0
+    },
+    // 71
+    {
+        { 0x000E0698, _cui_property_type_long, 2, 0 },
+        0,
+        cui_try_get_scalar_property_by_out_pointer<c_matchmaking_progress_data_component, unsigned char, &c_matchmaking_progress_data_component::try_get_voting_result_scalar_property<unsigned char, &c_matchmaking_progress_data_component::get_voting_local_votes> >,
+        0
+    },
+    // 72
+    {
+        { 0x000E0699, _cui_property_type_bool, 2, 0 },
+        cui_object_component_get_property_element_count<c_matchmaking_progress_data_component, &c_matchmaking_progress_data_component::get_voting_option_count>,
+        cui_try_get_array_property_element_by_out_pointer<c_matchmaking_progress_data_component, bool, &c_matchmaking_progress_data_component::get_voting_option_count, &c_matchmaking_progress_data_component::try_get_voting_description_array_property_element<bool, &c_matchmaking_progress_data_component::is_voting_option_chosen_loading> >,
+        0
+    },
+    // 73
+    {
+        { 0x000E069A, _cui_property_type_long, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<c_matchmaking_progress_data_component, long, &c_matchmaking_progress_data_component::get_voting_option_count>,
+        0
+    },
+    // 74
+    {
+        { 0x000E069D, _cui_property_type_const_wchar_ptr, 2, 0 },
+        cui_object_component_get_property_element_count<c_matchmaking_progress_data_component, &c_matchmaking_progress_data_component::get_voting_option_count>,
+        cui_try_get_array_property_element_by_out_pointer<c_matchmaking_progress_data_component, wchar_t const *, &c_matchmaking_progress_data_component::get_voting_option_count, &c_matchmaking_progress_data_component::try_get_voting_description_array_property_element<wchar_t const *, &c_matchmaking_progress_data_component::get_voting_option_game_variant_display_name> >,
+        0
+    },
+    // 75
+    {
+        { 0x000E069C, _cui_property_type_const_wchar_ptr, 2, 0 },
+        cui_object_component_get_property_element_count<c_matchmaking_progress_data_component, &c_matchmaking_progress_data_component::get_voting_option_count>,
+        cui_try_get_array_property_element_by_out_pointer<c_matchmaking_progress_data_component, wchar_t const *, &c_matchmaking_progress_data_component::get_voting_option_count, &c_matchmaking_progress_data_component::try_get_voting_description_array_property_element<wchar_t const *, &c_matchmaking_progress_data_component::get_voting_option_game_variant_description> >,
+        0
+    },
+    // 76
+    {
+        { 0x000E069B, _cui_property_type_const_wchar_ptr, 2, 0 },
+        cui_object_component_get_property_element_count<c_matchmaking_progress_data_component, &c_matchmaking_progress_data_component::get_voting_option_count>,
+        cui_try_get_array_property_element_by_out_pointer<c_matchmaking_progress_data_component, wchar_t const *, &c_matchmaking_progress_data_component::get_voting_option_count, &c_matchmaking_progress_data_component::try_get_voting_description_array_property_element<wchar_t const *, &c_matchmaking_progress_data_component::get_voting_option_game_variant_author> >,
+        0
+    },
+    // 77
+    {
+        { 0x000E069E, _cui_property_type_bool, 2, 0 },
+        cui_object_component_get_property_element_count<c_matchmaking_progress_data_component, &c_matchmaking_progress_data_component::get_voting_option_count>,
+        cui_try_get_array_property_element_by_out_pointer<c_matchmaking_progress_data_component, bool, &c_matchmaking_progress_data_component::get_voting_option_count, &c_matchmaking_progress_data_component::try_get_voting_result_array_property_element<bool, &c_matchmaking_progress_data_component::get_voting_option_locally_voted> >,
+        0
+    },
+    // 78
+    {
+        { 0x000E06A2, _cui_property_type_const_wchar_ptr, 2, 0 },
+        cui_object_component_get_property_element_count<c_matchmaking_progress_data_component, &c_matchmaking_progress_data_component::get_voting_option_count>,
+        cui_try_get_array_property_element_by_out_pointer<c_matchmaking_progress_data_component, wchar_t const *, &c_matchmaking_progress_data_component::get_voting_option_count, &c_matchmaking_progress_data_component::try_get_voting_description_array_property_element<wchar_t const *, &c_matchmaking_progress_data_component::get_voting_option_map_variant_display_name> >,
+        0
+    },
+    // 79
+    {
+        { 0x000E06A1, _cui_property_type_const_wchar_ptr, 2, 0 },
+        cui_object_component_get_property_element_count<c_matchmaking_progress_data_component, &c_matchmaking_progress_data_component::get_voting_option_count>,
+        cui_try_get_array_property_element_by_out_pointer<c_matchmaking_progress_data_component, wchar_t const *, &c_matchmaking_progress_data_component::get_voting_option_count, &c_matchmaking_progress_data_component::try_get_voting_description_array_property_element<wchar_t const *, &c_matchmaking_progress_data_component::get_voting_option_map_variant_description> >,
+        0
+    },
+    // 80
+    {
+        { 0x000E06A0, _cui_property_type_const_wchar_ptr, 2, 0 },
+        cui_object_component_get_property_element_count<c_matchmaking_progress_data_component, &c_matchmaking_progress_data_component::get_voting_option_count>,
+        cui_try_get_array_property_element_by_out_pointer<c_matchmaking_progress_data_component, wchar_t const *, &c_matchmaking_progress_data_component::get_voting_option_count, &c_matchmaking_progress_data_component::try_get_voting_description_array_property_element<wchar_t const *, &c_matchmaking_progress_data_component::get_voting_option_map_variant_author> >,
+        0
+    },
+    // 81
+    {
+        { 0x000E069F, _cui_property_type_long, 2, 0 },
+        cui_object_component_get_property_element_count<c_matchmaking_progress_data_component, &c_matchmaking_progress_data_component::get_voting_option_count>,
+        cui_try_get_array_property_element_by_out_pointer<c_matchmaking_progress_data_component, long, &c_matchmaking_progress_data_component::get_voting_option_count, &c_matchmaking_progress_data_component::try_get_voting_description_array_property_element<long, &c_matchmaking_progress_data_component::get_voting_option_map_id> >,
+        0
+    },
+    // 82
+    {
+        { 0x000E06A3, _cui_property_type_bool, 2, 0 },
+        cui_object_component_get_property_element_count<c_matchmaking_progress_data_component, &c_matchmaking_progress_data_component::get_voting_option_count>,
+        cui_try_get_array_property_element_by_out_pointer<c_matchmaking_progress_data_component, bool, &c_matchmaking_progress_data_component::get_voting_option_count, &c_matchmaking_progress_data_component::try_get_voting_description_array_property_element<bool, &c_matchmaking_progress_data_component::is_voting_option_not_chosen_loading> >,
+        0
+    },
+    // 83
+    {
+        { 0x000E06A4, _cui_property_type_bool, 2, 0 },
+        cui_object_component_get_property_element_count<c_matchmaking_progress_data_component, &c_matchmaking_progress_data_component::get_voting_option_count>,
+        cui_try_get_array_property_element_by_out_pointer<c_matchmaking_progress_data_component, bool, &c_matchmaking_progress_data_component::get_voting_option_count, &c_matchmaking_progress_data_component::try_get_voting_description_array_property_element<bool, &c_matchmaking_progress_data_component::is_voting_option_not_veto> >,
+        0
+    },
+    // 84
+    {
+        { 0x000E06A5, _cui_property_type_bool, 2, 0 },
+        cui_object_component_get_property_element_count<c_matchmaking_progress_data_component, &c_matchmaking_progress_data_component::get_voting_option_count>,
+        cui_try_get_array_property_element_by_out_pointer<c_matchmaking_progress_data_component, bool, &c_matchmaking_progress_data_component::get_voting_option_count, &c_matchmaking_progress_data_component::try_get_voting_description_array_property_element<bool, &c_matchmaking_progress_data_component::is_voting_option_not_veto_in_veto_countdown> >,
+        0
+    },
+    // 85
+    {
+        { 0x000E06A6, _cui_property_type_bool, 2, 0 },
+        cui_object_component_get_property_element_count<c_matchmaking_progress_data_component, &c_matchmaking_progress_data_component::get_voting_option_count>,
+        cui_try_get_array_property_element_by_out_pointer<c_matchmaking_progress_data_component, bool, &c_matchmaking_progress_data_component::get_voting_option_count, &c_matchmaking_progress_data_component::try_get_voting_description_array_property_element<bool, &c_matchmaking_progress_data_component::is_voting_option_veto> >,
+        0
+    },
+    // 86
+    {
+        { 0x000E06A7, _cui_property_type_bool, 2, 0 },
+        cui_object_component_get_property_element_count<c_matchmaking_progress_data_component, &c_matchmaking_progress_data_component::get_voting_option_count>,
+        cui_try_get_array_property_element_by_out_pointer<c_matchmaking_progress_data_component, bool, &c_matchmaking_progress_data_component::get_voting_option_count, &c_matchmaking_progress_data_component::try_get_voting_description_array_property_element<bool, &c_matchmaking_progress_data_component::is_voting_option_veto_in_veto_countdown> >,
+        0
+    },
+    // 87
+    {
+        { 0x000E06A8, _cui_property_type_long, 2, 0 },
+        cui_object_component_get_property_element_count<c_matchmaking_progress_data_component, &c_matchmaking_progress_data_component::get_voting_option_count>,
+        cui_try_get_array_property_element_by_out_pointer<c_matchmaking_progress_data_component, long, &c_matchmaking_progress_data_component::get_voting_option_count, &c_matchmaking_progress_data_component::try_get_voting_result_array_property_element<long, &c_matchmaking_progress_data_component::get_voting_option_vote_count> >,
+        0
+    },
+    // 88
+    {
+        { 0x000E06A9, _cui_property_type_bool, 2, 0 },
+        cui_object_component_get_property_element_count<c_matchmaking_progress_data_component, &c_matchmaking_progress_data_component::get_voting_option_count>,
+        cui_try_get_array_property_element_by_out_pointer<c_matchmaking_progress_data_component, bool, &c_matchmaking_progress_data_component::get_voting_option_count, &c_matchmaking_progress_data_component::try_get_voting_description_array_property_element<bool, &c_matchmaking_progress_data_component::is_voting_option_winning> >,
+        0
+    },
+    // 89
+    {
+        { 0x000E06AA, _cui_property_type_long, 2, 0 },
+        0,
+        cui_try_get_scalar_property_by_out_pointer<c_matchmaking_progress_data_component, long, &c_matchmaking_progress_data_component::try_get_voting_result_scalar_property<long, &c_matchmaking_progress_data_component::get_voting_remaining_local_vote_count> >,
+        0
+    },
+    // 90
+    {
+        { 0x000E06AB, _cui_property_type_bool, 2, 0 },
+        0,
+        cui_try_get_scalar_property_by_out_pointer<c_matchmaking_progress_data_component, bool, &c_matchmaking_progress_data_component::try_get_voting_description_scalar_property<bool, &c_matchmaking_progress_data_component::is_voting_veto_enabled> >,
+        0
+    },
+    // 91
+    {
+        { 0x000E0696, _cui_property_type_long, 3, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<c_matchmaking_progress_data_component, long, &c_matchmaking_progress_data_component::get_voting_countdown_warn_sound_seconds>,
+        cui_set_scalar_property_by_value<c_matchmaking_progress_data_component, long, &c_matchmaking_progress_data_component::set_voting_countdown_warn_sound_seconds>
+    },
+    // 92
+    {
+        { 0x000E0268, _cui_property_type_long, 3, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<c_matchmaking_progress_data_component, long, &c_matchmaking_progress_data_component::get_game_start_countdown_warn_sound_seconds>,
+        cui_set_scalar_property_by_value<c_matchmaking_progress_data_component, long, &c_matchmaking_progress_data_component::set_game_start_countdown_warn_sound_seconds>
+    },
+};
+
+s_cui_component_description const c_cui_class_component_description<c_matchmaking_progress_data_component>::g_instance =
+{
+    0,
+    0x001000BB,
+    9,
+    &cui_component_create<c_matchmaking_progress_data_component>,
+    &cui_component_clone<c_matchmaking_progress_data_component>,
+    &cui_component_destroy
+};
+
+c_cui_object_property_table c_cui_class_property_table<c_matchmaking_progress_data_component>::g_instance(
+    g_matchmaking_progress_data_component_properties,
+    NUMBEROF(g_matchmaking_progress_data_component_properties));
+
 /* ---------- public code */
+
+c_matchmaking_progress_data_component::c_matchmaking_progress_data_component(void) :
+    c_cui_object_component(
+        c_cui_class_component_description<c_matchmaking_progress_data_component>::get(),
+        c_cui_class_property_table<c_matchmaking_progress_data_component>::get_instance()),
+    m_progress(),
+    m_filter_mode(_filter_mode_all),
+    m_winning_voting_option_index(NONE),
+    m_voting_countdown_warn_sound_seconds(3),
+    m_game_start_countdown_warn_sound_seconds(3),
+    m_last_warned_countdown_seconds(NONE)
+{
+    memset(&m_progress, 0, sizeof(m_progress));
+}
+
+c_matchmaking_progress_data_component::c_matchmaking_progress_data_component(c_matchmaking_progress_data_component const & other) :
+    c_cui_object_component(other),
+    m_progress(other.m_progress),
+    m_previous_progress_type(other.m_previous_progress_type),
+    m_filter_mode(other.m_filter_mode),
+    m_winning_voting_option_index(other.m_winning_voting_option_index),
+    m_voting_countdown_warn_sound_seconds(other.m_voting_countdown_warn_sound_seconds),
+    m_game_start_countdown_warn_sound_seconds(other.m_game_start_countdown_warn_sound_seconds),
+    m_last_warned_countdown_seconds(other.m_last_warned_countdown_seconds)
+{
+}
+
+bool c_matchmaking_progress_data_component::get_searching_stage_string(c_cui_string_id * out_searching_stage_string) const
+{
+    assert_tag_debug_untracked_jul_11_2011(20, out_searching_stage_string);
+    bool result = false;
+    if (m_progress.progress_type == _life_cycle_matchmaking_progress_searching_for_match)
+    {
+        switch (m_progress.searching.search_stage)
+        {
+        case _matchmaking_search_stage_best:
+            *out_searching_stage_string = 0x0008004B;
+            break;
+        case _matchmaking_search_stage_acceptible:
+            *out_searching_stage_string = 0x0008004C;
+            break;
+        default:
+            *out_searching_stage_string = 0;
+            break;
+        }
+        result = true;
+    }
+    return result;
+}
+
+bool c_matchmaking_progress_data_component::get_searching_status_string(c_cui_string_id * out_searching_status_string) const
+{
+    assert_tag_debug_untracked_jul_11_2011(48, out_searching_status_string);
+    bool result = false;
+    if (m_progress.progress_type == _life_cycle_matchmaking_progress_searching_for_match)
+    {
+        s_replicated_life_cycle_matchmaking_progress_search_criteria const * search_criteria =
+            user_interface_matchmaking_get_search_criteria(&m_progress);
+        if (m_progress.common.hopper_is_ranked)
+        {
+            if (search_criteria->search_party_big_and_mixed)
+            {
+                *out_searching_status_string = 0x0008004E;
+            }
+            else if (search_criteria->searching_party_size_min == 1)
+            {
+                *out_searching_status_string = 0x0008004F;
+            }
+            else
+            {
+                *out_searching_status_string = 0x00080050;
+            }
+        }
+        else if (search_criteria->searching_party_size_min == 1)
+        {
+            *out_searching_status_string = 0x00080051;
+        }
+        else
+        {
+            *out_searching_status_string = 0x00080052;
+        }
+        result = true;
+    }
+    return result;
+}
+
+bool c_matchmaking_progress_data_component::get_assembling_status_string(c_cui_string_id * out_assembling_status_string) const
+{
+    assert_tag_debug_untracked_jul_11_2011(93, out_assembling_status_string);
+    bool result = false;
+    if (m_progress.progress_type == _life_cycle_matchmaking_progress_assembling_match)
+    {
+        s_replicated_life_cycle_matchmaking_progress_search_criteria const * search_criteria =
+            user_interface_matchmaking_get_search_criteria(&m_progress);
+        if (m_progress.common.hopper_is_ranked)
+        {
+            if (search_criteria->search_party_big_and_mixed)
+            {
+                *out_assembling_status_string = 0x00080053;
+            }
+            else if (search_criteria->searching_party_size_min == 1)
+            {
+                *out_assembling_status_string = 0x00080054;
+            }
+            else
+            {
+                *out_assembling_status_string = 0x00080055;
+            }
+        }
+        else if (search_criteria->searching_party_size_min == 1)
+        {
+            *out_assembling_status_string = 0x00080056;
+        }
+        else
+        {
+            *out_assembling_status_string = 0x00080057;
+        }
+        result = true;
+    }
+    return result;
+}
+
+void c_matchmaking_progress_data_component::do_update(c_cui_update_context * update_context)
+{
+    c_cui_component::do_update(update_context);
+    bool should_update;
+    if (get_mode() == _cui_component_mode_running)
+    {
+        s_life_cycle_matchmaking_progress progress;
+        should_update = false;
+        user_interface_matchmaking_get_matchmaking_progress(&progress);
+        switch (progress.progress_type)
+        {
+        case _life_cycle_matchmaking_progress_searching_for_match:
+        case _life_cycle_matchmaking_progress_assembling_match:
+        case _life_cycle_matchmaking_progress_setting_up_match:
+            should_update = (m_filter_mode == _filter_mode_all);
+            break;
+        case _life_cycle_matchmaking_progress_configuring_match:
+            should_update = (m_filter_mode == _filter_mode_configuring_match);
+            break;
+        case _life_cycle_matchmaking_progress_post_match:
+            should_update = (m_filter_mode == _filter_mode_post_match);
+            break;
+        }
+        if (should_update)
+        {
+            m_progress = progress;
+            if (m_progress.progress_type == _life_cycle_matchmaking_progress_configuring_match)
+            {
+                update_winning_voting_option_index();
+                if (m_previous_progress_type != _life_cycle_matchmaking_progress_configuring_match)
+                {
+                    update_context->play_sound(static_cast<e_user_interface_sound>(71));
+                }
+            }
+            m_previous_progress_type = m_progress.progress_type;
+        }
+        if (m_progress.progress_type == _life_cycle_matchmaking_progress_configuring_match &&
+            (m_progress.configuring_match.configuring_progress.state == _matchmaking_configuring_match_voting ||
+             m_progress.configuring_match.configuring_progress.state == _matchmaking_configuring_match_countdown))
+        {
+            long warning_seconds =
+                m_progress.configuring_match.configuring_progress.state == _matchmaking_configuring_match_voting
+                    ? m_voting_countdown_warn_sound_seconds
+                    : m_game_start_countdown_warn_sound_seconds;
+            long countdown_seconds = int_max<long>(m_progress.configuring_match.configuring_progress.countdown_timer - 1, 0);
+            if (countdown_seconds < warning_seconds + 1 && countdown_seconds < m_last_warned_countdown_seconds)
+            {
+                e_user_interface_sound sound = _ui_global_sound_effect_failure;
+                if (m_progress.configuring_match.configuring_progress.state == _matchmaking_configuring_match_voting)
+                {
+                    sound = static_cast<e_user_interface_sound>(countdown_seconds == 0 ? 70 : 69);
+                }
+                else
+                {
+                    sound = static_cast<e_user_interface_sound>(countdown_seconds == 0 ? 68 : 67);
+                }
+                update_context->play_sound(sound);
+            }
+            m_last_warned_countdown_seconds = countdown_seconds;
+        }
+        else
+        {
+            m_last_warned_countdown_seconds = NONE;
+        }
+    }
+}
 
 /* ---------- private code */
 
-/* ---------- reverse engineering */
-
-// public: static int const c_enum_no_init<enum c_matchmaking_progress_data_component::e_filter_mode, char, 0, 3, struct s_default_enum_string_resolver>::k_minimum_value; // "?k_minimum_value@?$c_enum_no_init@W4e_filter_mode@c_matchmaking_progress_data_component@@D$0A@$02Us_default_enum_string_resolver@@@@2HB"
-// public: static enum c_matchmaking_progress_data_component::e_filter_mode const c_enum_no_init<enum c_matchmaking_progress_data_component::e_filter_mode, char, 0, 3, struct s_default_enum_string_resolver>::k_maximum_value_plus_one; // "?k_maximum_value_plus_one@?$c_enum_no_init@W4e_filter_mode@c_matchmaking_progress_data_component@@D$0A@$02Us_default_enum_string_resolver@@@@2W4e_filter_mode@c_matchmaking_progress_data_component@@B"
-// public: static int const c_enum_no_init<enum e_life_cycle_matchmaking_progress_type, char, 0, 6, struct s_default_enum_string_resolver>::k_minimum_value; // "?k_minimum_value@?$c_enum_no_init@W4e_life_cycle_matchmaking_progress_type@@D$0A@$05Us_default_enum_string_resolver@@@@2HB"
-// public: static enum e_life_cycle_matchmaking_progress_type const c_enum_no_init<enum e_life_cycle_matchmaking_progress_type, char, 0, 6, struct s_default_enum_string_resolver>::k_maximum_value_plus_one; // "?k_maximum_value_plus_one@?$c_enum_no_init@W4e_life_cycle_matchmaking_progress_type@@D$0A@$05Us_default_enum_string_resolver@@@@2W4e_life_cycle_matchmaking_progress_type@@B"
-// public: static int const c_enum_no_init<enum e_matchmaking_search_stage, char, 0, 2, struct s_default_enum_string_resolver>::k_minimum_value; // "?k_minimum_value@?$c_enum_no_init@W4e_matchmaking_search_stage@@D$0A@$01Us_default_enum_string_resolver@@@@2HB"
-// public: static enum e_matchmaking_search_stage const c_enum_no_init<enum e_matchmaking_search_stage, char, 0, 2, struct s_default_enum_string_resolver>::k_maximum_value_plus_one; // "?k_maximum_value_plus_one@?$c_enum_no_init@W4e_matchmaking_search_stage@@D$0A@$01Us_default_enum_string_resolver@@@@2W4e_matchmaking_search_stage@@B"
-// private: static struct s_cui_component_description const c_cui_class_component_description<class c_matchmaking_progress_data_component>::g_instance; // "?g_instance@?$c_cui_class_component_description@Vc_matchmaking_progress_data_component@@@@0Us_cui_component_description@@B"
-// private: static class c_cui_object_property_table c_cui_class_property_table<class c_matchmaking_progress_data_component>::g_instance; // "?g_instance@?$c_cui_class_property_table@Vc_matchmaking_progress_data_component@@@@0Vc_cui_object_property_table@@A"
-
-// public: c_matchmaking_progress_data_component::c_matchmaking_progress_data_component(void);
-// merged_84AE70A0;
-// public: virtual c_matchmaking_progress_data_component::~c_matchmaking_progress_data_component(void);
-// protected: virtual void c_matchmaking_progress_data_component::do_update(class c_cui_update_context *);
-// private: void c_matchmaking_progress_data_component::update_winning_voting_option_index(void);
-// public: bool c_matchmaking_progress_data_component::get_voting_descriptions_valid(void) const;
-// public: bool c_matchmaking_progress_data_component::get_voting_results_valid(void) const;
-// public: long c_matchmaking_progress_data_component::get_voting_option_count(void) const;
-// public: bool c_matchmaking_progress_data_component::is_type_configuring_match(void) const;
-// public: long c_matchmaking_progress_data_component::get_voting_option_vote_count(long) const;
-// public: c_enum<enum c_matchmaking_progress_data_component::e_filter_mode, char, 0, 3, struct s_default_enum_string_resolver>::c_enum<enum c_matchmaking_progress_data_component::e_filter_mode, char, 0, 3, struct s_default_enum_string_resolver>(enum c_matchmaking_progress_data_component::e_filter_mode);
-// public: bool c_enum_no_init<enum c_matchmaking_progress_data_component::e_filter_mode, char, 0, 3, struct s_default_enum_string_resolver>::operator==(enum c_matchmaking_progress_data_component::e_filter_mode) const;
-// public: static class c_cui_object_property_table * c_cui_class_property_table<class c_matchmaking_progress_data_component>::get_instance(void);
-// public: unsigned long const & s_static_array<unsigned long, 4>::operator[]<long>(long) const;
-// class c_cui_component * cui_component_create<class c_matchmaking_progress_data_component>(void);
-// class c_cui_component * cui_component_clone<class c_matchmaking_progress_data_component>(class c_cui_component const *);
-// bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, long, bool & (c_matchmaking_progress_data_component::get_assembling_give_up_timer_max_seconds::*)(long *)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_matchmaking_progress_data_component::get_assembling_give_up_timer_max_seconds(long *) const;
-// bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, long, bool & (c_matchmaking_progress_data_component::get_assembling_give_up_timer_minutes::*)(long *)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_matchmaking_progress_data_component::get_assembling_give_up_timer_minutes(long *) const;
-// bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, long, bool & (c_matchmaking_progress_data_component::get_assembling_give_up_timer_seconds::*)(long *)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_matchmaking_progress_data_component::get_assembling_give_up_timer_seconds(long *) const;
-// bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, long, bool & (c_matchmaking_progress_data_component::get_assembling_give_up_timer_total_seconds::*)(long *)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_matchmaking_progress_data_component::get_assembling_give_up_timer_total_seconds(long *) const;
-// bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, long, bool & (c_matchmaking_progress_data_component::get_assembling_optional_additional_player_count::*)(long *)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_matchmaking_progress_data_component::get_assembling_optional_additional_player_count(long *) const;
-// bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, long, bool & (c_matchmaking_progress_data_component::get_assembling_required_additional_player_count::*)(long *)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_matchmaking_progress_data_component::get_assembling_required_additional_player_count(long *) const;
-// bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, class c_cui_string_id, bool & (c_matchmaking_progress_data_component::get_assembling_status_string::*)(class c_cui_string_id *)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_matchmaking_progress_data_component::get_assembling_status_string(class c_cui_string_id *) const;
-// bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, bool, bool & (c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<4, bool, bool & (c_matchmaking_progress_data_component::get_configuring_allow_vote_changing::*)(void)>::*)(bool *)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<4, bool, bool & (c_matchmaking_progress_data_component::get_configuring_allow_vote_changing::*)(void)>(bool *) const;
-// public: bool c_matchmaking_progress_data_component::get_configuring_allow_vote_changing(void) const;
-// bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, long, bool & (c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<4, long, long & (c_matchmaking_progress_data_component::get_configuring_countdown_timer_minutes::*)(void)>::*)(long *)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<4, long, long & (c_matchmaking_progress_data_component::get_configuring_countdown_timer_minutes::*)(void)>(long *) const;
-// public: long c_matchmaking_progress_data_component::get_configuring_countdown_timer_minutes(void) const;
-// bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, long, bool & (c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<4, long, long & (c_matchmaking_progress_data_component::get_configuring_countdown_timer_seconds::*)(void)>::*)(long *)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<4, long, long & (c_matchmaking_progress_data_component::get_configuring_countdown_timer_seconds::*)(void)>(long *) const;
-// public: long c_matchmaking_progress_data_component::get_configuring_countdown_timer_seconds(void) const;
-// bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, long, bool & (c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<4, long, long & (c_matchmaking_progress_data_component::get_configuring_countdown_timer_total_seconds::*)(void)>::*)(long *)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<4, long, long & (c_matchmaking_progress_data_component::get_configuring_countdown_timer_total_seconds::*)(void)>(long *) const;
-// public: long c_matchmaking_progress_data_component::get_configuring_countdown_timer_total_seconds(void) const;
-// bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, long, bool & (c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<4, long, long & (c_matchmaking_progress_data_component::get_configuring_map_load_progress::*)(void)>::*)(long *)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<4, long, long & (c_matchmaking_progress_data_component::get_configuring_map_load_progress::*)(void)>(long *) const;
-// public: long c_matchmaking_progress_data_component::get_configuring_map_load_progress(void) const;
-// bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, long, bool & (c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<4, long, long & (c_matchmaking_progress_data_component::get_configuring_max_allowed_vote_count::*)(void)>::*)(long *)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<4, long, long & (c_matchmaking_progress_data_component::get_configuring_max_allowed_vote_count::*)(void)>(long *) const;
-// public: long c_matchmaking_progress_data_component::get_configuring_max_allowed_vote_count(void) const;
-// ??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@V?$c_enum_no_init@W4e_matchmaking_configuring_match_state@@W41@$0A@$06Us_default_enum_string_resolver@@@@$1??$try_get_progress_type_scalar_property@$03V?$c_enum_no_init@W4e_matchmaking_configuring_match_state@@W41@$0A@$06Us_default_enum_string_resolver@@@@$1?get_configuring_state@c_matchmaking_progress_data_component@@QBA?AV1@XZ@1@QBA_NPAV2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// ??$try_get_progress_type_scalar_property@$03V?$c_enum_no_init@W4e_matchmaking_configuring_match_state@@W41@$0A@$06Us_default_enum_string_resolver@@@@$1?get_configuring_state@c_matchmaking_progress_data_component@@QBA?AV1@XZ@c_matchmaking_progress_data_component@@QBA_NPAV?$c_enum_no_init@W4e_matchmaking_configuring_match_state@@W41@$0A@$06Us_default_enum_string_resolver@@@@@Z;
-// public: class c_enum_no_init<enum e_matchmaking_configuring_match_state, enum e_matchmaking_configuring_match_state, 0, 7, struct s_default_enum_string_resolver> c_matchmaking_progress_data_component::get_configuring_state(void) const;
-// bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, bool, bool & (c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<4, bool, bool & (c_matchmaking_progress_data_component::is_configuring_state_countdown::*)(void)>::*)(bool *)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<4, bool, bool & (c_matchmaking_progress_data_component::is_configuring_state_countdown::*)(void)>(bool *) const;
-// public: bool c_matchmaking_progress_data_component::is_configuring_state_countdown(void) const;
-// bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, bool, bool & (c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<4, bool, bool & (c_matchmaking_progress_data_component::is_configuring_state_game_start_countdown::*)(void)>::*)(bool *)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<4, bool, bool & (c_matchmaking_progress_data_component::is_configuring_state_game_start_countdown::*)(void)>(bool *) const;
-// public: bool c_matchmaking_progress_data_component::is_configuring_state_game_start_countdown(void) const;
-// bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, bool, bool & (c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<4, bool, bool & (c_matchmaking_progress_data_component::is_configuring_state_load_failure_countdown::*)(void)>::*)(bool *)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<4, bool, bool & (c_matchmaking_progress_data_component::is_configuring_state_load_failure_countdown::*)(void)>(bool *) const;
-// public: bool c_matchmaking_progress_data_component::is_configuring_state_load_failure_countdown(void) const;
-// bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, bool, bool & (c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<4, bool, bool & (c_matchmaking_progress_data_component::is_configuring_state_loading::*)(void)>::*)(bool *)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<4, bool, bool & (c_matchmaking_progress_data_component::is_configuring_state_loading::*)(void)>(bool *) const;
-// public: bool c_matchmaking_progress_data_component::is_configuring_state_loading(void) const;
-// bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, bool, bool & (c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<4, bool, bool & (c_matchmaking_progress_data_component::is_configuring_state_loading_majority::*)(void)>::*)(bool *)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<4, bool, bool & (c_matchmaking_progress_data_component::is_configuring_state_loading_majority::*)(void)>(bool *) const;
-// public: bool c_matchmaking_progress_data_component::is_configuring_state_loading_majority(void) const;
-// bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, bool, bool & (c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<4, bool, bool & (c_matchmaking_progress_data_component::is_configuring_state_loading_no_majority::*)(void)>::*)(bool *)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<4, bool, bool & (c_matchmaking_progress_data_component::is_configuring_state_loading_no_majority::*)(void)>(bool *) const;
-// public: bool c_matchmaking_progress_data_component::is_configuring_state_loading_no_majority(void) const;
-// bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, bool, bool & (c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<4, bool, bool & (c_matchmaking_progress_data_component::is_configuring_state_none::*)(void)>::*)(bool *)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<4, bool, bool & (c_matchmaking_progress_data_component::is_configuring_state_none::*)(void)>(bool *) const;
-// public: bool c_matchmaking_progress_data_component::is_configuring_state_none(void) const;
-// bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, bool, bool & (c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<4, bool, bool & (c_matchmaking_progress_data_component::is_configuring_state_not_voting::*)(void)>::*)(bool *)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<4, bool, bool & (c_matchmaking_progress_data_component::is_configuring_state_not_voting::*)(void)>(bool *) const;
-// public: bool c_matchmaking_progress_data_component::is_configuring_state_not_voting(void) const;
-// bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, bool, bool & (c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<4, bool, bool & (c_matchmaking_progress_data_component::is_configuring_state_veto_countdown::*)(void)>::*)(bool *)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<4, bool, bool & (c_matchmaking_progress_data_component::is_configuring_state_veto_countdown::*)(void)>(bool *) const;
-// public: bool c_matchmaking_progress_data_component::is_configuring_state_veto_countdown(void) const;
-// bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, bool, bool & (c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<4, bool, bool & (c_matchmaking_progress_data_component::is_configuring_state_voting::*)(void)>::*)(bool *)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<4, bool, bool & (c_matchmaking_progress_data_component::is_configuring_state_voting::*)(void)>(bool *) const;
-// public: bool c_matchmaking_progress_data_component::is_configuring_state_voting(void) const;
-// bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, bool, bool & (c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<4, bool, bool & (c_matchmaking_progress_data_component::is_configuring_state_voting_round_countdown::*)(void)>::*)(bool *)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<4, bool, bool & (c_matchmaking_progress_data_component::is_configuring_state_voting_round_countdown::*)(void)>(bool *) const;
-// public: bool c_matchmaking_progress_data_component::is_configuring_state_voting_round_countdown(void) const;
-// bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, long, bool & (c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<4, long, long & (c_matchmaking_progress_data_component::get_configuring_voted_option_index::*)(void)>::*)(long *)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<4, long, long & (c_matchmaking_progress_data_component::get_configuring_voted_option_index::*)(void)>(long *) const;
-// public: long c_matchmaking_progress_data_component::get_configuring_voted_option_index(void) const;
-// bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, long, bool & (c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<4, long, long & (c_matchmaking_progress_data_component::get_configuring_voting_round_index::*)(void)>::*)(long *)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<4, long, long & (c_matchmaking_progress_data_component::get_configuring_voting_round_index::*)(void)>(long *) const;
-// public: long c_matchmaking_progress_data_component::get_configuring_voting_round_index(void) const;
-// bool cui_get_scalar_property_by_return_value<class c_matchmaking_progress_data_component, long, long & (c_matchmaking_progress_data_component::get_current_group_player_count::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: long c_matchmaking_progress_data_component::get_current_group_player_count(void) const;
-// bool cui_get_scalar_property_by_return_value<class c_matchmaking_progress_data_component, long, long & (c_matchmaking_progress_data_component::get_current_squad_player_count::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: long c_matchmaking_progress_data_component::get_current_squad_player_count(void) const;
-// ??$cui_get_scalar_property_by_return_value@Vc_matchmaking_progress_data_component@@V?$c_enum@W4e_filter_mode@c_matchmaking_progress_data_component@@D$0A@$02Us_default_enum_string_resolver@@@@$1?get_filter_mode@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// public: class c_enum<enum c_matchmaking_progress_data_component::e_filter_mode, char, 0, 3, struct s_default_enum_string_resolver> c_matchmaking_progress_data_component::get_filter_mode(void) const;
-// bool cui_set_scalar_property_by_value<class c_matchmaking_progress_data_component, class c_enum<enum c_matchmaking_progress_data_component::e_filter_mode, char, 0, 3, struct s_default_enum_string_resolver>, void & (c_matchmaking_progress_data_component::set_filter_mode::*)(class c_enum<enum c_matchmaking_progress_data_component::e_filter_mode, char, 0, 3, struct s_default_enum_string_resolver>)>(void *, long, struct s_cui_property_value const *);
-// public: void c_matchmaking_progress_data_component::set_filter_mode(class c_enum<enum c_matchmaking_progress_data_component::e_filter_mode, char, 0, 3, struct s_default_enum_string_resolver>);
-// bool cui_get_scalar_property_by_return_value<class c_matchmaking_progress_data_component, wchar_t const *, wchar_t const *& (c_matchmaking_progress_data_component::get_hopper_name::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: wchar_t const * c_matchmaking_progress_data_component::get_hopper_name(void) const;
-// bool cui_get_scalar_property_by_return_value<class c_matchmaking_progress_data_component, bool, bool & (c_matchmaking_progress_data_component::is_hopper_skill_not_visible::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_matchmaking_progress_data_component::is_hopper_skill_not_visible(void) const;
-// bool cui_get_scalar_property_by_return_value<class c_matchmaking_progress_data_component, bool, bool & (c_matchmaking_progress_data_component::is_hopper_not_team_based::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_matchmaking_progress_data_component::is_hopper_not_team_based(void) const;
-// bool cui_get_scalar_property_by_return_value<class c_matchmaking_progress_data_component, bool, bool & (c_matchmaking_progress_data_component::is_hopper_skill_visible::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_matchmaking_progress_data_component::is_hopper_skill_visible(void) const;
-// bool cui_get_scalar_property_by_return_value<class c_matchmaking_progress_data_component, bool, bool & (c_matchmaking_progress_data_component::is_hopper_team_based::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_matchmaking_progress_data_component::is_hopper_team_based(void) const;
-// bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, bool, bool & (c_matchmaking_progress_data_component::is_post_match_countdown::*)(bool *)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_matchmaking_progress_data_component::is_post_match_countdown(bool *) const;
-// public: bool c_matchmaking_progress_data_component::is_type_post_match(void) const;
-// bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, long, bool & (c_matchmaking_progress_data_component::get_post_match_countdown_timer_minutes::*)(long *)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_matchmaking_progress_data_component::get_post_match_countdown_timer_minutes(long *) const;
-// bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, long, bool & (c_matchmaking_progress_data_component::get_post_match_countdown_timer_seconds::*)(long *)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_matchmaking_progress_data_component::get_post_match_countdown_timer_seconds(long *) const;
-// bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, long, bool & (c_matchmaking_progress_data_component::get_post_match_countdown_timer_total_seconds::*)(long *)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_matchmaking_progress_data_component::get_post_match_countdown_timer_total_seconds(long *) const;
-// bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, class c_enum<enum e_posse_formation, enum e_posse_formation, 0, 4, struct s_default_enum_string_resolver>, bool & (c_matchmaking_progress_data_component::get_post_match_posse_formation::*)(class c_enum<enum e_posse_formation, enum e_posse_formation, 0, 4, struct s_default_enum_string_resolver> *)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_matchmaking_progress_data_component::get_post_match_posse_formation(class c_enum<enum e_posse_formation, enum e_posse_formation, 0, 4, struct s_default_enum_string_resolver> *) const;
-// public: c_enum<enum e_posse_formation, enum e_posse_formation, 0, 4, struct s_default_enum_string_resolver>::c_enum<enum e_posse_formation, enum e_posse_formation, 0, 4, struct s_default_enum_string_resolver>(enum e_posse_formation);
-// bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, long, bool & (c_matchmaking_progress_data_component::get_searching_contacted_session_count::*)(long *)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_matchmaking_progress_data_component::get_searching_contacted_session_count(long *) const;
-// bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, long, bool & (c_matchmaking_progress_data_component::get_searching_max_party_size::*)(long *)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_matchmaking_progress_data_component::get_searching_max_party_size(long *) const;
-// bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, long, bool & (c_matchmaking_progress_data_component::get_searching_min_party_size::*)(long *)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_matchmaking_progress_data_component::get_searching_min_party_size(long *) const;
-// bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, bool, bool & (c_matchmaking_progress_data_component::get_searching_party_big_and_mixed::*)(bool *)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_matchmaking_progress_data_component::get_searching_party_big_and_mixed(bool *) const;
-// bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, long, bool & (c_matchmaking_progress_data_component::get_searching_potential_session_count::*)(long *)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_matchmaking_progress_data_component::get_searching_potential_session_count(long *) const;
-// bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, class c_enum<enum e_matchmaking_search_stage, char, 0, 2, struct s_default_enum_string_resolver>, bool & (c_matchmaking_progress_data_component::get_searching_stage::*)(class c_enum<enum e_matchmaking_search_stage, char, 0, 2, struct s_default_enum_string_resolver> *)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_matchmaking_progress_data_component::get_searching_stage(class c_enum<enum e_matchmaking_search_stage, char, 0, 2, struct s_default_enum_string_resolver> *) const;
-// public: c_enum<enum e_matchmaking_search_stage, char, 0, 2, struct s_default_enum_string_resolver>::c_enum<enum e_matchmaking_search_stage, char, 0, 2, struct s_default_enum_string_resolver>(enum e_matchmaking_search_stage);
-// bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, class c_cui_string_id, bool & (c_matchmaking_progress_data_component::get_searching_stage_string::*)(class c_cui_string_id *)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_matchmaking_progress_data_component::get_searching_stage_string(class c_cui_string_id *) const;
-// bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, class c_cui_string_id, bool & (c_matchmaking_progress_data_component::get_searching_status_string::*)(class c_cui_string_id *)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_matchmaking_progress_data_component::get_searching_status_string(class c_cui_string_id *) const;
-// bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, class c_cui_string_id, bool & (c_matchmaking_progress_data_component::get_status_string::*)(class c_cui_string_id *)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_matchmaking_progress_data_component::get_status_string(class c_cui_string_id *) const;
-// public: bool c_matchmaking_progress_data_component::is_type_searching_for_match(void) const;
-// public: bool c_matchmaking_progress_data_component::is_type_assembling_match(void) const;
-// ??$cui_get_scalar_property_by_return_value@Vc_matchmaking_progress_data_component@@V?$c_enum@W4e_life_cycle_matchmaking_progress_type@@D$0A@$05Us_default_enum_string_resolver@@@@$1?get_type@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// public: class c_enum<enum e_life_cycle_matchmaking_progress_type, char, 0, 6, struct s_default_enum_string_resolver> c_matchmaking_progress_data_component::get_type(void) const;
-// public: c_enum<enum e_life_cycle_matchmaking_progress_type, char, 0, 6, struct s_default_enum_string_resolver>::c_enum<enum e_life_cycle_matchmaking_progress_type, char, 0, 6, struct s_default_enum_string_resolver>(enum e_life_cycle_matchmaking_progress_type);
-// bool cui_get_scalar_property_by_return_value<class c_matchmaking_progress_data_component, bool, bool & (c_matchmaking_progress_data_component::is_type_assembling_match::*)(void)>(void const *, long, struct s_cui_property_value *);
-// bool cui_get_scalar_property_by_return_value<class c_matchmaking_progress_data_component, bool, bool & (c_matchmaking_progress_data_component::is_type_configuring_match::*)(void)>(void const *, long, struct s_cui_property_value *);
-// bool cui_get_scalar_property_by_return_value<class c_matchmaking_progress_data_component, bool, bool & (c_matchmaking_progress_data_component::is_type_not_none::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_matchmaking_progress_data_component::is_type_not_none(void) const;
-// public: bool c_matchmaking_progress_data_component::is_type_none(void) const;
-// bool cui_get_scalar_property_by_return_value<class c_matchmaking_progress_data_component, bool, bool & (c_matchmaking_progress_data_component::is_type_none::*)(void)>(void const *, long, struct s_cui_property_value *);
-// bool cui_get_scalar_property_by_return_value<class c_matchmaking_progress_data_component, bool, bool & (c_matchmaking_progress_data_component::is_type_not_assembling_match::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_matchmaking_progress_data_component::is_type_not_assembling_match(void) const;
-// bool cui_get_scalar_property_by_return_value<class c_matchmaking_progress_data_component, bool, bool & (c_matchmaking_progress_data_component::is_type_not_configuring_match::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_matchmaking_progress_data_component::is_type_not_configuring_match(void) const;
-// bool cui_get_scalar_property_by_return_value<class c_matchmaking_progress_data_component, bool, bool & (c_matchmaking_progress_data_component::is_type_not_post_match::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_matchmaking_progress_data_component::is_type_not_post_match(void) const;
-// bool cui_get_scalar_property_by_return_value<class c_matchmaking_progress_data_component, bool, bool & (c_matchmaking_progress_data_component::is_type_not_searching_for_match::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_matchmaking_progress_data_component::is_type_not_searching_for_match(void) const;
-// bool cui_get_scalar_property_by_return_value<class c_matchmaking_progress_data_component, bool, bool & (c_matchmaking_progress_data_component::is_type_post_match::*)(void)>(void const *, long, struct s_cui_property_value *);
-// bool cui_get_scalar_property_by_return_value<class c_matchmaking_progress_data_component, bool, bool & (c_matchmaking_progress_data_component::is_type_not_setting_up_match::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_matchmaking_progress_data_component::is_type_not_setting_up_match(void) const;
-// public: bool c_matchmaking_progress_data_component::is_type_setting_up_match(void) const;
-// bool cui_get_scalar_property_by_return_value<class c_matchmaking_progress_data_component, bool, bool & (c_matchmaking_progress_data_component::is_type_searching_for_match::*)(void)>(void const *, long, struct s_cui_property_value *);
-// bool cui_get_scalar_property_by_return_value<class c_matchmaking_progress_data_component, bool, bool & (c_matchmaking_progress_data_component::is_type_setting_up_match::*)(void)>(void const *, long, struct s_cui_property_value *);
-// bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, wchar_t const *, bool & (c_matchmaking_progress_data_component::try_get_voting_description_scalar_property<wchar_t const *, wchar_t const *& (c_matchmaking_progress_data_component::get_voted_game_variant_author::*)(void)>::*)(wchar_t const **)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_matchmaking_progress_data_component::try_get_voting_description_scalar_property<wchar_t const *, wchar_t const *& (c_matchmaking_progress_data_component::get_voted_game_variant_author::*)(void)>(wchar_t const **) const;
-// public: wchar_t const * c_matchmaking_progress_data_component::get_voted_game_variant_author(void) const;
-// bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, wchar_t const *, bool & (c_matchmaking_progress_data_component::try_get_voting_description_scalar_property<wchar_t const *, wchar_t const *& (c_matchmaking_progress_data_component::get_voted_game_variant_description::*)(void)>::*)(wchar_t const **)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_matchmaking_progress_data_component::try_get_voting_description_scalar_property<wchar_t const *, wchar_t const *& (c_matchmaking_progress_data_component::get_voted_game_variant_description::*)(void)>(wchar_t const **) const;
-// public: wchar_t const * c_matchmaking_progress_data_component::get_voted_game_variant_description(void) const;
-// bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, wchar_t const *, bool & (c_matchmaking_progress_data_component::try_get_voting_description_scalar_property<wchar_t const *, wchar_t const *& (c_matchmaking_progress_data_component::get_voted_game_variant_display_name::*)(void)>::*)(wchar_t const **)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_matchmaking_progress_data_component::try_get_voting_description_scalar_property<wchar_t const *, wchar_t const *& (c_matchmaking_progress_data_component::get_voted_game_variant_display_name::*)(void)>(wchar_t const **) const;
-// public: wchar_t const * c_matchmaking_progress_data_component::get_voted_game_variant_display_name(void) const;
-// bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, long, bool & (c_matchmaking_progress_data_component::try_get_voting_description_scalar_property<long, long & (c_matchmaking_progress_data_component::get_voted_map_id::*)(void)>::*)(long *)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_matchmaking_progress_data_component::try_get_voting_description_scalar_property<long, long & (c_matchmaking_progress_data_component::get_voted_map_id::*)(void)>(long *) const;
-// public: long c_matchmaking_progress_data_component::get_voted_map_id(void) const;
-// bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, wchar_t const *, bool & (c_matchmaking_progress_data_component::try_get_voting_description_scalar_property<wchar_t const *, wchar_t const *& (c_matchmaking_progress_data_component::get_voted_map_variant_author::*)(void)>::*)(wchar_t const **)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_matchmaking_progress_data_component::try_get_voting_description_scalar_property<wchar_t const *, wchar_t const *& (c_matchmaking_progress_data_component::get_voted_map_variant_author::*)(void)>(wchar_t const **) const;
-// public: wchar_t const * c_matchmaking_progress_data_component::get_voted_map_variant_author(void) const;
-// bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, wchar_t const *, bool & (c_matchmaking_progress_data_component::try_get_voting_description_scalar_property<wchar_t const *, wchar_t const *& (c_matchmaking_progress_data_component::get_voted_map_variant_description::*)(void)>::*)(wchar_t const **)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_matchmaking_progress_data_component::try_get_voting_description_scalar_property<wchar_t const *, wchar_t const *& (c_matchmaking_progress_data_component::get_voted_map_variant_description::*)(void)>(wchar_t const **) const;
-// public: wchar_t const * c_matchmaking_progress_data_component::get_voted_map_variant_description(void) const;
-// bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, wchar_t const *, bool & (c_matchmaking_progress_data_component::try_get_voting_description_scalar_property<wchar_t const *, wchar_t const *& (c_matchmaking_progress_data_component::get_voted_map_variant_display_name::*)(void)>::*)(wchar_t const **)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_matchmaking_progress_data_component::try_get_voting_description_scalar_property<wchar_t const *, wchar_t const *& (c_matchmaking_progress_data_component::get_voted_map_variant_display_name::*)(void)>(wchar_t const **) const;
-// public: wchar_t const * c_matchmaking_progress_data_component::get_voted_map_variant_display_name(void) const;
-// bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, long, bool & (c_matchmaking_progress_data_component::try_get_voting_result_scalar_property<long, long & (c_matchmaking_progress_data_component::get_voting_local_vote_count::*)(void)>::*)(long *)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_matchmaking_progress_data_component::try_get_voting_result_scalar_property<long, long & (c_matchmaking_progress_data_component::get_voting_local_vote_count::*)(void)>(long *) const;
-// public: long c_matchmaking_progress_data_component::get_voting_local_vote_count(void) const;
-// public: long c_flags_no_init<unsigned long, unsigned char, 4, struct s_default_enum_string_resolver>::count_set(void) const;
-// ??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@E$1??$try_get_voting_result_scalar_property@E$1?get_voting_local_votes@c_matchmaking_progress_data_component@@QBAEXZ@1@QBA_NPAE@Z@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// ??$try_get_voting_result_scalar_property@E$1?get_voting_local_votes@c_matchmaking_progress_data_component@@QBAEXZ@c_matchmaking_progress_data_component@@QBA_NPAE@Z;
-// public: unsigned char c_matchmaking_progress_data_component::get_voting_local_votes(void) const;
-// long cui_object_component_get_property_element_count<class c_matchmaking_progress_data_component, long & (c_matchmaking_progress_data_component::get_voting_option_count::*)(void)>(void const *);
-// bool cui_try_get_array_property_element_by_out_pointer<class c_matchmaking_progress_data_component, bool, long & (c_matchmaking_progress_data_component::get_voting_option_count::*)(void), bool & (c_matchmaking_progress_data_component::try_get_voting_description_array_property_element<bool, bool & (c_matchmaking_progress_data_component::is_voting_option_chosen_loading::*)(long)>::*)(long, bool *)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_matchmaking_progress_data_component::try_get_voting_description_array_property_element<bool, bool & (c_matchmaking_progress_data_component::is_voting_option_chosen_loading::*)(long)>(long, bool *) const;
-// public: bool c_matchmaking_progress_data_component::is_voting_option_chosen_loading(long) const;
-// bool cui_get_scalar_property_by_return_value<class c_matchmaking_progress_data_component, long, long & (c_matchmaking_progress_data_component::get_voting_option_count::*)(void)>(void const *, long, struct s_cui_property_value *);
-// bool cui_try_get_array_property_element_by_out_pointer<class c_matchmaking_progress_data_component, wchar_t const *, long & (c_matchmaking_progress_data_component::get_voting_option_count::*)(void), bool & (c_matchmaking_progress_data_component::try_get_voting_description_array_property_element<wchar_t const *, wchar_t const *& (c_matchmaking_progress_data_component::get_voting_option_game_variant_display_name::*)(long)>::*)(long, wchar_t const **)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_matchmaking_progress_data_component::try_get_voting_description_array_property_element<wchar_t const *, wchar_t const *& (c_matchmaking_progress_data_component::get_voting_option_game_variant_display_name::*)(long)>(long, wchar_t const **) const;
-// public: wchar_t const * c_matchmaking_progress_data_component::get_voting_option_game_variant_display_name(long) const;
-// bool cui_try_get_array_property_element_by_out_pointer<class c_matchmaking_progress_data_component, wchar_t const *, long & (c_matchmaking_progress_data_component::get_voting_option_count::*)(void), bool & (c_matchmaking_progress_data_component::try_get_voting_description_array_property_element<wchar_t const *, wchar_t const *& (c_matchmaking_progress_data_component::get_voting_option_game_variant_description::*)(long)>::*)(long, wchar_t const **)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_matchmaking_progress_data_component::try_get_voting_description_array_property_element<wchar_t const *, wchar_t const *& (c_matchmaking_progress_data_component::get_voting_option_game_variant_description::*)(long)>(long, wchar_t const **) const;
-// public: wchar_t const * c_matchmaking_progress_data_component::get_voting_option_game_variant_description(long) const;
-// bool cui_try_get_array_property_element_by_out_pointer<class c_matchmaking_progress_data_component, wchar_t const *, long & (c_matchmaking_progress_data_component::get_voting_option_count::*)(void), bool & (c_matchmaking_progress_data_component::try_get_voting_description_array_property_element<wchar_t const *, wchar_t const *& (c_matchmaking_progress_data_component::get_voting_option_game_variant_author::*)(long)>::*)(long, wchar_t const **)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_matchmaking_progress_data_component::try_get_voting_description_array_property_element<wchar_t const *, wchar_t const *& (c_matchmaking_progress_data_component::get_voting_option_game_variant_author::*)(long)>(long, wchar_t const **) const;
-// public: wchar_t const * c_matchmaking_progress_data_component::get_voting_option_game_variant_author(long) const;
-// bool cui_try_get_array_property_element_by_out_pointer<class c_matchmaking_progress_data_component, bool, long & (c_matchmaking_progress_data_component::get_voting_option_count::*)(void), bool & (c_matchmaking_progress_data_component::try_get_voting_result_array_property_element<bool, bool & (c_matchmaking_progress_data_component::get_voting_option_locally_voted::*)(long)>::*)(long, bool *)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_matchmaking_progress_data_component::try_get_voting_result_array_property_element<bool, bool & (c_matchmaking_progress_data_component::get_voting_option_locally_voted::*)(long)>(long, bool *) const;
-// public: bool c_matchmaking_progress_data_component::get_voting_option_locally_voted(long) const;
-// bool cui_try_get_array_property_element_by_out_pointer<class c_matchmaking_progress_data_component, wchar_t const *, long & (c_matchmaking_progress_data_component::get_voting_option_count::*)(void), bool & (c_matchmaking_progress_data_component::try_get_voting_description_array_property_element<wchar_t const *, wchar_t const *& (c_matchmaking_progress_data_component::get_voting_option_map_variant_display_name::*)(long)>::*)(long, wchar_t const **)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_matchmaking_progress_data_component::try_get_voting_description_array_property_element<wchar_t const *, wchar_t const *& (c_matchmaking_progress_data_component::get_voting_option_map_variant_display_name::*)(long)>(long, wchar_t const **) const;
-// public: wchar_t const * c_matchmaking_progress_data_component::get_voting_option_map_variant_display_name(long) const;
-// bool cui_try_get_array_property_element_by_out_pointer<class c_matchmaking_progress_data_component, wchar_t const *, long & (c_matchmaking_progress_data_component::get_voting_option_count::*)(void), bool & (c_matchmaking_progress_data_component::try_get_voting_description_array_property_element<wchar_t const *, wchar_t const *& (c_matchmaking_progress_data_component::get_voting_option_map_variant_description::*)(long)>::*)(long, wchar_t const **)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_matchmaking_progress_data_component::try_get_voting_description_array_property_element<wchar_t const *, wchar_t const *& (c_matchmaking_progress_data_component::get_voting_option_map_variant_description::*)(long)>(long, wchar_t const **) const;
-// public: wchar_t const * c_matchmaking_progress_data_component::get_voting_option_map_variant_description(long) const;
-// bool cui_try_get_array_property_element_by_out_pointer<class c_matchmaking_progress_data_component, wchar_t const *, long & (c_matchmaking_progress_data_component::get_voting_option_count::*)(void), bool & (c_matchmaking_progress_data_component::try_get_voting_description_array_property_element<wchar_t const *, wchar_t const *& (c_matchmaking_progress_data_component::get_voting_option_map_variant_author::*)(long)>::*)(long, wchar_t const **)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_matchmaking_progress_data_component::try_get_voting_description_array_property_element<wchar_t const *, wchar_t const *& (c_matchmaking_progress_data_component::get_voting_option_map_variant_author::*)(long)>(long, wchar_t const **) const;
-// public: wchar_t const * c_matchmaking_progress_data_component::get_voting_option_map_variant_author(long) const;
-// bool cui_try_get_array_property_element_by_out_pointer<class c_matchmaking_progress_data_component, long, long & (c_matchmaking_progress_data_component::get_voting_option_count::*)(void), bool & (c_matchmaking_progress_data_component::try_get_voting_description_array_property_element<long, long & (c_matchmaking_progress_data_component::get_voting_option_map_id::*)(long)>::*)(long, long *)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_matchmaking_progress_data_component::try_get_voting_description_array_property_element<long, long & (c_matchmaking_progress_data_component::get_voting_option_map_id::*)(long)>(long, long *) const;
-// public: long c_matchmaking_progress_data_component::get_voting_option_map_id(long) const;
-// bool cui_try_get_array_property_element_by_out_pointer<class c_matchmaking_progress_data_component, bool, long & (c_matchmaking_progress_data_component::get_voting_option_count::*)(void), bool & (c_matchmaking_progress_data_component::try_get_voting_description_array_property_element<bool, bool & (c_matchmaking_progress_data_component::is_voting_option_not_chosen_loading::*)(long)>::*)(long, bool *)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_matchmaking_progress_data_component::try_get_voting_description_array_property_element<bool, bool & (c_matchmaking_progress_data_component::is_voting_option_not_chosen_loading::*)(long)>(long, bool *) const;
-// public: bool c_matchmaking_progress_data_component::is_voting_option_not_chosen_loading(long) const;
-// bool cui_try_get_array_property_element_by_out_pointer<class c_matchmaking_progress_data_component, bool, long & (c_matchmaking_progress_data_component::get_voting_option_count::*)(void), bool & (c_matchmaking_progress_data_component::try_get_voting_description_array_property_element<bool, bool & (c_matchmaking_progress_data_component::is_voting_option_not_veto::*)(long)>::*)(long, bool *)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_matchmaking_progress_data_component::try_get_voting_description_array_property_element<bool, bool & (c_matchmaking_progress_data_component::is_voting_option_not_veto::*)(long)>(long, bool *) const;
-// public: bool c_matchmaking_progress_data_component::is_voting_option_not_veto(long) const;
-// bool cui_try_get_array_property_element_by_out_pointer<class c_matchmaking_progress_data_component, bool, long & (c_matchmaking_progress_data_component::get_voting_option_count::*)(void), bool & (c_matchmaking_progress_data_component::try_get_voting_description_array_property_element<bool, bool & (c_matchmaking_progress_data_component::is_voting_option_not_veto_in_veto_countdown::*)(long)>::*)(long, bool *)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_matchmaking_progress_data_component::try_get_voting_description_array_property_element<bool, bool & (c_matchmaking_progress_data_component::is_voting_option_not_veto_in_veto_countdown::*)(long)>(long, bool *) const;
-// public: bool c_matchmaking_progress_data_component::is_voting_option_not_veto_in_veto_countdown(long) const;
-// bool cui_try_get_array_property_element_by_out_pointer<class c_matchmaking_progress_data_component, bool, long & (c_matchmaking_progress_data_component::get_voting_option_count::*)(void), bool & (c_matchmaking_progress_data_component::try_get_voting_description_array_property_element<bool, bool & (c_matchmaking_progress_data_component::is_voting_option_veto::*)(long)>::*)(long, bool *)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_matchmaking_progress_data_component::try_get_voting_description_array_property_element<bool, bool & (c_matchmaking_progress_data_component::is_voting_option_veto::*)(long)>(long, bool *) const;
-// public: bool c_matchmaking_progress_data_component::is_voting_option_veto(long) const;
-// bool cui_try_get_array_property_element_by_out_pointer<class c_matchmaking_progress_data_component, bool, long & (c_matchmaking_progress_data_component::get_voting_option_count::*)(void), bool & (c_matchmaking_progress_data_component::try_get_voting_description_array_property_element<bool, bool & (c_matchmaking_progress_data_component::is_voting_option_veto_in_veto_countdown::*)(long)>::*)(long, bool *)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_matchmaking_progress_data_component::try_get_voting_description_array_property_element<bool, bool & (c_matchmaking_progress_data_component::is_voting_option_veto_in_veto_countdown::*)(long)>(long, bool *) const;
-// public: bool c_matchmaking_progress_data_component::is_voting_option_veto_in_veto_countdown(long) const;
-// bool cui_try_get_array_property_element_by_out_pointer<class c_matchmaking_progress_data_component, long, long & (c_matchmaking_progress_data_component::get_voting_option_count::*)(void), bool & (c_matchmaking_progress_data_component::try_get_voting_result_array_property_element<long, long & (c_matchmaking_progress_data_component::get_voting_option_vote_count::*)(long)>::*)(long, long *)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_matchmaking_progress_data_component::try_get_voting_result_array_property_element<long, long & (c_matchmaking_progress_data_component::get_voting_option_vote_count::*)(long)>(long, long *) const;
-// bool cui_try_get_array_property_element_by_out_pointer<class c_matchmaking_progress_data_component, bool, long & (c_matchmaking_progress_data_component::get_voting_option_count::*)(void), bool & (c_matchmaking_progress_data_component::try_get_voting_description_array_property_element<bool, bool & (c_matchmaking_progress_data_component::is_voting_option_winning::*)(long)>::*)(long, bool *)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_matchmaking_progress_data_component::try_get_voting_description_array_property_element<bool, bool & (c_matchmaking_progress_data_component::is_voting_option_winning::*)(long)>(long, bool *) const;
-// public: bool c_matchmaking_progress_data_component::is_voting_option_winning(long) const;
-// bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, long, bool & (c_matchmaking_progress_data_component::try_get_voting_result_scalar_property<long, long & (c_matchmaking_progress_data_component::get_voting_remaining_local_vote_count::*)(void)>::*)(long *)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_matchmaking_progress_data_component::try_get_voting_result_scalar_property<long, long & (c_matchmaking_progress_data_component::get_voting_remaining_local_vote_count::*)(void)>(long *) const;
-// public: long c_matchmaking_progress_data_component::get_voting_remaining_local_vote_count(void) const;
-// bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, bool, bool & (c_matchmaking_progress_data_component::try_get_voting_description_scalar_property<bool, bool & (c_matchmaking_progress_data_component::is_voting_veto_enabled::*)(void)>::*)(bool *)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_matchmaking_progress_data_component::try_get_voting_description_scalar_property<bool, bool & (c_matchmaking_progress_data_component::is_voting_veto_enabled::*)(void)>(bool *) const;
-// public: bool c_matchmaking_progress_data_component::is_voting_veto_enabled(void) const;
-// bool cui_get_scalar_property_by_return_value<class c_matchmaking_progress_data_component, long, long & (c_matchmaking_progress_data_component::get_voting_countdown_warn_sound_seconds::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: long c_matchmaking_progress_data_component::get_voting_countdown_warn_sound_seconds(void) const;
-// bool cui_set_scalar_property_by_value<class c_matchmaking_progress_data_component, long, void & (c_matchmaking_progress_data_component::set_voting_countdown_warn_sound_seconds::*)(long)>(void *, long, struct s_cui_property_value const *);
-// public: void c_matchmaking_progress_data_component::set_voting_countdown_warn_sound_seconds(long);
-// bool cui_get_scalar_property_by_return_value<class c_matchmaking_progress_data_component, long, long & (c_matchmaking_progress_data_component::get_game_start_countdown_warn_sound_seconds::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: long c_matchmaking_progress_data_component::get_game_start_countdown_warn_sound_seconds(void) const;
-// bool cui_set_scalar_property_by_value<class c_matchmaking_progress_data_component, long, void & (c_matchmaking_progress_data_component::set_game_start_countdown_warn_sound_seconds::*)(long)>(void *, long, struct s_cui_property_value const *);
-// public: void c_matchmaking_progress_data_component::set_game_start_countdown_warn_sound_seconds(long);
-// public: c_matchmaking_progress_data_component::c_matchmaking_progress_data_component(class c_matchmaking_progress_data_component const &);
-// public: c_enum<enum c_matchmaking_progress_data_component::e_filter_mode, char, 0, 3, struct s_default_enum_string_resolver>::c_enum<enum c_matchmaking_progress_data_component::e_filter_mode, char, 0, 3, struct s_default_enum_string_resolver>(void);
-// public: c_enum<enum e_matchmaking_search_stage, char, 0, 2, struct s_default_enum_string_resolver>::c_enum<enum e_matchmaking_search_stage, char, 0, 2, struct s_default_enum_string_resolver>(void);
-// public: c_enum<enum e_posse_formation, enum e_posse_formation, 0, 4, struct s_default_enum_string_resolver>::c_enum<enum e_posse_formation, enum e_posse_formation, 0, 4, struct s_default_enum_string_resolver>(void);
-// void cui_property_value_set<enum e_matchmaking_configuring_match_state, enum e_matchmaking_configuring_match_state, 0, 7, struct s_default_enum_string_resolver>(struct s_cui_property_value *, class c_enum_no_init<enum e_matchmaking_configuring_match_state, enum e_matchmaking_configuring_match_state, 0, 7, struct s_default_enum_string_resolver> const &);
-// void cui_property_value_set<enum c_matchmaking_progress_data_component::e_filter_mode, char, 0, 3, struct s_default_enum_string_resolver>(struct s_cui_property_value *, class c_enum<enum c_matchmaking_progress_data_component::e_filter_mode, char, 0, 3, struct s_default_enum_string_resolver> const &);
-// bool cui_property_value_get<enum c_matchmaking_progress_data_component::e_filter_mode, char, 0, 3, struct s_default_enum_string_resolver>(struct s_cui_property_value const *, class c_enum<enum c_matchmaking_progress_data_component::e_filter_mode, char, 0, 3, struct s_default_enum_string_resolver> *);
-// void cui_property_value_set<enum e_posse_formation, enum e_posse_formation, 0, 4, struct s_default_enum_string_resolver>(struct s_cui_property_value *, class c_enum<enum e_posse_formation, enum e_posse_formation, 0, 4, struct s_default_enum_string_resolver> const &);
-// void cui_property_value_set<enum e_matchmaking_search_stage, char, 0, 2, struct s_default_enum_string_resolver>(struct s_cui_property_value *, class c_enum<enum e_matchmaking_search_stage, char, 0, 2, struct s_default_enum_string_resolver> const &);
-// void cui_property_value_set<enum e_life_cycle_matchmaking_progress_type, char, 0, 6, struct s_default_enum_string_resolver>(struct s_cui_property_value *, class c_enum<enum e_life_cycle_matchmaking_progress_type, char, 0, 6, struct s_default_enum_string_resolver> const &);
-// public: enum c_matchmaking_progress_data_component::e_filter_mode c_enum_no_init<enum c_matchmaking_progress_data_component::e_filter_mode, char, 0, 3, struct s_default_enum_string_resolver>::operator enum c_matchmaking_progress_data_component::e_filter_mode(void) const;
-// public: bool c_enum_no_init<enum c_matchmaking_progress_data_component::e_filter_mode, char, 0, 3, struct s_default_enum_string_resolver>::in_range(void) const;
-// public: enum e_life_cycle_matchmaking_progress_type c_enum_no_init<enum e_life_cycle_matchmaking_progress_type, char, 0, 6, struct s_default_enum_string_resolver>::operator enum e_life_cycle_matchmaking_progress_type(void) const;
-// public: enum e_matchmaking_search_stage c_enum_no_init<enum e_matchmaking_search_stage, char, 0, 2, struct s_default_enum_string_resolver>::operator enum e_matchmaking_search_stage(void) const;
-// void cui_property_value_set(struct s_cui_property_value *, unsigned char);
-// void g_filter_mode_enum_table::`dynamic atexit destructor'(void);
-// void g_life_cycle_matchmaking_progress_type_enum_table::`dynamic atexit destructor'(void);
-// void g_matchmaking_search_stage_enum_table::`dynamic atexit destructor'(void);
-// void g_matchmaking_post_match_posse_formation_enum_table::`dynamic atexit destructor'(void);
-// void g_matchmaking_search_stage_string_enum_table::`dynamic atexit destructor'(void);
-// void g_assembling_status_string_enum_table::`dynamic atexit destructor'(void);
-// void g_searching_status_string_enum_table::`dynamic atexit destructor'(void);
-// void g_status_string_enum_table::`dynamic atexit destructor'(void);
-// void g_configuring_state_enum_table::`dynamic atexit destructor'(void);
-
-//public: c_matchmaking_progress_data_component::c_matchmaking_progress_data_component(void)
-//{
-//    mangled_ppc("??0c_matchmaking_progress_data_component@@QAA@XZ");
-//};
-
-//merged_84AE70A0
-//{
-//    mangled_ppc("merged_84AE70A0");
-//};
-
-//public: virtual c_matchmaking_progress_data_component::~c_matchmaking_progress_data_component(void)
-//{
-//    mangled_ppc("??1c_matchmaking_progress_data_component@@UAA@XZ");
-//};
-
-//protected: virtual void c_matchmaking_progress_data_component::do_update(class c_cui_update_context *)
-//{
-//    mangled_ppc("?do_update@c_matchmaking_progress_data_component@@MAAXPAVc_cui_update_context@@@Z");
-//};
-
-//private: void c_matchmaking_progress_data_component::update_winning_voting_option_index(void)
-//{
-//    mangled_ppc("?update_winning_voting_option_index@c_matchmaking_progress_data_component@@AAAXXZ");
-//};
-
-//public: bool c_matchmaking_progress_data_component::get_voting_descriptions_valid(void) const
-//{
-//    mangled_ppc("?get_voting_descriptions_valid@c_matchmaking_progress_data_component@@QBA_NXZ");
-//};
-
-//public: bool c_matchmaking_progress_data_component::get_voting_results_valid(void) const
-//{
-//    mangled_ppc("?get_voting_results_valid@c_matchmaking_progress_data_component@@QBA_NXZ");
-//};
-
-//public: long c_matchmaking_progress_data_component::get_voting_option_count(void) const
-//{
-//    mangled_ppc("?get_voting_option_count@c_matchmaking_progress_data_component@@QBAJXZ");
-//};
-
-//public: bool c_matchmaking_progress_data_component::is_type_configuring_match(void) const
-//{
-//    mangled_ppc("?is_type_configuring_match@c_matchmaking_progress_data_component@@QBA_NXZ");
-//};
-
-//public: long c_matchmaking_progress_data_component::get_voting_option_vote_count(long) const
-//{
-//    mangled_ppc("?get_voting_option_vote_count@c_matchmaking_progress_data_component@@QBAJJ@Z");
-//};
-
-//public: c_enum<enum c_matchmaking_progress_data_component::e_filter_mode, char, 0, 3, struct s_default_enum_string_resolver>::c_enum<enum c_matchmaking_progress_data_component::e_filter_mode, char, 0, 3, struct s_default_enum_string_resolver>(enum c_matchmaking_progress_data_component::e_filter_mode)
-//{
-//    mangled_ppc("??0?$c_enum@W4e_filter_mode@c_matchmaking_progress_data_component@@D$0A@$02Us_default_enum_string_resolver@@@@QAA@W4e_filter_mode@c_matchmaking_progress_data_component@@@Z");
-//};
-
-//public: bool c_enum_no_init<enum c_matchmaking_progress_data_component::e_filter_mode, char, 0, 3, struct s_default_enum_string_resolver>::operator==(enum c_matchmaking_progress_data_component::e_filter_mode) const
-//{
-//    mangled_ppc("??8?$c_enum_no_init@W4e_filter_mode@c_matchmaking_progress_data_component@@D$0A@$02Us_default_enum_string_resolver@@@@QBA_NW4e_filter_mode@c_matchmaking_progress_data_component@@@Z");
-//};
-
-//public: static class c_cui_object_property_table * c_cui_class_property_table<class c_matchmaking_progress_data_component>::get_instance(void)
-//{
-//    mangled_ppc("?get_instance@?$c_cui_class_property_table@Vc_matchmaking_progress_data_component@@@@SAPAVc_cui_object_property_table@@XZ");
-//};
-
-//public: unsigned long const & s_static_array<unsigned long, 4>::operator[]<long>(long) const
-//{
-//    mangled_ppc("??$?AJ@?$s_static_array@K$03@@QBAABKJ@Z");
-//};
-
-//class c_cui_component * cui_component_create<class c_matchmaking_progress_data_component>(void)
-//{
-//    mangled_ppc("??$cui_component_create@Vc_matchmaking_progress_data_component@@@@YAPAVc_cui_component@@XZ");
-//};
-
-//class c_cui_component * cui_component_clone<class c_matchmaking_progress_data_component>(class c_cui_component const *)
-//{
-//    mangled_ppc("??$cui_component_clone@Vc_matchmaking_progress_data_component@@@@YAPAVc_cui_component@@PBV0@@Z");
-//};
-
-//bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, long, bool & (c_matchmaking_progress_data_component::get_assembling_give_up_timer_max_seconds::*)(long *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@J$1?get_assembling_give_up_timer_max_seconds@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::get_assembling_give_up_timer_max_seconds(long *) const
-//{
-//    mangled_ppc("?get_assembling_give_up_timer_max_seconds@c_matchmaking_progress_data_component@@QBA_NPAJ@Z");
-//};
-
-//bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, long, bool & (c_matchmaking_progress_data_component::get_assembling_give_up_timer_minutes::*)(long *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@J$1?get_assembling_give_up_timer_minutes@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::get_assembling_give_up_timer_minutes(long *) const
-//{
-//    mangled_ppc("?get_assembling_give_up_timer_minutes@c_matchmaking_progress_data_component@@QBA_NPAJ@Z");
-//};
-
-//bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, long, bool & (c_matchmaking_progress_data_component::get_assembling_give_up_timer_seconds::*)(long *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@J$1?get_assembling_give_up_timer_seconds@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::get_assembling_give_up_timer_seconds(long *) const
-//{
-//    mangled_ppc("?get_assembling_give_up_timer_seconds@c_matchmaking_progress_data_component@@QBA_NPAJ@Z");
-//};
-
-//bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, long, bool & (c_matchmaking_progress_data_component::get_assembling_give_up_timer_total_seconds::*)(long *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@J$1?get_assembling_give_up_timer_total_seconds@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::get_assembling_give_up_timer_total_seconds(long *) const
-//{
-//    mangled_ppc("?get_assembling_give_up_timer_total_seconds@c_matchmaking_progress_data_component@@QBA_NPAJ@Z");
-//};
-
-//bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, long, bool & (c_matchmaking_progress_data_component::get_assembling_optional_additional_player_count::*)(long *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@J$1?get_assembling_optional_additional_player_count@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::get_assembling_optional_additional_player_count(long *) const
-//{
-//    mangled_ppc("?get_assembling_optional_additional_player_count@c_matchmaking_progress_data_component@@QBA_NPAJ@Z");
-//};
-
-//bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, long, bool & (c_matchmaking_progress_data_component::get_assembling_required_additional_player_count::*)(long *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@J$1?get_assembling_required_additional_player_count@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::get_assembling_required_additional_player_count(long *) const
-//{
-//    mangled_ppc("?get_assembling_required_additional_player_count@c_matchmaking_progress_data_component@@QBA_NPAJ@Z");
-//};
-
-//bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, class c_cui_string_id, bool & (c_matchmaking_progress_data_component::get_assembling_status_string::*)(class c_cui_string_id *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@Vc_cui_string_id@@$1?get_assembling_status_string@1@QBA_NPAV2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::get_assembling_status_string(class c_cui_string_id *) const
-//{
-//    mangled_ppc("?get_assembling_status_string@c_matchmaking_progress_data_component@@QBA_NPAVc_cui_string_id@@@Z");
-//};
-
-//bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, bool, bool & (c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<4, bool, bool & (c_matchmaking_progress_data_component::get_configuring_allow_vote_changing::*)(void)>::*)(bool *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@_N$1??$try_get_progress_type_scalar_property@$03_N$1?get_configuring_allow_vote_changing@c_matchmaking_progress_data_component@@QBA_NXZ@1@QBA_NPA_N@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<4, bool, bool & (c_matchmaking_progress_data_component::get_configuring_allow_vote_changing::*)(void)>(bool *) const
-//{
-//    mangled_ppc("??$try_get_progress_type_scalar_property@$03_N$1?get_configuring_allow_vote_changing@c_matchmaking_progress_data_component@@QBA_NXZ@c_matchmaking_progress_data_component@@QBA_NPA_N@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::get_configuring_allow_vote_changing(void) const
-//{
-//    mangled_ppc("?get_configuring_allow_vote_changing@c_matchmaking_progress_data_component@@QBA_NXZ");
-//};
-
-//bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, long, bool & (c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<4, long, long & (c_matchmaking_progress_data_component::get_configuring_countdown_timer_minutes::*)(void)>::*)(long *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@J$1??$try_get_progress_type_scalar_property@$03J$1?get_configuring_countdown_timer_minutes@c_matchmaking_progress_data_component@@QBAJXZ@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<4, long, long & (c_matchmaking_progress_data_component::get_configuring_countdown_timer_minutes::*)(void)>(long *) const
-//{
-//    mangled_ppc("??$try_get_progress_type_scalar_property@$03J$1?get_configuring_countdown_timer_minutes@c_matchmaking_progress_data_component@@QBAJXZ@c_matchmaking_progress_data_component@@QBA_NPAJ@Z");
-//};
-
-//public: long c_matchmaking_progress_data_component::get_configuring_countdown_timer_minutes(void) const
-//{
-//    mangled_ppc("?get_configuring_countdown_timer_minutes@c_matchmaking_progress_data_component@@QBAJXZ");
-//};
-
-//bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, long, bool & (c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<4, long, long & (c_matchmaking_progress_data_component::get_configuring_countdown_timer_seconds::*)(void)>::*)(long *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@J$1??$try_get_progress_type_scalar_property@$03J$1?get_configuring_countdown_timer_seconds@c_matchmaking_progress_data_component@@QBAJXZ@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<4, long, long & (c_matchmaking_progress_data_component::get_configuring_countdown_timer_seconds::*)(void)>(long *) const
-//{
-//    mangled_ppc("??$try_get_progress_type_scalar_property@$03J$1?get_configuring_countdown_timer_seconds@c_matchmaking_progress_data_component@@QBAJXZ@c_matchmaking_progress_data_component@@QBA_NPAJ@Z");
-//};
-
-//public: long c_matchmaking_progress_data_component::get_configuring_countdown_timer_seconds(void) const
-//{
-//    mangled_ppc("?get_configuring_countdown_timer_seconds@c_matchmaking_progress_data_component@@QBAJXZ");
-//};
-
-//bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, long, bool & (c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<4, long, long & (c_matchmaking_progress_data_component::get_configuring_countdown_timer_total_seconds::*)(void)>::*)(long *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@J$1??$try_get_progress_type_scalar_property@$03J$1?get_configuring_countdown_timer_total_seconds@c_matchmaking_progress_data_component@@QBAJXZ@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<4, long, long & (c_matchmaking_progress_data_component::get_configuring_countdown_timer_total_seconds::*)(void)>(long *) const
-//{
-//    mangled_ppc("??$try_get_progress_type_scalar_property@$03J$1?get_configuring_countdown_timer_total_seconds@c_matchmaking_progress_data_component@@QBAJXZ@c_matchmaking_progress_data_component@@QBA_NPAJ@Z");
-//};
-
-//public: long c_matchmaking_progress_data_component::get_configuring_countdown_timer_total_seconds(void) const
-//{
-//    mangled_ppc("?get_configuring_countdown_timer_total_seconds@c_matchmaking_progress_data_component@@QBAJXZ");
-//};
-
-//bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, long, bool & (c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<4, long, long & (c_matchmaking_progress_data_component::get_configuring_map_load_progress::*)(void)>::*)(long *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@J$1??$try_get_progress_type_scalar_property@$03J$1?get_configuring_map_load_progress@c_matchmaking_progress_data_component@@QBAJXZ@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<4, long, long & (c_matchmaking_progress_data_component::get_configuring_map_load_progress::*)(void)>(long *) const
-//{
-//    mangled_ppc("??$try_get_progress_type_scalar_property@$03J$1?get_configuring_map_load_progress@c_matchmaking_progress_data_component@@QBAJXZ@c_matchmaking_progress_data_component@@QBA_NPAJ@Z");
-//};
-
-//public: long c_matchmaking_progress_data_component::get_configuring_map_load_progress(void) const
-//{
-//    mangled_ppc("?get_configuring_map_load_progress@c_matchmaking_progress_data_component@@QBAJXZ");
-//};
-
-//bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, long, bool & (c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<4, long, long & (c_matchmaking_progress_data_component::get_configuring_max_allowed_vote_count::*)(void)>::*)(long *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@J$1??$try_get_progress_type_scalar_property@$03J$1?get_configuring_max_allowed_vote_count@c_matchmaking_progress_data_component@@QBAJXZ@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<4, long, long & (c_matchmaking_progress_data_component::get_configuring_max_allowed_vote_count::*)(void)>(long *) const
-//{
-//    mangled_ppc("??$try_get_progress_type_scalar_property@$03J$1?get_configuring_max_allowed_vote_count@c_matchmaking_progress_data_component@@QBAJXZ@c_matchmaking_progress_data_component@@QBA_NPAJ@Z");
-//};
-
-//public: long c_matchmaking_progress_data_component::get_configuring_max_allowed_vote_count(void) const
-//{
-//    mangled_ppc("?get_configuring_max_allowed_vote_count@c_matchmaking_progress_data_component@@QBAJXZ");
-//};
-
-//??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@V?$c_enum_no_init@W4e_matchmaking_configuring_match_state@@W41@$0A@$06Us_default_enum_string_resolver@@@@$1??$try_get_progress_type_scalar_property@$03V?$c_enum_no_init@W4e_matchmaking_configuring_match_state@@W41@$0A@$06Us_default_enum_string_resolver@@@@$1?get_configuring_state@c_matchmaking_progress_data_component@@QBA?AV1@XZ@1@QBA_NPAV2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@V?$c_enum_no_init@W4e_matchmaking_configuring_match_state@@W41@$0A@$06Us_default_enum_string_resolver@@@@$1??$try_get_progress_type_scalar_property@$03V?$c_enum_no_init@W4e_matchmaking_configuring_match_state@@W41@$0A@$06Us_default_enum_string_resolver@@@@$1?get_configuring_state@c_matchmaking_progress_data_component@@QBA?AV1@XZ@1@QBA_NPAV2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//??$try_get_progress_type_scalar_property@$03V?$c_enum_no_init@W4e_matchmaking_configuring_match_state@@W41@$0A@$06Us_default_enum_string_resolver@@@@$1?get_configuring_state@c_matchmaking_progress_data_component@@QBA?AV1@XZ@c_matchmaking_progress_data_component@@QBA_NPAV?$c_enum_no_init@W4e_matchmaking_configuring_match_state@@W41@$0A@$06Us_default_enum_string_resolver@@@@@Z
-//{
-//    mangled_ppc("??$try_get_progress_type_scalar_property@$03V?$c_enum_no_init@W4e_matchmaking_configuring_match_state@@W41@$0A@$06Us_default_enum_string_resolver@@@@$1?get_configuring_state@c_matchmaking_progress_data_component@@QBA?AV1@XZ@c_matchmaking_progress_data_component@@QBA_NPAV?$c_enum_no_init@W4e_matchmaking_configuring_match_state@@W41@$0A@$06Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//public: class c_enum_no_init<enum e_matchmaking_configuring_match_state, enum e_matchmaking_configuring_match_state, 0, 7, struct s_default_enum_string_resolver> c_matchmaking_progress_data_component::get_configuring_state(void) const
-//{
-//    mangled_ppc("?get_configuring_state@c_matchmaking_progress_data_component@@QBA?AV?$c_enum_no_init@W4e_matchmaking_configuring_match_state@@W41@$0A@$06Us_default_enum_string_resolver@@@@XZ");
-//};
-
-//bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, bool, bool & (c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<4, bool, bool & (c_matchmaking_progress_data_component::is_configuring_state_countdown::*)(void)>::*)(bool *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@_N$1??$try_get_progress_type_scalar_property@$03_N$1?is_configuring_state_countdown@c_matchmaking_progress_data_component@@QBA_NXZ@1@QBA_NPA_N@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<4, bool, bool & (c_matchmaking_progress_data_component::is_configuring_state_countdown::*)(void)>(bool *) const
-//{
-//    mangled_ppc("??$try_get_progress_type_scalar_property@$03_N$1?is_configuring_state_countdown@c_matchmaking_progress_data_component@@QBA_NXZ@c_matchmaking_progress_data_component@@QBA_NPA_N@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::is_configuring_state_countdown(void) const
-//{
-//    mangled_ppc("?is_configuring_state_countdown@c_matchmaking_progress_data_component@@QBA_NXZ");
-//};
-
-//bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, bool, bool & (c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<4, bool, bool & (c_matchmaking_progress_data_component::is_configuring_state_game_start_countdown::*)(void)>::*)(bool *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@_N$1??$try_get_progress_type_scalar_property@$03_N$1?is_configuring_state_game_start_countdown@c_matchmaking_progress_data_component@@QBA_NXZ@1@QBA_NPA_N@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<4, bool, bool & (c_matchmaking_progress_data_component::is_configuring_state_game_start_countdown::*)(void)>(bool *) const
-//{
-//    mangled_ppc("??$try_get_progress_type_scalar_property@$03_N$1?is_configuring_state_game_start_countdown@c_matchmaking_progress_data_component@@QBA_NXZ@c_matchmaking_progress_data_component@@QBA_NPA_N@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::is_configuring_state_game_start_countdown(void) const
-//{
-//    mangled_ppc("?is_configuring_state_game_start_countdown@c_matchmaking_progress_data_component@@QBA_NXZ");
-//};
-
-//bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, bool, bool & (c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<4, bool, bool & (c_matchmaking_progress_data_component::is_configuring_state_load_failure_countdown::*)(void)>::*)(bool *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@_N$1??$try_get_progress_type_scalar_property@$03_N$1?is_configuring_state_load_failure_countdown@c_matchmaking_progress_data_component@@QBA_NXZ@1@QBA_NPA_N@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<4, bool, bool & (c_matchmaking_progress_data_component::is_configuring_state_load_failure_countdown::*)(void)>(bool *) const
-//{
-//    mangled_ppc("??$try_get_progress_type_scalar_property@$03_N$1?is_configuring_state_load_failure_countdown@c_matchmaking_progress_data_component@@QBA_NXZ@c_matchmaking_progress_data_component@@QBA_NPA_N@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::is_configuring_state_load_failure_countdown(void) const
-//{
-//    mangled_ppc("?is_configuring_state_load_failure_countdown@c_matchmaking_progress_data_component@@QBA_NXZ");
-//};
-
-//bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, bool, bool & (c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<4, bool, bool & (c_matchmaking_progress_data_component::is_configuring_state_loading::*)(void)>::*)(bool *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@_N$1??$try_get_progress_type_scalar_property@$03_N$1?is_configuring_state_loading@c_matchmaking_progress_data_component@@QBA_NXZ@1@QBA_NPA_N@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<4, bool, bool & (c_matchmaking_progress_data_component::is_configuring_state_loading::*)(void)>(bool *) const
-//{
-//    mangled_ppc("??$try_get_progress_type_scalar_property@$03_N$1?is_configuring_state_loading@c_matchmaking_progress_data_component@@QBA_NXZ@c_matchmaking_progress_data_component@@QBA_NPA_N@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::is_configuring_state_loading(void) const
-//{
-//    mangled_ppc("?is_configuring_state_loading@c_matchmaking_progress_data_component@@QBA_NXZ");
-//};
-
-//bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, bool, bool & (c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<4, bool, bool & (c_matchmaking_progress_data_component::is_configuring_state_loading_majority::*)(void)>::*)(bool *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@_N$1??$try_get_progress_type_scalar_property@$03_N$1?is_configuring_state_loading_majority@c_matchmaking_progress_data_component@@QBA_NXZ@1@QBA_NPA_N@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<4, bool, bool & (c_matchmaking_progress_data_component::is_configuring_state_loading_majority::*)(void)>(bool *) const
-//{
-//    mangled_ppc("??$try_get_progress_type_scalar_property@$03_N$1?is_configuring_state_loading_majority@c_matchmaking_progress_data_component@@QBA_NXZ@c_matchmaking_progress_data_component@@QBA_NPA_N@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::is_configuring_state_loading_majority(void) const
-//{
-//    mangled_ppc("?is_configuring_state_loading_majority@c_matchmaking_progress_data_component@@QBA_NXZ");
-//};
-
-//bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, bool, bool & (c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<4, bool, bool & (c_matchmaking_progress_data_component::is_configuring_state_loading_no_majority::*)(void)>::*)(bool *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@_N$1??$try_get_progress_type_scalar_property@$03_N$1?is_configuring_state_loading_no_majority@c_matchmaking_progress_data_component@@QBA_NXZ@1@QBA_NPA_N@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<4, bool, bool & (c_matchmaking_progress_data_component::is_configuring_state_loading_no_majority::*)(void)>(bool *) const
-//{
-//    mangled_ppc("??$try_get_progress_type_scalar_property@$03_N$1?is_configuring_state_loading_no_majority@c_matchmaking_progress_data_component@@QBA_NXZ@c_matchmaking_progress_data_component@@QBA_NPA_N@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::is_configuring_state_loading_no_majority(void) const
-//{
-//    mangled_ppc("?is_configuring_state_loading_no_majority@c_matchmaking_progress_data_component@@QBA_NXZ");
-//};
-
-//bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, bool, bool & (c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<4, bool, bool & (c_matchmaking_progress_data_component::is_configuring_state_none::*)(void)>::*)(bool *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@_N$1??$try_get_progress_type_scalar_property@$03_N$1?is_configuring_state_none@c_matchmaking_progress_data_component@@QBA_NXZ@1@QBA_NPA_N@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<4, bool, bool & (c_matchmaking_progress_data_component::is_configuring_state_none::*)(void)>(bool *) const
-//{
-//    mangled_ppc("??$try_get_progress_type_scalar_property@$03_N$1?is_configuring_state_none@c_matchmaking_progress_data_component@@QBA_NXZ@c_matchmaking_progress_data_component@@QBA_NPA_N@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::is_configuring_state_none(void) const
-//{
-//    mangled_ppc("?is_configuring_state_none@c_matchmaking_progress_data_component@@QBA_NXZ");
-//};
-
-//bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, bool, bool & (c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<4, bool, bool & (c_matchmaking_progress_data_component::is_configuring_state_not_voting::*)(void)>::*)(bool *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@_N$1??$try_get_progress_type_scalar_property@$03_N$1?is_configuring_state_not_voting@c_matchmaking_progress_data_component@@QBA_NXZ@1@QBA_NPA_N@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<4, bool, bool & (c_matchmaking_progress_data_component::is_configuring_state_not_voting::*)(void)>(bool *) const
-//{
-//    mangled_ppc("??$try_get_progress_type_scalar_property@$03_N$1?is_configuring_state_not_voting@c_matchmaking_progress_data_component@@QBA_NXZ@c_matchmaking_progress_data_component@@QBA_NPA_N@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::is_configuring_state_not_voting(void) const
-//{
-//    mangled_ppc("?is_configuring_state_not_voting@c_matchmaking_progress_data_component@@QBA_NXZ");
-//};
-
-//bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, bool, bool & (c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<4, bool, bool & (c_matchmaking_progress_data_component::is_configuring_state_veto_countdown::*)(void)>::*)(bool *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@_N$1??$try_get_progress_type_scalar_property@$03_N$1?is_configuring_state_veto_countdown@c_matchmaking_progress_data_component@@QBA_NXZ@1@QBA_NPA_N@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<4, bool, bool & (c_matchmaking_progress_data_component::is_configuring_state_veto_countdown::*)(void)>(bool *) const
-//{
-//    mangled_ppc("??$try_get_progress_type_scalar_property@$03_N$1?is_configuring_state_veto_countdown@c_matchmaking_progress_data_component@@QBA_NXZ@c_matchmaking_progress_data_component@@QBA_NPA_N@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::is_configuring_state_veto_countdown(void) const
-//{
-//    mangled_ppc("?is_configuring_state_veto_countdown@c_matchmaking_progress_data_component@@QBA_NXZ");
-//};
-
-//bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, bool, bool & (c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<4, bool, bool & (c_matchmaking_progress_data_component::is_configuring_state_voting::*)(void)>::*)(bool *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@_N$1??$try_get_progress_type_scalar_property@$03_N$1?is_configuring_state_voting@c_matchmaking_progress_data_component@@QBA_NXZ@1@QBA_NPA_N@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<4, bool, bool & (c_matchmaking_progress_data_component::is_configuring_state_voting::*)(void)>(bool *) const
-//{
-//    mangled_ppc("??$try_get_progress_type_scalar_property@$03_N$1?is_configuring_state_voting@c_matchmaking_progress_data_component@@QBA_NXZ@c_matchmaking_progress_data_component@@QBA_NPA_N@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::is_configuring_state_voting(void) const
-//{
-//    mangled_ppc("?is_configuring_state_voting@c_matchmaking_progress_data_component@@QBA_NXZ");
-//};
-
-//bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, bool, bool & (c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<4, bool, bool & (c_matchmaking_progress_data_component::is_configuring_state_voting_round_countdown::*)(void)>::*)(bool *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@_N$1??$try_get_progress_type_scalar_property@$03_N$1?is_configuring_state_voting_round_countdown@c_matchmaking_progress_data_component@@QBA_NXZ@1@QBA_NPA_N@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<4, bool, bool & (c_matchmaking_progress_data_component::is_configuring_state_voting_round_countdown::*)(void)>(bool *) const
-//{
-//    mangled_ppc("??$try_get_progress_type_scalar_property@$03_N$1?is_configuring_state_voting_round_countdown@c_matchmaking_progress_data_component@@QBA_NXZ@c_matchmaking_progress_data_component@@QBA_NPA_N@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::is_configuring_state_voting_round_countdown(void) const
-//{
-//    mangled_ppc("?is_configuring_state_voting_round_countdown@c_matchmaking_progress_data_component@@QBA_NXZ");
-//};
-
-//bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, long, bool & (c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<4, long, long & (c_matchmaking_progress_data_component::get_configuring_voted_option_index::*)(void)>::*)(long *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@J$1??$try_get_progress_type_scalar_property@$03J$1?get_configuring_voted_option_index@c_matchmaking_progress_data_component@@QBAJXZ@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<4, long, long & (c_matchmaking_progress_data_component::get_configuring_voted_option_index::*)(void)>(long *) const
-//{
-//    mangled_ppc("??$try_get_progress_type_scalar_property@$03J$1?get_configuring_voted_option_index@c_matchmaking_progress_data_component@@QBAJXZ@c_matchmaking_progress_data_component@@QBA_NPAJ@Z");
-//};
-
-//public: long c_matchmaking_progress_data_component::get_configuring_voted_option_index(void) const
-//{
-//    mangled_ppc("?get_configuring_voted_option_index@c_matchmaking_progress_data_component@@QBAJXZ");
-//};
-
-//bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, long, bool & (c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<4, long, long & (c_matchmaking_progress_data_component::get_configuring_voting_round_index::*)(void)>::*)(long *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@J$1??$try_get_progress_type_scalar_property@$03J$1?get_configuring_voting_round_index@c_matchmaking_progress_data_component@@QBAJXZ@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::try_get_progress_type_scalar_property<4, long, long & (c_matchmaking_progress_data_component::get_configuring_voting_round_index::*)(void)>(long *) const
-//{
-//    mangled_ppc("??$try_get_progress_type_scalar_property@$03J$1?get_configuring_voting_round_index@c_matchmaking_progress_data_component@@QBAJXZ@c_matchmaking_progress_data_component@@QBA_NPAJ@Z");
-//};
-
-//public: long c_matchmaking_progress_data_component::get_configuring_voting_round_index(void) const
-//{
-//    mangled_ppc("?get_configuring_voting_round_index@c_matchmaking_progress_data_component@@QBAJXZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_matchmaking_progress_data_component, long, long & (c_matchmaking_progress_data_component::get_current_group_player_count::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_matchmaking_progress_data_component@@J$1?get_current_group_player_count@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: long c_matchmaking_progress_data_component::get_current_group_player_count(void) const
-//{
-//    mangled_ppc("?get_current_group_player_count@c_matchmaking_progress_data_component@@QBAJXZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_matchmaking_progress_data_component, long, long & (c_matchmaking_progress_data_component::get_current_squad_player_count::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_matchmaking_progress_data_component@@J$1?get_current_squad_player_count@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: long c_matchmaking_progress_data_component::get_current_squad_player_count(void) const
-//{
-//    mangled_ppc("?get_current_squad_player_count@c_matchmaking_progress_data_component@@QBAJXZ");
-//};
-
-//??$cui_get_scalar_property_by_return_value@Vc_matchmaking_progress_data_component@@V?$c_enum@W4e_filter_mode@c_matchmaking_progress_data_component@@D$0A@$02Us_default_enum_string_resolver@@@@$1?get_filter_mode@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_matchmaking_progress_data_component@@V?$c_enum@W4e_filter_mode@c_matchmaking_progress_data_component@@D$0A@$02Us_default_enum_string_resolver@@@@$1?get_filter_mode@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_enum<enum c_matchmaking_progress_data_component::e_filter_mode, char, 0, 3, struct s_default_enum_string_resolver> c_matchmaking_progress_data_component::get_filter_mode(void) const
-//{
-//    mangled_ppc("?get_filter_mode@c_matchmaking_progress_data_component@@QBA?AV?$c_enum@W4e_filter_mode@c_matchmaking_progress_data_component@@D$0A@$02Us_default_enum_string_resolver@@@@XZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_matchmaking_progress_data_component, class c_enum<enum c_matchmaking_progress_data_component::e_filter_mode, char, 0, 3, struct s_default_enum_string_resolver>, void & (c_matchmaking_progress_data_component::set_filter_mode::*)(class c_enum<enum c_matchmaking_progress_data_component::e_filter_mode, char, 0, 3, struct s_default_enum_string_resolver>)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_matchmaking_progress_data_component@@V?$c_enum@W4e_filter_mode@c_matchmaking_progress_data_component@@D$0A@$02Us_default_enum_string_resolver@@@@$1?set_filter_mode@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_matchmaking_progress_data_component::set_filter_mode(class c_enum<enum c_matchmaking_progress_data_component::e_filter_mode, char, 0, 3, struct s_default_enum_string_resolver>)
-//{
-//    mangled_ppc("?set_filter_mode@c_matchmaking_progress_data_component@@QAAXV?$c_enum@W4e_filter_mode@c_matchmaking_progress_data_component@@D$0A@$02Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_matchmaking_progress_data_component, wchar_t const *, wchar_t const *& (c_matchmaking_progress_data_component::get_hopper_name::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_matchmaking_progress_data_component@@PB_W$1?get_hopper_name@1@QBAPB_WXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: wchar_t const * c_matchmaking_progress_data_component::get_hopper_name(void) const
-//{
-//    mangled_ppc("?get_hopper_name@c_matchmaking_progress_data_component@@QBAPB_WXZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_matchmaking_progress_data_component, bool, bool & (c_matchmaking_progress_data_component::is_hopper_skill_not_visible::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_matchmaking_progress_data_component@@_N$1?is_hopper_skill_not_visible@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::is_hopper_skill_not_visible(void) const
-//{
-//    mangled_ppc("?is_hopper_skill_not_visible@c_matchmaking_progress_data_component@@QBA_NXZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_matchmaking_progress_data_component, bool, bool & (c_matchmaking_progress_data_component::is_hopper_not_team_based::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_matchmaking_progress_data_component@@_N$1?is_hopper_not_team_based@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::is_hopper_not_team_based(void) const
-//{
-//    mangled_ppc("?is_hopper_not_team_based@c_matchmaking_progress_data_component@@QBA_NXZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_matchmaking_progress_data_component, bool, bool & (c_matchmaking_progress_data_component::is_hopper_skill_visible::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_matchmaking_progress_data_component@@_N$1?is_hopper_skill_visible@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::is_hopper_skill_visible(void) const
-//{
-//    mangled_ppc("?is_hopper_skill_visible@c_matchmaking_progress_data_component@@QBA_NXZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_matchmaking_progress_data_component, bool, bool & (c_matchmaking_progress_data_component::is_hopper_team_based::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_matchmaking_progress_data_component@@_N$1?is_hopper_team_based@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::is_hopper_team_based(void) const
-//{
-//    mangled_ppc("?is_hopper_team_based@c_matchmaking_progress_data_component@@QBA_NXZ");
-//};
-
-//bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, bool, bool & (c_matchmaking_progress_data_component::is_post_match_countdown::*)(bool *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@_N$1?is_post_match_countdown@1@QBA_NPA_N@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::is_post_match_countdown(bool *) const
-//{
-//    mangled_ppc("?is_post_match_countdown@c_matchmaking_progress_data_component@@QBA_NPA_N@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::is_type_post_match(void) const
-//{
-//    mangled_ppc("?is_type_post_match@c_matchmaking_progress_data_component@@QBA_NXZ");
-//};
-
-//bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, long, bool & (c_matchmaking_progress_data_component::get_post_match_countdown_timer_minutes::*)(long *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@J$1?get_post_match_countdown_timer_minutes@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::get_post_match_countdown_timer_minutes(long *) const
-//{
-//    mangled_ppc("?get_post_match_countdown_timer_minutes@c_matchmaking_progress_data_component@@QBA_NPAJ@Z");
-//};
-
-//bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, long, bool & (c_matchmaking_progress_data_component::get_post_match_countdown_timer_seconds::*)(long *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@J$1?get_post_match_countdown_timer_seconds@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::get_post_match_countdown_timer_seconds(long *) const
-//{
-//    mangled_ppc("?get_post_match_countdown_timer_seconds@c_matchmaking_progress_data_component@@QBA_NPAJ@Z");
-//};
-
-//bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, long, bool & (c_matchmaking_progress_data_component::get_post_match_countdown_timer_total_seconds::*)(long *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@J$1?get_post_match_countdown_timer_total_seconds@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::get_post_match_countdown_timer_total_seconds(long *) const
-//{
-//    mangled_ppc("?get_post_match_countdown_timer_total_seconds@c_matchmaking_progress_data_component@@QBA_NPAJ@Z");
-//};
-
-//bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, class c_enum<enum e_posse_formation, enum e_posse_formation, 0, 4, struct s_default_enum_string_resolver>, bool & (c_matchmaking_progress_data_component::get_post_match_posse_formation::*)(class c_enum<enum e_posse_formation, enum e_posse_formation, 0, 4, struct s_default_enum_string_resolver> *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@V?$c_enum@W4e_posse_formation@@W41@$0A@$03Us_default_enum_string_resolver@@@@$1?get_post_match_posse_formation@1@QBA_NPAV2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::get_post_match_posse_formation(class c_enum<enum e_posse_formation, enum e_posse_formation, 0, 4, struct s_default_enum_string_resolver> *) const
-//{
-//    mangled_ppc("?get_post_match_posse_formation@c_matchmaking_progress_data_component@@QBA_NPAV?$c_enum@W4e_posse_formation@@W41@$0A@$03Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//public: c_enum<enum e_posse_formation, enum e_posse_formation, 0, 4, struct s_default_enum_string_resolver>::c_enum<enum e_posse_formation, enum e_posse_formation, 0, 4, struct s_default_enum_string_resolver>(enum e_posse_formation)
-//{
-//    mangled_ppc("??0?$c_enum@W4e_posse_formation@@W41@$0A@$03Us_default_enum_string_resolver@@@@QAA@W4e_posse_formation@@@Z");
-//};
-
-//bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, long, bool & (c_matchmaking_progress_data_component::get_searching_contacted_session_count::*)(long *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@J$1?get_searching_contacted_session_count@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::get_searching_contacted_session_count(long *) const
-//{
-//    mangled_ppc("?get_searching_contacted_session_count@c_matchmaking_progress_data_component@@QBA_NPAJ@Z");
-//};
-
-//bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, long, bool & (c_matchmaking_progress_data_component::get_searching_max_party_size::*)(long *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@J$1?get_searching_max_party_size@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::get_searching_max_party_size(long *) const
-//{
-//    mangled_ppc("?get_searching_max_party_size@c_matchmaking_progress_data_component@@QBA_NPAJ@Z");
-//};
-
-//bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, long, bool & (c_matchmaking_progress_data_component::get_searching_min_party_size::*)(long *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@J$1?get_searching_min_party_size@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::get_searching_min_party_size(long *) const
-//{
-//    mangled_ppc("?get_searching_min_party_size@c_matchmaking_progress_data_component@@QBA_NPAJ@Z");
-//};
-
-//bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, bool, bool & (c_matchmaking_progress_data_component::get_searching_party_big_and_mixed::*)(bool *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@_N$1?get_searching_party_big_and_mixed@1@QBA_NPA_N@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::get_searching_party_big_and_mixed(bool *) const
-//{
-//    mangled_ppc("?get_searching_party_big_and_mixed@c_matchmaking_progress_data_component@@QBA_NPA_N@Z");
-//};
-
-//bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, long, bool & (c_matchmaking_progress_data_component::get_searching_potential_session_count::*)(long *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@J$1?get_searching_potential_session_count@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::get_searching_potential_session_count(long *) const
-//{
-//    mangled_ppc("?get_searching_potential_session_count@c_matchmaking_progress_data_component@@QBA_NPAJ@Z");
-//};
-
-//bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, class c_enum<enum e_matchmaking_search_stage, char, 0, 2, struct s_default_enum_string_resolver>, bool & (c_matchmaking_progress_data_component::get_searching_stage::*)(class c_enum<enum e_matchmaking_search_stage, char, 0, 2, struct s_default_enum_string_resolver> *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@V?$c_enum@W4e_matchmaking_search_stage@@D$0A@$01Us_default_enum_string_resolver@@@@$1?get_searching_stage@1@QBA_NPAV2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::get_searching_stage(class c_enum<enum e_matchmaking_search_stage, char, 0, 2, struct s_default_enum_string_resolver> *) const
-//{
-//    mangled_ppc("?get_searching_stage@c_matchmaking_progress_data_component@@QBA_NPAV?$c_enum@W4e_matchmaking_search_stage@@D$0A@$01Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//public: c_enum<enum e_matchmaking_search_stage, char, 0, 2, struct s_default_enum_string_resolver>::c_enum<enum e_matchmaking_search_stage, char, 0, 2, struct s_default_enum_string_resolver>(enum e_matchmaking_search_stage)
-//{
-//    mangled_ppc("??0?$c_enum@W4e_matchmaking_search_stage@@D$0A@$01Us_default_enum_string_resolver@@@@QAA@W4e_matchmaking_search_stage@@@Z");
-//};
-
-//bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, class c_cui_string_id, bool & (c_matchmaking_progress_data_component::get_searching_stage_string::*)(class c_cui_string_id *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@Vc_cui_string_id@@$1?get_searching_stage_string@1@QBA_NPAV2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::get_searching_stage_string(class c_cui_string_id *) const
-//{
-//    mangled_ppc("?get_searching_stage_string@c_matchmaking_progress_data_component@@QBA_NPAVc_cui_string_id@@@Z");
-//};
-
-//bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, class c_cui_string_id, bool & (c_matchmaking_progress_data_component::get_searching_status_string::*)(class c_cui_string_id *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@Vc_cui_string_id@@$1?get_searching_status_string@1@QBA_NPAV2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::get_searching_status_string(class c_cui_string_id *) const
-//{
-//    mangled_ppc("?get_searching_status_string@c_matchmaking_progress_data_component@@QBA_NPAVc_cui_string_id@@@Z");
-//};
-
-//bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, class c_cui_string_id, bool & (c_matchmaking_progress_data_component::get_status_string::*)(class c_cui_string_id *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@Vc_cui_string_id@@$1?get_status_string@1@QBA_NPAV2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::get_status_string(class c_cui_string_id *) const
-//{
-//    mangled_ppc("?get_status_string@c_matchmaking_progress_data_component@@QBA_NPAVc_cui_string_id@@@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::is_type_searching_for_match(void) const
-//{
-//    mangled_ppc("?is_type_searching_for_match@c_matchmaking_progress_data_component@@QBA_NXZ");
-//};
-
-//public: bool c_matchmaking_progress_data_component::is_type_assembling_match(void) const
-//{
-//    mangled_ppc("?is_type_assembling_match@c_matchmaking_progress_data_component@@QBA_NXZ");
-//};
-
-//??$cui_get_scalar_property_by_return_value@Vc_matchmaking_progress_data_component@@V?$c_enum@W4e_life_cycle_matchmaking_progress_type@@D$0A@$05Us_default_enum_string_resolver@@@@$1?get_type@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_matchmaking_progress_data_component@@V?$c_enum@W4e_life_cycle_matchmaking_progress_type@@D$0A@$05Us_default_enum_string_resolver@@@@$1?get_type@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_enum<enum e_life_cycle_matchmaking_progress_type, char, 0, 6, struct s_default_enum_string_resolver> c_matchmaking_progress_data_component::get_type(void) const
-//{
-//    mangled_ppc("?get_type@c_matchmaking_progress_data_component@@QBA?AV?$c_enum@W4e_life_cycle_matchmaking_progress_type@@D$0A@$05Us_default_enum_string_resolver@@@@XZ");
-//};
-
-//public: c_enum<enum e_life_cycle_matchmaking_progress_type, char, 0, 6, struct s_default_enum_string_resolver>::c_enum<enum e_life_cycle_matchmaking_progress_type, char, 0, 6, struct s_default_enum_string_resolver>(enum e_life_cycle_matchmaking_progress_type)
-//{
-//    mangled_ppc("??0?$c_enum@W4e_life_cycle_matchmaking_progress_type@@D$0A@$05Us_default_enum_string_resolver@@@@QAA@W4e_life_cycle_matchmaking_progress_type@@@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_matchmaking_progress_data_component, bool, bool & (c_matchmaking_progress_data_component::is_type_assembling_match::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_matchmaking_progress_data_component@@_N$1?is_type_assembling_match@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_matchmaking_progress_data_component, bool, bool & (c_matchmaking_progress_data_component::is_type_configuring_match::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_matchmaking_progress_data_component@@_N$1?is_type_configuring_match@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_matchmaking_progress_data_component, bool, bool & (c_matchmaking_progress_data_component::is_type_not_none::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_matchmaking_progress_data_component@@_N$1?is_type_not_none@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::is_type_not_none(void) const
-//{
-//    mangled_ppc("?is_type_not_none@c_matchmaking_progress_data_component@@QBA_NXZ");
-//};
-
-//public: bool c_matchmaking_progress_data_component::is_type_none(void) const
-//{
-//    mangled_ppc("?is_type_none@c_matchmaking_progress_data_component@@QBA_NXZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_matchmaking_progress_data_component, bool, bool & (c_matchmaking_progress_data_component::is_type_none::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_matchmaking_progress_data_component@@_N$1?is_type_none@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_matchmaking_progress_data_component, bool, bool & (c_matchmaking_progress_data_component::is_type_not_assembling_match::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_matchmaking_progress_data_component@@_N$1?is_type_not_assembling_match@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::is_type_not_assembling_match(void) const
-//{
-//    mangled_ppc("?is_type_not_assembling_match@c_matchmaking_progress_data_component@@QBA_NXZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_matchmaking_progress_data_component, bool, bool & (c_matchmaking_progress_data_component::is_type_not_configuring_match::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_matchmaking_progress_data_component@@_N$1?is_type_not_configuring_match@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::is_type_not_configuring_match(void) const
-//{
-//    mangled_ppc("?is_type_not_configuring_match@c_matchmaking_progress_data_component@@QBA_NXZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_matchmaking_progress_data_component, bool, bool & (c_matchmaking_progress_data_component::is_type_not_post_match::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_matchmaking_progress_data_component@@_N$1?is_type_not_post_match@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::is_type_not_post_match(void) const
-//{
-//    mangled_ppc("?is_type_not_post_match@c_matchmaking_progress_data_component@@QBA_NXZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_matchmaking_progress_data_component, bool, bool & (c_matchmaking_progress_data_component::is_type_not_searching_for_match::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_matchmaking_progress_data_component@@_N$1?is_type_not_searching_for_match@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::is_type_not_searching_for_match(void) const
-//{
-//    mangled_ppc("?is_type_not_searching_for_match@c_matchmaking_progress_data_component@@QBA_NXZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_matchmaking_progress_data_component, bool, bool & (c_matchmaking_progress_data_component::is_type_post_match::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_matchmaking_progress_data_component@@_N$1?is_type_post_match@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_matchmaking_progress_data_component, bool, bool & (c_matchmaking_progress_data_component::is_type_not_setting_up_match::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_matchmaking_progress_data_component@@_N$1?is_type_not_setting_up_match@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::is_type_not_setting_up_match(void) const
-//{
-//    mangled_ppc("?is_type_not_setting_up_match@c_matchmaking_progress_data_component@@QBA_NXZ");
-//};
-
-//public: bool c_matchmaking_progress_data_component::is_type_setting_up_match(void) const
-//{
-//    mangled_ppc("?is_type_setting_up_match@c_matchmaking_progress_data_component@@QBA_NXZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_matchmaking_progress_data_component, bool, bool & (c_matchmaking_progress_data_component::is_type_searching_for_match::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_matchmaking_progress_data_component@@_N$1?is_type_searching_for_match@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_matchmaking_progress_data_component, bool, bool & (c_matchmaking_progress_data_component::is_type_setting_up_match::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_matchmaking_progress_data_component@@_N$1?is_type_setting_up_match@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, wchar_t const *, bool & (c_matchmaking_progress_data_component::try_get_voting_description_scalar_property<wchar_t const *, wchar_t const *& (c_matchmaking_progress_data_component::get_voted_game_variant_author::*)(void)>::*)(wchar_t const **)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@PB_W$1??$try_get_voting_description_scalar_property@PB_W$1?get_voted_game_variant_author@c_matchmaking_progress_data_component@@QBAPB_WXZ@1@QBA_NPAPB_W@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::try_get_voting_description_scalar_property<wchar_t const *, wchar_t const *& (c_matchmaking_progress_data_component::get_voted_game_variant_author::*)(void)>(wchar_t const **) const
-//{
-//    mangled_ppc("??$try_get_voting_description_scalar_property@PB_W$1?get_voted_game_variant_author@c_matchmaking_progress_data_component@@QBAPB_WXZ@c_matchmaking_progress_data_component@@QBA_NPAPB_W@Z");
-//};
-
-//public: wchar_t const * c_matchmaking_progress_data_component::get_voted_game_variant_author(void) const
-//{
-//    mangled_ppc("?get_voted_game_variant_author@c_matchmaking_progress_data_component@@QBAPB_WXZ");
-//};
-
-//bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, wchar_t const *, bool & (c_matchmaking_progress_data_component::try_get_voting_description_scalar_property<wchar_t const *, wchar_t const *& (c_matchmaking_progress_data_component::get_voted_game_variant_description::*)(void)>::*)(wchar_t const **)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@PB_W$1??$try_get_voting_description_scalar_property@PB_W$1?get_voted_game_variant_description@c_matchmaking_progress_data_component@@QBAPB_WXZ@1@QBA_NPAPB_W@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::try_get_voting_description_scalar_property<wchar_t const *, wchar_t const *& (c_matchmaking_progress_data_component::get_voted_game_variant_description::*)(void)>(wchar_t const **) const
-//{
-//    mangled_ppc("??$try_get_voting_description_scalar_property@PB_W$1?get_voted_game_variant_description@c_matchmaking_progress_data_component@@QBAPB_WXZ@c_matchmaking_progress_data_component@@QBA_NPAPB_W@Z");
-//};
-
-//public: wchar_t const * c_matchmaking_progress_data_component::get_voted_game_variant_description(void) const
-//{
-//    mangled_ppc("?get_voted_game_variant_description@c_matchmaking_progress_data_component@@QBAPB_WXZ");
-//};
-
-//bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, wchar_t const *, bool & (c_matchmaking_progress_data_component::try_get_voting_description_scalar_property<wchar_t const *, wchar_t const *& (c_matchmaking_progress_data_component::get_voted_game_variant_display_name::*)(void)>::*)(wchar_t const **)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@PB_W$1??$try_get_voting_description_scalar_property@PB_W$1?get_voted_game_variant_display_name@c_matchmaking_progress_data_component@@QBAPB_WXZ@1@QBA_NPAPB_W@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::try_get_voting_description_scalar_property<wchar_t const *, wchar_t const *& (c_matchmaking_progress_data_component::get_voted_game_variant_display_name::*)(void)>(wchar_t const **) const
-//{
-//    mangled_ppc("??$try_get_voting_description_scalar_property@PB_W$1?get_voted_game_variant_display_name@c_matchmaking_progress_data_component@@QBAPB_WXZ@c_matchmaking_progress_data_component@@QBA_NPAPB_W@Z");
-//};
-
-//public: wchar_t const * c_matchmaking_progress_data_component::get_voted_game_variant_display_name(void) const
-//{
-//    mangled_ppc("?get_voted_game_variant_display_name@c_matchmaking_progress_data_component@@QBAPB_WXZ");
-//};
-
-//bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, long, bool & (c_matchmaking_progress_data_component::try_get_voting_description_scalar_property<long, long & (c_matchmaking_progress_data_component::get_voted_map_id::*)(void)>::*)(long *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@J$1??$try_get_voting_description_scalar_property@J$1?get_voted_map_id@c_matchmaking_progress_data_component@@QBAJXZ@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::try_get_voting_description_scalar_property<long, long & (c_matchmaking_progress_data_component::get_voted_map_id::*)(void)>(long *) const
-//{
-//    mangled_ppc("??$try_get_voting_description_scalar_property@J$1?get_voted_map_id@c_matchmaking_progress_data_component@@QBAJXZ@c_matchmaking_progress_data_component@@QBA_NPAJ@Z");
-//};
-
-//public: long c_matchmaking_progress_data_component::get_voted_map_id(void) const
-//{
-//    mangled_ppc("?get_voted_map_id@c_matchmaking_progress_data_component@@QBAJXZ");
-//};
-
-//bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, wchar_t const *, bool & (c_matchmaking_progress_data_component::try_get_voting_description_scalar_property<wchar_t const *, wchar_t const *& (c_matchmaking_progress_data_component::get_voted_map_variant_author::*)(void)>::*)(wchar_t const **)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@PB_W$1??$try_get_voting_description_scalar_property@PB_W$1?get_voted_map_variant_author@c_matchmaking_progress_data_component@@QBAPB_WXZ@1@QBA_NPAPB_W@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::try_get_voting_description_scalar_property<wchar_t const *, wchar_t const *& (c_matchmaking_progress_data_component::get_voted_map_variant_author::*)(void)>(wchar_t const **) const
-//{
-//    mangled_ppc("??$try_get_voting_description_scalar_property@PB_W$1?get_voted_map_variant_author@c_matchmaking_progress_data_component@@QBAPB_WXZ@c_matchmaking_progress_data_component@@QBA_NPAPB_W@Z");
-//};
-
-//public: wchar_t const * c_matchmaking_progress_data_component::get_voted_map_variant_author(void) const
-//{
-//    mangled_ppc("?get_voted_map_variant_author@c_matchmaking_progress_data_component@@QBAPB_WXZ");
-//};
-
-//bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, wchar_t const *, bool & (c_matchmaking_progress_data_component::try_get_voting_description_scalar_property<wchar_t const *, wchar_t const *& (c_matchmaking_progress_data_component::get_voted_map_variant_description::*)(void)>::*)(wchar_t const **)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@PB_W$1??$try_get_voting_description_scalar_property@PB_W$1?get_voted_map_variant_description@c_matchmaking_progress_data_component@@QBAPB_WXZ@1@QBA_NPAPB_W@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::try_get_voting_description_scalar_property<wchar_t const *, wchar_t const *& (c_matchmaking_progress_data_component::get_voted_map_variant_description::*)(void)>(wchar_t const **) const
-//{
-//    mangled_ppc("??$try_get_voting_description_scalar_property@PB_W$1?get_voted_map_variant_description@c_matchmaking_progress_data_component@@QBAPB_WXZ@c_matchmaking_progress_data_component@@QBA_NPAPB_W@Z");
-//};
-
-//public: wchar_t const * c_matchmaking_progress_data_component::get_voted_map_variant_description(void) const
-//{
-//    mangled_ppc("?get_voted_map_variant_description@c_matchmaking_progress_data_component@@QBAPB_WXZ");
-//};
-
-//bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, wchar_t const *, bool & (c_matchmaking_progress_data_component::try_get_voting_description_scalar_property<wchar_t const *, wchar_t const *& (c_matchmaking_progress_data_component::get_voted_map_variant_display_name::*)(void)>::*)(wchar_t const **)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@PB_W$1??$try_get_voting_description_scalar_property@PB_W$1?get_voted_map_variant_display_name@c_matchmaking_progress_data_component@@QBAPB_WXZ@1@QBA_NPAPB_W@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::try_get_voting_description_scalar_property<wchar_t const *, wchar_t const *& (c_matchmaking_progress_data_component::get_voted_map_variant_display_name::*)(void)>(wchar_t const **) const
-//{
-//    mangled_ppc("??$try_get_voting_description_scalar_property@PB_W$1?get_voted_map_variant_display_name@c_matchmaking_progress_data_component@@QBAPB_WXZ@c_matchmaking_progress_data_component@@QBA_NPAPB_W@Z");
-//};
-
-//public: wchar_t const * c_matchmaking_progress_data_component::get_voted_map_variant_display_name(void) const
-//{
-//    mangled_ppc("?get_voted_map_variant_display_name@c_matchmaking_progress_data_component@@QBAPB_WXZ");
-//};
-
-//bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, long, bool & (c_matchmaking_progress_data_component::try_get_voting_result_scalar_property<long, long & (c_matchmaking_progress_data_component::get_voting_local_vote_count::*)(void)>::*)(long *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@J$1??$try_get_voting_result_scalar_property@J$1?get_voting_local_vote_count@c_matchmaking_progress_data_component@@QBAJXZ@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::try_get_voting_result_scalar_property<long, long & (c_matchmaking_progress_data_component::get_voting_local_vote_count::*)(void)>(long *) const
-//{
-//    mangled_ppc("??$try_get_voting_result_scalar_property@J$1?get_voting_local_vote_count@c_matchmaking_progress_data_component@@QBAJXZ@c_matchmaking_progress_data_component@@QBA_NPAJ@Z");
-//};
-
-//public: long c_matchmaking_progress_data_component::get_voting_local_vote_count(void) const
-//{
-//    mangled_ppc("?get_voting_local_vote_count@c_matchmaking_progress_data_component@@QBAJXZ");
-//};
-
-//public: long c_flags_no_init<unsigned long, unsigned char, 4, struct s_default_enum_string_resolver>::count_set(void) const
-//{
-//    mangled_ppc("?count_set@?$c_flags_no_init@KE$03Us_default_enum_string_resolver@@@@QBAJXZ");
-//};
-
-//??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@E$1??$try_get_voting_result_scalar_property@E$1?get_voting_local_votes@c_matchmaking_progress_data_component@@QBAEXZ@1@QBA_NPAE@Z@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@E$1??$try_get_voting_result_scalar_property@E$1?get_voting_local_votes@c_matchmaking_progress_data_component@@QBAEXZ@1@QBA_NPAE@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//??$try_get_voting_result_scalar_property@E$1?get_voting_local_votes@c_matchmaking_progress_data_component@@QBAEXZ@c_matchmaking_progress_data_component@@QBA_NPAE@Z
-//{
-//    mangled_ppc("??$try_get_voting_result_scalar_property@E$1?get_voting_local_votes@c_matchmaking_progress_data_component@@QBAEXZ@c_matchmaking_progress_data_component@@QBA_NPAE@Z");
-//};
-
-//public: unsigned char c_matchmaking_progress_data_component::get_voting_local_votes(void) const
-//{
-//    mangled_ppc("?get_voting_local_votes@c_matchmaking_progress_data_component@@QBAEXZ");
-//};
-
-//long cui_object_component_get_property_element_count<class c_matchmaking_progress_data_component, long & (c_matchmaking_progress_data_component::get_voting_option_count::*)(void)>(void const *)
-//{
-//    mangled_ppc("??$cui_object_component_get_property_element_count@Vc_matchmaking_progress_data_component@@$1?get_voting_option_count@1@QBAJXZ@@YAJPBX@Z");
-//};
-
-//bool cui_try_get_array_property_element_by_out_pointer<class c_matchmaking_progress_data_component, bool, long & (c_matchmaking_progress_data_component::get_voting_option_count::*)(void), bool & (c_matchmaking_progress_data_component::try_get_voting_description_array_property_element<bool, bool & (c_matchmaking_progress_data_component::is_voting_option_chosen_loading::*)(long)>::*)(long, bool *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_array_property_element_by_out_pointer@Vc_matchmaking_progress_data_component@@_N$1?get_voting_option_count@1@QBAJXZ$1??$try_get_voting_description_array_property_element@_N$1?is_voting_option_chosen_loading@c_matchmaking_progress_data_component@@QBA_NJ@Z@1@QBA_NJPA_N@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::try_get_voting_description_array_property_element<bool, bool & (c_matchmaking_progress_data_component::is_voting_option_chosen_loading::*)(long)>(long, bool *) const
-//{
-//    mangled_ppc("??$try_get_voting_description_array_property_element@_N$1?is_voting_option_chosen_loading@c_matchmaking_progress_data_component@@QBA_NJ@Z@c_matchmaking_progress_data_component@@QBA_NJPA_N@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::is_voting_option_chosen_loading(long) const
-//{
-//    mangled_ppc("?is_voting_option_chosen_loading@c_matchmaking_progress_data_component@@QBA_NJ@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_matchmaking_progress_data_component, long, long & (c_matchmaking_progress_data_component::get_voting_option_count::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_matchmaking_progress_data_component@@J$1?get_voting_option_count@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_try_get_array_property_element_by_out_pointer<class c_matchmaking_progress_data_component, wchar_t const *, long & (c_matchmaking_progress_data_component::get_voting_option_count::*)(void), bool & (c_matchmaking_progress_data_component::try_get_voting_description_array_property_element<wchar_t const *, wchar_t const *& (c_matchmaking_progress_data_component::get_voting_option_game_variant_display_name::*)(long)>::*)(long, wchar_t const **)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_array_property_element_by_out_pointer@Vc_matchmaking_progress_data_component@@PB_W$1?get_voting_option_count@1@QBAJXZ$1??$try_get_voting_description_array_property_element@PB_W$1?get_voting_option_game_variant_display_name@c_matchmaking_progress_data_component@@QBAPB_WJ@Z@1@QBA_NJPAPB_W@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::try_get_voting_description_array_property_element<wchar_t const *, wchar_t const *& (c_matchmaking_progress_data_component::get_voting_option_game_variant_display_name::*)(long)>(long, wchar_t const **) const
-//{
-//    mangled_ppc("??$try_get_voting_description_array_property_element@PB_W$1?get_voting_option_game_variant_display_name@c_matchmaking_progress_data_component@@QBAPB_WJ@Z@c_matchmaking_progress_data_component@@QBA_NJPAPB_W@Z");
-//};
-
-//public: wchar_t const * c_matchmaking_progress_data_component::get_voting_option_game_variant_display_name(long) const
-//{
-//    mangled_ppc("?get_voting_option_game_variant_display_name@c_matchmaking_progress_data_component@@QBAPB_WJ@Z");
-//};
-
-//bool cui_try_get_array_property_element_by_out_pointer<class c_matchmaking_progress_data_component, wchar_t const *, long & (c_matchmaking_progress_data_component::get_voting_option_count::*)(void), bool & (c_matchmaking_progress_data_component::try_get_voting_description_array_property_element<wchar_t const *, wchar_t const *& (c_matchmaking_progress_data_component::get_voting_option_game_variant_description::*)(long)>::*)(long, wchar_t const **)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_array_property_element_by_out_pointer@Vc_matchmaking_progress_data_component@@PB_W$1?get_voting_option_count@1@QBAJXZ$1??$try_get_voting_description_array_property_element@PB_W$1?get_voting_option_game_variant_description@c_matchmaking_progress_data_component@@QBAPB_WJ@Z@1@QBA_NJPAPB_W@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::try_get_voting_description_array_property_element<wchar_t const *, wchar_t const *& (c_matchmaking_progress_data_component::get_voting_option_game_variant_description::*)(long)>(long, wchar_t const **) const
-//{
-//    mangled_ppc("??$try_get_voting_description_array_property_element@PB_W$1?get_voting_option_game_variant_description@c_matchmaking_progress_data_component@@QBAPB_WJ@Z@c_matchmaking_progress_data_component@@QBA_NJPAPB_W@Z");
-//};
-
-//public: wchar_t const * c_matchmaking_progress_data_component::get_voting_option_game_variant_description(long) const
-//{
-//    mangled_ppc("?get_voting_option_game_variant_description@c_matchmaking_progress_data_component@@QBAPB_WJ@Z");
-//};
-
-//bool cui_try_get_array_property_element_by_out_pointer<class c_matchmaking_progress_data_component, wchar_t const *, long & (c_matchmaking_progress_data_component::get_voting_option_count::*)(void), bool & (c_matchmaking_progress_data_component::try_get_voting_description_array_property_element<wchar_t const *, wchar_t const *& (c_matchmaking_progress_data_component::get_voting_option_game_variant_author::*)(long)>::*)(long, wchar_t const **)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_array_property_element_by_out_pointer@Vc_matchmaking_progress_data_component@@PB_W$1?get_voting_option_count@1@QBAJXZ$1??$try_get_voting_description_array_property_element@PB_W$1?get_voting_option_game_variant_author@c_matchmaking_progress_data_component@@QBAPB_WJ@Z@1@QBA_NJPAPB_W@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::try_get_voting_description_array_property_element<wchar_t const *, wchar_t const *& (c_matchmaking_progress_data_component::get_voting_option_game_variant_author::*)(long)>(long, wchar_t const **) const
-//{
-//    mangled_ppc("??$try_get_voting_description_array_property_element@PB_W$1?get_voting_option_game_variant_author@c_matchmaking_progress_data_component@@QBAPB_WJ@Z@c_matchmaking_progress_data_component@@QBA_NJPAPB_W@Z");
-//};
-
-//public: wchar_t const * c_matchmaking_progress_data_component::get_voting_option_game_variant_author(long) const
-//{
-//    mangled_ppc("?get_voting_option_game_variant_author@c_matchmaking_progress_data_component@@QBAPB_WJ@Z");
-//};
-
-//bool cui_try_get_array_property_element_by_out_pointer<class c_matchmaking_progress_data_component, bool, long & (c_matchmaking_progress_data_component::get_voting_option_count::*)(void), bool & (c_matchmaking_progress_data_component::try_get_voting_result_array_property_element<bool, bool & (c_matchmaking_progress_data_component::get_voting_option_locally_voted::*)(long)>::*)(long, bool *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_array_property_element_by_out_pointer@Vc_matchmaking_progress_data_component@@_N$1?get_voting_option_count@1@QBAJXZ$1??$try_get_voting_result_array_property_element@_N$1?get_voting_option_locally_voted@c_matchmaking_progress_data_component@@QBA_NJ@Z@1@QBA_NJPA_N@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::try_get_voting_result_array_property_element<bool, bool & (c_matchmaking_progress_data_component::get_voting_option_locally_voted::*)(long)>(long, bool *) const
-//{
-//    mangled_ppc("??$try_get_voting_result_array_property_element@_N$1?get_voting_option_locally_voted@c_matchmaking_progress_data_component@@QBA_NJ@Z@c_matchmaking_progress_data_component@@QBA_NJPA_N@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::get_voting_option_locally_voted(long) const
-//{
-//    mangled_ppc("?get_voting_option_locally_voted@c_matchmaking_progress_data_component@@QBA_NJ@Z");
-//};
-
-//bool cui_try_get_array_property_element_by_out_pointer<class c_matchmaking_progress_data_component, wchar_t const *, long & (c_matchmaking_progress_data_component::get_voting_option_count::*)(void), bool & (c_matchmaking_progress_data_component::try_get_voting_description_array_property_element<wchar_t const *, wchar_t const *& (c_matchmaking_progress_data_component::get_voting_option_map_variant_display_name::*)(long)>::*)(long, wchar_t const **)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_array_property_element_by_out_pointer@Vc_matchmaking_progress_data_component@@PB_W$1?get_voting_option_count@1@QBAJXZ$1??$try_get_voting_description_array_property_element@PB_W$1?get_voting_option_map_variant_display_name@c_matchmaking_progress_data_component@@QBAPB_WJ@Z@1@QBA_NJPAPB_W@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::try_get_voting_description_array_property_element<wchar_t const *, wchar_t const *& (c_matchmaking_progress_data_component::get_voting_option_map_variant_display_name::*)(long)>(long, wchar_t const **) const
-//{
-//    mangled_ppc("??$try_get_voting_description_array_property_element@PB_W$1?get_voting_option_map_variant_display_name@c_matchmaking_progress_data_component@@QBAPB_WJ@Z@c_matchmaking_progress_data_component@@QBA_NJPAPB_W@Z");
-//};
-
-//public: wchar_t const * c_matchmaking_progress_data_component::get_voting_option_map_variant_display_name(long) const
-//{
-//    mangled_ppc("?get_voting_option_map_variant_display_name@c_matchmaking_progress_data_component@@QBAPB_WJ@Z");
-//};
-
-//bool cui_try_get_array_property_element_by_out_pointer<class c_matchmaking_progress_data_component, wchar_t const *, long & (c_matchmaking_progress_data_component::get_voting_option_count::*)(void), bool & (c_matchmaking_progress_data_component::try_get_voting_description_array_property_element<wchar_t const *, wchar_t const *& (c_matchmaking_progress_data_component::get_voting_option_map_variant_description::*)(long)>::*)(long, wchar_t const **)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_array_property_element_by_out_pointer@Vc_matchmaking_progress_data_component@@PB_W$1?get_voting_option_count@1@QBAJXZ$1??$try_get_voting_description_array_property_element@PB_W$1?get_voting_option_map_variant_description@c_matchmaking_progress_data_component@@QBAPB_WJ@Z@1@QBA_NJPAPB_W@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::try_get_voting_description_array_property_element<wchar_t const *, wchar_t const *& (c_matchmaking_progress_data_component::get_voting_option_map_variant_description::*)(long)>(long, wchar_t const **) const
-//{
-//    mangled_ppc("??$try_get_voting_description_array_property_element@PB_W$1?get_voting_option_map_variant_description@c_matchmaking_progress_data_component@@QBAPB_WJ@Z@c_matchmaking_progress_data_component@@QBA_NJPAPB_W@Z");
-//};
-
-//public: wchar_t const * c_matchmaking_progress_data_component::get_voting_option_map_variant_description(long) const
-//{
-//    mangled_ppc("?get_voting_option_map_variant_description@c_matchmaking_progress_data_component@@QBAPB_WJ@Z");
-//};
-
-//bool cui_try_get_array_property_element_by_out_pointer<class c_matchmaking_progress_data_component, wchar_t const *, long & (c_matchmaking_progress_data_component::get_voting_option_count::*)(void), bool & (c_matchmaking_progress_data_component::try_get_voting_description_array_property_element<wchar_t const *, wchar_t const *& (c_matchmaking_progress_data_component::get_voting_option_map_variant_author::*)(long)>::*)(long, wchar_t const **)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_array_property_element_by_out_pointer@Vc_matchmaking_progress_data_component@@PB_W$1?get_voting_option_count@1@QBAJXZ$1??$try_get_voting_description_array_property_element@PB_W$1?get_voting_option_map_variant_author@c_matchmaking_progress_data_component@@QBAPB_WJ@Z@1@QBA_NJPAPB_W@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::try_get_voting_description_array_property_element<wchar_t const *, wchar_t const *& (c_matchmaking_progress_data_component::get_voting_option_map_variant_author::*)(long)>(long, wchar_t const **) const
-//{
-//    mangled_ppc("??$try_get_voting_description_array_property_element@PB_W$1?get_voting_option_map_variant_author@c_matchmaking_progress_data_component@@QBAPB_WJ@Z@c_matchmaking_progress_data_component@@QBA_NJPAPB_W@Z");
-//};
-
-//public: wchar_t const * c_matchmaking_progress_data_component::get_voting_option_map_variant_author(long) const
-//{
-//    mangled_ppc("?get_voting_option_map_variant_author@c_matchmaking_progress_data_component@@QBAPB_WJ@Z");
-//};
-
-//bool cui_try_get_array_property_element_by_out_pointer<class c_matchmaking_progress_data_component, long, long & (c_matchmaking_progress_data_component::get_voting_option_count::*)(void), bool & (c_matchmaking_progress_data_component::try_get_voting_description_array_property_element<long, long & (c_matchmaking_progress_data_component::get_voting_option_map_id::*)(long)>::*)(long, long *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_array_property_element_by_out_pointer@Vc_matchmaking_progress_data_component@@J$1?get_voting_option_count@1@QBAJXZ$1??$try_get_voting_description_array_property_element@J$1?get_voting_option_map_id@c_matchmaking_progress_data_component@@QBAJJ@Z@1@QBA_NJPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::try_get_voting_description_array_property_element<long, long & (c_matchmaking_progress_data_component::get_voting_option_map_id::*)(long)>(long, long *) const
-//{
-//    mangled_ppc("??$try_get_voting_description_array_property_element@J$1?get_voting_option_map_id@c_matchmaking_progress_data_component@@QBAJJ@Z@c_matchmaking_progress_data_component@@QBA_NJPAJ@Z");
-//};
-
-//public: long c_matchmaking_progress_data_component::get_voting_option_map_id(long) const
-//{
-//    mangled_ppc("?get_voting_option_map_id@c_matchmaking_progress_data_component@@QBAJJ@Z");
-//};
-
-//bool cui_try_get_array_property_element_by_out_pointer<class c_matchmaking_progress_data_component, bool, long & (c_matchmaking_progress_data_component::get_voting_option_count::*)(void), bool & (c_matchmaking_progress_data_component::try_get_voting_description_array_property_element<bool, bool & (c_matchmaking_progress_data_component::is_voting_option_not_chosen_loading::*)(long)>::*)(long, bool *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_array_property_element_by_out_pointer@Vc_matchmaking_progress_data_component@@_N$1?get_voting_option_count@1@QBAJXZ$1??$try_get_voting_description_array_property_element@_N$1?is_voting_option_not_chosen_loading@c_matchmaking_progress_data_component@@QBA_NJ@Z@1@QBA_NJPA_N@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::try_get_voting_description_array_property_element<bool, bool & (c_matchmaking_progress_data_component::is_voting_option_not_chosen_loading::*)(long)>(long, bool *) const
-//{
-//    mangled_ppc("??$try_get_voting_description_array_property_element@_N$1?is_voting_option_not_chosen_loading@c_matchmaking_progress_data_component@@QBA_NJ@Z@c_matchmaking_progress_data_component@@QBA_NJPA_N@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::is_voting_option_not_chosen_loading(long) const
-//{
-//    mangled_ppc("?is_voting_option_not_chosen_loading@c_matchmaking_progress_data_component@@QBA_NJ@Z");
-//};
-
-//bool cui_try_get_array_property_element_by_out_pointer<class c_matchmaking_progress_data_component, bool, long & (c_matchmaking_progress_data_component::get_voting_option_count::*)(void), bool & (c_matchmaking_progress_data_component::try_get_voting_description_array_property_element<bool, bool & (c_matchmaking_progress_data_component::is_voting_option_not_veto::*)(long)>::*)(long, bool *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_array_property_element_by_out_pointer@Vc_matchmaking_progress_data_component@@_N$1?get_voting_option_count@1@QBAJXZ$1??$try_get_voting_description_array_property_element@_N$1?is_voting_option_not_veto@c_matchmaking_progress_data_component@@QBA_NJ@Z@1@QBA_NJPA_N@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::try_get_voting_description_array_property_element<bool, bool & (c_matchmaking_progress_data_component::is_voting_option_not_veto::*)(long)>(long, bool *) const
-//{
-//    mangled_ppc("??$try_get_voting_description_array_property_element@_N$1?is_voting_option_not_veto@c_matchmaking_progress_data_component@@QBA_NJ@Z@c_matchmaking_progress_data_component@@QBA_NJPA_N@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::is_voting_option_not_veto(long) const
-//{
-//    mangled_ppc("?is_voting_option_not_veto@c_matchmaking_progress_data_component@@QBA_NJ@Z");
-//};
-
-//bool cui_try_get_array_property_element_by_out_pointer<class c_matchmaking_progress_data_component, bool, long & (c_matchmaking_progress_data_component::get_voting_option_count::*)(void), bool & (c_matchmaking_progress_data_component::try_get_voting_description_array_property_element<bool, bool & (c_matchmaking_progress_data_component::is_voting_option_not_veto_in_veto_countdown::*)(long)>::*)(long, bool *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_array_property_element_by_out_pointer@Vc_matchmaking_progress_data_component@@_N$1?get_voting_option_count@1@QBAJXZ$1??$try_get_voting_description_array_property_element@_N$1?is_voting_option_not_veto_in_veto_countdown@c_matchmaking_progress_data_component@@QBA_NJ@Z@1@QBA_NJPA_N@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::try_get_voting_description_array_property_element<bool, bool & (c_matchmaking_progress_data_component::is_voting_option_not_veto_in_veto_countdown::*)(long)>(long, bool *) const
-//{
-//    mangled_ppc("??$try_get_voting_description_array_property_element@_N$1?is_voting_option_not_veto_in_veto_countdown@c_matchmaking_progress_data_component@@QBA_NJ@Z@c_matchmaking_progress_data_component@@QBA_NJPA_N@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::is_voting_option_not_veto_in_veto_countdown(long) const
-//{
-//    mangled_ppc("?is_voting_option_not_veto_in_veto_countdown@c_matchmaking_progress_data_component@@QBA_NJ@Z");
-//};
-
-//bool cui_try_get_array_property_element_by_out_pointer<class c_matchmaking_progress_data_component, bool, long & (c_matchmaking_progress_data_component::get_voting_option_count::*)(void), bool & (c_matchmaking_progress_data_component::try_get_voting_description_array_property_element<bool, bool & (c_matchmaking_progress_data_component::is_voting_option_veto::*)(long)>::*)(long, bool *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_array_property_element_by_out_pointer@Vc_matchmaking_progress_data_component@@_N$1?get_voting_option_count@1@QBAJXZ$1??$try_get_voting_description_array_property_element@_N$1?is_voting_option_veto@c_matchmaking_progress_data_component@@QBA_NJ@Z@1@QBA_NJPA_N@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::try_get_voting_description_array_property_element<bool, bool & (c_matchmaking_progress_data_component::is_voting_option_veto::*)(long)>(long, bool *) const
-//{
-//    mangled_ppc("??$try_get_voting_description_array_property_element@_N$1?is_voting_option_veto@c_matchmaking_progress_data_component@@QBA_NJ@Z@c_matchmaking_progress_data_component@@QBA_NJPA_N@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::is_voting_option_veto(long) const
-//{
-//    mangled_ppc("?is_voting_option_veto@c_matchmaking_progress_data_component@@QBA_NJ@Z");
-//};
-
-//bool cui_try_get_array_property_element_by_out_pointer<class c_matchmaking_progress_data_component, bool, long & (c_matchmaking_progress_data_component::get_voting_option_count::*)(void), bool & (c_matchmaking_progress_data_component::try_get_voting_description_array_property_element<bool, bool & (c_matchmaking_progress_data_component::is_voting_option_veto_in_veto_countdown::*)(long)>::*)(long, bool *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_array_property_element_by_out_pointer@Vc_matchmaking_progress_data_component@@_N$1?get_voting_option_count@1@QBAJXZ$1??$try_get_voting_description_array_property_element@_N$1?is_voting_option_veto_in_veto_countdown@c_matchmaking_progress_data_component@@QBA_NJ@Z@1@QBA_NJPA_N@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::try_get_voting_description_array_property_element<bool, bool & (c_matchmaking_progress_data_component::is_voting_option_veto_in_veto_countdown::*)(long)>(long, bool *) const
-//{
-//    mangled_ppc("??$try_get_voting_description_array_property_element@_N$1?is_voting_option_veto_in_veto_countdown@c_matchmaking_progress_data_component@@QBA_NJ@Z@c_matchmaking_progress_data_component@@QBA_NJPA_N@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::is_voting_option_veto_in_veto_countdown(long) const
-//{
-//    mangled_ppc("?is_voting_option_veto_in_veto_countdown@c_matchmaking_progress_data_component@@QBA_NJ@Z");
-//};
-
-//bool cui_try_get_array_property_element_by_out_pointer<class c_matchmaking_progress_data_component, long, long & (c_matchmaking_progress_data_component::get_voting_option_count::*)(void), bool & (c_matchmaking_progress_data_component::try_get_voting_result_array_property_element<long, long & (c_matchmaking_progress_data_component::get_voting_option_vote_count::*)(long)>::*)(long, long *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_array_property_element_by_out_pointer@Vc_matchmaking_progress_data_component@@J$1?get_voting_option_count@1@QBAJXZ$1??$try_get_voting_result_array_property_element@J$1?get_voting_option_vote_count@c_matchmaking_progress_data_component@@QBAJJ@Z@1@QBA_NJPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::try_get_voting_result_array_property_element<long, long & (c_matchmaking_progress_data_component::get_voting_option_vote_count::*)(long)>(long, long *) const
-//{
-//    mangled_ppc("??$try_get_voting_result_array_property_element@J$1?get_voting_option_vote_count@c_matchmaking_progress_data_component@@QBAJJ@Z@c_matchmaking_progress_data_component@@QBA_NJPAJ@Z");
-//};
-
-//bool cui_try_get_array_property_element_by_out_pointer<class c_matchmaking_progress_data_component, bool, long & (c_matchmaking_progress_data_component::get_voting_option_count::*)(void), bool & (c_matchmaking_progress_data_component::try_get_voting_description_array_property_element<bool, bool & (c_matchmaking_progress_data_component::is_voting_option_winning::*)(long)>::*)(long, bool *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_array_property_element_by_out_pointer@Vc_matchmaking_progress_data_component@@_N$1?get_voting_option_count@1@QBAJXZ$1??$try_get_voting_description_array_property_element@_N$1?is_voting_option_winning@c_matchmaking_progress_data_component@@QBA_NJ@Z@1@QBA_NJPA_N@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::try_get_voting_description_array_property_element<bool, bool & (c_matchmaking_progress_data_component::is_voting_option_winning::*)(long)>(long, bool *) const
-//{
-//    mangled_ppc("??$try_get_voting_description_array_property_element@_N$1?is_voting_option_winning@c_matchmaking_progress_data_component@@QBA_NJ@Z@c_matchmaking_progress_data_component@@QBA_NJPA_N@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::is_voting_option_winning(long) const
-//{
-//    mangled_ppc("?is_voting_option_winning@c_matchmaking_progress_data_component@@QBA_NJ@Z");
-//};
-
-//bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, long, bool & (c_matchmaking_progress_data_component::try_get_voting_result_scalar_property<long, long & (c_matchmaking_progress_data_component::get_voting_remaining_local_vote_count::*)(void)>::*)(long *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@J$1??$try_get_voting_result_scalar_property@J$1?get_voting_remaining_local_vote_count@c_matchmaking_progress_data_component@@QBAJXZ@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::try_get_voting_result_scalar_property<long, long & (c_matchmaking_progress_data_component::get_voting_remaining_local_vote_count::*)(void)>(long *) const
-//{
-//    mangled_ppc("??$try_get_voting_result_scalar_property@J$1?get_voting_remaining_local_vote_count@c_matchmaking_progress_data_component@@QBAJXZ@c_matchmaking_progress_data_component@@QBA_NPAJ@Z");
-//};
-
-//public: long c_matchmaking_progress_data_component::get_voting_remaining_local_vote_count(void) const
-//{
-//    mangled_ppc("?get_voting_remaining_local_vote_count@c_matchmaking_progress_data_component@@QBAJXZ");
-//};
-
-//bool cui_try_get_scalar_property_by_out_pointer<class c_matchmaking_progress_data_component, bool, bool & (c_matchmaking_progress_data_component::try_get_voting_description_scalar_property<bool, bool & (c_matchmaking_progress_data_component::is_voting_veto_enabled::*)(void)>::*)(bool *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@_N$1??$try_get_voting_description_scalar_property@_N$1?is_voting_veto_enabled@c_matchmaking_progress_data_component@@QBA_NXZ@1@QBA_NPA_N@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::try_get_voting_description_scalar_property<bool, bool & (c_matchmaking_progress_data_component::is_voting_veto_enabled::*)(void)>(bool *) const
-//{
-//    mangled_ppc("??$try_get_voting_description_scalar_property@_N$1?is_voting_veto_enabled@c_matchmaking_progress_data_component@@QBA_NXZ@c_matchmaking_progress_data_component@@QBA_NPA_N@Z");
-//};
-
-//public: bool c_matchmaking_progress_data_component::is_voting_veto_enabled(void) const
-//{
-//    mangled_ppc("?is_voting_veto_enabled@c_matchmaking_progress_data_component@@QBA_NXZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_matchmaking_progress_data_component, long, long & (c_matchmaking_progress_data_component::get_voting_countdown_warn_sound_seconds::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_matchmaking_progress_data_component@@J$1?get_voting_countdown_warn_sound_seconds@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: long c_matchmaking_progress_data_component::get_voting_countdown_warn_sound_seconds(void) const
-//{
-//    mangled_ppc("?get_voting_countdown_warn_sound_seconds@c_matchmaking_progress_data_component@@QBAJXZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_matchmaking_progress_data_component, long, void & (c_matchmaking_progress_data_component::set_voting_countdown_warn_sound_seconds::*)(long)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_matchmaking_progress_data_component@@J$1?set_voting_countdown_warn_sound_seconds@1@QAAXJ@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_matchmaking_progress_data_component::set_voting_countdown_warn_sound_seconds(long)
-//{
-//    mangled_ppc("?set_voting_countdown_warn_sound_seconds@c_matchmaking_progress_data_component@@QAAXJ@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_matchmaking_progress_data_component, long, long & (c_matchmaking_progress_data_component::get_game_start_countdown_warn_sound_seconds::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_matchmaking_progress_data_component@@J$1?get_game_start_countdown_warn_sound_seconds@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: long c_matchmaking_progress_data_component::get_game_start_countdown_warn_sound_seconds(void) const
-//{
-//    mangled_ppc("?get_game_start_countdown_warn_sound_seconds@c_matchmaking_progress_data_component@@QBAJXZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_matchmaking_progress_data_component, long, void & (c_matchmaking_progress_data_component::set_game_start_countdown_warn_sound_seconds::*)(long)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_matchmaking_progress_data_component@@J$1?set_game_start_countdown_warn_sound_seconds@1@QAAXJ@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_matchmaking_progress_data_component::set_game_start_countdown_warn_sound_seconds(long)
-//{
-//    mangled_ppc("?set_game_start_countdown_warn_sound_seconds@c_matchmaking_progress_data_component@@QAAXJ@Z");
-//};
-
-//public: c_matchmaking_progress_data_component::c_matchmaking_progress_data_component(class c_matchmaking_progress_data_component const &)
-//{
-//    mangled_ppc("??0c_matchmaking_progress_data_component@@QAA@ABV0@@Z");
-//};
-
-//public: c_enum<enum c_matchmaking_progress_data_component::e_filter_mode, char, 0, 3, struct s_default_enum_string_resolver>::c_enum<enum c_matchmaking_progress_data_component::e_filter_mode, char, 0, 3, struct s_default_enum_string_resolver>(void)
-//{
-//    mangled_ppc("??0?$c_enum@W4e_filter_mode@c_matchmaking_progress_data_component@@D$0A@$02Us_default_enum_string_resolver@@@@QAA@XZ");
-//};
-
-//public: c_enum<enum e_matchmaking_search_stage, char, 0, 2, struct s_default_enum_string_resolver>::c_enum<enum e_matchmaking_search_stage, char, 0, 2, struct s_default_enum_string_resolver>(void)
-//{
-//    mangled_ppc("??0?$c_enum@W4e_matchmaking_search_stage@@D$0A@$01Us_default_enum_string_resolver@@@@QAA@XZ");
-//};
-
-//public: c_enum<enum e_posse_formation, enum e_posse_formation, 0, 4, struct s_default_enum_string_resolver>::c_enum<enum e_posse_formation, enum e_posse_formation, 0, 4, struct s_default_enum_string_resolver>(void)
-//{
-//    mangled_ppc("??0?$c_enum@W4e_posse_formation@@W41@$0A@$03Us_default_enum_string_resolver@@@@QAA@XZ");
-//};
-
-//void cui_property_value_set<enum e_matchmaking_configuring_match_state, enum e_matchmaking_configuring_match_state, 0, 7, struct s_default_enum_string_resolver>(struct s_cui_property_value *, class c_enum_no_init<enum e_matchmaking_configuring_match_state, enum e_matchmaking_configuring_match_state, 0, 7, struct s_default_enum_string_resolver> const &)
-//{
-//    mangled_ppc("??$cui_property_value_set@W4e_matchmaking_configuring_match_state@@W41@$0A@$06Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum_no_init@W4e_matchmaking_configuring_match_state@@W41@$0A@$06Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//void cui_property_value_set<enum c_matchmaking_progress_data_component::e_filter_mode, char, 0, 3, struct s_default_enum_string_resolver>(struct s_cui_property_value *, class c_enum<enum c_matchmaking_progress_data_component::e_filter_mode, char, 0, 3, struct s_default_enum_string_resolver> const &)
-//{
-//    mangled_ppc("??$cui_property_value_set@W4e_filter_mode@c_matchmaking_progress_data_component@@D$0A@$02Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_filter_mode@c_matchmaking_progress_data_component@@D$0A@$02Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//bool cui_property_value_get<enum c_matchmaking_progress_data_component::e_filter_mode, char, 0, 3, struct s_default_enum_string_resolver>(struct s_cui_property_value const *, class c_enum<enum c_matchmaking_progress_data_component::e_filter_mode, char, 0, 3, struct s_default_enum_string_resolver> *)
-//{
-//    mangled_ppc("??$cui_property_value_get@W4e_filter_mode@c_matchmaking_progress_data_component@@D$0A@$02Us_default_enum_string_resolver@@@@YA_NPBUs_cui_property_value@@PAV?$c_enum@W4e_filter_mode@c_matchmaking_progress_data_component@@D$0A@$02Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//void cui_property_value_set<enum e_posse_formation, enum e_posse_formation, 0, 4, struct s_default_enum_string_resolver>(struct s_cui_property_value *, class c_enum<enum e_posse_formation, enum e_posse_formation, 0, 4, struct s_default_enum_string_resolver> const &)
-//{
-//    mangled_ppc("??$cui_property_value_set@W4e_posse_formation@@W41@$0A@$03Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_posse_formation@@W41@$0A@$03Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//void cui_property_value_set<enum e_matchmaking_search_stage, char, 0, 2, struct s_default_enum_string_resolver>(struct s_cui_property_value *, class c_enum<enum e_matchmaking_search_stage, char, 0, 2, struct s_default_enum_string_resolver> const &)
-//{
-//    mangled_ppc("??$cui_property_value_set@W4e_matchmaking_search_stage@@D$0A@$01Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_matchmaking_search_stage@@D$0A@$01Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//void cui_property_value_set<enum e_life_cycle_matchmaking_progress_type, char, 0, 6, struct s_default_enum_string_resolver>(struct s_cui_property_value *, class c_enum<enum e_life_cycle_matchmaking_progress_type, char, 0, 6, struct s_default_enum_string_resolver> const &)
-//{
-//    mangled_ppc("??$cui_property_value_set@W4e_life_cycle_matchmaking_progress_type@@D$0A@$05Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_life_cycle_matchmaking_progress_type@@D$0A@$05Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//public: enum c_matchmaking_progress_data_component::e_filter_mode c_enum_no_init<enum c_matchmaking_progress_data_component::e_filter_mode, char, 0, 3, struct s_default_enum_string_resolver>::operator enum c_matchmaking_progress_data_component::e_filter_mode(void) const
-//{
-//    mangled_ppc("??B?$c_enum_no_init@W4e_filter_mode@c_matchmaking_progress_data_component@@D$0A@$02Us_default_enum_string_resolver@@@@QBA?AW4e_filter_mode@c_matchmaking_progress_data_component@@XZ");
-//};
-
-//public: bool c_enum_no_init<enum c_matchmaking_progress_data_component::e_filter_mode, char, 0, 3, struct s_default_enum_string_resolver>::in_range(void) const
-//{
-//    mangled_ppc("?in_range@?$c_enum_no_init@W4e_filter_mode@c_matchmaking_progress_data_component@@D$0A@$02Us_default_enum_string_resolver@@@@QBA_NXZ");
-//};
-
-//public: enum e_life_cycle_matchmaking_progress_type c_enum_no_init<enum e_life_cycle_matchmaking_progress_type, char, 0, 6, struct s_default_enum_string_resolver>::operator enum e_life_cycle_matchmaking_progress_type(void) const
-//{
-//    mangled_ppc("??B?$c_enum_no_init@W4e_life_cycle_matchmaking_progress_type@@D$0A@$05Us_default_enum_string_resolver@@@@QBA?AW4e_life_cycle_matchmaking_progress_type@@XZ");
-//};
-
-//public: enum e_matchmaking_search_stage c_enum_no_init<enum e_matchmaking_search_stage, char, 0, 2, struct s_default_enum_string_resolver>::operator enum e_matchmaking_search_stage(void) const
-//{
-//    mangled_ppc("??B?$c_enum_no_init@W4e_matchmaking_search_stage@@D$0A@$01Us_default_enum_string_resolver@@@@QBA?AW4e_matchmaking_search_stage@@XZ");
-//};
-
-//void cui_property_value_set(struct s_cui_property_value *, unsigned char)
-//{
-//    mangled_ppc("?cui_property_value_set@@YAXPAUs_cui_property_value@@E@Z");
-//};
-
-//void g_filter_mode_enum_table::`dynamic atexit destructor'(void)
-//{
-//    mangled_ppc("??__Fg_filter_mode_enum_table@@YAXXZ");
-//};
-
-//void g_life_cycle_matchmaking_progress_type_enum_table::`dynamic atexit destructor'(void)
-//{
-//    mangled_ppc("??__Fg_life_cycle_matchmaking_progress_type_enum_table@@YAXXZ");
-//};
-
-//void g_matchmaking_search_stage_enum_table::`dynamic atexit destructor'(void)
-//{
-//    mangled_ppc("??__Fg_matchmaking_search_stage_enum_table@@YAXXZ");
-//};
-
-//void g_matchmaking_post_match_posse_formation_enum_table::`dynamic atexit destructor'(void)
-//{
-//    mangled_ppc("??__Fg_matchmaking_post_match_posse_formation_enum_table@@YAXXZ");
-//};
-
-//void g_matchmaking_search_stage_string_enum_table::`dynamic atexit destructor'(void)
-//{
-//    mangled_ppc("??__Fg_matchmaking_search_stage_string_enum_table@@YAXXZ");
-//};
-
-//void g_assembling_status_string_enum_table::`dynamic atexit destructor'(void)
-//{
-//    mangled_ppc("??__Fg_assembling_status_string_enum_table@@YAXXZ");
-//};
-
-//void g_searching_status_string_enum_table::`dynamic atexit destructor'(void)
-//{
-//    mangled_ppc("??__Fg_searching_status_string_enum_table@@YAXXZ");
-//};
-
-//void g_status_string_enum_table::`dynamic atexit destructor'(void)
-//{
-//    mangled_ppc("??__Fg_status_string_enum_table@@YAXXZ");
-//};
-
-//void g_configuring_state_enum_table::`dynamic atexit destructor'(void)
-//{
-//    mangled_ppc("??__Fg_configuring_state_enum_table@@YAXXZ");
-//};
-
+void c_matchmaking_progress_data_component::update_winning_voting_option_index(void)
+{
+    m_winning_voting_option_index = NONE;
+    if (get_voting_descriptions_valid() && get_voting_results_valid())
+    {
+        long option_count = get_voting_option_count();
+        long highest_votes = NONE;
+        for (long index = 0; index < option_count; index++)
+        {
+            long vote_count = get_voting_option_vote_count(index);
+            if (vote_count > highest_votes)
+            {
+                highest_votes = vote_count;
+                m_winning_voting_option_index = index;
+            }
+        }
+    }
+}
+
+#pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")

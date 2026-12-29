@@ -99,6 +99,19 @@ private:
     s_content_item_platform_handle m_platform_handle;
 };
 
+class c_ui_content_create_item_task :
+    public c_content_create_item_task
+{
+public:
+    c_ui_content_create_item_task(
+        s_content_item_mini_metadata const * mini_metadata,
+        c_static_wchar_string<128> const * display_name,
+        unsigned int maximum_size);
+
+private:
+    unsigned char m_create_task_data[0xF98 - sizeof(c_content_create_item_task)];
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

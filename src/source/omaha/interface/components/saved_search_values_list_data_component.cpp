@@ -1,8 +1,46 @@
 /* ---------- headers */
 
+#define __WRAPPED_ARRAYS_H_USE_FORWARD_SLASH__
 #include "omaha\interface\components\saved_search_values_list_data_component.h"
 
+#include "core\corelib\cseries\cseries_asserts.h"
+#include "core\corelib\cseries\cseries_events.h"
+#include "interfacelib\cui_global_enum_tables.h"
+#include "omaha\interface\c_controller.h"
+#include "omaha\interface\c_player_profile.h"
+#include "omaha\interface\components\file_browser_pipe_component.h"
+#include "omaha\interface\components\file_browser_remote_search_data.h"
+#include "omaha\interface\cui\cui_component_description.h"
+#include "omaha\interface\cui\cui_update_context.h"
+#include "omaha\interface\cui\properties\cui_bool_property.h"
+#include "omaha\interface\cui\properties\cui_component_ptr_property.h"
+#include "omaha\interface\cui\properties\cui_const_wchar_ptr_property.h"
+#include "omaha\interface\cui\properties\cui_long_property.h"
+#include "omaha\interface\cui\properties\cui_string_id_property.h"
+#include "omaha\main\levels.h"
+#include "omaha\networking\online\files\online_file_megalo_categories.h"
+#include "omaha\networking\online\files\online_file_search.h"
+#include "omaha\text\unicode.h"
+
+#include <stdlib.h>
+
+#pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+#undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface\\components\\saved_search_values_list_data_component.cpp"
+
 /* ---------- constants */
+
+enum
+{
+    k_saved_search_values_list_data_component_type_name = 0x00100128,
+    k_saved_search_values_list_data_component_category = 9,
+
+    k_max_campaign_map_count = 64,
+    k_max_multiplayer_map_count = 50,
+    k_max_firefight_map_count = 64,
+};
+
+extern bool levels_get_multiplayer_map_is_allowed(e_map_id map_id);
 
 /* ---------- definitions */
 
@@ -10,471 +48,628 @@
 
 /* ---------- globals */
 
+template<>
+s_cui_component_description const c_cui_class_component_description<c_saved_search_values_list_data_component>::g_instance =
+{
+    0,
+    k_saved_search_values_list_data_component_type_name,
+    k_saved_search_values_list_data_component_category,
+    cui_component_create<c_saved_search_values_list_data_component>,
+    cui_component_clone<c_saved_search_values_list_data_component>,
+    cui_component_destroy,
+};
+
+static c_cui_long_property_enum_table::s_entry const g_search_field_type_enum_entries[] =
+{
+    { c_saved_search_options_list_data_component::_field_file_type, NONE },
+    { c_saved_search_options_list_data_component::_field_game_engine_type, NONE },
+    { c_saved_search_options_list_data_component::_field_age, NONE },
+    { c_saved_search_options_list_data_component::_field_sort_criteria, NONE },
+    { c_saved_search_options_list_data_component::_field_map, NONE },
+    { c_saved_search_options_list_data_component::_field_author, NONE },
+    { c_saved_search_options_list_data_component::_field_tag, NONE },
+    { c_saved_search_options_list_data_component::_field_bookmark_author, NONE },
+    { c_saved_search_options_list_data_component::_field_megalo_category, NONE },
+};
+
+static c_cui_long_property_enum_table g_search_field_type_enum_table(
+    g_search_field_type_enum_entries,
+    NUMBEROF(g_search_field_type_enum_entries));
+
+static s_cui_object_property_table_entry g_saved_search_values_list_data_component_properties[] =
+{
+    {
+        { 0x000E01F0, _cui_property_type_long, 1, &g_controller_index_enum_table },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_saved_search_values_list_data_component,
+            c_saved_search_values_list_data_component::t_controller_index_enum,
+            &c_saved_search_values_list_data_component::get_driving_controller_index>,
+        cui_set_scalar_property_by_value<
+            c_saved_search_values_list_data_component,
+            c_saved_search_values_list_data_component::t_controller_index_enum,
+            &c_saved_search_values_list_data_component::set_driving_controller_index>
+    },
+    {
+        { 0x000E0568, _cui_property_type_component_ptr, 3, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_saved_search_values_list_data_component,
+            c_screen_pipe_component *,
+            &c_saved_search_values_list_data_component::get_pipe_component>,
+        cui_set_scalar_property_by_value<
+            c_saved_search_values_list_data_component,
+            c_screen_pipe_component *,
+            &c_saved_search_values_list_data_component::set_pipe_component>
+    },
+    {
+        { 0x000E0572, _cui_property_type_long, 1, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_saved_search_values_list_data_component,
+            long,
+            &c_saved_search_values_list_data_component::get_search_index>,
+        cui_set_scalar_property_by_value<
+            c_saved_search_values_list_data_component,
+            long,
+            &c_saved_search_values_list_data_component::set_search_index>
+    },
+    {
+        { 0x000E01B3, _cui_property_type_long, 3, &g_search_field_type_enum_table },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_saved_search_values_list_data_component,
+            c_saved_search_values_list_data_component::t_search_field_enum,
+            &c_saved_search_values_list_data_component::get_search_field>,
+        cui_set_scalar_property_by_value<
+            c_saved_search_values_list_data_component,
+            c_saved_search_values_list_data_component::t_search_field_enum,
+            &c_saved_search_values_list_data_component::set_search_field>
+    },
+    {
+        { 0x000E0684, _cui_property_type_bool, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_saved_search_values_list_data_component,
+            bool,
+            &c_saved_search_values_list_data_component::get_visible>,
+        0
+    },
+    {
+        { 0x000E032F, _cui_property_type_long, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_saved_search_values_list_data_component,
+            long,
+            &c_saved_search_values_list_data_component::get_item_count>,
+        0
+    },
+    {
+        { 0x000E036B, _cui_property_type_const_wchar_ptr, 2, 0 },
+        cui_object_component_get_property_element_count<
+            c_saved_search_values_list_data_component,
+            &c_saved_search_values_list_data_component::get_item_count>,
+        cui_get_array_property_element_by_return_value<
+            c_saved_search_values_list_data_component,
+            wchar_t const *,
+            &c_saved_search_values_list_data_component::get_item_count,
+            &c_saved_search_values_list_data_component::get_item_name>,
+        0
+    },
+    {
+        { 0x000E03A3, _cui_property_type_string_id, 2, 0 },
+        cui_object_component_get_property_element_count<
+            c_saved_search_values_list_data_component,
+            &c_saved_search_values_list_data_component::get_item_count>,
+        cui_get_array_property_element_by_return_value<
+            c_saved_search_values_list_data_component,
+            c_cui_string_id,
+            &c_saved_search_values_list_data_component::get_item_count,
+            &c_saved_search_values_list_data_component::get_item_value>,
+        0
+    },
+    {
+        { 0x000E02E7, _cui_property_type_long, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_saved_search_values_list_data_component,
+            long,
+            &c_saved_search_values_list_data_component::get_initial_item_index>,
+        0
+    },
+    {
+        { 0x000E02E9, _cui_property_type_const_wchar_ptr, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_saved_search_values_list_data_component,
+            wchar_t const *,
+            &c_saved_search_values_list_data_component::get_initial_item_text>,
+        0
+    },
+    {
+        { 0x000E047A, _cui_property_type_long, 2, 0 },
+        0,
+        cui_try_get_scalar_property_by_out_reference<
+            c_saved_search_values_list_data_component,
+            long,
+            &c_saved_search_values_list_data_component::get_overridden_item_index>,
+        0
+    },
+    {
+        { 0x000E01EB, _cui_property_type_const_wchar_ptr, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_saved_search_values_list_data_component,
+            wchar_t const *,
+            &c_saved_search_values_list_data_component::get_display_item_text>,
+        0
+    },
+};
+
+c_cui_object_property_table c_cui_class_property_table<c_saved_search_values_list_data_component>::g_instance(
+    g_saved_search_values_list_data_component_properties,
+    NUMBEROF(g_saved_search_values_list_data_component_properties));
+
 /* ---------- public code */
+
+c_saved_search_values_list_data_component::c_saved_search_values_list_data_component(void) :
+    c_cui_object_component(
+        c_cui_class_component_description<c_saved_search_values_list_data_component>::get(),
+        c_cui_class_property_table<c_saved_search_values_list_data_component>::get_instance()),
+    m_driving_controller_index(NONE),
+    m_search_index(NONE),
+    m_items(),
+    m_initial_item_index(NONE),
+    m_overridden_item_index(NONE),
+    m_initial_item_text(),
+    m_display_item_text(),
+    m_last_game_engine_type(0),
+    m_pipe_component(0),
+    m_search_field(c_saved_search_options_list_data_component::k_field_count),
+    m_last_search_field(c_saved_search_options_list_data_component::k_field_count)
+{
+}
+
+c_saved_search_values_list_data_component::c_saved_search_values_list_data_component(c_saved_search_values_list_data_component const & other) :
+    c_cui_object_component(other),
+    m_driving_controller_index(other.m_driving_controller_index),
+    m_search_index(other.m_search_index),
+    m_items(),
+    m_initial_item_index(other.m_initial_item_index),
+    m_initial_item_text(),
+    m_display_item_text(),
+    m_pipe_component(other.m_pipe_component),
+    m_search_field(other.m_search_field),
+    m_last_search_field(other.m_last_search_field)
+{
+    m_items = other.m_items;
+}
+
+c_saved_search_values_list_data_component::t_controller_index_enum c_saved_search_values_list_data_component::get_driving_controller_index(void) const
+{
+    return t_controller_index_enum(static_cast<e_controller_index>(m_driving_controller_index));
+}
+
+void c_saved_search_values_list_data_component::set_driving_controller_index(t_controller_index_enum controller_index)
+{
+    m_driving_controller_index = controller_index;
+}
+
+c_screen_pipe_component * c_saved_search_values_list_data_component::get_pipe_component(void) const
+{
+    return m_pipe_component;
+}
+
+void c_saved_search_values_list_data_component::set_pipe_component(c_screen_pipe_component * pipe_component)
+{
+    m_pipe_component = cui_dynamic_cast<c_file_browser_pipe_component *>(pipe_component);
+}
+
+long c_saved_search_values_list_data_component::get_search_index(void) const
+{
+    return m_search_index;
+}
+
+void c_saved_search_values_list_data_component::set_search_index(long search_index)
+{
+    m_search_index = search_index;
+}
+
+c_saved_search_values_list_data_component::t_search_field_enum c_saved_search_values_list_data_component::get_search_field(void) const
+{
+    return t_search_field_enum(static_cast<c_saved_search_options_list_data_component::e_field>(m_search_field));
+}
+
+void c_saved_search_values_list_data_component::set_search_field(t_search_field_enum search_field)
+{
+    m_search_field = search_field;
+}
+
+bool c_saved_search_values_list_data_component::get_visible(void) const
+{
+    return m_items.count() > 0;
+}
+
+long c_saved_search_values_list_data_component::get_item_count(void) const
+{
+    return m_items.count();
+}
+
+wchar_t const * c_saved_search_values_list_data_component::get_item_name(long item_index) const
+{
+    return m_items[item_index].name.get_string();
+}
+
+c_cui_string_id c_saved_search_values_list_data_component::get_item_value(long item_index) const
+{
+    return c_cui_string_id(m_items[item_index].value);
+}
+
+long c_saved_search_values_list_data_component::get_initial_item_index(void) const
+{
+    return m_initial_item_index;
+}
+
+wchar_t const * c_saved_search_values_list_data_component::get_initial_item_text(void) const
+{
+    return m_initial_item_text.get_string();
+}
+
+bool c_saved_search_values_list_data_component::get_overridden_item_index(long & out_index) const
+{
+    bool result = false;
+    if (m_overridden_item_index != NONE)
+    {
+        out_index = m_overridden_item_index;
+        result = true;
+    }
+    return result;
+}
+
+wchar_t const * c_saved_search_values_list_data_component::get_display_item_text(void) const
+{
+    return m_display_item_text.get_string();
+}
 
 /* ---------- private code */
 
-/* ---------- reverse engineering */
-
-// private: static long const c_saved_search_values_list_data_component::k_max_item_count; // "?k_max_item_count@c_saved_search_values_list_data_component@@0JB"
-// public: static long const s_static_array<struct c_saved_search_values_list_data_component::s_item, 178>::k_element_count; // "?k_element_count@?$s_static_array@Us_item@c_saved_search_values_list_data_component@@$0LC@@@2JB"
-// private: static struct s_cui_component_description const c_cui_class_component_description<class c_saved_search_values_list_data_component>::g_instance; // "?g_instance@?$c_cui_class_component_description@Vc_saved_search_values_list_data_component@@@@0Us_cui_component_description@@B"
-// private: static class c_cui_object_property_table c_cui_class_property_table<class c_saved_search_values_list_data_component>::g_instance; // "?g_instance@?$c_cui_class_property_table@Vc_saved_search_values_list_data_component@@@@0Vc_cui_object_property_table@@A"
-
-// public: c_saved_search_values_list_data_component::c_saved_search_values_list_data_component(void);
-// merged_84B7CEE0;
-// public: virtual c_saved_search_values_list_data_component::~c_saved_search_values_list_data_component(void);
-// public: c_saved_search_values_list_data_component::c_saved_search_values_list_data_component(class c_saved_search_values_list_data_component const &);
-// protected: virtual void c_saved_search_values_list_data_component::do_update(class c_cui_update_context *);
-// private: void c_saved_search_values_list_data_component::update_items(class c_cui_update_context *);
-// private: void c_saved_search_values_list_data_component::clear_items(void);
-// private: void c_saved_search_values_list_data_component::add_item(long, long, class c_cui_update_context *);
-// private: void c_saved_search_values_list_data_component::add_item(long, wchar_t const *);
-// private: void c_saved_search_values_list_data_component::populate_items_from_campaign_maps(enum e_campaign_id);
-// private: void c_saved_search_values_list_data_component::populate_items_from_multiplayer_maps(void);
-// private: void c_saved_search_values_list_data_component::populate_items_from_firefight_maps(void);
-// private: static int c_saved_search_values_list_data_component::campaign_map_item_sort_proc(void const *, void const *);
-// private: static int c_saved_search_values_list_data_component::multiplayer_map_item_sort_proc(void const *, void const *);
-// public: c_static_sized_dynamic_array<struct c_saved_search_values_list_data_component::s_item, 178>::c_static_sized_dynamic_array<struct c_saved_search_values_list_data_component::s_item, 178>(void);
-// public: void c_static_sized_dynamic_array<struct c_saved_search_values_list_data_component::s_item, 178>::clear(void);
-// public: bool c_static_sized_dynamic_array<struct c_saved_search_values_list_data_component::s_item, 178>::full(void) const;
-// public: long c_static_sized_dynamic_array<struct c_saved_search_values_list_data_component::s_item, 178>::count(void) const;
-// public: struct c_saved_search_values_list_data_component::s_item & c_resizeable_array_operator_interface<class c_static_sized_dynamic_array<struct c_saved_search_values_list_data_component::s_item, 178>, struct c_saved_search_values_list_data_component::s_item>::add_element(void);
-// public: struct c_saved_search_values_list_data_component::s_item & c_array_operator_interface<class c_static_sized_dynamic_array<struct c_saved_search_values_list_data_component::s_item, 178>, struct c_saved_search_values_list_data_component::s_item>::operator[](long);
-// public: static class c_cui_object_property_table * c_cui_class_property_table<class c_saved_search_values_list_data_component>::get_instance(void);
-// public: s_static_array<struct c_saved_search_values_list_data_component::s_item, 178>::s_static_array<struct c_saved_search_values_list_data_component::s_item, 178>(void);
-// public: c_saved_search_values_list_data_component::s_item::s_item(void);
-// public: struct c_saved_search_values_list_data_component::s_item * c_static_sized_dynamic_array<struct c_saved_search_values_list_data_component::s_item, 178>::begin(void);
-// public: void c_static_sized_dynamic_array<struct c_saved_search_values_list_data_component::s_item, 178>::resize(long);
-// public: long c_resizeable_array_operator_interface<class c_static_sized_dynamic_array<struct c_saved_search_values_list_data_component::s_item, 178>, struct c_saved_search_values_list_data_component::s_item>::new_element_index(void);
-// public: struct c_saved_search_values_list_data_component::s_item * c_array_operator_interface<class c_static_sized_dynamic_array<struct c_saved_search_values_list_data_component::s_item, 178>, struct c_saved_search_values_list_data_component::s_item>::get_element(long);
-// public: bool c_array_operator_interface<class c_static_sized_dynamic_array<struct c_saved_search_values_list_data_component::s_item, 178>, struct c_saved_search_values_list_data_component::s_item>::valid_index(long) const;
-// public: class c_static_sized_dynamic_array<struct c_saved_search_values_list_data_component::s_item, 178> * c_recursive_template_pattern<class c_static_sized_dynamic_array<struct c_saved_search_values_list_data_component::s_item, 178> >::get_super_class(void);
-// public: static long s_static_array<struct c_saved_search_values_list_data_component::s_item, 178>::get_count(void);
-// public: long c_static_sized_dynamic_array<struct c_saved_search_values_list_data_component::s_item, 178>::new_element_index(void);
-// private: class c_static_sized_dynamic_array<struct c_saved_search_values_list_data_component::s_item, 178> * c_resizeable_array_operator_interface<class c_static_sized_dynamic_array<struct c_saved_search_values_list_data_component::s_item, 178>, struct c_saved_search_values_list_data_component::s_item>::get_super_class(void);
-// public: struct c_saved_search_values_list_data_component::s_item * c_array_operator_interface<class c_static_sized_dynamic_array<struct c_saved_search_values_list_data_component::s_item, 178>, struct c_saved_search_values_list_data_component::s_item>::begin(void);
-// public: long c_array_operator_interface<class c_static_sized_dynamic_array<struct c_saved_search_values_list_data_component::s_item, 178>, struct c_saved_search_values_list_data_component::s_item>::count(void) const;
-// public: class c_static_sized_dynamic_array<struct c_saved_search_values_list_data_component::s_item, 178> const * c_recursive_template_pattern<class c_static_sized_dynamic_array<struct c_saved_search_values_list_data_component::s_item, 178> >::get_super_class(void) const;
-// public: struct c_saved_search_values_list_data_component::s_item * s_static_array<struct c_saved_search_values_list_data_component::s_item, 178>::begin(void);
-// class c_cui_component * cui_component_create<class c_saved_search_values_list_data_component>(void);
-// class c_cui_component * cui_component_clone<class c_saved_search_values_list_data_component>(class c_cui_component const *);
-// ??$cui_get_scalar_property_by_return_value@Vc_saved_search_values_list_data_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?get_driving_controller_index@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// public: class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver> c_saved_search_values_list_data_component::get_driving_controller_index(void) const;
-// bool cui_set_scalar_property_by_value<class c_saved_search_values_list_data_component, class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>, void & (c_saved_search_values_list_data_component::set_driving_controller_index::*)(class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>)>(void *, long, struct s_cui_property_value const *);
-// public: void c_saved_search_values_list_data_component::set_driving_controller_index(class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>);
-// bool cui_get_scalar_property_by_return_value<class c_saved_search_values_list_data_component, class c_screen_pipe_component *, class c_screen_pipe_component *& (c_saved_search_values_list_data_component::get_pipe_component::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: class c_screen_pipe_component * c_saved_search_values_list_data_component::get_pipe_component(void) const;
-// bool cui_set_scalar_property_by_value<class c_saved_search_values_list_data_component, class c_screen_pipe_component *, void & (c_saved_search_values_list_data_component::set_pipe_component::*)(class c_screen_pipe_component *)>(void *, long, struct s_cui_property_value const *);
-// public: void c_saved_search_values_list_data_component::set_pipe_component(class c_screen_pipe_component *);
-// bool cui_get_scalar_property_by_return_value<class c_saved_search_values_list_data_component, long, long & (c_saved_search_values_list_data_component::get_search_index::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: long c_saved_search_values_list_data_component::get_search_index(void) const;
-// bool cui_set_scalar_property_by_value<class c_saved_search_values_list_data_component, long, void & (c_saved_search_values_list_data_component::set_search_index::*)(long)>(void *, long, struct s_cui_property_value const *);
-// public: void c_saved_search_values_list_data_component::set_search_index(long);
-// ??$cui_get_scalar_property_by_return_value@Vc_saved_search_values_list_data_component@@V?$c_enum@W4e_field@c_saved_search_options_list_data_component@@E$0A@$08Us_default_enum_string_resolver@@@@$1?get_search_field@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// public: class c_enum<enum c_saved_search_options_list_data_component::e_field, unsigned char, 0, 9, struct s_default_enum_string_resolver> c_saved_search_values_list_data_component::get_search_field(void) const;
-// bool cui_set_scalar_property_by_value<class c_saved_search_values_list_data_component, class c_enum<enum c_saved_search_options_list_data_component::e_field, unsigned char, 0, 9, struct s_default_enum_string_resolver>, void & (c_saved_search_values_list_data_component::set_search_field::*)(class c_enum<enum c_saved_search_options_list_data_component::e_field, unsigned char, 0, 9, struct s_default_enum_string_resolver>)>(void *, long, struct s_cui_property_value const *);
-// public: void c_saved_search_values_list_data_component::set_search_field(class c_enum<enum c_saved_search_options_list_data_component::e_field, unsigned char, 0, 9, struct s_default_enum_string_resolver>);
-// bool cui_get_scalar_property_by_return_value<class c_saved_search_values_list_data_component, bool, bool & (c_saved_search_values_list_data_component::get_visible::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_saved_search_values_list_data_component::get_visible(void) const;
-// bool cui_get_scalar_property_by_return_value<class c_saved_search_values_list_data_component, long, long & (c_saved_search_values_list_data_component::get_item_count::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: long c_saved_search_values_list_data_component::get_item_count(void) const;
-// long cui_object_component_get_property_element_count<class c_saved_search_values_list_data_component, long & (c_saved_search_values_list_data_component::get_item_count::*)(void)>(void const *);
-// bool cui_get_array_property_element_by_return_value<class c_saved_search_values_list_data_component, wchar_t const *, long & (c_saved_search_values_list_data_component::get_item_count::*)(void), wchar_t const *& (c_saved_search_values_list_data_component::get_item_name::*)(long)>(void const *, long, struct s_cui_property_value *);
-// public: wchar_t const * c_saved_search_values_list_data_component::get_item_name(long) const;
-// public: struct c_saved_search_values_list_data_component::s_item const & c_array_operator_interface<class c_static_sized_dynamic_array<struct c_saved_search_values_list_data_component::s_item, 178>, struct c_saved_search_values_list_data_component::s_item>::operator[](long) const;
-// public: struct c_saved_search_values_list_data_component::s_item const * c_static_sized_dynamic_array<struct c_saved_search_values_list_data_component::s_item, 178>::begin(void) const;
-// public: struct c_saved_search_values_list_data_component::s_item const * s_static_array<struct c_saved_search_values_list_data_component::s_item, 178>::begin(void) const;
-// ??$cui_get_array_property_element_by_return_value@Vc_saved_search_values_list_data_component@@Vc_cui_string_id@@$1?get_item_count@1@QBAJXZ$1?get_item_value@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// public: class c_cui_string_id c_saved_search_values_list_data_component::get_item_value(long) const;
-// bool cui_get_scalar_property_by_return_value<class c_saved_search_values_list_data_component, long, long & (c_saved_search_values_list_data_component::get_initial_item_index::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: long c_saved_search_values_list_data_component::get_initial_item_index(void) const;
-// bool cui_get_scalar_property_by_return_value<class c_saved_search_values_list_data_component, wchar_t const *, wchar_t const *& (c_saved_search_values_list_data_component::get_initial_item_text::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: wchar_t const * c_saved_search_values_list_data_component::get_initial_item_text(void) const;
-// bool cui_try_get_scalar_property_by_out_reference<class c_saved_search_values_list_data_component, long, bool & (c_saved_search_values_list_data_component::get_overridden_item_index::*)(long &)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_saved_search_values_list_data_component::get_overridden_item_index(long &) const;
-// bool cui_get_scalar_property_by_return_value<class c_saved_search_values_list_data_component, wchar_t const *, wchar_t const *& (c_saved_search_values_list_data_component::get_display_item_text::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: wchar_t const * c_saved_search_values_list_data_component::get_display_item_text(void) const;
-// public: static bool s_static_array<struct c_saved_search_values_list_data_component::s_item, 178>::valid<long>(long);
-// void g_search_field_type_enum_table::`dynamic atexit destructor'(void);
-
-//public: c_saved_search_values_list_data_component::c_saved_search_values_list_data_component(void)
-//{
-//    mangled_ppc("??0c_saved_search_values_list_data_component@@QAA@XZ");
-//};
-
-//merged_84B7CEE0
-//{
-//    mangled_ppc("merged_84B7CEE0");
-//};
-
-//public: virtual c_saved_search_values_list_data_component::~c_saved_search_values_list_data_component(void)
-//{
-//    mangled_ppc("??1c_saved_search_values_list_data_component@@UAA@XZ");
-//};
-
-//public: c_saved_search_values_list_data_component::c_saved_search_values_list_data_component(class c_saved_search_values_list_data_component const &)
-//{
-//    mangled_ppc("??0c_saved_search_values_list_data_component@@QAA@ABV0@@Z");
-//};
-
-//protected: virtual void c_saved_search_values_list_data_component::do_update(class c_cui_update_context *)
-//{
-//    mangled_ppc("?do_update@c_saved_search_values_list_data_component@@MAAXPAVc_cui_update_context@@@Z");
-//};
-
-//private: void c_saved_search_values_list_data_component::update_items(class c_cui_update_context *)
-//{
-//    mangled_ppc("?update_items@c_saved_search_values_list_data_component@@AAAXPAVc_cui_update_context@@@Z");
-//};
-
-//private: void c_saved_search_values_list_data_component::clear_items(void)
-//{
-//    mangled_ppc("?clear_items@c_saved_search_values_list_data_component@@AAAXXZ");
-//};
-
-//private: void c_saved_search_values_list_data_component::add_item(long, long, class c_cui_update_context *)
-//{
-//    mangled_ppc("?add_item@c_saved_search_values_list_data_component@@AAAXJJPAVc_cui_update_context@@@Z");
-//};
-
-//private: void c_saved_search_values_list_data_component::add_item(long, wchar_t const *)
-//{
-//    mangled_ppc("?add_item@c_saved_search_values_list_data_component@@AAAXJPB_W@Z");
-//};
-
-//private: void c_saved_search_values_list_data_component::populate_items_from_campaign_maps(enum e_campaign_id)
-//{
-//    mangled_ppc("?populate_items_from_campaign_maps@c_saved_search_values_list_data_component@@AAAXW4e_campaign_id@@@Z");
-//};
-
-//private: void c_saved_search_values_list_data_component::populate_items_from_multiplayer_maps(void)
-//{
-//    mangled_ppc("?populate_items_from_multiplayer_maps@c_saved_search_values_list_data_component@@AAAXXZ");
-//};
-
-//private: void c_saved_search_values_list_data_component::populate_items_from_firefight_maps(void)
-//{
-//    mangled_ppc("?populate_items_from_firefight_maps@c_saved_search_values_list_data_component@@AAAXXZ");
-//};
-
-//private: static int c_saved_search_values_list_data_component::campaign_map_item_sort_proc(void const *, void const *)
-//{
-//    mangled_ppc("?campaign_map_item_sort_proc@c_saved_search_values_list_data_component@@CAHPBX0@Z");
-//};
-
-//private: static int c_saved_search_values_list_data_component::multiplayer_map_item_sort_proc(void const *, void const *)
-//{
-//    mangled_ppc("?multiplayer_map_item_sort_proc@c_saved_search_values_list_data_component@@CAHPBX0@Z");
-//};
-
-//public: c_static_sized_dynamic_array<struct c_saved_search_values_list_data_component::s_item, 178>::c_static_sized_dynamic_array<struct c_saved_search_values_list_data_component::s_item, 178>(void)
-//{
-//    mangled_ppc("??0?$c_static_sized_dynamic_array@Us_item@c_saved_search_values_list_data_component@@$0LC@@@QAA@XZ");
-//};
-
-//public: void c_static_sized_dynamic_array<struct c_saved_search_values_list_data_component::s_item, 178>::clear(void)
-//{
-//    mangled_ppc("?clear@?$c_static_sized_dynamic_array@Us_item@c_saved_search_values_list_data_component@@$0LC@@@QAAXXZ");
-//};
-
-//public: bool c_static_sized_dynamic_array<struct c_saved_search_values_list_data_component::s_item, 178>::full(void) const
-//{
-//    mangled_ppc("?full@?$c_static_sized_dynamic_array@Us_item@c_saved_search_values_list_data_component@@$0LC@@@QBA_NXZ");
-//};
-
-//public: long c_static_sized_dynamic_array<struct c_saved_search_values_list_data_component::s_item, 178>::count(void) const
-//{
-//    mangled_ppc("?count@?$c_static_sized_dynamic_array@Us_item@c_saved_search_values_list_data_component@@$0LC@@@QBAJXZ");
-//};
-
-//public: struct c_saved_search_values_list_data_component::s_item & c_resizeable_array_operator_interface<class c_static_sized_dynamic_array<struct c_saved_search_values_list_data_component::s_item, 178>, struct c_saved_search_values_list_data_component::s_item>::add_element(void)
-//{
-//    mangled_ppc("?add_element@?$c_resizeable_array_operator_interface@V?$c_static_sized_dynamic_array@Us_item@c_saved_search_values_list_data_component@@$0LC@@@Us_item@c_saved_search_values_list_data_component@@@@QAAAAUs_item@c_saved_search_values_list_data_component@@XZ");
-//};
-
-//public: struct c_saved_search_values_list_data_component::s_item & c_array_operator_interface<class c_static_sized_dynamic_array<struct c_saved_search_values_list_data_component::s_item, 178>, struct c_saved_search_values_list_data_component::s_item>::operator[](long)
-//{
-//    mangled_ppc("??A?$c_array_operator_interface@V?$c_static_sized_dynamic_array@Us_item@c_saved_search_values_list_data_component@@$0LC@@@Us_item@c_saved_search_values_list_data_component@@@@QAAAAUs_item@c_saved_search_values_list_data_component@@J@Z");
-//};
-
-//public: static class c_cui_object_property_table * c_cui_class_property_table<class c_saved_search_values_list_data_component>::get_instance(void)
-//{
-//    mangled_ppc("?get_instance@?$c_cui_class_property_table@Vc_saved_search_values_list_data_component@@@@SAPAVc_cui_object_property_table@@XZ");
-//};
-
-//public: s_static_array<struct c_saved_search_values_list_data_component::s_item, 178>::s_static_array<struct c_saved_search_values_list_data_component::s_item, 178>(void)
-//{
-//    mangled_ppc("??0?$s_static_array@Us_item@c_saved_search_values_list_data_component@@$0LC@@@QAA@XZ");
-//};
-
-//public: c_saved_search_values_list_data_component::s_item::s_item(void)
-//{
-//    mangled_ppc("??0s_item@c_saved_search_values_list_data_component@@QAA@XZ");
-//};
-
-//public: struct c_saved_search_values_list_data_component::s_item * c_static_sized_dynamic_array<struct c_saved_search_values_list_data_component::s_item, 178>::begin(void)
-//{
-//    mangled_ppc("?begin@?$c_static_sized_dynamic_array@Us_item@c_saved_search_values_list_data_component@@$0LC@@@QAAPAUs_item@c_saved_search_values_list_data_component@@XZ");
-//};
-
-//public: void c_static_sized_dynamic_array<struct c_saved_search_values_list_data_component::s_item, 178>::resize(long)
-//{
-//    mangled_ppc("?resize@?$c_static_sized_dynamic_array@Us_item@c_saved_search_values_list_data_component@@$0LC@@@QAAXJ@Z");
-//};
-
-//public: long c_resizeable_array_operator_interface<class c_static_sized_dynamic_array<struct c_saved_search_values_list_data_component::s_item, 178>, struct c_saved_search_values_list_data_component::s_item>::new_element_index(void)
-//{
-//    mangled_ppc("?new_element_index@?$c_resizeable_array_operator_interface@V?$c_static_sized_dynamic_array@Us_item@c_saved_search_values_list_data_component@@$0LC@@@Us_item@c_saved_search_values_list_data_component@@@@QAAJXZ");
-//};
-
-//public: struct c_saved_search_values_list_data_component::s_item * c_array_operator_interface<class c_static_sized_dynamic_array<struct c_saved_search_values_list_data_component::s_item, 178>, struct c_saved_search_values_list_data_component::s_item>::get_element(long)
-//{
-//    mangled_ppc("?get_element@?$c_array_operator_interface@V?$c_static_sized_dynamic_array@Us_item@c_saved_search_values_list_data_component@@$0LC@@@Us_item@c_saved_search_values_list_data_component@@@@QAAPAUs_item@c_saved_search_values_list_data_component@@J@Z");
-//};
-
-//public: bool c_array_operator_interface<class c_static_sized_dynamic_array<struct c_saved_search_values_list_data_component::s_item, 178>, struct c_saved_search_values_list_data_component::s_item>::valid_index(long) const
-//{
-//    mangled_ppc("?valid_index@?$c_array_operator_interface@V?$c_static_sized_dynamic_array@Us_item@c_saved_search_values_list_data_component@@$0LC@@@Us_item@c_saved_search_values_list_data_component@@@@QBA_NJ@Z");
-//};
-
-//public: class c_static_sized_dynamic_array<struct c_saved_search_values_list_data_component::s_item, 178> * c_recursive_template_pattern<class c_static_sized_dynamic_array<struct c_saved_search_values_list_data_component::s_item, 178> >::get_super_class(void)
-//{
-//    mangled_ppc("?get_super_class@?$c_recursive_template_pattern@V?$c_static_sized_dynamic_array@Us_item@c_saved_search_values_list_data_component@@$0LC@@@@@QAAPAV?$c_static_sized_dynamic_array@Us_item@c_saved_search_values_list_data_component@@$0LC@@@XZ");
-//};
-
-//public: static long s_static_array<struct c_saved_search_values_list_data_component::s_item, 178>::get_count(void)
-//{
-//    mangled_ppc("?get_count@?$s_static_array@Us_item@c_saved_search_values_list_data_component@@$0LC@@@SAJXZ");
-//};
-
-//public: long c_static_sized_dynamic_array<struct c_saved_search_values_list_data_component::s_item, 178>::new_element_index(void)
-//{
-//    mangled_ppc("?new_element_index@?$c_static_sized_dynamic_array@Us_item@c_saved_search_values_list_data_component@@$0LC@@@QAAJXZ");
-//};
-
-//private: class c_static_sized_dynamic_array<struct c_saved_search_values_list_data_component::s_item, 178> * c_resizeable_array_operator_interface<class c_static_sized_dynamic_array<struct c_saved_search_values_list_data_component::s_item, 178>, struct c_saved_search_values_list_data_component::s_item>::get_super_class(void)
-//{
-//    mangled_ppc("?get_super_class@?$c_resizeable_array_operator_interface@V?$c_static_sized_dynamic_array@Us_item@c_saved_search_values_list_data_component@@$0LC@@@Us_item@c_saved_search_values_list_data_component@@@@AAAPAV?$c_static_sized_dynamic_array@Us_item@c_saved_search_values_list_data_component@@$0LC@@@XZ");
-//};
-
-//public: struct c_saved_search_values_list_data_component::s_item * c_array_operator_interface<class c_static_sized_dynamic_array<struct c_saved_search_values_list_data_component::s_item, 178>, struct c_saved_search_values_list_data_component::s_item>::begin(void)
-//{
-//    mangled_ppc("?begin@?$c_array_operator_interface@V?$c_static_sized_dynamic_array@Us_item@c_saved_search_values_list_data_component@@$0LC@@@Us_item@c_saved_search_values_list_data_component@@@@QAAPAUs_item@c_saved_search_values_list_data_component@@XZ");
-//};
-
-//public: long c_array_operator_interface<class c_static_sized_dynamic_array<struct c_saved_search_values_list_data_component::s_item, 178>, struct c_saved_search_values_list_data_component::s_item>::count(void) const
-//{
-//    mangled_ppc("?count@?$c_array_operator_interface@V?$c_static_sized_dynamic_array@Us_item@c_saved_search_values_list_data_component@@$0LC@@@Us_item@c_saved_search_values_list_data_component@@@@QBAJXZ");
-//};
-
-//public: class c_static_sized_dynamic_array<struct c_saved_search_values_list_data_component::s_item, 178> const * c_recursive_template_pattern<class c_static_sized_dynamic_array<struct c_saved_search_values_list_data_component::s_item, 178> >::get_super_class(void) const
-//{
-//    mangled_ppc("?get_super_class@?$c_recursive_template_pattern@V?$c_static_sized_dynamic_array@Us_item@c_saved_search_values_list_data_component@@$0LC@@@@@QBAPBV?$c_static_sized_dynamic_array@Us_item@c_saved_search_values_list_data_component@@$0LC@@@XZ");
-//};
-
-//public: struct c_saved_search_values_list_data_component::s_item * s_static_array<struct c_saved_search_values_list_data_component::s_item, 178>::begin(void)
-//{
-//    mangled_ppc("?begin@?$s_static_array@Us_item@c_saved_search_values_list_data_component@@$0LC@@@QAAPAUs_item@c_saved_search_values_list_data_component@@XZ");
-//};
-
-//class c_cui_component * cui_component_create<class c_saved_search_values_list_data_component>(void)
-//{
-//    mangled_ppc("??$cui_component_create@Vc_saved_search_values_list_data_component@@@@YAPAVc_cui_component@@XZ");
-//};
-
-//class c_cui_component * cui_component_clone<class c_saved_search_values_list_data_component>(class c_cui_component const *)
-//{
-//    mangled_ppc("??$cui_component_clone@Vc_saved_search_values_list_data_component@@@@YAPAVc_cui_component@@PBV0@@Z");
-//};
-
-//??$cui_get_scalar_property_by_return_value@Vc_saved_search_values_list_data_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?get_driving_controller_index@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_saved_search_values_list_data_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?get_driving_controller_index@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver> c_saved_search_values_list_data_component::get_driving_controller_index(void) const
-//{
-//    mangled_ppc("?get_driving_controller_index@c_saved_search_values_list_data_component@@QBA?AV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@XZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_saved_search_values_list_data_component, class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>, void & (c_saved_search_values_list_data_component::set_driving_controller_index::*)(class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_saved_search_values_list_data_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?set_driving_controller_index@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_saved_search_values_list_data_component::set_driving_controller_index(class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>)
-//{
-//    mangled_ppc("?set_driving_controller_index@c_saved_search_values_list_data_component@@QAAXV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_saved_search_values_list_data_component, class c_screen_pipe_component *, class c_screen_pipe_component *& (c_saved_search_values_list_data_component::get_pipe_component::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_saved_search_values_list_data_component@@PAVc_screen_pipe_component@@$1?get_pipe_component@1@QBAPAV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_screen_pipe_component * c_saved_search_values_list_data_component::get_pipe_component(void) const
-//{
-//    mangled_ppc("?get_pipe_component@c_saved_search_values_list_data_component@@QBAPAVc_screen_pipe_component@@XZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_saved_search_values_list_data_component, class c_screen_pipe_component *, void & (c_saved_search_values_list_data_component::set_pipe_component::*)(class c_screen_pipe_component *)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_saved_search_values_list_data_component@@PAVc_screen_pipe_component@@$1?set_pipe_component@1@QAAXPAV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_saved_search_values_list_data_component::set_pipe_component(class c_screen_pipe_component *)
-//{
-//    mangled_ppc("?set_pipe_component@c_saved_search_values_list_data_component@@QAAXPAVc_screen_pipe_component@@@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_saved_search_values_list_data_component, long, long & (c_saved_search_values_list_data_component::get_search_index::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_saved_search_values_list_data_component@@J$1?get_search_index@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: long c_saved_search_values_list_data_component::get_search_index(void) const
-//{
-//    mangled_ppc("?get_search_index@c_saved_search_values_list_data_component@@QBAJXZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_saved_search_values_list_data_component, long, void & (c_saved_search_values_list_data_component::set_search_index::*)(long)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_saved_search_values_list_data_component@@J$1?set_search_index@1@QAAXJ@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_saved_search_values_list_data_component::set_search_index(long)
-//{
-//    mangled_ppc("?set_search_index@c_saved_search_values_list_data_component@@QAAXJ@Z");
-//};
-
-//??$cui_get_scalar_property_by_return_value@Vc_saved_search_values_list_data_component@@V?$c_enum@W4e_field@c_saved_search_options_list_data_component@@E$0A@$08Us_default_enum_string_resolver@@@@$1?get_search_field@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_saved_search_values_list_data_component@@V?$c_enum@W4e_field@c_saved_search_options_list_data_component@@E$0A@$08Us_default_enum_string_resolver@@@@$1?get_search_field@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_enum<enum c_saved_search_options_list_data_component::e_field, unsigned char, 0, 9, struct s_default_enum_string_resolver> c_saved_search_values_list_data_component::get_search_field(void) const
-//{
-//    mangled_ppc("?get_search_field@c_saved_search_values_list_data_component@@QBA?AV?$c_enum@W4e_field@c_saved_search_options_list_data_component@@E$0A@$08Us_default_enum_string_resolver@@@@XZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_saved_search_values_list_data_component, class c_enum<enum c_saved_search_options_list_data_component::e_field, unsigned char, 0, 9, struct s_default_enum_string_resolver>, void & (c_saved_search_values_list_data_component::set_search_field::*)(class c_enum<enum c_saved_search_options_list_data_component::e_field, unsigned char, 0, 9, struct s_default_enum_string_resolver>)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_saved_search_values_list_data_component@@V?$c_enum@W4e_field@c_saved_search_options_list_data_component@@E$0A@$08Us_default_enum_string_resolver@@@@$1?set_search_field@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_saved_search_values_list_data_component::set_search_field(class c_enum<enum c_saved_search_options_list_data_component::e_field, unsigned char, 0, 9, struct s_default_enum_string_resolver>)
-//{
-//    mangled_ppc("?set_search_field@c_saved_search_values_list_data_component@@QAAXV?$c_enum@W4e_field@c_saved_search_options_list_data_component@@E$0A@$08Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_saved_search_values_list_data_component, bool, bool & (c_saved_search_values_list_data_component::get_visible::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_saved_search_values_list_data_component@@_N$1?get_visible@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_saved_search_values_list_data_component::get_visible(void) const
-//{
-//    mangled_ppc("?get_visible@c_saved_search_values_list_data_component@@QBA_NXZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_saved_search_values_list_data_component, long, long & (c_saved_search_values_list_data_component::get_item_count::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_saved_search_values_list_data_component@@J$1?get_item_count@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: long c_saved_search_values_list_data_component::get_item_count(void) const
-//{
-//    mangled_ppc("?get_item_count@c_saved_search_values_list_data_component@@QBAJXZ");
-//};
-
-//long cui_object_component_get_property_element_count<class c_saved_search_values_list_data_component, long & (c_saved_search_values_list_data_component::get_item_count::*)(void)>(void const *)
-//{
-//    mangled_ppc("??$cui_object_component_get_property_element_count@Vc_saved_search_values_list_data_component@@$1?get_item_count@1@QBAJXZ@@YAJPBX@Z");
-//};
-
-//bool cui_get_array_property_element_by_return_value<class c_saved_search_values_list_data_component, wchar_t const *, long & (c_saved_search_values_list_data_component::get_item_count::*)(void), wchar_t const *& (c_saved_search_values_list_data_component::get_item_name::*)(long)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_array_property_element_by_return_value@Vc_saved_search_values_list_data_component@@PB_W$1?get_item_count@1@QBAJXZ$1?get_item_name@1@QBAPB_WJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: wchar_t const * c_saved_search_values_list_data_component::get_item_name(long) const
-//{
-//    mangled_ppc("?get_item_name@c_saved_search_values_list_data_component@@QBAPB_WJ@Z");
-//};
-
-//public: struct c_saved_search_values_list_data_component::s_item const & c_array_operator_interface<class c_static_sized_dynamic_array<struct c_saved_search_values_list_data_component::s_item, 178>, struct c_saved_search_values_list_data_component::s_item>::operator[](long) const
-//{
-//    mangled_ppc("??A?$c_array_operator_interface@V?$c_static_sized_dynamic_array@Us_item@c_saved_search_values_list_data_component@@$0LC@@@Us_item@c_saved_search_values_list_data_component@@@@QBAABUs_item@c_saved_search_values_list_data_component@@J@Z");
-//};
-
-//public: struct c_saved_search_values_list_data_component::s_item const * c_static_sized_dynamic_array<struct c_saved_search_values_list_data_component::s_item, 178>::begin(void) const
-//{
-//    mangled_ppc("?begin@?$c_static_sized_dynamic_array@Us_item@c_saved_search_values_list_data_component@@$0LC@@@QBAPBUs_item@c_saved_search_values_list_data_component@@XZ");
-//};
-
-//public: struct c_saved_search_values_list_data_component::s_item const * s_static_array<struct c_saved_search_values_list_data_component::s_item, 178>::begin(void) const
-//{
-//    mangled_ppc("?begin@?$s_static_array@Us_item@c_saved_search_values_list_data_component@@$0LC@@@QBAPBUs_item@c_saved_search_values_list_data_component@@XZ");
-//};
-
-//??$cui_get_array_property_element_by_return_value@Vc_saved_search_values_list_data_component@@Vc_cui_string_id@@$1?get_item_count@1@QBAJXZ$1?get_item_value@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_array_property_element_by_return_value@Vc_saved_search_values_list_data_component@@Vc_cui_string_id@@$1?get_item_count@1@QBAJXZ$1?get_item_value@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_cui_string_id c_saved_search_values_list_data_component::get_item_value(long) const
-//{
-//    mangled_ppc("?get_item_value@c_saved_search_values_list_data_component@@QBA?AVc_cui_string_id@@J@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_saved_search_values_list_data_component, long, long & (c_saved_search_values_list_data_component::get_initial_item_index::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_saved_search_values_list_data_component@@J$1?get_initial_item_index@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: long c_saved_search_values_list_data_component::get_initial_item_index(void) const
-//{
-//    mangled_ppc("?get_initial_item_index@c_saved_search_values_list_data_component@@QBAJXZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_saved_search_values_list_data_component, wchar_t const *, wchar_t const *& (c_saved_search_values_list_data_component::get_initial_item_text::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_saved_search_values_list_data_component@@PB_W$1?get_initial_item_text@1@QBAPB_WXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: wchar_t const * c_saved_search_values_list_data_component::get_initial_item_text(void) const
-//{
-//    mangled_ppc("?get_initial_item_text@c_saved_search_values_list_data_component@@QBAPB_WXZ");
-//};
-
-//bool cui_try_get_scalar_property_by_out_reference<class c_saved_search_values_list_data_component, long, bool & (c_saved_search_values_list_data_component::get_overridden_item_index::*)(long &)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_scalar_property_by_out_reference@Vc_saved_search_values_list_data_component@@J$1?get_overridden_item_index@1@QBA_NAAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_saved_search_values_list_data_component::get_overridden_item_index(long &) const
-//{
-//    mangled_ppc("?get_overridden_item_index@c_saved_search_values_list_data_component@@QBA_NAAJ@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_saved_search_values_list_data_component, wchar_t const *, wchar_t const *& (c_saved_search_values_list_data_component::get_display_item_text::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_saved_search_values_list_data_component@@PB_W$1?get_display_item_text@1@QBAPB_WXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: wchar_t const * c_saved_search_values_list_data_component::get_display_item_text(void) const
-//{
-//    mangled_ppc("?get_display_item_text@c_saved_search_values_list_data_component@@QBAPB_WXZ");
-//};
-
-//public: static bool s_static_array<struct c_saved_search_values_list_data_component::s_item, 178>::valid<long>(long)
-//{
-//    mangled_ppc("??$valid@J@?$s_static_array@Us_item@c_saved_search_values_list_data_component@@$0LC@@@SA_NJ@Z");
-//};
-
-//void g_search_field_type_enum_table::`dynamic atexit destructor'(void)
-//{
-//    mangled_ppc("??__Fg_search_field_type_enum_table@@YAXXZ");
-//};
-
+void c_saved_search_values_list_data_component::do_update(c_cui_update_context * update_context)
+{
+    c_cui_component::do_update(update_context);
+    if (get_mode() == _cui_component_mode_running)
+    {
+        update_items(update_context);
+    }
+}
+
+void c_saved_search_values_list_data_component::update_items(c_cui_update_context * update_context)
+{
+    s_online_file_search_query const * search_query = 0;
+    c_file_browser_pipe * browser_pipe = m_pipe_component != 0 ? m_pipe_component->get_pipe() : 0;
+
+    if (m_search_index == NONE)
+    {
+        search_query = browser_pipe != 0 ? browser_pipe->get_custom_search_entry() : 0;
+    }
+    else if (m_driving_controller_index >= 0 && m_driving_controller_index < 4)
+    {
+        c_player_profile_interface const * player_profile_interface;
+        c_controller_interface * controller = controller_get(static_cast<e_controller_index>(m_driving_controller_index));
+        if (controller->in_use())
+        {
+            player_profile_interface = controller->get_player_profile_interface();
+            if (player_profile_interface != 0)
+            {
+                long saved_count = player_profile_interface->get_saved_search_count();
+                if (m_search_index >= 0 && m_search_index < saved_count)
+                {
+                    search_query = player_profile_interface->get_saved_search_query(m_search_index);
+                }
+            }
+        }
+    }
+    else
+    {
+        generate_event(_event_warning, "c_saved_search_values_list_data_component: saved search was specified but invalid controller was supplied");
+    }
+
+    clear_items();
+    m_initial_item_index = NONE;
+    m_overridden_item_index = NONE;
+    m_initial_item_text.clear();
+    m_display_item_text.clear();
+
+    if (search_query != 0)
+    {
+        long target_value = NONE;
+        bool search_field_changed = false;
+        if (m_last_search_field != m_search_field)
+        {
+            m_last_search_field = m_search_field;
+            search_field_changed = true;
+        }
+
+        switch (m_search_field)
+        {
+        case c_saved_search_options_list_data_component::_field_file_type:
+            add_item(-1, 255, update_context);
+            add_item(2, 131522, update_context);
+            add_item(3, 131511, update_context);
+            add_item(5, 458, update_context);
+            add_item(6, 457, update_context);
+            target_value = search_query->file_type;
+            break;
+        case c_saved_search_options_list_data_component::_field_game_engine_type:
+            add_item(0, 255, update_context);
+            add_item(2, 809, update_context);
+            if (search_query->file_type != 6)
+            {
+                add_item(3, 131203, update_context);
+            }
+            add_item(4, 131204, update_context);
+            target_value = search_query->game_engine_type;
+            break;
+        case c_saved_search_options_list_data_component::_field_megalo_category:
+            add_item(-1, 255, update_context);
+            if (browser_pipe != 0)
+            {
+                c_file_browser_remote_search_data * remote_search_data = browser_pipe != 0 ? browser_pipe->get_remote_search_data() : 0;
+                if (remote_search_data != 0)
+                {
+                    long count;
+                    e_file_browser_result result;
+                    s_online_file_megalo_category const * entry;
+                    long item_index;
+                    result = remote_search_data->get_megalo_categories_count(&count);
+                    switch (result)
+                    {
+                    case 2:
+                    case 3:
+                        for (item_index = 0; item_index < count; ++item_index)
+                        {
+                            result = remote_search_data->get_megalo_category_entry(item_index, &entry);
+                            switch (result)
+                            {
+                            case 2:
+                            case 3:
+                                add_item(entry->category_id, reinterpret_cast<wchar_t const *>(entry->name));
+                                break;
+                            }
+                        }
+                        break;
+                    case 0:
+                        if (remote_search_data != 0)
+                        {
+                            remote_search_data->request_megalo_categories();
+                        }
+                        break;
+                    }
+                }
+            }
+            target_value = search_query->megalo_category_index;
+            break;
+        case c_saved_search_options_list_data_component::_field_age:
+            add_item(3, 255, update_context);
+            add_item(0, 131601, update_context);
+            add_item(1, 131602, update_context);
+            add_item(2, 131603, update_context);
+            target_value = search_query->age;
+            break;
+        case c_saved_search_options_list_data_component::_field_sort_criteria:
+            add_item(4, 131608, update_context);
+            add_item(0, 131604, update_context);
+            add_item(1, 131605, update_context);
+            add_item(2, 131606, update_context);
+            add_item(3, 131607, update_context);
+            target_value = search_query->sort_criteria;
+            break;
+        case c_saved_search_options_list_data_component::_field_map:
+            add_item(-1, 131600, update_context);
+            switch (search_query->game_engine_type)
+            {
+            case 0:
+                populate_items_from_multiplayer_maps();
+                populate_items_from_campaign_maps(static_cast<e_campaign_id>(1));
+                populate_items_from_firefight_maps();
+                break;
+            case 2:
+                populate_items_from_multiplayer_maps();
+                break;
+            case 3:
+                populate_items_from_campaign_maps(static_cast<e_campaign_id>(1));
+                break;
+            case 4:
+                populate_items_from_firefight_maps();
+                break;
+            }
+            if (m_last_game_engine_type != search_query->game_engine_type)
+            {
+                m_overridden_item_index = 0;
+            }
+            target_value = search_query->map_id;
+            break;
+        case c_saved_search_options_list_data_component::_field_author:
+        case c_saved_search_options_list_data_component::_field_bookmark_author:
+            m_initial_item_text.set_char(search_query->gamertag);
+            if (!m_initial_item_text.is_empty() && search_query->filter_by_author == (m_search_field == c_saved_search_options_list_data_component::_field_author))
+            {
+                m_display_item_text = m_initial_item_text;
+            }
+            else
+            {
+                update_context->evaluate_string(this, 131610, m_display_item_text.get_buffer(), 256);
+            }
+            break;
+        case c_saved_search_options_list_data_component::_field_tag:
+            m_initial_item_text.set_char(reinterpret_cast<char const *>(&search_query->tag_set));
+            if (!m_initial_item_text.is_empty())
+            {
+                m_display_item_text = m_initial_item_text;
+            }
+            else
+            {
+                update_context->evaluate_string(this, 131612, m_display_item_text.get_buffer(), 256);
+            }
+            break;
+        }
+
+        for (long i = 0; i < m_items.count(); ++i)
+        {
+            if (target_value == m_items[i].value)
+            {
+                m_initial_item_index = i;
+                m_initial_item_text.set(m_items[m_initial_item_index].name.get_string());
+                m_display_item_text = m_initial_item_text;
+                break;
+            }
+        }
+
+        m_last_game_engine_type = search_query->game_engine_type;
+        if (search_field_changed && m_overridden_item_index == NONE)
+        {
+            m_overridden_item_index = m_initial_item_index;
+        }
+    }
+}
+
+void c_saved_search_values_list_data_component::clear_items(void)
+{
+    m_items.clear();
+}
+
+void c_saved_search_values_list_data_component::add_item(long value, long string_id, c_cui_update_context * update_context)
+{
+    c_static_wchar_string<256> name;
+    if (update_context->evaluate_string(this, string_id, name.get_buffer(), 256))
+    {
+        add_item(value, name.get_string());
+    }
+}
+
+void c_saved_search_values_list_data_component::add_item(long value, wchar_t const * name)
+{
+    if (!m_items.full())
+    {
+        s_item * item = &m_items.add_element();
+        if (item != NULL)
+        {
+            item->value = value;
+            item->name.set(name);
+        }
+    }
+}
+
+void c_saved_search_values_list_data_component::populate_items_from_campaign_maps(e_campaign_id campaign_id)
+{
+    e_map_id secondary[k_max_campaign_map_count];
+    long map_count = k_max_campaign_map_count;
+    long right = m_items.count();
+
+    levels_get_campaign_map_ids(campaign_id, secondary, &map_count);
+    for (long i = map_count - 1; i >= 0; --i)
+    {
+        s_level_datum level;
+        if (levels_try_and_get_campaign_map(secondary[i], &level) && level.flags.test(_level_visible_in_ui))
+        {
+            add_item(level.map_id, level.name);
+        }
+    }
+
+    long state = m_items.count() - right;
+    if (state != 0)
+    {
+        qsort(&m_items[right], state, sizeof(s_item), campaign_map_item_sort_proc);
+    }
+}
+
+void c_saved_search_values_list_data_component::populate_items_from_multiplayer_maps(void)
+{
+    e_map_id map_ids[k_max_multiplayer_map_count];
+    long root = k_max_multiplayer_map_count;
+    long step = m_items.count();
+
+    levels_get_multiplayer_map_ids(map_ids, &root);
+    for (long i = 0; i < root; ++i)
+    {
+        s_level_datum level;
+        if (levels_get_multiplayer_map_is_allowed(map_ids[i])
+            && levels_try_and_get_multiplayer_map(map_ids[i], &level)
+            && level.flags.test(_level_visible_in_ui))
+        {
+            add_item(level.map_id, level.name);
+        }
+    }
+
+    long added_count = m_items.count() - step;
+    if (added_count != 0)
+    {
+        qsort(&m_items[step], added_count, sizeof(s_item), multiplayer_map_item_sort_proc);
+    }
+}
+
+void c_saved_search_values_list_data_component::populate_items_from_firefight_maps(void)
+{
+    e_map_id map_ids[k_max_firefight_map_count];
+    long map_count = k_max_firefight_map_count;
+    long start_count = m_items.count();
+
+    levels_get_firefight_map_ids(map_ids, &map_count);
+    for (long i = 0; i < map_count; ++i)
+    {
+        s_level_datum level;
+        if (levels_try_and_get_firefight_map(map_ids[i], &level) && level.flags.test(_level_visible_in_ui))
+        {
+            add_item(level.map_id, level.name);
+        }
+    }
+
+    long node = m_items.count() - start_count;
+    if (node != 0)
+    {
+        qsort(&m_items[start_count], node, sizeof(s_item), multiplayer_map_item_sort_proc);
+    }
+}
+
+int c_saved_search_values_list_data_component::campaign_map_item_sort_proc(void const * lhs, void const * rhs)
+{
+    int result = 0;
+    s_item const * item_a = static_cast<s_item const *>(lhs);
+    s_item const * item_b = static_cast<s_item const *>(rhs);
+    assert_tag_debug_untracked_jul_11_2011(663, item_a != NULL && item_b != NULL);
+    if (item_a->value < item_b->value)
+    {
+        result = -1;
+    }
+    else if (item_a->value > item_b->value)
+    {
+        result = 1;
+    }
+    else
+    {
+        result = ustrcmp(item_a->name, item_b->name);
+    }
+    return result;
+}
+
+int c_saved_search_values_list_data_component::multiplayer_map_item_sort_proc(void const * lhs, void const * rhs)
+{
+    int result = 0;
+    s_item const * item_a = static_cast<s_item const *>(lhs);
+    s_item const * item_b = static_cast<s_item const *>(rhs);
+    assert_tag_debug_untracked_jul_11_2011(690, item_a != NULL && item_b != NULL);
+    if (item_a->value == -1)
+    {
+        result = -1;
+    }
+    else if (item_b->value == -1)
+    {
+        result = 1;
+    }
+    else
+    {
+        result = ustrcmp(item_a->name, item_b->name);
+    }
+    return result;
+}
+
+#pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")

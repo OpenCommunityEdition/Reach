@@ -45,8 +45,8 @@ public:
 class c_cui_nag_message_pipe : public c_cui_screen_pipe
 {
 public:
+    c_cui_nag_message_pipe(void);
     c_cui_nag_message_pipe(s_cui_nag_message_parameters const & parameters);
-    virtual ~c_cui_nag_message_pipe(void);
 
 private:
     c_cui_nag_message_parameters m_parameters;

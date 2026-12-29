@@ -1,0 +1,867 @@
+{
+  "cluster": "autosave_queue_data_component",
+  "description": "source/omaha/interface/components/autosave_queue_data_component.cpp (122 functions, 15,128B .text)",
+  "tus": [
+    "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/components/autosave_queue_data_component.h",
+    "src/source/omaha/interface/cui/properties/cui_long_property.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_autosave_queue_data_component",
+      "symbol": "??0c_autosave_queue_data_component@@QAA@XZ",
+      "rva": "0x84A4EC60",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "merged_84A4ED68",
+      "symbol": "merged_84A4ED68",
+      "rva": "0x84A4ED68",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "1c_autosave_queue_data_component",
+      "symbol": "??1c_autosave_queue_data_component@@UAA@XZ",
+      "rva": "0x84A4EDB0",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "do_update@c_autosave_queue_data_component",
+      "symbol": "?do_update@c_autosave_queue_data_component@@MAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x84A4EE60",
+      "size_bytes": 608,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "0s_item_transfer_info@c_autosave_queue_data_component",
+      "symbol": "??0s_item_transfer_info@c_autosave_queue_data_component@@QAA@XZ",
+      "rva": "0x84A4F0C0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "do_initialize@c_autosave_queue_data_component",
+      "symbol": "?do_initialize@c_autosave_queue_data_component@@MAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x84A4F0F8",
+      "size_bytes": 456,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "filter_excludes@c_autosave_queue_data_component",
+      "symbol": "?filter_excludes@c_autosave_queue_data_component@@ABA_NPBUs_autosave_queue_item@@@Z",
+      "rva": "0x84A4F2C0",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "filter_items@c_autosave_queue_data_component",
+      "symbol": "?filter_items@c_autosave_queue_data_component@@AAAXXZ",
+      "rva": "0x84A4F3A8",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "0?$c_enum@W4e_type@s_online_file_transfer_types",
+      "symbol": "??0?$c_enum@W4e_type@s_online_file_transfer_types@@D$0?0$01Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x84A4F4B8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "0?$c_enum@W4e_status@s_online_file_transfer_types",
+      "symbol": "??0?$c_enum@W4e_status@s_online_file_transfer_types@@D$0?0$06Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x84A4F4C8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_autosave_queue_data_component",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_autosave_queue_data_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84A4F4D8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "0?$c_cui_static_vector@Us_item_transfer_info@c_autosave_queue_data_component",
+      "symbol": "??0?$c_cui_static_vector@Us_item_transfer_info@c_autosave_queue_data_component@@$0BJ@@@QAA@XZ",
+      "rva": "0x84A4F4E8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "1?$c_cui_static_vector@Us_item_transfer_info@c_autosave_queue_data_component",
+      "symbol": "??1?$c_cui_static_vector@Us_item_transfer_info@c_autosave_queue_data_component@@$0BJ@@@QAA@XZ",
+      "rva": "0x84A4F500",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "push_back@?$c_cui_static_vector@Us_item_transfer_info@c_autosave_queue_data_component",
+      "symbol": "?push_back@?$c_cui_static_vector@Us_item_transfer_info@c_autosave_queue_data_component@@$0BJ@@@QAAXABUs_item_transfer_info@c_autosave_queue_data_component@@@Z",
+      "rva": "0x84A4F528",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "clear@?$c_cui_static_vector@Us_item_transfer_info@c_autosave_queue_data_component",
+      "symbol": "?clear@?$c_cui_static_vector@Us_item_transfer_info@c_autosave_queue_data_component@@$0BJ@@@QAAXXZ",
+      "rva": "0x84A4F610",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_autosave_queue_data_component",
+      "symbol": "??$cui_component_create@Vc_autosave_queue_data_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84A4F650",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_autosave_queue_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_autosave_queue_data_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?get_controller_index@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A4F6B8",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "get_controller_index@c_autosave_queue_data_component",
+      "symbol": "?get_controller_index@c_autosave_queue_data_component@@QBA?AV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84A4F708",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_autosave_queue_data_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_autosave_queue_data_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?set_controller_index@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A4F748",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "set_controller_index@c_autosave_queue_data_component",
+      "symbol": "?set_controller_index@c_autosave_queue_data_component@@QAAXV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84A4F7B8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_autosave_queue_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_autosave_queue_data_component@@V?$c_enum@W4e_content_item_category@@D$0?0$04Us_default_enum_string_resolver@@@@$1?get_filter_content_item_category@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A4F7F8",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "get_filter_content_item_category@c_autosave_queue_data_component",
+      "symbol": "?get_filter_content_item_category@c_autosave_queue_data_component@@QBA?AV?$c_enum@W4e_content_item_category@@D$0?0$04Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84A4F848",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_autosave_queue_data_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_autosave_queue_data_component@@V?$c_enum@W4e_content_item_category@@D$0?0$04Us_default_enum_string_resolver@@@@$1?set_filter_content_item_category@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A4F880",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "set_filter_content_item_category@c_autosave_queue_data_component",
+      "symbol": "?set_filter_content_item_category@c_autosave_queue_data_component@@QAAXV?$c_enum@W4e_content_item_category@@D$0?0$04Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84A4F8F0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_autosave_queue_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_autosave_queue_data_component@@V?$c_enum@W4e_game_mode@@D$0A@$05Us_default_enum_string_resolver@@@@$1?get_filter_game_mode@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A4F928",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "get_filter_game_mode@c_autosave_queue_data_component",
+      "symbol": "?get_filter_game_mode@c_autosave_queue_data_component@@QBA?AV?$c_enum@W4e_game_mode@@D$0A@$05Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84A4F978",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "0?$c_enum@W4e_game_mode",
+      "symbol": "??0?$c_enum@W4e_game_mode@@D$0A@$05Us_default_enum_string_resolver@@@@QAA@W4e_game_mode@@@Z",
+      "rva": "0x84A4F9B0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_autosave_queue_data_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_autosave_queue_data_component@@V?$c_enum@W4e_game_mode@@D$0A@$05Us_default_enum_string_resolver@@@@$1?set_filter_game_mode@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A4F9D0",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "set_filter_game_mode@c_autosave_queue_data_component",
+      "symbol": "?set_filter_game_mode@c_autosave_queue_data_component@@QAAXV?$c_enum@W4e_game_mode@@D$0A@$05Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84A4FA40",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_autosave_queue_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_autosave_queue_data_component@@V?$c_enum@W4e_game_engine_type@@E$0A@$04Us_game_engine_type_string_resolver@@@@$1?get_filter_game_engine_type@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A4FA78",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "get_filter_game_engine_type@c_autosave_queue_data_component",
+      "symbol": "?get_filter_game_engine_type@c_autosave_queue_data_component@@QBA?AV?$c_enum@W4e_game_engine_type@@E$0A@$04Us_game_engine_type_string_resolver@@@@XZ",
+      "rva": "0x84A4FAC8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_autosave_queue_data_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_autosave_queue_data_component@@V?$c_enum@W4e_game_engine_type@@E$0A@$04Us_game_engine_type_string_resolver@@@@$1?set_filter_game_engine_type@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A4FB00",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "set_filter_game_engine_type@c_autosave_queue_data_component",
+      "symbol": "?set_filter_game_engine_type@c_autosave_queue_data_component@@QAAXV?$c_enum@W4e_game_engine_type@@E$0A@$04Us_game_engine_type_string_resolver@@@@@Z",
+      "rva": "0x84A4FB70",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_autosave_queue_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_autosave_queue_data_component@@J$1?get_filter_map_id@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A4FBA8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "get_filter_map_id@c_autosave_queue_data_component",
+      "symbol": "?get_filter_map_id@c_autosave_queue_data_component@@QBAJXZ",
+      "rva": "0x84A4FBF0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_autosave_queue_data_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_autosave_queue_data_component@@J$1?set_filter_map_id@1@QAAXJ@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A4FC00",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "set_filter_map_id@c_autosave_queue_data_component",
+      "symbol": "?set_filter_map_id@c_autosave_queue_data_component@@QAAXJ@Z",
+      "rva": "0x84A4FC68",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_autosave_queue_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_autosave_queue_data_component@@D$1?get_filter_megalo_category_index@1@QBADXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A4FC80",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "get_filter_megalo_category_index@c_autosave_queue_data_component",
+      "symbol": "?get_filter_megalo_category_index@c_autosave_queue_data_component@@QBADXZ",
+      "rva": "0x84A4FCC8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_autosave_queue_data_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_autosave_queue_data_component@@D$1?set_filter_megalo_category_index@1@QAAXD@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A4FCD8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "set_filter_megalo_category_index@c_autosave_queue_data_component",
+      "symbol": "?set_filter_megalo_category_index@c_autosave_queue_data_component@@QAAXD@Z",
+      "rva": "0x84A4FD40",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_autosave_queue_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_autosave_queue_data_component@@_N$1?is_busy@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A4FD58",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "is_busy@c_autosave_queue_data_component",
+      "symbol": "?is_busy@c_autosave_queue_data_component@@QBA_NXZ",
+      "rva": "0x84A4FDA0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_autosave_queue_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_autosave_queue_data_component@@J$1?get_item_count@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A4FDD0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "get_item_count@c_autosave_queue_data_component",
+      "symbol": "?get_item_count@c_autosave_queue_data_component@@QBAJXZ",
+      "rva": "0x84A4FE18",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "$cui_object_component_get_property_element_count@Vc_autosave_queue_data_component",
+      "symbol": "??$cui_object_component_get_property_element_count@Vc_autosave_queue_data_component@@$1?get_item_count@1@QBAJXZ@@YAJPBX@Z",
+      "rva": "0x84A4FE28",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_autosave_queue_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_autosave_queue_data_component@@V?$c_enum@W4e_content_item_category@@D$0?0$04Us_default_enum_string_resolver@@@@$1?get_item_count@1@QBAJXZ$1?get_item_category@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A4FE58",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "get_item_category@c_autosave_queue_data_component",
+      "symbol": "?get_item_category@c_autosave_queue_data_component@@QBA?AV?$c_enum@W4e_content_item_category@@D$0?0$04Us_default_enum_string_resolver@@@@J@Z",
+      "rva": "0x84A4FEE0",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "content_item_metadata_get_category",
+      "symbol": "?content_item_metadata_get_category@@YA?AW4e_content_item_category@@PBUs_content_item_metadata@@@Z",
+      "rva": "0x84A4FF30",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "get_item@c_autosave_queue_data_component",
+      "symbol": "?get_item@c_autosave_queue_data_component@@QBAPBUs_autosave_queue_item@@J@Z",
+      "rva": "0x84A4FFA8",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_autosave_queue_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_autosave_queue_data_component@@K$1?get_item_count@1@QBAJXZ$1?get_item_file_size@1@QBAKJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A50040",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "get_item_file_size@c_autosave_queue_data_component",
+      "symbol": "?get_item_file_size@c_autosave_queue_data_component@@QBAKJ@Z",
+      "rva": "0x84A500C8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_autosave_queue_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_autosave_queue_data_component@@V?$c_enum@W4e_game_engine_type@@E$0A@$04Us_game_engine_type_string_resolver@@@@$1?get_item_count@1@QBAJXZ$1?get_item_game_engine_type@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A50100",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "get_item_game_engine_type@c_autosave_queue_data_component",
+      "symbol": "?get_item_game_engine_type@c_autosave_queue_data_component@@QBA?AV?$c_enum@W4e_game_engine_type@@E$0A@$04Us_game_engine_type_string_resolver@@@@J@Z",
+      "rva": "0x84A50188",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_autosave_queue_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_autosave_queue_data_component@@J$1?get_item_count@1@QBAJXZ$1?get_item_map_id@1@QBAJJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A501D8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "get_item_map_id@c_autosave_queue_data_component",
+      "symbol": "?get_item_map_id@c_autosave_queue_data_component@@QBAJJ@Z",
+      "rva": "0x84A50260",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_autosave_queue_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_autosave_queue_data_component@@_K$1?get_item_count@1@QBAJXZ$1?get_item_creation_timestamp@1@QBA_KJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A50298",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "get_item_creation_timestamp@c_autosave_queue_data_component",
+      "symbol": "?get_item_creation_timestamp@c_autosave_queue_data_component@@QBA_KJ@Z",
+      "rva": "0x84A50320",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_autosave_queue_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_autosave_queue_data_component@@_K$1?get_item_count@1@QBAJXZ$1?get_item_creation_author_xuid@1@QBA_KJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A50358",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "get_item_creation_author_xuid@c_autosave_queue_data_component",
+      "symbol": "?get_item_creation_author_xuid@c_autosave_queue_data_component@@QBA_KJ@Z",
+      "rva": "0x84A503E0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_autosave_queue_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_autosave_queue_data_component@@PBD$1?get_item_count@1@QBAJXZ$1?get_item_creation_author_gamertag@1@QBAPBDJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A50418",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "get_item_creation_author_gamertag@c_autosave_queue_data_component",
+      "symbol": "?get_item_creation_author_gamertag@c_autosave_queue_data_component@@QBAPBDJ@Z",
+      "rva": "0x84A504A0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_autosave_queue_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_autosave_queue_data_component@@_N$1?get_item_count@1@QBAJXZ$1?get_item_creation_author_signed_into_live@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A504D8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "get_item_creation_author_signed_into_live@c_autosave_queue_data_component",
+      "symbol": "?get_item_creation_author_signed_into_live@c_autosave_queue_data_component@@QBA_NJ@Z",
+      "rva": "0x84A50560",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_autosave_queue_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_autosave_queue_data_component@@_K$1?get_item_count@1@QBAJXZ$1?get_item_modification_timestamp@1@QBA_KJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A505A0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "get_item_modification_timestamp@c_autosave_queue_data_component",
+      "symbol": "?get_item_modification_timestamp@c_autosave_queue_data_component@@QBA_KJ@Z",
+      "rva": "0x84A50628",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_autosave_queue_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_autosave_queue_data_component@@_K$1?get_item_count@1@QBAJXZ$1?get_item_modification_author_xuid@1@QBA_KJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A50660",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "get_item_modification_author_xuid@c_autosave_queue_data_component",
+      "symbol": "?get_item_modification_author_xuid@c_autosave_queue_data_component@@QBA_KJ@Z",
+      "rva": "0x84A506E8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_autosave_queue_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_autosave_queue_data_component@@PBD$1?get_item_count@1@QBAJXZ$1?get_item_modification_author_gamertag@1@QBAPBDJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A50720",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "get_item_modification_author_gamertag@c_autosave_queue_data_component",
+      "symbol": "?get_item_modification_author_gamertag@c_autosave_queue_data_component@@QBAPBDJ@Z",
+      "rva": "0x84A507A8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_autosave_queue_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_autosave_queue_data_component@@_N$1?get_item_count@1@QBAJXZ$1?get_item_modification_author_signed_into_live@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A507E0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "get_item_modification_author_signed_into_live@c_autosave_queue_data_component",
+      "symbol": "?get_item_modification_author_signed_into_live@c_autosave_queue_data_component@@QBA_NJ@Z",
+      "rva": "0x84A50868",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_autosave_queue_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_autosave_queue_data_component@@PB_W$1?get_item_count@1@QBAJXZ$1?get_item_name@1@QBAPB_WJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A508A8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "get_item_name@c_autosave_queue_data_component",
+      "symbol": "?get_item_name@c_autosave_queue_data_component@@QBAPB_WJ@Z",
+      "rva": "0x84A50930",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_autosave_queue_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_autosave_queue_data_component@@PB_W$1?get_item_count@1@QBAJXZ$1?get_item_description@1@QBAPB_WJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A50968",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "get_item_description@c_autosave_queue_data_component",
+      "symbol": "?get_item_description@c_autosave_queue_data_component@@QBAPB_WJ@Z",
+      "rva": "0x84A509F0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_array_property_element_by_out_pointer@Vc_autosave_queue_data_component",
+      "symbol": "??$cui_try_get_array_property_element_by_out_pointer@Vc_autosave_queue_data_component@@K$1?get_item_count@1@QBAJXZ$1?get_item_film_seconds@1@QBA_NJPAK@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A50A28",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "get_item_film_seconds@c_autosave_queue_data_component",
+      "symbol": "?get_item_film_seconds@c_autosave_queue_data_component@@QBA_NJPAK@Z",
+      "rva": "0x84A50AC0",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_array_property_element_by_out_pointer@Vc_autosave_queue_data_component",
+      "symbol": "??$cui_try_get_array_property_element_by_out_pointer@Vc_autosave_queue_data_component@@D$1?get_item_count@1@QBAJXZ$1?get_item_game_engine_icon_index@1@QBA_NJPAD@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A50B88",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "get_item_game_engine_icon_index@c_autosave_queue_data_component",
+      "symbol": "?get_item_game_engine_icon_index@c_autosave_queue_data_component@@QBA_NJPAD@Z",
+      "rva": "0x84A50C20",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_array_property_element_by_out_pointer@Vc_autosave_queue_data_component",
+      "symbol": "??$cui_try_get_array_property_element_by_out_pointer@Vc_autosave_queue_data_component@@J$1?get_item_count@1@QBAJXZ$1?get_item_campaign_id@1@QBA_NJPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A50CF8",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "get_item_campaign_id@c_autosave_queue_data_component",
+      "symbol": "?get_item_campaign_id@c_autosave_queue_data_component@@QBA_NJPAJ@Z",
+      "rva": "0x84A50D90",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_array_property_element_by_out_pointer@Vc_autosave_queue_data_component",
+      "symbol": "??$cui_try_get_array_property_element_by_out_pointer@Vc_autosave_queue_data_component@@V?$c_enum@W4e_campaign_metagame_scoring@@D$0A@$02Us_default_enum_string_resolver@@@@$1?get_item_count@1@QBAJXZ$1?get_item_campaign_metagame_scoring@1@QBA_NJPAV2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A50E60",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "get_item_campaign_metagame_scoring@c_autosave_queue_data_component",
+      "symbol": "?get_item_campaign_metagame_scoring@c_autosave_queue_data_component@@QBA_NJPAV?$c_enum@W4e_campaign_metagame_scoring@@D$0A@$02Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84A50F00",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_array_property_element_by_out_pointer@Vc_autosave_queue_data_component",
+      "symbol": "??$cui_try_get_array_property_element_by_out_pointer@Vc_autosave_queue_data_component@@F$1?get_item_count@1@QBAJXZ$1?get_item_campaign_insertion_point@1@QBA_NJPAF@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A50FE0",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "get_item_campaign_insertion_point@c_autosave_queue_data_component",
+      "symbol": "?get_item_campaign_insertion_point@c_autosave_queue_data_component@@QBA_NJPAF@Z",
+      "rva": "0x84A51078",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_array_property_element_by_out_pointer@Vc_autosave_queue_data_component",
+      "symbol": "??$cui_try_get_array_property_element_by_out_pointer@Vc_autosave_queue_data_component@@V?$c_enum@W4e_campaign_difficulty_level@@D$0?0$03Us_default_enum_string_resolver@@@@$1?get_item_count@1@QBAJXZ$1?get_item_difficulty_level@1@QBA_NJPAV2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A51148",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "get_item_difficulty_level@c_autosave_queue_data_component",
+      "symbol": "?get_item_difficulty_level@c_autosave_queue_data_component@@QBA_NJPAV?$c_enum@W4e_campaign_difficulty_level@@D$0?0$03Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84A511E8",
+      "size_bytes": 296,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_autosave_queue_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_autosave_queue_data_component@@V?$c_enum@W4e_type@s_online_file_transfer_types@@D$0?0$01Us_default_enum_string_resolver@@@@$1?get_item_count@1@QBAJXZ$1?get_item_transfer_type@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A51310",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "get_item_transfer_type@c_autosave_queue_data_component",
+      "symbol": "?get_item_transfer_type@c_autosave_queue_data_component@@QBA?AV?$c_enum@W4e_type@s_online_file_transfer_types@@D$0?0$01Us_default_enum_string_resolver@@@@J@Z",
+      "rva": "0x84A51398",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "A?$c_cui_static_vector@Us_item_transfer_info@c_autosave_queue_data_component",
+      "symbol": "??A?$c_cui_static_vector@Us_item_transfer_info@c_autosave_queue_data_component@@$0BJ@@@QBAABUs_item_transfer_info@c_autosave_queue_data_component@@I@Z",
+      "rva": "0x84A513E8",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "data@?$c_cui_static_vector@Us_item_transfer_info@c_autosave_queue_data_component",
+      "symbol": "?data@?$c_cui_static_vector@Us_item_transfer_info@c_autosave_queue_data_component@@$0BJ@@@QBAPBUs_item_transfer_info@c_autosave_queue_data_component@@XZ",
+      "rva": "0x84A51478",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "size@?$c_cui_static_vector@Us_item_transfer_info@c_autosave_queue_data_component",
+      "symbol": "?size@?$c_cui_static_vector@Us_item_transfer_info@c_autosave_queue_data_component@@$0BJ@@@QBAIXZ",
+      "rva": "0x84A51488",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_autosave_queue_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_autosave_queue_data_component@@V?$c_enum@W4e_status@s_online_file_transfer_types@@D$0?0$06Us_default_enum_string_resolver@@@@$1?get_item_count@1@QBAJXZ$1?get_item_transfer_status@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A51498",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "get_item_transfer_status@c_autosave_queue_data_component",
+      "symbol": "?get_item_transfer_status@c_autosave_queue_data_component@@QBA?AV?$c_enum@W4e_status@s_online_file_transfer_types@@D$0?0$06Us_default_enum_string_resolver@@@@J@Z",
+      "rva": "0x84A51520",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_autosave_queue_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_autosave_queue_data_component@@J$1?get_item_count@1@QBAJXZ$1?get_item_transfer_progress@1@QBAJJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A51570",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "get_item_transfer_progress@c_autosave_queue_data_component",
+      "symbol": "?get_item_transfer_progress@c_autosave_queue_data_component@@QBAJJ@Z",
+      "rva": "0x84A515F8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "empty@?$c_cui_static_vector@Us_item_transfer_info@c_autosave_queue_data_component",
+      "symbol": "?empty@?$c_cui_static_vector@Us_item_transfer_info@c_autosave_queue_data_component@@$0BJ@@@QBA_NXZ",
+      "rva": "0x84A51638",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "full@?$c_cui_static_vector@Us_item_transfer_info@c_autosave_queue_data_component",
+      "symbol": "?full@?$c_cui_static_vector@Us_item_transfer_info@c_autosave_queue_data_component@@$0BJ@@@QBA_NXZ",
+      "rva": "0x84A51670",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "get@?$c_cui_static_vector@Us_item_transfer_info@c_autosave_queue_data_component",
+      "symbol": "?get@?$c_cui_static_vector@Us_item_transfer_info@c_autosave_queue_data_component@@$0BJ@@@AAAPAUs_item_transfer_info@c_autosave_queue_data_component@@I@Z",
+      "rva": "0x84A516A8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "0?$c_enum@W4e_content_item_category",
+      "symbol": "??0?$c_enum@W4e_content_item_category@@D$0?0$04Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x84A516E0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "0?$c_enum@W4e_game_mode",
+      "symbol": "??0?$c_enum@W4e_game_mode@@D$0A@$05Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x84A516F0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "data@?$c_cui_static_vector@Us_item_transfer_info@c_autosave_queue_data_component",
+      "symbol": "?data@?$c_cui_static_vector@Us_item_transfer_info@c_autosave_queue_data_component@@$0BJ@@@QAAPAUs_item_transfer_info@c_autosave_queue_data_component@@XZ",
+      "rva": "0x84A51700",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "pop_back@?$c_cui_static_vector@Us_item_transfer_info@c_autosave_queue_data_component",
+      "symbol": "?pop_back@?$c_cui_static_vector@Us_item_transfer_info@c_autosave_queue_data_component@@$0BJ@@@QAAXXZ",
+      "rva": "0x84A51710",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "$cui_property_value_get@W4e_content_item_category",
+      "symbol": "??$cui_property_value_get@W4e_content_item_category@@D$0?0$04Us_default_enum_string_resolver@@@@YA_NPBUs_cui_property_value@@PAV?$c_enum@W4e_content_item_category@@D$0?0$04Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84A517B8",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "$cui_property_value_set@W4e_game_mode",
+      "symbol": "??$cui_property_value_set@W4e_game_mode@@D$0A@$05Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_game_mode@@D$0A@$05Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84A518E8",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "$cui_property_value_get@W4e_game_mode",
+      "symbol": "??$cui_property_value_get@W4e_game_mode@@D$0A@$05Us_default_enum_string_resolver@@@@YA_NPBUs_cui_property_value@@PAV?$c_enum@W4e_game_mode@@D$0A@$05Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84A51978",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "$cui_property_value_get@W4e_game_engine_type",
+      "symbol": "??$cui_property_value_get@W4e_game_engine_type@@E$0A@$04Us_game_engine_type_string_resolver@@@@YA_NPBUs_cui_property_value@@PAV?$c_enum@W4e_game_engine_type@@E$0A@$04Us_game_engine_type_string_resolver@@@@@Z",
+      "rva": "0x84A51AA8",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "in_range@?$c_enum_no_init@W4e_content_item_category",
+      "symbol": "?in_range@?$c_enum_no_init@W4e_content_item_category@@D$0?0$04Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x84A51BD8",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "in_range@?$c_enum_no_init@W4e_game_engine_type",
+      "symbol": "?in_range@?$c_enum_no_init@W4e_game_engine_type@@E$0A@$04Us_game_engine_type_string_resolver@@@@QBA_NXZ",
+      "rva": "0x84A51C28",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "cui_property_value_get",
+      "symbol": "?cui_property_value_get@@YA_NPBUs_cui_property_value@@PAD@Z",
+      "rva": "0x84A51C70",
+      "size_bytes": 296,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x8505AF58",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x8505AFF8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x8505B028",
+      "size_bytes": 480,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x8505B208",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x8505B220",
+      "size_bytes": 896,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x8505B5A0",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x8505B6D0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x8505B6E8",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x8505B758",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x8505B820",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_autosave_queue_data_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_autosave_queue_data_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x8505B900",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/autosave_queue_data_component.cpp"
+    }
+  ]
+}

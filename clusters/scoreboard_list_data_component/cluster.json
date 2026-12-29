@@ -1,0 +1,1004 @@
+{
+  "cluster": "scoreboard_list_data_component",
+  "description": "source/omaha/interface/components/scoreboard_list_data_component.cpp (141 functions, 19,912B .text)",
+  "tus": [
+    "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/game/campaign_metagame.h",
+    "src/source/omaha/game/game_engine.h",
+    "src/source/omaha/interface/components/scoreboard_list_data_component.h",
+    "src/source/omaha/interface/components/team_utilities.h",
+    "src/source/omaha/interface/user_interface_session.h",
+    "src/source/omaha/simulation/simulation.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_scoreboard_list_data_component",
+      "symbol": "??0c_scoreboard_list_data_component@@QAA@XZ",
+      "rva": "0x84B7F020",
+      "size_bytes": 352,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "set_scoreboard_mode@c_scoreboard_list_data_component",
+      "symbol": "?set_scoreboard_mode@c_scoreboard_list_data_component@@QAAXV?$c_enum@W4e_scoreboard_mode@c_scoreboard_list_data_component@@E$0A@$04Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84B7F180",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "get_element_selectable@c_scoreboard_list_data_component",
+      "symbol": "?get_element_selectable@c_scoreboard_list_data_component@@UBAJJ@Z",
+      "rva": "0x84B7F1B8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "get_player_row_type@c_scoreboard_list_data_component",
+      "symbol": "?get_player_row_type@c_scoreboard_list_data_component@@QBA?AV?$c_enum@W4e_player_row_type@c_scoreboard_list_data_component@@E$0A@$01Us_default_enum_string_resolver@@@@J@Z",
+      "rva": "0x84B7F1F8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "merged_84B7F240",
+      "symbol": "merged_84B7F240",
+      "rva": "0x84B7F240",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "0?$s_static_array@Us_player_row@c_scoreboard_list_data_component",
+      "symbol": "??0?$s_static_array@Us_player_row@c_scoreboard_list_data_component@@$0BI@@@QAA@XZ",
+      "rva": "0x84B7F288",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "1c_scoreboard_list_data_component",
+      "symbol": "??1c_scoreboard_list_data_component@@UAA@XZ",
+      "rva": "0x84B7F2C8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "0s_player_row@c_scoreboard_list_data_component",
+      "symbol": "??0s_player_row@c_scoreboard_list_data_component@@QAA@XZ",
+      "rva": "0x84B7F2F0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "do_update@c_scoreboard_list_data_component",
+      "symbol": "?do_update@c_scoreboard_list_data_component@@MAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x84B7F338",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "add_player_internal@c_scoreboard_list_data_component",
+      "symbol": "?add_player_internal@c_scoreboard_list_data_component@@IAA_NPAVc_cui_update_context@@W4e_player_row_type@1@JJPBUs_player_configuration@@PBUs_player_identifier@@PB_W4JW4e_multiplayer_team@@_NW4e_controller_index@@W4e_user_interface_voice_state@@M6JJJJ666@Z",
+      "rva": "0x84B7F388",
+      "size_bytes": 968,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "update_scoreboard@c_scoreboard_list_data_component",
+      "symbol": "?update_scoreboard@c_scoreboard_list_data_component@@IAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x84B7F750",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "update_scoreboard_game@c_scoreboard_list_data_component",
+      "symbol": "?update_scoreboard_game@c_scoreboard_list_data_component@@IAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x84B7F838",
+      "size_bytes": 2392,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "update_scoreboard_session@c_scoreboard_list_data_component",
+      "symbol": "?update_scoreboard_session@c_scoreboard_list_data_component@@IAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x84B80190",
+      "size_bytes": 504,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "get_player_appearance@c_scoreboard_list_data_component",
+      "symbol": "?get_player_appearance@c_scoreboard_list_data_component@@IAA_NJPAUs_player_appearance@@@Z",
+      "rva": "0x84B80388",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "scoreboard_sort_proc_for_multiplayer@c_scoreboard_list_data_component",
+      "symbol": "?scoreboard_sort_proc_for_multiplayer@c_scoreboard_list_data_component@@KA_NPBX00@Z",
+      "rva": "0x84B80468",
+      "size_bytes": 1792,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "scoreboard_sort_proc_for_session@c_scoreboard_list_data_component",
+      "symbol": "?scoreboard_sort_proc_for_session@c_scoreboard_list_data_component@@KA_NPBX00@Z",
+      "rva": "0x84B80B68",
+      "size_bytes": 320,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "get_player_ringspeak_bitmap_frame@c_scoreboard_list_data_component",
+      "symbol": "?get_player_ringspeak_bitmap_frame@c_scoreboard_list_data_component@@QBAJJ@Z",
+      "rva": "0x84B80CA8",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "get_player_configuration@c_scoreboard_list_data_component",
+      "symbol": "?get_player_configuration@c_scoreboard_list_data_component@@QBAPBUs_player_configuration@@J@Z",
+      "rva": "0x84B80CF8",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "get_emblem_info@c_scoreboard_list_data_component",
+      "symbol": "?get_emblem_info@c_scoreboard_list_data_component@@QBA_NJPAUs_emblem_info@@@Z",
+      "rva": "0x84B80D58",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "get_player_identifier@c_scoreboard_list_data_component",
+      "symbol": "?get_player_identifier@c_scoreboard_list_data_component@@QBA_NJPAUs_player_identifier@@@Z",
+      "rva": "0x84B80DD0",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "get_player_name@c_scoreboard_list_data_component",
+      "symbol": "?get_player_name@c_scoreboard_list_data_component@@QBAPB_WJ@Z",
+      "rva": "0x84B80E48",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "get_count@?$s_static_array@Us_player_row@c_scoreboard_list_data_component",
+      "symbol": "?get_count@?$s_static_array@Us_player_row@c_scoreboard_list_data_component@@$0BI@@@SAJXZ",
+      "rva": "0x84B80ED8",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "sort_range@?$s_static_array@Us_player_row@c_scoreboard_list_data_component",
+      "symbol": "?sort_range@?$s_static_array@Us_player_row@c_scoreboard_list_data_component@@$0BI@@@QAAXJQ6A_NPBX00@Z0@Z",
+      "rva": "0x84B80EE0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "0?$c_enum@W4e_scoreboard_mode@c_scoreboard_list_data_component",
+      "symbol": "??0?$c_enum@W4e_scoreboard_mode@c_scoreboard_list_data_component@@E$0A@$04Us_default_enum_string_resolver@@@@QAA@W4e_scoreboard_mode@c_scoreboard_list_data_component@@@Z",
+      "rva": "0x84B80F28",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "B?$c_enum_no_init@W4e_scoreboard_mode@c_scoreboard_list_data_component",
+      "symbol": "??B?$c_enum_no_init@W4e_scoreboard_mode@c_scoreboard_list_data_component@@E$0A@$04Us_default_enum_string_resolver@@@@QBA?AW4e_scoreboard_mode@c_scoreboard_list_data_component@@XZ",
+      "rva": "0x84B80F48",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "0?$c_enum@W4e_player_row_type@c_scoreboard_list_data_component",
+      "symbol": "??0?$c_enum@W4e_player_row_type@c_scoreboard_list_data_component@@E$0A@$01Us_default_enum_string_resolver@@@@QAA@W4e_player_row_type@c_scoreboard_list_data_component@@@Z",
+      "rva": "0x84B80F58",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "8?$c_enum_no_init@W4e_player_row_type@c_scoreboard_list_data_component",
+      "symbol": "??8?$c_enum_no_init@W4e_player_row_type@c_scoreboard_list_data_component@@E$0A@$01Us_default_enum_string_resolver@@@@QBA_NW4e_player_row_type@c_scoreboard_list_data_component@@@Z",
+      "rva": "0x84B80F78",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_scoreboard_list_data_component",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_scoreboard_list_data_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84B80FA0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "clear@?$c_static_wchar_string@$0DA",
+      "symbol": "?clear@?$c_static_wchar_string@$0DA@@@QAAXXZ",
+      "rva": "0x84B80FB0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "B?$c_static_wchar_string@$0DA",
+      "symbol": "??B?$c_static_wchar_string@$0DA@@@QBAPB_WXZ",
+      "rva": "0x84B80FC8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@Us_player_row@c_scoreboard_list_data_component",
+      "symbol": "??$?AJ@?$s_static_array@Us_player_row@c_scoreboard_list_data_component@@$0BI@@@QBAABUs_player_row@c_scoreboard_list_data_component@@J@Z",
+      "rva": "0x84B80FD8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_scoreboard_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_scoreboard_list_data_component@@V?$c_enum@W4e_scoreboard_mode@c_scoreboard_list_data_component@@E$0A@$04Us_default_enum_string_resolver@@@@$1?get_scoreboard_mode@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B81060",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "get_scoreboard_mode@c_scoreboard_list_data_component",
+      "symbol": "?get_scoreboard_mode@c_scoreboard_list_data_component@@QBA?AV?$c_enum@W4e_scoreboard_mode@c_scoreboard_list_data_component@@E$0A@$04Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B810B0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_scoreboard_list_data_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_scoreboard_list_data_component@@V?$c_enum@W4e_scoreboard_mode@c_scoreboard_list_data_component@@E$0A@$04Us_default_enum_string_resolver@@@@$1?set_scoreboard_mode@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B810E8",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_scoreboard_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_scoreboard_list_data_component@@J$1?get_item_count@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B81158",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "get_item_count@c_scoreboard_list_data_component",
+      "symbol": "?get_item_count@c_scoreboard_list_data_component@@QBAJXZ",
+      "rva": "0x84B811A0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_scoreboard_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_scoreboard_list_data_component@@V?$c_enum@W4e_synchronous_halt_type@@E$0A@$01Us_default_enum_string_resolver@@@@$1?get_synchronous_game_halt_type@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B811B0",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "get_synchronous_game_halt_type@c_scoreboard_list_data_component",
+      "symbol": "?get_synchronous_game_halt_type@c_scoreboard_list_data_component@@QBA?AV?$c_enum@W4e_synchronous_halt_type@@E$0A@$01Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B81200",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "0?$c_enum@W4e_synchronous_halt_type",
+      "symbol": "??0?$c_enum@W4e_synchronous_halt_type@@E$0A@$01Us_default_enum_string_resolver@@@@QAA@W4e_synchronous_halt_type@@@Z",
+      "rva": "0x84B81238",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_scoreboard_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_scoreboard_list_data_component@@J$1?get_synchronous_halt_seconds_til_give_up@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B81258",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "get_synchronous_halt_seconds_til_give_up@c_scoreboard_list_data_component",
+      "symbol": "?get_synchronous_halt_seconds_til_give_up@c_scoreboard_list_data_component@@QBAJXZ",
+      "rva": "0x84B812A0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_scoreboard_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_scoreboard_list_data_component@@V?$c_enum@W4e_user_interface_show_busy_state@@E$0A@$07Us_default_enum_string_resolver@@@@$1?get_busy_state@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B812B0",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "get_busy_state@c_scoreboard_list_data_component",
+      "symbol": "?get_busy_state@c_scoreboard_list_data_component@@QBA?AV?$c_enum@W4e_user_interface_show_busy_state@@E$0A@$07Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B81300",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "0?$c_enum@W4e_user_interface_show_busy_state",
+      "symbol": "??0?$c_enum@W4e_user_interface_show_busy_state@@E$0A@$07Us_default_enum_string_resolver@@@@QAA@W4e_user_interface_show_busy_state@@@Z",
+      "rva": "0x84B81338",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_object_component_get_property_element_count@Vc_scoreboard_list_data_component",
+      "symbol": "??$cui_object_component_get_property_element_count@Vc_scoreboard_list_data_component@@$1?get_item_count@1@QBAJXZ@@YAJPBX@Z",
+      "rva": "0x84B81358",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_scoreboard_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_scoreboard_list_data_component@@PBUs_player_configuration@@$1?get_item_count@1@QBAJXZ$1?get_player_configuration@1@QBAPBU2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B81388",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_array_property_element_by_out_pointer@Vc_scoreboard_list_data_component",
+      "symbol": "??$cui_try_get_array_property_element_by_out_pointer@Vc_scoreboard_list_data_component@@Us_emblem_info@@$1?get_item_count@1@QBAJXZ$1?get_emblem_info@1@QBA_NJPAU2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B81410",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_array_property_element_by_out_pointer@Vc_scoreboard_list_data_component",
+      "symbol": "??$cui_try_get_array_property_element_by_out_pointer@Vc_scoreboard_list_data_component@@Us_player_identifier@@$1?get_item_count@1@QBAJXZ$1?get_player_identifier@1@QBA_NJPAU2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B814A8",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_scoreboard_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_scoreboard_list_data_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?get_driving_controller_index@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B81540",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "get_driving_controller_index@c_scoreboard_list_data_component",
+      "symbol": "?get_driving_controller_index@c_scoreboard_list_data_component@@QBA?AV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B81590",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_scoreboard_list_data_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_scoreboard_list_data_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?set_driving_controller_index@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B815C8",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "set_driving_controller_index@c_scoreboard_list_data_component",
+      "symbol": "?set_driving_controller_index@c_scoreboard_list_data_component@@QAAXV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84B81638",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_scoreboard_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_scoreboard_list_data_component@@J$1?get_controller_rating@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B81670",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "get_controller_rating@c_scoreboard_list_data_component",
+      "symbol": "?get_controller_rating@c_scoreboard_list_data_component@@QBAJXZ",
+      "rva": "0x84B816B8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_scoreboard_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_scoreboard_list_data_component@@V?$c_enum_no_init@W4e_multiplayer_team@@D$0?0$0BA@Us_default_enum_string_resolver@@@@$1?get_desired_team_index@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B816C8",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "get_desired_team_index@c_scoreboard_list_data_component",
+      "symbol": "?get_desired_team_index@c_scoreboard_list_data_component@@QBA?AV?$c_enum_no_init@W4e_multiplayer_team@@D$0?0$0BA@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B81718",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_scoreboard_list_data_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_scoreboard_list_data_component@@V?$c_enum_no_init@W4e_multiplayer_team@@D$0?0$0BA@Us_default_enum_string_resolver@@@@$1?set_desired_team_index@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B81738",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "set_desired_team_index@c_scoreboard_list_data_component",
+      "symbol": "?set_desired_team_index@c_scoreboard_list_data_component@@QAAXV?$c_enum_no_init@W4e_multiplayer_team@@D$0?0$0BA@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84B817A0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_scoreboard_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_scoreboard_list_data_component@@V?$c_enum@W4e_player_row_type@c_scoreboard_list_data_component@@E$0A@$01Us_default_enum_string_resolver@@@@$1?get_item_count@1@QBAJXZ$1?get_player_row_type@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B817B8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_scoreboard_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_scoreboard_list_data_component@@PB_W$1?get_item_count@1@QBAJXZ$1?get_player_name@1@QBAPB_WJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B81840",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_scoreboard_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_scoreboard_list_data_component@@PB_W$1?get_item_count@1@QBAJXZ$1?get_player_service_tag@1@QBAPB_WJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B818C8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "get_player_service_tag@c_scoreboard_list_data_component",
+      "symbol": "?get_player_service_tag@c_scoreboard_list_data_component@@QBAPB_WJ@Z",
+      "rva": "0x84B81950",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_scoreboard_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_scoreboard_list_data_component@@V?$c_enum_no_init@W4e_multiplayer_team@@D$0?0$0BA@Us_default_enum_string_resolver@@@@$1?get_item_count@1@QBAJXZ$1?get_player_team@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B81990",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "get_player_team@c_scoreboard_list_data_component",
+      "symbol": "?get_player_team@c_scoreboard_list_data_component@@QBA?AV?$c_enum_no_init@W4e_multiplayer_team@@D$0?0$0BA@Us_default_enum_string_resolver@@@@J@Z",
+      "rva": "0x84B81A18",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_out_pointer@Vc_scoreboard_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_out_pointer@Vc_scoreboard_list_data_component@@Targb_color@@$1?get_item_count@1@QBAJXZ$1?get_player_base_bitmap_tint_color@1@QBAXJPAT2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B81A60",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "get_player_base_bitmap_tint_color@c_scoreboard_list_data_component",
+      "symbol": "?get_player_base_bitmap_tint_color@c_scoreboard_list_data_component@@QBAXJPATargb_color@@@Z",
+      "rva": "0x84B81AE8",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_out_pointer@Vc_scoreboard_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_out_pointer@Vc_scoreboard_list_data_component@@Targb_color@@$1?get_item_count@1@QBAJXZ$1?get_player_team_bitmap_tint_color@1@QBAXJPAT2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B81BC0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "get_player_team_bitmap_tint_color@c_scoreboard_list_data_component",
+      "symbol": "?get_player_team_bitmap_tint_color@c_scoreboard_list_data_component@@QBAXJPATargb_color@@@Z",
+      "rva": "0x84B81C48",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_out_pointer@Vc_scoreboard_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_out_pointer@Vc_scoreboard_list_data_component@@Targb_color@@$1?get_item_count@1@QBAJXZ$1?get_player_bitmap_tint_color@1@QBAXJPAT2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B81D20",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "get_player_bitmap_tint_color@c_scoreboard_list_data_component",
+      "symbol": "?get_player_bitmap_tint_color@c_scoreboard_list_data_component@@QBAXJPATargb_color@@@Z",
+      "rva": "0x84B81DA8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_scoreboard_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_scoreboard_list_data_component@@_N$1?get_item_count@1@QBAJXZ$1?get_player_show_team@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B81E10",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "get_player_show_team@c_scoreboard_list_data_component",
+      "symbol": "?get_player_show_team@c_scoreboard_list_data_component@@QBA_NJ@Z",
+      "rva": "0x84B81E98",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_scoreboard_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_scoreboard_list_data_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?get_item_count@1@QBAJXZ$1?get_player_controller_index@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B81ED0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "get_player_controller_index@c_scoreboard_list_data_component",
+      "symbol": "?get_player_controller_index@c_scoreboard_list_data_component@@QBA?AV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@J@Z",
+      "rva": "0x84B81F58",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_scoreboard_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_scoreboard_list_data_component@@V?$c_enum@W4e_user_interface_voice_state@@D$0A@$04Us_default_enum_string_resolver@@@@$1?get_item_count@1@QBAJXZ$1?get_player_voice_state@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B81FA0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "get_player_voice_state@c_scoreboard_list_data_component",
+      "symbol": "?get_player_voice_state@c_scoreboard_list_data_component@@QBA?AV?$c_enum@W4e_user_interface_voice_state@@D$0A@$04Us_default_enum_string_resolver@@@@J@Z",
+      "rva": "0x84B82028",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_scoreboard_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_scoreboard_list_data_component@@J$1?get_item_count@1@QBAJXZ$1?get_player_ringspeak_bitmap_frame@1@QBAJJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B82070",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_scoreboard_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_scoreboard_list_data_component@@M$1?get_item_count@1@QBAJXZ$1?get_player_connectivity_rating@1@QBAMJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B820F8",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "get_player_connectivity_rating@c_scoreboard_list_data_component",
+      "symbol": "?get_player_connectivity_rating@c_scoreboard_list_data_component@@QBAMJ@Z",
+      "rva": "0x84B82178",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_scoreboard_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_scoreboard_list_data_component@@_N$1?get_item_count@1@QBAJXZ$1?get_player_show_score@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B821B0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "get_player_show_score@c_scoreboard_list_data_component",
+      "symbol": "?get_player_show_score@c_scoreboard_list_data_component@@QBA_NJ@Z",
+      "rva": "0x84B82238",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_scoreboard_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_scoreboard_list_data_component@@J$1?get_item_count@1@QBAJXZ$1?get_player_place@1@QBAJJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B82270",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "get_player_place@c_scoreboard_list_data_component",
+      "symbol": "?get_player_place@c_scoreboard_list_data_component@@QBAJJ@Z",
+      "rva": "0x84B822F8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_scoreboard_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_scoreboard_list_data_component@@J$1?get_item_count@1@QBAJXZ$1?get_player_score@1@QBAJJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B82330",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "get_player_score@c_scoreboard_list_data_component",
+      "symbol": "?get_player_score@c_scoreboard_list_data_component@@QBAJJ@Z",
+      "rva": "0x84B823B8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_scoreboard_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_scoreboard_list_data_component@@J$1?get_item_count@1@QBAJXZ$1?get_player_round_score@1@QBAJJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B823F0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "get_player_round_score@c_scoreboard_list_data_component",
+      "symbol": "?get_player_round_score@c_scoreboard_list_data_component@@QBAJJ@Z",
+      "rva": "0x84B82478",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_scoreboard_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_scoreboard_list_data_component@@J$1?get_item_count@1@QBAJXZ$1?get_player_rating@1@QBAJJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B824B0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "get_player_rating@c_scoreboard_list_data_component",
+      "symbol": "?get_player_rating@c_scoreboard_list_data_component@@QBAJJ@Z",
+      "rva": "0x84B82538",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_scoreboard_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_scoreboard_list_data_component@@_N$1?get_item_count@1@QBAJXZ$1?get_player_is_dead@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B82570",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "get_player_is_dead@c_scoreboard_list_data_component",
+      "symbol": "?get_player_is_dead@c_scoreboard_list_data_component@@QBA_NJ@Z",
+      "rva": "0x84B825F8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_scoreboard_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_scoreboard_list_data_component@@_N$1?get_item_count@1@QBAJXZ$1?get_player_left_game@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B82630",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "get_player_left_game@c_scoreboard_list_data_component",
+      "symbol": "?get_player_left_game@c_scoreboard_list_data_component@@QBA_NJ@Z",
+      "rva": "0x84B826B8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_scoreboard_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_scoreboard_list_data_component@@_N$1?get_item_count@1@QBAJXZ$1?get_player_halting_synchronous_game@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B826F0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "get_player_halting_synchronous_game@c_scoreboard_list_data_component",
+      "symbol": "?get_player_halting_synchronous_game@c_scoreboard_list_data_component@@QBA_NJ@Z",
+      "rva": "0x84B82778",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "$?AH@?$s_static_array@Us_player_row@c_scoreboard_list_data_component",
+      "symbol": "??$?AH@?$s_static_array@Us_player_row@c_scoreboard_list_data_component@@$0BI@@@QAAAAUs_player_row@c_scoreboard_list_data_component@@H@Z",
+      "rva": "0x84B827B0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@Us_player_row@c_scoreboard_list_data_component",
+      "symbol": "??$?AJ@?$s_static_array@Us_player_row@c_scoreboard_list_data_component@@$0BI@@@QAAAAUs_player_row@c_scoreboard_list_data_component@@J@Z",
+      "rva": "0x84B82838",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "0?$c_enum@W4e_scoreboard_mode@c_scoreboard_list_data_component",
+      "symbol": "??0?$c_enum@W4e_scoreboard_mode@c_scoreboard_list_data_component@@E$0A@$04Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x84B828C0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "$valid@J@?$s_static_array@Us_player_row@c_scoreboard_list_data_component",
+      "symbol": "??$valid@J@?$s_static_array@Us_player_row@c_scoreboard_list_data_component@@$0BI@@@SA_NJ@Z",
+      "rva": "0x84B828D0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_property_value_set@W4e_scoreboard_mode@c_scoreboard_list_data_component",
+      "symbol": "??$cui_property_value_set@W4e_scoreboard_mode@c_scoreboard_list_data_component@@E$0A@$04Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_scoreboard_mode@c_scoreboard_list_data_component@@E$0A@$04Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84B82910",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_property_value_get@W4e_scoreboard_mode@c_scoreboard_list_data_component",
+      "symbol": "??$cui_property_value_get@W4e_scoreboard_mode@c_scoreboard_list_data_component@@E$0A@$04Us_default_enum_string_resolver@@@@YA_NPBUs_cui_property_value@@PAV?$c_enum@W4e_scoreboard_mode@c_scoreboard_list_data_component@@E$0A@$04Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84B829A0",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_property_value_set@W4e_synchronous_halt_type",
+      "symbol": "??$cui_property_value_set@W4e_synchronous_halt_type@@E$0A@$01Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_synchronous_halt_type@@E$0A@$01Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84B82AD0",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_property_value_set@W4e_user_interface_show_busy_state",
+      "symbol": "??$cui_property_value_set@W4e_user_interface_show_busy_state@@E$0A@$07Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_user_interface_show_busy_state@@E$0A@$07Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84B82B60",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_property_value_set@W4e_player_row_type@c_scoreboard_list_data_component",
+      "symbol": "??$cui_property_value_set@W4e_player_row_type@c_scoreboard_list_data_component@@E$0A@$01Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_player_row_type@c_scoreboard_list_data_component@@E$0A@$01Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84B82BF0",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "$valid@H@?$s_static_array@Us_player_row@c_scoreboard_list_data_component",
+      "symbol": "??$valid@H@?$s_static_array@Us_player_row@c_scoreboard_list_data_component@@$0BI@@@SA_NH@Z",
+      "rva": "0x84B82C80",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "in_range@?$c_enum_no_init@W4e_scoreboard_mode@c_scoreboard_list_data_component",
+      "symbol": "?in_range@?$c_enum_no_init@W4e_scoreboard_mode@c_scoreboard_list_data_component@@E$0A@$04Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x84B82CC0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "B?$c_enum_no_init@W4e_synchronous_halt_type",
+      "symbol": "??B?$c_enum_no_init@W4e_synchronous_halt_type@@E$0A@$01Us_default_enum_string_resolver@@@@QBA?AW4e_synchronous_halt_type@@XZ",
+      "rva": "0x84B82D08",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "B?$c_enum_no_init@W4e_user_interface_show_busy_state",
+      "symbol": "??B?$c_enum_no_init@W4e_user_interface_show_busy_state@@E$0A@$07Us_default_enum_string_resolver@@@@QBA?AW4e_user_interface_show_busy_state@@XZ",
+      "rva": "0x84B82D18",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "B?$c_enum_no_init@W4e_player_row_type@c_scoreboard_list_data_component",
+      "symbol": "??B?$c_enum_no_init@W4e_player_row_type@c_scoreboard_list_data_component@@E$0A@$01Us_default_enum_string_resolver@@@@QBA?AW4e_player_row_type@c_scoreboard_list_data_component@@XZ",
+      "rva": "0x84B82D28",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_scoreboard_list_data_component",
+      "symbol": "??$cui_component_create@Vc_scoreboard_list_data_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84B82D38",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_component_clone@Vc_scoreboard_list_data_component",
+      "symbol": "??$cui_component_clone@Vc_scoreboard_list_data_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84B82D98",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "0c_scoreboard_list_data_component",
+      "symbol": "??0c_scoreboard_list_data_component@@QAA@ABV0@@Z",
+      "rva": "0x84B82E00",
+      "size_bytes": 248,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x850D99E0",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x850D9A80",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x850D9AB0",
+      "size_bytes": 480,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x850D9C90",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x850D9CA8",
+      "size_bytes": 896,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x850DA028",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x850DA158",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x850DA170",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x850DA1E0",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x850DA2A8",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x850DA388",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x850DA3B8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x850DA3E8",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x850DA550",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x850DA580",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x850DA5B0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x850DA5E0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x850DA610",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x850DA640",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_component_description@Vc_scoreboard_list_data_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_component_description@Vc_scoreboard_list_data_component@@@@0Us_cui_component_description@@B@@YAXXZ",
+      "rva": "0x850DA670",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "__Eg_scoreboard_mode_enum_table",
+      "symbol": "??__Eg_scoreboard_mode_enum_table@@YAXXZ",
+      "rva": "0x850DA6F8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "__Eg_synchronous_halt_type_enum_table",
+      "symbol": "??__Eg_synchronous_halt_type_enum_table@@YAXXZ",
+      "rva": "0x850DA738",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "__Eg_user_interface_show_busy_state_enum_table",
+      "symbol": "??__Eg_user_interface_show_busy_state_enum_table@@YAXXZ",
+      "rva": "0x850DA778",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "__Eg_player_row_type_enum_table",
+      "symbol": "??__Eg_player_row_type_enum_table@@YAXXZ",
+      "rva": "0x850DA7B8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_scoreboard_list_data_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_scoreboard_list_data_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x850DA7F8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "__Fg_scoreboard_mode_enum_table",
+      "symbol": "??__Fg_scoreboard_mode_enum_table@@YAXXZ",
+      "rva": "0x851823C0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "__Fg_synchronous_halt_type_enum_table",
+      "symbol": "??__Fg_synchronous_halt_type_enum_table@@YAXXZ",
+      "rva": "0x851823E8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "__Fg_user_interface_show_busy_state_enum_table",
+      "symbol": "??__Fg_user_interface_show_busy_state_enum_table@@YAXXZ",
+      "rva": "0x85182410",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    },
+    {
+      "name": "__Fg_player_row_type_enum_table",
+      "symbol": "??__Fg_player_row_type_enum_table@@YAXXZ",
+      "rva": "0x85182438",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/scoreboard_list_data_component.cpp"
+    }
+  ]
+}

@@ -48,6 +48,7 @@ class c_multiplayer_team_names
 {
 public:
     void update(c_game_variant const * game_variant);
+    c_multiplayer_team_names(void);
     wchar_t const * get(e_multiplayer_team team) const
     {
         return m_teams[team].name.get_string();

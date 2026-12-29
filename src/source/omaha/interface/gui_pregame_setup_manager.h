@@ -11,6 +11,8 @@ enum e_gui_game_mode;
 /* ---------- definitions */
 
 struct s_game_state_header;
+struct s_owned_content_item;
+enum e_controller_index;
 
 class c_gui_pregame_setup_manager
 {
@@ -23,6 +25,8 @@ public:
 };
 
 /* ---------- prototypes */
+
+extern bool pregame_setup_manager_owned_content_item_matches_controller(s_owned_content_item const & owned_content_item, e_controller_index controller_index);
 
 /* ---------- globals */
 

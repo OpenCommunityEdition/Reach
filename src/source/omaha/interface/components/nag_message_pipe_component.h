@@ -4,9 +4,25 @@
 
 /* ---------- headers */
 
+#include "omaha\interface\components\screen_pipe_component.h"
+#include "omaha\interface\cui\cui_nag_message.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
+
+class c_nag_message_pipe_component :
+    public c_screen_pipe_component
+{
+public:
+    c_nag_message_pipe_component(void);
+    c_nag_message_pipe_component(c_nag_message_pipe_component const & other);
+
+    c_cui_nag_message_pipe * get_pipe(void) const;
+
+private:
+    virtual c_cui_screen_pipe * do_create_pipe(void);
+};
 
 /* ---------- prototypes */
 

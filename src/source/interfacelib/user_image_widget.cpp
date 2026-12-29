@@ -136,7 +136,6 @@ c_user_image_widget::c_user_image_widget(void) :
         c_cui_class_property_table<c_user_image_widget>::get_instance()),
     m_spartan_biped_name_override(k_string_id_invalid),
     m_initial_view_name(1),
-    m_player_configuration(),
     m_bitmap()
 {
     memset(&m_player_configuration, 0, sizeof(m_player_configuration));

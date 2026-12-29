@@ -1,0 +1,2200 @@
+{
+  "cluster": "profile_data_reader_component",
+  "description": "source/interfacelib/profile_data_reader_component.cpp (312 functions, 25,592B .text)",
+  "tus": [
+    "src/source/interfacelib/profile_data_reader_component.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/profile_data_reader_component.h",
+    "src/source/omaha/interface/c_controller.h",
+    "src/source/omaha/interface/c_player_profile.h",
+    "src/source/omaha/interface/components/profile_data_component_base.h",
+    "src/source/omaha/objects/emblems.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_profile_data_reader_component",
+      "symbol": "??0c_profile_data_reader_component@@QAA@XZ",
+      "rva": "0x84B50DA8",
+      "size_bytes": 88,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "0c_profile_data_component_base",
+      "symbol": "??0c_profile_data_component_base@@IAA@PBUs_cui_component_description@@PAVc_cui_object_property_table@@@Z",
+      "rva": "0x84B50E00",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "merged_84B50E68",
+      "symbol": "merged_84B50E68",
+      "rva": "0x84B50E68",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "1c_profile_data_component_base",
+      "symbol": "??1c_profile_data_component_base@@UAA@XZ",
+      "rva": "0x84B50EB0",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "merged_84B50ED8",
+      "symbol": "merged_84B50ED8",
+      "rva": "0x84B50ED8",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "1c_profile_data_reader_component",
+      "symbol": "??1c_profile_data_reader_component@@UAA@XZ",
+      "rva": "0x84B50F20",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "do_get_property@c_profile_data_component_base",
+      "symbol": "?do_get_property@c_profile_data_component_base@@MBA_NJJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B50F48",
+      "size_bytes": 264,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_profile@c_profile_data_component_base",
+      "symbol": "?get_profile@c_profile_data_component_base@@ABAPBVc_player_profile_interface@@XZ",
+      "rva": "0x84B51050",
+      "size_bytes": 240,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "do_set_property@c_profile_data_component_base",
+      "symbol": "?do_set_property@c_profile_data_component_base@@MAA_NJJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B51140",
+      "size_bytes": 264,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_profile_writable@c_profile_data_component_base",
+      "symbol": "?get_profile_writable@c_profile_data_component_base@@ABAPAVc_player_profile_interface@@XZ",
+      "rva": "0x84B51248",
+      "size_bytes": 240,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "do_update@c_profile_data_component_base",
+      "symbol": "?do_update@c_profile_data_component_base@@MAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x84B51338",
+      "size_bytes": 176,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "update_player_configuration@c_profile_data_component_base",
+      "symbol": "?update_player_configuration@c_profile_data_component_base@@AAAXXZ",
+      "rva": "0x84B513E8",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_profile_data_reader_component",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_profile_data_reader_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84B51458",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_profile_data_reader_component",
+      "symbol": "??$cui_component_create@Vc_profile_data_reader_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84B51468",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_component_clone@Vc_profile_data_reader_component",
+      "symbol": "??$cui_component_clone@Vc_profile_data_reader_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84B514C8",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?get_controller_index@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B51530",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_controller_index@c_profile_data_component_base",
+      "symbol": "?get_controller_index@c_profile_data_component_base@@QBA?AV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B51580",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_profile_data_component_base@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?set_controller_index@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B515B8",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "set_controller_index@c_profile_data_component_base",
+      "symbol": "?set_controller_index@c_profile_data_component_base@@QAAXV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84B51628",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@_N$1?get_controller_look_inverted@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B51660",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_controller_look_inverted@c_profile_data_component_base",
+      "symbol": "?get_controller_look_inverted@c_profile_data_component_base@@QBA_NXZ",
+      "rva": "0x84B516A8",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@_N$1?get_controller_flight_stick_aircraft_controls@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B516D8",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_controller_flight_stick_aircraft_controls@c_profile_data_component_base",
+      "symbol": "?get_controller_flight_stick_aircraft_controls@c_profile_data_component_base@@QBA_NXZ",
+      "rva": "0x84B51720",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@V?$c_enum@W4e_look_sensitivity@@E$0A@$09Us_default_enum_string_resolver@@@@$1?get_controller_look_sensitivity@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B51750",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_controller_look_sensitivity@c_profile_data_component_base",
+      "symbol": "?get_controller_look_sensitivity@c_profile_data_component_base@@QBA?AV?$c_enum@W4e_look_sensitivity@@E$0A@$09Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B517A0",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@V?$c_enum@W4e_button_presets@@E$0A@$06Us_default_enum_string_resolver@@@@$1?get_controller_button_preset@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B517E0",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_controller_button_preset@c_profile_data_component_base",
+      "symbol": "?get_controller_button_preset@c_profile_data_component_base@@QBA?AV?$c_enum@W4e_button_presets@@E$0A@$06Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B51830",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@V?$c_enum@W4e_joystick_presets@@E$0A@$03Us_default_enum_string_resolver@@@@$1?get_controller_joystick_preset@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B51870",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_controller_joystick_preset@c_profile_data_component_base",
+      "symbol": "?get_controller_joystick_preset@c_profile_data_component_base@@QBA?AV?$c_enum@W4e_joystick_presets@@E$0A@$03Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B518C0",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@_N$1?get_controller_auto_center_look@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B51900",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_controller_auto_center_look@c_profile_data_component_base",
+      "symbol": "?get_controller_auto_center_look@c_profile_data_component_base@@QBA_NXZ",
+      "rva": "0x84B51948",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@_N$1?get_controller_crouch_lock_enabled@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B51978",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_controller_crouch_lock_enabled@c_profile_data_component_base",
+      "symbol": "?get_controller_crouch_lock_enabled@c_profile_data_component_base@@QBA_NXZ",
+      "rva": "0x84B519C0",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@_N$1?get_controller_southpaw@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B519F0",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_controller_southpaw@c_profile_data_component_base",
+      "symbol": "?get_controller_southpaw@c_profile_data_component_base@@QBA_NXZ",
+      "rva": "0x84B51A38",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@_N$1?get_controller_clench_protection@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B51A68",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_controller_clench_protection@c_profile_data_component_base",
+      "symbol": "?get_controller_clench_protection@c_profile_data_component_base@@QBA_NXZ",
+      "rva": "0x84B51AB0",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@V?$c_enum@W4e_camera_panning@@E$0A@$01Us_default_enum_string_resolver@@@@$1?get_camera_panning@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B51AE0",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_camera_panning@c_profile_data_component_base",
+      "symbol": "?get_camera_panning@c_profile_data_component_base@@QBA?AV?$c_enum@W4e_camera_panning@@E$0A@$01Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B51B30",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "0?$c_enum@W4e_camera_panning",
+      "symbol": "??0?$c_enum@W4e_camera_panning@@E$0A@$01Us_default_enum_string_resolver@@@@QAA@W4e_camera_panning@@@Z",
+      "rva": "0x84B51B70",
+      "size_bytes": 32,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@V?$c_enum@W4e_camera_flying_movement@@E$0A@$03Us_default_enum_string_resolver@@@@$1?get_camera_flying_movement@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B51B90",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_camera_flying_movement@c_profile_data_component_base",
+      "symbol": "?get_camera_flying_movement@c_profile_data_component_base@@QBA?AV?$c_enum@W4e_camera_flying_movement@@E$0A@$03Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B51BE0",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "0?$c_enum@W4e_camera_flying_movement",
+      "symbol": "??0?$c_enum@W4e_camera_flying_movement@@E$0A@$03Us_default_enum_string_resolver@@@@QAA@W4e_camera_flying_movement@@@Z",
+      "rva": "0x84B51C20",
+      "size_bytes": 32,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@V?$c_enum@W4e_camera_look_sensitivity@@E$0A@$03Us_default_enum_string_resolver@@@@$1?get_camera_look_sensitivity@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B51C40",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_camera_look_sensitivity@c_profile_data_component_base",
+      "symbol": "?get_camera_look_sensitivity@c_profile_data_component_base@@QBA?AV?$c_enum@W4e_camera_look_sensitivity@@E$0A@$03Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B51C90",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "0?$c_enum@W4e_camera_look_sensitivity",
+      "symbol": "??0?$c_enum@W4e_camera_look_sensitivity@@E$0A@$03Us_default_enum_string_resolver@@@@QAA@W4e_camera_look_sensitivity@@@Z",
+      "rva": "0x84B51CD0",
+      "size_bytes": 32,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@V?$c_enum@W4e_camera_flying_thrust@@E$0A@$02Us_default_enum_string_resolver@@@@$1?get_camera_flying_thrust@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B51CF0",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_camera_flying_thrust@c_profile_data_component_base",
+      "symbol": "?get_camera_flying_thrust@c_profile_data_component_base@@QBA?AV?$c_enum@W4e_camera_flying_thrust@@E$0A@$02Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B51D40",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "0?$c_enum@W4e_camera_flying_thrust",
+      "symbol": "??0?$c_enum@W4e_camera_flying_thrust@@E$0A@$02Us_default_enum_string_resolver@@@@QAA@W4e_camera_flying_thrust@@@Z",
+      "rva": "0x84B51D80",
+      "size_bytes": 32,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@PB_W$1?get_service_tag_validated@1@QBAPB_WXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B51DA0",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_service_tag_validated@c_profile_data_component_base",
+      "symbol": "?get_service_tag_validated@c_profile_data_component_base@@QBAPB_WXZ",
+      "rva": "0x84B51DE8",
+      "size_bytes": 88,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@PB_W$1?get_display_name@1@QBAPB_WXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B51E40",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_display_name@c_profile_data_component_base",
+      "symbol": "?get_display_name@c_profile_data_component_base@@QBAPB_WXZ",
+      "rva": "0x84B51E88",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@J$1?get_emblem_foreground_index@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B51EB8",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_emblem_foreground_index@c_profile_data_component_base",
+      "symbol": "?get_emblem_foreground_index@c_profile_data_component_base@@QBAJXZ",
+      "rva": "0x84B51F00",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@J$1?get_emblem_background_index@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B51F48",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_emblem_background_index@c_profile_data_component_base",
+      "symbol": "?get_emblem_background_index@c_profile_data_component_base@@QBAJXZ",
+      "rva": "0x84B51F90",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@V?$c_flags_no_init@W4e_emblem_info_flags@@E$02Us_default_enum_string_resolver@@@@$1?get_emblem_flags@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B51FD8",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_emblem_flags@c_profile_data_component_base",
+      "symbol": "?get_emblem_flags@c_profile_data_component_base@@QBA?AV?$c_flags_no_init@W4e_emblem_info_flags@@E$02Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B52028",
+      "size_bytes": 88,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@Targb_color@@$1?get_emblem_primary_color@1@QBA?AT2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B52080",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_emblem_primary_color@c_profile_data_component_base",
+      "symbol": "?get_emblem_primary_color@c_profile_data_component_base@@QBA?ATargb_color@@XZ",
+      "rva": "0x84B520D0",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "index_to_emblem_color@c_profile_data_component_base",
+      "symbol": "?index_to_emblem_color@c_profile_data_component_base@@ABA?ATargb_color@@J@Z",
+      "rva": "0x84B52130",
+      "size_bytes": 224,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@Targb_color@@$1?get_emblem_secondary_color@1@QBA?AT2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B52210",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_emblem_secondary_color@c_profile_data_component_base",
+      "symbol": "?get_emblem_secondary_color@c_profile_data_component_base@@QBA?ATargb_color@@XZ",
+      "rva": "0x84B52260",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@Targb_color@@$1?get_emblem_background_color@1@QBA?AT2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B522C0",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_emblem_background_color@c_profile_data_component_base",
+      "symbol": "?get_emblem_background_color@c_profile_data_component_base@@QBA?ATargb_color@@XZ",
+      "rva": "0x84B52310",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@_N$1?get_female_voice_enabled@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B52370",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_female_voice_enabled@c_profile_data_component_base",
+      "symbol": "?get_female_voice_enabled@c_profile_data_component_base@@QBA_NXZ",
+      "rva": "0x84B523B8",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@V?$c_enum@W4e_voice_mute_setting@@E$0A@$01Us_default_enum_string_resolver@@@@$1?get_voice_mute_setting@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B523E8",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_voice_mute_setting@c_profile_data_component_base",
+      "symbol": "?get_voice_mute_setting@c_profile_data_component_base@@QBA?AV?$c_enum@W4e_voice_mute_setting@@E$0A@$01Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B52438",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "0?$c_enum@W4e_voice_mute_setting",
+      "symbol": "??0?$c_enum@W4e_voice_mute_setting@@E$0A@$01Us_default_enum_string_resolver@@@@QAA@W4e_voice_mute_setting@@@Z",
+      "rva": "0x84B52478",
+      "size_bytes": 32,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@V?$c_enum@W4e_voice_output_setting@@E$0A@$01Us_default_enum_string_resolver@@@@$1?get_voice_output_setting@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B52498",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_voice_output_setting@c_profile_data_component_base",
+      "symbol": "?get_voice_output_setting@c_profile_data_component_base@@QBA?AV?$c_enum@W4e_voice_output_setting@@E$0A@$01Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B524E8",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "0?$c_enum@W4e_voice_output_setting",
+      "symbol": "??0?$c_enum@W4e_voice_output_setting@@E$0A@$01Us_default_enum_string_resolver@@@@QAA@W4e_voice_output_setting@@@Z",
+      "rva": "0x84B52528",
+      "size_bytes": 32,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@V?$c_enum@W4e_voice_matchmaking_setting@@E$0A@$01Us_default_enum_string_resolver@@@@$1?get_voice_matchmaking_setting@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B52548",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_voice_matchmaking_setting@c_profile_data_component_base",
+      "symbol": "?get_voice_matchmaking_setting@c_profile_data_component_base@@QBA?AV?$c_enum@W4e_voice_matchmaking_setting@@E$0A@$01Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B52598",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "0?$c_enum@W4e_voice_matchmaking_setting",
+      "symbol": "??0?$c_enum@W4e_voice_matchmaking_setting@@E$0A@$01Us_default_enum_string_resolver@@@@QAA@W4e_voice_matchmaking_setting@@@Z",
+      "rva": "0x84B525D8",
+      "size_bytes": 32,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@_N$1?get_guide_voice_muted@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B525F8",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_guide_voice_muted@c_profile_data_component_base",
+      "symbol": "?get_guide_voice_muted@c_profile_data_component_base@@QBA_NXZ",
+      "rva": "0x84B52640",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@V?$c_enum@W4e_subtitle_setting@@E$0A@$02Us_default_enum_string_resolver@@@@$1?get_subtitle_setting@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B52670",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_subtitle_setting@c_profile_data_component_base",
+      "symbol": "?get_subtitle_setting@c_profile_data_component_base@@QBA?AV?$c_enum@W4e_subtitle_setting@@E$0A@$02Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B526C0",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "0?$c_enum@W4e_subtitle_setting",
+      "symbol": "??0?$c_enum@W4e_subtitle_setting@@E$0A@$02Us_default_enum_string_resolver@@@@QAA@W4e_subtitle_setting@@@Z",
+      "rva": "0x84B52700",
+      "size_bytes": 32,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@V?$c_enum@W4e_display_brightness@@E$0A@$04Us_default_enum_string_resolver@@@@$1?get_display_brightness@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B52720",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_display_brightness@c_profile_data_component_base",
+      "symbol": "?get_display_brightness@c_profile_data_component_base@@QBA?AV?$c_enum@W4e_display_brightness@@E$0A@$04Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B52770",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "0?$c_enum@W4e_display_brightness",
+      "symbol": "??0?$c_enum@W4e_display_brightness@@E$0A@$04Us_default_enum_string_resolver@@@@QAA@W4e_display_brightness@@@Z",
+      "rva": "0x84B527B0",
+      "size_bytes": 32,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@_N$1?is_temporary_profile@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B527D0",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "is_temporary_profile@c_profile_data_component_base",
+      "symbol": "?is_temporary_profile@c_profile_data_component_base@@QBA_NXZ",
+      "rva": "0x84B52818",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_controller_interface@c_profile_data_component_base",
+      "symbol": "?get_controller_interface@c_profile_data_component_base@@ABAPAVc_controller_interface@@XZ",
+      "rva": "0x84B52848",
+      "size_bytes": 232,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@_N$1?is_guest_profile@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B52930",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "is_guest_profile@c_profile_data_component_base",
+      "symbol": "?is_guest_profile@c_profile_data_component_base@@QBA_NXZ",
+      "rva": "0x84B52978",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@_N$1?is_temporary_or_guest_profile@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B529A8",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "is_temporary_or_guest_profile@c_profile_data_component_base",
+      "symbol": "?is_temporary_or_guest_profile@c_profile_data_component_base@@QBA_NXZ",
+      "rva": "0x84B529F0",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@_N$1?is_signed_into_live@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B52A58",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "is_signed_into_live@c_profile_data_component_base",
+      "symbol": "?is_signed_into_live@c_profile_data_component_base@@QBA_NXZ",
+      "rva": "0x84B52AA0",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@_N$1?is_live_account@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B52AD0",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "is_live_account@c_profile_data_component_base",
+      "symbol": "?is_live_account@c_profile_data_component_base@@QBA_NXZ",
+      "rva": "0x84B52B18",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@_N$1?is_live_enabled@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B52B48",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "is_live_enabled@c_profile_data_component_base",
+      "symbol": "?is_live_enabled@c_profile_data_component_base@@QBA_NXZ",
+      "rva": "0x84B52B90",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@_N$1?has_storage_device@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B52BC0",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "has_storage_device@c_profile_data_component_base",
+      "symbol": "?has_storage_device@c_profile_data_component_base@@QBA_NXZ",
+      "rva": "0x84B52C08",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@_N$1?has_utility_drive@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B52C38",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "has_utility_drive@c_profile_data_component_base",
+      "symbol": "?has_utility_drive@c_profile_data_component_base@@QBA_NXZ",
+      "rva": "0x84B52C80",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@_N$1?can_use_recent_files@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B52CA8",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "can_use_recent_files@c_profile_data_component_base",
+      "symbol": "?can_use_recent_files@c_profile_data_component_base@@QBA_NXZ",
+      "rva": "0x84B52CF0",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@_N$1?can_use_local_content@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B52D18",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "can_use_local_content@c_profile_data_component_base",
+      "symbol": "?can_use_local_content@c_profile_data_component_base@@QBA_NXZ",
+      "rva": "0x84B52D60",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@_N$1?can_use_file_shares@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B52DC8",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "can_use_file_shares@c_profile_data_component_base",
+      "symbol": "?can_use_file_shares@c_profile_data_component_base@@QBA_NXZ",
+      "rva": "0x84B52E10",
+      "size_bytes": 144,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@_N$1?can_use_any_content@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B52EA0",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "can_use_any_content@c_profile_data_component_base",
+      "symbol": "?can_use_any_content@c_profile_data_component_base@@QBA_NXZ",
+      "rva": "0x84B52EE8",
+      "size_bytes": 120,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@J$1?get_total_cookie_count@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B52F60",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_total_cookie_count@c_profile_data_component_base",
+      "symbol": "?get_total_cookie_count@c_profile_data_component_base@@QBAJXZ",
+      "rva": "0x84B52FA8",
+      "size_bytes": 88,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@J$1?get_cookie_count@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B53000",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_cookie_count@c_profile_data_component_base",
+      "symbol": "?get_cookie_count@c_profile_data_component_base@@QBAJXZ",
+      "rva": "0x84B53048",
+      "size_bytes": 88,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@J$1?get_cookie_progress@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B530A0",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_cookie_progress@c_profile_data_component_base",
+      "symbol": "?get_cookie_progress@c_profile_data_component_base@@QBAJXZ",
+      "rva": "0x84B530E8",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@J$1?get_cookie_target@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B53158",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_cookie_target@c_profile_data_component_base",
+      "symbol": "?get_cookie_target@c_profile_data_component_base@@QBAJXZ",
+      "rva": "0x84B531A0",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@PBUs_player_configuration@@$1?get_player_configuration@1@QBAPBU2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B53210",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_player_configuration@c_profile_data_component_base",
+      "symbol": "?get_player_configuration@c_profile_data_component_base@@QBAPBUs_player_configuration@@XZ",
+      "rva": "0x84B53258",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@_K$1?get_player_xuid@1@QBA_KXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B53268",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_player_xuid@c_profile_data_component_base",
+      "symbol": "?get_player_xuid@c_profile_data_component_base@@QBA_KXZ",
+      "rva": "0x84B532B0",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@Us_emblem_info@@$1?get_emblem_info@1@QBA?AU2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B532C0",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_emblem_info@c_profile_data_component_base",
+      "symbol": "?get_emblem_info@c_profile_data_component_base@@QBA?AUs_emblem_info@@XZ",
+      "rva": "0x84B53310",
+      "size_bytes": 32,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@Vc_cui_string_id@@$1?get_grade_name@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B53330",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_grade_name@c_profile_data_component_base",
+      "symbol": "?get_grade_name@c_profile_data_component_base@@QBA?AVc_cui_string_id@@XZ",
+      "rva": "0x84B53380",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@Vc_cui_string_id@@$1?get_next_grade_name@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B533E8",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_next_grade_name@c_profile_data_component_base",
+      "symbol": "?get_next_grade_name@c_profile_data_component_base@@QBA?AVc_cui_string_id@@XZ",
+      "rva": "0x84B53438",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@_N$1?get_has_new_supply_depot_items@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B534A0",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_has_new_supply_depot_items@c_profile_data_component_base",
+      "symbol": "?get_has_new_supply_depot_items@c_profile_data_component_base@@QBA_NXZ",
+      "rva": "0x84B534E8",
+      "size_bytes": 224,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "set@?$c_flags_no_init@W4e_cookie_purchase_flags",
+      "symbol": "?set@?$c_flags_no_init@W4e_cookie_purchase_flags@@E$04Us_default_enum_string_resolver@@@@QAAXW4e_cookie_purchase_flags@@_N@Z",
+      "rva": "0x84B535C8",
+      "size_bytes": 216,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "0?$c_flags@W4e_cookie_purchase_flags",
+      "symbol": "??0?$c_flags@W4e_cookie_purchase_flags@@E$04Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x84B536A0",
+      "size_bytes": 128,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_object_component_get_property_element_count@Vc_profile_data_component_base",
+      "symbol": "??$cui_object_component_get_property_element_count@Vc_profile_data_component_base@@$1?get_custom_button_count@1@QBAJXZ@@YAJPBX@Z",
+      "rva": "0x84B53720",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_custom_button_count@c_profile_data_component_base",
+      "symbol": "?get_custom_button_count@c_profile_data_component_base@@QBAJXZ",
+      "rva": "0x84B53750",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_profile_data_component_base@@V?$c_enum@W4e_remappable_button@@D$0A@$09Us_default_enum_string_resolver@@@@$1?get_custom_button_count@1@QBAJXZ$1?get_custom_button@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B53760",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_custom_button@c_profile_data_component_base",
+      "symbol": "?get_custom_button@c_profile_data_component_base@@QBA?AV?$c_enum@W4e_remappable_button@@D$0A@$09Us_default_enum_string_resolver@@@@J@Z",
+      "rva": "0x84B537E8",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@V?$c_enum@W4e_remappable_button@@D$0A@$09Us_default_enum_string_resolver@@@@$1?get_custom_button_action_jump@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B53858",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_custom_button_action_jump@c_profile_data_component_base",
+      "symbol": "?get_custom_button_action_jump@c_profile_data_component_base@@QBA?AV?$c_enum@W4e_remappable_button@@D$0A@$09Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B538A8",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@V?$c_enum@W4e_remappable_button@@D$0A@$09Us_default_enum_string_resolver@@@@$1?get_custom_button_action_switch_grenade@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B538E0",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_custom_button_action_switch_grenade@c_profile_data_component_base",
+      "symbol": "?get_custom_button_action_switch_grenade@c_profile_data_component_base@@QBA?AV?$c_enum@W4e_remappable_button@@D$0A@$09Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B53930",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@V?$c_enum@W4e_remappable_button@@D$0A@$09Us_default_enum_string_resolver@@@@$1?get_custom_button_action_switch_weapon@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B53968",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_custom_button_action_switch_weapon@c_profile_data_component_base",
+      "symbol": "?get_custom_button_action_switch_weapon@c_profile_data_component_base@@QBA?AV?$c_enum@W4e_remappable_button@@D$0A@$09Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B539B8",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@V?$c_enum@W4e_remappable_button@@D$0A@$09Us_default_enum_string_resolver@@@@$1?get_custom_button_action_context_primary@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B539F0",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_custom_button_action_context_primary@c_profile_data_component_base",
+      "symbol": "?get_custom_button_action_context_primary@c_profile_data_component_base@@QBA?AV?$c_enum@W4e_remappable_button@@D$0A@$09Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B53A40",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@V?$c_enum@W4e_remappable_button@@D$0A@$09Us_default_enum_string_resolver@@@@$1?get_custom_button_action_melee_attack@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B53A78",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_custom_button_action_melee_attack@c_profile_data_component_base",
+      "symbol": "?get_custom_button_action_melee_attack@c_profile_data_component_base@@QBA?AV?$c_enum@W4e_remappable_button@@D$0A@$09Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B53AC8",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@V?$c_enum@W4e_remappable_button@@D$0A@$09Us_default_enum_string_resolver@@@@$1?get_custom_button_action_equipment@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B53B00",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_custom_button_action_equipment@c_profile_data_component_base",
+      "symbol": "?get_custom_button_action_equipment@c_profile_data_component_base@@QBA?AV?$c_enum@W4e_remappable_button@@D$0A@$09Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B53B50",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@V?$c_enum@W4e_remappable_button@@D$0A@$09Us_default_enum_string_resolver@@@@$1?get_custom_button_action_throw_grenade@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B53B88",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_custom_button_action_throw_grenade@c_profile_data_component_base",
+      "symbol": "?get_custom_button_action_throw_grenade@c_profile_data_component_base@@QBA?AV?$c_enum@W4e_remappable_button@@D$0A@$09Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B53BD8",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@V?$c_enum@W4e_remappable_button@@D$0A@$09Us_default_enum_string_resolver@@@@$1?get_custom_button_action_fire_primary@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B53C10",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_custom_button_action_fire_primary@c_profile_data_component_base",
+      "symbol": "?get_custom_button_action_fire_primary@c_profile_data_component_base@@QBA?AV?$c_enum@W4e_remappable_button@@D$0A@$09Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B53C60",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@V?$c_enum@W4e_remappable_button@@D$0A@$09Us_default_enum_string_resolver@@@@$1?get_custom_button_action_crouch@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B53C98",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_custom_button_action_crouch@c_profile_data_component_base",
+      "symbol": "?get_custom_button_action_crouch@c_profile_data_component_base@@QBA?AV?$c_enum@W4e_remappable_button@@D$0A@$09Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B53CE8",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@V?$c_enum@W4e_remappable_button@@D$0A@$09Us_default_enum_string_resolver@@@@$1?get_custom_button_action_scope_zoom@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B53D20",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_custom_button_action_scope_zoom@c_profile_data_component_base",
+      "symbol": "?get_custom_button_action_scope_zoom@c_profile_data_component_base@@QBA?AV?$c_enum@W4e_remappable_button@@D$0A@$09Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B53D70",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_object_component_get_property_element_count@Vc_profile_data_component_base",
+      "symbol": "??$cui_object_component_get_property_element_count@Vc_profile_data_component_base@@$1?get_actual_button_count@1@QBAJXZ@@YAJPBX@Z",
+      "rva": "0x84B53DA8",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_actual_button_count@c_profile_data_component_base",
+      "symbol": "?get_actual_button_count@c_profile_data_component_base@@QBAJXZ",
+      "rva": "0x84B53DD8",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_profile_data_component_base@@V?$c_enum@W4e_gamepad_button@@E$0A@$0BJ@Us_default_enum_string_resolver@@@@$1?get_actual_button_count@1@QBAJXZ$1?get_actual_button@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B53DE8",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_actual_button@c_profile_data_component_base",
+      "symbol": "?get_actual_button@c_profile_data_component_base@@QBA?AV?$c_enum@W4e_gamepad_button@@E$0A@$0BJ@Us_default_enum_string_resolver@@@@J@Z",
+      "rva": "0x84B53E70",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@V?$c_enum@W4e_gamepad_button@@E$0A@$0BJ@Us_default_enum_string_resolver@@@@$1?get_actual_button_action_jump@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B53EE0",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_actual_button_action_jump@c_profile_data_component_base",
+      "symbol": "?get_actual_button_action_jump@c_profile_data_component_base@@QBA?AV?$c_enum@W4e_gamepad_button@@E$0A@$0BJ@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B53F30",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@V?$c_enum@W4e_gamepad_button@@E$0A@$0BJ@Us_default_enum_string_resolver@@@@$1?get_actual_button_action_switch_grenade@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B53F68",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_actual_button_action_switch_grenade@c_profile_data_component_base",
+      "symbol": "?get_actual_button_action_switch_grenade@c_profile_data_component_base@@QBA?AV?$c_enum@W4e_gamepad_button@@E$0A@$0BJ@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B53FB8",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@V?$c_enum@W4e_gamepad_button@@E$0A@$0BJ@Us_default_enum_string_resolver@@@@$1?get_actual_button_action_switch_weapon@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B53FF0",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_actual_button_action_switch_weapon@c_profile_data_component_base",
+      "symbol": "?get_actual_button_action_switch_weapon@c_profile_data_component_base@@QBA?AV?$c_enum@W4e_gamepad_button@@E$0A@$0BJ@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B54040",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@V?$c_enum@W4e_gamepad_button@@E$0A@$0BJ@Us_default_enum_string_resolver@@@@$1?get_actual_button_action_context_primary@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B54078",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_actual_button_action_context_primary@c_profile_data_component_base",
+      "symbol": "?get_actual_button_action_context_primary@c_profile_data_component_base@@QBA?AV?$c_enum@W4e_gamepad_button@@E$0A@$0BJ@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B540C8",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@V?$c_enum@W4e_gamepad_button@@E$0A@$0BJ@Us_default_enum_string_resolver@@@@$1?get_actual_button_action_melee_attack@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B54100",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_actual_button_action_melee_attack@c_profile_data_component_base",
+      "symbol": "?get_actual_button_action_melee_attack@c_profile_data_component_base@@QBA?AV?$c_enum@W4e_gamepad_button@@E$0A@$0BJ@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B54150",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@V?$c_enum@W4e_gamepad_button@@E$0A@$0BJ@Us_default_enum_string_resolver@@@@$1?get_actual_button_action_equipment@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B54188",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_actual_button_action_equipment@c_profile_data_component_base",
+      "symbol": "?get_actual_button_action_equipment@c_profile_data_component_base@@QBA?AV?$c_enum@W4e_gamepad_button@@E$0A@$0BJ@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B541D8",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@V?$c_enum@W4e_gamepad_button@@E$0A@$0BJ@Us_default_enum_string_resolver@@@@$1?get_actual_button_action_throw_grenade@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B54210",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_actual_button_action_throw_grenade@c_profile_data_component_base",
+      "symbol": "?get_actual_button_action_throw_grenade@c_profile_data_component_base@@QBA?AV?$c_enum@W4e_gamepad_button@@E$0A@$0BJ@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B54260",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@V?$c_enum@W4e_gamepad_button@@E$0A@$0BJ@Us_default_enum_string_resolver@@@@$1?get_actual_button_action_fire_primary@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B54298",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_actual_button_action_fire_primary@c_profile_data_component_base",
+      "symbol": "?get_actual_button_action_fire_primary@c_profile_data_component_base@@QBA?AV?$c_enum@W4e_gamepad_button@@E$0A@$0BJ@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B542E8",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@V?$c_enum@W4e_gamepad_button@@E$0A@$0BJ@Us_default_enum_string_resolver@@@@$1?get_actual_button_action_crouch@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B54320",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_actual_button_action_crouch@c_profile_data_component_base",
+      "symbol": "?get_actual_button_action_crouch@c_profile_data_component_base@@QBA?AV?$c_enum@W4e_gamepad_button@@E$0A@$0BJ@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B54370",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@V?$c_enum@W4e_gamepad_button@@E$0A@$0BJ@Us_default_enum_string_resolver@@@@$1?get_actual_button_action_scope_zoom@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B543A8",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_actual_button_action_scope_zoom@c_profile_data_component_base",
+      "symbol": "?get_actual_button_action_scope_zoom@c_profile_data_component_base@@QBA?AV?$c_enum@W4e_gamepad_button@@E$0A@$0BJ@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B543F8",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@_N$1?is_button_remapping_failure_reason_multiple_actions_mapped_to_the_same_button@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B54430",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "is_button_remapping_failure_reason_multiple_actions_mapped_to_the_same_button@c_profile_data_component_base",
+      "symbol": "?is_button_remapping_failure_reason_multiple_actions_mapped_to_the_same_button@c_profile_data_component_base@@QBA_NXZ",
+      "rva": "0x84B54478",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@_N$1?is_button_remapping_failure_reason_fire_weapon_not_on_trigger@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B544A8",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "is_button_remapping_failure_reason_fire_weapon_not_on_trigger@c_profile_data_component_base",
+      "symbol": "?is_button_remapping_failure_reason_fire_weapon_not_on_trigger@c_profile_data_component_base@@QBA_NXZ",
+      "rva": "0x84B544F0",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@_N$1?is_button_remapping_failure_reason_reload_on_trigger@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B54520",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "is_button_remapping_failure_reason_reload_on_trigger@c_profile_data_component_base",
+      "symbol": "?is_button_remapping_failure_reason_reload_on_trigger@c_profile_data_component_base@@QBA_NXZ",
+      "rva": "0x84B54568",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@_N$1?is_button_remapping_failure_reason_action_outside_remappable_button_range@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B54598",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "is_button_remapping_failure_reason_action_outside_remappable_button_range@c_profile_data_component_base",
+      "symbol": "?is_button_remapping_failure_reason_action_outside_remappable_button_range@c_profile_data_component_base@@QBA_NXZ",
+      "rva": "0x84B545E0",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@V?$c_enum@W4e_button_action@@D$0A@$09Us_default_enum_string_resolver@@@@$1?get_custom_remappable_button_left_trigger@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B54610",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_custom_remappable_button_left_trigger@c_profile_data_component_base",
+      "symbol": "?get_custom_remappable_button_left_trigger@c_profile_data_component_base@@QBA?AV?$c_enum@W4e_button_action@@D$0A@$09Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B54660",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_custom_action@c_profile_data_component_base",
+      "symbol": "?get_custom_action@c_profile_data_component_base@@QBA?AV?$c_enum@W4e_button_action@@D$0A@$09Us_default_enum_string_resolver@@@@J@Z",
+      "rva": "0x84B54698",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@V?$c_enum@W4e_button_action@@D$0A@$09Us_default_enum_string_resolver@@@@$1?get_custom_remappable_button_right_trigger@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B54708",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_custom_remappable_button_right_trigger@c_profile_data_component_base",
+      "symbol": "?get_custom_remappable_button_right_trigger@c_profile_data_component_base@@QBA?AV?$c_enum@W4e_button_action@@D$0A@$09Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B54758",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@V?$c_enum@W4e_button_action@@D$0A@$09Us_default_enum_string_resolver@@@@$1?get_custom_remappable_button_left_thumb@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B54790",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_custom_remappable_button_left_thumb@c_profile_data_component_base",
+      "symbol": "?get_custom_remappable_button_left_thumb@c_profile_data_component_base@@QBA?AV?$c_enum@W4e_button_action@@D$0A@$09Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B547E0",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@V?$c_enum@W4e_button_action@@D$0A@$09Us_default_enum_string_resolver@@@@$1?get_custom_remappable_button_right_thumb@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B54818",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_custom_remappable_button_right_thumb@c_profile_data_component_base",
+      "symbol": "?get_custom_remappable_button_right_thumb@c_profile_data_component_base@@QBA?AV?$c_enum@W4e_button_action@@D$0A@$09Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B54868",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@V?$c_enum@W4e_button_action@@D$0A@$09Us_default_enum_string_resolver@@@@$1?get_custom_remappable_button_a@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B548A0",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_custom_remappable_button_a@c_profile_data_component_base",
+      "symbol": "?get_custom_remappable_button_a@c_profile_data_component_base@@QBA?AV?$c_enum@W4e_button_action@@D$0A@$09Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B548F0",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@V?$c_enum@W4e_button_action@@D$0A@$09Us_default_enum_string_resolver@@@@$1?get_custom_remappable_button_b@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B54928",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_custom_remappable_button_b@c_profile_data_component_base",
+      "symbol": "?get_custom_remappable_button_b@c_profile_data_component_base@@QBA?AV?$c_enum@W4e_button_action@@D$0A@$09Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B54978",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@V?$c_enum@W4e_button_action@@D$0A@$09Us_default_enum_string_resolver@@@@$1?get_custom_remappable_button_x@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B549B0",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_custom_remappable_button_x@c_profile_data_component_base",
+      "symbol": "?get_custom_remappable_button_x@c_profile_data_component_base@@QBA?AV?$c_enum@W4e_button_action@@D$0A@$09Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B54A00",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@V?$c_enum@W4e_button_action@@D$0A@$09Us_default_enum_string_resolver@@@@$1?get_custom_remappable_button_y@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B54A38",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_custom_remappable_button_y@c_profile_data_component_base",
+      "symbol": "?get_custom_remappable_button_y@c_profile_data_component_base@@QBA?AV?$c_enum@W4e_button_action@@D$0A@$09Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B54A88",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@V?$c_enum@W4e_button_action@@D$0A@$09Us_default_enum_string_resolver@@@@$1?get_custom_remappable_button_left_bumper@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B54AC0",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_custom_remappable_button_left_bumper@c_profile_data_component_base",
+      "symbol": "?get_custom_remappable_button_left_bumper@c_profile_data_component_base@@QBA?AV?$c_enum@W4e_button_action@@D$0A@$09Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B54B10",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@V?$c_enum@W4e_button_action@@D$0A@$09Us_default_enum_string_resolver@@@@$1?get_custom_remappable_button_right_bumper@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B54B48",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_custom_remappable_button_right_bumper@c_profile_data_component_base",
+      "symbol": "?get_custom_remappable_button_right_bumper@c_profile_data_component_base@@QBA?AV?$c_enum@W4e_button_action@@D$0A@$09Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B54B98",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_object_component_get_property_element_count@Vc_profile_data_component_base",
+      "symbol": "??$cui_object_component_get_property_element_count@Vc_profile_data_component_base@@$1?get_actual_action_count@1@QBAJXZ@@YAJPBX@Z",
+      "rva": "0x84B54BD0",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_actual_action_count@c_profile_data_component_base",
+      "symbol": "?get_actual_action_count@c_profile_data_component_base@@QBAJXZ",
+      "rva": "0x84B54C00",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_profile_data_component_base@@V?$c_enum@W4e_button_action@@D$0A@$0CE@Us_default_enum_string_resolver@@@@$1?get_actual_action_count@1@QBAJXZ$1?get_first_actual_action@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B54C10",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_first_actual_action@c_profile_data_component_base",
+      "symbol": "?get_first_actual_action@c_profile_data_component_base@@QBA?AV?$c_enum@W4e_button_action@@D$0A@$0CE@Us_default_enum_string_resolver@@@@J@Z",
+      "rva": "0x84B54C98",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@V?$c_enum@W4e_button_action@@D$0A@$0CE@Us_default_enum_string_resolver@@@@$1?get_first_actual_gamepad_analog_button_left_trigger@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B54D08",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_first_actual_gamepad_analog_button_left_trigger@c_profile_data_component_base",
+      "symbol": "?get_first_actual_gamepad_analog_button_left_trigger@c_profile_data_component_base@@QBA?AV?$c_enum@W4e_button_action@@D$0A@$0CE@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B54D58",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@V?$c_enum@W4e_button_action@@D$0A@$0CE@Us_default_enum_string_resolver@@@@$1?get_first_actual_gamepad_analog_button_right_trigger@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B54D90",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_first_actual_gamepad_analog_button_right_trigger@c_profile_data_component_base",
+      "symbol": "?get_first_actual_gamepad_analog_button_right_trigger@c_profile_data_component_base@@QBA?AV?$c_enum@W4e_button_action@@D$0A@$0CE@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B54DE0",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@V?$c_enum@W4e_button_action@@D$0A@$0CE@Us_default_enum_string_resolver@@@@$1?get_first_actual_gamepad_binary_button_dpad_up@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B54E18",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_first_actual_gamepad_binary_button_dpad_up@c_profile_data_component_base",
+      "symbol": "?get_first_actual_gamepad_binary_button_dpad_up@c_profile_data_component_base@@QBA?AV?$c_enum@W4e_button_action@@D$0A@$0CE@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B54E68",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@V?$c_enum@W4e_button_action@@D$0A@$0CE@Us_default_enum_string_resolver@@@@$1?get_first_actual_gamepad_binary_button_dpad_down@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B54EA0",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_first_actual_gamepad_binary_button_dpad_down@c_profile_data_component_base",
+      "symbol": "?get_first_actual_gamepad_binary_button_dpad_down@c_profile_data_component_base@@QBA?AV?$c_enum@W4e_button_action@@D$0A@$0CE@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B54EF0",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@V?$c_enum@W4e_button_action@@D$0A@$0CE@Us_default_enum_string_resolver@@@@$1?get_first_actual_gamepad_binary_button_dpad_left@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B54F28",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_first_actual_gamepad_binary_button_dpad_left@c_profile_data_component_base",
+      "symbol": "?get_first_actual_gamepad_binary_button_dpad_left@c_profile_data_component_base@@QBA?AV?$c_enum@W4e_button_action@@D$0A@$0CE@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B54F78",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@V?$c_enum@W4e_button_action@@D$0A@$0CE@Us_default_enum_string_resolver@@@@$1?get_first_actual_gamepad_binary_button_dpad_right@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B54FB0",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_first_actual_gamepad_binary_button_dpad_right@c_profile_data_component_base",
+      "symbol": "?get_first_actual_gamepad_binary_button_dpad_right@c_profile_data_component_base@@QBA?AV?$c_enum@W4e_button_action@@D$0A@$0CE@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B55000",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@V?$c_enum@W4e_button_action@@D$0A@$0CE@Us_default_enum_string_resolver@@@@$1?get_first_actual_gamepad_binary_button_start@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B55038",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_first_actual_gamepad_binary_button_start@c_profile_data_component_base",
+      "symbol": "?get_first_actual_gamepad_binary_button_start@c_profile_data_component_base@@QBA?AV?$c_enum@W4e_button_action@@D$0A@$0CE@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B55088",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@V?$c_enum@W4e_button_action@@D$0A@$0CE@Us_default_enum_string_resolver@@@@$1?get_first_actual_gamepad_binary_button_back@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B550C0",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_first_actual_gamepad_binary_button_back@c_profile_data_component_base",
+      "symbol": "?get_first_actual_gamepad_binary_button_back@c_profile_data_component_base@@QBA?AV?$c_enum@W4e_button_action@@D$0A@$0CE@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B55110",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@V?$c_enum@W4e_button_action@@D$0A@$0CE@Us_default_enum_string_resolver@@@@$1?get_first_actual_gamepad_binary_button_left_thumb@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B55148",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_first_actual_gamepad_binary_button_left_thumb@c_profile_data_component_base",
+      "symbol": "?get_first_actual_gamepad_binary_button_left_thumb@c_profile_data_component_base@@QBA?AV?$c_enum@W4e_button_action@@D$0A@$0CE@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B55198",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@V?$c_enum@W4e_button_action@@D$0A@$0CE@Us_default_enum_string_resolver@@@@$1?get_first_actual_gamepad_binary_button_right_thumb@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B551D0",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_first_actual_gamepad_binary_button_right_thumb@c_profile_data_component_base",
+      "symbol": "?get_first_actual_gamepad_binary_button_right_thumb@c_profile_data_component_base@@QBA?AV?$c_enum@W4e_button_action@@D$0A@$0CE@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B55220",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@V?$c_enum@W4e_button_action@@D$0A@$0CE@Us_default_enum_string_resolver@@@@$1?get_first_actual_gamepad_binary_button_a@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B55258",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_first_actual_gamepad_binary_button_a@c_profile_data_component_base",
+      "symbol": "?get_first_actual_gamepad_binary_button_a@c_profile_data_component_base@@QBA?AV?$c_enum@W4e_button_action@@D$0A@$0CE@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B552A8",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@V?$c_enum@W4e_button_action@@D$0A@$0CE@Us_default_enum_string_resolver@@@@$1?get_first_actual_gamepad_binary_button_b@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B552E0",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_first_actual_gamepad_binary_button_b@c_profile_data_component_base",
+      "symbol": "?get_first_actual_gamepad_binary_button_b@c_profile_data_component_base@@QBA?AV?$c_enum@W4e_button_action@@D$0A@$0CE@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B55330",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@V?$c_enum@W4e_button_action@@D$0A@$0CE@Us_default_enum_string_resolver@@@@$1?get_first_actual_gamepad_binary_button_x@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B55368",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_first_actual_gamepad_binary_button_x@c_profile_data_component_base",
+      "symbol": "?get_first_actual_gamepad_binary_button_x@c_profile_data_component_base@@QBA?AV?$c_enum@W4e_button_action@@D$0A@$0CE@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B553B8",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@V?$c_enum@W4e_button_action@@D$0A@$0CE@Us_default_enum_string_resolver@@@@$1?get_first_actual_gamepad_binary_button_y@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B553F0",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_first_actual_gamepad_binary_button_y@c_profile_data_component_base",
+      "symbol": "?get_first_actual_gamepad_binary_button_y@c_profile_data_component_base@@QBA?AV?$c_enum@W4e_button_action@@D$0A@$0CE@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B55440",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@V?$c_enum@W4e_button_action@@D$0A@$0CE@Us_default_enum_string_resolver@@@@$1?get_first_actual_gamepad_binary_button_left_bumper@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B55478",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_first_actual_gamepad_binary_button_left_bumper@c_profile_data_component_base",
+      "symbol": "?get_first_actual_gamepad_binary_button_left_bumper@c_profile_data_component_base@@QBA?AV?$c_enum@W4e_button_action@@D$0A@$0CE@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B554C8",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@V?$c_enum@W4e_button_action@@D$0A@$0CE@Us_default_enum_string_resolver@@@@$1?get_first_actual_gamepad_binary_button_right_bumper@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B55500",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_first_actual_gamepad_binary_button_right_bumper@c_profile_data_component_base",
+      "symbol": "?get_first_actual_gamepad_binary_button_right_bumper@c_profile_data_component_base@@QBA?AV?$c_enum@W4e_button_action@@D$0A@$0CE@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B55550",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@V?$c_enum@W4e_button_action@@D$0A@$0CE@Us_default_enum_string_resolver@@@@$1?get_first_actual_gamepad_stick_direction_left_stick_left@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B55588",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_first_actual_gamepad_stick_direction_left_stick_left@c_profile_data_component_base",
+      "symbol": "?get_first_actual_gamepad_stick_direction_left_stick_left@c_profile_data_component_base@@QBA?AV?$c_enum@W4e_button_action@@D$0A@$0CE@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B555D8",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@V?$c_enum@W4e_button_action@@D$0A@$0CE@Us_default_enum_string_resolver@@@@$1?get_first_actual_gamepad_stick_direction_left_stick_right@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B55610",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_first_actual_gamepad_stick_direction_left_stick_right@c_profile_data_component_base",
+      "symbol": "?get_first_actual_gamepad_stick_direction_left_stick_right@c_profile_data_component_base@@QBA?AV?$c_enum@W4e_button_action@@D$0A@$0CE@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B55660",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@V?$c_enum@W4e_button_action@@D$0A@$0CE@Us_default_enum_string_resolver@@@@$1?get_first_actual_gamepad_stick_direction_left_stick_up@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B55698",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_first_actual_gamepad_stick_direction_left_stick_up@c_profile_data_component_base",
+      "symbol": "?get_first_actual_gamepad_stick_direction_left_stick_up@c_profile_data_component_base@@QBA?AV?$c_enum@W4e_button_action@@D$0A@$0CE@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B556E8",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@V?$c_enum@W4e_button_action@@D$0A@$0CE@Us_default_enum_string_resolver@@@@$1?get_first_actual_gamepad_stick_direction_left_stick_down@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B55720",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_first_actual_gamepad_stick_direction_left_stick_down@c_profile_data_component_base",
+      "symbol": "?get_first_actual_gamepad_stick_direction_left_stick_down@c_profile_data_component_base@@QBA?AV?$c_enum@W4e_button_action@@D$0A@$0CE@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B55770",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@V?$c_enum@W4e_button_action@@D$0A@$0CE@Us_default_enum_string_resolver@@@@$1?get_first_actual_gamepad_stick_direction_right_stick_left@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B557A8",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_first_actual_gamepad_stick_direction_right_stick_left@c_profile_data_component_base",
+      "symbol": "?get_first_actual_gamepad_stick_direction_right_stick_left@c_profile_data_component_base@@QBA?AV?$c_enum@W4e_button_action@@D$0A@$0CE@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B557F8",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@V?$c_enum@W4e_button_action@@D$0A@$0CE@Us_default_enum_string_resolver@@@@$1?get_first_actual_gamepad_stick_direction_right_stick_right@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B55830",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_first_actual_gamepad_stick_direction_right_stick_right@c_profile_data_component_base",
+      "symbol": "?get_first_actual_gamepad_stick_direction_right_stick_right@c_profile_data_component_base@@QBA?AV?$c_enum@W4e_button_action@@D$0A@$0CE@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B55880",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@V?$c_enum@W4e_button_action@@D$0A@$0CE@Us_default_enum_string_resolver@@@@$1?get_first_actual_gamepad_stick_direction_right_stick_up@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B558B8",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_first_actual_gamepad_stick_direction_right_stick_up@c_profile_data_component_base",
+      "symbol": "?get_first_actual_gamepad_stick_direction_right_stick_up@c_profile_data_component_base@@QBA?AV?$c_enum@W4e_button_action@@D$0A@$0CE@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B55908",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_profile_data_component_base@@V?$c_enum@W4e_button_action@@D$0A@$0CE@Us_default_enum_string_resolver@@@@$1?get_first_actual_gamepad_stick_direction_right_stick_down@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B55940",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "get_first_actual_gamepad_stick_direction_right_stick_down@c_profile_data_component_base",
+      "symbol": "?get_first_actual_gamepad_stick_direction_right_stick_down@c_profile_data_component_base@@QBA?AV?$c_enum@W4e_button_action@@D$0A@$0CE@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B55990",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "0c_profile_data_reader_component",
+      "symbol": "??0c_profile_data_reader_component@@QAA@ABV0@@Z",
+      "rva": "0x84B559C8",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "0c_profile_data_component_base",
+      "symbol": "??0c_profile_data_component_base@@QAA@ABV0@@Z",
+      "rva": "0x84B55A10",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "clear@?$c_flags_no_init@W4e_cookie_purchase_flags",
+      "symbol": "?clear@?$c_flags_no_init@W4e_cookie_purchase_flags@@E$04Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x84B55A80",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "is_clear@?$c_flags_no_init@W4e_cookie_purchase_flags",
+      "symbol": "?is_clear@?$c_flags_no_init@W4e_cookie_purchase_flags@@E$04Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x84B55A98",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_property_value_set@W4e_look_sensitivity",
+      "symbol": "??$cui_property_value_set@W4e_look_sensitivity@@E$0A@$09Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_look_sensitivity@@E$0A@$09Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84B55AE8",
+      "size_bytes": 144,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_property_value_set@W4e_button_presets",
+      "symbol": "??$cui_property_value_set@W4e_button_presets@@E$0A@$06Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_button_presets@@E$0A@$06Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84B55B78",
+      "size_bytes": 144,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_property_value_set@W4e_joystick_presets",
+      "symbol": "??$cui_property_value_set@W4e_joystick_presets@@E$0A@$03Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_joystick_presets@@E$0A@$03Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84B55C08",
+      "size_bytes": 144,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_property_value_set@W4e_camera_panning",
+      "symbol": "??$cui_property_value_set@W4e_camera_panning@@E$0A@$01Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_camera_panning@@E$0A@$01Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84B55C98",
+      "size_bytes": 144,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "B?$c_enum_no_init@W4e_camera_panning",
+      "symbol": "??B?$c_enum_no_init@W4e_camera_panning@@E$0A@$01Us_default_enum_string_resolver@@@@QBA?AW4e_camera_panning@@XZ",
+      "rva": "0x84B55D28",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_property_value_set@W4e_camera_flying_movement",
+      "symbol": "??$cui_property_value_set@W4e_camera_flying_movement@@E$0A@$03Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_camera_flying_movement@@E$0A@$03Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84B55D38",
+      "size_bytes": 144,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "B?$c_enum_no_init@W4e_camera_flying_movement",
+      "symbol": "??B?$c_enum_no_init@W4e_camera_flying_movement@@E$0A@$03Us_default_enum_string_resolver@@@@QBA?AW4e_camera_flying_movement@@XZ",
+      "rva": "0x84B55DC8",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_property_value_set@W4e_camera_look_sensitivity",
+      "symbol": "??$cui_property_value_set@W4e_camera_look_sensitivity@@E$0A@$03Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_camera_look_sensitivity@@E$0A@$03Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84B55DD8",
+      "size_bytes": 144,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "B?$c_enum_no_init@W4e_camera_look_sensitivity",
+      "symbol": "??B?$c_enum_no_init@W4e_camera_look_sensitivity@@E$0A@$03Us_default_enum_string_resolver@@@@QBA?AW4e_camera_look_sensitivity@@XZ",
+      "rva": "0x84B55E68",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_property_value_set@W4e_camera_flying_thrust",
+      "symbol": "??$cui_property_value_set@W4e_camera_flying_thrust@@E$0A@$02Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_camera_flying_thrust@@E$0A@$02Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84B55E78",
+      "size_bytes": 144,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "B?$c_enum_no_init@W4e_camera_flying_thrust",
+      "symbol": "??B?$c_enum_no_init@W4e_camera_flying_thrust@@E$0A@$02Us_default_enum_string_resolver@@@@QBA?AW4e_camera_flying_thrust@@XZ",
+      "rva": "0x84B55F08",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_property_value_set@W4e_voice_mute_setting",
+      "symbol": "??$cui_property_value_set@W4e_voice_mute_setting@@E$0A@$01Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_voice_mute_setting@@E$0A@$01Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84B55F18",
+      "size_bytes": 144,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "B?$c_enum_no_init@W4e_voice_mute_setting",
+      "symbol": "??B?$c_enum_no_init@W4e_voice_mute_setting@@E$0A@$01Us_default_enum_string_resolver@@@@QBA?AW4e_voice_mute_setting@@XZ",
+      "rva": "0x84B55FA8",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_property_value_set@W4e_voice_output_setting",
+      "symbol": "??$cui_property_value_set@W4e_voice_output_setting@@E$0A@$01Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_voice_output_setting@@E$0A@$01Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84B55FB8",
+      "size_bytes": 144,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "B?$c_enum_no_init@W4e_voice_output_setting",
+      "symbol": "??B?$c_enum_no_init@W4e_voice_output_setting@@E$0A@$01Us_default_enum_string_resolver@@@@QBA?AW4e_voice_output_setting@@XZ",
+      "rva": "0x84B56048",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_property_value_set@W4e_voice_matchmaking_setting",
+      "symbol": "??$cui_property_value_set@W4e_voice_matchmaking_setting@@E$0A@$01Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_voice_matchmaking_setting@@E$0A@$01Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84B56058",
+      "size_bytes": 144,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "B?$c_enum_no_init@W4e_voice_matchmaking_setting",
+      "symbol": "??B?$c_enum_no_init@W4e_voice_matchmaking_setting@@E$0A@$01Us_default_enum_string_resolver@@@@QBA?AW4e_voice_matchmaking_setting@@XZ",
+      "rva": "0x84B560E8",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_property_value_set@W4e_subtitle_setting",
+      "symbol": "??$cui_property_value_set@W4e_subtitle_setting@@E$0A@$02Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_subtitle_setting@@E$0A@$02Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84B560F8",
+      "size_bytes": 144,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "B?$c_enum_no_init@W4e_subtitle_setting",
+      "symbol": "??B?$c_enum_no_init@W4e_subtitle_setting@@E$0A@$02Us_default_enum_string_resolver@@@@QBA?AW4e_subtitle_setting@@XZ",
+      "rva": "0x84B56188",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_property_value_set@W4e_display_brightness",
+      "symbol": "??$cui_property_value_set@W4e_display_brightness@@E$0A@$04Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_display_brightness@@E$0A@$04Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84B56198",
+      "size_bytes": 144,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "B?$c_enum_no_init@W4e_display_brightness",
+      "symbol": "??B?$c_enum_no_init@W4e_display_brightness@@E$0A@$04Us_default_enum_string_resolver@@@@QBA?AW4e_display_brightness@@XZ",
+      "rva": "0x84B56228",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_property_value_set@W4e_remappable_button",
+      "symbol": "??$cui_property_value_set@W4e_remappable_button@@D$0A@$09Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_remappable_button@@D$0A@$09Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84B56238",
+      "size_bytes": 144,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_property_value_set@W4e_gamepad_button",
+      "symbol": "??$cui_property_value_set@W4e_gamepad_button@@E$0A@$0BJ@Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_gamepad_button@@E$0A@$0BJ@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84B562C8",
+      "size_bytes": 144,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_property_value_set@W4e_button_action",
+      "symbol": "??$cui_property_value_set@W4e_button_action@@D$0A@$09Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_button_action@@D$0A@$09Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84B56358",
+      "size_bytes": 144,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "$cui_property_value_set@W4e_button_action",
+      "symbol": "??$cui_property_value_set@W4e_button_action@@D$0A@$0CE@Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_button_action@@D$0A@$0CE@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84B563E8",
+      "size_bytes": 144,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@W4e_cookie_purchase_flags",
+      "symbol": "?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@W4e_cookie_purchase_flags@@E$04Us_default_enum_string_resolver@@@@CAEXZ",
+      "rva": "0x84B56478",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "make_N_bit_mask_size_type@?$c_flags_no_init@W4e_cookie_purchase_flags",
+      "symbol": "?make_N_bit_mask_size_type@?$c_flags_no_init@W4e_cookie_purchase_flags@@E$04Us_default_enum_string_resolver@@@@CAEW4e_cookie_purchase_flags@@@Z",
+      "rva": "0x84B564A8",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x850C98A8",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x850C98D8",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x850C9908",
+      "size_bytes": 360,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x850C9A70",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x850C9AA0",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x850C9AD0",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x850C9B00",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x850C9B30",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x850C9B60",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x850C9B90",
+      "size_bytes": 160,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x850C9C30",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x850C9C60",
+      "size_bytes": 480,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x850C9E40",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x850C9E58",
+      "size_bytes": 896,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x850CA1D8",
+      "size_bytes": 304,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x850CA308",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x850CA320",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x850CA390",
+      "size_bytes": 200,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x850CA458",
+      "size_bytes": 224,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_profile_data_reader_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_profile_data_reader_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x850CA538",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/profile_data_reader_component.cpp"
+    }
+  ]
+}

@@ -1,0 +1,467 @@
+{
+  "cluster": "user_interface_messages",
+  "description": "source/omaha/interface/user_interface_messages.cpp (65 functions, 13,088B .text)",
+  "tus": [
+    "src/source/omaha/interface/user_interface_messages.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/user_interface_messages.h"
+  ],
+  "functions": [
+    {
+      "name": "user_interface_messaging_initialize",
+      "symbol": "?user_interface_messaging_initialize@@YAXXZ",
+      "rva": "0x849820C0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/user_interface_messages.cpp"
+    },
+    {
+      "name": "initialize@c_message_globals",
+      "symbol": "?initialize@c_message_globals@@QAAXXZ",
+      "rva": "0x849820E8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/user_interface_messages.cpp"
+    },
+    {
+      "name": "user_interface_messaging_dispose",
+      "symbol": "?user_interface_messaging_dispose@@YAXXZ",
+      "rva": "0x84982128",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/user_interface_messages.cpp"
+    },
+    {
+      "name": "dispose@c_message_globals",
+      "symbol": "?dispose@c_message_globals@@QAAXXZ",
+      "rva": "0x84982150",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/user_interface_messages.cpp"
+    },
+    {
+      "name": "user_interface_messaging_initialize_for_new_map",
+      "symbol": "?user_interface_messaging_initialize_for_new_map@@YAXXZ",
+      "rva": "0x849821B0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/user_interface_messages.cpp"
+    },
+    {
+      "name": "initialize_for_new_map@c_message_globals",
+      "symbol": "?initialize_for_new_map@c_message_globals@@QAAXXZ",
+      "rva": "0x849821D8",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/interface/user_interface_messages.cpp"
+    },
+    {
+      "name": "user_interface_messaging_dispose_from_old_map",
+      "symbol": "?user_interface_messaging_dispose_from_old_map@@YAXXZ",
+      "rva": "0x849822C8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/user_interface_messages.cpp"
+    },
+    {
+      "name": "dispose_from_old_map@c_message_globals",
+      "symbol": "?dispose_from_old_map@c_message_globals@@QAAXXZ",
+      "rva": "0x849822F0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/user_interface_messages.cpp"
+    },
+    {
+      "name": "empty_queue@c_message_globals",
+      "symbol": "?empty_queue@c_message_globals@@QAAXXZ",
+      "rva": "0x84982318",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/interface/user_interface_messages.cpp"
+    },
+    {
+      "name": "dequeue_node@c_message_globals",
+      "symbol": "?dequeue_node@c_message_globals@@QAAPBVc_message@@PAUs_message_queue_node@1@_N@Z",
+      "rva": "0x84982370",
+      "size_bytes": 432,
+      "tu_file": "src/source/omaha/interface/user_interface_messages.cpp"
+    },
+    {
+      "name": "can_read@c_message_globals",
+      "symbol": "?can_read@c_message_globals@@QBA_NXZ",
+      "rva": "0x84982520",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/user_interface_messages.cpp"
+    },
+    {
+      "name": "user_interface_messaging_update",
+      "symbol": "?user_interface_messaging_update@@YAXXZ",
+      "rva": "0x84982548",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/user_interface_messages.cpp"
+    },
+    {
+      "name": "user_interface_messaging_post",
+      "symbol": "?user_interface_messaging_post@@YAXPBVc_message@@@Z",
+      "rva": "0x84982568",
+      "size_bytes": 424,
+      "tu_file": "src/source/omaha/interface/user_interface_messages.cpp"
+    },
+    {
+      "name": "queue@c_message_globals",
+      "symbol": "?queue@c_message_globals@@QAAXPBVc_message@@@Z",
+      "rva": "0x84982710",
+      "size_bytes": 488,
+      "tu_file": "src/source/omaha/interface/user_interface_messages.cpp"
+    },
+    {
+      "name": "can_write@c_message_globals",
+      "symbol": "?can_write@c_message_globals@@QBA_NXZ",
+      "rva": "0x849828F8",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/interface/user_interface_messages.cpp"
+    },
+    {
+      "name": "user_interface_messaging_get_next_message",
+      "symbol": "?user_interface_messaging_get_next_message@@YA_NJW4e_controller_index@@W4e_window_index@@PAPBVc_message@@@Z",
+      "rva": "0x84982950",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/interface/user_interface_messages.cpp"
+    },
+    {
+      "name": "get_next_message@c_message_globals",
+      "symbol": "?get_next_message@c_message_globals@@QAAXJW4e_controller_index@@W4e_window_index@@PAPBVc_message@@@Z",
+      "rva": "0x849829D0",
+      "size_bytes": 504,
+      "tu_file": "src/source/omaha/interface/user_interface_messages.cpp"
+    },
+    {
+      "name": "message_match@c_message_globals",
+      "symbol": "?message_match@c_message_globals@@SA_NPBVc_message@@JW4e_controller_index@@W4e_window_index@@@Z",
+      "rva": "0x84982BC8",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/interface/user_interface_messages.cpp"
+    },
+    {
+      "name": "user_interface_messaging_is_memory_in_message_queue",
+      "symbol": "?user_interface_messaging_is_memory_in_message_queue@@YA_NPBX@Z",
+      "rva": "0x84982C78",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/user_interface_messages.cpp"
+    },
+    {
+      "name": "is_memory_in_queue@c_message_globals",
+      "symbol": "?is_memory_in_queue@c_message_globals@@QBA_NPBX@Z",
+      "rva": "0x84982CA8",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/interface/user_interface_messages.cpp"
+    },
+    {
+      "name": "user_interface_messaging_pop",
+      "symbol": "?user_interface_messaging_pop@@YAXPBVc_message@@@Z",
+      "rva": "0x84982D20",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/user_interface_messages.cpp"
+    },
+    {
+      "name": "dequeue@c_message_globals",
+      "symbol": "?dequeue@c_message_globals@@QAAXPBVc_message@@@Z",
+      "rva": "0x84982D60",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/interface/user_interface_messages.cpp"
+    },
+    {
+      "name": "user_interface_message_queue_is_empty",
+      "symbol": "?user_interface_message_queue_is_empty@@YA_NXZ",
+      "rva": "0x84982E00",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/interface/user_interface_messages.cpp"
+    },
+    {
+      "name": "user_interface_xbox_guide_is_active",
+      "symbol": "?user_interface_xbox_guide_is_active@@YA_NXZ",
+      "rva": "0x84982E58",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/user_interface_messages.cpp"
+    },
+    {
+      "name": "get_xbox_guide_is_active@c_message_globals",
+      "symbol": "?get_xbox_guide_is_active@c_message_globals@@QBA_NXZ",
+      "rva": "0x84982E80",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/user_interface_messages.cpp"
+    },
+    {
+      "name": "update_xenon_messages",
+      "symbol": "?update_xenon_messages@@YAXXZ",
+      "rva": "0x84982E90",
+      "size_bytes": 3384,
+      "tu_file": "src/source/omaha/interface/user_interface_messages.cpp"
+    },
+    {
+      "name": "voice_notify_box_in_private_char",
+      "symbol": "?voice_notify_box_in_private_char@@YAX_N@Z",
+      "rva": "0x84983BC8",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/interface/user_interface_messages.cpp"
+    },
+    {
+      "name": "set_xbox_guide_is_active@c_message_globals",
+      "symbol": "?set_xbox_guide_is_active@c_message_globals@@QAAX_N@Z",
+      "rva": "0x84983BD0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/user_interface_messages.cpp"
+    },
+    {
+      "name": "get_system_message_notification_handle@c_message_globals",
+      "symbol": "?get_system_message_notification_handle@c_message_globals@@QAAPAXXZ",
+      "rva": "0x84983BE8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/user_interface_messages.cpp"
+    },
+    {
+      "name": "storage_devices_changed",
+      "symbol": "?storage_devices_changed@@YAXXZ",
+      "rva": "0x84983BF8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/user_interface_messages.cpp"
+    },
+    {
+      "name": "0c_message",
+      "symbol": "??0c_message@@QAA@W4e_ui_message_type@@JW4e_controller_index@@W4e_window_index@@@Z",
+      "rva": "0x84983C20",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/interface/user_interface_messages.cpp"
+    },
+    {
+      "name": "merged_84983CC8",
+      "symbol": "merged_84983CC8",
+      "rva": "0x84983CC8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/user_interface_messages.cpp"
+    },
+    {
+      "name": "1c_message",
+      "symbol": "??1c_message@@UAA@XZ",
+      "rva": "0x84983D10",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/user_interface_messages.cpp"
+    },
+    {
+      "name": "initialize@c_message",
+      "symbol": "?initialize@c_message@@UAAXXZ",
+      "rva": "0x84983D28",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/interface/user_interface_messages.cpp"
+    },
+    {
+      "name": "update@c_message",
+      "symbol": "?update@c_message@@UAAXXZ",
+      "rva": "0x84983D30",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/interface/user_interface_messages.cpp"
+    },
+    {
+      "name": "0c_controller_input_message",
+      "symbol": "??0c_controller_input_message@@QAA@JW4e_controller_index@@W4e_window_index@@W4e_event_type@@W4e_controller_component@@J@Z",
+      "rva": "0x84983D38",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/interface/user_interface_messages.cpp"
+    },
+    {
+      "name": "merged_84983DD0",
+      "symbol": "merged_84983DD0",
+      "rva": "0x84983DD0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/user_interface_messages.cpp"
+    },
+    {
+      "name": "1c_controller_input_message",
+      "symbol": "??1c_controller_input_message@@UAA@XZ",
+      "rva": "0x84983E18",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/user_interface_messages.cpp"
+    },
+    {
+      "name": "button_pressed@c_controller_input_message",
+      "symbol": "?button_pressed@c_controller_input_message@@QBA_NW4e_gamepad_button@@@Z",
+      "rva": "0x84983E40",
+      "size_bytes": 1608,
+      "tu_file": "src/source/omaha/interface/user_interface_messages.cpp"
+    },
+    {
+      "name": "0c_xenon_message",
+      "symbol": "??0c_xenon_message@@QAA@W4e_controller_index@@W4e_xenon_message_type@0@J@Z",
+      "rva": "0x84984488",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/user_interface_messages.cpp"
+    },
+    {
+      "name": "merged_849844F8",
+      "symbol": "merged_849844F8",
+      "rva": "0x849844F8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/user_interface_messages.cpp"
+    },
+    {
+      "name": "1c_xenon_message",
+      "symbol": "??1c_xenon_message@@UAA@XZ",
+      "rva": "0x84984540",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/user_interface_messages.cpp"
+    },
+    {
+      "name": "0c_load_screen_message",
+      "symbol": "??0c_load_screen_message@@QAA@JW4e_controller_index@@W4e_window_index@@J@Z",
+      "rva": "0x84984568",
+      "size_bytes": 632,
+      "tu_file": "src/source/omaha/interface/user_interface_messages.cpp"
+    },
+    {
+      "name": "merged_849847E0",
+      "symbol": "merged_849847E0",
+      "rva": "0x849847E0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/user_interface_messages.cpp"
+    },
+    {
+      "name": "1c_load_screen_message",
+      "symbol": "??1c_load_screen_message@@UAA@XZ",
+      "rva": "0x84984828",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/user_interface_messages.cpp"
+    },
+    {
+      "name": "0c_dialog_result_message",
+      "symbol": "??0c_dialog_result_message@@QAA@JW4e_controller_index@@W4e_window_index@@JW4e_gui_dialog_choice@@@Z",
+      "rva": "0x84984850",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/interface/user_interface_messages.cpp"
+    },
+    {
+      "name": "merged_849848C8",
+      "symbol": "merged_849848C8",
+      "rva": "0x849848C8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/user_interface_messages.cpp"
+    },
+    {
+      "name": "1c_dialog_result_message",
+      "symbol": "??1c_dialog_result_message@@UAA@XZ",
+      "rva": "0x84984910",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/user_interface_messages.cpp"
+    },
+    {
+      "name": "get_screen_name@c_message",
+      "symbol": "?get_screen_name@c_message@@QBAJXZ",
+      "rva": "0x84984938",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/user_interface_messages.cpp"
+    },
+    {
+      "name": "get_window@c_message",
+      "symbol": "?get_window@c_message@@QBA?AW4e_window_index@@XZ",
+      "rva": "0x84984948",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/user_interface_messages.cpp"
+    },
+    {
+      "name": "apply_initial_state@c_load_screen_message",
+      "symbol": "?apply_initial_state@c_load_screen_message@@UBAXPAVc_gui_screen_widget@@@Z",
+      "rva": "0x84984958",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/user_interface_messages.cpp"
+    },
+    {
+      "name": "0c_message_globals",
+      "symbol": "??0c_message_globals@@QAA@XZ",
+      "rva": "0x84984968",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/user_interface_messages.cpp"
+    },
+    {
+      "name": "1c_message_globals",
+      "symbol": "??1c_message_globals@@QAA@XZ",
+      "rva": "0x849849D0",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/interface/user_interface_messages.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x8503A730",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/interface/user_interface_messages.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x8503A7D0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/user_interface_messages.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x8503A800",
+      "size_bytes": 480,
+      "tu_file": "src/source/omaha/interface/user_interface_messages.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x8503A9E0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/user_interface_messages.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x8503A9F8",
+      "size_bytes": 896,
+      "tu_file": "src/source/omaha/interface/user_interface_messages.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x8503AD78",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/interface/user_interface_messages.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x8503AEA8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/user_interface_messages.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x8503AEC0",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/user_interface_messages.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x8503AF30",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/user_interface_messages.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x8503AFF8",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/interface/user_interface_messages.cpp"
+    },
+    {
+      "name": "__Eg_message_globals",
+      "symbol": "??__Eg_message_globals@@YAXXZ",
+      "rva": "0x8503B0D8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/user_interface_messages.cpp"
+    },
+    {
+      "name": "__Fg_message_globals",
+      "symbol": "??__Fg_message_globals@@YAXXZ",
+      "rva": "0x85181588",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/user_interface_messages.cpp"
+    }
+  ]
+}

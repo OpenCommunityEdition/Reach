@@ -171,6 +171,7 @@ class c_content_item_metadata :
 {
 public:
     c_content_item_metadata(void);
+    c_content_item_metadata(s_content_item_metadata const & metadata);
     c_content_item_metadata & operator=(s_content_item_metadata const & rhs);
 };
 
@@ -196,7 +197,6 @@ extern void content_item_metadata_create_or_modify(s_content_item_metadata * met
 extern unsigned __int64 content_item_metadata_get_built_in_timestamp(void);
 extern void content_item_metadata_initialize_built_in_history(s_content_item_metadata * metadata, unsigned __int64 timestamp);
 extern e_content_item_category content_item_metadata_get_category(e_content_item_type type);
-extern e_content_item_category content_item_metadata_get_category(s_content_item_metadata const * metadata);
 extern void content_item_metadata_set_display_name(s_content_item_metadata * metadata, wchar_t const * display_name);
 extern void content_item_metadata_set_display_description(s_content_item_metadata * metadata, wchar_t const * display_description);
 extern void content_item_metadata_set_display_information(s_content_item_metadata * metadata, wchar_t const * name, wchar_t const * description);
@@ -257,6 +257,18 @@ inline c_content_item_metadata & c_content_item_metadata::operator=(s_content_it
 {
     *static_cast<s_content_item_metadata *>(this) = rhs;
     return *this;
+}
+
+inline e_content_item_category content_item_metadata_get_category(s_content_item_metadata const * metadata)
+{
+    assert_decomp(metadata, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\saved_games/content/content_item_metadata.h", 385);
+    return content_item_metadata_get_category(metadata->general.type);
+}
+
+
+inline c_content_item_metadata::c_content_item_metadata(s_content_item_metadata const & metadata) :
+    s_content_item_metadata(metadata)
+{
 }
 
 #endif // __CONTENT_ITEM_METADATA_H__

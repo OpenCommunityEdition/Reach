@@ -29,6 +29,9 @@ public:
     void set_xuid(unsigned __int64 xuid);
     void set_share_id(unsigned __int64 share_id);
     void set_file_id(unsigned __int64 file_id);
+    unsigned __int64 get_xuid(void) const { return m_xuid; }
+    unsigned __int64 get_share_id(void) const { return m_share_id; }
+    unsigned __int64 get_file_id(void) const { return m_file_id; }
     void clear_tags(void);
     void add_tag(s_online_file_tag const * tag);
     long get_tag_count(void) const;
@@ -120,6 +123,9 @@ private:
 
 /* ---------- prototypes */
 
+void cui_property_value_set(s_cui_property_value * property_value, c_online_file_details_pipe_component * value);
+bool cui_property_value_get(s_cui_property_value const * property_value, c_online_file_details_pipe_component ** out_value);
+
 /* ---------- globals */
 
 /* ---------- public code */
@@ -197,6 +203,22 @@ inline bool c_online_file_details_pipe_reader_component::is_my_file_share(void) 
 {
     c_online_file_details_pipe * pipe = get_pipe();
     return pipe != NULL ? pipe->is_my_file_share() : false;
+}
+
+inline void cui_property_value_set(s_cui_property_value * property_value, c_online_file_details_pipe_component * online_file_details_pipe_component)
+{
+    assert_tag_debug_untracked_jul_11_2011(234, property_value);
+    property_value->type = _cui_property_type_component_ptr;
+    *reinterpret_cast<c_online_file_details_pipe_component **>(&property_value->storage) = online_file_details_pipe_component;
+}
+
+inline bool cui_property_value_get(s_cui_property_value const * property_value, c_online_file_details_pipe_component ** out_online_file_details_pipe_component)
+{
+    assert_tag_debug_untracked_jul_11_2011(221, property_value);
+    assert_tag_debug_untracked_jul_11_2011(222, property_value->type == _cui_property_type_component_ptr);
+    assert_tag_debug_untracked_jul_11_2011(223, out_online_file_details_pipe_component);
+    *out_online_file_details_pipe_component = cui_dynamic_cast<c_online_file_details_pipe_component *>(*reinterpret_cast<c_cui_component * const *>(&property_value->storage));
+    return true;
 }
 
 #pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")

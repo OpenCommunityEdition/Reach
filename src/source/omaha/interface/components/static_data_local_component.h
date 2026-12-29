@@ -14,7 +14,6 @@
 class c_static_data_base_component : public c_cui_object_component
 {
 public:
-    virtual ~c_static_data_base_component(void);
 
     virtual long do_get_property_count() const;
     virtual long do_get_property_index(long property_id) const;
@@ -68,6 +67,15 @@ private:
 
 class c_static_data_local_component : public c_static_data_base_component
 {
+public:
+    static c_cui_component * create(void);
+    static c_cui_component * clone(c_cui_component const * source);
+    static void destroy(c_cui_component * component);
+
+    c_static_data_local_component(void);
+
+protected:
+    c_static_data_local_component(c_static_data_local_component const & other);
 };
 
 /* ---------- prototypes */

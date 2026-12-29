@@ -118,4 +118,6 @@ extern void user_interface_join_remote_session(
 
 /* ---------- public code */
 
+extern bool user_interface_networking_build_is_compatible(long executable_type, long executable_version, long compatible_version);
+
 #endif // __USER_INTERFACE_NETWORKING_H__

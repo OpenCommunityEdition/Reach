@@ -1,0 +1,463 @@
+{
+  "cluster": "save_game_variant_component",
+  "description": "source/omaha/interface/components/save_game_variant_component.cpp (64 functions, 11,944B .text)",
+  "tus": [
+    "src/source/omaha/interface/components/save_game_variant_component.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/components/game_settings_pipe_component.h",
+    "src/source/omaha/interface/components/save_game_variant_component.h",
+    "src/source/omaha/interface/gui_pregame_setup_manager.h",
+    "src/source/omaha/saved_games/saved_game_file_tasks.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_save_game_variant_component",
+      "symbol": "??0c_save_game_variant_component@@QAA@XZ",
+      "rva": "0x84B6F088",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/interface/components/save_game_variant_component.cpp"
+    },
+    {
+      "name": "merged_84B6F158",
+      "symbol": "merged_84B6F158",
+      "rva": "0x84B6F158",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/save_game_variant_component.cpp"
+    },
+    {
+      "name": "0c_save_game_variant_component",
+      "symbol": "??0c_save_game_variant_component@@QAA@ABV0@@Z",
+      "rva": "0x84B6F1A0",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/interface/components/save_game_variant_component.cpp"
+    },
+    {
+      "name": "1c_save_game_variant_component",
+      "symbol": "??1c_save_game_variant_component@@UAA@XZ",
+      "rva": "0x84B6F260",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/interface/components/save_game_variant_component.cpp"
+    },
+    {
+      "name": "do_update@c_save_game_variant_component",
+      "symbol": "?do_update@c_save_game_variant_component@@MAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x84B6F318",
+      "size_bytes": 1032,
+      "tu_file": "src/source/omaha/interface/components/save_game_variant_component.cpp"
+    },
+    {
+      "name": "set_revert_game_variant@c_game_settings_pipe",
+      "symbol": "?set_revert_game_variant@c_game_settings_pipe@@QAAXPBVc_game_variant@@@Z",
+      "rva": "0x84B6F720",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/save_game_variant_component.cpp"
+    },
+    {
+      "name": "revert@c_game_settings_pipe",
+      "symbol": "?revert@c_game_settings_pipe@@QAAXXZ",
+      "rva": "0x84B6F758",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/save_game_variant_component.cpp"
+    },
+    {
+      "name": "do_handle_event@c_save_game_variant_component",
+      "symbol": "?do_handle_event@c_save_game_variant_component@@MAAXPAVc_cui_update_context@@PAVc_event_component@@@Z",
+      "rva": "0x84B6F7A0",
+      "size_bytes": 616,
+      "tu_file": "src/source/omaha/interface/components/save_game_variant_component.cpp"
+    },
+    {
+      "name": "save@c_save_game_variant_component",
+      "symbol": "?save@c_save_game_variant_component@@AAAXPAVc_cui_update_context@@ABVc_cui_input_event@@@Z",
+      "rva": "0x84B6FA08",
+      "size_bytes": 1240,
+      "tu_file": "src/source/omaha/interface/components/save_game_variant_component.cpp"
+    },
+    {
+      "name": "0?$c_typed_opaque_data@V?$c_content_open_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async",
+      "symbol": "??0?$c_typed_opaque_data@V?$c_content_open_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@$0OCA@$07@@QAA@XZ",
+      "rva": "0x84B6FEE0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/save_game_variant_component.cpp"
+    },
+    {
+      "name": "1?$c_typed_opaque_data@V?$c_content_open_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async",
+      "symbol": "??1?$c_typed_opaque_data@V?$c_content_open_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@$0OCA@$07@@QAA@XZ",
+      "rva": "0x84B6FEF8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/save_game_variant_component.cpp"
+    },
+    {
+      "name": "destruct@?$c_typed_opaque_data@V?$c_content_open_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async",
+      "symbol": "?destruct@?$c_typed_opaque_data@V?$c_content_open_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@$0OCA@$07@@QAAXXZ",
+      "rva": "0x84B6FF30",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/components/save_game_variant_component.cpp"
+    },
+    {
+      "name": "get@?$c_typed_opaque_data@V?$c_content_open_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async",
+      "symbol": "?get@?$c_typed_opaque_data@V?$c_content_open_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@$0OCA@$07@@QAAPAV?$c_content_open_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@XZ",
+      "rva": "0x84B6FFC0",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/interface/components/save_game_variant_component.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_save_game_variant_component",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_save_game_variant_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84B70038",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/save_game_variant_component.cpp"
+    },
+    {
+      "name": "_G?$c_content_open_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async",
+      "symbol": "??_G?$c_content_open_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@QAAPAXI@Z",
+      "rva": "0x84B70048",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/save_game_variant_component.cpp"
+    },
+    {
+      "name": "1?$c_content_open_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async",
+      "symbol": "??1?$c_content_open_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@QAA@XZ",
+      "rva": "0x84B70090",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/save_game_variant_component.cpp"
+    },
+    {
+      "name": "submit@?$c_content_open_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async",
+      "symbol": "?submit@?$c_content_open_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@SA_NPAV1@PAVc_synchronized_int32@@PAV?$c_async_task@W4e_async_pending_bool@@@@@Z",
+      "rva": "0x84B700C0",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/save_game_variant_component.cpp"
+    },
+    {
+      "name": "switch_state@?$c_content_open_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async",
+      "symbol": "?switch_state@?$c_content_open_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@AAAXW4e_state@1@@Z",
+      "rva": "0x84B70130",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/interface/components/save_game_variant_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_save_game_variant_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_save_game_variant_component@@PAVc_game_settings_pipe_component@@$1?get_game_settings_pipe_component@1@QBAPAV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B70208",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/save_game_variant_component.cpp"
+    },
+    {
+      "name": "get_game_settings_pipe_component@c_save_game_variant_component",
+      "symbol": "?get_game_settings_pipe_component@c_save_game_variant_component@@QBAPAVc_game_settings_pipe_component@@XZ",
+      "rva": "0x84B70250",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/save_game_variant_component.cpp"
+    },
+    {
+      "name": "cui_property_value_set",
+      "symbol": "?cui_property_value_set@@YAXPAUs_cui_property_value@@PAVc_game_settings_pipe_component@@@Z",
+      "rva": "0x84B70260",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/save_game_variant_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_save_game_variant_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_save_game_variant_component@@PAVc_game_settings_pipe_component@@$1?set_game_settings_pipe_component@1@QAAXPAV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B702E8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/save_game_variant_component.cpp"
+    },
+    {
+      "name": "set_game_settings_pipe_component@c_save_game_variant_component",
+      "symbol": "?set_game_settings_pipe_component@c_save_game_variant_component@@QAAXPAVc_game_settings_pipe_component@@@Z",
+      "rva": "0x84B70350",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/save_game_variant_component.cpp"
+    },
+    {
+      "name": "cui_property_value_get",
+      "symbol": "?cui_property_value_get@@YA_NPBUs_cui_property_value@@PAPAVc_game_settings_pipe_component@@@Z",
+      "rva": "0x84B70368",
+      "size_bytes": 296,
+      "tu_file": "src/source/omaha/interface/components/save_game_variant_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_save_game_variant_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_save_game_variant_component@@PAVc_input_event_component@@$1?get_result_event_component@1@QBA_NPAPAV2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B70490",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/save_game_variant_component.cpp"
+    },
+    {
+      "name": "get_result_event_component@c_save_game_variant_component",
+      "symbol": "?get_result_event_component@c_save_game_variant_component@@QBA_NPAPAVc_input_event_component@@@Z",
+      "rva": "0x84B704F8",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/interface/components/save_game_variant_component.cpp"
+    },
+    {
+      "name": "$construct@W4e_controller_index",
+      "symbol": "??$construct@W4e_controller_index@@PAUs_content_item_platform_handle@@V?$c_flags@W4e_content_open_close_async_configuration_flag@@E$00Us_default_enum_string_resolver@@@@PAVc_saved_game_file_save_buffer_to_content_item_async@@@?$c_typed_opaque_data@V?$c_content_open_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@$0OCA@$07@@QAAPAV?$c_content_open_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@W4e_controller_index@@PAUs_content_item_platform_handle@@V?$c_flags@W4e_content_open_close_async_configuration_flag@@E$00Us_default_enum_string_resolver@@@@PAVc_saved_game_file_save_buffer_to_content_item_async@@@Z",
+      "rva": "0x84B705B0",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/interface/components/save_game_variant_component.cpp"
+    },
+    {
+      "name": "0?$c_content_open_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async",
+      "symbol": "??0?$c_content_open_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@QAA@W4e_controller_index@@PBUs_content_item_platform_handle@@V?$c_flags@W4e_content_open_close_async_configuration_flag@@E$00Us_default_enum_string_resolver@@@@PBVc_saved_game_file_save_buffer_to_content_item_async@@@Z",
+      "rva": "0x84B70690",
+      "size_bytes": 336,
+      "tu_file": "src/source/omaha/interface/components/save_game_variant_component.cpp"
+    },
+    {
+      "name": "exit_opening@?$c_content_open_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async",
+      "symbol": "?exit_opening@?$c_content_open_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@AAAXXZ",
+      "rva": "0x84B707E0",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/interface/components/save_game_variant_component.cpp"
+    },
+    {
+      "name": "exit_inner@?$c_content_open_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async",
+      "symbol": "?exit_inner@?$c_content_open_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@AAAXXZ",
+      "rva": "0x84B70898",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/interface/components/save_game_variant_component.cpp"
+    },
+    {
+      "name": "exit_closing@?$c_content_open_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async",
+      "symbol": "?exit_closing@?$c_content_open_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@AAAXXZ",
+      "rva": "0x84B70940",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/interface/components/save_game_variant_component.cpp"
+    },
+    {
+      "name": "enter_opening@?$c_content_open_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async",
+      "symbol": "?enter_opening@?$c_content_open_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@AAAXXZ",
+      "rva": "0x84B709F8",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/save_game_variant_component.cpp"
+    },
+    {
+      "name": "enter_inner@?$c_content_open_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async",
+      "symbol": "?enter_inner@?$c_content_open_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@AAAXXZ",
+      "rva": "0x84B70A68",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/save_game_variant_component.cpp"
+    },
+    {
+      "name": "enter_closing@?$c_content_open_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async",
+      "symbol": "?enter_closing@?$c_content_open_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@AAAXXZ",
+      "rva": "0x84B70AD0",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/save_game_variant_component.cpp"
+    },
+    {
+      "name": "$async_function_make@V?$c_content_open_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async",
+      "symbol": "??$async_function_make@V?$c_content_open_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@PAVc_synchronized_int32@@@@YA?AV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_open_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@PAV?$c_content_open_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@PAVc_synchronized_int32@@@Z",
+      "rva": "0x84B70B40",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/components/save_game_variant_component.cpp"
+    },
+    {
+      "name": "$async_function_submit@W4e_async_pending_bool",
+      "symbol": "??$async_function_submit@W4e_async_pending_bool@@V?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_open_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@YA_NABV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_open_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@JJPAV?$c_async_task@W4e_async_pending_bool@@@@@Z",
+      "rva": "0x84B70B90",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/save_game_variant_component.cpp"
+    },
+    {
+      "name": "get@?$c_opaque_data@V?$c_content_open_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async",
+      "symbol": "?get@?$c_opaque_data@V?$c_content_open_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@$0OCA@$07@@QAAPAV?$c_content_open_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@XZ",
+      "rva": "0x84B70BD0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/components/save_game_variant_component.cpp"
+    },
+    {
+      "name": "0?$s_async_indirect_function1@V?$c_content_open_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async",
+      "symbol": "??0?$s_async_indirect_function1@V?$c_content_open_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@PAVc_synchronized_int32@@@@QAA@PAV?$c_content_open_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@@Z",
+      "rva": "0x84B70BF0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/save_game_variant_component.cpp"
+    },
+    {
+      "name": "0?$c_async_function1@W4e_async_pending_bool",
+      "symbol": "??0?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_open_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@QAA@U?$s_async_indirect_function1@V?$c_content_open_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@Z",
+      "rva": "0x84B70C78",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/save_game_variant_component.cpp"
+    },
+    {
+      "name": "$submit@W4e_async_pending_bool",
+      "symbol": "??$submit@W4e_async_pending_bool@@V?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_open_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@s_async_task_functions@@SA_NABV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_open_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@JJPAV?$c_async_task@W4e_async_pending_bool@@@@@Z",
+      "rva": "0x84B70CA8",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/interface/components/save_game_variant_component.cpp"
+    },
+    {
+      "name": "callback@?$s_async_callback_context@W4e_async_pending_bool",
+      "symbol": "?callback@?$s_async_callback_context@W4e_async_pending_bool@@V?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_open_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@SA?AW4e_async_completion@@PAX@Z",
+      "rva": "0x84B70DD8",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/interface/components/save_game_variant_component.cpp"
+    },
+    {
+      "name": "0?$s_async_callback_context@W4e_async_pending_bool",
+      "symbol": "??0?$s_async_callback_context@W4e_async_pending_bool@@V?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_open_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@QAA@PAV?$c_async_task@W4e_async_pending_bool@@@@ABV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_open_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@Z",
+      "rva": "0x84B70E30",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/save_game_variant_component.cpp"
+    },
+    {
+      "name": "$async_task_add@U?$s_async_callback_context@W4e_async_pending_bool",
+      "symbol": "??$async_task_add@U?$s_async_callback_context@W4e_async_pending_bool@@V?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_open_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@@@YA?AUs_async_task_id@@JPBU?$s_async_callback_context@W4e_async_pending_bool@@V?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_open_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@@Z",
+      "rva": "0x84B70E60",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/interface/components/save_game_variant_component.cpp"
+    },
+    {
+      "name": "R?$c_async_function1@W4e_async_pending_bool",
+      "symbol": "??R?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_open_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@QAA?AW4e_async_pending_bool@@XZ",
+      "rva": "0x84B70EB8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/save_game_variant_component.cpp"
+    },
+    {
+      "name": "$async_task_add_ex@U?$s_async_callback_context@W4e_async_pending_bool",
+      "symbol": "??$async_task_add_ex@U?$s_async_callback_context@W4e_async_pending_bool@@V?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_open_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@@@YA?AUs_async_task_id@@JPBU?$s_async_callback_context@W4e_async_pending_bool@@V?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_open_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@W4e_async_block_if_full@@@Z",
+      "rva": "0x84B70EE8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/save_game_variant_component.cpp"
+    },
+    {
+      "name": "R?$s_async_indirect_function1@V?$c_content_open_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async",
+      "symbol": "??R?$s_async_indirect_function1@V?$c_content_open_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@PAVc_synchronized_int32@@@@QAA?AW4e_async_pending_bool@@PAVc_synchronized_int32@@@Z",
+      "rva": "0x84B70F50",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/save_game_variant_component.cpp"
+    },
+    {
+      "name": "R?$c_content_open_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async",
+      "symbol": "??R?$c_content_open_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@QAA?AW4e_async_pending_bool@@PAVc_synchronized_int32@@@Z",
+      "rva": "0x84B70F88",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/interface/components/save_game_variant_component.cpp"
+    },
+    {
+      "name": "update_opening@?$c_content_open_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async",
+      "symbol": "?update_opening@?$c_content_open_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@AAA?AW4e_async_pending_bool@@PAVc_synchronized_int32@@@Z",
+      "rva": "0x84B71020",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/interface/components/save_game_variant_component.cpp"
+    },
+    {
+      "name": "update_inner@?$c_content_open_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async",
+      "symbol": "?update_inner@?$c_content_open_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@AAA?AW4e_async_pending_bool@@PAVc_synchronized_int32@@@Z",
+      "rva": "0x84B71188",
+      "size_bytes": 432,
+      "tu_file": "src/source/omaha/interface/components/save_game_variant_component.cpp"
+    },
+    {
+      "name": "update_closing@?$c_content_open_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async",
+      "symbol": "?update_closing@?$c_content_open_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@AAA?AW4e_async_pending_bool@@XZ",
+      "rva": "0x84B71338",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/interface/components/save_game_variant_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_save_game_variant_component",
+      "symbol": "??$cui_component_create@Vc_save_game_variant_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84B713F0",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/components/save_game_variant_component.cpp"
+    },
+    {
+      "name": "$cui_component_clone@Vc_save_game_variant_component",
+      "symbol": "??$cui_component_clone@Vc_save_game_variant_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84B71450",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/save_game_variant_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x850D1468",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/interface/components/save_game_variant_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x850D1508",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/save_game_variant_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x850D1538",
+      "size_bytes": 480,
+      "tu_file": "src/source/omaha/interface/components/save_game_variant_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x850D1718",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/save_game_variant_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x850D1730",
+      "size_bytes": 896,
+      "tu_file": "src/source/omaha/interface/components/save_game_variant_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x850D1AB0",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/interface/components/save_game_variant_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x850D1BE0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/save_game_variant_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x850D1BF8",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/save_game_variant_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x850D1C68",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/components/save_game_variant_component.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x850D1D30",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/interface/components/save_game_variant_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_component_description@Vc_save_game_variant_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_component_description@Vc_save_game_variant_component@@@@0Us_cui_component_description@@B@@YAXXZ",
+      "rva": "0x850D1E10",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/save_game_variant_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_save_game_variant_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_save_game_variant_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x850D1E98",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/save_game_variant_component.cpp"
+    }
+  ]
+}

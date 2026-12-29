@@ -1,343 +1,774 @@
 /* ---------- headers */
 
+#include <xtl.h>
+#include <xonline.h>
+#include <string.h>
+
 #include "omaha\interface\user_interface_messages.h"
+#include "omaha\networking\session\network_session_parameter_types.h"
+#include "core\corelib\cseries\cseries_asserts.h"
+#include "core\corelib\cseries\cseries_events.h"
+#include "core\corelib\cseries\cseries_macros.h"
+#include "omaha\interface\user_interface_memory.h"
+#include "omaha\interface\user_interface.h"
+#include "omaha\interface\user_interface_error_manager.h"
+#include "omaha\interface\user_interface_networking.h"
+#include "omaha\interface\user_interface_window_manager.h"
+#include "omaha\interface\c_controller.h"
+#include "omaha\interface\c_player_marketplace.h"
+#include "omaha\input\input.h"
+#include "omaha\game\game.h"
+#include "omaha\game\game_time.h"
+
+#undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface\\user_interface_messages.cpp"
 
 /* ---------- constants */
 
-/* ---------- definitions */
+enum
+{
+    _string_id_dialog_alpha_eula = 0x000200CB,
+    _string_id_layer_dialog = 0x0002000C,
+    _string_id_error_live_kicked_duplicate = 0x00040037,
+};
+
+enum e_session_network_message
+{
+    _session_network_message_guide_opened = 0,
+    _session_network_message_guide_closed = 1,
+    _session_network_message_live_connection_lost = 3,
+    _session_network_message_live_connection_established = 4,
+    _session_network_message_live_servers_too_busy = 5,
+    _session_network_message_live_disconnected = 6,
+};
+
+enum e_network_session_class;
 
 /* ---------- prototypes */
 
+extern bool user_interface_is_tracked_memory(void const * memory);
+extern void storage_device_manager_storage_devices_changed(void);
+extern char const * string_id_get_string_const(long string_id);
+extern void network_session_interface_handle_message(e_session_network_message message);
+extern void online_guide_handle_custom_gamercard(bool opened);
+extern void online_guide_handle_custom_action_pressed(void);
+extern void network_party_notify_party_state_changed(void);
+extern bool network_presence_notify_controller_presence_changed(unsigned __int64 player_xuid);
+extern bool network_friends_notify_controller_friend_state_changed(unsigned __int64 player_xuid);
+
+extern c_static_string<256> const online_error_get_string(unsigned long error_code);
+
+static void update_xenon_messages(void);
+static void voice_notify_box_in_private_char(bool in_private_chat);
+static void storage_devices_changed(void);
+
 /* ---------- globals */
+
+static c_message_globals g_message_globals;
 
 /* ---------- public code */
 
-/* ---------- private code */
+void user_interface_messaging_initialize(void)
+{
+    g_message_globals.initialize();
+}
 
-/* ---------- reverse engineering */
+void c_message_globals::initialize(void)
+{
+    ULONGLONG areas = 0x000000EF;
+    m_system_message_notification_handle = XNotifyCreateListener(areas);
+    XCustomRegisterDynamicActions();
+}
 
-// void user_interface_messaging_initialize(void);
-// public: void c_message_globals::initialize(void);
-// void user_interface_messaging_dispose(void);
-// public: void c_message_globals::dispose(void);
-// void user_interface_messaging_initialize_for_new_map(void);
-// public: void c_message_globals::initialize_for_new_map(void);
-// void user_interface_messaging_dispose_from_old_map(void);
-// public: void c_message_globals::dispose_from_old_map(void);
-// public: void c_message_globals::empty_queue(void);
-// public: class c_message const * c_message_globals::dequeue_node(struct c_message_globals::s_message_queue_node *, bool);
-// public: bool c_message_globals::can_read(void) const;
-// void user_interface_messaging_update(void);
-// void user_interface_messaging_post(class c_message const *);
-// public: void c_message_globals::queue(class c_message const *);
-// public: bool c_message_globals::can_write(void) const;
-// bool user_interface_messaging_get_next_message(long, enum e_controller_index, enum e_window_index, class c_message const **);
-// public: void c_message_globals::get_next_message(long, enum e_controller_index, enum e_window_index, class c_message const **);
-// public: static bool c_message_globals::message_match(class c_message const *, long, enum e_controller_index, enum e_window_index);
-// bool user_interface_messaging_is_memory_in_message_queue(void const *);
-// public: bool c_message_globals::is_memory_in_queue(void const *) const;
-// void user_interface_messaging_pop(class c_message const *);
-// public: void c_message_globals::dequeue(class c_message const *);
-// bool user_interface_message_queue_is_empty(void);
-// bool user_interface_xbox_guide_is_active(void);
-// public: bool c_message_globals::get_xbox_guide_is_active(void) const;
-// void update_xenon_messages(void);
-// void voice_notify_box_in_private_char(bool);
-// public: void c_message_globals::set_xbox_guide_is_active(bool);
-// public: void * c_message_globals::get_system_message_notification_handle(void);
-// void storage_devices_changed(void);
-// public: c_message::c_message(enum e_ui_message_type, long, enum e_controller_index, enum e_window_index);
-// merged_84983CC8;
-// public: virtual c_message::~c_message(void);
-// public: virtual void c_message::initialize(void);
-// public: virtual void c_message::update(void);
-// public: c_controller_input_message::c_controller_input_message(long, enum e_controller_index, enum e_window_index, enum e_event_type, enum e_controller_component, long);
-// merged_84983DD0;
-// public: virtual c_controller_input_message::~c_controller_input_message(void);
-// public: bool c_controller_input_message::button_pressed(enum e_gamepad_button) const;
-// public: c_xenon_message::c_xenon_message(enum e_controller_index, enum c_xenon_message::e_xenon_message_type, long);
-// merged_849844F8;
-// public: virtual c_xenon_message::~c_xenon_message(void);
-// public: c_load_screen_message::c_load_screen_message(long, enum e_controller_index, enum e_window_index, long);
-// merged_849847E0;
-// public: virtual c_load_screen_message::~c_load_screen_message(void);
-// public: c_dialog_result_message::c_dialog_result_message(long, enum e_controller_index, enum e_window_index, long, enum e_gui_dialog_choice);
-// merged_849848C8;
-// public: virtual c_dialog_result_message::~c_dialog_result_message(void);
-// public: long c_message::get_screen_name(void) const;
-// public: enum e_window_index c_message::get_window(void) const;
-// public: virtual void c_load_screen_message::apply_initial_state(class c_gui_screen_widget *) const;
-// public: c_message_globals::c_message_globals(void);
-// public: c_message_globals::~c_message_globals(void);
-// void g_message_globals::`dynamic atexit destructor'(void);
+void user_interface_messaging_dispose(void)
+{
+    g_message_globals.dispose();
+}
 
-//void user_interface_messaging_initialize(void)
-//{
-//    mangled_ppc("?user_interface_messaging_initialize@@YAXXZ");
-//};
+void c_message_globals::dispose(void)
+{
+    XCustomUnregisterDynamicActions();
+    if (m_system_message_notification_handle != NULL && m_system_message_notification_handle != INVALID_HANDLE_VALUE)
+    {
+        CloseHandle(m_system_message_notification_handle);
+        m_system_message_notification_handle = NULL;
+    }
+}
 
-//public: void c_message_globals::initialize(void)
-//{
-//    mangled_ppc("?initialize@c_message_globals@@QAAXXZ");
-//};
+void user_interface_messaging_initialize_for_new_map(void)
+{
+    g_message_globals.initialize_for_new_map();
+}
 
-//void user_interface_messaging_dispose(void)
-//{
-//    mangled_ppc("?user_interface_messaging_dispose@@YAXXZ");
-//};
+void c_message_globals::initialize_for_new_map(void)
+{
+    for (long index = 0; index < NUMBEROF(m_queue); index++)
+    {
+        m_queue[index].m_next = (index == NUMBEROF(m_queue) - 1) ? &m_queue[0] : &m_queue[index + 1];
+        m_queue[index].m_previous = (index == 0) ? &m_queue[NUMBEROF(m_queue) - 1] : &m_queue[index - 1];
+        m_queue[index].m_message = NULL;
+    }
+    m_next_write = &m_queue[0];
+    m_next_read = &m_queue[0];
+}
 
-//public: void c_message_globals::dispose(void)
-//{
-//    mangled_ppc("?dispose@c_message_globals@@QAAXXZ");
-//};
+void user_interface_messaging_dispose_from_old_map(void)
+{
+    g_message_globals.dispose_from_old_map();
+}
 
-//void user_interface_messaging_initialize_for_new_map(void)
-//{
-//    mangled_ppc("?user_interface_messaging_initialize_for_new_map@@YAXXZ");
-//};
+void c_message_globals::dispose_from_old_map(void)
+{
+    empty_queue();
+}
 
-//public: void c_message_globals::initialize_for_new_map(void)
-//{
-//    mangled_ppc("?initialize_for_new_map@c_message_globals@@QAAXXZ");
-//};
+void c_message_globals::empty_queue(void)
+{
+    while (can_read())
+    {
+        c_message const * message = dequeue_node(m_next_read, true);
+        ui_track_delete(message);
+    }
+}
 
-//void user_interface_messaging_dispose_from_old_map(void)
-//{
-//    mangled_ppc("?user_interface_messaging_dispose_from_old_map@@YAXXZ");
-//};
+c_message const * c_message_globals::dequeue_node(s_message_queue_node * node, bool remove_from_queue)
+{
+    assert_tag_debug_untracked_jul_11_2011(190, &m_queue[0]<=node && node<=&m_queue[NUMBEROF(m_queue)-1]);
+    assert_tag_debug_untracked_jul_11_2011(191, node->m_message!=NULL);
 
-//public: void c_message_globals::dispose_from_old_map(void)
-//{
-//    mangled_ppc("?dispose_from_old_map@c_message_globals@@QAAXXZ");
-//};
+    c_message const * message = node->m_message;
+    if (remove_from_queue)
+    {
+        if (node == m_next_read)
+        {
+            m_next_read = m_next_read->m_next;
+        }
+        s_message_queue_node * next = node->m_next;
+        s_message_queue_node * previous = node->m_previous;
+        next->m_previous = node->m_previous;
+        previous->m_next = node->m_next;
+        node->m_message = NULL;
 
-//public: void c_message_globals::empty_queue(void)
-//{
-//    mangled_ppc("?empty_queue@c_message_globals@@QAAXXZ");
-//};
+        next = m_next_write->m_next;
+        next->m_previous = node;
+        m_next_write->m_next = node;
+        node->m_previous = m_next_write;
+        node->m_next = next;
+    }
+    return message;
+}
 
-//public: class c_message const * c_message_globals::dequeue_node(struct c_message_globals::s_message_queue_node *, bool)
-//{
-//    mangled_ppc("?dequeue_node@c_message_globals@@QAAPBVc_message@@PAUs_message_queue_node@1@_N@Z");
-//};
+bool c_message_globals::can_read(void) const
+{
+    return m_next_read->m_message != NULL;
+}
 
-//public: bool c_message_globals::can_read(void) const
-//{
-//    mangled_ppc("?can_read@c_message_globals@@QBA_NXZ");
-//};
+void user_interface_messaging_update(void)
+{
+    update_xenon_messages();
+}
 
-//void user_interface_messaging_update(void)
-//{
-//    mangled_ppc("?user_interface_messaging_update@@YAXXZ");
-//};
+void user_interface_messaging_post(c_message const * message)
+{
+    bool queued = false;
+    assert_tag_debug_untracked_jul_11_2011(399, message!=NULL);
 
-//void user_interface_messaging_post(class c_message const *)
-//{
-//    mangled_ppc("?user_interface_messaging_post@@YAXPBVc_message@@@Z");
-//};
+    if (game_in_progress())
+    {
+        if (g_message_globals.can_write())
+        {
+            g_message_globals.queue(message);
+            queued = true;
+        }
+        else
+        {
+            generate_event(_event_message, "ui: failed to post message because message queue is not writeable!");
+        }
+    }
+    else
+    {
+        generate_event(_event_message, "ui: failed to post message because game is not in progress!");
+    }
 
-//public: void c_message_globals::queue(class c_message const *)
-//{
-//    mangled_ppc("?queue@c_message_globals@@QAAXPBVc_message@@@Z");
-//};
+    if (!queued)
+    {
+        ui_track_delete(message);
+    }
+}
 
-//public: bool c_message_globals::can_write(void) const
-//{
-//    mangled_ppc("?can_write@c_message_globals@@QBA_NXZ");
-//};
+void c_message_globals::queue(c_message const * message)
+{
+    assert_tag_debug_untracked_jul_11_2011(145, message!=NULL);
+    assert_tag_debug_untracked_jul_11_2011(146, can_write());
+    assert_tag_debug_untracked_jul_11_2011(147, user_interface_is_tracked_memory(message));
 
-//bool user_interface_messaging_get_next_message(long, enum e_controller_index, enum e_window_index, class c_message const **)
-//{
-//    mangled_ppc("?user_interface_messaging_get_next_message@@YA_NJW4e_controller_index@@W4e_window_index@@PAPBVc_message@@@Z");
-//};
+    for (s_message_queue_node * node = m_next_read; node != NULL && node != m_next_write; node = node->m_next)
+    {
+        if (node->m_message != NULL && node->m_message == message)
+        {
+            vassert_tag_debug_untracked_jul_11_2011(157, false, "ui: attempting to queue a message that has already been queued");
+            break;
+        }
+    }
+    m_next_write->m_message = message;
+    m_next_write = m_next_write->m_next;
+}
 
-//public: void c_message_globals::get_next_message(long, enum e_controller_index, enum e_window_index, class c_message const **)
-//{
-//    mangled_ppc("?get_next_message@c_message_globals@@QAAXJW4e_controller_index@@W4e_window_index@@PAPBVc_message@@@Z");
-//};
+bool c_message_globals::can_write(void) const
+{
+    return m_next_write->m_message == NULL && m_next_write->m_next != m_next_read;
+}
 
-//public: static bool c_message_globals::message_match(class c_message const *, long, enum e_controller_index, enum e_window_index)
-//{
-//    mangled_ppc("?message_match@c_message_globals@@SA_NPBVc_message@@JW4e_controller_index@@W4e_window_index@@@Z");
-//};
+bool user_interface_messaging_get_next_message(long screen_name, e_controller_index controller_index, e_window_index window_index, c_message const ** message)
+{
+    bool result = false;
+    if (game_in_progress())
+    {
+        g_message_globals.get_next_message(screen_name, controller_index, window_index, message);
+        result = (*message != NULL);
+    }
+    return result;
+}
 
-//bool user_interface_messaging_is_memory_in_message_queue(void const *)
-//{
-//    mangled_ppc("?user_interface_messaging_is_memory_in_message_queue@@YA_NPBX@Z");
-//};
+void c_message_globals::get_next_message(long screen_name, e_controller_index controller_index, e_window_index window_index, c_message const ** message_reference)
+{
+    assert_tag_debug_untracked_jul_11_2011(265, message_reference!=NULL);
 
-//public: bool c_message_globals::is_memory_in_queue(void const *) const
-//{
-//    mangled_ppc("?is_memory_in_queue@c_message_globals@@QBA_NPBX@Z");
-//};
+    c_message const * prev_message = *message_reference;
+    c_message const * next_message = NULL;
+    s_message_queue_node * current_node = NULL;
+    if (prev_message == NULL)
+    {
+        assert_tag_debug_untracked_jul_11_2011(272, m_next_read!=NULL);
+        current_node = m_next_read;
+    }
+    else
+    {
+        for (s_message_queue_node * search_node = m_next_read; search_node != NULL && search_node != m_next_write; search_node = search_node->m_next)
+        {
+            if (search_node->m_message != NULL && search_node->m_message == prev_message)
+            {
+                current_node = search_node->m_next;
+                break;
+            }
+        }
+    }
 
-//void user_interface_messaging_pop(class c_message const *)
-//{
-//    mangled_ppc("?user_interface_messaging_pop@@YAXPBVc_message@@@Z");
-//};
+    while (current_node != NULL && current_node != m_next_write)
+    {
+        if (current_node->m_message != NULL && message_match(current_node->m_message, screen_name, controller_index, window_index))
+        {
+            next_message = current_node->m_message;
+            break;
+        }
+        current_node = current_node->m_next;
+    }
+    *message_reference = next_message;
+}
 
-//public: void c_message_globals::dequeue(class c_message const *)
-//{
-//    mangled_ppc("?dequeue@c_message_globals@@QAAXPBVc_message@@@Z");
-//};
+bool c_message_globals::message_match(c_message const * message, long screen_name, e_controller_index controller_index, e_window_index window_index)
+{
+    bool match = false;
+    if ((screen_name == -1 || message->get_screen_name() == screen_name) &&
+        (controller_index == k_any_controller || message->get_controller() == controller_index) &&
+        (window_index == static_cast<e_window_index>(255) || window_index == -1 || message->get_window() == window_index))
+    {
+        match = true;
+    }
+    return match;
+}
 
-//bool user_interface_message_queue_is_empty(void)
-//{
-//    mangled_ppc("?user_interface_message_queue_is_empty@@YA_NXZ");
-//};
+bool user_interface_messaging_is_memory_in_message_queue(void const * memory)
+{
+    return g_message_globals.is_memory_in_queue(memory);
+}
 
-//bool user_interface_xbox_guide_is_active(void)
-//{
-//    mangled_ppc("?user_interface_xbox_guide_is_active@@YA_NXZ");
-//};
+bool c_message_globals::is_memory_in_queue(void const * memory) const
+{
+    bool found = false;
+    for (s_message_queue_node * node = m_next_read; node != NULL && node != m_next_write; node = node->m_next)
+    {
+        if (node->m_message == memory)
+        {
+            found = true;
+            break;
+        }
+    }
+    return found;
+}
 
-//public: bool c_message_globals::get_xbox_guide_is_active(void) const
-//{
-//    mangled_ppc("?get_xbox_guide_is_active@c_message_globals@@QBA_NXZ");
-//};
+void user_interface_messaging_pop(c_message const * message)
+{
+    if (game_in_progress())
+    {
+        g_message_globals.dequeue(message);
+    }
+}
 
-//void update_xenon_messages(void)
-//{
-//    mangled_ppc("?update_xenon_messages@@YAXXZ");
-//};
+void c_message_globals::dequeue(c_message const * message)
+{
+    for (s_message_queue_node * node = m_next_read; node != NULL && node != m_next_write; node = node->m_next)
+    {
+        if (node->m_message != NULL && node->m_message == message)
+        {
+            dequeue_node(node, true);
+            break;
+        }
+    }
+}
 
-//void voice_notify_box_in_private_char(bool)
-//{
-//    mangled_ppc("?voice_notify_box_in_private_char@@YAX_N@Z");
-//};
+bool user_interface_message_queue_is_empty(void)
+{
+    bool empty = true;
+    if (game_in_progress())
+    {
+        empty = !g_message_globals.can_read();
+    }
+    return empty;
+}
 
-//public: void c_message_globals::set_xbox_guide_is_active(bool)
-//{
-//    mangled_ppc("?set_xbox_guide_is_active@c_message_globals@@QAAX_N@Z");
-//};
+bool user_interface_xbox_guide_is_active(void)
+{
+    return g_message_globals.get_xbox_guide_is_active();
+}
 
-//public: void * c_message_globals::get_system_message_notification_handle(void)
-//{
-//    mangled_ppc("?get_system_message_notification_handle@c_message_globals@@QAAPAXXZ");
-//};
+bool c_message_globals::get_xbox_guide_is_active(void) const
+{
+    return m_xbox_guide_is_active;
+}
 
-//void storage_devices_changed(void)
-//{
-//    mangled_ppc("?storage_devices_changed@@YAXXZ");
-//};
+static void update_xenon_messages(void)
+{
+    HANDLE notification_handle = g_message_globals.get_system_message_notification_handle();
+    if (notification_handle != NULL && notification_handle != INVALID_HANDLE_VALUE)
+    {
+        DWORD filter = 0;
+        DWORD notification_id;
+        ULONG_PTR param;
+        while (XNotifyGetNext(notification_handle, filter, &notification_id, &param))
+        {
+            c_message const * message = NULL;
+            switch (notification_id)
+            {
+            case XN_SYS_UI:
+            {
+                long show = static_cast<long>(param);
+                if (show != 0)
+                {
+                    g_message_globals.set_xbox_guide_is_active(true);
+                    network_session_interface_handle_message(_session_network_message_guide_opened);
+                    generate_event(_event_message, "automation: Xenon Guide is active");
+                }
+                else
+                {
+                    g_message_globals.set_xbox_guide_is_active(false);
+                    network_session_interface_handle_message(_session_network_message_guide_closed);
+                    generate_event(_event_message, "automation: Xenon Guide is inactive");
+                }
+            }
+            break;
+            case XN_SYS_SIGNINCHANGED:
+            {
+                unsigned long user_mask = static_cast<unsigned long>(param);
+                message = new(__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__, 540, _ui_allocation_marker) c_xenon_message(k_no_controller, c_xenon_message::_xenon_message_type_signin_changed, user_mask);
+            }
+            break;
+            case XN_SYS_STORAGEDEVICESCHANGED:
+            {
+                storage_devices_changed();
+            }
+            break;
+            case XN_SYS_PROFILESETTINGCHANGED:
+            {
+                unsigned long user_mask = static_cast<unsigned long>(param);
+                message = new(__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__, 552, _ui_allocation_marker) c_xenon_message(k_no_controller, c_xenon_message::_xenon_message_type_profile_setting_changed, user_mask);
+            }
+            break;
+            case XN_SYS_INPUTDEVICESCHANGED:
+            {
+                message = new(__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__, 558, _ui_allocation_marker) c_xenon_message(k_no_controller, c_xenon_message::_xenon_message_type_input_devices_changed, -1);
+            }
+            break;
+            case XN_LIVE_CONNECTIONCHANGED:
+            {
+                HRESULT logon_result = static_cast<HRESULT>(param);
+                switch (logon_result)
+                {
+                case XONLINE_S_LOGON_CONNECTION_ESTABLISHED:
+                {
+                    network_session_interface_handle_message(_session_network_message_live_connection_established);
+                }
+                break;
+                case XONLINE_S_LOGON_DISCONNECTED:
+                {
+                    generate_event(_event_warning, "ui: XNotifyGetNext() XONLINE_S_LOGON_DISCONNECTED");
+                    network_session_interface_handle_message(_session_network_message_live_disconnected);
+                }
+                break;
+                case XONLINE_E_LOGON_NO_NETWORK_CONNECTION:
+                {
+                    generate_event(_event_warning, "ui: XNotifyGetNext() XONLINE_E_LOGON_NO_NETWORK_CONNECTION");
+                }
+                break;
+                case XONLINE_E_LOGON_CANNOT_ACCESS_SERVICE:
+                {
+                    generate_event(_event_warning, "ui: XNotifyGetNext() XONLINE_E_LOGON_CANNOT_ACCESS_SERVICE");
+                }
+                break;
+                case XONLINE_E_LOGON_UPDATE_REQUIRED:
+                {
+                    generate_event(_event_warning, "ui: XNotifyGetNext() XONLINE_E_LOGON_UPDATE_REQUIRED");
+                }
+                break;
+                case XONLINE_E_LOGON_SERVERS_TOO_BUSY:
+                {
+                    generate_event(_event_warning, "ui: XNotifyGetNext() XONLINE_E_LOGON_SERVERS_TOO_BUSY");
+                }
+                break;
+                case XONLINE_E_LOGON_CONNECTION_LOST:
+                {
+                    generate_event(_event_warning, "ui: XNotifyGetNext() XONLINE_E_LOGON_CONNECTION_LOST");
+                    network_session_interface_handle_message(_session_network_message_live_servers_too_busy);
+                }
+                break;
+                case XONLINE_E_LOGON_KICKED_BY_DUPLICATE_LOGON:
+                {
+                    generate_event(_event_warning, "ui: XNotifyGetNext() XONLINE_E_LOGON_KICKED_BY_DUPLICATE_LOGON");
+                    user_interface_error_manager_get()->post_error(_string_id_error_live_kicked_duplicate, k_any_controller, false);
+                }
+                break;
+                case XONLINE_E_LOGON_INVALID_USER:
+                {
+                    generate_event(_event_warning, "ui: XNotifyGetNext() XONLINE_E_LOGON_INVALID_USER");
+                }
+                break;
+                default:
+                {
+                    generate_event(_event_warning, "ui: XNotifyGetNext() unexpected logon result %s", online_error_get_string(logon_result).get_string());
+                }
+                break;
+                }
+            }
+            break;
+            case XN_LIVE_INVITE_ACCEPTED:
+            {
+                if (get_alpha_is_locked_down() && get_alpha_eula_accepted())
+                {
+                    c_load_screen_message * screen_message = new(__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__, 627, _ui_allocation_marker) c_load_screen_message(_string_id_dialog_alpha_eula, k_any_controller, static_cast<e_window_index>(4), _string_id_layer_dialog);
+                    if (screen_message != NULL)
+                    {
+                        user_interface_messaging_post(screen_message);
+                    }
+                }
+                else
+                {
+                    DWORD user_index = static_cast<DWORD>(param);
+                    XINVITE_INFO invite_info = { 0 };
+                    DWORD invite_result = XInviteGetAcceptedInfo(user_index, &invite_info);
+                    if (invite_result != ERROR_SUCCESS)
+                    {
+                        generate_event(_event_error, "ui: XInviteGetAcceptedInfo() failed for user %d with error 0x%8X", user_index, invite_result);
+                    }
+                    else
+                    {
+                        user_interface_join_remote_session(
+                            invite_info.fFromGameInvite == 0,
+                            static_cast<e_network_session_class>(3),
+                            reinterpret_cast<s_transport_secure_identifier const *>(&invite_info.hostInfo.sessionID),
+                            reinterpret_cast<s_transport_secure_address const *>(&invite_info.hostInfo.hostAddress),
+                            reinterpret_cast<s_transport_secure_key const *>(&invite_info.hostInfo.keyExchangeKey));
+                    }
+                }
+            }
+            break;
+            case XN_LIVE_LINK_STATE_CHANGED:
+            {
+                long link_state = static_cast<long>(param);
+            }
+            break;
+            case XN_LIVE_CONTENT_INSTALLED:
+            {
+                online_marketplace_refresh();
+                storage_devices_changed();
+            }
+            break;
+            case XN_LIVE_MEMBERSHIP_PURCHASED:
+                break;
+            case XN_LIVE_VOICECHAT_AWAY:
+            {
+                bool away = (param != 0);
+                voice_notify_box_in_private_char(away);
+            }
+            break;
+            case XN_LIVE_PRESENCE_CHANGED:
+            case XN_FRIENDS_PRESENCE_CHANGED:
+            {
+                for (e_controller_index controller = first_controller(); controller != k_no_controller; controller = next_controller(controller))
+                {
+                    c_controller_interface * controller_interface = controller_get(controller);
+                    if (controller_interface->is_signed_in_to_live())
+                    {
+                        network_presence_notify_controller_presence_changed(controller_interface->get_player_xuid());
+                    }
+                }
+            }
+            break;
+            case XN_FRIENDS_FRIEND_ADDED:
+            case XN_FRIENDS_FRIEND_REMOVED:
+            {
+                e_controller_index friend_controller = static_cast<e_controller_index>(param);
+                c_controller_interface * friend_controller_interface = controller_get(friend_controller);
+                if (friend_controller_interface->is_signed_in_to_live())
+                {
+                    network_friends_notify_controller_friend_state_changed(friend_controller_interface->get_player_xuid());
+                }
+            }
+            break;
+            case XN_XMP_STATECHANGED:
+            {
+                long xmp_state = static_cast<long>(param);
+            }
+            break;
+            case XN_XMP_PLAYBACKBEHAVIORCHANGED:
+                break;
+            case XN_XMP_PLAYBACKCONTROLLERCHANGED:
+            {
+                long controller = static_cast<long>(param);
+            }
+            break;
+            case XN_SYS_MUTELISTCHANGED:
+                break;
+            case XN_CUSTOM_GAMERCARD:
+            {
+                online_guide_handle_custom_gamercard(param != 0);
+            }
+            break;
+            case XN_CUSTOM_ACTIONPRESSED:
+            {
+                online_guide_handle_custom_action_pressed();
+            }
+            break;
+            case XN_SYS_AVATARCHANGED:
+                break;
+            case XN_PARTY_MEMBERS_CHANGED:
+            {
+                network_party_notify_party_state_changed();
+                for (e_controller_index controller = first_controller(); controller != k_no_controller; controller = next_controller(controller))
+                {
+                    c_controller_interface * controller_interface = controller_get(controller);
+                    if (controller_interface->is_signed_in_to_live())
+                    {
+                        network_presence_notify_controller_presence_changed(controller_interface->get_player_xuid());
+                    }
+                }
+            }
+            break;
+            default:
+            {
+                dwarn("unexpected xenon notification type!");
+            }
+            break;
+            }
 
-//public: c_message::c_message(enum e_ui_message_type, long, enum e_controller_index, enum e_window_index)
-//{
-//    mangled_ppc("??0c_message@@QAA@W4e_ui_message_type@@JW4e_controller_index@@W4e_window_index@@@Z");
-//};
+            if (message != NULL)
+            {
+                user_interface_messaging_post(message);
+            }
+        }
+    }
+}
 
-//merged_84983CC8
-//{
-//    mangled_ppc("merged_84983CC8");
-//};
+static void voice_notify_box_in_private_char(bool in_private_chat)
+{
+}
 
-//public: virtual c_message::~c_message(void)
-//{
-//    mangled_ppc("??1c_message@@UAA@XZ");
-//};
+void c_message_globals::set_xbox_guide_is_active(bool active)
+{
+    m_xbox_guide_is_active = active;
+}
 
-//public: virtual void c_message::initialize(void)
-//{
-//    mangled_ppc("?initialize@c_message@@UAAXXZ");
-//};
+void * c_message_globals::get_system_message_notification_handle(void)
+{
+    return m_system_message_notification_handle;
+}
 
-//public: virtual void c_message::update(void)
-//{
-//    mangled_ppc("?update@c_message@@UAAXXZ");
-//};
+static void storage_devices_changed(void)
+{
+    storage_device_manager_storage_devices_changed();
+    window_manager_storage_devices_changed();
+}
 
-//public: c_controller_input_message::c_controller_input_message(long, enum e_controller_index, enum e_window_index, enum e_event_type, enum e_controller_component, long)
-//{
-//    mangled_ppc("??0c_controller_input_message@@QAA@JW4e_controller_index@@W4e_window_index@@W4e_event_type@@W4e_controller_component@@J@Z");
-//};
+c_message::c_message(e_ui_message_type type, long screen_name, e_controller_index controller, e_window_index window) :
+    m_creation_time(game_time_initialized() ? game_time_get() : 0),
+    m_type(type),
+    m_screen_name(screen_name),
+    m_controller(controller),
+    m_window(window)
+{
+}
 
-//merged_84983DD0
-//{
-//    mangled_ppc("merged_84983DD0");
-//};
+c_message::~c_message(void)
+{
+}
 
-//public: virtual c_controller_input_message::~c_controller_input_message(void)
-//{
-//    mangled_ppc("??1c_controller_input_message@@UAA@XZ");
-//};
+void c_message::initialize(void)
+{
+}
 
-//public: bool c_controller_input_message::button_pressed(enum e_gamepad_button) const
-//{
-//    mangled_ppc("?button_pressed@c_controller_input_message@@QBA_NW4e_gamepad_button@@@Z");
-//};
+void c_message::update(void)
+{
+}
 
-//public: c_xenon_message::c_xenon_message(enum e_controller_index, enum c_xenon_message::e_xenon_message_type, long)
-//{
-//    mangled_ppc("??0c_xenon_message@@QAA@W4e_controller_index@@W4e_xenon_message_type@0@J@Z");
-//};
+c_controller_input_message::c_controller_input_message(long screen_name, e_controller_index controller, e_window_index window, e_event_type event_type, e_controller_component component, long event_value) :
+    c_message(_ui_message_type_controller_input, screen_name, controller, window),
+    m_event_type(event_type),
+    m_component(component),
+    m_event_value(event_value)
+{
+    *reinterpret_cast<bool *>(&m_extra) = false;
+}
 
-//merged_849844F8
-//{
-//    mangled_ppc("merged_849844F8");
-//};
+bool c_controller_input_message::button_pressed(e_gamepad_button button) const
+{
+    bool pressed = false;
+    switch (static_cast<long>(button))
+    {
+    case 0:
+        pressed = (get_event_type() == _event_type_button_press && get_component() == _controller_component_button_left_trigger);
+        break;
+    case 1:
+        pressed = (get_event_type() == _event_type_button_press && get_component() == _controller_component_button_right_trigger);
+        break;
+    case 2:
+        pressed = (get_event_type() == _event_type_button_press && get_component() == _controller_component_button_dpad_up);
+        break;
+    case 3:
+        pressed = (get_event_type() == _event_type_button_press && get_component() == _controller_component_button_dpad_down);
+        break;
+    case 4:
+        pressed = (get_event_type() == _event_type_button_press && get_component() == _controller_component_button_dpad_left);
+        break;
+    case 6:
+        pressed = (get_event_type() == _event_type_button_press && get_component() == _controller_component_button_start);
+        break;
+    case 7:
+        pressed = (get_event_type() == _event_type_button_press && get_component() == _controller_component_button_back);
+        break;
+    case 8:
+        pressed = (get_event_type() == _event_type_button_press && get_component() == _controller_component_button_left_stick);
+        break;
+    case 9:
+        pressed = (get_event_type() == _event_type_button_press && get_component() == _controller_component_button_right_stick);
+        break;
+    case 10:
+        pressed = (get_event_type() == _event_type_button_press && get_component() == _controller_component_button_a);
+        break;
+    case 11:
+        pressed = (get_event_type() == _event_type_button_press && get_component() == _controller_component_button_b);
+        break;
+    case 12:
+        pressed = (get_event_type() == _event_type_button_press && get_component() == _controller_component_button_x);
+        break;
+    case 13:
+        pressed = (get_event_type() == _event_type_button_press && get_component() == _controller_component_button_y);
+        break;
+    case 14:
+        pressed = (get_event_type() == _event_type_button_press && get_component() == _controller_component_button_left_shoulder);
+        break;
+    case 15:
+        pressed = (get_event_type() == _event_type_button_press && get_component() == _controller_component_button_right_shoulder);
+        break;
+    case 16:
+        pressed = (get_event_type() == _event_type_button_press && get_component() == _controller_component_stick_left_stick_left);
+        break;
+    case 17:
+        pressed = (get_event_type() == _event_type_button_press && get_component() == _controller_component_stick_left_stick_right);
+        break;
+    case 18:
+        pressed = (get_event_type() == _event_type_button_press && get_component() == _controller_component_stick_left_stick_up);
+        break;
+    case 19:
+        pressed = (get_event_type() == _event_type_button_press && get_component() == _controller_component_stick_left_stick_down);
+        break;
+    case 20:
+        pressed = (get_event_type() == _event_type_alt_stick_left);
+        break;
+    case 21:
+        pressed = (get_event_type() == _event_type_alt_stick_right);
+        break;
+    case 22:
+        pressed = (get_event_type() == _event_type_alt_stick_up);
+        break;
+    case 23:
+        pressed = (get_event_type() == _event_type_alt_stick_down);
+        break;
+    default:
+        break;
+    }
+    return pressed;
+}
 
-//public: virtual c_xenon_message::~c_xenon_message(void)
-//{
-//    mangled_ppc("??1c_xenon_message@@UAA@XZ");
-//};
+c_xenon_message::c_xenon_message(e_controller_index controller, e_xenon_message_type type, long event_value) :
+    c_message(_ui_message_type_xenon, -1, controller, k_no_window),
+    m_xenon_message_type(type),
+    m_event_value(event_value)
+{
+}
 
-//public: c_load_screen_message::c_load_screen_message(long, enum e_controller_index, enum e_window_index, long)
-//{
-//    mangled_ppc("??0c_load_screen_message@@QAA@JW4e_controller_index@@W4e_window_index@@J@Z");
-//};
+c_load_screen_message::c_load_screen_message(long screen_name, e_controller_index controller, e_window_index window, long layer) :
+    c_message(_ui_message_type_load_screen, screen_name, controller, window),
+    m_transition_type(_screen_transition_type_normal)
+{
+    m_reserved_1C[0] = 1;
+    *reinterpret_cast<long *>(m_reserved_1C + 4) = -1;
+    *reinterpret_cast<long *>(m_reserved_1C + 8) = -1;
+    *reinterpret_cast<long *>(m_reserved_1C + 12) = -1;
+    *reinterpret_cast<long *>(m_reserved_1C + 16) = -1;
+    *reinterpret_cast<long *>(m_reserved_1C + 20) = -1;
+    *reinterpret_cast<long *>(m_reserved_1C + 24) = layer;
+    m_reserved_1C[28] = 1;
+    m_reserved_1C[29] = 0;
 
-//merged_849847E0
-//{
-//    mangled_ppc("merged_849847E0");
-//};
+    assert_tag_debug_untracked_jul_11_2011(982, VALID_CONTROLLER(controller) || controller == k_any_controller);
+    assert_tag_debug_untracked_jul_11_2011(983, VALID_INDEX(window, k_number_of_render_windows));
+    vassert_tag_debug_untracked_jul_11_2011(984, *reinterpret_cast<long *>(m_reserved_1C + 24) != k_string_id_invalid, "m_layered_position != k_string_id_invalid");
 
-//public: virtual c_load_screen_message::~c_load_screen_message(void)
-//{
-//    mangled_ppc("??1c_load_screen_message@@UAA@XZ");
-//};
+    if (screen_name == -1)
+    {
+        generate_event(_event_error, "ui:dialog: dialog %s (%d) does not exist", string_id_get_string_const(screen_name), screen_name);
+    }
+}
 
-//public: c_dialog_result_message::c_dialog_result_message(long, enum e_controller_index, enum e_window_index, long, enum e_gui_dialog_choice)
-//{
-//    mangled_ppc("??0c_dialog_result_message@@QAA@JW4e_controller_index@@W4e_window_index@@JW4e_gui_dialog_choice@@@Z");
-//};
+c_dialog_result_message::c_dialog_result_message(long screen_name, e_controller_index controller, e_window_index window, long dialog_name, e_gui_dialog_choice dialog_result) :
+    c_message(_ui_message_type_dialog_result, screen_name, controller, window),
+    m_dialog_result(dialog_result),
+    m_dialog_name(dialog_name)
+{
+}
 
-//merged_849848C8
-//{
-//    mangled_ppc("merged_849848C8");
-//};
+long c_message::get_screen_name(void) const
+{
+    return m_screen_name;
+}
 
-//public: virtual c_dialog_result_message::~c_dialog_result_message(void)
-//{
-//    mangled_ppc("??1c_dialog_result_message@@UAA@XZ");
-//};
+e_window_index c_message::get_window(void) const
+{
+    return m_window;
+}
 
-//public: long c_message::get_screen_name(void) const
-//{
-//    mangled_ppc("?get_screen_name@c_message@@QBAJXZ");
-//};
+void c_load_screen_message::apply_initial_state(c_gui_screen_widget * screen) const
+{
+}
 
-//public: enum e_window_index c_message::get_window(void) const
-//{
-//    mangled_ppc("?get_window@c_message@@QBA?AW4e_window_index@@XZ");
-//};
+c_message_globals::c_message_globals(void)
+{
+    memset(m_queue, 0, sizeof(m_queue));
+    m_next_read = NULL;
+    m_next_write = NULL;
+    m_xbox_guide_is_active = false;
+    m_system_message_notification_handle = NULL;
+}
 
-//public: virtual void c_load_screen_message::apply_initial_state(class c_gui_screen_widget *) const
-//{
-//    mangled_ppc("?apply_initial_state@c_load_screen_message@@UBAXPAVc_gui_screen_widget@@@Z");
-//};
-
-//public: c_message_globals::c_message_globals(void)
-//{
-//    mangled_ppc("??0c_message_globals@@QAA@XZ");
-//};
-
-//public: c_message_globals::~c_message_globals(void)
-//{
-//    mangled_ppc("??1c_message_globals@@QAA@XZ");
-//};
-
-//void g_message_globals::`dynamic atexit destructor'(void)
-//{
-//    mangled_ppc("??__Fg_message_globals@@YAXXZ");
-//};
-
+c_message_globals::~c_message_globals(void)
+{
+}

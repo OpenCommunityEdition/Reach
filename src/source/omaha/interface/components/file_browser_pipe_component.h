@@ -121,5 +121,31 @@ public:
 
 /* ---------- public code */
 
+#pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+#undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/components/file_browser_pipe_component.h"
+
+inline bool cui_property_value_get(
+    s_cui_property_value const * property_value,
+    c_file_browser_pipe_component ** out_file_browser_pipe_component)
+{
+    assert_tag_debug_untracked_jul_11_2011(198, property_value);
+    assert_tag_debug_untracked_jul_11_2011(199, property_value->type == _cui_property_type_component_ptr);
+    assert_tag_debug_untracked_jul_11_2011(200, out_file_browser_pipe_component);
+    *out_file_browser_pipe_component = cui_dynamic_cast<c_file_browser_pipe_component *>(property_value->component_ptr_value);
+    return true;
+}
+
+inline void cui_property_value_set(
+    s_cui_property_value * property_value,
+    c_file_browser_pipe_component * value)
+{
+    assert_tag_debug_untracked_jul_11_2011(210, property_value);
+    property_value->type = _cui_property_type_component_ptr;
+    property_value->component_ptr_value = value;
+}
+
+#pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+
 #endif // __FILE_BROWSER_PIPE_COMPONENT_H__
 

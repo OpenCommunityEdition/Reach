@@ -49,6 +49,31 @@ private:
 
 /* ---------- prototypes */
 
+struct s_jpeg_const_argb_image;
+template<long k_maximum_count> class c_static_string;
+
+extern bool user_interface_jpeg_compress_to_buffer(
+    s_jpeg_const_argb_image const * image,
+    char const * comment,
+    unsigned int comment_length,
+    unsigned char * out_buffer,
+    unsigned int * in_out_size);
+
+template<long k_comment_length>
+bool user_interface_jpeg_compress_to_buffer(
+    s_jpeg_const_argb_image const * image,
+    c_static_string<k_comment_length> const * comment,
+    unsigned char * out_buffer,
+    unsigned int * in_out_size)
+{
+    return user_interface_jpeg_compress_to_buffer(
+        image,
+        comment->get_string(),
+        comment->length(),
+        out_buffer,
+        in_out_size);
+}
+
 /* ---------- globals */
 
 /* ---------- public code */

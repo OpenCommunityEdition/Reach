@@ -12,6 +12,15 @@
 
 /* ---------- definitions */
 
+struct render_camera;
+struct render_projection;
+
+extern bool render_camera_world_to_screen(
+    render_camera const * camera,
+    render_projection const * projection,
+    real_point3d const * world_point,
+    real_point2d * screen_point);
+
 struct s_observer_result;
 struct s_atmosphere_parameters;
 class c_view_stack;

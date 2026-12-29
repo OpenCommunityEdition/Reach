@@ -41,6 +41,7 @@ struct s_emblem_info
 /* ---------- prototypes */
 
 extern argb_color player_emblem_get_argb_color(long color_index);
+extern rgb_color player_emblem_get_rgb_color(long color_index);
 extern void fRGBA_color_to_real_vector4d_color(fRGBA const * in_color, real_vector4d * out_color);
 extern bool emblem_set_render_constants_from_user_interface(s_emblem_info const * emblem_info);
 extern s_emblem_info * emblem_get_render_constants_emblem_info_from_user_interface(s_emblem_info * emblem_info);

@@ -70,6 +70,11 @@ inline void cui_property_value_set(s_cui_property_value * property_value, c_inpu
     property_value->component_ptr_value = value;
 }
 
+inline void c_input_event_component::set_controller_index(t_controller_index_enum controller_index)
+{
+    m_input_event.set_controller_index(controller_index);
+}
+
 #pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
 
 #endif // __INPUT_EVENT_COMPONENT_H__

@@ -2,7 +2,42 @@
 
 #include "interfacelib\input_event_container_widget.h"
 
+#include "interfacelib\cui_global_enum_tables.h"
+#include "omaha\interface\components\input_event_component.h"
+#include "omaha\interface\cui\cui_component_description.h"
+#include "omaha\interface\cui\properties\cui_bool_property.h"
+#include "omaha\interface\cui\properties\cui_component_ptr_property.h"
+#include "omaha\interface\cui\properties\cui_string_id_property.h"
+#include "omaha\interface\user_interface_memory.h"
+#include "omaha\tag_files\string_ids.h"
+
 /* ---------- constants */
+
+enum
+{
+    k_cui_input_event_container_widget_type_name = 0x0010009B,
+    k_cui_input_event_container_widget_category = 30,
+
+    k_property_test_event_name = 0x000E062E,
+    k_property_input_event = 0x000E02FA,
+    k_property_component = 0x000E0253,
+
+    k_input_event_container_widget_flag_input_event_valid = 8,
+};
+
+#define INPUT_EVENT_ID_FLAG_PROPERTY_ENTRY(property_name, event_id) \
+    { \
+        { property_name, _cui_property_type_bool, 3, NULL }, \
+        NULL, \
+        cui_get_scalar_property_by_return_value< \
+            c_input_event_container_widget, \
+            bool, \
+            &c_input_event_container_widget::get_input_event_id_flag<event_id> >, \
+        cui_set_scalar_property_by_value< \
+            c_input_event_container_widget, \
+            bool, \
+            &c_input_event_container_widget::set_input_event_id_flag<event_id> >, \
+    }
 
 /* ---------- definitions */
 
@@ -10,1276 +45,186 @@
 
 /* ---------- globals */
 
+static s_cui_object_property_table_entry g_input_event_container_widget_properties[] =
+{
+    {
+        { k_property_test_event_name, _cui_property_type_string_id, 3, &g_input_event_name_enum_table },
+        NULL,
+        cui_get_scalar_property_by_return_value<
+            c_input_event_container_widget,
+            c_cui_string_id,
+            &c_input_event_container_widget::get_test_event_name>,
+        cui_set_scalar_property_by_value<
+            c_input_event_container_widget,
+            c_cui_string_id,
+            &c_input_event_container_widget::set_test_event_name>,
+    },
+    {
+        { k_property_input_event, _cui_property_type_component_ptr, 2, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<
+            c_input_event_container_widget,
+            c_input_event_component *,
+            &c_input_event_container_widget::get_input_event>,
+        NULL,
+    },
+    {
+        { k_property_component, _cui_property_type_component_ptr, 1, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<
+            c_input_event_container_widget,
+            c_cui_component *,
+            &c_input_event_container_widget::get_component>,
+        cui_set_scalar_property_by_value<
+            c_input_event_container_widget,
+            c_cui_component *,
+            &c_input_event_container_widget::set_component>,
+    },
+    INPUT_EVENT_ID_FLAG_PROPERTY_ENTRY(0x00080000, _cui_input_event_id_tab_up),
+    INPUT_EVENT_ID_FLAG_PROPERTY_ENTRY(0x00080001, _cui_input_event_id_tab_left),
+    INPUT_EVENT_ID_FLAG_PROPERTY_ENTRY(0x00080002, _cui_input_event_id_tab_right),
+    INPUT_EVENT_ID_FLAG_PROPERTY_ENTRY(0x00080003, _cui_input_event_id_tab_down),
+    INPUT_EVENT_ID_FLAG_PROPERTY_ENTRY(0x00080004, _cui_input_event_id_alt_stick_up),
+    INPUT_EVENT_ID_FLAG_PROPERTY_ENTRY(0x00080005, _cui_input_event_id_alt_stick_left),
+    INPUT_EVENT_ID_FLAG_PROPERTY_ENTRY(0x00080006, _cui_input_event_id_alt_stick_right),
+    INPUT_EVENT_ID_FLAG_PROPERTY_ENTRY(0x00080007, _cui_input_event_id_alt_stick_down),
+    INPUT_EVENT_ID_FLAG_PROPERTY_ENTRY(0x00080008, _cui_input_event_id_alt_tab_up),
+    INPUT_EVENT_ID_FLAG_PROPERTY_ENTRY(0x00080009, _cui_input_event_id_alt_tab_left),
+    INPUT_EVENT_ID_FLAG_PROPERTY_ENTRY(0x0008000A, _cui_input_event_id_alt_tab_right),
+    INPUT_EVENT_ID_FLAG_PROPERTY_ENTRY(0x0008000B, _cui_input_event_id_alt_tab_down),
+    INPUT_EVENT_ID_FLAG_PROPERTY_ENTRY(0x0008000C, _cui_input_event_id_button_a_pressed),
+    INPUT_EVENT_ID_FLAG_PROPERTY_ENTRY(0x0008000D, _cui_input_event_id_button_b_pressed),
+    INPUT_EVENT_ID_FLAG_PROPERTY_ENTRY(0x0008000E, _cui_input_event_id_button_x_pressed),
+    INPUT_EVENT_ID_FLAG_PROPERTY_ENTRY(0x0008000F, _cui_input_event_id_button_y_pressed),
+    INPUT_EVENT_ID_FLAG_PROPERTY_ENTRY(0x00080010, _cui_input_event_id_button_left_trigger_pressed),
+    INPUT_EVENT_ID_FLAG_PROPERTY_ENTRY(0x00080011, _cui_input_event_id_button_right_trigger_pressed),
+    INPUT_EVENT_ID_FLAG_PROPERTY_ENTRY(0x00080012, _cui_input_event_id_button_dpad_up_pressed),
+    INPUT_EVENT_ID_FLAG_PROPERTY_ENTRY(0x00080014, _cui_input_event_id_button_dpad_left_pressed),
+    INPUT_EVENT_ID_FLAG_PROPERTY_ENTRY(0x00080015, _cui_input_event_id_button_dpad_right_pressed),
+    INPUT_EVENT_ID_FLAG_PROPERTY_ENTRY(0x00080013, _cui_input_event_id_button_dpad_down_pressed),
+    INPUT_EVENT_ID_FLAG_PROPERTY_ENTRY(0x00080016, _cui_input_event_id_button_start_pressed),
+    INPUT_EVENT_ID_FLAG_PROPERTY_ENTRY(0x00080017, _cui_input_event_id_button_back_pressed),
+    INPUT_EVENT_ID_FLAG_PROPERTY_ENTRY(0x00080018, _cui_input_event_id_button_left_stick_pressed),
+    INPUT_EVENT_ID_FLAG_PROPERTY_ENTRY(0x00080019, _cui_input_event_id_button_right_stick_pressed),
+    INPUT_EVENT_ID_FLAG_PROPERTY_ENTRY(0x0008001A, _cui_input_event_id_button_left_shoulder_pressed),
+    INPUT_EVENT_ID_FLAG_PROPERTY_ENTRY(0x0008001B, _cui_input_event_id_button_right_shoulder_pressed),
+    INPUT_EVENT_ID_FLAG_PROPERTY_ENTRY(0x0008002A, _cui_input_event_id_button_a_released),
+    INPUT_EVENT_ID_FLAG_PROPERTY_ENTRY(0x0008002B, _cui_input_event_id_button_b_released),
+    INPUT_EVENT_ID_FLAG_PROPERTY_ENTRY(0x0008002C, _cui_input_event_id_button_x_released),
+    INPUT_EVENT_ID_FLAG_PROPERTY_ENTRY(0x0008002D, _cui_input_event_id_button_y_released),
+    INPUT_EVENT_ID_FLAG_PROPERTY_ENTRY(0x0008002E, _cui_input_event_id_button_left_trigger_released),
+    INPUT_EVENT_ID_FLAG_PROPERTY_ENTRY(0x0008002F, _cui_input_event_id_button_right_trigger_released),
+    INPUT_EVENT_ID_FLAG_PROPERTY_ENTRY(0x00080030, _cui_input_event_id_button_dpad_up_released),
+    INPUT_EVENT_ID_FLAG_PROPERTY_ENTRY(0x00080032, _cui_input_event_id_button_dpad_left_released),
+    INPUT_EVENT_ID_FLAG_PROPERTY_ENTRY(0x00080033, _cui_input_event_id_button_dpad_right_released),
+    INPUT_EVENT_ID_FLAG_PROPERTY_ENTRY(0x00080031, _cui_input_event_id_button_dpad_down_released),
+    INPUT_EVENT_ID_FLAG_PROPERTY_ENTRY(0x00080034, _cui_input_event_id_button_start_released),
+    INPUT_EVENT_ID_FLAG_PROPERTY_ENTRY(0x00080035, _cui_input_event_id_button_back_released),
+    INPUT_EVENT_ID_FLAG_PROPERTY_ENTRY(0x00080036, _cui_input_event_id_button_left_stick_released),
+    INPUT_EVENT_ID_FLAG_PROPERTY_ENTRY(0x00080037, _cui_input_event_id_button_right_stick_released),
+    INPUT_EVENT_ID_FLAG_PROPERTY_ENTRY(0x00080038, _cui_input_event_id_button_left_shoulder_released),
+    INPUT_EVENT_ID_FLAG_PROPERTY_ENTRY(0x00080039, _cui_input_event_id_button_right_shoulder_released),
+};
+
+s_cui_component_description const c_cui_class_component_description<c_input_event_container_widget>::g_instance =
+{
+    const_cast<s_cui_component_description *>(c_cui_class_component_description<c_cui_container_widget>::get()),
+    k_cui_input_event_container_widget_type_name,
+    k_cui_input_event_container_widget_category,
+    &cui_component_create<c_input_event_container_widget>,
+    &cui_component_clone<c_input_event_container_widget>,
+    &cui_component_destroy,
+};
+
+c_cui_object_property_table c_cui_class_property_table<c_input_event_container_widget>::g_instance(
+    c_cui_class_property_table<c_cui_container_widget>::get_instance(),
+    g_input_event_container_widget_properties,
+    NUMBEROF(g_input_event_container_widget_properties));
+
 /* ---------- public code */
+
+c_input_event_container_widget::c_input_event_container_widget(void) :
+    c_cui_container_widget(
+        c_cui_class_component_description<c_input_event_container_widget>::get(),
+        c_cui_class_property_table<c_input_event_container_widget>::get_instance()),
+    m_test_event_name(k_string_id_invalid),
+    m_input_event_id_flags(),
+    m_input_event(NULL),
+    m_component(NULL)
+{
+}
+
+c_input_event_container_widget::c_input_event_container_widget(c_input_event_container_widget const & other) :
+    c_cui_container_widget(other),
+    m_test_event_name(other.m_test_event_name),
+    m_input_event_id_flags(),
+    m_input_event(NULL),
+    m_component(NULL)
+{
+}
+
+c_input_event_container_widget::~c_input_event_container_widget(void)
+{
+    if (m_input_event != NULL)
+    {
+        ui_track_delete(m_input_event);
+    }
+}
+
+bool c_input_event_container_widget::is_input_event_valid(void) const
+{
+    return test_flag(k_input_event_container_widget_flag_input_event_valid);
+}
 
 /* ---------- private code */
 
-/* ---------- reverse engineering */
-
-// public: static long const c_big_flags_typed_no_init<long, 66>::k_maximum_count; // "?k_maximum_count@?$c_big_flags_typed_no_init@J$0EC@@@2JB"
-// public: static long const c_big_flags_typed_no_init<long, 66>::k_flag_chunk_count; // "?k_flag_chunk_count@?$c_big_flags_typed_no_init@J$0EC@@@2JB"
-// long volatile `public: void __cdecl c_big_flags_typed_no_init<long, 66>::clear(void)'::`35'::x_event_category_index; // "?x_event_category_index@?CD@??clear@?$c_big_flags_typed_no_init@J$0EC@@@QAAXXZ@4JC"
-// private: static struct s_cui_component_description const c_cui_class_component_description<class c_input_event_container_widget>::g_instance; // "?g_instance@?$c_cui_class_component_description@Vc_input_event_container_widget@@@@0Us_cui_component_description@@B"
-// private: static class c_cui_object_property_table c_cui_class_property_table<class c_input_event_container_widget>::g_instance; // "?g_instance@?$c_cui_class_property_table@Vc_input_event_container_widget@@@@0Vc_cui_object_property_table@@A"
-
-// public: c_input_event_container_widget::c_input_event_container_widget(void);
-// merged_84AC7198;
-// public: c_input_event_container_widget::c_input_event_container_widget(class c_input_event_container_widget const &);
-// public: virtual c_input_event_container_widget::~c_input_event_container_widget(void);
-// protected: virtual bool c_input_event_container_widget::do_handle_input_event(class c_cui_update_context *, class c_cui_input_event *);
-// private: void c_input_event_container_widget::set_input_event_valid(bool);
-// protected: virtual void c_input_event_container_widget::do_update(class c_cui_update_context *);
-// public: bool c_input_event_container_widget::is_input_event_valid(void) const;
-// public: c_big_flags<66>::c_big_flags<66>(void);
-// public: static class c_cui_object_property_table * c_cui_class_property_table<class c_input_event_container_widget>::get_instance(void);
-// public: bool c_big_flags_typed_no_init<long, 66>::is_clear(void) const;
-// public: bool c_big_flags_typed_no_init<long, 66>::test(long) const;
-// public: c_big_flags_typed<long, 66>::c_big_flags_typed<long, 66>(void);
-// ??$cui_get_scalar_property_by_return_value@Vc_input_event_container_widget@@Vc_cui_string_id@@$1?get_test_event_name@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// public: class c_cui_string_id c_input_event_container_widget::get_test_event_name(void) const;
-// bool cui_set_scalar_property_by_value<class c_input_event_container_widget, class c_cui_string_id, void & (c_input_event_container_widget::set_test_event_name::*)(class c_cui_string_id)>(void *, long, struct s_cui_property_value const *);
-// public: void c_input_event_container_widget::set_test_event_name(class c_cui_string_id);
-// bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, class c_input_event_component *, class c_input_event_component *& (c_input_event_container_widget::get_input_event::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: class c_input_event_component * c_input_event_container_widget::get_input_event(void) const;
-// bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, class c_cui_component *, class c_cui_component *& (c_input_event_container_widget::get_component::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: class c_cui_component * c_input_event_container_widget::get_component(void) const;
-// bool cui_set_scalar_property_by_value<class c_input_event_container_widget, class c_cui_component *, void & (c_input_event_container_widget::set_component::*)(class c_cui_component *)>(void *, long, struct s_cui_property_value const *);
-// public: void c_input_event_container_widget::set_component(class c_cui_component *);
-// bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<0>::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_input_event_container_widget::get_input_event_id_flag<0>(void) const;
-// bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<0>::*)(bool)>(void *, long, struct s_cui_property_value const *);
-// public: void c_input_event_container_widget::set_input_event_id_flag<0>(bool);
-// public: void c_big_flags_typed_no_init<long, 66>::set(long, bool);
-// bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<1>::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_input_event_container_widget::get_input_event_id_flag<1>(void) const;
-// bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<1>::*)(bool)>(void *, long, struct s_cui_property_value const *);
-// public: void c_input_event_container_widget::set_input_event_id_flag<1>(bool);
-// bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<2>::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_input_event_container_widget::get_input_event_id_flag<2>(void) const;
-// bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<2>::*)(bool)>(void *, long, struct s_cui_property_value const *);
-// public: void c_input_event_container_widget::set_input_event_id_flag<2>(bool);
-// bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<3>::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_input_event_container_widget::get_input_event_id_flag<3>(void) const;
-// bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<3>::*)(bool)>(void *, long, struct s_cui_property_value const *);
-// public: void c_input_event_container_widget::set_input_event_id_flag<3>(bool);
-// bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<4>::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_input_event_container_widget::get_input_event_id_flag<4>(void) const;
-// bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<4>::*)(bool)>(void *, long, struct s_cui_property_value const *);
-// public: void c_input_event_container_widget::set_input_event_id_flag<4>(bool);
-// bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<5>::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_input_event_container_widget::get_input_event_id_flag<5>(void) const;
-// bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<5>::*)(bool)>(void *, long, struct s_cui_property_value const *);
-// public: void c_input_event_container_widget::set_input_event_id_flag<5>(bool);
-// bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<6>::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_input_event_container_widget::get_input_event_id_flag<6>(void) const;
-// bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<6>::*)(bool)>(void *, long, struct s_cui_property_value const *);
-// public: void c_input_event_container_widget::set_input_event_id_flag<6>(bool);
-// bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<7>::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_input_event_container_widget::get_input_event_id_flag<7>(void) const;
-// bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<7>::*)(bool)>(void *, long, struct s_cui_property_value const *);
-// public: void c_input_event_container_widget::set_input_event_id_flag<7>(bool);
-// bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<8>::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_input_event_container_widget::get_input_event_id_flag<8>(void) const;
-// bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<8>::*)(bool)>(void *, long, struct s_cui_property_value const *);
-// public: void c_input_event_container_widget::set_input_event_id_flag<8>(bool);
-// bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<9>::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_input_event_container_widget::get_input_event_id_flag<9>(void) const;
-// bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<9>::*)(bool)>(void *, long, struct s_cui_property_value const *);
-// public: void c_input_event_container_widget::set_input_event_id_flag<9>(bool);
-// bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<10>::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_input_event_container_widget::get_input_event_id_flag<10>(void) const;
-// bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<10>::*)(bool)>(void *, long, struct s_cui_property_value const *);
-// public: void c_input_event_container_widget::set_input_event_id_flag<10>(bool);
-// bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<11>::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_input_event_container_widget::get_input_event_id_flag<11>(void) const;
-// bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<11>::*)(bool)>(void *, long, struct s_cui_property_value const *);
-// public: void c_input_event_container_widget::set_input_event_id_flag<11>(bool);
-// bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<12>::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_input_event_container_widget::get_input_event_id_flag<12>(void) const;
-// bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<12>::*)(bool)>(void *, long, struct s_cui_property_value const *);
-// public: void c_input_event_container_widget::set_input_event_id_flag<12>(bool);
-// bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<13>::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_input_event_container_widget::get_input_event_id_flag<13>(void) const;
-// bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<13>::*)(bool)>(void *, long, struct s_cui_property_value const *);
-// public: void c_input_event_container_widget::set_input_event_id_flag<13>(bool);
-// bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<14>::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_input_event_container_widget::get_input_event_id_flag<14>(void) const;
-// bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<14>::*)(bool)>(void *, long, struct s_cui_property_value const *);
-// public: void c_input_event_container_widget::set_input_event_id_flag<14>(bool);
-// bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<15>::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_input_event_container_widget::get_input_event_id_flag<15>(void) const;
-// bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<15>::*)(bool)>(void *, long, struct s_cui_property_value const *);
-// public: void c_input_event_container_widget::set_input_event_id_flag<15>(bool);
-// bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<16>::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_input_event_container_widget::get_input_event_id_flag<16>(void) const;
-// bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<16>::*)(bool)>(void *, long, struct s_cui_property_value const *);
-// public: void c_input_event_container_widget::set_input_event_id_flag<16>(bool);
-// bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<17>::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_input_event_container_widget::get_input_event_id_flag<17>(void) const;
-// bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<17>::*)(bool)>(void *, long, struct s_cui_property_value const *);
-// public: void c_input_event_container_widget::set_input_event_id_flag<17>(bool);
-// bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<18>::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_input_event_container_widget::get_input_event_id_flag<18>(void) const;
-// bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<18>::*)(bool)>(void *, long, struct s_cui_property_value const *);
-// public: void c_input_event_container_widget::set_input_event_id_flag<18>(bool);
-// bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<19>::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_input_event_container_widget::get_input_event_id_flag<19>(void) const;
-// bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<19>::*)(bool)>(void *, long, struct s_cui_property_value const *);
-// public: void c_input_event_container_widget::set_input_event_id_flag<19>(bool);
-// bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<20>::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_input_event_container_widget::get_input_event_id_flag<20>(void) const;
-// bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<20>::*)(bool)>(void *, long, struct s_cui_property_value const *);
-// public: void c_input_event_container_widget::set_input_event_id_flag<20>(bool);
-// bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<21>::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_input_event_container_widget::get_input_event_id_flag<21>(void) const;
-// bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<21>::*)(bool)>(void *, long, struct s_cui_property_value const *);
-// public: void c_input_event_container_widget::set_input_event_id_flag<21>(bool);
-// bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<22>::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_input_event_container_widget::get_input_event_id_flag<22>(void) const;
-// bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<22>::*)(bool)>(void *, long, struct s_cui_property_value const *);
-// public: void c_input_event_container_widget::set_input_event_id_flag<22>(bool);
-// bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<23>::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_input_event_container_widget::get_input_event_id_flag<23>(void) const;
-// bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<23>::*)(bool)>(void *, long, struct s_cui_property_value const *);
-// public: void c_input_event_container_widget::set_input_event_id_flag<23>(bool);
-// bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<24>::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_input_event_container_widget::get_input_event_id_flag<24>(void) const;
-// bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<24>::*)(bool)>(void *, long, struct s_cui_property_value const *);
-// public: void c_input_event_container_widget::set_input_event_id_flag<24>(bool);
-// bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<25>::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_input_event_container_widget::get_input_event_id_flag<25>(void) const;
-// bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<25>::*)(bool)>(void *, long, struct s_cui_property_value const *);
-// public: void c_input_event_container_widget::set_input_event_id_flag<25>(bool);
-// bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<26>::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_input_event_container_widget::get_input_event_id_flag<26>(void) const;
-// bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<26>::*)(bool)>(void *, long, struct s_cui_property_value const *);
-// public: void c_input_event_container_widget::set_input_event_id_flag<26>(bool);
-// bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<27>::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_input_event_container_widget::get_input_event_id_flag<27>(void) const;
-// bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<27>::*)(bool)>(void *, long, struct s_cui_property_value const *);
-// public: void c_input_event_container_widget::set_input_event_id_flag<27>(bool);
-// bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<38>::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_input_event_container_widget::get_input_event_id_flag<38>(void) const;
-// bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<38>::*)(bool)>(void *, long, struct s_cui_property_value const *);
-// public: void c_input_event_container_widget::set_input_event_id_flag<38>(bool);
-// bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<39>::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_input_event_container_widget::get_input_event_id_flag<39>(void) const;
-// bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<39>::*)(bool)>(void *, long, struct s_cui_property_value const *);
-// public: void c_input_event_container_widget::set_input_event_id_flag<39>(bool);
-// bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<40>::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_input_event_container_widget::get_input_event_id_flag<40>(void) const;
-// bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<40>::*)(bool)>(void *, long, struct s_cui_property_value const *);
-// public: void c_input_event_container_widget::set_input_event_id_flag<40>(bool);
-// bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<41>::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_input_event_container_widget::get_input_event_id_flag<41>(void) const;
-// bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<41>::*)(bool)>(void *, long, struct s_cui_property_value const *);
-// public: void c_input_event_container_widget::set_input_event_id_flag<41>(bool);
-// bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<42>::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_input_event_container_widget::get_input_event_id_flag<42>(void) const;
-// bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<42>::*)(bool)>(void *, long, struct s_cui_property_value const *);
-// public: void c_input_event_container_widget::set_input_event_id_flag<42>(bool);
-// bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<43>::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_input_event_container_widget::get_input_event_id_flag<43>(void) const;
-// bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<43>::*)(bool)>(void *, long, struct s_cui_property_value const *);
-// public: void c_input_event_container_widget::set_input_event_id_flag<43>(bool);
-// bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<44>::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_input_event_container_widget::get_input_event_id_flag<44>(void) const;
-// bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<44>::*)(bool)>(void *, long, struct s_cui_property_value const *);
-// public: void c_input_event_container_widget::set_input_event_id_flag<44>(bool);
-// bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<45>::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_input_event_container_widget::get_input_event_id_flag<45>(void) const;
-// bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<45>::*)(bool)>(void *, long, struct s_cui_property_value const *);
-// public: void c_input_event_container_widget::set_input_event_id_flag<45>(bool);
-// bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<46>::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_input_event_container_widget::get_input_event_id_flag<46>(void) const;
-// bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<46>::*)(bool)>(void *, long, struct s_cui_property_value const *);
-// public: void c_input_event_container_widget::set_input_event_id_flag<46>(bool);
-// bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<47>::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_input_event_container_widget::get_input_event_id_flag<47>(void) const;
-// bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<47>::*)(bool)>(void *, long, struct s_cui_property_value const *);
-// public: void c_input_event_container_widget::set_input_event_id_flag<47>(bool);
-// bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<48>::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_input_event_container_widget::get_input_event_id_flag<48>(void) const;
-// bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<48>::*)(bool)>(void *, long, struct s_cui_property_value const *);
-// public: void c_input_event_container_widget::set_input_event_id_flag<48>(bool);
-// bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<49>::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_input_event_container_widget::get_input_event_id_flag<49>(void) const;
-// bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<49>::*)(bool)>(void *, long, struct s_cui_property_value const *);
-// public: void c_input_event_container_widget::set_input_event_id_flag<49>(bool);
-// bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<50>::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_input_event_container_widget::get_input_event_id_flag<50>(void) const;
-// bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<50>::*)(bool)>(void *, long, struct s_cui_property_value const *);
-// public: void c_input_event_container_widget::set_input_event_id_flag<50>(bool);
-// bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<51>::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_input_event_container_widget::get_input_event_id_flag<51>(void) const;
-// bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<51>::*)(bool)>(void *, long, struct s_cui_property_value const *);
-// public: void c_input_event_container_widget::set_input_event_id_flag<51>(bool);
-// bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<52>::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_input_event_container_widget::get_input_event_id_flag<52>(void) const;
-// bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<52>::*)(bool)>(void *, long, struct s_cui_property_value const *);
-// public: void c_input_event_container_widget::set_input_event_id_flag<52>(bool);
-// bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<53>::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_input_event_container_widget::get_input_event_id_flag<53>(void) const;
-// bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<53>::*)(bool)>(void *, long, struct s_cui_property_value const *);
-// public: void c_input_event_container_widget::set_input_event_id_flag<53>(bool);
-// public: void c_big_flags_typed_no_init<long, 66>::clear(void);
-// public: static bool c_big_flags_typed_no_init<long, 66>::valid_bit(long);
-// public: bool c_big_flags_typed_no_init<long, 66>::valid(void) const;
-// protected: static unsigned long c_big_flags_typed_no_init<long, 66>::get_mask_of_second_slice_of_chunk_inclusive(long);
-// protected: static long c_big_flags_typed_no_init<long, 66>::flag_chunk_index_to_bit_index(long);
-// protected: static long c_big_flags_typed_no_init<long, 66>::bit_index_to_flag_chunk_index(long);
-// protected: static unsigned long c_big_flags_typed_no_init<long, 66>::get_valid_mask_of_last_chunk(void);
-// protected: static unsigned long c_big_flags_typed_no_init<long, 66>::get_mask_of_first_slice_of_chunk_exclusive(long);
-// class c_cui_component * cui_component_create<class c_input_event_container_widget>(void);
-// class c_cui_component * cui_component_clone<class c_input_event_container_widget>(class c_cui_component const *);
-
-//public: c_input_event_container_widget::c_input_event_container_widget(void)
-//{
-//    mangled_ppc("??0c_input_event_container_widget@@QAA@XZ");
-//};
-
-//merged_84AC7198
-//{
-//    mangled_ppc("merged_84AC7198");
-//};
-
-//public: c_input_event_container_widget::c_input_event_container_widget(class c_input_event_container_widget const &)
-//{
-//    mangled_ppc("??0c_input_event_container_widget@@QAA@ABV0@@Z");
-//};
-
-//public: virtual c_input_event_container_widget::~c_input_event_container_widget(void)
-//{
-//    mangled_ppc("??1c_input_event_container_widget@@UAA@XZ");
-//};
-
-//protected: virtual bool c_input_event_container_widget::do_handle_input_event(class c_cui_update_context *, class c_cui_input_event *)
-//{
-//    mangled_ppc("?do_handle_input_event@c_input_event_container_widget@@MAA_NPAVc_cui_update_context@@PAVc_cui_input_event@@@Z");
-//};
-
-//private: void c_input_event_container_widget::set_input_event_valid(bool)
-//{
-//    mangled_ppc("?set_input_event_valid@c_input_event_container_widget@@AAAX_N@Z");
-//};
-
-//protected: virtual void c_input_event_container_widget::do_update(class c_cui_update_context *)
-//{
-//    mangled_ppc("?do_update@c_input_event_container_widget@@MAAXPAVc_cui_update_context@@@Z");
-//};
-
-//public: bool c_input_event_container_widget::is_input_event_valid(void) const
-//{
-//    mangled_ppc("?is_input_event_valid@c_input_event_container_widget@@QBA_NXZ");
-//};
-
-//public: c_big_flags<66>::c_big_flags<66>(void)
-//{
-//    mangled_ppc("??0?$c_big_flags@$0EC@@@QAA@XZ");
-//};
-
-//public: static class c_cui_object_property_table * c_cui_class_property_table<class c_input_event_container_widget>::get_instance(void)
-//{
-//    mangled_ppc("?get_instance@?$c_cui_class_property_table@Vc_input_event_container_widget@@@@SAPAVc_cui_object_property_table@@XZ");
-//};
-
-//public: bool c_big_flags_typed_no_init<long, 66>::is_clear(void) const
-//{
-//    mangled_ppc("?is_clear@?$c_big_flags_typed_no_init@J$0EC@@@QBA_NXZ");
-//};
-
-//public: bool c_big_flags_typed_no_init<long, 66>::test(long) const
-//{
-//    mangled_ppc("?test@?$c_big_flags_typed_no_init@J$0EC@@@QBA_NJ@Z");
-//};
-
-//public: c_big_flags_typed<long, 66>::c_big_flags_typed<long, 66>(void)
-//{
-//    mangled_ppc("??0?$c_big_flags_typed@J$0EC@@@QAA@XZ");
-//};
-
-//??$cui_get_scalar_property_by_return_value@Vc_input_event_container_widget@@Vc_cui_string_id@@$1?get_test_event_name@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_input_event_container_widget@@Vc_cui_string_id@@$1?get_test_event_name@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_cui_string_id c_input_event_container_widget::get_test_event_name(void) const
-//{
-//    mangled_ppc("?get_test_event_name@c_input_event_container_widget@@QBA?AVc_cui_string_id@@XZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_input_event_container_widget, class c_cui_string_id, void & (c_input_event_container_widget::set_test_event_name::*)(class c_cui_string_id)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_input_event_container_widget@@Vc_cui_string_id@@$1?set_test_event_name@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_input_event_container_widget::set_test_event_name(class c_cui_string_id)
-//{
-//    mangled_ppc("?set_test_event_name@c_input_event_container_widget@@QAAXVc_cui_string_id@@@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, class c_input_event_component *, class c_input_event_component *& (c_input_event_container_widget::get_input_event::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_input_event_container_widget@@PAVc_input_event_component@@$1?get_input_event@1@QBAPAV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_input_event_component * c_input_event_container_widget::get_input_event(void) const
-//{
-//    mangled_ppc("?get_input_event@c_input_event_container_widget@@QBAPAVc_input_event_component@@XZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, class c_cui_component *, class c_cui_component *& (c_input_event_container_widget::get_component::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_input_event_container_widget@@PAVc_cui_component@@$1?get_component@1@QBAPAV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_cui_component * c_input_event_container_widget::get_component(void) const
-//{
-//    mangled_ppc("?get_component@c_input_event_container_widget@@QBAPAVc_cui_component@@XZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_input_event_container_widget, class c_cui_component *, void & (c_input_event_container_widget::set_component::*)(class c_cui_component *)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_input_event_container_widget@@PAVc_cui_component@@$1?set_component@1@QAAXPAV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_input_event_container_widget::set_component(class c_cui_component *)
-//{
-//    mangled_ppc("?set_component@c_input_event_container_widget@@QAAXPAVc_cui_component@@@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<0>::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_input_event_container_widget@@_N$1??$get_input_event_id_flag@$0A@@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_input_event_container_widget::get_input_event_id_flag<0>(void) const
-//{
-//    mangled_ppc("??$get_input_event_id_flag@$0A@@c_input_event_container_widget@@QBA_NXZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<0>::*)(bool)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_input_event_container_widget@@_N$1??$set_input_event_id_flag@$0A@@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_input_event_container_widget::set_input_event_id_flag<0>(bool)
-//{
-//    mangled_ppc("??$set_input_event_id_flag@$0A@@c_input_event_container_widget@@QAAX_N@Z");
-//};
-
-//public: void c_big_flags_typed_no_init<long, 66>::set(long, bool)
-//{
-//    mangled_ppc("?set@?$c_big_flags_typed_no_init@J$0EC@@@QAAXJ_N@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<1>::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_input_event_container_widget@@_N$1??$get_input_event_id_flag@$00@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_input_event_container_widget::get_input_event_id_flag<1>(void) const
-//{
-//    mangled_ppc("??$get_input_event_id_flag@$00@c_input_event_container_widget@@QBA_NXZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<1>::*)(bool)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_input_event_container_widget@@_N$1??$set_input_event_id_flag@$00@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_input_event_container_widget::set_input_event_id_flag<1>(bool)
-//{
-//    mangled_ppc("??$set_input_event_id_flag@$00@c_input_event_container_widget@@QAAX_N@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<2>::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_input_event_container_widget@@_N$1??$get_input_event_id_flag@$01@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_input_event_container_widget::get_input_event_id_flag<2>(void) const
-//{
-//    mangled_ppc("??$get_input_event_id_flag@$01@c_input_event_container_widget@@QBA_NXZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<2>::*)(bool)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_input_event_container_widget@@_N$1??$set_input_event_id_flag@$01@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_input_event_container_widget::set_input_event_id_flag<2>(bool)
-//{
-//    mangled_ppc("??$set_input_event_id_flag@$01@c_input_event_container_widget@@QAAX_N@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<3>::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_input_event_container_widget@@_N$1??$get_input_event_id_flag@$02@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_input_event_container_widget::get_input_event_id_flag<3>(void) const
-//{
-//    mangled_ppc("??$get_input_event_id_flag@$02@c_input_event_container_widget@@QBA_NXZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<3>::*)(bool)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_input_event_container_widget@@_N$1??$set_input_event_id_flag@$02@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_input_event_container_widget::set_input_event_id_flag<3>(bool)
-//{
-//    mangled_ppc("??$set_input_event_id_flag@$02@c_input_event_container_widget@@QAAX_N@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<4>::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_input_event_container_widget@@_N$1??$get_input_event_id_flag@$03@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_input_event_container_widget::get_input_event_id_flag<4>(void) const
-//{
-//    mangled_ppc("??$get_input_event_id_flag@$03@c_input_event_container_widget@@QBA_NXZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<4>::*)(bool)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_input_event_container_widget@@_N$1??$set_input_event_id_flag@$03@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_input_event_container_widget::set_input_event_id_flag<4>(bool)
-//{
-//    mangled_ppc("??$set_input_event_id_flag@$03@c_input_event_container_widget@@QAAX_N@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<5>::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_input_event_container_widget@@_N$1??$get_input_event_id_flag@$04@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_input_event_container_widget::get_input_event_id_flag<5>(void) const
-//{
-//    mangled_ppc("??$get_input_event_id_flag@$04@c_input_event_container_widget@@QBA_NXZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<5>::*)(bool)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_input_event_container_widget@@_N$1??$set_input_event_id_flag@$04@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_input_event_container_widget::set_input_event_id_flag<5>(bool)
-//{
-//    mangled_ppc("??$set_input_event_id_flag@$04@c_input_event_container_widget@@QAAX_N@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<6>::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_input_event_container_widget@@_N$1??$get_input_event_id_flag@$05@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_input_event_container_widget::get_input_event_id_flag<6>(void) const
-//{
-//    mangled_ppc("??$get_input_event_id_flag@$05@c_input_event_container_widget@@QBA_NXZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<6>::*)(bool)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_input_event_container_widget@@_N$1??$set_input_event_id_flag@$05@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_input_event_container_widget::set_input_event_id_flag<6>(bool)
-//{
-//    mangled_ppc("??$set_input_event_id_flag@$05@c_input_event_container_widget@@QAAX_N@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<7>::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_input_event_container_widget@@_N$1??$get_input_event_id_flag@$06@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_input_event_container_widget::get_input_event_id_flag<7>(void) const
-//{
-//    mangled_ppc("??$get_input_event_id_flag@$06@c_input_event_container_widget@@QBA_NXZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<7>::*)(bool)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_input_event_container_widget@@_N$1??$set_input_event_id_flag@$06@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_input_event_container_widget::set_input_event_id_flag<7>(bool)
-//{
-//    mangled_ppc("??$set_input_event_id_flag@$06@c_input_event_container_widget@@QAAX_N@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<8>::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_input_event_container_widget@@_N$1??$get_input_event_id_flag@$07@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_input_event_container_widget::get_input_event_id_flag<8>(void) const
-//{
-//    mangled_ppc("??$get_input_event_id_flag@$07@c_input_event_container_widget@@QBA_NXZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<8>::*)(bool)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_input_event_container_widget@@_N$1??$set_input_event_id_flag@$07@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_input_event_container_widget::set_input_event_id_flag<8>(bool)
-//{
-//    mangled_ppc("??$set_input_event_id_flag@$07@c_input_event_container_widget@@QAAX_N@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<9>::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_input_event_container_widget@@_N$1??$get_input_event_id_flag@$08@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_input_event_container_widget::get_input_event_id_flag<9>(void) const
-//{
-//    mangled_ppc("??$get_input_event_id_flag@$08@c_input_event_container_widget@@QBA_NXZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<9>::*)(bool)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_input_event_container_widget@@_N$1??$set_input_event_id_flag@$08@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_input_event_container_widget::set_input_event_id_flag<9>(bool)
-//{
-//    mangled_ppc("??$set_input_event_id_flag@$08@c_input_event_container_widget@@QAAX_N@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<10>::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_input_event_container_widget@@_N$1??$get_input_event_id_flag@$09@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_input_event_container_widget::get_input_event_id_flag<10>(void) const
-//{
-//    mangled_ppc("??$get_input_event_id_flag@$09@c_input_event_container_widget@@QBA_NXZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<10>::*)(bool)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_input_event_container_widget@@_N$1??$set_input_event_id_flag@$09@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_input_event_container_widget::set_input_event_id_flag<10>(bool)
-//{
-//    mangled_ppc("??$set_input_event_id_flag@$09@c_input_event_container_widget@@QAAX_N@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<11>::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_input_event_container_widget@@_N$1??$get_input_event_id_flag@$0L@@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_input_event_container_widget::get_input_event_id_flag<11>(void) const
-//{
-//    mangled_ppc("??$get_input_event_id_flag@$0L@@c_input_event_container_widget@@QBA_NXZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<11>::*)(bool)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_input_event_container_widget@@_N$1??$set_input_event_id_flag@$0L@@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_input_event_container_widget::set_input_event_id_flag<11>(bool)
-//{
-//    mangled_ppc("??$set_input_event_id_flag@$0L@@c_input_event_container_widget@@QAAX_N@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<12>::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_input_event_container_widget@@_N$1??$get_input_event_id_flag@$0M@@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_input_event_container_widget::get_input_event_id_flag<12>(void) const
-//{
-//    mangled_ppc("??$get_input_event_id_flag@$0M@@c_input_event_container_widget@@QBA_NXZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<12>::*)(bool)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_input_event_container_widget@@_N$1??$set_input_event_id_flag@$0M@@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_input_event_container_widget::set_input_event_id_flag<12>(bool)
-//{
-//    mangled_ppc("??$set_input_event_id_flag@$0M@@c_input_event_container_widget@@QAAX_N@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<13>::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_input_event_container_widget@@_N$1??$get_input_event_id_flag@$0N@@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_input_event_container_widget::get_input_event_id_flag<13>(void) const
-//{
-//    mangled_ppc("??$get_input_event_id_flag@$0N@@c_input_event_container_widget@@QBA_NXZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<13>::*)(bool)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_input_event_container_widget@@_N$1??$set_input_event_id_flag@$0N@@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_input_event_container_widget::set_input_event_id_flag<13>(bool)
-//{
-//    mangled_ppc("??$set_input_event_id_flag@$0N@@c_input_event_container_widget@@QAAX_N@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<14>::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_input_event_container_widget@@_N$1??$get_input_event_id_flag@$0O@@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_input_event_container_widget::get_input_event_id_flag<14>(void) const
-//{
-//    mangled_ppc("??$get_input_event_id_flag@$0O@@c_input_event_container_widget@@QBA_NXZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<14>::*)(bool)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_input_event_container_widget@@_N$1??$set_input_event_id_flag@$0O@@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_input_event_container_widget::set_input_event_id_flag<14>(bool)
-//{
-//    mangled_ppc("??$set_input_event_id_flag@$0O@@c_input_event_container_widget@@QAAX_N@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<15>::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_input_event_container_widget@@_N$1??$get_input_event_id_flag@$0P@@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_input_event_container_widget::get_input_event_id_flag<15>(void) const
-//{
-//    mangled_ppc("??$get_input_event_id_flag@$0P@@c_input_event_container_widget@@QBA_NXZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<15>::*)(bool)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_input_event_container_widget@@_N$1??$set_input_event_id_flag@$0P@@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_input_event_container_widget::set_input_event_id_flag<15>(bool)
-//{
-//    mangled_ppc("??$set_input_event_id_flag@$0P@@c_input_event_container_widget@@QAAX_N@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<16>::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_input_event_container_widget@@_N$1??$get_input_event_id_flag@$0BA@@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_input_event_container_widget::get_input_event_id_flag<16>(void) const
-//{
-//    mangled_ppc("??$get_input_event_id_flag@$0BA@@c_input_event_container_widget@@QBA_NXZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<16>::*)(bool)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_input_event_container_widget@@_N$1??$set_input_event_id_flag@$0BA@@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_input_event_container_widget::set_input_event_id_flag<16>(bool)
-//{
-//    mangled_ppc("??$set_input_event_id_flag@$0BA@@c_input_event_container_widget@@QAAX_N@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<17>::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_input_event_container_widget@@_N$1??$get_input_event_id_flag@$0BB@@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_input_event_container_widget::get_input_event_id_flag<17>(void) const
-//{
-//    mangled_ppc("??$get_input_event_id_flag@$0BB@@c_input_event_container_widget@@QBA_NXZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<17>::*)(bool)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_input_event_container_widget@@_N$1??$set_input_event_id_flag@$0BB@@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_input_event_container_widget::set_input_event_id_flag<17>(bool)
-//{
-//    mangled_ppc("??$set_input_event_id_flag@$0BB@@c_input_event_container_widget@@QAAX_N@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<18>::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_input_event_container_widget@@_N$1??$get_input_event_id_flag@$0BC@@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_input_event_container_widget::get_input_event_id_flag<18>(void) const
-//{
-//    mangled_ppc("??$get_input_event_id_flag@$0BC@@c_input_event_container_widget@@QBA_NXZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<18>::*)(bool)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_input_event_container_widget@@_N$1??$set_input_event_id_flag@$0BC@@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_input_event_container_widget::set_input_event_id_flag<18>(bool)
-//{
-//    mangled_ppc("??$set_input_event_id_flag@$0BC@@c_input_event_container_widget@@QAAX_N@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<19>::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_input_event_container_widget@@_N$1??$get_input_event_id_flag@$0BD@@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_input_event_container_widget::get_input_event_id_flag<19>(void) const
-//{
-//    mangled_ppc("??$get_input_event_id_flag@$0BD@@c_input_event_container_widget@@QBA_NXZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<19>::*)(bool)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_input_event_container_widget@@_N$1??$set_input_event_id_flag@$0BD@@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_input_event_container_widget::set_input_event_id_flag<19>(bool)
-//{
-//    mangled_ppc("??$set_input_event_id_flag@$0BD@@c_input_event_container_widget@@QAAX_N@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<20>::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_input_event_container_widget@@_N$1??$get_input_event_id_flag@$0BE@@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_input_event_container_widget::get_input_event_id_flag<20>(void) const
-//{
-//    mangled_ppc("??$get_input_event_id_flag@$0BE@@c_input_event_container_widget@@QBA_NXZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<20>::*)(bool)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_input_event_container_widget@@_N$1??$set_input_event_id_flag@$0BE@@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_input_event_container_widget::set_input_event_id_flag<20>(bool)
-//{
-//    mangled_ppc("??$set_input_event_id_flag@$0BE@@c_input_event_container_widget@@QAAX_N@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<21>::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_input_event_container_widget@@_N$1??$get_input_event_id_flag@$0BF@@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_input_event_container_widget::get_input_event_id_flag<21>(void) const
-//{
-//    mangled_ppc("??$get_input_event_id_flag@$0BF@@c_input_event_container_widget@@QBA_NXZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<21>::*)(bool)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_input_event_container_widget@@_N$1??$set_input_event_id_flag@$0BF@@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_input_event_container_widget::set_input_event_id_flag<21>(bool)
-//{
-//    mangled_ppc("??$set_input_event_id_flag@$0BF@@c_input_event_container_widget@@QAAX_N@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<22>::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_input_event_container_widget@@_N$1??$get_input_event_id_flag@$0BG@@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_input_event_container_widget::get_input_event_id_flag<22>(void) const
-//{
-//    mangled_ppc("??$get_input_event_id_flag@$0BG@@c_input_event_container_widget@@QBA_NXZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<22>::*)(bool)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_input_event_container_widget@@_N$1??$set_input_event_id_flag@$0BG@@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_input_event_container_widget::set_input_event_id_flag<22>(bool)
-//{
-//    mangled_ppc("??$set_input_event_id_flag@$0BG@@c_input_event_container_widget@@QAAX_N@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<23>::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_input_event_container_widget@@_N$1??$get_input_event_id_flag@$0BH@@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_input_event_container_widget::get_input_event_id_flag<23>(void) const
-//{
-//    mangled_ppc("??$get_input_event_id_flag@$0BH@@c_input_event_container_widget@@QBA_NXZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<23>::*)(bool)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_input_event_container_widget@@_N$1??$set_input_event_id_flag@$0BH@@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_input_event_container_widget::set_input_event_id_flag<23>(bool)
-//{
-//    mangled_ppc("??$set_input_event_id_flag@$0BH@@c_input_event_container_widget@@QAAX_N@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<24>::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_input_event_container_widget@@_N$1??$get_input_event_id_flag@$0BI@@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_input_event_container_widget::get_input_event_id_flag<24>(void) const
-//{
-//    mangled_ppc("??$get_input_event_id_flag@$0BI@@c_input_event_container_widget@@QBA_NXZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<24>::*)(bool)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_input_event_container_widget@@_N$1??$set_input_event_id_flag@$0BI@@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_input_event_container_widget::set_input_event_id_flag<24>(bool)
-//{
-//    mangled_ppc("??$set_input_event_id_flag@$0BI@@c_input_event_container_widget@@QAAX_N@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<25>::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_input_event_container_widget@@_N$1??$get_input_event_id_flag@$0BJ@@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_input_event_container_widget::get_input_event_id_flag<25>(void) const
-//{
-//    mangled_ppc("??$get_input_event_id_flag@$0BJ@@c_input_event_container_widget@@QBA_NXZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<25>::*)(bool)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_input_event_container_widget@@_N$1??$set_input_event_id_flag@$0BJ@@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_input_event_container_widget::set_input_event_id_flag<25>(bool)
-//{
-//    mangled_ppc("??$set_input_event_id_flag@$0BJ@@c_input_event_container_widget@@QAAX_N@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<26>::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_input_event_container_widget@@_N$1??$get_input_event_id_flag@$0BK@@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_input_event_container_widget::get_input_event_id_flag<26>(void) const
-//{
-//    mangled_ppc("??$get_input_event_id_flag@$0BK@@c_input_event_container_widget@@QBA_NXZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<26>::*)(bool)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_input_event_container_widget@@_N$1??$set_input_event_id_flag@$0BK@@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_input_event_container_widget::set_input_event_id_flag<26>(bool)
-//{
-//    mangled_ppc("??$set_input_event_id_flag@$0BK@@c_input_event_container_widget@@QAAX_N@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<27>::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_input_event_container_widget@@_N$1??$get_input_event_id_flag@$0BL@@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_input_event_container_widget::get_input_event_id_flag<27>(void) const
-//{
-//    mangled_ppc("??$get_input_event_id_flag@$0BL@@c_input_event_container_widget@@QBA_NXZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<27>::*)(bool)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_input_event_container_widget@@_N$1??$set_input_event_id_flag@$0BL@@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_input_event_container_widget::set_input_event_id_flag<27>(bool)
-//{
-//    mangled_ppc("??$set_input_event_id_flag@$0BL@@c_input_event_container_widget@@QAAX_N@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<38>::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_input_event_container_widget@@_N$1??$get_input_event_id_flag@$0CG@@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_input_event_container_widget::get_input_event_id_flag<38>(void) const
-//{
-//    mangled_ppc("??$get_input_event_id_flag@$0CG@@c_input_event_container_widget@@QBA_NXZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<38>::*)(bool)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_input_event_container_widget@@_N$1??$set_input_event_id_flag@$0CG@@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_input_event_container_widget::set_input_event_id_flag<38>(bool)
-//{
-//    mangled_ppc("??$set_input_event_id_flag@$0CG@@c_input_event_container_widget@@QAAX_N@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<39>::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_input_event_container_widget@@_N$1??$get_input_event_id_flag@$0CH@@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_input_event_container_widget::get_input_event_id_flag<39>(void) const
-//{
-//    mangled_ppc("??$get_input_event_id_flag@$0CH@@c_input_event_container_widget@@QBA_NXZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<39>::*)(bool)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_input_event_container_widget@@_N$1??$set_input_event_id_flag@$0CH@@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_input_event_container_widget::set_input_event_id_flag<39>(bool)
-//{
-//    mangled_ppc("??$set_input_event_id_flag@$0CH@@c_input_event_container_widget@@QAAX_N@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<40>::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_input_event_container_widget@@_N$1??$get_input_event_id_flag@$0CI@@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_input_event_container_widget::get_input_event_id_flag<40>(void) const
-//{
-//    mangled_ppc("??$get_input_event_id_flag@$0CI@@c_input_event_container_widget@@QBA_NXZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<40>::*)(bool)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_input_event_container_widget@@_N$1??$set_input_event_id_flag@$0CI@@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_input_event_container_widget::set_input_event_id_flag<40>(bool)
-//{
-//    mangled_ppc("??$set_input_event_id_flag@$0CI@@c_input_event_container_widget@@QAAX_N@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<41>::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_input_event_container_widget@@_N$1??$get_input_event_id_flag@$0CJ@@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_input_event_container_widget::get_input_event_id_flag<41>(void) const
-//{
-//    mangled_ppc("??$get_input_event_id_flag@$0CJ@@c_input_event_container_widget@@QBA_NXZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<41>::*)(bool)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_input_event_container_widget@@_N$1??$set_input_event_id_flag@$0CJ@@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_input_event_container_widget::set_input_event_id_flag<41>(bool)
-//{
-//    mangled_ppc("??$set_input_event_id_flag@$0CJ@@c_input_event_container_widget@@QAAX_N@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<42>::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_input_event_container_widget@@_N$1??$get_input_event_id_flag@$0CK@@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_input_event_container_widget::get_input_event_id_flag<42>(void) const
-//{
-//    mangled_ppc("??$get_input_event_id_flag@$0CK@@c_input_event_container_widget@@QBA_NXZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<42>::*)(bool)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_input_event_container_widget@@_N$1??$set_input_event_id_flag@$0CK@@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_input_event_container_widget::set_input_event_id_flag<42>(bool)
-//{
-//    mangled_ppc("??$set_input_event_id_flag@$0CK@@c_input_event_container_widget@@QAAX_N@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<43>::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_input_event_container_widget@@_N$1??$get_input_event_id_flag@$0CL@@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_input_event_container_widget::get_input_event_id_flag<43>(void) const
-//{
-//    mangled_ppc("??$get_input_event_id_flag@$0CL@@c_input_event_container_widget@@QBA_NXZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<43>::*)(bool)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_input_event_container_widget@@_N$1??$set_input_event_id_flag@$0CL@@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_input_event_container_widget::set_input_event_id_flag<43>(bool)
-//{
-//    mangled_ppc("??$set_input_event_id_flag@$0CL@@c_input_event_container_widget@@QAAX_N@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<44>::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_input_event_container_widget@@_N$1??$get_input_event_id_flag@$0CM@@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_input_event_container_widget::get_input_event_id_flag<44>(void) const
-//{
-//    mangled_ppc("??$get_input_event_id_flag@$0CM@@c_input_event_container_widget@@QBA_NXZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<44>::*)(bool)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_input_event_container_widget@@_N$1??$set_input_event_id_flag@$0CM@@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_input_event_container_widget::set_input_event_id_flag<44>(bool)
-//{
-//    mangled_ppc("??$set_input_event_id_flag@$0CM@@c_input_event_container_widget@@QAAX_N@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<45>::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_input_event_container_widget@@_N$1??$get_input_event_id_flag@$0CN@@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_input_event_container_widget::get_input_event_id_flag<45>(void) const
-//{
-//    mangled_ppc("??$get_input_event_id_flag@$0CN@@c_input_event_container_widget@@QBA_NXZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<45>::*)(bool)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_input_event_container_widget@@_N$1??$set_input_event_id_flag@$0CN@@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_input_event_container_widget::set_input_event_id_flag<45>(bool)
-//{
-//    mangled_ppc("??$set_input_event_id_flag@$0CN@@c_input_event_container_widget@@QAAX_N@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<46>::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_input_event_container_widget@@_N$1??$get_input_event_id_flag@$0CO@@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_input_event_container_widget::get_input_event_id_flag<46>(void) const
-//{
-//    mangled_ppc("??$get_input_event_id_flag@$0CO@@c_input_event_container_widget@@QBA_NXZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<46>::*)(bool)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_input_event_container_widget@@_N$1??$set_input_event_id_flag@$0CO@@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_input_event_container_widget::set_input_event_id_flag<46>(bool)
-//{
-//    mangled_ppc("??$set_input_event_id_flag@$0CO@@c_input_event_container_widget@@QAAX_N@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<47>::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_input_event_container_widget@@_N$1??$get_input_event_id_flag@$0CP@@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_input_event_container_widget::get_input_event_id_flag<47>(void) const
-//{
-//    mangled_ppc("??$get_input_event_id_flag@$0CP@@c_input_event_container_widget@@QBA_NXZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<47>::*)(bool)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_input_event_container_widget@@_N$1??$set_input_event_id_flag@$0CP@@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_input_event_container_widget::set_input_event_id_flag<47>(bool)
-//{
-//    mangled_ppc("??$set_input_event_id_flag@$0CP@@c_input_event_container_widget@@QAAX_N@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<48>::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_input_event_container_widget@@_N$1??$get_input_event_id_flag@$0DA@@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_input_event_container_widget::get_input_event_id_flag<48>(void) const
-//{
-//    mangled_ppc("??$get_input_event_id_flag@$0DA@@c_input_event_container_widget@@QBA_NXZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<48>::*)(bool)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_input_event_container_widget@@_N$1??$set_input_event_id_flag@$0DA@@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_input_event_container_widget::set_input_event_id_flag<48>(bool)
-//{
-//    mangled_ppc("??$set_input_event_id_flag@$0DA@@c_input_event_container_widget@@QAAX_N@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<49>::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_input_event_container_widget@@_N$1??$get_input_event_id_flag@$0DB@@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_input_event_container_widget::get_input_event_id_flag<49>(void) const
-//{
-//    mangled_ppc("??$get_input_event_id_flag@$0DB@@c_input_event_container_widget@@QBA_NXZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<49>::*)(bool)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_input_event_container_widget@@_N$1??$set_input_event_id_flag@$0DB@@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_input_event_container_widget::set_input_event_id_flag<49>(bool)
-//{
-//    mangled_ppc("??$set_input_event_id_flag@$0DB@@c_input_event_container_widget@@QAAX_N@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<50>::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_input_event_container_widget@@_N$1??$get_input_event_id_flag@$0DC@@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_input_event_container_widget::get_input_event_id_flag<50>(void) const
-//{
-//    mangled_ppc("??$get_input_event_id_flag@$0DC@@c_input_event_container_widget@@QBA_NXZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<50>::*)(bool)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_input_event_container_widget@@_N$1??$set_input_event_id_flag@$0DC@@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_input_event_container_widget::set_input_event_id_flag<50>(bool)
-//{
-//    mangled_ppc("??$set_input_event_id_flag@$0DC@@c_input_event_container_widget@@QAAX_N@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<51>::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_input_event_container_widget@@_N$1??$get_input_event_id_flag@$0DD@@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_input_event_container_widget::get_input_event_id_flag<51>(void) const
-//{
-//    mangled_ppc("??$get_input_event_id_flag@$0DD@@c_input_event_container_widget@@QBA_NXZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<51>::*)(bool)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_input_event_container_widget@@_N$1??$set_input_event_id_flag@$0DD@@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_input_event_container_widget::set_input_event_id_flag<51>(bool)
-//{
-//    mangled_ppc("??$set_input_event_id_flag@$0DD@@c_input_event_container_widget@@QAAX_N@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<52>::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_input_event_container_widget@@_N$1??$get_input_event_id_flag@$0DE@@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_input_event_container_widget::get_input_event_id_flag<52>(void) const
-//{
-//    mangled_ppc("??$get_input_event_id_flag@$0DE@@c_input_event_container_widget@@QBA_NXZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<52>::*)(bool)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_input_event_container_widget@@_N$1??$set_input_event_id_flag@$0DE@@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_input_event_container_widget::set_input_event_id_flag<52>(bool)
-//{
-//    mangled_ppc("??$set_input_event_id_flag@$0DE@@c_input_event_container_widget@@QAAX_N@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_input_event_container_widget, bool, bool & (c_input_event_container_widget::get_input_event_id_flag<53>::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_input_event_container_widget@@_N$1??$get_input_event_id_flag@$0DF@@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_input_event_container_widget::get_input_event_id_flag<53>(void) const
-//{
-//    mangled_ppc("??$get_input_event_id_flag@$0DF@@c_input_event_container_widget@@QBA_NXZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_input_event_container_widget, bool, void & (c_input_event_container_widget::set_input_event_id_flag<53>::*)(bool)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_input_event_container_widget@@_N$1??$set_input_event_id_flag@$0DF@@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_input_event_container_widget::set_input_event_id_flag<53>(bool)
-//{
-//    mangled_ppc("??$set_input_event_id_flag@$0DF@@c_input_event_container_widget@@QAAX_N@Z");
-//};
-
-//public: void c_big_flags_typed_no_init<long, 66>::clear(void)
-//{
-//    mangled_ppc("?clear@?$c_big_flags_typed_no_init@J$0EC@@@QAAXXZ");
-//};
-
-//public: static bool c_big_flags_typed_no_init<long, 66>::valid_bit(long)
-//{
-//    mangled_ppc("?valid_bit@?$c_big_flags_typed_no_init@J$0EC@@@SA_NJ@Z");
-//};
-
-//public: bool c_big_flags_typed_no_init<long, 66>::valid(void) const
-//{
-//    mangled_ppc("?valid@?$c_big_flags_typed_no_init@J$0EC@@@QBA_NXZ");
-//};
-
-//protected: static unsigned long c_big_flags_typed_no_init<long, 66>::get_mask_of_second_slice_of_chunk_inclusive(long)
-//{
-//    mangled_ppc("?get_mask_of_second_slice_of_chunk_inclusive@?$c_big_flags_typed_no_init@J$0EC@@@KAKJ@Z");
-//};
-
-//protected: static long c_big_flags_typed_no_init<long, 66>::flag_chunk_index_to_bit_index(long)
-//{
-//    mangled_ppc("?flag_chunk_index_to_bit_index@?$c_big_flags_typed_no_init@J$0EC@@@KAJJ@Z");
-//};
-
-//protected: static long c_big_flags_typed_no_init<long, 66>::bit_index_to_flag_chunk_index(long)
-//{
-//    mangled_ppc("?bit_index_to_flag_chunk_index@?$c_big_flags_typed_no_init@J$0EC@@@KAJJ@Z");
-//};
-
-//protected: static unsigned long c_big_flags_typed_no_init<long, 66>::get_valid_mask_of_last_chunk(void)
-//{
-//    mangled_ppc("?get_valid_mask_of_last_chunk@?$c_big_flags_typed_no_init@J$0EC@@@KAKXZ");
-//};
-
-//protected: static unsigned long c_big_flags_typed_no_init<long, 66>::get_mask_of_first_slice_of_chunk_exclusive(long)
-//{
-//    mangled_ppc("?get_mask_of_first_slice_of_chunk_exclusive@?$c_big_flags_typed_no_init@J$0EC@@@KAKJ@Z");
-//};
-
-//class c_cui_component * cui_component_create<class c_input_event_container_widget>(void)
-//{
-//    mangled_ppc("??$cui_component_create@Vc_input_event_container_widget@@@@YAPAVc_cui_component@@XZ");
-//};
-
-//class c_cui_component * cui_component_clone<class c_input_event_container_widget>(class c_cui_component const *)
-//{
-//    mangled_ppc("??$cui_component_clone@Vc_input_event_container_widget@@@@YAPAVc_cui_component@@PBV0@@Z");
-//};
-
+bool c_input_event_container_widget::do_handle_input_event(
+    c_cui_update_context * update_context,
+    c_cui_input_event * input_event)
+{
+    long event_name = cui_input_event_get_name(input_event);
+    e_cui_input_event_id event_id = cui_input_event_get_id(input_event);
+    bool handled = false;
+    if (is_enabled())
+    {
+        if (m_component != NULL)
+        {
+            handled = static_cast<c_cui_widget *>(m_component)->handle_local_input_event(update_context, input_event);
+        }
+        if (!handled)
+        {
+            if (event_name == m_test_event_name
+                || (event_id != _cui_input_event_id_none && m_input_event_id_flags.test(event_id))
+                || (m_input_event_id_flags.is_clear() && (m_test_event_name == k_string_id_invalid || m_test_event_name == 0)))
+            {
+                if (c_input_event_component::create_or_update(&m_input_event, input_event))
+                {
+                    input_event->set_consumed(true);
+                    set_input_event_valid(true);
+                    handled = true;
+                }
+            }
+        }
+    }
+    if (!handled)
+    {
+        handled = c_cui_widget::do_handle_input_event(update_context, input_event);
+    }
+    return handled;
+}
+
+void c_input_event_container_widget::set_input_event_valid(bool valid)
+{
+    set_flag(k_input_event_container_widget_flag_input_event_valid, valid);
+}
+
+void c_input_event_container_widget::do_update(c_cui_update_context * update_context)
+{
+    c_cui_widget::do_update(update_context);
+    if (!is_input_event_valid() && m_input_event != NULL)
+    {
+        ui_track_delete(m_input_event);
+        m_input_event = NULL;
+    }
+    set_input_event_valid(false);
+}

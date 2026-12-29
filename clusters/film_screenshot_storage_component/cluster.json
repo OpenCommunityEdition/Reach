@@ -1,0 +1,995 @@
+{
+  "cluster": "film_screenshot_storage_component",
+  "description": "source/omaha/interface/components/film_screenshot_storage_component.cpp (139 functions, 24,512B .text)",
+  "tus": [
+    "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/async/async_helpers.h",
+    "src/source/omaha/interface/components/film_screenshot_storage_component.h",
+    "src/source/omaha/interface/components/input_event_component.h",
+    "src/source/omaha/interface/content/user_interface_content_tasks.h",
+    "src/source/omaha/interface/jpeg/jpeg_argb_image.h",
+    "src/source/omaha/interface/user_interface_jpeg.h",
+    "src/source/omaha/rasterizer/rasterizer_primitives.h",
+    "src/source/omaha/render/render_cameras.h",
+    "src/source/omaha/saved_games/saved_film_manager.h",
+    "src/source/omaha/saved_games/saved_film_scratch_memory.h",
+    "src/source/omaha/saved_games/saved_game_file_tasks.h"
+  ],
+  "functions": [
+    {
+      "name": "acquire@c_screenshot_memory",
+      "symbol": "?acquire@c_screenshot_memory@@SA_NIIPAV1@@Z",
+      "rva": "0x84AAAD98",
+      "size_bytes": 888,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "0c_screenshot_memory",
+      "symbol": "??0c_screenshot_memory@@QAA@XZ",
+      "rva": "0x84AAB110",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "0c_screenshot_memory",
+      "symbol": "??0c_screenshot_memory@@AAA@PAUs_system_data@c_saved_film_scratch_memory@@PAEII1I@Z",
+      "rva": "0x84AAB168",
+      "size_bytes": 616,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "swap@c_screenshot_memory",
+      "symbol": "?swap@c_screenshot_memory@@QAAXAAV1@@Z",
+      "rva": "0x84AAB3D0",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "1c_screenshot_memory",
+      "symbol": "??1c_screenshot_memory@@QAA@XZ",
+      "rva": "0x84AAB468",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "0c_film_screenshot_storage_component",
+      "symbol": "??0c_film_screenshot_storage_component@@QAA@XZ",
+      "rva": "0x84AAB4A8",
+      "size_bytes": 320,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "0c_jpeg_const_argb_image",
+      "symbol": "??0c_jpeg_const_argb_image@@QAA@XZ",
+      "rva": "0x84AAB5E8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "merged_84AAB628",
+      "symbol": "merged_84AAB628",
+      "rva": "0x84AAB628",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "0?$c_signable_generic@Us_network_http_request_hash",
+      "symbol": "??0?$c_signable_generic@Us_network_http_request_hash@@@@QAA@XZ",
+      "rva": "0x84AAB670",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "1c_film_screenshot_storage_component",
+      "symbol": "??1c_film_screenshot_storage_component@@UAA@XZ",
+      "rva": "0x84AAB6B0",
+      "size_bytes": 664,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "Bc_screenshot_memory",
+      "symbol": "??Bc_screenshot_memory@@QBAPQ0@IXZ",
+      "rva": "0x84AAB948",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "is_valid@c_screenshot_memory",
+      "symbol": "?is_valid@c_screenshot_memory@@QBA_NXZ",
+      "rva": "0x84AAB988",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "do_update@c_film_screenshot_storage_component",
+      "symbol": "?do_update@c_film_screenshot_storage_component@@MAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x84AAB9A8",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "save@c_film_screenshot_storage_component",
+      "symbol": "?save@c_film_screenshot_storage_component@@QAA_NW4e_controller_index@@PB_W1@Z",
+      "rva": "0x84AABA98",
+      "size_bytes": 560,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "set_controller_index@c_input_event_component",
+      "symbol": "?set_controller_index@c_input_event_component@@QAAXV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84AABCC8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "discard@c_film_screenshot_storage_component",
+      "symbol": "?discard@c_film_screenshot_storage_component@@QAA_NXZ",
+      "rva": "0x84AABD08",
+      "size_bytes": 440,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "start@c_film_screenshot_storage_component",
+      "symbol": "?start@c_film_screenshot_storage_component@@AAA_NXZ",
+      "rva": "0x84AABEC0",
+      "size_bytes": 840,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "0c_jpeg_const_argb_image",
+      "symbol": "??0c_jpeg_const_argb_image@@QAA@PBEIII@Z",
+      "rva": "0x84AAC208",
+      "size_bytes": 408,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "get_texture_buffer@c_screenshot_memory",
+      "symbol": "?get_texture_buffer@c_screenshot_memory@@QBAPAEXZ",
+      "rva": "0x84AAC3A0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "get_texture_buffer_size@c_screenshot_memory",
+      "symbol": "?get_texture_buffer_size@c_screenshot_memory@@QBAIXZ",
+      "rva": "0x84AAC3B0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "get_texture_buffer_pitch@c_screenshot_memory",
+      "symbol": "?get_texture_buffer_pitch@c_screenshot_memory@@QBAIXZ",
+      "rva": "0x84AAC3C0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "finalize_blf@c_film_screenshot_storage_component",
+      "symbol": "?finalize_blf@c_film_screenshot_storage_component@@AAAXXZ",
+      "rva": "0x84AAC3D0",
+      "size_bytes": 816,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "get_blf_buffer@c_screenshot_memory",
+      "symbol": "?get_blf_buffer@c_screenshot_memory@@QBAPAEXZ",
+      "rva": "0x84AAC700",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "update_create@c_film_screenshot_storage_component",
+      "symbol": "?update_create@c_film_screenshot_storage_component@@AAAXXZ",
+      "rva": "0x84AAC710",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "update_create_wait@c_film_screenshot_storage_component",
+      "symbol": "?update_create_wait@c_film_screenshot_storage_component@@AAAXXZ",
+      "rva": "0x84AAC770",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "update_compress@c_film_screenshot_storage_component",
+      "symbol": "?update_compress@c_film_screenshot_storage_component@@AAAXXZ",
+      "rva": "0x84AAC7F8",
+      "size_bytes": 1056,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "get_compressed_jpeg_buffer@c_screenshot_memory",
+      "symbol": "?get_compressed_jpeg_buffer@c_screenshot_memory@@QBAPAEXZ",
+      "rva": "0x84AACC18",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "get_compressed_jpeg_buffer_maximum_size@c_screenshot_memory",
+      "symbol": "?get_compressed_jpeg_buffer_maximum_size@c_screenshot_memory@@QBAIXZ",
+      "rva": "0x84AACC48",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "get_blf_buffer_size@c_screenshot_memory",
+      "symbol": "?get_blf_buffer_size@c_screenshot_memory@@QBAIXZ",
+      "rva": "0x84AACC78",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "update_sign@c_film_screenshot_storage_component",
+      "symbol": "?update_sign@c_film_screenshot_storage_component@@AAAXXZ",
+      "rva": "0x84AACC88",
+      "size_bytes": 600,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "update_save@c_film_screenshot_storage_component",
+      "symbol": "?update_save@c_film_screenshot_storage_component@@AAAXXZ",
+      "rva": "0x84AACEE0",
+      "size_bytes": 1792,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "update_verify@c_film_screenshot_storage_component",
+      "symbol": "?update_verify@c_film_screenshot_storage_component@@AAAXXZ",
+      "rva": "0x84AAD5E0",
+      "size_bytes": 792,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "store_player_info",
+      "symbol": "?store_player_info@@YAXPBUs_saved_camera@@PAUs_screenshot_player_info@@@Z",
+      "rva": "0x84AAD8F8",
+      "size_bytes": 536,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "has_line_of_sight",
+      "symbol": "?has_line_of_sight@@YA_NPBUs_saved_camera@@PBTreal_point3d@@J@Z",
+      "rva": "0x84AADB10",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "get_platform_handle@?$c_content_create_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async",
+      "symbol": "?get_platform_handle@?$c_content_create_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@QBAPBUs_content_item_platform_handle@@XZ",
+      "rva": "0x84AADC00",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "0?$c_typed_opaque_data@Vc_screenshot_memory",
+      "symbol": "??0?$c_typed_opaque_data@Vc_screenshot_memory@@$0BI@$03@@QAA@XZ",
+      "rva": "0x84AADC10",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "1?$c_typed_opaque_data@Vc_screenshot_memory",
+      "symbol": "??1?$c_typed_opaque_data@Vc_screenshot_memory@@$0BI@$03@@QAA@XZ",
+      "rva": "0x84AADC28",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "construct@?$c_typed_opaque_data@Vc_screenshot_memory",
+      "symbol": "?construct@?$c_typed_opaque_data@Vc_screenshot_memory@@$0BI@$03@@QAAPAVc_screenshot_memory@@XZ",
+      "rva": "0x84AADC60",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "destruct@?$c_typed_opaque_data@Vc_screenshot_memory",
+      "symbol": "?destruct@?$c_typed_opaque_data@Vc_screenshot_memory@@$0BI@$03@@QAAXXZ",
+      "rva": "0x84AADD20",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "get@?$c_typed_opaque_data@Vc_screenshot_memory",
+      "symbol": "?get@?$c_typed_opaque_data@Vc_screenshot_memory@@$0BI@$03@@QAAPAVc_screenshot_memory@@XZ",
+      "rva": "0x84AADDB0",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "get_const@?$c_typed_opaque_data@Vc_screenshot_memory",
+      "symbol": "?get_const@?$c_typed_opaque_data@Vc_screenshot_memory@@$0BI@$03@@QBAPBVc_screenshot_memory@@XZ",
+      "rva": "0x84AADE28",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "alive@?$c_typed_opaque_data@Vc_screenshot_memory",
+      "symbol": "?alive@?$c_typed_opaque_data@Vc_screenshot_memory@@$0BI@$03@@QBA_NXZ",
+      "rva": "0x84AADEA0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "get_input_data@?$c_signable_generic@Us_network_http_request_hash",
+      "symbol": "?get_input_data@?$c_signable_generic@Us_network_http_request_hash@@@@UAAPBEXZ",
+      "rva": "0x84AADEC0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "get_input_data_bytes@?$c_signable_generic@Us_network_http_request_hash",
+      "symbol": "?get_input_data_bytes@?$c_signable_generic@Us_network_http_request_hash@@@@UAAJXZ",
+      "rva": "0x84AADED0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "0?$c_typed_opaque_data@V?$c_content_create_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async",
+      "symbol": "??0?$c_typed_opaque_data@V?$c_content_create_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@$0BEMI@$07@@QAA@XZ",
+      "rva": "0x84AADEE0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "1?$c_typed_opaque_data@V?$c_content_create_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async",
+      "symbol": "??1?$c_typed_opaque_data@V?$c_content_create_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@$0BEMI@$07@@QAA@XZ",
+      "rva": "0x84AADEF8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "destruct@?$c_typed_opaque_data@V?$c_content_create_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async",
+      "symbol": "?destruct@?$c_typed_opaque_data@V?$c_content_create_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@$0BEMI@$07@@QAAXXZ",
+      "rva": "0x84AADF30",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "get@?$c_typed_opaque_data@V?$c_content_create_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async",
+      "symbol": "?get@?$c_typed_opaque_data@V?$c_content_create_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@$0BEMI@$07@@QAAPAV?$c_content_create_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@XZ",
+      "rva": "0x84AADFC0",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "get_const@?$c_typed_opaque_data@V?$c_content_create_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async",
+      "symbol": "?get_const@?$c_typed_opaque_data@V?$c_content_create_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@$0BEMI@$07@@QBAPBV?$c_content_create_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@XZ",
+      "rva": "0x84AAE038",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_film_screenshot_storage_component",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_film_screenshot_storage_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84AAE0B0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "_Gc_screenshot_memory",
+      "symbol": "??_Gc_screenshot_memory@@QAAPAXI@Z",
+      "rva": "0x84AAE0C0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "_G?$c_content_create_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async",
+      "symbol": "??_G?$c_content_create_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@QAAPAXI@Z",
+      "rva": "0x84AAE108",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "1?$c_content_create_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async",
+      "symbol": "??1?$c_content_create_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@QAA@XZ",
+      "rva": "0x84AAE150",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "0?$c_static_string@$0BA",
+      "symbol": "??0?$c_static_string@$0BA@@@QAA@PB_W@Z",
+      "rva": "0x84AAE180",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "submit@?$c_content_create_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async",
+      "symbol": "?submit@?$c_content_create_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@SA_NPAV1@PAVc_synchronized_int32@@PAV?$c_async_task@W4e_async_pending_bool@@@@@Z",
+      "rva": "0x84AAE1B8",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "switch_state@?$c_content_create_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async",
+      "symbol": "?switch_state@?$c_content_create_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@AAAXW4e_state@1@@Z",
+      "rva": "0x84AAE228",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "get@?$c_opaque_data@Vc_screenshot_memory",
+      "symbol": "?get@?$c_opaque_data@Vc_screenshot_memory@@$0BI@$03@@QAAPAVc_screenshot_memory@@XZ",
+      "rva": "0x84AAE330",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_film_screenshot_storage_component",
+      "symbol": "??$cui_component_create@Vc_film_screenshot_storage_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84AAE350",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_film_screenshot_storage_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_film_screenshot_storage_component@@V?$c_enum@W4e_state@c_film_screenshot_storage_component@@D$01$06Us_default_enum_string_resolver@@@@$1?get_state@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AAE3B0",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "get_state@c_film_screenshot_storage_component",
+      "symbol": "?get_state@c_film_screenshot_storage_component@@QBA?AV?$c_enum@W4e_state@c_film_screenshot_storage_component@@D$01$06Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84AAE400",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "0?$c_enum@W4e_state@c_film_screenshot_storage_component",
+      "symbol": "??0?$c_enum@W4e_state@c_film_screenshot_storage_component@@D$01$06Us_default_enum_string_resolver@@@@QAA@W4e_state@c_film_screenshot_storage_component@@@Z",
+      "rva": "0x84AAE438",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_film_screenshot_storage_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_film_screenshot_storage_component@@_N$1?is_busy@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AAE458",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "is_busy@c_film_screenshot_storage_component",
+      "symbol": "?is_busy@c_film_screenshot_storage_component@@QBA_NXZ",
+      "rva": "0x84AAE4A0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_film_screenshot_storage_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_film_screenshot_storage_component@@PAVc_input_event_component@@$1?get_result_event_component@1@QBA_NPAPAV2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AAE4C8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "get_result_event_component@c_film_screenshot_storage_component",
+      "symbol": "?get_result_event_component@c_film_screenshot_storage_component@@QBA_NPAPAVc_input_event_component@@@Z",
+      "rva": "0x84AAE530",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "$swap@PAUs_system_data@c_saved_film_scratch_memory",
+      "symbol": "??$swap@PAUs_system_data@c_saved_film_scratch_memory@@@@YAXAAPAUs_system_data@c_saved_film_scratch_memory@@0@Z",
+      "rva": "0x84AAE5E8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "$user_interface_jpeg_compress_to_buffer@$0IA",
+      "symbol": "??$user_interface_jpeg_compress_to_buffer@$0IA@@@YA_NPBUs_jpeg_const_argb_image@@PBV?$c_static_string@$0IA@@@PAEPAI@Z",
+      "rva": "0x84AAE620",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "$async_function_make@_NPAVc_jpeg_const_argb_image",
+      "symbol": "??$async_function_make@_NPAVc_jpeg_const_argb_image@@PAV?$c_static_string@$0IA@@@PAEPAIPBUs_jpeg_const_argb_image@@PBV2@PAEPAI@@YA?AV?$c_async_function4@_NP6A_NPBUs_jpeg_const_argb_image@@PBV?$c_static_string@$0IA@@@PAEPAI@ZPAVc_jpeg_const_argb_image@@PAV2@PAEPAI@@P6A_NPBUs_jpeg_const_argb_image@@PBV?$c_static_string@$0IA@@@PAEPAI@ZPAVc_jpeg_const_argb_image@@PAV2@23@Z",
+      "rva": "0x84AAE678",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "$async_function_submit@_NV?$c_async_function4@_NP6A_NPBUs_jpeg_const_argb_image",
+      "symbol": "??$async_function_submit@_NV?$c_async_function4@_NP6A_NPBUs_jpeg_const_argb_image@@PBV?$c_static_string@$0IA@@@PAEPAI@ZPAVc_jpeg_const_argb_image@@PAV2@PAEPAI@@@@YA_NABV?$c_async_function4@_NP6A_NPBUs_jpeg_const_argb_image@@PBV?$c_static_string@$0IA@@@PAEPAI@ZPAVc_jpeg_const_argb_image@@PAV2@PAEPAI@@JJPAV?$c_async_task@_N@@@Z",
+      "rva": "0x84AAE6D0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "$construct@V?$c_enum@W4e_controller_index",
+      "symbol": "??$construct@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@PAUs_content_item_mini_metadata@@PAV?$c_static_wchar_string@$0IA@@@I_NVc_saved_game_file_save_buffer_to_content_item_async@@@?$c_typed_opaque_data@V?$c_content_create_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@$0BEMI@$07@@QAAPAV?$c_content_create_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@PAUs_content_item_mini_metadata@@PAV?$c_static_wchar_string@$0IA@@@I_NVc_saved_game_file_save_buffer_to_content_item_async@@@Z",
+      "rva": "0x84AAE710",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "0?$c_content_create_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async",
+      "symbol": "??0?$c_content_create_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@QAA@W4e_controller_index@@PBUs_content_item_mini_metadata@@PBV?$c_static_wchar_string@$0IA@@@I_NABVc_saved_game_file_save_buffer_to_content_item_async@@@Z",
+      "rva": "0x84AAE818",
+      "size_bytes": 448,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "exit_creating@?$c_content_create_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async",
+      "symbol": "?exit_creating@?$c_content_create_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@AAAXXZ",
+      "rva": "0x84AAE9D8",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "exit_inner@?$c_content_create_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async",
+      "symbol": "?exit_inner@?$c_content_create_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@AAAXXZ",
+      "rva": "0x84AAEA90",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "exit_closing@?$c_content_create_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async",
+      "symbol": "?exit_closing@?$c_content_create_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@AAAXXZ",
+      "rva": "0x84AAEB38",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "exit_deleting@?$c_content_create_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async",
+      "symbol": "?exit_deleting@?$c_content_create_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@AAAXXZ",
+      "rva": "0x84AAEBF0",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "enter_creating@?$c_content_create_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async",
+      "symbol": "?enter_creating@?$c_content_create_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@AAAXXZ",
+      "rva": "0x84AAECA8",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "enter_inner@?$c_content_create_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async",
+      "symbol": "?enter_inner@?$c_content_create_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@AAAXXZ",
+      "rva": "0x84AAED28",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "enter_closing@?$c_content_create_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async",
+      "symbol": "?enter_closing@?$c_content_create_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@AAAXXZ",
+      "rva": "0x84AAED90",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "enter_deleting@?$c_content_create_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async",
+      "symbol": "?enter_deleting@?$c_content_create_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@AAAXXZ",
+      "rva": "0x84AAEE00",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "$async_function_make@V?$c_content_create_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async",
+      "symbol": "??$async_function_make@V?$c_content_create_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@PAVc_synchronized_int32@@@@YA?AV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_create_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@PAV?$c_content_create_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@PAVc_synchronized_int32@@@Z",
+      "rva": "0x84AAEE78",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "$async_function_submit@W4e_async_pending_bool",
+      "symbol": "??$async_function_submit@W4e_async_pending_bool@@V?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_create_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@YA_NABV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_create_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@JJPAV?$c_async_task@W4e_async_pending_bool@@@@@Z",
+      "rva": "0x84AAEEC8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "$cui_property_value_set@W4e_state@c_film_screenshot_storage_component",
+      "symbol": "??$cui_property_value_set@W4e_state@c_film_screenshot_storage_component@@D$01$06Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_state@c_film_screenshot_storage_component@@D$01$06Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84AAEF08",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "0?$c_async_function4@_NP6A_NPBUs_jpeg_const_argb_image",
+      "symbol": "??0?$c_async_function4@_NP6A_NPBUs_jpeg_const_argb_image@@PBV?$c_static_string@$0IA@@@PAEPAI@ZPAVc_jpeg_const_argb_image@@PAV2@PAEPAI@@QAA@P6A_NPBUs_jpeg_const_argb_image@@PBV?$c_static_string@$0IA@@@PAEPAI@ZPAVc_jpeg_const_argb_image@@PAV2@23@Z",
+      "rva": "0x84AAEF98",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "$submit@_NV?$c_async_function4@_NP6A_NPBUs_jpeg_const_argb_image",
+      "symbol": "??$submit@_NV?$c_async_function4@_NP6A_NPBUs_jpeg_const_argb_image@@PBV?$c_static_string@$0IA@@@PAEPAI@ZPAVc_jpeg_const_argb_image@@PAV2@PAEPAI@@@s_async_task_functions@@SA_NABV?$c_async_function4@_NP6A_NPBUs_jpeg_const_argb_image@@PBV?$c_static_string@$0IA@@@PAEPAI@ZPAVc_jpeg_const_argb_image@@PAV2@PAEPAI@@JJPAV?$c_async_task@_N@@@Z",
+      "rva": "0x84AAEFF8",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "get@?$c_opaque_data@V?$c_content_create_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async",
+      "symbol": "?get@?$c_opaque_data@V?$c_content_create_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@$0BEMI@$07@@QAAPAV?$c_content_create_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@XZ",
+      "rva": "0x84AAF128",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "B?$c_enum_no_init@W4e_state@c_film_screenshot_storage_component",
+      "symbol": "??B?$c_enum_no_init@W4e_state@c_film_screenshot_storage_component@@D$01$06Us_default_enum_string_resolver@@@@QBA?AW4e_state@c_film_screenshot_storage_component@@XZ",
+      "rva": "0x84AAF148",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "0?$s_async_indirect_function1@V?$c_content_create_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async",
+      "symbol": "??0?$s_async_indirect_function1@V?$c_content_create_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@PAVc_synchronized_int32@@@@QAA@PAV?$c_content_create_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@@Z",
+      "rva": "0x84AAF160",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "0?$c_async_function1@W4e_async_pending_bool",
+      "symbol": "??0?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_create_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@QAA@U?$s_async_indirect_function1@V?$c_content_create_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@Z",
+      "rva": "0x84AAF1E8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "$submit@W4e_async_pending_bool",
+      "symbol": "??$submit@W4e_async_pending_bool@@V?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_create_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@s_async_task_functions@@SA_NABV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_create_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@JJPAV?$c_async_task@W4e_async_pending_bool@@@@@Z",
+      "rva": "0x84AAF218",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "callback@?$s_async_callback_context@_NV?$c_async_function4@_NP6A_NPBUs_jpeg_const_argb_image",
+      "symbol": "?callback@?$s_async_callback_context@_NV?$c_async_function4@_NP6A_NPBUs_jpeg_const_argb_image@@PBV?$c_static_string@$0IA@@@PAEPAI@ZPAVc_jpeg_const_argb_image@@PAV2@PAEPAI@@@@SA?AW4e_async_completion@@PAX@Z",
+      "rva": "0x84AAF348",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "0?$s_async_callback_context@_NV?$c_async_function4@_NP6A_NPBUs_jpeg_const_argb_image",
+      "symbol": "??0?$s_async_callback_context@_NV?$c_async_function4@_NP6A_NPBUs_jpeg_const_argb_image@@PBV?$c_static_string@$0IA@@@PAEPAI@ZPAVc_jpeg_const_argb_image@@PAV2@PAEPAI@@@@QAA@PAV?$c_async_task@_N@@ABV?$c_async_function4@_NP6A_NPBUs_jpeg_const_argb_image@@PBV?$c_static_string@$0IA@@@PAEPAI@ZPAVc_jpeg_const_argb_image@@PAV2@PAEPAI@@@Z",
+      "rva": "0x84AAF3A0",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "$async_task_add@U?$s_async_callback_context@_NV?$c_async_function4@_NP6A_NPBUs_jpeg_const_argb_image",
+      "symbol": "??$async_task_add@U?$s_async_callback_context@_NV?$c_async_function4@_NP6A_NPBUs_jpeg_const_argb_image@@PBV?$c_static_string@$0IA@@@PAEPAI@ZPAVc_jpeg_const_argb_image@@PAV2@PAEPAI@@@@@@YA?AUs_async_task_id@@JPBU?$s_async_callback_context@_NV?$c_async_function4@_NP6A_NPBUs_jpeg_const_argb_image@@PBV?$c_static_string@$0IA@@@PAEPAI@ZPAVc_jpeg_const_argb_image@@PAV2@PAEPAI@@@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@@Z",
+      "rva": "0x84AAF418",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "callback@?$s_async_callback_context@W4e_async_pending_bool",
+      "symbol": "?callback@?$s_async_callback_context@W4e_async_pending_bool@@V?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_create_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@SA?AW4e_async_completion@@PAX@Z",
+      "rva": "0x84AAF470",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "0?$s_async_callback_context@W4e_async_pending_bool",
+      "symbol": "??0?$s_async_callback_context@W4e_async_pending_bool@@V?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_create_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@QAA@PAV?$c_async_task@W4e_async_pending_bool@@@@ABV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_create_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@Z",
+      "rva": "0x84AAF4C8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "$async_task_add@U?$s_async_callback_context@W4e_async_pending_bool",
+      "symbol": "??$async_task_add@U?$s_async_callback_context@W4e_async_pending_bool@@V?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_create_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@@@YA?AUs_async_task_id@@JPBU?$s_async_callback_context@W4e_async_pending_bool@@V?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_create_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@@Z",
+      "rva": "0x84AAF4F8",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "R?$c_async_function4@_NP6A_NPBUs_jpeg_const_argb_image",
+      "symbol": "??R?$c_async_function4@_NP6A_NPBUs_jpeg_const_argb_image@@PBV?$c_static_string@$0IA@@@PAEPAI@ZPAVc_jpeg_const_argb_image@@PAV2@PAEPAI@@QAA_NXZ",
+      "rva": "0x84AAF550",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "$async_task_add_ex@U?$s_async_callback_context@_NV?$c_async_function4@_NP6A_NPBUs_jpeg_const_argb_image",
+      "symbol": "??$async_task_add_ex@U?$s_async_callback_context@_NV?$c_async_function4@_NP6A_NPBUs_jpeg_const_argb_image@@PBV?$c_static_string@$0IA@@@PAEPAI@ZPAVc_jpeg_const_argb_image@@PAV2@PAEPAI@@@@@@YA?AUs_async_task_id@@JPBU?$s_async_callback_context@_NV?$c_async_function4@_NP6A_NPBUs_jpeg_const_argb_image@@PBV?$c_static_string@$0IA@@@PAEPAI@ZPAVc_jpeg_const_argb_image@@PAV2@PAEPAI@@@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@W4e_async_block_if_full@@@Z",
+      "rva": "0x84AAF5A0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "R?$c_async_function1@W4e_async_pending_bool",
+      "symbol": "??R?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_create_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@QAA?AW4e_async_pending_bool@@XZ",
+      "rva": "0x84AAF608",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "$async_task_add_ex@U?$s_async_callback_context@W4e_async_pending_bool",
+      "symbol": "??$async_task_add_ex@U?$s_async_callback_context@W4e_async_pending_bool@@V?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_create_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@@@YA?AUs_async_task_id@@JPBU?$s_async_callback_context@W4e_async_pending_bool@@V?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@V?$c_content_create_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@W4e_async_block_if_full@@@Z",
+      "rva": "0x84AAF638",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "R?$s_async_indirect_function1@V?$c_content_create_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async",
+      "symbol": "??R?$s_async_indirect_function1@V?$c_content_create_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@PAVc_synchronized_int32@@@@QAA?AW4e_async_pending_bool@@PAVc_synchronized_int32@@@Z",
+      "rva": "0x84AAF6A0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "R?$c_content_create_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async",
+      "symbol": "??R?$c_content_create_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@QAA?AW4e_async_pending_bool@@PAVc_synchronized_int32@@@Z",
+      "rva": "0x84AAF6D8",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "update_creating@?$c_content_create_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async",
+      "symbol": "?update_creating@?$c_content_create_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@AAA?AW4e_async_pending_bool@@PAVc_synchronized_int32@@@Z",
+      "rva": "0x84AAF790",
+      "size_bytes": 248,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "update_inner@?$c_content_create_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async",
+      "symbol": "?update_inner@?$c_content_create_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@AAA?AW4e_async_pending_bool@@PAVc_synchronized_int32@@@Z",
+      "rva": "0x84AAF888",
+      "size_bytes": 288,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "update_closing@?$c_content_create_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async",
+      "symbol": "?update_closing@?$c_content_create_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@AAA?AW4e_async_pending_bool@@XZ",
+      "rva": "0x84AAF9A8",
+      "size_bytes": 280,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "update_deleting@?$c_content_create_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async",
+      "symbol": "?update_deleting@?$c_content_create_close_item_async@Vc_saved_game_file_save_buffer_to_content_item_async@@@@AAA?AW4e_async_pending_bool@@XZ",
+      "rva": "0x84AAFAC0",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "$async_function_make@Vc_saved_game_file_save_buffer_to_content_item_async",
+      "symbol": "??$async_function_make@Vc_saved_game_file_save_buffer_to_content_item_async@@PAVc_synchronized_int32@@@@YA?AV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_saved_game_file_save_buffer_to_content_item_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@PAVc_saved_game_file_save_buffer_to_content_item_async@@PAVc_synchronized_int32@@@Z",
+      "rva": "0x84AAFBB0",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "$async_function_submit@_NV?$c_async_function1@W4e_async_pending_bool",
+      "symbol": "??$async_function_submit@_NV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_saved_game_file_save_buffer_to_content_item_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@YA_NABV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_saved_game_file_save_buffer_to_content_item_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@JJPAV?$c_async_task@_N@@@Z",
+      "rva": "0x84AAFC00",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "0?$s_async_indirect_function1@Vc_saved_game_file_save_buffer_to_content_item_async",
+      "symbol": "??0?$s_async_indirect_function1@Vc_saved_game_file_save_buffer_to_content_item_async@@PAVc_synchronized_int32@@@@QAA@PAVc_saved_game_file_save_buffer_to_content_item_async@@@Z",
+      "rva": "0x84AAFC40",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "0?$c_async_function1@W4e_async_pending_bool",
+      "symbol": "??0?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_saved_game_file_save_buffer_to_content_item_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@QAA@U?$s_async_indirect_function1@Vc_saved_game_file_save_buffer_to_content_item_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@Z",
+      "rva": "0x84AAFCC8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "$submit@_NV?$c_async_function1@W4e_async_pending_bool",
+      "symbol": "??$submit@_NV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_saved_game_file_save_buffer_to_content_item_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@s_async_task_functions@@SA_NABV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_saved_game_file_save_buffer_to_content_item_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@JJPAV?$c_async_task@_N@@@Z",
+      "rva": "0x84AAFCF8",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "callback@?$s_async_callback_context@_NV?$c_async_function1@W4e_async_pending_bool",
+      "symbol": "?callback@?$s_async_callback_context@_NV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_saved_game_file_save_buffer_to_content_item_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@SA?AW4e_async_completion@@PAX@Z",
+      "rva": "0x84AAFE28",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "0?$s_async_callback_context@_NV?$c_async_function1@W4e_async_pending_bool",
+      "symbol": "??0?$s_async_callback_context@_NV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_saved_game_file_save_buffer_to_content_item_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@QAA@PAV?$c_async_task@_N@@ABV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_saved_game_file_save_buffer_to_content_item_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@Z",
+      "rva": "0x84AAFE98",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "$async_task_add@U?$s_async_callback_context@_NV?$c_async_function1@W4e_async_pending_bool",
+      "symbol": "??$async_task_add@U?$s_async_callback_context@_NV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_saved_game_file_save_buffer_to_content_item_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@@@YA?AUs_async_task_id@@JPBU?$s_async_callback_context@_NV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_saved_game_file_save_buffer_to_content_item_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@@Z",
+      "rva": "0x84AAFEC8",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "R?$c_async_function1@W4e_async_pending_bool",
+      "symbol": "??R?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_saved_game_file_save_buffer_to_content_item_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@QAA?AW4e_async_pending_bool@@XZ",
+      "rva": "0x84AAFF20",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "$async_task_add_ex@U?$s_async_callback_context@_NV?$c_async_function1@W4e_async_pending_bool",
+      "symbol": "??$async_task_add_ex@U?$s_async_callback_context@_NV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_saved_game_file_save_buffer_to_content_item_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@@@YA?AUs_async_task_id@@JPBU?$s_async_callback_context@_NV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_saved_game_file_save_buffer_to_content_item_async@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@W4e_async_block_if_full@@@Z",
+      "rva": "0x84AAFF50",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "R?$s_async_indirect_function1@Vc_saved_game_file_save_buffer_to_content_item_async",
+      "symbol": "??R?$s_async_indirect_function1@Vc_saved_game_file_save_buffer_to_content_item_async@@PAVc_synchronized_int32@@@@QAA?AW4e_async_pending_bool@@PAVc_synchronized_int32@@@Z",
+      "rva": "0x84AAFFB8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "Rc_saved_game_file_save_buffer_to_content_item_async",
+      "symbol": "??Rc_saved_game_file_save_buffer_to_content_item_async@@QAA?AW4e_async_pending_bool@@PAVc_synchronized_int32@@@Z",
+      "rva": "0x84AAFFF0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x85086C68",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x85086D08",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x85086D38",
+      "size_bytes": 480,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x85086F18",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x85086F30",
+      "size_bytes": 896,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x850872B0",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x850873E0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x850873F8",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x85087468",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x85087530",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x85087610",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x85087640",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x85087670",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x850877D8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x85087808",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x85087838",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x85087868",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x85087898",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x850878C8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "__Eg_take_screenshot_state_enum_table",
+      "symbol": "??__Eg_take_screenshot_state_enum_table@@YAXXZ",
+      "rva": "0x850878F8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_film_screenshot_storage_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_film_screenshot_storage_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x85087938",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    },
+    {
+      "name": "__Fg_take_screenshot_state_enum_table",
+      "symbol": "??__Fg_take_screenshot_state_enum_table@@YAXXZ",
+      "rva": "0x85181D08",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/film_screenshot_storage_component.cpp"
+    }
+  ]
+}

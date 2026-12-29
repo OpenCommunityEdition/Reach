@@ -289,4 +289,8 @@ inline e_map_id c_map_variant::get_map_id(void) const
 
 #pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
 
+
+extern char const * const k_shipping_map_variants_directory;
+extern char const * const k_shipping_map_variants_search_spec;
+
 #endif // __SCENARIO_MAP_VARIANT_H__

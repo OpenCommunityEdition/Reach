@@ -1,8 +1,45 @@
 /* ---------- headers */
 
+#define __WRAPPED_ARRAYS_H_USE_FORWARD_SLASH__
 #include "omaha\interface\widgets\online_file_screenshot_widget.h"
 
+#include "core\corelib\cseries\cseries_asserts.h"
+#include "core\corelib\cseries\cseries_events.h"
+#include "foundation\baselib\datatypes\static_string.h"
+#include "interfacelib\cui_global_enum_tables.h"
+#include "omaha\interface\components\file_manager_listing_component.h"
+#include "omaha\interface\components\online_file_details_pipe_component.h"
+#include "omaha\interface\cui\properties\cui_bool_property.h"
+#include "omaha\interface\cui\properties\cui_component_ptr_property.h"
+#include "omaha\interface\cui\properties\cui_long_property.h"
+#include "omaha\interface\user_interface_error_manager.h"
+#include "omaha\interface\user_interface_memory.h"
+#include "omaha\math\real_math.h"
+#include "omaha\networking\online\online_user_xenon.h"
+#include "omaha\networking\session\network_session_parameter_types.h"
+#include "omaha\saved_games\content\content_item_metadata.h"
+
+#include <string.h>
+
+#pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+#undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface\\widgets\\online_file_screenshot_widget.cpp"
+
 /* ---------- constants */
+
+enum
+{
+    k_online_file_screenshot_widget_type_name = 1048796,
+    k_online_file_screenshot_widget_category = 10,
+    k_screenshot_decompress_zlib_buffer_size = 0x10000,
+    k_screenshot_blf_chunk_type = 0x73636E64,
+    k_screenshot_download_error_id = 0x00040015,
+};
+
+long const c_online_file_screenshot_widget::c_fetch_async::k_async_priority = 6;
+long const c_online_file_screenshot_widget::c_fetch_async::k_async_category = 5;
+unsigned int const c_online_file_screenshot_widget::c_fetch_async::k_input_buffer_size = 4096;
+unsigned int const c_online_file_screenshot_widget::c_fetch_async::k_output_buffer_size = 4096;
 
 /* ---------- definitions */
 
@@ -10,479 +47,610 @@
 
 /* ---------- globals */
 
+static s_cui_object_property_table_entry g_online_file_screenshot_widget_properties[] =
+{
+    {
+        { 0x000E017E, _cui_property_type_long, 3, &g_controller_index_enum_table },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_online_file_screenshot_widget,
+            c_online_file_screenshot_widget::t_controller_index_enum,
+            &c_online_file_screenshot_widget::get_controller_index>,
+        cui_set_scalar_property_by_value<
+            c_online_file_screenshot_widget,
+            c_online_file_screenshot_widget::t_controller_index_enum,
+            &c_online_file_screenshot_widget::set_controller_index>
+    },
+    {
+        { 0x000E0216, _cui_property_type_component_ptr, 3, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_online_file_screenshot_widget,
+            c_file_manager_listing_component *,
+            &c_online_file_screenshot_widget::get_file_manager_listing>,
+        cui_set_scalar_property_by_value<
+            c_online_file_screenshot_widget,
+            c_file_manager_listing_component *,
+            &c_online_file_screenshot_widget::set_file_manager_listing>
+    },
+    {
+        { 0x000E0217, _cui_property_type_long, 3, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_online_file_screenshot_widget,
+            long,
+            &c_online_file_screenshot_widget::get_file_manager_listing_item_index>,
+        cui_set_scalar_property_by_value<
+            c_online_file_screenshot_widget,
+            long,
+            &c_online_file_screenshot_widget::set_file_manager_listing_item_index>
+    },
+    {
+        { 0x000E046D, _cui_property_type_component_ptr, 3, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_online_file_screenshot_widget,
+            c_online_file_details_pipe_component *,
+            &c_online_file_screenshot_widget::get_file_details_pipe>,
+        cui_set_scalar_property_by_value<
+            c_online_file_screenshot_widget,
+            c_online_file_details_pipe_component *,
+            &c_online_file_screenshot_widget::set_file_details_pipe>
+    },
+    {
+        { 0x000E02FE, _cui_property_type_bool, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_online_file_screenshot_widget,
+            bool,
+            &c_online_file_screenshot_widget::is_busy>,
+        0
+    },
+    {
+        { 0x000E064D, _cui_property_type_long, 2, &g_online_file_transfer_status_enum_table },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_online_file_screenshot_widget,
+            c_online_file_screenshot_widget::t_transfer_status_enum,
+            &c_online_file_screenshot_widget::get_transfer_status>,
+        0
+    },
+    {
+        { 0x000E064C, _cui_property_type_long, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_online_file_screenshot_widget,
+            long,
+            &c_online_file_screenshot_widget::get_transfer_progress>,
+        0
+    },
+};
+
+template<>
+s_cui_component_description const c_cui_class_component_description<c_online_file_screenshot_widget>::g_instance =
+{
+    const_cast<s_cui_component_description *>(c_cui_class_component_description<c_custom_bitmap_widget>::get()),
+    k_online_file_screenshot_widget_type_name,
+    k_online_file_screenshot_widget_category,
+    cui_component_create<c_online_file_screenshot_widget>,
+    cui_component_clone<c_online_file_screenshot_widget>,
+    cui_component_destroy,
+};
+
+c_cui_object_property_table c_cui_class_property_table<c_online_file_screenshot_widget>::g_instance(
+    c_cui_class_property_table<c_custom_bitmap_widget>::get_instance(),
+    g_online_file_screenshot_widget_properties,
+    NUMBEROF(g_online_file_screenshot_widget_properties));
+
 /* ---------- public code */
+
+c_custom_bitmap_ptr & c_custom_bitmap_ptr::operator=(c_custom_bitmap_ptr const & other)
+{
+    c_custom_bitmap_ptr(other).swap(*this);
+    return *this;
+}
+
+c_online_file_screenshot_widget::c_fetch_async::c_decompress_state::c_decompress_state(
+    unsigned char * input_buffer,
+    unsigned int input_buffer_size,
+    unsigned char * output_buffer,
+    unsigned int output_buffer_size) :
+    m_parameters(),
+    m_decompress(&m_parameters, input_buffer, input_buffer_size, output_buffer, output_buffer_size)
+{
+    m_parameters.buffer = static_cast<unsigned char *>(
+        user_interface_malloc_tracked(
+            k_screenshot_decompress_zlib_buffer_size,
+            __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__,
+            159));
+    if (m_parameters.buffer != NULL)
+    {
+        m_parameters.buffer_size = k_screenshot_decompress_zlib_buffer_size;
+    }
+}
+
+c_online_file_screenshot_widget::c_fetch_async::c_decompress_state::~c_decompress_state(void)
+{
+    if (m_parameters.buffer != NULL)
+    {
+        user_interface_free(m_parameters.buffer);
+    }
+}
+
+e_async_pending_bool c_online_file_screenshot_widget::c_fetch_async::c_decompress_state::update(
+    s_file_reference * compressed_file,
+    s_file_reference * decompressed_file,
+    c_synchronized_int32 * cancel)
+{
+    e_async_pending_bool result = _async_pending_bool_false;
+    if (network_blf_zlib_parameters_valid(m_parameters))
+    {
+        result = m_decompress(compressed_file, decompressed_file, cancel);
+    }
+    return result;
+}
+
+float c_online_file_screenshot_widget::c_fetch_async::c_decompress_state::get_progress(void) const
+{
+    return m_decompress.get_progress();
+}
+
+bool c_online_file_screenshot_widget::c_fetch_async::submit(
+    c_fetch_async * other,
+    c_synchronized_int32 * cancel,
+    c_async_task<e_async_pending_bool> * out_task)
+{
+    assert_tag_debug_untracked_jul_11_2011(188, other);
+    assert_tag_debug_untracked_jul_11_2011(189, out_task);
+    if (cancel != NULL)
+    {
+        cancel->set(0);
+    }
+    return async_function_submit(
+        async_function_make(other, cancel),
+        k_async_priority,
+        k_async_category,
+        out_task);
+}
+
+c_online_file_screenshot_widget::c_fetch_async::c_fetch_async(
+    s_online_file_transfer_download_parameters const & parameters,
+    c_custom_bitmap_key const & key) :
+    m_parameters(parameters),
+    m_key(key),
+    m_active_state(-1),
+    m_next_state(_state_downloading),
+    m_progress(0),
+    m_url(),
+    m_bitmap()
+{
+    s_static_string<256> decompressed_path;
+    s_static_string<256> compressed_path;
+    compressed_path.print("cache1:\\screenshots\\%016I64x.temp", parameters.file_id);
+    file_reference_create_from_path(&m_compressed_file, compressed_path.get_string(), false);
+
+    decompressed_path.print("cache1:\\screenshots\\%016I64x.blf", parameters.file_id);
+    file_reference_create_from_path(&m_decompressed_file, decompressed_path.get_string(), false);
+}
+
+c_online_file_screenshot_widget::c_fetch_async::~c_fetch_async(void)
+{
+}
+
+e_async_pending_bool c_online_file_screenshot_widget::c_fetch_async::operator()(c_synchronized_int32 * cancel)
+{
+    e_async_pending_bool result = _async_pending_bool_pending;
+    if (cancel != NULL && cancel->peek() != 0 && static_cast<long>(m_active_state) == -1)
+    {
+        result = _async_pending_bool_false;
+    }
+
+    if (result == _async_pending_bool_pending)
+    {
+        if (m_next_state != static_cast<long>(m_active_state))
+        {
+            switch (static_cast<long>(m_active_state))
+            {
+            case _state_downloading:
+                {
+                    c_online_file_transfer_download_with_queue_async * task = m_download.get();
+                    m_url = task->get_url();
+                }
+                break;
+            case _state_decompressing:
+                m_decompress.get()->~c_decompress_state();
+                break;
+            case _state_loading:
+                m_load.get()->~c_load_jpeg_from_blf_chunk_async();
+                break;
+            }
+
+            switch (m_next_state)
+            {
+            case _state_downloading:
+                m_progress.set(0);
+                new (m_download.get()) c_online_file_transfer_download_with_queue_async(m_input_buffer, k_input_buffer_size);
+                break;
+            case _state_decompressing:
+                m_progress.set(0);
+                new (m_decompress.get()) c_decompress_state(m_input_buffer, k_input_buffer_size, m_output_buffer, k_output_buffer_size);
+                break;
+            case _state_loading:
+                new (m_load.get()) c_load_jpeg_from_blf_chunk_async(
+                    c_saved_game_file_seek_blf_chunk_async::s_parameters(
+                        k_screenshot_blf_chunk_type,
+                        1,
+                        2,
+                        c_saved_game_file_seek_blf_chunk_async::s_parameters::_target_first),
+                    16,
+                    m_key);
+                break;
+            }
+
+            m_active_state.set(m_next_state);
+        }
+
+        switch (static_cast<long>(m_active_state))
+        {
+        case _state_downloading:
+            download(cancel);
+            break;
+        case _state_decompressing:
+            decompress(cancel);
+            break;
+        case _state_loading:
+            load(cancel);
+            break;
+        case _state_failed:
+        case _state_complete:
+            result = delete_files();
+            break;
+        }
+    }
+
+    return result;
+}
+
+c_online_file_screenshot_widget::t_transfer_status_enum c_online_file_screenshot_widget::c_fetch_async::get_transfer_status(void) const
+{
+    t_transfer_status_enum status(s_online_file_transfer_types::_status_pending);
+    switch (static_cast<long>(m_active_state))
+    {
+    case _state_downloading:
+        status = s_online_file_transfer_types::_status_downloading;
+        break;
+    case _state_decompressing:
+    case _state_loading:
+        status = s_online_file_transfer_types::_status_decompressing;
+        break;
+    case _state_complete:
+        status = s_online_file_transfer_types::_status_complete;
+        break;
+    case _state_failed:
+        status = s_online_file_transfer_types::_status_failed;
+        break;
+    }
+    return status;
+}
+
+float c_online_file_screenshot_widget::c_fetch_async::get_progress(void) const
+{
+    return static_cast<float>(static_cast<long>(m_progress));
+}
+
+c_custom_bitmap_ptr const & c_online_file_screenshot_widget::c_fetch_async::get_bitmap(void) const
+{
+    return m_bitmap;
+}
+
+c_url_string const & c_online_file_screenshot_widget::c_fetch_async::get_url(void) const
+{
+    return m_url;
+}
+
+void c_online_file_screenshot_widget::c_fetch_async::download(c_synchronized_int32 * cancel)
+{
+    c_online_file_transfer_download_with_queue_async * task = m_download.get();
+    e_async_pending_bool result = (*task)(m_parameters, &m_compressed_file, cancel, NULL);
+    m_progress = static_cast<long>((task->get_progress() * 100.0f) + real_sgn(task->get_progress() * 100.0f) * 0.5f);
+    if (result == _async_pending_bool_true)
+    {
+        m_progress.set(100);
+        switch_state(_state_decompressing);
+    }
+    else if (result == _async_pending_bool_false)
+    {
+        switch_state(_state_failed);
+    }
+}
+
+void c_online_file_screenshot_widget::c_fetch_async::decompress(c_synchronized_int32 * cancel)
+{
+    c_decompress_state * task = m_decompress.get();
+    e_async_pending_bool result = task->update(&m_compressed_file, &m_decompressed_file, cancel);
+    m_progress = static_cast<long>((task->get_progress() * 100.0f) + real_sgn(task->get_progress() * 100.0f) * 0.5f);
+    if (result == _async_pending_bool_true)
+    {
+        m_progress.set(100);
+        switch_state(_state_loading);
+    }
+    else if (result == _async_pending_bool_false)
+    {
+        switch_state(_state_failed);
+    }
+}
+
+void c_online_file_screenshot_widget::c_fetch_async::load(c_synchronized_int32 * cancel)
+{
+    e_async_pending_bool result = (*m_load.get())(&m_decompressed_file, cancel);
+    if (result == _async_pending_bool_true)
+    {
+        m_bitmap = m_load.get()->get_bitmap();
+        switch_state(_state_complete);
+    }
+    else if (result == _async_pending_bool_false)
+    {
+        switch_state(_state_failed);
+    }
+}
+
+e_async_pending_bool c_online_file_screenshot_widget::c_fetch_async::delete_files(void)
+{
+    file_delete(&m_decompressed_file);
+    file_delete(&m_compressed_file);
+    return (static_cast<long>(m_active_state) == _state_complete) ? _async_pending_bool_true : _async_pending_bool_false;
+}
+
+void c_online_file_screenshot_widget::c_fetch_async::switch_state(e_state state)
+{
+    m_next_state = state;
+}
+
+c_online_file_screenshot_widget::c_online_file_screenshot_widget(void) :
+    c_custom_bitmap_widget(
+        c_cui_class_component_description<c_online_file_screenshot_widget>::get(),
+        c_cui_class_property_table<c_online_file_screenshot_widget>::get_instance(),
+        0),
+    m_controller_index(k_no_controller),
+    m_file_manager_listing(NULL),
+    m_file_manager_listing_item_index(NONE),
+    m_file_details_pipe(NULL),
+    m_id(0),
+    m_needs_load(false),
+    m_fetch_async(),
+    m_cancel(),
+    m_task()
+{
+}
+
+c_online_file_screenshot_widget::c_online_file_screenshot_widget(c_online_file_screenshot_widget const & other) :
+    c_custom_bitmap_widget(other),
+    m_controller_index(other.m_controller_index),
+    m_file_manager_listing(other.m_file_manager_listing),
+    m_file_manager_listing_item_index(other.m_file_manager_listing_item_index),
+    m_file_details_pipe(other.m_file_details_pipe),
+    m_id(other.m_id),
+    m_needs_load(other.m_needs_load),
+    m_fetch_async(),
+    m_cancel(),
+    m_task()
+{
+}
+
+c_online_file_screenshot_widget::~c_online_file_screenshot_widget(void)
+{
+    if (m_task.is_busy())
+    {
+        m_cancel.set(1);
+        m_task.yield_until_done();
+    }
+}
+
+c_online_file_screenshot_widget::t_controller_index_enum c_online_file_screenshot_widget::get_controller_index(void) const
+{
+    return t_controller_index_enum(m_controller_index);
+}
+
+void c_online_file_screenshot_widget::set_controller_index(t_controller_index_enum controller_index)
+{
+    m_controller_index = controller_index;
+}
+
+c_file_manager_listing_component * c_online_file_screenshot_widget::get_file_manager_listing(void) const
+{
+    return m_file_manager_listing;
+}
+
+void c_online_file_screenshot_widget::set_file_manager_listing(c_file_manager_listing_component * file_manager_listing)
+{
+    m_file_manager_listing = file_manager_listing;
+}
+
+long c_online_file_screenshot_widget::get_file_manager_listing_item_index(void) const
+{
+    return m_file_manager_listing_item_index;
+}
+
+void c_online_file_screenshot_widget::set_file_manager_listing_item_index(long file_manager_listing_item_index)
+{
+    m_file_manager_listing_item_index = file_manager_listing_item_index;
+}
+
+c_online_file_details_pipe_component * c_online_file_screenshot_widget::get_file_details_pipe(void) const
+{
+    return m_file_details_pipe;
+}
+
+void c_online_file_screenshot_widget::set_file_details_pipe(c_online_file_details_pipe_component * file_details_pipe)
+{
+    m_file_details_pipe = file_details_pipe;
+}
+
+bool c_online_file_screenshot_widget::is_busy(void) const
+{
+    return m_task.is_busy();
+}
+
+c_online_file_screenshot_widget::t_transfer_status_enum c_online_file_screenshot_widget::get_transfer_status(void) const
+{
+    t_transfer_status_enum status(s_online_file_transfer_types::_status_none);
+    if (m_id != 0)
+    {
+        if (m_task.is_valid())
+        {
+            status = m_fetch_async.get_const()->get_transfer_status();
+        }
+        else if (m_needs_load)
+        {
+            status = s_online_file_transfer_types::_status_pending;
+        }
+        else
+        {
+            status = get_bitmap() ? s_online_file_transfer_types::_status_complete : s_online_file_transfer_types::_status_failed;
+        }
+    }
+    return status;
+}
+
+long c_online_file_screenshot_widget::get_transfer_progress(void) const
+{
+    long progress = 0;
+    if (m_task.is_valid())
+    {
+        progress = static_cast<long>(m_fetch_async.get_const()->get_progress());
+    }
+    return progress;
+}
 
 /* ---------- private code */
 
-/* ---------- reverse engineering */
-
-// public: static long const c_online_file_screenshot_widget::c_fetch_async::k_async_priority; // "?k_async_priority@c_fetch_async@c_online_file_screenshot_widget@@2JB"
-// public: static long const c_online_file_screenshot_widget::c_fetch_async::k_async_category; // "?k_async_category@c_fetch_async@c_online_file_screenshot_widget@@2JB"
-// private: static unsigned int const c_online_file_screenshot_widget::c_fetch_async::k_input_buffer_size; // "?k_input_buffer_size@c_fetch_async@c_online_file_screenshot_widget@@0IB"
-// private: static unsigned int const c_online_file_screenshot_widget::c_fetch_async::k_output_buffer_size; // "?k_output_buffer_size@c_fetch_async@c_online_file_screenshot_widget@@0IB"
-// private: static struct s_cui_component_description const c_cui_class_component_description<class c_online_file_screenshot_widget>::g_instance; // "?g_instance@?$c_cui_class_component_description@Vc_online_file_screenshot_widget@@@@0Us_cui_component_description@@B"
-// private: static class c_cui_object_property_table c_cui_class_property_table<class c_online_file_screenshot_widget>::g_instance; // "?g_instance@?$c_cui_class_property_table@Vc_online_file_screenshot_widget@@@@0Vc_cui_object_property_table@@A"
-
-// public: c_online_file_screenshot_widget::c_fetch_async::c_decompress_state::c_decompress_state(unsigned char *, unsigned int, unsigned char *, unsigned int);
-// public: c_online_file_screenshot_widget::c_fetch_async::c_decompress_state::~c_decompress_state(void);
-// public: enum e_async_pending_bool c_online_file_screenshot_widget::c_fetch_async::c_decompress_state::update(struct s_file_reference *, struct s_file_reference *, class c_synchronized_int32*);
-// public: static bool c_online_file_screenshot_widget::c_fetch_async::submit(class c_online_file_screenshot_widget::c_fetch_async *, class c_synchronized_int32*, class c_async_task<enum e_async_pending_bool> *);
-// public: c_online_file_screenshot_widget::c_fetch_async::c_fetch_async(struct s_online_file_transfer_download_parameters const &, class c_custom_bitmap_key const &);
-// public: enum e_async_pending_bool c_online_file_screenshot_widget::c_fetch_async::operator()(class c_synchronized_int32*);
-// public: class c_url_string const & c_online_file_transfer_download_with_queue_async::get_url(void) const;
-// public: void * c_online_file_screenshot_widget::c_fetch_async::c_decompress_state::`scalar deleting destructor'(unsigned int);
-// public: class c_enum<enum s_online_file_transfer_types::e_status, char, -1, 7, struct s_default_enum_string_resolver> c_online_file_screenshot_widget::c_fetch_async::get_transfer_status(void) const;
-// private: void c_online_file_screenshot_widget::c_fetch_async::download(class c_synchronized_int32*);
-// public: float c_online_file_transfer_download_with_queue_async::get_progress(void) const;
-// private: void c_online_file_screenshot_widget::c_fetch_async::switch_state(enum c_online_file_screenshot_widget::c_fetch_async::e_state);
-// private: void c_online_file_screenshot_widget::c_fetch_async::decompress(class c_synchronized_int32*);
-// public: float c_online_file_screenshot_widget::c_fetch_async::c_decompress_state::get_progress(void) const;
-// private: void c_online_file_screenshot_widget::c_fetch_async::load(class c_synchronized_int32*);
-// public: class c_custom_bitmap_ptr & c_custom_bitmap_ptr::operator=(class c_custom_bitmap_ptr const &);
-// private: enum e_async_pending_bool c_online_file_screenshot_widget::c_fetch_async::delete_files(void);
-// public: c_online_file_screenshot_widget::c_online_file_screenshot_widget(void);
-// merged_84B17B50;
-// public: c_online_file_screenshot_widget::c_online_file_screenshot_widget(class c_online_file_screenshot_widget const &);
-// public: virtual c_online_file_screenshot_widget::~c_online_file_screenshot_widget(void);
-// public: long c_online_file_screenshot_widget::get_transfer_progress(void) const;
-// public: float c_online_file_screenshot_widget::c_fetch_async::get_progress(void) const;
-// public: class c_enum<enum s_online_file_transfer_types::e_status, char, -1, 7, struct s_default_enum_string_resolver> c_online_file_screenshot_widget::get_transfer_status(void) const;
-// protected: virtual void c_online_file_screenshot_widget::do_update(class c_cui_update_context *);
-// public: class c_custom_bitmap_ptr const & c_online_file_screenshot_widget::c_fetch_async::get_bitmap(void) const;
-// public: class c_url_string const & c_online_file_screenshot_widget::c_fetch_async::get_url(void) const;
-// public: unsigned __int64 c_online_file_details_pipe::get_xuid(void) const;
-// public: unsigned __int64 c_online_file_details_pipe::get_share_id(void) const;
-// public: unsigned __int64 c_online_file_details_pipe::get_file_id(void) const;
-// public: c_typed_opaque_data<class c_online_file_screenshot_widget::c_fetch_async, 16208, 16>::c_typed_opaque_data<class c_online_file_screenshot_widget::c_fetch_async, 16208, 16>(void);
-// public: c_typed_opaque_data<class c_online_file_screenshot_widget::c_fetch_async, 16208, 16>::~c_typed_opaque_data<class c_online_file_screenshot_widget::c_fetch_async, 16208, 16>(void);
-// public: void c_typed_opaque_data<class c_online_file_screenshot_widget::c_fetch_async, 16208, 16>::destruct(void);
-// public: class c_online_file_screenshot_widget::c_fetch_async * c_typed_opaque_data<class c_online_file_screenshot_widget::c_fetch_async, 16208, 16>::get(void);
-// public: class c_online_file_screenshot_widget::c_fetch_async const * c_typed_opaque_data<class c_online_file_screenshot_widget::c_fetch_async, 16208, 16>::get_const(void) const;
-// public: static class c_cui_object_property_table * c_cui_class_property_table<class c_online_file_screenshot_widget>::get_instance(void);
-// public: void * c_online_file_screenshot_widget::c_fetch_async::`scalar deleting destructor'(unsigned int);
-// public: c_online_file_screenshot_widget::c_fetch_async::~c_fetch_async(void);
-// public: class c_online_file_transfer_download_with_queue_async * c_opaque_data<class c_online_file_transfer_download_with_queue_async, 4424, 8>::get(void);
-// public: class c_online_file_screenshot_widget::c_fetch_async::c_decompress_state * c_opaque_data<class c_online_file_screenshot_widget::c_fetch_async::c_decompress_state, 4244, 4>::get(void);
-// ??$cui_get_scalar_property_by_return_value@Vc_online_file_screenshot_widget@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?get_controller_index@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// public: class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver> c_online_file_screenshot_widget::get_controller_index(void) const;
-// bool cui_set_scalar_property_by_value<class c_online_file_screenshot_widget, class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>, void & (c_online_file_screenshot_widget::set_controller_index::*)(class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>)>(void *, long, struct s_cui_property_value const *);
-// public: void c_online_file_screenshot_widget::set_controller_index(class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>);
-// bool cui_get_scalar_property_by_return_value<class c_online_file_screenshot_widget, class c_file_manager_listing_component *, class c_file_manager_listing_component *& (c_online_file_screenshot_widget::get_file_manager_listing::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: class c_file_manager_listing_component * c_online_file_screenshot_widget::get_file_manager_listing(void) const;
-// bool cui_set_scalar_property_by_value<class c_online_file_screenshot_widget, class c_file_manager_listing_component *, void & (c_online_file_screenshot_widget::set_file_manager_listing::*)(class c_file_manager_listing_component *)>(void *, long, struct s_cui_property_value const *);
-// public: void c_online_file_screenshot_widget::set_file_manager_listing(class c_file_manager_listing_component *);
-// bool cui_get_scalar_property_by_return_value<class c_online_file_screenshot_widget, long, long & (c_online_file_screenshot_widget::get_file_manager_listing_item_index::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: long c_online_file_screenshot_widget::get_file_manager_listing_item_index(void) const;
-// bool cui_set_scalar_property_by_value<class c_online_file_screenshot_widget, long, void & (c_online_file_screenshot_widget::set_file_manager_listing_item_index::*)(long)>(void *, long, struct s_cui_property_value const *);
-// public: void c_online_file_screenshot_widget::set_file_manager_listing_item_index(long);
-// bool cui_get_scalar_property_by_return_value<class c_online_file_screenshot_widget, class c_online_file_details_pipe_component *, class c_online_file_details_pipe_component *& (c_online_file_screenshot_widget::get_file_details_pipe::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: class c_online_file_details_pipe_component * c_online_file_screenshot_widget::get_file_details_pipe(void) const;
-// void cui_property_value_set(struct s_cui_property_value *, class c_online_file_details_pipe_component *);
-// bool cui_set_scalar_property_by_value<class c_online_file_screenshot_widget, class c_online_file_details_pipe_component *, void & (c_online_file_screenshot_widget::set_file_details_pipe::*)(class c_online_file_details_pipe_component *)>(void *, long, struct s_cui_property_value const *);
-// public: void c_online_file_screenshot_widget::set_file_details_pipe(class c_online_file_details_pipe_component *);
-// bool cui_property_value_get(struct s_cui_property_value const *, class c_online_file_details_pipe_component **);
-// bool cui_get_scalar_property_by_return_value<class c_online_file_screenshot_widget, bool, bool & (c_online_file_screenshot_widget::is_busy::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_online_file_screenshot_widget::is_busy(void) const;
-// ??$cui_get_scalar_property_by_return_value@Vc_online_file_screenshot_widget@@V?$c_enum@W4e_status@s_online_file_transfer_types@@D$0?0$06Us_default_enum_string_resolver@@@@$1?get_transfer_status@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// bool cui_get_scalar_property_by_return_value<class c_online_file_screenshot_widget, long, long & (c_online_file_screenshot_widget::get_transfer_progress::*)(void)>(void const *, long, struct s_cui_property_value *);
-// class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_online_file_screenshot_widget::c_fetch_async, class c_synchronized_int32*>, class c_synchronized_int32*> async_function_make<class c_online_file_screenshot_widget::c_fetch_async, class c_synchronized_int32*>(class c_online_file_screenshot_widget::c_fetch_async *, class c_synchronized_int32*);
-// bool async_function_submit<enum e_async_pending_bool, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_online_file_screenshot_widget::c_fetch_async, class c_synchronized_int32*>, class c_synchronized_int32*> >(class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_online_file_screenshot_widget::c_fetch_async, class c_synchronized_int32*>, class c_synchronized_int32*> const &, long, long, class c_async_task<enum e_async_pending_bool> *);
-// public: class c_online_file_screenshot_widget::c_fetch_async * c_typed_opaque_data<class c_online_file_screenshot_widget::c_fetch_async, 16208, 16>::construct<struct s_online_file_transfer_download_parameters, class c_custom_bitmap_key>(struct s_online_file_transfer_download_parameters, class c_custom_bitmap_key);
-// public: s_async_indirect_function1<class c_online_file_screenshot_widget::c_fetch_async, class c_synchronized_int32*>::s_async_indirect_function1<class c_online_file_screenshot_widget::c_fetch_async, class c_synchronized_int32*>(class c_online_file_screenshot_widget::c_fetch_async *);
-// public: c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_online_file_screenshot_widget::c_fetch_async, class c_synchronized_int32*>, class c_synchronized_int32*>::c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_online_file_screenshot_widget::c_fetch_async, class c_synchronized_int32*>, class c_synchronized_int32*>(struct s_async_indirect_function1<class c_online_file_screenshot_widget::c_fetch_async, class c_synchronized_int32*>, class c_synchronized_int32*);
-// public: static bool s_async_task_functions::submit<enum e_async_pending_bool, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_online_file_screenshot_widget::c_fetch_async, class c_synchronized_int32*>, class c_synchronized_int32*> >(class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_online_file_screenshot_widget::c_fetch_async, class c_synchronized_int32*>, class c_synchronized_int32*> const &, long, long, class c_async_task<enum e_async_pending_bool> *);
-// public: class c_online_file_screenshot_widget::c_fetch_async * c_opaque_data<class c_online_file_screenshot_widget::c_fetch_async, 16208, 16>::get(void);
-// public: static enum e_async_completion s_async_callback_context<enum e_async_pending_bool, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_online_file_screenshot_widget::c_fetch_async, class c_synchronized_int32*>, class c_synchronized_int32*> >::callback(void *);
-// public: s_async_callback_context<enum e_async_pending_bool, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_online_file_screenshot_widget::c_fetch_async, class c_synchronized_int32*>, class c_synchronized_int32*> >::s_async_callback_context<enum e_async_pending_bool, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_online_file_screenshot_widget::c_fetch_async, class c_synchronized_int32*>, class c_synchronized_int32*> >(class c_async_task<enum e_async_pending_bool> *, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_online_file_screenshot_widget::c_fetch_async, class c_synchronized_int32*>, class c_synchronized_int32*> const &);
-// struct s_async_task_id async_task_add<struct s_async_callback_context<enum e_async_pending_bool, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_online_file_screenshot_widget::c_fetch_async, class c_synchronized_int32*>, class c_synchronized_int32*> > >(long, struct s_async_callback_context<enum e_async_pending_bool, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_online_file_screenshot_widget::c_fetch_async, class c_synchronized_int32*>, class c_synchronized_int32*> > const *, long, enum e_async_completion (*)(void *), class c_async_completion_flag *);
-// public: enum e_async_pending_bool c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_online_file_screenshot_widget::c_fetch_async, class c_synchronized_int32*>, class c_synchronized_int32*>::operator()(void);
-// struct s_async_task_id async_task_add_ex<struct s_async_callback_context<enum e_async_pending_bool, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_online_file_screenshot_widget::c_fetch_async, class c_synchronized_int32*>, class c_synchronized_int32*> > >(long, struct s_async_callback_context<enum e_async_pending_bool, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_online_file_screenshot_widget::c_fetch_async, class c_synchronized_int32*>, class c_synchronized_int32*> > const *, long, enum e_async_completion (*)(void *), class c_async_completion_flag *, enum e_async_block_if_full);
-// public: enum e_async_pending_bool s_async_indirect_function1<class c_online_file_screenshot_widget::c_fetch_async, class c_synchronized_int32*>::operator()(class c_synchronized_int32*);
-// class c_cui_component * cui_component_create<class c_online_file_screenshot_widget>(void);
-// class c_cui_component * cui_component_clone<class c_online_file_screenshot_widget>(class c_cui_component const *);
-
-//public: c_online_file_screenshot_widget::c_fetch_async::c_decompress_state::c_decompress_state(unsigned char *, unsigned int, unsigned char *, unsigned int)
-//{
-//    mangled_ppc("??0c_decompress_state@c_fetch_async@c_online_file_screenshot_widget@@QAA@PAEI0I@Z");
-//};
-
-//public: c_online_file_screenshot_widget::c_fetch_async::c_decompress_state::~c_decompress_state(void)
-//{
-//    mangled_ppc("??1c_decompress_state@c_fetch_async@c_online_file_screenshot_widget@@QAA@XZ");
-//};
-
-//public: enum e_async_pending_bool c_online_file_screenshot_widget::c_fetch_async::c_decompress_state::update(struct s_file_reference *, struct s_file_reference *, class c_synchronized_int32*)
-//{
-//    mangled_ppc("?update@c_decompress_state@c_fetch_async@c_online_file_screenshot_widget@@QAA?AW4e_async_pending_bool@@PAUs_file_reference@@0PAVc_synchronized_int32@@@Z");
-//};
-
-//public: static bool c_online_file_screenshot_widget::c_fetch_async::submit(class c_online_file_screenshot_widget::c_fetch_async *, class c_synchronized_int32*, class c_async_task<enum e_async_pending_bool> *)
-//{
-//    mangled_ppc("?submit@c_fetch_async@c_online_file_screenshot_widget@@SA_NPAV12@PAVc_synchronized_int32@@PAV?$c_async_task@W4e_async_pending_bool@@@@@Z");
-//};
-
-//public: c_online_file_screenshot_widget::c_fetch_async::c_fetch_async(struct s_online_file_transfer_download_parameters const &, class c_custom_bitmap_key const &)
-//{
-//    mangled_ppc("??0c_fetch_async@c_online_file_screenshot_widget@@QAA@ABUs_online_file_transfer_download_parameters@@ABVc_custom_bitmap_key@@@Z");
-//};
-
-//public: enum e_async_pending_bool c_online_file_screenshot_widget::c_fetch_async::operator()(class c_synchronized_int32*)
-//{
-//    mangled_ppc("??Rc_fetch_async@c_online_file_screenshot_widget@@QAA?AW4e_async_pending_bool@@PAVc_synchronized_int32@@@Z");
-//};
-
-//public: class c_url_string const & c_online_file_transfer_download_with_queue_async::get_url(void) const
-//{
-//    mangled_ppc("?get_url@c_online_file_transfer_download_with_queue_async@@QBAABVc_url_string@@XZ");
-//};
-
-//public: void * c_online_file_screenshot_widget::c_fetch_async::c_decompress_state::`scalar deleting destructor'(unsigned int)
-//{
-//    mangled_ppc("??_Gc_decompress_state@c_fetch_async@c_online_file_screenshot_widget@@QAAPAXI@Z");
-//};
-
-//public: class c_enum<enum s_online_file_transfer_types::e_status, char, -1, 7, struct s_default_enum_string_resolver> c_online_file_screenshot_widget::c_fetch_async::get_transfer_status(void) const
-//{
-//    mangled_ppc("?get_transfer_status@c_fetch_async@c_online_file_screenshot_widget@@QBA?AV?$c_enum@W4e_status@s_online_file_transfer_types@@D$0?0$06Us_default_enum_string_resolver@@@@XZ");
-//};
-
-//private: void c_online_file_screenshot_widget::c_fetch_async::download(class c_synchronized_int32*)
-//{
-//    mangled_ppc("?download@c_fetch_async@c_online_file_screenshot_widget@@AAAXPAVc_synchronized_int32@@@Z");
-//};
-
-//public: float c_online_file_transfer_download_with_queue_async::get_progress(void) const
-//{
-//    mangled_ppc("?get_progress@c_online_file_transfer_download_with_queue_async@@QBAMXZ");
-//};
-
-//private: void c_online_file_screenshot_widget::c_fetch_async::switch_state(enum c_online_file_screenshot_widget::c_fetch_async::e_state)
-//{
-//    mangled_ppc("?switch_state@c_fetch_async@c_online_file_screenshot_widget@@AAAXW4e_state@12@@Z");
-//};
-
-//private: void c_online_file_screenshot_widget::c_fetch_async::decompress(class c_synchronized_int32*)
-//{
-//    mangled_ppc("?decompress@c_fetch_async@c_online_file_screenshot_widget@@AAAXPAVc_synchronized_int32@@@Z");
-//};
-
-//public: float c_online_file_screenshot_widget::c_fetch_async::c_decompress_state::get_progress(void) const
-//{
-//    mangled_ppc("?get_progress@c_decompress_state@c_fetch_async@c_online_file_screenshot_widget@@QBAMXZ");
-//};
-
-//private: void c_online_file_screenshot_widget::c_fetch_async::load(class c_synchronized_int32*)
-//{
-//    mangled_ppc("?load@c_fetch_async@c_online_file_screenshot_widget@@AAAXPAVc_synchronized_int32@@@Z");
-//};
-
-//public: class c_custom_bitmap_ptr & c_custom_bitmap_ptr::operator=(class c_custom_bitmap_ptr const &)
-//{
-//    mangled_ppc("??4c_custom_bitmap_ptr@@QAAAAV0@ABV0@@Z");
-//};
-
-//private: enum e_async_pending_bool c_online_file_screenshot_widget::c_fetch_async::delete_files(void)
-//{
-//    mangled_ppc("?delete_files@c_fetch_async@c_online_file_screenshot_widget@@AAA?AW4e_async_pending_bool@@XZ");
-//};
-
-//public: c_online_file_screenshot_widget::c_online_file_screenshot_widget(void)
-//{
-//    mangled_ppc("??0c_online_file_screenshot_widget@@QAA@XZ");
-//};
-
-//merged_84B17B50
-//{
-//    mangled_ppc("merged_84B17B50");
-//};
-
-//public: c_online_file_screenshot_widget::c_online_file_screenshot_widget(class c_online_file_screenshot_widget const &)
-//{
-//    mangled_ppc("??0c_online_file_screenshot_widget@@QAA@ABV0@@Z");
-//};
-
-//public: virtual c_online_file_screenshot_widget::~c_online_file_screenshot_widget(void)
-//{
-//    mangled_ppc("??1c_online_file_screenshot_widget@@UAA@XZ");
-//};
-
-//public: long c_online_file_screenshot_widget::get_transfer_progress(void) const
-//{
-//    mangled_ppc("?get_transfer_progress@c_online_file_screenshot_widget@@QBAJXZ");
-//};
-
-//public: float c_online_file_screenshot_widget::c_fetch_async::get_progress(void) const
-//{
-//    mangled_ppc("?get_progress@c_fetch_async@c_online_file_screenshot_widget@@QBAMXZ");
-//};
-
-//public: class c_enum<enum s_online_file_transfer_types::e_status, char, -1, 7, struct s_default_enum_string_resolver> c_online_file_screenshot_widget::get_transfer_status(void) const
-//{
-//    mangled_ppc("?get_transfer_status@c_online_file_screenshot_widget@@QBA?AV?$c_enum@W4e_status@s_online_file_transfer_types@@D$0?0$06Us_default_enum_string_resolver@@@@XZ");
-//};
-
-//protected: virtual void c_online_file_screenshot_widget::do_update(class c_cui_update_context *)
-//{
-//    mangled_ppc("?do_update@c_online_file_screenshot_widget@@MAAXPAVc_cui_update_context@@@Z");
-//};
-
-//public: class c_custom_bitmap_ptr const & c_online_file_screenshot_widget::c_fetch_async::get_bitmap(void) const
-//{
-//    mangled_ppc("?get_bitmap@c_fetch_async@c_online_file_screenshot_widget@@QBAABVc_custom_bitmap_ptr@@XZ");
-//};
-
-//public: class c_url_string const & c_online_file_screenshot_widget::c_fetch_async::get_url(void) const
-//{
-//    mangled_ppc("?get_url@c_fetch_async@c_online_file_screenshot_widget@@QBAABVc_url_string@@XZ");
-//};
-
-//public: unsigned __int64 c_online_file_details_pipe::get_xuid(void) const
-//{
-//    mangled_ppc("?get_xuid@c_online_file_details_pipe@@QBA_KXZ");
-//};
-
-//public: unsigned __int64 c_online_file_details_pipe::get_share_id(void) const
-//{
-//    mangled_ppc("?get_share_id@c_online_file_details_pipe@@QBA_KXZ");
-//};
-
-//public: unsigned __int64 c_online_file_details_pipe::get_file_id(void) const
-//{
-//    mangled_ppc("?get_file_id@c_online_file_details_pipe@@QBA_KXZ");
-//};
-
-//public: c_typed_opaque_data<class c_online_file_screenshot_widget::c_fetch_async, 16208, 16>::c_typed_opaque_data<class c_online_file_screenshot_widget::c_fetch_async, 16208, 16>(void)
-//{
-//    mangled_ppc("??0?$c_typed_opaque_data@Vc_fetch_async@c_online_file_screenshot_widget@@$0DPFA@$0BA@@@QAA@XZ");
-//};
-
-//public: c_typed_opaque_data<class c_online_file_screenshot_widget::c_fetch_async, 16208, 16>::~c_typed_opaque_data<class c_online_file_screenshot_widget::c_fetch_async, 16208, 16>(void)
-//{
-//    mangled_ppc("??1?$c_typed_opaque_data@Vc_fetch_async@c_online_file_screenshot_widget@@$0DPFA@$0BA@@@QAA@XZ");
-//};
-
-//public: void c_typed_opaque_data<class c_online_file_screenshot_widget::c_fetch_async, 16208, 16>::destruct(void)
-//{
-//    mangled_ppc("?destruct@?$c_typed_opaque_data@Vc_fetch_async@c_online_file_screenshot_widget@@$0DPFA@$0BA@@@QAAXXZ");
-//};
-
-//public: class c_online_file_screenshot_widget::c_fetch_async * c_typed_opaque_data<class c_online_file_screenshot_widget::c_fetch_async, 16208, 16>::get(void)
-//{
-//    mangled_ppc("?get@?$c_typed_opaque_data@Vc_fetch_async@c_online_file_screenshot_widget@@$0DPFA@$0BA@@@QAAPAVc_fetch_async@c_online_file_screenshot_widget@@XZ");
-//};
-
-//public: class c_online_file_screenshot_widget::c_fetch_async const * c_typed_opaque_data<class c_online_file_screenshot_widget::c_fetch_async, 16208, 16>::get_const(void) const
-//{
-//    mangled_ppc("?get_const@?$c_typed_opaque_data@Vc_fetch_async@c_online_file_screenshot_widget@@$0DPFA@$0BA@@@QBAPBVc_fetch_async@c_online_file_screenshot_widget@@XZ");
-//};
-
-//public: static class c_cui_object_property_table * c_cui_class_property_table<class c_online_file_screenshot_widget>::get_instance(void)
-//{
-//    mangled_ppc("?get_instance@?$c_cui_class_property_table@Vc_online_file_screenshot_widget@@@@SAPAVc_cui_object_property_table@@XZ");
-//};
-
-//public: void * c_online_file_screenshot_widget::c_fetch_async::`scalar deleting destructor'(unsigned int)
-//{
-//    mangled_ppc("??_Gc_fetch_async@c_online_file_screenshot_widget@@QAAPAXI@Z");
-//};
-
-//public: c_online_file_screenshot_widget::c_fetch_async::~c_fetch_async(void)
-//{
-//    mangled_ppc("??1c_fetch_async@c_online_file_screenshot_widget@@QAA@XZ");
-//};
-
-//public: class c_online_file_transfer_download_with_queue_async * c_opaque_data<class c_online_file_transfer_download_with_queue_async, 4424, 8>::get(void)
-//{
-//    mangled_ppc("?get@?$c_opaque_data@Vc_online_file_transfer_download_with_queue_async@@$0BBEI@$07@@QAAPAVc_online_file_transfer_download_with_queue_async@@XZ");
-//};
-
-//public: class c_online_file_screenshot_widget::c_fetch_async::c_decompress_state * c_opaque_data<class c_online_file_screenshot_widget::c_fetch_async::c_decompress_state, 4244, 4>::get(void)
-//{
-//    mangled_ppc("?get@?$c_opaque_data@Vc_decompress_state@c_fetch_async@c_online_file_screenshot_widget@@$0BAJE@$03@@QAAPAVc_decompress_state@c_fetch_async@c_online_file_screenshot_widget@@XZ");
-//};
-
-//??$cui_get_scalar_property_by_return_value@Vc_online_file_screenshot_widget@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?get_controller_index@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_online_file_screenshot_widget@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?get_controller_index@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver> c_online_file_screenshot_widget::get_controller_index(void) const
-//{
-//    mangled_ppc("?get_controller_index@c_online_file_screenshot_widget@@QBA?AV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@XZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_online_file_screenshot_widget, class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>, void & (c_online_file_screenshot_widget::set_controller_index::*)(class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_online_file_screenshot_widget@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?set_controller_index@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_online_file_screenshot_widget::set_controller_index(class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>)
-//{
-//    mangled_ppc("?set_controller_index@c_online_file_screenshot_widget@@QAAXV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_online_file_screenshot_widget, class c_file_manager_listing_component *, class c_file_manager_listing_component *& (c_online_file_screenshot_widget::get_file_manager_listing::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_online_file_screenshot_widget@@PAVc_file_manager_listing_component@@$1?get_file_manager_listing@1@QBAPAV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_file_manager_listing_component * c_online_file_screenshot_widget::get_file_manager_listing(void) const
-//{
-//    mangled_ppc("?get_file_manager_listing@c_online_file_screenshot_widget@@QBAPAVc_file_manager_listing_component@@XZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_online_file_screenshot_widget, class c_file_manager_listing_component *, void & (c_online_file_screenshot_widget::set_file_manager_listing::*)(class c_file_manager_listing_component *)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_online_file_screenshot_widget@@PAVc_file_manager_listing_component@@$1?set_file_manager_listing@1@QAAXPAV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_online_file_screenshot_widget::set_file_manager_listing(class c_file_manager_listing_component *)
-//{
-//    mangled_ppc("?set_file_manager_listing@c_online_file_screenshot_widget@@QAAXPAVc_file_manager_listing_component@@@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_online_file_screenshot_widget, long, long & (c_online_file_screenshot_widget::get_file_manager_listing_item_index::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_online_file_screenshot_widget@@J$1?get_file_manager_listing_item_index@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: long c_online_file_screenshot_widget::get_file_manager_listing_item_index(void) const
-//{
-//    mangled_ppc("?get_file_manager_listing_item_index@c_online_file_screenshot_widget@@QBAJXZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_online_file_screenshot_widget, long, void & (c_online_file_screenshot_widget::set_file_manager_listing_item_index::*)(long)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_online_file_screenshot_widget@@J$1?set_file_manager_listing_item_index@1@QAAXJ@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_online_file_screenshot_widget::set_file_manager_listing_item_index(long)
-//{
-//    mangled_ppc("?set_file_manager_listing_item_index@c_online_file_screenshot_widget@@QAAXJ@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_online_file_screenshot_widget, class c_online_file_details_pipe_component *, class c_online_file_details_pipe_component *& (c_online_file_screenshot_widget::get_file_details_pipe::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_online_file_screenshot_widget@@PAVc_online_file_details_pipe_component@@$1?get_file_details_pipe@1@QBAPAV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_online_file_details_pipe_component * c_online_file_screenshot_widget::get_file_details_pipe(void) const
-//{
-//    mangled_ppc("?get_file_details_pipe@c_online_file_screenshot_widget@@QBAPAVc_online_file_details_pipe_component@@XZ");
-//};
-
-//void cui_property_value_set(struct s_cui_property_value *, class c_online_file_details_pipe_component *)
-//{
-//    mangled_ppc("?cui_property_value_set@@YAXPAUs_cui_property_value@@PAVc_online_file_details_pipe_component@@@Z");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_online_file_screenshot_widget, class c_online_file_details_pipe_component *, void & (c_online_file_screenshot_widget::set_file_details_pipe::*)(class c_online_file_details_pipe_component *)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_online_file_screenshot_widget@@PAVc_online_file_details_pipe_component@@$1?set_file_details_pipe@1@QAAXPAV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_online_file_screenshot_widget::set_file_details_pipe(class c_online_file_details_pipe_component *)
-//{
-//    mangled_ppc("?set_file_details_pipe@c_online_file_screenshot_widget@@QAAXPAVc_online_file_details_pipe_component@@@Z");
-//};
-
-//bool cui_property_value_get(struct s_cui_property_value const *, class c_online_file_details_pipe_component **)
-//{
-//    mangled_ppc("?cui_property_value_get@@YA_NPBUs_cui_property_value@@PAPAVc_online_file_details_pipe_component@@@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_online_file_screenshot_widget, bool, bool & (c_online_file_screenshot_widget::is_busy::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_online_file_screenshot_widget@@_N$1?is_busy@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_online_file_screenshot_widget::is_busy(void) const
-//{
-//    mangled_ppc("?is_busy@c_online_file_screenshot_widget@@QBA_NXZ");
-//};
-
-//??$cui_get_scalar_property_by_return_value@Vc_online_file_screenshot_widget@@V?$c_enum@W4e_status@s_online_file_transfer_types@@D$0?0$06Us_default_enum_string_resolver@@@@$1?get_transfer_status@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_online_file_screenshot_widget@@V?$c_enum@W4e_status@s_online_file_transfer_types@@D$0?0$06Us_default_enum_string_resolver@@@@$1?get_transfer_status@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_online_file_screenshot_widget, long, long & (c_online_file_screenshot_widget::get_transfer_progress::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_online_file_screenshot_widget@@J$1?get_transfer_progress@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_online_file_screenshot_widget::c_fetch_async, class c_synchronized_int32*>, class c_synchronized_int32*> async_function_make<class c_online_file_screenshot_widget::c_fetch_async, class c_synchronized_int32*>(class c_online_file_screenshot_widget::c_fetch_async *, class c_synchronized_int32*)
-//{
-//    mangled_ppc("??$async_function_make@Vc_fetch_async@c_online_file_screenshot_widget@@PAVc_synchronized_int32@@@@YA?AV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_fetch_async@c_online_file_screenshot_widget@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@PAVc_fetch_async@c_online_file_screenshot_widget@@PAVc_synchronized_int32@@@Z");
-//};
-
-//bool async_function_submit<enum e_async_pending_bool, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_online_file_screenshot_widget::c_fetch_async, class c_synchronized_int32*>, class c_synchronized_int32*> >(class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_online_file_screenshot_widget::c_fetch_async, class c_synchronized_int32*>, class c_synchronized_int32*> const &, long, long, class c_async_task<enum e_async_pending_bool> *)
-//{
-//    mangled_ppc("??$async_function_submit@W4e_async_pending_bool@@V?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_fetch_async@c_online_file_screenshot_widget@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@YA_NABV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_fetch_async@c_online_file_screenshot_widget@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@JJPAV?$c_async_task@W4e_async_pending_bool@@@@@Z");
-//};
-
-//public: class c_online_file_screenshot_widget::c_fetch_async * c_typed_opaque_data<class c_online_file_screenshot_widget::c_fetch_async, 16208, 16>::construct<struct s_online_file_transfer_download_parameters, class c_custom_bitmap_key>(struct s_online_file_transfer_download_parameters, class c_custom_bitmap_key)
-//{
-//    mangled_ppc("??$construct@Us_online_file_transfer_download_parameters@@Vc_custom_bitmap_key@@@?$c_typed_opaque_data@Vc_fetch_async@c_online_file_screenshot_widget@@$0DPFA@$0BA@@@QAAPAVc_fetch_async@c_online_file_screenshot_widget@@Us_online_file_transfer_download_parameters@@Vc_custom_bitmap_key@@@Z");
-//};
-
-//public: s_async_indirect_function1<class c_online_file_screenshot_widget::c_fetch_async, class c_synchronized_int32*>::s_async_indirect_function1<class c_online_file_screenshot_widget::c_fetch_async, class c_synchronized_int32*>(class c_online_file_screenshot_widget::c_fetch_async *)
-//{
-//    mangled_ppc("??0?$s_async_indirect_function1@Vc_fetch_async@c_online_file_screenshot_widget@@PAVc_synchronized_int32@@@@QAA@PAVc_fetch_async@c_online_file_screenshot_widget@@@Z");
-//};
-
-//public: c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_online_file_screenshot_widget::c_fetch_async, class c_synchronized_int32*>, class c_synchronized_int32*>::c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_online_file_screenshot_widget::c_fetch_async, class c_synchronized_int32*>, class c_synchronized_int32*>(struct s_async_indirect_function1<class c_online_file_screenshot_widget::c_fetch_async, class c_synchronized_int32*>, class c_synchronized_int32*)
-//{
-//    mangled_ppc("??0?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_fetch_async@c_online_file_screenshot_widget@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@QAA@U?$s_async_indirect_function1@Vc_fetch_async@c_online_file_screenshot_widget@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@Z");
-//};
-
-//public: static bool s_async_task_functions::submit<enum e_async_pending_bool, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_online_file_screenshot_widget::c_fetch_async, class c_synchronized_int32*>, class c_synchronized_int32*> >(class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_online_file_screenshot_widget::c_fetch_async, class c_synchronized_int32*>, class c_synchronized_int32*> const &, long, long, class c_async_task<enum e_async_pending_bool> *)
-//{
-//    mangled_ppc("??$submit@W4e_async_pending_bool@@V?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_fetch_async@c_online_file_screenshot_widget@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@s_async_task_functions@@SA_NABV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_fetch_async@c_online_file_screenshot_widget@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@JJPAV?$c_async_task@W4e_async_pending_bool@@@@@Z");
-//};
-
-//public: class c_online_file_screenshot_widget::c_fetch_async * c_opaque_data<class c_online_file_screenshot_widget::c_fetch_async, 16208, 16>::get(void)
-//{
-//    mangled_ppc("?get@?$c_opaque_data@Vc_fetch_async@c_online_file_screenshot_widget@@$0DPFA@$0BA@@@QAAPAVc_fetch_async@c_online_file_screenshot_widget@@XZ");
-//};
-
-//public: static enum e_async_completion s_async_callback_context<enum e_async_pending_bool, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_online_file_screenshot_widget::c_fetch_async, class c_synchronized_int32*>, class c_synchronized_int32*> >::callback(void *)
-//{
-//    mangled_ppc("?callback@?$s_async_callback_context@W4e_async_pending_bool@@V?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_fetch_async@c_online_file_screenshot_widget@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@SA?AW4e_async_completion@@PAX@Z");
-//};
-
-//public: s_async_callback_context<enum e_async_pending_bool, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_online_file_screenshot_widget::c_fetch_async, class c_synchronized_int32*>, class c_synchronized_int32*> >::s_async_callback_context<enum e_async_pending_bool, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_online_file_screenshot_widget::c_fetch_async, class c_synchronized_int32*>, class c_synchronized_int32*> >(class c_async_task<enum e_async_pending_bool> *, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_online_file_screenshot_widget::c_fetch_async, class c_synchronized_int32*>, class c_synchronized_int32*> const &)
-//{
-//    mangled_ppc("??0?$s_async_callback_context@W4e_async_pending_bool@@V?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_fetch_async@c_online_file_screenshot_widget@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@QAA@PAV?$c_async_task@W4e_async_pending_bool@@@@ABV?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_fetch_async@c_online_file_screenshot_widget@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@Z");
-//};
-
-//struct s_async_task_id async_task_add<struct s_async_callback_context<enum e_async_pending_bool, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_online_file_screenshot_widget::c_fetch_async, class c_synchronized_int32*>, class c_synchronized_int32*> > >(long, struct s_async_callback_context<enum e_async_pending_bool, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_online_file_screenshot_widget::c_fetch_async, class c_synchronized_int32*>, class c_synchronized_int32*> > const *, long, enum e_async_completion (*)(void *), class c_async_completion_flag *)
-//{
-//    mangled_ppc("??$async_task_add@U?$s_async_callback_context@W4e_async_pending_bool@@V?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_fetch_async@c_online_file_screenshot_widget@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@@@YA?AUs_async_task_id@@JPBU?$s_async_callback_context@W4e_async_pending_bool@@V?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_fetch_async@c_online_file_screenshot_widget@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@@Z");
-//};
-
-//public: enum e_async_pending_bool c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_online_file_screenshot_widget::c_fetch_async, class c_synchronized_int32*>, class c_synchronized_int32*>::operator()(void)
-//{
-//    mangled_ppc("??R?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_fetch_async@c_online_file_screenshot_widget@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@QAA?AW4e_async_pending_bool@@XZ");
-//};
-
-//struct s_async_task_id async_task_add_ex<struct s_async_callback_context<enum e_async_pending_bool, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_online_file_screenshot_widget::c_fetch_async, class c_synchronized_int32*>, class c_synchronized_int32*> > >(long, struct s_async_callback_context<enum e_async_pending_bool, class c_async_function1<enum e_async_pending_bool, struct s_async_indirect_function1<class c_online_file_screenshot_widget::c_fetch_async, class c_synchronized_int32*>, class c_synchronized_int32*> > const *, long, enum e_async_completion (*)(void *), class c_async_completion_flag *, enum e_async_block_if_full)
-//{
-//    mangled_ppc("??$async_task_add_ex@U?$s_async_callback_context@W4e_async_pending_bool@@V?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_fetch_async@c_online_file_screenshot_widget@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@@@YA?AUs_async_task_id@@JPBU?$s_async_callback_context@W4e_async_pending_bool@@V?$c_async_function1@W4e_async_pending_bool@@U?$s_async_indirect_function1@Vc_fetch_async@c_online_file_screenshot_widget@@PAVc_synchronized_int32@@@@PAVc_synchronized_int32@@@@@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@W4e_async_block_if_full@@@Z");
-//};
-
-//public: enum e_async_pending_bool s_async_indirect_function1<class c_online_file_screenshot_widget::c_fetch_async, class c_synchronized_int32*>::operator()(class c_synchronized_int32*)
-//{
-//    mangled_ppc("??R?$s_async_indirect_function1@Vc_fetch_async@c_online_file_screenshot_widget@@PAVc_synchronized_int32@@@@QAA?AW4e_async_pending_bool@@PAVc_synchronized_int32@@@Z");
-//};
-
-//class c_cui_component * cui_component_create<class c_online_file_screenshot_widget>(void)
-//{
-//    mangled_ppc("??$cui_component_create@Vc_online_file_screenshot_widget@@@@YAPAVc_cui_component@@XZ");
-//};
-
-//class c_cui_component * cui_component_clone<class c_online_file_screenshot_widget>(class c_cui_component const *)
-//{
-//    mangled_ppc("??$cui_component_clone@Vc_online_file_screenshot_widget@@@@YAPAVc_cui_component@@PBV0@@Z");
-//};
-
+void c_online_file_screenshot_widget::do_update(c_cui_update_context * update_context)
+{
+    if (get_mode() == _cui_component_mode_running)
+    {
+        s_online_file_metadata const * listing_metadata = NULL;
+        c_online_file_details_pipe * details = NULL;
+        unsigned __int64 xuid = 0;
+        unsigned __int64 modification_author_xuid = 0;
+        unsigned __int64 share_id = 0;
+        unsigned __int64 id = 0;
+
+        long item_index = (m_file_manager_listing != NULL)
+            ? m_file_manager_listing->relative_index_to_absolute_index(m_file_manager_listing_item_index)
+            : NONE;
+
+        if (m_file_manager_listing != NULL
+            && m_file_manager_listing->is_valid_absolute_index(item_index)
+            && (listing_metadata = m_file_manager_listing->get_item_metadata(item_index)) != NULL)
+        {
+            file_manager_listing_get_xuid_and_share_id(m_file_manager_listing, &xuid, &share_id);
+            modification_author_xuid = listing_metadata->modification_history.author_xuid;
+            id = listing_metadata->general.unique_id;
+        }
+        else if (m_file_details_pipe != NULL)
+        {
+            details = m_file_details_pipe->get_pipe();
+            if (details != NULL)
+            {
+                xuid = details->get_xuid();
+                modification_author_xuid = details->get_modification_author_xuid();
+                share_id = details->get_share_id();
+                id = details->get_file_id();
+            }
+        }
+
+        if (id != m_id)
+        {
+            set_bitmap(c_custom_bitmap_ptr());
+            m_id = id;
+            m_needs_load = (m_id != 0) && (m_controller_index >= 0 && m_controller_index < k_number_of_controllers);
+            if (m_needs_load && !online_user_get_content_created_by_xuid_allowed(m_controller_index, modification_author_xuid))
+            {
+                user_interface_error_manager_get()->post_error(k_screenshot_download_error_id, m_controller_index, false);
+                m_needs_load = false;
+            }
+            if (m_task.is_busy())
+            {
+                m_cancel.set(1);
+            }
+        }
+
+        if (!m_task.is_valid())
+        {
+            if (m_needs_load)
+            {
+                assert_tag_debug_untracked_jul_11_2011(514, m_id);
+                c_custom_bitmap_key key = get_key(id);
+                c_custom_bitmap_ptr bitmap(custom_bitmap_acquire(key));
+                if (bitmap)
+                {
+                    if (bitmap->is_ready())
+                    {
+                        set_bitmap(bitmap);
+                        m_needs_load = false;
+                    }
+                }
+                else
+                {
+                    s_online_file_transfer_download_parameters parameters(xuid, share_id, id, false);
+                    m_fetch_async.construct(parameters, key);
+                    if (c_fetch_async::submit(m_fetch_async.get(), &m_cancel, &m_task))
+                    {
+                        generate_event(
+                            _event_message,
+                            "cui:online_file_screenshot_widget: fetching screenshot(xuid: %016I64x, share: %016I64x, id: %016I64x)",
+                            xuid,
+                            share_id,
+                            id);
+                    }
+                    else
+                    {
+                        m_fetch_async.destruct();
+                        generate_event(
+                            _event_error,
+                            "cui:online_file_screenshot_widget: failed to submit fetch task(xuid: %016I64x, share: %016I64x, id: %016I64x)",
+                            xuid,
+                            share_id,
+                            id);
+                    }
+                }
+            }
+        }
+        else if (m_task.is_complete())
+        {
+            c_fetch_async const * fetch_async = m_fetch_async.get_const();
+            if (m_cancel.peek() == 0)
+            {
+                if (m_task.get_result() != _async_pending_bool_false)
+                {
+                    set_bitmap(fetch_async->get_bitmap());
+                    generate_event(
+                        _event_message,
+                        "cui:online_file_screenshot_widget: fetch successful from %s",
+                        fetch_async->get_url().get_string());
+                }
+                else
+                {
+                    generate_event(
+                        _event_error,
+                        "cui:online_file_screenshot_widget: fetch failed from %s",
+                        fetch_async->get_url().get_string());
+                }
+                m_needs_load = false;
+            }
+            else
+            {
+                generate_event(
+                    _event_error,
+                    "cui:online_file_screenshot_widget: canceled fetch from %s",
+                    fetch_async->get_url().get_string());
+            }
+            m_task.reset();
+            m_fetch_async.destruct();
+        }
+    }
+
+    c_custom_bitmap_widget::do_update(update_context);
+}
+
+#pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")

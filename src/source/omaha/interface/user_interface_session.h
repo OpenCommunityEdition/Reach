@@ -139,6 +139,17 @@ extern e_network_session_class user_interface_squad_get_session_class(void);
 extern bool user_interface_squad_get_closed(void);
 extern e_squad_join_permission user_interface_squad_get_join_permission(void);
 
+extern s_player_identifier const * user_interface_interactive_session_get_player_identifier(s_user_interface_session_player_index const * player_index);
+extern bool user_interface_interactive_session_get_player_index(s_player_identifier const * player_identifier, s_user_interface_session_player_index * out_player_index);
+extern float user_interface_interactive_session_get_player_netdebug_rating(s_user_interface_session_player_index const * player_index);
+extern long user_interface_interactive_session_get_machine_index(s_user_interface_session_player_index const * player_index);
+extern bool user_interface_interactive_session_is_local_player(s_user_interface_session_player_index const * player_index);
+extern e_controller_index user_interface_interactive_session_get_controller_index(s_user_interface_session_player_index const * player_index);
+
+struct s_network_session_status_data;
+extern bool user_interface_available_squad_is_local_box(long available_squad_index);
+extern bool user_interface_remote_squad_contains_local_peer(s_network_session_status_data const * status_data);
+
 /* ---------- globals */
 
 /* ---------- public code */

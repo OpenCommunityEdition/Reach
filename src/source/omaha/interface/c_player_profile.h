@@ -33,6 +33,7 @@ enum e_new_user_experience
 enum e_player_color_index;
 enum e_button_presets;
 enum e_joystick_presets;
+enum e_gamepad_button;
 enum e_look_sensitivity;
 enum e_campaign_game_mode;
 enum e_campaign_difficulty_level;
@@ -176,6 +177,25 @@ public:
     void set_custom_button(c_enum<e_button_action, char, 0, 10> action, c_enum<e_remappable_button, char, _remappable_button_0, k_number_of_remappable_buttons> button, bool mark_dirty);
     e_button_remapping_failure_reason get_first_button_remapping_failure_reason(void) const;
     bool is_button_remapping_valid(void) const;
+    e_camera_panning get_camera_panning(void) const;
+    e_camera_flying_movement get_camera_flying_movement(void) const;
+    e_camera_look_sensitivity get_camera_look_sensitivity(void) const;
+    e_camera_flying_thrust get_camera_flying_thrust(void) const;
+    wchar_t const * get_service_tag_validated(void) const;
+    e_voice_mute_setting get_voice_mute_setting(void) const;
+    e_voice_output_setting get_voice_output_setting(void) const;
+    e_voice_matchmaking_setting get_voice_matchmaking_setting(void) const;
+    bool get_guide_voice_muted(void) const;
+    e_subtitle_setting get_subtitle_setting(void) const;
+    e_display_brightness get_display_brightness(void) const;
+    c_enum<e_remappable_button, char, _remappable_button_0, k_number_of_remappable_buttons> get_custom_button(c_enum<e_button_action, char, 0, 10> action) const;
+    c_enum<e_gamepad_button, unsigned char, 0, 25> get_actual_button(c_enum<e_button_action, char, 0, 36> action) const;
+    bool is_button_remapping_failure_reason_multiple_actions_mapped_to_the_same_button(void) const;
+    bool is_button_remapping_failure_reason_fire_weapon_not_on_trigger(void) const;
+    bool is_button_remapping_failure_reason_reload_on_trigger(void) const;
+    bool is_button_remapping_failure_reason_action_outside_remappable_button_range(void) const;
+    c_enum<e_button_action, char, 0, 10> get_custom_action(c_enum<e_remappable_button, char, _remappable_button_0, k_number_of_remappable_buttons> button) const;
+    c_enum<e_button_action, char, 0, 36> get_first_actual_action(c_enum<e_gamepad_button, unsigned char, 0, 25> button) const;
 
 
 private:

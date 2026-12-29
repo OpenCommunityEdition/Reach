@@ -2,1311 +2,1549 @@
 
 #include "omaha\interface\components\pgcr_campaign_list_data_reader_component.h"
 
+#include "core\corelib\cseries\cseries_asserts.h"
+#include "interfacelib\cui_global_enum_tables.h"
+#include "omaha\cseries\cseries.h"
+#include "omaha\game\game_results.h"
+#include "omaha\game\game_variant.h"
+#include "omaha\game\player_control.h"
+#include "omaha\interface\cui\cui_component_description.h"
+#include "omaha\interface\cui\properties\cui_argb_color_property.h"
+#include "omaha\interface\cui\properties\cui_bool_property.h"
+#include "omaha\interface\cui\properties\cui_component_ptr_property.h"
+#include "omaha\interface\cui\properties\cui_const_wchar_ptr_property.h"
+#include "omaha\interface\cui\properties\cui_long_property.h"
+#include "omaha\interface\cui\properties\cui_player_configuration_ptr_property.h"
+#include "omaha\interface\cui\properties\cui_player_identifier_property.h"
+#include "omaha\interface\cui\properties\cui_real_property.h"
+#include "omaha\interface\cui\properties\cui_string_id_property.h"
+#include "omaha\interface\user_interface_networking.h"
+#include "omaha\units\units.h"
+
+#pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+#undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface\\components\\pgcr_campaign_list_data_reader_component.cpp"
+
 /* ---------- constants */
+
+enum
+{
+    k_pgcr_campaign_list_data_reader_component_type_name = 0x001000E3,
+    k_pgcr_campaign_list_data_reader_component_category = 9,
+};
 
 /* ---------- definitions */
 
 /* ---------- prototypes */
 
+extern argb_color real_rgb_to_real_argb(rgb_color color);
+
 /* ---------- globals */
+
+static argb_color const k_default_tint_color = { 1.0f, 1.0f, 1.0f, 1.0f };
+
+static c_cui_long_property_enum_table::s_entry const g_pgcr_award_type_enum_entries[] =
+{
+    { c_pgcr_campaign_data_component::_pgcr_award_type_commendation, -1 },
+    { c_pgcr_campaign_data_component::_pgcr_award_type_medal, -1 },
+};
+
+static c_cui_long_property_enum_table g_pgcr_award_type_enum_table(
+    g_pgcr_award_type_enum_entries,
+    NUMBEROF(g_pgcr_award_type_enum_entries));
+
+static c_cui_long_property_enum_table::s_entry const g_pgcr_row_type_enum_entries[] =
+{
+    { c_pgcr_campaign_data_component::_pgcr_row_type_team, -1 },
+    { c_pgcr_campaign_data_component::_pgcr_row_type_player, -1 },
+    { c_pgcr_campaign_data_component::_pgcr_row_type_empty, -1 },
+};
+
+static c_cui_long_property_enum_table g_pgcr_row_type_enum_table(
+    g_pgcr_row_type_enum_entries,
+    NUMBEROF(g_pgcr_row_type_enum_entries));
+
+static s_cui_object_property_table_entry g_pgcr_campaign_list_data_reader_component_properties[] =
+{
+    {
+        { 0x000E01CB, _cui_property_type_component_ptr, 3, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_pgcr_campaign_list_data_reader_component,
+            c_cui_component *,
+            &c_pgcr_campaign_list_data_reader_component::get_data_component>,
+        cui_set_scalar_property_by_value<
+            c_pgcr_campaign_list_data_reader_component,
+            c_cui_component *,
+            &c_pgcr_campaign_list_data_reader_component::set_data_component>,
+    },
+    {
+        { 0x000E047D, _cui_property_type_long, 3, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_pgcr_campaign_list_data_reader_component,
+            long,
+            &c_pgcr_campaign_list_data_reader_component::get_page_index>,
+        cui_set_scalar_property_by_value<
+            c_pgcr_campaign_list_data_reader_component,
+            long,
+            &c_pgcr_campaign_list_data_reader_component::set_page_index>,
+    },
+    {
+        { 0x000E01ED, _cui_property_type_long, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_pgcr_campaign_list_data_reader_component,
+            long,
+            &c_pgcr_campaign_list_data_reader_component::get_display_page_index>,
+        0,
+    },
+    {
+        { 0x000E0550, _cui_property_type_long, 3, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_pgcr_campaign_list_data_reader_component,
+            long,
+            &c_pgcr_campaign_list_data_reader_component::get_row_index>,
+        cui_set_scalar_property_by_value<
+            c_pgcr_campaign_list_data_reader_component,
+            long,
+            &c_pgcr_campaign_list_data_reader_component::set_row_index>,
+    },
+    {
+        { 0x000E0262, _cui_property_type_long, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_pgcr_campaign_list_data_reader_component,
+            long,
+            &c_pgcr_campaign_list_data_reader_component::get_game_score>,
+        0,
+    },
+    {
+        { 0x000E025F, _cui_property_type_long, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_pgcr_campaign_list_data_reader_component,
+            long,
+            &c_pgcr_campaign_list_data_reader_component::get_game_par_score>,
+        0,
+    },
+    {
+        { 0x000E025D, _cui_property_type_long, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_pgcr_campaign_list_data_reader_component,
+            long,
+            &c_pgcr_campaign_list_data_reader_component::get_game_map_id>,
+        0,
+    },
+    {
+        { 0x000E03D0, _cui_property_type_const_wchar_ptr, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_pgcr_campaign_list_data_reader_component,
+            wchar_t const *,
+            &c_pgcr_campaign_list_data_reader_component::get_game_map_variant_name>,
+        0,
+    },
+    {
+        { 0x000E0284, _cui_property_type_const_wchar_ptr, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_pgcr_campaign_list_data_reader_component,
+            wchar_t const *,
+            &c_pgcr_campaign_list_data_reader_component::get_game_game_variant_name>,
+        0,
+    },
+    {
+        { 0x000E027D, _cui_property_type_const_wchar_ptr, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_pgcr_campaign_list_data_reader_component,
+            wchar_t const *,
+            &c_pgcr_campaign_list_data_reader_component::get_game_game_variant_description>,
+        0,
+    },
+    {
+        { 0x000E0273, _cui_property_type_long, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_pgcr_campaign_list_data_reader_component,
+            long,
+            &c_pgcr_campaign_list_data_reader_component::get_game_time>,
+        0,
+    },
+    {
+        { 0x000E0258, _cui_property_type_long, 2, &g_campaign_difficulty_level_enum_table },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_pgcr_campaign_list_data_reader_component,
+            c_enum<e_campaign_difficulty_level, char, -1, 4>,
+            &c_pgcr_campaign_list_data_reader_component::get_game_difficulty>,
+        0,
+    },
+    {
+        { 0x000E025C, _cui_property_type_bool, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_pgcr_campaign_list_data_reader_component,
+            bool,
+            &c_pgcr_campaign_list_data_reader_component::get_game_is_team_game>,
+        0,
+    },
+    {
+        { 0x000E0261, _cui_property_type_long, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_pgcr_campaign_list_data_reader_component,
+            long,
+            &c_pgcr_campaign_list_data_reader_component::get_game_round>,
+        0,
+    },
+    {
+        { 0x000E0263, _cui_property_type_long, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_pgcr_campaign_list_data_reader_component,
+            long,
+            &c_pgcr_campaign_list_data_reader_component::get_game_set>,
+        0,
+    },
+    {
+        { 0x000E0286, _cui_property_type_long, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_pgcr_campaign_list_data_reader_component,
+            long,
+            &c_pgcr_campaign_list_data_reader_component::get_game_wave>,
+        0,
+    },
+    {
+        { 0x000E0259, _cui_property_type_real, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_pgcr_campaign_list_data_reader_component,
+            float,
+            &c_pgcr_campaign_list_data_reader_component::get_game_difficulty_multiplier>,
+        0,
+    },
+    {
+        { 0x000E0274, _cui_property_type_real, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_pgcr_campaign_list_data_reader_component,
+            float,
+            &c_pgcr_campaign_list_data_reader_component::get_game_time_multiplier>,
+        0,
+    },
+    {
+        { 0x000E0264, _cui_property_type_real, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_pgcr_campaign_list_data_reader_component,
+            float,
+            &c_pgcr_campaign_list_data_reader_component::get_game_skull_multiplier>,
+        0,
+    },
+    {
+        { 0x000E05BA, _cui_property_type_long, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_pgcr_campaign_list_data_reader_component,
+            long,
+            &c_pgcr_campaign_list_data_reader_component::get_skull_count>,
+        0,
+    },
+    {
+        { 0x000E05BF, _cui_property_type_long, 2, &g_game_skull_enum_table },
+        cui_object_component_get_property_element_count<
+            c_pgcr_campaign_list_data_reader_component,
+            &c_pgcr_campaign_list_data_reader_component::get_skull_count>,
+        cui_get_array_property_element_by_return_value<
+            c_pgcr_campaign_list_data_reader_component,
+            c_enum<e_game_skulls, char, -1, 17>,
+            &c_pgcr_campaign_list_data_reader_component::get_skull_count,
+            &c_pgcr_campaign_list_data_reader_component::get_skull_type>,
+        0,
+    },
+    {
+        { 0x000E05BC, _cui_property_type_real, 2, 0 },
+        cui_object_component_get_property_element_count<
+            c_pgcr_campaign_list_data_reader_component,
+            &c_pgcr_campaign_list_data_reader_component::get_skull_count>,
+        cui_get_array_property_element_by_return_value<
+            c_pgcr_campaign_list_data_reader_component,
+            float,
+            &c_pgcr_campaign_list_data_reader_component::get_skull_count,
+            &c_pgcr_campaign_list_data_reader_component::get_skull_multiplier>,
+        0,
+    },
+    {
+        { 0x000E054F, _cui_property_type_long, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_pgcr_campaign_list_data_reader_component,
+            long,
+            &c_pgcr_campaign_list_data_reader_component::get_row_count>,
+        0,
+    },
+    {
+        { 0x000E0554, _cui_property_type_long, 2, &g_pgcr_row_type_enum_table },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_pgcr_campaign_list_data_reader_component,
+            c_enum<c_pgcr_campaign_data_component::e_pgcr_row_type, unsigned char, c_pgcr_campaign_data_component::_pgcr_row_type_team, c_pgcr_campaign_data_component::k_pgcr_row_type_count>,
+            &c_pgcr_campaign_list_data_reader_component::get_row_type>,
+        0,
+    },
+    {
+        { 0x000E0553, _cui_property_type_bool, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_pgcr_campaign_list_data_reader_component,
+            bool,
+            &c_pgcr_campaign_list_data_reader_component::get_row_is_team>,
+        0,
+    },
+    {
+        { 0x000E0552, _cui_property_type_bool, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_pgcr_campaign_list_data_reader_component,
+            bool,
+            &c_pgcr_campaign_list_data_reader_component::get_row_is_player>,
+        0,
+    },
+    {
+        { 0x000E0551, _cui_property_type_bool, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_pgcr_campaign_list_data_reader_component,
+            bool,
+            &c_pgcr_campaign_list_data_reader_component::get_row_is_empty>,
+        0,
+    },
+    {
+        { 0x000E0620, _cui_property_type_long, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_pgcr_campaign_list_data_reader_component,
+            long,
+            &c_pgcr_campaign_list_data_reader_component::get_team_count>,
+        0,
+    },
+    {
+        { 0x000E0622, _cui_property_type_long, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_pgcr_campaign_list_data_reader_component,
+            long,
+            &c_pgcr_campaign_list_data_reader_component::get_team_index>,
+        0,
+    },
+    {
+        { 0x000E0624, _cui_property_type_const_wchar_ptr, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_pgcr_campaign_list_data_reader_component,
+            wchar_t const *,
+            &c_pgcr_campaign_list_data_reader_component::get_team_name>,
+        0,
+    },
+    {
+        { 0x000E0627, _cui_property_type_long, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_pgcr_campaign_list_data_reader_component,
+            long,
+            &c_pgcr_campaign_list_data_reader_component::get_team_score>,
+        0,
+    },
+    {
+        { 0x000E0623, _cui_property_type_long, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_pgcr_campaign_list_data_reader_component,
+            long,
+            &c_pgcr_campaign_list_data_reader_component::get_team_deaths>,
+        0,
+    },
+    {
+        { 0x000E0621, _cui_property_type_long, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_pgcr_campaign_list_data_reader_component,
+            long,
+            &c_pgcr_campaign_list_data_reader_component::get_team_deaths>,
+        0,
+    },
+    {
+        { 0x000E04A2, _cui_property_type_long, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_pgcr_campaign_list_data_reader_component,
+            long,
+            &c_pgcr_campaign_list_data_reader_component::get_player_count>,
+        0,
+    },
+    {
+        { 0x000E04B6, _cui_property_type_long, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_pgcr_campaign_list_data_reader_component,
+            long,
+            &c_pgcr_campaign_list_data_reader_component::get_player_index>,
+        0,
+    },
+    {
+        { 0x000E049D, _cui_property_type_player_configuration_ptr, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_pgcr_campaign_list_data_reader_component,
+            s_player_configuration const *,
+            &c_pgcr_campaign_list_data_reader_component::get_player_configuration>,
+        0,
+    },
+    {
+        { 0x000E054A, _cui_property_type_long, 2, &g_ringspeak_bitmap_frame_enum_table },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_pgcr_campaign_list_data_reader_component,
+            c_enum<e_ringspeak_bitmap_frame, char, -1, 11>,
+            &c_pgcr_campaign_list_data_reader_component::get_player_ringspeak_bitmap_frame>,
+        0,
+    },
+    {
+        { 0x000E048F, _cui_property_type_long, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_pgcr_campaign_list_data_reader_component,
+            long,
+            &c_pgcr_campaign_list_data_reader_component::get_player_background_bitmap_frame>,
+        0,
+    },
+    {
+        { 0x000E04B4, _cui_property_type_player_identifier, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_pgcr_campaign_list_data_reader_component,
+            s_player_identifier,
+            &c_pgcr_campaign_list_data_reader_component::get_player_identifier>,
+        0,
+    },
+    {
+        { 0x000E04BD, _cui_property_type_bool, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_pgcr_campaign_list_data_reader_component,
+            bool,
+            &c_pgcr_campaign_list_data_reader_component::get_player_left_game>,
+        0,
+    },
+    {
+        { 0x000E04E0, _cui_property_type_long, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_pgcr_campaign_list_data_reader_component,
+            long,
+            &c_pgcr_campaign_list_data_reader_component::get_player_score>,
+        0,
+    },
+    {
+        { 0x000E04BC, _cui_property_type_long, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_pgcr_campaign_list_data_reader_component,
+            long,
+            &c_pgcr_campaign_list_data_reader_component::get_player_kills>,
+        0,
+    },
+    {
+        { 0x000E04A4, _cui_property_type_long, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_pgcr_campaign_list_data_reader_component,
+            long,
+            &c_pgcr_campaign_list_data_reader_component::get_player_deaths>,
+        0,
+    },
+    {
+        { 0x000E04BB, _cui_property_type_long, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_pgcr_campaign_list_data_reader_component,
+            long,
+            &c_pgcr_campaign_list_data_reader_component::get_player_kill_death_spread>,
+        0,
+    },
+    {
+        { 0x000E04EB, _cui_property_type_long, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_pgcr_campaign_list_data_reader_component,
+            long,
+            &c_pgcr_campaign_list_data_reader_component::get_player_spree>,
+        0,
+    },
+    {
+        { 0x000E04B3, _cui_property_type_long, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_pgcr_campaign_list_data_reader_component,
+            long,
+            &c_pgcr_campaign_list_data_reader_component::get_player_headshots>,
+        0,
+    },
+    {
+        { 0x000E04D2, _cui_property_type_long, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_pgcr_campaign_list_data_reader_component,
+            long,
+            &c_pgcr_campaign_list_data_reader_component::get_player_points_gained>,
+        0,
+    },
+    {
+        { 0x000E04D3, _cui_property_type_long, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_pgcr_campaign_list_data_reader_component,
+            long,
+            &c_pgcr_campaign_list_data_reader_component::get_player_points_lost>,
+        0,
+    },
+    {
+        { 0x000E0494, _cui_property_type_argb_color, 2, 0 },
+        0,
+        cui_get_scalar_property_by_out_pointer<
+            c_pgcr_campaign_list_data_reader_component,
+            argb_color,
+            &c_pgcr_campaign_list_data_reader_component::get_player_base_text_tint_color>,
+        0,
+    },
+    {
+        { 0x000E0493, _cui_property_type_argb_color, 2, 0 },
+        0,
+        cui_get_scalar_property_by_out_pointer<
+            c_pgcr_campaign_list_data_reader_component,
+            argb_color,
+            &c_pgcr_campaign_list_data_reader_component::get_player_base_bitmap_tint_color>,
+        0,
+    },
+    {
+        { 0x000E04F8, _cui_property_type_argb_color, 2, 0 },
+        0,
+        cui_get_scalar_property_by_out_pointer<
+            c_pgcr_campaign_list_data_reader_component,
+            argb_color,
+            &c_pgcr_campaign_list_data_reader_component::get_player_team_text_tint_color>,
+        0,
+    },
+    {
+        { 0x000E04F6, _cui_property_type_argb_color, 2, 0 },
+        0,
+        cui_get_scalar_property_by_out_pointer<
+            c_pgcr_campaign_list_data_reader_component,
+            argb_color,
+            &c_pgcr_campaign_list_data_reader_component::get_player_team_bitmap_tint_color>,
+        0,
+    },
+    {
+        { 0x000E04FA, _cui_property_type_argb_color, 2, 0 },
+        0,
+        cui_get_scalar_property_by_out_pointer<
+            c_pgcr_campaign_list_data_reader_component,
+            argb_color,
+            &c_pgcr_campaign_list_data_reader_component::get_player_text_tint_color>,
+        0,
+    },
+    {
+        { 0x000E0495, _cui_property_type_argb_color, 2, 0 },
+        0,
+        cui_get_scalar_property_by_out_pointer<
+            c_pgcr_campaign_list_data_reader_component,
+            argb_color,
+            &c_pgcr_campaign_list_data_reader_component::get_player_bitmap_tint_color>,
+        0,
+    },
+    {
+        { 0x000E04D6, _cui_property_type_argb_color, 2, 0 },
+        0,
+        cui_get_scalar_property_by_out_pointer<
+            c_pgcr_campaign_list_data_reader_component,
+            argb_color,
+            &c_pgcr_campaign_list_data_reader_component::get_player_primary_model_tint_color>,
+        0,
+    },
+    {
+        { 0x000E04E3, _cui_property_type_argb_color, 2, 0 },
+        0,
+        cui_get_scalar_property_by_out_pointer<
+            c_pgcr_campaign_list_data_reader_component,
+            argb_color,
+            &c_pgcr_campaign_list_data_reader_component::get_player_secondary_model_tint_color>,
+        0,
+    },
+    {
+        { 0x000E04F9, _cui_property_type_argb_color, 2, 0 },
+        0,
+        cui_get_scalar_property_by_out_pointer<
+            c_pgcr_campaign_list_data_reader_component,
+            argb_color,
+            &c_pgcr_campaign_list_data_reader_component::get_player_tertiary_model_tint_color>,
+        0,
+    },
+    {
+        { 0x000E04D7, _cui_property_type_argb_color, 2, 0 },
+        0,
+        cui_get_scalar_property_by_out_pointer<
+            c_pgcr_campaign_list_data_reader_component,
+            argb_color,
+            &c_pgcr_campaign_list_data_reader_component::get_player_quaternary_model_tint_color>,
+        0,
+    },
+    {
+        { 0x000E0042, _cui_property_type_string_id, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_pgcr_campaign_list_data_reader_component,
+            c_cui_string_id,
+            &c_pgcr_campaign_list_data_reader_component::get_best_kill_name>,
+        0,
+    },
+    {
+        { 0x000E0044, _cui_property_type_long, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_pgcr_campaign_list_data_reader_component,
+            long,
+            &c_pgcr_campaign_list_data_reader_component::get_best_kill_sprite_index>,
+        0,
+    },
+    {
+        { 0x000E0043, _cui_property_type_long, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_pgcr_campaign_list_data_reader_component,
+            long,
+            &c_pgcr_campaign_list_data_reader_component::get_best_kill_points>,
+        0,
+    },
+    {
+        { 0x000E0046, _cui_property_type_string_id, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_pgcr_campaign_list_data_reader_component,
+            c_cui_string_id,
+            &c_pgcr_campaign_list_data_reader_component::get_best_weapon_name>,
+        0,
+    },
+    {
+        { 0x000E0047, _cui_property_type_long, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_pgcr_campaign_list_data_reader_component,
+            long,
+            &c_pgcr_campaign_list_data_reader_component::get_best_weapon_sprite_index>,
+        0,
+    },
+    {
+        { 0x000E0045, _cui_property_type_long, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_pgcr_campaign_list_data_reader_component,
+            long,
+            &c_pgcr_campaign_list_data_reader_component::get_best_weapon_kills>,
+        0,
+    },
+    {
+        { 0x000E042A, _cui_property_type_long, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_pgcr_campaign_list_data_reader_component,
+            long,
+            &c_pgcr_campaign_list_data_reader_component::get_medal_count>,
+        0,
+    },
+    {
+        { 0x000E0431, _cui_property_type_long, 2, &g_pgcr_award_type_enum_table },
+        cui_object_component_get_property_element_count<
+            c_pgcr_campaign_list_data_reader_component,
+            &c_pgcr_campaign_list_data_reader_component::get_medal_count>,
+        cui_get_array_property_element_by_return_value<
+            c_pgcr_campaign_list_data_reader_component,
+            c_enum<c_pgcr_campaign_data_component::e_pgcr_award_type, unsigned char, c_pgcr_campaign_data_component::_pgcr_award_type_commendation, c_pgcr_campaign_data_component::k_pgcr_award_type_count>,
+            &c_pgcr_campaign_list_data_reader_component::get_medal_count,
+            &c_pgcr_campaign_list_data_reader_component::get_medal_type>,
+        0,
+    },
+    {
+        { 0x000E042D, _cui_property_type_bool, 2, 0 },
+        cui_object_component_get_property_element_count<
+            c_pgcr_campaign_list_data_reader_component,
+            &c_pgcr_campaign_list_data_reader_component::get_medal_count>,
+        cui_get_array_property_element_by_return_value<
+            c_pgcr_campaign_list_data_reader_component,
+            bool,
+            &c_pgcr_campaign_list_data_reader_component::get_medal_count,
+            &c_pgcr_campaign_list_data_reader_component::get_medal_is_commendation>,
+        0,
+    },
+    {
+        { 0x000E042E, _cui_property_type_bool, 2, 0 },
+        cui_object_component_get_property_element_count<
+            c_pgcr_campaign_list_data_reader_component,
+            &c_pgcr_campaign_list_data_reader_component::get_medal_count>,
+        cui_get_array_property_element_by_return_value<
+            c_pgcr_campaign_list_data_reader_component,
+            bool,
+            &c_pgcr_campaign_list_data_reader_component::get_medal_count,
+            &c_pgcr_campaign_list_data_reader_component::get_medal_is_medal>,
+        0,
+    },
+    {
+        { 0x000E042F, _cui_property_type_string_id, 2, 0 },
+        cui_object_component_get_property_element_count<
+            c_pgcr_campaign_list_data_reader_component,
+            &c_pgcr_campaign_list_data_reader_component::get_medal_count>,
+        cui_get_array_property_element_by_return_value<
+            c_pgcr_campaign_list_data_reader_component,
+            c_cui_string_id,
+            &c_pgcr_campaign_list_data_reader_component::get_medal_count,
+            &c_pgcr_campaign_list_data_reader_component::get_medal_name>,
+        0,
+    },
+    {
+        { 0x000E042B, _cui_property_type_string_id, 2, 0 },
+        cui_object_component_get_property_element_count<
+            c_pgcr_campaign_list_data_reader_component,
+            &c_pgcr_campaign_list_data_reader_component::get_medal_count>,
+        cui_get_array_property_element_by_return_value<
+            c_pgcr_campaign_list_data_reader_component,
+            c_cui_string_id,
+            &c_pgcr_campaign_list_data_reader_component::get_medal_count,
+            &c_pgcr_campaign_list_data_reader_component::get_medal_description>,
+        0,
+    },
+    {
+        { 0x000E0426, _cui_property_type_long, 2, 0 },
+        cui_object_component_get_property_element_count<
+            c_pgcr_campaign_list_data_reader_component,
+            &c_pgcr_campaign_list_data_reader_component::get_medal_count>,
+        cui_get_array_property_element_by_return_value<
+            c_pgcr_campaign_list_data_reader_component,
+            long,
+            &c_pgcr_campaign_list_data_reader_component::get_medal_count,
+            &c_pgcr_campaign_list_data_reader_component::get_medal_awarded_count>,
+        0,
+    },
+    {
+        { 0x000E0428, _cui_property_type_long, 2, &g_commendation_progression_level_enum_table },
+        cui_object_component_get_property_element_count<
+            c_pgcr_campaign_list_data_reader_component,
+            &c_pgcr_campaign_list_data_reader_component::get_medal_count>,
+        cui_get_array_property_element_by_return_value<
+            c_pgcr_campaign_list_data_reader_component,
+            c_enum<e_commendation_progression_level, char, -1, 7>,
+            &c_pgcr_campaign_list_data_reader_component::get_medal_count,
+            &c_pgcr_campaign_list_data_reader_component::get_medal_commendation_level>,
+        0,
+    },
+    {
+        { 0x000E0429, _cui_property_type_long, 2, 0 },
+        cui_object_component_get_property_element_count<
+            c_pgcr_campaign_list_data_reader_component,
+            &c_pgcr_campaign_list_data_reader_component::get_medal_count>,
+        cui_get_array_property_element_by_return_value<
+            c_pgcr_campaign_list_data_reader_component,
+            short,
+            &c_pgcr_campaign_list_data_reader_component::get_medal_count,
+            &c_pgcr_campaign_list_data_reader_component::get_medal_commendation_medal_sprite_index>,
+        0,
+    },
+    {
+        { 0x000E0427, _cui_property_type_long, 2, 0 },
+        cui_object_component_get_property_element_count<
+            c_pgcr_campaign_list_data_reader_component,
+            &c_pgcr_campaign_list_data_reader_component::get_medal_count>,
+        cui_get_array_property_element_by_return_value<
+            c_pgcr_campaign_list_data_reader_component,
+            short,
+            &c_pgcr_campaign_list_data_reader_component::get_medal_count,
+            &c_pgcr_campaign_list_data_reader_component::get_medal_commendation_game_type_sprite_index>,
+        0,
+    },
+    {
+        { 0x000E047C, _cui_property_type_long, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_pgcr_campaign_list_data_reader_component,
+            long,
+            &c_pgcr_campaign_list_data_reader_component::get_page_count>,
+        0,
+    },
+    {
+        { 0x000E047E, _cui_property_type_string_id, 2, 0 },
+        cui_object_component_get_property_element_count<
+            c_pgcr_campaign_list_data_reader_component,
+            &c_pgcr_campaign_list_data_reader_component::get_page_count>,
+        cui_get_array_property_element_by_return_value<
+            c_pgcr_campaign_list_data_reader_component,
+            c_cui_string_id,
+            &c_pgcr_campaign_list_data_reader_component::get_page_count,
+            &c_pgcr_campaign_list_data_reader_component::get_page_name>,
+        0,
+    },
+    {
+        { 0x000E00F8, _cui_property_type_long, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_pgcr_campaign_list_data_reader_component,
+            long,
+            &c_pgcr_campaign_list_data_reader_component::get_column_count>,
+        0,
+    },
+    {
+        { 0x000E00FA, _cui_property_type_string_id, 2, 0 },
+        cui_object_component_get_property_element_count<
+            c_pgcr_campaign_list_data_reader_component,
+            &c_pgcr_campaign_list_data_reader_component::get_column_count>,
+        cui_get_array_property_element_by_return_value<
+            c_pgcr_campaign_list_data_reader_component,
+            c_cui_string_id,
+            &c_pgcr_campaign_list_data_reader_component::get_column_count,
+            &c_pgcr_campaign_list_data_reader_component::get_column_name>,
+        0,
+    },
+    {
+        { 0x000E00FB, _cui_property_type_long, 2, 0 },
+        cui_object_component_get_property_element_count<
+            c_pgcr_campaign_list_data_reader_component,
+            &c_pgcr_campaign_list_data_reader_component::get_column_count>,
+        cui_get_array_property_element_by_return_value<
+            c_pgcr_campaign_list_data_reader_component,
+            long,
+            &c_pgcr_campaign_list_data_reader_component::get_column_count,
+            &c_pgcr_campaign_list_data_reader_component::get_column_sprite_index>,
+        0,
+    },
+    {
+        { 0x000E00F9, _cui_property_type_bool, 2, 0 },
+        cui_object_component_get_property_element_count<
+            c_pgcr_campaign_list_data_reader_component,
+            &c_pgcr_campaign_list_data_reader_component::get_column_count>,
+        cui_get_array_property_element_by_return_value<
+            c_pgcr_campaign_list_data_reader_component,
+            bool,
+            &c_pgcr_campaign_list_data_reader_component::get_column_count,
+            &c_pgcr_campaign_list_data_reader_component::get_column_is_player_column>,
+        0,
+    },
+    {
+        { 0x000E00FC, _cui_property_type_long, 2, 0 },
+        cui_object_component_get_property_element_count<
+            c_pgcr_campaign_list_data_reader_component,
+            &c_pgcr_campaign_list_data_reader_component::get_column_count>,
+        cui_get_array_property_element_by_return_value<
+            c_pgcr_campaign_list_data_reader_component,
+            long,
+            &c_pgcr_campaign_list_data_reader_component::get_column_count,
+            &c_pgcr_campaign_list_data_reader_component::get_column_stat>,
+        0,
+    },
+};
+
+s_cui_component_description const c_cui_class_component_description<c_pgcr_campaign_list_data_reader_component>::g_instance =
+{
+    const_cast<s_cui_component_description *>(c_cui_class_component_description<c_mixed_grid_list_data_base>::get()),
+    k_pgcr_campaign_list_data_reader_component_type_name,
+    k_pgcr_campaign_list_data_reader_component_category,
+    &cui_component_create<c_pgcr_campaign_list_data_reader_component>,
+    &cui_component_clone<c_pgcr_campaign_list_data_reader_component>,
+    &cui_component_destroy
+};
+
+c_cui_object_property_table c_cui_class_property_table<c_pgcr_campaign_list_data_reader_component>::g_instance(
+    g_pgcr_campaign_list_data_reader_component_properties,
+    NUMBEROF(g_pgcr_campaign_list_data_reader_component_properties));
 
 /* ---------- public code */
 
+c_pgcr_campaign_list_data_reader_component::c_pgcr_campaign_list_data_reader_component(void) :
+    c_mixed_grid_list_data_base(
+        c_cui_class_component_description<c_pgcr_campaign_list_data_reader_component>::get(),
+        c_cui_class_property_table<c_pgcr_campaign_list_data_reader_component>::get_instance()),
+    m_data_component(0),
+    m_page_index(NONE),
+    m_row_index(NONE)
+{
+}
+
+c_pgcr_campaign_list_data_reader_component::c_pgcr_campaign_list_data_reader_component(
+    c_pgcr_campaign_list_data_reader_component const & other) :
+    c_mixed_grid_list_data_base(other),
+    m_data_component(other.m_data_component),
+    m_page_index(other.m_page_index),
+    m_row_index(other.m_row_index)
+{
+}
+
+long c_pgcr_campaign_list_data_reader_component::get_element_selectable(long element_index) const
+{
+    return get_player_index(element_index) != NONE;
+}
+
+long c_pgcr_campaign_list_data_reader_component::get_element_width_units(long element_index) const
+{
+    return get_medal_is_commendation(element_index) ? 2 : 1;
+}
+
+c_cui_component * c_pgcr_campaign_list_data_reader_component::get_data_component(void) const
+{
+    return m_data_component;
+}
+
+void c_pgcr_campaign_list_data_reader_component::set_data_component(c_cui_component * component)
+{
+    m_data_component = cui_dynamic_cast<c_pgcr_campaign_data_component *>(component);
+}
+
+long c_pgcr_campaign_list_data_reader_component::get_page_index(void) const
+{
+    return m_page_index;
+}
+
+void c_pgcr_campaign_list_data_reader_component::set_page_index(long page_index)
+{
+    m_page_index = page_index;
+}
+
+long c_pgcr_campaign_list_data_reader_component::get_display_page_index(void) const
+{
+    return m_page_index + 1;
+}
+
+long c_pgcr_campaign_list_data_reader_component::get_row_index(void) const
+{
+    return m_row_index;
+}
+
+void c_pgcr_campaign_list_data_reader_component::set_row_index(long row_index)
+{
+    m_row_index = row_index;
+}
+
+long c_pgcr_campaign_list_data_reader_component::get_game_score(void) const
+{
+    c_pgcr_campaign_data_component::s_pgcr_game_details const * details = get_game_details_data();
+    return details ? details->score : 0;
+}
+
+long c_pgcr_campaign_list_data_reader_component::get_game_par_score(void) const
+{
+    c_pgcr_campaign_data_component::s_pgcr_game_details const * details = get_game_details_data();
+    return details ? details->par_score : 0;
+}
+
+long c_pgcr_campaign_list_data_reader_component::get_game_map_id(void) const
+{
+    c_pgcr_campaign_data_component::s_pgcr_game_details const * details = get_game_details_data();
+    return details ? details->map_id : NONE;
+}
+
+wchar_t const * c_pgcr_campaign_list_data_reader_component::get_game_map_variant_name(void) const
+{
+    c_pgcr_campaign_data_component::s_pgcr_game_details const * details = get_game_details_data();
+    return details ? details->map_variant_name : 0;
+}
+
+wchar_t const * c_pgcr_campaign_list_data_reader_component::get_game_game_variant_name(void) const
+{
+    wchar_t const * variant_name = 0;
+    c_game_results const * game_results = user_interface_networking_get_final_game_results();
+    if (game_results != 0)
+    {
+        variant_name = reinterpret_cast<c_game_variant const *>(game_results->game_variant_data)->get_active_variant()->get_name();
+    }
+    return variant_name;
+}
+
+wchar_t const * c_pgcr_campaign_list_data_reader_component::get_game_game_variant_description(void) const
+{
+    wchar_t const * variant_description = 0;
+    c_game_results const * game_results = user_interface_networking_get_final_game_results();
+    if (game_results != 0)
+    {
+        variant_description = reinterpret_cast<c_game_variant const *>(game_results->game_variant_data)->get_active_variant()->get_description();
+    }
+    return variant_description;
+}
+
+long c_pgcr_campaign_list_data_reader_component::get_game_time(void) const
+{
+    c_pgcr_campaign_data_component::s_pgcr_game_details const * details = get_game_details_data();
+    return details ? details->time : 0;
+}
+
+c_enum<e_campaign_difficulty_level, char, -1, 4> c_pgcr_campaign_list_data_reader_component::get_game_difficulty(void) const
+{
+    c_pgcr_campaign_data_component::s_pgcr_game_details const * details = get_game_details_data();
+    return details ? details->difficulty : static_cast<e_campaign_difficulty_level>(NONE);
+}
+
+bool c_pgcr_campaign_list_data_reader_component::get_game_is_team_game(void) const
+{
+    c_pgcr_campaign_data_component::s_pgcr_game_details const * details = get_game_details_data();
+    return details ? details->is_team_game : false;
+}
+
+long c_pgcr_campaign_list_data_reader_component::get_game_round(void) const
+{
+    c_pgcr_campaign_data_component::s_pgcr_game_details const * details = get_game_details_data();
+    return details ? details->round : 0;
+}
+
+long c_pgcr_campaign_list_data_reader_component::get_game_set(void) const
+{
+    c_pgcr_campaign_data_component::s_pgcr_game_details const * details = get_game_details_data();
+    return details ? details->set : 0;
+}
+
+long c_pgcr_campaign_list_data_reader_component::get_game_wave(void) const
+{
+    c_pgcr_campaign_data_component::s_pgcr_game_details const * details = get_game_details_data();
+    return details ? details->wave : 0;
+}
+
+float c_pgcr_campaign_list_data_reader_component::get_game_difficulty_multiplier(void) const
+{
+    c_pgcr_campaign_data_component::s_pgcr_game_details const * details = get_game_details_data();
+    return details ? details->difficulty_multiplier : 1.0f;
+}
+
+float c_pgcr_campaign_list_data_reader_component::get_game_time_multiplier(void) const
+{
+    c_pgcr_campaign_data_component::s_pgcr_game_details const * details = get_game_details_data();
+    return details ? details->time_multiplier : 1.0f;
+}
+
+float c_pgcr_campaign_list_data_reader_component::get_game_skull_multiplier(void) const
+{
+    c_pgcr_campaign_data_component::s_pgcr_game_details const * details = get_game_details_data();
+    return details ? details->skull_multiplier : 1.0f;
+}
+
+long c_pgcr_campaign_list_data_reader_component::get_skull_count(void) const
+{
+    c_pgcr_campaign_data_component::s_pgcr_game_details const * details = get_game_details_data();
+    return details ? details->skull_count : 0;
+}
+
+c_enum<e_game_skulls, char, -1, 17> c_pgcr_campaign_list_data_reader_component::get_skull_type(long skull_index) const
+{
+    c_pgcr_campaign_data_component::s_pgcr_game_details const * details = get_game_details_data();
+    return details ? details->skulls[skull_index].skull : static_cast<e_game_skulls>(NONE);
+}
+
+float c_pgcr_campaign_list_data_reader_component::get_skull_multiplier(long skull_index) const
+{
+    c_pgcr_campaign_data_component::s_pgcr_game_details const * details = get_game_details_data();
+    return details ? details->skulls[skull_index].multiplier : 0.0f;
+}
+
+long c_pgcr_campaign_list_data_reader_component::get_row_count(void) const
+{
+    long result;
+    if (m_data_component != 0 && get_mode() == _cui_component_mode_running)
+    {
+        result = m_data_component->get_row_count();
+    }
+    else
+    {
+        result = 0;
+    }
+    return result;
+}
+
+c_enum<c_pgcr_campaign_data_component::e_pgcr_row_type, unsigned char, c_pgcr_campaign_data_component::_pgcr_row_type_team, c_pgcr_campaign_data_component::k_pgcr_row_type_count> c_pgcr_campaign_list_data_reader_component::get_row_type(void) const
+{
+    c_pgcr_campaign_data_component::e_pgcr_row_type row_type;
+    if (get_row_is_team())
+    {
+        row_type = c_pgcr_campaign_data_component::_pgcr_row_type_team;
+    }
+    else
+    {
+        row_type = get_row_is_empty()
+            ? c_pgcr_campaign_data_component::_pgcr_row_type_empty
+            : c_pgcr_campaign_data_component::_pgcr_row_type_player;
+    }
+    return row_type;
+}
+
+bool c_pgcr_campaign_list_data_reader_component::get_row_is_team(void) const
+{
+    return get_player_index() == NONE;
+}
+
+bool c_pgcr_campaign_list_data_reader_component::get_row_is_player(void) const
+{
+    return get_player_index() != NONE && get_row_has_stats();
+}
+
+bool c_pgcr_campaign_list_data_reader_component::get_row_is_empty(void) const
+{
+    return get_player_index() != NONE && !get_row_has_stats();
+}
+
+bool c_pgcr_campaign_list_data_reader_component::get_row_has_stats(void) const
+{
+    c_pgcr_campaign_data_component::s_pgcr_page const * current_page = get_page_data();
+    long player_index = get_player_index();
+    return (current_page != 0 && player_index != NONE) ? current_page->has_stat[player_index] : false;
+}
+
+long c_pgcr_campaign_list_data_reader_component::get_team_count(void) const
+{
+    c_pgcr_campaign_data_component::s_pgcr_data const * data = get_pgcr_data();
+    return data ? data->team_count : 0;
+}
+
+long c_pgcr_campaign_list_data_reader_component::get_team_index(void) const
+{
+    return get_team_index(m_row_index);
+}
+
+long c_pgcr_campaign_list_data_reader_component::get_team_index(long row_index) const
+{
+    long result;
+    if (m_data_component != 0 && get_mode() == _cui_component_mode_running)
+    {
+        result = m_data_component->get_team_index(row_index);
+    }
+    else
+    {
+        result = NONE;
+    }
+    return result;
+}
+
+wchar_t const * c_pgcr_campaign_list_data_reader_component::get_team_name(void) const
+{
+    c_pgcr_campaign_data_component::s_pgcr_team const * team = get_team_data();
+    return team ? team->name.get_string() : 0;
+}
+
+long c_pgcr_campaign_list_data_reader_component::get_team_score(void) const
+{
+    c_pgcr_campaign_data_component::s_pgcr_team const * team = get_team_data();
+    return team ? team->score : 0;
+}
+
+long c_pgcr_campaign_list_data_reader_component::get_team_deaths(void) const
+{
+    c_pgcr_campaign_data_component::s_pgcr_team const * team = get_team_data();
+    return team ? team->deaths : 0;
+}
+
+long c_pgcr_campaign_list_data_reader_component::get_player_count(void) const
+{
+    c_pgcr_campaign_data_component::s_pgcr_data const * data = get_pgcr_data();
+    return data ? data->player_count : 0;
+}
+
+long c_pgcr_campaign_list_data_reader_component::get_player_index(void) const
+{
+    return get_player_index(m_row_index);
+}
+
+long c_pgcr_campaign_list_data_reader_component::get_player_index(long row_index) const
+{
+    long result;
+    if (m_data_component != 0 && get_mode() == _cui_component_mode_running)
+    {
+        result = m_data_component->get_player_index(row_index);
+    }
+    else
+    {
+        result = NONE;
+    }
+    return result;
+}
+
+s_player_configuration const * c_pgcr_campaign_list_data_reader_component::get_player_configuration(void) const
+{
+    c_pgcr_campaign_data_component::s_pgcr_player const * player = get_player_data();
+    return player ? player->configuration_ptr : 0;
+}
+
+c_enum<e_ringspeak_bitmap_frame, char, -1, 11> c_pgcr_campaign_list_data_reader_component::get_player_ringspeak_bitmap_frame(void) const
+{
+    c_pgcr_campaign_data_component::s_pgcr_player const * player = get_player_data();
+    return player ? player->ringspeak_frame : _ringspeak_bitmap_frame_none;
+}
+
+long c_pgcr_campaign_list_data_reader_component::get_player_background_bitmap_frame(void) const
+{
+    c_pgcr_campaign_data_component::s_pgcr_player const * player = get_player_data();
+    return player ? player->background_bitmap_frame : NONE;
+}
+
+s_player_identifier c_pgcr_campaign_list_data_reader_component::get_player_identifier(void) const
+{
+    c_pgcr_campaign_data_component::s_pgcr_player const * player = get_player_data();
+    return player ? player->identifier : s_player_identifier();
+}
+
+bool c_pgcr_campaign_list_data_reader_component::get_player_left_game(void) const
+{
+    c_pgcr_campaign_data_component::s_pgcr_player const * player = get_player_data();
+    return player ? player->left_game : false;
+}
+
+long c_pgcr_campaign_list_data_reader_component::get_player_score(void) const
+{
+    c_pgcr_campaign_data_component::s_pgcr_player const * player = get_player_data();
+    return player ? player->score : 0;
+}
+
+long c_pgcr_campaign_list_data_reader_component::get_player_kills(void) const
+{
+    c_pgcr_campaign_data_component::s_pgcr_player const * player = get_player_data();
+    return player ? player->kills : 0;
+}
+
+long c_pgcr_campaign_list_data_reader_component::get_player_deaths(void) const
+{
+    c_pgcr_campaign_data_component::s_pgcr_player const * player = get_player_data();
+    return player ? player->deaths : 0;
+}
+
+long c_pgcr_campaign_list_data_reader_component::get_player_kill_death_spread(void) const
+{
+    c_pgcr_campaign_data_component::s_pgcr_player const * player = get_player_data();
+    return player ? player->kill_death_spread : 0;
+}
+
+long c_pgcr_campaign_list_data_reader_component::get_player_spree(void) const
+{
+    c_pgcr_campaign_data_component::s_pgcr_player const * player = get_player_data();
+    return player ? player->spree : 0;
+}
+
+long c_pgcr_campaign_list_data_reader_component::get_player_headshots(void) const
+{
+    c_pgcr_campaign_data_component::s_pgcr_player const * player = get_player_data();
+    return player ? player->headshots : 0;
+}
+
+long c_pgcr_campaign_list_data_reader_component::get_player_points_gained(void) const
+{
+    c_pgcr_campaign_data_component::s_pgcr_player const * player = get_player_data();
+    return player ? player->points_gained : 0;
+}
+
+long c_pgcr_campaign_list_data_reader_component::get_player_points_lost(void) const
+{
+    c_pgcr_campaign_data_component::s_pgcr_player const * player = get_player_data();
+    return player ? player->points_lost : 0;
+}
+
+void c_pgcr_campaign_list_data_reader_component::get_player_base_text_tint_color(argb_color * out_tint_color) const
+{
+    c_pgcr_campaign_data_component::s_pgcr_player const * player = get_player_data();
+    assert_tag_debug_untracked_jul_11_2011(1210, out_tint_color);
+    *out_tint_color = player ? player->base_text_tint_color : k_default_tint_color;
+}
+
+void c_pgcr_campaign_list_data_reader_component::get_player_base_bitmap_tint_color(argb_color * out_tint_color) const
+{
+    c_pgcr_campaign_data_component::s_pgcr_player const * player = get_player_data();
+    assert_tag_debug_untracked_jul_11_2011(1219, out_tint_color);
+    *out_tint_color = player ? player->base_bitmap_tint_color : k_default_tint_color;
+}
+
+void c_pgcr_campaign_list_data_reader_component::get_player_team_text_tint_color(argb_color * out_tint_color) const
+{
+    c_pgcr_campaign_data_component::s_pgcr_player const * player = get_player_data();
+    assert_tag_debug_untracked_jul_11_2011(1228, out_tint_color);
+    *out_tint_color = player ? player->team_text_tint_color : k_default_tint_color;
+}
+
+void c_pgcr_campaign_list_data_reader_component::get_player_team_bitmap_tint_color(argb_color * out_tint_color) const
+{
+    c_pgcr_campaign_data_component::s_pgcr_player const * player = get_player_data();
+    assert_tag_debug_untracked_jul_11_2011(1237, out_tint_color);
+    *out_tint_color = player ? player->team_bitmap_tint_color : k_default_tint_color;
+}
+
+void c_pgcr_campaign_list_data_reader_component::get_player_text_tint_color(argb_color * out_tint_color) const
+{
+    c_pgcr_campaign_data_component::s_pgcr_game_details const * details = get_game_details_data();
+    if (details != 0 && details->is_team_game)
+    {
+        get_player_team_text_tint_color(out_tint_color);
+    }
+    else
+    {
+        get_player_base_text_tint_color(out_tint_color);
+    }
+}
+
+void c_pgcr_campaign_list_data_reader_component::get_player_bitmap_tint_color(argb_color * out_tint_color) const
+{
+    c_pgcr_campaign_data_component::s_pgcr_game_details const * details = get_game_details_data();
+    if (details != 0 && details->is_team_game)
+    {
+        get_player_team_bitmap_tint_color(out_tint_color);
+    }
+    else
+    {
+        get_player_base_bitmap_tint_color(out_tint_color);
+    }
+}
+
+void c_pgcr_campaign_list_data_reader_component::get_player_primary_model_tint_color(argb_color * out_tint_color) const
+{
+    c_pgcr_campaign_data_component::s_pgcr_player const * player = get_player_data();
+    assert_tag_debug_untracked_jul_11_2011(1278, out_tint_color);
+    *out_tint_color = player ? real_rgb_to_real_argb(player->model_tint_colors[0]) : k_default_tint_color;
+}
+
+void c_pgcr_campaign_list_data_reader_component::get_player_secondary_model_tint_color(argb_color * out_tint_color) const
+{
+    c_pgcr_campaign_data_component::s_pgcr_player const * player = get_player_data();
+    assert_tag_debug_untracked_jul_11_2011(1287, out_tint_color);
+    *out_tint_color = player ? real_rgb_to_real_argb(player->model_tint_colors[1]) : k_default_tint_color;
+}
+
+void c_pgcr_campaign_list_data_reader_component::get_player_tertiary_model_tint_color(argb_color * out_tint_color) const
+{
+    c_pgcr_campaign_data_component::s_pgcr_player const * player = get_player_data();
+    assert_tag_debug_untracked_jul_11_2011(1296, out_tint_color);
+    *out_tint_color = player ? real_rgb_to_real_argb(player->model_tint_colors[2]) : k_default_tint_color;
+}
+
+void c_pgcr_campaign_list_data_reader_component::get_player_quaternary_model_tint_color(argb_color * out_tint_color) const
+{
+    c_pgcr_campaign_data_component::s_pgcr_player const * player = get_player_data();
+    assert_tag_debug_untracked_jul_11_2011(1305, out_tint_color);
+    *out_tint_color = player ? real_rgb_to_real_argb(player->model_tint_colors[3]) : k_default_tint_color;
+}
+
+c_cui_string_id c_pgcr_campaign_list_data_reader_component::get_best_kill_name(void) const
+{
+    c_pgcr_campaign_data_component::s_pgcr_player const * player = get_player_data();
+    return player ? player->best_kill_name : NONE;
+}
+
+long c_pgcr_campaign_list_data_reader_component::get_best_kill_sprite_index(void) const
+{
+    c_pgcr_campaign_data_component::s_pgcr_player const * player = get_player_data();
+    return player ? player->best_kill_sprite_index : 0;
+}
+
+long c_pgcr_campaign_list_data_reader_component::get_best_kill_points(void) const
+{
+    c_pgcr_campaign_data_component::s_pgcr_player const * player = get_player_data();
+    return player ? player->best_kill_points : 0;
+}
+
+c_cui_string_id c_pgcr_campaign_list_data_reader_component::get_best_weapon_name(void) const
+{
+    c_pgcr_campaign_data_component::s_pgcr_player const * player = get_player_data();
+    return player ? player->best_weapon_name : NONE;
+}
+
+long c_pgcr_campaign_list_data_reader_component::get_best_weapon_sprite_index(void) const
+{
+    c_pgcr_campaign_data_component::s_pgcr_player const * player = get_player_data();
+    return player ? player->best_weapon_sprite_index : 0;
+}
+
+long c_pgcr_campaign_list_data_reader_component::get_best_weapon_kills(void) const
+{
+    c_pgcr_campaign_data_component::s_pgcr_player const * player = get_player_data();
+    return player ? player->best_weapon_kills : 0;
+}
+
+long c_pgcr_campaign_list_data_reader_component::get_medal_count(void) const
+{
+    c_pgcr_campaign_data_component::s_pgcr_player const * player = get_player_data();
+    return player ? player->medal_count : 0;
+}
+
+c_enum<c_pgcr_campaign_data_component::e_pgcr_award_type, unsigned char, c_pgcr_campaign_data_component::_pgcr_award_type_commendation, c_pgcr_campaign_data_component::k_pgcr_award_type_count> c_pgcr_campaign_list_data_reader_component::get_medal_type(long medal_index) const
+{
+    c_pgcr_campaign_data_component::s_pgcr_player const * player = get_player_data();
+    return player ? player->medals[medal_index].type : c_pgcr_campaign_data_component::_pgcr_award_type_medal;
+}
+
+bool c_pgcr_campaign_list_data_reader_component::get_medal_is_commendation(long medal_index) const
+{
+    return get_medal_type(medal_index) == c_pgcr_campaign_data_component::_pgcr_award_type_commendation;
+}
+
+bool c_pgcr_campaign_list_data_reader_component::get_medal_is_medal(long medal_index) const
+{
+    return get_medal_type(medal_index) == c_pgcr_campaign_data_component::_pgcr_award_type_medal;
+}
+
+c_cui_string_id c_pgcr_campaign_list_data_reader_component::get_medal_name(long medal_index) const
+{
+    c_pgcr_campaign_data_component::s_pgcr_player const * player = get_player_data();
+    return player ? player->medals[medal_index].name : NONE;
+}
+
+c_cui_string_id c_pgcr_campaign_list_data_reader_component::get_medal_description(long medal_index) const
+{
+    c_pgcr_campaign_data_component::s_pgcr_player const * player = get_player_data();
+    return player ? player->medals[medal_index].description : NONE;
+}
+
+long c_pgcr_campaign_list_data_reader_component::get_medal_awarded_count(long medal_index) const
+{
+    c_pgcr_campaign_data_component::s_pgcr_player const * player = get_player_data();
+    return player ? player->medals[medal_index].awarded_count : 0;
+}
+
+c_enum<e_commendation_progression_level, char, -1, 7> c_pgcr_campaign_list_data_reader_component::get_medal_commendation_level(long medal_index) const
+{
+    c_pgcr_campaign_data_component::s_pgcr_player const * player = get_player_data();
+    return player ? player->medals[medal_index].commendation_level : k_commendation_progression_level_none;
+}
+
+short c_pgcr_campaign_list_data_reader_component::get_medal_commendation_medal_sprite_index(long medal_index) const
+{
+    c_pgcr_campaign_data_component::s_pgcr_player const * player = get_player_data();
+    return player ? player->medals[medal_index].commendation_medal_sprite_index : 0;
+}
+
+short c_pgcr_campaign_list_data_reader_component::get_medal_commendation_game_type_sprite_index(long medal_index) const
+{
+    c_pgcr_campaign_data_component::s_pgcr_player const * player = get_player_data();
+    return player ? player->medals[medal_index].commendation_game_type_sprite_index : 0;
+}
+
+long c_pgcr_campaign_list_data_reader_component::get_page_count(void) const
+{
+    long result;
+    if (m_data_component != 0 && get_mode() == _cui_component_mode_running)
+    {
+        result = m_data_component->get_page_count();
+    }
+    else
+    {
+        result = 0;
+    }
+    return result;
+}
+
+c_cui_string_id c_pgcr_campaign_list_data_reader_component::get_page_name(long page_index) const
+{
+    c_pgcr_campaign_data_component::s_pgcr_page const * page = get_page_data();
+    return page ? page->name : NONE;
+}
+
+long c_pgcr_campaign_list_data_reader_component::get_column_count(void) const
+{
+    long result;
+    if (m_data_component != 0 && get_mode() == _cui_component_mode_running)
+    {
+        result = m_data_component->get_column_count(m_page_index);
+    }
+    else
+    {
+        result = 0;
+    }
+    return result;
+}
+
+c_cui_string_id c_pgcr_campaign_list_data_reader_component::get_column_name(long column_index) const
+{
+    c_pgcr_campaign_data_component::s_pgcr_column const * column = get_column_data(column_index);
+    return column ? column->name : NONE;
+}
+
+long c_pgcr_campaign_list_data_reader_component::get_column_sprite_index(long column_index) const
+{
+    c_pgcr_campaign_data_component::s_pgcr_column const * column = get_column_data(column_index);
+    return column ? column->sprite_index : 0;
+}
+
+bool c_pgcr_campaign_list_data_reader_component::get_column_is_player_column(long column_index) const
+{
+    c_pgcr_campaign_data_component::s_pgcr_column const * column = get_column_data(column_index);
+    return column ? column->is_player_column : false;
+}
+
+long c_pgcr_campaign_list_data_reader_component::get_column_stat(long column_index) const
+{
+    c_pgcr_campaign_data_component::s_pgcr_column const * column = get_column_data(column_index);
+    long player = get_player_index();
+    return (column != 0 && player != NONE) ? column->stats[player] : 0;
+}
+
 /* ---------- private code */
 
-/* ---------- reverse engineering */
-
-// public: static int const c_enum_no_init<enum c_pgcr_campaign_data_component::e_pgcr_row_type, unsigned char, 0, 3, struct s_default_enum_string_resolver>::k_minimum_value; // "?k_minimum_value@?$c_enum_no_init@W4e_pgcr_row_type@c_pgcr_campaign_data_component@@E$0A@$02Us_default_enum_string_resolver@@@@2HB"
-// public: static enum c_pgcr_campaign_data_component::e_pgcr_row_type const c_enum_no_init<enum c_pgcr_campaign_data_component::e_pgcr_row_type, unsigned char, 0, 3, struct s_default_enum_string_resolver>::k_maximum_value_plus_one; // "?k_maximum_value_plus_one@?$c_enum_no_init@W4e_pgcr_row_type@c_pgcr_campaign_data_component@@E$0A@$02Us_default_enum_string_resolver@@@@2W4e_pgcr_row_type@c_pgcr_campaign_data_component@@B"
-// public: static int const c_enum_no_init<enum e_ringspeak_bitmap_frame, char, -1, 11, struct s_default_enum_string_resolver>::k_minimum_value; // "?k_minimum_value@?$c_enum_no_init@W4e_ringspeak_bitmap_frame@@D$0?0$0L@Us_default_enum_string_resolver@@@@2HB"
-// public: static enum e_ringspeak_bitmap_frame const c_enum_no_init<enum e_ringspeak_bitmap_frame, char, -1, 11, struct s_default_enum_string_resolver>::k_maximum_value_plus_one; // "?k_maximum_value_plus_one@?$c_enum_no_init@W4e_ringspeak_bitmap_frame@@D$0?0$0L@Us_default_enum_string_resolver@@@@2W4e_ringspeak_bitmap_frame@@B"
-// public: static int const c_enum_no_init<enum c_pgcr_campaign_data_component::e_pgcr_award_type, unsigned char, 0, 2, struct s_default_enum_string_resolver>::k_minimum_value; // "?k_minimum_value@?$c_enum_no_init@W4e_pgcr_award_type@c_pgcr_campaign_data_component@@E$0A@$01Us_default_enum_string_resolver@@@@2HB"
-// public: static enum c_pgcr_campaign_data_component::e_pgcr_award_type const c_enum_no_init<enum c_pgcr_campaign_data_component::e_pgcr_award_type, unsigned char, 0, 2, struct s_default_enum_string_resolver>::k_maximum_value_plus_one; // "?k_maximum_value_plus_one@?$c_enum_no_init@W4e_pgcr_award_type@c_pgcr_campaign_data_component@@E$0A@$01Us_default_enum_string_resolver@@@@2W4e_pgcr_award_type@c_pgcr_campaign_data_component@@B"
-// private: static struct s_cui_component_description const c_cui_class_component_description<class c_pgcr_campaign_list_data_reader_component>::g_instance; // "?g_instance@?$c_cui_class_component_description@Vc_pgcr_campaign_list_data_reader_component@@@@0Us_cui_component_description@@B"
-// private: static class c_cui_object_property_table c_cui_class_property_table<class c_pgcr_campaign_list_data_reader_component>::g_instance; // "?g_instance@?$c_cui_class_property_table@Vc_pgcr_campaign_list_data_reader_component@@@@0Vc_cui_object_property_table@@A"
-
-// public: c_pgcr_campaign_list_data_reader_component::c_pgcr_campaign_list_data_reader_component(void);
-// public: virtual long c_pgcr_campaign_list_data_reader_component::get_element_selectable(long) const;
-// public: virtual long c_pgcr_campaign_list_data_reader_component::get_element_width_units(long) const;
-// public: bool c_pgcr_campaign_list_data_reader_component::get_medal_is_commendation(long) const;
-// public: class c_enum<enum c_pgcr_campaign_data_component::e_pgcr_award_type, unsigned char, 0, 2, struct s_default_enum_string_resolver> c_pgcr_campaign_list_data_reader_component::get_medal_type(long) const;
-// public: long c_pgcr_campaign_list_data_reader_component::get_player_index(long) const;
-// public: long c_pgcr_campaign_data_component::get_player_index(long) const;
-// protected: struct c_pgcr_campaign_data_component::s_pgcr_player const * c_pgcr_campaign_list_data_reader_component::get_player_data(void) const;
-// public: struct c_pgcr_campaign_data_component::s_pgcr_player const * c_pgcr_campaign_data_component::get_player_row(long) const;
-// merged_84B22370;
-// public: virtual c_pgcr_campaign_list_data_reader_component::~c_pgcr_campaign_list_data_reader_component(void);
-// public: virtual c_mixed_grid_list_data_base::~c_mixed_grid_list_data_base(void);
-// public: wchar_t const * c_pgcr_campaign_list_data_reader_component::get_game_game_variant_name(void) const;
-// public: wchar_t const * c_pgcr_campaign_list_data_reader_component::get_game_game_variant_description(void) const;
-// public: c_enum<enum c_pgcr_campaign_data_component::e_pgcr_award_type, unsigned char, 0, 2, struct s_default_enum_string_resolver>::c_enum<enum c_pgcr_campaign_data_component::e_pgcr_award_type, unsigned char, 0, 2, struct s_default_enum_string_resolver>(enum c_pgcr_campaign_data_component::e_pgcr_award_type);
-// public: bool c_enum_no_init<enum c_pgcr_campaign_data_component::e_pgcr_award_type, unsigned char, 0, 2, struct s_default_enum_string_resolver>::operator==(enum c_pgcr_campaign_data_component::e_pgcr_award_type) const;
-// public: static class c_cui_object_property_table * c_cui_class_property_table<class c_pgcr_campaign_list_data_reader_component>::get_instance(void);
-// bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, class c_cui_component *, class c_cui_component *& (c_pgcr_campaign_list_data_reader_component::get_data_component::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: class c_cui_component * c_pgcr_campaign_list_data_reader_component::get_data_component(void) const;
-// bool cui_set_scalar_property_by_value<class c_pgcr_campaign_list_data_reader_component, class c_cui_component *, void & (c_pgcr_campaign_list_data_reader_component::set_data_component::*)(class c_cui_component *)>(void *, long, struct s_cui_property_value const *);
-// public: void c_pgcr_campaign_list_data_reader_component::set_data_component(class c_cui_component *);
-// class c_pgcr_campaign_data_component * cui_dynamic_cast<class c_pgcr_campaign_data_component *>(class c_cui_component *);
-// bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, long, long & (c_pgcr_campaign_list_data_reader_component::get_page_index::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: long c_pgcr_campaign_list_data_reader_component::get_page_index(void) const;
-// bool cui_set_scalar_property_by_value<class c_pgcr_campaign_list_data_reader_component, long, void & (c_pgcr_campaign_list_data_reader_component::set_page_index::*)(long)>(void *, long, struct s_cui_property_value const *);
-// public: void c_pgcr_campaign_list_data_reader_component::set_page_index(long);
-// bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, long, long & (c_pgcr_campaign_list_data_reader_component::get_display_page_index::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: long c_pgcr_campaign_list_data_reader_component::get_display_page_index(void) const;
-// bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, long, long & (c_pgcr_campaign_list_data_reader_component::get_row_index::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: long c_pgcr_campaign_list_data_reader_component::get_row_index(void) const;
-// bool cui_set_scalar_property_by_value<class c_pgcr_campaign_list_data_reader_component, long, void & (c_pgcr_campaign_list_data_reader_component::set_row_index::*)(long)>(void *, long, struct s_cui_property_value const *);
-// public: void c_pgcr_campaign_list_data_reader_component::set_row_index(long);
-// bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, long, long & (c_pgcr_campaign_list_data_reader_component::get_game_score::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: long c_pgcr_campaign_list_data_reader_component::get_game_score(void) const;
-// protected: struct c_pgcr_campaign_data_component::s_pgcr_game_details const * c_pgcr_campaign_list_data_reader_component::get_game_details_data(void) const;
-// public: struct c_pgcr_campaign_data_component::s_pgcr_game_details const * c_pgcr_campaign_data_component::get_game_details(void) const;
-// bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, long, long & (c_pgcr_campaign_list_data_reader_component::get_game_par_score::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: long c_pgcr_campaign_list_data_reader_component::get_game_par_score(void) const;
-// bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, long, long & (c_pgcr_campaign_list_data_reader_component::get_game_map_id::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: long c_pgcr_campaign_list_data_reader_component::get_game_map_id(void) const;
-// bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, wchar_t const *, wchar_t const *& (c_pgcr_campaign_list_data_reader_component::get_game_map_variant_name::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: wchar_t const * c_pgcr_campaign_list_data_reader_component::get_game_map_variant_name(void) const;
-// bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, wchar_t const *, wchar_t const *& (c_pgcr_campaign_list_data_reader_component::get_game_game_variant_name::*)(void)>(void const *, long, struct s_cui_property_value *);
-// bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, wchar_t const *, wchar_t const *& (c_pgcr_campaign_list_data_reader_component::get_game_game_variant_description::*)(void)>(void const *, long, struct s_cui_property_value *);
-// bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, long, long & (c_pgcr_campaign_list_data_reader_component::get_game_time::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: long c_pgcr_campaign_list_data_reader_component::get_game_time(void) const;
-// ??$cui_get_scalar_property_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@V?$c_enum@W4e_campaign_difficulty_level@@D$0?0$03Us_default_enum_string_resolver@@@@$1?get_game_difficulty@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// public: class c_enum<enum e_campaign_difficulty_level, char, -1, 4, struct s_default_enum_string_resolver> c_pgcr_campaign_list_data_reader_component::get_game_difficulty(void) const;
-// bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, bool, bool & (c_pgcr_campaign_list_data_reader_component::get_game_is_team_game::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_pgcr_campaign_list_data_reader_component::get_game_is_team_game(void) const;
-// bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, long, long & (c_pgcr_campaign_list_data_reader_component::get_game_round::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: long c_pgcr_campaign_list_data_reader_component::get_game_round(void) const;
-// bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, long, long & (c_pgcr_campaign_list_data_reader_component::get_game_set::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: long c_pgcr_campaign_list_data_reader_component::get_game_set(void) const;
-// bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, long, long & (c_pgcr_campaign_list_data_reader_component::get_game_wave::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: long c_pgcr_campaign_list_data_reader_component::get_game_wave(void) const;
-// bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, float, float & (c_pgcr_campaign_list_data_reader_component::get_game_difficulty_multiplier::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: float c_pgcr_campaign_list_data_reader_component::get_game_difficulty_multiplier(void) const;
-// bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, float, float & (c_pgcr_campaign_list_data_reader_component::get_game_time_multiplier::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: float c_pgcr_campaign_list_data_reader_component::get_game_time_multiplier(void) const;
-// bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, float, float & (c_pgcr_campaign_list_data_reader_component::get_game_skull_multiplier::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: float c_pgcr_campaign_list_data_reader_component::get_game_skull_multiplier(void) const;
-// bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, long, long & (c_pgcr_campaign_list_data_reader_component::get_skull_count::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: long c_pgcr_campaign_list_data_reader_component::get_skull_count(void) const;
-// long cui_object_component_get_property_element_count<class c_pgcr_campaign_list_data_reader_component, long & (c_pgcr_campaign_list_data_reader_component::get_skull_count::*)(void)>(void const *);
-// ??$cui_get_array_property_element_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@V?$c_enum@W4e_game_skulls@@D$0?0$0BB@Us_default_enum_string_resolver@@@@$1?get_skull_count@1@QBAJXZ$1?get_skull_type@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// public: class c_enum<enum e_game_skulls, char, -1, 17, struct s_default_enum_string_resolver> c_pgcr_campaign_list_data_reader_component::get_skull_type(long) const;
-// bool cui_get_array_property_element_by_return_value<class c_pgcr_campaign_list_data_reader_component, float, long & (c_pgcr_campaign_list_data_reader_component::get_skull_count::*)(void), float & (c_pgcr_campaign_list_data_reader_component::get_skull_multiplier::*)(long)>(void const *, long, struct s_cui_property_value *);
-// public: float c_pgcr_campaign_list_data_reader_component::get_skull_multiplier(long) const;
-// bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, long, long & (c_pgcr_campaign_list_data_reader_component::get_row_count::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: long c_pgcr_campaign_list_data_reader_component::get_row_count(void) const;
-// public: long c_pgcr_campaign_data_component::get_row_count(void) const;
-// ??$cui_get_scalar_property_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@V?$c_enum@W4e_pgcr_row_type@c_pgcr_campaign_data_component@@E$0A@$02Us_default_enum_string_resolver@@@@$1?get_row_type@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// public: class c_enum<enum c_pgcr_campaign_data_component::e_pgcr_row_type, unsigned char, 0, 3, struct s_default_enum_string_resolver> c_pgcr_campaign_list_data_reader_component::get_row_type(void) const;
-// public: bool c_pgcr_campaign_list_data_reader_component::get_row_is_team(void) const;
-// public: bool c_pgcr_campaign_list_data_reader_component::get_row_is_empty(void) const;
-// public: bool c_pgcr_campaign_list_data_reader_component::get_row_has_stats(void) const;
-// public: long c_pgcr_campaign_list_data_reader_component::get_player_index(void) const;
-// protected: struct c_pgcr_campaign_data_component::s_pgcr_page const * c_pgcr_campaign_list_data_reader_component::get_page_data(void) const;
-// public: struct c_pgcr_campaign_data_component::s_pgcr_page const * c_pgcr_campaign_data_component::get_page(long) const;
-// public: c_enum<enum c_pgcr_campaign_data_component::e_pgcr_row_type, unsigned char, 0, 3, struct s_default_enum_string_resolver>::c_enum<enum c_pgcr_campaign_data_component::e_pgcr_row_type, unsigned char, 0, 3, struct s_default_enum_string_resolver>(enum c_pgcr_campaign_data_component::e_pgcr_row_type);
-// bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, bool, bool & (c_pgcr_campaign_list_data_reader_component::get_row_is_team::*)(void)>(void const *, long, struct s_cui_property_value *);
-// bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, bool, bool & (c_pgcr_campaign_list_data_reader_component::get_row_is_player::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_pgcr_campaign_list_data_reader_component::get_row_is_player(void) const;
-// bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, bool, bool & (c_pgcr_campaign_list_data_reader_component::get_row_is_empty::*)(void)>(void const *, long, struct s_cui_property_value *);
-// bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, long, long & (c_pgcr_campaign_list_data_reader_component::get_team_count::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: long c_pgcr_campaign_list_data_reader_component::get_team_count(void) const;
-// protected: struct c_pgcr_campaign_data_component::s_pgcr_data const * c_pgcr_campaign_list_data_reader_component::get_pgcr_data(void) const;
-// public: struct c_pgcr_campaign_data_component::s_pgcr_data const * c_pgcr_campaign_data_component::get_pgcr_data(void) const;
-// bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, long, long & (c_pgcr_campaign_list_data_reader_component::get_team_index::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: long c_pgcr_campaign_list_data_reader_component::get_team_index(void) const;
-// public: long c_pgcr_campaign_list_data_reader_component::get_team_index(long) const;
-// public: long c_pgcr_campaign_data_component::get_team_index(long) const;
-// bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, wchar_t const *, wchar_t const *& (c_pgcr_campaign_list_data_reader_component::get_team_name::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: wchar_t const * c_pgcr_campaign_list_data_reader_component::get_team_name(void) const;
-// protected: struct c_pgcr_campaign_data_component::s_pgcr_team const * c_pgcr_campaign_list_data_reader_component::get_team_data(void) const;
-// public: struct c_pgcr_campaign_data_component::s_pgcr_team const * c_pgcr_campaign_data_component::get_team_row(long) const;
-// bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, long, long & (c_pgcr_campaign_list_data_reader_component::get_team_score::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: long c_pgcr_campaign_list_data_reader_component::get_team_score(void) const;
-// bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, long, long & (c_pgcr_campaign_list_data_reader_component::get_team_deaths::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: long c_pgcr_campaign_list_data_reader_component::get_team_deaths(void) const;
-// bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, long, long & (c_pgcr_campaign_list_data_reader_component::get_player_count::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: long c_pgcr_campaign_list_data_reader_component::get_player_count(void) const;
-// bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, long, long & (c_pgcr_campaign_list_data_reader_component::get_player_index::*)(void)>(void const *, long, struct s_cui_property_value *);
-// bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, struct s_player_configuration const *, struct s_player_configuration const *& (c_pgcr_campaign_list_data_reader_component::get_player_configuration::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: struct s_player_configuration const * c_pgcr_campaign_list_data_reader_component::get_player_configuration(void) const;
-// ??$cui_get_scalar_property_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@V?$c_enum@W4e_ringspeak_bitmap_frame@@D$0?0$0L@Us_default_enum_string_resolver@@@@$1?get_player_ringspeak_bitmap_frame@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// public: class c_enum<enum e_ringspeak_bitmap_frame, char, -1, 11, struct s_default_enum_string_resolver> c_pgcr_campaign_list_data_reader_component::get_player_ringspeak_bitmap_frame(void) const;
-// public: c_enum<enum e_ringspeak_bitmap_frame, char, -1, 11, struct s_default_enum_string_resolver>::c_enum<enum e_ringspeak_bitmap_frame, char, -1, 11, struct s_default_enum_string_resolver>(enum e_ringspeak_bitmap_frame);
-// bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, long, long & (c_pgcr_campaign_list_data_reader_component::get_player_background_bitmap_frame::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: long c_pgcr_campaign_list_data_reader_component::get_player_background_bitmap_frame(void) const;
-// ??$cui_get_scalar_property_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@Us_player_identifier@@$1?get_player_identifier@1@QBA?AU2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// public: struct s_player_identifier c_pgcr_campaign_list_data_reader_component::get_player_identifier(void) const;
-// bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, bool, bool & (c_pgcr_campaign_list_data_reader_component::get_player_left_game::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_pgcr_campaign_list_data_reader_component::get_player_left_game(void) const;
-// bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, long, long & (c_pgcr_campaign_list_data_reader_component::get_player_score::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: long c_pgcr_campaign_list_data_reader_component::get_player_score(void) const;
-// bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, long, long & (c_pgcr_campaign_list_data_reader_component::get_player_kills::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: long c_pgcr_campaign_list_data_reader_component::get_player_kills(void) const;
-// bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, long, long & (c_pgcr_campaign_list_data_reader_component::get_player_deaths::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: long c_pgcr_campaign_list_data_reader_component::get_player_deaths(void) const;
-// bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, long, long & (c_pgcr_campaign_list_data_reader_component::get_player_kill_death_spread::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: long c_pgcr_campaign_list_data_reader_component::get_player_kill_death_spread(void) const;
-// bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, long, long & (c_pgcr_campaign_list_data_reader_component::get_player_spree::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: long c_pgcr_campaign_list_data_reader_component::get_player_spree(void) const;
-// bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, long, long & (c_pgcr_campaign_list_data_reader_component::get_player_headshots::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: long c_pgcr_campaign_list_data_reader_component::get_player_headshots(void) const;
-// bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, long, long & (c_pgcr_campaign_list_data_reader_component::get_player_points_gained::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: long c_pgcr_campaign_list_data_reader_component::get_player_points_gained(void) const;
-// bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, long, long & (c_pgcr_campaign_list_data_reader_component::get_player_points_lost::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: long c_pgcr_campaign_list_data_reader_component::get_player_points_lost(void) const;
-// bool cui_get_scalar_property_by_out_pointer<class c_pgcr_campaign_list_data_reader_component, union argb_color, void & (c_pgcr_campaign_list_data_reader_component::get_player_base_text_tint_color::*)(union argb_color *)>(void const *, long, struct s_cui_property_value *);
-// public: void c_pgcr_campaign_list_data_reader_component::get_player_base_text_tint_color(union argb_color *) const;
-// bool cui_get_scalar_property_by_out_pointer<class c_pgcr_campaign_list_data_reader_component, union argb_color, void & (c_pgcr_campaign_list_data_reader_component::get_player_base_bitmap_tint_color::*)(union argb_color *)>(void const *, long, struct s_cui_property_value *);
-// public: void c_pgcr_campaign_list_data_reader_component::get_player_base_bitmap_tint_color(union argb_color *) const;
-// bool cui_get_scalar_property_by_out_pointer<class c_pgcr_campaign_list_data_reader_component, union argb_color, void & (c_pgcr_campaign_list_data_reader_component::get_player_team_text_tint_color::*)(union argb_color *)>(void const *, long, struct s_cui_property_value *);
-// public: void c_pgcr_campaign_list_data_reader_component::get_player_team_text_tint_color(union argb_color *) const;
-// bool cui_get_scalar_property_by_out_pointer<class c_pgcr_campaign_list_data_reader_component, union argb_color, void & (c_pgcr_campaign_list_data_reader_component::get_player_team_bitmap_tint_color::*)(union argb_color *)>(void const *, long, struct s_cui_property_value *);
-// public: void c_pgcr_campaign_list_data_reader_component::get_player_team_bitmap_tint_color(union argb_color *) const;
-// bool cui_get_scalar_property_by_out_pointer<class c_pgcr_campaign_list_data_reader_component, union argb_color, void & (c_pgcr_campaign_list_data_reader_component::get_player_text_tint_color::*)(union argb_color *)>(void const *, long, struct s_cui_property_value *);
-// public: void c_pgcr_campaign_list_data_reader_component::get_player_text_tint_color(union argb_color *) const;
-// bool cui_get_scalar_property_by_out_pointer<class c_pgcr_campaign_list_data_reader_component, union argb_color, void & (c_pgcr_campaign_list_data_reader_component::get_player_bitmap_tint_color::*)(union argb_color *)>(void const *, long, struct s_cui_property_value *);
-// public: void c_pgcr_campaign_list_data_reader_component::get_player_bitmap_tint_color(union argb_color *) const;
-// bool cui_get_scalar_property_by_out_pointer<class c_pgcr_campaign_list_data_reader_component, union argb_color, void & (c_pgcr_campaign_list_data_reader_component::get_player_primary_model_tint_color::*)(union argb_color *)>(void const *, long, struct s_cui_property_value *);
-// public: void c_pgcr_campaign_list_data_reader_component::get_player_primary_model_tint_color(union argb_color *) const;
-// bool cui_get_scalar_property_by_out_pointer<class c_pgcr_campaign_list_data_reader_component, union argb_color, void & (c_pgcr_campaign_list_data_reader_component::get_player_secondary_model_tint_color::*)(union argb_color *)>(void const *, long, struct s_cui_property_value *);
-// public: void c_pgcr_campaign_list_data_reader_component::get_player_secondary_model_tint_color(union argb_color *) const;
-// bool cui_get_scalar_property_by_out_pointer<class c_pgcr_campaign_list_data_reader_component, union argb_color, void & (c_pgcr_campaign_list_data_reader_component::get_player_tertiary_model_tint_color::*)(union argb_color *)>(void const *, long, struct s_cui_property_value *);
-// public: void c_pgcr_campaign_list_data_reader_component::get_player_tertiary_model_tint_color(union argb_color *) const;
-// bool cui_get_scalar_property_by_out_pointer<class c_pgcr_campaign_list_data_reader_component, union argb_color, void & (c_pgcr_campaign_list_data_reader_component::get_player_quaternary_model_tint_color::*)(union argb_color *)>(void const *, long, struct s_cui_property_value *);
-// public: void c_pgcr_campaign_list_data_reader_component::get_player_quaternary_model_tint_color(union argb_color *) const;
-// ??$cui_get_scalar_property_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@Vc_cui_string_id@@$1?get_best_kill_name@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// public: class c_cui_string_id c_pgcr_campaign_list_data_reader_component::get_best_kill_name(void) const;
-// bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, long, long & (c_pgcr_campaign_list_data_reader_component::get_best_kill_sprite_index::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: long c_pgcr_campaign_list_data_reader_component::get_best_kill_sprite_index(void) const;
-// bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, long, long & (c_pgcr_campaign_list_data_reader_component::get_best_kill_points::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: long c_pgcr_campaign_list_data_reader_component::get_best_kill_points(void) const;
-// ??$cui_get_scalar_property_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@Vc_cui_string_id@@$1?get_best_weapon_name@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// public: class c_cui_string_id c_pgcr_campaign_list_data_reader_component::get_best_weapon_name(void) const;
-// bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, long, long & (c_pgcr_campaign_list_data_reader_component::get_best_weapon_sprite_index::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: long c_pgcr_campaign_list_data_reader_component::get_best_weapon_sprite_index(void) const;
-// bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, long, long & (c_pgcr_campaign_list_data_reader_component::get_best_weapon_kills::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: long c_pgcr_campaign_list_data_reader_component::get_best_weapon_kills(void) const;
-// bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, long, long & (c_pgcr_campaign_list_data_reader_component::get_medal_count::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: long c_pgcr_campaign_list_data_reader_component::get_medal_count(void) const;
-// long cui_object_component_get_property_element_count<class c_pgcr_campaign_list_data_reader_component, long & (c_pgcr_campaign_list_data_reader_component::get_medal_count::*)(void)>(void const *);
-// ??$cui_get_array_property_element_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@V?$c_enum@W4e_pgcr_award_type@c_pgcr_campaign_data_component@@E$0A@$01Us_default_enum_string_resolver@@@@$1?get_medal_count@1@QBAJXZ$1?get_medal_type@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// bool cui_get_array_property_element_by_return_value<class c_pgcr_campaign_list_data_reader_component, bool, long & (c_pgcr_campaign_list_data_reader_component::get_medal_count::*)(void), bool & (c_pgcr_campaign_list_data_reader_component::get_medal_is_commendation::*)(long)>(void const *, long, struct s_cui_property_value *);
-// bool cui_get_array_property_element_by_return_value<class c_pgcr_campaign_list_data_reader_component, bool, long & (c_pgcr_campaign_list_data_reader_component::get_medal_count::*)(void), bool & (c_pgcr_campaign_list_data_reader_component::get_medal_is_medal::*)(long)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_pgcr_campaign_list_data_reader_component::get_medal_is_medal(long) const;
-// ??$cui_get_array_property_element_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@Vc_cui_string_id@@$1?get_medal_count@1@QBAJXZ$1?get_medal_name@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// public: class c_cui_string_id c_pgcr_campaign_list_data_reader_component::get_medal_name(long) const;
-// ??$cui_get_array_property_element_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@Vc_cui_string_id@@$1?get_medal_count@1@QBAJXZ$1?get_medal_description@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// public: class c_cui_string_id c_pgcr_campaign_list_data_reader_component::get_medal_description(long) const;
-// bool cui_get_array_property_element_by_return_value<class c_pgcr_campaign_list_data_reader_component, long, long & (c_pgcr_campaign_list_data_reader_component::get_medal_count::*)(void), long & (c_pgcr_campaign_list_data_reader_component::get_medal_awarded_count::*)(long)>(void const *, long, struct s_cui_property_value *);
-// public: long c_pgcr_campaign_list_data_reader_component::get_medal_awarded_count(long) const;
-// ??$cui_get_array_property_element_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@V?$c_enum@W4e_commendation_progression_level@@D$0?0$06Us_default_enum_string_resolver@@@@$1?get_medal_count@1@QBAJXZ$1?get_medal_commendation_level@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// public: class c_enum<enum e_commendation_progression_level, char, -1, 7, struct s_default_enum_string_resolver> c_pgcr_campaign_list_data_reader_component::get_medal_commendation_level(long) const;
-// bool cui_get_array_property_element_by_return_value<class c_pgcr_campaign_list_data_reader_component, short, long & (c_pgcr_campaign_list_data_reader_component::get_medal_count::*)(void), long const & (c_pgcr_campaign_list_data_reader_component::get_medal_commendation_medal_sprite_index::*)()>(void const *, long, struct s_cui_property_value *);
-// public: short c_pgcr_campaign_list_data_reader_component::get_medal_commendation_medal_sprite_index(long) const;
-// bool cui_get_array_property_element_by_return_value<class c_pgcr_campaign_list_data_reader_component, short, long & (c_pgcr_campaign_list_data_reader_component::get_medal_count::*)(void), long const & (c_pgcr_campaign_list_data_reader_component::get_medal_commendation_game_type_sprite_index::*)()>(void const *, long, struct s_cui_property_value *);
-// public: short c_pgcr_campaign_list_data_reader_component::get_medal_commendation_game_type_sprite_index(long) const;
-// bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, long, long & (c_pgcr_campaign_list_data_reader_component::get_page_count::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: long c_pgcr_campaign_list_data_reader_component::get_page_count(void) const;
-// public: long c_pgcr_campaign_data_component::get_page_count(void) const;
-// long cui_object_component_get_property_element_count<class c_pgcr_campaign_list_data_reader_component, long & (c_pgcr_campaign_list_data_reader_component::get_page_count::*)(void)>(void const *);
-// ??$cui_get_array_property_element_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@Vc_cui_string_id@@$1?get_page_count@1@QBAJXZ$1?get_page_name@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// public: class c_cui_string_id c_pgcr_campaign_list_data_reader_component::get_page_name(long) const;
-// bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, long, long & (c_pgcr_campaign_list_data_reader_component::get_column_count::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: long c_pgcr_campaign_list_data_reader_component::get_column_count(void) const;
-// public: long c_pgcr_campaign_data_component::get_column_count(long) const;
-// long cui_object_component_get_property_element_count<class c_pgcr_campaign_list_data_reader_component, long & (c_pgcr_campaign_list_data_reader_component::get_column_count::*)(void)>(void const *);
-// ??$cui_get_array_property_element_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@Vc_cui_string_id@@$1?get_column_count@1@QBAJXZ$1?get_column_name@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// public: class c_cui_string_id c_pgcr_campaign_list_data_reader_component::get_column_name(long) const;
-// protected: struct c_pgcr_campaign_data_component::s_pgcr_column const * c_pgcr_campaign_list_data_reader_component::get_column_data(long) const;
-// public: struct c_pgcr_campaign_data_component::s_pgcr_column const * c_pgcr_campaign_data_component::get_column(long, long) const;
-// bool cui_get_array_property_element_by_return_value<class c_pgcr_campaign_list_data_reader_component, long, long & (c_pgcr_campaign_list_data_reader_component::get_column_count::*)(void), long & (c_pgcr_campaign_list_data_reader_component::get_column_sprite_index::*)(long)>(void const *, long, struct s_cui_property_value *);
-// public: long c_pgcr_campaign_list_data_reader_component::get_column_sprite_index(long) const;
-// bool cui_get_array_property_element_by_return_value<class c_pgcr_campaign_list_data_reader_component, bool, long & (c_pgcr_campaign_list_data_reader_component::get_column_count::*)(void), bool & (c_pgcr_campaign_list_data_reader_component::get_column_is_player_column::*)(long)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_pgcr_campaign_list_data_reader_component::get_column_is_player_column(long) const;
-// bool cui_get_array_property_element_by_return_value<class c_pgcr_campaign_list_data_reader_component, long, long & (c_pgcr_campaign_list_data_reader_component::get_column_count::*)(void), long & (c_pgcr_campaign_list_data_reader_component::get_column_stat::*)(long)>(void const *, long, struct s_cui_property_value *);
-// public: long c_pgcr_campaign_list_data_reader_component::get_column_stat(long) const;
-// public: static class c_pgcr_campaign_data_component * s_cui_dynamic_cast<class c_pgcr_campaign_data_component *>::cast(class c_cui_component *);
-// void cui_property_value_set<enum c_pgcr_campaign_data_component::e_pgcr_row_type, unsigned char, 0, 3, struct s_default_enum_string_resolver>(struct s_cui_property_value *, class c_enum<enum c_pgcr_campaign_data_component::e_pgcr_row_type, unsigned char, 0, 3, struct s_default_enum_string_resolver> const &);
-// void cui_property_value_set<enum e_ringspeak_bitmap_frame, char, -1, 11, struct s_default_enum_string_resolver>(struct s_cui_property_value *, class c_enum<enum e_ringspeak_bitmap_frame, char, -1, 11, struct s_default_enum_string_resolver> const &);
-// void cui_property_value_set<enum c_pgcr_campaign_data_component::e_pgcr_award_type, unsigned char, 0, 2, struct s_default_enum_string_resolver>(struct s_cui_property_value *, class c_enum<enum c_pgcr_campaign_data_component::e_pgcr_award_type, unsigned char, 0, 2, struct s_default_enum_string_resolver> const &);
-// public: enum c_pgcr_campaign_data_component::e_pgcr_row_type c_enum_no_init<enum c_pgcr_campaign_data_component::e_pgcr_row_type, unsigned char, 0, 3, struct s_default_enum_string_resolver>::operator enum c_pgcr_campaign_data_component::e_pgcr_row_type(void) const;
-// public: enum e_ringspeak_bitmap_frame c_enum_no_init<enum e_ringspeak_bitmap_frame, char, -1, 11, struct s_default_enum_string_resolver>::operator enum e_ringspeak_bitmap_frame(void) const;
-// public: enum c_pgcr_campaign_data_component::e_pgcr_award_type c_enum_no_init<enum c_pgcr_campaign_data_component::e_pgcr_award_type, unsigned char, 0, 2, struct s_default_enum_string_resolver>::operator enum c_pgcr_campaign_data_component::e_pgcr_award_type(void) const;
-// class c_cui_component * cui_component_create<class c_pgcr_campaign_list_data_reader_component>(void);
-// class c_cui_component * cui_component_clone<class c_pgcr_campaign_list_data_reader_component>(class c_cui_component const *);
-// public: c_pgcr_campaign_list_data_reader_component::c_pgcr_campaign_list_data_reader_component(class c_pgcr_campaign_list_data_reader_component const &);
-// void g_pgcr_award_type_enum_table::`dynamic atexit destructor'(void);
-// void g_pgcr_row_type_enum_table::`dynamic atexit destructor'(void);
-
-//public: c_pgcr_campaign_list_data_reader_component::c_pgcr_campaign_list_data_reader_component(void)
-//{
-//    mangled_ppc("??0c_pgcr_campaign_list_data_reader_component@@QAA@XZ");
-//};
-
-//public: virtual long c_pgcr_campaign_list_data_reader_component::get_element_selectable(long) const
-//{
-//    mangled_ppc("?get_element_selectable@c_pgcr_campaign_list_data_reader_component@@UBAJJ@Z");
-//};
-
-//public: virtual long c_pgcr_campaign_list_data_reader_component::get_element_width_units(long) const
-//{
-//    mangled_ppc("?get_element_width_units@c_pgcr_campaign_list_data_reader_component@@UBAJJ@Z");
-//};
-
-//public: bool c_pgcr_campaign_list_data_reader_component::get_medal_is_commendation(long) const
-//{
-//    mangled_ppc("?get_medal_is_commendation@c_pgcr_campaign_list_data_reader_component@@QBA_NJ@Z");
-//};
-
-//public: class c_enum<enum c_pgcr_campaign_data_component::e_pgcr_award_type, unsigned char, 0, 2, struct s_default_enum_string_resolver> c_pgcr_campaign_list_data_reader_component::get_medal_type(long) const
-//{
-//    mangled_ppc("?get_medal_type@c_pgcr_campaign_list_data_reader_component@@QBA?AV?$c_enum@W4e_pgcr_award_type@c_pgcr_campaign_data_component@@E$0A@$01Us_default_enum_string_resolver@@@@J@Z");
-//};
-
-//public: long c_pgcr_campaign_list_data_reader_component::get_player_index(long) const
-//{
-//    mangled_ppc("?get_player_index@c_pgcr_campaign_list_data_reader_component@@QBAJJ@Z");
-//};
-
-//public: long c_pgcr_campaign_data_component::get_player_index(long) const
-//{
-//    mangled_ppc("?get_player_index@c_pgcr_campaign_data_component@@QBAJJ@Z");
-//};
-
-//protected: struct c_pgcr_campaign_data_component::s_pgcr_player const * c_pgcr_campaign_list_data_reader_component::get_player_data(void) const
-//{
-//    mangled_ppc("?get_player_data@c_pgcr_campaign_list_data_reader_component@@IBAPBUs_pgcr_player@c_pgcr_campaign_data_component@@XZ");
-//};
-
-//public: struct c_pgcr_campaign_data_component::s_pgcr_player const * c_pgcr_campaign_data_component::get_player_row(long) const
-//{
-//    mangled_ppc("?get_player_row@c_pgcr_campaign_data_component@@QBAPBUs_pgcr_player@1@J@Z");
-//};
-
-//merged_84B22370
-//{
-//    mangled_ppc("merged_84B22370");
-//};
-
-//public: virtual c_pgcr_campaign_list_data_reader_component::~c_pgcr_campaign_list_data_reader_component(void)
-//{
-//    mangled_ppc("??1c_pgcr_campaign_list_data_reader_component@@UAA@XZ");
-//};
-
-//public: virtual c_mixed_grid_list_data_base::~c_mixed_grid_list_data_base(void)
-//{
-//    mangled_ppc("??1c_mixed_grid_list_data_base@@UAA@XZ");
-//};
-
-//public: wchar_t const * c_pgcr_campaign_list_data_reader_component::get_game_game_variant_name(void) const
-//{
-//    mangled_ppc("?get_game_game_variant_name@c_pgcr_campaign_list_data_reader_component@@QBAPB_WXZ");
-//};
-
-//public: wchar_t const * c_pgcr_campaign_list_data_reader_component::get_game_game_variant_description(void) const
-//{
-//    mangled_ppc("?get_game_game_variant_description@c_pgcr_campaign_list_data_reader_component@@QBAPB_WXZ");
-//};
-
-//public: c_enum<enum c_pgcr_campaign_data_component::e_pgcr_award_type, unsigned char, 0, 2, struct s_default_enum_string_resolver>::c_enum<enum c_pgcr_campaign_data_component::e_pgcr_award_type, unsigned char, 0, 2, struct s_default_enum_string_resolver>(enum c_pgcr_campaign_data_component::e_pgcr_award_type)
-//{
-//    mangled_ppc("??0?$c_enum@W4e_pgcr_award_type@c_pgcr_campaign_data_component@@E$0A@$01Us_default_enum_string_resolver@@@@QAA@W4e_pgcr_award_type@c_pgcr_campaign_data_component@@@Z");
-//};
-
-//public: bool c_enum_no_init<enum c_pgcr_campaign_data_component::e_pgcr_award_type, unsigned char, 0, 2, struct s_default_enum_string_resolver>::operator==(enum c_pgcr_campaign_data_component::e_pgcr_award_type) const
-//{
-//    mangled_ppc("??8?$c_enum_no_init@W4e_pgcr_award_type@c_pgcr_campaign_data_component@@E$0A@$01Us_default_enum_string_resolver@@@@QBA_NW4e_pgcr_award_type@c_pgcr_campaign_data_component@@@Z");
-//};
-
-//public: static class c_cui_object_property_table * c_cui_class_property_table<class c_pgcr_campaign_list_data_reader_component>::get_instance(void)
-//{
-//    mangled_ppc("?get_instance@?$c_cui_class_property_table@Vc_pgcr_campaign_list_data_reader_component@@@@SAPAVc_cui_object_property_table@@XZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, class c_cui_component *, class c_cui_component *& (c_pgcr_campaign_list_data_reader_component::get_data_component::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@PAVc_cui_component@@$1?get_data_component@1@QBAPAV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_cui_component * c_pgcr_campaign_list_data_reader_component::get_data_component(void) const
-//{
-//    mangled_ppc("?get_data_component@c_pgcr_campaign_list_data_reader_component@@QBAPAVc_cui_component@@XZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_pgcr_campaign_list_data_reader_component, class c_cui_component *, void & (c_pgcr_campaign_list_data_reader_component::set_data_component::*)(class c_cui_component *)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_pgcr_campaign_list_data_reader_component@@PAVc_cui_component@@$1?set_data_component@1@QAAXPAV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_pgcr_campaign_list_data_reader_component::set_data_component(class c_cui_component *)
-//{
-//    mangled_ppc("?set_data_component@c_pgcr_campaign_list_data_reader_component@@QAAXPAVc_cui_component@@@Z");
-//};
-
-//class c_pgcr_campaign_data_component * cui_dynamic_cast<class c_pgcr_campaign_data_component *>(class c_cui_component *)
-//{
-//    mangled_ppc("??$cui_dynamic_cast@PAVc_pgcr_campaign_data_component@@@@YAPAVc_pgcr_campaign_data_component@@PAVc_cui_component@@@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, long, long & (c_pgcr_campaign_list_data_reader_component::get_page_index::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@J$1?get_page_index@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: long c_pgcr_campaign_list_data_reader_component::get_page_index(void) const
-//{
-//    mangled_ppc("?get_page_index@c_pgcr_campaign_list_data_reader_component@@QBAJXZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_pgcr_campaign_list_data_reader_component, long, void & (c_pgcr_campaign_list_data_reader_component::set_page_index::*)(long)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_pgcr_campaign_list_data_reader_component@@J$1?set_page_index@1@QAAXJ@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_pgcr_campaign_list_data_reader_component::set_page_index(long)
-//{
-//    mangled_ppc("?set_page_index@c_pgcr_campaign_list_data_reader_component@@QAAXJ@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, long, long & (c_pgcr_campaign_list_data_reader_component::get_display_page_index::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@J$1?get_display_page_index@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: long c_pgcr_campaign_list_data_reader_component::get_display_page_index(void) const
-//{
-//    mangled_ppc("?get_display_page_index@c_pgcr_campaign_list_data_reader_component@@QBAJXZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, long, long & (c_pgcr_campaign_list_data_reader_component::get_row_index::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@J$1?get_row_index@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: long c_pgcr_campaign_list_data_reader_component::get_row_index(void) const
-//{
-//    mangled_ppc("?get_row_index@c_pgcr_campaign_list_data_reader_component@@QBAJXZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_pgcr_campaign_list_data_reader_component, long, void & (c_pgcr_campaign_list_data_reader_component::set_row_index::*)(long)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_pgcr_campaign_list_data_reader_component@@J$1?set_row_index@1@QAAXJ@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_pgcr_campaign_list_data_reader_component::set_row_index(long)
-//{
-//    mangled_ppc("?set_row_index@c_pgcr_campaign_list_data_reader_component@@QAAXJ@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, long, long & (c_pgcr_campaign_list_data_reader_component::get_game_score::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@J$1?get_game_score@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: long c_pgcr_campaign_list_data_reader_component::get_game_score(void) const
-//{
-//    mangled_ppc("?get_game_score@c_pgcr_campaign_list_data_reader_component@@QBAJXZ");
-//};
-
-//protected: struct c_pgcr_campaign_data_component::s_pgcr_game_details const * c_pgcr_campaign_list_data_reader_component::get_game_details_data(void) const
-//{
-//    mangled_ppc("?get_game_details_data@c_pgcr_campaign_list_data_reader_component@@IBAPBUs_pgcr_game_details@c_pgcr_campaign_data_component@@XZ");
-//};
-
-//public: struct c_pgcr_campaign_data_component::s_pgcr_game_details const * c_pgcr_campaign_data_component::get_game_details(void) const
-//{
-//    mangled_ppc("?get_game_details@c_pgcr_campaign_data_component@@QBAPBUs_pgcr_game_details@1@XZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, long, long & (c_pgcr_campaign_list_data_reader_component::get_game_par_score::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@J$1?get_game_par_score@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: long c_pgcr_campaign_list_data_reader_component::get_game_par_score(void) const
-//{
-//    mangled_ppc("?get_game_par_score@c_pgcr_campaign_list_data_reader_component@@QBAJXZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, long, long & (c_pgcr_campaign_list_data_reader_component::get_game_map_id::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@J$1?get_game_map_id@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: long c_pgcr_campaign_list_data_reader_component::get_game_map_id(void) const
-//{
-//    mangled_ppc("?get_game_map_id@c_pgcr_campaign_list_data_reader_component@@QBAJXZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, wchar_t const *, wchar_t const *& (c_pgcr_campaign_list_data_reader_component::get_game_map_variant_name::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@PB_W$1?get_game_map_variant_name@1@QBAPB_WXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: wchar_t const * c_pgcr_campaign_list_data_reader_component::get_game_map_variant_name(void) const
-//{
-//    mangled_ppc("?get_game_map_variant_name@c_pgcr_campaign_list_data_reader_component@@QBAPB_WXZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, wchar_t const *, wchar_t const *& (c_pgcr_campaign_list_data_reader_component::get_game_game_variant_name::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@PB_W$1?get_game_game_variant_name@1@QBAPB_WXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, wchar_t const *, wchar_t const *& (c_pgcr_campaign_list_data_reader_component::get_game_game_variant_description::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@PB_W$1?get_game_game_variant_description@1@QBAPB_WXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, long, long & (c_pgcr_campaign_list_data_reader_component::get_game_time::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@J$1?get_game_time@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: long c_pgcr_campaign_list_data_reader_component::get_game_time(void) const
-//{
-//    mangled_ppc("?get_game_time@c_pgcr_campaign_list_data_reader_component@@QBAJXZ");
-//};
-
-//??$cui_get_scalar_property_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@V?$c_enum@W4e_campaign_difficulty_level@@D$0?0$03Us_default_enum_string_resolver@@@@$1?get_game_difficulty@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@V?$c_enum@W4e_campaign_difficulty_level@@D$0?0$03Us_default_enum_string_resolver@@@@$1?get_game_difficulty@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_enum<enum e_campaign_difficulty_level, char, -1, 4, struct s_default_enum_string_resolver> c_pgcr_campaign_list_data_reader_component::get_game_difficulty(void) const
-//{
-//    mangled_ppc("?get_game_difficulty@c_pgcr_campaign_list_data_reader_component@@QBA?AV?$c_enum@W4e_campaign_difficulty_level@@D$0?0$03Us_default_enum_string_resolver@@@@XZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, bool, bool & (c_pgcr_campaign_list_data_reader_component::get_game_is_team_game::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@_N$1?get_game_is_team_game@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_pgcr_campaign_list_data_reader_component::get_game_is_team_game(void) const
-//{
-//    mangled_ppc("?get_game_is_team_game@c_pgcr_campaign_list_data_reader_component@@QBA_NXZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, long, long & (c_pgcr_campaign_list_data_reader_component::get_game_round::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@J$1?get_game_round@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: long c_pgcr_campaign_list_data_reader_component::get_game_round(void) const
-//{
-//    mangled_ppc("?get_game_round@c_pgcr_campaign_list_data_reader_component@@QBAJXZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, long, long & (c_pgcr_campaign_list_data_reader_component::get_game_set::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@J$1?get_game_set@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: long c_pgcr_campaign_list_data_reader_component::get_game_set(void) const
-//{
-//    mangled_ppc("?get_game_set@c_pgcr_campaign_list_data_reader_component@@QBAJXZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, long, long & (c_pgcr_campaign_list_data_reader_component::get_game_wave::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@J$1?get_game_wave@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: long c_pgcr_campaign_list_data_reader_component::get_game_wave(void) const
-//{
-//    mangled_ppc("?get_game_wave@c_pgcr_campaign_list_data_reader_component@@QBAJXZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, float, float & (c_pgcr_campaign_list_data_reader_component::get_game_difficulty_multiplier::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@M$1?get_game_difficulty_multiplier@1@QBAMXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: float c_pgcr_campaign_list_data_reader_component::get_game_difficulty_multiplier(void) const
-//{
-//    mangled_ppc("?get_game_difficulty_multiplier@c_pgcr_campaign_list_data_reader_component@@QBAMXZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, float, float & (c_pgcr_campaign_list_data_reader_component::get_game_time_multiplier::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@M$1?get_game_time_multiplier@1@QBAMXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: float c_pgcr_campaign_list_data_reader_component::get_game_time_multiplier(void) const
-//{
-//    mangled_ppc("?get_game_time_multiplier@c_pgcr_campaign_list_data_reader_component@@QBAMXZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, float, float & (c_pgcr_campaign_list_data_reader_component::get_game_skull_multiplier::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@M$1?get_game_skull_multiplier@1@QBAMXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: float c_pgcr_campaign_list_data_reader_component::get_game_skull_multiplier(void) const
-//{
-//    mangled_ppc("?get_game_skull_multiplier@c_pgcr_campaign_list_data_reader_component@@QBAMXZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, long, long & (c_pgcr_campaign_list_data_reader_component::get_skull_count::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@J$1?get_skull_count@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: long c_pgcr_campaign_list_data_reader_component::get_skull_count(void) const
-//{
-//    mangled_ppc("?get_skull_count@c_pgcr_campaign_list_data_reader_component@@QBAJXZ");
-//};
-
-//long cui_object_component_get_property_element_count<class c_pgcr_campaign_list_data_reader_component, long & (c_pgcr_campaign_list_data_reader_component::get_skull_count::*)(void)>(void const *)
-//{
-//    mangled_ppc("??$cui_object_component_get_property_element_count@Vc_pgcr_campaign_list_data_reader_component@@$1?get_skull_count@1@QBAJXZ@@YAJPBX@Z");
-//};
-
-//??$cui_get_array_property_element_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@V?$c_enum@W4e_game_skulls@@D$0?0$0BB@Us_default_enum_string_resolver@@@@$1?get_skull_count@1@QBAJXZ$1?get_skull_type@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_array_property_element_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@V?$c_enum@W4e_game_skulls@@D$0?0$0BB@Us_default_enum_string_resolver@@@@$1?get_skull_count@1@QBAJXZ$1?get_skull_type@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_enum<enum e_game_skulls, char, -1, 17, struct s_default_enum_string_resolver> c_pgcr_campaign_list_data_reader_component::get_skull_type(long) const
-//{
-//    mangled_ppc("?get_skull_type@c_pgcr_campaign_list_data_reader_component@@QBA?AV?$c_enum@W4e_game_skulls@@D$0?0$0BB@Us_default_enum_string_resolver@@@@J@Z");
-//};
-
-//bool cui_get_array_property_element_by_return_value<class c_pgcr_campaign_list_data_reader_component, float, long & (c_pgcr_campaign_list_data_reader_component::get_skull_count::*)(void), float & (c_pgcr_campaign_list_data_reader_component::get_skull_multiplier::*)(long)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_array_property_element_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@M$1?get_skull_count@1@QBAJXZ$1?get_skull_multiplier@1@QBAMJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: float c_pgcr_campaign_list_data_reader_component::get_skull_multiplier(long) const
-//{
-//    mangled_ppc("?get_skull_multiplier@c_pgcr_campaign_list_data_reader_component@@QBAMJ@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, long, long & (c_pgcr_campaign_list_data_reader_component::get_row_count::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@J$1?get_row_count@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: long c_pgcr_campaign_list_data_reader_component::get_row_count(void) const
-//{
-//    mangled_ppc("?get_row_count@c_pgcr_campaign_list_data_reader_component@@QBAJXZ");
-//};
-
-//public: long c_pgcr_campaign_data_component::get_row_count(void) const
-//{
-//    mangled_ppc("?get_row_count@c_pgcr_campaign_data_component@@QBAJXZ");
-//};
-
-//??$cui_get_scalar_property_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@V?$c_enum@W4e_pgcr_row_type@c_pgcr_campaign_data_component@@E$0A@$02Us_default_enum_string_resolver@@@@$1?get_row_type@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@V?$c_enum@W4e_pgcr_row_type@c_pgcr_campaign_data_component@@E$0A@$02Us_default_enum_string_resolver@@@@$1?get_row_type@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_enum<enum c_pgcr_campaign_data_component::e_pgcr_row_type, unsigned char, 0, 3, struct s_default_enum_string_resolver> c_pgcr_campaign_list_data_reader_component::get_row_type(void) const
-//{
-//    mangled_ppc("?get_row_type@c_pgcr_campaign_list_data_reader_component@@QBA?AV?$c_enum@W4e_pgcr_row_type@c_pgcr_campaign_data_component@@E$0A@$02Us_default_enum_string_resolver@@@@XZ");
-//};
-
-//public: bool c_pgcr_campaign_list_data_reader_component::get_row_is_team(void) const
-//{
-//    mangled_ppc("?get_row_is_team@c_pgcr_campaign_list_data_reader_component@@QBA_NXZ");
-//};
-
-//public: bool c_pgcr_campaign_list_data_reader_component::get_row_is_empty(void) const
-//{
-//    mangled_ppc("?get_row_is_empty@c_pgcr_campaign_list_data_reader_component@@QBA_NXZ");
-//};
-
-//public: bool c_pgcr_campaign_list_data_reader_component::get_row_has_stats(void) const
-//{
-//    mangled_ppc("?get_row_has_stats@c_pgcr_campaign_list_data_reader_component@@QBA_NXZ");
-//};
-
-//public: long c_pgcr_campaign_list_data_reader_component::get_player_index(void) const
-//{
-//    mangled_ppc("?get_player_index@c_pgcr_campaign_list_data_reader_component@@QBAJXZ");
-//};
-
-//protected: struct c_pgcr_campaign_data_component::s_pgcr_page const * c_pgcr_campaign_list_data_reader_component::get_page_data(void) const
-//{
-//    mangled_ppc("?get_page_data@c_pgcr_campaign_list_data_reader_component@@IBAPBUs_pgcr_page@c_pgcr_campaign_data_component@@XZ");
-//};
-
-//public: struct c_pgcr_campaign_data_component::s_pgcr_page const * c_pgcr_campaign_data_component::get_page(long) const
-//{
-//    mangled_ppc("?get_page@c_pgcr_campaign_data_component@@QBAPBUs_pgcr_page@1@J@Z");
-//};
-
-//public: c_enum<enum c_pgcr_campaign_data_component::e_pgcr_row_type, unsigned char, 0, 3, struct s_default_enum_string_resolver>::c_enum<enum c_pgcr_campaign_data_component::e_pgcr_row_type, unsigned char, 0, 3, struct s_default_enum_string_resolver>(enum c_pgcr_campaign_data_component::e_pgcr_row_type)
-//{
-//    mangled_ppc("??0?$c_enum@W4e_pgcr_row_type@c_pgcr_campaign_data_component@@E$0A@$02Us_default_enum_string_resolver@@@@QAA@W4e_pgcr_row_type@c_pgcr_campaign_data_component@@@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, bool, bool & (c_pgcr_campaign_list_data_reader_component::get_row_is_team::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@_N$1?get_row_is_team@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, bool, bool & (c_pgcr_campaign_list_data_reader_component::get_row_is_player::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@_N$1?get_row_is_player@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_pgcr_campaign_list_data_reader_component::get_row_is_player(void) const
-//{
-//    mangled_ppc("?get_row_is_player@c_pgcr_campaign_list_data_reader_component@@QBA_NXZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, bool, bool & (c_pgcr_campaign_list_data_reader_component::get_row_is_empty::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@_N$1?get_row_is_empty@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, long, long & (c_pgcr_campaign_list_data_reader_component::get_team_count::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@J$1?get_team_count@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: long c_pgcr_campaign_list_data_reader_component::get_team_count(void) const
-//{
-//    mangled_ppc("?get_team_count@c_pgcr_campaign_list_data_reader_component@@QBAJXZ");
-//};
-
-//protected: struct c_pgcr_campaign_data_component::s_pgcr_data const * c_pgcr_campaign_list_data_reader_component::get_pgcr_data(void) const
-//{
-//    mangled_ppc("?get_pgcr_data@c_pgcr_campaign_list_data_reader_component@@IBAPBUs_pgcr_data@c_pgcr_campaign_data_component@@XZ");
-//};
-
-//public: struct c_pgcr_campaign_data_component::s_pgcr_data const * c_pgcr_campaign_data_component::get_pgcr_data(void) const
-//{
-//    mangled_ppc("?get_pgcr_data@c_pgcr_campaign_data_component@@QBAPBUs_pgcr_data@1@XZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, long, long & (c_pgcr_campaign_list_data_reader_component::get_team_index::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@J$1?get_team_index@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: long c_pgcr_campaign_list_data_reader_component::get_team_index(void) const
-//{
-//    mangled_ppc("?get_team_index@c_pgcr_campaign_list_data_reader_component@@QBAJXZ");
-//};
-
-//public: long c_pgcr_campaign_list_data_reader_component::get_team_index(long) const
-//{
-//    mangled_ppc("?get_team_index@c_pgcr_campaign_list_data_reader_component@@QBAJJ@Z");
-//};
-
-//public: long c_pgcr_campaign_data_component::get_team_index(long) const
-//{
-//    mangled_ppc("?get_team_index@c_pgcr_campaign_data_component@@QBAJJ@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, wchar_t const *, wchar_t const *& (c_pgcr_campaign_list_data_reader_component::get_team_name::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@PB_W$1?get_team_name@1@QBAPB_WXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: wchar_t const * c_pgcr_campaign_list_data_reader_component::get_team_name(void) const
-//{
-//    mangled_ppc("?get_team_name@c_pgcr_campaign_list_data_reader_component@@QBAPB_WXZ");
-//};
-
-//protected: struct c_pgcr_campaign_data_component::s_pgcr_team const * c_pgcr_campaign_list_data_reader_component::get_team_data(void) const
-//{
-//    mangled_ppc("?get_team_data@c_pgcr_campaign_list_data_reader_component@@IBAPBUs_pgcr_team@c_pgcr_campaign_data_component@@XZ");
-//};
-
-//public: struct c_pgcr_campaign_data_component::s_pgcr_team const * c_pgcr_campaign_data_component::get_team_row(long) const
-//{
-//    mangled_ppc("?get_team_row@c_pgcr_campaign_data_component@@QBAPBUs_pgcr_team@1@J@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, long, long & (c_pgcr_campaign_list_data_reader_component::get_team_score::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@J$1?get_team_score@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: long c_pgcr_campaign_list_data_reader_component::get_team_score(void) const
-//{
-//    mangled_ppc("?get_team_score@c_pgcr_campaign_list_data_reader_component@@QBAJXZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, long, long & (c_pgcr_campaign_list_data_reader_component::get_team_deaths::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@J$1?get_team_deaths@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: long c_pgcr_campaign_list_data_reader_component::get_team_deaths(void) const
-//{
-//    mangled_ppc("?get_team_deaths@c_pgcr_campaign_list_data_reader_component@@QBAJXZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, long, long & (c_pgcr_campaign_list_data_reader_component::get_player_count::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@J$1?get_player_count@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: long c_pgcr_campaign_list_data_reader_component::get_player_count(void) const
-//{
-//    mangled_ppc("?get_player_count@c_pgcr_campaign_list_data_reader_component@@QBAJXZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, long, long & (c_pgcr_campaign_list_data_reader_component::get_player_index::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@J$1?get_player_index@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, struct s_player_configuration const *, struct s_player_configuration const *& (c_pgcr_campaign_list_data_reader_component::get_player_configuration::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@PBUs_player_configuration@@$1?get_player_configuration@1@QBAPBU2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: struct s_player_configuration const * c_pgcr_campaign_list_data_reader_component::get_player_configuration(void) const
-//{
-//    mangled_ppc("?get_player_configuration@c_pgcr_campaign_list_data_reader_component@@QBAPBUs_player_configuration@@XZ");
-//};
-
-//??$cui_get_scalar_property_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@V?$c_enum@W4e_ringspeak_bitmap_frame@@D$0?0$0L@Us_default_enum_string_resolver@@@@$1?get_player_ringspeak_bitmap_frame@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@V?$c_enum@W4e_ringspeak_bitmap_frame@@D$0?0$0L@Us_default_enum_string_resolver@@@@$1?get_player_ringspeak_bitmap_frame@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_enum<enum e_ringspeak_bitmap_frame, char, -1, 11, struct s_default_enum_string_resolver> c_pgcr_campaign_list_data_reader_component::get_player_ringspeak_bitmap_frame(void) const
-//{
-//    mangled_ppc("?get_player_ringspeak_bitmap_frame@c_pgcr_campaign_list_data_reader_component@@QBA?AV?$c_enum@W4e_ringspeak_bitmap_frame@@D$0?0$0L@Us_default_enum_string_resolver@@@@XZ");
-//};
-
-//public: c_enum<enum e_ringspeak_bitmap_frame, char, -1, 11, struct s_default_enum_string_resolver>::c_enum<enum e_ringspeak_bitmap_frame, char, -1, 11, struct s_default_enum_string_resolver>(enum e_ringspeak_bitmap_frame)
-//{
-//    mangled_ppc("??0?$c_enum@W4e_ringspeak_bitmap_frame@@D$0?0$0L@Us_default_enum_string_resolver@@@@QAA@W4e_ringspeak_bitmap_frame@@@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, long, long & (c_pgcr_campaign_list_data_reader_component::get_player_background_bitmap_frame::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@J$1?get_player_background_bitmap_frame@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: long c_pgcr_campaign_list_data_reader_component::get_player_background_bitmap_frame(void) const
-//{
-//    mangled_ppc("?get_player_background_bitmap_frame@c_pgcr_campaign_list_data_reader_component@@QBAJXZ");
-//};
-
-//??$cui_get_scalar_property_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@Us_player_identifier@@$1?get_player_identifier@1@QBA?AU2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@Us_player_identifier@@$1?get_player_identifier@1@QBA?AU2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: struct s_player_identifier c_pgcr_campaign_list_data_reader_component::get_player_identifier(void) const
-//{
-//    mangled_ppc("?get_player_identifier@c_pgcr_campaign_list_data_reader_component@@QBA?AUs_player_identifier@@XZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, bool, bool & (c_pgcr_campaign_list_data_reader_component::get_player_left_game::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@_N$1?get_player_left_game@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_pgcr_campaign_list_data_reader_component::get_player_left_game(void) const
-//{
-//    mangled_ppc("?get_player_left_game@c_pgcr_campaign_list_data_reader_component@@QBA_NXZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, long, long & (c_pgcr_campaign_list_data_reader_component::get_player_score::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@J$1?get_player_score@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: long c_pgcr_campaign_list_data_reader_component::get_player_score(void) const
-//{
-//    mangled_ppc("?get_player_score@c_pgcr_campaign_list_data_reader_component@@QBAJXZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, long, long & (c_pgcr_campaign_list_data_reader_component::get_player_kills::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@J$1?get_player_kills@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: long c_pgcr_campaign_list_data_reader_component::get_player_kills(void) const
-//{
-//    mangled_ppc("?get_player_kills@c_pgcr_campaign_list_data_reader_component@@QBAJXZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, long, long & (c_pgcr_campaign_list_data_reader_component::get_player_deaths::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@J$1?get_player_deaths@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: long c_pgcr_campaign_list_data_reader_component::get_player_deaths(void) const
-//{
-//    mangled_ppc("?get_player_deaths@c_pgcr_campaign_list_data_reader_component@@QBAJXZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, long, long & (c_pgcr_campaign_list_data_reader_component::get_player_kill_death_spread::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@J$1?get_player_kill_death_spread@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: long c_pgcr_campaign_list_data_reader_component::get_player_kill_death_spread(void) const
-//{
-//    mangled_ppc("?get_player_kill_death_spread@c_pgcr_campaign_list_data_reader_component@@QBAJXZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, long, long & (c_pgcr_campaign_list_data_reader_component::get_player_spree::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@J$1?get_player_spree@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: long c_pgcr_campaign_list_data_reader_component::get_player_spree(void) const
-//{
-//    mangled_ppc("?get_player_spree@c_pgcr_campaign_list_data_reader_component@@QBAJXZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, long, long & (c_pgcr_campaign_list_data_reader_component::get_player_headshots::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@J$1?get_player_headshots@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: long c_pgcr_campaign_list_data_reader_component::get_player_headshots(void) const
-//{
-//    mangled_ppc("?get_player_headshots@c_pgcr_campaign_list_data_reader_component@@QBAJXZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, long, long & (c_pgcr_campaign_list_data_reader_component::get_player_points_gained::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@J$1?get_player_points_gained@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: long c_pgcr_campaign_list_data_reader_component::get_player_points_gained(void) const
-//{
-//    mangled_ppc("?get_player_points_gained@c_pgcr_campaign_list_data_reader_component@@QBAJXZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, long, long & (c_pgcr_campaign_list_data_reader_component::get_player_points_lost::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@J$1?get_player_points_lost@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: long c_pgcr_campaign_list_data_reader_component::get_player_points_lost(void) const
-//{
-//    mangled_ppc("?get_player_points_lost@c_pgcr_campaign_list_data_reader_component@@QBAJXZ");
-//};
-
-//bool cui_get_scalar_property_by_out_pointer<class c_pgcr_campaign_list_data_reader_component, union argb_color, void & (c_pgcr_campaign_list_data_reader_component::get_player_base_text_tint_color::*)(union argb_color *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_out_pointer@Vc_pgcr_campaign_list_data_reader_component@@Targb_color@@$1?get_player_base_text_tint_color@1@QBAXPAT2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: void c_pgcr_campaign_list_data_reader_component::get_player_base_text_tint_color(union argb_color *) const
-//{
-//    mangled_ppc("?get_player_base_text_tint_color@c_pgcr_campaign_list_data_reader_component@@QBAXPATargb_color@@@Z");
-//};
-
-//bool cui_get_scalar_property_by_out_pointer<class c_pgcr_campaign_list_data_reader_component, union argb_color, void & (c_pgcr_campaign_list_data_reader_component::get_player_base_bitmap_tint_color::*)(union argb_color *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_out_pointer@Vc_pgcr_campaign_list_data_reader_component@@Targb_color@@$1?get_player_base_bitmap_tint_color@1@QBAXPAT2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: void c_pgcr_campaign_list_data_reader_component::get_player_base_bitmap_tint_color(union argb_color *) const
-//{
-//    mangled_ppc("?get_player_base_bitmap_tint_color@c_pgcr_campaign_list_data_reader_component@@QBAXPATargb_color@@@Z");
-//};
-
-//bool cui_get_scalar_property_by_out_pointer<class c_pgcr_campaign_list_data_reader_component, union argb_color, void & (c_pgcr_campaign_list_data_reader_component::get_player_team_text_tint_color::*)(union argb_color *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_out_pointer@Vc_pgcr_campaign_list_data_reader_component@@Targb_color@@$1?get_player_team_text_tint_color@1@QBAXPAT2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: void c_pgcr_campaign_list_data_reader_component::get_player_team_text_tint_color(union argb_color *) const
-//{
-//    mangled_ppc("?get_player_team_text_tint_color@c_pgcr_campaign_list_data_reader_component@@QBAXPATargb_color@@@Z");
-//};
-
-//bool cui_get_scalar_property_by_out_pointer<class c_pgcr_campaign_list_data_reader_component, union argb_color, void & (c_pgcr_campaign_list_data_reader_component::get_player_team_bitmap_tint_color::*)(union argb_color *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_out_pointer@Vc_pgcr_campaign_list_data_reader_component@@Targb_color@@$1?get_player_team_bitmap_tint_color@1@QBAXPAT2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: void c_pgcr_campaign_list_data_reader_component::get_player_team_bitmap_tint_color(union argb_color *) const
-//{
-//    mangled_ppc("?get_player_team_bitmap_tint_color@c_pgcr_campaign_list_data_reader_component@@QBAXPATargb_color@@@Z");
-//};
-
-//bool cui_get_scalar_property_by_out_pointer<class c_pgcr_campaign_list_data_reader_component, union argb_color, void & (c_pgcr_campaign_list_data_reader_component::get_player_text_tint_color::*)(union argb_color *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_out_pointer@Vc_pgcr_campaign_list_data_reader_component@@Targb_color@@$1?get_player_text_tint_color@1@QBAXPAT2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: void c_pgcr_campaign_list_data_reader_component::get_player_text_tint_color(union argb_color *) const
-//{
-//    mangled_ppc("?get_player_text_tint_color@c_pgcr_campaign_list_data_reader_component@@QBAXPATargb_color@@@Z");
-//};
-
-//bool cui_get_scalar_property_by_out_pointer<class c_pgcr_campaign_list_data_reader_component, union argb_color, void & (c_pgcr_campaign_list_data_reader_component::get_player_bitmap_tint_color::*)(union argb_color *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_out_pointer@Vc_pgcr_campaign_list_data_reader_component@@Targb_color@@$1?get_player_bitmap_tint_color@1@QBAXPAT2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: void c_pgcr_campaign_list_data_reader_component::get_player_bitmap_tint_color(union argb_color *) const
-//{
-//    mangled_ppc("?get_player_bitmap_tint_color@c_pgcr_campaign_list_data_reader_component@@QBAXPATargb_color@@@Z");
-//};
-
-//bool cui_get_scalar_property_by_out_pointer<class c_pgcr_campaign_list_data_reader_component, union argb_color, void & (c_pgcr_campaign_list_data_reader_component::get_player_primary_model_tint_color::*)(union argb_color *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_out_pointer@Vc_pgcr_campaign_list_data_reader_component@@Targb_color@@$1?get_player_primary_model_tint_color@1@QBAXPAT2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: void c_pgcr_campaign_list_data_reader_component::get_player_primary_model_tint_color(union argb_color *) const
-//{
-//    mangled_ppc("?get_player_primary_model_tint_color@c_pgcr_campaign_list_data_reader_component@@QBAXPATargb_color@@@Z");
-//};
-
-//bool cui_get_scalar_property_by_out_pointer<class c_pgcr_campaign_list_data_reader_component, union argb_color, void & (c_pgcr_campaign_list_data_reader_component::get_player_secondary_model_tint_color::*)(union argb_color *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_out_pointer@Vc_pgcr_campaign_list_data_reader_component@@Targb_color@@$1?get_player_secondary_model_tint_color@1@QBAXPAT2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: void c_pgcr_campaign_list_data_reader_component::get_player_secondary_model_tint_color(union argb_color *) const
-//{
-//    mangled_ppc("?get_player_secondary_model_tint_color@c_pgcr_campaign_list_data_reader_component@@QBAXPATargb_color@@@Z");
-//};
-
-//bool cui_get_scalar_property_by_out_pointer<class c_pgcr_campaign_list_data_reader_component, union argb_color, void & (c_pgcr_campaign_list_data_reader_component::get_player_tertiary_model_tint_color::*)(union argb_color *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_out_pointer@Vc_pgcr_campaign_list_data_reader_component@@Targb_color@@$1?get_player_tertiary_model_tint_color@1@QBAXPAT2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: void c_pgcr_campaign_list_data_reader_component::get_player_tertiary_model_tint_color(union argb_color *) const
-//{
-//    mangled_ppc("?get_player_tertiary_model_tint_color@c_pgcr_campaign_list_data_reader_component@@QBAXPATargb_color@@@Z");
-//};
-
-//bool cui_get_scalar_property_by_out_pointer<class c_pgcr_campaign_list_data_reader_component, union argb_color, void & (c_pgcr_campaign_list_data_reader_component::get_player_quaternary_model_tint_color::*)(union argb_color *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_out_pointer@Vc_pgcr_campaign_list_data_reader_component@@Targb_color@@$1?get_player_quaternary_model_tint_color@1@QBAXPAT2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: void c_pgcr_campaign_list_data_reader_component::get_player_quaternary_model_tint_color(union argb_color *) const
-//{
-//    mangled_ppc("?get_player_quaternary_model_tint_color@c_pgcr_campaign_list_data_reader_component@@QBAXPATargb_color@@@Z");
-//};
-
-//??$cui_get_scalar_property_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@Vc_cui_string_id@@$1?get_best_kill_name@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@Vc_cui_string_id@@$1?get_best_kill_name@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_cui_string_id c_pgcr_campaign_list_data_reader_component::get_best_kill_name(void) const
-//{
-//    mangled_ppc("?get_best_kill_name@c_pgcr_campaign_list_data_reader_component@@QBA?AVc_cui_string_id@@XZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, long, long & (c_pgcr_campaign_list_data_reader_component::get_best_kill_sprite_index::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@J$1?get_best_kill_sprite_index@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: long c_pgcr_campaign_list_data_reader_component::get_best_kill_sprite_index(void) const
-//{
-//    mangled_ppc("?get_best_kill_sprite_index@c_pgcr_campaign_list_data_reader_component@@QBAJXZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, long, long & (c_pgcr_campaign_list_data_reader_component::get_best_kill_points::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@J$1?get_best_kill_points@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: long c_pgcr_campaign_list_data_reader_component::get_best_kill_points(void) const
-//{
-//    mangled_ppc("?get_best_kill_points@c_pgcr_campaign_list_data_reader_component@@QBAJXZ");
-//};
-
-//??$cui_get_scalar_property_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@Vc_cui_string_id@@$1?get_best_weapon_name@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@Vc_cui_string_id@@$1?get_best_weapon_name@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_cui_string_id c_pgcr_campaign_list_data_reader_component::get_best_weapon_name(void) const
-//{
-//    mangled_ppc("?get_best_weapon_name@c_pgcr_campaign_list_data_reader_component@@QBA?AVc_cui_string_id@@XZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, long, long & (c_pgcr_campaign_list_data_reader_component::get_best_weapon_sprite_index::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@J$1?get_best_weapon_sprite_index@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: long c_pgcr_campaign_list_data_reader_component::get_best_weapon_sprite_index(void) const
-//{
-//    mangled_ppc("?get_best_weapon_sprite_index@c_pgcr_campaign_list_data_reader_component@@QBAJXZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, long, long & (c_pgcr_campaign_list_data_reader_component::get_best_weapon_kills::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@J$1?get_best_weapon_kills@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: long c_pgcr_campaign_list_data_reader_component::get_best_weapon_kills(void) const
-//{
-//    mangled_ppc("?get_best_weapon_kills@c_pgcr_campaign_list_data_reader_component@@QBAJXZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, long, long & (c_pgcr_campaign_list_data_reader_component::get_medal_count::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@J$1?get_medal_count@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: long c_pgcr_campaign_list_data_reader_component::get_medal_count(void) const
-//{
-//    mangled_ppc("?get_medal_count@c_pgcr_campaign_list_data_reader_component@@QBAJXZ");
-//};
-
-//long cui_object_component_get_property_element_count<class c_pgcr_campaign_list_data_reader_component, long & (c_pgcr_campaign_list_data_reader_component::get_medal_count::*)(void)>(void const *)
-//{
-//    mangled_ppc("??$cui_object_component_get_property_element_count@Vc_pgcr_campaign_list_data_reader_component@@$1?get_medal_count@1@QBAJXZ@@YAJPBX@Z");
-//};
-
-//??$cui_get_array_property_element_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@V?$c_enum@W4e_pgcr_award_type@c_pgcr_campaign_data_component@@E$0A@$01Us_default_enum_string_resolver@@@@$1?get_medal_count@1@QBAJXZ$1?get_medal_type@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_array_property_element_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@V?$c_enum@W4e_pgcr_award_type@c_pgcr_campaign_data_component@@E$0A@$01Us_default_enum_string_resolver@@@@$1?get_medal_count@1@QBAJXZ$1?get_medal_type@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_get_array_property_element_by_return_value<class c_pgcr_campaign_list_data_reader_component, bool, long & (c_pgcr_campaign_list_data_reader_component::get_medal_count::*)(void), bool & (c_pgcr_campaign_list_data_reader_component::get_medal_is_commendation::*)(long)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_array_property_element_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@_N$1?get_medal_count@1@QBAJXZ$1?get_medal_is_commendation@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_get_array_property_element_by_return_value<class c_pgcr_campaign_list_data_reader_component, bool, long & (c_pgcr_campaign_list_data_reader_component::get_medal_count::*)(void), bool & (c_pgcr_campaign_list_data_reader_component::get_medal_is_medal::*)(long)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_array_property_element_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@_N$1?get_medal_count@1@QBAJXZ$1?get_medal_is_medal@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_pgcr_campaign_list_data_reader_component::get_medal_is_medal(long) const
-//{
-//    mangled_ppc("?get_medal_is_medal@c_pgcr_campaign_list_data_reader_component@@QBA_NJ@Z");
-//};
-
-//??$cui_get_array_property_element_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@Vc_cui_string_id@@$1?get_medal_count@1@QBAJXZ$1?get_medal_name@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_array_property_element_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@Vc_cui_string_id@@$1?get_medal_count@1@QBAJXZ$1?get_medal_name@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_cui_string_id c_pgcr_campaign_list_data_reader_component::get_medal_name(long) const
-//{
-//    mangled_ppc("?get_medal_name@c_pgcr_campaign_list_data_reader_component@@QBA?AVc_cui_string_id@@J@Z");
-//};
-
-//??$cui_get_array_property_element_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@Vc_cui_string_id@@$1?get_medal_count@1@QBAJXZ$1?get_medal_description@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_array_property_element_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@Vc_cui_string_id@@$1?get_medal_count@1@QBAJXZ$1?get_medal_description@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_cui_string_id c_pgcr_campaign_list_data_reader_component::get_medal_description(long) const
-//{
-//    mangled_ppc("?get_medal_description@c_pgcr_campaign_list_data_reader_component@@QBA?AVc_cui_string_id@@J@Z");
-//};
-
-//bool cui_get_array_property_element_by_return_value<class c_pgcr_campaign_list_data_reader_component, long, long & (c_pgcr_campaign_list_data_reader_component::get_medal_count::*)(void), long & (c_pgcr_campaign_list_data_reader_component::get_medal_awarded_count::*)(long)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_array_property_element_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@J$1?get_medal_count@1@QBAJXZ$1?get_medal_awarded_count@1@QBAJJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: long c_pgcr_campaign_list_data_reader_component::get_medal_awarded_count(long) const
-//{
-//    mangled_ppc("?get_medal_awarded_count@c_pgcr_campaign_list_data_reader_component@@QBAJJ@Z");
-//};
-
-//??$cui_get_array_property_element_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@V?$c_enum@W4e_commendation_progression_level@@D$0?0$06Us_default_enum_string_resolver@@@@$1?get_medal_count@1@QBAJXZ$1?get_medal_commendation_level@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_array_property_element_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@V?$c_enum@W4e_commendation_progression_level@@D$0?0$06Us_default_enum_string_resolver@@@@$1?get_medal_count@1@QBAJXZ$1?get_medal_commendation_level@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_enum<enum e_commendation_progression_level, char, -1, 7, struct s_default_enum_string_resolver> c_pgcr_campaign_list_data_reader_component::get_medal_commendation_level(long) const
-//{
-//    mangled_ppc("?get_medal_commendation_level@c_pgcr_campaign_list_data_reader_component@@QBA?AV?$c_enum@W4e_commendation_progression_level@@D$0?0$06Us_default_enum_string_resolver@@@@J@Z");
-//};
-
-//bool cui_get_array_property_element_by_return_value<class c_pgcr_campaign_list_data_reader_component, short, long & (c_pgcr_campaign_list_data_reader_component::get_medal_count::*)(void), long const & (c_pgcr_campaign_list_data_reader_component::get_medal_commendation_medal_sprite_index::*)()>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_array_property_element_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@F$1?get_medal_count@1@QBAJXZ$1?get_medal_commendation_medal_sprite_index@1@QBAFJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: short c_pgcr_campaign_list_data_reader_component::get_medal_commendation_medal_sprite_index(long) const
-//{
-//    mangled_ppc("?get_medal_commendation_medal_sprite_index@c_pgcr_campaign_list_data_reader_component@@QBAFJ@Z");
-//};
-
-//bool cui_get_array_property_element_by_return_value<class c_pgcr_campaign_list_data_reader_component, short, long & (c_pgcr_campaign_list_data_reader_component::get_medal_count::*)(void), long const & (c_pgcr_campaign_list_data_reader_component::get_medal_commendation_game_type_sprite_index::*)()>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_array_property_element_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@F$1?get_medal_count@1@QBAJXZ$1?get_medal_commendation_game_type_sprite_index@1@QBAFJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: short c_pgcr_campaign_list_data_reader_component::get_medal_commendation_game_type_sprite_index(long) const
-//{
-//    mangled_ppc("?get_medal_commendation_game_type_sprite_index@c_pgcr_campaign_list_data_reader_component@@QBAFJ@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, long, long & (c_pgcr_campaign_list_data_reader_component::get_page_count::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@J$1?get_page_count@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: long c_pgcr_campaign_list_data_reader_component::get_page_count(void) const
-//{
-//    mangled_ppc("?get_page_count@c_pgcr_campaign_list_data_reader_component@@QBAJXZ");
-//};
-
-//public: long c_pgcr_campaign_data_component::get_page_count(void) const
-//{
-//    mangled_ppc("?get_page_count@c_pgcr_campaign_data_component@@QBAJXZ");
-//};
-
-//long cui_object_component_get_property_element_count<class c_pgcr_campaign_list_data_reader_component, long & (c_pgcr_campaign_list_data_reader_component::get_page_count::*)(void)>(void const *)
-//{
-//    mangled_ppc("??$cui_object_component_get_property_element_count@Vc_pgcr_campaign_list_data_reader_component@@$1?get_page_count@1@QBAJXZ@@YAJPBX@Z");
-//};
-
-//??$cui_get_array_property_element_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@Vc_cui_string_id@@$1?get_page_count@1@QBAJXZ$1?get_page_name@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_array_property_element_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@Vc_cui_string_id@@$1?get_page_count@1@QBAJXZ$1?get_page_name@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_cui_string_id c_pgcr_campaign_list_data_reader_component::get_page_name(long) const
-//{
-//    mangled_ppc("?get_page_name@c_pgcr_campaign_list_data_reader_component@@QBA?AVc_cui_string_id@@J@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_pgcr_campaign_list_data_reader_component, long, long & (c_pgcr_campaign_list_data_reader_component::get_column_count::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@J$1?get_column_count@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: long c_pgcr_campaign_list_data_reader_component::get_column_count(void) const
-//{
-//    mangled_ppc("?get_column_count@c_pgcr_campaign_list_data_reader_component@@QBAJXZ");
-//};
-
-//public: long c_pgcr_campaign_data_component::get_column_count(long) const
-//{
-//    mangled_ppc("?get_column_count@c_pgcr_campaign_data_component@@QBAJJ@Z");
-//};
-
-//long cui_object_component_get_property_element_count<class c_pgcr_campaign_list_data_reader_component, long & (c_pgcr_campaign_list_data_reader_component::get_column_count::*)(void)>(void const *)
-//{
-//    mangled_ppc("??$cui_object_component_get_property_element_count@Vc_pgcr_campaign_list_data_reader_component@@$1?get_column_count@1@QBAJXZ@@YAJPBX@Z");
-//};
-
-//??$cui_get_array_property_element_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@Vc_cui_string_id@@$1?get_column_count@1@QBAJXZ$1?get_column_name@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_array_property_element_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@Vc_cui_string_id@@$1?get_column_count@1@QBAJXZ$1?get_column_name@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_cui_string_id c_pgcr_campaign_list_data_reader_component::get_column_name(long) const
-//{
-//    mangled_ppc("?get_column_name@c_pgcr_campaign_list_data_reader_component@@QBA?AVc_cui_string_id@@J@Z");
-//};
-
-//protected: struct c_pgcr_campaign_data_component::s_pgcr_column const * c_pgcr_campaign_list_data_reader_component::get_column_data(long) const
-//{
-//    mangled_ppc("?get_column_data@c_pgcr_campaign_list_data_reader_component@@IBAPBUs_pgcr_column@c_pgcr_campaign_data_component@@J@Z");
-//};
-
-//public: struct c_pgcr_campaign_data_component::s_pgcr_column const * c_pgcr_campaign_data_component::get_column(long, long) const
-//{
-//    mangled_ppc("?get_column@c_pgcr_campaign_data_component@@QBAPBUs_pgcr_column@1@JJ@Z");
-//};
-
-//bool cui_get_array_property_element_by_return_value<class c_pgcr_campaign_list_data_reader_component, long, long & (c_pgcr_campaign_list_data_reader_component::get_column_count::*)(void), long & (c_pgcr_campaign_list_data_reader_component::get_column_sprite_index::*)(long)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_array_property_element_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@J$1?get_column_count@1@QBAJXZ$1?get_column_sprite_index@1@QBAJJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: long c_pgcr_campaign_list_data_reader_component::get_column_sprite_index(long) const
-//{
-//    mangled_ppc("?get_column_sprite_index@c_pgcr_campaign_list_data_reader_component@@QBAJJ@Z");
-//};
-
-//bool cui_get_array_property_element_by_return_value<class c_pgcr_campaign_list_data_reader_component, bool, long & (c_pgcr_campaign_list_data_reader_component::get_column_count::*)(void), bool & (c_pgcr_campaign_list_data_reader_component::get_column_is_player_column::*)(long)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_array_property_element_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@_N$1?get_column_count@1@QBAJXZ$1?get_column_is_player_column@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_pgcr_campaign_list_data_reader_component::get_column_is_player_column(long) const
-//{
-//    mangled_ppc("?get_column_is_player_column@c_pgcr_campaign_list_data_reader_component@@QBA_NJ@Z");
-//};
-
-//bool cui_get_array_property_element_by_return_value<class c_pgcr_campaign_list_data_reader_component, long, long & (c_pgcr_campaign_list_data_reader_component::get_column_count::*)(void), long & (c_pgcr_campaign_list_data_reader_component::get_column_stat::*)(long)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_array_property_element_by_return_value@Vc_pgcr_campaign_list_data_reader_component@@J$1?get_column_count@1@QBAJXZ$1?get_column_stat@1@QBAJJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: long c_pgcr_campaign_list_data_reader_component::get_column_stat(long) const
-//{
-//    mangled_ppc("?get_column_stat@c_pgcr_campaign_list_data_reader_component@@QBAJJ@Z");
-//};
-
-//public: static class c_pgcr_campaign_data_component * s_cui_dynamic_cast<class c_pgcr_campaign_data_component *>::cast(class c_cui_component *)
-//{
-//    mangled_ppc("?cast@?$s_cui_dynamic_cast@PAVc_pgcr_campaign_data_component@@@@SAPAVc_pgcr_campaign_data_component@@PAVc_cui_component@@@Z");
-//};
-
-//void cui_property_value_set<enum c_pgcr_campaign_data_component::e_pgcr_row_type, unsigned char, 0, 3, struct s_default_enum_string_resolver>(struct s_cui_property_value *, class c_enum<enum c_pgcr_campaign_data_component::e_pgcr_row_type, unsigned char, 0, 3, struct s_default_enum_string_resolver> const &)
-//{
-//    mangled_ppc("??$cui_property_value_set@W4e_pgcr_row_type@c_pgcr_campaign_data_component@@E$0A@$02Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_pgcr_row_type@c_pgcr_campaign_data_component@@E$0A@$02Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//void cui_property_value_set<enum e_ringspeak_bitmap_frame, char, -1, 11, struct s_default_enum_string_resolver>(struct s_cui_property_value *, class c_enum<enum e_ringspeak_bitmap_frame, char, -1, 11, struct s_default_enum_string_resolver> const &)
-//{
-//    mangled_ppc("??$cui_property_value_set@W4e_ringspeak_bitmap_frame@@D$0?0$0L@Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_ringspeak_bitmap_frame@@D$0?0$0L@Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//void cui_property_value_set<enum c_pgcr_campaign_data_component::e_pgcr_award_type, unsigned char, 0, 2, struct s_default_enum_string_resolver>(struct s_cui_property_value *, class c_enum<enum c_pgcr_campaign_data_component::e_pgcr_award_type, unsigned char, 0, 2, struct s_default_enum_string_resolver> const &)
-//{
-//    mangled_ppc("??$cui_property_value_set@W4e_pgcr_award_type@c_pgcr_campaign_data_component@@E$0A@$01Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_pgcr_award_type@c_pgcr_campaign_data_component@@E$0A@$01Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//public: enum c_pgcr_campaign_data_component::e_pgcr_row_type c_enum_no_init<enum c_pgcr_campaign_data_component::e_pgcr_row_type, unsigned char, 0, 3, struct s_default_enum_string_resolver>::operator enum c_pgcr_campaign_data_component::e_pgcr_row_type(void) const
-//{
-//    mangled_ppc("??B?$c_enum_no_init@W4e_pgcr_row_type@c_pgcr_campaign_data_component@@E$0A@$02Us_default_enum_string_resolver@@@@QBA?AW4e_pgcr_row_type@c_pgcr_campaign_data_component@@XZ");
-//};
-
-//public: enum e_ringspeak_bitmap_frame c_enum_no_init<enum e_ringspeak_bitmap_frame, char, -1, 11, struct s_default_enum_string_resolver>::operator enum e_ringspeak_bitmap_frame(void) const
-//{
-//    mangled_ppc("??B?$c_enum_no_init@W4e_ringspeak_bitmap_frame@@D$0?0$0L@Us_default_enum_string_resolver@@@@QBA?AW4e_ringspeak_bitmap_frame@@XZ");
-//};
-
-//public: enum c_pgcr_campaign_data_component::e_pgcr_award_type c_enum_no_init<enum c_pgcr_campaign_data_component::e_pgcr_award_type, unsigned char, 0, 2, struct s_default_enum_string_resolver>::operator enum c_pgcr_campaign_data_component::e_pgcr_award_type(void) const
-//{
-//    mangled_ppc("??B?$c_enum_no_init@W4e_pgcr_award_type@c_pgcr_campaign_data_component@@E$0A@$01Us_default_enum_string_resolver@@@@QBA?AW4e_pgcr_award_type@c_pgcr_campaign_data_component@@XZ");
-//};
-
-//class c_cui_component * cui_component_create<class c_pgcr_campaign_list_data_reader_component>(void)
-//{
-//    mangled_ppc("??$cui_component_create@Vc_pgcr_campaign_list_data_reader_component@@@@YAPAVc_cui_component@@XZ");
-//};
-
-//class c_cui_component * cui_component_clone<class c_pgcr_campaign_list_data_reader_component>(class c_cui_component const *)
-//{
-//    mangled_ppc("??$cui_component_clone@Vc_pgcr_campaign_list_data_reader_component@@@@YAPAVc_cui_component@@PBV0@@Z");
-//};
-
-//public: c_pgcr_campaign_list_data_reader_component::c_pgcr_campaign_list_data_reader_component(class c_pgcr_campaign_list_data_reader_component const &)
-//{
-//    mangled_ppc("??0c_pgcr_campaign_list_data_reader_component@@QAA@ABV0@@Z");
-//};
-
-//void g_pgcr_award_type_enum_table::`dynamic atexit destructor'(void)
-//{
-//    mangled_ppc("??__Fg_pgcr_award_type_enum_table@@YAXXZ");
-//};
-
-//void g_pgcr_row_type_enum_table::`dynamic atexit destructor'(void)
-//{
-//    mangled_ppc("??__Fg_pgcr_row_type_enum_table@@YAXXZ");
-//};
-
+c_pgcr_campaign_data_component::s_pgcr_data const * c_pgcr_campaign_list_data_reader_component::get_pgcr_data(void) const
+{
+    c_pgcr_campaign_data_component::s_pgcr_data const * result = 0;
+    if (m_data_component != 0 && get_mode() == _cui_component_mode_running)
+    {
+        result = m_data_component->get_pgcr_data();
+    }
+    return result;
+}
+
+c_pgcr_campaign_data_component::s_pgcr_game_details const * c_pgcr_campaign_list_data_reader_component::get_game_details_data(void) const
+{
+    c_pgcr_campaign_data_component::s_pgcr_game_details const * result = 0;
+    if (m_data_component != 0 && get_mode() == _cui_component_mode_running)
+    {
+        result = m_data_component->get_game_details();
+    }
+    return result;
+}
+
+c_pgcr_campaign_data_component::s_pgcr_player const * c_pgcr_campaign_list_data_reader_component::get_player_data(void) const
+{
+    c_pgcr_campaign_data_component::s_pgcr_player const * result = 0;
+    if (m_data_component != 0 && get_mode() == _cui_component_mode_running)
+    {
+        result = m_data_component->get_player_row(m_row_index);
+    }
+    return result;
+}
+
+c_pgcr_campaign_data_component::s_pgcr_team const * c_pgcr_campaign_list_data_reader_component::get_team_data(void) const
+{
+    c_pgcr_campaign_data_component::s_pgcr_team const * result = 0;
+    if (m_data_component != 0 && get_mode() == _cui_component_mode_running)
+    {
+        result = m_data_component->get_team_row(m_row_index);
+    }
+    return result;
+}
+
+c_pgcr_campaign_data_component::s_pgcr_page const * c_pgcr_campaign_list_data_reader_component::get_page_data(void) const
+{
+    c_pgcr_campaign_data_component::s_pgcr_page const * result = 0;
+    if (m_data_component != 0 && get_mode() == _cui_component_mode_running)
+    {
+        result = m_data_component->get_page(m_page_index);
+    }
+    return result;
+}
+
+c_pgcr_campaign_data_component::s_pgcr_column const * c_pgcr_campaign_list_data_reader_component::get_column_data(long column_index) const
+{
+    c_pgcr_campaign_data_component::s_pgcr_column const * result = 0;
+    if (m_data_component != 0 && get_mode() == _cui_component_mode_running)
+    {
+        result = m_data_component->get_column(m_page_index, column_index);
+    }
+    return result;
+}
+
+#pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")

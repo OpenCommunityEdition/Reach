@@ -138,6 +138,22 @@ inline void cui_property_value_set(s_cui_property_value * property_value, char v
     *reinterpret_cast<long *>(property_value->storage) = value;
 }
 
+inline bool cui_property_value_get(s_cui_property_value const * property_value, char * out_char_value)
+{
+    assert_tag_debug_untracked_jul_11_2011(112, property_value);
+    assert_tag_debug_untracked_jul_11_2011(113, property_value->type == _cui_property_type_long);
+    assert_tag_debug_untracked_jul_11_2011(114, out_char_value);
+    *out_char_value = static_cast<char>(property_value->long_value);
+    return true;
+}
+
+inline void cui_property_value_set(s_cui_property_value * property_value, unsigned char value)
+{
+    assert_tag_debug_untracked_jul_11_2011(234, property_value);
+    property_value->type = _cui_property_type_long;
+    property_value->long_value = value;
+}
+
 inline void cui_property_value_set(s_cui_property_value * property_value, short value)
 {
     assert_tag_debug_untracked_jul_11_2011(168, property_value);
@@ -161,6 +177,15 @@ inline bool cui_property_value_get(s_cui_property_value const * property_value, 
     assert_tag_debug_untracked_jul_11_2011(201, property_value->type == _cui_property_type_long);
     assert_tag_debug_untracked_jul_11_2011(202, out_unsigned_short_value);
     *out_unsigned_short_value = static_cast<unsigned short>(property_value->long_value);
+    return true;
+}
+
+inline bool cui_property_value_get(s_cui_property_value const * property_value, unsigned long * out_dword_value)
+{
+    assert_tag_debug_untracked_jul_11_2011(178, property_value);
+    assert_tag_debug_untracked_jul_11_2011(179, property_value->type == _cui_property_type_long);
+    assert_tag_debug_untracked_jul_11_2011(180, out_dword_value);
+    *out_dword_value = static_cast<unsigned long>(property_value->long_value);
     return true;
 }
 

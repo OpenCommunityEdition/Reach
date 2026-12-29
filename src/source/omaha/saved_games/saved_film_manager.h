@@ -133,6 +133,8 @@ extern bool saved_film_manager_set_playback_game_speed(float speed);
 extern long saved_film_manager_get_ticks_remaining(void);
 extern long saved_film_manager_get_snippet_start_tick(void);
 extern void saved_film_manager_request_end_film(void);
+extern bool saved_film_manager_has_pending_global_state_change(void);
+extern s_content_item_metadata const * saved_film_manager_get_current_metadata(void);
 
 /* ---------- globals */
 

@@ -8,7 +8,24 @@
 
 /* ---------- constants */
 
+enum e_synchronous_halt_type
+{
+    _synchronous_halt_type_none = 0,
+    _synchronous_halt_type_waiting = 1,
+    k_synchronous_halt_type_count = 2
+};
+
 /* ---------- definitions */
+
+struct s_simulation_synchronous_halt_screen_status
+{
+    s_simulation_synchronous_halt_screen_status(void);
+
+    long halt_flags;
+    e_synchronous_halt_type halt_type;
+    c_flags_no_init<long, unsigned long, 16> halting_machine_flags;
+    long seconds_til_give_up;
+};
 
 class c_bitstream;
 class c_simulation_view;
@@ -61,6 +78,7 @@ extern long simulation_register_debug_update_client(c_simulation_debug_update_cl
 extern bool simulation_debug_update_client_allocate(c_simulation_debug_update_client_interface * client, void ** out_block, long block_size);
 extern void simulation_debug_update_client_free(c_simulation_debug_update_client_interface * client, void * block);
 extern bool simulation_starting_up(void);
+extern void simulation_get_synchronous_halt_screen_status(s_simulation_synchronous_halt_screen_status * out_status);
 extern long simulation_time_get_maximum_available(bool * out_match_network_time);
 extern bool simulation_wants_all_updates_consumed(void);
 extern float simulation_time_get_network_induced_update_rate_variance_ms(void);

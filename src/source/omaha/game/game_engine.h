@@ -81,6 +81,10 @@ extern long game_engine_get_team_score_for_display(e_multiplayer_team team_index
 extern long game_engine_get_player_score_for_display(long player_index, bool use_total_score);
 extern long game_engine_compare_players_by_custom_statistics(long player_index_a, long player_index_b);
 extern long game_engine_compare_teams_by_custom_statistics(e_multiplayer_team team_a, e_multiplayer_team team_b);
+extern long game_engine_compare_players(long player_index_a, long player_index_b, bool use_total_score);
+extern long game_engine_compare_teams(e_multiplayer_team team_a, e_multiplayer_team team_b, bool use_total_score);
+extern long game_engine_get_finalized_player_place(long player_index);
+extern long game_engine_get_finalized_team_place(e_multiplayer_team team_index);
 extern void game_engine_respond_to_betrayal(long betrayed_player_index, long betraying_player_index);
 extern void game_engine_client_respond_to_new_state(long new_state);
 extern void game_engine_get_universal_string(long string_id, c_static_wchar_string<256> * string);

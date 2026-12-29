@@ -25,7 +25,7 @@ struct s_network_lsp_dlc_map
 {
     s_network_lsp_dlc_map(void);
 
-    unsigned char m_reserved_000[8];
+    union { long map_type; unsigned char m_reserved_000[8]; };
     wchar_t names[12][32];
     wchar_t descriptions[12][128];
     c_static_string<32> m_string_f08;

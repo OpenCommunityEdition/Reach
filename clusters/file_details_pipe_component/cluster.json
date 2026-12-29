@@ -1,0 +1,1310 @@
+{
+  "cluster": "file_details_pipe_component",
+  "description": "source/omaha/interface/components/file_details_pipe_component.cpp (185 functions, 20,680B .text)",
+  "tus": [
+    "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/components/file_browser_pipe_component.h",
+    "src/source/omaha/interface/components/file_details_pipe_component.h",
+    "src/source/omaha/interface/cui/properties/cui_long_property.h",
+    "src/source/omaha/saved_games/content/content_item_metadata.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_file_details_pipe",
+      "symbol": "??0c_file_details_pipe@@QAA@XZ",
+      "rva": "0x84A8FD80",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "merged_84A8FE68",
+      "symbol": "merged_84A8FE68",
+      "rva": "0x84A8FE68",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "0c_file_details_pipe",
+      "symbol": "??0c_file_details_pipe@@QAA@ABUs_content_item_metadata@@@Z",
+      "rva": "0x84A8FEB0",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "0c_content_item_metadata",
+      "symbol": "??0c_content_item_metadata@@QAA@ABUs_content_item_metadata@@@Z",
+      "rva": "0x84A8FFA0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "get_difficulty_level@c_file_details_pipe",
+      "symbol": "?get_difficulty_level@c_file_details_pipe@@QBA_NPAW4e_campaign_difficulty_level@@@Z",
+      "rva": "0x84A8FFD8",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "0c_file_details_pipe_component",
+      "symbol": "??0c_file_details_pipe_component@@QAA@XZ",
+      "rva": "0x84A900B8",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "0c_file_details_pipe_component",
+      "symbol": "??0c_file_details_pipe_component@@IAA@PBUs_cui_component_description@@PAVc_cui_object_property_table@@@Z",
+      "rva": "0x84A90110",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "do_create_pipe@c_file_details_pipe_component",
+      "symbol": "?do_create_pipe@c_file_details_pipe_component@@EAAPAVc_cui_screen_pipe@@XZ",
+      "rva": "0x84A90160",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "0c_file_details_pipe_client_component",
+      "symbol": "??0c_file_details_pipe_client_component@@IAA@PBUs_cui_component_description@@PAVc_cui_object_property_table@@@Z",
+      "rva": "0x84A901C8",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "0c_file_details_pipe_writer_component",
+      "symbol": "??0c_file_details_pipe_writer_component@@QAA@XZ",
+      "rva": "0x84A90218",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "0c_file_details_pipe_writer_component",
+      "symbol": "??0c_file_details_pipe_writer_component@@IAA@PBUs_cui_component_description@@PAVc_cui_object_property_table@@@Z",
+      "rva": "0x84A90288",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "set_input_event_component@c_file_details_pipe_writer_component",
+      "symbol": "?set_input_event_component@c_file_details_pipe_writer_component@@QAA_NPAVc_input_event_component@@@Z",
+      "rva": "0x84A902F0",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "get_input_event@c_file_details_pipe",
+      "symbol": "?get_input_event@c_file_details_pipe@@QAAPAVc_cui_input_event@@XZ",
+      "rva": "0x84A90390",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "set_input_event@c_file_details_pipe",
+      "symbol": "?set_input_event@c_file_details_pipe@@QAAXPBVc_cui_input_event@@@Z",
+      "rva": "0x84A903A0",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "set_event_name@c_file_details_pipe",
+      "symbol": "?set_event_name@c_file_details_pipe@@QAAXJ@Z",
+      "rva": "0x84A90468",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "set_auxiliary_input_event_component@c_file_details_pipe_writer_component",
+      "symbol": "?set_auxiliary_input_event_component@c_file_details_pipe_writer_component@@QAA_NPAVc_input_event_component@@@Z",
+      "rva": "0x84A90480",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "get_auxiliary_input_event@c_file_details_pipe",
+      "symbol": "?get_auxiliary_input_event@c_file_details_pipe@@QAAPAVc_cui_input_event@@XZ",
+      "rva": "0x84A90520",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "set_auxiliary_input_event@c_file_details_pipe",
+      "symbol": "?set_auxiliary_input_event@c_file_details_pipe@@QAAXPBVc_cui_input_event@@@Z",
+      "rva": "0x84A90530",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "set_auxiliary_event_name@c_file_details_pipe",
+      "symbol": "?set_auxiliary_event_name@c_file_details_pipe@@QAAXJ@Z",
+      "rva": "0x84A905F8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "do_update@c_file_details_pipe_writer_component",
+      "symbol": "?do_update@c_file_details_pipe_writer_component@@MAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x84A90610",
+      "size_bytes": 432,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "set_share_quota_slot_count@c_file_details_pipe_client_component",
+      "symbol": "?set_share_quota_slot_count@c_file_details_pipe_client_component@@QAA_NK@Z",
+      "rva": "0x84A907C0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "set_share_quota_slot_count@c_file_details_pipe",
+      "symbol": "?set_share_quota_slot_count@c_file_details_pipe@@QAAXK@Z",
+      "rva": "0x84A90828",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "set_share_file_count@c_file_details_pipe_client_component",
+      "symbol": "?set_share_file_count@c_file_details_pipe_client_component@@QAA_NK@Z",
+      "rva": "0x84A90840",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "set_share_file_count@c_file_details_pipe",
+      "symbol": "?set_share_file_count@c_file_details_pipe@@QAAXK@Z",
+      "rva": "0x84A908A8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "set_share_quota_byte_count@c_file_details_pipe_client_component",
+      "symbol": "?set_share_quota_byte_count@c_file_details_pipe_client_component@@QAA_NK@Z",
+      "rva": "0x84A908C0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "set_share_quota_byte_count@c_file_details_pipe",
+      "symbol": "?set_share_quota_byte_count@c_file_details_pipe@@QAAXK@Z",
+      "rva": "0x84A90928",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "set_share_byte_count@c_file_details_pipe_client_component",
+      "symbol": "?set_share_byte_count@c_file_details_pipe_client_component@@QAA_NK@Z",
+      "rva": "0x84A90940",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "set_share_byte_count@c_file_details_pipe",
+      "symbol": "?set_share_byte_count@c_file_details_pipe@@QAAXK@Z",
+      "rva": "0x84A909A8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "get_catalog_data@c_file_browser_pipe",
+      "symbol": "?get_catalog_data@c_file_browser_pipe@@QAAPAVc_file_browser_catalog_data@@XZ",
+      "rva": "0x84A909C0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "0c_file_details_pipe_reader_component",
+      "symbol": "??0c_file_details_pipe_reader_component@@QAA@XZ",
+      "rva": "0x84A909D0",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "0c_file_details_pipe_reader_component",
+      "symbol": "??0c_file_details_pipe_reader_component@@IAA@PBUs_cui_component_description@@PAVc_cui_object_property_table@@@Z",
+      "rva": "0x84A90A40",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "do_update@c_file_details_pipe_reader_component",
+      "symbol": "?do_update@c_file_details_pipe_reader_component@@MAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x84A90AA8",
+      "size_bytes": 408,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "get_event_name@c_file_details_pipe",
+      "symbol": "?get_event_name@c_file_details_pipe@@QBAJXZ",
+      "rva": "0x84A90C40",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "get_auxiliary_event_name@c_file_details_pipe",
+      "symbol": "?get_auxiliary_event_name@c_file_details_pipe@@QBAJXZ",
+      "rva": "0x84A90C50",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_file_details_pipe_client_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_file_details_pipe_client_component@@J$1?get_file_count@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A90C60",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "get_file_count@c_file_details_pipe_client_component",
+      "symbol": "?get_file_count@c_file_details_pipe_client_component@@QBA_NPAJ@Z",
+      "rva": "0x84A90CC8",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "get_file_count@c_file_details_pipe",
+      "symbol": "?get_file_count@c_file_details_pipe@@QBAJXZ",
+      "rva": "0x84A90D80",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "$cui_try_set_scalar_property_by_value@Vc_file_details_pipe_client_component",
+      "symbol": "??$cui_try_set_scalar_property_by_value@Vc_file_details_pipe_client_component@@J$1?set_file_count@1@QAA_NJ@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A90D90",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "set_file_count@c_file_details_pipe_client_component",
+      "symbol": "?set_file_count@c_file_details_pipe_client_component@@QAA_NJ@Z",
+      "rva": "0x84A90DF8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_file_details_pipe_client_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_file_details_pipe_client_component@@J$1?get_file_index@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A90E60",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "get_file_index@c_file_details_pipe_client_component",
+      "symbol": "?get_file_index@c_file_details_pipe_client_component@@QBA_NPAJ@Z",
+      "rva": "0x84A90EC8",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "get_file_index@c_file_details_pipe",
+      "symbol": "?get_file_index@c_file_details_pipe@@QBAJXZ",
+      "rva": "0x84A90F80",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "$cui_try_set_scalar_property_by_value@Vc_file_details_pipe_client_component",
+      "symbol": "??$cui_try_set_scalar_property_by_value@Vc_file_details_pipe_client_component@@J$1?set_file_index@1@QAA_NJ@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A90F90",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "set_file_index@c_file_details_pipe_client_component",
+      "symbol": "?set_file_index@c_file_details_pipe_client_component@@QAA_NJ@Z",
+      "rva": "0x84A90FF8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_file_details_pipe_client_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_file_details_pipe_client_component@@_N$1?is_busy@1@QBA_NPA_N@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A91060",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "is_busy@c_file_details_pipe_client_component",
+      "symbol": "?is_busy@c_file_details_pipe_client_component@@QBA_NPA_N@Z",
+      "rva": "0x84A910C8",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "is_busy@c_file_details_pipe",
+      "symbol": "?is_busy@c_file_details_pipe@@QBA_NXZ",
+      "rva": "0x84A91180",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "$cui_try_set_scalar_property_by_value@Vc_file_details_pipe_client_component",
+      "symbol": "??$cui_try_set_scalar_property_by_value@Vc_file_details_pipe_client_component@@_N$1?set_busy@1@QAA_N_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A91190",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "set_busy@c_file_details_pipe_client_component",
+      "symbol": "?set_busy@c_file_details_pipe_client_component@@QAA_N_N@Z",
+      "rva": "0x84A911F8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_file_details_pipe_client_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_file_details_pipe_client_component@@_N$1?is_corrupt@1@QBA_NPA_N@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A91260",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "is_corrupt@c_file_details_pipe_client_component",
+      "symbol": "?is_corrupt@c_file_details_pipe_client_component@@QBA_NPA_N@Z",
+      "rva": "0x84A912C8",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "$cui_try_set_scalar_property_by_value@Vc_file_details_pipe_client_component",
+      "symbol": "??$cui_try_set_scalar_property_by_value@Vc_file_details_pipe_client_component@@_N$1?set_corrupt@1@QAA_N_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A91380",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "set_corrupt@c_file_details_pipe_client_component",
+      "symbol": "?set_corrupt@c_file_details_pipe_client_component@@QAA_N_N@Z",
+      "rva": "0x84A913E8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_file_details_pipe_writer_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_file_details_pipe_writer_component@@PAVc_input_event_component@@$1?get_input_event_component@1@QBAPAV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A91450",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "get_input_event_component@c_file_details_pipe_writer_component",
+      "symbol": "?get_input_event_component@c_file_details_pipe_writer_component@@QBAPAVc_input_event_component@@XZ",
+      "rva": "0x84A91498",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "$cui_try_set_scalar_property_by_value@Vc_file_details_pipe_writer_component",
+      "symbol": "??$cui_try_set_scalar_property_by_value@Vc_file_details_pipe_writer_component@@PAVc_input_event_component@@$1?set_input_event_component@1@QAA_NPAV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A914A8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_file_details_pipe_writer_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_file_details_pipe_writer_component@@PAVc_input_event_component@@$1?get_auxiliary_input_event_component@1@QBAPAV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A91510",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "get_auxiliary_input_event_component@c_file_details_pipe_writer_component",
+      "symbol": "?get_auxiliary_input_event_component@c_file_details_pipe_writer_component@@QBAPAVc_input_event_component@@XZ",
+      "rva": "0x84A91558",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "$cui_try_set_scalar_property_by_value@Vc_file_details_pipe_writer_component",
+      "symbol": "??$cui_try_set_scalar_property_by_value@Vc_file_details_pipe_writer_component@@PAVc_input_event_component@@$1?set_auxiliary_input_event_component@1@QAA_NPAV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A91568",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_file_details_pipe_client_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_file_details_pipe_client_component@@K$1?get_share_quota_slot_count@1@QBA_NPAK@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A915D0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "get_share_quota_slot_count@c_file_details_pipe_client_component",
+      "symbol": "?get_share_quota_slot_count@c_file_details_pipe_client_component@@QBA_NPAK@Z",
+      "rva": "0x84A91638",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "get_share_quota_slot_count@c_file_details_pipe",
+      "symbol": "?get_share_quota_slot_count@c_file_details_pipe@@QBAKXZ",
+      "rva": "0x84A916A0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "$cui_try_set_scalar_property_by_value@Vc_file_details_pipe_client_component",
+      "symbol": "??$cui_try_set_scalar_property_by_value@Vc_file_details_pipe_client_component@@K$1?set_share_quota_slot_count@1@QAA_NK@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A916B0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_file_details_pipe_client_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_file_details_pipe_client_component@@K$1?get_share_file_count@1@QBA_NPAK@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A91718",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "get_share_file_count@c_file_details_pipe_client_component",
+      "symbol": "?get_share_file_count@c_file_details_pipe_client_component@@QBA_NPAK@Z",
+      "rva": "0x84A91780",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "get_share_file_count@c_file_details_pipe",
+      "symbol": "?get_share_file_count@c_file_details_pipe@@QBAKXZ",
+      "rva": "0x84A917E8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "$cui_try_set_scalar_property_by_value@Vc_file_details_pipe_client_component",
+      "symbol": "??$cui_try_set_scalar_property_by_value@Vc_file_details_pipe_client_component@@K$1?set_share_file_count@1@QAA_NK@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A917F8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_file_details_pipe_client_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_file_details_pipe_client_component@@K$1?get_share_quota_byte_count@1@QBA_NPAK@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A91860",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "get_share_quota_byte_count@c_file_details_pipe_client_component",
+      "symbol": "?get_share_quota_byte_count@c_file_details_pipe_client_component@@QBA_NPAK@Z",
+      "rva": "0x84A918C8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "get_share_quota_byte_count@c_file_details_pipe",
+      "symbol": "?get_share_quota_byte_count@c_file_details_pipe@@QBAKXZ",
+      "rva": "0x84A91930",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "$cui_try_set_scalar_property_by_value@Vc_file_details_pipe_client_component",
+      "symbol": "??$cui_try_set_scalar_property_by_value@Vc_file_details_pipe_client_component@@K$1?set_share_quota_byte_count@1@QAA_NK@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A91940",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_file_details_pipe_client_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_file_details_pipe_client_component@@K$1?get_share_byte_count@1@QBA_NPAK@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A919A8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "get_share_byte_count@c_file_details_pipe_client_component",
+      "symbol": "?get_share_byte_count@c_file_details_pipe_client_component@@QBA_NPAK@Z",
+      "rva": "0x84A91A10",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "get_share_byte_count@c_file_details_pipe",
+      "symbol": "?get_share_byte_count@c_file_details_pipe@@QBAKXZ",
+      "rva": "0x84A91A78",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "$cui_try_set_scalar_property_by_value@Vc_file_details_pipe_client_component",
+      "symbol": "??$cui_try_set_scalar_property_by_value@Vc_file_details_pipe_client_component@@K$1?set_share_byte_count@1@QAA_NK@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A91A88",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_file_details_pipe_writer_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_file_details_pipe_writer_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?get_controller_index@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A91AF0",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "get_controller_index@c_file_details_pipe_writer_component",
+      "symbol": "?get_controller_index@c_file_details_pipe_writer_component@@QBA?AV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84A91B40",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_file_details_pipe_writer_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_file_details_pipe_writer_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?set_controller_index@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A91B78",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "set_controller_index@c_file_details_pipe_writer_component",
+      "symbol": "?set_controller_index@c_file_details_pipe_writer_component@@QAAXV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84A91BE8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_file_details_pipe_writer_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_file_details_pipe_writer_component@@PAVc_file_browser_pipe_component@@$1?get_file_browser_pipe_component@1@QBAPAV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A91C20",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "get_file_browser_pipe_component@c_file_details_pipe_writer_component",
+      "symbol": "?get_file_browser_pipe_component@c_file_details_pipe_writer_component@@QBAPAVc_file_browser_pipe_component@@XZ",
+      "rva": "0x84A91C68",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "cui_property_value_set",
+      "symbol": "?cui_property_value_set@@YAXPAUs_cui_property_value@@PAVc_file_browser_pipe_component@@@Z",
+      "rva": "0x84A91C78",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_file_details_pipe_writer_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_file_details_pipe_writer_component@@PAVc_file_browser_pipe_component@@$1?set_file_browser_pipe_component@1@QAAXPAV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A91D00",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "set_file_browser_pipe_component@c_file_details_pipe_writer_component",
+      "symbol": "?set_file_browser_pipe_component@c_file_details_pipe_writer_component@@QAAXPAVc_file_browser_pipe_component@@@Z",
+      "rva": "0x84A91D68",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "cui_property_value_get",
+      "symbol": "?cui_property_value_get@@YA_NPBUs_cui_property_value@@PAPAVc_file_browser_pipe_component@@@Z",
+      "rva": "0x84A91D80",
+      "size_bytes": 296,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_file_details_pipe_client_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_file_details_pipe_client_component@@_N$1?is_built_in@1@QBA_NPA_N@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A91EA8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "is_built_in@c_file_details_pipe_client_component",
+      "symbol": "?is_built_in@c_file_details_pipe_client_component@@QBA_NPA_N@Z",
+      "rva": "0x84A91F10",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "is_built_in@c_file_details_pipe",
+      "symbol": "?is_built_in@c_file_details_pipe@@QBA_NXZ",
+      "rva": "0x84A91FC8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "$cui_try_set_scalar_property_by_value@Vc_file_details_pipe_client_component",
+      "symbol": "??$cui_try_set_scalar_property_by_value@Vc_file_details_pipe_client_component@@_N$1?set_built_in@1@QAA_N_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A91FD8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "set_built_in@c_file_details_pipe_client_component",
+      "symbol": "?set_built_in@c_file_details_pipe_client_component@@QAA_N_N@Z",
+      "rva": "0x84A92040",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "set_built_in@c_file_details_pipe",
+      "symbol": "?set_built_in@c_file_details_pipe@@QAAX_N@Z",
+      "rva": "0x84A920A8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_file_details_pipe_reader_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_file_details_pipe_reader_component@@PAVc_input_event_component@@$1?get_input_event_component@1@QBAPAV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A920C0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "get_input_event_component@c_file_details_pipe_reader_component",
+      "symbol": "?get_input_event_component@c_file_details_pipe_reader_component@@QBAPAVc_input_event_component@@XZ",
+      "rva": "0x84A92108",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_file_details_pipe_reader_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_file_details_pipe_reader_component@@PAVc_input_event_component@@$1?get_auxiliary_input_event_component@1@QBAPAV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A92160",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "get_auxiliary_input_event_component@c_file_details_pipe_reader_component",
+      "symbol": "?get_auxiliary_input_event_component@c_file_details_pipe_reader_component@@QBAPAVc_input_event_component@@XZ",
+      "rva": "0x84A921A8",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_file_details_pipe_client_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_file_details_pipe_client_component@@V?$c_enum@W4e_content_item_type@@D$0?0$07Us_default_enum_string_resolver@@@@$1?get_type@1@QBA_NPAV2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A92200",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "get_type@c_file_details_pipe_client_component",
+      "symbol": "?get_type@c_file_details_pipe_client_component@@QBA_NPAV?$c_enum@W4e_content_item_type@@D$0?0$07Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84A92270",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "get_type@c_file_details_pipe",
+      "symbol": "?get_type@c_file_details_pipe@@QBA?AW4e_content_item_type@@XZ",
+      "rva": "0x84A92338",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_file_details_pipe_client_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_file_details_pipe_client_component@@V?$c_enum@W4e_content_item_category@@D$0?0$04Us_default_enum_string_resolver@@@@$1?get_category@1@QBA_NPAV2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A92368",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "get_category@c_file_details_pipe_client_component",
+      "symbol": "?get_category@c_file_details_pipe_client_component@@QBA_NPAV?$c_enum@W4e_content_item_category@@D$0?0$04Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84A923D8",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "get_category@c_file_details_pipe",
+      "symbol": "?get_category@c_file_details_pipe@@QBA?AW4e_content_item_category@@XZ",
+      "rva": "0x84A924A0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_file_details_pipe_client_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_file_details_pipe_client_component@@K$1?get_file_size@1@QBA_NPAK@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A924D0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "get_file_size@c_file_details_pipe_client_component",
+      "symbol": "?get_file_size@c_file_details_pipe_client_component@@QBA_NPAK@Z",
+      "rva": "0x84A92538",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "get_file_size@c_file_details_pipe",
+      "symbol": "?get_file_size@c_file_details_pipe@@QBAKXZ",
+      "rva": "0x84A925F0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_file_details_pipe_client_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_file_details_pipe_client_component@@V?$c_enum@W4e_gui_game_mode@@D$0?0$06Us_default_enum_string_resolver@@@@$1?get_activity@1@QBA_NPAV2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A92600",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "get_activity@c_file_details_pipe_client_component",
+      "symbol": "?get_activity@c_file_details_pipe_client_component@@QBA_NPAV?$c_enum@W4e_gui_game_mode@@D$0?0$06Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84A92670",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "get_activity@c_file_details_pipe",
+      "symbol": "?get_activity@c_file_details_pipe@@QBA?AW4e_gui_game_mode@@XZ",
+      "rva": "0x84A92738",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_file_details_pipe_client_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_file_details_pipe_client_component@@V?$c_enum@W4e_game_mode@@D$0A@$05Us_default_enum_string_resolver@@@@$1?get_game_mode@1@QBA_NPAV2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A92768",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "get_game_mode@c_file_details_pipe_client_component",
+      "symbol": "?get_game_mode@c_file_details_pipe_client_component@@QBA_NPAV?$c_enum@W4e_game_mode@@D$0A@$05Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84A927D8",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "get_game_mode@c_file_details_pipe",
+      "symbol": "?get_game_mode@c_file_details_pipe@@QBA?AW4e_game_mode@@XZ",
+      "rva": "0x84A928A0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_file_details_pipe_client_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_file_details_pipe_client_component@@V?$c_enum@W4e_game_engine_type@@E$0A@$04Us_game_engine_type_string_resolver@@@@$1?get_game_engine_type@1@QBA_NPAV2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A928D0",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "get_game_engine_type@c_file_details_pipe_client_component",
+      "symbol": "?get_game_engine_type@c_file_details_pipe_client_component@@QBA_NPAV?$c_enum@W4e_game_engine_type@@E$0A@$04Us_game_engine_type_string_resolver@@@@@Z",
+      "rva": "0x84A92940",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "get_game_engine_type@c_file_details_pipe",
+      "symbol": "?get_game_engine_type@c_file_details_pipe@@QBA?AW4e_game_engine_type@@XZ",
+      "rva": "0x84A92A08",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_file_details_pipe_client_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_file_details_pipe_client_component@@J$1?get_map_id@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A92A38",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "get_map_id@c_file_details_pipe_client_component",
+      "symbol": "?get_map_id@c_file_details_pipe_client_component@@QBA_NPAJ@Z",
+      "rva": "0x84A92AA0",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "get_map_id@c_file_details_pipe",
+      "symbol": "?get_map_id@c_file_details_pipe@@QBA?AW4e_map_id@@XZ",
+      "rva": "0x84A92B58",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_file_details_pipe_client_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_file_details_pipe_client_component@@_K$1?get_creation_timestamp@1@QBA_NPA_K@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A92B68",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "get_creation_timestamp@c_file_details_pipe_client_component",
+      "symbol": "?get_creation_timestamp@c_file_details_pipe_client_component@@QBA_NPA_K@Z",
+      "rva": "0x84A92BD0",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "get_creation_timestamp@c_file_details_pipe",
+      "symbol": "?get_creation_timestamp@c_file_details_pipe@@QBA_KXZ",
+      "rva": "0x84A92C88",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_file_details_pipe_client_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_file_details_pipe_client_component@@_K$1?get_creation_author_xuid@1@QBA_NPA_K@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A92C98",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "get_creation_author_xuid@c_file_details_pipe_client_component",
+      "symbol": "?get_creation_author_xuid@c_file_details_pipe_client_component@@QBA_NPA_K@Z",
+      "rva": "0x84A92D00",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "get_creation_author_xuid@c_file_details_pipe",
+      "symbol": "?get_creation_author_xuid@c_file_details_pipe@@QBA_KXZ",
+      "rva": "0x84A92DB8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_file_details_pipe_client_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_file_details_pipe_client_component@@PBD$1?get_creation_author_gamertag@1@QBAPBDXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A92DC8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "get_creation_author_gamertag@c_file_details_pipe_client_component",
+      "symbol": "?get_creation_author_gamertag@c_file_details_pipe_client_component@@QBAPBDXZ",
+      "rva": "0x84A92E10",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "get_creation_author_gamertag@c_file_details_pipe",
+      "symbol": "?get_creation_author_gamertag@c_file_details_pipe@@QBAPBDXZ",
+      "rva": "0x84A92E68",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_file_details_pipe_client_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_file_details_pipe_client_component@@_N$1?get_creation_author_signed_into_live@1@QBA_NPA_N@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A92E78",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "get_creation_author_signed_into_live@c_file_details_pipe_client_component",
+      "symbol": "?get_creation_author_signed_into_live@c_file_details_pipe_client_component@@QBA_NPA_N@Z",
+      "rva": "0x84A92EE0",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "get_creation_author_signed_into_live@c_file_details_pipe",
+      "symbol": "?get_creation_author_signed_into_live@c_file_details_pipe@@QBA_NXZ",
+      "rva": "0x84A92F98",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_file_details_pipe_client_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_file_details_pipe_client_component@@_K$1?get_modification_timestamp@1@QBA_NPA_K@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A92FC8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "get_modification_timestamp@c_file_details_pipe_client_component",
+      "symbol": "?get_modification_timestamp@c_file_details_pipe_client_component@@QBA_NPA_K@Z",
+      "rva": "0x84A93030",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "get_modification_timestamp@c_file_details_pipe",
+      "symbol": "?get_modification_timestamp@c_file_details_pipe@@QBA_KXZ",
+      "rva": "0x84A930E8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_file_details_pipe_client_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_file_details_pipe_client_component@@_K$1?get_modification_author_xuid@1@QBA_NPA_K@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A930F8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "get_modification_author_xuid@c_file_details_pipe_client_component",
+      "symbol": "?get_modification_author_xuid@c_file_details_pipe_client_component@@QBA_NPA_K@Z",
+      "rva": "0x84A93160",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "get_modification_author_xuid@c_file_details_pipe",
+      "symbol": "?get_modification_author_xuid@c_file_details_pipe@@QBA_KXZ",
+      "rva": "0x84A93218",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_file_details_pipe_client_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_file_details_pipe_client_component@@PBD$1?get_modification_author_gamertag@1@QBAPBDXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A93228",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "get_modification_author_gamertag@c_file_details_pipe_client_component",
+      "symbol": "?get_modification_author_gamertag@c_file_details_pipe_client_component@@QBAPBDXZ",
+      "rva": "0x84A93270",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "get_modification_author_gamertag@c_file_details_pipe",
+      "symbol": "?get_modification_author_gamertag@c_file_details_pipe@@QBAPBDXZ",
+      "rva": "0x84A932C8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_file_details_pipe_client_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_file_details_pipe_client_component@@_N$1?get_modification_author_signed_into_live@1@QBA_NPA_N@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A932D8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "get_modification_author_signed_into_live@c_file_details_pipe_client_component",
+      "symbol": "?get_modification_author_signed_into_live@c_file_details_pipe_client_component@@QBA_NPA_N@Z",
+      "rva": "0x84A93340",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "get_modification_author_signed_into_live@c_file_details_pipe",
+      "symbol": "?get_modification_author_signed_into_live@c_file_details_pipe@@QBA_NXZ",
+      "rva": "0x84A933F8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_file_details_pipe_client_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_file_details_pipe_client_component@@PB_W$1?get_display_name@1@QBAPB_WXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A93428",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "get_display_name@c_file_details_pipe_client_component",
+      "symbol": "?get_display_name@c_file_details_pipe_client_component@@QBAPB_WXZ",
+      "rva": "0x84A93470",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "get_display_name@c_file_details_pipe",
+      "symbol": "?get_display_name@c_file_details_pipe@@QBAPB_WXZ",
+      "rva": "0x84A934C8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_file_details_pipe_client_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_file_details_pipe_client_component@@PB_W$1?get_display_description@1@QBAPB_WXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A934D8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "get_display_description@c_file_details_pipe_client_component",
+      "symbol": "?get_display_description@c_file_details_pipe_client_component@@QBAPB_WXZ",
+      "rva": "0x84A93520",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "get_display_description@c_file_details_pipe",
+      "symbol": "?get_display_description@c_file_details_pipe@@QBAPB_WXZ",
+      "rva": "0x84A93578",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_file_details_pipe_client_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_file_details_pipe_client_component@@K$1?get_film_seconds@1@QBA_NPAK@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A93588",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "get_film_seconds@c_file_details_pipe_client_component",
+      "symbol": "?get_film_seconds@c_file_details_pipe_client_component@@QBA_NPAK@Z",
+      "rva": "0x84A935F0",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "get_film_seconds@c_file_details_pipe",
+      "symbol": "?get_film_seconds@c_file_details_pipe@@QBA_NPAK@Z",
+      "rva": "0x84A93660",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_file_details_pipe_client_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_file_details_pipe_client_component@@D$1?get_game_engine_icon_index@1@QBA_NPAD@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A93710",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "get_game_engine_icon_index@c_file_details_pipe_client_component",
+      "symbol": "?get_game_engine_icon_index@c_file_details_pipe_client_component@@QBA_NPAD@Z",
+      "rva": "0x84A93778",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "get_game_engine_icon_index@c_file_details_pipe",
+      "symbol": "?get_game_engine_icon_index@c_file_details_pipe@@QBA_NPAD@Z",
+      "rva": "0x84A93838",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_file_details_pipe_client_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_file_details_pipe_client_component@@J$1?get_campaign_id@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A938F8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "get_campaign_id@c_file_details_pipe_client_component",
+      "symbol": "?get_campaign_id@c_file_details_pipe_client_component@@QBA_NPAJ@Z",
+      "rva": "0x84A93960",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "get_campaign_id@c_file_details_pipe",
+      "symbol": "?get_campaign_id@c_file_details_pipe@@QBA_NPAW4e_campaign_id@@@Z",
+      "rva": "0x84A939E8",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_file_details_pipe_client_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_file_details_pipe_client_component@@V?$c_enum@W4e_campaign_metagame_scoring@@D$0A@$02Us_default_enum_string_resolver@@@@$1?get_campaign_metagame_scoring@1@QBA_NPAV2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A93AA8",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "get_campaign_metagame_scoring@c_file_details_pipe_client_component",
+      "symbol": "?get_campaign_metagame_scoring@c_file_details_pipe_client_component@@QBA_NPAV?$c_enum@W4e_campaign_metagame_scoring@@D$0A@$02Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84A93B18",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "get_campaign_metagame_scoring@c_file_details_pipe",
+      "symbol": "?get_campaign_metagame_scoring@c_file_details_pipe@@QBA_NPAW4e_campaign_metagame_scoring@@@Z",
+      "rva": "0x84A93BA8",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_file_details_pipe_client_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_file_details_pipe_client_component@@F$1?get_campaign_insertion_point@1@QBA_NPAF@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A93C68",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "get_campaign_insertion_point@c_file_details_pipe_client_component",
+      "symbol": "?get_campaign_insertion_point@c_file_details_pipe_client_component@@QBA_NPAF@Z",
+      "rva": "0x84A93CD0",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "get_campaign_insertion_point@c_file_details_pipe",
+      "symbol": "?get_campaign_insertion_point@c_file_details_pipe@@QBA_NPAF@Z",
+      "rva": "0x84A93D40",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_file_details_pipe_client_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_file_details_pipe_client_component@@V?$c_enum@W4e_campaign_difficulty_level@@D$0?0$03Us_default_enum_string_resolver@@@@$1?get_difficulty_level@1@QBA_NPAV2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A93E00",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "get_difficulty_level@c_file_details_pipe_client_component",
+      "symbol": "?get_difficulty_level@c_file_details_pipe_client_component@@QBA_NPAV?$c_enum@W4e_campaign_difficulty_level@@D$0?0$03Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84A93E70",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "cui_property_value_get",
+      "symbol": "?cui_property_value_get@@YA_NPBUs_cui_property_value@@PAK@Z",
+      "rva": "0x84A93F00",
+      "size_bytes": 288,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_file_details_pipe_component",
+      "symbol": "??$cui_component_create@Vc_file_details_pipe_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84A94020",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "$cui_component_clone@Vc_file_details_pipe_component",
+      "symbol": "??$cui_component_clone@Vc_file_details_pipe_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84A94080",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_file_details_pipe_writer_component",
+      "symbol": "??$cui_component_create@Vc_file_details_pipe_writer_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84A940E8",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "$cui_component_clone@Vc_file_details_pipe_writer_component",
+      "symbol": "??$cui_component_clone@Vc_file_details_pipe_writer_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84A94148",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_file_details_pipe_reader_component",
+      "symbol": "??$cui_component_create@Vc_file_details_pipe_reader_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84A941B0",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "$cui_component_clone@Vc_file_details_pipe_reader_component",
+      "symbol": "??$cui_component_clone@Vc_file_details_pipe_reader_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84A94210",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x85073C08",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x85073CA8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x85073CD8",
+      "size_bytes": 480,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x85073EB8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x85073ED0",
+      "size_bytes": 896,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x85074250",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x85074380",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x85074398",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x85074408",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x850744D0",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_component_description@Vc_file_details_pipe_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_component_description@Vc_file_details_pipe_component@@@@0Us_cui_component_description@@B@@YAXXZ",
+      "rva": "0x850745B0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_component_description@Vc_file_details_pipe_writer_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_component_description@Vc_file_details_pipe_writer_component@@@@0Us_cui_component_description@@B@@YAXXZ",
+      "rva": "0x85074638",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_component_description@Vc_file_details_pipe_reader_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_component_description@Vc_file_details_pipe_reader_component@@@@0Us_cui_component_description@@B@@YAXXZ",
+      "rva": "0x850746C0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_file_details_pipe_writer_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_file_details_pipe_writer_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x85074748",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_file_details_pipe_reader_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_file_details_pipe_reader_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x85074790",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/file_details_pipe_component.cpp"
+    }
+  ]
+}

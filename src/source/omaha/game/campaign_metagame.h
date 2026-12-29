@@ -49,6 +49,9 @@ struct s_damage_reporting_info;
 
 /* ---------- prototypes */
 
+enum e_multiplayer_team;
+extern long campaign_metagame_get_team_score(e_multiplayer_team team);
+
 extern void campaign_metagame_save_to_game_state(long game_state_proc_flags);
 extern void campaign_metagame_initialize_for_saved_game(long game_state_proc_flags);
 extern bool campaign_metagame_enabled(void);

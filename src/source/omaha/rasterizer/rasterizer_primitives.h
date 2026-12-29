@@ -122,6 +122,7 @@ public:
     static unsigned long rasterizer_insert_fence(void);
     static void rasterizer_block_on_fence(unsigned long fence);
     static bool rasterizer_is_fence_pending(unsigned long fence);
+    static bool is_fence_pending(unsigned long fence);
 
     static void * texture_lock(c_rasterizer_texture_ref texture, long level, long * pitch);
     static void texture_unlock(c_rasterizer_texture_ref texture);

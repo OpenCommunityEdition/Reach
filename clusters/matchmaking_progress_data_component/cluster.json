@@ -1,0 +1,2099 @@
+{
+  "cluster": "matchmaking_progress_data_component",
+  "description": "source/omaha/interface/components/matchmaking_progress_data_component.cpp (298 functions, 40,440B .text)",
+  "tus": [
+    "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/components/matchmaking_progress_data_component.h",
+    "src/source/omaha/interface/cui/properties/cui_long_property.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_matchmaking_progress_data_component",
+      "symbol": "??0c_matchmaking_progress_data_component@@QAA@XZ",
+      "rva": "0x84AE6FE8",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "merged_84AE70A0",
+      "symbol": "merged_84AE70A0",
+      "rva": "0x84AE70A0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "1c_matchmaking_progress_data_component",
+      "symbol": "??1c_matchmaking_progress_data_component@@UAA@XZ",
+      "rva": "0x84AE70E8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "do_update@c_matchmaking_progress_data_component",
+      "symbol": "?do_update@c_matchmaking_progress_data_component@@MAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x84AE7110",
+      "size_bytes": 656,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "update_winning_voting_option_index@c_matchmaking_progress_data_component",
+      "symbol": "?update_winning_voting_option_index@c_matchmaking_progress_data_component@@AAAXXZ",
+      "rva": "0x84AE73A0",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "get_voting_descriptions_valid@c_matchmaking_progress_data_component",
+      "symbol": "?get_voting_descriptions_valid@c_matchmaking_progress_data_component@@QBA_NXZ",
+      "rva": "0x84AE7468",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "get_voting_results_valid@c_matchmaking_progress_data_component",
+      "symbol": "?get_voting_results_valid@c_matchmaking_progress_data_component@@QBA_NXZ",
+      "rva": "0x84AE7498",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "get_voting_option_count@c_matchmaking_progress_data_component",
+      "symbol": "?get_voting_option_count@c_matchmaking_progress_data_component@@QBAJXZ",
+      "rva": "0x84AE74C8",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "is_type_configuring_match@c_matchmaking_progress_data_component",
+      "symbol": "?is_type_configuring_match@c_matchmaking_progress_data_component@@QBA_NXZ",
+      "rva": "0x84AE7548",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "get_voting_option_vote_count@c_matchmaking_progress_data_component",
+      "symbol": "?get_voting_option_vote_count@c_matchmaking_progress_data_component@@QBAJJ@Z",
+      "rva": "0x84AE7568",
+      "size_bytes": 408,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "0?$c_enum@W4e_filter_mode@c_matchmaking_progress_data_component",
+      "symbol": "??0?$c_enum@W4e_filter_mode@c_matchmaking_progress_data_component@@D$0A@$02Us_default_enum_string_resolver@@@@QAA@W4e_filter_mode@c_matchmaking_progress_data_component@@@Z",
+      "rva": "0x84AE7700",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "8?$c_enum_no_init@W4e_filter_mode@c_matchmaking_progress_data_component",
+      "symbol": "??8?$c_enum_no_init@W4e_filter_mode@c_matchmaking_progress_data_component@@D$0A@$02Us_default_enum_string_resolver@@@@QBA_NW4e_filter_mode@c_matchmaking_progress_data_component@@@Z",
+      "rva": "0x84AE7720",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_matchmaking_progress_data_component",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_matchmaking_progress_data_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84AE7750",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@K$03",
+      "symbol": "??$?AJ@?$s_static_array@K$03@@QBAABKJ@Z",
+      "rva": "0x84AE7760",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_component_create@Vc_matchmaking_progress_data_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84AE77E8",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_component_clone@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_component_clone@Vc_matchmaking_progress_data_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84AE7848",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@J$1?get_assembling_give_up_timer_max_seconds@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AE78B0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "get_assembling_give_up_timer_max_seconds@c_matchmaking_progress_data_component",
+      "symbol": "?get_assembling_give_up_timer_max_seconds@c_matchmaking_progress_data_component@@QBA_NPAJ@Z",
+      "rva": "0x84AE7918",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@J$1?get_assembling_give_up_timer_minutes@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AE79C0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "get_assembling_give_up_timer_minutes@c_matchmaking_progress_data_component",
+      "symbol": "?get_assembling_give_up_timer_minutes@c_matchmaking_progress_data_component@@QBA_NPAJ@Z",
+      "rva": "0x84AE7A28",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@J$1?get_assembling_give_up_timer_seconds@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AE7AD8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "get_assembling_give_up_timer_seconds@c_matchmaking_progress_data_component",
+      "symbol": "?get_assembling_give_up_timer_seconds@c_matchmaking_progress_data_component@@QBA_NPAJ@Z",
+      "rva": "0x84AE7B40",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@J$1?get_assembling_give_up_timer_total_seconds@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AE7BF8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "get_assembling_give_up_timer_total_seconds@c_matchmaking_progress_data_component",
+      "symbol": "?get_assembling_give_up_timer_total_seconds@c_matchmaking_progress_data_component@@QBA_NPAJ@Z",
+      "rva": "0x84AE7C60",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@J$1?get_assembling_optional_additional_player_count@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AE7D08",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "get_assembling_optional_additional_player_count@c_matchmaking_progress_data_component",
+      "symbol": "?get_assembling_optional_additional_player_count@c_matchmaking_progress_data_component@@QBA_NPAJ@Z",
+      "rva": "0x84AE7D70",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@J$1?get_assembling_required_additional_player_count@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AE7E50",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "get_assembling_required_additional_player_count@c_matchmaking_progress_data_component",
+      "symbol": "?get_assembling_required_additional_player_count@c_matchmaking_progress_data_component@@QBA_NPAJ@Z",
+      "rva": "0x84AE7EB8",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@Vc_cui_string_id@@$1?get_assembling_status_string@1@QBA_NPAV2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AE7F98",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "get_assembling_status_string@c_matchmaking_progress_data_component",
+      "symbol": "?get_assembling_status_string@c_matchmaking_progress_data_component@@QBA_NPAVc_cui_string_id@@@Z",
+      "rva": "0x84AE8008",
+      "size_bytes": 328,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@_N$1??$try_get_progress_type_scalar_property@$03_N$1?get_configuring_allow_vote_changing@c_matchmaking_progress_data_component@@QBA_NXZ@1@QBA_NPA_N@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AE8150",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$try_get_progress_type_scalar_property@$03_N$1?get_configuring_allow_vote_changing@c_matchmaking_progress_data_component",
+      "symbol": "??$try_get_progress_type_scalar_property@$03_N$1?get_configuring_allow_vote_changing@c_matchmaking_progress_data_component@@QBA_NXZ@c_matchmaking_progress_data_component@@QBA_NPA_N@Z",
+      "rva": "0x84AE81B8",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "get_configuring_allow_vote_changing@c_matchmaking_progress_data_component",
+      "symbol": "?get_configuring_allow_vote_changing@c_matchmaking_progress_data_component@@QBA_NXZ",
+      "rva": "0x84AE8260",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@J$1??$try_get_progress_type_scalar_property@$03J$1?get_configuring_countdown_timer_minutes@c_matchmaking_progress_data_component@@QBAJXZ@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AE82E8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$try_get_progress_type_scalar_property@$03J$1?get_configuring_countdown_timer_minutes@c_matchmaking_progress_data_component",
+      "symbol": "??$try_get_progress_type_scalar_property@$03J$1?get_configuring_countdown_timer_minutes@c_matchmaking_progress_data_component@@QBAJXZ@c_matchmaking_progress_data_component@@QBA_NPAJ@Z",
+      "rva": "0x84AE8350",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "get_configuring_countdown_timer_minutes@c_matchmaking_progress_data_component",
+      "symbol": "?get_configuring_countdown_timer_minutes@c_matchmaking_progress_data_component@@QBAJXZ",
+      "rva": "0x84AE83F8",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@J$1??$try_get_progress_type_scalar_property@$03J$1?get_configuring_countdown_timer_seconds@c_matchmaking_progress_data_component@@QBAJXZ@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AE8498",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$try_get_progress_type_scalar_property@$03J$1?get_configuring_countdown_timer_seconds@c_matchmaking_progress_data_component",
+      "symbol": "??$try_get_progress_type_scalar_property@$03J$1?get_configuring_countdown_timer_seconds@c_matchmaking_progress_data_component@@QBAJXZ@c_matchmaking_progress_data_component@@QBA_NPAJ@Z",
+      "rva": "0x84AE8500",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "get_configuring_countdown_timer_seconds@c_matchmaking_progress_data_component",
+      "symbol": "?get_configuring_countdown_timer_seconds@c_matchmaking_progress_data_component@@QBAJXZ",
+      "rva": "0x84AE85A8",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@J$1??$try_get_progress_type_scalar_property@$03J$1?get_configuring_countdown_timer_total_seconds@c_matchmaking_progress_data_component@@QBAJXZ@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AE8650",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$try_get_progress_type_scalar_property@$03J$1?get_configuring_countdown_timer_total_seconds@c_matchmaking_progress_data_component",
+      "symbol": "??$try_get_progress_type_scalar_property@$03J$1?get_configuring_countdown_timer_total_seconds@c_matchmaking_progress_data_component@@QBAJXZ@c_matchmaking_progress_data_component@@QBA_NPAJ@Z",
+      "rva": "0x84AE86B8",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "get_configuring_countdown_timer_total_seconds@c_matchmaking_progress_data_component",
+      "symbol": "?get_configuring_countdown_timer_total_seconds@c_matchmaking_progress_data_component@@QBAJXZ",
+      "rva": "0x84AE8760",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@J$1??$try_get_progress_type_scalar_property@$03J$1?get_configuring_map_load_progress@c_matchmaking_progress_data_component@@QBAJXZ@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AE87F8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$try_get_progress_type_scalar_property@$03J$1?get_configuring_map_load_progress@c_matchmaking_progress_data_component",
+      "symbol": "??$try_get_progress_type_scalar_property@$03J$1?get_configuring_map_load_progress@c_matchmaking_progress_data_component@@QBAJXZ@c_matchmaking_progress_data_component@@QBA_NPAJ@Z",
+      "rva": "0x84AE8860",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "get_configuring_map_load_progress@c_matchmaking_progress_data_component",
+      "symbol": "?get_configuring_map_load_progress@c_matchmaking_progress_data_component@@QBAJXZ",
+      "rva": "0x84AE8908",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@J$1??$try_get_progress_type_scalar_property@$03J$1?get_configuring_max_allowed_vote_count@c_matchmaking_progress_data_component@@QBAJXZ@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AE8988",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$try_get_progress_type_scalar_property@$03J$1?get_configuring_max_allowed_vote_count@c_matchmaking_progress_data_component",
+      "symbol": "??$try_get_progress_type_scalar_property@$03J$1?get_configuring_max_allowed_vote_count@c_matchmaking_progress_data_component@@QBAJXZ@c_matchmaking_progress_data_component@@QBA_NPAJ@Z",
+      "rva": "0x84AE89F0",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "get_configuring_max_allowed_vote_count@c_matchmaking_progress_data_component",
+      "symbol": "?get_configuring_max_allowed_vote_count@c_matchmaking_progress_data_component@@QBAJXZ",
+      "rva": "0x84AE8A98",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@V?$c_enum_no_init@W4e_matchmaking_configuring_match_state@@W41@$0A@$06Us_default_enum_string_resolver@@@@$1??$try_get_progress_type_scalar_property@$03V?$c_enum_no_init@W4e_matchmaking_configuring_match_state@@W41@$0A@$06Us_default_enum_string_resolver@@@@$1?get_configuring_state@c_matchmaking_progress_data_component@@QBA?AV1@XZ@1@QBA_NPAV2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AE8B18",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$try_get_progress_type_scalar_property@$03V?$c_enum_no_init@W4e_matchmaking_configuring_match_state",
+      "symbol": "??$try_get_progress_type_scalar_property@$03V?$c_enum_no_init@W4e_matchmaking_configuring_match_state@@W41@$0A@$06Us_default_enum_string_resolver@@@@$1?get_configuring_state@c_matchmaking_progress_data_component@@QBA?AV1@XZ@c_matchmaking_progress_data_component@@QBA_NPAV?$c_enum_no_init@W4e_matchmaking_configuring_match_state@@W41@$0A@$06Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84AE8B80",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "get_configuring_state@c_matchmaking_progress_data_component",
+      "symbol": "?get_configuring_state@c_matchmaking_progress_data_component@@QBA?AV?$c_enum_no_init@W4e_matchmaking_configuring_match_state@@W41@$0A@$06Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84AE8C30",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@_N$1??$try_get_progress_type_scalar_property@$03_N$1?is_configuring_state_countdown@c_matchmaking_progress_data_component@@QBA_NXZ@1@QBA_NPA_N@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AE8CC0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$try_get_progress_type_scalar_property@$03_N$1?is_configuring_state_countdown@c_matchmaking_progress_data_component",
+      "symbol": "??$try_get_progress_type_scalar_property@$03_N$1?is_configuring_state_countdown@c_matchmaking_progress_data_component@@QBA_NXZ@c_matchmaking_progress_data_component@@QBA_NPA_N@Z",
+      "rva": "0x84AE8D28",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "is_configuring_state_countdown@c_matchmaking_progress_data_component",
+      "symbol": "?is_configuring_state_countdown@c_matchmaking_progress_data_component@@QBA_NXZ",
+      "rva": "0x84AE8DD0",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@_N$1??$try_get_progress_type_scalar_property@$03_N$1?is_configuring_state_game_start_countdown@c_matchmaking_progress_data_component@@QBA_NXZ@1@QBA_NPA_N@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AE8ED0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$try_get_progress_type_scalar_property@$03_N$1?is_configuring_state_game_start_countdown@c_matchmaking_progress_data_component",
+      "symbol": "??$try_get_progress_type_scalar_property@$03_N$1?is_configuring_state_game_start_countdown@c_matchmaking_progress_data_component@@QBA_NXZ@c_matchmaking_progress_data_component@@QBA_NPA_N@Z",
+      "rva": "0x84AE8F38",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "is_configuring_state_game_start_countdown@c_matchmaking_progress_data_component",
+      "symbol": "?is_configuring_state_game_start_countdown@c_matchmaking_progress_data_component@@QBA_NXZ",
+      "rva": "0x84AE8FE0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@_N$1??$try_get_progress_type_scalar_property@$03_N$1?is_configuring_state_load_failure_countdown@c_matchmaking_progress_data_component@@QBA_NXZ@1@QBA_NPA_N@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AE9068",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$try_get_progress_type_scalar_property@$03_N$1?is_configuring_state_load_failure_countdown@c_matchmaking_progress_data_component",
+      "symbol": "??$try_get_progress_type_scalar_property@$03_N$1?is_configuring_state_load_failure_countdown@c_matchmaking_progress_data_component@@QBA_NXZ@c_matchmaking_progress_data_component@@QBA_NPA_N@Z",
+      "rva": "0x84AE90D0",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "is_configuring_state_load_failure_countdown@c_matchmaking_progress_data_component",
+      "symbol": "?is_configuring_state_load_failure_countdown@c_matchmaking_progress_data_component@@QBA_NXZ",
+      "rva": "0x84AE9178",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@_N$1??$try_get_progress_type_scalar_property@$03_N$1?is_configuring_state_loading@c_matchmaking_progress_data_component@@QBA_NXZ@1@QBA_NPA_N@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AE9200",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$try_get_progress_type_scalar_property@$03_N$1?is_configuring_state_loading@c_matchmaking_progress_data_component",
+      "symbol": "??$try_get_progress_type_scalar_property@$03_N$1?is_configuring_state_loading@c_matchmaking_progress_data_component@@QBA_NXZ@c_matchmaking_progress_data_component@@QBA_NPA_N@Z",
+      "rva": "0x84AE9268",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "is_configuring_state_loading@c_matchmaking_progress_data_component",
+      "symbol": "?is_configuring_state_loading@c_matchmaking_progress_data_component@@QBA_NXZ",
+      "rva": "0x84AE9310",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@_N$1??$try_get_progress_type_scalar_property@$03_N$1?is_configuring_state_loading_majority@c_matchmaking_progress_data_component@@QBA_NXZ@1@QBA_NPA_N@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AE93D8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$try_get_progress_type_scalar_property@$03_N$1?is_configuring_state_loading_majority@c_matchmaking_progress_data_component",
+      "symbol": "??$try_get_progress_type_scalar_property@$03_N$1?is_configuring_state_loading_majority@c_matchmaking_progress_data_component@@QBA_NXZ@c_matchmaking_progress_data_component@@QBA_NPA_N@Z",
+      "rva": "0x84AE9440",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "is_configuring_state_loading_majority@c_matchmaking_progress_data_component",
+      "symbol": "?is_configuring_state_loading_majority@c_matchmaking_progress_data_component@@QBA_NXZ",
+      "rva": "0x84AE94E8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@_N$1??$try_get_progress_type_scalar_property@$03_N$1?is_configuring_state_loading_no_majority@c_matchmaking_progress_data_component@@QBA_NXZ@1@QBA_NPA_N@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AE9570",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$try_get_progress_type_scalar_property@$03_N$1?is_configuring_state_loading_no_majority@c_matchmaking_progress_data_component",
+      "symbol": "??$try_get_progress_type_scalar_property@$03_N$1?is_configuring_state_loading_no_majority@c_matchmaking_progress_data_component@@QBA_NXZ@c_matchmaking_progress_data_component@@QBA_NPA_N@Z",
+      "rva": "0x84AE95D8",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "is_configuring_state_loading_no_majority@c_matchmaking_progress_data_component",
+      "symbol": "?is_configuring_state_loading_no_majority@c_matchmaking_progress_data_component@@QBA_NXZ",
+      "rva": "0x84AE9680",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@_N$1??$try_get_progress_type_scalar_property@$03_N$1?is_configuring_state_none@c_matchmaking_progress_data_component@@QBA_NXZ@1@QBA_NPA_N@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AE9708",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$try_get_progress_type_scalar_property@$03_N$1?is_configuring_state_none@c_matchmaking_progress_data_component",
+      "symbol": "??$try_get_progress_type_scalar_property@$03_N$1?is_configuring_state_none@c_matchmaking_progress_data_component@@QBA_NXZ@c_matchmaking_progress_data_component@@QBA_NPA_N@Z",
+      "rva": "0x84AE9770",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "is_configuring_state_none@c_matchmaking_progress_data_component",
+      "symbol": "?is_configuring_state_none@c_matchmaking_progress_data_component@@QBA_NXZ",
+      "rva": "0x84AE9818",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@_N$1??$try_get_progress_type_scalar_property@$03_N$1?is_configuring_state_not_voting@c_matchmaking_progress_data_component@@QBA_NXZ@1@QBA_NPA_N@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AE98A0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$try_get_progress_type_scalar_property@$03_N$1?is_configuring_state_not_voting@c_matchmaking_progress_data_component",
+      "symbol": "??$try_get_progress_type_scalar_property@$03_N$1?is_configuring_state_not_voting@c_matchmaking_progress_data_component@@QBA_NXZ@c_matchmaking_progress_data_component@@QBA_NPA_N@Z",
+      "rva": "0x84AE9908",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "is_configuring_state_not_voting@c_matchmaking_progress_data_component",
+      "symbol": "?is_configuring_state_not_voting@c_matchmaking_progress_data_component@@QBA_NXZ",
+      "rva": "0x84AE99B0",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@_N$1??$try_get_progress_type_scalar_property@$03_N$1?is_configuring_state_veto_countdown@c_matchmaking_progress_data_component@@QBA_NXZ@1@QBA_NPA_N@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AE9A48",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$try_get_progress_type_scalar_property@$03_N$1?is_configuring_state_veto_countdown@c_matchmaking_progress_data_component",
+      "symbol": "??$try_get_progress_type_scalar_property@$03_N$1?is_configuring_state_veto_countdown@c_matchmaking_progress_data_component@@QBA_NXZ@c_matchmaking_progress_data_component@@QBA_NPA_N@Z",
+      "rva": "0x84AE9AB0",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "is_configuring_state_veto_countdown@c_matchmaking_progress_data_component",
+      "symbol": "?is_configuring_state_veto_countdown@c_matchmaking_progress_data_component@@QBA_NXZ",
+      "rva": "0x84AE9B58",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@_N$1??$try_get_progress_type_scalar_property@$03_N$1?is_configuring_state_voting@c_matchmaking_progress_data_component@@QBA_NXZ@1@QBA_NPA_N@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AE9BE0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$try_get_progress_type_scalar_property@$03_N$1?is_configuring_state_voting@c_matchmaking_progress_data_component",
+      "symbol": "??$try_get_progress_type_scalar_property@$03_N$1?is_configuring_state_voting@c_matchmaking_progress_data_component@@QBA_NXZ@c_matchmaking_progress_data_component@@QBA_NPA_N@Z",
+      "rva": "0x84AE9C48",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "is_configuring_state_voting@c_matchmaking_progress_data_component",
+      "symbol": "?is_configuring_state_voting@c_matchmaking_progress_data_component@@QBA_NXZ",
+      "rva": "0x84AE9CF0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@_N$1??$try_get_progress_type_scalar_property@$03_N$1?is_configuring_state_voting_round_countdown@c_matchmaking_progress_data_component@@QBA_NXZ@1@QBA_NPA_N@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AE9D78",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$try_get_progress_type_scalar_property@$03_N$1?is_configuring_state_voting_round_countdown@c_matchmaking_progress_data_component",
+      "symbol": "??$try_get_progress_type_scalar_property@$03_N$1?is_configuring_state_voting_round_countdown@c_matchmaking_progress_data_component@@QBA_NXZ@c_matchmaking_progress_data_component@@QBA_NPA_N@Z",
+      "rva": "0x84AE9DE0",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "is_configuring_state_voting_round_countdown@c_matchmaking_progress_data_component",
+      "symbol": "?is_configuring_state_voting_round_countdown@c_matchmaking_progress_data_component@@QBA_NXZ",
+      "rva": "0x84AE9E88",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@J$1??$try_get_progress_type_scalar_property@$03J$1?get_configuring_voted_option_index@c_matchmaking_progress_data_component@@QBAJXZ@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AE9F50",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$try_get_progress_type_scalar_property@$03J$1?get_configuring_voted_option_index@c_matchmaking_progress_data_component",
+      "symbol": "??$try_get_progress_type_scalar_property@$03J$1?get_configuring_voted_option_index@c_matchmaking_progress_data_component@@QBAJXZ@c_matchmaking_progress_data_component@@QBA_NPAJ@Z",
+      "rva": "0x84AE9FB8",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "get_configuring_voted_option_index@c_matchmaking_progress_data_component",
+      "symbol": "?get_configuring_voted_option_index@c_matchmaking_progress_data_component@@QBAJXZ",
+      "rva": "0x84AEA060",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@J$1??$try_get_progress_type_scalar_property@$03J$1?get_configuring_voting_round_index@c_matchmaking_progress_data_component@@QBAJXZ@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AEA0E0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$try_get_progress_type_scalar_property@$03J$1?get_configuring_voting_round_index@c_matchmaking_progress_data_component",
+      "symbol": "??$try_get_progress_type_scalar_property@$03J$1?get_configuring_voting_round_index@c_matchmaking_progress_data_component@@QBAJXZ@c_matchmaking_progress_data_component@@QBA_NPAJ@Z",
+      "rva": "0x84AEA148",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "get_configuring_voting_round_index@c_matchmaking_progress_data_component",
+      "symbol": "?get_configuring_voting_round_index@c_matchmaking_progress_data_component@@QBAJXZ",
+      "rva": "0x84AEA1F0",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_matchmaking_progress_data_component@@J$1?get_current_group_player_count@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AEA270",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "get_current_group_player_count@c_matchmaking_progress_data_component",
+      "symbol": "?get_current_group_player_count@c_matchmaking_progress_data_component@@QBAJXZ",
+      "rva": "0x84AEA2B8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_matchmaking_progress_data_component@@J$1?get_current_squad_player_count@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AEA2C8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "get_current_squad_player_count@c_matchmaking_progress_data_component",
+      "symbol": "?get_current_squad_player_count@c_matchmaking_progress_data_component@@QBAJXZ",
+      "rva": "0x84AEA310",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_matchmaking_progress_data_component@@V?$c_enum@W4e_filter_mode@c_matchmaking_progress_data_component@@D$0A@$02Us_default_enum_string_resolver@@@@$1?get_filter_mode@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AEA320",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "get_filter_mode@c_matchmaking_progress_data_component",
+      "symbol": "?get_filter_mode@c_matchmaking_progress_data_component@@QBA?AV?$c_enum@W4e_filter_mode@c_matchmaking_progress_data_component@@D$0A@$02Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84AEA370",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_matchmaking_progress_data_component@@V?$c_enum@W4e_filter_mode@c_matchmaking_progress_data_component@@D$0A@$02Us_default_enum_string_resolver@@@@$1?set_filter_mode@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84AEA390",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "set_filter_mode@c_matchmaking_progress_data_component",
+      "symbol": "?set_filter_mode@c_matchmaking_progress_data_component@@QAAXV?$c_enum@W4e_filter_mode@c_matchmaking_progress_data_component@@D$0A@$02Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84AEA400",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_matchmaking_progress_data_component@@PB_W$1?get_hopper_name@1@QBAPB_WXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AEA418",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "get_hopper_name@c_matchmaking_progress_data_component",
+      "symbol": "?get_hopper_name@c_matchmaking_progress_data_component@@QBAPB_WXZ",
+      "rva": "0x84AEA460",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_matchmaking_progress_data_component@@_N$1?is_hopper_skill_not_visible@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AEA470",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "is_hopper_skill_not_visible@c_matchmaking_progress_data_component",
+      "symbol": "?is_hopper_skill_not_visible@c_matchmaking_progress_data_component@@QBA_NXZ",
+      "rva": "0x84AEA4B8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_matchmaking_progress_data_component@@_N$1?is_hopper_not_team_based@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AEA4D8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "is_hopper_not_team_based@c_matchmaking_progress_data_component",
+      "symbol": "?is_hopper_not_team_based@c_matchmaking_progress_data_component@@QBA_NXZ",
+      "rva": "0x84AEA520",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_matchmaking_progress_data_component@@_N$1?is_hopper_skill_visible@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AEA540",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "is_hopper_skill_visible@c_matchmaking_progress_data_component",
+      "symbol": "?is_hopper_skill_visible@c_matchmaking_progress_data_component@@QBA_NXZ",
+      "rva": "0x84AEA588",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_matchmaking_progress_data_component@@_N$1?is_hopper_team_based@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AEA598",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "is_hopper_team_based@c_matchmaking_progress_data_component",
+      "symbol": "?is_hopper_team_based@c_matchmaking_progress_data_component@@QBA_NXZ",
+      "rva": "0x84AEA5E0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@_N$1?is_post_match_countdown@1@QBA_NPA_N@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AEA5F0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "is_post_match_countdown@c_matchmaking_progress_data_component",
+      "symbol": "?is_post_match_countdown@c_matchmaking_progress_data_component@@QBA_NPA_N@Z",
+      "rva": "0x84AEA658",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "is_type_post_match@c_matchmaking_progress_data_component",
+      "symbol": "?is_type_post_match@c_matchmaking_progress_data_component@@QBA_NXZ",
+      "rva": "0x84AEA708",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@J$1?get_post_match_countdown_timer_minutes@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AEA728",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "get_post_match_countdown_timer_minutes@c_matchmaking_progress_data_component",
+      "symbol": "?get_post_match_countdown_timer_minutes@c_matchmaking_progress_data_component@@QBA_NPAJ@Z",
+      "rva": "0x84AEA790",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@J$1?get_post_match_countdown_timer_seconds@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AEA858",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "get_post_match_countdown_timer_seconds@c_matchmaking_progress_data_component",
+      "symbol": "?get_post_match_countdown_timer_seconds@c_matchmaking_progress_data_component@@QBA_NPAJ@Z",
+      "rva": "0x84AEA8C0",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@J$1?get_post_match_countdown_timer_total_seconds@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AEA990",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "get_post_match_countdown_timer_total_seconds@c_matchmaking_progress_data_component",
+      "symbol": "?get_post_match_countdown_timer_total_seconds@c_matchmaking_progress_data_component@@QBA_NPAJ@Z",
+      "rva": "0x84AEA9F8",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@V?$c_enum@W4e_posse_formation@@W41@$0A@$03Us_default_enum_string_resolver@@@@$1?get_post_match_posse_formation@1@QBA_NPAV2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AEAAB8",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "get_post_match_posse_formation@c_matchmaking_progress_data_component",
+      "symbol": "?get_post_match_posse_formation@c_matchmaking_progress_data_component@@QBA_NPAV?$c_enum@W4e_posse_formation@@W41@$0A@$03Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84AEAB28",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "0?$c_enum@W4e_posse_formation",
+      "symbol": "??0?$c_enum@W4e_posse_formation@@W41@$0A@$03Us_default_enum_string_resolver@@@@QAA@W4e_posse_formation@@@Z",
+      "rva": "0x84AEABE8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@J$1?get_searching_contacted_session_count@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AEAC08",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "get_searching_contacted_session_count@c_matchmaking_progress_data_component",
+      "symbol": "?get_searching_contacted_session_count@c_matchmaking_progress_data_component@@QBA_NPAJ@Z",
+      "rva": "0x84AEAC70",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@J$1?get_searching_max_party_size@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AEAD18",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "get_searching_max_party_size@c_matchmaking_progress_data_component",
+      "symbol": "?get_searching_max_party_size@c_matchmaking_progress_data_component@@QBA_NPAJ@Z",
+      "rva": "0x84AEAD80",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@J$1?get_searching_min_party_size@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AEAE30",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "get_searching_min_party_size@c_matchmaking_progress_data_component",
+      "symbol": "?get_searching_min_party_size@c_matchmaking_progress_data_component@@QBA_NPAJ@Z",
+      "rva": "0x84AEAE98",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@_N$1?get_searching_party_big_and_mixed@1@QBA_NPA_N@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AEAF48",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "get_searching_party_big_and_mixed@c_matchmaking_progress_data_component",
+      "symbol": "?get_searching_party_big_and_mixed@c_matchmaking_progress_data_component@@QBA_NPA_N@Z",
+      "rva": "0x84AEAFB0",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@J$1?get_searching_potential_session_count@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AEB060",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "get_searching_potential_session_count@c_matchmaking_progress_data_component",
+      "symbol": "?get_searching_potential_session_count@c_matchmaking_progress_data_component@@QBA_NPAJ@Z",
+      "rva": "0x84AEB0C8",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@V?$c_enum@W4e_matchmaking_search_stage@@D$0A@$01Us_default_enum_string_resolver@@@@$1?get_searching_stage@1@QBA_NPAV2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AEB170",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "get_searching_stage@c_matchmaking_progress_data_component",
+      "symbol": "?get_searching_stage@c_matchmaking_progress_data_component@@QBA_NPAV?$c_enum@W4e_matchmaking_search_stage@@D$0A@$01Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84AEB1E0",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "0?$c_enum@W4e_matchmaking_search_stage",
+      "symbol": "??0?$c_enum@W4e_matchmaking_search_stage@@D$0A@$01Us_default_enum_string_resolver@@@@QAA@W4e_matchmaking_search_stage@@@Z",
+      "rva": "0x84AEB290",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@Vc_cui_string_id@@$1?get_searching_stage_string@1@QBA_NPAV2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AEB2B0",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "get_searching_stage_string@c_matchmaking_progress_data_component",
+      "symbol": "?get_searching_stage_string@c_matchmaking_progress_data_component@@QBA_NPAVc_cui_string_id@@@Z",
+      "rva": "0x84AEB320",
+      "size_bytes": 248,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@Vc_cui_string_id@@$1?get_searching_status_string@1@QBA_NPAV2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AEB418",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "get_searching_status_string@c_matchmaking_progress_data_component",
+      "symbol": "?get_searching_status_string@c_matchmaking_progress_data_component@@QBA_NPAVc_cui_string_id@@@Z",
+      "rva": "0x84AEB488",
+      "size_bytes": 328,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@Vc_cui_string_id@@$1?get_status_string@1@QBA_NPAV2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AEB5D0",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "get_status_string@c_matchmaking_progress_data_component",
+      "symbol": "?get_status_string@c_matchmaking_progress_data_component@@QBA_NPAVc_cui_string_id@@@Z",
+      "rva": "0x84AEB640",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "is_type_searching_for_match@c_matchmaking_progress_data_component",
+      "symbol": "?is_type_searching_for_match@c_matchmaking_progress_data_component@@QBA_NXZ",
+      "rva": "0x84AEB6C0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "is_type_assembling_match@c_matchmaking_progress_data_component",
+      "symbol": "?is_type_assembling_match@c_matchmaking_progress_data_component@@QBA_NXZ",
+      "rva": "0x84AEB6E0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_matchmaking_progress_data_component@@V?$c_enum@W4e_life_cycle_matchmaking_progress_type@@D$0A@$05Us_default_enum_string_resolver@@@@$1?get_type@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AEB700",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "get_type@c_matchmaking_progress_data_component",
+      "symbol": "?get_type@c_matchmaking_progress_data_component@@QBA?AV?$c_enum@W4e_life_cycle_matchmaking_progress_type@@D$0A@$05Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84AEB750",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "0?$c_enum@W4e_life_cycle_matchmaking_progress_type",
+      "symbol": "??0?$c_enum@W4e_life_cycle_matchmaking_progress_type@@D$0A@$05Us_default_enum_string_resolver@@@@QAA@W4e_life_cycle_matchmaking_progress_type@@@Z",
+      "rva": "0x84AEB788",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_matchmaking_progress_data_component@@_N$1?is_type_assembling_match@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AEB7A8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_matchmaking_progress_data_component@@_N$1?is_type_configuring_match@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AEB7F0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_matchmaking_progress_data_component@@_N$1?is_type_not_none@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AEB838",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "is_type_not_none@c_matchmaking_progress_data_component",
+      "symbol": "?is_type_not_none@c_matchmaking_progress_data_component@@QBA_NXZ",
+      "rva": "0x84AEB880",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "is_type_none@c_matchmaking_progress_data_component",
+      "symbol": "?is_type_none@c_matchmaking_progress_data_component@@QBA_NXZ",
+      "rva": "0x84AEB8B8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_matchmaking_progress_data_component@@_N$1?is_type_none@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AEB8D8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_matchmaking_progress_data_component@@_N$1?is_type_not_assembling_match@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AEB920",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "is_type_not_assembling_match@c_matchmaking_progress_data_component",
+      "symbol": "?is_type_not_assembling_match@c_matchmaking_progress_data_component@@QBA_NXZ",
+      "rva": "0x84AEB968",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_matchmaking_progress_data_component@@_N$1?is_type_not_configuring_match@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AEB9A0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "is_type_not_configuring_match@c_matchmaking_progress_data_component",
+      "symbol": "?is_type_not_configuring_match@c_matchmaking_progress_data_component@@QBA_NXZ",
+      "rva": "0x84AEB9E8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_matchmaking_progress_data_component@@_N$1?is_type_not_post_match@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AEBA20",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "is_type_not_post_match@c_matchmaking_progress_data_component",
+      "symbol": "?is_type_not_post_match@c_matchmaking_progress_data_component@@QBA_NXZ",
+      "rva": "0x84AEBA68",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_matchmaking_progress_data_component@@_N$1?is_type_not_searching_for_match@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AEBAA0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "is_type_not_searching_for_match@c_matchmaking_progress_data_component",
+      "symbol": "?is_type_not_searching_for_match@c_matchmaking_progress_data_component@@QBA_NXZ",
+      "rva": "0x84AEBAE8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_matchmaking_progress_data_component@@_N$1?is_type_post_match@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AEBB20",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_matchmaking_progress_data_component@@_N$1?is_type_not_setting_up_match@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AEBB68",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "is_type_not_setting_up_match@c_matchmaking_progress_data_component",
+      "symbol": "?is_type_not_setting_up_match@c_matchmaking_progress_data_component@@QBA_NXZ",
+      "rva": "0x84AEBBB0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "is_type_setting_up_match@c_matchmaking_progress_data_component",
+      "symbol": "?is_type_setting_up_match@c_matchmaking_progress_data_component@@QBA_NXZ",
+      "rva": "0x84AEBBE8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_matchmaking_progress_data_component@@_N$1?is_type_searching_for_match@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AEBC08",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_matchmaking_progress_data_component@@_N$1?is_type_setting_up_match@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AEBC50",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@PB_W$1??$try_get_voting_description_scalar_property@PB_W$1?get_voted_game_variant_author@c_matchmaking_progress_data_component@@QBAPB_WXZ@1@QBA_NPAPB_W@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AEBC98",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$try_get_voting_description_scalar_property@PB_W$1?get_voted_game_variant_author@c_matchmaking_progress_data_component",
+      "symbol": "??$try_get_voting_description_scalar_property@PB_W$1?get_voted_game_variant_author@c_matchmaking_progress_data_component@@QBAPB_WXZ@c_matchmaking_progress_data_component@@QBA_NPAPB_W@Z",
+      "rva": "0x84AEBD00",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "get_voted_game_variant_author@c_matchmaking_progress_data_component",
+      "symbol": "?get_voted_game_variant_author@c_matchmaking_progress_data_component@@QBAPB_WXZ",
+      "rva": "0x84AEBDC0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@PB_W$1??$try_get_voting_description_scalar_property@PB_W$1?get_voted_game_variant_description@c_matchmaking_progress_data_component@@QBAPB_WXZ@1@QBA_NPAPB_W@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AEBDD0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$try_get_voting_description_scalar_property@PB_W$1?get_voted_game_variant_description@c_matchmaking_progress_data_component",
+      "symbol": "??$try_get_voting_description_scalar_property@PB_W$1?get_voted_game_variant_description@c_matchmaking_progress_data_component@@QBAPB_WXZ@c_matchmaking_progress_data_component@@QBA_NPAPB_W@Z",
+      "rva": "0x84AEBE38",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "get_voted_game_variant_description@c_matchmaking_progress_data_component",
+      "symbol": "?get_voted_game_variant_description@c_matchmaking_progress_data_component@@QBAPB_WXZ",
+      "rva": "0x84AEBEF8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@PB_W$1??$try_get_voting_description_scalar_property@PB_W$1?get_voted_game_variant_display_name@c_matchmaking_progress_data_component@@QBAPB_WXZ@1@QBA_NPAPB_W@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AEBF08",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$try_get_voting_description_scalar_property@PB_W$1?get_voted_game_variant_display_name@c_matchmaking_progress_data_component",
+      "symbol": "??$try_get_voting_description_scalar_property@PB_W$1?get_voted_game_variant_display_name@c_matchmaking_progress_data_component@@QBAPB_WXZ@c_matchmaking_progress_data_component@@QBA_NPAPB_W@Z",
+      "rva": "0x84AEBF70",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "get_voted_game_variant_display_name@c_matchmaking_progress_data_component",
+      "symbol": "?get_voted_game_variant_display_name@c_matchmaking_progress_data_component@@QBAPB_WXZ",
+      "rva": "0x84AEC030",
+      "size_bytes": 296,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@J$1??$try_get_voting_description_scalar_property@J$1?get_voted_map_id@c_matchmaking_progress_data_component@@QBAJXZ@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AEC158",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$try_get_voting_description_scalar_property@J$1?get_voted_map_id@c_matchmaking_progress_data_component",
+      "symbol": "??$try_get_voting_description_scalar_property@J$1?get_voted_map_id@c_matchmaking_progress_data_component@@QBAJXZ@c_matchmaking_progress_data_component@@QBA_NPAJ@Z",
+      "rva": "0x84AEC1C0",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "get_voted_map_id@c_matchmaking_progress_data_component",
+      "symbol": "?get_voted_map_id@c_matchmaking_progress_data_component@@QBAJXZ",
+      "rva": "0x84AEC280",
+      "size_bytes": 288,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@PB_W$1??$try_get_voting_description_scalar_property@PB_W$1?get_voted_map_variant_author@c_matchmaking_progress_data_component@@QBAPB_WXZ@1@QBA_NPAPB_W@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AEC3A0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$try_get_voting_description_scalar_property@PB_W$1?get_voted_map_variant_author@c_matchmaking_progress_data_component",
+      "symbol": "??$try_get_voting_description_scalar_property@PB_W$1?get_voted_map_variant_author@c_matchmaking_progress_data_component@@QBAPB_WXZ@c_matchmaking_progress_data_component@@QBA_NPAPB_W@Z",
+      "rva": "0x84AEC408",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "get_voted_map_variant_author@c_matchmaking_progress_data_component",
+      "symbol": "?get_voted_map_variant_author@c_matchmaking_progress_data_component@@QBAPB_WXZ",
+      "rva": "0x84AEC4C8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@PB_W$1??$try_get_voting_description_scalar_property@PB_W$1?get_voted_map_variant_description@c_matchmaking_progress_data_component@@QBAPB_WXZ@1@QBA_NPAPB_W@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AEC4D8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$try_get_voting_description_scalar_property@PB_W$1?get_voted_map_variant_description@c_matchmaking_progress_data_component",
+      "symbol": "??$try_get_voting_description_scalar_property@PB_W$1?get_voted_map_variant_description@c_matchmaking_progress_data_component@@QBAPB_WXZ@c_matchmaking_progress_data_component@@QBA_NPAPB_W@Z",
+      "rva": "0x84AEC540",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "get_voted_map_variant_description@c_matchmaking_progress_data_component",
+      "symbol": "?get_voted_map_variant_description@c_matchmaking_progress_data_component@@QBAPB_WXZ",
+      "rva": "0x84AEC600",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@PB_W$1??$try_get_voting_description_scalar_property@PB_W$1?get_voted_map_variant_display_name@c_matchmaking_progress_data_component@@QBAPB_WXZ@1@QBA_NPAPB_W@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AEC610",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$try_get_voting_description_scalar_property@PB_W$1?get_voted_map_variant_display_name@c_matchmaking_progress_data_component",
+      "symbol": "??$try_get_voting_description_scalar_property@PB_W$1?get_voted_map_variant_display_name@c_matchmaking_progress_data_component@@QBAPB_WXZ@c_matchmaking_progress_data_component@@QBA_NPAPB_W@Z",
+      "rva": "0x84AEC678",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "get_voted_map_variant_display_name@c_matchmaking_progress_data_component",
+      "symbol": "?get_voted_map_variant_display_name@c_matchmaking_progress_data_component@@QBAPB_WXZ",
+      "rva": "0x84AEC738",
+      "size_bytes": 296,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@J$1??$try_get_voting_result_scalar_property@J$1?get_voting_local_vote_count@c_matchmaking_progress_data_component@@QBAJXZ@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AEC860",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$try_get_voting_result_scalar_property@J$1?get_voting_local_vote_count@c_matchmaking_progress_data_component",
+      "symbol": "??$try_get_voting_result_scalar_property@J$1?get_voting_local_vote_count@c_matchmaking_progress_data_component@@QBAJXZ@c_matchmaking_progress_data_component@@QBA_NPAJ@Z",
+      "rva": "0x84AEC8C8",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "get_voting_local_vote_count@c_matchmaking_progress_data_component",
+      "symbol": "?get_voting_local_vote_count@c_matchmaking_progress_data_component@@QBAJXZ",
+      "rva": "0x84AEC998",
+      "size_bytes": 464,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "count_set@?$c_flags_no_init@KE$03Us_default_enum_string_resolver",
+      "symbol": "?count_set@?$c_flags_no_init@KE$03Us_default_enum_string_resolver@@@@QBAJXZ",
+      "rva": "0x84AECB68",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@E$1??$try_get_voting_result_scalar_property@E$1?get_voting_local_votes@c_matchmaking_progress_data_component@@QBAEXZ@1@QBA_NPAE@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AECBE0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$try_get_voting_result_scalar_property@E$1?get_voting_local_votes@c_matchmaking_progress_data_component",
+      "symbol": "??$try_get_voting_result_scalar_property@E$1?get_voting_local_votes@c_matchmaking_progress_data_component@@QBAEXZ@c_matchmaking_progress_data_component@@QBA_NPAE@Z",
+      "rva": "0x84AECC48",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "get_voting_local_votes@c_matchmaking_progress_data_component",
+      "symbol": "?get_voting_local_votes@c_matchmaking_progress_data_component@@QBAEXZ",
+      "rva": "0x84AECD18",
+      "size_bytes": 448,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_object_component_get_property_element_count@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_object_component_get_property_element_count@Vc_matchmaking_progress_data_component@@$1?get_voting_option_count@1@QBAJXZ@@YAJPBX@Z",
+      "rva": "0x84AECED8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_array_property_element_by_out_pointer@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_try_get_array_property_element_by_out_pointer@Vc_matchmaking_progress_data_component@@_N$1?get_voting_option_count@1@QBAJXZ$1??$try_get_voting_description_array_property_element@_N$1?is_voting_option_chosen_loading@c_matchmaking_progress_data_component@@QBA_NJ@Z@1@QBA_NJPA_N@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AECF08",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$try_get_voting_description_array_property_element@_N$1?is_voting_option_chosen_loading@c_matchmaking_progress_data_component",
+      "symbol": "??$try_get_voting_description_array_property_element@_N$1?is_voting_option_chosen_loading@c_matchmaking_progress_data_component@@QBA_NJ@Z@c_matchmaking_progress_data_component@@QBA_NJPA_N@Z",
+      "rva": "0x84AECFA0",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "is_voting_option_chosen_loading@c_matchmaking_progress_data_component",
+      "symbol": "?is_voting_option_chosen_loading@c_matchmaking_progress_data_component@@QBA_NJ@Z",
+      "rva": "0x84AED068",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_matchmaking_progress_data_component@@J$1?get_voting_option_count@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AED130",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_array_property_element_by_out_pointer@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_try_get_array_property_element_by_out_pointer@Vc_matchmaking_progress_data_component@@PB_W$1?get_voting_option_count@1@QBAJXZ$1??$try_get_voting_description_array_property_element@PB_W$1?get_voting_option_game_variant_display_name@c_matchmaking_progress_data_component@@QBAPB_WJ@Z@1@QBA_NJPAPB_W@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AED178",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$try_get_voting_description_array_property_element@PB_W$1?get_voting_option_game_variant_display_name@c_matchmaking_progress_data_component",
+      "symbol": "??$try_get_voting_description_array_property_element@PB_W$1?get_voting_option_game_variant_display_name@c_matchmaking_progress_data_component@@QBAPB_WJ@Z@c_matchmaking_progress_data_component@@QBA_NJPAPB_W@Z",
+      "rva": "0x84AED210",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "get_voting_option_game_variant_display_name@c_matchmaking_progress_data_component",
+      "symbol": "?get_voting_option_game_variant_display_name@c_matchmaking_progress_data_component@@QBAPB_WJ@Z",
+      "rva": "0x84AED2D8",
+      "size_bytes": 384,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_array_property_element_by_out_pointer@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_try_get_array_property_element_by_out_pointer@Vc_matchmaking_progress_data_component@@PB_W$1?get_voting_option_count@1@QBAJXZ$1??$try_get_voting_description_array_property_element@PB_W$1?get_voting_option_game_variant_description@c_matchmaking_progress_data_component@@QBAPB_WJ@Z@1@QBA_NJPAPB_W@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AED458",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$try_get_voting_description_array_property_element@PB_W$1?get_voting_option_game_variant_description@c_matchmaking_progress_data_component",
+      "symbol": "??$try_get_voting_description_array_property_element@PB_W$1?get_voting_option_game_variant_description@c_matchmaking_progress_data_component@@QBAPB_WJ@Z@c_matchmaking_progress_data_component@@QBA_NJPAPB_W@Z",
+      "rva": "0x84AED4F0",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "get_voting_option_game_variant_description@c_matchmaking_progress_data_component",
+      "symbol": "?get_voting_option_game_variant_description@c_matchmaking_progress_data_component@@QBAPB_WJ@Z",
+      "rva": "0x84AED5B8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_array_property_element_by_out_pointer@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_try_get_array_property_element_by_out_pointer@Vc_matchmaking_progress_data_component@@PB_W$1?get_voting_option_count@1@QBAJXZ$1??$try_get_voting_description_array_property_element@PB_W$1?get_voting_option_game_variant_author@c_matchmaking_progress_data_component@@QBAPB_WJ@Z@1@QBA_NJPAPB_W@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AED5D0",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$try_get_voting_description_array_property_element@PB_W$1?get_voting_option_game_variant_author@c_matchmaking_progress_data_component",
+      "symbol": "??$try_get_voting_description_array_property_element@PB_W$1?get_voting_option_game_variant_author@c_matchmaking_progress_data_component@@QBAPB_WJ@Z@c_matchmaking_progress_data_component@@QBA_NJPAPB_W@Z",
+      "rva": "0x84AED668",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "get_voting_option_game_variant_author@c_matchmaking_progress_data_component",
+      "symbol": "?get_voting_option_game_variant_author@c_matchmaking_progress_data_component@@QBAPB_WJ@Z",
+      "rva": "0x84AED730",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_array_property_element_by_out_pointer@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_try_get_array_property_element_by_out_pointer@Vc_matchmaking_progress_data_component@@_N$1?get_voting_option_count@1@QBAJXZ$1??$try_get_voting_result_array_property_element@_N$1?get_voting_option_locally_voted@c_matchmaking_progress_data_component@@QBA_NJ@Z@1@QBA_NJPA_N@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AED748",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$try_get_voting_result_array_property_element@_N$1?get_voting_option_locally_voted@c_matchmaking_progress_data_component",
+      "symbol": "??$try_get_voting_result_array_property_element@_N$1?get_voting_option_locally_voted@c_matchmaking_progress_data_component@@QBA_NJ@Z@c_matchmaking_progress_data_component@@QBA_NJPA_N@Z",
+      "rva": "0x84AED7E0",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "get_voting_option_locally_voted@c_matchmaking_progress_data_component",
+      "symbol": "?get_voting_option_locally_voted@c_matchmaking_progress_data_component@@QBA_NJ@Z",
+      "rva": "0x84AED8B8",
+      "size_bytes": 592,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_array_property_element_by_out_pointer@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_try_get_array_property_element_by_out_pointer@Vc_matchmaking_progress_data_component@@PB_W$1?get_voting_option_count@1@QBAJXZ$1??$try_get_voting_description_array_property_element@PB_W$1?get_voting_option_map_variant_display_name@c_matchmaking_progress_data_component@@QBAPB_WJ@Z@1@QBA_NJPAPB_W@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AEDB08",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$try_get_voting_description_array_property_element@PB_W$1?get_voting_option_map_variant_display_name@c_matchmaking_progress_data_component",
+      "symbol": "??$try_get_voting_description_array_property_element@PB_W$1?get_voting_option_map_variant_display_name@c_matchmaking_progress_data_component@@QBAPB_WJ@Z@c_matchmaking_progress_data_component@@QBA_NJPAPB_W@Z",
+      "rva": "0x84AEDBA0",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "get_voting_option_map_variant_display_name@c_matchmaking_progress_data_component",
+      "symbol": "?get_voting_option_map_variant_display_name@c_matchmaking_progress_data_component@@QBAPB_WJ@Z",
+      "rva": "0x84AEDC68",
+      "size_bytes": 384,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_array_property_element_by_out_pointer@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_try_get_array_property_element_by_out_pointer@Vc_matchmaking_progress_data_component@@PB_W$1?get_voting_option_count@1@QBAJXZ$1??$try_get_voting_description_array_property_element@PB_W$1?get_voting_option_map_variant_description@c_matchmaking_progress_data_component@@QBAPB_WJ@Z@1@QBA_NJPAPB_W@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AEDDE8",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$try_get_voting_description_array_property_element@PB_W$1?get_voting_option_map_variant_description@c_matchmaking_progress_data_component",
+      "symbol": "??$try_get_voting_description_array_property_element@PB_W$1?get_voting_option_map_variant_description@c_matchmaking_progress_data_component@@QBAPB_WJ@Z@c_matchmaking_progress_data_component@@QBA_NJPAPB_W@Z",
+      "rva": "0x84AEDE80",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "get_voting_option_map_variant_description@c_matchmaking_progress_data_component",
+      "symbol": "?get_voting_option_map_variant_description@c_matchmaking_progress_data_component@@QBAPB_WJ@Z",
+      "rva": "0x84AEDF48",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_array_property_element_by_out_pointer@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_try_get_array_property_element_by_out_pointer@Vc_matchmaking_progress_data_component@@PB_W$1?get_voting_option_count@1@QBAJXZ$1??$try_get_voting_description_array_property_element@PB_W$1?get_voting_option_map_variant_author@c_matchmaking_progress_data_component@@QBAPB_WJ@Z@1@QBA_NJPAPB_W@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AEDF60",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$try_get_voting_description_array_property_element@PB_W$1?get_voting_option_map_variant_author@c_matchmaking_progress_data_component",
+      "symbol": "??$try_get_voting_description_array_property_element@PB_W$1?get_voting_option_map_variant_author@c_matchmaking_progress_data_component@@QBAPB_WJ@Z@c_matchmaking_progress_data_component@@QBA_NJPAPB_W@Z",
+      "rva": "0x84AEDFF8",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "get_voting_option_map_variant_author@c_matchmaking_progress_data_component",
+      "symbol": "?get_voting_option_map_variant_author@c_matchmaking_progress_data_component@@QBAPB_WJ@Z",
+      "rva": "0x84AEE0C0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_array_property_element_by_out_pointer@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_try_get_array_property_element_by_out_pointer@Vc_matchmaking_progress_data_component@@J$1?get_voting_option_count@1@QBAJXZ$1??$try_get_voting_description_array_property_element@J$1?get_voting_option_map_id@c_matchmaking_progress_data_component@@QBAJJ@Z@1@QBA_NJPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AEE0D8",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$try_get_voting_description_array_property_element@J$1?get_voting_option_map_id@c_matchmaking_progress_data_component",
+      "symbol": "??$try_get_voting_description_array_property_element@J$1?get_voting_option_map_id@c_matchmaking_progress_data_component@@QBAJJ@Z@c_matchmaking_progress_data_component@@QBA_NJPAJ@Z",
+      "rva": "0x84AEE170",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "get_voting_option_map_id@c_matchmaking_progress_data_component",
+      "symbol": "?get_voting_option_map_id@c_matchmaking_progress_data_component@@QBAJJ@Z",
+      "rva": "0x84AEE238",
+      "size_bytes": 368,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_array_property_element_by_out_pointer@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_try_get_array_property_element_by_out_pointer@Vc_matchmaking_progress_data_component@@_N$1?get_voting_option_count@1@QBAJXZ$1??$try_get_voting_description_array_property_element@_N$1?is_voting_option_not_chosen_loading@c_matchmaking_progress_data_component@@QBA_NJ@Z@1@QBA_NJPA_N@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AEE3A8",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$try_get_voting_description_array_property_element@_N$1?is_voting_option_not_chosen_loading@c_matchmaking_progress_data_component",
+      "symbol": "??$try_get_voting_description_array_property_element@_N$1?is_voting_option_not_chosen_loading@c_matchmaking_progress_data_component@@QBA_NJ@Z@c_matchmaking_progress_data_component@@QBA_NJPA_N@Z",
+      "rva": "0x84AEE440",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "is_voting_option_not_chosen_loading@c_matchmaking_progress_data_component",
+      "symbol": "?is_voting_option_not_chosen_loading@c_matchmaking_progress_data_component@@QBA_NJ@Z",
+      "rva": "0x84AEE508",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_array_property_element_by_out_pointer@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_try_get_array_property_element_by_out_pointer@Vc_matchmaking_progress_data_component@@_N$1?get_voting_option_count@1@QBAJXZ$1??$try_get_voting_description_array_property_element@_N$1?is_voting_option_not_veto@c_matchmaking_progress_data_component@@QBA_NJ@Z@1@QBA_NJPA_N@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AEE5D0",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$try_get_voting_description_array_property_element@_N$1?is_voting_option_not_veto@c_matchmaking_progress_data_component",
+      "symbol": "??$try_get_voting_description_array_property_element@_N$1?is_voting_option_not_veto@c_matchmaking_progress_data_component@@QBA_NJ@Z@c_matchmaking_progress_data_component@@QBA_NJPA_N@Z",
+      "rva": "0x84AEE668",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "is_voting_option_not_veto@c_matchmaking_progress_data_component",
+      "symbol": "?is_voting_option_not_veto@c_matchmaking_progress_data_component@@QBA_NJ@Z",
+      "rva": "0x84AEE730",
+      "size_bytes": 368,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_array_property_element_by_out_pointer@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_try_get_array_property_element_by_out_pointer@Vc_matchmaking_progress_data_component@@_N$1?get_voting_option_count@1@QBAJXZ$1??$try_get_voting_description_array_property_element@_N$1?is_voting_option_not_veto_in_veto_countdown@c_matchmaking_progress_data_component@@QBA_NJ@Z@1@QBA_NJPA_N@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AEE8A0",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$try_get_voting_description_array_property_element@_N$1?is_voting_option_not_veto_in_veto_countdown@c_matchmaking_progress_data_component",
+      "symbol": "??$try_get_voting_description_array_property_element@_N$1?is_voting_option_not_veto_in_veto_countdown@c_matchmaking_progress_data_component@@QBA_NJ@Z@c_matchmaking_progress_data_component@@QBA_NJPA_N@Z",
+      "rva": "0x84AEE938",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "is_voting_option_not_veto_in_veto_countdown@c_matchmaking_progress_data_component",
+      "symbol": "?is_voting_option_not_veto_in_veto_countdown@c_matchmaking_progress_data_component@@QBA_NJ@Z",
+      "rva": "0x84AEEA00",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_array_property_element_by_out_pointer@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_try_get_array_property_element_by_out_pointer@Vc_matchmaking_progress_data_component@@_N$1?get_voting_option_count@1@QBAJXZ$1??$try_get_voting_description_array_property_element@_N$1?is_voting_option_veto@c_matchmaking_progress_data_component@@QBA_NJ@Z@1@QBA_NJPA_N@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AEEAD0",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$try_get_voting_description_array_property_element@_N$1?is_voting_option_veto@c_matchmaking_progress_data_component",
+      "symbol": "??$try_get_voting_description_array_property_element@_N$1?is_voting_option_veto@c_matchmaking_progress_data_component@@QBA_NJ@Z@c_matchmaking_progress_data_component@@QBA_NJPA_N@Z",
+      "rva": "0x84AEEB68",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "is_voting_option_veto@c_matchmaking_progress_data_component",
+      "symbol": "?is_voting_option_veto@c_matchmaking_progress_data_component@@QBA_NJ@Z",
+      "rva": "0x84AEEC30",
+      "size_bytes": 368,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_array_property_element_by_out_pointer@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_try_get_array_property_element_by_out_pointer@Vc_matchmaking_progress_data_component@@_N$1?get_voting_option_count@1@QBAJXZ$1??$try_get_voting_description_array_property_element@_N$1?is_voting_option_veto_in_veto_countdown@c_matchmaking_progress_data_component@@QBA_NJ@Z@1@QBA_NJPA_N@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AEEDA0",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$try_get_voting_description_array_property_element@_N$1?is_voting_option_veto_in_veto_countdown@c_matchmaking_progress_data_component",
+      "symbol": "??$try_get_voting_description_array_property_element@_N$1?is_voting_option_veto_in_veto_countdown@c_matchmaking_progress_data_component@@QBA_NJ@Z@c_matchmaking_progress_data_component@@QBA_NJPA_N@Z",
+      "rva": "0x84AEEE38",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "is_voting_option_veto_in_veto_countdown@c_matchmaking_progress_data_component",
+      "symbol": "?is_voting_option_veto_in_veto_countdown@c_matchmaking_progress_data_component@@QBA_NJ@Z",
+      "rva": "0x84AEEF00",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_array_property_element_by_out_pointer@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_try_get_array_property_element_by_out_pointer@Vc_matchmaking_progress_data_component@@J$1?get_voting_option_count@1@QBAJXZ$1??$try_get_voting_result_array_property_element@J$1?get_voting_option_vote_count@c_matchmaking_progress_data_component@@QBAJJ@Z@1@QBA_NJPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AEEFD0",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$try_get_voting_result_array_property_element@J$1?get_voting_option_vote_count@c_matchmaking_progress_data_component",
+      "symbol": "??$try_get_voting_result_array_property_element@J$1?get_voting_option_vote_count@c_matchmaking_progress_data_component@@QBAJJ@Z@c_matchmaking_progress_data_component@@QBA_NJPAJ@Z",
+      "rva": "0x84AEF068",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_array_property_element_by_out_pointer@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_try_get_array_property_element_by_out_pointer@Vc_matchmaking_progress_data_component@@_N$1?get_voting_option_count@1@QBAJXZ$1??$try_get_voting_description_array_property_element@_N$1?is_voting_option_winning@c_matchmaking_progress_data_component@@QBA_NJ@Z@1@QBA_NJPA_N@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AEF140",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$try_get_voting_description_array_property_element@_N$1?is_voting_option_winning@c_matchmaking_progress_data_component",
+      "symbol": "??$try_get_voting_description_array_property_element@_N$1?is_voting_option_winning@c_matchmaking_progress_data_component@@QBA_NJ@Z@c_matchmaking_progress_data_component@@QBA_NJPA_N@Z",
+      "rva": "0x84AEF1D8",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "is_voting_option_winning@c_matchmaking_progress_data_component",
+      "symbol": "?is_voting_option_winning@c_matchmaking_progress_data_component@@QBA_NJ@Z",
+      "rva": "0x84AEF2A0",
+      "size_bytes": 416,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@J$1??$try_get_voting_result_scalar_property@J$1?get_voting_remaining_local_vote_count@c_matchmaking_progress_data_component@@QBAJXZ@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AEF440",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$try_get_voting_result_scalar_property@J$1?get_voting_remaining_local_vote_count@c_matchmaking_progress_data_component",
+      "symbol": "??$try_get_voting_result_scalar_property@J$1?get_voting_remaining_local_vote_count@c_matchmaking_progress_data_component@@QBAJXZ@c_matchmaking_progress_data_component@@QBA_NPAJ@Z",
+      "rva": "0x84AEF4A8",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "get_voting_remaining_local_vote_count@c_matchmaking_progress_data_component",
+      "symbol": "?get_voting_remaining_local_vote_count@c_matchmaking_progress_data_component@@QBAJXZ",
+      "rva": "0x84AEF578",
+      "size_bytes": 528,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_matchmaking_progress_data_component@@_N$1??$try_get_voting_description_scalar_property@_N$1?is_voting_veto_enabled@c_matchmaking_progress_data_component@@QBA_NXZ@1@QBA_NPA_N@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AEF788",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$try_get_voting_description_scalar_property@_N$1?is_voting_veto_enabled@c_matchmaking_progress_data_component",
+      "symbol": "??$try_get_voting_description_scalar_property@_N$1?is_voting_veto_enabled@c_matchmaking_progress_data_component@@QBA_NXZ@c_matchmaking_progress_data_component@@QBA_NPA_N@Z",
+      "rva": "0x84AEF7F0",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "is_voting_veto_enabled@c_matchmaking_progress_data_component",
+      "symbol": "?is_voting_veto_enabled@c_matchmaking_progress_data_component@@QBA_NXZ",
+      "rva": "0x84AEF8B0",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_matchmaking_progress_data_component@@J$1?get_voting_countdown_warn_sound_seconds@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AEF980",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "get_voting_countdown_warn_sound_seconds@c_matchmaking_progress_data_component",
+      "symbol": "?get_voting_countdown_warn_sound_seconds@c_matchmaking_progress_data_component@@QBAJXZ",
+      "rva": "0x84AEF9C8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_matchmaking_progress_data_component@@J$1?set_voting_countdown_warn_sound_seconds@1@QAAXJ@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84AEF9D8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "set_voting_countdown_warn_sound_seconds@c_matchmaking_progress_data_component",
+      "symbol": "?set_voting_countdown_warn_sound_seconds@c_matchmaking_progress_data_component@@QAAXJ@Z",
+      "rva": "0x84AEFA40",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_matchmaking_progress_data_component@@J$1?get_game_start_countdown_warn_sound_seconds@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AEFA58",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "get_game_start_countdown_warn_sound_seconds@c_matchmaking_progress_data_component",
+      "symbol": "?get_game_start_countdown_warn_sound_seconds@c_matchmaking_progress_data_component@@QBAJXZ",
+      "rva": "0x84AEFAA0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_matchmaking_progress_data_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_matchmaking_progress_data_component@@J$1?set_game_start_countdown_warn_sound_seconds@1@QAAXJ@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84AEFAB0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "set_game_start_countdown_warn_sound_seconds@c_matchmaking_progress_data_component",
+      "symbol": "?set_game_start_countdown_warn_sound_seconds@c_matchmaking_progress_data_component@@QAAXJ@Z",
+      "rva": "0x84AEFB18",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "0c_matchmaking_progress_data_component",
+      "symbol": "??0c_matchmaking_progress_data_component@@QAA@ABV0@@Z",
+      "rva": "0x84AEFB30",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "0?$c_enum@W4e_filter_mode@c_matchmaking_progress_data_component",
+      "symbol": "??0?$c_enum@W4e_filter_mode@c_matchmaking_progress_data_component@@D$0A@$02Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x84AEFBF0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "0?$c_enum@W4e_matchmaking_search_stage",
+      "symbol": "??0?$c_enum@W4e_matchmaking_search_stage@@D$0A@$01Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x84AEFC00",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "0?$c_enum@W4e_posse_formation",
+      "symbol": "??0?$c_enum@W4e_posse_formation@@W41@$0A@$03Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x84AEFC10",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_property_value_set@W4e_matchmaking_configuring_match_state",
+      "symbol": "??$cui_property_value_set@W4e_matchmaking_configuring_match_state@@W41@$0A@$06Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum_no_init@W4e_matchmaking_configuring_match_state@@W41@$0A@$06Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84AEFC20",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_property_value_set@W4e_filter_mode@c_matchmaking_progress_data_component",
+      "symbol": "??$cui_property_value_set@W4e_filter_mode@c_matchmaking_progress_data_component@@D$0A@$02Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_filter_mode@c_matchmaking_progress_data_component@@D$0A@$02Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84AEFCB0",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_property_value_get@W4e_filter_mode@c_matchmaking_progress_data_component",
+      "symbol": "??$cui_property_value_get@W4e_filter_mode@c_matchmaking_progress_data_component@@D$0A@$02Us_default_enum_string_resolver@@@@YA_NPBUs_cui_property_value@@PAV?$c_enum@W4e_filter_mode@c_matchmaking_progress_data_component@@D$0A@$02Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84AEFD40",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_property_value_set@W4e_posse_formation",
+      "symbol": "??$cui_property_value_set@W4e_posse_formation@@W41@$0A@$03Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_posse_formation@@W41@$0A@$03Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84AEFE70",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_property_value_set@W4e_matchmaking_search_stage",
+      "symbol": "??$cui_property_value_set@W4e_matchmaking_search_stage@@D$0A@$01Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_matchmaking_search_stage@@D$0A@$01Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84AEFF00",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "$cui_property_value_set@W4e_life_cycle_matchmaking_progress_type",
+      "symbol": "??$cui_property_value_set@W4e_life_cycle_matchmaking_progress_type@@D$0A@$05Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_life_cycle_matchmaking_progress_type@@D$0A@$05Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84AEFF90",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "B?$c_enum_no_init@W4e_filter_mode@c_matchmaking_progress_data_component",
+      "symbol": "??B?$c_enum_no_init@W4e_filter_mode@c_matchmaking_progress_data_component@@D$0A@$02Us_default_enum_string_resolver@@@@QBA?AW4e_filter_mode@c_matchmaking_progress_data_component@@XZ",
+      "rva": "0x84AF0020",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "in_range@?$c_enum_no_init@W4e_filter_mode@c_matchmaking_progress_data_component",
+      "symbol": "?in_range@?$c_enum_no_init@W4e_filter_mode@c_matchmaking_progress_data_component@@D$0A@$02Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x84AF0038",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "B?$c_enum_no_init@W4e_life_cycle_matchmaking_progress_type",
+      "symbol": "??B?$c_enum_no_init@W4e_life_cycle_matchmaking_progress_type@@D$0A@$05Us_default_enum_string_resolver@@@@QBA?AW4e_life_cycle_matchmaking_progress_type@@XZ",
+      "rva": "0x84AF0080",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "B?$c_enum_no_init@W4e_matchmaking_search_stage",
+      "symbol": "??B?$c_enum_no_init@W4e_matchmaking_search_stage@@D$0A@$01Us_default_enum_string_resolver@@@@QBA?AW4e_matchmaking_search_stage@@XZ",
+      "rva": "0x84AF0098",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "cui_property_value_set",
+      "symbol": "?cui_property_value_set@@YAXPAUs_cui_property_value@@E@Z",
+      "rva": "0x84AF00B0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x850A2CC8",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x850A2D68",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x850A2D98",
+      "size_bytes": 480,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x850A2F78",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x850A2F90",
+      "size_bytes": 896,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x850A3310",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x850A3440",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x850A3458",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x850A34C8",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "__Eg_filter_mode_enum_table",
+      "symbol": "??__Eg_filter_mode_enum_table@@YAXXZ",
+      "rva": "0x850A3590",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "__Eg_life_cycle_matchmaking_progress_type_enum_table",
+      "symbol": "??__Eg_life_cycle_matchmaking_progress_type_enum_table@@YAXXZ",
+      "rva": "0x850A35D0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "__Eg_matchmaking_search_stage_enum_table",
+      "symbol": "??__Eg_matchmaking_search_stage_enum_table@@YAXXZ",
+      "rva": "0x850A3610",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "__Eg_matchmaking_post_match_posse_formation_enum_table",
+      "symbol": "??__Eg_matchmaking_post_match_posse_formation_enum_table@@YAXXZ",
+      "rva": "0x850A3650",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "__Eg_matchmaking_search_stage_string_enum_table",
+      "symbol": "??__Eg_matchmaking_search_stage_string_enum_table@@YAXXZ",
+      "rva": "0x850A3690",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "__Eg_assembling_status_string_enum_table",
+      "symbol": "??__Eg_assembling_status_string_enum_table@@YAXXZ",
+      "rva": "0x850A36D0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "__Eg_searching_status_string_enum_table",
+      "symbol": "??__Eg_searching_status_string_enum_table@@YAXXZ",
+      "rva": "0x850A3710",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "__Eg_status_string_enum_table",
+      "symbol": "??__Eg_status_string_enum_table@@YAXXZ",
+      "rva": "0x850A3750",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "__Eg_configuring_state_enum_table",
+      "symbol": "??__Eg_configuring_state_enum_table@@YAXXZ",
+      "rva": "0x850A3790",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_matchmaking_progress_data_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_matchmaking_progress_data_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x850A37D0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "__Fg_filter_mode_enum_table",
+      "symbol": "??__Fg_filter_mode_enum_table@@YAXXZ",
+      "rva": "0x85181E98",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "__Fg_life_cycle_matchmaking_progress_type_enum_table",
+      "symbol": "??__Fg_life_cycle_matchmaking_progress_type_enum_table@@YAXXZ",
+      "rva": "0x85181EC0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "__Fg_matchmaking_search_stage_enum_table",
+      "symbol": "??__Fg_matchmaking_search_stage_enum_table@@YAXXZ",
+      "rva": "0x85181EE8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "__Fg_matchmaking_post_match_posse_formation_enum_table",
+      "symbol": "??__Fg_matchmaking_post_match_posse_formation_enum_table@@YAXXZ",
+      "rva": "0x85181F10",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "__Fg_matchmaking_search_stage_string_enum_table",
+      "symbol": "??__Fg_matchmaking_search_stage_string_enum_table@@YAXXZ",
+      "rva": "0x85181F38",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "__Fg_assembling_status_string_enum_table",
+      "symbol": "??__Fg_assembling_status_string_enum_table@@YAXXZ",
+      "rva": "0x85181F60",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "__Fg_searching_status_string_enum_table",
+      "symbol": "??__Fg_searching_status_string_enum_table@@YAXXZ",
+      "rva": "0x85181F88",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "__Fg_status_string_enum_table",
+      "symbol": "??__Fg_status_string_enum_table@@YAXXZ",
+      "rva": "0x85181FB0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    },
+    {
+      "name": "__Fg_configuring_state_enum_table",
+      "symbol": "??__Fg_configuring_state_enum_table@@YAXXZ",
+      "rva": "0x85181FD8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/matchmaking_progress_data_component.cpp"
+    }
+  ]
+}

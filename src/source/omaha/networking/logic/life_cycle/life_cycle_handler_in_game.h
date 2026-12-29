@@ -11,6 +11,7 @@
 enum e_life_cycle_state_handler_in_game_flags
 {
     _life_cycle_state_handler_in_game_map_load_pending_bit = 0,
+    _life_cycle_state_handler_in_game_core_load_pending_bit = 1,
     k_life_cycle_state_handler_in_game_flags_count = 2
 };
 
@@ -44,6 +45,8 @@ public:
 private:
     static bool begin_load_map(c_network_session * session, bool is_matchmaking);
     static unsigned __int64 end_load_map(c_network_session * session);
+    bool squad_has_required_session_parameters(void);
+    void validate_host_session_parameters(c_network_session * session);
 
     c_flags<e_life_cycle_state_handler_in_game_flags, unsigned char, k_life_cycle_state_handler_in_game_flags_count> m_flags;
     unsigned char m_pad_51[0x68 - 0x51];

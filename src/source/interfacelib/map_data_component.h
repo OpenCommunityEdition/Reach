@@ -13,6 +13,8 @@
 
 /* ---------- constants */
 
+#ifndef __E_MAP_TYPE_DEFINED__
+#define __E_MAP_TYPE_DEFINED__
 enum e_map_type
 {
     _map_type_none = 0,
@@ -21,6 +23,7 @@ enum e_map_type
     _map_type_firefight = 3,
     k_map_type_count = 4
 };
+#endif
 
 /* ---------- definitions */
 

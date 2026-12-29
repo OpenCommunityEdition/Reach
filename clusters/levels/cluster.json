@@ -1,0 +1,797 @@
+{
+  "cluster": "levels",
+  "description": "source/omaha/main/levels.cpp (112 functions, 27,016B .text)",
+  "tus": [
+    "src/source/omaha/main/levels.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/cache/cache_files.h",
+    "src/source/omaha/main/levels.h"
+  ],
+  "functions": [
+    {
+      "name": "initialize@s_blf_chunk_campaign",
+      "symbol": "?initialize@s_blf_chunk_campaign@@QAAXXZ",
+      "rva": "0x83113740",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "initialize@s_blf_chunk_scenario",
+      "symbol": "?initialize@s_blf_chunk_scenario@@QAAXXZ",
+      "rva": "0x831137D0",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "levels_initialize",
+      "symbol": "?levels_initialize@@YAXXZ",
+      "rva": "0x831138B0",
+      "size_bytes": 976,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "levels_dispose",
+      "symbol": "?levels_dispose@@YAXXZ",
+      "rva": "0x83113C80",
+      "size_bytes": 432,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "enumeration_in_progress@s_level_globals",
+      "symbol": "?enumeration_in_progress@s_level_globals@@QBA_NXZ",
+      "rva": "0x83113E30",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "levels_initialize_for_new_map",
+      "symbol": "?levels_initialize_for_new_map@@YAXXZ",
+      "rva": "0x83113E98",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "levels_dispose_from_old_map",
+      "symbol": "?levels_dispose_from_old_map@@YAXXZ",
+      "rva": "0x83113EA0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "levels_update",
+      "symbol": "?levels_update@@YAXXZ",
+      "rva": "0x83113EC8",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "levels_enumeration_in_progress",
+      "symbol": "?levels_enumeration_in_progress@@YA_NXZ",
+      "rva": "0x83113F80",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "levels_get_campaign_data",
+      "symbol": "?levels_get_campaign_data@@YA_NW4e_campaign_id@@PAUs_campaign_datum@@@Z",
+      "rva": "0x83113FE0",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "levels_get_campaign_ids",
+      "symbol": "?levels_get_campaign_ids@@YAXPAW4e_campaign_id@@PAJ@Z",
+      "rva": "0x831140F0",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "levels_get_campaign_map_ids",
+      "symbol": "?levels_get_campaign_map_ids@@YAXW4e_campaign_id@@PAW4e_map_id@@PAJ@Z",
+      "rva": "0x83114258",
+      "size_bytes": 528,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "levels_try_and_get_main_menu_map",
+      "symbol": "?levels_try_and_get_main_menu_map@@YA_NPAUs_level_datum@@@Z",
+      "rva": "0x83114468",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "levels_try_and_get_campaign_map",
+      "symbol": "?levels_try_and_get_campaign_map@@YA_NW4e_map_id@@PAUs_level_datum@@@Z",
+      "rva": "0x83114520",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "levels_try_and_get_campaign_insertion",
+      "symbol": "?levels_try_and_get_campaign_insertion@@YA_NW4e_map_id@@PAUs_level_insertion_datum@@@Z",
+      "rva": "0x831145A8",
+      "size_bytes": 296,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "levels_try_and_get_multiplayer_map",
+      "symbol": "?levels_try_and_get_multiplayer_map@@YA_NW4e_map_id@@PAUs_level_datum@@@Z",
+      "rva": "0x831146D0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "levels_get_campaign_first_map_id",
+      "symbol": "?levels_get_campaign_first_map_id@@YA?AW4e_map_id@@W4e_campaign_id@@@Z",
+      "rva": "0x83114758",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "levels_get_campaign_next_map_id",
+      "symbol": "?levels_get_campaign_next_map_id@@YA?AW4e_map_id@@W4e_campaign_id@@W41@@Z",
+      "rva": "0x83114820",
+      "size_bytes": 464,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "levels_get_campaign_map_by_display_name",
+      "symbol": "?levels_get_campaign_map_by_display_name@@YA?AW4e_map_id@@PA_W@Z",
+      "rva": "0x831149F0",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "levels_get_campaign_id_from_path",
+      "symbol": "?levels_get_campaign_id_from_path@@YA?AW4e_campaign_id@@PBD@Z",
+      "rva": "0x83114AB8",
+      "size_bytes": 320,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "levels_get_campaign_level_index",
+      "symbol": "?levels_get_campaign_level_index@@YAJW4e_campaign_id@@W4e_map_id@@@Z",
+      "rva": "0x83114BF8",
+      "size_bytes": 368,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "levels_get_campaign_map_id_from_index",
+      "symbol": "?levels_get_campaign_map_id_from_index@@YA?AW4e_map_id@@W4e_campaign_id@@F@Z",
+      "rva": "0x83114D68",
+      "size_bytes": 336,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "levels_try_and_get_campaign_map_by_index",
+      "symbol": "?levels_try_and_get_campaign_map_by_index@@YA_NW4e_campaign_id@@FPAUs_level_datum@@@Z",
+      "rva": "0x83114EB8",
+      "size_bytes": 432,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "levels_get_campaign_level_count",
+      "symbol": "?levels_get_campaign_level_count@@YAJW4e_campaign_id@@@Z",
+      "rva": "0x83115068",
+      "size_bytes": 288,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "levels_get_default_multiplayer_map_id",
+      "symbol": "?levels_get_default_multiplayer_map_id@@YA?AW4e_map_id@@XZ",
+      "rva": "0x83115188",
+      "size_bytes": 280,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "levels_get_multiplayer_map_by_display_name",
+      "symbol": "?levels_get_multiplayer_map_by_display_name@@YA?AW4e_map_id@@PA_W@Z",
+      "rva": "0x831152A0",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "levels_get_multiplayer_map_is_allowed",
+      "symbol": "?levels_get_multiplayer_map_is_allowed@@YA_NW4e_map_id@@@Z",
+      "rva": "0x83115368",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "levels_get_multiplayer_map_ids",
+      "symbol": "?levels_get_multiplayer_map_ids@@YAXPAW4e_map_id@@PAJ@Z",
+      "rva": "0x83115380",
+      "size_bytes": 600,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "levels_get_available_map_mask",
+      "symbol": "?levels_get_available_map_mask@@YA_KXZ",
+      "rva": "0x831155D8",
+      "size_bytes": 1200,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "levels_map_is_available",
+      "symbol": "?levels_map_is_available@@YA_NW4e_map_id@@@Z",
+      "rva": "0x83115A88",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "levels_get_map_index",
+      "symbol": "?levels_get_map_index@@YAJW4e_map_id@@@Z",
+      "rva": "0x83115AF8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "levels_get_disk_language",
+      "symbol": "?levels_get_disk_language@@YA?AW4e_language@@XZ",
+      "rva": "0x83115B20",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "levels_get_default_firefight_map_id",
+      "symbol": "?levels_get_default_firefight_map_id@@YA?AW4e_map_id@@XZ",
+      "rva": "0x83115B30",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "levels_get_firefight_map_ids",
+      "symbol": "?levels_get_firefight_map_ids@@YAXPAW4e_map_id@@PAJ@Z",
+      "rva": "0x83115C30",
+      "size_bytes": 600,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "levels_try_and_get_firefight_map",
+      "symbol": "?levels_try_and_get_firefight_map@@YA_NW4e_map_id@@PAUs_level_datum@@@Z",
+      "rva": "0x83115E88",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "levels_get_path",
+      "symbol": "?levels_get_path@@YAPADW4e_campaign_id@@W4e_map_id@@PADJ@Z",
+      "rva": "0x83115F10",
+      "size_bytes": 416,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "levels_path_is_on_dvd",
+      "symbol": "?levels_path_is_on_dvd@@YA_NPBD@Z",
+      "rva": "0x831160B0",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "levels_path_is_dlc",
+      "symbol": "?levels_path_is_dlc@@YA_NPBD@Z",
+      "rva": "0x83116148",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "levels_open_dlc",
+      "symbol": "?levels_open_dlc@@YAXPBD_N@Z",
+      "rva": "0x83116208",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "levels_close_all_dlc",
+      "symbol": "?levels_close_all_dlc@@YAX_N@Z",
+      "rva": "0x831162B8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "levels_is_dlc_ready",
+      "symbol": "?levels_is_dlc_ready@@YA_NXZ",
+      "rva": "0x831162E0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "levels_get_map_name",
+      "symbol": "?levels_get_map_name@@YAPA_WW4e_campaign_id@@W4e_map_id@@PA_WI@Z",
+      "rva": "0x83116300",
+      "size_bytes": 384,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "levels_get_active_session_map_name",
+      "symbol": "?levels_get_active_session_map_name@@YAPA_WPA_WJ@Z",
+      "rva": "0x83116480",
+      "size_bytes": 280,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "levels_map_id_is_fake",
+      "symbol": "?levels_map_id_is_fake@@YA_NW4e_map_id@@@Z",
+      "rva": "0x83116598",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "levels_add_map_from_scripting",
+      "symbol": "?levels_add_map_from_scripting@@YAXW4e_map_type@@JPBD@Z",
+      "rva": "0x831165B8",
+      "size_bytes": 1264,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "levels_add_campaign_map_from_scripting",
+      "symbol": "?levels_add_campaign_map_from_scripting@@YAXJPBD@Z",
+      "rva": "0x83116AA8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "levels_add_fake_campaign_map_from_scripting",
+      "symbol": "?levels_add_fake_campaign_map_from_scripting@@YAXPBD@Z",
+      "rva": "0x83116AE0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "levels_add_fake_multiplayer_map_from_scripting",
+      "symbol": "?levels_add_fake_multiplayer_map_from_scripting@@YAXPBD@Z",
+      "rva": "0x83116B10",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "levels_begin_dvd_enumeration",
+      "symbol": "?levels_begin_dvd_enumeration@@YA_NXZ",
+      "rva": "0x83116B40",
+      "size_bytes": 280,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "levels_dvd_enumeration_callback",
+      "symbol": "?levels_dvd_enumeration_callback@@YA?AW4e_async_completion@@PAX@Z",
+      "rva": "0x83116C58",
+      "size_bytes": 1560,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "E@YA?AW4e_dvd_find_files_stage",
+      "symbol": "??E@YA?AW4e_dvd_find_files_stage@@AAW40@H@Z",
+      "rva": "0x83117270",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "0s_cache_file_header",
+      "symbol": "??0s_cache_file_header@@QAA@XZ",
+      "rva": "0x831172A0",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "level_has_gameplay",
+      "symbol": "?level_has_gameplay@@YA_NPBUs_game_options@@@Z",
+      "rva": "0x83117348",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "levels_remove_campaign_dlc",
+      "symbol": "?levels_remove_campaign_dlc@@YAXV?$c_enum@W4e_campaign_id@@D$0?0$03Us_campaign_id_string_resolver@@@@@Z",
+      "rva": "0x831173C0",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "levels_remove_scenario_dlc",
+      "symbol": "?levels_remove_scenario_dlc@@YAXPBV?$s_static_string@$0BAA@@@@Z",
+      "rva": "0x83117468",
+      "size_bytes": 328,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "cache_files_revoke_and_forbid_map",
+      "symbol": "?cache_files_revoke_and_forbid_map@@YAXJPBD@Z",
+      "rva": "0x831175B0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "levels_register_dlc_cache_files",
+      "symbol": "?levels_register_dlc_cache_files@@YAXXZ",
+      "rva": "0x831175C0",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "cache_files_register_dlc_map",
+      "symbol": "?cache_files_register_dlc_map@@YAXJPBD@Z",
+      "rva": "0x831176C8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "levels_try_and_get_by_map_id",
+      "symbol": "?levels_try_and_get_by_map_id@@YA_NPAUs_data_array@@W4e_map_id@@PAUs_level_datum@@@Z",
+      "rva": "0x831176D8",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "levels_find_path",
+      "symbol": "?levels_find_path@@YA_NPAUs_data_array@@W4e_map_id@@PADJ@Z",
+      "rva": "0x831177B0",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "levels_find_map_name",
+      "symbol": "?levels_find_map_name@@YA_NPAUs_data_array@@W4e_map_id@@PA_WJ@Z",
+      "rva": "0x83117850",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "levels_process_level_configuration_file",
+      "symbol": "?levels_process_level_configuration_file@@YAXPAUs_file_reference@@PBD_N@Z",
+      "rva": "0x831178F0",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "levels_process_campaign_configuration_file",
+      "symbol": "?levels_process_campaign_configuration_file@@YAXPAUs_file_reference@@PBD_N@Z",
+      "rva": "0x831179B8",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "levels_add_campaign",
+      "symbol": "?levels_add_campaign@@YAXPBUs_blf_chunk_campaign@@_NPBD1@Z",
+      "rva": "0x83117A28",
+      "size_bytes": 1136,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "levels_add_level",
+      "symbol": "?levels_add_level@@YAPBUs_level_datum@@PBUs_blf_chunk_scenario@@_NPBD1@Z",
+      "rva": "0x83117E98",
+      "size_bytes": 3576,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "levels_get_media_relative_device_location",
+      "symbol": "?levels_get_media_relative_device_location@@YA?AW4e_level_device_location@@XZ",
+      "rva": "0x83118C90",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "levels_get_device_location",
+      "symbol": "?levels_get_device_location@@YA?AW4e_level_device_location@@PBD@Z",
+      "rva": "0x83118CC0",
+      "size_bytes": 320,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "begin@?$c_data_iterator@Us_campaign_datum",
+      "symbol": "?begin@?$c_data_iterator@Us_campaign_datum@@@@QAAXPAUs_data_array@@@Z",
+      "rva": "0x83118E00",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "next@?$c_data_iterator@Us_campaign_datum",
+      "symbol": "?next@?$c_data_iterator@Us_campaign_datum@@@@QAA_NXZ",
+      "rva": "0x83118E38",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "get_datum@?$c_data_iterator@Us_campaign_datum",
+      "symbol": "?get_datum@?$c_data_iterator@Us_campaign_datum@@@@QBAPAUs_campaign_datum@@XZ",
+      "rva": "0x83118E88",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "get_index@?$c_data_iterator@Us_campaign_datum",
+      "symbol": "?get_index@?$c_data_iterator@Us_campaign_datum@@@@QBAJXZ",
+      "rva": "0x83118E98",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "begin@?$c_data_iterator@Us_level_insertion_datum",
+      "symbol": "?begin@?$c_data_iterator@Us_level_insertion_datum@@@@QAAXPAUs_data_array@@@Z",
+      "rva": "0x83118EA8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "next@?$c_data_iterator@Us_level_insertion_datum",
+      "symbol": "?next@?$c_data_iterator@Us_level_insertion_datum@@@@QAA_NXZ",
+      "rva": "0x83118EE0",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "get_datum@?$c_data_iterator@Us_level_insertion_datum",
+      "symbol": "?get_datum@?$c_data_iterator@Us_level_insertion_datum@@@@QBAPAUs_level_insertion_datum@@XZ",
+      "rva": "0x83118F30",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "begin@?$c_data_iterator@$$CBUs_level_datum",
+      "symbol": "?begin@?$c_data_iterator@$$CBUs_level_datum@@@@QAAXPAUs_data_array@@@Z",
+      "rva": "0x83118F40",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "next@?$c_data_iterator@$$CBUs_level_datum",
+      "symbol": "?next@?$c_data_iterator@$$CBUs_level_datum@@@@QAA_NXZ",
+      "rva": "0x83118F78",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "get_datum@?$c_data_iterator@$$CBUs_level_datum",
+      "symbol": "?get_datum@?$c_data_iterator@$$CBUs_level_datum@@@@QBAPBUs_level_datum@@XZ",
+      "rva": "0x83118FC8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "begin@?$c_data_iterator@$$CBUs_campaign_datum",
+      "symbol": "?begin@?$c_data_iterator@$$CBUs_campaign_datum@@@@QAAXPAUs_data_array@@@Z",
+      "rva": "0x83118FD8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "next@?$c_data_iterator@$$CBUs_campaign_datum",
+      "symbol": "?next@?$c_data_iterator@$$CBUs_campaign_datum@@@@QAA_NXZ",
+      "rva": "0x83119010",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "get_datum@?$c_data_iterator@$$CBUs_campaign_datum",
+      "symbol": "?get_datum@?$c_data_iterator@$$CBUs_campaign_datum@@@@QBAPBUs_campaign_datum@@XZ",
+      "rva": "0x83119060",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "begin@?$c_data_iterator@Us_level_datum",
+      "symbol": "?begin@?$c_data_iterator@Us_level_datum@@@@QAAXPAUs_data_array@@@Z",
+      "rva": "0x83119070",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "next@?$c_data_iterator@Us_level_datum",
+      "symbol": "?next@?$c_data_iterator@Us_level_datum@@@@QAA_NXZ",
+      "rva": "0x831190A8",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "get_datum@?$c_data_iterator@Us_level_datum",
+      "symbol": "?get_datum@?$c_data_iterator@Us_level_datum@@@@QBAPAUs_level_datum@@XZ",
+      "rva": "0x831190F8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "get_index@?$c_data_iterator@Us_level_datum",
+      "symbol": "?get_index@?$c_data_iterator@Us_level_datum@@@@QBAJXZ",
+      "rva": "0x83119108",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "clear@?$c_flags_no_init@W4e_campaign_flags",
+      "symbol": "?clear@?$c_flags_no_init@W4e_campaign_flags@@G$01Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x83119118",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "test@?$c_flags_no_init@W4e_campaign_flags",
+      "symbol": "?test@?$c_flags_no_init@W4e_campaign_flags@@G$01Us_default_enum_string_resolver@@@@QBA_NW4e_campaign_flags@@@Z",
+      "rva": "0x83119130",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "set@?$c_flags_no_init@W4e_campaign_flags",
+      "symbol": "?set@?$c_flags_no_init@W4e_campaign_flags@@G$01Us_default_enum_string_resolver@@@@QAAXW4e_campaign_flags@@_N@Z",
+      "rva": "0x831191E8",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "clear@?$c_flags_no_init@W4e_level_flags",
+      "symbol": "?clear@?$c_flags_no_init@W4e_level_flags@@G$0M@Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x831192C0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "set@?$c_flags_no_init@W4e_level_flags",
+      "symbol": "?set@?$c_flags_no_init@W4e_level_flags@@G$0M@Us_default_enum_string_resolver@@@@QAAXW4e_level_flags@@_N@Z",
+      "rva": "0x831192D8",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "set_bounded@?$s_static_string@$0BAA",
+      "symbol": "?set_bounded@?$s_static_string@$0BAA@@@QAAXPBDJ@Z",
+      "rva": "0x831193B0",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "clear@?$c_flags_no_init@W4e_campaign_flags",
+      "symbol": "?clear@?$c_flags_no_init@W4e_campaign_flags@@K$01Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x83119410",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "get_unsafe@?$c_flags_no_init@W4e_campaign_flags",
+      "symbol": "?get_unsafe@?$c_flags_no_init@W4e_campaign_flags@@K$01Us_default_enum_string_resolver@@@@QBAKXZ",
+      "rva": "0x83119428",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "clear@?$c_flags_no_init@W4e_level_flags",
+      "symbol": "?clear@?$c_flags_no_init@W4e_level_flags@@K$0M@Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x83119438",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "get_unsafe@?$c_flags_no_init@W4e_level_flags",
+      "symbol": "?get_unsafe@?$c_flags_no_init@W4e_level_flags@@K$0M@Us_default_enum_string_resolver@@@@QBAKXZ",
+      "rva": "0x83119450",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "$async_task_add@Us_configuration_enumeration_task",
+      "symbol": "??$async_task_add@Us_configuration_enumeration_task@@@@YA?AUs_async_task_id@@JPBUs_configuration_enumeration_task@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@@Z",
+      "rva": "0x83119460",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "valid_bit@?$c_flags_no_init@W4e_campaign_flags",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_campaign_flags@@G$01Us_default_enum_string_resolver@@@@SA_NW4e_campaign_flags@@@Z",
+      "rva": "0x831194B8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "flag_size_type@?$c_flags_no_init@W4e_campaign_flags",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_campaign_flags@@G$01Us_default_enum_string_resolver@@@@CAGW4e_campaign_flags@@@Z",
+      "rva": "0x83119500",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "$async_task_add_ex@Us_configuration_enumeration_task",
+      "symbol": "??$async_task_add_ex@Us_configuration_enumeration_task@@@@YA?AUs_async_task_id@@JPBUs_configuration_enumeration_task@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@W4e_async_block_if_full@@@Z",
+      "rva": "0x83119520",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "1s_level_globals",
+      "symbol": "??1s_level_globals@@QAA@XZ",
+      "rva": "0x83119588",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84F7F3B0",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84F7F450",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84F7F480",
+      "size_bytes": 480,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84F7F660",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84F7F678",
+      "size_bytes": 896,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84F7F9F8",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84F7FB28",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84F7FB40",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84F7FBB0",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84F7FC78",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x84F7FCA8",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "__Eg_level_globals",
+      "symbol": "??__Eg_level_globals@@YAXXZ",
+      "rva": "0x84F7FD88",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    },
+    {
+      "name": "__Fg_level_globals",
+      "symbol": "??__Fg_level_globals@@YAXXZ",
+      "rva": "0x8517FD48",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/main/levels.cpp"
+    }
+  ]
+}

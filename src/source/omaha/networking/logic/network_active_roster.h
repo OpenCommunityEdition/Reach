@@ -32,6 +32,7 @@ extern long network_active_roster_lsp_presence_query_count(void);
 extern bool network_active_roster_get_mode(e_controller_index * controller_index, e_network_active_roster_mode * mode);
 extern bool network_active_roster_set_mode(e_controller_index controller_index, e_network_active_roster_mode mode);
 extern struct s_network_session_status_data const * network_active_roster_get_player_squad_status(long absolute_player_index);
+extern struct s_network_session_status_data const * network_active_roster_get_player_squad_status_by_xuid(unsigned __int64 xuid);
 
 /* ---------- globals */
 

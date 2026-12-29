@@ -54,6 +54,20 @@ struct s_profile_user_reward_state;
 struct s_emblem_info;
 enum e_player_model_choice;
 
+enum e_look_sensitivity;
+enum e_camera_panning;
+enum e_camera_flying_movement;
+enum e_camera_look_sensitivity;
+enum e_camera_flying_thrust;
+enum e_voice_mute_setting;
+enum e_voice_output_setting;
+enum e_voice_matchmaking_setting;
+enum e_subtitle_setting;
+enum e_display_brightness;
+enum e_button_action;
+enum e_button_remapping_failure_reason;
+
+
 class c_player_profile_interface
 {
 public:
@@ -137,6 +151,32 @@ public:
     void set_female_voice_enabled(bool enabled, bool mark_dirty);
     e_player_model_choice get_player_model_choice(void) const;
     void set_player_model_choice(e_player_model_choice model_choice, bool mark_dirty);
+
+    void set_controller_flight_stick_aircraft_controls(bool enabled, bool mark_dirty);
+    void set_look_sensitivity(e_look_sensitivity sensitivity, bool mark_dirty);
+    void set_button_preset(e_button_presets preset, bool mark_dirty);
+    void set_joystick_preset(e_joystick_presets preset, bool mark_dirty);
+    void set_controller_auto_center_look(bool enabled, bool mark_dirty);
+    void set_controller_crouch_lock_enabled(bool enabled, bool mark_dirty);
+    void set_controller_southpaw(bool enabled, bool mark_dirty);
+    void set_controller_clench_protection(bool enabled, bool mark_dirty);
+    void set_camera_panning(e_camera_panning panning, bool mark_dirty);
+    void set_camera_flying_movement(e_camera_flying_movement movement, bool mark_dirty);
+    void set_camera_look_sensitivity(e_camera_look_sensitivity sensitivity, bool mark_dirty);
+    void set_camera_flying_thrust(e_camera_flying_thrust thrust, bool mark_dirty);
+    wchar_t const * get_desired_service_tag(void) const;
+    void set_desired_service_tag(wchar_t const * service_tag, bool mark_dirty);
+    void set_player_appearance(s_player_appearance const * appearance, bool mark_dirty);
+    void set_voice_mute_setting(e_voice_mute_setting setting, bool mark_dirty);
+    void set_voice_output_setting(e_voice_output_setting setting, bool mark_dirty);
+    void set_voice_matchmaking_setting(e_voice_matchmaking_setting setting, bool mark_dirty);
+    void set_guide_voice_muted(bool muted);
+    void set_subtitle_setting(e_subtitle_setting setting, bool mark_dirty);
+    void set_display_brightness(e_display_brightness brightness, bool mark_dirty);
+    void set_custom_button(c_enum<e_button_action, char, 0, 10> action, c_enum<e_remappable_button, char, _remappable_button_0, k_number_of_remappable_buttons> button, bool mark_dirty);
+    e_button_remapping_failure_reason get_first_button_remapping_failure_reason(void) const;
+    bool is_button_remapping_valid(void) const;
+
 
 private:
     unsigned char m_pad_000[0x00C];

@@ -12,7 +12,11 @@
 
 #pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
 #undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#ifdef __RESTRICTED_MEMORY_REGIONS_H_USE_FORWARD_SLASH__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\cache/restricted_memory_regions.h"
+#else
 #define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\cache\\restricted_memory_regions.h"
+#endif
 
 /* ---------- constants */
 

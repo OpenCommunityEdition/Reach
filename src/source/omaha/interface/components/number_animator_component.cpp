@@ -1,8 +1,43 @@
 /* ---------- headers */
 
+#include <math.h>
+
 #include "omaha\interface\components\number_animator_component.h"
 
+#include "core\corelib\cseries\cseries_asserts.h"
+#include "omaha\game\player_control.h"
+#include "omaha\input\controllers.h"
+#include "omaha\interface\cui\cui_component_description.h"
+#include "omaha\interface\cui\cui_update_context.h"
+#include "omaha\interface\cui\properties\cui_long_property.h"
+#include "omaha\interface\cui\properties\cui_real_property.h"
+#include "omaha\interface\cui\properties\cui_tag_reference_property.h"
+#include "omaha\interface\user_interface_sound.h"
+#include "omaha\math\integer_math.h"
+#include "omaha\math\random_math.h"
+#include "omaha\math\real_math.h"
+#include "omaha\networking\session\network_session_parameter_types.h"
+#include "omaha\units\units.h"
+
+#undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface\\components\\number_animator_component.cpp"
+
 /* ---------- constants */
+
+enum
+{
+    k_number_animator_component_type_name = 0x001000D5,
+    k_number_animator_component_category = 9,
+
+    k_property_animation_mode = 0x000E0022,
+    k_property_animation_param = 0x000E0024,
+    k_property_digit_count = 0x000E01E6,
+    k_property_animation_start_time = 0x000E0025,
+    k_property_animated_value = 0x000E0021,
+    k_property_current_value = 0x000E01BD,
+    k_property_initial_animated_value = 0x000E02F4,
+    k_property_counting_sound_reference = 0x000E0193,
+};
 
 /* ---------- definitions */
 
@@ -10,285 +45,257 @@
 
 /* ---------- globals */
 
+static c_cui_long_property_enum_table::s_entry const g_animation_mode_enum_entries[] =
+{
+    { c_number_animator_component::_animation_mode_linear, NONE },
+    { c_number_animator_component::_animation_mode_exponential, NONE },
+    { c_number_animator_component::_animation_mode_interpolate, NONE },
+    { c_number_animator_component::_animation_mode_slot_machine, NONE },
+};
+
+static c_cui_long_property_enum_table g_animation_mode_enum_table(
+    g_animation_mode_enum_entries,
+    sizeof(g_animation_mode_enum_entries) / sizeof(g_animation_mode_enum_entries[0]));
+
+static s_cui_object_property_table_entry g_number_animator_component_properties[] =
+{
+    {
+        { k_property_animation_mode, _cui_property_type_long, 3, &g_animation_mode_enum_table },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_number_animator_component, c_number_animator_component::t_animation_mode_enum, &c_number_animator_component::get_animation_mode>,
+        cui_set_scalar_property_by_value<c_number_animator_component, c_number_animator_component::t_animation_mode_enum, &c_number_animator_component::set_animation_mode>,
+    },
+    {
+        { k_property_animation_param, _cui_property_type_real, 3, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_number_animator_component, float, &c_number_animator_component::get_animation_param>,
+        cui_set_scalar_property_by_value<c_number_animator_component, float, &c_number_animator_component::set_animation_param>,
+    },
+    {
+        { k_property_digit_count, _cui_property_type_long, 3, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_number_animator_component, long, &c_number_animator_component::get_digit_count>,
+        cui_set_scalar_property_by_value<c_number_animator_component, long, &c_number_animator_component::set_digit_count>,
+    },
+    {
+        { k_property_animation_start_time, _cui_property_type_real, 3, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_number_animator_component, float, &c_number_animator_component::get_animation_start_time>,
+        cui_set_scalar_property_by_value<c_number_animator_component, float, &c_number_animator_component::set_animation_start_time>,
+    },
+    {
+        { k_property_animated_value, _cui_property_type_real, 2, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_number_animator_component, float, &c_number_animator_component::get_animated_value>,
+        NULL,
+    },
+    {
+        { k_property_current_value, _cui_property_type_real, 3, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_number_animator_component, float, &c_number_animator_component::get_current_value>,
+        cui_set_scalar_property_by_value<c_number_animator_component, float, &c_number_animator_component::set_current_value>,
+    },
+    {
+        { k_property_initial_animated_value, _cui_property_type_real, 3, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_number_animator_component, float, &c_number_animator_component::get_initial_animated_value>,
+        cui_set_scalar_property_by_value<c_number_animator_component, float, &c_number_animator_component::set_initial_animated_value>,
+    },
+    {
+        { k_property_counting_sound_reference, _cui_property_type_tag_reference, 3, NULL },
+        NULL,
+        cui_get_scalar_property_by_out_pointer<c_number_animator_component, s_tag_reference, &c_number_animator_component::get_counting_sound_reference>,
+        cui_try_set_scalar_property_by_const_pointer<c_number_animator_component, s_tag_reference, &c_number_animator_component::set_counting_sound_reference>,
+    },
+};
+
+s_cui_component_description const c_cui_class_component_description<c_number_animator_component>::g_instance =
+{
+    const_cast<s_cui_component_description *>(c_cui_class_component_description<c_cui_object_component>::get()),
+    k_number_animator_component_type_name,
+    k_number_animator_component_category,
+    cui_component_create<c_number_animator_component>,
+    cui_component_clone<c_number_animator_component>,
+    cui_component_destroy,
+};
+
+c_cui_object_property_table c_cui_class_property_table<c_number_animator_component>::g_instance(
+    g_number_animator_component_properties,
+    sizeof(g_number_animator_component_properties) / sizeof(g_number_animator_component_properties[0]));
+
 /* ---------- public code */
 
-/* ---------- private code */
+c_number_animator_component::c_number_animator_component(void) :
+    c_cui_object_component(
+        c_cui_class_component_description<c_number_animator_component>::get(),
+        c_cui_class_property_table<c_number_animator_component>::get_instance()),
+    m_animation_mode(_animation_mode_linear),
+    m_animation_param(-1.0f),
+    m_animation_start_time(0.0f),
+    m_digit_count(0),
+    m_current_value(-1.0f),
+    m_animated_value(-1.0f),
+    m_initial_animated_value(-1.0f),
+    m_has_initial_animated_value(false),
+    m_last_update_time(NONE),
+    m_animation_start_milliseconds(NONE),
+    m_start_animated_value(-1.0f),
+    m_counting_sound_index(NONE)
+{
+    tag_reference_initialize(&m_counting_sound_reference);
+}
 
-/* ---------- reverse engineering */
+c_number_animator_component::c_number_animator_component(c_number_animator_component const & other) :
+    c_cui_object_component(other),
+    m_animation_mode(other.m_animation_mode),
+    m_animation_param(other.m_animation_param),
+    m_animation_start_time(other.m_animation_start_time),
+    m_digit_count(other.m_digit_count),
+    m_current_value(other.m_current_value),
+    m_animated_value(other.m_animated_value),
+    m_initial_animated_value(other.m_initial_animated_value),
+    m_has_initial_animated_value(other.m_has_initial_animated_value),
+    m_last_update_time(other.m_last_update_time),
+    m_animation_start_milliseconds(other.m_animation_start_milliseconds),
+    m_start_animated_value(other.m_start_animated_value),
+    m_counting_sound_reference(other.m_counting_sound_reference),
+    m_counting_sound_index(other.m_counting_sound_index)
+{
+}
 
-// public: static int const c_enum_no_init<enum c_number_animator_component::e_animation_mode, unsigned char, 0, 4, struct s_default_enum_string_resolver>::k_minimum_value; // "?k_minimum_value@?$c_enum_no_init@W4e_animation_mode@c_number_animator_component@@E$0A@$03Us_default_enum_string_resolver@@@@2HB"
-// public: static enum c_number_animator_component::e_animation_mode const c_enum_no_init<enum c_number_animator_component::e_animation_mode, unsigned char, 0, 4, struct s_default_enum_string_resolver>::k_maximum_value_plus_one; // "?k_maximum_value_plus_one@?$c_enum_no_init@W4e_animation_mode@c_number_animator_component@@E$0A@$03Us_default_enum_string_resolver@@@@2W4e_animation_mode@c_number_animator_component@@B"
-// private: static struct s_cui_component_description const c_cui_class_component_description<class c_number_animator_component>::g_instance; // "?g_instance@?$c_cui_class_component_description@Vc_number_animator_component@@@@0Us_cui_component_description@@B"
-// private: static class c_cui_object_property_table c_cui_class_property_table<class c_number_animator_component>::g_instance; // "?g_instance@?$c_cui_class_property_table@Vc_number_animator_component@@@@0Vc_cui_object_property_table@@A"
+c_number_animator_component::~c_number_animator_component(void)
+{
+    if (m_counting_sound_index != NONE)
+    {
+        user_interface_stop_looping_sound(m_counting_sound_index);
+        m_counting_sound_index = NONE;
+    }
+}
 
-// public: c_number_animator_component::c_number_animator_component(void);
-// merged_84B12150;
-// public: virtual c_number_animator_component::~c_number_animator_component(void);
-// protected: virtual void c_number_animator_component::do_update(class c_cui_update_context *);
-// public: void c_number_animator_component::get_counting_sound_reference(struct s_tag_reference *) const;
-// public: bool c_number_animator_component::set_counting_sound_reference(struct s_tag_reference const *);
-// public: static class c_cui_object_property_table * c_cui_class_property_table<class c_number_animator_component>::get_instance(void);
-// class c_cui_component * cui_component_create<class c_number_animator_component>(void);
-// class c_cui_component * cui_component_clone<class c_number_animator_component>(class c_cui_component const *);
-// ??$cui_get_scalar_property_by_return_value@Vc_number_animator_component@@V?$c_enum@W4e_animation_mode@c_number_animator_component@@E$0A@$03Us_default_enum_string_resolver@@@@$1?get_animation_mode@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// public: class c_enum<enum c_number_animator_component::e_animation_mode, unsigned char, 0, 4, struct s_default_enum_string_resolver> c_number_animator_component::get_animation_mode(void) const;
-// public: c_enum<enum c_number_animator_component::e_animation_mode, unsigned char, 0, 4, struct s_default_enum_string_resolver>::c_enum<enum c_number_animator_component::e_animation_mode, unsigned char, 0, 4, struct s_default_enum_string_resolver>(enum c_number_animator_component::e_animation_mode);
-// bool cui_set_scalar_property_by_value<class c_number_animator_component, class c_enum<enum c_number_animator_component::e_animation_mode, unsigned char, 0, 4, struct s_default_enum_string_resolver>, void & (c_number_animator_component::set_animation_mode::*)(class c_enum<enum c_number_animator_component::e_animation_mode, unsigned char, 0, 4, struct s_default_enum_string_resolver>)>(void *, long, struct s_cui_property_value const *);
-// public: void c_number_animator_component::set_animation_mode(class c_enum<enum c_number_animator_component::e_animation_mode, unsigned char, 0, 4, struct s_default_enum_string_resolver>);
-// public: enum c_number_animator_component::e_animation_mode c_enum_no_init<enum c_number_animator_component::e_animation_mode, unsigned char, 0, 4, struct s_default_enum_string_resolver>::operator enum c_number_animator_component::e_animation_mode(void) const;
-// bool cui_get_scalar_property_by_return_value<class c_number_animator_component, float, float & (c_number_animator_component::get_animation_param::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: float c_number_animator_component::get_animation_param(void) const;
-// bool cui_set_scalar_property_by_value<class c_number_animator_component, float, void & (c_number_animator_component::set_animation_param::*)(float)>(void *, long, struct s_cui_property_value const *);
-// public: void c_number_animator_component::set_animation_param(float);
-// bool cui_get_scalar_property_by_return_value<class c_number_animator_component, long, long & (c_number_animator_component::get_digit_count::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: long c_number_animator_component::get_digit_count(void) const;
-// bool cui_set_scalar_property_by_value<class c_number_animator_component, long, void & (c_number_animator_component::set_digit_count::*)(long)>(void *, long, struct s_cui_property_value const *);
-// public: void c_number_animator_component::set_digit_count(long);
-// bool cui_get_scalar_property_by_return_value<class c_number_animator_component, float, float & (c_number_animator_component::get_animation_start_time::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: float c_number_animator_component::get_animation_start_time(void) const;
-// bool cui_set_scalar_property_by_value<class c_number_animator_component, float, void & (c_number_animator_component::set_animation_start_time::*)(float)>(void *, long, struct s_cui_property_value const *);
-// public: void c_number_animator_component::set_animation_start_time(float);
-// bool cui_get_scalar_property_by_return_value<class c_number_animator_component, float, float & (c_number_animator_component::get_animated_value::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: float c_number_animator_component::get_animated_value(void) const;
-// bool cui_get_scalar_property_by_return_value<class c_number_animator_component, float, float & (c_number_animator_component::get_current_value::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: float c_number_animator_component::get_current_value(void) const;
-// bool cui_set_scalar_property_by_value<class c_number_animator_component, float, void & (c_number_animator_component::set_current_value::*)(float)>(void *, long, struct s_cui_property_value const *);
-// public: void c_number_animator_component::set_current_value(float);
-// bool cui_get_scalar_property_by_return_value<class c_number_animator_component, float, float & (c_number_animator_component::get_initial_animated_value::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: float c_number_animator_component::get_initial_animated_value(void) const;
-// bool cui_set_scalar_property_by_value<class c_number_animator_component, float, void & (c_number_animator_component::set_initial_animated_value::*)(float)>(void *, long, struct s_cui_property_value const *);
-// public: void c_number_animator_component::set_initial_animated_value(float);
-// bool cui_get_scalar_property_by_out_pointer<class c_number_animator_component, struct s_tag_reference, void & (c_number_animator_component::get_counting_sound_reference::*)(struct s_tag_reference *)>(void const *, long, struct s_cui_property_value *);
-// bool cui_try_set_scalar_property_by_const_pointer<class c_number_animator_component, struct s_tag_reference, bool & (c_number_animator_component::set_counting_sound_reference::*)(struct s_tag_reference const *)>(void *, long, struct s_cui_property_value const *);
-// public: c_number_animator_component::c_number_animator_component(class c_number_animator_component const &);
-// public: c_enum<enum c_number_animator_component::e_animation_mode, unsigned char, 0, 4, struct s_default_enum_string_resolver>::c_enum<enum c_number_animator_component::e_animation_mode, unsigned char, 0, 4, struct s_default_enum_string_resolver>(void);
-// void cui_property_value_set<enum c_number_animator_component::e_animation_mode, unsigned char, 0, 4, struct s_default_enum_string_resolver>(struct s_cui_property_value *, class c_enum<enum c_number_animator_component::e_animation_mode, unsigned char, 0, 4, struct s_default_enum_string_resolver> const &);
-// bool cui_property_value_get<enum c_number_animator_component::e_animation_mode, unsigned char, 0, 4, struct s_default_enum_string_resolver>(struct s_cui_property_value const *, class c_enum<enum c_number_animator_component::e_animation_mode, unsigned char, 0, 4, struct s_default_enum_string_resolver> *);
-// public: bool c_enum_no_init<enum c_number_animator_component::e_animation_mode, unsigned char, 0, 4, struct s_default_enum_string_resolver>::in_range(void) const;
-// void g_animation_mode_enum_table::`dynamic atexit destructor'(void);
+void c_number_animator_component::get_counting_sound_reference(s_tag_reference * out_sound_reference) const
+{
+    assert_tag_debug_untracked_jul_11_2011(364, out_sound_reference);
+    *out_sound_reference = m_counting_sound_reference;
+}
 
-//public: c_number_animator_component::c_number_animator_component(void)
-//{
-//    mangled_ppc("??0c_number_animator_component@@QAA@XZ");
-//};
+bool c_number_animator_component::set_counting_sound_reference(s_tag_reference const * sound_reference)
+{
+    assert_tag_debug_untracked_jul_11_2011(372, sound_reference);
+    bool valid = false;
+    if (sound_reference != NULL)
+    {
+        if (cui_tag_reference_property_valid(get_name(), "c_number_animator_component::set_counting_sound_reference", sound_reference, 'lsnd'))
+        {
+            m_counting_sound_reference = *sound_reference;
+            valid = true;
+        }
+    }
+    return valid;
+}
 
-//merged_84B12150
-//{
-//    mangled_ppc("merged_84B12150");
-//};
+/* ---------- protected code */
 
-//public: virtual c_number_animator_component::~c_number_animator_component(void)
-//{
-//    mangled_ppc("??1c_number_animator_component@@UAA@XZ");
-//};
+void c_number_animator_component::do_update(c_cui_update_context * update_context)
+{
+    c_cui_component::do_update(update_context);
+    if (get_mode() == _cui_component_mode_running)
+    {
+        bool changing = false;
+        bool was_animating = (m_counting_sound_index != NONE);
+        if (m_last_update_time == NONE)
+        {
+            m_last_update_time = update_context->get_milliseconds();
+            if (m_has_initial_animated_value)
+            {
+                m_animated_value = m_initial_animated_value;
+            }
+        }
+        if (m_animation_start_milliseconds == NONE && m_initial_animated_value != m_current_value)
+        {
+            m_start_animated_value = m_animated_value;
+            m_animation_start_milliseconds = static_cast<long>(static_cast<float>(m_last_update_time) + m_animation_start_time * 1000.0f);
+        }
 
-//protected: virtual void c_number_animator_component::do_update(class c_cui_update_context *)
-//{
-//    mangled_ppc("?do_update@c_number_animator_component@@MAAXPAVc_cui_update_context@@@Z");
-//};
+        float frame_dt = static_cast<float>(update_context->get_milliseconds() - m_last_update_time) * 0.001f;
+        float linear_step = m_animation_param * frame_dt;
+        float anim_progress = static_cast<float>(static_cast<long>(update_context->get_milliseconds()) - m_animation_start_milliseconds) * 0.001f;
+        if (m_animation_param > 0.0f)
+        {
+            anim_progress /= m_animation_param;
+        }
 
-//public: void c_number_animator_component::get_counting_sound_reference(struct s_tag_reference *) const
-//{
-//    mangled_ppc("?get_counting_sound_reference@c_number_animator_component@@QBAXPAUs_tag_reference@@@Z");
-//};
+        switch (m_animation_mode)
+        {
+        case _animation_mode_linear:
+            if (m_animated_value != m_current_value && anim_progress > 0.0f)
+            {
+                if (m_animated_value < m_current_value)
+                {
+                    m_animated_value = real_min(m_animated_value + linear_step, m_current_value);
+                }
+                else
+                {
+                    m_animated_value = real_max(m_animated_value - linear_step, m_current_value);
+                }
+                changing = true;
+            }
+            break;
 
-//public: bool c_number_animator_component::set_counting_sound_reference(struct s_tag_reference const *)
-//{
-//    mangled_ppc("?set_counting_sound_reference@c_number_animator_component@@QAA_NPBUs_tag_reference@@@Z");
-//};
+        case _animation_mode_exponential:
+            if (m_animated_value != m_current_value && anim_progress > 0.0f)
+            {
+                m_animated_value += (m_current_value - m_animated_value) * real_min(1.0f, linear_step);
+                changing = true;
+            }
+            break;
 
-//public: static class c_cui_object_property_table * c_cui_class_property_table<class c_number_animator_component>::get_instance(void)
-//{
-//    mangled_ppc("?get_instance@?$c_cui_class_property_table@Vc_number_animator_component@@@@SAPAVc_cui_object_property_table@@XZ");
-//};
+        case _animation_mode_interpolate:
+            anim_progress = real_pin_0_1(anim_progress);
+            m_animated_value = m_start_animated_value + (m_current_value - m_start_animated_value) * anim_progress;
+            changing = (anim_progress > 0.0f && anim_progress < 1.0f);
+            break;
 
-//class c_cui_component * cui_component_create<class c_number_animator_component>(void)
-//{
-//    mangled_ppc("??$cui_component_create@Vc_number_animator_component@@@@YAPAVc_cui_component@@XZ");
-//};
+        case _animation_mode_slot_machine:
+        {
+            anim_progress = real_pin_0_1(anim_progress);
+            long temp_value = static_cast<long>(m_current_value);
+            long place_count = 0;
+            do
+            {
+                temp_value /= 10;
+                place_count++;
+            } while (temp_value > 0);
+            place_count = int_max(m_digit_count, place_count);
+            long completed_digits = static_cast<long>(anim_progress * static_cast<float>(place_count));
+            m_animated_value = 0.0f;
+            for (long digit_index = 0; digit_index < place_count - completed_digits; digit_index++)
+            {
+                m_animated_value *= 10.0f;
+                m_animated_value += static_cast<float>(_random_range(get_local_random_seed_address(), NULL, __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__, 327, 1, 9));
+            }
+            long divisor = static_cast<long>(powf(10.0f, static_cast<float>(completed_digits)));
+            if (divisor > 1)
+            {
+                m_animated_value *= static_cast<float>(divisor);
+                m_animated_value += static_cast<float>(static_cast<long>(m_current_value) % divisor);
+            }
+            changing = (anim_progress > 0.0f && anim_progress < 1.0f);
+        }
+        break;
+        }
 
-//class c_cui_component * cui_component_clone<class c_number_animator_component>(class c_cui_component const *)
-//{
-//    mangled_ppc("??$cui_component_clone@Vc_number_animator_component@@@@YAPAVc_cui_component@@PBV0@@Z");
-//};
-
-//??$cui_get_scalar_property_by_return_value@Vc_number_animator_component@@V?$c_enum@W4e_animation_mode@c_number_animator_component@@E$0A@$03Us_default_enum_string_resolver@@@@$1?get_animation_mode@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_number_animator_component@@V?$c_enum@W4e_animation_mode@c_number_animator_component@@E$0A@$03Us_default_enum_string_resolver@@@@$1?get_animation_mode@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_enum<enum c_number_animator_component::e_animation_mode, unsigned char, 0, 4, struct s_default_enum_string_resolver> c_number_animator_component::get_animation_mode(void) const
-//{
-//    mangled_ppc("?get_animation_mode@c_number_animator_component@@QBA?AV?$c_enum@W4e_animation_mode@c_number_animator_component@@E$0A@$03Us_default_enum_string_resolver@@@@XZ");
-//};
-
-//public: c_enum<enum c_number_animator_component::e_animation_mode, unsigned char, 0, 4, struct s_default_enum_string_resolver>::c_enum<enum c_number_animator_component::e_animation_mode, unsigned char, 0, 4, struct s_default_enum_string_resolver>(enum c_number_animator_component::e_animation_mode)
-//{
-//    mangled_ppc("??0?$c_enum@W4e_animation_mode@c_number_animator_component@@E$0A@$03Us_default_enum_string_resolver@@@@QAA@W4e_animation_mode@c_number_animator_component@@@Z");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_number_animator_component, class c_enum<enum c_number_animator_component::e_animation_mode, unsigned char, 0, 4, struct s_default_enum_string_resolver>, void & (c_number_animator_component::set_animation_mode::*)(class c_enum<enum c_number_animator_component::e_animation_mode, unsigned char, 0, 4, struct s_default_enum_string_resolver>)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_number_animator_component@@V?$c_enum@W4e_animation_mode@c_number_animator_component@@E$0A@$03Us_default_enum_string_resolver@@@@$1?set_animation_mode@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_number_animator_component::set_animation_mode(class c_enum<enum c_number_animator_component::e_animation_mode, unsigned char, 0, 4, struct s_default_enum_string_resolver>)
-//{
-//    mangled_ppc("?set_animation_mode@c_number_animator_component@@QAAXV?$c_enum@W4e_animation_mode@c_number_animator_component@@E$0A@$03Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//public: enum c_number_animator_component::e_animation_mode c_enum_no_init<enum c_number_animator_component::e_animation_mode, unsigned char, 0, 4, struct s_default_enum_string_resolver>::operator enum c_number_animator_component::e_animation_mode(void) const
-//{
-//    mangled_ppc("??B?$c_enum_no_init@W4e_animation_mode@c_number_animator_component@@E$0A@$03Us_default_enum_string_resolver@@@@QBA?AW4e_animation_mode@c_number_animator_component@@XZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_number_animator_component, float, float & (c_number_animator_component::get_animation_param::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_number_animator_component@@M$1?get_animation_param@1@QBAMXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: float c_number_animator_component::get_animation_param(void) const
-//{
-//    mangled_ppc("?get_animation_param@c_number_animator_component@@QBAMXZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_number_animator_component, float, void & (c_number_animator_component::set_animation_param::*)(float)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_number_animator_component@@M$1?set_animation_param@1@QAAXM@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_number_animator_component::set_animation_param(float)
-//{
-//    mangled_ppc("?set_animation_param@c_number_animator_component@@QAAXM@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_number_animator_component, long, long & (c_number_animator_component::get_digit_count::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_number_animator_component@@J$1?get_digit_count@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: long c_number_animator_component::get_digit_count(void) const
-//{
-//    mangled_ppc("?get_digit_count@c_number_animator_component@@QBAJXZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_number_animator_component, long, void & (c_number_animator_component::set_digit_count::*)(long)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_number_animator_component@@J$1?set_digit_count@1@QAAXJ@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_number_animator_component::set_digit_count(long)
-//{
-//    mangled_ppc("?set_digit_count@c_number_animator_component@@QAAXJ@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_number_animator_component, float, float & (c_number_animator_component::get_animation_start_time::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_number_animator_component@@M$1?get_animation_start_time@1@QBAMXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: float c_number_animator_component::get_animation_start_time(void) const
-//{
-//    mangled_ppc("?get_animation_start_time@c_number_animator_component@@QBAMXZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_number_animator_component, float, void & (c_number_animator_component::set_animation_start_time::*)(float)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_number_animator_component@@M$1?set_animation_start_time@1@QAAXM@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_number_animator_component::set_animation_start_time(float)
-//{
-//    mangled_ppc("?set_animation_start_time@c_number_animator_component@@QAAXM@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_number_animator_component, float, float & (c_number_animator_component::get_animated_value::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_number_animator_component@@M$1?get_animated_value@1@QBAMXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: float c_number_animator_component::get_animated_value(void) const
-//{
-//    mangled_ppc("?get_animated_value@c_number_animator_component@@QBAMXZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_number_animator_component, float, float & (c_number_animator_component::get_current_value::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_number_animator_component@@M$1?get_current_value@1@QBAMXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: float c_number_animator_component::get_current_value(void) const
-//{
-//    mangled_ppc("?get_current_value@c_number_animator_component@@QBAMXZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_number_animator_component, float, void & (c_number_animator_component::set_current_value::*)(float)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_number_animator_component@@M$1?set_current_value@1@QAAXM@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_number_animator_component::set_current_value(float)
-//{
-//    mangled_ppc("?set_current_value@c_number_animator_component@@QAAXM@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_number_animator_component, float, float & (c_number_animator_component::get_initial_animated_value::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_number_animator_component@@M$1?get_initial_animated_value@1@QBAMXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: float c_number_animator_component::get_initial_animated_value(void) const
-//{
-//    mangled_ppc("?get_initial_animated_value@c_number_animator_component@@QBAMXZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_number_animator_component, float, void & (c_number_animator_component::set_initial_animated_value::*)(float)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_number_animator_component@@M$1?set_initial_animated_value@1@QAAXM@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_number_animator_component::set_initial_animated_value(float)
-//{
-//    mangled_ppc("?set_initial_animated_value@c_number_animator_component@@QAAXM@Z");
-//};
-
-//bool cui_get_scalar_property_by_out_pointer<class c_number_animator_component, struct s_tag_reference, void & (c_number_animator_component::get_counting_sound_reference::*)(struct s_tag_reference *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_out_pointer@Vc_number_animator_component@@Us_tag_reference@@$1?get_counting_sound_reference@1@QBAXPAU2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_try_set_scalar_property_by_const_pointer<class c_number_animator_component, struct s_tag_reference, bool & (c_number_animator_component::set_counting_sound_reference::*)(struct s_tag_reference const *)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_try_set_scalar_property_by_const_pointer@Vc_number_animator_component@@Us_tag_reference@@$1?set_counting_sound_reference@1@QAA_NPBU2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: c_number_animator_component::c_number_animator_component(class c_number_animator_component const &)
-//{
-//    mangled_ppc("??0c_number_animator_component@@QAA@ABV0@@Z");
-//};
-
-//public: c_enum<enum c_number_animator_component::e_animation_mode, unsigned char, 0, 4, struct s_default_enum_string_resolver>::c_enum<enum c_number_animator_component::e_animation_mode, unsigned char, 0, 4, struct s_default_enum_string_resolver>(void)
-//{
-//    mangled_ppc("??0?$c_enum@W4e_animation_mode@c_number_animator_component@@E$0A@$03Us_default_enum_string_resolver@@@@QAA@XZ");
-//};
-
-//void cui_property_value_set<enum c_number_animator_component::e_animation_mode, unsigned char, 0, 4, struct s_default_enum_string_resolver>(struct s_cui_property_value *, class c_enum<enum c_number_animator_component::e_animation_mode, unsigned char, 0, 4, struct s_default_enum_string_resolver> const &)
-//{
-//    mangled_ppc("??$cui_property_value_set@W4e_animation_mode@c_number_animator_component@@E$0A@$03Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_animation_mode@c_number_animator_component@@E$0A@$03Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//bool cui_property_value_get<enum c_number_animator_component::e_animation_mode, unsigned char, 0, 4, struct s_default_enum_string_resolver>(struct s_cui_property_value const *, class c_enum<enum c_number_animator_component::e_animation_mode, unsigned char, 0, 4, struct s_default_enum_string_resolver> *)
-//{
-//    mangled_ppc("??$cui_property_value_get@W4e_animation_mode@c_number_animator_component@@E$0A@$03Us_default_enum_string_resolver@@@@YA_NPBUs_cui_property_value@@PAV?$c_enum@W4e_animation_mode@c_number_animator_component@@E$0A@$03Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//public: bool c_enum_no_init<enum c_number_animator_component::e_animation_mode, unsigned char, 0, 4, struct s_default_enum_string_resolver>::in_range(void) const
-//{
-//    mangled_ppc("?in_range@?$c_enum_no_init@W4e_animation_mode@c_number_animator_component@@E$0A@$03Us_default_enum_string_resolver@@@@QBA_NXZ");
-//};
-
-//void g_animation_mode_enum_table::`dynamic atexit destructor'(void)
-//{
-//    mangled_ppc("??__Fg_animation_mode_enum_table@@YAXXZ");
-//};
-
+        if (changing != was_animating && m_counting_sound_reference.index != NONE)
+        {
+            if (changing)
+            {
+                m_counting_sound_index = user_interface_play_looping_sound(m_counting_sound_reference.index);
+            }
+            else
+            {
+                user_interface_stop_looping_sound(m_counting_sound_index);
+                m_counting_sound_index = NONE;
+            }
+        }
+        m_last_update_time = update_context->get_milliseconds();
+    }
+}

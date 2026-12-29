@@ -36,6 +36,7 @@ class c_online_presence_enumerate_task : public c_overlapped_task
 {
 public:
     c_online_presence_enumerate_task(char const * file, long line);
+    c_online_presence_enumerate_task(void);
     virtual ~c_online_presence_enumerate_task(void);
     void initialize(e_controller_index controller_index, long target_player_count, unsigned __int64 const * target_players);
     virtual char const * get_context_string(void) const;
@@ -72,6 +73,19 @@ private:
 extern bool online_presence_initialize(long maximum_player_count);
 extern bool online_presence_subscribe(e_controller_index controller_index, long player_count, unsigned __int64 const * players);
 extern bool online_presence_unsubscribe(e_controller_index controller_index, long player_count, unsigned __int64 const * players);
+extern bool online_presence_is_online(s_online_presence const * online_presence);
+extern bool online_presence_is_playing(s_online_presence const * online_presence);
+extern bool online_presence_has_voice(s_online_presence const * online_presence);
+extern bool online_presence_is_joinable(s_online_presence const * online_presence);
+extern bool online_presence_is_joinable_friends_only(s_online_presence const * online_presence);
+extern bool online_presence_has_sent_invite(s_online_presence const * online_presence);
+extern bool online_presence_has_received_invite(s_online_presence const * online_presence);
+extern bool online_presence_has_accepted_invite(s_online_presence const * online_presence);
+extern bool online_presence_has_rejected_invite(s_online_presence const * online_presence);
+extern bool online_presence_has_sent_friend_request(s_online_presence const * online_presence);
+extern bool online_presence_has_received_friend_request(s_online_presence const * online_presence);
+extern bool online_presence_is_online_away(s_online_presence const * online_presence);
+extern bool online_presence_is_online_busy(s_online_presence const * online_presence);
 
 /* ---------- globals */
 

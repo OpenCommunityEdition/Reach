@@ -1,0 +1,572 @@
+{
+  "cluster": "networking_squad_session_writer_component",
+  "description": "source/interfacelib/networking_squad_session_writer_component.cpp (79 functions, 9,928B .text)",
+  "tus": [
+    "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/film_description_component.h",
+    "src/source/interfacelib/game_variant_component.h",
+    "src/source/interfacelib/map_variant_component.h",
+    "src/source/interfacelib/networking_squad_session_writer_component.h",
+    "src/source/omaha/interface/components/networking_squad_session_reader_component.h",
+    "src/source/omaha/interface/cui/properties/cui_long_property.h",
+    "src/source/omaha/interface/user_interface_session.h",
+    "src/source/omaha/scenario/scenario_map_variant.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_networking_squad_session_writer_component",
+      "symbol": "??0c_networking_squad_session_writer_component@@QAA@XZ",
+      "rva": "0x84B0EDA8",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    },
+    {
+      "name": "merged_84B0EE30",
+      "symbol": "merged_84B0EE30",
+      "rva": "0x84B0EE30",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    },
+    {
+      "name": "1c_networking_squad_session_writer_component",
+      "symbol": "??1c_networking_squad_session_writer_component@@UAA@XZ",
+      "rva": "0x84B0EE78",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    },
+    {
+      "name": "set_multiplayer_map_id@c_networking_squad_session_writer_component",
+      "symbol": "?set_multiplayer_map_id@c_networking_squad_session_writer_component@@QAA_NJ@Z",
+      "rva": "0x84B0EEA0",
+      "size_bytes": 224,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    },
+    {
+      "name": "set_game_variant@c_networking_squad_session_writer_component",
+      "symbol": "?set_game_variant@c_networking_squad_session_writer_component@@QAA_NPAVc_game_variant_component@@@Z",
+      "rva": "0x84B0EF80",
+      "size_bytes": 392,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    },
+    {
+      "name": "game_variant_change_custom_variant_type",
+      "symbol": "?game_variant_change_custom_variant_type@@YA_NPAVc_game_variant@@W4e_game_engine_type@@@Z",
+      "rva": "0x84B0F108",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    },
+    {
+      "name": "get_owned_content_item@c_game_variant_component",
+      "symbol": "?get_owned_content_item@c_game_variant_component@@QBAABUs_owned_content_item@@XZ",
+      "rva": "0x84B0F140",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    },
+    {
+      "name": "set_multiplayer_map_variant@c_networking_squad_session_writer_component",
+      "symbol": "?set_multiplayer_map_variant@c_networking_squad_session_writer_component@@QAA_NPAVc_map_variant_component@@@Z",
+      "rva": "0x84B0F158",
+      "size_bytes": 248,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    },
+    {
+      "name": "get_owned_content_item@c_map_variant_component",
+      "symbol": "?get_owned_content_item@c_map_variant_component@@QBAABUs_owned_content_item@@XZ",
+      "rva": "0x84B0F250",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    },
+    {
+      "name": "set_film_description@c_networking_squad_session_writer_component",
+      "symbol": "?set_film_description@c_networking_squad_session_writer_component@@QAA_NPAVc_film_description_component@@@Z",
+      "rva": "0x84B0F268",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_networking_squad_session_writer_component",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_networking_squad_session_writer_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84B0F2D0",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_networking_squad_session_writer_component",
+      "symbol": "??$cui_component_create@Vc_networking_squad_session_writer_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84B0F2E0",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    },
+    {
+      "name": "$cui_component_clone@Vc_networking_squad_session_writer_component",
+      "symbol": "??$cui_component_clone@Vc_networking_squad_session_writer_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84B0F340",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    },
+    {
+      "name": "$cui_try_set_scalar_property_by_value@Vc_networking_squad_session_writer_component",
+      "symbol": "??$cui_try_set_scalar_property_by_value@Vc_networking_squad_session_writer_component@@V?$c_enum@W4e_campaign_difficulty_level@@D$0?0$03Us_default_enum_string_resolver@@@@$1?set_campaign_difficulty_level@1@QAA_NV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B0F3A8",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    },
+    {
+      "name": "set_campaign_difficulty_level@c_networking_squad_session_writer_component",
+      "symbol": "?set_campaign_difficulty_level@c_networking_squad_session_writer_component@@QAA_NV?$c_enum@W4e_campaign_difficulty_level@@D$0?0$03Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84B0F418",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_networking_squad_session_writer_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_networking_squad_session_writer_component@@J$1?get_campaign_id@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B0F450",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    },
+    {
+      "name": "get_campaign_id@c_networking_squad_session_writer_component",
+      "symbol": "?get_campaign_id@c_networking_squad_session_writer_component@@QBAJXZ",
+      "rva": "0x84B0F498",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    },
+    {
+      "name": "$cui_try_set_scalar_property_by_value@Vc_networking_squad_session_writer_component",
+      "symbol": "??$cui_try_set_scalar_property_by_value@Vc_networking_squad_session_writer_component@@J$1?set_campaign_id@1@QAA_NJ@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B0F4A8",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    },
+    {
+      "name": "set_campaign_id@c_networking_squad_session_writer_component",
+      "symbol": "?set_campaign_id@c_networking_squad_session_writer_component@@QAA_NJ@Z",
+      "rva": "0x84B0F510",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    },
+    {
+      "name": "$cui_try_set_scalar_property_by_value@Vc_networking_squad_session_writer_component",
+      "symbol": "??$cui_try_set_scalar_property_by_value@Vc_networking_squad_session_writer_component@@F$1?set_campaign_insertion_point@1@QAA_NF@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B0F558",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    },
+    {
+      "name": "set_campaign_insertion_point@c_networking_squad_session_writer_component",
+      "symbol": "?set_campaign_insertion_point@c_networking_squad_session_writer_component@@QAA_NF@Z",
+      "rva": "0x84B0F5C0",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_networking_squad_session_writer_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_networking_squad_session_writer_component@@J$1?get_map_id@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B0F5F0",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    },
+    {
+      "name": "get_map_id@c_networking_squad_session_writer_component",
+      "symbol": "?get_map_id@c_networking_squad_session_writer_component@@QBAJXZ",
+      "rva": "0x84B0F638",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    },
+    {
+      "name": "$cui_try_set_scalar_property_by_value@Vc_networking_squad_session_writer_component",
+      "symbol": "??$cui_try_set_scalar_property_by_value@Vc_networking_squad_session_writer_component@@J$1?set_campaign_map_id@1@QAA_NJ@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B0F648",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    },
+    {
+      "name": "set_campaign_map_id@c_networking_squad_session_writer_component",
+      "symbol": "?set_campaign_map_id@c_networking_squad_session_writer_component@@QAA_NJ@Z",
+      "rva": "0x84B0F6B0",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    },
+    {
+      "name": "$cui_try_set_scalar_property_by_value@Vc_networking_squad_session_writer_component",
+      "symbol": "??$cui_try_set_scalar_property_by_value@Vc_networking_squad_session_writer_component@@V?$c_enum@W4e_campaign_metagame_scoring@@D$0A@$02Us_default_enum_string_resolver@@@@$1?set_campaign_metagame_scoring@1@QAA_NV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B0F718",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    },
+    {
+      "name": "set_campaign_metagame_scoring@c_networking_squad_session_writer_component",
+      "symbol": "?set_campaign_metagame_scoring@c_networking_squad_session_writer_component@@QAA_NV?$c_enum@W4e_campaign_metagame_scoring@@D$0A@$02Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84B0F788",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    },
+    {
+      "name": "$cui_try_set_scalar_property_by_value@Vc_networking_squad_session_writer_component",
+      "symbol": "??$cui_try_set_scalar_property_by_value@Vc_networking_squad_session_writer_component@@V?$c_flags@W4e_game_skulls@@K$0BB@Us_default_enum_string_resolver@@@@$1?set_game_skulls@1@QAA_NV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B0F7C0",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    },
+    {
+      "name": "set_game_skulls@c_networking_squad_session_writer_component",
+      "symbol": "?set_game_skulls@c_networking_squad_session_writer_component@@QAA_NV?$c_flags@W4e_game_skulls@@K$0BB@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84B0F830",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_networking_squad_session_writer_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_networking_squad_session_writer_component@@V?$c_enum@W4e_gui_network_session_advertisement_mode@@D$0A@$04Us_default_enum_string_resolver@@@@$1?set_advertisement_mode@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B0F860",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    },
+    {
+      "name": "set_advertisement_mode@c_networking_squad_session_writer_component",
+      "symbol": "?set_advertisement_mode@c_networking_squad_session_writer_component@@QAAXV?$c_enum@W4e_gui_network_session_advertisement_mode@@D$0A@$04Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84B0F8D0",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_networking_squad_session_writer_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_networking_squad_session_writer_component@@_N$1?set_closed@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B0F900",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    },
+    {
+      "name": "set_closed@c_networking_squad_session_writer_component",
+      "symbol": "?set_closed@c_networking_squad_session_writer_component@@QAAX_N@Z",
+      "rva": "0x84B0F968",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_networking_squad_session_writer_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_networking_squad_session_writer_component@@J$1?set_max_player_count@1@QAAXJ@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B0F998",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    },
+    {
+      "name": "set_max_player_count@c_networking_squad_session_writer_component",
+      "symbol": "?set_max_player_count@c_networking_squad_session_writer_component@@QAAXJ@Z",
+      "rva": "0x84B0FA00",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    },
+    {
+      "name": "$cui_try_set_scalar_property_by_value@Vc_networking_squad_session_writer_component",
+      "symbol": "??$cui_try_set_scalar_property_by_value@Vc_networking_squad_session_writer_component@@G$1?set_hopper_id@1@QAA_NG@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B0FA30",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    },
+    {
+      "name": "set_hopper_id@c_networking_squad_session_writer_component",
+      "symbol": "?set_hopper_id@c_networking_squad_session_writer_component@@QAA_NG@Z",
+      "rva": "0x84B0FA98",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    },
+    {
+      "name": "$cui_try_set_scalar_property_by_value@Vc_networking_squad_session_writer_component",
+      "symbol": "??$cui_try_set_scalar_property_by_value@Vc_networking_squad_session_writer_component@@J$1?set_firefight_map_id@1@QAA_NJ@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B0FAC8",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    },
+    {
+      "name": "set_firefight_map_id@c_networking_squad_session_writer_component",
+      "symbol": "?set_firefight_map_id@c_networking_squad_session_writer_component@@QAA_NJ@Z",
+      "rva": "0x84B0FB30",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    },
+    {
+      "name": "$cui_try_set_scalar_property_by_value@Vc_networking_squad_session_writer_component",
+      "symbol": "??$cui_try_set_scalar_property_by_value@Vc_networking_squad_session_writer_component@@J$1?set_multiplayer_map_id@1@QAA_NJ@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B0FB70",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_networking_squad_session_reader_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_networking_squad_session_reader_component@@PAVc_game_variant_component@@$1?get_game_variant@1@QBAPAV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B0FBD8",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    },
+    {
+      "name": "get_game_variant@c_networking_squad_session_reader_component",
+      "symbol": "?get_game_variant@c_networking_squad_session_reader_component@@QBAPAVc_game_variant_component@@XZ",
+      "rva": "0x84B0FC20",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    },
+    {
+      "name": "$cui_try_set_scalar_property_by_value@Vc_networking_squad_session_writer_component",
+      "symbol": "??$cui_try_set_scalar_property_by_value@Vc_networking_squad_session_writer_component@@PAVc_game_variant_component@@$1?set_game_variant@1@QAA_NPAV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B0FC30",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    },
+    {
+      "name": "cui_property_value_get",
+      "symbol": "?cui_property_value_get@@YA_NPBUs_cui_property_value@@PAPAVc_game_variant_component@@@Z",
+      "rva": "0x84B0FC98",
+      "size_bytes": 296,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    },
+    {
+      "name": "$cui_dynamic_cast@PAVc_game_variant_component",
+      "symbol": "??$cui_dynamic_cast@PAVc_game_variant_component@@@@YAPAVc_game_variant_component@@PAVc_cui_component@@@Z",
+      "rva": "0x84B0FDC0",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_networking_squad_session_reader_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_networking_squad_session_reader_component@@PAVc_map_variant_component@@$1?get_multiplayer_map_variant@1@QBAPAV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B0FDE8",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    },
+    {
+      "name": "get_multiplayer_map_variant@c_networking_squad_session_reader_component",
+      "symbol": "?get_multiplayer_map_variant@c_networking_squad_session_reader_component@@QBAPAVc_map_variant_component@@XZ",
+      "rva": "0x84B0FE30",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    },
+    {
+      "name": "$cui_try_set_scalar_property_by_value@Vc_networking_squad_session_writer_component",
+      "symbol": "??$cui_try_set_scalar_property_by_value@Vc_networking_squad_session_writer_component@@PAVc_map_variant_component@@$1?set_multiplayer_map_variant@1@QAA_NPAV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B0FE40",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    },
+    {
+      "name": "cui_property_value_get",
+      "symbol": "?cui_property_value_get@@YA_NPBUs_cui_property_value@@PAPAVc_map_variant_component@@@Z",
+      "rva": "0x84B0FEA8",
+      "size_bytes": 296,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    },
+    {
+      "name": "$cui_dynamic_cast@PAVc_map_variant_component",
+      "symbol": "??$cui_dynamic_cast@PAVc_map_variant_component@@@@YAPAVc_map_variant_component@@PAVc_cui_component@@@Z",
+      "rva": "0x84B0FFD0",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_networking_squad_session_reader_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_networking_squad_session_reader_component@@PAVc_film_description_component@@$1?get_film_description@1@QBAPAV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B0FFF8",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    },
+    {
+      "name": "get_film_description@c_networking_squad_session_reader_component",
+      "symbol": "?get_film_description@c_networking_squad_session_reader_component@@QBAPAVc_film_description_component@@XZ",
+      "rva": "0x84B10040",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    },
+    {
+      "name": "$cui_try_set_scalar_property_by_value@Vc_networking_squad_session_writer_component",
+      "symbol": "??$cui_try_set_scalar_property_by_value@Vc_networking_squad_session_writer_component@@PAVc_film_description_component@@$1?set_film_description@1@QAA_NPAV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B10050",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    },
+    {
+      "name": "cui_property_value_get",
+      "symbol": "?cui_property_value_get@@YA_NPBUs_cui_property_value@@PAPAVc_film_description_component@@@Z",
+      "rva": "0x84B100B8",
+      "size_bytes": 296,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    },
+    {
+      "name": "$cui_dynamic_cast@PAVc_film_description_component",
+      "symbol": "??$cui_dynamic_cast@PAVc_film_description_component@@@@YAPAVc_film_description_component@@PAVc_cui_component@@@Z",
+      "rva": "0x84B101E0",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    },
+    {
+      "name": "$cui_try_set_scalar_property_by_value@Vc_networking_squad_session_writer_component",
+      "symbol": "??$cui_try_set_scalar_property_by_value@Vc_networking_squad_session_writer_component@@V?$c_enum@W4e_network_session_privacy@@D$0A@$03Us_default_enum_string_resolver@@@@$1?set_privacy@1@QAA_NV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B10208",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    },
+    {
+      "name": "set_privacy@c_networking_squad_session_writer_component",
+      "symbol": "?set_privacy@c_networking_squad_session_writer_component@@QAA_NV?$c_enum@W4e_network_session_privacy@@D$0A@$03Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84B10278",
+      "size_bytes": 208,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    },
+    {
+      "name": "0c_networking_squad_session_writer_component",
+      "symbol": "??0c_networking_squad_session_writer_component@@QAA@ABV0@@Z",
+      "rva": "0x84B10348",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    },
+    {
+      "name": "0?$c_enum@W4e_gui_network_session_advertisement_mode",
+      "symbol": "??0?$c_enum@W4e_gui_network_session_advertisement_mode@@D$0A@$04Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x84B103B0",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    },
+    {
+      "name": "cast@?$s_cui_dynamic_cast@PAVc_game_variant_component",
+      "symbol": "?cast@?$s_cui_dynamic_cast@PAVc_game_variant_component@@@@SAPAVc_game_variant_component@@PAVc_cui_component@@@Z",
+      "rva": "0x84B103C0",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    },
+    {
+      "name": "cast@?$s_cui_dynamic_cast@PAVc_map_variant_component",
+      "symbol": "?cast@?$s_cui_dynamic_cast@PAVc_map_variant_component@@@@SAPAVc_map_variant_component@@PAVc_cui_component@@@Z",
+      "rva": "0x84B10420",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    },
+    {
+      "name": "cast@?$s_cui_dynamic_cast@PAVc_film_description_component",
+      "symbol": "?cast@?$s_cui_dynamic_cast@PAVc_film_description_component@@@@SAPAVc_film_description_component@@PAVc_cui_component@@@Z",
+      "rva": "0x84B10480",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    },
+    {
+      "name": "$cui_property_value_get@W4e_campaign_difficulty_level",
+      "symbol": "??$cui_property_value_get@W4e_campaign_difficulty_level@@D$0?0$03Us_default_enum_string_resolver@@@@YA_NPBUs_cui_property_value@@PAV?$c_enum@W4e_campaign_difficulty_level@@D$0?0$03Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84B104E0",
+      "size_bytes": 304,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    },
+    {
+      "name": "$cui_property_value_get@W4e_campaign_metagame_scoring",
+      "symbol": "??$cui_property_value_get@W4e_campaign_metagame_scoring@@D$0A@$02Us_default_enum_string_resolver@@@@YA_NPBUs_cui_property_value@@PAV?$c_enum@W4e_campaign_metagame_scoring@@D$0A@$02Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84B10610",
+      "size_bytes": 304,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    },
+    {
+      "name": "$cui_property_value_get@W4e_game_skulls",
+      "symbol": "??$cui_property_value_get@W4e_game_skulls@@K$0BB@Us_default_enum_string_resolver@@@@YA_NPBUs_cui_property_value@@PAV?$c_flags@W4e_game_skulls@@K$0BB@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84B10740",
+      "size_bytes": 320,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    },
+    {
+      "name": "$cui_property_value_get@W4e_gui_network_session_advertisement_mode",
+      "symbol": "??$cui_property_value_get@W4e_gui_network_session_advertisement_mode@@D$0A@$04Us_default_enum_string_resolver@@@@YA_NPBUs_cui_property_value@@PAV?$c_enum@W4e_gui_network_session_advertisement_mode@@D$0A@$04Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84B10880",
+      "size_bytes": 304,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    },
+    {
+      "name": "in_range@?$c_enum_no_init@W4e_campaign_difficulty_level",
+      "symbol": "?in_range@?$c_enum_no_init@W4e_campaign_difficulty_level@@D$0?0$03Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x84B109B0",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    },
+    {
+      "name": "in_range@?$c_enum_no_init@W4e_gui_network_session_advertisement_mode",
+      "symbol": "?in_range@?$c_enum_no_init@W4e_gui_network_session_advertisement_mode@@D$0A@$04Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x84B10A00",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    },
+    {
+      "name": "cui_property_value_get",
+      "symbol": "?cui_property_value_get@@YA_NPBUs_cui_property_value@@PAF@Z",
+      "rva": "0x84B10A48",
+      "size_bytes": 296,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x850AB010",
+      "size_bytes": 160,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x850AB0B0",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x850AB0E0",
+      "size_bytes": 480,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x850AB2C0",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x850AB2D8",
+      "size_bytes": 896,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x850AB658",
+      "size_bytes": 304,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x850AB788",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x850AB7A0",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x850AB810",
+      "size_bytes": 200,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_networking_squad_session_writer_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_networking_squad_session_writer_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x850AB8D8",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/networking_squad_session_writer_component.cpp"
+    }
+  ]
+}

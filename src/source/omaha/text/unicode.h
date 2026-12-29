@@ -29,6 +29,8 @@ extern int usnzprintf(wchar_t * string, long size, wchar_t const * format, ...);
 extern wchar_t * ustrncpy(wchar_t * s1, wchar_t const * s2, long size);
 extern wchar_t * ustrnzcpy(wchar_t * s1, wchar_t const * s2, long s1_size);
 extern wchar_t * ustrnzcat(wchar_t * s1, wchar_t const * s2, long s1_size);
+extern wchar_t * ustrnupr(wchar_t * s1, long size);
+extern wchar_t * ustrnlwr(wchar_t * s1, long size);
 extern int ustrncmp(wchar_t const * s1, wchar_t const * s2, long size);
 extern int ustrnicmp(wchar_t const * s1, wchar_t const * s2, long size);
 extern void wchar_string_to_clean_wchar_string(wchar_t const * source, wchar_t * destination, long max_chars, long * out_length);

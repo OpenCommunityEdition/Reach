@@ -18,7 +18,6 @@ enum
     k_cui_property_finish_on_stop = 0x000E0227,
     k_cui_property_auto_stop = 0x000E0032,
     k_cui_property_flags_default = 3,
-    k_string_id_invalid = -1,
     k_string_id_empty_string = 0,
 };
 

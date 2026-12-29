@@ -1390,4 +1390,41 @@ extern bool g_network_configuration_initialized;
 
 /* ---------- public code */
 
+
+#pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+#undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\networking\\network_configuration.h"
+
+inline s_simulation_event_configuration const * network_configuration_get_event_configuration(long event_type)
+{
+    s_simulation_event_configuration const * result = NULL;
+    assert_tag_debug_untracked_jul_11_2011(2212, VALID_INDEX(event_type, k_simulation_event_type_count));
+    result = &get_network_configuration().simulation.events[event_type];
+    return result;
+}
+
+inline float network_configuration_get_event_zero_relevance_distance(long event_type)
+{
+    assert_tag_debug_untracked_jul_11_2011(2222, VALID_INDEX(event_type, k_simulation_event_type_count));
+    return get_network_configuration().simulation.events[event_type].max_distance;
+}
+
+inline s_simulation_entity_creation_configuration const * network_configuration_get_entity_creation_configuration(e_simulation_entity_type entity_type)
+{
+    s_simulation_entity_creation_configuration const * result = NULL;
+    assert_tag_debug_untracked_jul_11_2011(2244, VALID_INDEX(entity_type, k_simulation_entity_type_count));
+    result = &get_network_configuration().simulation.entities[entity_type].creation_configuration;
+    return result;
+}
+
+inline s_simulation_entity_update_configuration const * network_configuration_get_entity_update_configuration(e_simulation_entity_type entity_type)
+{
+    s_simulation_entity_update_configuration const * result = NULL;
+    assert_tag_debug_untracked_jul_11_2011(2256, VALID_INDEX(entity_type, k_simulation_entity_type_count));
+    result = &get_network_configuration().simulation.entities[entity_type].update_configuration;
+    return result;
+}
+
+#pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+
 #endif // __NETWORK_CONFIGURATION_H__

@@ -1,0 +1,474 @@
+{
+  "cluster": "number_animator_component",
+  "description": "source/omaha/interface/components/number_animator_component.cpp (66 functions, 8,912B .text)",
+  "tus": [
+    "src/source/omaha/interface/components/number_animator_component.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/components/number_animator_component.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_number_animator_component",
+      "symbol": "??0c_number_animator_component@@QAA@XZ",
+      "rva": "0x84B12040",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/interface/components/number_animator_component.cpp"
+    },
+    {
+      "name": "merged_84B12150",
+      "symbol": "merged_84B12150",
+      "rva": "0x84B12150",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/number_animator_component.cpp"
+    },
+    {
+      "name": "1c_number_animator_component",
+      "symbol": "??1c_number_animator_component@@UAA@XZ",
+      "rva": "0x84B12198",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/interface/components/number_animator_component.cpp"
+    },
+    {
+      "name": "do_update@c_number_animator_component",
+      "symbol": "?do_update@c_number_animator_component@@MAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x84B12210",
+      "size_bytes": 1728,
+      "tu_file": "src/source/omaha/interface/components/number_animator_component.cpp"
+    },
+    {
+      "name": "get_counting_sound_reference@c_number_animator_component",
+      "symbol": "?get_counting_sound_reference@c_number_animator_component@@QBAXPAUs_tag_reference@@@Z",
+      "rva": "0x84B128D0",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/components/number_animator_component.cpp"
+    },
+    {
+      "name": "set_counting_sound_reference@c_number_animator_component",
+      "symbol": "?set_counting_sound_reference@c_number_animator_component@@QAA_NPBUs_tag_reference@@@Z",
+      "rva": "0x84B12998",
+      "size_bytes": 280,
+      "tu_file": "src/source/omaha/interface/components/number_animator_component.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_number_animator_component",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_number_animator_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84B12AB0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/number_animator_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_number_animator_component",
+      "symbol": "??$cui_component_create@Vc_number_animator_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84B12AC0",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/components/number_animator_component.cpp"
+    },
+    {
+      "name": "$cui_component_clone@Vc_number_animator_component",
+      "symbol": "??$cui_component_clone@Vc_number_animator_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84B12B20",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/number_animator_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_number_animator_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_number_animator_component@@V?$c_enum@W4e_animation_mode@c_number_animator_component@@E$0A@$03Us_default_enum_string_resolver@@@@$1?get_animation_mode@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B12B88",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/components/number_animator_component.cpp"
+    },
+    {
+      "name": "get_animation_mode@c_number_animator_component",
+      "symbol": "?get_animation_mode@c_number_animator_component@@QBA?AV?$c_enum@W4e_animation_mode@c_number_animator_component@@E$0A@$03Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B12BD8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/number_animator_component.cpp"
+    },
+    {
+      "name": "0?$c_enum@W4e_animation_mode@c_number_animator_component",
+      "symbol": "??0?$c_enum@W4e_animation_mode@c_number_animator_component@@E$0A@$03Us_default_enum_string_resolver@@@@QAA@W4e_animation_mode@c_number_animator_component@@@Z",
+      "rva": "0x84B12C10",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/components/number_animator_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_number_animator_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_number_animator_component@@V?$c_enum@W4e_animation_mode@c_number_animator_component@@E$0A@$03Us_default_enum_string_resolver@@@@$1?set_animation_mode@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B12C30",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/number_animator_component.cpp"
+    },
+    {
+      "name": "set_animation_mode@c_number_animator_component",
+      "symbol": "?set_animation_mode@c_number_animator_component@@QAAXV?$c_enum@W4e_animation_mode@c_number_animator_component@@E$0A@$03Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84B12CA0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/number_animator_component.cpp"
+    },
+    {
+      "name": "B?$c_enum_no_init@W4e_animation_mode@c_number_animator_component",
+      "symbol": "??B?$c_enum_no_init@W4e_animation_mode@c_number_animator_component@@E$0A@$03Us_default_enum_string_resolver@@@@QBA?AW4e_animation_mode@c_number_animator_component@@XZ",
+      "rva": "0x84B12CE0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/number_animator_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_number_animator_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_number_animator_component@@M$1?get_animation_param@1@QBAMXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B12CF0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/number_animator_component.cpp"
+    },
+    {
+      "name": "get_animation_param@c_number_animator_component",
+      "symbol": "?get_animation_param@c_number_animator_component@@QBAMXZ",
+      "rva": "0x84B12D38",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/number_animator_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_number_animator_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_number_animator_component@@M$1?set_animation_param@1@QAAXM@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B12D48",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/number_animator_component.cpp"
+    },
+    {
+      "name": "set_animation_param@c_number_animator_component",
+      "symbol": "?set_animation_param@c_number_animator_component@@QAAXM@Z",
+      "rva": "0x84B12DB0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/number_animator_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_number_animator_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_number_animator_component@@J$1?get_digit_count@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B12DC8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/number_animator_component.cpp"
+    },
+    {
+      "name": "get_digit_count@c_number_animator_component",
+      "symbol": "?get_digit_count@c_number_animator_component@@QBAJXZ",
+      "rva": "0x84B12E10",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/number_animator_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_number_animator_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_number_animator_component@@J$1?set_digit_count@1@QAAXJ@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B12E20",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/number_animator_component.cpp"
+    },
+    {
+      "name": "set_digit_count@c_number_animator_component",
+      "symbol": "?set_digit_count@c_number_animator_component@@QAAXJ@Z",
+      "rva": "0x84B12E88",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/number_animator_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_number_animator_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_number_animator_component@@M$1?get_animation_start_time@1@QBAMXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B12EA0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/number_animator_component.cpp"
+    },
+    {
+      "name": "get_animation_start_time@c_number_animator_component",
+      "symbol": "?get_animation_start_time@c_number_animator_component@@QBAMXZ",
+      "rva": "0x84B12EE8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/number_animator_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_number_animator_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_number_animator_component@@M$1?set_animation_start_time@1@QAAXM@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B12EF8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/number_animator_component.cpp"
+    },
+    {
+      "name": "set_animation_start_time@c_number_animator_component",
+      "symbol": "?set_animation_start_time@c_number_animator_component@@QAAXM@Z",
+      "rva": "0x84B12F60",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/number_animator_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_number_animator_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_number_animator_component@@M$1?get_animated_value@1@QBAMXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B12F78",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/number_animator_component.cpp"
+    },
+    {
+      "name": "get_animated_value@c_number_animator_component",
+      "symbol": "?get_animated_value@c_number_animator_component@@QBAMXZ",
+      "rva": "0x84B12FC0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/number_animator_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_number_animator_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_number_animator_component@@M$1?get_current_value@1@QBAMXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B12FD0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/number_animator_component.cpp"
+    },
+    {
+      "name": "get_current_value@c_number_animator_component",
+      "symbol": "?get_current_value@c_number_animator_component@@QBAMXZ",
+      "rva": "0x84B13018",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/number_animator_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_number_animator_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_number_animator_component@@M$1?set_current_value@1@QAAXM@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B13028",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/number_animator_component.cpp"
+    },
+    {
+      "name": "set_current_value@c_number_animator_component",
+      "symbol": "?set_current_value@c_number_animator_component@@QAAXM@Z",
+      "rva": "0x84B13090",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/number_animator_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_number_animator_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_number_animator_component@@M$1?get_initial_animated_value@1@QBAMXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B130C8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/number_animator_component.cpp"
+    },
+    {
+      "name": "get_initial_animated_value@c_number_animator_component",
+      "symbol": "?get_initial_animated_value@c_number_animator_component@@QBAMXZ",
+      "rva": "0x84B13110",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/number_animator_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_number_animator_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_number_animator_component@@M$1?set_initial_animated_value@1@QAAXM@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B13120",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/number_animator_component.cpp"
+    },
+    {
+      "name": "set_initial_animated_value@c_number_animator_component",
+      "symbol": "?set_initial_animated_value@c_number_animator_component@@QAAXM@Z",
+      "rva": "0x84B13188",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/number_animator_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_out_pointer@Vc_number_animator_component",
+      "symbol": "??$cui_get_scalar_property_by_out_pointer@Vc_number_animator_component@@Us_tag_reference@@$1?get_counting_sound_reference@1@QBAXPAU2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B131B0",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/components/number_animator_component.cpp"
+    },
+    {
+      "name": "$cui_try_set_scalar_property_by_const_pointer@Vc_number_animator_component",
+      "symbol": "??$cui_try_set_scalar_property_by_const_pointer@Vc_number_animator_component@@Us_tag_reference@@$1?set_counting_sound_reference@1@QAA_NPBU2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B13200",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/number_animator_component.cpp"
+    },
+    {
+      "name": "0c_number_animator_component",
+      "symbol": "??0c_number_animator_component@@QAA@ABV0@@Z",
+      "rva": "0x84B13268",
+      "size_bytes": 352,
+      "tu_file": "src/source/omaha/interface/components/number_animator_component.cpp"
+    },
+    {
+      "name": "0?$c_enum@W4e_animation_mode@c_number_animator_component",
+      "symbol": "??0?$c_enum@W4e_animation_mode@c_number_animator_component@@E$0A@$03Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x84B133C8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/number_animator_component.cpp"
+    },
+    {
+      "name": "$cui_property_value_set@W4e_animation_mode@c_number_animator_component",
+      "symbol": "??$cui_property_value_set@W4e_animation_mode@c_number_animator_component@@E$0A@$03Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_animation_mode@c_number_animator_component@@E$0A@$03Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84B133D8",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/components/number_animator_component.cpp"
+    },
+    {
+      "name": "$cui_property_value_get@W4e_animation_mode@c_number_animator_component",
+      "symbol": "??$cui_property_value_get@W4e_animation_mode@c_number_animator_component@@E$0A@$03Us_default_enum_string_resolver@@@@YA_NPBUs_cui_property_value@@PAV?$c_enum@W4e_animation_mode@c_number_animator_component@@E$0A@$03Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84B13468",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/interface/components/number_animator_component.cpp"
+    },
+    {
+      "name": "in_range@?$c_enum_no_init@W4e_animation_mode@c_number_animator_component",
+      "symbol": "?in_range@?$c_enum_no_init@W4e_animation_mode@c_number_animator_component@@E$0A@$03Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x84B13598",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/number_animator_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x850AD658",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/interface/components/number_animator_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x850AD6F8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/number_animator_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x850AD728",
+      "size_bytes": 480,
+      "tu_file": "src/source/omaha/interface/components/number_animator_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x850AD908",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/number_animator_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x850AD920",
+      "size_bytes": 896,
+      "tu_file": "src/source/omaha/interface/components/number_animator_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x850ADCA0",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/interface/components/number_animator_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x850ADDD0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/number_animator_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x850ADDE8",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/number_animator_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x850ADE58",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/components/number_animator_component.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x850ADF20",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/interface/components/number_animator_component.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x850AE000",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/number_animator_component.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x850AE030",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/number_animator_component.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x850AE060",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/interface/components/number_animator_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x850AE1C8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/number_animator_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x850AE1F8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/number_animator_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x850AE228",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/number_animator_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x850AE258",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/number_animator_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x850AE288",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/number_animator_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x850AE2B8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/number_animator_component.cpp"
+    },
+    {
+      "name": "__Eg_animation_mode_enum_table",
+      "symbol": "??__Eg_animation_mode_enum_table@@YAXXZ",
+      "rva": "0x850AE2E8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/number_animator_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_number_animator_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_number_animator_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x850AE328",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/number_animator_component.cpp"
+    },
+    {
+      "name": "__Fg_animation_mode_enum_table",
+      "symbol": "??__Fg_animation_mode_enum_table@@YAXXZ",
+      "rva": "0x85182190",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/number_animator_component.cpp"
+    }
+  ]
+}

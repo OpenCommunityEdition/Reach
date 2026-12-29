@@ -1,0 +1,379 @@
+{
+  "cluster": "replication_control_view",
+  "description": "source/omaha/networking/replication/replication_control_view.cpp (52 functions, 12,456B .text)",
+  "tus": [
+    "src/source/omaha/networking/replication/replication_control_view.cpp"
+  ],
+  "headers": [
+    "src/source/networkinglib/simulation_profiler.h",
+    "src/source/omaha/networking/network_memory.h",
+    "src/source/omaha/networking/replication/replication_control_view.h",
+    "src/source/omaha/networking/replication/replication_scheduler.h"
+  ],
+  "functions": [
+    {
+      "name": "control_view_get_data_block_type_name",
+      "symbol": "?control_view_get_data_block_type_name@@YAPBDW4control_view_data_block_type@@@Z",
+      "rva": "0x82A6DFC8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/networking/replication/replication_control_view.cpp"
+    },
+    {
+      "name": "initialize@c_replication_control_view",
+      "symbol": "?initialize@c_replication_control_view@@QAAXPAVc_simulation_view_telemetry_provider@@@Z",
+      "rva": "0x82A6E030",
+      "size_bytes": 344,
+      "tu_file": "src/source/omaha/networking/replication/replication_control_view.cpp"
+    },
+    {
+      "name": "destroy@c_replication_control_view",
+      "symbol": "?destroy@c_replication_control_view@@QAAXXZ",
+      "rva": "0x82A6E188",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/replication/replication_control_view.cpp"
+    },
+    {
+      "name": "send_motion@c_replication_control_view",
+      "symbol": "?send_motion@c_replication_control_view@@QAAXJPBUs_player_motion@@@Z",
+      "rva": "0x82A6E210",
+      "size_bytes": 920,
+      "tu_file": "src/source/omaha/networking/replication/replication_control_view.cpp"
+    },
+    {
+      "name": "retrieve_motion@c_replication_control_view",
+      "symbol": "?retrieve_motion@c_replication_control_view@@QAA_NJPAUs_player_motion@@@Z",
+      "rva": "0x82A6E5A8",
+      "size_bytes": 400,
+      "tu_file": "src/source/omaha/networking/replication/replication_control_view.cpp"
+    },
+    {
+      "name": "send_prediction@c_replication_control_view",
+      "symbol": "?send_prediction@c_replication_control_view@@QAAXJPBUs_player_prediction@@@Z",
+      "rva": "0x82A6E738",
+      "size_bytes": 344,
+      "tu_file": "src/source/omaha/networking/replication/replication_control_view.cpp"
+    },
+    {
+      "name": "retrieve_prediction@c_replication_control_view",
+      "symbol": "?retrieve_prediction@c_replication_control_view@@QAA_NJPAUs_player_prediction@@@Z",
+      "rva": "0x82A6E890",
+      "size_bytes": 464,
+      "tu_file": "src/source/omaha/networking/replication/replication_control_view.cpp"
+    },
+    {
+      "name": "has_data_to_transmit@c_replication_control_view",
+      "symbol": "?has_data_to_transmit@c_replication_control_view@@UAA_NXZ",
+      "rva": "0x82A6EA60",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/networking/replication/replication_control_view.cpp"
+    },
+    {
+      "name": "build_outgoing_requests@c_replication_control_view",
+      "symbol": "?build_outgoing_requests@c_replication_control_view@@UAAJPBXJPAUs_replication_outgoing_request@@@Z",
+      "rva": "0x82A6EAD0",
+      "size_bytes": 680,
+      "tu_file": "src/source/omaha/networking/replication/replication_control_view.cpp"
+    },
+    {
+      "name": "network_time_since",
+      "symbol": "?network_time_since@@YAJK@Z",
+      "rva": "0x82A6ED78",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/replication/replication_control_view.cpp"
+    },
+    {
+      "name": "network_time_get",
+      "symbol": "?network_time_get@@YAKXZ",
+      "rva": "0x82A6EDA8",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/networking/replication/replication_control_view.cpp"
+    },
+    {
+      "name": "network_time_get_exact",
+      "symbol": "?network_time_get_exact@@YAKXZ",
+      "rva": "0x82A6EDF8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/replication/replication_control_view.cpp"
+    },
+    {
+      "name": "network_time_difference_msec",
+      "symbol": "?network_time_difference_msec@@YAJKK@Z",
+      "rva": "0x82A6EE18",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/networking/replication/replication_control_view.cpp"
+    },
+    {
+      "name": "write_request_description_to_string@c_replication_control_view",
+      "symbol": "?write_request_description_to_string@c_replication_control_view@@UAAXPBUs_replication_outgoing_request@@PBXJPAD@Z",
+      "rva": "0x82A6EE30",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/networking/replication/replication_control_view.cpp"
+    },
+    {
+      "name": "write_to_packet@c_replication_control_view",
+      "symbol": "?write_to_packet@c_replication_control_view@@UAAXPAUs_replication_scheduler_client_write_to_packet_data@@@Z",
+      "rva": "0x82A6EF08",
+      "size_bytes": 1024,
+      "tu_file": "src/source/omaha/networking/replication/replication_control_view.cpp"
+    },
+    {
+      "name": "write_terminator_to_packet@c_replication_control_view",
+      "symbol": "?write_terminator_to_packet@c_replication_control_view@@UAAXJPAVc_bitstream@@@Z",
+      "rva": "0x82A6F308",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/networking/replication/replication_control_view.cpp"
+    },
+    {
+      "name": "read_from_packet@c_replication_control_view",
+      "symbol": "?read_from_packet@c_replication_control_view@@UAA?AW4e_network_read_result@@PBUs_received_packet_info@@PAVc_bitstream@@JPAUs_replication_incoming_request@@PAJ@Z",
+      "rva": "0x82A6F3E0",
+      "size_bytes": 2032,
+      "tu_file": "src/source/omaha/networking/replication/replication_control_view.cpp"
+    },
+    {
+      "name": "process_incoming_request@c_replication_control_view",
+      "symbol": "?process_incoming_request@c_replication_control_view@@UAAXPAUs_replication_incoming_request@@@Z",
+      "rva": "0x82A6FBD0",
+      "size_bytes": 896,
+      "tu_file": "src/source/omaha/networking/replication/replication_control_view.cpp"
+    },
+    {
+      "name": "notify_packet_acknowledged@c_replication_control_view",
+      "symbol": "?notify_packet_acknowledged@c_replication_control_view@@UAAXJ_N@Z",
+      "rva": "0x82A6FF50",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/replication/replication_control_view.cpp"
+    },
+    {
+      "name": "notify_packet_retired@c_replication_control_view",
+      "symbol": "?notify_packet_retired@c_replication_control_view@@UAAXJ_N0@Z",
+      "rva": "0x82A6FF60",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/networking/replication/replication_control_view.cpp"
+    },
+    {
+      "name": "clear@?$c_flags_no_init@_K_K$0BA@Us_default_enum_string_resolver",
+      "symbol": "?clear@?$c_flags_no_init@_K_K$0BA@Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x82A6FF78",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/networking/replication/replication_control_view.cpp"
+    },
+    {
+      "name": "is_clear@?$c_flags_no_init@_K_K$0BA@Us_default_enum_string_resolver",
+      "symbol": "?is_clear@?$c_flags_no_init@_K_K$0BA@Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x82A6FF90",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/networking/replication/replication_control_view.cpp"
+    },
+    {
+      "name": "test@?$c_flags_no_init@_K_K$0BA@Us_default_enum_string_resolver",
+      "symbol": "?test@?$c_flags_no_init@_K_K$0BA@Us_default_enum_string_resolver@@@@QBA_N_K@Z",
+      "rva": "0x82A6FFE8",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/networking/replication/replication_control_view.cpp"
+    },
+    {
+      "name": "set@?$c_flags_no_init@_K_K$0BA@Us_default_enum_string_resolver",
+      "symbol": "?set@?$c_flags_no_init@_K_K$0BA@Us_default_enum_string_resolver@@@@QAAX_K_N@Z",
+      "rva": "0x82A700A0",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/networking/replication/replication_control_view.cpp"
+    },
+    {
+      "name": "valid_bit@?$c_flags_no_init@_K_K$0BA@Us_default_enum_string_resolver",
+      "symbol": "?valid_bit@?$c_flags_no_init@_K_K$0BA@Us_default_enum_string_resolver@@@@SA_N_K@Z",
+      "rva": "0x82A70168",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/networking/replication/replication_control_view.cpp"
+    },
+    {
+      "name": "flag_size_type@?$c_flags_no_init@_K_K$0BA@Us_default_enum_string_resolver",
+      "symbol": "?flag_size_type@?$c_flags_no_init@_K_K$0BA@Us_default_enum_string_resolver@@@@CA_K_K@Z",
+      "rva": "0x82A701B0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/replication/replication_control_view.cpp"
+    },
+    {
+      "name": "make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@_K_K$0BA@Us_default_enum_string_resolver",
+      "symbol": "?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@_K_K$0BA@Us_default_enum_string_resolver@@@@CA_KXZ",
+      "rva": "0x82A701D0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/replication/replication_control_view.cpp"
+    },
+    {
+      "name": "make_N_bit_mask_size_type@?$c_flags_no_init@_K_K$0BA@Us_default_enum_string_resolver",
+      "symbol": "?make_N_bit_mask_size_type@?$c_flags_no_init@_K_K$0BA@Us_default_enum_string_resolver@@@@CA_K_K@Z",
+      "rva": "0x82A70200",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/replication/replication_control_view.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84F06ED0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/replication/replication_control_view.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84F06F00",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/replication/replication_control_view.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84F06F30",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/networking/replication/replication_control_view.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x84F07098",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/replication/replication_control_view.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x84F070C8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/replication/replication_control_view.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x84F070F8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/replication/replication_control_view.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x84F07128",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/replication/replication_control_view.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x84F07158",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/replication/replication_control_view.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x84F07188",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/replication/replication_control_view.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84F071B8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/replication/replication_control_view.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84F071E8",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/networking/replication/replication_control_view.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84F07288",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/replication/replication_control_view.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84F072B8",
+      "size_bytes": 480,
+      "tu_file": "src/source/omaha/networking/replication/replication_control_view.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84F07498",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/networking/replication/replication_control_view.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84F074B0",
+      "size_bytes": 896,
+      "tu_file": "src/source/omaha/networking/replication/replication_control_view.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84F07830",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/networking/replication/replication_control_view.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84F07960",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/networking/replication/replication_control_view.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84F07978",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/networking/replication/replication_control_view.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84F079E8",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/networking/replication/replication_control_view.cpp"
+    },
+    {
+      "name": "__Ek_base_squad_matchmaking_session_parameter_mask",
+      "symbol": "??__Ek_base_squad_matchmaking_session_parameter_mask@@YAXXZ",
+      "rva": "0x84F07AB0",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/networking/replication/replication_control_view.cpp"
+    },
+    {
+      "name": "__Ek_base_posse_matchmaking_session_parameter_mask",
+      "symbol": "??__Ek_base_posse_matchmaking_session_parameter_mask@@YAXXZ",
+      "rva": "0x84F07B28",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/networking/replication/replication_control_view.cpp"
+    },
+    {
+      "name": "__Ek_base_group_matchmaking_session_parameter_mask",
+      "symbol": "??__Ek_base_group_matchmaking_session_parameter_mask@@YAXXZ",
+      "rva": "0x84F07B40",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/networking/replication/replication_control_view.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84F07C18",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/replication/replication_control_view.cpp"
+    },
+    {
+      "name": "__Ek_simulation_queue_bookkeeping_element_mask",
+      "symbol": "??__Ek_simulation_queue_bookkeeping_element_mask@@YAXXZ",
+      "rva": "0x84F07C58",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/networking/replication/replication_control_view.cpp"
+    }
+  ]
+}

@@ -37,6 +37,7 @@ struct s_content_item_mini_metadata_input;
 struct s_content_enumerate_items_private_data;
 struct s_content_enumerate_cross_title_items_private_data;
 struct s_content_open_items_private_data;
+struct s_content_open_cross_title_items_private_data;
 struct s_content_close_items_private_data;
 struct s_content_create_item_private_data;
 struct s_content_delete_item_private_data;
@@ -101,6 +102,12 @@ public:
 };
 
 struct s_enumerated_cross_title_content_item;
+struct s_content_cross_title_enumeration_result;
+struct s_enumerated_cross_title_content_item
+{
+    s_content_item_platform_handle platform_handle;
+    unsigned long title_id;
+};
 
 class c_content_enumerate_cross_title_items_task :
     public c_content_task
@@ -149,6 +156,24 @@ public:
     s_results const * get_results(void) const;
 
     c_typed_opaque_data<s_content_open_items_private_data, 668, 4> m_open_items_data;
+};
+
+class c_content_open_cross_title_items_task :
+    public c_content_task
+{
+public:
+    struct s_results
+    {
+        long result_count;
+        s_opened_content_item const * results;
+    };
+
+    c_content_open_cross_title_items_task(void);
+    virtual ~c_content_open_cross_title_items_task(void);
+    void initialize(s_content_cross_title_enumeration_result const * inputs, long input_count, unsigned char * const buffer, long buffer_size);
+    s_results const * get_results(void) const;
+
+    c_typed_opaque_data<s_content_open_cross_title_items_private_data, 664, 4> m_open_cross_title_items_data;
 };
 
 class c_content_close_items_task :
@@ -202,6 +227,8 @@ extern void content_build_filename(
     s_static_string<256> * out_filename);
 extern bool content_submit_task(e_controller_index controller_index, c_content_task * const task);
 extern bool content_continue_enumerating_items(e_controller_index controller_index, c_content_enumerate_items_task * const task);
+extern bool content_continue_enumerating_items(e_controller_index controller_index, c_content_enumerate_cross_title_items_task * const task);
+extern c_static_string<256> content_item_platform_handle_to_string(s_content_item_platform_handle const & platform_handle);
 extern bool content_close_item(s_content_item_platform_handle const * const platform_handle);
 extern bool content_item_is_open(s_content_item_platform_handle const * platform_handle);
 extern e_content_controller_state content_get_controller_state(e_controller_index controller_index);
@@ -210,6 +237,8 @@ extern void content_build_file_reference(
     s_opened_content_item const *const opened_content_item,
     s_static_string<256> const *const filename,
     s_file_reference * out_file_reference);
+
+extern c_static_string<256> content_item_platform_handle_to_string(s_content_item_platform_handle const & platform_handle);
 
 /* ---------- globals */
 

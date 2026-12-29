@@ -17,7 +17,10 @@ class c_cui_screen_manager;
 class c_cui_story_pipe : public c_cui_screen_pipe
 {
 public:
+    c_cui_story_pipe(void);
     c_cui_story_pipe(c_cui_story_parameters const & parameters);
+
+    terminal_definition const * get_terminal_definition(void) const;
 
 private:
     c_cui_story_parameters m_parameters;

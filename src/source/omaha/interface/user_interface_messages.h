@@ -63,6 +63,7 @@ public:
 private:
     e_gui_dialog_choice m_dialog_result;
     long m_dialog_name;
+    long m_dispose_on_success_screen_index;
 };
 
 class c_load_screen_message : public c_message

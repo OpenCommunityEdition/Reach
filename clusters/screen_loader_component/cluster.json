@@ -1,0 +1,335 @@
+{
+  "cluster": "screen_loader_component",
+  "description": "source/omaha/interface/components/screen_loader_component.cpp (46 functions, 6,280B .text)",
+  "tus": [
+    "src/source/omaha/interface/components/screen_loader_component.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/components/screen_loader_component.h",
+    "src/source/omaha/interface/cui/cui_screen_widget.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_screen_loader_component",
+      "symbol": "??0c_screen_loader_component@@QAA@XZ",
+      "rva": "0x84B82EF8",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/interface/components/screen_loader_component.cpp"
+    },
+    {
+      "name": "merged_84B82FA0",
+      "symbol": "merged_84B82FA0",
+      "rva": "0x84B82FA0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/screen_loader_component.cpp"
+    },
+    {
+      "name": "1c_screen_loader_component",
+      "symbol": "??1c_screen_loader_component@@UAA@XZ",
+      "rva": "0x84B82FE8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/screen_loader_component.cpp"
+    },
+    {
+      "name": "0c_screen_loader_component",
+      "symbol": "??0c_screen_loader_component@@IAA@PBUs_cui_component_description@@PAVc_cui_object_property_table@@@Z",
+      "rva": "0x84B83010",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/interface/components/screen_loader_component.cpp"
+    },
+    {
+      "name": "set_screen_reference@c_screen_loader_component",
+      "symbol": "?set_screen_reference@c_screen_loader_component@@QAA_NPBUs_tag_reference@@@Z",
+      "rva": "0x84B830B0",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/interface/components/screen_loader_component.cpp"
+    },
+    {
+      "name": "do_handle_event@c_screen_loader_component",
+      "symbol": "?do_handle_event@c_screen_loader_component@@MAAXPAVc_cui_update_context@@PAVc_event_component@@@Z",
+      "rva": "0x84B831B8",
+      "size_bytes": 784,
+      "tu_file": "src/source/omaha/interface/components/screen_loader_component.cpp"
+    },
+    {
+      "name": "get_first_in_use_controller_index",
+      "symbol": "?get_first_in_use_controller_index@@YA?AW4e_controller_index@@XZ",
+      "rva": "0x84B834C8",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/interface/components/screen_loader_component.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_screen_loader_component",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_screen_loader_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84B83540",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/screen_loader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_screen_loader_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_screen_loader_component@@PBUs_tag_reference@@$1?get_screen_reference@1@QBAPBU2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B83550",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/screen_loader_component.cpp"
+    },
+    {
+      "name": "get_screen_reference@c_screen_loader_component",
+      "symbol": "?get_screen_reference@c_screen_loader_component@@QBAPBUs_tag_reference@@XZ",
+      "rva": "0x84B83598",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/screen_loader_component.cpp"
+    },
+    {
+      "name": "$cui_try_set_scalar_property_by_const_pointer@Vc_screen_loader_component",
+      "symbol": "??$cui_try_set_scalar_property_by_const_pointer@Vc_screen_loader_component@@Us_tag_reference@@$1?set_screen_reference@1@QAA_NPBU2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B835A8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/screen_loader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_screen_loader_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_screen_loader_component@@Vc_cui_string_id@@$1?get_screen_name@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B83610",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/components/screen_loader_component.cpp"
+    },
+    {
+      "name": "get_screen_name@c_screen_loader_component",
+      "symbol": "?get_screen_name@c_screen_loader_component@@QBA?AVc_cui_string_id@@XZ",
+      "rva": "0x84B83660",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/screen_loader_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_screen_loader_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_screen_loader_component@@Vc_cui_string_id@@$1?set_screen_name@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B83698",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/screen_loader_component.cpp"
+    },
+    {
+      "name": "set_screen_name@c_screen_loader_component",
+      "symbol": "?set_screen_name@c_screen_loader_component@@QAAXVc_cui_string_id@@@Z",
+      "rva": "0x84B83708",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/screen_loader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_screen_loader_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_screen_loader_component@@Vc_cui_string_id@@$1?get_transition_in_animation_name@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B83740",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/components/screen_loader_component.cpp"
+    },
+    {
+      "name": "get_transition_in_animation_name@c_screen_loader_component",
+      "symbol": "?get_transition_in_animation_name@c_screen_loader_component@@QBA?AVc_cui_string_id@@XZ",
+      "rva": "0x84B83790",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/screen_loader_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_screen_loader_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_screen_loader_component@@Vc_cui_string_id@@$1?set_transition_in_animation_name@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B837C8",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/screen_loader_component.cpp"
+    },
+    {
+      "name": "set_transition_in_animation_name@c_screen_loader_component",
+      "symbol": "?set_transition_in_animation_name@c_screen_loader_component@@QAAXVc_cui_string_id@@@Z",
+      "rva": "0x84B83838",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/screen_loader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_screen_loader_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_screen_loader_component@@_N$1?get_close_screen@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B83870",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/screen_loader_component.cpp"
+    },
+    {
+      "name": "get_close_screen@c_screen_loader_component",
+      "symbol": "?get_close_screen@c_screen_loader_component@@QBA_NXZ",
+      "rva": "0x84B838B8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/screen_loader_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_screen_loader_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_screen_loader_component@@_N$1?set_close_screen@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B838C8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/screen_loader_component.cpp"
+    },
+    {
+      "name": "set_close_screen@c_screen_loader_component",
+      "symbol": "?set_close_screen@c_screen_loader_component@@QAAX_N@Z",
+      "rva": "0x84B83930",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/screen_loader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_screen_loader_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_screen_loader_component@@Vc_cui_string_id@@$1?get_transition_out_animation_name@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B83948",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/components/screen_loader_component.cpp"
+    },
+    {
+      "name": "get_transition_out_animation_name@c_screen_loader_component",
+      "symbol": "?get_transition_out_animation_name@c_screen_loader_component@@QBA?AVc_cui_string_id@@XZ",
+      "rva": "0x84B83998",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/screen_loader_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_screen_loader_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_screen_loader_component@@Vc_cui_string_id@@$1?set_transition_out_animation_name@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B839D0",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/screen_loader_component.cpp"
+    },
+    {
+      "name": "set_transition_out_animation_name@c_screen_loader_component",
+      "symbol": "?set_transition_out_animation_name@c_screen_loader_component@@QAAXVc_cui_string_id@@@Z",
+      "rva": "0x84B83A40",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/screen_loader_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_screen_loader_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_screen_loader_component@@PAVc_screen_pipe_component@@$1?get_screen_pipe@1@QBAPAV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B83A78",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/screen_loader_component.cpp"
+    },
+    {
+      "name": "get_screen_pipe@c_screen_loader_component",
+      "symbol": "?get_screen_pipe@c_screen_loader_component@@QBAPAVc_screen_pipe_component@@XZ",
+      "rva": "0x84B83AC0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/screen_loader_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_screen_loader_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_screen_loader_component@@PAVc_screen_pipe_component@@$1?set_screen_pipe@1@QAAXPAV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B83AD0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/screen_loader_component.cpp"
+    },
+    {
+      "name": "set_screen_pipe@c_screen_loader_component",
+      "symbol": "?set_screen_pipe@c_screen_loader_component@@QAAXPAVc_screen_pipe_component@@@Z",
+      "rva": "0x84B83B38",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/screen_loader_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_screen_loader_component",
+      "symbol": "??$cui_component_create@Vc_screen_loader_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84B83B50",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/components/screen_loader_component.cpp"
+    },
+    {
+      "name": "$cui_component_clone@Vc_screen_loader_component",
+      "symbol": "??$cui_component_clone@Vc_screen_loader_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84B83BB0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/screen_loader_component.cpp"
+    },
+    {
+      "name": "0c_screen_loader_component",
+      "symbol": "??0c_screen_loader_component@@QAA@ABV0@@Z",
+      "rva": "0x84B83C18",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/interface/components/screen_loader_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x850DA830",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/interface/components/screen_loader_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x850DA8D0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/screen_loader_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x850DA900",
+      "size_bytes": 480,
+      "tu_file": "src/source/omaha/interface/components/screen_loader_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x850DAAE0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/screen_loader_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x850DAAF8",
+      "size_bytes": 896,
+      "tu_file": "src/source/omaha/interface/components/screen_loader_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x850DAE78",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/interface/components/screen_loader_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x850DAFA8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/screen_loader_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x850DAFC0",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/screen_loader_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x850DB030",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/components/screen_loader_component.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x850DB0F8",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/interface/components/screen_loader_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_component_description@Vc_screen_loader_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_component_description@Vc_screen_loader_component@@@@0Us_cui_component_description@@B@@YAXXZ",
+      "rva": "0x850DB1D8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/screen_loader_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_screen_loader_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_screen_loader_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x850DB260",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/screen_loader_component.cpp"
+    }
+  ]
+}

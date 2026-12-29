@@ -1,0 +1,705 @@
+{
+  "cluster": "player_configuration_component_base",
+  "description": "source/interfacelib/player_configuration_component_base.cpp (99 functions, 6,648B .text)",
+  "tus": [
+    "src/source/interfacelib/player_configuration_component_base.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/player_configuration_component_base.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_player_configuration_component_base",
+      "symbol": "??0c_player_configuration_component_base@@QAA@PBUs_cui_component_description@@PAVc_cui_object_property_table@@@Z",
+      "rva": "0x84BDAAA8",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "get_player_configuration@c_player_configuration_component_base",
+      "symbol": "?get_player_configuration@c_player_configuration_component_base@@QBAPBUs_player_configuration@@XZ",
+      "rva": "0x84BDAB18",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "set_player_configuration@c_player_configuration_component_base",
+      "symbol": "?set_player_configuration@c_player_configuration_component_base@@QAAXPBUs_player_configuration@@@Z",
+      "rva": "0x84BDAB28",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "get_emblem_info@c_player_configuration_component_base",
+      "symbol": "?get_emblem_info@c_player_configuration_component_base@@QBA?AUs_emblem_info@@XZ",
+      "rva": "0x84BDAB70",
+      "size_bytes": 32,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "set_emblem_info@c_player_configuration_component_base",
+      "symbol": "?set_emblem_info@c_player_configuration_component_base@@QAAXABUs_emblem_info@@@Z",
+      "rva": "0x84BDAB90",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "get_player_xuid@c_player_configuration_component_base",
+      "symbol": "?get_player_xuid@c_player_configuration_component_base@@QBA_KXZ",
+      "rva": "0x84BDABC8",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "set_player_xuid@c_player_configuration_component_base",
+      "symbol": "?set_player_xuid@c_player_configuration_component_base@@QAAX_K@Z",
+      "rva": "0x84BDABD8",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "get_player_team@c_player_configuration_component_base",
+      "symbol": "?get_player_team@c_player_configuration_component_base@@QBA?AV?$c_enum_no_init@W4e_multiplayer_team@@D$0?0$0BA@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84BDABF0",
+      "size_bytes": 32,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "set_player_team@c_player_configuration_component_base",
+      "symbol": "?set_player_team@c_player_configuration_component_base@@QAAXV?$c_enum_no_init@W4e_multiplayer_team@@D$0?0$0BA@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84BDAC10",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "get_player_grade@c_player_configuration_component_base",
+      "symbol": "?get_player_grade@c_player_configuration_component_base@@QBA?AV?$c_enum@W4e_player_grade@@D$0?0$0BF@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84BDAC28",
+      "size_bytes": 32,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "set_player_grade@c_player_configuration_component_base",
+      "symbol": "?set_player_grade@c_player_configuration_component_base@@QAAXV?$c_enum@W4e_player_grade@@D$0?0$0BF@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84BDAC48",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "get_player_sub_grade@c_player_configuration_component_base",
+      "symbol": "?get_player_sub_grade@c_player_configuration_component_base@@QBA?AV?$c_enum@W4e_player_sub_grade@@D$0?0$04Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84BDAC60",
+      "size_bytes": 32,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "set_player_sub_grade@c_player_configuration_component_base",
+      "symbol": "?set_player_sub_grade@c_player_configuration_component_base@@QAAXV?$c_enum@W4e_player_sub_grade@@D$0?0$04Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84BDAC80",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "get_player_experience@c_player_configuration_component_base",
+      "symbol": "?get_player_experience@c_player_configuration_component_base@@QBAJXZ",
+      "rva": "0x84BDAC98",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "set_player_experience@c_player_configuration_component_base",
+      "symbol": "?set_player_experience@c_player_configuration_component_base@@QAAXJ@Z",
+      "rva": "0x84BDACA8",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "get_player_skill@c_player_configuration_component_base",
+      "symbol": "?get_player_skill@c_player_configuration_component_base@@QBAJXZ",
+      "rva": "0x84BDACB8",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "set_player_skill@c_player_configuration_component_base",
+      "symbol": "?set_player_skill@c_player_configuration_component_base@@QAAXJ@Z",
+      "rva": "0x84BDACF8",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "get_player_skill_to_display@c_player_configuration_component_base",
+      "symbol": "?get_player_skill_to_display@c_player_configuration_component_base@@QBAJXZ",
+      "rva": "0x84BDAD10",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "set_player_skill_to_display@c_player_configuration_component_base",
+      "symbol": "?set_player_skill_to_display@c_player_configuration_component_base@@QAAXJ@Z",
+      "rva": "0x84BDAD38",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "get_player_skill_update_weight@c_player_configuration_component_base",
+      "symbol": "?get_player_skill_update_weight@c_player_configuration_component_base@@QBAJXZ",
+      "rva": "0x84BDAD48",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "set_player_skill_update_weight@c_player_configuration_component_base",
+      "symbol": "?set_player_skill_update_weight@c_player_configuration_component_base@@QAAXJ@Z",
+      "rva": "0x84BDAD88",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "is_player_registered_bungienet_user@c_player_configuration_component_base",
+      "symbol": "?is_player_registered_bungienet_user@c_player_configuration_component_base@@QBA_NXZ",
+      "rva": "0x84BDADA0",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "set_player_registered_bungienet_user@c_player_configuration_component_base",
+      "symbol": "?set_player_registered_bungienet_user@c_player_configuration_component_base@@QAAX_N@Z",
+      "rva": "0x84BDADD0",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "is_player_bungie_pro_member@c_player_configuration_component_base",
+      "symbol": "?is_player_bungie_pro_member@c_player_configuration_component_base@@QBA_NXZ",
+      "rva": "0x84BDAE08",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "set_player_bungie_pro_member@c_player_configuration_component_base",
+      "symbol": "?set_player_bungie_pro_member@c_player_configuration_component_base@@QAAX_N@Z",
+      "rva": "0x84BDAE38",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "is_player_bungie_staff@c_player_configuration_component_base",
+      "symbol": "?is_player_bungie_staff@c_player_configuration_component_base@@QBA_NXZ",
+      "rva": "0x84BDAE70",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "set_player_bungie_staff@c_player_configuration_component_base",
+      "symbol": "?set_player_bungie_staff@c_player_configuration_component_base@@QAAX_N@Z",
+      "rva": "0x84BDAEA0",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "get_player_background_bitmap_frame@c_player_configuration_component_base",
+      "symbol": "?get_player_background_bitmap_frame@c_player_configuration_component_base@@QBAJXZ",
+      "rva": "0x84BDAED8",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "get_player_bungienet_user_community0@c_player_configuration_component_base",
+      "symbol": "?get_player_bungienet_user_community0@c_player_configuration_component_base@@QBA_NXZ",
+      "rva": "0x84BDAF08",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "set_player_bungienet_user_community0@c_player_configuration_component_base",
+      "symbol": "?set_player_bungienet_user_community0@c_player_configuration_component_base@@QAAX_N@Z",
+      "rva": "0x84BDAF38",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "get_player_bungienet_user_community1@c_player_configuration_component_base",
+      "symbol": "?get_player_bungienet_user_community1@c_player_configuration_component_base@@QBA_NXZ",
+      "rva": "0x84BDAF70",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "set_player_bungienet_user_community1@c_player_configuration_component_base",
+      "symbol": "?set_player_bungienet_user_community1@c_player_configuration_component_base@@QAAX_N@Z",
+      "rva": "0x84BDAFA0",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "get_player_bungienet_user_community2@c_player_configuration_component_base",
+      "symbol": "?get_player_bungienet_user_community2@c_player_configuration_component_base@@QBA_NXZ",
+      "rva": "0x84BDAFD8",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "set_player_bungienet_user_community2@c_player_configuration_component_base",
+      "symbol": "?set_player_bungienet_user_community2@c_player_configuration_component_base@@QAAX_N@Z",
+      "rva": "0x84BDB008",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "is_live_account@c_player_configuration_component_base",
+      "symbol": "?is_live_account@c_player_configuration_component_base@@QBA_NXZ",
+      "rva": "0x84BDB040",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "is_live_enabled@c_player_configuration_component_base",
+      "symbol": "?is_live_enabled@c_player_configuration_component_base@@QBA_NXZ",
+      "rva": "0x84BDB070",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "is_guest_profile@c_player_configuration_component_base",
+      "symbol": "?is_guest_profile@c_player_configuration_component_base@@QBA_NXZ",
+      "rva": "0x84BDB0A0",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "can_have_file_shares@c_player_configuration_component_base",
+      "symbol": "?can_have_file_shares@c_player_configuration_component_base@@QBA_NXZ",
+      "rva": "0x84BDB108",
+      "size_bytes": 120,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "get_player_model_flag_female@c_player_configuration_component_base",
+      "symbol": "?get_player_model_flag_female@c_player_configuration_component_base@@QBA_NXZ",
+      "rva": "0x84BDB180",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "set_player_model_flag_female@c_player_configuration_component_base",
+      "symbol": "?set_player_model_flag_female@c_player_configuration_component_base@@QAAX_N@Z",
+      "rva": "0x84BDB1B0",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "get_player_model_choice@c_player_configuration_component_base",
+      "symbol": "?get_player_model_choice@c_player_configuration_component_base@@QBA?AV?$c_enum_no_init@W4e_player_model_choice@@D$0A@$01Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84BDB1E8",
+      "size_bytes": 32,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "set_player_model_choice@c_player_configuration_component_base",
+      "symbol": "?set_player_model_choice@c_player_configuration_component_base@@QAAXV?$c_enum_no_init@W4e_player_model_choice@@D$0A@$01Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84BDB208",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "get_player_model_choice_string@c_player_configuration_component_base",
+      "symbol": "?get_player_model_choice_string@c_player_configuration_component_base@@QBA?AVc_cui_string_id@@XZ",
+      "rva": "0x84BDB220",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "get_player_model_spartan_helmet@c_player_configuration_component_base",
+      "symbol": "?get_player_model_spartan_helmet@c_player_configuration_component_base@@QBAJXZ",
+      "rva": "0x84BDB2A8",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "set_player_model_spartan_helmet@c_player_configuration_component_base",
+      "symbol": "?set_player_model_spartan_helmet@c_player_configuration_component_base@@QAAXJ@Z",
+      "rva": "0x84BDB2C0",
+      "size_bytes": 32,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "get_player_model_spartan_left_shoulder@c_player_configuration_component_base",
+      "symbol": "?get_player_model_spartan_left_shoulder@c_player_configuration_component_base@@QBAJXZ",
+      "rva": "0x84BDB2E0",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "set_player_model_spartan_left_shoulder@c_player_configuration_component_base",
+      "symbol": "?set_player_model_spartan_left_shoulder@c_player_configuration_component_base@@QAAXJ@Z",
+      "rva": "0x84BDB2F8",
+      "size_bytes": 32,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "get_player_model_spartan_right_shoulder@c_player_configuration_component_base",
+      "symbol": "?get_player_model_spartan_right_shoulder@c_player_configuration_component_base@@QBAJXZ",
+      "rva": "0x84BDB318",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "set_player_model_spartan_right_shoulder@c_player_configuration_component_base",
+      "symbol": "?set_player_model_spartan_right_shoulder@c_player_configuration_component_base@@QAAXJ@Z",
+      "rva": "0x84BDB330",
+      "size_bytes": 32,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "get_player_model_spartan_chest@c_player_configuration_component_base",
+      "symbol": "?get_player_model_spartan_chest@c_player_configuration_component_base@@QBAJXZ",
+      "rva": "0x84BDB350",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "set_player_model_spartan_chest@c_player_configuration_component_base",
+      "symbol": "?set_player_model_spartan_chest@c_player_configuration_component_base@@QAAXJ@Z",
+      "rva": "0x84BDB368",
+      "size_bytes": 32,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "get_player_model_spartan_wrist@c_player_configuration_component_base",
+      "symbol": "?get_player_model_spartan_wrist@c_player_configuration_component_base@@QBAJXZ",
+      "rva": "0x84BDB388",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "set_player_model_spartan_wrist@c_player_configuration_component_base",
+      "symbol": "?set_player_model_spartan_wrist@c_player_configuration_component_base@@QAAXJ@Z",
+      "rva": "0x84BDB3A0",
+      "size_bytes": 32,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "get_player_model_spartan_utility@c_player_configuration_component_base",
+      "symbol": "?get_player_model_spartan_utility@c_player_configuration_component_base@@QBAJXZ",
+      "rva": "0x84BDB3C0",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "set_player_model_spartan_utility@c_player_configuration_component_base",
+      "symbol": "?set_player_model_spartan_utility@c_player_configuration_component_base@@QAAXJ@Z",
+      "rva": "0x84BDB3D8",
+      "size_bytes": 32,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "get_player_model_elite@c_player_configuration_component_base",
+      "symbol": "?get_player_model_elite@c_player_configuration_component_base@@QBAJXZ",
+      "rva": "0x84BDB3F8",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "set_player_model_elite@c_player_configuration_component_base",
+      "symbol": "?set_player_model_elite@c_player_configuration_component_base@@QAAXJ@Z",
+      "rva": "0x84BDB410",
+      "size_bytes": 32,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "get_player_model_spartan_paint_scheme@c_player_configuration_component_base",
+      "symbol": "?get_player_model_spartan_paint_scheme@c_player_configuration_component_base@@QBAJXZ",
+      "rva": "0x84BDB430",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "set_player_model_spartan_paint_scheme@c_player_configuration_component_base",
+      "symbol": "?set_player_model_spartan_paint_scheme@c_player_configuration_component_base@@QAAXJ@Z",
+      "rva": "0x84BDB448",
+      "size_bytes": 32,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "get_player_model_spartan_armor_effect@c_player_configuration_component_base",
+      "symbol": "?get_player_model_spartan_armor_effect@c_player_configuration_component_base@@QBAJXZ",
+      "rva": "0x84BDB468",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "set_player_model_spartan_armor_effect@c_player_configuration_component_base",
+      "symbol": "?set_player_model_spartan_armor_effect@c_player_configuration_component_base@@QAAXJ@Z",
+      "rva": "0x84BDB480",
+      "size_bytes": 32,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "get_player_model_elite_armor_effect@c_player_configuration_component_base",
+      "symbol": "?get_player_model_elite_armor_effect@c_player_configuration_component_base@@QBAJXZ",
+      "rva": "0x84BDB4A0",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "set_player_model_elite_armor_effect@c_player_configuration_component_base",
+      "symbol": "?set_player_model_elite_armor_effect@c_player_configuration_component_base@@QAAXJ@Z",
+      "rva": "0x84BDB4B8",
+      "size_bytes": 32,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "get_player_model_spartan_firefight_voice@c_player_configuration_component_base",
+      "symbol": "?get_player_model_spartan_firefight_voice@c_player_configuration_component_base@@QBAJXZ",
+      "rva": "0x84BDB4D8",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "set_player_model_spartan_firefight_voice@c_player_configuration_component_base",
+      "symbol": "?set_player_model_spartan_firefight_voice@c_player_configuration_component_base@@QAAXJ@Z",
+      "rva": "0x84BDB4F0",
+      "size_bytes": 32,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "get_player_model_primary_color_index@c_player_configuration_component_base",
+      "symbol": "?get_player_model_primary_color_index@c_player_configuration_component_base@@QBA?AV?$c_enum_no_init@W4e_player_color_index@@D$0?0$0CA@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84BDB510",
+      "size_bytes": 32,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "set_player_model_primary_color_index@c_player_configuration_component_base",
+      "symbol": "?set_player_model_primary_color_index@c_player_configuration_component_base@@QAAXV?$c_enum_no_init@W4e_player_color_index@@D$0?0$0CA@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84BDB530",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "get_player_model_secondary_color_index@c_player_configuration_component_base",
+      "symbol": "?get_player_model_secondary_color_index@c_player_configuration_component_base@@QBA?AV?$c_enum_no_init@W4e_player_color_index@@D$0?0$0CA@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84BDB548",
+      "size_bytes": 32,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "set_player_model_secondary_color_index@c_player_configuration_component_base",
+      "symbol": "?set_player_model_secondary_color_index@c_player_configuration_component_base@@QAAXV?$c_enum_no_init@W4e_player_color_index@@D$0?0$0CA@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84BDB568",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "get_player_model_tertiary_color_index@c_player_configuration_component_base",
+      "symbol": "?get_player_model_tertiary_color_index@c_player_configuration_component_base@@QBA?AV?$c_enum_no_init@W4e_player_color_index@@D$0?0$0CA@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84BDB580",
+      "size_bytes": 32,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "set_player_model_tertiary_color_index@c_player_configuration_component_base",
+      "symbol": "?set_player_model_tertiary_color_index@c_player_configuration_component_base@@QAAXV?$c_enum_no_init@W4e_player_color_index@@D$0?0$0CA@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84BDB5A0",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "get_player_name@c_player_configuration_component_base",
+      "symbol": "?get_player_name@c_player_configuration_component_base@@QBAPB_WXZ",
+      "rva": "0x84BDB5B8",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "set_player_name@c_player_configuration_component_base",
+      "symbol": "?set_player_name@c_player_configuration_component_base@@QAAXPB_W@Z",
+      "rva": "0x84BDB5C8",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "get_player_service_tag@c_player_configuration_component_base",
+      "symbol": "?get_player_service_tag@c_player_configuration_component_base@@QBAPB_WXZ",
+      "rva": "0x84BDB600",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "set_player_service_tag@c_player_configuration_component_base",
+      "symbol": "?set_player_service_tag@c_player_configuration_component_base@@QAAXPB_W@Z",
+      "rva": "0x84BDB610",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "get_mu@c_player_configuration_component_base",
+      "symbol": "?get_mu@c_player_configuration_component_base@@QBAJXZ",
+      "rva": "0x84BDB648",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "set_mu@c_player_configuration_component_base",
+      "symbol": "?set_mu@c_player_configuration_component_base@@QAAXJ@Z",
+      "rva": "0x84BDB690",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "get_sigma@c_player_configuration_component_base",
+      "symbol": "?get_sigma@c_player_configuration_component_base@@QBAJXZ",
+      "rva": "0x84BDB6C0",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "set_sigma@c_player_configuration_component_base",
+      "symbol": "?set_sigma@c_player_configuration_component_base@@QAAXJ@Z",
+      "rva": "0x84BDB708",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "set@?$c_flags_no_init@W4e_bungienet_user_flags",
+      "symbol": "?set@?$c_flags_no_init@W4e_bungienet_user_flags@@G$0BA@Us_default_enum_string_resolver@@@@QAAXW4e_bungienet_user_flags@@_N@Z",
+      "rva": "0x84BDB738",
+      "size_bytes": 216,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x85104CD8",
+      "size_bytes": 160,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x85104D78",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x85104DA8",
+      "size_bytes": 480,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x85104F88",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x85104FA0",
+      "size_bytes": 896,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x85105320",
+      "size_bytes": 304,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x85105450",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x85105468",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x851054D8",
+      "size_bytes": 200,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x851055A0",
+      "size_bytes": 224,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x85105680",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x851056B0",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x851056E0",
+      "size_bytes": 360,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x85105848",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x85105878",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x851058A8",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x851058D8",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x85105908",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x85105938",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/player_configuration_component_base.cpp"
+    }
+  ]
+}

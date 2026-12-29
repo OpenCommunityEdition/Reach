@@ -30,7 +30,6 @@ enum
     k_cui_property_trigger = 0x000E0650,
     k_cui_property_flags_default = 3,
 
-    k_string_id_invalid = -1,
     k_string_id_empty_string = 0,
 };
 

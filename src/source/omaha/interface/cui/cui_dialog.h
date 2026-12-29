@@ -28,8 +28,16 @@ struct s_cui_dialog_result
     long selection_value;
 };
 
+class c_cui_dialog_result :
+    public s_cui_dialog_result
+{
+public:
+    c_cui_dialog_result(void);
+};
+
 struct s_cui_dialog_parameters
 {
+    static unsigned long const k_max_option_count = 4;
     unsigned char m_data_00[0x30];
     long user_data;
     bool (*dialog_result_callback)(c_dialog_result_message const *);
@@ -43,10 +51,17 @@ public:
 
 class c_cui_dialog_pipe : public c_cui_screen_pipe
 {
-    friend class c_cui_dialog_reference;
+public:
+    c_cui_dialog_pipe(void);
+    virtual ~c_cui_dialog_pipe(void);
 
-    // First field of the dialog parameters, at offset 0x08 in the pipe.
-    long m_name;
+    friend class c_cui_dialog_reference;
+    friend class c_dialog_pipe_client_component;
+    friend class c_close_dialog_component;
+
+private:
+    c_cui_dialog_parameters m_parameters;
+    c_cui_dialog_result m_result;
 };
 
 class c_cui_dialog_reference : public c_cui_screen_reference
@@ -69,10 +84,11 @@ private:
 
 extern bool cui_dialog_parameters_load(long dialog_id, s_cui_dialog_parameters * out_parameters);
 extern bool cui_dialog_reference_create(c_cui_dialog_reference * reference, c_cui_update_context * update_context, e_controller_index controller_index, long dialog_name);
+extern long cui_dialog_parameters_get_option_index(s_cui_dialog_parameters const * parameters, long option_name);
+extern c_dialog_result_message cui_dialog_result_make_message(s_cui_dialog_result const * result);
 
 /* ---------- globals */
 
 /* ---------- public code */
 
 #endif // __CUI_DIALOG_H__
-

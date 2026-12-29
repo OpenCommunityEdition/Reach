@@ -1,0 +1,68 @@
+{
+  "cluster": "minidump_provider_common",
+  "description": "source/blamlib/minidump_provider_common.cpp (8 functions, 728B .text)",
+  "tus": [
+    "src/source/blamlib/minidump_provider_common.cpp"
+  ],
+  "headers": [
+    "src/source/blamlib/minidump_provider_common.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_minidump_provider_common",
+      "symbol": "??0c_minidump_provider_common@@QAA@XZ",
+      "rva": "0x836DCC68",
+      "size_bytes": 64,
+      "tu_file": "src/source/blamlib/minidump_provider_common.cpp"
+    },
+    {
+      "name": "merged_836DCCA8",
+      "symbol": "merged_836DCCA8",
+      "rva": "0x836DCCA8",
+      "size_bytes": 72,
+      "tu_file": "src/source/blamlib/minidump_provider_common.cpp"
+    },
+    {
+      "name": "0c_minidump_provider_interface",
+      "symbol": "??0c_minidump_provider_interface@@QAA@XZ",
+      "rva": "0x836DCCF0",
+      "size_bytes": 32,
+      "tu_file": "src/source/blamlib/minidump_provider_common.cpp"
+    },
+    {
+      "name": "get_minidump_header@c_minidump_provider_common",
+      "symbol": "?get_minidump_header@c_minidump_provider_common@@UAAXPAU_MINIDUMP_HEADER@@K@Z",
+      "rva": "0x836DCD10",
+      "size_bytes": 160,
+      "tu_file": "src/source/blamlib/minidump_provider_common.cpp"
+    },
+    {
+      "name": "get_misc_information@c_minidump_provider_common",
+      "symbol": "?get_misc_information@c_minidump_provider_common@@UAAXPAU_MINIDUMP_MISC_INFO@@@Z",
+      "rva": "0x836DCDB0",
+      "size_bytes": 104,
+      "tu_file": "src/source/blamlib/minidump_provider_common.cpp"
+    },
+    {
+      "name": "get_system_information@c_minidump_provider_common",
+      "symbol": "?get_system_information@c_minidump_provider_common@@UAAXPAU_MINIDUMP_SYSTEM_INFO@@@Z",
+      "rva": "0x836DCE18",
+      "size_bytes": 184,
+      "tu_file": "src/source/blamlib/minidump_provider_common.cpp"
+    },
+    {
+      "name": "get_system_version_string@c_minidump_provider_common",
+      "symbol": "?get_system_version_string@c_minidump_provider_common@@UAAXPADK@Z",
+      "rva": "0x836DCED0",
+      "size_bytes": 72,
+      "tu_file": "src/source/blamlib/minidump_provider_common.cpp"
+    },
+    {
+      "name": "time",
+      "symbol": "time",
+      "rva": "0x836DCF18",
+      "size_bytes": 40,
+      "tu_file": "src/source/blamlib/minidump_provider_common.cpp"
+    }
+  ]
+}

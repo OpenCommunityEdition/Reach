@@ -20,6 +20,8 @@ enum e_purchase_category
 
 /* ---------- definitions */
 
+struct s_player_configuration;
+
 struct s_purchasable_item_handle
 {
     c_enum<e_purchase_category, char, _purchase_category_none, k_purchase_category_count> category;
@@ -45,8 +47,20 @@ struct s_purchasable_family_handle
 /* ---------- prototypes */
 
 extern bool cookie_purchase_item_is_visible(e_controller_index controller_index, s_purchasable_item_handle item_handle);
+extern bool cookie_purchase_item_is_owned(e_controller_index controller_index, s_purchasable_item_handle item_handle);
+extern bool cookie_purchase_item_is_purchasable(e_controller_index controller_index, s_purchasable_item_handle item_handle);
+extern bool cookie_purchase_item_is_purchasable_prerequisites(e_controller_index controller_index, s_purchasable_item_handle item_handle);
 extern bool cookie_purchase_item_is_purchasable_prerequisites(e_controller_index controller_index, long item_absolute_index);
+extern bool cookie_purchase_item_is_purchasable_lsp(e_controller_index controller_index, s_purchasable_item_handle item_handle);
 extern bool cookie_purchase_item_is_purchasable_lsp(e_controller_index controller_index, long item_absolute_index);
+extern bool cookie_purchase_item_buy(e_controller_index controller_index, s_purchasable_item_handle item_handle);
+extern void cookie_purchase_item_set_player_appearance(s_purchasable_item_handle item_handle, s_player_configuration * out_player_configuration);
+extern void cookie_purchase_item_set_player_appearance(e_controller_index controller_index, s_purchasable_item_handle item_handle, bool save);
+extern bool cookie_purchase_item_is_worn(s_purchasable_item_handle item_handle, s_player_configuration * player_configuration);
+extern s_cookie_purchase_definition const * cookie_purchase_item_get_definition(s_purchasable_item_handle item_handle);
+extern bool cookie_purchase_item_get_purchasable_prerequisite_grades_error(e_controller_index controller_index, s_purchasable_item_handle item_handle, long * out_grade_error, long * out_sub_grade_error);
+extern bool cookie_purchase_item_get_purchasable_prerequisite_items_error(e_controller_index controller_index, s_purchasable_item_handle item_handle, long * out_item_error, long * out_item_name_error);
+extern bool cookie_purchase_item_get_purchasable_prerequisite_unlockables_error(e_controller_index controller_index, s_purchasable_item_handle item_handle, long * out_unlockables_error);
 extern void cookie_purchase_item_get_minimum_purchasable_grade_and_subgrade(s_cookie_purchase_definition const * definition, e_player_grade * out_minimum_grade, e_player_sub_grade * out_minimum_sub_grade);
 extern unsigned char cookie_purchase_calculate_percent_owned(e_controller_index controller_index);
 extern long cookie_purchase_get_absolute_index_for_emblem_index(c_enum<e_purchase_category, char, _purchase_category_none, k_purchase_category_count> category, long emblem_index);

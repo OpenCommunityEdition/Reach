@@ -7,6 +7,7 @@
 #include <xtl.h>
 #include <d3d9.h>
 #include "baselib/synchronized_value_windows.h"
+#include "core/corelib/cseries/cseries_asserts.h"
 #include "omaha/rasterizer/rasterizer_textures.h"
 #include "omaha/saved_games/content/content.h"
 #include "omaha/tag_files/files.h"
@@ -50,6 +51,8 @@ private:
 
 class __declspec(align(8)) c_custom_bitmap_source
 {
+    friend class c_user_image_widget;
+
 public:
     c_custom_bitmap_source(void);
     c_custom_bitmap_source(s_file_reference const & file_reference);
@@ -79,6 +82,13 @@ private:
         unsigned __int64 m_file_id;
         s_static_string<256> m_url;
     };
+
+public:
+    c_custom_bitmap_source(e_type type) :
+        m_type(type)
+    {
+        assert_decomp(m_type == _type_user_image, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/custom_bitmaps/custom_bitmap_manager.h", 156);
+    }
 };
 
 class __declspec(align(8)) c_custom_bitmap_key
@@ -157,6 +167,7 @@ public:
 
     c_custom_bitmap_ptr(void);
     c_custom_bitmap_ptr(c_custom_bitmap * custom_bitmap);
+    c_custom_bitmap_ptr(c_custom_bitmap_ptr const & other);
     ~c_custom_bitmap_ptr(void);
     c_custom_bitmap_ptr & operator=(c_custom_bitmap_ptr const & other);
     c_custom_bitmap * get(void) const;
@@ -189,5 +200,23 @@ extern bool operator!=(c_custom_bitmap_ptr const & lhs, c_custom_bitmap_ptr cons
 /* ---------- globals */
 
 /* ---------- public code */
+
+
+inline c_custom_bitmap_size::c_custom_bitmap_size(unsigned int width, unsigned int height) :
+    m_width(width),
+    m_height(height)
+{
+}
+
+inline c_custom_bitmap_key::c_custom_bitmap_key(c_custom_bitmap_source const & source, c_custom_bitmap_size const & size) :
+    m_source(source),
+    m_size(size)
+{
+}
+
+inline c_custom_bitmap * custom_bitmap_allocate(c_custom_bitmap_key const & key)
+{
+    return custom_bitmap_allocate(key, key.get_size());
+}
 
 #endif // __CUSTOM_BITMAP_MANAGER_H__

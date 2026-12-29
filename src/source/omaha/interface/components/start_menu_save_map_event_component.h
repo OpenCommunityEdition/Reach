@@ -4,9 +4,58 @@
 
 /* ---------- headers */
 
+#include "core\corelib\cseries\cseries_asserts.h"
+#include "omaha\interface\async\async_helpers.h"
+#include "omaha\interface\components\event_handler_component.h"
+#include "omaha\interface\components\input_event_component.h"
+#include "omaha\interface\cui\cui_dialog.h"
+#include "omaha\interface\cui\cui_in_progress.h"
+#include "omaha\interface\user_interface_internal.h"
+#include "omaha\saved_games\saved_game_file_tasks.h"
+#include "omaha\scenario\scenario_map_variant_blf.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
+
+#pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+#undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/components/start_menu_save_map_event_component.h"
+
+class c_start_menu_save_map_event_component :
+    public c_event_handler_component
+{
+public:
+    c_start_menu_save_map_event_component(void);
+    c_start_menu_save_map_event_component(c_start_menu_save_map_event_component const & other);
+    virtual ~c_start_menu_save_map_event_component(void);
+
+    bool get_result_event_component(c_input_event_component ** out_result_event_component) const
+    {
+        assert_tag_debug_untracked_jul_11_2011(63, out_result_event_component);
+        return m_result_event_component.get_event_name() != k_string_id_invalid
+            && ((*out_result_event_component = const_cast<c_input_event_component *>(&m_result_event_component)), true);
+    }
+
+protected:
+    virtual void do_update(c_cui_update_context * update_context);
+    virtual void do_handle_event(c_cui_update_context * update_context, c_event_component * event);
+
+private:
+    void save(c_cui_update_context * update_context, c_cui_input_event const & input_event);
+
+    c_cui_dialog_reference m_confirm_dialog_reference; // 0x54
+    s_owned_content_item m_owned_content_item; // 0x5C
+    s_content_item_platform_handle m_platform_handle; // 0x198
+    s_blffile_map_variant m_blf_file; // 0x2CC
+    c_synchronized_int32 m_cancel; // 0x75F8
+    __declspec(align(8)) c_typed_opaque_data<c_content_open_close_item_async<c_saved_game_file_save_buffer_to_content_item_async>, 3616, 8> m_task; // 0x7600
+    __declspec(align(8)) c_async_task<e_async_pending_bool> m_async_task; // 0x8428
+    c_cui_in_progress_reference m_in_progress_reference; // 0x8438
+    c_input_event_component m_result_event_component; // 0x8440
+};
+
+#pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
 
 /* ---------- prototypes */
 

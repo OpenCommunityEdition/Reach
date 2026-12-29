@@ -1,0 +1,601 @@
+{
+  "cluster": "pgcr_campaign_player_list_data_component",
+  "description": "source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp (84 functions, 9,808B .text)",
+  "tus": [
+    "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/game/campaign_metagame.h",
+    "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_pgcr_campaign_player_list_data_component",
+      "symbol": "??0c_pgcr_campaign_player_list_data_component@@QAA@XZ",
+      "rva": "0x84B26DE8",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "merged_84B26E78",
+      "symbol": "merged_84B26E78",
+      "rva": "0x84B26E78",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "0?$s_static_array@V?$c_static_wchar_string@$0EAA",
+      "symbol": "??0?$s_static_array@V?$c_static_wchar_string@$0EAA@@@$0FC@@@QAA@XZ",
+      "rva": "0x84B26EC0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "1c_pgcr_campaign_player_list_data_component",
+      "symbol": "??1c_pgcr_campaign_player_list_data_component@@UAA@XZ",
+      "rva": "0x84B26F00",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "do_update@c_pgcr_campaign_player_list_data_component",
+      "symbol": "?do_update@c_pgcr_campaign_player_list_data_component@@MAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x84B26F28",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "update_items@c_pgcr_campaign_player_list_data_component",
+      "symbol": "?update_items@c_pgcr_campaign_player_list_data_component@@AAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x84B26F78",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "clear_items@c_pgcr_campaign_player_list_data_component",
+      "symbol": "?clear_items@c_pgcr_campaign_player_list_data_component@@AAAXXZ",
+      "rva": "0x84B27060",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "get_metagame",
+      "symbol": "?get_metagame@@YAPBUs_campaign_metagame_runtime_globals@@XZ",
+      "rva": "0x84B27080",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "get_metagame_state",
+      "symbol": "?get_metagame_state@@YAPBUs_metagame_state@@PBUs_campaign_metagame_runtime_globals@@J@Z",
+      "rva": "0x84B270A0",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "player_identifier_to_player_index",
+      "symbol": "?player_identifier_to_player_index@@YAJPBUs_player_identifier@@@Z",
+      "rva": "0x84B27138",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "add_item@c_pgcr_campaign_player_list_data_component",
+      "symbol": "?add_item@c_pgcr_campaign_player_list_data_component@@AAAXJ@Z",
+      "rva": "0x84B271C8",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "get_player_configuration@c_pgcr_campaign_player_list_data_component",
+      "symbol": "?get_player_configuration@c_pgcr_campaign_player_list_data_component@@QBAPBUs_player_configuration@@J@Z",
+      "rva": "0x84B27278",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "get_metagame_state",
+      "symbol": "?get_metagame_state@@YAPBUs_metagame_state@@J@Z",
+      "rva": "0x84B27340",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "get_player_identifier@c_pgcr_campaign_player_list_data_component",
+      "symbol": "?get_player_identifier@c_pgcr_campaign_player_list_data_component@@QBA_NJPAUs_player_identifier@@@Z",
+      "rva": "0x84B27378",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "get_campaign_score@c_pgcr_campaign_player_list_data_component",
+      "symbol": "?get_campaign_score@c_pgcr_campaign_player_list_data_component@@QBAJJ@Z",
+      "rva": "0x84B27450",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "get_campaign_deaths@c_pgcr_campaign_player_list_data_component",
+      "symbol": "?get_campaign_deaths@c_pgcr_campaign_player_list_data_component@@QBAJJ@Z",
+      "rva": "0x84B274C8",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "get_metagame_state_secondary",
+      "symbol": "?get_metagame_state_secondary@@YAPBUs_metagame_state_secondary@@J@Z",
+      "rva": "0x84B27540",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "get_metagame_secondary",
+      "symbol": "?get_metagame_secondary@@YAPBUs_campaign_metagame_runtime_globals_secondary@@XZ",
+      "rva": "0x84B27578",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "get_metagame_state_secondary",
+      "symbol": "?get_metagame_state_secondary@@YAPBUs_metagame_state_secondary@@PBUs_campaign_metagame_runtime_globals_secondary@@J@Z",
+      "rva": "0x84B27598",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "get_campaign_betrayals@c_pgcr_campaign_player_list_data_component",
+      "symbol": "?get_campaign_betrayals@c_pgcr_campaign_player_list_data_component@@QBAJJ@Z",
+      "rva": "0x84B27630",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "get_campaign_friendlyfire@c_pgcr_campaign_player_list_data_component",
+      "symbol": "?get_campaign_friendlyfire@c_pgcr_campaign_player_list_data_component@@QBAJJ@Z",
+      "rva": "0x84B276A8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "get_campaign_kills@c_pgcr_campaign_player_list_data_component",
+      "symbol": "?get_campaign_kills@c_pgcr_campaign_player_list_data_component@@QBAJJ@Z",
+      "rva": "0x84B276E8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "get_campaign_infantry@c_pgcr_campaign_player_list_data_component",
+      "symbol": "?get_campaign_infantry@c_pgcr_campaign_player_list_data_component@@QBAJJ@Z",
+      "rva": "0x84B27728",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "get_campaign_leader@c_pgcr_campaign_player_list_data_component",
+      "symbol": "?get_campaign_leader@c_pgcr_campaign_player_list_data_component@@QBAJJ@Z",
+      "rva": "0x84B27768",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "get_campaign_hero@c_pgcr_campaign_player_list_data_component",
+      "symbol": "?get_campaign_hero@c_pgcr_campaign_player_list_data_component@@QBAJJ@Z",
+      "rva": "0x84B277A8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "get_campaign_specialist@c_pgcr_campaign_player_list_data_component",
+      "symbol": "?get_campaign_specialist@c_pgcr_campaign_player_list_data_component@@QBAJJ@Z",
+      "rva": "0x84B277E8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "get_campaign_light@c_pgcr_campaign_player_list_data_component",
+      "symbol": "?get_campaign_light@c_pgcr_campaign_player_list_data_component@@QBAJJ@Z",
+      "rva": "0x84B27828",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "get_campaign_standard@c_pgcr_campaign_player_list_data_component",
+      "symbol": "?get_campaign_standard@c_pgcr_campaign_player_list_data_component@@QBAJJ@Z",
+      "rva": "0x84B27868",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "get_campaign_heavy@c_pgcr_campaign_player_list_data_component",
+      "symbol": "?get_campaign_heavy@c_pgcr_campaign_player_list_data_component@@QBAJJ@Z",
+      "rva": "0x84B278A8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "get_campaign_giant@c_pgcr_campaign_player_list_data_component",
+      "symbol": "?get_campaign_giant@c_pgcr_campaign_player_list_data_component@@QBAJJ@Z",
+      "rva": "0x84B278E8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "get_campaign_medals@c_pgcr_campaign_player_list_data_component",
+      "symbol": "?get_campaign_medals@c_pgcr_campaign_player_list_data_component@@QBAJJ@Z",
+      "rva": "0x84B27928",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "get_campaign_style@c_pgcr_campaign_player_list_data_component",
+      "symbol": "?get_campaign_style@c_pgcr_campaign_player_list_data_component@@QBAJJ@Z",
+      "rva": "0x84B27968",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "get_campaign_kill_percent@c_pgcr_campaign_player_list_data_component",
+      "symbol": "?get_campaign_kill_percent@c_pgcr_campaign_player_list_data_component@@QBAJJ@Z",
+      "rva": "0x84B279A8",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "get_campaign_points@c_pgcr_campaign_player_list_data_component",
+      "symbol": "?get_campaign_points@c_pgcr_campaign_player_list_data_component@@QBAJJ@Z",
+      "rva": "0x84B27A20",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "get_count@?$s_static_array@Us_metagame_state_secondary",
+      "symbol": "?get_count@?$s_static_array@Us_metagame_state_secondary@@$03@@SAJXZ",
+      "rva": "0x84B27A98",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "get_count@?$s_static_array@J$0FC",
+      "symbol": "?get_count@?$s_static_array@J$0FC@@@SAJXZ",
+      "rva": "0x84B27AA0",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_pgcr_campaign_player_list_data_component",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_pgcr_campaign_player_list_data_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84B27AA8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_pgcr_campaign_player_list_data_component",
+      "symbol": "??$cui_component_create@Vc_pgcr_campaign_player_list_data_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84B27AB8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_component_clone@Vc_pgcr_campaign_player_list_data_component",
+      "symbol": "??$cui_component_clone@Vc_pgcr_campaign_player_list_data_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84B27B20",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_pgcr_campaign_player_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_pgcr_campaign_player_list_data_component@@J$1?get_item_count@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B27B90",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "get_item_count@c_pgcr_campaign_player_list_data_component",
+      "symbol": "?get_item_count@c_pgcr_campaign_player_list_data_component@@QBAJXZ",
+      "rva": "0x84B27BD8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_object_component_get_property_element_count@Vc_pgcr_campaign_player_list_data_component",
+      "symbol": "??$cui_object_component_get_property_element_count@Vc_pgcr_campaign_player_list_data_component@@$1?get_item_count@1@QBAJXZ@@YAJPBX@Z",
+      "rva": "0x84B27BF0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_pgcr_campaign_player_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_pgcr_campaign_player_list_data_component@@PBUs_player_configuration@@$1?get_item_count@1@QBAJXZ$1?get_player_configuration@1@QBAPBU2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B27C20",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_array_property_element_by_out_pointer@Vc_pgcr_campaign_player_list_data_component",
+      "symbol": "??$cui_try_get_array_property_element_by_out_pointer@Vc_pgcr_campaign_player_list_data_component@@Us_player_identifier@@$1?get_item_count@1@QBAJXZ$1?get_player_identifier@1@QBA_NJPAU2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B27CA8",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_pgcr_campaign_player_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_pgcr_campaign_player_list_data_component@@J$1?get_item_count@1@QBAJXZ$1?get_campaign_score@1@QBAJJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B27D40",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_pgcr_campaign_player_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_pgcr_campaign_player_list_data_component@@J$1?get_item_count@1@QBAJXZ$1?get_campaign_deaths@1@QBAJJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B27DC8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_pgcr_campaign_player_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_pgcr_campaign_player_list_data_component@@J$1?get_item_count@1@QBAJXZ$1?get_campaign_betrayals@1@QBAJJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B27E50",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_pgcr_campaign_player_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_pgcr_campaign_player_list_data_component@@J$1?get_item_count@1@QBAJXZ$1?get_campaign_friendlyfire@1@QBAJJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B27ED8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_pgcr_campaign_player_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_pgcr_campaign_player_list_data_component@@J$1?get_item_count@1@QBAJXZ$1?get_campaign_kills@1@QBAJJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B27F60",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_pgcr_campaign_player_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_pgcr_campaign_player_list_data_component@@J$1?get_item_count@1@QBAJXZ$1?get_campaign_infantry@1@QBAJJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B27FE8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_pgcr_campaign_player_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_pgcr_campaign_player_list_data_component@@J$1?get_item_count@1@QBAJXZ$1?get_campaign_leader@1@QBAJJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B28070",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_pgcr_campaign_player_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_pgcr_campaign_player_list_data_component@@J$1?get_item_count@1@QBAJXZ$1?get_campaign_hero@1@QBAJJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B280F8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_pgcr_campaign_player_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_pgcr_campaign_player_list_data_component@@J$1?get_item_count@1@QBAJXZ$1?get_campaign_specialist@1@QBAJJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B28180",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_pgcr_campaign_player_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_pgcr_campaign_player_list_data_component@@J$1?get_item_count@1@QBAJXZ$1?get_campaign_light@1@QBAJJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B28208",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_pgcr_campaign_player_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_pgcr_campaign_player_list_data_component@@J$1?get_item_count@1@QBAJXZ$1?get_campaign_standard@1@QBAJJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B28290",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_pgcr_campaign_player_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_pgcr_campaign_player_list_data_component@@J$1?get_item_count@1@QBAJXZ$1?get_campaign_heavy@1@QBAJJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B28318",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_pgcr_campaign_player_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_pgcr_campaign_player_list_data_component@@J$1?get_item_count@1@QBAJXZ$1?get_campaign_giant@1@QBAJJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B283A0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_pgcr_campaign_player_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_pgcr_campaign_player_list_data_component@@J$1?get_item_count@1@QBAJXZ$1?get_campaign_medals@1@QBAJJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B28428",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_pgcr_campaign_player_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_pgcr_campaign_player_list_data_component@@J$1?get_item_count@1@QBAJXZ$1?get_campaign_style@1@QBAJJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B284B0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_pgcr_campaign_player_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_pgcr_campaign_player_list_data_component@@J$1?get_item_count@1@QBAJXZ$1?get_campaign_kill_percent@1@QBAJJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B28538",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_pgcr_campaign_player_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_pgcr_campaign_player_list_data_component@@J$1?get_item_count@1@QBAJXZ$1?get_campaign_points@1@QBAJJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B285C0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@J$0FC",
+      "symbol": "??$?AJ@?$s_static_array@J$0FC@@@QAAAAJJ@Z",
+      "rva": "0x84B28648",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@J$0FC",
+      "symbol": "??$?AJ@?$s_static_array@J$0FC@@@QBAABJJ@Z",
+      "rva": "0x84B286D0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "0c_pgcr_campaign_player_list_data_component",
+      "symbol": "??0c_pgcr_campaign_player_list_data_component@@QAA@ABV0@@Z",
+      "rva": "0x84B28758",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "$valid@J@?$s_static_array@J$0FC",
+      "symbol": "??$valid@J@?$s_static_array@J$0FC@@@SA_NJ@Z",
+      "rva": "0x84B28810",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x850B41E0",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x850B4280",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x850B42B0",
+      "size_bytes": 480,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x850B4490",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x850B44A8",
+      "size_bytes": 896,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x850B4828",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x850B4958",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x850B4970",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x850B49E0",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x850B4AA8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x850B4AD8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x850B4B08",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x850B4C70",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x850B4CA0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x850B4CD0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x850B4D00",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x850B4D30",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x850B4D60",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_pgcr_campaign_player_list_data_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_pgcr_campaign_player_list_data_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x850B4D90",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/pgcr_campaign_player_list_data_component.cpp"
+    }
+  ]
+}

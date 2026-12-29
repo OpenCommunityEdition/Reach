@@ -65,6 +65,20 @@ inline void c_game_variant_component::set_owned_content_item(s_owned_content_ite
     m_owned_content_item = item;
 }
 
+inline s_owned_content_item const & c_game_variant_component::get_owned_content_item(void) const
+{
+    return m_owned_content_item;
+}
+
+inline bool cui_property_value_get(s_cui_property_value const * property_value, c_game_variant_component ** out_game_variant_component)
+{
+    assert_decomp(property_value, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/components/game_variant_component.h", 47);
+    assert_decomp(property_value->type == _cui_property_type_component_ptr, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/components/game_variant_component.h", 48);
+    assert_decomp(out_game_variant_component, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/components/game_variant_component.h", 49);
+    *out_game_variant_component = cui_dynamic_cast<c_game_variant_component *>(property_value->component_ptr_value);
+    return true;
+}
+
 inline void cui_property_value_set(s_cui_property_value * property_value, c_game_variant_component * value)
 {
     assert_decomp(property_value, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/components/game_variant_component.h", 59);

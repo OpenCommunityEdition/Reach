@@ -28,6 +28,7 @@ extern void managed_session_game_start(long managed_session_index);
 extern void managed_session_game_end(long managed_session_index);
 extern bool managed_session_get_nonce(long managed_session_index, unsigned __int64 * nonce_out);
 extern bool managed_session_get_handle(long managed_session_index, void ** session_handle);
+extern bool managed_session_handle_valid(void * session_handle);
 
 extern void online_session_manager_initialize(void);
 extern void online_session_manager_dispose(void);

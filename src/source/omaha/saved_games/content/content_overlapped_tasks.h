@@ -32,18 +32,24 @@ static e_content_origin const _content_origin_cross_title = _content_origin_down
 
 /* ---------- definitions */
 
+#ifndef __CONTENT_ITEM_DATA_COMPONENT_BASE_H__
 struct s_content_enumeration_result
 {
     s_content_item_platform_handle platform_handle; // 0x000 (308B, aligned to 4)
     unsigned char m_reserved_134[4];                // 0x134
     s_content_item_mini_metadata mini_metadata;     // 0x138 (48B)
 };
+#endif
 
+#ifndef __USER_INTERFACE_INTERNAL_H__
 struct s_content_cross_title_enumeration_result
 {
+    s_content_cross_title_enumeration_result(void);
+
     s_content_item_platform_handle platform_handle; // 0x000 (308B)
     unsigned long title_id;                         // 0x134 (4B)
 };
+#endif
 
 class c_content_overlapped_task_callback_interface
 {

@@ -97,6 +97,25 @@ bool cui_active_animation_compare_sort(
 
 /* ---------- public code */
 
+inline c_cui_active_animation::c_cui_active_animation(void) :
+    m_name(-1),
+    m_definition(0),
+    m_start_milliseconds(0),
+    m_flags(FLAG(_flag_finished) | FLAG(_flag_looping))
+{
+}
+
+inline c_cui_active_animation_collection::c_cui_active_animation_collection(void) :
+    m_elements(),
+    m_size(0)
+{
+}
+
+inline class c_cui_active_animation const * c_cui_active_animation_collection::end(void) const
+{
+    return &m_elements[m_size];
+}
+
 inline void c_cui_active_animation::set_name(long name)
 {
     m_name = name;

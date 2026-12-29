@@ -2,7 +2,46 @@
 
 #include "omaha\interface\components\forge_pipe_component.h"
 
+#include "interfacelib\cui_global_enum_tables.h"
+#include "omaha\cseries\cseries.h"
+#include "omaha\game\game_engine_sandbox.h"
+#include "omaha\game\player_mapping.h"
+#include "omaha\interface\components\input_event_component.h"
+#include "omaha\interface\cui\cui_component_description.h"
+#include "omaha\interface\cui\cui_input_event.h"
+#include "omaha\interface\cui\cui_update_context.h"
+#include "omaha\interface\cui\properties\cui_bool_property.h"
+#include "omaha\interface\cui\properties\cui_long_property.h"
+#include "omaha\interface\user_interface_forge_state.h"
+#include "omaha\interface\user_interface_memory.h"
+#include "omaha\networking\session\network_session_parameter_types.h"
+#include "omaha\objects\objects.h"
+#include "omaha\scenario\scenario_map_variant.h"
+
+#define k_forge_pipe_component_file "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface\\components\\forge_pipe_component.cpp"
+
 /* ---------- constants */
+
+enum
+{
+    k_forge_pipe_component_type_name = 0x0010007D,
+    k_forge_pipe_component_category = 13,
+    k_string_id_forge_menu_create = 0x000204BA,
+    k_string_id_forge_menu_object_properties = 0x000204BB,
+    k_string_id_forge_menu_tools = 0x000204BC,
+    k_string_id_forge_menu_object_palettes = 0x000204BD,
+    k_string_id_forge_menu_object_entries = 0x000204BE,
+    k_string_id_forge_menu_object_variants = 0x000204BF,
+    k_string_id_forge_menu_object_properties_root = 0x000204C8,
+    k_string_id_forge_menu_tools_root = 0x000204FD,
+    k_string_id_forge_menu_object_properties_advanced = 0x00020506,
+    k_string_id_forge_menu_position_edit = 0x00020508,
+    k_string_id_forge_object_none = 0x00000138,
+    k_string_id_forge_context_changed_event = 900,
+    k_string_id_driving_controller_index = 0x000E01F0,
+    k_string_id_is_tools_menu = 0x000E031A,
+    k_cui_property_flags_read_write = 3,
+};
 
 /* ---------- definitions */
 
@@ -10,656 +49,820 @@
 
 /* ---------- globals */
 
+s_cui_component_description const c_cui_class_component_description<c_forge_pipe_component>::g_instance =
+{
+    const_cast<s_cui_component_description *>(c_cui_class_component_description<c_screen_pipe_component>::get()),
+    k_forge_pipe_component_type_name,
+    k_forge_pipe_component_category,
+    cui_component_create<c_forge_pipe_component>,
+    cui_component_clone<c_forge_pipe_component>,
+    cui_component_destroy,
+};
+
+static c_cui_long_property_enum_table::s_entry const g_forge_menu_type_enum_entries[] =
+{
+    { c_forge_pipe::_forge_menu_type_create, k_string_id_forge_menu_create },
+    { c_forge_pipe::_forge_menu_type_object_properties, k_string_id_forge_menu_object_properties },
+    { c_forge_pipe::_forge_menu_type_tools, k_string_id_forge_menu_tools },
+};
+
+c_cui_long_property_enum_table g_forge_menu_type_enum_table(
+    g_forge_menu_type_enum_entries,
+    sizeof(g_forge_menu_type_enum_entries) / sizeof(g_forge_menu_type_enum_entries[0]));
+
+static s_cui_object_property_table_entry g_forge_pipe_component_properties[] =
+{
+    {
+        {
+            k_string_id_driving_controller_index,
+            _cui_property_type_long,
+            k_cui_property_flags_read_write,
+            &g_controller_index_enum_table,
+        },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_forge_pipe_component,
+            c_enum<e_controller_index, short, k_no_controller, k_any_controller>,
+            &c_forge_pipe_component::get_driving_controller_index>,
+        cui_set_scalar_property_by_value<
+            c_forge_pipe_component,
+            c_enum<e_controller_index, short, k_no_controller, k_any_controller>,
+            &c_forge_pipe_component::set_driving_controller_index>,
+    },
+    {
+        {
+            k_string_id_is_tools_menu,
+            _cui_property_type_bool,
+            k_cui_property_flags_read_write,
+            0,
+        },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_forge_pipe_component,
+            bool,
+            &c_forge_pipe_component::get_is_tools_menu>,
+        cui_set_scalar_property_by_value<
+            c_forge_pipe_component,
+            bool,
+            &c_forge_pipe_component::set_is_tools_menu>,
+    },
+};
+
+c_cui_object_property_table c_cui_class_property_table<c_forge_pipe_component>::g_instance(
+    c_cui_class_property_table<c_screen_pipe_component>::get_instance(),
+    g_forge_pipe_component_properties,
+    sizeof(g_forge_pipe_component_properties) / sizeof(g_forge_pipe_component_properties[0]));
+
 /* ---------- public code */
+
+c_forge_pipe::c_forge_pipe(void) :
+    c_cui_screen_pipe(),
+    m_driving_controller_index(k_no_controller),
+    m_last_update_milliseconds(static_cast<unsigned long>(NONE)),
+    m_player_index(NONE),
+    m_object_index(NONE),
+    m_is_in_edit_mode(false),
+    m_is_holding_item(false),
+    m_is_highlighting_item(false),
+    m_menu_type(k_forge_menu_type_count),
+    m_current_stack_index(NONE),
+    m_pending_close_event(0),
+    m_menu_object_palettes(k_string_id_forge_menu_object_palettes, &m_menu_object_entries),
+    m_menu_object_entries(k_string_id_forge_menu_object_entries, &m_menu_object_variants),
+    m_menu_object_variants(k_string_id_forge_menu_object_variants),
+    m_menu_object_properties(k_string_id_forge_menu_object_properties_root, &m_menu_object_properties_advanced),
+    m_menu_object_properties_advanced(k_string_id_forge_menu_object_properties_advanced),
+    m_menu_tools(k_string_id_forge_menu_tools_root, &m_menu_position_edit),
+    m_menu_position_edit(k_string_id_forge_menu_position_edit),
+    m_is_tools_menu(false)
+{
+    m_root_menus[_forge_menu_type_create] = &m_menu_object_palettes;
+    m_root_menus[_forge_menu_type_object_properties] = &m_menu_object_properties;
+    m_root_menus[_forge_menu_type_tools] = &m_menu_tools;
+}
+
+c_forge_menu_object_variants::c_forge_menu_object_variants(long menu_name) :
+    c_forge_menu_fixed_size_base<32>(menu_name),
+    m_player_index(NONE),
+    m_palette_index(NONE),
+    m_entry_index(NONE)
+{
+    m_owns_items = true;
+}
+
+c_forge_menu_object_entries::c_forge_menu_object_entries(long menu_name, c_forge_menu_object_variants * variants_menu) :
+    c_forge_menu_fixed_size_base<256>(menu_name),
+    m_variants_menu(variants_menu),
+    m_player_index(NONE),
+    m_palette_index(NONE)
+{
+    m_owns_items = true;
+}
+
+c_forge_menu_object_palettes::c_forge_menu_object_palettes(long menu_name, c_forge_menu_object_entries * entries_menu) :
+    c_forge_menu_fixed_size_base<16>(menu_name),
+    m_entries_menu(entries_menu),
+    m_player_index(NONE)
+{
+    m_owns_items = true;
+}
+
+c_forge_pipe::~c_forge_pipe(void)
+{
+    if (m_pending_close_event != 0)
+    {
+        ui_track_delete(m_pending_close_event);
+        m_pending_close_event = 0;
+    }
+}
+
+void c_forge_pipe::update(c_cui_component const * component, c_cui_update_context * update_context)
+{
+    unsigned long current_milliseconds = update_context->get_milliseconds();
+    if (m_last_update_milliseconds == NONE)
+    {
+        m_last_update_milliseconds = current_milliseconds - 1;
+    }
+    if (m_last_update_milliseconds != current_milliseconds)
+    {
+        update_frame(component, update_context);
+        m_last_update_milliseconds = current_milliseconds;
+    }
+}
+
+void c_forge_pipe::update_frame(c_cui_component const * component, c_cui_update_context * update_context)
+{
+    if (m_pending_close_event != 0)
+    {
+        ui_track_delete(m_pending_close_event);
+        m_pending_close_event = 0;
+    }
+
+    if (VALID_CONTROLLER(m_driving_controller_index))
+    {
+        long player_index = player_mapping_get_player_by_input_controller(m_driving_controller_index);
+        bool is_in_edit_mode = (player_index != NONE) ? game_engine_is_player_in_edit_mode(player_index, 0, 0) : false;
+        long object_index = (player_index != NONE) ? game_engine_sandbox_get_target_object_index_for_player(player_index) : NONE;
+        m_is_holding_item = (player_index != NONE) ? game_engine_sandbox_is_player_editing_object(player_index) : false;
+        m_is_highlighting_item = (object_index != NONE);
+
+        if (m_player_index != player_index || m_is_in_edit_mode != is_in_edit_mode || m_object_index != object_index)
+        {
+            m_player_index = player_index;
+            m_object_index = object_index;
+            m_is_in_edit_mode = is_in_edit_mode;
+            m_highlighted_item_name = k_string_id_forge_object_none;
+
+            if (m_object_index != NONE)
+            {
+                long const * object_definition_index_ptr = static_cast<long const *>(
+                    (m_object_index != NONE) ? object_get_and_verify_type(m_object_index, static_cast<unsigned long>(NONE)) : 0);
+                if (object_definition_index_ptr != 0 && *object_definition_index_ptr != NONE)
+                {
+                    m_highlighted_item_name = game_engine_get_runtime_map_variant()->get_display_name_from_object_definition_index(
+                        *object_definition_index_ptr);
+                }
+            }
+
+            m_menu_object_palettes.set_player_index(player_index);
+            m_menu_object_palettes.refresh();
+            m_menu_object_entries.set_player_index(player_index);
+            m_menu_object_entries.refresh();
+            m_menu_object_variants.set_player_index(player_index);
+            m_menu_object_variants.refresh();
+            m_menu_object_properties.set_player_index(player_index);
+            m_menu_object_properties.set_object_index(object_index);
+            m_menu_object_properties.refresh();
+            m_menu_object_properties_advanced.set_player_index(player_index);
+            m_menu_object_properties_advanced.set_object_index(object_index);
+            m_menu_object_properties_advanced.refresh();
+            m_menu_tools.set_player_index(player_index);
+            m_menu_tools.set_object_index(object_index);
+            m_menu_tools.refresh();
+            m_menu_position_edit.set_player_index(player_index);
+            m_menu_position_edit.set_object_index(object_index);
+            m_menu_position_edit.refresh();
+
+            if (m_menu_type == k_forge_menu_type_count)
+            {
+                c_static_wchar_string<256> menu_title_buffer;
+                if (!m_is_tools_menu)
+                {
+                    if (m_object_index != NONE)
+                    {
+                        m_menu_type = _forge_menu_type_object_properties;
+                    }
+                    else
+                    {
+                        m_menu_type = _forge_menu_type_create;
+                    }
+                }
+                else
+                {
+                    m_menu_type = _forge_menu_type_tools;
+                }
+
+                m_current_stack_index = NONE;
+                descend(m_root_menus[m_menu_type]);
+
+                {
+                    bool restore_failed = false;
+                    c_user_interface_forge_state * forge_state = user_interface_forge_state_get(m_driving_controller_index);
+                    long saved_item_count = forge_state->get_stack_item_count(m_menu_type);
+                    for (long stack_depth = 0; stack_depth < saved_item_count; stack_depth++)
+                    {
+                        long item_name = forge_state->get_stack_item_name(m_menu_type, stack_depth);
+                        long item_index = get_menu_item_index_by_name(m_current_stack_index, item_name);
+                        if (c_forge_menu_item_base * item = get_menu_item(m_current_stack_index, item_index))
+                        {
+                            set_current_item_index(m_current_stack_index, item_index);
+                            if (stack_depth < saved_item_count - 1 && item->get_type() == c_forge_menu_item_base::_forge_menu_item_type_submenu)
+                            {
+                                c_forge_menu_item_action_base * action_item = item->get_as_action();
+                                if (action_item != 0)
+                                {
+                                    action_item->do_action(this);
+                                }
+                            }
+                        }
+                        else
+                        {
+                            restore_failed = true;
+                            break;
+                        }
+                    }
+
+                    if (restore_failed)
+                    {
+                        m_current_stack_index = NONE;
+                        descend(m_root_menus[m_menu_type]);
+                    }
+                }
+            }
+            else
+            {
+                c_cui_input_event input_event(
+                    static_cast<e_event_type>(0),
+                    m_driving_controller_index,
+                    static_cast<e_controller_component>(30),
+                    0);
+                c_input_event_component::create_or_update(&m_pending_close_event, &input_event);
+                if (m_pending_close_event != 0)
+                {
+                    m_pending_close_event->set_event_name(k_string_id_forge_context_changed_event);
+                }
+            }
+        }
+    }
+
+    save_forge_state();
+    c_forge_menu_base * current_menu = get_menu(m_current_stack_index);
+    if (current_menu != 0)
+    {
+        current_menu->update();
+    }
+}
+
+void c_forge_menu_object_variants::set_player_index(long player_index)
+{
+    m_player_index = player_index;
+}
+
+void c_forge_menu_object_entries::set_player_index(long player_index)
+{
+    m_player_index = player_index;
+}
+
+void c_forge_menu_object_palettes::set_player_index(long player_index)
+{
+    m_player_index = player_index;
+}
+
+void c_forge_menu_object_properties::set_player_index(long player_index)
+{
+    m_player_index = player_index;
+}
+
+void c_forge_menu_object_properties::set_object_index(long object_index)
+{
+    m_object_index = object_index;
+}
+
+void c_forge_menu_object_properties_advanced::set_player_index(long player_index)
+{
+    m_player_index = player_index;
+}
+
+void c_forge_menu_object_properties_advanced::set_object_index(long object_index)
+{
+    m_object_index = object_index;
+}
+
+void c_forge_menu_tools::set_player_index(long player_index)
+{
+    m_player_index = player_index;
+}
+
+void c_forge_menu_tools::set_object_index(long object_index)
+{
+    m_object_index = object_index;
+}
+
+void c_forge_menu_position_edit::set_player_index(long player_index)
+{
+    m_player_index = player_index;
+}
+
+void c_forge_menu_position_edit::set_object_index(long object_index)
+{
+    m_object_index = object_index;
+}
+
+long c_user_interface_forge_state::get_stack_item_count(c_forge_pipe::e_forge_menu_type menu_type)
+{
+    return m_menus[menu_type].stack_item_count;
+}
+
+void c_forge_pipe::save_forge_state(void)
+{
+    if (VALID_CONTROLLER(m_driving_controller_index) && VALID_INDEX(m_menu_type, k_forge_menu_type_count))
+    {
+        c_user_interface_forge_state * forge_state = user_interface_forge_state_get(m_driving_controller_index);
+        forge_state->clear(m_menu_type);
+        for (long stack_index = 0; stack_index <= m_current_stack_index; stack_index++)
+        {
+            c_forge_menu_item_base * item = get_menu_item(stack_index, get_initial_item_index(stack_index));
+            if (item != 0)
+            {
+                forge_state->set_stack_item_name(m_menu_type, stack_index, item->get_name());
+            }
+        }
+    }
+}
+
+long c_forge_pipe::get_stack_index(long stack_depth) const
+{
+    return m_current_stack_index + stack_depth;
+}
+
+void c_forge_pipe::ascend(void)
+{
+    if (m_current_stack_index > 0)
+    {
+        m_current_stack_index--;
+        refresh();
+    }
+}
+
+void c_forge_pipe::descend(c_forge_menu_base * menu)
+{
+    if (m_current_stack_index < m_menu_stack.get_count() - 1)
+    {
+        m_current_stack_index++;
+        m_menu_stack[m_current_stack_index].menu = menu;
+        m_menu_stack[m_current_stack_index].current_item_index = 0;
+        refresh();
+    }
+}
+
+void c_forge_pipe::refresh(void)
+{
+    m_menu_object_palettes.refresh();
+    m_menu_object_entries.refresh();
+    m_menu_object_variants.refresh();
+    m_menu_object_properties.refresh();
+    m_menu_object_properties_advanced.refresh();
+    m_menu_tools.refresh();
+    m_menu_position_edit.refresh();
+}
+
+long c_forge_pipe::get_menu_name(long stack_index) const
+{
+    long result = NONE;
+    c_forge_menu_base * menu = get_menu(stack_index);
+    if (menu != 0)
+    {
+        result = menu->get_name();
+    }
+    return result;
+}
+
+bool c_forge_pipe::get_menu_has_stats(long stack_index) const
+{
+    bool result = false;
+    c_forge_menu_base * menu = get_menu(stack_index);
+    if (menu != 0)
+    {
+        c_forge_menu_item_spinner_base * spinner;
+        for (long item_index = 0; item_index < menu->get_item_count(); item_index++)
+        {
+            spinner = get_menu_item_as_spinner(stack_index, item_index);
+            if (spinner != 0 && spinner->has_stats())
+            {
+                result = true;
+                break;
+            }
+        }
+    }
+    return result;
+}
+
+c_forge_menu_base * c_forge_pipe::get_menu(long stack_index) const
+{
+    c_forge_menu_base * result = 0;
+    if (stack_index >= 0 && stack_index < m_menu_stack.get_count() && m_menu_stack[stack_index].menu != 0)
+    {
+        result = m_menu_stack[stack_index].menu;
+    }
+    return result;
+}
+
+c_forge_menu_item_base * c_forge_pipe::get_menu_item(long stack_index, long item_index) const
+{
+    c_forge_menu_item_base * result = 0;
+    c_forge_menu_base * menu = get_menu(stack_index);
+    if (menu != 0 && item_index >= 0 && item_index < menu->get_item_count())
+    {
+        result = menu->get_item(item_index);
+    }
+    return result;
+}
+
+c_forge_menu_item_action_base * c_forge_pipe::get_menu_item_as_action(long stack_index, long item_index) const
+{
+    c_forge_menu_item_action_base * result = 0;
+    c_forge_menu_item_base * item = get_menu_item(stack_index, item_index);
+    if (item != 0)
+    {
+        result = item->get_as_action();
+    }
+    return result;
+}
+
+c_forge_menu_item_spinner_base * c_forge_pipe::get_menu_item_as_spinner(long stack_index, long item_index) const
+{
+    c_forge_menu_item_spinner_base * result = 0;
+    c_forge_menu_item_base * item = get_menu_item(stack_index, item_index);
+    if (item != 0)
+    {
+        result = item->get_as_spinner();
+    }
+    return result;
+}
+
+long c_forge_pipe::get_menu_item_index_by_name(long stack_index, long item_name) const
+{
+    long result = NONE;
+    if (c_forge_menu_base * menu = get_menu(stack_index))
+    {
+        for (long item_index = 0; item_index < menu->get_item_count(); item_index++)
+        {
+            c_forge_menu_item_base * item = menu->get_item(item_index);
+            if (item != 0 && item->get_name() == item_name)
+            {
+                result = item_index;
+                break;
+            }
+        }
+    }
+    return result;
+}
+
+long c_forge_pipe::get_item_count(long stack_index) const
+{
+    long result = 0;
+    c_forge_menu_base * menu = get_menu(stack_index);
+    if (menu != 0)
+    {
+        result = menu->get_item_count();
+    }
+    return result;
+}
+
+long c_forge_pipe::get_item_name(long stack_index, long item_index) const
+{
+    long result = NONE;
+    c_forge_menu_item_base * item = get_menu_item(stack_index, item_index);
+    if (item != 0)
+    {
+        result = item->get_name();
+    }
+    return result;
+}
+
+long c_forge_pipe::get_item_description(long stack_index, long item_index) const
+{
+    long result = NONE;
+    c_forge_menu_item_base * item = get_menu_item(stack_index, item_index);
+    if (item != 0)
+    {
+        result = item->get_description();
+    }
+    return result;
+}
+
+bool c_forge_pipe::get_item_enabled(long stack_index, long item_index) const
+{
+    bool result = false;
+    c_forge_menu_item_base * item = get_menu_item(stack_index, item_index);
+    if (item != 0)
+    {
+        result = item->get_enabled();
+    }
+    return result;
+}
+
+c_forge_menu_item_base::e_forge_menu_item_type c_forge_pipe::get_item_type(long stack_index, long item_index) const
+{
+    c_forge_menu_item_base::e_forge_menu_item_type result = c_forge_menu_item_base::k_forge_menu_item_type_count;
+    c_forge_menu_item_base * item = get_menu_item(stack_index, item_index);
+    if (item != 0)
+    {
+        result = item->get_type();
+    }
+    return result;
+}
+
+bool c_forge_pipe::get_item_has_stats(long stack_index, long item_index) const
+{
+    bool result = false;
+    c_forge_menu_item_base * item = get_menu_item(stack_index, item_index);
+    if (item != 0)
+    {
+        result = item->has_stats();
+    }
+    return result;
+}
+
+long c_forge_pipe::get_item_stat_cost(long stack_index, long item_index) const
+{
+    long result = 0;
+    c_forge_menu_item_base * item = get_menu_item(stack_index, item_index);
+    if (item != 0)
+    {
+        result = item->get_stat_cost();
+    }
+    return result;
+}
+
+long c_forge_pipe::get_item_stat_count_current(long stack_index, long item_index) const
+{
+    long result = 0;
+    c_forge_menu_item_base * item = get_menu_item(stack_index, item_index);
+    if (item != 0)
+    {
+        result = item->get_stat_count_current();
+    }
+    return result;
+}
+
+long c_forge_pipe::get_item_stat_count_min(long stack_index, long item_index) const
+{
+    long result = 0;
+    c_forge_menu_item_base * item = get_menu_item(stack_index, item_index);
+    if (item != 0)
+    {
+        result = item->get_stat_count_min();
+    }
+    return result;
+}
+
+long c_forge_pipe::get_item_stat_count_max(long stack_index, long item_index) const
+{
+    long result = 0;
+    c_forge_menu_item_base * item = get_menu_item(stack_index, item_index);
+    if (item != 0)
+    {
+        result = item->get_stat_count_max();
+    }
+    return result;
+}
+
+long c_forge_pipe::get_item_stat_count_remaining(long stack_index, long item_index) const
+{
+    long result = 0;
+    c_forge_menu_item_base * item = get_menu_item(stack_index, item_index);
+    if (item != 0)
+    {
+        result = item->get_stat_count_remaining();
+    }
+    return result;
+}
+
+void c_forge_pipe::do_item_action(long stack_index, long item_index)
+{
+    c_forge_menu_item_action_base * action_item = get_menu_item_as_action(stack_index, item_index);
+    if (action_item != 0)
+    {
+        action_item->do_action(this);
+    }
+}
+
+long c_forge_pipe::get_item_action_dialog_name(long stack_index, long item_index) const
+{
+    long result = NONE;
+    c_forge_menu_item_action_base * action_item = get_menu_item_as_action(stack_index, item_index);
+    if (action_item != 0)
+    {
+        result = action_item->get_dialog_name();
+    }
+    return result;
+}
+
+bool c_forge_pipe::get_item_is_spinner(long stack_index, long item_index) const
+{
+    bool result = false;
+    c_forge_menu_item_base * item = get_menu_item(stack_index, item_index);
+    if (item != 0)
+    {
+        result = (item->get_type() == c_forge_menu_item_base::_forge_menu_item_type_spinner);
+    }
+    return result;
+}
+
+c_forge_menu_value_list_base::e_forge_menu_value_type c_forge_pipe::get_item_spinner_type(long stack_index, long item_index, long value_index) const
+{
+    c_forge_menu_value_list_base::e_forge_menu_value_type result = c_forge_menu_value_list_base::k_forge_menu_value_type_count;
+    c_forge_menu_item_spinner_base * spinner = get_menu_item_as_spinner(stack_index, item_index);
+    if (c_forge_menu_value_list_base * value_list = (spinner != 0) ? spinner->get_value_list() : 0)
+    {
+        result = value_list->get_display_property_type(value_index);
+    }
+    return result;
+}
+
+long c_forge_pipe::get_item_spinner_count(long stack_index, long item_index) const
+{
+    long result = 0;
+    c_forge_menu_item_spinner_base * spinner = get_menu_item_as_spinner(stack_index, item_index);
+    if (c_forge_menu_value_list_base * value_list = (spinner != 0) ? spinner->get_value_list() : 0)
+    {
+        result = value_list->get_value_count();
+    }
+    return result;
+}
+
+char const * c_forge_pipe::get_item_spinner_name_string(long stack_index, long item_index, long value_index) const
+{
+    char const * result = 0;
+    c_forge_menu_item_spinner_base * spinner = get_menu_item_as_spinner(stack_index, item_index);
+    if (c_forge_menu_value_list_base * value_list = (spinner != 0) ? spinner->get_value_list() : 0)
+    {
+        result = value_list->get_display_name_string(value_index);
+    }
+    return result;
+}
+
+long c_forge_pipe::get_item_spinner_name_string_id(long stack_index, long item_index, long value_index) const
+{
+    long result = NONE;
+    c_forge_menu_item_spinner_base * spinner = get_menu_item_as_spinner(stack_index, item_index);
+    if (c_forge_menu_value_list_base * value_list = (spinner != 0) ? spinner->get_value_list() : 0)
+    {
+        result = value_list->get_display_name_string_id(value_index);
+    }
+    return result;
+}
+
+long c_forge_pipe::get_item_spinner_value(long stack_index, long item_index, long value_index) const
+{
+    long result = NONE;
+    c_forge_menu_item_spinner_base * spinner = get_menu_item_as_spinner(stack_index, item_index);
+    if (c_forge_menu_value_list_base * value_list = (spinner != 0) ? spinner->get_value_list() : 0)
+    {
+        result = value_list->get_display_value(value_index);
+    }
+    return result;
+}
+
+float c_forge_pipe::get_item_spinner_real(long stack_index, long item_index, long value_index) const
+{
+    float result = -1.0f;
+    c_forge_menu_item_spinner_base * spinner = get_menu_item_as_spinner(stack_index, item_index);
+    if (c_forge_menu_value_list_base * value_list = (spinner != 0) ? spinner->get_value_list() : 0)
+    {
+        result = value_list->get_display_real(value_index);
+    }
+    return result;
+}
+
+long c_forge_pipe::get_initial_item_index(long stack_index) const
+{
+    long result = NONE;
+    if (stack_index >= 0 && stack_index < m_menu_stack.get_count())
+    {
+        result = m_menu_stack[stack_index].current_item_index;
+    }
+    return result;
+}
+
+void c_forge_pipe::set_current_item_index(long stack_index, long item_index)
+{
+    if (stack_index >= 0 && stack_index < m_menu_stack.get_count())
+    {
+        m_menu_stack[stack_index].current_item_index = item_index;
+    }
+}
+
+long c_forge_pipe::get_initial_item_spinner_index(long stack_index, long item_index) const
+{
+    long result = NONE;
+    c_forge_menu_item_spinner_base * spinner = get_menu_item_as_spinner(stack_index, item_index);
+    if (spinner != 0)
+    {
+        result = spinner->get_item_value_index();
+    }
+    return result;
+}
+
+long c_forge_pipe::get_reset_item_spinner_index(long stack_index, long item_index) const
+{
+    long result = NONE;
+    c_forge_menu_item_spinner_base * spinner = get_menu_item_as_spinner(stack_index, item_index);
+    if (spinner != 0 && spinner->get_needs_to_reset())
+    {
+        result = spinner->get_item_value_index();
+    }
+    return result;
+}
+
+void c_forge_pipe::set_item_spinner_index(long stack_index, long item_index, long spinner_index) const
+{
+    c_forge_menu_item_spinner_base * spinner = get_menu_item_as_spinner(stack_index, item_index);
+    if (spinner != 0)
+    {
+        spinner->set_item_value_by_index(spinner_index);
+    }
+}
+
+void c_forge_pipe::set_is_tools_menu(bool is_tools_menu)
+{
+    m_is_tools_menu = is_tools_menu;
+}
+
+void c_forge_pipe::set_driving_controller_index(c_enum<e_controller_index, short, k_no_controller, k_any_controller> controller_index)
+{
+    m_driving_controller_index = controller_index;
+}
+
+c_forge_pipe_component::c_forge_pipe_component(void) :
+    c_screen_pipe_component(
+        c_cui_class_component_description<c_forge_pipe_component>::get(),
+        c_cui_class_property_table<c_forge_pipe_component>::get_instance()),
+    m_driving_controller_index(k_no_controller),
+    m_is_tools_menu(false)
+{
+}
+
+c_forge_pipe_component::c_forge_pipe_component(c_forge_pipe_component const & other) :
+    c_screen_pipe_component(other),
+    m_driving_controller_index(other.m_driving_controller_index),
+    m_is_tools_menu(other.m_is_tools_menu)
+{
+}
+
+c_enum<e_controller_index, short, k_no_controller, k_any_controller> c_forge_pipe_component::get_driving_controller_index(void) const
+{
+    return m_driving_controller_index;
+}
+
+void c_forge_pipe_component::set_driving_controller_index(c_enum<e_controller_index, short, k_no_controller, k_any_controller> controller_index)
+{
+    m_driving_controller_index = controller_index;
+}
+
+bool c_forge_pipe_component::get_is_tools_menu(void) const
+{
+    return m_is_tools_menu;
+}
+
+void c_forge_pipe_component::set_is_tools_menu(bool is_tools_menu)
+{
+    m_is_tools_menu = is_tools_menu;
+}
 
 /* ---------- private code */
 
-/* ---------- reverse engineering */
-
-// private: static struct s_cui_component_description const c_cui_class_component_description<class c_forge_pipe_component>::g_instance; // "?g_instance@?$c_cui_class_component_description@Vc_forge_pipe_component@@@@0Us_cui_component_description@@B"
-// private: static class c_cui_object_property_table c_cui_class_property_table<class c_forge_pipe_component>::g_instance; // "?g_instance@?$c_cui_class_property_table@Vc_forge_pipe_component@@@@0Vc_cui_object_property_table@@A"
-// class c_cui_long_property_enum_table g_forge_menu_type_enum_table; // "?g_forge_menu_type_enum_table@@3Vc_cui_long_property_enum_table@@A"
-
-// public: c_forge_pipe::c_forge_pipe(void);
-// public: c_forge_menu_object_variants::c_forge_menu_object_variants(long);
-// public: c_forge_menu_object_entries::c_forge_menu_object_entries(long, class c_forge_menu_object_variants *);
-// public: c_forge_menu_object_palettes::c_forge_menu_object_palettes(long, class c_forge_menu_object_entries *);
-// merged_84AB35E0;
-// public: virtual c_forge_pipe::~c_forge_pipe(void);
-// public: c_forge_menu_object_palettes::~c_forge_menu_object_palettes(void);
-// public: c_forge_menu_object_entries::~c_forge_menu_object_entries(void);
-// public: c_forge_menu_object_variants::~c_forge_menu_object_variants(void);
-// public: c_forge_menu_object_properties::~c_forge_menu_object_properties(void);
-// public: c_forge_menu_object_properties_advanced::~c_forge_menu_object_properties_advanced(void);
-// public: c_forge_menu_tools::~c_forge_menu_tools(void);
-// public: c_forge_menu_position_edit::~c_forge_menu_position_edit(void);
-// public: void c_forge_pipe::update(class c_cui_component const *, class c_cui_update_context *);
-// public: void c_forge_pipe::update_frame(class c_cui_component const *, class c_cui_update_context *);
-// public: void c_forge_menu_object_variants::set_player_index(long);
-// public: void c_forge_menu_object_entries::set_player_index(long);
-// public: void c_forge_menu_object_palettes::set_player_index(long);
-// public: void c_forge_menu_object_properties::set_player_index(long);
-// public: void c_forge_menu_object_properties::set_object_index(long);
-// public: void c_forge_menu_object_properties_advanced::set_player_index(long);
-// public: void c_forge_menu_object_properties_advanced::set_object_index(long);
-// public: void c_forge_menu_tools::set_player_index(long);
-// public: void c_forge_menu_tools::set_object_index(long);
-// public: void c_forge_menu_position_edit::set_player_index(long);
-// public: void c_forge_menu_position_edit::set_object_index(long);
-// public: long c_user_interface_forge_state::get_stack_item_count(enum c_forge_pipe::e_forge_menu_type);
-// public: void c_forge_pipe::save_forge_state(void);
-// public: long c_forge_pipe::get_stack_index(long) const;
-// public: void c_forge_pipe::ascend(void);
-// public: void c_forge_pipe::descend(class c_forge_menu_base *);
-// public: void c_forge_pipe::refresh(void);
-// public: long c_forge_pipe::get_menu_name(long) const;
-// public: bool c_forge_pipe::get_menu_has_stats(long) const;
-// public: class c_forge_menu_base * c_forge_pipe::get_menu(long) const;
-// public: class c_forge_menu_item_base * c_forge_pipe::get_menu_item(long, long) const;
-// public: class c_forge_menu_item_action_base * c_forge_pipe::get_menu_item_as_action(long, long) const;
-// public: class c_forge_menu_item_spinner_base * c_forge_pipe::get_menu_item_as_spinner(long, long) const;
-// public: long c_forge_pipe::get_menu_item_index_by_name(long, long) const;
-// public: long c_forge_pipe::get_item_count(long) const;
-// public: long c_forge_pipe::get_item_name(long, long) const;
-// public: long c_forge_pipe::get_item_description(long, long) const;
-// public: bool c_forge_pipe::get_item_enabled(long, long) const;
-// public: enum c_forge_menu_item_base::e_forge_menu_item_type c_forge_pipe::get_item_type(long, long) const;
-// public: bool c_forge_pipe::get_item_has_stats(long, long) const;
-// public: long c_forge_pipe::get_item_stat_cost(long, long) const;
-// public: long c_forge_pipe::get_item_stat_count_current(long, long) const;
-// public: long c_forge_pipe::get_item_stat_count_min(long, long) const;
-// public: long c_forge_pipe::get_item_stat_count_max(long, long) const;
-// public: long c_forge_pipe::get_item_stat_count_remaining(long, long) const;
-// public: void c_forge_pipe::do_item_action(long, long);
-// public: long c_forge_pipe::get_item_action_dialog_name(long, long) const;
-// public: bool c_forge_pipe::get_item_is_spinner(long, long) const;
-// public: enum c_forge_menu_value_list_base::e_forge_menu_value_type c_forge_pipe::get_item_spinner_type(long, long, long) const;
-// public: long c_forge_pipe::get_item_spinner_count(long, long) const;
-// public: char const * c_forge_pipe::get_item_spinner_name_string(long, long, long) const;
-// public: long c_forge_pipe::get_item_spinner_name_string_id(long, long, long) const;
-// public: long c_forge_pipe::get_item_spinner_value(long, long, long) const;
-// public: float c_forge_pipe::get_item_spinner_real(long, long, long) const;
-// public: long c_forge_pipe::get_initial_item_index(long) const;
-// public: void c_forge_pipe::set_current_item_index(long, long);
-// public: long c_forge_pipe::get_initial_item_spinner_index(long, long) const;
-// public: long c_forge_pipe::get_reset_item_spinner_index(long, long) const;
-// public: void c_forge_pipe::set_item_spinner_index(long, long, long) const;
-// public: c_forge_pipe_component::c_forge_pipe_component(void);
-// merged_84AB53F0;
-// public: virtual c_forge_pipe_component::~c_forge_pipe_component(void);
-// private: virtual class c_cui_screen_pipe * c_forge_pipe_component::do_create_pipe(void);
-// public: void c_forge_pipe::set_is_tools_menu(bool);
-// private: virtual void c_forge_pipe_component::do_update(class c_cui_update_context *);
-// public: void c_forge_pipe::set_driving_controller_index(class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>);
-// public: c_forge_menu_fixed_size_base<32>::c_forge_menu_fixed_size_base<32>(long);
-// public: c_forge_menu_fixed_size_base<32>::~c_forge_menu_fixed_size_base<32>(void);
-// public: virtual long c_forge_menu_fixed_size_base<32>::get_item_count(void) const;
-// public: virtual class c_forge_menu_item_base * c_forge_menu_fixed_size_base<32>::get_item(long) const;
-// public: c_forge_menu_fixed_size_base<256>::c_forge_menu_fixed_size_base<256>(long);
-// public: c_forge_menu_fixed_size_base<256>::~c_forge_menu_fixed_size_base<256>(void);
-// public: virtual long c_forge_menu_fixed_size_base<256>::get_item_count(void) const;
-// public: virtual class c_forge_menu_item_base * c_forge_menu_fixed_size_base<256>::get_item(long) const;
-// public: c_forge_menu_fixed_size_base<16>::c_forge_menu_fixed_size_base<16>(long);
-// public: c_forge_menu_fixed_size_base<16>::~c_forge_menu_fixed_size_base<16>(void);
-// public: virtual long c_forge_menu_fixed_size_base<16>::get_item_count(void) const;
-// public: virtual class c_forge_menu_item_base * c_forge_menu_fixed_size_base<16>::get_item(long) const;
-// public: c_forge_menu_fixed_size_base<20>::~c_forge_menu_fixed_size_base<20>(void);
-// public: c_forge_menu_fixed_size_base<8>::~c_forge_menu_fixed_size_base<8>(void);
-// public: c_forge_menu_fixed_size_base<6>::~c_forge_menu_fixed_size_base<6>(void);
-// public: static long s_static_array<struct c_forge_pipe::s_forge_history_object_stack_node, 3>::get_count(void);
-// public: static class c_cui_object_property_table * c_cui_class_property_table<class c_forge_pipe_component>::get_instance(void);
-// public: void c_forge_menu_fixed_size_base<6>::remove_all_menu_items(void);
-// ??$cui_get_scalar_property_by_return_value@Vc_forge_pipe_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?get_driving_controller_index@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// public: class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver> c_forge_pipe_component::get_driving_controller_index(void) const;
-// bool cui_set_scalar_property_by_value<class c_forge_pipe_component, class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>, void & (c_forge_pipe_component::set_driving_controller_index::*)(class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>)>(void *, long, struct s_cui_property_value const *);
-// public: void c_forge_pipe_component::set_driving_controller_index(class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>);
-// bool cui_get_scalar_property_by_return_value<class c_forge_pipe_component, bool, bool & (c_forge_pipe_component::get_is_tools_menu::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_forge_pipe_component::get_is_tools_menu(void) const;
-// bool cui_set_scalar_property_by_value<class c_forge_pipe_component, bool, void & (c_forge_pipe_component::set_is_tools_menu::*)(bool)>(void *, long, struct s_cui_property_value const *);
-// public: void c_forge_pipe_component::set_is_tools_menu(bool);
-// public: struct c_forge_pipe::s_forge_history_object_stack_node & s_static_array<struct c_forge_pipe::s_forge_history_object_stack_node, 3>::operator[]<long>(long);
-// public: struct c_forge_pipe::s_forge_history_object_stack_node const & s_static_array<struct c_forge_pipe::s_forge_history_object_stack_node, 3>::operator[]<long>(long) const;
-// public: class c_forge_menu_item_base *const & s_static_array<class c_forge_menu_item_base *, 32>::operator[]<long>(long) const;
-// public: class c_forge_menu_item_base *const & s_static_array<class c_forge_menu_item_base *, 256>::operator[]<long>(long) const;
-// public: class c_forge_menu_item_base *const & s_static_array<class c_forge_menu_item_base *, 16>::operator[]<long>(long) const;
-// public: static bool s_static_array<struct c_forge_pipe::s_forge_history_object_stack_node, 3>::valid<long>(long);
-// class c_cui_component * cui_component_create<class c_forge_pipe_component>(void);
-// class c_cui_component * cui_component_clone<class c_forge_pipe_component>(class c_cui_component const *);
-// public: c_forge_pipe_component::c_forge_pipe_component(class c_forge_pipe_component const &);
-// void g_forge_menu_type_enum_table::`dynamic atexit destructor'(void);
-
-//public: c_forge_pipe::c_forge_pipe(void)
-//{
-//    mangled_ppc("??0c_forge_pipe@@QAA@XZ");
-//};
-
-//public: c_forge_menu_object_variants::c_forge_menu_object_variants(long)
-//{
-//    mangled_ppc("??0c_forge_menu_object_variants@@QAA@J@Z");
-//};
-
-//public: c_forge_menu_object_entries::c_forge_menu_object_entries(long, class c_forge_menu_object_variants *)
-//{
-//    mangled_ppc("??0c_forge_menu_object_entries@@QAA@JPAVc_forge_menu_object_variants@@@Z");
-//};
-
-//public: c_forge_menu_object_palettes::c_forge_menu_object_palettes(long, class c_forge_menu_object_entries *)
-//{
-//    mangled_ppc("??0c_forge_menu_object_palettes@@QAA@JPAVc_forge_menu_object_entries@@@Z");
-//};
-
-//merged_84AB35E0
-//{
-//    mangled_ppc("merged_84AB35E0");
-//};
-
-//public: virtual c_forge_pipe::~c_forge_pipe(void)
-//{
-//    mangled_ppc("??1c_forge_pipe@@UAA@XZ");
-//};
-
-//public: c_forge_menu_object_palettes::~c_forge_menu_object_palettes(void)
-//{
-//    mangled_ppc("??1c_forge_menu_object_palettes@@QAA@XZ");
-//};
-
-//public: c_forge_menu_object_entries::~c_forge_menu_object_entries(void)
-//{
-//    mangled_ppc("??1c_forge_menu_object_entries@@QAA@XZ");
-//};
-
-//public: c_forge_menu_object_variants::~c_forge_menu_object_variants(void)
-//{
-//    mangled_ppc("??1c_forge_menu_object_variants@@QAA@XZ");
-//};
-
-//public: c_forge_menu_object_properties::~c_forge_menu_object_properties(void)
-//{
-//    mangled_ppc("??1c_forge_menu_object_properties@@QAA@XZ");
-//};
-
-//public: c_forge_menu_object_properties_advanced::~c_forge_menu_object_properties_advanced(void)
-//{
-//    mangled_ppc("??1c_forge_menu_object_properties_advanced@@QAA@XZ");
-//};
-
-//public: c_forge_menu_tools::~c_forge_menu_tools(void)
-//{
-//    mangled_ppc("??1c_forge_menu_tools@@QAA@XZ");
-//};
-
-//public: c_forge_menu_position_edit::~c_forge_menu_position_edit(void)
-//{
-//    mangled_ppc("??1c_forge_menu_position_edit@@QAA@XZ");
-//};
-
-//public: void c_forge_pipe::update(class c_cui_component const *, class c_cui_update_context *)
-//{
-//    mangled_ppc("?update@c_forge_pipe@@QAAXPBVc_cui_component@@PAVc_cui_update_context@@@Z");
-//};
-
-//public: void c_forge_pipe::update_frame(class c_cui_component const *, class c_cui_update_context *)
-//{
-//    mangled_ppc("?update_frame@c_forge_pipe@@QAAXPBVc_cui_component@@PAVc_cui_update_context@@@Z");
-//};
-
-//public: void c_forge_menu_object_variants::set_player_index(long)
-//{
-//    mangled_ppc("?set_player_index@c_forge_menu_object_variants@@QAAXJ@Z");
-//};
-
-//public: void c_forge_menu_object_entries::set_player_index(long)
-//{
-//    mangled_ppc("?set_player_index@c_forge_menu_object_entries@@QAAXJ@Z");
-//};
-
-//public: void c_forge_menu_object_palettes::set_player_index(long)
-//{
-//    mangled_ppc("?set_player_index@c_forge_menu_object_palettes@@QAAXJ@Z");
-//};
-
-//public: void c_forge_menu_object_properties::set_player_index(long)
-//{
-//    mangled_ppc("?set_player_index@c_forge_menu_object_properties@@QAAXJ@Z");
-//};
-
-//public: void c_forge_menu_object_properties::set_object_index(long)
-//{
-//    mangled_ppc("?set_object_index@c_forge_menu_object_properties@@QAAXJ@Z");
-//};
-
-//public: void c_forge_menu_object_properties_advanced::set_player_index(long)
-//{
-//    mangled_ppc("?set_player_index@c_forge_menu_object_properties_advanced@@QAAXJ@Z");
-//};
-
-//public: void c_forge_menu_object_properties_advanced::set_object_index(long)
-//{
-//    mangled_ppc("?set_object_index@c_forge_menu_object_properties_advanced@@QAAXJ@Z");
-//};
-
-//public: void c_forge_menu_tools::set_player_index(long)
-//{
-//    mangled_ppc("?set_player_index@c_forge_menu_tools@@QAAXJ@Z");
-//};
-
-//public: void c_forge_menu_tools::set_object_index(long)
-//{
-//    mangled_ppc("?set_object_index@c_forge_menu_tools@@QAAXJ@Z");
-//};
-
-//public: void c_forge_menu_position_edit::set_player_index(long)
-//{
-//    mangled_ppc("?set_player_index@c_forge_menu_position_edit@@QAAXJ@Z");
-//};
-
-//public: void c_forge_menu_position_edit::set_object_index(long)
-//{
-//    mangled_ppc("?set_object_index@c_forge_menu_position_edit@@QAAXJ@Z");
-//};
-
-//public: long c_user_interface_forge_state::get_stack_item_count(enum c_forge_pipe::e_forge_menu_type)
-//{
-//    mangled_ppc("?get_stack_item_count@c_user_interface_forge_state@@QAAJW4e_forge_menu_type@c_forge_pipe@@@Z");
-//};
-
-//public: void c_forge_pipe::save_forge_state(void)
-//{
-//    mangled_ppc("?save_forge_state@c_forge_pipe@@QAAXXZ");
-//};
-
-//public: long c_forge_pipe::get_stack_index(long) const
-//{
-//    mangled_ppc("?get_stack_index@c_forge_pipe@@QBAJJ@Z");
-//};
-
-//public: void c_forge_pipe::ascend(void)
-//{
-//    mangled_ppc("?ascend@c_forge_pipe@@QAAXXZ");
-//};
-
-//public: void c_forge_pipe::descend(class c_forge_menu_base *)
-//{
-//    mangled_ppc("?descend@c_forge_pipe@@QAAXPAVc_forge_menu_base@@@Z");
-//};
-
-//public: void c_forge_pipe::refresh(void)
-//{
-//    mangled_ppc("?refresh@c_forge_pipe@@QAAXXZ");
-//};
-
-//public: long c_forge_pipe::get_menu_name(long) const
-//{
-//    mangled_ppc("?get_menu_name@c_forge_pipe@@QBAJJ@Z");
-//};
-
-//public: bool c_forge_pipe::get_menu_has_stats(long) const
-//{
-//    mangled_ppc("?get_menu_has_stats@c_forge_pipe@@QBA_NJ@Z");
-//};
-
-//public: class c_forge_menu_base * c_forge_pipe::get_menu(long) const
-//{
-//    mangled_ppc("?get_menu@c_forge_pipe@@QBAPAVc_forge_menu_base@@J@Z");
-//};
-
-//public: class c_forge_menu_item_base * c_forge_pipe::get_menu_item(long, long) const
-//{
-//    mangled_ppc("?get_menu_item@c_forge_pipe@@QBAPAVc_forge_menu_item_base@@JJ@Z");
-//};
-
-//public: class c_forge_menu_item_action_base * c_forge_pipe::get_menu_item_as_action(long, long) const
-//{
-//    mangled_ppc("?get_menu_item_as_action@c_forge_pipe@@QBAPAVc_forge_menu_item_action_base@@JJ@Z");
-//};
-
-//public: class c_forge_menu_item_spinner_base * c_forge_pipe::get_menu_item_as_spinner(long, long) const
-//{
-//    mangled_ppc("?get_menu_item_as_spinner@c_forge_pipe@@QBAPAVc_forge_menu_item_spinner_base@@JJ@Z");
-//};
-
-//public: long c_forge_pipe::get_menu_item_index_by_name(long, long) const
-//{
-//    mangled_ppc("?get_menu_item_index_by_name@c_forge_pipe@@QBAJJJ@Z");
-//};
-
-//public: long c_forge_pipe::get_item_count(long) const
-//{
-//    mangled_ppc("?get_item_count@c_forge_pipe@@QBAJJ@Z");
-//};
-
-//public: long c_forge_pipe::get_item_name(long, long) const
-//{
-//    mangled_ppc("?get_item_name@c_forge_pipe@@QBAJJJ@Z");
-//};
-
-//public: long c_forge_pipe::get_item_description(long, long) const
-//{
-//    mangled_ppc("?get_item_description@c_forge_pipe@@QBAJJJ@Z");
-//};
-
-//public: bool c_forge_pipe::get_item_enabled(long, long) const
-//{
-//    mangled_ppc("?get_item_enabled@c_forge_pipe@@QBA_NJJ@Z");
-//};
-
-//public: enum c_forge_menu_item_base::e_forge_menu_item_type c_forge_pipe::get_item_type(long, long) const
-//{
-//    mangled_ppc("?get_item_type@c_forge_pipe@@QBA?AW4e_forge_menu_item_type@c_forge_menu_item_base@@JJ@Z");
-//};
-
-//public: bool c_forge_pipe::get_item_has_stats(long, long) const
-//{
-//    mangled_ppc("?get_item_has_stats@c_forge_pipe@@QBA_NJJ@Z");
-//};
-
-//public: long c_forge_pipe::get_item_stat_cost(long, long) const
-//{
-//    mangled_ppc("?get_item_stat_cost@c_forge_pipe@@QBAJJJ@Z");
-//};
-
-//public: long c_forge_pipe::get_item_stat_count_current(long, long) const
-//{
-//    mangled_ppc("?get_item_stat_count_current@c_forge_pipe@@QBAJJJ@Z");
-//};
-
-//public: long c_forge_pipe::get_item_stat_count_min(long, long) const
-//{
-//    mangled_ppc("?get_item_stat_count_min@c_forge_pipe@@QBAJJJ@Z");
-//};
-
-//public: long c_forge_pipe::get_item_stat_count_max(long, long) const
-//{
-//    mangled_ppc("?get_item_stat_count_max@c_forge_pipe@@QBAJJJ@Z");
-//};
-
-//public: long c_forge_pipe::get_item_stat_count_remaining(long, long) const
-//{
-//    mangled_ppc("?get_item_stat_count_remaining@c_forge_pipe@@QBAJJJ@Z");
-//};
-
-//public: void c_forge_pipe::do_item_action(long, long)
-//{
-//    mangled_ppc("?do_item_action@c_forge_pipe@@QAAXJJ@Z");
-//};
-
-//public: long c_forge_pipe::get_item_action_dialog_name(long, long) const
-//{
-//    mangled_ppc("?get_item_action_dialog_name@c_forge_pipe@@QBAJJJ@Z");
-//};
-
-//public: bool c_forge_pipe::get_item_is_spinner(long, long) const
-//{
-//    mangled_ppc("?get_item_is_spinner@c_forge_pipe@@QBA_NJJ@Z");
-//};
-
-//public: enum c_forge_menu_value_list_base::e_forge_menu_value_type c_forge_pipe::get_item_spinner_type(long, long, long) const
-//{
-//    mangled_ppc("?get_item_spinner_type@c_forge_pipe@@QBA?AW4e_forge_menu_value_type@c_forge_menu_value_list_base@@JJJ@Z");
-//};
-
-//public: long c_forge_pipe::get_item_spinner_count(long, long) const
-//{
-//    mangled_ppc("?get_item_spinner_count@c_forge_pipe@@QBAJJJ@Z");
-//};
-
-//public: char const * c_forge_pipe::get_item_spinner_name_string(long, long, long) const
-//{
-//    mangled_ppc("?get_item_spinner_name_string@c_forge_pipe@@QBAPBDJJJ@Z");
-//};
-
-//public: long c_forge_pipe::get_item_spinner_name_string_id(long, long, long) const
-//{
-//    mangled_ppc("?get_item_spinner_name_string_id@c_forge_pipe@@QBAJJJJ@Z");
-//};
-
-//public: long c_forge_pipe::get_item_spinner_value(long, long, long) const
-//{
-//    mangled_ppc("?get_item_spinner_value@c_forge_pipe@@QBAJJJJ@Z");
-//};
-
-//public: float c_forge_pipe::get_item_spinner_real(long, long, long) const
-//{
-//    mangled_ppc("?get_item_spinner_real@c_forge_pipe@@QBAMJJJ@Z");
-//};
-
-//public: long c_forge_pipe::get_initial_item_index(long) const
-//{
-//    mangled_ppc("?get_initial_item_index@c_forge_pipe@@QBAJJ@Z");
-//};
-
-//public: void c_forge_pipe::set_current_item_index(long, long)
-//{
-//    mangled_ppc("?set_current_item_index@c_forge_pipe@@QAAXJJ@Z");
-//};
-
-//public: long c_forge_pipe::get_initial_item_spinner_index(long, long) const
-//{
-//    mangled_ppc("?get_initial_item_spinner_index@c_forge_pipe@@QBAJJJ@Z");
-//};
-
-//public: long c_forge_pipe::get_reset_item_spinner_index(long, long) const
-//{
-//    mangled_ppc("?get_reset_item_spinner_index@c_forge_pipe@@QBAJJJ@Z");
-//};
-
-//public: void c_forge_pipe::set_item_spinner_index(long, long, long) const
-//{
-//    mangled_ppc("?set_item_spinner_index@c_forge_pipe@@QBAXJJJ@Z");
-//};
-
-//public: c_forge_pipe_component::c_forge_pipe_component(void)
-//{
-//    mangled_ppc("??0c_forge_pipe_component@@QAA@XZ");
-//};
-
-//merged_84AB53F0
-//{
-//    mangled_ppc("merged_84AB53F0");
-//};
-
-//public: virtual c_forge_pipe_component::~c_forge_pipe_component(void)
-//{
-//    mangled_ppc("??1c_forge_pipe_component@@UAA@XZ");
-//};
-
-//private: virtual class c_cui_screen_pipe * c_forge_pipe_component::do_create_pipe(void)
-//{
-//    mangled_ppc("?do_create_pipe@c_forge_pipe_component@@EAAPAVc_cui_screen_pipe@@XZ");
-//};
-
-//public: void c_forge_pipe::set_is_tools_menu(bool)
-//{
-//    mangled_ppc("?set_is_tools_menu@c_forge_pipe@@QAAX_N@Z");
-//};
-
-//private: virtual void c_forge_pipe_component::do_update(class c_cui_update_context *)
-//{
-//    mangled_ppc("?do_update@c_forge_pipe_component@@EAAXPAVc_cui_update_context@@@Z");
-//};
-
-//public: void c_forge_pipe::set_driving_controller_index(class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>)
-//{
-//    mangled_ppc("?set_driving_controller_index@c_forge_pipe@@QAAXV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//public: c_forge_menu_fixed_size_base<32>::c_forge_menu_fixed_size_base<32>(long)
-//{
-//    mangled_ppc("??0?$c_forge_menu_fixed_size_base@$0CA@@@QAA@J@Z");
-//};
-
-//public: c_forge_menu_fixed_size_base<32>::~c_forge_menu_fixed_size_base<32>(void)
-//{
-//    mangled_ppc("??1?$c_forge_menu_fixed_size_base@$0CA@@@QAA@XZ");
-//};
-
-//public: virtual long c_forge_menu_fixed_size_base<32>::get_item_count(void) const
-//{
-//    mangled_ppc("?get_item_count@?$c_forge_menu_fixed_size_base@$0CA@@@UBAJXZ");
-//};
-
-//public: virtual class c_forge_menu_item_base * c_forge_menu_fixed_size_base<32>::get_item(long) const
-//{
-//    mangled_ppc("?get_item@?$c_forge_menu_fixed_size_base@$0CA@@@UBAPAVc_forge_menu_item_base@@J@Z");
-//};
-
-//public: c_forge_menu_fixed_size_base<256>::c_forge_menu_fixed_size_base<256>(long)
-//{
-//    mangled_ppc("??0?$c_forge_menu_fixed_size_base@$0BAA@@@QAA@J@Z");
-//};
-
-//public: c_forge_menu_fixed_size_base<256>::~c_forge_menu_fixed_size_base<256>(void)
-//{
-//    mangled_ppc("??1?$c_forge_menu_fixed_size_base@$0BAA@@@QAA@XZ");
-//};
-
-//public: virtual long c_forge_menu_fixed_size_base<256>::get_item_count(void) const
-//{
-//    mangled_ppc("?get_item_count@?$c_forge_menu_fixed_size_base@$0BAA@@@UBAJXZ");
-//};
-
-//public: virtual class c_forge_menu_item_base * c_forge_menu_fixed_size_base<256>::get_item(long) const
-//{
-//    mangled_ppc("?get_item@?$c_forge_menu_fixed_size_base@$0BAA@@@UBAPAVc_forge_menu_item_base@@J@Z");
-//};
-
-//public: c_forge_menu_fixed_size_base<16>::c_forge_menu_fixed_size_base<16>(long)
-//{
-//    mangled_ppc("??0?$c_forge_menu_fixed_size_base@$0BA@@@QAA@J@Z");
-//};
-
-//public: c_forge_menu_fixed_size_base<16>::~c_forge_menu_fixed_size_base<16>(void)
-//{
-//    mangled_ppc("??1?$c_forge_menu_fixed_size_base@$0BA@@@QAA@XZ");
-//};
-
-//public: virtual long c_forge_menu_fixed_size_base<16>::get_item_count(void) const
-//{
-//    mangled_ppc("?get_item_count@?$c_forge_menu_fixed_size_base@$0BA@@@UBAJXZ");
-//};
-
-//public: virtual class c_forge_menu_item_base * c_forge_menu_fixed_size_base<16>::get_item(long) const
-//{
-//    mangled_ppc("?get_item@?$c_forge_menu_fixed_size_base@$0BA@@@UBAPAVc_forge_menu_item_base@@J@Z");
-//};
-
-//public: c_forge_menu_fixed_size_base<20>::~c_forge_menu_fixed_size_base<20>(void)
-//{
-//    mangled_ppc("??1?$c_forge_menu_fixed_size_base@$0BE@@@QAA@XZ");
-//};
-
-//public: c_forge_menu_fixed_size_base<8>::~c_forge_menu_fixed_size_base<8>(void)
-//{
-//    mangled_ppc("??1?$c_forge_menu_fixed_size_base@$07@@QAA@XZ");
-//};
-
-//public: c_forge_menu_fixed_size_base<6>::~c_forge_menu_fixed_size_base<6>(void)
-//{
-//    mangled_ppc("??1?$c_forge_menu_fixed_size_base@$05@@QAA@XZ");
-//};
-
-//public: static long s_static_array<struct c_forge_pipe::s_forge_history_object_stack_node, 3>::get_count(void)
-//{
-//    mangled_ppc("?get_count@?$s_static_array@Us_forge_history_object_stack_node@c_forge_pipe@@$02@@SAJXZ");
-//};
-
-//public: static class c_cui_object_property_table * c_cui_class_property_table<class c_forge_pipe_component>::get_instance(void)
-//{
-//    mangled_ppc("?get_instance@?$c_cui_class_property_table@Vc_forge_pipe_component@@@@SAPAVc_cui_object_property_table@@XZ");
-//};
-
-//public: void c_forge_menu_fixed_size_base<6>::remove_all_menu_items(void)
-//{
-//    mangled_ppc("?remove_all_menu_items@?$c_forge_menu_fixed_size_base@$05@@QAAXXZ");
-//};
-
-//??$cui_get_scalar_property_by_return_value@Vc_forge_pipe_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?get_driving_controller_index@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_forge_pipe_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?get_driving_controller_index@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver> c_forge_pipe_component::get_driving_controller_index(void) const
-//{
-//    mangled_ppc("?get_driving_controller_index@c_forge_pipe_component@@QBA?AV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@XZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_forge_pipe_component, class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>, void & (c_forge_pipe_component::set_driving_controller_index::*)(class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_forge_pipe_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?set_driving_controller_index@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_forge_pipe_component::set_driving_controller_index(class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>)
-//{
-//    mangled_ppc("?set_driving_controller_index@c_forge_pipe_component@@QAAXV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_forge_pipe_component, bool, bool & (c_forge_pipe_component::get_is_tools_menu::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_forge_pipe_component@@_N$1?get_is_tools_menu@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_forge_pipe_component::get_is_tools_menu(void) const
-//{
-//    mangled_ppc("?get_is_tools_menu@c_forge_pipe_component@@QBA_NXZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_forge_pipe_component, bool, void & (c_forge_pipe_component::set_is_tools_menu::*)(bool)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_forge_pipe_component@@_N$1?set_is_tools_menu@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_forge_pipe_component::set_is_tools_menu(bool)
-//{
-//    mangled_ppc("?set_is_tools_menu@c_forge_pipe_component@@QAAX_N@Z");
-//};
-
-//public: struct c_forge_pipe::s_forge_history_object_stack_node & s_static_array<struct c_forge_pipe::s_forge_history_object_stack_node, 3>::operator[]<long>(long)
-//{
-//    mangled_ppc("??$?AJ@?$s_static_array@Us_forge_history_object_stack_node@c_forge_pipe@@$02@@QAAAAUs_forge_history_object_stack_node@c_forge_pipe@@J@Z");
-//};
-
-//public: struct c_forge_pipe::s_forge_history_object_stack_node const & s_static_array<struct c_forge_pipe::s_forge_history_object_stack_node, 3>::operator[]<long>(long) const
-//{
-//    mangled_ppc("??$?AJ@?$s_static_array@Us_forge_history_object_stack_node@c_forge_pipe@@$02@@QBAABUs_forge_history_object_stack_node@c_forge_pipe@@J@Z");
-//};
-
-//public: class c_forge_menu_item_base *const & s_static_array<class c_forge_menu_item_base *, 32>::operator[]<long>(long) const
-//{
-//    mangled_ppc("??$?AJ@?$s_static_array@PAVc_forge_menu_item_base@@$0CA@@@QBAABQAVc_forge_menu_item_base@@J@Z");
-//};
-
-//public: class c_forge_menu_item_base *const & s_static_array<class c_forge_menu_item_base *, 256>::operator[]<long>(long) const
-//{
-//    mangled_ppc("??$?AJ@?$s_static_array@PAVc_forge_menu_item_base@@$0BAA@@@QBAABQAVc_forge_menu_item_base@@J@Z");
-//};
-
-//public: class c_forge_menu_item_base *const & s_static_array<class c_forge_menu_item_base *, 16>::operator[]<long>(long) const
-//{
-//    mangled_ppc("??$?AJ@?$s_static_array@PAVc_forge_menu_item_base@@$0BA@@@QBAABQAVc_forge_menu_item_base@@J@Z");
-//};
-
-//public: static bool s_static_array<struct c_forge_pipe::s_forge_history_object_stack_node, 3>::valid<long>(long)
-//{
-//    mangled_ppc("??$valid@J@?$s_static_array@Us_forge_history_object_stack_node@c_forge_pipe@@$02@@SA_NJ@Z");
-//};
-
-//class c_cui_component * cui_component_create<class c_forge_pipe_component>(void)
-//{
-//    mangled_ppc("??$cui_component_create@Vc_forge_pipe_component@@@@YAPAVc_cui_component@@XZ");
-//};
-
-//class c_cui_component * cui_component_clone<class c_forge_pipe_component>(class c_cui_component const *)
-//{
-//    mangled_ppc("??$cui_component_clone@Vc_forge_pipe_component@@@@YAPAVc_cui_component@@PBV0@@Z");
-//};
-
-//public: c_forge_pipe_component::c_forge_pipe_component(class c_forge_pipe_component const &)
-//{
-//    mangled_ppc("??0c_forge_pipe_component@@QAA@ABV0@@Z");
-//};
-
-//void g_forge_menu_type_enum_table::`dynamic atexit destructor'(void)
-//{
-//    mangled_ppc("??__Fg_forge_menu_type_enum_table@@YAXXZ");
-//};
-
+c_cui_screen_pipe * c_forge_pipe_component::do_create_pipe(void)
+{
+    c_forge_pipe * pipe = new (k_forge_pipe_component_file, 918, _ui_allocation_marker) c_forge_pipe();
+    if (pipe != 0)
+    {
+        pipe->set_is_tools_menu(m_is_tools_menu);
+    }
+    return pipe;
+}
+
+void c_forge_pipe_component::do_update(c_cui_update_context * update_context)
+{
+    c_screen_pipe_component::do_update(update_context);
+    c_forge_pipe * pipe = get_pipe();
+    if (pipe != 0)
+    {
+        if (VALID_CONTROLLER(m_driving_controller_index))
+        {
+            pipe->set_driving_controller_index(m_driving_controller_index);
+        }
+        pipe->update(this, update_context);
+    }
+}

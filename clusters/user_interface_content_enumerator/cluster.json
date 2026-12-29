@@ -1,0 +1,379 @@
+{
+  "cluster": "user_interface_content_enumerator",
+  "description": "source/omaha/interface/content/user_interface_content_enumerator.cpp (52 functions, 9,352B .text)",
+  "tus": [
+    "src/source/omaha/interface/content/user_interface_content_enumerator.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/content/user_interface_content.h",
+    "src/source/omaha/interface/content/user_interface_content_enumerator.h",
+    "src/source/omaha/interface/content/user_interface_content_tasks.h",
+    "src/source/omaha/saved_games/content/content_task.h"
+  ],
+  "functions": [
+    {
+      "name": "start@c_ui_content_enumerator",
+      "symbol": "?start@c_ui_content_enumerator@@QAAXW4e_controller_index@@V?$c_flags@W4e_content_origin@@E$02Us_default_enum_string_resolver@@@@V?$c_flags@W4e_content_item_type@@G$07Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84BC7C00",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/interface/content/user_interface_content_enumerator.cpp"
+    },
+    {
+      "name": "start@c_ui_content_enumerator",
+      "symbol": "?start@c_ui_content_enumerator@@QAAXW4e_controller_index@@V?$c_flags@W4e_content_item_type@@G$07Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84BC7D30",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/interface/content/user_interface_content_enumerator.cpp"
+    },
+    {
+      "name": "switch_state@c_ui_content_enumerator",
+      "symbol": "?switch_state@c_ui_content_enumerator@@AAAXW4e_state@1@@Z",
+      "rva": "0x84BC7D88",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/interface/content/user_interface_content_enumerator.cpp"
+    },
+    {
+      "name": "update_acquire_cache@c_ui_content_enumerator",
+      "symbol": "?update_acquire_cache@c_ui_content_enumerator@@AAA_NXZ",
+      "rva": "0x84BC7E38",
+      "size_bytes": 656,
+      "tu_file": "src/source/omaha/interface/content/user_interface_content_enumerator.cpp"
+    },
+    {
+      "name": "is_invalid@c_ui_content_cache",
+      "symbol": "?is_invalid@c_ui_content_cache@@QBA_NXZ",
+      "rva": "0x84BC80C8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/content/user_interface_content_enumerator.cpp"
+    },
+    {
+      "name": "is_inadequate@c_ui_content_cache",
+      "symbol": "?is_inadequate@c_ui_content_cache@@QBA_NXZ",
+      "rva": "0x84BC80E8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/content/user_interface_content_enumerator.cpp"
+    },
+    {
+      "name": "0c_ui_content_cache_ptr",
+      "symbol": "??0c_ui_content_cache_ptr@@QAA@PAVc_ui_content_cache@@@Z",
+      "rva": "0x84BC8108",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/content/user_interface_content_enumerator.cpp"
+    },
+    {
+      "name": "acquire@c_ui_content_cache",
+      "symbol": "?acquire@c_ui_content_cache@@QAAXXZ",
+      "rva": "0x84BC8158",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/content/user_interface_content_enumerator.cpp"
+    },
+    {
+      "name": "update_enumerate@c_ui_content_enumerator",
+      "symbol": "?update_enumerate@c_ui_content_enumerator@@AAA_NXZ",
+      "rva": "0x84BC81E0",
+      "size_bytes": 960,
+      "tu_file": "src/source/omaha/interface/content/user_interface_content_enumerator.cpp"
+    },
+    {
+      "name": "resume_enumeration@c_ui_content_enumerator",
+      "symbol": "?resume_enumeration@c_ui_content_enumerator@@AAAX_N@Z",
+      "rva": "0x84BC85A0",
+      "size_bytes": 792,
+      "tu_file": "src/source/omaha/interface/content/user_interface_content_enumerator.cpp"
+    },
+    {
+      "name": "has_remaining_items@c_ui_content_enumerate_items_task_base",
+      "symbol": "?has_remaining_items@c_ui_content_enumerate_items_task_base@@QBA_NXZ",
+      "rva": "0x84BC88B8",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/interface/content/user_interface_content_enumerator.cpp"
+    },
+    {
+      "name": "start@c_ui_content_cross_title_enumerator",
+      "symbol": "?start@c_ui_content_cross_title_enumerator@@QAA_NW4e_controller_index@@V?$c_flags@W4e_content_origin@@E$02Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84BC8938",
+      "size_bytes": 456,
+      "tu_file": "src/source/omaha/interface/content/user_interface_content_enumerator.cpp"
+    },
+    {
+      "name": "start@c_ui_content_cross_title_enumerator",
+      "symbol": "?start@c_ui_content_cross_title_enumerator@@QAA_NW4e_controller_index@@@Z",
+      "rva": "0x84BC8B00",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/content/user_interface_content_enumerator.cpp"
+    },
+    {
+      "name": "4?$c_ui_content_task_pointer@V?$c_ui_content_enumerate_items_task@$0GE",
+      "symbol": "??4?$c_ui_content_task_pointer@V?$c_ui_content_enumerate_items_task@$0GE@@@@@QAAAAV0@ABV0@@Z",
+      "rva": "0x84BC8B50",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/content/user_interface_content_enumerator.cpp"
+    },
+    {
+      "name": "4?$c_ui_content_task_pointer@V?$c_ui_content_enumerate_cross_title_items_task@$00",
+      "symbol": "??4?$c_ui_content_task_pointer@V?$c_ui_content_enumerate_cross_title_items_task@$00@@@@QAAAAV0@ABV0@@Z",
+      "rva": "0x84BC8BA0",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/content/user_interface_content_enumerator.cpp"
+    },
+    {
+      "name": "$ui_content_task_make@V?$c_ui_content_enumerate_items_task@$0GE",
+      "symbol": "??$ui_content_task_make@V?$c_ui_content_enumerate_items_task@$0GE@@@V?$c_flags@W4e_content_origin@@E$02Us_default_enum_string_resolver@@@@V?$c_flags@W4e_content_item_type@@G$07Us_default_enum_string_resolver@@@@@@YA?AV?$c_ui_content_task_pointer@V?$c_ui_content_enumerate_items_task@$0GE@@@@@V?$c_flags@W4e_content_origin@@E$02Us_default_enum_string_resolver@@@@V?$c_flags@W4e_content_item_type@@G$07Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84BC8BF0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/content/user_interface_content_enumerator.cpp"
+    },
+    {
+      "name": "$ui_content_task_submit@V?$c_ui_content_enumerate_items_task@$0GE",
+      "symbol": "??$ui_content_task_submit@V?$c_ui_content_enumerate_items_task@$0GE@@@@@YA_NW4e_controller_index@@ABV?$c_ui_content_task_pointer@V?$c_ui_content_enumerate_items_task@$0GE@@@@@@Z",
+      "rva": "0x84BC8C30",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/content/user_interface_content_enumerator.cpp"
+    },
+    {
+      "name": "$ui_content_task_make@V?$c_ui_content_enumerate_cross_title_items_task@$00",
+      "symbol": "??$ui_content_task_make@V?$c_ui_content_enumerate_cross_title_items_task@$00@@V?$c_flags@W4e_content_origin@@E$02Us_default_enum_string_resolver@@@@@@YA?AV?$c_ui_content_task_pointer@V?$c_ui_content_enumerate_cross_title_items_task@$00@@@@ABV?$c_flags@W4e_content_origin@@E$02Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84BC8C60",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/content/user_interface_content_enumerator.cpp"
+    },
+    {
+      "name": "$ui_content_task_submit@V?$c_ui_content_enumerate_cross_title_items_task@$00",
+      "symbol": "??$ui_content_task_submit@V?$c_ui_content_enumerate_cross_title_items_task@$00@@@@YA_NW4e_controller_index@@ABV?$c_ui_content_task_pointer@V?$c_ui_content_enumerate_cross_title_items_task@$00@@@@@Z",
+      "rva": "0x84BC8C98",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/content/user_interface_content_enumerator.cpp"
+    },
+    {
+      "name": "0?$c_ui_content_task_pointer@V?$c_ui_content_enumerate_items_task@$0GE",
+      "symbol": "??0?$c_ui_content_task_pointer@V?$c_ui_content_enumerate_items_task@$0GE@@@@@QAA@ABV0@@Z",
+      "rva": "0x84BC8CC8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/content/user_interface_content_enumerator.cpp"
+    },
+    {
+      "name": "0?$c_ui_content_task_pointer@V?$c_ui_content_enumerate_cross_title_items_task@$00",
+      "symbol": "??0?$c_ui_content_task_pointer@V?$c_ui_content_enumerate_cross_title_items_task@$00@@@@QAA@ABV0@@Z",
+      "rva": "0x84BC8D08",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/content/user_interface_content_enumerator.cpp"
+    },
+    {
+      "name": "acquire@?$c_ui_content_task_pointer@V?$c_ui_content_enumerate_items_task@$0GE",
+      "symbol": "?acquire@?$c_ui_content_task_pointer@V?$c_ui_content_enumerate_items_task@$0GE@@@@@AAAXXZ",
+      "rva": "0x84BC8D48",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/content/user_interface_content_enumerator.cpp"
+    },
+    {
+      "name": "acquire@?$c_ui_content_task_pointer@V?$c_ui_content_enumerate_cross_title_items_task@$00",
+      "symbol": "?acquire@?$c_ui_content_task_pointer@V?$c_ui_content_enumerate_cross_title_items_task@$00@@@@AAAXXZ",
+      "rva": "0x84BC8D88",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/content/user_interface_content_enumerator.cpp"
+    },
+    {
+      "name": "$make@V?$c_ui_content_enumerate_items_task@$0GE",
+      "symbol": "??$make@V?$c_ui_content_enumerate_items_task@$0GE@@@V?$c_flags@W4e_content_origin@@E$02Us_default_enum_string_resolver@@@@V?$c_flags@W4e_content_item_type@@G$07Us_default_enum_string_resolver@@@@@c_ui_content_task_functions@@SA?AV?$c_ui_content_task_pointer@V?$c_ui_content_enumerate_items_task@$0GE@@@@@V?$c_flags@W4e_content_origin@@E$02Us_default_enum_string_resolver@@@@V?$c_flags@W4e_content_item_type@@G$07Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84BC8DC8",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/interface/content/user_interface_content_enumerator.cpp"
+    },
+    {
+      "name": "$submit@V?$c_ui_content_enumerate_items_task@$0GE",
+      "symbol": "??$submit@V?$c_ui_content_enumerate_items_task@$0GE@@@@c_ui_content_task_functions@@SA_NW4e_controller_index@@ABV?$c_ui_content_task_pointer@V?$c_ui_content_enumerate_items_task@$0GE@@@@@@Z",
+      "rva": "0x84BC8EA0",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/content/user_interface_content_enumerator.cpp"
+    },
+    {
+      "name": "$make@V?$c_ui_content_enumerate_cross_title_items_task@$00",
+      "symbol": "??$make@V?$c_ui_content_enumerate_cross_title_items_task@$00@@V?$c_flags@W4e_content_origin@@E$02Us_default_enum_string_resolver@@@@@c_ui_content_task_functions@@SA?AV?$c_ui_content_task_pointer@V?$c_ui_content_enumerate_cross_title_items_task@$00@@@@V?$c_flags@W4e_content_origin@@E$02Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84BC8F30",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/interface/content/user_interface_content_enumerator.cpp"
+    },
+    {
+      "name": "$submit@V?$c_ui_content_enumerate_cross_title_items_task@$00",
+      "symbol": "??$submit@V?$c_ui_content_enumerate_cross_title_items_task@$00@@@c_ui_content_task_functions@@SA_NW4e_controller_index@@ABV?$c_ui_content_task_pointer@V?$c_ui_content_enumerate_cross_title_items_task@$00@@@@@Z",
+      "rva": "0x84BC9000",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/content/user_interface_content_enumerator.cpp"
+    },
+    {
+      "name": "0?$c_ui_content_task_pointer@V?$c_ui_content_enumerate_items_task@$0GE",
+      "symbol": "??0?$c_ui_content_task_pointer@V?$c_ui_content_enumerate_items_task@$0GE@@@@@AAA@PAV?$c_ui_content_task@V?$c_ui_content_enumerate_items_task@$0GE@@@@@@Z",
+      "rva": "0x84BC9090",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/content/user_interface_content_enumerator.cpp"
+    },
+    {
+      "name": "0?$c_ui_content_task_pointer@V?$c_ui_content_enumerate_cross_title_items_task@$00",
+      "symbol": "??0?$c_ui_content_task_pointer@V?$c_ui_content_enumerate_cross_title_items_task@$00@@@@AAA@PAV?$c_ui_content_task@V?$c_ui_content_enumerate_cross_title_items_task@$00@@@@@Z",
+      "rva": "0x84BC90D0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/content/user_interface_content_enumerator.cpp"
+    },
+    {
+      "name": "0?$c_ui_content_task@V?$c_ui_content_enumerate_items_task@$0GE",
+      "symbol": "??0?$c_ui_content_task@V?$c_ui_content_enumerate_items_task@$0GE@@@@@AAA@PAV?$c_ui_content_enumerate_items_task@$0GE@@@@Z",
+      "rva": "0x84BC9110",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/content/user_interface_content_enumerator.cpp"
+    },
+    {
+      "name": "0?$c_ui_content_task@V?$c_ui_content_enumerate_cross_title_items_task@$00",
+      "symbol": "??0?$c_ui_content_task@V?$c_ui_content_enumerate_cross_title_items_task@$00@@@@AAA@PAV?$c_ui_content_enumerate_cross_title_items_task@$00@@@Z",
+      "rva": "0x84BC9148",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/content/user_interface_content_enumerator.cpp"
+    },
+    {
+      "name": "$allocate@V?$c_ui_content_enumerate_items_task@$0GE",
+      "symbol": "??$allocate@V?$c_ui_content_enumerate_items_task@$0GE@@@@c_ui_content_task_functions@@CA_NPAPAV?$c_ui_content_task@V?$c_ui_content_enumerate_items_task@$0GE@@@@@PAPAV?$c_ui_content_enumerate_items_task@$0GE@@@@Z",
+      "rva": "0x84BC9180",
+      "size_bytes": 280,
+      "tu_file": "src/source/omaha/interface/content/user_interface_content_enumerator.cpp"
+    },
+    {
+      "name": "0?$c_ui_content_enumerate_items_task@$0GE",
+      "symbol": "??0?$c_ui_content_enumerate_items_task@$0GE@@@QAA@V?$c_flags@W4e_content_origin@@E$02Us_default_enum_string_resolver@@@@V?$c_flags@W4e_content_item_type@@G$07Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84BC9298",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/content/user_interface_content_enumerator.cpp"
+    },
+    {
+      "name": "0c_ui_content_enumerate_items_task_base",
+      "symbol": "??0c_ui_content_enumerate_items_task_base@@QAA@V?$c_flags@W4e_content_origin@@E$02Us_default_enum_string_resolver@@@@V?$c_flags@W4e_content_item_type@@G$07Us_default_enum_string_resolver@@@@PAXI@Z",
+      "rva": "0x84BC92F8",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/interface/content/user_interface_content_enumerator.cpp"
+    },
+    {
+      "name": "merged_84BC93F8",
+      "symbol": "merged_84BC93F8",
+      "rva": "0x84BC93F8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/content/user_interface_content_enumerator.cpp"
+    },
+    {
+      "name": "$allocate@V?$c_ui_content_enumerate_cross_title_items_task@$00",
+      "symbol": "??$allocate@V?$c_ui_content_enumerate_cross_title_items_task@$00@@@c_ui_content_task_functions@@CA_NPAPAV?$c_ui_content_task@V?$c_ui_content_enumerate_cross_title_items_task@$00@@@@PAPAV?$c_ui_content_enumerate_cross_title_items_task@$00@@@Z",
+      "rva": "0x84BC9440",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/interface/content/user_interface_content_enumerator.cpp"
+    },
+    {
+      "name": "0?$c_ui_content_enumerate_cross_title_items_task@$00",
+      "symbol": "??0?$c_ui_content_enumerate_cross_title_items_task@$00@@QAA@V?$c_flags@W4e_content_origin@@E$02Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84BC9550",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/content/user_interface_content_enumerator.cpp"
+    },
+    {
+      "name": "0c_ui_content_enumerate_cross_title_items_task_base",
+      "symbol": "??0c_ui_content_enumerate_cross_title_items_task_base@@QAA@V?$c_flags@W4e_content_origin@@E$02Us_default_enum_string_resolver@@@@PAXI@Z",
+      "rva": "0x84BC95A0",
+      "size_bytes": 248,
+      "tu_file": "src/source/omaha/interface/content/user_interface_content_enumerator.cpp"
+    },
+    {
+      "name": "merged_84BC9698",
+      "symbol": "merged_84BC9698",
+      "rva": "0x84BC9698",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/content/user_interface_content_enumerator.cpp"
+    },
+    {
+      "name": "merged_84BC96E0",
+      "symbol": "merged_84BC96E0",
+      "rva": "0x84BC96E0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/content/user_interface_content_enumerator.cpp"
+    },
+    {
+      "name": "merged_84BC9728",
+      "symbol": "merged_84BC9728",
+      "rva": "0x84BC9728",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/content/user_interface_content_enumerator.cpp"
+    },
+    {
+      "name": "1?$c_ui_content_enumerate_items_task@$0GE",
+      "symbol": "??1?$c_ui_content_enumerate_items_task@$0GE@@@UAA@XZ",
+      "rva": "0x84BC9770",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/content/user_interface_content_enumerator.cpp"
+    },
+    {
+      "name": "1?$c_ui_content_enumerate_cross_title_items_task@$00",
+      "symbol": "??1?$c_ui_content_enumerate_cross_title_items_task@$00@@UAA@XZ",
+      "rva": "0x84BC9798",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/content/user_interface_content_enumerator.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x850F9C88",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/interface/content/user_interface_content_enumerator.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x850F9D28",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/content/user_interface_content_enumerator.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x850F9D58",
+      "size_bytes": 480,
+      "tu_file": "src/source/omaha/interface/content/user_interface_content_enumerator.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x850F9F38",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/content/user_interface_content_enumerator.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x850F9F50",
+      "size_bytes": 896,
+      "tu_file": "src/source/omaha/interface/content/user_interface_content_enumerator.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x850FA2D0",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/interface/content/user_interface_content_enumerator.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x850FA400",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/content/user_interface_content_enumerator.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x850FA418",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/content/user_interface_content_enumerator.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x850FA488",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/content/user_interface_content_enumerator.cpp"
+    }
+  ]
+}

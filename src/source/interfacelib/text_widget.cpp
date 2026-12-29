@@ -1,649 +1,501 @@
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\interfacelib\\text_widget.cpp"
+
 /* ---------- headers */
 
 #include "interfacelib\text_widget.h"
 
+#include "interfacelib\cui_global_enum_tables.h"
+#include "omaha\cseries\cseries.h"
+#include "omaha\interface\cui\animation\cui_property_animator.h"
+#include "omaha\interface\cui\cui_color_preset.h"
+#include "omaha\interface\cui\cui_component_description.h"
+#include "omaha\interface\cui\cui_render_context.h"
+#include "omaha\interface\cui\cui_update_context.h"
+#include "omaha\interface\cui\properties\cui_argb_color_property.h"
+#include "omaha\interface\cui\properties\cui_bool_property.h"
+#include "omaha\interface\cui\properties\cui_const_char_ptr_property.h"
+#include "omaha\interface\cui\properties\cui_const_wchar_ptr_property.h"
+#include "omaha\interface\cui\properties\cui_long_property.h"
+#include "omaha\interface\cui\properties\cui_real_property.h"
+#include "omaha\interface\cui\properties\cui_string_id_property.h"
+#include "omaha\interface\user_interface.h"
+#include "omaha\interface\user_interface_text_parser.h"
+#include "omaha\interface\user_interface_widget_group.h"
+#include "omaha\text\static_wchar_string.h"
+
 /* ---------- constants */
+
+enum
+{
+    k_text_widget_type_name = 0x00100161,
+    k_text_widget_type_category = 10,
+
+    k_string_id_white = 0x0008009E,
+
+    k_property_text_id = 0x000E0636,
+    k_property_text = 0x000E0634,
+    k_property_ascii_text = 0x000E0029,
+    k_property_text_case = 0x000E0635,
+    k_property_font_id = 0x000E0248,
+    k_property_color_preset = 0x000E00F6,
+    k_property_justification = 0x000E03A5,
+    k_property_drop_shadow_style = 0x000E01F2,
+    k_property_drop_shadow_color = 0x000E01F1,
+    k_property_wrap_horizontally = 0x000E06BB,
+    k_property_align_bottom_vertically = 0x000E0015,
+    k_property_allow_markup = 0x000E0017,
+    k_property_pivot_x = 0x000E0480,
+    k_property_pivot_y = 0x000E0481,
+    k_property_angle_z_degrees = 0x000E0020,
+    k_property_scale = 0x000E0561,
+};
+
+static float const k_radians_per_degree = 0.01745329238474369f;
+
+e_text_justification const c_text_widget::k_default_justification = static_cast<e_text_justification>(0);
+e_text_drop_shadow_style const c_text_widget::k_default_drop_shadow_style = static_cast<e_text_drop_shadow_style>(0);
+bool const c_text_widget::k_default_wrap_horizontally = true;
+bool const c_text_widget::k_default_align_bottom_vertically = false;
 
 /* ---------- definitions */
 
 /* ---------- prototypes */
 
+extern bool g_render_text_as_font_index;
+
 /* ---------- globals */
+
+template<>
+s_cui_component_description const c_cui_class_component_description<c_text_widget>::g_instance =
+{
+    const_cast<s_cui_component_description *>(c_cui_class_component_description<c_cui_widget>::get()),
+    k_text_widget_type_name,
+    k_text_widget_type_category,
+    cui_component_create<c_text_widget>,
+    cui_component_clone<c_text_widget>,
+    cui_component_destroy,
+};
+
+static c_cui_long_property_enum_table::s_entry const g_text_case_enum_entries[c_text_widget::k_text_case_count] =
+{
+    { c_text_widget::_text_case_default, k_string_id_invalid },
+    { c_text_widget::_text_case_upper, k_string_id_invalid },
+    { c_text_widget::_text_case_lower, k_string_id_invalid },
+};
+
+static c_cui_long_property_enum_table g_text_case_enum_table(
+    g_text_case_enum_entries,
+    c_text_widget::k_text_case_count);
+
+static s_cui_object_property_table_entry g_text_widget_properties[] =
+{
+    {
+        { k_property_text_id, _cui_property_type_string_id, 3, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<
+            c_text_widget,
+            c_cui_string_id,
+            &c_text_widget::get_text_id>,
+        cui_set_scalar_property_by_value<
+            c_text_widget,
+            c_cui_string_id,
+            &c_text_widget::set_text_id>,
+    },
+    {
+        { k_property_text, _cui_property_type_const_wchar_ptr, 3, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<
+            c_text_widget,
+            wchar_t const *,
+            &c_text_widget::get_text>,
+        cui_try_set_scalar_property_by_value<
+            c_text_widget,
+            wchar_t const *,
+            &c_text_widget::set_text>,
+    },
+    {
+        { k_property_ascii_text, _cui_property_type_const_char_ptr, 3, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<
+            c_text_widget,
+            char const *,
+            &c_text_widget::get_ascii_text>,
+        cui_set_scalar_property_by_value<
+            c_text_widget,
+            char const *,
+            &c_text_widget::set_ascii_text>,
+    },
+    {
+        { k_property_text_case, _cui_property_type_long, 3, &g_text_case_enum_table },
+        NULL,
+        cui_get_scalar_property_by_return_value<
+            c_text_widget,
+            c_text_widget::t_text_case_enum,
+            &c_text_widget::get_text_case>,
+        cui_set_scalar_property_by_value<
+            c_text_widget,
+            c_text_widget::t_text_case_enum,
+            &c_text_widget::set_text_case>,
+    },
+    {
+        { k_property_font_id, _cui_property_type_long, 3, &g_font_id_enum_table },
+        NULL,
+        cui_get_scalar_property_by_return_value<
+            c_text_widget,
+            c_text_widget::t_font_id_enum,
+            &c_text_widget::get_font_id>,
+        cui_set_scalar_property_by_value<
+            c_text_widget,
+            c_text_widget::t_font_id_enum,
+            &c_text_widget::set_font_id>,
+    },
+    {
+        { k_property_color_preset, _cui_property_type_string_id, 3, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<
+            c_text_widget,
+            c_cui_string_id,
+            &c_text_widget::get_color_preset>,
+        cui_set_scalar_property_by_value<
+            c_text_widget,
+            c_cui_string_id,
+            &c_text_widget::set_color_preset>,
+    },
+    {
+        { k_property_justification, _cui_property_type_long, 3, &g_text_justification_enum_table },
+        NULL,
+        cui_get_scalar_property_by_return_value<
+            c_text_widget,
+            c_text_widget::t_text_justification_enum,
+            &c_text_widget::get_justification>,
+        cui_set_scalar_property_by_value<
+            c_text_widget,
+            c_text_widget::t_text_justification_enum,
+            &c_text_widget::set_justification>,
+    },
+    {
+        { k_property_drop_shadow_style, _cui_property_type_long, 3, &g_text_drop_shadow_style_enum_table },
+        NULL,
+        cui_get_scalar_property_by_return_value<
+            c_text_widget,
+            c_text_widget::t_text_drop_shadow_style_enum,
+            &c_text_widget::get_drop_shadow_style>,
+        cui_set_scalar_property_by_value<
+            c_text_widget,
+            c_text_widget::t_text_drop_shadow_style_enum,
+            &c_text_widget::set_drop_shadow_style>,
+    },
+    {
+        { k_property_drop_shadow_color, _cui_property_type_argb_color, 3, NULL },
+        NULL,
+        cui_get_scalar_property_by_out_pointer<
+            c_text_widget,
+            argb_color,
+            &c_text_widget::get_drop_shadow_color>,
+        cui_set_scalar_property_by_const_pointer<
+            c_text_widget,
+            argb_color,
+            &c_text_widget::set_drop_shadow_color>,
+    },
+    {
+        { k_property_wrap_horizontally, _cui_property_type_bool, 3, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<
+            c_text_widget,
+            bool,
+            &c_text_widget::get_wrap_horizontally>,
+        cui_set_scalar_property_by_value<
+            c_text_widget,
+            bool,
+            &c_text_widget::set_wrap_horizontally>,
+    },
+    {
+        { k_property_align_bottom_vertically, _cui_property_type_bool, 3, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<
+            c_text_widget,
+            bool,
+            &c_text_widget::get_align_bottom_vertically>,
+        cui_set_scalar_property_by_value<
+            c_text_widget,
+            bool,
+            &c_text_widget::set_align_bottom_vertically>,
+    },
+    {
+        { k_property_allow_markup, _cui_property_type_bool, 3, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<
+            c_text_widget,
+            bool,
+            &c_text_widget::get_allow_markup>,
+        cui_set_scalar_property_by_value<
+            c_text_widget,
+            bool,
+            &c_text_widget::set_allow_markup>,
+    },
+    {
+        { k_property_pivot_x, _cui_property_type_real, 11, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<
+            c_text_widget,
+            float,
+            &c_text_widget::get_pivot_x>,
+        cui_set_scalar_property_by_value<
+            c_text_widget,
+            float,
+            &c_text_widget::set_pivot_x>,
+    },
+    {
+        { k_property_pivot_y, _cui_property_type_real, 11, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<
+            c_text_widget,
+            float,
+            &c_text_widget::get_pivot_y>,
+        cui_set_scalar_property_by_value<
+            c_text_widget,
+            float,
+            &c_text_widget::set_pivot_y>,
+    },
+    {
+        { k_property_angle_z_degrees, _cui_property_type_real, 11, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<
+            c_text_widget,
+            float,
+            &c_text_widget::get_angle_z_degrees>,
+        cui_set_scalar_property_by_value<
+            c_text_widget,
+            float,
+            &c_text_widget::set_angle_z_degrees>,
+    },
+    {
+        { k_property_scale, _cui_property_type_real, 11, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<
+            c_text_widget,
+            float,
+            &c_text_widget::get_scale>,
+        cui_set_scalar_property_by_value<
+            c_text_widget,
+            float,
+            &c_text_widget::set_scale>,
+    },
+};
+
+template<>
+c_cui_object_property_table c_cui_class_property_table<c_text_widget>::g_instance(
+    c_cui_class_property_table<c_cui_widget>::get_instance(),
+    g_text_widget_properties,
+    NUMBEROF(g_text_widget_properties));
 
 /* ---------- public code */
 
+bool cui_color_preset_get_named_preset(long preset_name, argb_color * out_color)
+{
+    s_user_interface_shared_globals const * ui_shared_globals = user_interface_shared_tag_globals_try_and_get();
+    return cui_color_preset_get_named_preset(ui_shared_globals, preset_name, out_color);
+}
+
+c_text_widget::c_text_widget(void) :
+    c_cui_widget(
+        c_cui_class_component_description<c_text_widget>::get(),
+        c_cui_class_property_table<c_text_widget>::get_instance(),
+        128),
+    m_text_id(k_string_id_invalid),
+    m_text(NULL),
+    m_ascii_text(NULL),
+    m_text_case(_text_case_default),
+    m_font_id(static_cast<e_font_id>(1)),
+    m_font_size(9.0f),
+    m_color_preset(k_string_id_white),
+    m_justification(k_default_justification),
+    m_drop_shadow_style(k_default_drop_shadow_style),
+    m_drop_shadow_color(*global_real_argb_black),
+    m_pivot_x(),
+    m_pivot_y(),
+    m_angle_z_degrees(),
+    m_scale(1.0f)
+{
+}
+
+void c_text_widget::do_update(c_cui_update_context * update_context)
+{
+    c_cui_widget::do_update(update_context);
+    c_cui_animation_manager * animation_manager = get_animation_manager();
+    if (animation_manager->any_active())
+    {
+        c_cui_property_animator pivot_x_animator(
+            k_property_pivot_x,
+            _cui_property_absolute_composition_relative,
+            _cui_property_relative_composition_add,
+            m_pivot_x.get_absolute());
+        c_cui_property_animator pivot_y_animator(
+            k_property_pivot_y,
+            _cui_property_absolute_composition_relative,
+            _cui_property_relative_composition_add,
+            m_pivot_y.get_absolute());
+        c_cui_property_animator angle_z_degrees_animator(
+            k_property_angle_z_degrees,
+            _cui_property_absolute_composition_relative,
+            _cui_property_relative_composition_add,
+            m_angle_z_degrees.get_absolute());
+        c_cui_property_animator scale_animator(
+            k_property_scale,
+            _cui_property_absolute_composition_relative,
+            _cui_property_relative_composition_multiply,
+            m_scale.get_absolute());
+        c_cui_property_animator * property_animators[4] =
+        {
+            &pivot_x_animator,
+            &pivot_y_animator,
+            &angle_z_degrees_animator,
+            &scale_animator,
+        };
+        animation_manager->animate(update_context->get_milliseconds(), property_animators, NUMBEROF(property_animators));
+        pivot_x_animator.get(&m_pivot_x);
+        pivot_y_animator.get(&m_pivot_y);
+        angle_z_degrees_animator.get(&m_angle_z_degrees);
+        scale_animator.get(&m_scale);
+    }
+}
+
+void c_text_widget::do_render(c_cui_render_context * render_context) const
+{
+    argb_color tint_color;
+    tint_color = *global_real_argb_white;
+    c_static_wchar_string<1024> text;
+    bool has_text = false;
+    real_rectangle2d bounds;
+    bounds.x0 = 0.0f;
+    bounds.y0 = 0.0f;
+    bounds.x1 = get_width();
+    bounds.y1 = get_height();
+    cui_color_preset_get_named_preset(m_color_preset, &tint_color);
+    if (m_text_id != k_string_id_invalid &&
+        m_text_id != 0 &&
+        render_context->evaluate_string(this, m_text_id, text.get_buffer(), NUMBEROF(text.get_buffer())))
+    {
+        has_text = true;
+    }
+    else if (m_text != NULL)
+    {
+        text.set(m_text);
+        has_text = true;
+    }
+    else if (m_ascii_text != NULL)
+    {
+        utf8_string_to_wchar_string(
+            reinterpret_cast<utf8 const *>(m_ascii_text),
+            text.get_buffer(),
+            NUMBEROF(text.get_buffer()),
+            NULL);
+        has_text = true;
+    }
+    if (g_gui_debug_text_bounds)
+    {
+        render_context->render_debug_rect(&bounds, &tint_color);
+    }
+    if (has_text)
+    {
+        switch (m_text_case)
+        {
+        case _text_case_upper:
+            ustrnupr(text.get_buffer(), NUMBEROF(text.get_buffer()));
+            break;
+        case _text_case_lower:
+            ustrnlwr(text.get_buffer(), NUMBEROF(text.get_buffer()));
+            break;
+        }
+        if (g_render_text_as_font_index)
+        {
+            c_static_wchar_string<1024> font_debug_text;
+            font_debug_text.print(L"[FNT %d] %s", m_font_id, text.get_string());
+            text = font_debug_text;
+        }
+        long open_tag = text.index_of(L"<");
+        long close_tag = text.index_of(L">");
+        if (get_allow_markup() && open_tag != -1 && close_tag != -1 && close_tag > open_tag)
+        {
+            c_static_wchar_string<2048> parsed_text;
+            user_interface_text_parse_xml(
+                text.get_string(),
+                parsed_text.get_buffer(),
+                NUMBEROF(parsed_text.get_buffer()),
+                NULL,
+                -1);
+            text.set(parsed_text.get_string());
+        }
+        bool use_complex_render =
+            m_justification != k_default_justification ||
+            m_drop_shadow_style != k_default_drop_shadow_style ||
+            get_wrap_horizontally() != k_default_wrap_horizontally ||
+            get_align_bottom_vertically() != k_default_align_bottom_vertically ||
+            get_angle_z_degrees() != 0.0f ||
+            get_scale() != 1.0f;
+        if (use_complex_render && get_mode() == _cui_component_mode_running)
+        {
+            real_point2d pivot;
+            pivot.x = get_pivot_x();
+            pivot.y = get_pivot_y();
+            render_context->render_complex_text(
+                &bounds,
+                &tint_color,
+                m_font_id,
+                m_justification,
+                m_drop_shadow_style,
+                &m_drop_shadow_color,
+                get_wrap_horizontally(),
+                get_align_bottom_vertically(),
+                &pivot,
+                get_angle_z_degrees() * k_radians_per_degree,
+                get_scale(),
+                text.get_string());
+        }
+        else
+        {
+            render_context->render_simple_text(
+                &bounds,
+                &tint_color,
+                m_font_id,
+                text);
+        }
+    }
+}
+
+bool c_text_widget::get_wrap_horizontally(void) const
+{
+    return test_flag(_flag_wrap_horizontally);
+}
+
+bool c_text_widget::get_align_bottom_vertically(void) const
+{
+    return test_flag(_flag_align_bottom_vertically);
+}
+
+bool c_text_widget::get_allow_markup(void) const
+{
+    return test_flag(_flag_allow_markup);
+}
+
+float c_text_widget::get_pivot_x(void) const
+{
+    return m_pivot_x.get_additive();
+}
+
+float c_text_widget::get_pivot_y(void) const
+{
+    return m_pivot_y.get_additive();
+}
+
+float c_text_widget::get_angle_z_degrees(void) const
+{
+    return m_angle_z_degrees.get_additive();
+}
+
+float c_text_widget::get_scale(void) const
+{
+    return m_scale.get_multiplicative();
+}
+
 /* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// public: static enum e_text_justification const c_text_widget::k_default_justification; // "?k_default_justification@c_text_widget@@2W4e_text_justification@@B"
-// public: static enum e_text_drop_shadow_style const c_text_widget::k_default_drop_shadow_style; // "?k_default_drop_shadow_style@c_text_widget@@2W4e_text_drop_shadow_style@@B"
-// public: static bool const c_text_widget::k_default_wrap_horizontally; // "?k_default_wrap_horizontally@c_text_widget@@2_NB"
-// public: static bool const c_text_widget::k_default_align_bottom_vertically; // "?k_default_align_bottom_vertically@c_text_widget@@2_NB"
-// public: static int const c_enum_no_init<enum c_text_widget::e_text_case, char, 0, 3, struct s_default_enum_string_resolver>::k_minimum_value; // "?k_minimum_value@?$c_enum_no_init@W4e_text_case@c_text_widget@@D$0A@$02Us_default_enum_string_resolver@@@@2HB"
-// public: static enum c_text_widget::e_text_case const c_enum_no_init<enum c_text_widget::e_text_case, char, 0, 3, struct s_default_enum_string_resolver>::k_maximum_value_plus_one; // "?k_maximum_value_plus_one@?$c_enum_no_init@W4e_text_case@c_text_widget@@D$0A@$02Us_default_enum_string_resolver@@@@2W4e_text_case@c_text_widget@@B"
-// public: static int const c_enum_no_init<enum e_font_id, char, -2, 11, struct s_default_enum_string_resolver>::k_minimum_value; // "?k_minimum_value@?$c_enum_no_init@W4e_font_id@@D$0?1$0L@Us_default_enum_string_resolver@@@@2HB"
-// public: static enum e_font_id const c_enum_no_init<enum e_font_id, char, -2, 11, struct s_default_enum_string_resolver>::k_maximum_value_plus_one; // "?k_maximum_value_plus_one@?$c_enum_no_init@W4e_font_id@@D$0?1$0L@Us_default_enum_string_resolver@@@@2W4e_font_id@@B"
-// public: static int const c_static_wchar_string<2048>::k_buffer_size; // "?k_buffer_size@?$c_static_wchar_string@$0IAA@@@2HB"
-// private: static struct s_cui_component_description const c_cui_class_component_description<class c_text_widget>::g_instance; // "?g_instance@?$c_cui_class_component_description@Vc_text_widget@@@@0Us_cui_component_description@@B"
-// private: static class c_cui_object_property_table c_cui_class_property_table<class c_text_widget>::g_instance; // "?g_instance@?$c_cui_class_property_table@Vc_text_widget@@@@0Vc_cui_object_property_table@@A"
-
-// public: c_text_widget::c_text_widget(void);
-// merged_84B9BE00;
-// public: virtual c_text_widget::~c_text_widget(void);
-// protected: virtual void c_text_widget::do_update(class c_cui_update_context *);
-// protected: virtual void c_text_widget::do_render(class c_cui_render_context *) const;
-// public: bool c_text_widget::get_wrap_horizontally(void) const;
-// public: bool c_text_widget::get_align_bottom_vertically(void) const;
-// public: bool c_text_widget::get_allow_markup(void) const;
-// public: float c_text_widget::get_pivot_x(void) const;
-// public: float c_text_widget::get_pivot_y(void) const;
-// public: float c_text_widget::get_angle_z_degrees(void) const;
-// public: float c_text_widget::get_scale(void) const;
-// bool cui_color_preset_get_named_preset(long, union argb_color *);
-// public: static class c_cui_object_property_table * c_cui_class_property_table<class c_text_widget>::get_instance(void);
-// ??$cui_get_scalar_property_by_return_value@Vc_text_widget@@Vc_cui_string_id@@$1?get_text_id@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// public: class c_cui_string_id c_text_widget::get_text_id(void) const;
-// bool cui_set_scalar_property_by_value<class c_text_widget, class c_cui_string_id, void & (c_text_widget::set_text_id::*)(class c_cui_string_id)>(void *, long, struct s_cui_property_value const *);
-// public: void c_text_widget::set_text_id(class c_cui_string_id);
-// bool cui_get_scalar_property_by_return_value<class c_text_widget, wchar_t const *, wchar_t const *& (c_text_widget::get_text::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: wchar_t const * c_text_widget::get_text(void) const;
-// bool cui_try_set_scalar_property_by_value<class c_text_widget, wchar_t const *, bool & (c_text_widget::set_text::*)(wchar_t const *)>(void *, long, struct s_cui_property_value const *);
-// public: bool c_text_widget::set_text(wchar_t const *);
-// bool cui_get_scalar_property_by_return_value<class c_text_widget, char const *, char const *& (c_text_widget::get_ascii_text::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: char const * c_text_widget::get_ascii_text(void) const;
-// bool cui_set_scalar_property_by_value<class c_text_widget, char const *, void & (c_text_widget::set_ascii_text::*)(char const *)>(void *, long, struct s_cui_property_value const *);
-// public: void c_text_widget::set_ascii_text(char const *);
-// ??$cui_get_scalar_property_by_return_value@Vc_text_widget@@V?$c_enum@W4e_text_case@c_text_widget@@D$0A@$02Us_default_enum_string_resolver@@@@$1?get_text_case@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// public: class c_enum<enum c_text_widget::e_text_case, char, 0, 3, struct s_default_enum_string_resolver> c_text_widget::get_text_case(void) const;
-// public: c_enum<enum c_text_widget::e_text_case, char, 0, 3, struct s_default_enum_string_resolver>::c_enum<enum c_text_widget::e_text_case, char, 0, 3, struct s_default_enum_string_resolver>(enum c_text_widget::e_text_case);
-// bool cui_set_scalar_property_by_value<class c_text_widget, class c_enum<enum c_text_widget::e_text_case, char, 0, 3, struct s_default_enum_string_resolver>, void & (c_text_widget::set_text_case::*)(class c_enum<enum c_text_widget::e_text_case, char, 0, 3, struct s_default_enum_string_resolver>)>(void *, long, struct s_cui_property_value const *);
-// public: void c_text_widget::set_text_case(class c_enum<enum c_text_widget::e_text_case, char, 0, 3, struct s_default_enum_string_resolver>);
-// public: enum c_text_widget::e_text_case c_enum_no_init<enum c_text_widget::e_text_case, char, 0, 3, struct s_default_enum_string_resolver>::operator enum c_text_widget::e_text_case(void) const;
-// ??$cui_get_scalar_property_by_return_value@Vc_text_widget@@V?$c_enum@W4e_font_id@@D$0?1$0L@Us_default_enum_string_resolver@@@@$1?get_font_id@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// public: class c_enum<enum e_font_id, char, -2, 11, struct s_default_enum_string_resolver> c_text_widget::get_font_id(void) const;
-// public: c_enum<enum e_font_id, char, -2, 11, struct s_default_enum_string_resolver>::c_enum<enum e_font_id, char, -2, 11, struct s_default_enum_string_resolver>(enum e_font_id);
-// bool cui_set_scalar_property_by_value<class c_text_widget, class c_enum<enum e_font_id, char, -2, 11, struct s_default_enum_string_resolver>, void & (c_text_widget::set_font_id::*)(class c_enum<enum e_font_id, char, -2, 11, struct s_default_enum_string_resolver>)>(void *, long, struct s_cui_property_value const *);
-// public: void c_text_widget::set_font_id(class c_enum<enum e_font_id, char, -2, 11, struct s_default_enum_string_resolver>);
-// public: enum e_font_id c_enum_no_init<enum e_font_id, char, -2, 11, struct s_default_enum_string_resolver>::operator enum e_font_id(void) const;
-// ??$cui_get_scalar_property_by_return_value@Vc_text_widget@@Vc_cui_string_id@@$1?get_color_preset@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// public: class c_cui_string_id c_text_widget::get_color_preset(void) const;
-// bool cui_set_scalar_property_by_value<class c_text_widget, class c_cui_string_id, void & (c_text_widget::set_color_preset::*)(class c_cui_string_id)>(void *, long, struct s_cui_property_value const *);
-// public: void c_text_widget::set_color_preset(class c_cui_string_id);
-// ??$cui_get_scalar_property_by_return_value@Vc_text_widget@@V?$c_enum@W4e_text_justification@@D$0A@$02Us_default_enum_string_resolver@@@@$1?get_justification@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// public: class c_enum<enum e_text_justification, char, 0, 3, struct s_default_enum_string_resolver> c_text_widget::get_justification(void) const;
-// public: c_enum<enum e_text_justification, char, 0, 3, struct s_default_enum_string_resolver>::c_enum<enum e_text_justification, char, 0, 3, struct s_default_enum_string_resolver>(enum e_text_justification);
-// bool cui_set_scalar_property_by_value<class c_text_widget, class c_enum<enum e_text_justification, char, 0, 3, struct s_default_enum_string_resolver>, void & (c_text_widget::set_justification::*)(class c_enum<enum e_text_justification, char, 0, 3, struct s_default_enum_string_resolver>)>(void *, long, struct s_cui_property_value const *);
-// public: void c_text_widget::set_justification(class c_enum<enum e_text_justification, char, 0, 3, struct s_default_enum_string_resolver>);
-// ??$cui_get_scalar_property_by_return_value@Vc_text_widget@@V?$c_enum@W4e_text_drop_shadow_style@@D$0A@$02Us_default_enum_string_resolver@@@@$1?get_drop_shadow_style@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// public: class c_enum<enum e_text_drop_shadow_style, char, 0, 3, struct s_default_enum_string_resolver> c_text_widget::get_drop_shadow_style(void) const;
-// public: c_enum<enum e_text_drop_shadow_style, char, 0, 3, struct s_default_enum_string_resolver>::c_enum<enum e_text_drop_shadow_style, char, 0, 3, struct s_default_enum_string_resolver>(enum e_text_drop_shadow_style);
-// bool cui_set_scalar_property_by_value<class c_text_widget, class c_enum<enum e_text_drop_shadow_style, char, 0, 3, struct s_default_enum_string_resolver>, void & (c_text_widget::set_drop_shadow_style::*)(class c_enum<enum e_text_drop_shadow_style, char, 0, 3, struct s_default_enum_string_resolver>)>(void *, long, struct s_cui_property_value const *);
-// public: void c_text_widget::set_drop_shadow_style(class c_enum<enum e_text_drop_shadow_style, char, 0, 3, struct s_default_enum_string_resolver>);
-// bool cui_get_scalar_property_by_out_pointer<class c_text_widget, union argb_color, void & (c_text_widget::get_drop_shadow_color::*)(union argb_color *)>(void const *, long, struct s_cui_property_value *);
-// public: void c_text_widget::get_drop_shadow_color(union argb_color *) const;
-// bool cui_set_scalar_property_by_const_pointer<class c_text_widget, union argb_color, void & (c_text_widget::set_drop_shadow_color::*)(union argb_color const *)>(void *, long, struct s_cui_property_value const *);
-// public: void c_text_widget::set_drop_shadow_color(union argb_color const *);
-// bool cui_get_scalar_property_by_return_value<class c_text_widget, bool, bool & (c_text_widget::get_wrap_horizontally::*)(void)>(void const *, long, struct s_cui_property_value *);
-// bool cui_set_scalar_property_by_value<class c_text_widget, bool, void & (c_text_widget::set_wrap_horizontally::*)(bool)>(void *, long, struct s_cui_property_value const *);
-// public: void c_text_widget::set_wrap_horizontally(bool);
-// bool cui_get_scalar_property_by_return_value<class c_text_widget, bool, bool & (c_text_widget::get_align_bottom_vertically::*)(void)>(void const *, long, struct s_cui_property_value *);
-// bool cui_set_scalar_property_by_value<class c_text_widget, bool, void & (c_text_widget::set_align_bottom_vertically::*)(bool)>(void *, long, struct s_cui_property_value const *);
-// public: void c_text_widget::set_align_bottom_vertically(bool);
-// bool cui_get_scalar_property_by_return_value<class c_text_widget, bool, bool & (c_text_widget::get_allow_markup::*)(void)>(void const *, long, struct s_cui_property_value *);
-// bool cui_set_scalar_property_by_value<class c_text_widget, bool, void & (c_text_widget::set_allow_markup::*)(bool)>(void *, long, struct s_cui_property_value const *);
-// public: void c_text_widget::set_allow_markup(bool);
-// bool cui_get_scalar_property_by_return_value<class c_text_widget, float, float & (c_text_widget::get_pivot_x::*)(void)>(void const *, long, struct s_cui_property_value *);
-// bool cui_set_scalar_property_by_value<class c_text_widget, float, void & (c_text_widget::set_pivot_x::*)(float)>(void *, long, struct s_cui_property_value const *);
-// public: void c_text_widget::set_pivot_x(float);
-// bool cui_get_scalar_property_by_return_value<class c_text_widget, float, float & (c_text_widget::get_pivot_y::*)(void)>(void const *, long, struct s_cui_property_value *);
-// bool cui_set_scalar_property_by_value<class c_text_widget, float, void & (c_text_widget::set_pivot_y::*)(float)>(void *, long, struct s_cui_property_value const *);
-// public: void c_text_widget::set_pivot_y(float);
-// bool cui_get_scalar_property_by_return_value<class c_text_widget, float, float & (c_text_widget::get_angle_z_degrees::*)(void)>(void const *, long, struct s_cui_property_value *);
-// bool cui_set_scalar_property_by_value<class c_text_widget, float, void & (c_text_widget::set_angle_z_degrees::*)(float)>(void *, long, struct s_cui_property_value const *);
-// public: void c_text_widget::set_angle_z_degrees(float);
-// bool cui_get_scalar_property_by_return_value<class c_text_widget, float, float & (c_text_widget::get_scale::*)(void)>(void const *, long, struct s_cui_property_value *);
-// bool cui_set_scalar_property_by_value<class c_text_widget, float, void & (c_text_widget::set_scale::*)(float)>(void *, long, struct s_cui_property_value const *);
-// public: void c_text_widget::set_scale(float);
-// public: long c_static_wchar_string<1024>::index_of(wchar_t const *) const;
-// public: c_static_wchar_string<2048>::c_static_wchar_string<2048>(void);
-// public: wchar_t const * c_static_wchar_string<2048>::get_string(void) const;
-// public: wchar_t (& c_static_wchar_string<2048>::get_buffer(void))[2048];
-// public: c_enum<enum c_text_widget::e_text_case, char, 0, 3, struct s_default_enum_string_resolver>::c_enum<enum c_text_widget::e_text_case, char, 0, 3, struct s_default_enum_string_resolver>(void);
-// public: c_enum<enum e_font_id, char, -2, 11, struct s_default_enum_string_resolver>::c_enum<enum e_font_id, char, -2, 11, struct s_default_enum_string_resolver>(void);
-// public: c_enum<enum e_text_justification, char, 0, 3, struct s_default_enum_string_resolver>::c_enum<enum e_text_justification, char, 0, 3, struct s_default_enum_string_resolver>(void);
-// public: c_enum<enum e_text_drop_shadow_style, char, 0, 3, struct s_default_enum_string_resolver>::c_enum<enum e_text_drop_shadow_style, char, 0, 3, struct s_default_enum_string_resolver>(void);
-// void cui_property_value_set<enum c_text_widget::e_text_case, char, 0, 3, struct s_default_enum_string_resolver>(struct s_cui_property_value *, class c_enum<enum c_text_widget::e_text_case, char, 0, 3, struct s_default_enum_string_resolver> const &);
-// bool cui_property_value_get<enum c_text_widget::e_text_case, char, 0, 3, struct s_default_enum_string_resolver>(struct s_cui_property_value const *, class c_enum<enum c_text_widget::e_text_case, char, 0, 3, struct s_default_enum_string_resolver> *);
-// void cui_property_value_set<enum e_font_id, char, -2, 11, struct s_default_enum_string_resolver>(struct s_cui_property_value *, class c_enum<enum e_font_id, char, -2, 11, struct s_default_enum_string_resolver> const &);
-// bool cui_property_value_get<enum e_font_id, char, -2, 11, struct s_default_enum_string_resolver>(struct s_cui_property_value const *, class c_enum<enum e_font_id, char, -2, 11, struct s_default_enum_string_resolver> *);
-// void cui_property_value_set<enum e_text_justification, char, 0, 3, struct s_default_enum_string_resolver>(struct s_cui_property_value *, class c_enum<enum e_text_justification, char, 0, 3, struct s_default_enum_string_resolver> const &);
-// bool cui_property_value_get<enum e_text_justification, char, 0, 3, struct s_default_enum_string_resolver>(struct s_cui_property_value const *, class c_enum<enum e_text_justification, char, 0, 3, struct s_default_enum_string_resolver> *);
-// void cui_property_value_set<enum e_text_drop_shadow_style, char, 0, 3, struct s_default_enum_string_resolver>(struct s_cui_property_value *, class c_enum<enum e_text_drop_shadow_style, char, 0, 3, struct s_default_enum_string_resolver> const &);
-// bool cui_property_value_get<enum e_text_drop_shadow_style, char, 0, 3, struct s_default_enum_string_resolver>(struct s_cui_property_value const *, class c_enum<enum e_text_drop_shadow_style, char, 0, 3, struct s_default_enum_string_resolver> *);
-// public: long c_static_wchar_string<1024>::next_index_of(wchar_t const *, long) const;
-// public: bool c_enum_no_init<enum e_text_justification, char, 0, 3, struct s_default_enum_string_resolver>::in_range(void) const;
-// public: bool c_enum_no_init<enum e_text_drop_shadow_style, char, 0, 3, struct s_default_enum_string_resolver>::in_range(void) const;
-// public: bool c_enum_no_init<enum c_text_widget::e_text_case, char, 0, 3, struct s_default_enum_string_resolver>::in_range(void) const;
-// public: bool c_enum_no_init<enum e_font_id, char, -2, 11, struct s_default_enum_string_resolver>::in_range(void) const;
-// bool cui_property_value_get(struct s_cui_property_value const *, char const **);
-// class c_cui_component * cui_component_create<class c_text_widget>(void);
-// class c_cui_component * cui_component_clone<class c_text_widget>(class c_cui_component const *);
-// public: c_text_widget::c_text_widget(class c_text_widget const &);
-// void g_text_case_enum_table::`dynamic atexit destructor'(void);
-
-//public: c_text_widget::c_text_widget(void)
-//{
-//    mangled_ppc("??0c_text_widget@@QAA@XZ");
-//};
-
-//merged_84B9BE00
-//{
-//    mangled_ppc("merged_84B9BE00");
-//};
-
-//public: virtual c_text_widget::~c_text_widget(void)
-//{
-//    mangled_ppc("??1c_text_widget@@UAA@XZ");
-//};
-
-//protected: virtual void c_text_widget::do_update(class c_cui_update_context *)
-//{
-//    mangled_ppc("?do_update@c_text_widget@@MAAXPAVc_cui_update_context@@@Z");
-//};
-
-//protected: virtual void c_text_widget::do_render(class c_cui_render_context *) const
-//{
-//    mangled_ppc("?do_render@c_text_widget@@MBAXPAVc_cui_render_context@@@Z");
-//};
-
-//public: bool c_text_widget::get_wrap_horizontally(void) const
-//{
-//    mangled_ppc("?get_wrap_horizontally@c_text_widget@@QBA_NXZ");
-//};
-
-//public: bool c_text_widget::get_align_bottom_vertically(void) const
-//{
-//    mangled_ppc("?get_align_bottom_vertically@c_text_widget@@QBA_NXZ");
-//};
-
-//public: bool c_text_widget::get_allow_markup(void) const
-//{
-//    mangled_ppc("?get_allow_markup@c_text_widget@@QBA_NXZ");
-//};
-
-//public: float c_text_widget::get_pivot_x(void) const
-//{
-//    mangled_ppc("?get_pivot_x@c_text_widget@@QBAMXZ");
-//};
-
-//public: float c_text_widget::get_pivot_y(void) const
-//{
-//    mangled_ppc("?get_pivot_y@c_text_widget@@QBAMXZ");
-//};
-
-//public: float c_text_widget::get_angle_z_degrees(void) const
-//{
-//    mangled_ppc("?get_angle_z_degrees@c_text_widget@@QBAMXZ");
-//};
-
-//public: float c_text_widget::get_scale(void) const
-//{
-//    mangled_ppc("?get_scale@c_text_widget@@QBAMXZ");
-//};
-
-//bool cui_color_preset_get_named_preset(long, union argb_color *)
-//{
-//    mangled_ppc("?cui_color_preset_get_named_preset@@YA_NJPATargb_color@@@Z");
-//};
-
-//public: static class c_cui_object_property_table * c_cui_class_property_table<class c_text_widget>::get_instance(void)
-//{
-//    mangled_ppc("?get_instance@?$c_cui_class_property_table@Vc_text_widget@@@@SAPAVc_cui_object_property_table@@XZ");
-//};
-
-//??$cui_get_scalar_property_by_return_value@Vc_text_widget@@Vc_cui_string_id@@$1?get_text_id@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_text_widget@@Vc_cui_string_id@@$1?get_text_id@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_cui_string_id c_text_widget::get_text_id(void) const
-//{
-//    mangled_ppc("?get_text_id@c_text_widget@@QBA?AVc_cui_string_id@@XZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_text_widget, class c_cui_string_id, void & (c_text_widget::set_text_id::*)(class c_cui_string_id)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_text_widget@@Vc_cui_string_id@@$1?set_text_id@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_text_widget::set_text_id(class c_cui_string_id)
-//{
-//    mangled_ppc("?set_text_id@c_text_widget@@QAAXVc_cui_string_id@@@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_text_widget, wchar_t const *, wchar_t const *& (c_text_widget::get_text::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_text_widget@@PB_W$1?get_text@1@QBAPB_WXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: wchar_t const * c_text_widget::get_text(void) const
-//{
-//    mangled_ppc("?get_text@c_text_widget@@QBAPB_WXZ");
-//};
-
-//bool cui_try_set_scalar_property_by_value<class c_text_widget, wchar_t const *, bool & (c_text_widget::set_text::*)(wchar_t const *)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_try_set_scalar_property_by_value@Vc_text_widget@@PB_W$1?set_text@1@QAA_NPB_W@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_text_widget::set_text(wchar_t const *)
-//{
-//    mangled_ppc("?set_text@c_text_widget@@QAA_NPB_W@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_text_widget, char const *, char const *& (c_text_widget::get_ascii_text::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_text_widget@@PBD$1?get_ascii_text@1@QBAPBDXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: char const * c_text_widget::get_ascii_text(void) const
-//{
-//    mangled_ppc("?get_ascii_text@c_text_widget@@QBAPBDXZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_text_widget, char const *, void & (c_text_widget::set_ascii_text::*)(char const *)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_text_widget@@PBD$1?set_ascii_text@1@QAAXPBD@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_text_widget::set_ascii_text(char const *)
-//{
-//    mangled_ppc("?set_ascii_text@c_text_widget@@QAAXPBD@Z");
-//};
-
-//??$cui_get_scalar_property_by_return_value@Vc_text_widget@@V?$c_enum@W4e_text_case@c_text_widget@@D$0A@$02Us_default_enum_string_resolver@@@@$1?get_text_case@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_text_widget@@V?$c_enum@W4e_text_case@c_text_widget@@D$0A@$02Us_default_enum_string_resolver@@@@$1?get_text_case@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_enum<enum c_text_widget::e_text_case, char, 0, 3, struct s_default_enum_string_resolver> c_text_widget::get_text_case(void) const
-//{
-//    mangled_ppc("?get_text_case@c_text_widget@@QBA?AV?$c_enum@W4e_text_case@c_text_widget@@D$0A@$02Us_default_enum_string_resolver@@@@XZ");
-//};
-
-//public: c_enum<enum c_text_widget::e_text_case, char, 0, 3, struct s_default_enum_string_resolver>::c_enum<enum c_text_widget::e_text_case, char, 0, 3, struct s_default_enum_string_resolver>(enum c_text_widget::e_text_case)
-//{
-//    mangled_ppc("??0?$c_enum@W4e_text_case@c_text_widget@@D$0A@$02Us_default_enum_string_resolver@@@@QAA@W4e_text_case@c_text_widget@@@Z");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_text_widget, class c_enum<enum c_text_widget::e_text_case, char, 0, 3, struct s_default_enum_string_resolver>, void & (c_text_widget::set_text_case::*)(class c_enum<enum c_text_widget::e_text_case, char, 0, 3, struct s_default_enum_string_resolver>)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_text_widget@@V?$c_enum@W4e_text_case@c_text_widget@@D$0A@$02Us_default_enum_string_resolver@@@@$1?set_text_case@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_text_widget::set_text_case(class c_enum<enum c_text_widget::e_text_case, char, 0, 3, struct s_default_enum_string_resolver>)
-//{
-//    mangled_ppc("?set_text_case@c_text_widget@@QAAXV?$c_enum@W4e_text_case@c_text_widget@@D$0A@$02Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//public: enum c_text_widget::e_text_case c_enum_no_init<enum c_text_widget::e_text_case, char, 0, 3, struct s_default_enum_string_resolver>::operator enum c_text_widget::e_text_case(void) const
-//{
-//    mangled_ppc("??B?$c_enum_no_init@W4e_text_case@c_text_widget@@D$0A@$02Us_default_enum_string_resolver@@@@QBA?AW4e_text_case@c_text_widget@@XZ");
-//};
-
-//??$cui_get_scalar_property_by_return_value@Vc_text_widget@@V?$c_enum@W4e_font_id@@D$0?1$0L@Us_default_enum_string_resolver@@@@$1?get_font_id@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_text_widget@@V?$c_enum@W4e_font_id@@D$0?1$0L@Us_default_enum_string_resolver@@@@$1?get_font_id@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_enum<enum e_font_id, char, -2, 11, struct s_default_enum_string_resolver> c_text_widget::get_font_id(void) const
-//{
-//    mangled_ppc("?get_font_id@c_text_widget@@QBA?AV?$c_enum@W4e_font_id@@D$0?1$0L@Us_default_enum_string_resolver@@@@XZ");
-//};
-
-//public: c_enum<enum e_font_id, char, -2, 11, struct s_default_enum_string_resolver>::c_enum<enum e_font_id, char, -2, 11, struct s_default_enum_string_resolver>(enum e_font_id)
-//{
-//    mangled_ppc("??0?$c_enum@W4e_font_id@@D$0?1$0L@Us_default_enum_string_resolver@@@@QAA@W4e_font_id@@@Z");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_text_widget, class c_enum<enum e_font_id, char, -2, 11, struct s_default_enum_string_resolver>, void & (c_text_widget::set_font_id::*)(class c_enum<enum e_font_id, char, -2, 11, struct s_default_enum_string_resolver>)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_text_widget@@V?$c_enum@W4e_font_id@@D$0?1$0L@Us_default_enum_string_resolver@@@@$1?set_font_id@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_text_widget::set_font_id(class c_enum<enum e_font_id, char, -2, 11, struct s_default_enum_string_resolver>)
-//{
-//    mangled_ppc("?set_font_id@c_text_widget@@QAAXV?$c_enum@W4e_font_id@@D$0?1$0L@Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//public: enum e_font_id c_enum_no_init<enum e_font_id, char, -2, 11, struct s_default_enum_string_resolver>::operator enum e_font_id(void) const
-//{
-//    mangled_ppc("??B?$c_enum_no_init@W4e_font_id@@D$0?1$0L@Us_default_enum_string_resolver@@@@QBA?AW4e_font_id@@XZ");
-//};
-
-//??$cui_get_scalar_property_by_return_value@Vc_text_widget@@Vc_cui_string_id@@$1?get_color_preset@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_text_widget@@Vc_cui_string_id@@$1?get_color_preset@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_cui_string_id c_text_widget::get_color_preset(void) const
-//{
-//    mangled_ppc("?get_color_preset@c_text_widget@@QBA?AVc_cui_string_id@@XZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_text_widget, class c_cui_string_id, void & (c_text_widget::set_color_preset::*)(class c_cui_string_id)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_text_widget@@Vc_cui_string_id@@$1?set_color_preset@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_text_widget::set_color_preset(class c_cui_string_id)
-//{
-//    mangled_ppc("?set_color_preset@c_text_widget@@QAAXVc_cui_string_id@@@Z");
-//};
-
-//??$cui_get_scalar_property_by_return_value@Vc_text_widget@@V?$c_enum@W4e_text_justification@@D$0A@$02Us_default_enum_string_resolver@@@@$1?get_justification@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_text_widget@@V?$c_enum@W4e_text_justification@@D$0A@$02Us_default_enum_string_resolver@@@@$1?get_justification@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_enum<enum e_text_justification, char, 0, 3, struct s_default_enum_string_resolver> c_text_widget::get_justification(void) const
-//{
-//    mangled_ppc("?get_justification@c_text_widget@@QBA?AV?$c_enum@W4e_text_justification@@D$0A@$02Us_default_enum_string_resolver@@@@XZ");
-//};
-
-//public: c_enum<enum e_text_justification, char, 0, 3, struct s_default_enum_string_resolver>::c_enum<enum e_text_justification, char, 0, 3, struct s_default_enum_string_resolver>(enum e_text_justification)
-//{
-//    mangled_ppc("??0?$c_enum@W4e_text_justification@@D$0A@$02Us_default_enum_string_resolver@@@@QAA@W4e_text_justification@@@Z");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_text_widget, class c_enum<enum e_text_justification, char, 0, 3, struct s_default_enum_string_resolver>, void & (c_text_widget::set_justification::*)(class c_enum<enum e_text_justification, char, 0, 3, struct s_default_enum_string_resolver>)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_text_widget@@V?$c_enum@W4e_text_justification@@D$0A@$02Us_default_enum_string_resolver@@@@$1?set_justification@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_text_widget::set_justification(class c_enum<enum e_text_justification, char, 0, 3, struct s_default_enum_string_resolver>)
-//{
-//    mangled_ppc("?set_justification@c_text_widget@@QAAXV?$c_enum@W4e_text_justification@@D$0A@$02Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//??$cui_get_scalar_property_by_return_value@Vc_text_widget@@V?$c_enum@W4e_text_drop_shadow_style@@D$0A@$02Us_default_enum_string_resolver@@@@$1?get_drop_shadow_style@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_text_widget@@V?$c_enum@W4e_text_drop_shadow_style@@D$0A@$02Us_default_enum_string_resolver@@@@$1?get_drop_shadow_style@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_enum<enum e_text_drop_shadow_style, char, 0, 3, struct s_default_enum_string_resolver> c_text_widget::get_drop_shadow_style(void) const
-//{
-//    mangled_ppc("?get_drop_shadow_style@c_text_widget@@QBA?AV?$c_enum@W4e_text_drop_shadow_style@@D$0A@$02Us_default_enum_string_resolver@@@@XZ");
-//};
-
-//public: c_enum<enum e_text_drop_shadow_style, char, 0, 3, struct s_default_enum_string_resolver>::c_enum<enum e_text_drop_shadow_style, char, 0, 3, struct s_default_enum_string_resolver>(enum e_text_drop_shadow_style)
-//{
-//    mangled_ppc("??0?$c_enum@W4e_text_drop_shadow_style@@D$0A@$02Us_default_enum_string_resolver@@@@QAA@W4e_text_drop_shadow_style@@@Z");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_text_widget, class c_enum<enum e_text_drop_shadow_style, char, 0, 3, struct s_default_enum_string_resolver>, void & (c_text_widget::set_drop_shadow_style::*)(class c_enum<enum e_text_drop_shadow_style, char, 0, 3, struct s_default_enum_string_resolver>)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_text_widget@@V?$c_enum@W4e_text_drop_shadow_style@@D$0A@$02Us_default_enum_string_resolver@@@@$1?set_drop_shadow_style@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_text_widget::set_drop_shadow_style(class c_enum<enum e_text_drop_shadow_style, char, 0, 3, struct s_default_enum_string_resolver>)
-//{
-//    mangled_ppc("?set_drop_shadow_style@c_text_widget@@QAAXV?$c_enum@W4e_text_drop_shadow_style@@D$0A@$02Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//bool cui_get_scalar_property_by_out_pointer<class c_text_widget, union argb_color, void & (c_text_widget::get_drop_shadow_color::*)(union argb_color *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_out_pointer@Vc_text_widget@@Targb_color@@$1?get_drop_shadow_color@1@QBAXPAT2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: void c_text_widget::get_drop_shadow_color(union argb_color *) const
-//{
-//    mangled_ppc("?get_drop_shadow_color@c_text_widget@@QBAXPATargb_color@@@Z");
-//};
-
-//bool cui_set_scalar_property_by_const_pointer<class c_text_widget, union argb_color, void & (c_text_widget::set_drop_shadow_color::*)(union argb_color const *)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_const_pointer@Vc_text_widget@@Targb_color@@$1?set_drop_shadow_color@1@QAAXPBT2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_text_widget::set_drop_shadow_color(union argb_color const *)
-//{
-//    mangled_ppc("?set_drop_shadow_color@c_text_widget@@QAAXPBTargb_color@@@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_text_widget, bool, bool & (c_text_widget::get_wrap_horizontally::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_text_widget@@_N$1?get_wrap_horizontally@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_text_widget, bool, void & (c_text_widget::set_wrap_horizontally::*)(bool)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_text_widget@@_N$1?set_wrap_horizontally@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_text_widget::set_wrap_horizontally(bool)
-//{
-//    mangled_ppc("?set_wrap_horizontally@c_text_widget@@QAAX_N@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_text_widget, bool, bool & (c_text_widget::get_align_bottom_vertically::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_text_widget@@_N$1?get_align_bottom_vertically@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_text_widget, bool, void & (c_text_widget::set_align_bottom_vertically::*)(bool)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_text_widget@@_N$1?set_align_bottom_vertically@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_text_widget::set_align_bottom_vertically(bool)
-//{
-//    mangled_ppc("?set_align_bottom_vertically@c_text_widget@@QAAX_N@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_text_widget, bool, bool & (c_text_widget::get_allow_markup::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_text_widget@@_N$1?get_allow_markup@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_text_widget, bool, void & (c_text_widget::set_allow_markup::*)(bool)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_text_widget@@_N$1?set_allow_markup@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_text_widget::set_allow_markup(bool)
-//{
-//    mangled_ppc("?set_allow_markup@c_text_widget@@QAAX_N@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_text_widget, float, float & (c_text_widget::get_pivot_x::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_text_widget@@M$1?get_pivot_x@1@QBAMXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_text_widget, float, void & (c_text_widget::set_pivot_x::*)(float)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_text_widget@@M$1?set_pivot_x@1@QAAXM@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_text_widget::set_pivot_x(float)
-//{
-//    mangled_ppc("?set_pivot_x@c_text_widget@@QAAXM@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_text_widget, float, float & (c_text_widget::get_pivot_y::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_text_widget@@M$1?get_pivot_y@1@QBAMXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_text_widget, float, void & (c_text_widget::set_pivot_y::*)(float)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_text_widget@@M$1?set_pivot_y@1@QAAXM@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_text_widget::set_pivot_y(float)
-//{
-//    mangled_ppc("?set_pivot_y@c_text_widget@@QAAXM@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_text_widget, float, float & (c_text_widget::get_angle_z_degrees::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_text_widget@@M$1?get_angle_z_degrees@1@QBAMXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_text_widget, float, void & (c_text_widget::set_angle_z_degrees::*)(float)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_text_widget@@M$1?set_angle_z_degrees@1@QAAXM@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_text_widget::set_angle_z_degrees(float)
-//{
-//    mangled_ppc("?set_angle_z_degrees@c_text_widget@@QAAXM@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_text_widget, float, float & (c_text_widget::get_scale::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_text_widget@@M$1?get_scale@1@QBAMXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_text_widget, float, void & (c_text_widget::set_scale::*)(float)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_text_widget@@M$1?set_scale@1@QAAXM@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_text_widget::set_scale(float)
-//{
-//    mangled_ppc("?set_scale@c_text_widget@@QAAXM@Z");
-//};
-
-//public: long c_static_wchar_string<1024>::index_of(wchar_t const *) const
-//{
-//    mangled_ppc("?index_of@?$c_static_wchar_string@$0EAA@@@QBAJPB_W@Z");
-//};
-
-//public: c_static_wchar_string<2048>::c_static_wchar_string<2048>(void)
-//{
-//    mangled_ppc("??0?$c_static_wchar_string@$0IAA@@@QAA@XZ");
-//};
-
-//public: wchar_t const * c_static_wchar_string<2048>::get_string(void) const
-//{
-//    mangled_ppc("?get_string@?$c_static_wchar_string@$0IAA@@@QBAPB_WXZ");
-//};
-
-//public: wchar_t (& c_static_wchar_string<2048>::get_buffer(void))[2048]
-//{
-//    mangled_ppc("?get_buffer@?$c_static_wchar_string@$0IAA@@@QAAAAY0IAA@_WXZ");
-//};
-
-//public: c_enum<enum c_text_widget::e_text_case, char, 0, 3, struct s_default_enum_string_resolver>::c_enum<enum c_text_widget::e_text_case, char, 0, 3, struct s_default_enum_string_resolver>(void)
-//{
-//    mangled_ppc("??0?$c_enum@W4e_text_case@c_text_widget@@D$0A@$02Us_default_enum_string_resolver@@@@QAA@XZ");
-//};
-
-//public: c_enum<enum e_font_id, char, -2, 11, struct s_default_enum_string_resolver>::c_enum<enum e_font_id, char, -2, 11, struct s_default_enum_string_resolver>(void)
-//{
-//    mangled_ppc("??0?$c_enum@W4e_font_id@@D$0?1$0L@Us_default_enum_string_resolver@@@@QAA@XZ");
-//};
-
-//public: c_enum<enum e_text_justification, char, 0, 3, struct s_default_enum_string_resolver>::c_enum<enum e_text_justification, char, 0, 3, struct s_default_enum_string_resolver>(void)
-//{
-//    mangled_ppc("??0?$c_enum@W4e_text_justification@@D$0A@$02Us_default_enum_string_resolver@@@@QAA@XZ");
-//};
-
-//public: c_enum<enum e_text_drop_shadow_style, char, 0, 3, struct s_default_enum_string_resolver>::c_enum<enum e_text_drop_shadow_style, char, 0, 3, struct s_default_enum_string_resolver>(void)
-//{
-//    mangled_ppc("??0?$c_enum@W4e_text_drop_shadow_style@@D$0A@$02Us_default_enum_string_resolver@@@@QAA@XZ");
-//};
-
-//void cui_property_value_set<enum c_text_widget::e_text_case, char, 0, 3, struct s_default_enum_string_resolver>(struct s_cui_property_value *, class c_enum<enum c_text_widget::e_text_case, char, 0, 3, struct s_default_enum_string_resolver> const &)
-//{
-//    mangled_ppc("??$cui_property_value_set@W4e_text_case@c_text_widget@@D$0A@$02Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_text_case@c_text_widget@@D$0A@$02Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//bool cui_property_value_get<enum c_text_widget::e_text_case, char, 0, 3, struct s_default_enum_string_resolver>(struct s_cui_property_value const *, class c_enum<enum c_text_widget::e_text_case, char, 0, 3, struct s_default_enum_string_resolver> *)
-//{
-//    mangled_ppc("??$cui_property_value_get@W4e_text_case@c_text_widget@@D$0A@$02Us_default_enum_string_resolver@@@@YA_NPBUs_cui_property_value@@PAV?$c_enum@W4e_text_case@c_text_widget@@D$0A@$02Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//void cui_property_value_set<enum e_font_id, char, -2, 11, struct s_default_enum_string_resolver>(struct s_cui_property_value *, class c_enum<enum e_font_id, char, -2, 11, struct s_default_enum_string_resolver> const &)
-//{
-//    mangled_ppc("??$cui_property_value_set@W4e_font_id@@D$0?1$0L@Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_font_id@@D$0?1$0L@Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//bool cui_property_value_get<enum e_font_id, char, -2, 11, struct s_default_enum_string_resolver>(struct s_cui_property_value const *, class c_enum<enum e_font_id, char, -2, 11, struct s_default_enum_string_resolver> *)
-//{
-//    mangled_ppc("??$cui_property_value_get@W4e_font_id@@D$0?1$0L@Us_default_enum_string_resolver@@@@YA_NPBUs_cui_property_value@@PAV?$c_enum@W4e_font_id@@D$0?1$0L@Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//void cui_property_value_set<enum e_text_justification, char, 0, 3, struct s_default_enum_string_resolver>(struct s_cui_property_value *, class c_enum<enum e_text_justification, char, 0, 3, struct s_default_enum_string_resolver> const &)
-//{
-//    mangled_ppc("??$cui_property_value_set@W4e_text_justification@@D$0A@$02Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_text_justification@@D$0A@$02Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//bool cui_property_value_get<enum e_text_justification, char, 0, 3, struct s_default_enum_string_resolver>(struct s_cui_property_value const *, class c_enum<enum e_text_justification, char, 0, 3, struct s_default_enum_string_resolver> *)
-//{
-//    mangled_ppc("??$cui_property_value_get@W4e_text_justification@@D$0A@$02Us_default_enum_string_resolver@@@@YA_NPBUs_cui_property_value@@PAV?$c_enum@W4e_text_justification@@D$0A@$02Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//void cui_property_value_set<enum e_text_drop_shadow_style, char, 0, 3, struct s_default_enum_string_resolver>(struct s_cui_property_value *, class c_enum<enum e_text_drop_shadow_style, char, 0, 3, struct s_default_enum_string_resolver> const &)
-//{
-//    mangled_ppc("??$cui_property_value_set@W4e_text_drop_shadow_style@@D$0A@$02Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_text_drop_shadow_style@@D$0A@$02Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//bool cui_property_value_get<enum e_text_drop_shadow_style, char, 0, 3, struct s_default_enum_string_resolver>(struct s_cui_property_value const *, class c_enum<enum e_text_drop_shadow_style, char, 0, 3, struct s_default_enum_string_resolver> *)
-//{
-//    mangled_ppc("??$cui_property_value_get@W4e_text_drop_shadow_style@@D$0A@$02Us_default_enum_string_resolver@@@@YA_NPBUs_cui_property_value@@PAV?$c_enum@W4e_text_drop_shadow_style@@D$0A@$02Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//public: long c_static_wchar_string<1024>::next_index_of(wchar_t const *, long) const
-//{
-//    mangled_ppc("?next_index_of@?$c_static_wchar_string@$0EAA@@@QBAJPB_WJ@Z");
-//};
-
-//public: bool c_enum_no_init<enum e_text_justification, char, 0, 3, struct s_default_enum_string_resolver>::in_range(void) const
-//{
-//    mangled_ppc("?in_range@?$c_enum_no_init@W4e_text_justification@@D$0A@$02Us_default_enum_string_resolver@@@@QBA_NXZ");
-//};
-
-//public: bool c_enum_no_init<enum e_text_drop_shadow_style, char, 0, 3, struct s_default_enum_string_resolver>::in_range(void) const
-//{
-//    mangled_ppc("?in_range@?$c_enum_no_init@W4e_text_drop_shadow_style@@D$0A@$02Us_default_enum_string_resolver@@@@QBA_NXZ");
-//};
-
-//public: bool c_enum_no_init<enum c_text_widget::e_text_case, char, 0, 3, struct s_default_enum_string_resolver>::in_range(void) const
-//{
-//    mangled_ppc("?in_range@?$c_enum_no_init@W4e_text_case@c_text_widget@@D$0A@$02Us_default_enum_string_resolver@@@@QBA_NXZ");
-//};
-
-//public: bool c_enum_no_init<enum e_font_id, char, -2, 11, struct s_default_enum_string_resolver>::in_range(void) const
-//{
-//    mangled_ppc("?in_range@?$c_enum_no_init@W4e_font_id@@D$0?1$0L@Us_default_enum_string_resolver@@@@QBA_NXZ");
-//};
-
-//bool cui_property_value_get(struct s_cui_property_value const *, char const **)
-//{
-//    mangled_ppc("?cui_property_value_get@@YA_NPBUs_cui_property_value@@PAPBD@Z");
-//};
-
-//class c_cui_component * cui_component_create<class c_text_widget>(void)
-//{
-//    mangled_ppc("??$cui_component_create@Vc_text_widget@@@@YAPAVc_cui_component@@XZ");
-//};
-
-//class c_cui_component * cui_component_clone<class c_text_widget>(class c_cui_component const *)
-//{
-//    mangled_ppc("??$cui_component_clone@Vc_text_widget@@@@YAPAVc_cui_component@@PBV0@@Z");
-//};
-
-//public: c_text_widget::c_text_widget(class c_text_widget const &)
-//{
-//    mangled_ppc("??0c_text_widget@@QAA@ABV0@@Z");
-//};
-
-//void g_text_case_enum_table::`dynamic atexit destructor'(void)
-//{
-//    mangled_ppc("??__Fg_text_case_enum_table@@YAXXZ");
-//};
-

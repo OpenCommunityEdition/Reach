@@ -2,7 +2,35 @@
 
 #include "interfacelib\load_content_item_game_variant_component.h"
 
+#include "core\corelib\cseries\cseries_events.h"
+#include "omaha\game\game_engine_traits_structures.h"
+#include "omaha\interface\cui\properties\cui_long_property.h"
+#include "omaha\interface\user_interface_error_manager.h"
+#include "omaha\networking\session\network_session_parameter_types.h"
+
+#include <new>
+
 /* ---------- constants */
+
+enum
+{
+    k_load_content_item_game_variant_component_type_name = 0x001000AA,
+    k_load_content_item_game_variant_component_category = 9,
+
+    k_property_content_item_data = 0x000E0126,
+    k_property_item_index = 0x000E034B,
+    k_property_game_variant_component = 0x000E0279,
+    k_property_result_event_component = 0x000E0545,
+
+    k_string_id_in_progress_title = 0x00020114,
+    k_string_id_in_progress_message = 0x00020115,
+    k_string_id_error_failed_to_load_game_variant = 0x000400A0,
+    k_string_id_error_corrupt_game_variant = 0x0004006A,
+    k_string_id_result_success = 0x0008009F,
+    k_string_id_result_failure = 0x000800A0,
+
+    k_load_buffer_block_size = 0x2000,
+};
 
 /* ---------- definitions */
 
@@ -10,265 +38,279 @@
 
 /* ---------- globals */
 
+static s_cui_object_property_table_entry g_load_content_item_game_variant_component_properties[] =
+{
+    {
+        { k_property_content_item_data, _cui_property_type_component_ptr, 3, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_load_content_item_game_variant_component, c_content_item_data_component_base *, &c_load_content_item_game_variant_component::get_content_item_data>,
+        cui_set_scalar_property_by_value<c_load_content_item_game_variant_component, c_content_item_data_component_base *, &c_load_content_item_game_variant_component::set_content_item_data>,
+    },
+    {
+        { k_property_item_index, _cui_property_type_long, 3, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_load_content_item_game_variant_component, long, &c_load_content_item_game_variant_component::get_item_index>,
+        cui_set_scalar_property_by_value<c_load_content_item_game_variant_component, long, &c_load_content_item_game_variant_component::set_item_index>,
+    },
+    {
+        { k_property_game_variant_component, _cui_property_type_component_ptr, 2, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_load_content_item_game_variant_component, c_game_variant_component *, &c_load_content_item_game_variant_component::get_game_variant_component>,
+        NULL,
+    },
+    {
+        { k_property_result_event_component, _cui_property_type_component_ptr, 2, NULL },
+        NULL,
+        cui_try_get_scalar_property_by_out_pointer<c_load_content_item_game_variant_component, c_input_event_component *, &c_load_content_item_game_variant_component::get_result_event_component>,
+        NULL,
+    },
+};
+
+s_cui_component_description const c_cui_class_component_description<c_load_content_item_game_variant_component>::g_instance =
+{
+    const_cast<s_cui_component_description *>(c_cui_class_component_description<c_event_handler_component>::get()),
+    k_load_content_item_game_variant_component_type_name,
+    k_load_content_item_game_variant_component_category,
+    &cui_component_create<c_load_content_item_game_variant_component>,
+    &cui_component_clone<c_load_content_item_game_variant_component>,
+    &cui_component_destroy,
+};
+
+c_cui_object_property_table c_cui_class_property_table<c_load_content_item_game_variant_component>::g_instance(
+    c_cui_class_property_table<c_event_handler_component>::get_instance(),
+    g_load_content_item_game_variant_component_properties,
+    sizeof(g_load_content_item_game_variant_component_properties) / sizeof(g_load_content_item_game_variant_component_properties[0]));
+
 /* ---------- public code */
+
+c_load_content_item_game_variant_component::c_load_content_item_game_variant_component(void) :
+    c_event_handler_component(
+        c_cui_class_component_description<c_load_content_item_game_variant_component>::get(),
+        c_cui_class_property_table<c_load_content_item_game_variant_component>::get_instance()),
+    m_content_item_data(NULL),
+    m_item_index(NONE),
+    m_state(_state_none),
+    m_in_progress_reference(),
+    m_game_variant_component(),
+    m_result_event_component()
+{
+}
+
+c_load_content_item_game_variant_component::c_load_content_item_game_variant_component(
+    c_load_content_item_game_variant_component const & other) :
+    c_event_handler_component(other),
+    m_content_item_data(other.m_content_item_data),
+    m_item_index(other.m_item_index),
+    m_state(_state_none),
+    m_in_progress_reference(),
+    m_game_variant_component(),
+    m_result_event_component()
+{
+}
+
+c_load_content_item_game_variant_component::~c_load_content_item_game_variant_component(void)
+{
+    switch (m_state)
+    {
+    case _state_mglo_file:
+        {
+            s_mglo_file_state * state = m_mglo_file_state.get();
+            if (state->async_task.is_busy())
+            {
+                state->cancel.set(1);
+                state->async_task.yield_until_done();
+            }
+            state->~s_mglo_file_state();
+        }
+        break;
+    case _state_content_item:
+        {
+            s_content_item_state * state = m_content_item_state.get();
+            if (state->async_task.is_busy())
+            {
+                state->cancel.set(1);
+                state->async_task.yield_until_done();
+            }
+            state->~s_content_item_state();
+        }
+        break;
+    }
+}
+
+c_load_content_item_game_variant_component::s_mglo_file_state::s_mglo_file_state(void) :
+    task(),
+    async_task()
+{
+}
+
+c_load_content_item_game_variant_component::s_content_item_state::s_content_item_state(void) :
+    enumeration_result(),
+    blf_file(),
+    task(),
+    async_task()
+{
+}
 
 /* ---------- private code */
 
-/* ---------- reverse engineering */
+void c_load_content_item_game_variant_component::do_update(c_cui_update_context * update_context)
+{
+    m_result_event_component.set_event_name(k_string_id_invalid);
+    c_event_handler_component::do_update(update_context);
 
-// private: static struct s_cui_component_description const c_cui_class_component_description<class c_load_content_item_game_variant_component>::g_instance; // "?g_instance@?$c_cui_class_component_description@Vc_load_content_item_game_variant_component@@@@0Us_cui_component_description@@B"
-// private: static class c_cui_object_property_table c_cui_class_property_table<class c_load_content_item_game_variant_component>::g_instance; // "?g_instance@?$c_cui_class_property_table@Vc_load_content_item_game_variant_component@@@@0Vc_cui_object_property_table@@A"
+    if (m_state == _state_mglo_file)
+    {
+        s_mglo_file_state * state = m_mglo_file_state.get();
+        if (state->async_task.is_complete())
+        {
+            bool succeeded = state->async_task.get_result();
+            if (succeeded)
+            {
+                m_game_variant_component.set_variant(&state->task.get_const()->get_game_variant());
+                game_variant_update_built_in_localized_metadata(m_game_variant_component.get_variant());
+                m_game_variant_component.set_owned_content_item(s_owned_content_item());
+            }
+            else
+            {
+                user_interface_error_manager_get()->post_error(
+                    k_string_id_error_failed_to_load_game_variant,
+                    m_result_event_component.get_controller_index(),
+                    false);
+                generate_event(_event_warning, "cui:load_content_item_game_variant_component: game variant load task failed");
+            }
 
-// public: c_load_content_item_game_variant_component::c_load_content_item_game_variant_component(void);
-// merged_84AD50F0;
-// public: c_load_content_item_game_variant_component::c_load_content_item_game_variant_component(class c_load_content_item_game_variant_component const &);
-// public: virtual c_load_content_item_game_variant_component::~c_load_content_item_game_variant_component(void);
-// public: void * c_load_content_item_game_variant_component::s_mglo_file_state::`scalar deleting destructor'(unsigned int);
-// public: void * c_load_content_item_game_variant_component::s_content_item_state::`scalar deleting destructor'(unsigned int);
-// public: c_load_content_item_game_variant_component::s_mglo_file_state::~s_mglo_file_state(void);
-// public: c_load_content_item_game_variant_component::s_content_item_state::~s_content_item_state(void);
-// protected: virtual void c_load_content_item_game_variant_component::do_update(class c_cui_update_context *);
-// bool operator!=(struct s_content_item_metadata const &, struct s_content_item_metadata const &);
-// public: void c_game_variant_component::set_variant(class c_game_variant const *);
-// public: void c_game_variant_component::set_owned_content_item(struct s_owned_content_item const &);
-// public: class c_game_variant const & c_load_game_variant_from_mglo_async::get_game_variant(void) const;
-// protected: virtual void c_load_content_item_game_variant_component::do_handle_event(class c_cui_update_context *, class c_event_component *);
-// public: c_load_content_item_game_variant_component::s_mglo_file_state::s_mglo_file_state(void);
-// public: c_load_content_item_game_variant_component::s_content_item_state::s_content_item_state(void);
-// public: c_typed_opaque_data<class c_load_game_variant_from_mglo_async, 149880, 8>::c_typed_opaque_data<class c_load_game_variant_from_mglo_async, 149880, 8>(void);
-// public: c_typed_opaque_data<class c_load_game_variant_from_mglo_async, 149880, 8>::~c_typed_opaque_data<class c_load_game_variant_from_mglo_async, 149880, 8>(void);
-// public: class c_load_game_variant_from_mglo_async * c_typed_opaque_data<class c_load_game_variant_from_mglo_async, 149880, 8>::construct(void);
-// public: void c_typed_opaque_data<class c_load_game_variant_from_mglo_async, 149880, 8>::destruct(void);
-// public: class c_load_game_variant_from_mglo_async * c_typed_opaque_data<class c_load_game_variant_from_mglo_async, 149880, 8>::get(void);
-// public: class c_load_game_variant_from_mglo_async const * c_typed_opaque_data<class c_load_game_variant_from_mglo_async, 149880, 8>::get_const(void) const;
-// public: static class c_cui_object_property_table * c_cui_class_property_table<class c_load_content_item_game_variant_component>::get_instance(void);
-// public: void * c_load_game_variant_from_mglo_async::`scalar deleting destructor'(unsigned int);
-// public: c_load_game_variant_from_mglo_async::~c_load_game_variant_from_mglo_async(void);
-// public: class c_load_game_variant_from_mglo_async * c_opaque_data<class c_load_game_variant_from_mglo_async, 149880, 8>::get(void);
-// public: struct c_load_content_item_game_variant_component::s_mglo_file_state * c_opaque_data<struct c_load_content_item_game_variant_component::s_mglo_file_state, 150184, 8>::get(void);
-// public: struct c_load_content_item_game_variant_component::s_content_item_state * c_opaque_data<struct c_load_content_item_game_variant_component::s_content_item_state, 25288, 8>::get(void);
-// bool cui_get_scalar_property_by_return_value<class c_load_content_item_game_variant_component, class c_content_item_data_component_base *, class c_content_item_data_component_base *& (c_load_content_item_game_variant_component::get_content_item_data::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: class c_content_item_data_component_base * c_load_content_item_game_variant_component::get_content_item_data(void) const;
-// bool cui_set_scalar_property_by_value<class c_load_content_item_game_variant_component, class c_content_item_data_component_base *, void & (c_load_content_item_game_variant_component::set_content_item_data::*)(class c_content_item_data_component_base *)>(void *, long, struct s_cui_property_value const *);
-// public: void c_load_content_item_game_variant_component::set_content_item_data(class c_content_item_data_component_base *);
-// bool cui_get_scalar_property_by_return_value<class c_load_content_item_game_variant_component, long, long & (c_load_content_item_game_variant_component::get_item_index::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: long c_load_content_item_game_variant_component::get_item_index(void) const;
-// bool cui_set_scalar_property_by_value<class c_load_content_item_game_variant_component, long, void & (c_load_content_item_game_variant_component::set_item_index::*)(long)>(void *, long, struct s_cui_property_value const *);
-// public: void c_load_content_item_game_variant_component::set_item_index(long);
-// bool cui_get_scalar_property_by_return_value<class c_load_content_item_game_variant_component, class c_game_variant_component *, class c_game_variant_component *& (c_load_content_item_game_variant_component::get_game_variant_component::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: class c_game_variant_component * c_load_content_item_game_variant_component::get_game_variant_component(void) const;
-// bool cui_try_get_scalar_property_by_out_pointer<class c_load_content_item_game_variant_component, class c_input_event_component *, bool & (c_load_content_item_game_variant_component::get_result_event_component::*)(class c_input_event_component **)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_load_content_item_game_variant_component::get_result_event_component(class c_input_event_component **) const;
-// class c_cui_component * cui_component_create<class c_load_content_item_game_variant_component>(void);
-// class c_cui_component * cui_component_clone<class c_load_content_item_game_variant_component>(class c_cui_component const *);
+            m_result_event_component.set_event_name(succeeded ? k_string_id_result_success : k_string_id_result_failure);
+            m_in_progress_reference.destroy();
+            state->task.destruct();
+            state->~s_mglo_file_state();
+            m_state = _state_none;
+        }
+    }
 
-//public: c_load_content_item_game_variant_component::c_load_content_item_game_variant_component(void)
-//{
-//    mangled_ppc("??0c_load_content_item_game_variant_component@@QAA@XZ");
-//};
+    if (m_state == _state_content_item)
+    {
+        s_content_item_state * state = m_content_item_state.get();
+        if (state->async_task.is_complete())
+        {
+            bool succeeded = state->async_task.get_result();
+            if (succeeded)
+            {
+                bool valid = false;
+                if (!state->blf_file.copy_to_and_validate(m_game_variant_component.get_variant(), &valid) || !valid)
+                {
+                    user_interface_error_manager_get()->post_error(
+                        k_string_id_error_corrupt_game_variant,
+                        m_result_event_component.get_controller_index(),
+                        false);
+                    generate_event(_event_warning, "cui:load_content_item_game_variant_component: s_blffile_game_variant::copy_to_and_validate failed!");
+                    succeeded = false;
+                }
+                else
+                {
+                    if (state->blf_file.content_header.metadata != *m_game_variant_component.get_variant()->get_active_variant()->get_metadata())
+                    {
+                        m_game_variant_component.get_variant()->get_active_variant_writeable()->set_metadata(&state->blf_file.content_header.metadata);
+                    }
+                    m_game_variant_component.set_owned_content_item(
+                        s_owned_content_item(
+                            m_result_event_component.get_controller_index(),
+                            state->enumeration_result.platform_handle));
+                }
+            }
+            else
+            {
+                user_interface_error_manager_get()->post_error(
+                    k_string_id_error_failed_to_load_game_variant,
+                    m_result_event_component.get_controller_index(),
+                    false);
+                generate_event(_event_warning, "cui:load_content_item_game_variant_component: game variant load task failed");
+            }
 
-//merged_84AD50F0
-//{
-//    mangled_ppc("merged_84AD50F0");
-//};
+            m_result_event_component.set_event_name(succeeded ? k_string_id_result_success : k_string_id_result_failure);
+            m_in_progress_reference.destroy();
+            state->task.destruct();
+            state->~s_content_item_state();
+            m_state = _state_none;
+        }
+    }
+}
 
-//public: c_load_content_item_game_variant_component::c_load_content_item_game_variant_component(class c_load_content_item_game_variant_component const &)
-//{
-//    mangled_ppc("??0c_load_content_item_game_variant_component@@QAA@ABV0@@Z");
-//};
+void c_load_content_item_game_variant_component::do_handle_event(c_cui_update_context * update_context, c_event_component * event)
+{
+    c_input_event_component const * input_event = cui_dynamic_cast<c_input_event_component const *>(event);
+    if (input_event != NULL && m_state == _state_none && m_content_item_data != NULL)
+    {
+        e_controller_index controller_index = input_event->get_controller_index();
+        {
+            s_content_enumeration_result enumeration_result;
+            s_file_reference file_reference;
 
-//public: virtual c_load_content_item_game_variant_component::~c_load_content_item_game_variant_component(void)
-//{
-//    mangled_ppc("??1c_load_content_item_game_variant_component@@UAA@XZ");
-//};
-
-//public: void * c_load_content_item_game_variant_component::s_mglo_file_state::`scalar deleting destructor'(unsigned int)
-//{
-//    mangled_ppc("??_Gs_mglo_file_state@c_load_content_item_game_variant_component@@QAAPAXI@Z");
-//};
-
-//public: void * c_load_content_item_game_variant_component::s_content_item_state::`scalar deleting destructor'(unsigned int)
-//{
-//    mangled_ppc("??_Gs_content_item_state@c_load_content_item_game_variant_component@@QAAPAXI@Z");
-//};
-
-//public: c_load_content_item_game_variant_component::s_mglo_file_state::~s_mglo_file_state(void)
-//{
-//    mangled_ppc("??1s_mglo_file_state@c_load_content_item_game_variant_component@@QAA@XZ");
-//};
-
-//public: c_load_content_item_game_variant_component::s_content_item_state::~s_content_item_state(void)
-//{
-//    mangled_ppc("??1s_content_item_state@c_load_content_item_game_variant_component@@QAA@XZ");
-//};
-
-//protected: virtual void c_load_content_item_game_variant_component::do_update(class c_cui_update_context *)
-//{
-//    mangled_ppc("?do_update@c_load_content_item_game_variant_component@@MAAXPAVc_cui_update_context@@@Z");
-//};
-
-//bool operator!=(struct s_content_item_metadata const &, struct s_content_item_metadata const &)
-//{
-//    mangled_ppc("??9@YA_NABUs_content_item_metadata@@0@Z");
-//};
-
-//public: void c_game_variant_component::set_variant(class c_game_variant const *)
-//{
-//    mangled_ppc("?set_variant@c_game_variant_component@@QAAXPBVc_game_variant@@@Z");
-//};
-
-//public: void c_game_variant_component::set_owned_content_item(struct s_owned_content_item const &)
-//{
-//    mangled_ppc("?set_owned_content_item@c_game_variant_component@@QAAXABUs_owned_content_item@@@Z");
-//};
-
-//public: class c_game_variant const & c_load_game_variant_from_mglo_async::get_game_variant(void) const
-//{
-//    mangled_ppc("?get_game_variant@c_load_game_variant_from_mglo_async@@QBAABVc_game_variant@@XZ");
-//};
-
-//protected: virtual void c_load_content_item_game_variant_component::do_handle_event(class c_cui_update_context *, class c_event_component *)
-//{
-//    mangled_ppc("?do_handle_event@c_load_content_item_game_variant_component@@MAAXPAVc_cui_update_context@@PAVc_event_component@@@Z");
-//};
-
-//public: c_load_content_item_game_variant_component::s_mglo_file_state::s_mglo_file_state(void)
-//{
-//    mangled_ppc("??0s_mglo_file_state@c_load_content_item_game_variant_component@@QAA@XZ");
-//};
-
-//public: c_load_content_item_game_variant_component::s_content_item_state::s_content_item_state(void)
-//{
-//    mangled_ppc("??0s_content_item_state@c_load_content_item_game_variant_component@@QAA@XZ");
-//};
-
-//public: c_typed_opaque_data<class c_load_game_variant_from_mglo_async, 149880, 8>::c_typed_opaque_data<class c_load_game_variant_from_mglo_async, 149880, 8>(void)
-//{
-//    mangled_ppc("??0?$c_typed_opaque_data@Vc_load_game_variant_from_mglo_async@@$0CEJHI@$07@@QAA@XZ");
-//};
-
-//public: c_typed_opaque_data<class c_load_game_variant_from_mglo_async, 149880, 8>::~c_typed_opaque_data<class c_load_game_variant_from_mglo_async, 149880, 8>(void)
-//{
-//    mangled_ppc("??1?$c_typed_opaque_data@Vc_load_game_variant_from_mglo_async@@$0CEJHI@$07@@QAA@XZ");
-//};
-
-//public: class c_load_game_variant_from_mglo_async * c_typed_opaque_data<class c_load_game_variant_from_mglo_async, 149880, 8>::construct(void)
-//{
-//    mangled_ppc("?construct@?$c_typed_opaque_data@Vc_load_game_variant_from_mglo_async@@$0CEJHI@$07@@QAAPAVc_load_game_variant_from_mglo_async@@XZ");
-//};
-
-//public: void c_typed_opaque_data<class c_load_game_variant_from_mglo_async, 149880, 8>::destruct(void)
-//{
-//    mangled_ppc("?destruct@?$c_typed_opaque_data@Vc_load_game_variant_from_mglo_async@@$0CEJHI@$07@@QAAXXZ");
-//};
-
-//public: class c_load_game_variant_from_mglo_async * c_typed_opaque_data<class c_load_game_variant_from_mglo_async, 149880, 8>::get(void)
-//{
-//    mangled_ppc("?get@?$c_typed_opaque_data@Vc_load_game_variant_from_mglo_async@@$0CEJHI@$07@@QAAPAVc_load_game_variant_from_mglo_async@@XZ");
-//};
-
-//public: class c_load_game_variant_from_mglo_async const * c_typed_opaque_data<class c_load_game_variant_from_mglo_async, 149880, 8>::get_const(void) const
-//{
-//    mangled_ppc("?get_const@?$c_typed_opaque_data@Vc_load_game_variant_from_mglo_async@@$0CEJHI@$07@@QBAPBVc_load_game_variant_from_mglo_async@@XZ");
-//};
-
-//public: static class c_cui_object_property_table * c_cui_class_property_table<class c_load_content_item_game_variant_component>::get_instance(void)
-//{
-//    mangled_ppc("?get_instance@?$c_cui_class_property_table@Vc_load_content_item_game_variant_component@@@@SAPAVc_cui_object_property_table@@XZ");
-//};
-
-//public: void * c_load_game_variant_from_mglo_async::`scalar deleting destructor'(unsigned int)
-//{
-//    mangled_ppc("??_Gc_load_game_variant_from_mglo_async@@QAAPAXI@Z");
-//};
-
-//public: c_load_game_variant_from_mglo_async::~c_load_game_variant_from_mglo_async(void)
-//{
-//    mangled_ppc("??1c_load_game_variant_from_mglo_async@@QAA@XZ");
-//};
-
-//public: class c_load_game_variant_from_mglo_async * c_opaque_data<class c_load_game_variant_from_mglo_async, 149880, 8>::get(void)
-//{
-//    mangled_ppc("?get@?$c_opaque_data@Vc_load_game_variant_from_mglo_async@@$0CEJHI@$07@@QAAPAVc_load_game_variant_from_mglo_async@@XZ");
-//};
-
-//public: struct c_load_content_item_game_variant_component::s_mglo_file_state * c_opaque_data<struct c_load_content_item_game_variant_component::s_mglo_file_state, 150184, 8>::get(void)
-//{
-//    mangled_ppc("?get@?$c_opaque_data@Us_mglo_file_state@c_load_content_item_game_variant_component@@$0CEKKI@$07@@QAAPAUs_mglo_file_state@c_load_content_item_game_variant_component@@XZ");
-//};
-
-//public: struct c_load_content_item_game_variant_component::s_content_item_state * c_opaque_data<struct c_load_content_item_game_variant_component::s_content_item_state, 25288, 8>::get(void)
-//{
-//    mangled_ppc("?get@?$c_opaque_data@Us_content_item_state@c_load_content_item_game_variant_component@@$0GCMI@$07@@QAAPAUs_content_item_state@c_load_content_item_game_variant_component@@XZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_load_content_item_game_variant_component, class c_content_item_data_component_base *, class c_content_item_data_component_base *& (c_load_content_item_game_variant_component::get_content_item_data::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_load_content_item_game_variant_component@@PAVc_content_item_data_component_base@@$1?get_content_item_data@1@QBAPAV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_content_item_data_component_base * c_load_content_item_game_variant_component::get_content_item_data(void) const
-//{
-//    mangled_ppc("?get_content_item_data@c_load_content_item_game_variant_component@@QBAPAVc_content_item_data_component_base@@XZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_load_content_item_game_variant_component, class c_content_item_data_component_base *, void & (c_load_content_item_game_variant_component::set_content_item_data::*)(class c_content_item_data_component_base *)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_load_content_item_game_variant_component@@PAVc_content_item_data_component_base@@$1?set_content_item_data@1@QAAXPAV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_load_content_item_game_variant_component::set_content_item_data(class c_content_item_data_component_base *)
-//{
-//    mangled_ppc("?set_content_item_data@c_load_content_item_game_variant_component@@QAAXPAVc_content_item_data_component_base@@@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_load_content_item_game_variant_component, long, long & (c_load_content_item_game_variant_component::get_item_index::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_load_content_item_game_variant_component@@J$1?get_item_index@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: long c_load_content_item_game_variant_component::get_item_index(void) const
-//{
-//    mangled_ppc("?get_item_index@c_load_content_item_game_variant_component@@QBAJXZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_load_content_item_game_variant_component, long, void & (c_load_content_item_game_variant_component::set_item_index::*)(long)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_load_content_item_game_variant_component@@J$1?set_item_index@1@QAAXJ@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_load_content_item_game_variant_component::set_item_index(long)
-//{
-//    mangled_ppc("?set_item_index@c_load_content_item_game_variant_component@@QAAXJ@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_load_content_item_game_variant_component, class c_game_variant_component *, class c_game_variant_component *& (c_load_content_item_game_variant_component::get_game_variant_component::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_load_content_item_game_variant_component@@PAVc_game_variant_component@@$1?get_game_variant_component@1@QBAPAV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_game_variant_component * c_load_content_item_game_variant_component::get_game_variant_component(void) const
-//{
-//    mangled_ppc("?get_game_variant_component@c_load_content_item_game_variant_component@@QBAPAVc_game_variant_component@@XZ");
-//};
-
-//bool cui_try_get_scalar_property_by_out_pointer<class c_load_content_item_game_variant_component, class c_input_event_component *, bool & (c_load_content_item_game_variant_component::get_result_event_component::*)(class c_input_event_component **)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_scalar_property_by_out_pointer@Vc_load_content_item_game_variant_component@@PAVc_input_event_component@@$1?get_result_event_component@1@QBA_NPAPAV2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_load_content_item_game_variant_component::get_result_event_component(class c_input_event_component **) const
-//{
-//    mangled_ppc("?get_result_event_component@c_load_content_item_game_variant_component@@QBA_NPAPAVc_input_event_component@@@Z");
-//};
-
-//class c_cui_component * cui_component_create<class c_load_content_item_game_variant_component>(void)
-//{
-//    mangled_ppc("??$cui_component_create@Vc_load_content_item_game_variant_component@@@@YAPAVc_cui_component@@XZ");
-//};
-
-//class c_cui_component * cui_component_clone<class c_load_content_item_game_variant_component>(class c_cui_component const *)
-//{
-//    mangled_ppc("??$cui_component_clone@Vc_load_content_item_game_variant_component@@@@YAPAVc_cui_component@@PBV0@@Z");
-//};
-
+        if (m_content_item_data->get_default_game_variant(m_item_index, m_game_variant_component.get_variant()))
+        {
+            m_game_variant_component.set_owned_content_item(s_owned_content_item());
+            m_result_event_component.set_input_event(input_event->get_input_event());
+            m_result_event_component.set_event_name(k_string_id_result_success);
+        }
+        else if (m_content_item_data->get_mglo_file_reference(m_item_index, &file_reference))
+        {
+            s_mglo_file_state * state = m_mglo_file_state.get();
+            new (state) s_mglo_file_state();
+            state->file_reference = file_reference;
+            state->task.construct();
+            if (c_load_game_variant_from_mglo_async::submit(
+                    state->task.get(),
+                    &state->file_reference,
+                    &state->cancel,
+                    &state->async_task))
+            {
+                cui_in_progress_reference_create(
+                    &m_in_progress_reference,
+                    update_context,
+                    input_event->get_controller_index(),
+                    k_string_id_in_progress_title,
+                    k_string_id_in_progress_message);
+                m_result_event_component.set_input_event(input_event->get_input_event());
+                m_state = _state_mglo_file;
+            }
+            else
+            {
+                state->~s_mglo_file_state();
+                generate_event(_event_warning, "cui:load_content_item_game_variant_component: failed to submit load game variant task");
+            }
+        }
+        else if (m_content_item_data->get_content_enumeration_result(m_item_index, &enumeration_result))
+        {
+            s_content_item_state * state = m_content_item_state.get();
+            new (state) s_content_item_state();
+            state->enumeration_result = enumeration_result;
+            state->task.construct(
+                controller_index,
+                &state->enumeration_result.platform_handle,
+                c_flags<e_content_open_close_async_configuration_flag, unsigned char, k_content_open_close_async_configuration_flag_count>(0),
+                c_saved_game_file_load_buffer_from_content_item_async(
+                    &state->blf_file,
+                    static_cast<unsigned int>(sizeof(state->blf_file)),
+                    static_cast<unsigned int>(k_load_buffer_block_size)));
+            if (c_content_open_close_item_async<c_saved_game_file_load_buffer_from_content_item_async>::submit(
+                    state->task.get(),
+                    &state->cancel,
+                    &state->async_task))
+            {
+                cui_in_progress_reference_create(
+                    &m_in_progress_reference,
+                    update_context,
+                    input_event->get_controller_index(),
+                    k_string_id_in_progress_title,
+                    k_string_id_in_progress_message);
+                m_result_event_component.set_input_event(input_event->get_input_event());
+                m_state = _state_content_item;
+            }
+            else
+            {
+                state->~s_content_item_state();
+                generate_event(_event_warning, "cui:load_content_item_game_variant_component: failed to submit load game variant task");
+            }
+        }
+        }
+    }
+}

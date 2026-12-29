@@ -20,6 +20,8 @@ enum e_find_a_friend
 enum
 {
     k_maximum_online_friends = 100,
+    k_find_a_friend_max_results = 20,
+    k_our_title_id = 0x4D53085B,
 };
 
 /* ---------- definitions */
@@ -79,6 +81,28 @@ private:
     s_online_friend m_overlapped_results_buffer[k_maximum_online_friends];
     unsigned long m_friend_count;
 };
+
+#ifdef _XBOX_H_
+#pragma pack(push, 1)
+struct s_online_friend_packed_header
+{
+    bool active;
+    bool joinable_search;
+    bool friend_not_found;
+    s_online_friend friend_buffer[k_find_a_friend_max_results];
+};
+#pragma pack(pop)
+
+struct s_online_friend_globals : public s_online_friend_packed_header
+{
+    unsigned long friend_count;
+    unsigned long next_friend_index;
+    e_controller_index current_controller_index;
+    bool enumerating;
+    void * enumerator_handle;
+    XOVERLAPPED overlapped;
+};
+#endif
 
 /* ---------- prototypes */
 

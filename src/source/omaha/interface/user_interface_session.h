@@ -144,6 +144,17 @@ extern e_squad_join_permission user_interface_squad_get_join_permission(void);
 /* ---------- public code */
 
 extern bool user_interface_squad_set_game_variant(c_game_variant const * game_variant, struct s_owned_content_item const & owned_content_item, bool, bool);
+extern bool user_interface_squad_get_map(enum e_campaign_id * out_campaign_id, enum e_map_id * out_map_id);
+extern bool user_interface_squad_set_multiplayer_map(class c_map_variant const * map_variant, struct s_owned_content_item const & owned_content_item, bool, bool);
+extern bool user_interface_squad_set_complete_film(struct s_saved_film_description const * description, struct s_game_options const * options);
+extern bool user_interface_squad_set_campaign_difficulty(enum e_campaign_difficulty_level difficulty, bool);
+extern bool user_interface_squad_set_campaign_level(enum e_campaign_id campaign_id, enum e_map_id map_id, bool);
+extern bool user_interface_squad_set_campaign_insertion_point(short insertion_point);
+extern bool user_interface_squad_set_campaign_metagame_scoring(enum e_campaign_metagame_scoring scoring, bool);
+extern bool user_interface_squad_set_active_skulls(c_flags<enum e_game_skulls, unsigned long, 17> skulls, bool);
+extern bool user_interface_squad_set_closed_by_user(bool closed);
+extern void user_interface_squad_set_maximum_party_size(long max_party_size);
+extern bool user_interface_squad_set_firefight_map(enum e_map_id map_id, bool);
 
 extern s_user_interface_session_player_index * user_interface_interactive_get_first_valid_player(s_user_interface_session_player_index * player_index);
 extern s_user_interface_session_player_index * user_interface_interactive_get_next_valid_player(s_user_interface_session_player_index * player_index);

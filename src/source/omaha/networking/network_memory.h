@@ -9,6 +9,8 @@
 enum e_network_memory_block
 {
     _network_memory_block_replication_event_payload = 5,
+    _network_memory_block_replication_control_motion = 8,
+    _network_memory_block_replication_control_prediction = 9,
     _network_memory_block_forward_simulation_queue_element = 10,
     _network_memory_block_forward_simulation_object_glue = 11,
     _network_memory_block_simulation_event = 16,

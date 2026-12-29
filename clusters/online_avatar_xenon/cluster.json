@@ -1,0 +1,138 @@
+{
+  "cluster": "online_avatar_xenon",
+  "description": "source/omaha/networking/online/online_avatar_xenon.cpp (18 functions, 2,360B .text)",
+  "tus": [
+    "src/source/omaha/networking/online/online_avatar_xenon.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/networking/online/online_avatar_xenon.h"
+  ],
+  "functions": [
+    {
+      "name": "online_avatar_initialize",
+      "symbol": "?online_avatar_initialize@@YAXXZ",
+      "rva": "0x82AE6860",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/networking/online/online_avatar_xenon.cpp"
+    },
+    {
+      "name": "0c_avatar_award_overlapped_task",
+      "symbol": "??0c_avatar_award_overlapped_task@@QAA@PBDJ@Z",
+      "rva": "0x82AE6928",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/networking/online/online_avatar_xenon.cpp"
+    },
+    {
+      "name": "get_context_string@c_avatar_award_overlapped_task",
+      "symbol": "?get_context_string@c_avatar_award_overlapped_task@@UBAPBDXZ",
+      "rva": "0x82AE6978",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/online/online_avatar_xenon.cpp"
+    },
+    {
+      "name": "start@c_avatar_award_overlapped_task",
+      "symbol": "?start@c_avatar_award_overlapped_task@@UAAKPAX@Z",
+      "rva": "0x82AE6988",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/networking/online/online_avatar_xenon.cpp"
+    },
+    {
+      "name": "merged_82AE69E0",
+      "symbol": "merged_82AE69E0",
+      "rva": "0x82AE69E0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/networking/online/online_avatar_xenon.cpp"
+    },
+    {
+      "name": "1c_avatar_award_overlapped_task",
+      "symbol": "??1c_avatar_award_overlapped_task@@UAA@XZ",
+      "rva": "0x82AE6A28",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/online/online_avatar_xenon.cpp"
+    },
+    {
+      "name": "online_avatar_dispose",
+      "symbol": "?online_avatar_dispose@@YAXXZ",
+      "rva": "0x82AE6A50",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/networking/online/online_avatar_xenon.cpp"
+    },
+    {
+      "name": "online_avatar_update",
+      "symbol": "?online_avatar_update@@YAXXZ",
+      "rva": "0x82AE6AA8",
+      "size_bytes": 344,
+      "tu_file": "src/source/omaha/networking/online/online_avatar_xenon.cpp"
+    },
+    {
+      "name": "online_avatar_award_grant_in_progress",
+      "symbol": "?online_avatar_award_grant_in_progress@@YA_NXZ",
+      "rva": "0x82AE6C00",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/online/online_avatar_xenon.cpp"
+    },
+    {
+      "name": "online_avatar_award_grant",
+      "symbol": "?online_avatar_award_grant@@YA_NPBUs_online_avatar_award_list@@@Z",
+      "rva": "0x82AE6C40",
+      "size_bytes": 672,
+      "tu_file": "src/source/omaha/networking/online/online_avatar_xenon.cpp"
+    },
+    {
+      "name": "initialize@c_avatar_award_overlapped_task",
+      "symbol": "?initialize@c_avatar_award_overlapped_task@@QAAXJPBUs_avatar_award@@@Z",
+      "rva": "0x82AE6EE0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/networking/online/online_avatar_xenon.cpp"
+    },
+    {
+      "name": "online_avatar_get_award_id",
+      "symbol": "?online_avatar_get_award_id@@YAKW4e_online_avatar_award@@@Z",
+      "rva": "0x82AE6F48",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/online/online_avatar_xenon.cpp"
+    },
+    {
+      "name": "get_elements@?$s_static_array@Us_avatar_award",
+      "symbol": "?get_elements@?$s_static_array@Us_avatar_award@@$03@@QAAPAUs_avatar_award@@XZ",
+      "rva": "0x82AE6F68",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/online/online_avatar_xenon.cpp"
+    },
+    {
+      "name": "$overlapped_track_delete@Vc_avatar_award_overlapped_task",
+      "symbol": "??$overlapped_track_delete@Vc_avatar_award_overlapped_task@@@@YAXPAVc_avatar_award_overlapped_task@@@Z",
+      "rva": "0x82AE6F78",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/networking/online/online_avatar_xenon.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@Us_avatar_award",
+      "symbol": "??$?AJ@?$s_static_array@Us_avatar_award@@$03@@QAAAAUs_avatar_award@@J@Z",
+      "rva": "0x82AE7008",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/online/online_avatar_xenon.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@Us_online_avatar_award",
+      "symbol": "??$?AJ@?$s_static_array@Us_online_avatar_award@@$03@@QBAABUs_online_avatar_award@@J@Z",
+      "rva": "0x82AE7090",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/online/online_avatar_xenon.cpp"
+    },
+    {
+      "name": "$valid@J@?$s_static_array@Us_avatar_award",
+      "symbol": "??$valid@J@?$s_static_array@Us_avatar_award@@$03@@SA_NJ@Z",
+      "rva": "0x82AE7118",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/online/online_avatar_xenon.cpp"
+    },
+    {
+      "name": "$valid@J@?$s_static_array@Us_online_avatar_award",
+      "symbol": "??$valid@J@?$s_static_array@Us_online_avatar_award@@$03@@SA_NJ@Z",
+      "rva": "0x82AE7158",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/online/online_avatar_xenon.cpp"
+    }
+  ]
+}

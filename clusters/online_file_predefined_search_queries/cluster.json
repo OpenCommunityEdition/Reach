@@ -1,0 +1,110 @@
+{
+  "cluster": "online_file_predefined_search_queries",
+  "description": "source/networkinglib/online_file_predefined_search_queries.cpp (14 functions, 3,880B .text)",
+  "tus": [
+    "src/source/networkinglib/online_file_predefined_search_queries.cpp"
+  ],
+  "headers": [
+    "src/source/networkinglib/online_file_predefined_search_queries.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_online_files_predefined_search_queries",
+      "symbol": "??0c_online_files_predefined_search_queries@@QAA@XZ",
+      "rva": "0x84C18490",
+      "size_bytes": 56,
+      "tu_file": "src/source/networkinglib/online_file_predefined_search_queries.cpp"
+    },
+    {
+      "name": "update@c_online_files_predefined_search_queries",
+      "symbol": "?update@c_online_files_predefined_search_queries@@QAAXXZ",
+      "rva": "0x84C184C8",
+      "size_bytes": 480,
+      "tu_file": "src/source/networkinglib/online_file_predefined_search_queries.cpp"
+    },
+    {
+      "name": "process_response@c_online_files_predefined_search_queries",
+      "symbol": "?process_response@c_online_files_predefined_search_queries@@AAA_NPBDJ@Z",
+      "rva": "0x84C186A8",
+      "size_bytes": 952,
+      "tu_file": "src/source/networkinglib/online_file_predefined_search_queries.cpp"
+    },
+    {
+      "name": "0?$c_http_stored_buffer_downloader@$0BHEJ",
+      "symbol": "??0?$c_http_stored_buffer_downloader@$0BHEJ@@@QAA@XZ",
+      "rva": "0x84C18A60",
+      "size_bytes": 72,
+      "tu_file": "src/source/networkinglib/online_file_predefined_search_queries.cpp"
+    },
+    {
+      "name": "merged_84C18AA8",
+      "symbol": "merged_84C18AA8",
+      "rva": "0x84C18AA8",
+      "size_bytes": 72,
+      "tu_file": "src/source/networkinglib/online_file_predefined_search_queries.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x8510D778",
+      "size_bytes": 160,
+      "tu_file": "src/source/networkinglib/online_file_predefined_search_queries.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x8510D818",
+      "size_bytes": 48,
+      "tu_file": "src/source/networkinglib/online_file_predefined_search_queries.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x8510D848",
+      "size_bytes": 480,
+      "tu_file": "src/source/networkinglib/online_file_predefined_search_queries.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x8510DA28",
+      "size_bytes": 24,
+      "tu_file": "src/source/networkinglib/online_file_predefined_search_queries.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x8510DA40",
+      "size_bytes": 896,
+      "tu_file": "src/source/networkinglib/online_file_predefined_search_queries.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x8510DDC0",
+      "size_bytes": 304,
+      "tu_file": "src/source/networkinglib/online_file_predefined_search_queries.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x8510DEF0",
+      "size_bytes": 24,
+      "tu_file": "src/source/networkinglib/online_file_predefined_search_queries.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x8510DF08",
+      "size_bytes": 112,
+      "tu_file": "src/source/networkinglib/online_file_predefined_search_queries.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x8510DF78",
+      "size_bytes": 200,
+      "tu_file": "src/source/networkinglib/online_file_predefined_search_queries.cpp"
+    }
+  ]
+}

@@ -43,7 +43,15 @@ public:
     c_cui_vector<s_content_enumeration_result, c_cui_dynamic_allocator<s_content_enumeration_result> > const & get_enumeration_results(void) const;
 
 private:
-    unsigned char m_cache_storage[64];
+    union
+    {
+        unsigned char m_cache_storage[64];
+        struct
+        {
+            long m_reference_count;
+            long m_state;
+        };
+    };
 };
 
 class c_ui_content_cache_ptr
@@ -234,6 +242,32 @@ public:
         return c_ui_content_task_pointer<t_task>(task);
     }
 
+    template<typename t_task, typename t_arg0>
+    static c_ui_content_task_pointer<t_task> make(t_arg0 arg0)
+    {
+        c_ui_content_task<t_task> * task = 0;
+        t_task * content_task = 0;
+        if (allocate(&task, &content_task))
+        {
+            new (task) c_ui_content_task<t_task>(content_task);
+            new (content_task) t_task(arg0);
+        }
+        return c_ui_content_task_pointer<t_task>(task);
+    }
+
+    template<typename t_task, typename t_arg0, typename t_arg1>
+    static c_ui_content_task_pointer<t_task> make(t_arg0 arg0, t_arg1 arg1)
+    {
+        c_ui_content_task<t_task> * task = 0;
+        t_task * content_task = 0;
+        if (allocate(&task, &content_task))
+        {
+            new (task) c_ui_content_task<t_task>(content_task);
+            new (content_task) t_task(arg0, arg1);
+        }
+        return c_ui_content_task_pointer<t_task>(task);
+    }
+
     template<typename t_task>
     static bool submit(e_controller_index controller_index, c_ui_content_task_pointer<t_task> const & task)
     {
@@ -268,18 +302,56 @@ c_ui_content_task_pointer<t_task> ui_content_task_make(void)
     return c_ui_content_task_functions::make<t_task>();
 }
 
+template<typename t_task, typename t_arg0>
+c_ui_content_task_pointer<t_task> ui_content_task_make(t_arg0 const & arg0)
+{
+    return c_ui_content_task_functions::make<t_task>(arg0);
+}
+
+template<typename t_task, typename t_arg0, typename t_arg1>
+c_ui_content_task_pointer<t_task> ui_content_task_make(t_arg0 arg0, t_arg1 arg1)
+{
+    return c_ui_content_task_functions::make<t_task>(arg0, arg1);
+}
+
 template<typename t_task>
 bool ui_content_task_submit(e_controller_index controller_index, c_ui_content_task_pointer<t_task> const & task)
 {
     return c_ui_content_task_functions::submit(controller_index, task);
 }
 
+extern c_ui_content_cache * user_interface_content_acquire_cache(void);
 extern void user_interface_content_broadcast_deletion_change(e_controller_index controller_index, s_content_enumeration_result const & enumeration_result);
 extern void user_interface_content_broadcast_metadata_change(e_controller_index controller_index, s_content_item_platform_handle const & platform_handle, s_content_item_metadata const & metadata);
 
 /* ---------- globals */
 
 /* ---------- public code */
+
+inline bool c_ui_content_cache::is_invalid(void) const
+{
+    return m_state == 0;
+}
+
+inline bool c_ui_content_cache::is_inadequate(void) const
+{
+    return m_state == 3;
+}
+
+inline void c_ui_content_cache::acquire(void)
+{
+    assert_decomp(m_reference_count >= 0, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/content/user_interface_content.h", 447);
+    m_reference_count++;
+}
+
+inline c_ui_content_cache_ptr::c_ui_content_cache_ptr(c_ui_content_cache * cache) :
+    m_cache(cache)
+{
+    if (m_cache != 0)
+    {
+        m_cache->acquire();
+    }
+}
 
 inline c_ui_content_task_detail::c_ui_content_task_detail(c_content_task * content_task) :
     m_content_task(content_task),

@@ -33,6 +33,47 @@ public:
     c_cui_party_details_parameters(unsigned __int64 xuid, s_player_identifier const & player_identifier);
     c_cui_party_details_parameters(unsigned __int64 xuid, s_network_session_status_data const & session_status_data);
 
+    unsigned __int64 get_xuid(void) const
+    {
+        return m_xuid;
+    }
+
+    void set_xuid(unsigned __int64 xuid)
+    {
+        m_xuid = xuid;
+    }
+
+    s_player_identifier const & get_player_identifier(void) const
+    {
+        return m_player_identifier;
+    }
+
+    void set_player_identifier(s_player_identifier const & player_identifier)
+    {
+        m_player_identifier = player_identifier;
+    }
+
+    s_network_session_status_data const & get_network_session_status_data(void) const
+    {
+        return m_session_status_data;
+    }
+
+    s_network_session_status_data & get_network_session_status_data(void)
+    {
+        return m_session_status_data;
+    }
+
+    void set_network_session_status_data(s_network_session_status_data const & session_status_data)
+    {
+        m_session_status_data = session_status_data;
+        m_has_session_status_data = true;
+    }
+
+    bool is_valid(void) const
+    {
+        return m_has_session_status_data;
+    }
+
 private:
     unsigned __int64 m_xuid;
     s_player_identifier m_player_identifier;
@@ -65,7 +106,13 @@ private:
 class c_cui_party_details_pipe : public c_cui_screen_pipe
 {
 public:
+    c_cui_party_details_pipe(void);
     c_cui_party_details_pipe(c_cui_party_details_parameters const & party_details_parameters);
+
+    c_cui_party_details_parameters & get_parameters(void)
+    {
+        return m_parameters;
+    }
 
 private:
     c_cui_party_details_parameters m_parameters;

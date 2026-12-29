@@ -40,6 +40,7 @@ enum e_cross_title_launch_type
 
 /* ---------- definitions */
 
+#ifndef __CONTENT_OVERLAPPED_TASKS_H__
 struct s_content_cross_title_enumeration_result
 {
     s_content_cross_title_enumeration_result(void);
@@ -47,6 +48,7 @@ struct s_content_cross_title_enumeration_result
     s_content_item_platform_handle platform_handle;
     unsigned long title_id;
 };
+#endif
 
 struct s_user_interface_globals
 {
@@ -90,6 +92,7 @@ struct s_owned_content_item
 {
     s_owned_content_item(void);
     s_owned_content_item(e_controller_index controller_index, s_content_item_platform_handle const & platform_handle);
+    bool is_valid(void) const;
     s_player_identifier owner;
     s_content_item_platform_handle platform_handle;
 };

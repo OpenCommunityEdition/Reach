@@ -50,6 +50,8 @@ public:
     void begin_explicit_shader(real_rectangle2d const * coords, argb_color const * tint_color, long shader_id, c_rasterizer_texture_ref texture, c_static_sized_dynamic_array<s_cui_render_explicit_shader_constant, 14> const * constants) const;
     void end_explicit_shader(void) const;
     void set_opacity(float opacity);
+    float get_opacity(void) const;
+    argb_color const * get_tint_color(void) const;
     void set_tint_color(argb_color const * color);
     void render_texture_camera(real_rectangle2d const * coords, argb_color const * tint_color, real_point3d const * camera_position, vector3d const * camera_forward, vector3d const * camera_up, float vertical_fov, float pixel_aspect_ratio, float exposure, float illum_scale, float near_plane, float far_plane, float alpha_matte_distance, unsigned long render_flags, s_emblem_info const * emblem_info) const;
     void render_explicitly_shaded_texture_camera(real_rectangle2d const * coords, argb_color const * tint_color, real_point3d const * camera_position, vector3d const * camera_forward, vector3d const * camera_up, float vertical_fov, float pixel_aspect_ratio, float exposure, float illum_scale, float near_plane, float far_plane, float alpha_matte_distance, unsigned long render_flags, s_emblem_info const * emblem_info, long shader_id, c_rasterizer_texture_ref texture, c_static_sized_dynamic_array<s_cui_render_explicit_shader_constant, 14> const * constants) const;
@@ -88,5 +90,26 @@ private:
 /* ---------- globals */
 
 /* ---------- public code */
+
+inline float c_cui_render_context::get_opacity(void) const
+{
+    return m_opacity;
+}
+
+inline void c_cui_render_context::set_opacity(float opacity)
+{
+    m_opacity = opacity;
+}
+
+inline argb_color const * c_cui_render_context::get_tint_color(void) const
+{
+    return &m_color_tint;
+}
+
+inline void c_cui_render_context::set_tint_color(argb_color const * tint_color)
+{
+    assert_decomp(tint_color, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/cui/cui_render_context.h", 150);
+    m_color_tint = *tint_color;
+}
 
 #endif // __CUI_RENDER_CONTEXT_H__

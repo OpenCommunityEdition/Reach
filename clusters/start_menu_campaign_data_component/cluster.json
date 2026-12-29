@@ -1,0 +1,560 @@
+{
+  "cluster": "start_menu_campaign_data_component",
+  "description": "source/interfacelib/start_menu_campaign_data_component.cpp (78 functions, 8,832B .text)",
+  "tus": [
+    "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/start_menu_campaign_data_component.h",
+    "src/source/omaha/cache/restricted_memory_regions.h",
+    "src/source/omaha/interface/user_interface_objectives.h"
+  ],
+  "functions": [
+    {
+      "name": "__tls_set_g_start_menu_campaign_objectives_allocator",
+      "symbol": "?__tls_set_g_start_menu_campaign_objectives_allocator@@YAXPAX@Z",
+      "rva": "0x84B8B160",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+    },
+    {
+      "name": "0c_start_menu_campaign_data_component",
+      "symbol": "??0c_start_menu_campaign_data_component@@QAA@XZ",
+      "rva": "0x84B8B178",
+      "size_bytes": 208,
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+    },
+    {
+      "name": "merged_84B8B248",
+      "symbol": "merged_84B8B248",
+      "rva": "0x84B8B248",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+    },
+    {
+      "name": "1c_start_menu_campaign_data_component",
+      "symbol": "??1c_start_menu_campaign_data_component@@UAA@XZ",
+      "rva": "0x84B8B290",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+    },
+    {
+      "name": "do_update@c_start_menu_campaign_data_component",
+      "symbol": "?do_update@c_start_menu_campaign_data_component@@EAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x84B8B2B8",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+    },
+    {
+      "name": "update_once@c_start_menu_campaign_data_component",
+      "symbol": "?update_once@c_start_menu_campaign_data_component@@AAAXXZ",
+      "rva": "0x84B8B320",
+      "size_bytes": 192,
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+    },
+    {
+      "name": "update_primary_objectives@c_start_menu_campaign_data_component",
+      "symbol": "?update_primary_objectives@c_start_menu_campaign_data_component@@AAAXXZ",
+      "rva": "0x84B8B3E0",
+      "size_bytes": 360,
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+    },
+    {
+      "name": "update_secondary_objectives@c_start_menu_campaign_data_component",
+      "symbol": "?update_secondary_objectives@c_start_menu_campaign_data_component@@AAAXXZ",
+      "rva": "0x84B8B548",
+      "size_bytes": 360,
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+    },
+    {
+      "name": "get_campaign_map_id@c_start_menu_campaign_data_component",
+      "symbol": "?get_campaign_map_id@c_start_menu_campaign_data_component@@QBAJXZ",
+      "rva": "0x84B8B6B0",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+    },
+    {
+      "name": "get_campaign_map_name@c_start_menu_campaign_data_component",
+      "symbol": "?get_campaign_map_name@c_start_menu_campaign_data_component@@QBAPB_WXZ",
+      "rva": "0x84B8B6C0",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+    },
+    {
+      "name": "get_campaign_map_description@c_start_menu_campaign_data_component",
+      "symbol": "?get_campaign_map_description@c_start_menu_campaign_data_component@@QBAPB_WXZ",
+      "rva": "0x84B8B6D0",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+    },
+    {
+      "name": "get_campaign_difficulty_level@c_start_menu_campaign_data_component",
+      "symbol": "?get_campaign_difficulty_level@c_start_menu_campaign_data_component@@QBA?AV?$c_enum@W4e_campaign_difficulty_level@@D$0?0$03Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B8B6E0",
+      "size_bytes": 144,
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+    },
+    {
+      "name": "get_campaign_difficulty_level_string@c_start_menu_campaign_data_component",
+      "symbol": "?get_campaign_difficulty_level_string@c_start_menu_campaign_data_component@@QBA?AVc_cui_string_id@@XZ",
+      "rva": "0x84B8B770",
+      "size_bytes": 184,
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+    },
+    {
+      "name": "get_campaign_metagame_scoring@c_start_menu_campaign_data_component",
+      "symbol": "?get_campaign_metagame_scoring@c_start_menu_campaign_data_component@@QBA?AV?$c_enum@W4e_campaign_metagame_scoring@@D$0A@$02Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B8B828",
+      "size_bytes": 144,
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+    },
+    {
+      "name": "get_campaign_metagame_scoring_string@c_start_menu_campaign_data_component",
+      "symbol": "?get_campaign_metagame_scoring_string@c_start_menu_campaign_data_component@@QBA?AVc_cui_string_id@@XZ",
+      "rva": "0x84B8B8B8",
+      "size_bytes": 176,
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+    },
+    {
+      "name": "get_game_skull_count@c_start_menu_campaign_data_component",
+      "symbol": "?get_game_skull_count@c_start_menu_campaign_data_component@@QBAJXZ",
+      "rva": "0x84B8B968",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+    },
+    {
+      "name": "get_game_skulls@c_start_menu_campaign_data_component",
+      "symbol": "?get_game_skulls@c_start_menu_campaign_data_component@@QBA?AV?$c_flags@W4e_game_skulls@@K$0BB@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B8B998",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+    },
+    {
+      "name": "get_campaign_primary_objective_string@c_start_menu_campaign_data_component",
+      "symbol": "?get_campaign_primary_objective_string@c_start_menu_campaign_data_component@@QBAPB_WXZ",
+      "rva": "0x84B8B9F8",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+    },
+    {
+      "name": "get_campaign_primary_objective_count@c_start_menu_campaign_data_component",
+      "symbol": "?get_campaign_primary_objective_count@c_start_menu_campaign_data_component@@QBAJXZ",
+      "rva": "0x84B8BA28",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+    },
+    {
+      "name": "get_campaign_primary_objective_state@c_start_menu_campaign_data_component",
+      "symbol": "?get_campaign_primary_objective_state@c_start_menu_campaign_data_component@@QBA?AV?$c_enum@W4e_objective_state@@D$0A@$03Us_default_enum_string_resolver@@@@J@Z",
+      "rva": "0x84B8BA38",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+    },
+    {
+      "name": "get_campaign_primary_objective_text_id@c_start_menu_campaign_data_component",
+      "symbol": "?get_campaign_primary_objective_text_id@c_start_menu_campaign_data_component@@QBA?AVc_cui_string_id@@J@Z",
+      "rva": "0x84B8BA80",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+    },
+    {
+      "name": "get_campaign_secondary_objective_string@c_start_menu_campaign_data_component",
+      "symbol": "?get_campaign_secondary_objective_string@c_start_menu_campaign_data_component@@QBAPB_WXZ",
+      "rva": "0x84B8BAC8",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+    },
+    {
+      "name": "get_campaign_secondary_objective_count@c_start_menu_campaign_data_component",
+      "symbol": "?get_campaign_secondary_objective_count@c_start_menu_campaign_data_component@@QBAJXZ",
+      "rva": "0x84B8BAF8",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+    },
+    {
+      "name": "get_campaign_secondary_objective_state@c_start_menu_campaign_data_component",
+      "symbol": "?get_campaign_secondary_objective_state@c_start_menu_campaign_data_component@@QBA?AV?$c_enum@W4e_objective_state@@D$0A@$03Us_default_enum_string_resolver@@@@J@Z",
+      "rva": "0x84B8BB08",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+    },
+    {
+      "name": "get_campaign_secondary_objective_text_id@c_start_menu_campaign_data_component",
+      "symbol": "?get_campaign_secondary_objective_text_id@c_start_menu_campaign_data_component@@QBA?AVc_cui_string_id@@J@Z",
+      "rva": "0x84B8BB50",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+    },
+    {
+      "name": "is_paused@c_start_menu_campaign_data_component",
+      "symbol": "?is_paused@c_start_menu_campaign_data_component@@QBA_NXZ",
+      "rva": "0x84B8BB98",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+    },
+    {
+      "name": "get_pause_state@c_start_menu_campaign_data_component",
+      "symbol": "?get_pause_state@c_start_menu_campaign_data_component@@QBA?AVc_cui_string_id@@XZ",
+      "rva": "0x84B8BBC0",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+    },
+    {
+      "name": "get_count@?$s_static_array@V?$c_enum@W4e_objective_state",
+      "symbol": "?get_count@?$s_static_array@V?$c_enum@W4e_objective_state@@D$0A@$03Us_default_enum_string_resolver@@@@$09@@SAJXZ",
+      "rva": "0x84B8BC20",
+      "size_bytes": 8,
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_start_menu_campaign_data_component",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_start_menu_campaign_data_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84B8BC28",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_start_menu_campaign_data_component",
+      "symbol": "??$cui_component_create@Vc_start_menu_campaign_data_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84B8BC38",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+    },
+    {
+      "name": "$cui_component_clone@Vc_start_menu_campaign_data_component",
+      "symbol": "??$cui_component_clone@Vc_start_menu_campaign_data_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84B8BC98",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_start_menu_campaign_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_start_menu_campaign_data_component@@J$1?get_campaign_map_id@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B8BD00",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_start_menu_campaign_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_start_menu_campaign_data_component@@PB_W$1?get_campaign_map_name@1@QBAPB_WXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B8BD48",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_start_menu_campaign_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_start_menu_campaign_data_component@@PB_W$1?get_campaign_map_description@1@QBAPB_WXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B8BD90",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_start_menu_campaign_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_start_menu_campaign_data_component@@V?$c_enum@W4e_campaign_difficulty_level@@D$0?0$03Us_default_enum_string_resolver@@@@$1?get_campaign_difficulty_level@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B8BDD8",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_start_menu_campaign_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_start_menu_campaign_data_component@@Vc_cui_string_id@@$1?get_campaign_difficulty_level_string@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B8BE28",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_start_menu_campaign_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_start_menu_campaign_data_component@@V?$c_enum@W4e_campaign_metagame_scoring@@D$0A@$02Us_default_enum_string_resolver@@@@$1?get_campaign_metagame_scoring@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B8BE78",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_start_menu_campaign_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_start_menu_campaign_data_component@@Vc_cui_string_id@@$1?get_campaign_metagame_scoring_string@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B8BEC8",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_start_menu_campaign_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_start_menu_campaign_data_component@@J$1?get_game_skull_count@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B8BF18",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_start_menu_campaign_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_start_menu_campaign_data_component@@V?$c_flags@W4e_game_skulls@@K$0BB@Us_default_enum_string_resolver@@@@$1?get_game_skulls@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B8BF60",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_start_menu_campaign_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_start_menu_campaign_data_component@@PB_W$1?get_campaign_primary_objective_string@1@QBAPB_WXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B8BFB0",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_start_menu_campaign_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_start_menu_campaign_data_component@@J$1?get_campaign_primary_objective_count@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B8BFF8",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+    },
+    {
+      "name": "$cui_object_component_get_property_element_count@Vc_start_menu_campaign_data_component",
+      "symbol": "??$cui_object_component_get_property_element_count@Vc_start_menu_campaign_data_component@@$1?get_campaign_primary_objective_count@1@QBAJXZ@@YAJPBX@Z",
+      "rva": "0x84B8C040",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_start_menu_campaign_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_start_menu_campaign_data_component@@V?$c_enum@W4e_objective_state@@D$0A@$03Us_default_enum_string_resolver@@@@$1?get_campaign_primary_objective_count@1@QBAJXZ$1?get_campaign_primary_objective_state@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B8C070",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_start_menu_campaign_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_start_menu_campaign_data_component@@Vc_cui_string_id@@$1?get_campaign_primary_objective_count@1@QBAJXZ$1?get_campaign_primary_objective_text_id@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B8C0F8",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_start_menu_campaign_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_start_menu_campaign_data_component@@PB_W$1?get_campaign_secondary_objective_string@1@QBAPB_WXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B8C180",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_start_menu_campaign_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_start_menu_campaign_data_component@@J$1?get_campaign_secondary_objective_count@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B8C1C8",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+    },
+    {
+      "name": "$cui_object_component_get_property_element_count@Vc_start_menu_campaign_data_component",
+      "symbol": "??$cui_object_component_get_property_element_count@Vc_start_menu_campaign_data_component@@$1?get_campaign_secondary_objective_count@1@QBAJXZ@@YAJPBX@Z",
+      "rva": "0x84B8C210",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_start_menu_campaign_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_start_menu_campaign_data_component@@V?$c_enum@W4e_objective_state@@D$0A@$03Us_default_enum_string_resolver@@@@$1?get_campaign_secondary_objective_count@1@QBAJXZ$1?get_campaign_secondary_objective_state@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B8C240",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_start_menu_campaign_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_start_menu_campaign_data_component@@Vc_cui_string_id@@$1?get_campaign_secondary_objective_count@1@QBAJXZ$1?get_campaign_secondary_objective_text_id@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B8C2C8",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_start_menu_campaign_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_start_menu_campaign_data_component@@_N$1?is_paused@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B8C350",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_start_menu_campaign_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_start_menu_campaign_data_component@@Vc_cui_string_id@@$1?get_pause_state@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B8C398",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@Us_start_menu_objective_state@c_start_menu_campaign_data_component",
+      "symbol": "??$?AJ@?$s_static_array@Us_start_menu_objective_state@c_start_menu_campaign_data_component@@$09@@QAAAAUs_start_menu_objective_state@c_start_menu_campaign_data_component@@J@Z",
+      "rva": "0x84B8C3E8",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@Us_start_menu_objective_state@c_start_menu_campaign_data_component",
+      "symbol": "??$?AJ@?$s_static_array@Us_start_menu_objective_state@c_start_menu_campaign_data_component@@$09@@QBAABUs_start_menu_objective_state@c_start_menu_campaign_data_component@@J@Z",
+      "rva": "0x84B8C470",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+    },
+    {
+      "name": "0c_start_menu_campaign_data_component",
+      "symbol": "??0c_start_menu_campaign_data_component@@QAA@ABV0@@Z",
+      "rva": "0x84B8C4F8",
+      "size_bytes": 280,
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+    },
+    {
+      "name": "$cui_property_value_set@W4e_objective_state",
+      "symbol": "??$cui_property_value_set@W4e_objective_state@@D$0A@$03Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_objective_state@@D$0A@$03Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84B8C610",
+      "size_bytes": 144,
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+    },
+    {
+      "name": "$valid@J@?$s_static_array@Us_start_menu_objective_state@c_start_menu_campaign_data_component",
+      "symbol": "??$valid@J@?$s_static_array@Us_start_menu_objective_state@c_start_menu_campaign_data_component@@$09@@SA_NJ@Z",
+      "rva": "0x84B8C6A0",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+    },
+    {
+      "name": "0?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_start_menu_campaign_objectives_allocator",
+      "symbol": "??0?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_start_menu_campaign_objectives_allocator@@YAXPAX@Z@@QAA@XZ",
+      "rva": "0x84B8C6E0",
+      "size_bytes": 88,
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+    },
+    {
+      "name": "allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_start_menu_campaign_objectives_allocator",
+      "symbol": "?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_start_menu_campaign_objectives_allocator@@YAXPAX@Z@@UAAPAXIPBDJ000@Z",
+      "rva": "0x84B8C738",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+    },
+    {
+      "name": "deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_start_menu_campaign_objectives_allocator",
+      "symbol": "?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_start_menu_campaign_objectives_allocator@@YAXPAX@Z@@UAAXPAXPBDJ@Z",
+      "rva": "0x84B8C788",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+    },
+    {
+      "name": "reserve_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_start_menu_campaign_objectives_allocator",
+      "symbol": "?reserve_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_start_menu_campaign_objectives_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z",
+      "rva": "0x84B8C7C0",
+      "size_bytes": 208,
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+    },
+    {
+      "name": "free_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_start_menu_campaign_objectives_allocator",
+      "symbol": "?free_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_start_menu_campaign_objectives_allocator@@YAXPAX@Z@@QAAXXZ",
+      "rva": "0x84B8C890",
+      "size_bytes": 232,
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+    },
+    {
+      "name": "valid@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_start_menu_campaign_objectives_allocator",
+      "symbol": "?valid@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_start_menu_campaign_objectives_allocator@@YAXPAX@Z@@QBA_NXZ",
+      "rva": "0x84B8C978",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+    },
+    {
+      "name": "1?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_start_menu_campaign_objectives_allocator",
+      "symbol": "??1?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_start_menu_campaign_objectives_allocator@@YAXPAX@Z@@QAA@XZ",
+      "rva": "0x84B8CA00",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x850E0F08",
+      "size_bytes": 160,
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x850E0FA8",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x850E0FD8",
+      "size_bytes": 480,
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x850E11B8",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x850E11D0",
+      "size_bytes": 896,
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x850E1550",
+      "size_bytes": 304,
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x850E1680",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x850E1698",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x850E1708",
+      "size_bytes": 200,
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+    },
+    {
+      "name": "__Eg_start_menu_campaign_objectives_allocator",
+      "symbol": "??__Eg_start_menu_campaign_objectives_allocator@@YAXXZ",
+      "rva": "0x850E17D0",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+    },
+    {
+      "name": "__Eg_objective_state_enum_table",
+      "symbol": "??__Eg_objective_state_enum_table@@YAXXZ",
+      "rva": "0x850E1808",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_start_menu_campaign_data_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_start_menu_campaign_data_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x850E1848",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+    },
+    {
+      "name": "__Fg_start_menu_campaign_objectives_allocator",
+      "symbol": "??__Fg_start_menu_campaign_objectives_allocator@@YAXXZ",
+      "rva": "0x851824B0",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+    },
+    {
+      "name": "__Fg_objective_state_enum_table",
+      "symbol": "??__Fg_objective_state_enum_table@@YAXXZ",
+      "rva": "0x851824D8",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/start_menu_campaign_data_component.cpp"
+    }
+  ]
+}

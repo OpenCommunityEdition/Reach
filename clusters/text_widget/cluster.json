@@ -1,0 +1,756 @@
+{
+  "cluster": "text_widget",
+  "description": "source/interfacelib/text_widget.cpp (106 functions, 10,760B .text)",
+  "tus": [
+    "src/source/interfacelib/text_widget.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/text_widget.h",
+    "src/source/omaha/interface/cui/properties/cui_const_char_ptr_property.h",
+    "src/source/omaha/text/unicode.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_text_widget",
+      "symbol": "??0c_text_widget@@QAA@XZ",
+      "rva": "0x84B9BCA0",
+      "size_bytes": 352,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "merged_84B9BE00",
+      "symbol": "merged_84B9BE00",
+      "rva": "0x84B9BE00",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "1c_text_widget",
+      "symbol": "??1c_text_widget@@UAA@XZ",
+      "rva": "0x84B9BE48",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "do_update@c_text_widget",
+      "symbol": "?do_update@c_text_widget@@MAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x84B9BE70",
+      "size_bytes": 360,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "do_render@c_text_widget",
+      "symbol": "?do_render@c_text_widget@@MBAXPAVc_cui_render_context@@@Z",
+      "rva": "0x84B9BFD8",
+      "size_bytes": 1160,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "get_wrap_horizontally@c_text_widget",
+      "symbol": "?get_wrap_horizontally@c_text_widget@@QBA_NXZ",
+      "rva": "0x84B9C460",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "get_align_bottom_vertically@c_text_widget",
+      "symbol": "?get_align_bottom_vertically@c_text_widget@@QBA_NXZ",
+      "rva": "0x84B9C490",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "get_allow_markup@c_text_widget",
+      "symbol": "?get_allow_markup@c_text_widget@@QBA_NXZ",
+      "rva": "0x84B9C4C0",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "get_pivot_x@c_text_widget",
+      "symbol": "?get_pivot_x@c_text_widget@@QBAMXZ",
+      "rva": "0x84B9C4F0",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "get_pivot_y@c_text_widget",
+      "symbol": "?get_pivot_y@c_text_widget@@QBAMXZ",
+      "rva": "0x84B9C520",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "get_angle_z_degrees@c_text_widget",
+      "symbol": "?get_angle_z_degrees@c_text_widget@@QBAMXZ",
+      "rva": "0x84B9C550",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "get_scale@c_text_widget",
+      "symbol": "?get_scale@c_text_widget@@QBAMXZ",
+      "rva": "0x84B9C580",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "cui_color_preset_get_named_preset",
+      "symbol": "?cui_color_preset_get_named_preset@@YA_NJPATargb_color@@@Z",
+      "rva": "0x84B9C5B0",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_text_widget",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_text_widget@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84B9C5F0",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_text_widget",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_text_widget@@Vc_cui_string_id@@$1?get_text_id@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B9C600",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "get_text_id@c_text_widget",
+      "symbol": "?get_text_id@c_text_widget@@QBA?AVc_cui_string_id@@XZ",
+      "rva": "0x84B9C650",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_text_widget",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_text_widget@@Vc_cui_string_id@@$1?set_text_id@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B9C688",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "set_text_id@c_text_widget",
+      "symbol": "?set_text_id@c_text_widget@@QAAXVc_cui_string_id@@@Z",
+      "rva": "0x84B9C6F8",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_text_widget",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_text_widget@@PB_W$1?get_text@1@QBAPB_WXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B9C730",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "get_text@c_text_widget",
+      "symbol": "?get_text@c_text_widget@@QBAPB_WXZ",
+      "rva": "0x84B9C778",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "$cui_try_set_scalar_property_by_value@Vc_text_widget",
+      "symbol": "??$cui_try_set_scalar_property_by_value@Vc_text_widget@@PB_W$1?set_text@1@QAA_NPB_W@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B9C788",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "set_text@c_text_widget",
+      "symbol": "?set_text@c_text_widget@@QAA_NPB_W@Z",
+      "rva": "0x84B9C7F0",
+      "size_bytes": 88,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_text_widget",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_text_widget@@PBD$1?get_ascii_text@1@QBAPBDXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B9C848",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "get_ascii_text@c_text_widget",
+      "symbol": "?get_ascii_text@c_text_widget@@QBAPBDXZ",
+      "rva": "0x84B9C890",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_text_widget",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_text_widget@@PBD$1?set_ascii_text@1@QAAXPBD@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B9C8A0",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "set_ascii_text@c_text_widget",
+      "symbol": "?set_ascii_text@c_text_widget@@QAAXPBD@Z",
+      "rva": "0x84B9C908",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_text_widget",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_text_widget@@V?$c_enum@W4e_text_case@c_text_widget@@D$0A@$02Us_default_enum_string_resolver@@@@$1?get_text_case@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B9C920",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "get_text_case@c_text_widget",
+      "symbol": "?get_text_case@c_text_widget@@QBA?AV?$c_enum@W4e_text_case@c_text_widget@@D$0A@$02Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B9C970",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "0?$c_enum@W4e_text_case@c_text_widget",
+      "symbol": "??0?$c_enum@W4e_text_case@c_text_widget@@D$0A@$02Us_default_enum_string_resolver@@@@QAA@W4e_text_case@c_text_widget@@@Z",
+      "rva": "0x84B9C9A8",
+      "size_bytes": 32,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_text_widget",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_text_widget@@V?$c_enum@W4e_text_case@c_text_widget@@D$0A@$02Us_default_enum_string_resolver@@@@$1?set_text_case@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B9C9C8",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "set_text_case@c_text_widget",
+      "symbol": "?set_text_case@c_text_widget@@QAAXV?$c_enum@W4e_text_case@c_text_widget@@D$0A@$02Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84B9CA38",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "B?$c_enum_no_init@W4e_text_case@c_text_widget",
+      "symbol": "??B?$c_enum_no_init@W4e_text_case@c_text_widget@@D$0A@$02Us_default_enum_string_resolver@@@@QBA?AW4e_text_case@c_text_widget@@XZ",
+      "rva": "0x84B9CA70",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_text_widget",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_text_widget@@V?$c_enum@W4e_font_id@@D$0?1$0L@Us_default_enum_string_resolver@@@@$1?get_font_id@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B9CA88",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "get_font_id@c_text_widget",
+      "symbol": "?get_font_id@c_text_widget@@QBA?AV?$c_enum@W4e_font_id@@D$0?1$0L@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B9CAD8",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "0?$c_enum@W4e_font_id",
+      "symbol": "??0?$c_enum@W4e_font_id@@D$0?1$0L@Us_default_enum_string_resolver@@@@QAA@W4e_font_id@@@Z",
+      "rva": "0x84B9CB10",
+      "size_bytes": 32,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_text_widget",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_text_widget@@V?$c_enum@W4e_font_id@@D$0?1$0L@Us_default_enum_string_resolver@@@@$1?set_font_id@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B9CB30",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "set_font_id@c_text_widget",
+      "symbol": "?set_font_id@c_text_widget@@QAAXV?$c_enum@W4e_font_id@@D$0?1$0L@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84B9CBA0",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "B?$c_enum_no_init@W4e_font_id",
+      "symbol": "??B?$c_enum_no_init@W4e_font_id@@D$0?1$0L@Us_default_enum_string_resolver@@@@QBA?AW4e_font_id@@XZ",
+      "rva": "0x84B9CBD8",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_text_widget",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_text_widget@@Vc_cui_string_id@@$1?get_color_preset@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B9CBF0",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "get_color_preset@c_text_widget",
+      "symbol": "?get_color_preset@c_text_widget@@QBA?AVc_cui_string_id@@XZ",
+      "rva": "0x84B9CC40",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_text_widget",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_text_widget@@Vc_cui_string_id@@$1?set_color_preset@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B9CC78",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "set_color_preset@c_text_widget",
+      "symbol": "?set_color_preset@c_text_widget@@QAAXVc_cui_string_id@@@Z",
+      "rva": "0x84B9CCE8",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_text_widget",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_text_widget@@V?$c_enum@W4e_text_justification@@D$0A@$02Us_default_enum_string_resolver@@@@$1?get_justification@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B9CD20",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "get_justification@c_text_widget",
+      "symbol": "?get_justification@c_text_widget@@QBA?AV?$c_enum@W4e_text_justification@@D$0A@$02Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B9CD70",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "0?$c_enum@W4e_text_justification",
+      "symbol": "??0?$c_enum@W4e_text_justification@@D$0A@$02Us_default_enum_string_resolver@@@@QAA@W4e_text_justification@@@Z",
+      "rva": "0x84B9CDA8",
+      "size_bytes": 32,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_text_widget",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_text_widget@@V?$c_enum@W4e_text_justification@@D$0A@$02Us_default_enum_string_resolver@@@@$1?set_justification@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B9CDC8",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "set_justification@c_text_widget",
+      "symbol": "?set_justification@c_text_widget@@QAAXV?$c_enum@W4e_text_justification@@D$0A@$02Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84B9CE38",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_text_widget",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_text_widget@@V?$c_enum@W4e_text_drop_shadow_style@@D$0A@$02Us_default_enum_string_resolver@@@@$1?get_drop_shadow_style@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B9CE70",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "get_drop_shadow_style@c_text_widget",
+      "symbol": "?get_drop_shadow_style@c_text_widget@@QBA?AV?$c_enum@W4e_text_drop_shadow_style@@D$0A@$02Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B9CEC0",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "0?$c_enum@W4e_text_drop_shadow_style",
+      "symbol": "??0?$c_enum@W4e_text_drop_shadow_style@@D$0A@$02Us_default_enum_string_resolver@@@@QAA@W4e_text_drop_shadow_style@@@Z",
+      "rva": "0x84B9CEF8",
+      "size_bytes": 32,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_text_widget",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_text_widget@@V?$c_enum@W4e_text_drop_shadow_style@@D$0A@$02Us_default_enum_string_resolver@@@@$1?set_drop_shadow_style@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B9CF18",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "set_drop_shadow_style@c_text_widget",
+      "symbol": "?set_drop_shadow_style@c_text_widget@@QAAXV?$c_enum@W4e_text_drop_shadow_style@@D$0A@$02Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84B9CF88",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_out_pointer@Vc_text_widget",
+      "symbol": "??$cui_get_scalar_property_by_out_pointer@Vc_text_widget@@Targb_color@@$1?get_drop_shadow_color@1@QBAXPAT2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B9CFC0",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "get_drop_shadow_color@c_text_widget",
+      "symbol": "?get_drop_shadow_color@c_text_widget@@QBAXPATargb_color@@@Z",
+      "rva": "0x84B9D010",
+      "size_bytes": 200,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_const_pointer@Vc_text_widget",
+      "symbol": "??$cui_set_scalar_property_by_const_pointer@Vc_text_widget@@Targb_color@@$1?set_drop_shadow_color@1@QAAXPBT2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B9D0D8",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "set_drop_shadow_color@c_text_widget",
+      "symbol": "?set_drop_shadow_color@c_text_widget@@QAAXPBTargb_color@@@Z",
+      "rva": "0x84B9D140",
+      "size_bytes": 200,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_text_widget",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_text_widget@@_N$1?get_wrap_horizontally@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B9D208",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_text_widget",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_text_widget@@_N$1?set_wrap_horizontally@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B9D250",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "set_wrap_horizontally@c_text_widget",
+      "symbol": "?set_wrap_horizontally@c_text_widget@@QAAX_N@Z",
+      "rva": "0x84B9D2B8",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_text_widget",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_text_widget@@_N$1?get_align_bottom_vertically@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B9D2F0",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_text_widget",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_text_widget@@_N$1?set_align_bottom_vertically@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B9D338",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "set_align_bottom_vertically@c_text_widget",
+      "symbol": "?set_align_bottom_vertically@c_text_widget@@QAAX_N@Z",
+      "rva": "0x84B9D3A0",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_text_widget",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_text_widget@@_N$1?get_allow_markup@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B9D3D8",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_text_widget",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_text_widget@@_N$1?set_allow_markup@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B9D420",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "set_allow_markup@c_text_widget",
+      "symbol": "?set_allow_markup@c_text_widget@@QAAX_N@Z",
+      "rva": "0x84B9D488",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_text_widget",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_text_widget@@M$1?get_pivot_x@1@QBAMXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B9D4C0",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_text_widget",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_text_widget@@M$1?set_pivot_x@1@QAAXM@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B9D508",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "set_pivot_x@c_text_widget",
+      "symbol": "?set_pivot_x@c_text_widget@@QAAXM@Z",
+      "rva": "0x84B9D570",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_text_widget",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_text_widget@@M$1?get_pivot_y@1@QBAMXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B9D5A8",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_text_widget",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_text_widget@@M$1?set_pivot_y@1@QAAXM@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B9D5F0",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "set_pivot_y@c_text_widget",
+      "symbol": "?set_pivot_y@c_text_widget@@QAAXM@Z",
+      "rva": "0x84B9D658",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_text_widget",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_text_widget@@M$1?get_angle_z_degrees@1@QBAMXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B9D690",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_text_widget",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_text_widget@@M$1?set_angle_z_degrees@1@QAAXM@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B9D6D8",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "set_angle_z_degrees@c_text_widget",
+      "symbol": "?set_angle_z_degrees@c_text_widget@@QAAXM@Z",
+      "rva": "0x84B9D740",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_text_widget",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_text_widget@@M$1?get_scale@1@QBAMXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B9D778",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_text_widget",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_text_widget@@M$1?set_scale@1@QAAXM@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B9D7C0",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "set_scale@c_text_widget",
+      "symbol": "?set_scale@c_text_widget@@QAAXM@Z",
+      "rva": "0x84B9D828",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "index_of@?$c_static_wchar_string@$0EAA",
+      "symbol": "?index_of@?$c_static_wchar_string@$0EAA@@@QBAJPB_W@Z",
+      "rva": "0x84B9D868",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "0?$c_static_wchar_string@$0IAA",
+      "symbol": "??0?$c_static_wchar_string@$0IAA@@@QAA@XZ",
+      "rva": "0x84B9D8A0",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "get_string@?$c_static_wchar_string@$0IAA",
+      "symbol": "?get_string@?$c_static_wchar_string@$0IAA@@@QBAPB_WXZ",
+      "rva": "0x84B9D8B8",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "get_buffer@?$c_static_wchar_string@$0IAA",
+      "symbol": "?get_buffer@?$c_static_wchar_string@$0IAA@@@QAAAAY0IAA@_WXZ",
+      "rva": "0x84B9D8C8",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "0?$c_enum@W4e_text_case@c_text_widget",
+      "symbol": "??0?$c_enum@W4e_text_case@c_text_widget@@D$0A@$02Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x84B9D8D8",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "0?$c_enum@W4e_font_id",
+      "symbol": "??0?$c_enum@W4e_font_id@@D$0?1$0L@Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x84B9D8E8",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "0?$c_enum@W4e_text_justification",
+      "symbol": "??0?$c_enum@W4e_text_justification@@D$0A@$02Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x84B9D8F8",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "0?$c_enum@W4e_text_drop_shadow_style",
+      "symbol": "??0?$c_enum@W4e_text_drop_shadow_style@@D$0A@$02Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x84B9D908",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "$cui_property_value_set@W4e_text_case@c_text_widget",
+      "symbol": "??$cui_property_value_set@W4e_text_case@c_text_widget@@D$0A@$02Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_text_case@c_text_widget@@D$0A@$02Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84B9D918",
+      "size_bytes": 144,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "$cui_property_value_get@W4e_text_case@c_text_widget",
+      "symbol": "??$cui_property_value_get@W4e_text_case@c_text_widget@@D$0A@$02Us_default_enum_string_resolver@@@@YA_NPBUs_cui_property_value@@PAV?$c_enum@W4e_text_case@c_text_widget@@D$0A@$02Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84B9D9A8",
+      "size_bytes": 304,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "$cui_property_value_set@W4e_font_id",
+      "symbol": "??$cui_property_value_set@W4e_font_id@@D$0?1$0L@Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_font_id@@D$0?1$0L@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84B9DAD8",
+      "size_bytes": 144,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "$cui_property_value_get@W4e_font_id",
+      "symbol": "??$cui_property_value_get@W4e_font_id@@D$0?1$0L@Us_default_enum_string_resolver@@@@YA_NPBUs_cui_property_value@@PAV?$c_enum@W4e_font_id@@D$0?1$0L@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84B9DB68",
+      "size_bytes": 304,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "$cui_property_value_set@W4e_text_justification",
+      "symbol": "??$cui_property_value_set@W4e_text_justification@@D$0A@$02Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_text_justification@@D$0A@$02Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84B9DC98",
+      "size_bytes": 144,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "$cui_property_value_get@W4e_text_justification",
+      "symbol": "??$cui_property_value_get@W4e_text_justification@@D$0A@$02Us_default_enum_string_resolver@@@@YA_NPBUs_cui_property_value@@PAV?$c_enum@W4e_text_justification@@D$0A@$02Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84B9DD28",
+      "size_bytes": 304,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "$cui_property_value_set@W4e_text_drop_shadow_style",
+      "symbol": "??$cui_property_value_set@W4e_text_drop_shadow_style@@D$0A@$02Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_text_drop_shadow_style@@D$0A@$02Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84B9DE58",
+      "size_bytes": 144,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "$cui_property_value_get@W4e_text_drop_shadow_style",
+      "symbol": "??$cui_property_value_get@W4e_text_drop_shadow_style@@D$0A@$02Us_default_enum_string_resolver@@@@YA_NPBUs_cui_property_value@@PAV?$c_enum@W4e_text_drop_shadow_style@@D$0A@$02Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84B9DEE8",
+      "size_bytes": 304,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "next_index_of@?$c_static_wchar_string@$0EAA",
+      "symbol": "?next_index_of@?$c_static_wchar_string@$0EAA@@@QBAJPB_WJ@Z",
+      "rva": "0x84B9E018",
+      "size_bytes": 216,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "in_range@?$c_enum_no_init@W4e_text_justification",
+      "symbol": "?in_range@?$c_enum_no_init@W4e_text_justification@@D$0A@$02Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x84B9E0F0",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "in_range@?$c_enum_no_init@W4e_text_drop_shadow_style",
+      "symbol": "?in_range@?$c_enum_no_init@W4e_text_drop_shadow_style@@D$0A@$02Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x84B9E138",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "in_range@?$c_enum_no_init@W4e_text_case@c_text_widget",
+      "symbol": "?in_range@?$c_enum_no_init@W4e_text_case@c_text_widget@@D$0A@$02Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x84B9E180",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "in_range@?$c_enum_no_init@W4e_font_id",
+      "symbol": "?in_range@?$c_enum_no_init@W4e_font_id@@D$0?1$0L@Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x84B9E1C8",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "cui_property_value_get",
+      "symbol": "?cui_property_value_get@@YA_NPBUs_cui_property_value@@PAPBD@Z",
+      "rva": "0x84B9E218",
+      "size_bytes": 288,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_text_widget",
+      "symbol": "??$cui_component_create@Vc_text_widget@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84B9E338",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "$cui_component_clone@Vc_text_widget",
+      "symbol": "??$cui_component_clone@Vc_text_widget@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84B9E398",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "0c_text_widget",
+      "symbol": "??0c_text_widget@@QAA@ABV0@@Z",
+      "rva": "0x84B9E400",
+      "size_bytes": 368,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_component_description@Vc_text_widget",
+      "symbol": "??__E?g_instance@?$c_cui_class_component_description@Vc_text_widget@@@@0Us_cui_component_description@@B@@YAXXZ",
+      "rva": "0x850EDD88",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "__Eg_text_case_enum_table",
+      "symbol": "??__Eg_text_case_enum_table@@YAXXZ",
+      "rva": "0x850EDE10",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_text_widget",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_text_widget@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x850EDE50",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    },
+    {
+      "name": "__Fg_text_case_enum_table",
+      "symbol": "??__Fg_text_case_enum_table@@YAXXZ",
+      "rva": "0x85182500",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/text_widget.cpp"
+    }
+  ]
+}

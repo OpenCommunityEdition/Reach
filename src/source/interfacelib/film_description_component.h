@@ -43,5 +43,24 @@ inline s_game_options * c_film_description_component::get_options(void)
     return &m_options;
 }
 
+#include "core\corelib\cseries\cseries_asserts.h"
+#include "omaha\interface\cui\cui_property_editor.h"
+
+inline bool cui_property_value_get(s_cui_property_value const * property_value, c_film_description_component ** out_film_description_component)
+{
+    assert_decomp(property_value, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/components/film_description_component.h", 46);
+    assert_decomp(property_value->type == _cui_property_type_component_ptr, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/components/film_description_component.h", 47);
+    assert_decomp(out_film_description_component, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/components/film_description_component.h", 48);
+    *out_film_description_component = cui_dynamic_cast<c_film_description_component *>(property_value->component_ptr_value);
+    return true;
+}
+
+inline void cui_property_value_set(s_cui_property_value * property_value, c_film_description_component * value)
+{
+    assert_decomp(property_value, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/components/film_description_component.h", 58);
+    property_value->type = _cui_property_type_component_ptr;
+    property_value->component_ptr_value = value;
+}
+
 #endif // __FILM_DESCRIPTION_COMPONENT_H__
 

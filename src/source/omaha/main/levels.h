@@ -81,6 +81,8 @@ extern char * levels_get_path(e_campaign_id campaign_id, e_map_id map_id, char *
 extern wchar_t * levels_get_map_name(e_campaign_id campaign_id, e_map_id map_id, wchar_t * buffer, unsigned int buffer_size);
 
 extern bool levels_try_and_get_multiplayer_map(e_map_id map_id, s_level_datum * level);
+extern bool levels_get_multiplayer_map_is_allowed(e_map_id map_id);
+extern bool levels_map_id_is_fake(e_map_id map_id);
 extern e_language levels_get_disk_language(void);
 
 extern e_campaign_id levels_get_campaign_id_from_path(char const * path);

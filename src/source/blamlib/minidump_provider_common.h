@@ -55,6 +55,75 @@ struct s_thread_information
     long stack_size;
 };
 
+struct _MINIDUMP_HEADER
+{
+    unsigned long Signature;
+    unsigned long Version;
+    unsigned long NumberOfStreams;
+    unsigned long StreamDirectoryRva;
+    unsigned long CheckSum;
+    union
+    {
+        unsigned long Reserved;
+        unsigned long TimeDateStamp;
+    };
+    unsigned __int64 Flags;
+};
+
+struct _MINIDUMP_MISC_INFO
+{
+    unsigned long SizeOfInfo;
+    unsigned long Flags1;
+    unsigned long ProcessId;
+    unsigned long ProcessCreateTime;
+    unsigned long ProcessUserTime;
+    unsigned long ProcessKernelTime;
+};
+
+struct _MINIDUMP_SYSTEM_INFO
+{
+    unsigned short ProcessorArchitecture;
+    unsigned short ProcessorLevel;
+    unsigned short ProcessorRevision;
+    union
+    {
+        unsigned short Reserved0;
+        struct
+        {
+            unsigned char NumberOfProcessors;
+            unsigned char ProductType;
+        };
+    };
+    unsigned long MajorVersion;
+    unsigned long MinorVersion;
+    unsigned long BuildNumber;
+    unsigned long PlatformId;
+    unsigned long CSDVersionRva;
+    union
+    {
+        unsigned long Reserved1;
+        struct
+        {
+            unsigned short SuiteMask;
+            unsigned short Reserved2;
+        };
+    };
+    union
+    {
+        struct
+        {
+            unsigned long VendorId[3];
+            unsigned long VersionInformation;
+            unsigned long FeatureInformation;
+            unsigned long AMDExtendedCpuFeatures;
+        } X86CpuInfo;
+        struct
+        {
+            unsigned __int64 ProcessorFeatures[2];
+        } OtherCpuInfo;
+    } Cpu;
+};
+
 class c_minidump_provider_interface
 {
 public:

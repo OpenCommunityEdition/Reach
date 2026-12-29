@@ -1,0 +1,390 @@
+{
+  "cluster": "load_content_item_game_variant_component",
+  "description": "source/interfacelib/load_content_item_game_variant_component.cpp (54 functions, 9,064B .text)",
+  "tus": [
+    "src/source/interfacelib/load_content_item_game_variant_component.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/load_content_item_game_variant_component.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_load_content_item_game_variant_component",
+      "symbol": "??0c_load_content_item_game_variant_component@@QAA@XZ",
+      "rva": "0x84AD5038",
+      "size_bytes": 184,
+      "tu_file": "src/source/interfacelib/load_content_item_game_variant_component.cpp"
+    },
+    {
+      "name": "merged_84AD50F0",
+      "symbol": "merged_84AD50F0",
+      "rva": "0x84AD50F0",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/load_content_item_game_variant_component.cpp"
+    },
+    {
+      "name": "0c_load_content_item_game_variant_component",
+      "symbol": "??0c_load_content_item_game_variant_component@@QAA@ABV0@@Z",
+      "rva": "0x84AD5138",
+      "size_bytes": 176,
+      "tu_file": "src/source/interfacelib/load_content_item_game_variant_component.cpp"
+    },
+    {
+      "name": "1c_load_content_item_game_variant_component",
+      "symbol": "??1c_load_content_item_game_variant_component@@UAA@XZ",
+      "rva": "0x84AD51E8",
+      "size_bytes": 344,
+      "tu_file": "src/source/interfacelib/load_content_item_game_variant_component.cpp"
+    },
+    {
+      "name": "_Gs_mglo_file_state@c_load_content_item_game_variant_component",
+      "symbol": "??_Gs_mglo_file_state@c_load_content_item_game_variant_component@@QAAPAXI@Z",
+      "rva": "0x84AD5340",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/load_content_item_game_variant_component.cpp"
+    },
+    {
+      "name": "_Gs_content_item_state@c_load_content_item_game_variant_component",
+      "symbol": "??_Gs_content_item_state@c_load_content_item_game_variant_component@@QAAPAXI@Z",
+      "rva": "0x84AD5388",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/load_content_item_game_variant_component.cpp"
+    },
+    {
+      "name": "1s_mglo_file_state@c_load_content_item_game_variant_component",
+      "symbol": "??1s_mglo_file_state@c_load_content_item_game_variant_component@@QAA@XZ",
+      "rva": "0x84AD53D0",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/load_content_item_game_variant_component.cpp"
+    },
+    {
+      "name": "1s_content_item_state@c_load_content_item_game_variant_component",
+      "symbol": "??1s_content_item_state@c_load_content_item_game_variant_component@@QAA@XZ",
+      "rva": "0x84AD5420",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/load_content_item_game_variant_component.cpp"
+    },
+    {
+      "name": "do_update@c_load_content_item_game_variant_component",
+      "symbol": "?do_update@c_load_content_item_game_variant_component@@MAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x84AD5468",
+      "size_bytes": 1472,
+      "tu_file": "src/source/interfacelib/load_content_item_game_variant_component.cpp"
+    },
+    {
+      "name": "9@YA_NABUs_content_item_metadata",
+      "symbol": "??9@YA_NABUs_content_item_metadata@@0@Z",
+      "rva": "0x84AD5A28",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/load_content_item_game_variant_component.cpp"
+    },
+    {
+      "name": "set_variant@c_game_variant_component",
+      "symbol": "?set_variant@c_game_variant_component@@QAAXPBVc_game_variant@@@Z",
+      "rva": "0x84AD5A68",
+      "size_bytes": 128,
+      "tu_file": "src/source/interfacelib/load_content_item_game_variant_component.cpp"
+    },
+    {
+      "name": "set_owned_content_item@c_game_variant_component",
+      "symbol": "?set_owned_content_item@c_game_variant_component@@QAAXABUs_owned_content_item@@@Z",
+      "rva": "0x84AD5AE8",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/load_content_item_game_variant_component.cpp"
+    },
+    {
+      "name": "get_game_variant@c_load_game_variant_from_mglo_async",
+      "symbol": "?get_game_variant@c_load_game_variant_from_mglo_async@@QBAABVc_game_variant@@XZ",
+      "rva": "0x84AD5B28",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/load_content_item_game_variant_component.cpp"
+    },
+    {
+      "name": "do_handle_event@c_load_content_item_game_variant_component",
+      "symbol": "?do_handle_event@c_load_content_item_game_variant_component@@MAAXPAVc_cui_update_context@@PAVc_event_component@@@Z",
+      "rva": "0x84AD5B40",
+      "size_bytes": 1352,
+      "tu_file": "src/source/interfacelib/load_content_item_game_variant_component.cpp"
+    },
+    {
+      "name": "0s_mglo_file_state@c_load_content_item_game_variant_component",
+      "symbol": "??0s_mglo_file_state@c_load_content_item_game_variant_component@@QAA@XZ",
+      "rva": "0x84AD6088",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/load_content_item_game_variant_component.cpp"
+    },
+    {
+      "name": "0s_content_item_state@c_load_content_item_game_variant_component",
+      "symbol": "??0s_content_item_state@c_load_content_item_game_variant_component@@QAA@XZ",
+      "rva": "0x84AD60D8",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/load_content_item_game_variant_component.cpp"
+    },
+    {
+      "name": "0?$c_typed_opaque_data@Vc_load_game_variant_from_mglo_async",
+      "symbol": "??0?$c_typed_opaque_data@Vc_load_game_variant_from_mglo_async@@$0CEJHI@$07@@QAA@XZ",
+      "rva": "0x84AD6138",
+      "size_bytes": 32,
+      "tu_file": "src/source/interfacelib/load_content_item_game_variant_component.cpp"
+    },
+    {
+      "name": "1?$c_typed_opaque_data@Vc_load_game_variant_from_mglo_async",
+      "symbol": "??1?$c_typed_opaque_data@Vc_load_game_variant_from_mglo_async@@$0CEJHI@$07@@QAA@XZ",
+      "rva": "0x84AD6158",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/load_content_item_game_variant_component.cpp"
+    },
+    {
+      "name": "construct@?$c_typed_opaque_data@Vc_load_game_variant_from_mglo_async",
+      "symbol": "?construct@?$c_typed_opaque_data@Vc_load_game_variant_from_mglo_async@@$0CEJHI@$07@@QAAPAVc_load_game_variant_from_mglo_async@@XZ",
+      "rva": "0x84AD6198",
+      "size_bytes": 224,
+      "tu_file": "src/source/interfacelib/load_content_item_game_variant_component.cpp"
+    },
+    {
+      "name": "destruct@?$c_typed_opaque_data@Vc_load_game_variant_from_mglo_async",
+      "symbol": "?destruct@?$c_typed_opaque_data@Vc_load_game_variant_from_mglo_async@@$0CEJHI@$07@@QAAXXZ",
+      "rva": "0x84AD6278",
+      "size_bytes": 168,
+      "tu_file": "src/source/interfacelib/load_content_item_game_variant_component.cpp"
+    },
+    {
+      "name": "get@?$c_typed_opaque_data@Vc_load_game_variant_from_mglo_async",
+      "symbol": "?get@?$c_typed_opaque_data@Vc_load_game_variant_from_mglo_async@@$0CEJHI@$07@@QAAPAVc_load_game_variant_from_mglo_async@@XZ",
+      "rva": "0x84AD6320",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/load_content_item_game_variant_component.cpp"
+    },
+    {
+      "name": "get_const@?$c_typed_opaque_data@Vc_load_game_variant_from_mglo_async",
+      "symbol": "?get_const@?$c_typed_opaque_data@Vc_load_game_variant_from_mglo_async@@$0CEJHI@$07@@QBAPBVc_load_game_variant_from_mglo_async@@XZ",
+      "rva": "0x84AD63A8",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/load_content_item_game_variant_component.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_load_content_item_game_variant_component",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_load_content_item_game_variant_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84AD6430",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/load_content_item_game_variant_component.cpp"
+    },
+    {
+      "name": "_Gc_load_game_variant_from_mglo_async",
+      "symbol": "??_Gc_load_game_variant_from_mglo_async@@QAAPAXI@Z",
+      "rva": "0x84AD6440",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/load_content_item_game_variant_component.cpp"
+    },
+    {
+      "name": "1c_load_game_variant_from_mglo_async",
+      "symbol": "??1c_load_game_variant_from_mglo_async@@QAA@XZ",
+      "rva": "0x84AD6488",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/load_content_item_game_variant_component.cpp"
+    },
+    {
+      "name": "get@?$c_opaque_data@Vc_load_game_variant_from_mglo_async",
+      "symbol": "?get@?$c_opaque_data@Vc_load_game_variant_from_mglo_async@@$0CEJHI@$07@@QAAPAVc_load_game_variant_from_mglo_async@@XZ",
+      "rva": "0x84AD64B0",
+      "size_bytes": 32,
+      "tu_file": "src/source/interfacelib/load_content_item_game_variant_component.cpp"
+    },
+    {
+      "name": "get@?$c_opaque_data@Us_mglo_file_state@c_load_content_item_game_variant_component",
+      "symbol": "?get@?$c_opaque_data@Us_mglo_file_state@c_load_content_item_game_variant_component@@$0CEKKI@$07@@QAAPAUs_mglo_file_state@c_load_content_item_game_variant_component@@XZ",
+      "rva": "0x84AD64D0",
+      "size_bytes": 32,
+      "tu_file": "src/source/interfacelib/load_content_item_game_variant_component.cpp"
+    },
+    {
+      "name": "get@?$c_opaque_data@Us_content_item_state@c_load_content_item_game_variant_component",
+      "symbol": "?get@?$c_opaque_data@Us_content_item_state@c_load_content_item_game_variant_component@@$0GCMI@$07@@QAAPAUs_content_item_state@c_load_content_item_game_variant_component@@XZ",
+      "rva": "0x84AD64F0",
+      "size_bytes": 32,
+      "tu_file": "src/source/interfacelib/load_content_item_game_variant_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_load_content_item_game_variant_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_load_content_item_game_variant_component@@PAVc_content_item_data_component_base@@$1?get_content_item_data@1@QBAPAV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AD6510",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/load_content_item_game_variant_component.cpp"
+    },
+    {
+      "name": "get_content_item_data@c_load_content_item_game_variant_component",
+      "symbol": "?get_content_item_data@c_load_content_item_game_variant_component@@QBAPAVc_content_item_data_component_base@@XZ",
+      "rva": "0x84AD6558",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/load_content_item_game_variant_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_load_content_item_game_variant_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_load_content_item_game_variant_component@@PAVc_content_item_data_component_base@@$1?set_content_item_data@1@QAAXPAV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84AD6568",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/load_content_item_game_variant_component.cpp"
+    },
+    {
+      "name": "set_content_item_data@c_load_content_item_game_variant_component",
+      "symbol": "?set_content_item_data@c_load_content_item_game_variant_component@@QAAXPAVc_content_item_data_component_base@@@Z",
+      "rva": "0x84AD65D0",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/load_content_item_game_variant_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_load_content_item_game_variant_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_load_content_item_game_variant_component@@J$1?get_item_index@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AD65E8",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/load_content_item_game_variant_component.cpp"
+    },
+    {
+      "name": "get_item_index@c_load_content_item_game_variant_component",
+      "symbol": "?get_item_index@c_load_content_item_game_variant_component@@QBAJXZ",
+      "rva": "0x84AD6630",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/load_content_item_game_variant_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_load_content_item_game_variant_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_load_content_item_game_variant_component@@J$1?set_item_index@1@QAAXJ@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84AD6640",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/load_content_item_game_variant_component.cpp"
+    },
+    {
+      "name": "set_item_index@c_load_content_item_game_variant_component",
+      "symbol": "?set_item_index@c_load_content_item_game_variant_component@@QAAXJ@Z",
+      "rva": "0x84AD66A8",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/load_content_item_game_variant_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_load_content_item_game_variant_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_load_content_item_game_variant_component@@PAVc_game_variant_component@@$1?get_game_variant_component@1@QBAPAV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AD66C0",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/load_content_item_game_variant_component.cpp"
+    },
+    {
+      "name": "get_game_variant_component@c_load_content_item_game_variant_component",
+      "symbol": "?get_game_variant_component@c_load_content_item_game_variant_component@@QBAPAVc_game_variant_component@@XZ",
+      "rva": "0x84AD6708",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/load_content_item_game_variant_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_load_content_item_game_variant_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_load_content_item_game_variant_component@@PAVc_input_event_component@@$1?get_result_event_component@1@QBA_NPAPAV2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AD6720",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/load_content_item_game_variant_component.cpp"
+    },
+    {
+      "name": "get_result_event_component@c_load_content_item_game_variant_component",
+      "symbol": "?get_result_event_component@c_load_content_item_game_variant_component@@QBA_NPAPAVc_input_event_component@@@Z",
+      "rva": "0x84AD6788",
+      "size_bytes": 200,
+      "tu_file": "src/source/interfacelib/load_content_item_game_variant_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_load_content_item_game_variant_component",
+      "symbol": "??$cui_component_create@Vc_load_content_item_game_variant_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84AD6850",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/load_content_item_game_variant_component.cpp"
+    },
+    {
+      "name": "$cui_component_clone@Vc_load_content_item_game_variant_component",
+      "symbol": "??$cui_component_clone@Vc_load_content_item_game_variant_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84AD68B8",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/load_content_item_game_variant_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x85099220",
+      "size_bytes": 160,
+      "tu_file": "src/source/interfacelib/load_content_item_game_variant_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x850992C0",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/load_content_item_game_variant_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x850992F0",
+      "size_bytes": 480,
+      "tu_file": "src/source/interfacelib/load_content_item_game_variant_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x850994D0",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/load_content_item_game_variant_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x850994E8",
+      "size_bytes": 896,
+      "tu_file": "src/source/interfacelib/load_content_item_game_variant_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x85099868",
+      "size_bytes": 304,
+      "tu_file": "src/source/interfacelib/load_content_item_game_variant_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x85099998",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/load_content_item_game_variant_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x850999B0",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/load_content_item_game_variant_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x85099A20",
+      "size_bytes": 200,
+      "tu_file": "src/source/interfacelib/load_content_item_game_variant_component.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x85099AE8",
+      "size_bytes": 224,
+      "tu_file": "src/source/interfacelib/load_content_item_game_variant_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_component_description@Vc_load_content_item_game_variant_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_component_description@Vc_load_content_item_game_variant_component@@@@0Us_cui_component_description@@B@@YAXXZ",
+      "rva": "0x85099BC8",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/load_content_item_game_variant_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_load_content_item_game_variant_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_load_content_item_game_variant_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x85099C50",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/load_content_item_game_variant_component.cpp"
+    }
+  ]
+}

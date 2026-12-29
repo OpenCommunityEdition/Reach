@@ -5,6 +5,7 @@
 /* ---------- headers */
 
 #include "omaha\cseries\location.h"
+#include "omaha\objects\damage_owner.h"
 #include "omaha\objects\objects.h"
 
 /* ---------- constants */
@@ -33,6 +34,11 @@ struct projectile_datum
         long definition_index;
         s_object_data object;
         s_projectile_datum_layout projectile;
+        struct
+        {
+            unsigned char pad_00_to_F0[0xF0];
+            s_damage_owner damage_owner; // 0xF0
+        };
     };
 };
 

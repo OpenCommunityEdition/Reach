@@ -2,7 +2,29 @@
 
 #include "omaha\interface\components\time_formatter_component.h"
 
+#include "core\corelib\cseries\cseries_asserts.h"
+#include "omaha\interface\c_controller.h"
+#include "omaha\interface\c_player_profile.h"
+#include "omaha\interface\cui\cui_component_description.h"
+#include "omaha\interface\cui\properties\cui_const_wchar_ptr_property.h"
+#include "omaha\interface\cui\properties\cui_long_property.h"
+#include "omaha\interface\cui\properties\cui_qword_property.h"
+#include "omaha\interface\user_interface_utilities.h"
+#include "omaha\networking\session\network_session_parameter_types.h"
+
+#include <time.h>
+
+#pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+#undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface\\components\\time_formatter_component.cpp"
+
 /* ---------- constants */
+
+enum
+{
+    k_time_formatter_component_type_name = 0x00100162,
+    k_time_formatter_component_category = 9,
+};
 
 /* ---------- definitions */
 
@@ -10,171 +32,181 @@
 
 /* ---------- globals */
 
+static c_cui_long_property_enum_table::s_entry const g_time_format_enum_entries[] =
+{
+    { c_time_formatter_component::_time_format_days_hours_minutes_seconds, -1 },
+    { c_time_formatter_component::_time_format_hours_minutes_seconds, -1 },
+    { c_time_formatter_component::_time_format_minutes_seconds, -1 },
+    { c_time_formatter_component::_time_format_seconds, -1 },
+    { c_time_formatter_component::_time_format_date, -1 },
+    { c_time_formatter_component::_time_format_days_hours_minutes_seconds_short, -1 },
+    { c_time_formatter_component::_time_format_date_and_time, -1 },
+};
+
+static c_cui_long_property_enum_table g_time_format_enum_table(
+    g_time_format_enum_entries,
+    sizeof(g_time_format_enum_entries) / sizeof(g_time_format_enum_entries[0]));
+
+static s_cui_object_property_table_entry g_time_formatter_component_properties[] =
+{
+    {
+        { 0x000E0638, _cui_property_type_long, 3, &g_time_format_enum_table },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_time_formatter_component,
+            c_time_formatter_component::t_format_enum,
+            &c_time_formatter_component::get_format>,
+        cui_set_scalar_property_by_value<
+            c_time_formatter_component,
+            c_time_formatter_component::t_format_enum,
+            &c_time_formatter_component::set_format>
+    },
+    {
+        { 0x000E0639, _cui_property_type_const_wchar_ptr, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_time_formatter_component,
+            wchar_t const *,
+            &c_time_formatter_component::get_time_string>,
+        0
+    },
+    {
+        { 0x000E063A, _cui_property_type_qword, 3, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_time_formatter_component,
+            unsigned __int64,
+            &c_time_formatter_component::get_time>,
+        cui_set_scalar_property_by_value<
+            c_time_formatter_component,
+            unsigned __int64,
+            &c_time_formatter_component::set_time>
+    },
+};
+
+s_cui_component_description const c_cui_class_component_description<c_time_formatter_component>::g_instance =
+{
+    0,
+    k_time_formatter_component_type_name,
+    k_time_formatter_component_category,
+    &cui_component_create<c_time_formatter_component>,
+    &cui_component_clone<c_time_formatter_component>,
+    &cui_component_destroy
+};
+
+c_cui_object_property_table c_cui_class_property_table<c_time_formatter_component>::g_instance(
+    g_time_formatter_component_properties,
+    sizeof(g_time_formatter_component_properties) / sizeof(g_time_formatter_component_properties[0]));
+
 /* ---------- public code */
 
-/* ---------- private code */
+c_time_formatter_component::c_time_formatter_component(void) :
+    c_cui_object_component(
+        c_cui_class_component_description<c_time_formatter_component>::get(),
+        c_cui_class_property_table<c_time_formatter_component>::get_instance()),
+    m_time(static_cast<unsigned __int64>(-1)),
+    m_format(_time_format_days_hours_minutes_seconds)
+{
+}
 
-/* ---------- reverse engineering */
+c_time_formatter_component::c_time_formatter_component(c_time_formatter_component const & other) :
+    c_cui_object_component(other),
+    m_time(other.m_time),
+    m_format(other.m_format),
+    m_time_string(other.m_time_string)
+{
+}
 
-// private: static struct s_cui_component_description const c_cui_class_component_description<class c_time_formatter_component>::g_instance; // "?g_instance@?$c_cui_class_component_description@Vc_time_formatter_component@@@@0Us_cui_component_description@@B"
-// public: static int const c_enum_no_init<enum c_time_formatter_component::e_time_format, unsigned char, 0, 7, struct s_default_enum_string_resolver>::k_minimum_value; // "?k_minimum_value@?$c_enum_no_init@W4e_time_format@c_time_formatter_component@@E$0A@$06Us_default_enum_string_resolver@@@@2HB"
-// public: static enum c_time_formatter_component::e_time_format const c_enum_no_init<enum c_time_formatter_component::e_time_format, unsigned char, 0, 7, struct s_default_enum_string_resolver>::k_maximum_value_plus_one; // "?k_maximum_value_plus_one@?$c_enum_no_init@W4e_time_format@c_time_formatter_component@@E$0A@$06Us_default_enum_string_resolver@@@@2W4e_time_format@c_time_formatter_component@@B"
-// private: static class c_cui_object_property_table c_cui_class_property_table<class c_time_formatter_component>::g_instance; // "?g_instance@?$c_cui_class_property_table@Vc_time_formatter_component@@@@0Vc_cui_object_property_table@@A"
+c_time_formatter_component::t_format_enum c_time_formatter_component::get_format(void) const
+{
+    return t_format_enum(m_format);
+}
 
-// public: c_time_formatter_component::c_time_formatter_component(void);
-// merged_84B9E5F0;
-// public: virtual c_time_formatter_component::~c_time_formatter_component(void);
-// public: class c_enum<enum c_time_formatter_component::e_time_format, unsigned char, 0, 7, struct s_default_enum_string_resolver> c_time_formatter_component::get_format(void) const;
-// public: void c_time_formatter_component::set_format(class c_enum<enum c_time_formatter_component::e_time_format, unsigned char, 0, 7, struct s_default_enum_string_resolver>);
-// public: wchar_t const * c_time_formatter_component::get_time_string(void) const;
-// public: unsigned __int64 c_time_formatter_component::get_time(void) const;
-// public: void c_time_formatter_component::set_time(unsigned __int64);
-// protected: void c_time_formatter_component::format_time(void);
-// public: static class c_cui_object_property_table * c_cui_class_property_table<class c_time_formatter_component>::get_instance(void);
-// public: c_enum<enum c_time_formatter_component::e_time_format, unsigned char, 0, 7, struct s_default_enum_string_resolver>::c_enum<enum c_time_formatter_component::e_time_format, unsigned char, 0, 7, struct s_default_enum_string_resolver>(enum c_time_formatter_component::e_time_format);
-// public: enum c_time_formatter_component::e_time_format c_enum_no_init<enum c_time_formatter_component::e_time_format, unsigned char, 0, 7, struct s_default_enum_string_resolver>::operator enum c_time_formatter_component::e_time_format(void) const;
-// class c_cui_component * cui_component_create<class c_time_formatter_component>(void);
-// class c_cui_component * cui_component_clone<class c_time_formatter_component>(class c_cui_component const *);
-// ??$cui_get_scalar_property_by_return_value@Vc_time_formatter_component@@V?$c_enum@W4e_time_format@c_time_formatter_component@@E$0A@$06Us_default_enum_string_resolver@@@@$1?get_format@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// bool cui_set_scalar_property_by_value<class c_time_formatter_component, class c_enum<enum c_time_formatter_component::e_time_format, unsigned char, 0, 7, struct s_default_enum_string_resolver>, void & (c_time_formatter_component::set_format::*)(class c_enum<enum c_time_formatter_component::e_time_format, unsigned char, 0, 7, struct s_default_enum_string_resolver>)>(void *, long, struct s_cui_property_value const *);
-// bool cui_get_scalar_property_by_return_value<class c_time_formatter_component, wchar_t const *, wchar_t const *& (c_time_formatter_component::get_time_string::*)(void)>(void const *, long, struct s_cui_property_value *);
-// bool cui_get_scalar_property_by_return_value<class c_time_formatter_component, unsigned __int64, unsigned __int64& (c_time_formatter_component::get_time::*)(void)>(void const *, long, struct s_cui_property_value *);
-// bool cui_set_scalar_property_by_value<class c_time_formatter_component, unsigned __int64, void & (c_time_formatter_component::set_time::*)(unsigned __int64)>(void *, long, struct s_cui_property_value const *);
-// public: c_time_formatter_component::c_time_formatter_component(class c_time_formatter_component const &);
-// public: c_enum<enum c_time_formatter_component::e_time_format, unsigned char, 0, 7, struct s_default_enum_string_resolver>::c_enum<enum c_time_formatter_component::e_time_format, unsigned char, 0, 7, struct s_default_enum_string_resolver>(void);
-// void cui_property_value_set<enum c_time_formatter_component::e_time_format, unsigned char, 0, 7, struct s_default_enum_string_resolver>(struct s_cui_property_value *, class c_enum<enum c_time_formatter_component::e_time_format, unsigned char, 0, 7, struct s_default_enum_string_resolver> const &);
-// bool cui_property_value_get<enum c_time_formatter_component::e_time_format, unsigned char, 0, 7, struct s_default_enum_string_resolver>(struct s_cui_property_value const *, class c_enum<enum c_time_formatter_component::e_time_format, unsigned char, 0, 7, struct s_default_enum_string_resolver> *);
-// public: bool c_enum_no_init<enum c_time_formatter_component::e_time_format, unsigned char, 0, 7, struct s_default_enum_string_resolver>::in_range(void) const;
-// localtime_s;
-// void g_time_format_enum_table::`dynamic atexit destructor'(void);
+void c_time_formatter_component::set_format(t_format_enum format)
+{
+    m_format = format;
+    format_time();
+}
 
-//public: c_time_formatter_component::c_time_formatter_component(void)
-//{
-//    mangled_ppc("??0c_time_formatter_component@@QAA@XZ");
-//};
+wchar_t const * c_time_formatter_component::get_time_string(void) const
+{
+    return m_time_string.get_string();
+}
 
-//merged_84B9E5F0
-//{
-//    mangled_ppc("merged_84B9E5F0");
-//};
+unsigned __int64 c_time_formatter_component::get_time(void) const
+{
+    return m_time;
+}
 
-//public: virtual c_time_formatter_component::~c_time_formatter_component(void)
-//{
-//    mangled_ppc("??1c_time_formatter_component@@UAA@XZ");
-//};
+void c_time_formatter_component::set_time(unsigned __int64 time)
+{
+    m_time = time;
+    format_time();
+}
 
-//public: class c_enum<enum c_time_formatter_component::e_time_format, unsigned char, 0, 7, struct s_default_enum_string_resolver> c_time_formatter_component::get_format(void) const
-//{
-//    mangled_ppc("?get_format@c_time_formatter_component@@QBA?AV?$c_enum@W4e_time_format@c_time_formatter_component@@E$0A@$06Us_default_enum_string_resolver@@@@XZ");
-//};
+void c_time_formatter_component::format_time(void)
+{
+    if (get_mode() == _cui_component_mode_running)
+    {
+        e_user_interface_timespan_format timespan_format = _user_interface_timespan_format_days_hours_minutes_seconds;
+        bool show_unused_components = true;
+        switch (m_format)
+        {
+        case _time_format_days_hours_minutes_seconds:
+            timespan_format = _user_interface_timespan_format_days_hours_minutes_seconds;
+            break;
+        case _time_format_hours_minutes_seconds:
+        case _time_format_date_and_time:
+            timespan_format = _user_interface_timespan_format_hours_minutes_seconds;
+            break;
+        case _time_format_minutes_seconds:
+            timespan_format = _user_interface_timespan_format_minutes_seconds;
+            break;
+        case _time_format_seconds:
+            timespan_format = _user_interface_timespan_format_seconds;
+            break;
+        case _time_format_days_hours_minutes_seconds_short:
+            timespan_format = _user_interface_timespan_format_days_hours_minutes_seconds;
+            show_unused_components = false;
+            break;
+        }
 
-//public: void c_time_formatter_component::set_format(class c_enum<enum c_time_formatter_component::e_time_format, unsigned char, 0, 7, struct s_default_enum_string_resolver>)
-//{
-//    mangled_ppc("?set_format@c_time_formatter_component@@QAAXV?$c_enum@W4e_time_format@c_time_formatter_component@@E$0A@$06Us_default_enum_string_resolver@@@@@Z");
-//};
+        switch (m_format)
+        {
+        case _time_format_days_hours_minutes_seconds:
+        case _time_format_hours_minutes_seconds:
+        case _time_format_minutes_seconds:
+        case _time_format_seconds:
+        case _time_format_days_hours_minutes_seconds_short:
+            user_interface_get_timespan_string(
+                static_cast<long>(m_time),
+                timespan_format,
+                show_unused_components,
+                &m_time_string);
+            break;
+        case _time_format_date:
+            user_interface_get_date_string(m_time, &m_time_string);
+            break;
+        case _time_format_date_and_time:
+            {
+                user_interface_get_date_string(m_time, &m_time_string);
+                tm local_time;
+                if (localtime_s(&local_time, reinterpret_cast<__time64_t const *>(&m_time)) == 0)
+                {
+                    m_time_string.append_print(
+                        L" %02d:%02d:%02d",
+                        local_time.tm_hour,
+                        local_time.tm_min,
+                        local_time.tm_sec);
+                }
+            }
+            break;
+        default:
+#line 212 "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface\\components\\time_formatter_component.cpp"
+            unreachable();
+            break;
+        }
+    }
+}
 
-//public: wchar_t const * c_time_formatter_component::get_time_string(void) const
-//{
-//    mangled_ppc("?get_time_string@c_time_formatter_component@@QBAPB_WXZ");
-//};
-
-//public: unsigned __int64 c_time_formatter_component::get_time(void) const
-//{
-//    mangled_ppc("?get_time@c_time_formatter_component@@QBA_KXZ");
-//};
-
-//public: void c_time_formatter_component::set_time(unsigned __int64)
-//{
-//    mangled_ppc("?set_time@c_time_formatter_component@@QAAX_K@Z");
-//};
-
-//protected: void c_time_formatter_component::format_time(void)
-//{
-//    mangled_ppc("?format_time@c_time_formatter_component@@IAAXXZ");
-//};
-
-//public: static class c_cui_object_property_table * c_cui_class_property_table<class c_time_formatter_component>::get_instance(void)
-//{
-//    mangled_ppc("?get_instance@?$c_cui_class_property_table@Vc_time_formatter_component@@@@SAPAVc_cui_object_property_table@@XZ");
-//};
-
-//public: c_enum<enum c_time_formatter_component::e_time_format, unsigned char, 0, 7, struct s_default_enum_string_resolver>::c_enum<enum c_time_formatter_component::e_time_format, unsigned char, 0, 7, struct s_default_enum_string_resolver>(enum c_time_formatter_component::e_time_format)
-//{
-//    mangled_ppc("??0?$c_enum@W4e_time_format@c_time_formatter_component@@E$0A@$06Us_default_enum_string_resolver@@@@QAA@W4e_time_format@c_time_formatter_component@@@Z");
-//};
-
-//public: enum c_time_formatter_component::e_time_format c_enum_no_init<enum c_time_formatter_component::e_time_format, unsigned char, 0, 7, struct s_default_enum_string_resolver>::operator enum c_time_formatter_component::e_time_format(void) const
-//{
-//    mangled_ppc("??B?$c_enum_no_init@W4e_time_format@c_time_formatter_component@@E$0A@$06Us_default_enum_string_resolver@@@@QBA?AW4e_time_format@c_time_formatter_component@@XZ");
-//};
-
-//class c_cui_component * cui_component_create<class c_time_formatter_component>(void)
-//{
-//    mangled_ppc("??$cui_component_create@Vc_time_formatter_component@@@@YAPAVc_cui_component@@XZ");
-//};
-
-//class c_cui_component * cui_component_clone<class c_time_formatter_component>(class c_cui_component const *)
-//{
-//    mangled_ppc("??$cui_component_clone@Vc_time_formatter_component@@@@YAPAVc_cui_component@@PBV0@@Z");
-//};
-
-//??$cui_get_scalar_property_by_return_value@Vc_time_formatter_component@@V?$c_enum@W4e_time_format@c_time_formatter_component@@E$0A@$06Us_default_enum_string_resolver@@@@$1?get_format@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_time_formatter_component@@V?$c_enum@W4e_time_format@c_time_formatter_component@@E$0A@$06Us_default_enum_string_resolver@@@@$1?get_format@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_time_formatter_component, class c_enum<enum c_time_formatter_component::e_time_format, unsigned char, 0, 7, struct s_default_enum_string_resolver>, void & (c_time_formatter_component::set_format::*)(class c_enum<enum c_time_formatter_component::e_time_format, unsigned char, 0, 7, struct s_default_enum_string_resolver>)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_time_formatter_component@@V?$c_enum@W4e_time_format@c_time_formatter_component@@E$0A@$06Us_default_enum_string_resolver@@@@$1?set_format@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_time_formatter_component, wchar_t const *, wchar_t const *& (c_time_formatter_component::get_time_string::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_time_formatter_component@@PB_W$1?get_time_string@1@QBAPB_WXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_time_formatter_component, unsigned __int64, unsigned __int64& (c_time_formatter_component::get_time::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_time_formatter_component@@_K$1?get_time@1@QBA_KXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_time_formatter_component, unsigned __int64, void & (c_time_formatter_component::set_time::*)(unsigned __int64)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_time_formatter_component@@_K$1?set_time@1@QAAX_K@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: c_time_formatter_component::c_time_formatter_component(class c_time_formatter_component const &)
-//{
-//    mangled_ppc("??0c_time_formatter_component@@QAA@ABV0@@Z");
-//};
-
-//public: c_enum<enum c_time_formatter_component::e_time_format, unsigned char, 0, 7, struct s_default_enum_string_resolver>::c_enum<enum c_time_formatter_component::e_time_format, unsigned char, 0, 7, struct s_default_enum_string_resolver>(void)
-//{
-//    mangled_ppc("??0?$c_enum@W4e_time_format@c_time_formatter_component@@E$0A@$06Us_default_enum_string_resolver@@@@QAA@XZ");
-//};
-
-//void cui_property_value_set<enum c_time_formatter_component::e_time_format, unsigned char, 0, 7, struct s_default_enum_string_resolver>(struct s_cui_property_value *, class c_enum<enum c_time_formatter_component::e_time_format, unsigned char, 0, 7, struct s_default_enum_string_resolver> const &)
-//{
-//    mangled_ppc("??$cui_property_value_set@W4e_time_format@c_time_formatter_component@@E$0A@$06Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_time_format@c_time_formatter_component@@E$0A@$06Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//bool cui_property_value_get<enum c_time_formatter_component::e_time_format, unsigned char, 0, 7, struct s_default_enum_string_resolver>(struct s_cui_property_value const *, class c_enum<enum c_time_formatter_component::e_time_format, unsigned char, 0, 7, struct s_default_enum_string_resolver> *)
-//{
-//    mangled_ppc("??$cui_property_value_get@W4e_time_format@c_time_formatter_component@@E$0A@$06Us_default_enum_string_resolver@@@@YA_NPBUs_cui_property_value@@PAV?$c_enum@W4e_time_format@c_time_formatter_component@@E$0A@$06Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//public: bool c_enum_no_init<enum c_time_formatter_component::e_time_format, unsigned char, 0, 7, struct s_default_enum_string_resolver>::in_range(void) const
-//{
-//    mangled_ppc("?in_range@?$c_enum_no_init@W4e_time_format@c_time_formatter_component@@E$0A@$06Us_default_enum_string_resolver@@@@QBA_NXZ");
-//};
-
-//localtime_s
-//{
-//    mangled_ppc("localtime_s");
-//};
-
-//void g_time_format_enum_table::`dynamic atexit destructor'(void)
-//{
-//    mangled_ppc("??__Fg_time_format_enum_table@@YAXXZ");
-//};
-
+#pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")

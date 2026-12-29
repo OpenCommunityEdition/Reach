@@ -340,7 +340,13 @@ private:
 class c_saved_game_file_save_buffer_to_content_item_async : public c_saved_game_file_save_buffer_async
 {
 public:
+    typedef e_async_pending_bool t_async_result;
+
     c_saved_game_file_save_buffer_to_content_item_async(void * buffer, unsigned int buffer_size, unsigned int block_size);
+    e_async_pending_bool operator()(c_synchronized_int32 * cancel)
+    {
+        return c_saved_game_file_save_buffer_async::operator()(&m_file_reference, cancel);
+    }
     c_saved_game_file_save_buffer_to_content_item_async * initialize(s_content_item_mini_metadata const * mini_metadata, s_opened_content_item * opened_content_item);
 
 private:
@@ -366,7 +372,13 @@ private:
 class c_saved_game_file_load_metadata_from_content_item_async : public c_saved_game_file_load_metadata_async
 {
 public:
+    typedef e_async_pending_bool t_async_result;
+
     c_saved_game_file_load_metadata_from_content_item_async(s_content_item_metadata * metadata);
+    e_async_pending_bool operator()(c_synchronized_int32 * cancel)
+    {
+        return c_saved_game_file_load_metadata_async::operator()(&m_file_reference, m_metadata, cancel);
+    }
     c_saved_game_file_load_metadata_from_content_item_async * initialize(s_content_item_mini_metadata const * mini_metadata, s_opened_content_item * opened_content_item);
 
 private:
@@ -394,7 +406,13 @@ private:
 class c_saved_game_file_copy_to_content_item_async : public c_saved_game_file_copy_async
 {
 public:
+    typedef e_async_pending_bool t_async_result;
+
     c_saved_game_file_copy_to_content_item_async(void * block_buffer, unsigned int block_buffer_size, s_file_reference * source_file_reference);
+    e_async_pending_bool operator()(c_synchronized_int32 * cancel)
+    {
+        return c_saved_game_file_copy_async::operator()(m_source_file_reference, &m_target_file_reference, cancel);
+    }
     c_saved_game_file_copy_to_content_item_async * initialize(s_content_item_mini_metadata const * mini_metadata, s_opened_content_item * opened_content_item);
 
 private:
@@ -438,6 +456,28 @@ public:
         m_platform_handle(platform_handle),
         m_flags(flags),
         m_inner_task(inner_task),
+        m_state(_state_none),
+        m_opened_content_item(),
+        m_succeeded(false)
+    {
+#pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+#undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\saved_games/saved_game_file_tasks.h"
+        assert_tag_debug_untracked_jul_11_2011(626, VALID_CONTROLLER(m_controller_index));
+        assert_tag_debug_untracked_jul_11_2011(627, m_platform_handle);
+#pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+        switch_state(_state_opening);
+    }
+
+    c_content_open_close_item_async(
+        e_controller_index controller_index,
+        s_content_item_platform_handle const * platform_handle,
+        c_flags<e_content_open_close_async_configuration_flag, unsigned char, k_content_open_close_async_configuration_flag_count> flags,
+        t_inner_task * inner_task) :
+        m_controller_index(controller_index),
+        m_platform_handle(platform_handle),
+        m_flags(flags),
+        m_inner_task(*inner_task),
         m_state(_state_none),
         m_opened_content_item(),
         m_succeeded(false)
@@ -659,6 +699,251 @@ private:
     __declspec(align(4)) union
     {
         c_opaque_data<c_ui_content_open_item_task, 2296, 4> m_open_task;
+        c_opaque_data<c_async_task<bool>, 16, 4> m_inner_async_task;
+        c_opaque_data<c_ui_content_close_item_task, 1004, 4> m_close_task;
+    };
+};
+
+template<typename t_inner_task>
+class c_content_open_close_cross_title_item_async
+{
+public:
+    typedef e_async_pending_bool t_async_result;
+
+    enum e_state
+    {
+        _state_none = 0,
+        _state_opening = 1,
+        _state_inner = 2,
+        _state_closing = 3,
+        k_state_count = 4,
+    };
+
+    static bool submit(
+        c_content_open_close_cross_title_item_async * task,
+        c_synchronized_int32 * cancel,
+        c_async_task<e_async_pending_bool> * out_task)
+    {
+        if (cancel != NULL)
+        {
+            cancel->set(0);
+        }
+        return async_function_submit(async_function_make(task, cancel), 0, 12, out_task);
+    }
+
+    c_content_open_close_cross_title_item_async(
+        e_controller_index controller_index,
+        s_content_cross_title_enumeration_result const * enumeration_result,
+        t_inner_task const & inner_task) :
+        m_controller_index(controller_index),
+        m_enumeration_result(enumeration_result),
+        m_inner_task(inner_task),
+        m_state(_state_none),
+        m_opened_content_item(),
+        m_succeeded(false)
+    {
+#pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+#undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\saved_games/saved_game_file_tasks.h"
+        assert_tag_debug_untracked_jul_11_2011(1597, VALID_CONTROLLER(m_controller_index));
+        assert_tag_debug_untracked_jul_11_2011(1598, m_enumeration_result);
+#pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+        switch_state(_state_opening);
+    }
+
+    ~c_content_open_close_cross_title_item_async(void)
+    {
+        switch_state(_state_none);
+    }
+
+    e_async_pending_bool operator()(c_synchronized_int32 * cancel)
+    {
+        e_async_pending_bool result = _async_pending_bool_pending;
+        switch (m_state)
+        {
+        case _state_opening:
+            result = update_opening(cancel);
+            break;
+        case _state_inner:
+            result = update_inner(cancel);
+            break;
+        case _state_closing:
+            result = update_closing();
+            break;
+        }
+        return result;
+    }
+
+private:
+    void switch_state(e_state new_state)
+    {
+        switch (m_state)
+        {
+        case _state_opening:
+            exit_opening();
+            break;
+        case _state_inner:
+            exit_inner();
+            break;
+        case _state_closing:
+            exit_closing();
+            break;
+        }
+
+        m_state = new_state;
+
+        switch (m_state)
+        {
+        case _state_opening:
+            enter_opening();
+            break;
+        case _state_inner:
+            enter_inner();
+            break;
+        case _state_closing:
+            enter_closing();
+            break;
+        }
+    }
+
+    void enter_opening(void)
+    {
+        c_ui_content_open_cross_title_item_task * task = m_open_task.get();
+        new (task) c_ui_content_open_cross_title_item_task(m_enumeration_result);
+    }
+
+    void exit_opening(void)
+    {
+        c_ui_content_open_cross_title_item_task * task = m_open_task.get();
+#pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+#undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\saved_games/saved_game_file_tasks.h"
+        assert_tag_debug_untracked_jul_11_2011(1659, task->is_complete() || !task->in_progress());
+#pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+        task->~c_ui_content_open_cross_title_item_task();
+    }
+
+    void enter_inner(void)
+    {
+        c_async_task<bool> * task = m_inner_async_task.get();
+        new (task) c_async_task<bool>();
+    }
+
+    void exit_inner(void)
+    {
+        c_async_task<bool> * task = m_inner_async_task.get();
+#pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+#undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\saved_games/saved_game_file_tasks.h"
+        assert_tag_debug_untracked_jul_11_2011(1668, !task->is_valid() || task->is_complete());
+#pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+        task->~c_async_task<bool>();
+    }
+
+    void enter_closing(void)
+    {
+        c_ui_content_close_item_task * task = m_close_task.get();
+        new (task) c_ui_content_close_item_task(&m_opened_content_item.platform_handle);
+    }
+
+    void exit_closing(void)
+    {
+        c_ui_content_close_item_task * task = m_close_task.get();
+#pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+#undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\saved_games/saved_game_file_tasks.h"
+        assert_tag_debug_untracked_jul_11_2011(1677, task->is_complete() || !task->in_progress());
+#pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+        task->~c_ui_content_close_item_task();
+    }
+
+    e_async_pending_bool update_opening(c_synchronized_int32 * cancel)
+    {
+        c_ui_content_open_cross_title_item_task * task = m_open_task.get();
+        e_async_pending_bool result = _async_pending_bool_pending;
+        if (task->is_complete())
+        {
+            result = _async_pending_bool_false;
+            if (task->is_complete_and_succeeded())
+            {
+                c_content_open_cross_title_items_task::s_results const * results = task->get_results();
+#pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+#undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\saved_games/saved_game_file_tasks.h"
+                assert_tag_debug_untracked_jul_11_2011(1753, results->result_count);
+#pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+                if (results->results->valid())
+                {
+                    m_opened_content_item = *results->results;
+                    switch_state(_state_inner);
+                    result = _async_pending_bool_pending;
+                }
+            }
+        }
+        else if (!task->in_progress())
+        {
+            if ((cancel != NULL && cancel->peek() != 0) || !content_submit_task(m_controller_index, task))
+            {
+                result = _async_pending_bool_false;
+            }
+        }
+        return result;
+    }
+
+    e_async_pending_bool update_inner(c_synchronized_int32 * cancel)
+    {
+        c_async_task<bool> * task = m_inner_async_task.get();
+        e_async_pending_bool result = _async_pending_bool_pending;
+        if (!task->is_valid())
+        {
+            s_content_item_mini_metadata mini_metadata;
+            mini_metadata.initialize_to_defaults();
+            if ((cancel != NULL && cancel->peek() != 0) ||
+                !async_function_submit(
+                    async_function_make(m_inner_task.initialize(&mini_metadata, &m_opened_content_item), cancel),
+                    6,
+                    4,
+                    task))
+            {
+                m_succeeded = false;
+                switch_state(_state_closing);
+            }
+        }
+        else if (task->is_complete())
+        {
+            m_succeeded = task->get_result();
+            switch_state(_state_closing);
+        }
+        return result;
+    }
+
+    e_async_pending_bool update_closing(void)
+    {
+        c_ui_content_close_item_task * task = m_close_task.get();
+        e_async_pending_bool result = _async_pending_bool_pending;
+        if (task->is_complete())
+        {
+            result = m_succeeded ? _async_pending_bool_true : _async_pending_bool_false;
+        }
+        else if (!task->in_progress())
+        {
+            if (!content_submit_task(m_controller_index, task))
+            {
+                result = m_succeeded ? _async_pending_bool_true : _async_pending_bool_false;
+            }
+        }
+        return result;
+    }
+
+    e_controller_index m_controller_index;
+    s_content_cross_title_enumeration_result const * m_enumeration_result;
+    t_inner_task m_inner_task;
+    e_state m_state;
+    s_opened_content_item m_opened_content_item;
+    bool m_succeeded;
+    __declspec(align(4)) union
+    {
+        c_opaque_data<c_ui_content_open_cross_title_item_task, 2040, 4> m_open_task;
         c_opaque_data<c_async_task<bool>, 16, 4> m_inner_async_task;
         c_opaque_data<c_ui_content_close_item_task, 1004, 4> m_close_task;
     };

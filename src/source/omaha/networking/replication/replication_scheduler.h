@@ -74,6 +74,11 @@ struct s_replication_outgoing_request
         return m_client_index;
     }
 
+    void set_request_identifier(unsigned long request_identifier);
+    void set_priority(float priority);
+    void set_request_type(unsigned long request_type);
+    void set_client_index(unsigned long client_index);
+
     static void test_safety_of_maximum_request_identifier_index(long maximum_request_identifier_index)
     {
         assert_tag_debug_untracked_jul_11_2011(487, SUFFICIENT_INDEX_BITS(maximum_request_identifier_index, k_request_identifier_bits));

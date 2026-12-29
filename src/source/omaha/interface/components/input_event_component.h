@@ -58,6 +58,11 @@ protected:
 
 extern bool cui_property_value_get(s_cui_property_value const * property_value, c_input_event_component ** out_value);
 
+inline c_cui_input_event * c_input_event_component::get_input_event(void)
+{
+    return &m_input_event;
+}
+
 inline void cui_property_value_set(s_cui_property_value * property_value, c_input_event_component * value)
 {
     assert_tag_debug_untracked_jul_11_2011(77, property_value);

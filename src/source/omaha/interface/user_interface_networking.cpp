@@ -410,7 +410,7 @@ void user_interface_network_dialogs_update(void)
 long c_cui_dialog_reference::get_name(void) const
 {
     c_cui_dialog_pipe const * pipe = get_pipe();
-    return pipe ? pipe->m_name : -1;
+    return pipe ? *reinterpret_cast<long const *>(pipe->m_parameters.m_data_00) : -1;
 }
 
 c_cui_dialog_pipe * c_cui_dialog_reference::get_pipe(void) const

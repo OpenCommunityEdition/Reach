@@ -4,6 +4,9 @@
 
 /* ---------- headers */
 
+#include "core\corelib\cseries\cseries_asserts.h"
+#include "omaha\interface\cui\cui_widget.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */

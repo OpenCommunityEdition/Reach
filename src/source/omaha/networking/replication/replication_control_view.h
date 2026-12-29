@@ -4,9 +4,24 @@
 
 /* ---------- headers */
 
+#include "omaha\game\player_control.h"
+#include "omaha\memory\static_arrays.h"
 #include "omaha\networking\replication\replication_scheduler.h"
 
 /* ---------- constants */
+
+enum
+{
+    k_network_maximum_control_streams = 16
+};
+
+enum control_view_data_block_type
+{
+    _control_view_data_block_type_control = 0,
+    _control_view_data_block_type_motion = 1,
+    _control_view_data_block_type_prediction = 2,
+    k_control_view_data_block_type_count
+};
 
 /* ---------- definitions */
 
@@ -31,18 +46,27 @@ public:
     virtual void process_incoming_request(s_replication_incoming_request * request);
     virtual void notify_packet_acknowledged(long packet_sequence_number, bool a2);
     virtual void notify_packet_retired(long packet_sequence_number, bool delivered, bool unknown);
-    void send_motion(long index, s_player_motion const * motion);
-    bool retrieve_motion(long index, s_player_motion * motion);
-    void send_prediction(long index, s_player_prediction const * prediction);
-    bool retrieve_prediction(long index, s_player_prediction * prediction);
+    void send_motion(long control_index, s_player_motion const * motion);
+    bool retrieve_motion(long control_index, s_player_motion * motion);
+    void send_prediction(long control_index, s_player_prediction const * prediction);
+    bool retrieve_prediction(long control_index, s_player_prediction * prediction);
 
 private:
-    bool m_initialized; // 0x8
-    c_simulation_view_telemetry_provider * m_telemetry_provider; // 0xC
-    unsigned char m_pad_010[0xC38 - 0x010]; // outgoing and incoming motion and prediction streams
+    c_simulation_view_telemetry_provider * m_telemetry_provider; // 0x8
+    bool m_initialized; // 0xC
+    c_flags_no_init<unsigned __int64, unsigned __int64, k_network_maximum_control_streams> m_motion_available_send; // 0x10
+    c_flags_no_init<unsigned __int64, unsigned __int64, k_network_maximum_control_streams> m_prediction_available_send; // 0x18
+    c_flags_no_init<unsigned __int64, unsigned __int64, k_network_maximum_control_streams> m_motion_available_receive; // 0x20
+    c_flags_no_init<unsigned __int64, unsigned __int64, k_network_maximum_control_streams> m_prediction_available_receive; // 0x28
+    c_flags_no_init<unsigned __int64, unsigned __int64, k_network_maximum_control_streams> m_prediction_read; // 0x30
+    unsigned long m_last_motion_transmit_time[k_network_maximum_control_streams]; // 0x38
+    s_player_motion m_motion[k_network_maximum_control_streams]; // 0x78
+    s_player_prediction m_prediction[k_network_maximum_control_streams]; // 0x4F8
 }; // 0xC38
 
 /* ---------- prototypes */
+
+char const * control_view_get_data_block_type_name(enum control_view_data_block_type block_type);
 
 /* ---------- globals */
 

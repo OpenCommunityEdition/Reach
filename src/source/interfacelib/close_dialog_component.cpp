@@ -2,7 +2,26 @@
 
 #include "interfacelib\close_dialog_component.h"
 
+#include "interfacelib\dialog_event_handler_component.h"
+#include "omaha\interface\components\dialog_pipe_component.h"
+#include "omaha\interface\components\input_event_component.h"
+#include "omaha\interface\components\screen_pipe_component.h"
+#include "omaha\interface\cui\cui_component_description.h"
+#include "omaha\interface\cui\cui_dialog.h"
+#include "omaha\interface\cui\cui_update_context.h"
+#include "omaha\interface\cui\properties\cui_string_id_property.h"
+#include "omaha\interface\user_interface_messages.h"
+#include "omaha\tag_files\string_ids.h"
+
 /* ---------- constants */
+
+enum
+{
+    k_close_dialog_component_type_name = 0x00100024,
+    k_close_dialog_component_category = 13,
+    k_close_dialog_property_screen_pipe_component = 0x000E01E0,
+    k_close_dialog_property_result_option_name = 0x000E0544,
+};
 
 /* ---------- definitions */
 
@@ -10,139 +29,125 @@
 
 /* ---------- globals */
 
+template bool cui_get_scalar_property_by_return_value<
+    c_close_dialog_component,
+    c_screen_pipe_component *,
+    &c_close_dialog_component::get_screen_pipe_component>(void const *, long, s_cui_property_value *);
+
+template bool cui_set_scalar_property_by_value<
+    c_close_dialog_component,
+    c_screen_pipe_component *,
+    &c_close_dialog_component::set_screen_pipe_component>(void *, long, s_cui_property_value const *);
+
+template bool cui_get_scalar_property_by_return_value<
+    c_close_dialog_component,
+    c_cui_string_id,
+    &c_close_dialog_component::get_result_option_name>(void const *, long, s_cui_property_value *);
+
+template bool cui_set_scalar_property_by_value<
+    c_close_dialog_component,
+    c_cui_string_id,
+    &c_close_dialog_component::set_result_option_name>(void *, long, s_cui_property_value const *);
+
+static s_cui_object_property_table_entry g_close_dialog_component_properties[] =
+{
+    {
+        {
+            k_close_dialog_property_screen_pipe_component,
+            _cui_property_type_component_ptr,
+            3,
+            0
+        },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_close_dialog_component,
+            c_screen_pipe_component *,
+            &c_close_dialog_component::get_screen_pipe_component>,
+        cui_set_scalar_property_by_value<
+            c_close_dialog_component,
+            c_screen_pipe_component *,
+            &c_close_dialog_component::set_screen_pipe_component>
+    },
+    {
+        {
+            k_close_dialog_property_result_option_name,
+            _cui_property_type_string_id,
+            3,
+            0
+        },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_close_dialog_component,
+            c_cui_string_id,
+            &c_close_dialog_component::get_result_option_name>,
+        cui_set_scalar_property_by_value<
+            c_close_dialog_component,
+            c_cui_string_id,
+            &c_close_dialog_component::set_result_option_name>
+    }
+};
+
+s_cui_component_description const c_cui_class_component_description<c_close_dialog_component>::g_instance =
+{
+    const_cast<s_cui_component_description *>(c_cui_class_component_description<c_event_handler_component>::get()),
+    k_close_dialog_component_type_name,
+    k_close_dialog_component_category,
+    &cui_component_create<c_close_dialog_component>,
+    &cui_component_clone<c_close_dialog_component>,
+    &cui_component_destroy
+};
+
+c_cui_object_property_table c_cui_class_property_table<c_close_dialog_component>::g_instance(
+    c_cui_class_property_table<c_event_handler_component>::get_instance(),
+    g_close_dialog_component_properties,
+    sizeof(g_close_dialog_component_properties) / sizeof(g_close_dialog_component_properties[0]));
+
 /* ---------- public code */
+
+c_close_dialog_component::c_close_dialog_component(void) :
+    c_event_handler_component(
+        c_cui_class_component_description<c_close_dialog_component>::get(),
+        c_cui_class_property_table<c_close_dialog_component>::get_instance()),
+    m_screen_pipe_component(0),
+    m_result_option_name(k_string_id_invalid)
+{
+}
+
+c_close_dialog_component::c_close_dialog_component(c_close_dialog_component const & other) :
+    c_event_handler_component(other),
+    m_screen_pipe_component(other.m_screen_pipe_component),
+    m_result_option_name(other.m_result_option_name)
+{
+}
 
 /* ---------- private code */
 
-/* ---------- reverse engineering */
+void c_close_dialog_component::do_handle_event(c_cui_update_context * update_context, c_event_component * event)
+{
+    if (get_mode() == _cui_component_mode_running)
+    {
+        c_cui_dialog_pipe * dialog_pipe = get_dialog_pipe();
+        c_input_event_component * input_event_component = cui_dynamic_cast<c_input_event_component *>(event);
+        if (dialog_pipe != 0 && input_event_component != 0)
+        {
+            s_cui_dialog_parameters * parameters = &dialog_pipe->m_parameters;
+            s_cui_dialog_result * result = &dialog_pipe->m_result;
+            result->dialog_name = *reinterpret_cast<long const *>(parameters->m_data_00);
+            result->selection_event = *input_event_component->get_input_event();
+            result->selection_index = cui_dialog_parameters_get_option_index(parameters, m_result_option_name);
+            result->selection_value = m_result_option_name;
+            if (parameters->dialog_result_callback != 0)
+            {
+                c_dialog_result_message message = cui_dialog_result_make_message(result);
+                parameters->dialog_result_callback(&message);
+            }
+        }
+        update_context->close_screen();
+    }
+}
 
-// private: static struct s_cui_component_description const c_cui_class_component_description<class c_close_dialog_component>::g_instance; // "?g_instance@?$c_cui_class_component_description@Vc_close_dialog_component@@@@0Us_cui_component_description@@B"
-// private: static class c_cui_object_property_table c_cui_class_property_table<class c_close_dialog_component>::g_instance; // "?g_instance@?$c_cui_class_property_table@Vc_close_dialog_component@@@@0Vc_cui_object_property_table@@A"
-
-// public: c_close_dialog_component::c_close_dialog_component(void);
-// merged_84A60CF0;
-// public: virtual c_close_dialog_component::~c_close_dialog_component(void);
-// protected: virtual void c_close_dialog_component::do_handle_event(class c_cui_update_context *, class c_event_component *);
-// private: class c_cui_dialog_pipe * c_close_dialog_component::get_dialog_pipe(void) const;
-// public: class c_cui_dialog_pipe * c_dialog_pipe_component::get_pipe(void) const;
-// public: class c_cui_input_event * c_input_event_component::get_input_event(void);
-// public: static class c_cui_object_property_table * c_cui_class_property_table<class c_close_dialog_component>::get_instance(void);
-// class c_dialog_pipe_component const * cui_dynamic_cast<class c_dialog_pipe_component const *>(class c_cui_component *);
-// bool cui_get_scalar_property_by_return_value<class c_close_dialog_component, class c_screen_pipe_component *, class c_screen_pipe_component *& (c_close_dialog_component::get_screen_pipe_component::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: class c_screen_pipe_component * c_close_dialog_component::get_screen_pipe_component(void) const;
-// bool cui_set_scalar_property_by_value<class c_close_dialog_component, class c_screen_pipe_component *, void & (c_close_dialog_component::set_screen_pipe_component::*)(class c_screen_pipe_component *)>(void *, long, struct s_cui_property_value const *);
-// public: void c_close_dialog_component::set_screen_pipe_component(class c_screen_pipe_component *);
-// ??$cui_get_scalar_property_by_return_value@Vc_close_dialog_component@@Vc_cui_string_id@@$1?get_result_option_name@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// public: class c_cui_string_id c_close_dialog_component::get_result_option_name(void) const;
-// bool cui_set_scalar_property_by_value<class c_close_dialog_component, class c_cui_string_id, void & (c_close_dialog_component::set_result_option_name::*)(class c_cui_string_id)>(void *, long, struct s_cui_property_value const *);
-// public: void c_close_dialog_component::set_result_option_name(class c_cui_string_id);
-// public: static class c_dialog_pipe_component const * s_cui_dynamic_cast<class c_dialog_pipe_component const *>::cast(class c_cui_component const *);
-// class c_cui_component * cui_component_create<class c_close_dialog_component>(void);
-// class c_cui_component * cui_component_clone<class c_close_dialog_component>(class c_cui_component const *);
-// public: c_close_dialog_component::c_close_dialog_component(class c_close_dialog_component const &);
-
-//public: c_close_dialog_component::c_close_dialog_component(void)
-//{
-//    mangled_ppc("??0c_close_dialog_component@@QAA@XZ");
-//};
-
-//merged_84A60CF0
-//{
-//    mangled_ppc("merged_84A60CF0");
-//};
-
-//public: virtual c_close_dialog_component::~c_close_dialog_component(void)
-//{
-//    mangled_ppc("??1c_close_dialog_component@@UAA@XZ");
-//};
-
-//protected: virtual void c_close_dialog_component::do_handle_event(class c_cui_update_context *, class c_event_component *)
-//{
-//    mangled_ppc("?do_handle_event@c_close_dialog_component@@MAAXPAVc_cui_update_context@@PAVc_event_component@@@Z");
-//};
-
-//private: class c_cui_dialog_pipe * c_close_dialog_component::get_dialog_pipe(void) const
-//{
-//    mangled_ppc("?get_dialog_pipe@c_close_dialog_component@@ABAPAVc_cui_dialog_pipe@@XZ");
-//};
-
-//public: class c_cui_dialog_pipe * c_dialog_pipe_component::get_pipe(void) const
-//{
-//    mangled_ppc("?get_pipe@c_dialog_pipe_component@@QBAPAVc_cui_dialog_pipe@@XZ");
-//};
-
-//public: class c_cui_input_event * c_input_event_component::get_input_event(void)
-//{
-//    mangled_ppc("?get_input_event@c_input_event_component@@QAAPAVc_cui_input_event@@XZ");
-//};
-
-//public: static class c_cui_object_property_table * c_cui_class_property_table<class c_close_dialog_component>::get_instance(void)
-//{
-//    mangled_ppc("?get_instance@?$c_cui_class_property_table@Vc_close_dialog_component@@@@SAPAVc_cui_object_property_table@@XZ");
-//};
-
-//class c_dialog_pipe_component const * cui_dynamic_cast<class c_dialog_pipe_component const *>(class c_cui_component *)
-//{
-//    mangled_ppc("??$cui_dynamic_cast@PBVc_dialog_pipe_component@@@@YAPBVc_dialog_pipe_component@@PAVc_cui_component@@@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_close_dialog_component, class c_screen_pipe_component *, class c_screen_pipe_component *& (c_close_dialog_component::get_screen_pipe_component::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_close_dialog_component@@PAVc_screen_pipe_component@@$1?get_screen_pipe_component@1@QBAPAV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_screen_pipe_component * c_close_dialog_component::get_screen_pipe_component(void) const
-//{
-//    mangled_ppc("?get_screen_pipe_component@c_close_dialog_component@@QBAPAVc_screen_pipe_component@@XZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_close_dialog_component, class c_screen_pipe_component *, void & (c_close_dialog_component::set_screen_pipe_component::*)(class c_screen_pipe_component *)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_close_dialog_component@@PAVc_screen_pipe_component@@$1?set_screen_pipe_component@1@QAAXPAV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_close_dialog_component::set_screen_pipe_component(class c_screen_pipe_component *)
-//{
-//    mangled_ppc("?set_screen_pipe_component@c_close_dialog_component@@QAAXPAVc_screen_pipe_component@@@Z");
-//};
-
-//??$cui_get_scalar_property_by_return_value@Vc_close_dialog_component@@Vc_cui_string_id@@$1?get_result_option_name@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_close_dialog_component@@Vc_cui_string_id@@$1?get_result_option_name@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_cui_string_id c_close_dialog_component::get_result_option_name(void) const
-//{
-//    mangled_ppc("?get_result_option_name@c_close_dialog_component@@QBA?AVc_cui_string_id@@XZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_close_dialog_component, class c_cui_string_id, void & (c_close_dialog_component::set_result_option_name::*)(class c_cui_string_id)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_close_dialog_component@@Vc_cui_string_id@@$1?set_result_option_name@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_close_dialog_component::set_result_option_name(class c_cui_string_id)
-//{
-//    mangled_ppc("?set_result_option_name@c_close_dialog_component@@QAAXVc_cui_string_id@@@Z");
-//};
-
-//public: static class c_dialog_pipe_component const * s_cui_dynamic_cast<class c_dialog_pipe_component const *>::cast(class c_cui_component const *)
-//{
-//    mangled_ppc("?cast@?$s_cui_dynamic_cast@PBVc_dialog_pipe_component@@@@SAPBVc_dialog_pipe_component@@PBVc_cui_component@@@Z");
-//};
-
-//class c_cui_component * cui_component_create<class c_close_dialog_component>(void)
-//{
-//    mangled_ppc("??$cui_component_create@Vc_close_dialog_component@@@@YAPAVc_cui_component@@XZ");
-//};
-
-//class c_cui_component * cui_component_clone<class c_close_dialog_component>(class c_cui_component const *)
-//{
-//    mangled_ppc("??$cui_component_clone@Vc_close_dialog_component@@@@YAPAVc_cui_component@@PBV0@@Z");
-//};
-
-//public: c_close_dialog_component::c_close_dialog_component(class c_close_dialog_component const &)
-//{
-//    mangled_ppc("??0c_close_dialog_component@@QAA@ABV0@@Z");
-//};
-
+c_cui_dialog_pipe * c_close_dialog_component::get_dialog_pipe(void) const
+{
+    c_dialog_pipe_component const * dialog_pipe_component = cui_dynamic_cast<c_dialog_pipe_component const *>(m_screen_pipe_component);
+    return (dialog_pipe_component != 0) ? dialog_pipe_component->get_pipe() : 0;
+}

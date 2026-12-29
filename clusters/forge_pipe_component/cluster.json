@@ -1,0 +1,848 @@
+{
+  "cluster": "forge_pipe_component",
+  "description": "source/omaha/interface/components/forge_pipe_component.cpp (119 functions, 14,296B .text)",
+  "tus": [
+    "src/source/omaha/interface/components/forge_pipe_component.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/components/forge_menus.h",
+    "src/source/omaha/interface/components/forge_pipe_component.h",
+    "src/source/omaha/interface/user_interface_forge_state.h",
+    "src/source/omaha/scenario/scenario_map_variant.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_forge_pipe",
+      "symbol": "??0c_forge_pipe@@QAA@XZ",
+      "rva": "0x84AB32E0",
+      "size_bytes": 416,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "0c_forge_menu_object_variants",
+      "symbol": "??0c_forge_menu_object_variants@@QAA@J@Z",
+      "rva": "0x84AB3480",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "0c_forge_menu_object_entries",
+      "symbol": "??0c_forge_menu_object_entries@@QAA@JPAVc_forge_menu_object_variants@@@Z",
+      "rva": "0x84AB34F8",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "0c_forge_menu_object_palettes",
+      "symbol": "??0c_forge_menu_object_palettes@@QAA@JPAVc_forge_menu_object_entries@@@Z",
+      "rva": "0x84AB3570",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "merged_84AB35E0",
+      "symbol": "merged_84AB35E0",
+      "rva": "0x84AB35E0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "1c_forge_pipe",
+      "symbol": "??1c_forge_pipe@@UAA@XZ",
+      "rva": "0x84AB3628",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "1c_forge_menu_object_palettes",
+      "symbol": "??1c_forge_menu_object_palettes@@QAA@XZ",
+      "rva": "0x84AB36E0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "1c_forge_menu_object_entries",
+      "symbol": "??1c_forge_menu_object_entries@@QAA@XZ",
+      "rva": "0x84AB3708",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "1c_forge_menu_object_variants",
+      "symbol": "??1c_forge_menu_object_variants@@QAA@XZ",
+      "rva": "0x84AB3730",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "1c_forge_menu_object_properties",
+      "symbol": "??1c_forge_menu_object_properties@@QAA@XZ",
+      "rva": "0x84AB3758",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "1c_forge_menu_object_properties_advanced",
+      "symbol": "??1c_forge_menu_object_properties_advanced@@QAA@XZ",
+      "rva": "0x84AB3780",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "1c_forge_menu_tools",
+      "symbol": "??1c_forge_menu_tools@@QAA@XZ",
+      "rva": "0x84AB37A8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "1c_forge_menu_position_edit",
+      "symbol": "??1c_forge_menu_position_edit@@QAA@XZ",
+      "rva": "0x84AB37D0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "update@c_forge_pipe",
+      "symbol": "?update@c_forge_pipe@@QAAXPBVc_cui_component@@PAVc_cui_update_context@@@Z",
+      "rva": "0x84AB37F8",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "update_frame@c_forge_pipe",
+      "symbol": "?update_frame@c_forge_pipe@@QAAXPBVc_cui_component@@PAVc_cui_update_context@@@Z",
+      "rva": "0x84AB3890",
+      "size_bytes": 1632,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "set_player_index@c_forge_menu_object_variants",
+      "symbol": "?set_player_index@c_forge_menu_object_variants@@QAAXJ@Z",
+      "rva": "0x84AB3EF0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "set_player_index@c_forge_menu_object_entries",
+      "symbol": "?set_player_index@c_forge_menu_object_entries@@QAAXJ@Z",
+      "rva": "0x84AB3F08",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "set_player_index@c_forge_menu_object_palettes",
+      "symbol": "?set_player_index@c_forge_menu_object_palettes@@QAAXJ@Z",
+      "rva": "0x84AB3F20",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "set_player_index@c_forge_menu_object_properties",
+      "symbol": "?set_player_index@c_forge_menu_object_properties@@QAAXJ@Z",
+      "rva": "0x84AB3F38",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "set_object_index@c_forge_menu_object_properties",
+      "symbol": "?set_object_index@c_forge_menu_object_properties@@QAAXJ@Z",
+      "rva": "0x84AB3F50",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "set_player_index@c_forge_menu_object_properties_advanced",
+      "symbol": "?set_player_index@c_forge_menu_object_properties_advanced@@QAAXJ@Z",
+      "rva": "0x84AB3F68",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "set_object_index@c_forge_menu_object_properties_advanced",
+      "symbol": "?set_object_index@c_forge_menu_object_properties_advanced@@QAAXJ@Z",
+      "rva": "0x84AB3F80",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "set_player_index@c_forge_menu_tools",
+      "symbol": "?set_player_index@c_forge_menu_tools@@QAAXJ@Z",
+      "rva": "0x84AB3F98",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "set_object_index@c_forge_menu_tools",
+      "symbol": "?set_object_index@c_forge_menu_tools@@QAAXJ@Z",
+      "rva": "0x84AB3FB0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "set_player_index@c_forge_menu_position_edit",
+      "symbol": "?set_player_index@c_forge_menu_position_edit@@QAAXJ@Z",
+      "rva": "0x84AB3FC8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "set_object_index@c_forge_menu_position_edit",
+      "symbol": "?set_object_index@c_forge_menu_position_edit@@QAAXJ@Z",
+      "rva": "0x84AB3FE0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "get_stack_item_count@c_user_interface_forge_state",
+      "symbol": "?get_stack_item_count@c_user_interface_forge_state@@QAAJW4e_forge_menu_type@c_forge_pipe@@@Z",
+      "rva": "0x84AB3FF8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "save_forge_state@c_forge_pipe",
+      "symbol": "?save_forge_state@c_forge_pipe@@QAAXXZ",
+      "rva": "0x84AB4018",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "get_stack_index@c_forge_pipe",
+      "symbol": "?get_stack_index@c_forge_pipe@@QBAJJ@Z",
+      "rva": "0x84AB4128",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "ascend@c_forge_pipe",
+      "symbol": "?ascend@c_forge_pipe@@QAAXXZ",
+      "rva": "0x84AB4148",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "descend@c_forge_pipe",
+      "symbol": "?descend@c_forge_pipe@@QAAXPAVc_forge_menu_base@@@Z",
+      "rva": "0x84AB4198",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "refresh@c_forge_pipe",
+      "symbol": "?refresh@c_forge_pipe@@QAAXXZ",
+      "rva": "0x84AB4230",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "get_menu_name@c_forge_pipe",
+      "symbol": "?get_menu_name@c_forge_pipe@@QBAJJ@Z",
+      "rva": "0x84AB42A8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "get_menu_has_stats@c_forge_pipe",
+      "symbol": "?get_menu_has_stats@c_forge_pipe@@QBA_NJ@Z",
+      "rva": "0x84AB4310",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "get_menu@c_forge_pipe",
+      "symbol": "?get_menu@c_forge_pipe@@QBAPAVc_forge_menu_base@@J@Z",
+      "rva": "0x84AB43F0",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "get_menu_item@c_forge_pipe",
+      "symbol": "?get_menu_item@c_forge_pipe@@QBAPAVc_forge_menu_item_base@@JJ@Z",
+      "rva": "0x84AB4470",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "get_menu_item_as_action@c_forge_pipe",
+      "symbol": "?get_menu_item_as_action@c_forge_pipe@@QBAPAVc_forge_menu_item_action_base@@JJ@Z",
+      "rva": "0x84AB4510",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "get_menu_item_as_spinner@c_forge_pipe",
+      "symbol": "?get_menu_item_as_spinner@c_forge_pipe@@QBAPAVc_forge_menu_item_spinner_base@@JJ@Z",
+      "rva": "0x84AB4580",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "get_menu_item_index_by_name@c_forge_pipe",
+      "symbol": "?get_menu_item_index_by_name@c_forge_pipe@@QBAJJJ@Z",
+      "rva": "0x84AB45F0",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "get_item_count@c_forge_pipe",
+      "symbol": "?get_item_count@c_forge_pipe@@QBAJJ@Z",
+      "rva": "0x84AB46E0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "get_item_name@c_forge_pipe",
+      "symbol": "?get_item_name@c_forge_pipe@@QBAJJJ@Z",
+      "rva": "0x84AB4748",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "get_item_description@c_forge_pipe",
+      "symbol": "?get_item_description@c_forge_pipe@@QBAJJJ@Z",
+      "rva": "0x84AB47B8",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "get_item_enabled@c_forge_pipe",
+      "symbol": "?get_item_enabled@c_forge_pipe@@QBA_NJJ@Z",
+      "rva": "0x84AB4828",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "get_item_type@c_forge_pipe",
+      "symbol": "?get_item_type@c_forge_pipe@@QBA?AW4e_forge_menu_item_type@c_forge_menu_item_base@@JJ@Z",
+      "rva": "0x84AB4898",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "get_item_has_stats@c_forge_pipe",
+      "symbol": "?get_item_has_stats@c_forge_pipe@@QBA_NJJ@Z",
+      "rva": "0x84AB4908",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "get_item_stat_cost@c_forge_pipe",
+      "symbol": "?get_item_stat_cost@c_forge_pipe@@QBAJJJ@Z",
+      "rva": "0x84AB4978",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "get_item_stat_count_current@c_forge_pipe",
+      "symbol": "?get_item_stat_count_current@c_forge_pipe@@QBAJJJ@Z",
+      "rva": "0x84AB49E8",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "get_item_stat_count_min@c_forge_pipe",
+      "symbol": "?get_item_stat_count_min@c_forge_pipe@@QBAJJJ@Z",
+      "rva": "0x84AB4A58",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "get_item_stat_count_max@c_forge_pipe",
+      "symbol": "?get_item_stat_count_max@c_forge_pipe@@QBAJJJ@Z",
+      "rva": "0x84AB4AC8",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "get_item_stat_count_remaining@c_forge_pipe",
+      "symbol": "?get_item_stat_count_remaining@c_forge_pipe@@QBAJJJ@Z",
+      "rva": "0x84AB4B38",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "do_item_action@c_forge_pipe",
+      "symbol": "?do_item_action@c_forge_pipe@@QAAXJJ@Z",
+      "rva": "0x84AB4BA8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "get_item_action_dialog_name@c_forge_pipe",
+      "symbol": "?get_item_action_dialog_name@c_forge_pipe@@QBAJJJ@Z",
+      "rva": "0x84AB4C10",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "get_item_is_spinner@c_forge_pipe",
+      "symbol": "?get_item_is_spinner@c_forge_pipe@@QBA_NJJ@Z",
+      "rva": "0x84AB4C80",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "get_item_spinner_type@c_forge_pipe",
+      "symbol": "?get_item_spinner_type@c_forge_pipe@@QBA?AW4e_forge_menu_value_type@c_forge_menu_value_list_base@@JJJ@Z",
+      "rva": "0x84AB4D00",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "get_item_spinner_count@c_forge_pipe",
+      "symbol": "?get_item_spinner_count@c_forge_pipe@@QBAJJJ@Z",
+      "rva": "0x84AB4DB8",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "get_item_spinner_name_string@c_forge_pipe",
+      "symbol": "?get_item_spinner_name_string@c_forge_pipe@@QBAPBDJJJ@Z",
+      "rva": "0x84AB4E68",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "get_item_spinner_name_string_id@c_forge_pipe",
+      "symbol": "?get_item_spinner_name_string_id@c_forge_pipe@@QBAJJJJ@Z",
+      "rva": "0x84AB4F20",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "get_item_spinner_value@c_forge_pipe",
+      "symbol": "?get_item_spinner_value@c_forge_pipe@@QBAJJJJ@Z",
+      "rva": "0x84AB4FD8",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "get_item_spinner_real@c_forge_pipe",
+      "symbol": "?get_item_spinner_real@c_forge_pipe@@QBAMJJJ@Z",
+      "rva": "0x84AB5090",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "get_initial_item_index@c_forge_pipe",
+      "symbol": "?get_initial_item_index@c_forge_pipe@@QBAJJ@Z",
+      "rva": "0x84AB5148",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "set_current_item_index@c_forge_pipe",
+      "symbol": "?set_current_item_index@c_forge_pipe@@QAAXJJ@Z",
+      "rva": "0x84AB51B0",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "get_initial_item_spinner_index@c_forge_pipe",
+      "symbol": "?get_initial_item_spinner_index@c_forge_pipe@@QBAJJJ@Z",
+      "rva": "0x84AB5210",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "get_reset_item_spinner_index@c_forge_pipe",
+      "symbol": "?get_reset_item_spinner_index@c_forge_pipe@@QBAJJJ@Z",
+      "rva": "0x84AB5280",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "set_item_spinner_index@c_forge_pipe",
+      "symbol": "?set_item_spinner_index@c_forge_pipe@@QBAXJJJ@Z",
+      "rva": "0x84AB5318",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "0c_forge_pipe_component",
+      "symbol": "??0c_forge_pipe_component@@QAA@XZ",
+      "rva": "0x84AB5380",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "merged_84AB53F0",
+      "symbol": "merged_84AB53F0",
+      "rva": "0x84AB53F0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "1c_forge_pipe_component",
+      "symbol": "??1c_forge_pipe_component@@UAA@XZ",
+      "rva": "0x84AB5438",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "do_create_pipe@c_forge_pipe_component",
+      "symbol": "?do_create_pipe@c_forge_pipe_component@@EAAPAVc_cui_screen_pipe@@XZ",
+      "rva": "0x84AB5460",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "set_is_tools_menu@c_forge_pipe",
+      "symbol": "?set_is_tools_menu@c_forge_pipe@@QAAX_N@Z",
+      "rva": "0x84AB54E8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "do_update@c_forge_pipe_component",
+      "symbol": "?do_update@c_forge_pipe_component@@EAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x84AB5500",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "set_driving_controller_index@c_forge_pipe",
+      "symbol": "?set_driving_controller_index@c_forge_pipe@@QAAXV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84AB55A0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "0?$c_forge_menu_fixed_size_base@$0CA",
+      "symbol": "??0?$c_forge_menu_fixed_size_base@$0CA@@@QAA@J@Z",
+      "rva": "0x84AB55D8",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "1?$c_forge_menu_fixed_size_base@$0CA",
+      "symbol": "??1?$c_forge_menu_fixed_size_base@$0CA@@@QAA@XZ",
+      "rva": "0x84AB5638",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "get_item_count@?$c_forge_menu_fixed_size_base@$0CA",
+      "symbol": "?get_item_count@?$c_forge_menu_fixed_size_base@$0CA@@@UBAJXZ",
+      "rva": "0x84AB5670",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "get_item@?$c_forge_menu_fixed_size_base@$0CA",
+      "symbol": "?get_item@?$c_forge_menu_fixed_size_base@$0CA@@@UBAPAVc_forge_menu_item_base@@J@Z",
+      "rva": "0x84AB5680",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "0?$c_forge_menu_fixed_size_base@$0BAA",
+      "symbol": "??0?$c_forge_menu_fixed_size_base@$0BAA@@@QAA@J@Z",
+      "rva": "0x84AB56F0",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "1?$c_forge_menu_fixed_size_base@$0BAA",
+      "symbol": "??1?$c_forge_menu_fixed_size_base@$0BAA@@@QAA@XZ",
+      "rva": "0x84AB5750",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "get_item_count@?$c_forge_menu_fixed_size_base@$0BAA",
+      "symbol": "?get_item_count@?$c_forge_menu_fixed_size_base@$0BAA@@@UBAJXZ",
+      "rva": "0x84AB5788",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "get_item@?$c_forge_menu_fixed_size_base@$0BAA",
+      "symbol": "?get_item@?$c_forge_menu_fixed_size_base@$0BAA@@@UBAPAVc_forge_menu_item_base@@J@Z",
+      "rva": "0x84AB5798",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "0?$c_forge_menu_fixed_size_base@$0BA",
+      "symbol": "??0?$c_forge_menu_fixed_size_base@$0BA@@@QAA@J@Z",
+      "rva": "0x84AB5808",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "1?$c_forge_menu_fixed_size_base@$0BA",
+      "symbol": "??1?$c_forge_menu_fixed_size_base@$0BA@@@QAA@XZ",
+      "rva": "0x84AB5868",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "get_item_count@?$c_forge_menu_fixed_size_base@$0BA",
+      "symbol": "?get_item_count@?$c_forge_menu_fixed_size_base@$0BA@@@UBAJXZ",
+      "rva": "0x84AB58A0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "get_item@?$c_forge_menu_fixed_size_base@$0BA",
+      "symbol": "?get_item@?$c_forge_menu_fixed_size_base@$0BA@@@UBAPAVc_forge_menu_item_base@@J@Z",
+      "rva": "0x84AB58B0",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "1?$c_forge_menu_fixed_size_base@$0BE",
+      "symbol": "??1?$c_forge_menu_fixed_size_base@$0BE@@@QAA@XZ",
+      "rva": "0x84AB5920",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "1?$c_forge_menu_fixed_size_base@$07",
+      "symbol": "??1?$c_forge_menu_fixed_size_base@$07@@QAA@XZ",
+      "rva": "0x84AB5958",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "1?$c_forge_menu_fixed_size_base@$05",
+      "symbol": "??1?$c_forge_menu_fixed_size_base@$05@@QAA@XZ",
+      "rva": "0x84AB5990",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "get_count@?$s_static_array@Us_forge_history_object_stack_node@c_forge_pipe",
+      "symbol": "?get_count@?$s_static_array@Us_forge_history_object_stack_node@c_forge_pipe@@$02@@SAJXZ",
+      "rva": "0x84AB59C8",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_forge_pipe_component",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_forge_pipe_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84AB59D0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "remove_all_menu_items@?$c_forge_menu_fixed_size_base@$05",
+      "symbol": "?remove_all_menu_items@?$c_forge_menu_fixed_size_base@$05@@QAAXXZ",
+      "rva": "0x84AB59E0",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_forge_pipe_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_forge_pipe_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?get_driving_controller_index@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AB5A98",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "get_driving_controller_index@c_forge_pipe_component",
+      "symbol": "?get_driving_controller_index@c_forge_pipe_component@@QBA?AV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84AB5AE8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_forge_pipe_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_forge_pipe_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?set_driving_controller_index@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84AB5B20",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "set_driving_controller_index@c_forge_pipe_component",
+      "symbol": "?set_driving_controller_index@c_forge_pipe_component@@QAAXV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84AB5B90",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_forge_pipe_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_forge_pipe_component@@_N$1?get_is_tools_menu@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AB5BC8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "get_is_tools_menu@c_forge_pipe_component",
+      "symbol": "?get_is_tools_menu@c_forge_pipe_component@@QBA_NXZ",
+      "rva": "0x84AB5C10",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_forge_pipe_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_forge_pipe_component@@_N$1?set_is_tools_menu@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84AB5C20",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "set_is_tools_menu@c_forge_pipe_component",
+      "symbol": "?set_is_tools_menu@c_forge_pipe_component@@QAAX_N@Z",
+      "rva": "0x84AB5C88",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@Us_forge_history_object_stack_node@c_forge_pipe",
+      "symbol": "??$?AJ@?$s_static_array@Us_forge_history_object_stack_node@c_forge_pipe@@$02@@QAAAAUs_forge_history_object_stack_node@c_forge_pipe@@J@Z",
+      "rva": "0x84AB5CA0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@Us_forge_history_object_stack_node@c_forge_pipe",
+      "symbol": "??$?AJ@?$s_static_array@Us_forge_history_object_stack_node@c_forge_pipe@@$02@@QBAABUs_forge_history_object_stack_node@c_forge_pipe@@J@Z",
+      "rva": "0x84AB5D28",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@PAVc_forge_menu_item_base",
+      "symbol": "??$?AJ@?$s_static_array@PAVc_forge_menu_item_base@@$0CA@@@QBAABQAVc_forge_menu_item_base@@J@Z",
+      "rva": "0x84AB5DB0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@PAVc_forge_menu_item_base",
+      "symbol": "??$?AJ@?$s_static_array@PAVc_forge_menu_item_base@@$0BAA@@@QBAABQAVc_forge_menu_item_base@@J@Z",
+      "rva": "0x84AB5E38",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@PAVc_forge_menu_item_base",
+      "symbol": "??$?AJ@?$s_static_array@PAVc_forge_menu_item_base@@$0BA@@@QBAABQAVc_forge_menu_item_base@@J@Z",
+      "rva": "0x84AB5EC0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "$valid@J@?$s_static_array@Us_forge_history_object_stack_node@c_forge_pipe",
+      "symbol": "??$valid@J@?$s_static_array@Us_forge_history_object_stack_node@c_forge_pipe@@$02@@SA_NJ@Z",
+      "rva": "0x84AB5F48",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_forge_pipe_component",
+      "symbol": "??$cui_component_create@Vc_forge_pipe_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84AB5F88",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "$cui_component_clone@Vc_forge_pipe_component",
+      "symbol": "??$cui_component_clone@Vc_forge_pipe_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84AB5FE8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "0c_forge_pipe_component",
+      "symbol": "??0c_forge_pipe_component@@QAA@ABV0@@Z",
+      "rva": "0x84AB6050",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x85088D70",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x85088E10",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x85088E40",
+      "size_bytes": 480,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x85089020",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x85089038",
+      "size_bytes": 896,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x850893B8",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x850894E8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x85089500",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x85089570",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_component_description@Vc_forge_pipe_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_component_description@Vc_forge_pipe_component@@@@0Us_cui_component_description@@B@@YAXXZ",
+      "rva": "0x85089638",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "__Eg_forge_menu_type_enum_table",
+      "symbol": "??__Eg_forge_menu_type_enum_table@@YAXXZ",
+      "rva": "0x850896C0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_forge_pipe_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_forge_pipe_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x85089700",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    },
+    {
+      "name": "__Fg_forge_menu_type_enum_table",
+      "symbol": "??__Fg_forge_menu_type_enum_table@@YAXXZ",
+      "rva": "0x85181D30",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/forge_pipe_component.cpp"
+    }
+  ]
+}

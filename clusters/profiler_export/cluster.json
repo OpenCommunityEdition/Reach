@@ -1,0 +1,327 @@
+{
+  "cluster": "profiler_export",
+  "description": "source/blamlib/profiler_export.cpp (45 functions, 8,320B .text)",
+  "tus": [
+    "src/source/blamlib/profiler_export.cpp"
+  ],
+  "headers": [
+    "src/source/blamlib/profiler_export.h"
+  ],
+  "functions": [
+    {
+      "name": "profiler_export_initialize",
+      "symbol": "?profiler_export_initialize@@YAXXZ",
+      "rva": "0x83353D40",
+      "size_bytes": 8,
+      "tu_file": "src/source/blamlib/profiler_export.cpp"
+    },
+    {
+      "name": "profiler_export_dispose",
+      "symbol": "?profiler_export_dispose@@YAXXZ",
+      "rva": "0x83353D48",
+      "size_bytes": 8,
+      "tu_file": "src/source/blamlib/profiler_export.cpp"
+    },
+    {
+      "name": "profiler_export_update",
+      "symbol": "?profiler_export_update@@YAXXZ",
+      "rva": "0x83353D50",
+      "size_bytes": 32,
+      "tu_file": "src/source/blamlib/profiler_export.cpp"
+    },
+    {
+      "name": "profiler_export_dump_recent_history",
+      "symbol": "?profiler_export_dump_recent_history@@YAXXZ",
+      "rva": "0x83353D70",
+      "size_bytes": 8,
+      "tu_file": "src/source/blamlib/profiler_export.cpp"
+    },
+    {
+      "name": "profiler_export_telnet_pulse_stats",
+      "symbol": "?profiler_export_telnet_pulse_stats@@YAXXZ",
+      "rva": "0x83353D78",
+      "size_bytes": 176,
+      "tu_file": "src/source/blamlib/profiler_export.cpp"
+    },
+    {
+      "name": "profiler_export_debug_pulse_stats",
+      "symbol": "?profiler_export_debug_pulse_stats@@YAXXZ",
+      "rva": "0x83353E28",
+      "size_bytes": 216,
+      "tu_file": "src/source/blamlib/profiler_export.cpp"
+    },
+    {
+      "name": "profiler_export_debug_input_lag_stats",
+      "symbol": "?profiler_export_debug_input_lag_stats@@YAXXZ",
+      "rva": "0x83353F00",
+      "size_bytes": 32,
+      "tu_file": "src/source/blamlib/profiler_export.cpp"
+    },
+    {
+      "name": "profiler_export_performance_summary_data",
+      "symbol": "?profiler_export_performance_summary_data@@YAXPBUs_profiler_performance_summary_data@@@Z",
+      "rva": "0x83353F20",
+      "size_bytes": 104,
+      "tu_file": "src/source/blamlib/profiler_export.cpp"
+    },
+    {
+      "name": "append@s_profiler_performance_summary_data",
+      "symbol": "?append@s_profiler_performance_summary_data@@QBAXPADJ@Z",
+      "rva": "0x83353F88",
+      "size_bytes": 176,
+      "tu_file": "src/source/blamlib/profiler_export.cpp"
+    },
+    {
+      "name": "append@s_profiler_summary_object_data",
+      "symbol": "?append@s_profiler_summary_object_data@@QBAXPADJ@Z",
+      "rva": "0x83354038",
+      "size_bytes": 280,
+      "tu_file": "src/source/blamlib/profiler_export.cpp"
+    },
+    {
+      "name": "append@s_object_counts_per_state@s_profiler_summary_object_data",
+      "symbol": "?append@s_object_counts_per_state@s_profiler_summary_object_data@@QBAXPADJ@Z",
+      "rva": "0x83354150",
+      "size_bytes": 96,
+      "tu_file": "src/source/blamlib/profiler_export.cpp"
+    },
+    {
+      "name": "append@s_havok_data@s_profiler_summary_object_data",
+      "symbol": "?append@s_havok_data@s_profiler_summary_object_data@@QBAXPADJ@Z",
+      "rva": "0x833541B0",
+      "size_bytes": 112,
+      "tu_file": "src/source/blamlib/profiler_export.cpp"
+    },
+    {
+      "name": "append@s_profiler_summary_effect_data",
+      "symbol": "?append@s_profiler_summary_effect_data@@QBAXPADJ@Z",
+      "rva": "0x83354220",
+      "size_bytes": 400,
+      "tu_file": "src/source/blamlib/profiler_export.cpp"
+    },
+    {
+      "name": "effects_information_append@s_profiler_summary_effect_data",
+      "symbol": "?effects_information_append@s_profiler_summary_effect_data@@ABAXPBUeffects_information@@PADJ@Z",
+      "rva": "0x833543B0",
+      "size_bytes": 144,
+      "tu_file": "src/source/blamlib/profiler_export.cpp"
+    },
+    {
+      "name": "effects_information_by_priority_append@s_profiler_summary_effect_data",
+      "symbol": "?effects_information_by_priority_append@s_profiler_summary_effect_data@@ABAXPBUeffects_information@@PADJ@Z",
+      "rva": "0x83354440",
+      "size_bytes": 88,
+      "tu_file": "src/source/blamlib/profiler_export.cpp"
+    },
+    {
+      "name": "particle_information_append@s_profiler_summary_effect_data",
+      "symbol": "?particle_information_append@s_profiler_summary_effect_data@@ABAXPBUs_particle_information@@PADJ@Z",
+      "rva": "0x83354498",
+      "size_bytes": 240,
+      "tu_file": "src/source/blamlib/profiler_export.cpp"
+    },
+    {
+      "name": "particle_information_by_priority_append@s_profiler_summary_effect_data",
+      "symbol": "?particle_information_by_priority_append@s_profiler_summary_effect_data@@ABAXPBUs_particle_information_by_priority@@PADJ@Z",
+      "rva": "0x83354588",
+      "size_bytes": 88,
+      "tu_file": "src/source/blamlib/profiler_export.cpp"
+    },
+    {
+      "name": "beam_information_append@s_profiler_summary_effect_data",
+      "symbol": "?beam_information_append@s_profiler_summary_effect_data@@ABAXPBUs_beam_information@@PADJ@Z",
+      "rva": "0x833545E0",
+      "size_bytes": 88,
+      "tu_file": "src/source/blamlib/profiler_export.cpp"
+    },
+    {
+      "name": "beam_information_by_priority_append@s_profiler_summary_effect_data",
+      "symbol": "?beam_information_by_priority_append@s_profiler_summary_effect_data@@ABAXPBUs_beam_information_by_priority@@PADJ@Z",
+      "rva": "0x83354638",
+      "size_bytes": 72,
+      "tu_file": "src/source/blamlib/profiler_export.cpp"
+    },
+    {
+      "name": "contrail_information_append@s_profiler_summary_effect_data",
+      "symbol": "?contrail_information_append@s_profiler_summary_effect_data@@ABAXPBUs_contrail_information@@PADJ@Z",
+      "rva": "0x83354680",
+      "size_bytes": 88,
+      "tu_file": "src/source/blamlib/profiler_export.cpp"
+    },
+    {
+      "name": "contrail_information_by_priority_append@s_profiler_summary_effect_data",
+      "symbol": "?contrail_information_by_priority_append@s_profiler_summary_effect_data@@ABAXPBUs_contrail_information_by_priority@@PADJ@Z",
+      "rva": "0x833546D8",
+      "size_bytes": 72,
+      "tu_file": "src/source/blamlib/profiler_export.cpp"
+    },
+    {
+      "name": "light_volume_information_append@s_profiler_summary_effect_data",
+      "symbol": "?light_volume_information_append@s_profiler_summary_effect_data@@ABAXPBUs_light_volume_information@@PADJ@Z",
+      "rva": "0x83354720",
+      "size_bytes": 88,
+      "tu_file": "src/source/blamlib/profiler_export.cpp"
+    },
+    {
+      "name": "light_volume_information_by_priority_append@s_profiler_summary_effect_data",
+      "symbol": "?light_volume_information_by_priority_append@s_profiler_summary_effect_data@@ABAXPBUs_light_volume_information_by_priority@@PADJ@Z",
+      "rva": "0x83354778",
+      "size_bytes": 72,
+      "tu_file": "src/source/blamlib/profiler_export.cpp"
+    },
+    {
+      "name": "append@s_profiler_summary_decal_data",
+      "symbol": "?append@s_profiler_summary_decal_data@@QBAXPADJ@Z",
+      "rva": "0x833547C0",
+      "size_bytes": 104,
+      "tu_file": "src/source/blamlib/profiler_export.cpp"
+    },
+    {
+      "name": "decal_profile_set_append@s_profiler_summary_decal_data",
+      "symbol": "?decal_profile_set_append@s_profiler_summary_decal_data@@ABAXPBUs_decal_profile_set@@PADJ@Z",
+      "rva": "0x83354828",
+      "size_bytes": 120,
+      "tu_file": "src/source/blamlib/profiler_export.cpp"
+    },
+    {
+      "name": "append@s_profiler_summary_ai_data",
+      "symbol": "?append@s_profiler_summary_ai_data@@QBAXPADJ@Z",
+      "rva": "0x833548A0",
+      "size_bytes": 96,
+      "tu_file": "src/source/blamlib/profiler_export.cpp"
+    },
+    {
+      "name": "append@s_profiler_summary_collision_data",
+      "symbol": "?append@s_profiler_summary_collision_data@@QBAXPADJ@Z",
+      "rva": "0x83354900",
+      "size_bytes": 168,
+      "tu_file": "src/source/blamlib/profiler_export.cpp"
+    },
+    {
+      "name": "append@s_profiler_summary_visibility_data",
+      "symbol": "?append@s_profiler_summary_visibility_data@@QBAXPADJ@Z",
+      "rva": "0x833549A8",
+      "size_bytes": 472,
+      "tu_file": "src/source/blamlib/profiler_export.cpp"
+    },
+    {
+      "name": "append@s_profiler_summary_environment_artist_data",
+      "symbol": "?append@s_profiler_summary_environment_artist_data@@QBAXPADJ@Z",
+      "rva": "0x83354B80",
+      "size_bytes": 1032,
+      "tu_file": "src/source/blamlib/profiler_export.cpp"
+    },
+    {
+      "name": "profiler_export_budgets_data",
+      "symbol": "?profiler_export_budgets_data@@YAXPBUs_profiler_performance_budgets_data@@@Z",
+      "rva": "0x83354F88",
+      "size_bytes": 256,
+      "tu_file": "src/source/blamlib/profiler_export.cpp"
+    },
+    {
+      "name": "profiler_export_observers_data",
+      "symbol": "?profiler_export_observers_data@@YAXPBUs_profiler_performance_observers_data@@@Z",
+      "rva": "0x83355088",
+      "size_bytes": 344,
+      "tu_file": "src/source/blamlib/profiler_export.cpp"
+    },
+    {
+      "name": "profiler_export_sampled_performance_data",
+      "symbol": "?profiler_export_sampled_performance_data@@YAXPBUs_profiler_sampled_performance_data@@@Z",
+      "rva": "0x833551E0",
+      "size_bytes": 80,
+      "tu_file": "src/source/blamlib/profiler_export.cpp"
+    },
+    {
+      "name": "profiler_export_debug_pulse_summary",
+      "symbol": "?profiler_export_debug_pulse_summary@@YAXKK@Z",
+      "rva": "0x83355230",
+      "size_bytes": 288,
+      "tu_file": "src/source/blamlib/profiler_export.cpp"
+    },
+    {
+      "name": "profiler_export_current_map_and_section",
+      "symbol": "?profiler_export_current_map_and_section@@YAXK@Z",
+      "rva": "0x83355350",
+      "size_bytes": 240,
+      "tu_file": "src/source/blamlib/profiler_export.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@Us_budget_display_data",
+      "symbol": "??$?AJ@?$s_static_array@Us_budget_display_data@@$0M@@@QBAABUs_budget_display_data@@J@Z",
+      "rva": "0x83355440",
+      "size_bytes": 136,
+      "tu_file": "src/source/blamlib/profiler_export.cpp"
+    },
+    {
+      "name": "__Ek_longer_than_instant_event_duration",
+      "symbol": "??__Ek_longer_than_instant_event_duration@@YAXXZ",
+      "rva": "0x84FB80E8",
+      "size_bytes": 48,
+      "tu_file": "src/source/blamlib/profiler_export.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84FB8118",
+      "size_bytes": 160,
+      "tu_file": "src/source/blamlib/profiler_export.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84FB81B8",
+      "size_bytes": 48,
+      "tu_file": "src/source/blamlib/profiler_export.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84FB81E8",
+      "size_bytes": 480,
+      "tu_file": "src/source/blamlib/profiler_export.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84FB83C8",
+      "size_bytes": 24,
+      "tu_file": "src/source/blamlib/profiler_export.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84FB83E0",
+      "size_bytes": 896,
+      "tu_file": "src/source/blamlib/profiler_export.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84FB8760",
+      "size_bytes": 304,
+      "tu_file": "src/source/blamlib/profiler_export.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84FB8890",
+      "size_bytes": 24,
+      "tu_file": "src/source/blamlib/profiler_export.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84FB88A8",
+      "size_bytes": 112,
+      "tu_file": "src/source/blamlib/profiler_export.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84FB8918",
+      "size_bytes": 200,
+      "tu_file": "src/source/blamlib/profiler_export.cpp"
+    }
+  ]
+}

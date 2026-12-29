@@ -27,6 +27,7 @@ class c_file_details_pipe :
 {
 public:
     c_file_details_pipe(void);
+    c_file_details_pipe(s_content_item_metadata const & metadata);
 
     void set_metadata(s_content_item_metadata const * metadata)
     {
@@ -115,6 +116,8 @@ class c_file_details_pipe_reader_component :
 {
 protected:
     c_file_details_pipe_reader_component(s_cui_component_description const * description, c_cui_object_property_table * property_table);
+
+    virtual void do_update(c_cui_update_context * update_context);
 
     c_input_event_component m_input_event_component;
     c_input_event_component m_auxiliary_input_event_component;

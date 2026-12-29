@@ -187,10 +187,24 @@ public:
             s_game_results_game_description game_description;
             unsigned char m_pad_before_variant[0x160 - 0xC8 - sizeof(s_game_results_game_description)];
             unsigned char game_variant_data[sizeof(c_game_variant)];
+            unsigned char m_pad_before_map_id[0xF990 - 0x160 - sizeof(c_game_variant)];
+            long map_id; // 0xF990
+            unsigned char m_pad_F994[0xF9A0 - 0xF994];
+            wchar_t map_variant_name[128]; // 0xF9A0
         };
     };
     s_game_results_player_data players[k_maximum_players]; // 0xFB08
+    struct s_game_results_team_data
+    {
+        bool exists;
+        char standing;
+        short score;
+    };
+    union
+    {
     unsigned char m_pad_10F08[0x110C8 - 0x10F08];
+        s_game_results_team_data teams[16];
+    };
     s_game_results_player_statistics player_statistics[k_maximum_players]; // 0x110C8
 };
 
@@ -206,6 +220,7 @@ extern void game_results_get_visible_model_and_team(
     c_enum_no_init<e_player_model_choice, char, 0, k_player_model_choice_count> * visible_model);
 
 extern void game_results_notify_player_indices_changed(void);
+extern void game_results_post_game_sort_team_indices_for_game_results(long * const team_indices, long team_count, c_game_results const * game_results);
 extern void game_results_statistic_set(long player_absolute_index, e_multiplayer_team team_index, e_game_results_statistic statistic, long value);
 
 extern c_game_results const * game_results_get_final_results(void);

@@ -92,6 +92,7 @@ public:
     c_map_variant(void);
     ~c_map_variant(void);
     bool validate(void);
+    bool is_valid(void) const;
     bool validate(e_map_id map_id);
     e_map_id get_map_id(void) const;
     short get_version(void) const { return m_version; }
@@ -134,6 +135,7 @@ public:
     s_variant_quota const * get_object_quota_datum(long quota_index) const;
     s_variant_quota * get_writable_object_quota_datum(long quota_index);
     long get_variant_object_definition_index(long variant_object_index, long * out_quota_index) const;
+    long get_display_name_from_object_definition_index(long object_definition_index) const;
     void get_variant_object_spawn_location(long variant_object_index, real_point3d * position, vector3d * forward, vector3d * up);
     float get_budget_fraction(long * out_spent_budget, long * out_maximum_budget) const;
     void recalculate_budget(void);

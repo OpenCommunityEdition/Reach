@@ -2,428 +2,362 @@
 
 #include "omaha\interface\components\matchmaking_visualization_data_component.h"
 
+#include "core\corelib\cseries\cseries_asserts.h"
+#include "omaha\interface\cui\cui_component_description.h"
+#include "omaha\interface\cui\properties\cui_bool_property.h"
+#include "omaha\interface\cui\properties\cui_long_property.h"
+#include "omaha\interface\user_interface_matchmaking.h"
+#include "omaha\networking\logic\network_life_cycle.h"
+#include "omaha\networking\logic\network_session_interface.h"
+#include "omaha\networking\session\network_session.h"
+#include "omaha\networking\session\network_session_parameters.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
+
+typedef c_enum<c_matchmaking_visualization_data_component::e_matchmaking_visualization_mode, unsigned char, c_matchmaking_visualization_data_component::_matchmaking_visualization_mode_idle, c_matchmaking_visualization_data_component::k_matchmaking_visualization_mode_count> t_visualization_mode_enum;
+typedef c_enum<c_matchmaking_visualization_data_component::e_search_result_mode, unsigned char, c_matchmaking_visualization_data_component::_search_result_mode_none, c_matchmaking_visualization_data_component::k_search_result_mode_count> t_search_result_mode_enum;
 
 /* ---------- prototypes */
 
 /* ---------- globals */
 
+static c_cui_long_property_enum_table::s_entry const g_matchmaking_visualization_mode_name_enum_entries[] =
+{
+    { c_matchmaking_visualization_data_component::_matchmaking_visualization_mode_idle, 0x000800A1 },
+    { c_matchmaking_visualization_data_component::_matchmaking_visualization_mode_searching_stage_0, 0x000800A2 },
+    { c_matchmaking_visualization_data_component::_matchmaking_visualization_mode_searching_stage_1, 0x000800A3 },
+    { c_matchmaking_visualization_data_component::_matchmaking_visualization_mode_searching_stage_2, 0x000800A4 },
+    { c_matchmaking_visualization_data_component::_matchmaking_visualization_mode_assembling_match, 0x000800A5 }
+};
+
+static c_cui_long_property_enum_table g_matchmaking_visualization_mode_name_enum_table(
+    g_matchmaking_visualization_mode_name_enum_entries,
+    NUMBEROF(g_matchmaking_visualization_mode_name_enum_entries));
+
+static c_cui_long_property_enum_table::s_entry const g_matchmaking_search_result_mode_name_enum_entries[] =
+{
+    { c_matchmaking_visualization_data_component::_search_result_mode_none, 0x000800A6 },
+    { c_matchmaking_visualization_data_component::_search_result_mode_qos_needed, 0x000800A7 },
+    { c_matchmaking_visualization_data_component::_search_result_mode_probe_completed, 0x000800A8 },
+    { c_matchmaking_visualization_data_component::_search_result_mode_full_qos_completed, 0x000800A9 },
+    { c_matchmaking_visualization_data_component::_search_result_mode_unsuitable, 0x000800AA },
+    { c_matchmaking_visualization_data_component::_search_result_mode_joining, 0x000800AB },
+    { c_matchmaking_visualization_data_component::_search_result_mode_assembling_previous, 0x000800AC },
+    { c_matchmaking_visualization_data_component::_search_result_mode_assembling_inactive, 0x000800AD },
+    { c_matchmaking_visualization_data_component::_search_result_mode_assembling_active, 0x000800AE }
+};
+
+static c_cui_long_property_enum_table g_matchmaking_search_result_mode_name_enum_table(
+    g_matchmaking_search_result_mode_name_enum_entries,
+    NUMBEROF(g_matchmaking_search_result_mode_name_enum_entries));
+
+static s_cui_object_property_table_entry g_matchmaking_visualization_data_component_properties[] =
+{
+    {
+        { 0x000E041C, _cui_property_type_long, 2, &g_matchmaking_visualization_mode_name_enum_table },
+        0,
+        cui_get_scalar_property_by_return_value<c_matchmaking_visualization_data_component, t_visualization_mode_enum, &c_matchmaking_visualization_data_component::get_visualization_mode>,
+        0
+    },
+    {
+        { 0x000E041D, _cui_property_type_long, 2, 0 },
+        cui_object_component_get_property_element_count<c_matchmaking_visualization_data_component, &c_matchmaking_visualization_data_component::get_search_queries_sent_count>,
+        cui_get_array_property_element_by_return_value<c_matchmaking_visualization_data_component, long, &c_matchmaking_visualization_data_component::get_search_queries_sent_count, &c_matchmaking_visualization_data_component::get_search_query_trigger_counter>,
+        0
+    },
+    {
+        { 0x000E041A, _cui_property_type_long, 2, 0 },
+        cui_object_component_get_property_element_count<c_matchmaking_visualization_data_component, &c_matchmaking_visualization_data_component::get_gather_qos_replies_sent_count>,
+        cui_get_array_property_element_by_return_value<c_matchmaking_visualization_data_component, long, &c_matchmaking_visualization_data_component::get_gather_qos_replies_sent_count, &c_matchmaking_visualization_data_component::get_gather_qos_reply_trigger_counter>,
+        0
+    },
+    {
+        { 0x000E041F, _cui_property_type_long, 2, &g_matchmaking_search_result_mode_name_enum_table },
+        cui_object_component_get_property_element_count<c_matchmaking_visualization_data_component, &c_matchmaking_visualization_data_component::get_search_result_count>,
+        cui_get_array_property_element_by_return_value<c_matchmaking_visualization_data_component, t_search_result_mode_enum, &c_matchmaking_visualization_data_component::get_search_result_count, &c_matchmaking_visualization_data_component::get_search_result_mode>,
+        0
+    },
+    {
+        { 0x000E041B, _cui_property_type_bool, 2, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<c_matchmaking_visualization_data_component, bool, &c_matchmaking_visualization_data_component::is_match_found>,
+        0
+    },
+    {
+        { 0x000E041E, _cui_property_type_long, 3, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<c_matchmaking_visualization_data_component, long, &c_matchmaking_visualization_data_component::get_search_query_sent_wait_time_ms>,
+        cui_set_scalar_property_by_value<c_matchmaking_visualization_data_component, long, &c_matchmaking_visualization_data_component::set_search_query_sent_wait_time_ms>
+    },
+    {
+        { 0x000E0419, _cui_property_type_long, 3, 0 },
+        0,
+        cui_get_scalar_property_by_return_value<c_matchmaking_visualization_data_component, long, &c_matchmaking_visualization_data_component::get_gather_qos_reply_sent_wait_time_ms>,
+        cui_set_scalar_property_by_value<c_matchmaking_visualization_data_component, long, &c_matchmaking_visualization_data_component::set_gather_qos_reply_sent_wait_time_ms>
+    }
+};
+
+s_cui_component_description const c_cui_class_component_description<c_matchmaking_visualization_data_component>::g_instance =
+{
+    0,
+    0x001000BC,
+    9,
+    &cui_component_create<c_matchmaking_visualization_data_component>,
+    &cui_component_clone<c_matchmaking_visualization_data_component>,
+    &cui_component_destroy
+};
+
+c_cui_object_property_table c_cui_class_property_table<c_matchmaking_visualization_data_component>::g_instance(
+    g_matchmaking_visualization_data_component_properties,
+    NUMBEROF(g_matchmaking_visualization_data_component_properties));
+
 /* ---------- public code */
+
+c_matchmaking_visualization_data_component::s_search_result::s_search_result(void)
+{
+}
+
+c_matchmaking_visualization_data_component::s_visualization_progress::s_visualization_progress(void)
+{
+}
+
+c_matchmaking_visualization_data_component::c_matchmaking_visualization_data_component(void) :
+    c_cui_object_component(
+        c_cui_class_component_description<c_matchmaking_visualization_data_component>::get(),
+        c_cui_class_property_table<c_matchmaking_visualization_data_component>::get_instance()),
+    m_visualization_mode(),
+    m_search_queries_sent(),
+    m_gather_qos_replies_sent()
+{
+    memset(&m_previous_progress, 0, sizeof(m_previous_progress));
+    m_previous_progress_valid = false;
+    m_search_query_sent_wait_time_ms = 0;
+    m_gather_qos_reply_sent_wait_time_ms = 0;
+}
+
+t_visualization_mode_enum c_matchmaking_visualization_data_component::get_visualization_mode(void) const
+{
+    return m_visualization_mode;
+}
+
+bool c_matchmaking_visualization_data_component::is_match_found(void) const
+{
+    return get_visualization_mode() == _matchmaking_visualization_mode_assembling_match;
+}
+
+long c_matchmaking_visualization_data_component::get_search_queries_sent_count(void) const
+{
+    return m_search_queries_sent.get_element_count();
+}
+
+long c_matchmaking_visualization_data_component::get_search_query_trigger_counter(long index) const
+{
+    return m_search_queries_sent.get_element(index);
+}
+
+long c_matchmaking_visualization_data_component::get_gather_qos_replies_sent_count(void) const
+{
+    return m_gather_qos_replies_sent.get_element_count();
+}
+
+long c_matchmaking_visualization_data_component::get_gather_qos_reply_trigger_counter(long index) const
+{
+    return m_gather_qos_replies_sent.get_element(index);
+}
+
+long c_matchmaking_visualization_data_component::get_search_result_count(void) const
+{
+    return s_static_array<s_search_result, 25>::get_count();
+}
+
+t_search_result_mode_enum c_matchmaking_visualization_data_component::get_search_result_mode(long index) const
+{
+    return m_search_results[index].mode;
+}
+
+long c_matchmaking_visualization_data_component::get_search_query_sent_wait_time_ms(void) const
+{
+    return m_search_query_sent_wait_time_ms;
+}
+
+void c_matchmaking_visualization_data_component::set_search_query_sent_wait_time_ms(long wait_time_ms)
+{
+    m_search_query_sent_wait_time_ms = wait_time_ms;
+}
+
+long c_matchmaking_visualization_data_component::get_gather_qos_reply_sent_wait_time_ms(void) const
+{
+    return m_gather_qos_reply_sent_wait_time_ms;
+}
+
+void c_matchmaking_visualization_data_component::set_gather_qos_reply_sent_wait_time_ms(long wait_time_ms)
+{
+    m_gather_qos_reply_sent_wait_time_ms = wait_time_ms;
+}
 
 /* ---------- private code */
 
-/* ---------- reverse engineering */
-
-// public: static int const c_enum_no_init<enum c_matchmaking_visualization_data_component::e_search_result_mode, unsigned char, 0, 9, struct s_default_enum_string_resolver>::k_minimum_value; // "?k_minimum_value@?$c_enum_no_init@W4e_search_result_mode@c_matchmaking_visualization_data_component@@E$0A@$08Us_default_enum_string_resolver@@@@2HB"
-// public: static enum c_matchmaking_visualization_data_component::e_search_result_mode const c_enum_no_init<enum c_matchmaking_visualization_data_component::e_search_result_mode, unsigned char, 0, 9, struct s_default_enum_string_resolver>::k_maximum_value_plus_one; // "?k_maximum_value_plus_one@?$c_enum_no_init@W4e_search_result_mode@c_matchmaking_visualization_data_component@@E$0A@$08Us_default_enum_string_resolver@@@@2W4e_search_result_mode@c_matchmaking_visualization_data_component@@B"
-// public: static long const s_static_array<struct c_matchmaking_visualization_data_component::s_search_result, 25>::k_element_count; // "?k_element_count@?$s_static_array@Us_search_result@c_matchmaking_visualization_data_component@@$0BJ@@@2JB"
-// public: static int const c_enum_no_init<enum c_matchmaking_visualization_data_component::e_matchmaking_visualization_mode, unsigned char, 0, 5, struct s_default_enum_string_resolver>::k_minimum_value; // "?k_minimum_value@?$c_enum_no_init@W4e_matchmaking_visualization_mode@c_matchmaking_visualization_data_component@@E$0A@$04Us_default_enum_string_resolver@@@@2HB"
-// public: static enum c_matchmaking_visualization_data_component::e_matchmaking_visualization_mode const c_enum_no_init<enum c_matchmaking_visualization_data_component::e_matchmaking_visualization_mode, unsigned char, 0, 5, struct s_default_enum_string_resolver>::k_maximum_value_plus_one; // "?k_maximum_value_plus_one@?$c_enum_no_init@W4e_matchmaking_visualization_mode@c_matchmaking_visualization_data_component@@E$0A@$04Us_default_enum_string_resolver@@@@2W4e_matchmaking_visualization_mode@c_matchmaking_visualization_data_component@@B"
-// private: static struct s_cui_component_description const c_cui_class_component_description<class c_matchmaking_visualization_data_component>::g_instance; // "?g_instance@?$c_cui_class_component_description@Vc_matchmaking_visualization_data_component@@@@0Us_cui_component_description@@B"
-// private: static class c_cui_object_property_table c_cui_class_property_table<class c_matchmaking_visualization_data_component>::g_instance; // "?g_instance@?$c_cui_class_property_table@Vc_matchmaking_visualization_data_component@@@@0Vc_cui_object_property_table@@A"
-
-// public: c_matchmaking_visualization_data_component::c_matchmaking_visualization_data_component(void);
-// merged_84AF0208;
-// public: s_static_array<struct c_matchmaking_visualization_data_component::s_search_result, 25>::s_static_array<struct c_matchmaking_visualization_data_component::s_search_result, 25>(void);
-// public: c_matchmaking_visualization_data_component::s_visualization_progress::s_visualization_progress(void);
-// public: virtual c_matchmaking_visualization_data_component::~c_matchmaking_visualization_data_component(void);
-// public: c_matchmaking_visualization_data_component::s_search_result::s_search_result(void);
-// public: class c_enum<enum c_matchmaking_visualization_data_component::e_matchmaking_visualization_mode, unsigned char, 0, 5, struct s_default_enum_string_resolver> c_matchmaking_visualization_data_component::get_visualization_mode(void) const;
-// public: bool c_matchmaking_visualization_data_component::is_match_found(void) const;
-// public: long c_matchmaking_visualization_data_component::get_search_queries_sent_count(void) const;
-// public: long c_matchmaking_visualization_data_component::get_search_query_trigger_counter(long) const;
-// public: long c_matchmaking_visualization_data_component::get_gather_qos_replies_sent_count(void) const;
-// public: long c_matchmaking_visualization_data_component::get_gather_qos_reply_trigger_counter(long) const;
-// public: long c_matchmaking_visualization_data_component::get_search_result_count(void) const;
-// public: class c_enum<enum c_matchmaking_visualization_data_component::e_search_result_mode, unsigned char, 0, 9, struct s_default_enum_string_resolver> c_matchmaking_visualization_data_component::get_search_result_mode(long) const;
-// public: long c_matchmaking_visualization_data_component::get_search_query_sent_wait_time_ms(void) const;
-// public: void c_matchmaking_visualization_data_component::set_search_query_sent_wait_time_ms(long);
-// public: long c_matchmaking_visualization_data_component::get_gather_qos_reply_sent_wait_time_ms(void) const;
-// public: void c_matchmaking_visualization_data_component::set_gather_qos_reply_sent_wait_time_ms(long);
-// private: virtual void c_matchmaking_visualization_data_component::do_update(class c_cui_update_context *);
-// private: void c_matchmaking_visualization_data_component::build_visualization_progress_from_matchmaking_progress(struct s_life_cycle_matchmaking_progress const *, struct c_matchmaking_visualization_data_component::s_visualization_progress *) const;
-// private: void c_matchmaking_visualization_data_component::update_mode(struct c_matchmaking_visualization_data_component::s_visualization_progress const *);
-// private: void c_matchmaking_visualization_data_component::update_search_query_sent(struct c_matchmaking_visualization_data_component::s_visualization_progress const *);
-// private: void c_matchmaking_visualization_data_component::update_gather_qos_reply_sent(struct c_matchmaking_visualization_data_component::s_visualization_progress const *);
-// private: void c_matchmaking_visualization_data_component::update_search_result(struct c_matchmaking_visualization_data_component::s_visualization_progress const *);
-// public: c_enum<enum c_matchmaking_visualization_data_component::e_search_result_mode, unsigned char, 0, 9, struct s_default_enum_string_resolver>::c_enum<enum c_matchmaking_visualization_data_component::e_search_result_mode, unsigned char, 0, 9, struct s_default_enum_string_resolver>(void);
-// public: c_enum<enum c_matchmaking_visualization_data_component::e_search_result_mode, unsigned char, 0, 9, struct s_default_enum_string_resolver>::c_enum<enum c_matchmaking_visualization_data_component::e_search_result_mode, unsigned char, 0, 9, struct s_default_enum_string_resolver>(enum c_matchmaking_visualization_data_component::e_search_result_mode);
-// public: enum c_matchmaking_visualization_data_component::e_search_result_mode c_enum_no_init<enum c_matchmaking_visualization_data_component::e_search_result_mode, unsigned char, 0, 9, struct s_default_enum_string_resolver>::operator enum c_matchmaking_visualization_data_component::e_search_result_mode(void) const;
-// public: static long s_static_array<struct c_matchmaking_visualization_data_component::s_search_result, 25>::get_count(void);
-// public: c_enum<enum c_matchmaking_visualization_data_component::e_matchmaking_visualization_mode, unsigned char, 0, 5, struct s_default_enum_string_resolver>::c_enum<enum c_matchmaking_visualization_data_component::e_matchmaking_visualization_mode, unsigned char, 0, 5, struct s_default_enum_string_resolver>(void);
-// public: c_enum<enum c_matchmaking_visualization_data_component::e_matchmaking_visualization_mode, unsigned char, 0, 5, struct s_default_enum_string_resolver>::c_enum<enum c_matchmaking_visualization_data_component::e_matchmaking_visualization_mode, unsigned char, 0, 5, struct s_default_enum_string_resolver>(enum c_matchmaking_visualization_data_component::e_matchmaking_visualization_mode);
-// public: bool c_enum_no_init<enum c_matchmaking_visualization_data_component::e_matchmaking_visualization_mode, unsigned char, 0, 5, struct s_default_enum_string_resolver>::operator==(enum c_matchmaking_visualization_data_component::e_matchmaking_visualization_mode) const;
-// public: static class c_cui_object_property_table * c_cui_class_property_table<class c_matchmaking_visualization_data_component>::get_instance(void);
-// public: c_matchmaking_visualization_data_component::c_delayed_element_list<3>::c_delayed_element_list<3>(void);
-// public: void c_matchmaking_visualization_data_component::c_delayed_element_list<3>::update(long, long);
-// public: long c_matchmaking_visualization_data_component::c_delayed_element_list<3>::get_element(long) const;
-// public: long c_matchmaking_visualization_data_component::c_delayed_element_list<3>::get_element_count(void) const;
-// public: c_matchmaking_visualization_data_component::c_delayed_element_list<16>::c_delayed_element_list<16>(void);
-// public: void c_matchmaking_visualization_data_component::c_delayed_element_list<16>::update(long, long);
-// public: long c_matchmaking_visualization_data_component::c_delayed_element_list<16>::get_element(long) const;
-// public: long c_matchmaking_visualization_data_component::c_delayed_element_list<16>::get_element_count(void) const;
-// class c_cui_component * cui_component_create<class c_matchmaking_visualization_data_component>(void);
-// class c_cui_component * cui_component_clone<class c_matchmaking_visualization_data_component>(class c_cui_component const *);
-// ??$cui_get_scalar_property_by_return_value@Vc_matchmaking_visualization_data_component@@V?$c_enum@W4e_matchmaking_visualization_mode@c_matchmaking_visualization_data_component@@E$0A@$04Us_default_enum_string_resolver@@@@$1?get_visualization_mode@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// long cui_object_component_get_property_element_count<class c_matchmaking_visualization_data_component, long & (c_matchmaking_visualization_data_component::get_search_queries_sent_count::*)(void)>(void const *);
-// bool cui_get_array_property_element_by_return_value<class c_matchmaking_visualization_data_component, long, long & (c_matchmaking_visualization_data_component::get_search_queries_sent_count::*)(void), long & (c_matchmaking_visualization_data_component::get_search_query_trigger_counter::*)(long)>(void const *, long, struct s_cui_property_value *);
-// long cui_object_component_get_property_element_count<class c_matchmaking_visualization_data_component, long & (c_matchmaking_visualization_data_component::get_gather_qos_replies_sent_count::*)(void)>(void const *);
-// bool cui_get_array_property_element_by_return_value<class c_matchmaking_visualization_data_component, long, long & (c_matchmaking_visualization_data_component::get_gather_qos_replies_sent_count::*)(void), long & (c_matchmaking_visualization_data_component::get_gather_qos_reply_trigger_counter::*)(long)>(void const *, long, struct s_cui_property_value *);
-// long cui_object_component_get_property_element_count<class c_matchmaking_visualization_data_component, long & (c_matchmaking_visualization_data_component::get_search_result_count::*)(void)>(void const *);
-// ??$cui_get_array_property_element_by_return_value@Vc_matchmaking_visualization_data_component@@V?$c_enum@W4e_search_result_mode@c_matchmaking_visualization_data_component@@E$0A@$08Us_default_enum_string_resolver@@@@$1?get_search_result_count@1@QBAJXZ$1?get_search_result_mode@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// bool cui_get_scalar_property_by_return_value<class c_matchmaking_visualization_data_component, bool, bool & (c_matchmaking_visualization_data_component::is_match_found::*)(void)>(void const *, long, struct s_cui_property_value *);
-// bool cui_get_scalar_property_by_return_value<class c_matchmaking_visualization_data_component, long, long & (c_matchmaking_visualization_data_component::get_search_query_sent_wait_time_ms::*)(void)>(void const *, long, struct s_cui_property_value *);
-// bool cui_set_scalar_property_by_value<class c_matchmaking_visualization_data_component, long, void & (c_matchmaking_visualization_data_component::set_search_query_sent_wait_time_ms::*)(long)>(void *, long, struct s_cui_property_value const *);
-// bool cui_get_scalar_property_by_return_value<class c_matchmaking_visualization_data_component, long, long & (c_matchmaking_visualization_data_component::get_gather_qos_reply_sent_wait_time_ms::*)(void)>(void const *, long, struct s_cui_property_value *);
-// bool cui_set_scalar_property_by_value<class c_matchmaking_visualization_data_component, long, void & (c_matchmaking_visualization_data_component::set_gather_qos_reply_sent_wait_time_ms::*)(long)>(void *, long, struct s_cui_property_value const *);
-// public: struct c_matchmaking_visualization_data_component::s_search_result const & s_static_array<struct c_matchmaking_visualization_data_component::s_search_result, 25>::operator[]<long>(long) const;
-// public: struct c_matchmaking_visualization_data_component::s_search_result & s_static_array<struct c_matchmaking_visualization_data_component::s_search_result, 25>::operator[]<long>(long);
-// public: c_matchmaking_visualization_data_component::c_matchmaking_visualization_data_component(class c_matchmaking_visualization_data_component const &);
-// public: static long s_static_array<long, 3>::get_count(void);
-// public: void s_static_array<long, 3>::set_memory(long);
-// public: void s_static_array<long, 16>::set_memory(long);
-// public: long const & s_static_array<long, 3>::operator[]<long>(long) const;
-// void cui_property_value_set<enum c_matchmaking_visualization_data_component::e_matchmaking_visualization_mode, unsigned char, 0, 5, struct s_default_enum_string_resolver>(struct s_cui_property_value *, class c_enum<enum c_matchmaking_visualization_data_component::e_matchmaking_visualization_mode, unsigned char, 0, 5, struct s_default_enum_string_resolver> const &);
-// void cui_property_value_set<enum c_matchmaking_visualization_data_component::e_search_result_mode, unsigned char, 0, 9, struct s_default_enum_string_resolver>(struct s_cui_property_value *, class c_enum<enum c_matchmaking_visualization_data_component::e_search_result_mode, unsigned char, 0, 9, struct s_default_enum_string_resolver> const &);
-// public: static bool s_static_array<struct c_matchmaking_visualization_data_component::s_search_result, 25>::valid<long>(long);
-// public: enum c_matchmaking_visualization_data_component::e_matchmaking_visualization_mode c_enum_no_init<enum c_matchmaking_visualization_data_component::e_matchmaking_visualization_mode, unsigned char, 0, 5, struct s_default_enum_string_resolver>::operator enum c_matchmaking_visualization_data_component::e_matchmaking_visualization_mode(void) const;
-// void g_matchmaking_visualization_mode_name_enum_table::`dynamic atexit destructor'(void);
-// void g_matchmaking_search_result_mode_name_enum_table::`dynamic atexit destructor'(void);
-
-//public: c_matchmaking_visualization_data_component::c_matchmaking_visualization_data_component(void)
-//{
-//    mangled_ppc("??0c_matchmaking_visualization_data_component@@QAA@XZ");
-//};
-
-//merged_84AF0208
-//{
-//    mangled_ppc("merged_84AF0208");
-//};
-
-//public: s_static_array<struct c_matchmaking_visualization_data_component::s_search_result, 25>::s_static_array<struct c_matchmaking_visualization_data_component::s_search_result, 25>(void)
-//{
-//    mangled_ppc("??0?$s_static_array@Us_search_result@c_matchmaking_visualization_data_component@@$0BJ@@@QAA@XZ");
-//};
-
-//public: c_matchmaking_visualization_data_component::s_visualization_progress::s_visualization_progress(void)
-//{
-//    mangled_ppc("??0s_visualization_progress@c_matchmaking_visualization_data_component@@QAA@XZ");
-//};
-
-//public: virtual c_matchmaking_visualization_data_component::~c_matchmaking_visualization_data_component(void)
-//{
-//    mangled_ppc("??1c_matchmaking_visualization_data_component@@UAA@XZ");
-//};
-
-//public: c_matchmaking_visualization_data_component::s_search_result::s_search_result(void)
-//{
-//    mangled_ppc("??0s_search_result@c_matchmaking_visualization_data_component@@QAA@XZ");
-//};
-
-//public: class c_enum<enum c_matchmaking_visualization_data_component::e_matchmaking_visualization_mode, unsigned char, 0, 5, struct s_default_enum_string_resolver> c_matchmaking_visualization_data_component::get_visualization_mode(void) const
-//{
-//    mangled_ppc("?get_visualization_mode@c_matchmaking_visualization_data_component@@QBA?AV?$c_enum@W4e_matchmaking_visualization_mode@c_matchmaking_visualization_data_component@@E$0A@$04Us_default_enum_string_resolver@@@@XZ");
-//};
-
-//public: bool c_matchmaking_visualization_data_component::is_match_found(void) const
-//{
-//    mangled_ppc("?is_match_found@c_matchmaking_visualization_data_component@@QBA_NXZ");
-//};
-
-//public: long c_matchmaking_visualization_data_component::get_search_queries_sent_count(void) const
-//{
-//    mangled_ppc("?get_search_queries_sent_count@c_matchmaking_visualization_data_component@@QBAJXZ");
-//};
-
-//public: long c_matchmaking_visualization_data_component::get_search_query_trigger_counter(long) const
-//{
-//    mangled_ppc("?get_search_query_trigger_counter@c_matchmaking_visualization_data_component@@QBAJJ@Z");
-//};
-
-//public: long c_matchmaking_visualization_data_component::get_gather_qos_replies_sent_count(void) const
-//{
-//    mangled_ppc("?get_gather_qos_replies_sent_count@c_matchmaking_visualization_data_component@@QBAJXZ");
-//};
-
-//public: long c_matchmaking_visualization_data_component::get_gather_qos_reply_trigger_counter(long) const
-//{
-//    mangled_ppc("?get_gather_qos_reply_trigger_counter@c_matchmaking_visualization_data_component@@QBAJJ@Z");
-//};
-
-//public: long c_matchmaking_visualization_data_component::get_search_result_count(void) const
-//{
-//    mangled_ppc("?get_search_result_count@c_matchmaking_visualization_data_component@@QBAJXZ");
-//};
-
-//public: class c_enum<enum c_matchmaking_visualization_data_component::e_search_result_mode, unsigned char, 0, 9, struct s_default_enum_string_resolver> c_matchmaking_visualization_data_component::get_search_result_mode(long) const
-//{
-//    mangled_ppc("?get_search_result_mode@c_matchmaking_visualization_data_component@@QBA?AV?$c_enum@W4e_search_result_mode@c_matchmaking_visualization_data_component@@E$0A@$08Us_default_enum_string_resolver@@@@J@Z");
-//};
-
-//public: long c_matchmaking_visualization_data_component::get_search_query_sent_wait_time_ms(void) const
-//{
-//    mangled_ppc("?get_search_query_sent_wait_time_ms@c_matchmaking_visualization_data_component@@QBAJXZ");
-//};
-
-//public: void c_matchmaking_visualization_data_component::set_search_query_sent_wait_time_ms(long)
-//{
-//    mangled_ppc("?set_search_query_sent_wait_time_ms@c_matchmaking_visualization_data_component@@QAAXJ@Z");
-//};
-
-//public: long c_matchmaking_visualization_data_component::get_gather_qos_reply_sent_wait_time_ms(void) const
-//{
-//    mangled_ppc("?get_gather_qos_reply_sent_wait_time_ms@c_matchmaking_visualization_data_component@@QBAJXZ");
-//};
-
-//public: void c_matchmaking_visualization_data_component::set_gather_qos_reply_sent_wait_time_ms(long)
-//{
-//    mangled_ppc("?set_gather_qos_reply_sent_wait_time_ms@c_matchmaking_visualization_data_component@@QAAXJ@Z");
-//};
-
-//private: virtual void c_matchmaking_visualization_data_component::do_update(class c_cui_update_context *)
-//{
-//    mangled_ppc("?do_update@c_matchmaking_visualization_data_component@@EAAXPAVc_cui_update_context@@@Z");
-//};
-
-//private: void c_matchmaking_visualization_data_component::build_visualization_progress_from_matchmaking_progress(struct s_life_cycle_matchmaking_progress const *, struct c_matchmaking_visualization_data_component::s_visualization_progress *) const
-//{
-//    mangled_ppc("?build_visualization_progress_from_matchmaking_progress@c_matchmaking_visualization_data_component@@ABAXPBUs_life_cycle_matchmaking_progress@@PAUs_visualization_progress@1@@Z");
-//};
-
-//private: void c_matchmaking_visualization_data_component::update_mode(struct c_matchmaking_visualization_data_component::s_visualization_progress const *)
-//{
-//    mangled_ppc("?update_mode@c_matchmaking_visualization_data_component@@AAAXPBUs_visualization_progress@1@@Z");
-//};
-
-//private: void c_matchmaking_visualization_data_component::update_search_query_sent(struct c_matchmaking_visualization_data_component::s_visualization_progress const *)
-//{
-//    mangled_ppc("?update_search_query_sent@c_matchmaking_visualization_data_component@@AAAXPBUs_visualization_progress@1@@Z");
-//};
-
-//private: void c_matchmaking_visualization_data_component::update_gather_qos_reply_sent(struct c_matchmaking_visualization_data_component::s_visualization_progress const *)
-//{
-//    mangled_ppc("?update_gather_qos_reply_sent@c_matchmaking_visualization_data_component@@AAAXPBUs_visualization_progress@1@@Z");
-//};
-
-//private: void c_matchmaking_visualization_data_component::update_search_result(struct c_matchmaking_visualization_data_component::s_visualization_progress const *)
-//{
-//    mangled_ppc("?update_search_result@c_matchmaking_visualization_data_component@@AAAXPBUs_visualization_progress@1@@Z");
-//};
-
-//public: c_enum<enum c_matchmaking_visualization_data_component::e_search_result_mode, unsigned char, 0, 9, struct s_default_enum_string_resolver>::c_enum<enum c_matchmaking_visualization_data_component::e_search_result_mode, unsigned char, 0, 9, struct s_default_enum_string_resolver>(void)
-//{
-//    mangled_ppc("??0?$c_enum@W4e_search_result_mode@c_matchmaking_visualization_data_component@@E$0A@$08Us_default_enum_string_resolver@@@@QAA@XZ");
-//};
-
-//public: c_enum<enum c_matchmaking_visualization_data_component::e_search_result_mode, unsigned char, 0, 9, struct s_default_enum_string_resolver>::c_enum<enum c_matchmaking_visualization_data_component::e_search_result_mode, unsigned char, 0, 9, struct s_default_enum_string_resolver>(enum c_matchmaking_visualization_data_component::e_search_result_mode)
-//{
-//    mangled_ppc("??0?$c_enum@W4e_search_result_mode@c_matchmaking_visualization_data_component@@E$0A@$08Us_default_enum_string_resolver@@@@QAA@W4e_search_result_mode@c_matchmaking_visualization_data_component@@@Z");
-//};
-
-//public: enum c_matchmaking_visualization_data_component::e_search_result_mode c_enum_no_init<enum c_matchmaking_visualization_data_component::e_search_result_mode, unsigned char, 0, 9, struct s_default_enum_string_resolver>::operator enum c_matchmaking_visualization_data_component::e_search_result_mode(void) const
-//{
-//    mangled_ppc("??B?$c_enum_no_init@W4e_search_result_mode@c_matchmaking_visualization_data_component@@E$0A@$08Us_default_enum_string_resolver@@@@QBA?AW4e_search_result_mode@c_matchmaking_visualization_data_component@@XZ");
-//};
-
-//public: static long s_static_array<struct c_matchmaking_visualization_data_component::s_search_result, 25>::get_count(void)
-//{
-//    mangled_ppc("?get_count@?$s_static_array@Us_search_result@c_matchmaking_visualization_data_component@@$0BJ@@@SAJXZ");
-//};
-
-//public: c_enum<enum c_matchmaking_visualization_data_component::e_matchmaking_visualization_mode, unsigned char, 0, 5, struct s_default_enum_string_resolver>::c_enum<enum c_matchmaking_visualization_data_component::e_matchmaking_visualization_mode, unsigned char, 0, 5, struct s_default_enum_string_resolver>(void)
-//{
-//    mangled_ppc("??0?$c_enum@W4e_matchmaking_visualization_mode@c_matchmaking_visualization_data_component@@E$0A@$04Us_default_enum_string_resolver@@@@QAA@XZ");
-//};
-
-//public: c_enum<enum c_matchmaking_visualization_data_component::e_matchmaking_visualization_mode, unsigned char, 0, 5, struct s_default_enum_string_resolver>::c_enum<enum c_matchmaking_visualization_data_component::e_matchmaking_visualization_mode, unsigned char, 0, 5, struct s_default_enum_string_resolver>(enum c_matchmaking_visualization_data_component::e_matchmaking_visualization_mode)
-//{
-//    mangled_ppc("??0?$c_enum@W4e_matchmaking_visualization_mode@c_matchmaking_visualization_data_component@@E$0A@$04Us_default_enum_string_resolver@@@@QAA@W4e_matchmaking_visualization_mode@c_matchmaking_visualization_data_component@@@Z");
-//};
-
-//public: bool c_enum_no_init<enum c_matchmaking_visualization_data_component::e_matchmaking_visualization_mode, unsigned char, 0, 5, struct s_default_enum_string_resolver>::operator==(enum c_matchmaking_visualization_data_component::e_matchmaking_visualization_mode) const
-//{
-//    mangled_ppc("??8?$c_enum_no_init@W4e_matchmaking_visualization_mode@c_matchmaking_visualization_data_component@@E$0A@$04Us_default_enum_string_resolver@@@@QBA_NW4e_matchmaking_visualization_mode@c_matchmaking_visualization_data_component@@@Z");
-//};
-
-//public: static class c_cui_object_property_table * c_cui_class_property_table<class c_matchmaking_visualization_data_component>::get_instance(void)
-//{
-//    mangled_ppc("?get_instance@?$c_cui_class_property_table@Vc_matchmaking_visualization_data_component@@@@SAPAVc_cui_object_property_table@@XZ");
-//};
-
-//public: c_matchmaking_visualization_data_component::c_delayed_element_list<3>::c_delayed_element_list<3>(void)
-//{
-//    mangled_ppc("??0?$c_delayed_element_list@$02@c_matchmaking_visualization_data_component@@QAA@XZ");
-//};
-
-//public: void c_matchmaking_visualization_data_component::c_delayed_element_list<3>::update(long, long)
-//{
-//    mangled_ppc("?update@?$c_delayed_element_list@$02@c_matchmaking_visualization_data_component@@QAAXJJ@Z");
-//};
-
-//public: long c_matchmaking_visualization_data_component::c_delayed_element_list<3>::get_element(long) const
-//{
-//    mangled_ppc("?get_element@?$c_delayed_element_list@$02@c_matchmaking_visualization_data_component@@QBAJJ@Z");
-//};
-
-//public: long c_matchmaking_visualization_data_component::c_delayed_element_list<3>::get_element_count(void) const
-//{
-//    mangled_ppc("?get_element_count@?$c_delayed_element_list@$02@c_matchmaking_visualization_data_component@@QBAJXZ");
-//};
-
-//public: c_matchmaking_visualization_data_component::c_delayed_element_list<16>::c_delayed_element_list<16>(void)
-//{
-//    mangled_ppc("??0?$c_delayed_element_list@$0BA@@c_matchmaking_visualization_data_component@@QAA@XZ");
-//};
-
-//public: void c_matchmaking_visualization_data_component::c_delayed_element_list<16>::update(long, long)
-//{
-//    mangled_ppc("?update@?$c_delayed_element_list@$0BA@@c_matchmaking_visualization_data_component@@QAAXJJ@Z");
-//};
-
-//public: long c_matchmaking_visualization_data_component::c_delayed_element_list<16>::get_element(long) const
-//{
-//    mangled_ppc("?get_element@?$c_delayed_element_list@$0BA@@c_matchmaking_visualization_data_component@@QBAJJ@Z");
-//};
-
-//public: long c_matchmaking_visualization_data_component::c_delayed_element_list<16>::get_element_count(void) const
-//{
-//    mangled_ppc("?get_element_count@?$c_delayed_element_list@$0BA@@c_matchmaking_visualization_data_component@@QBAJXZ");
-//};
-
-//class c_cui_component * cui_component_create<class c_matchmaking_visualization_data_component>(void)
-//{
-//    mangled_ppc("??$cui_component_create@Vc_matchmaking_visualization_data_component@@@@YAPAVc_cui_component@@XZ");
-//};
-
-//class c_cui_component * cui_component_clone<class c_matchmaking_visualization_data_component>(class c_cui_component const *)
-//{
-//    mangled_ppc("??$cui_component_clone@Vc_matchmaking_visualization_data_component@@@@YAPAVc_cui_component@@PBV0@@Z");
-//};
-
-//??$cui_get_scalar_property_by_return_value@Vc_matchmaking_visualization_data_component@@V?$c_enum@W4e_matchmaking_visualization_mode@c_matchmaking_visualization_data_component@@E$0A@$04Us_default_enum_string_resolver@@@@$1?get_visualization_mode@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_matchmaking_visualization_data_component@@V?$c_enum@W4e_matchmaking_visualization_mode@c_matchmaking_visualization_data_component@@E$0A@$04Us_default_enum_string_resolver@@@@$1?get_visualization_mode@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//long cui_object_component_get_property_element_count<class c_matchmaking_visualization_data_component, long & (c_matchmaking_visualization_data_component::get_search_queries_sent_count::*)(void)>(void const *)
-//{
-//    mangled_ppc("??$cui_object_component_get_property_element_count@Vc_matchmaking_visualization_data_component@@$1?get_search_queries_sent_count@1@QBAJXZ@@YAJPBX@Z");
-//};
-
-//bool cui_get_array_property_element_by_return_value<class c_matchmaking_visualization_data_component, long, long & (c_matchmaking_visualization_data_component::get_search_queries_sent_count::*)(void), long & (c_matchmaking_visualization_data_component::get_search_query_trigger_counter::*)(long)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_array_property_element_by_return_value@Vc_matchmaking_visualization_data_component@@J$1?get_search_queries_sent_count@1@QBAJXZ$1?get_search_query_trigger_counter@1@QBAJJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//long cui_object_component_get_property_element_count<class c_matchmaking_visualization_data_component, long & (c_matchmaking_visualization_data_component::get_gather_qos_replies_sent_count::*)(void)>(void const *)
-//{
-//    mangled_ppc("??$cui_object_component_get_property_element_count@Vc_matchmaking_visualization_data_component@@$1?get_gather_qos_replies_sent_count@1@QBAJXZ@@YAJPBX@Z");
-//};
-
-//bool cui_get_array_property_element_by_return_value<class c_matchmaking_visualization_data_component, long, long & (c_matchmaking_visualization_data_component::get_gather_qos_replies_sent_count::*)(void), long & (c_matchmaking_visualization_data_component::get_gather_qos_reply_trigger_counter::*)(long)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_array_property_element_by_return_value@Vc_matchmaking_visualization_data_component@@J$1?get_gather_qos_replies_sent_count@1@QBAJXZ$1?get_gather_qos_reply_trigger_counter@1@QBAJJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//long cui_object_component_get_property_element_count<class c_matchmaking_visualization_data_component, long & (c_matchmaking_visualization_data_component::get_search_result_count::*)(void)>(void const *)
-//{
-//    mangled_ppc("??$cui_object_component_get_property_element_count@Vc_matchmaking_visualization_data_component@@$1?get_search_result_count@1@QBAJXZ@@YAJPBX@Z");
-//};
-
-//??$cui_get_array_property_element_by_return_value@Vc_matchmaking_visualization_data_component@@V?$c_enum@W4e_search_result_mode@c_matchmaking_visualization_data_component@@E$0A@$08Us_default_enum_string_resolver@@@@$1?get_search_result_count@1@QBAJXZ$1?get_search_result_mode@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_array_property_element_by_return_value@Vc_matchmaking_visualization_data_component@@V?$c_enum@W4e_search_result_mode@c_matchmaking_visualization_data_component@@E$0A@$08Us_default_enum_string_resolver@@@@$1?get_search_result_count@1@QBAJXZ$1?get_search_result_mode@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_matchmaking_visualization_data_component, bool, bool & (c_matchmaking_visualization_data_component::is_match_found::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_matchmaking_visualization_data_component@@_N$1?is_match_found@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_matchmaking_visualization_data_component, long, long & (c_matchmaking_visualization_data_component::get_search_query_sent_wait_time_ms::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_matchmaking_visualization_data_component@@J$1?get_search_query_sent_wait_time_ms@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_matchmaking_visualization_data_component, long, void & (c_matchmaking_visualization_data_component::set_search_query_sent_wait_time_ms::*)(long)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_matchmaking_visualization_data_component@@J$1?set_search_query_sent_wait_time_ms@1@QAAXJ@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_matchmaking_visualization_data_component, long, long & (c_matchmaking_visualization_data_component::get_gather_qos_reply_sent_wait_time_ms::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_matchmaking_visualization_data_component@@J$1?get_gather_qos_reply_sent_wait_time_ms@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_matchmaking_visualization_data_component, long, void & (c_matchmaking_visualization_data_component::set_gather_qos_reply_sent_wait_time_ms::*)(long)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_matchmaking_visualization_data_component@@J$1?set_gather_qos_reply_sent_wait_time_ms@1@QAAXJ@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: struct c_matchmaking_visualization_data_component::s_search_result const & s_static_array<struct c_matchmaking_visualization_data_component::s_search_result, 25>::operator[]<long>(long) const
-//{
-//    mangled_ppc("??$?AJ@?$s_static_array@Us_search_result@c_matchmaking_visualization_data_component@@$0BJ@@@QBAABUs_search_result@c_matchmaking_visualization_data_component@@J@Z");
-//};
-
-//public: struct c_matchmaking_visualization_data_component::s_search_result & s_static_array<struct c_matchmaking_visualization_data_component::s_search_result, 25>::operator[]<long>(long)
-//{
-//    mangled_ppc("??$?AJ@?$s_static_array@Us_search_result@c_matchmaking_visualization_data_component@@$0BJ@@@QAAAAUs_search_result@c_matchmaking_visualization_data_component@@J@Z");
-//};
-
-//public: c_matchmaking_visualization_data_component::c_matchmaking_visualization_data_component(class c_matchmaking_visualization_data_component const &)
-//{
-//    mangled_ppc("??0c_matchmaking_visualization_data_component@@QAA@ABV0@@Z");
-//};
-
-//public: static long s_static_array<long, 3>::get_count(void)
-//{
-//    mangled_ppc("?get_count@?$s_static_array@J$02@@SAJXZ");
-//};
-
-//public: void s_static_array<long, 3>::set_memory(long)
-//{
-//    mangled_ppc("?set_memory@?$s_static_array@J$02@@QAAXJ@Z");
-//};
-
-//public: void s_static_array<long, 16>::set_memory(long)
-//{
-//    mangled_ppc("?set_memory@?$s_static_array@J$0BA@@@QAAXJ@Z");
-//};
-
-//public: long const & s_static_array<long, 3>::operator[]<long>(long) const
-//{
-//    mangled_ppc("??$?AJ@?$s_static_array@J$02@@QBAABJJ@Z");
-//};
-
-//void cui_property_value_set<enum c_matchmaking_visualization_data_component::e_matchmaking_visualization_mode, unsigned char, 0, 5, struct s_default_enum_string_resolver>(struct s_cui_property_value *, class c_enum<enum c_matchmaking_visualization_data_component::e_matchmaking_visualization_mode, unsigned char, 0, 5, struct s_default_enum_string_resolver> const &)
-//{
-//    mangled_ppc("??$cui_property_value_set@W4e_matchmaking_visualization_mode@c_matchmaking_visualization_data_component@@E$0A@$04Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_matchmaking_visualization_mode@c_matchmaking_visualization_data_component@@E$0A@$04Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//void cui_property_value_set<enum c_matchmaking_visualization_data_component::e_search_result_mode, unsigned char, 0, 9, struct s_default_enum_string_resolver>(struct s_cui_property_value *, class c_enum<enum c_matchmaking_visualization_data_component::e_search_result_mode, unsigned char, 0, 9, struct s_default_enum_string_resolver> const &)
-//{
-//    mangled_ppc("??$cui_property_value_set@W4e_search_result_mode@c_matchmaking_visualization_data_component@@E$0A@$08Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_search_result_mode@c_matchmaking_visualization_data_component@@E$0A@$08Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//public: static bool s_static_array<struct c_matchmaking_visualization_data_component::s_search_result, 25>::valid<long>(long)
-//{
-//    mangled_ppc("??$valid@J@?$s_static_array@Us_search_result@c_matchmaking_visualization_data_component@@$0BJ@@@SA_NJ@Z");
-//};
-
-//public: enum c_matchmaking_visualization_data_component::e_matchmaking_visualization_mode c_enum_no_init<enum c_matchmaking_visualization_data_component::e_matchmaking_visualization_mode, unsigned char, 0, 5, struct s_default_enum_string_resolver>::operator enum c_matchmaking_visualization_data_component::e_matchmaking_visualization_mode(void) const
-//{
-//    mangled_ppc("??B?$c_enum_no_init@W4e_matchmaking_visualization_mode@c_matchmaking_visualization_data_component@@E$0A@$04Us_default_enum_string_resolver@@@@QBA?AW4e_matchmaking_visualization_mode@c_matchmaking_visualization_data_component@@XZ");
-//};
-
-//void g_matchmaking_visualization_mode_name_enum_table::`dynamic atexit destructor'(void)
-//{
-//    mangled_ppc("??__Fg_matchmaking_visualization_mode_name_enum_table@@YAXXZ");
-//};
-
-//void g_matchmaking_search_result_mode_name_enum_table::`dynamic atexit destructor'(void)
-//{
-//    mangled_ppc("??__Fg_matchmaking_search_result_mode_name_enum_table@@YAXXZ");
-//};
-
+void c_matchmaking_visualization_data_component::do_update(c_cui_update_context * update_context)
+{
+    c_cui_component::do_update(update_context);
+    if (get_mode() == _cui_component_mode_running)
+    {
+        s_visualization_progress new_progress;
+        s_life_cycle_matchmaking_progress matchmaking_progress;
+        user_interface_matchmaking_get_matchmaking_progress(&matchmaking_progress);
+        build_visualization_progress_from_matchmaking_progress(&matchmaking_progress, &new_progress);
+        update_mode(&new_progress);
+        update_search_query_sent(&new_progress);
+        update_gather_qos_reply_sent(&new_progress);
+        update_search_result(&new_progress);
+        m_previous_progress = new_progress;
+        m_previous_progress_valid = true;
+    }
+}
+
+void c_matchmaking_visualization_data_component::build_visualization_progress_from_matchmaking_progress(
+    s_life_cycle_matchmaking_progress const * matchmaking_progress,
+    s_visualization_progress * visualization_progress_out) const
+{
+    memset(visualization_progress_out, 0, sizeof(*visualization_progress_out));
+
+    if (matchmaking_progress->progress_type == _life_cycle_matchmaking_progress_searching_for_match)
+    {
+        s_replicated_life_cycle_matchmaking_progress_searching_for_match const * searching =
+            reinterpret_cast<s_replicated_life_cycle_matchmaking_progress_searching_for_match const *>(&matchmaking_progress->searching.search_stage);
+        switch (searching->query_stage)
+        {
+            case _matchmaking_search_query_state_none:
+                visualization_progress_out->mode = _matchmaking_visualization_mode_searching_stage_0;
+                break;
+
+            case _matchmaking_search_query_state_1:
+                visualization_progress_out->mode = _matchmaking_visualization_mode_searching_stage_1;
+                break;
+
+            case _matchmaking_search_query_state_2:
+                visualization_progress_out->mode = _matchmaking_visualization_mode_searching_stage_2;
+                break;
+        }
+
+        visualization_progress_out->search_queries_sent = searching->search_queries_submitted;
+#pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+#undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface\\components\\matchmaking_visualization_data_component.cpp"
+        assert_tag_debug_untracked_jul_11_2011(368, visualization_progress_out->search_queries_sent >= 0);
+        visualization_progress_out->gather_qos_replies_sent = searching->qos_listener_data_replies_sent;
+        assert_tag_debug_untracked_jul_11_2011(371, visualization_progress_out->gather_qos_replies_sent >= 0);
+#pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+
+        for (long index = 0; index < s_static_array<s_search_result, 25>::get_count(); index++)
+        {
+            t_search_result_mode_enum result_mode(_search_result_mode_none);
+            switch (searching->query_results[index].state)
+            {
+                case _replicated_life_cycle_matchmaking_query_result_state_none:
+                    result_mode = _search_result_mode_none;
+                    break;
+
+                case _replicated_life_cycle_matchmaking_query_result_state_qos_needed:
+                    result_mode = _search_result_mode_qos_needed;
+                    break;
+
+                case _replicated_life_cycle_matchmaking_query_result_state_probe_completed:
+                    result_mode = _search_result_mode_probe_completed;
+                    break;
+
+                case _replicated_life_cycle_matchmaking_query_result_state_full_qos_completed:
+                    result_mode = _search_result_mode_full_qos_completed;
+                    break;
+
+                case _replicated_life_cycle_matchmaking_query_result_state_joining:
+                    result_mode = _search_result_mode_joining;
+                    break;
+
+                case _replicated_life_cycle_matchmaking_query_result_state_unsuitable:
+                    result_mode = _search_result_mode_unsuitable;
+                    break;
+            }
+            visualization_progress_out->search_results[index].mode = result_mode;
+        }
+    }
+    else if (matchmaking_progress->progress_type == _life_cycle_matchmaking_progress_assembling_match)
+    {
+        bool found_active = false;
+        s_replicated_life_cycle_matchmaking_progress_assembling_match const * assembling = &matchmaking_progress->assembling.assembling_match;
+        visualization_progress_out->mode = _matchmaking_visualization_mode_assembling_match;
+        visualization_progress_out->gather_qos_replies_sent = assembling->qos_listener_data_replies_sent;
+
+        for (long index = 0; index < s_static_array<s_search_result, 25>::get_count(); index++)
+        {
+            t_search_result_mode_enum result_mode(_search_result_mode_none);
+            if (m_previous_progress_valid)
+            {
+                t_search_result_mode_enum previous_mode = m_previous_progress.search_results[index].mode;
+                switch (previous_mode)
+                {
+                    case _search_result_mode_joining:
+                    case _search_result_mode_assembling_previous:
+                    case _search_result_mode_assembling_active:
+                        result_mode = _search_result_mode_assembling_active;
+                        found_active = true;
+                        break;
+
+                    default:
+                        result_mode = _search_result_mode_assembling_inactive;
+                        break;
+                }
+            }
+            else
+            {
+                result_mode = _search_result_mode_assembling_inactive;
+            }
+            visualization_progress_out->search_results[index].mode = result_mode;
+        }
+
+        if (!found_active)
+        {
+            long active_index = 0;
+            c_network_session * session = 0;
+            if (network_session_interface_get_group_session(&session))
+            {
+                unsigned long const * random_seed = 0;
+                if (session->get_session_parameters()->m_parameters.random_seed.get_allowed())
+                {
+                    random_seed = session->get_session_parameters()->m_parameters.random_seed.get();
+                }
+                if (random_seed != 0)
+                {
+                    active_index = *random_seed % (s_static_array<s_search_result, 25>::get_count() - 1);
+                }
+                else
+                {
+                    active_index = 7;
+                }
+            }
+            visualization_progress_out->search_results[active_index].mode = _search_result_mode_assembling_active;
+        }
+    }
+}
+
+void c_matchmaking_visualization_data_component::update_mode(s_visualization_progress const * visualization_progress)
+{
+    m_visualization_mode = visualization_progress->mode;
+}
+
+void c_matchmaking_visualization_data_component::update_search_query_sent(s_visualization_progress const * visualization_progress)
+{
+    m_search_queries_sent.update(visualization_progress->search_queries_sent, m_search_query_sent_wait_time_ms);
+}
+
+void c_matchmaking_visualization_data_component::update_gather_qos_reply_sent(s_visualization_progress const * visualization_progress)
+{
+    m_gather_qos_replies_sent.update(visualization_progress->gather_qos_replies_sent, m_gather_qos_reply_sent_wait_time_ms);
+}
+
+void c_matchmaking_visualization_data_component::update_search_result(s_visualization_progress const * visualization_progress)
+{
+    m_search_results = visualization_progress->search_results;
+}

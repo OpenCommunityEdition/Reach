@@ -19,17 +19,28 @@ struct s_scenario_terminal;
 struct s_object_placement_data;
 union real_point3d;
 
+struct s_terminal_page_definition
+{
+    short bitmap_sequence_index;                    // 0x0000
+    short bitmap_sprite_index;                      // 0x0002
+    long text;                                      // 0x0004
+};
+
 struct _terminal_definition
 {
-    long action_string;                             // 0x214
-    long m_unknown_218;                             // 0x218
-    s_tag_reference activation_sound;               // 0x21C
+    long bah_bah;                                   // 0x0210
+    long action_string;                             // 0x0214
+    long m_unknown_218;                             // 0x0218
+    s_tag_reference activation_sound;               // 0x021C
+    s_tag_reference bitmap;                         // 0x022C
+    s_tag_reference strings;                        // 0x023C
+    s_tag_block pages;                              // 0x024C
 };
 
 struct terminal_definition
 {
-    unsigned char m_pad_000[0x214];
-    _terminal_definition terminal;                  // 0x214
+    unsigned char m_pad_000[0x210];
+    _terminal_definition terminal;                  // 0x0210
 };
 
 /* ---------- prototypes */

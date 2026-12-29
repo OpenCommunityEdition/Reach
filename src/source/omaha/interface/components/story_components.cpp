@@ -1,6 +1,17 @@
 /* ---------- headers */
 
+#include "omaha\interface\cui\properties\cui_string_id_property.h"
+#include "omaha\interface\cui\properties\cui_long_property.h"
+#include "omaha\interface\cui\properties\cui_tag_reference_property.h"
 #include "omaha\interface\components\story_components.h"
+#include "omaha\interface\cui\cui_story.h"
+#include "omaha\devices\device_terminals.h"
+#include "omaha\cseries\cseries.h"
+#include "core\corelib\cseries\cseries_asserts.h"
+
+#pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+#undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface\\components\\story_components.cpp"
 
 /* ---------- constants */
 
@@ -8,293 +19,234 @@
 
 /* ---------- prototypes */
 
+static s_terminal_page_definition const * get_terminal_page_definition(_terminal_definition const * terminal_definition, long page_index);
+
 /* ---------- globals */
+
+s_cui_component_description const c_cui_class_component_description<c_story_pipe_component>::g_instance =
+{
+    const_cast<s_cui_component_description *>(c_cui_class_component_description<c_screen_pipe_component>::get()),
+    k_cui_story_pipe_id,
+    9,
+    &cui_component_create<c_story_pipe_component>,
+    &cui_component_clone<c_story_pipe_component>,
+    &cui_component_destroy
+};
+
+c_cui_object_property_table c_cui_class_property_table<c_story_pipe_component>::g_instance(
+    c_cui_class_property_table<c_screen_pipe_component>::get_instance(),
+    0,
+    0);
+
+static s_cui_object_property_table_entry const g_story_data_properties[] =
+{
+    {
+        { 0x000E0456, _cui_property_type_string_id, 2, 0 },
+        0,
+        cui_try_get_scalar_property_by_out_pointer<c_story_data_component, c_cui_string_id, &c_story_data_component::get_story_name>,
+        0
+    },
+    {
+        { 0x000E004C, _cui_property_type_tag_reference, 2, 0 },
+        0,
+        cui_try_get_scalar_property_by_out_pointer<c_story_data_component, s_tag_reference, &c_story_data_component::get_bitmap_reference>,
+        0
+    },
+    {
+        { 0x000E060D, _cui_property_type_tag_reference, 2, 0 },
+        0,
+        cui_try_get_scalar_property_by_out_pointer<c_story_data_component, s_tag_reference, &c_story_data_component::get_strings_reference>,
+        0
+    },
+    {
+        { 0x000E047C, _cui_property_type_long, 2, 0 },
+        0,
+        cui_try_get_scalar_property_by_out_pointer<c_story_data_component, long, &c_story_data_component::get_page_count>,
+        0
+    },
+    {
+        { 0x000E0599, _cui_property_type_long, 2, 0 },
+        cui_object_component_get_property_element_count<c_story_data_component, &c_story_data_component::get_page_count>,
+        cui_try_get_array_property_element_by_out_pointer<c_story_data_component, short, &c_story_data_component::get_page_count, &c_story_data_component::get_page_bitmap_sequence_index>,
+        0
+    },
+    {
+        { 0x000E05D7, _cui_property_type_long, 2, 0 },
+        cui_object_component_get_property_element_count<c_story_data_component, &c_story_data_component::get_page_count>,
+        cui_try_get_array_property_element_by_out_pointer<c_story_data_component, short, &c_story_data_component::get_page_count, &c_story_data_component::get_page_bitmap_sprite_index>,
+        0
+    },
+    {
+        { 0x000E0636, _cui_property_type_string_id, 2, 0 },
+        cui_object_component_get_property_element_count<c_story_data_component, &c_story_data_component::get_page_count>,
+        cui_try_get_array_property_element_by_out_pointer<c_story_data_component, c_cui_string_id, &c_story_data_component::get_page_count, &c_story_data_component::get_page_text_id>,
+        0
+    },
+};
+
+s_cui_component_description const c_cui_class_component_description<c_story_data_component>::g_instance =
+{
+    const_cast<s_cui_component_description *>(c_cui_class_component_description<c_screen_pipe_client_component>::get()),
+    k_cui_story_data_id,
+    9,
+    &cui_component_create<c_story_data_component>,
+    &cui_component_clone<c_story_data_component>,
+    &cui_component_destroy
+};
+
+c_cui_object_property_table c_cui_class_property_table<c_story_data_component>::g_instance(
+    c_cui_class_property_table<c_screen_pipe_client_component>::get_instance(),
+    const_cast<s_cui_object_property_table_entry *>(g_story_data_properties),
+    7);
 
 /* ---------- public code */
 
+c_story_pipe_component::c_story_pipe_component(void) :
+    c_screen_pipe_component(
+        c_cui_class_component_description<c_story_pipe_component>::get(),
+        c_cui_class_property_table<c_story_pipe_component>::get_instance())
+{
+}
+
+c_story_pipe_component::c_story_pipe_component(c_story_pipe_component const & other) :
+    c_screen_pipe_component(other)
+{
+}
+
+c_cui_screen_pipe * c_story_pipe_component::do_create_pipe(void)
+{
+#line 165 "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface\\components\\story_components.cpp"
+    return new(__FILE__, 165, _ui_allocation_marker) c_cui_story_pipe();
+}
+
+c_cui_story_pipe::c_cui_story_pipe(void) :
+    c_cui_screen_pipe(),
+    m_parameters()
+{
+}
+
+c_cui_story_parameters::c_cui_story_parameters(void) :
+    m_terminal_definition_index(NONE)
+{
+}
+
+c_story_data_component::c_story_data_component(void) :
+    c_story_pipe_client_component(
+        c_cui_class_component_description<c_story_data_component>::get(),
+        c_cui_class_property_table<c_story_data_component>::get_instance())
+{
+}
+
+c_story_data_component::c_story_data_component(c_story_data_component const & other) :
+    c_story_pipe_client_component(other)
+{
+}
+
+c_story_pipe_client_component::c_story_pipe_client_component(
+    s_cui_component_description const * description,
+    c_cui_object_property_table * property_table) :
+    c_screen_pipe_client_component(description, property_table)
+{
+}
+
+c_story_pipe_client_component::c_story_pipe_client_component(c_story_pipe_client_component const & other) :
+    c_screen_pipe_client_component(other)
+{
+}
+
+bool c_story_data_component::get_story_name(c_cui_string_id * out_story_name) const
+{
+    assert_tag_debug_untracked_jul_11_2011(180, out_story_name);
+    _terminal_definition const * terminal = get_terminal_definition();
+    return terminal != 0 ? (*out_story_name = terminal->m_unknown_218, 1) : 0;
+}
+
+bool c_story_data_component::get_bitmap_reference(s_tag_reference * out_bitmap_reference) const
+{
+    assert_tag_debug_untracked_jul_11_2011(190, out_bitmap_reference);
+    _terminal_definition const * terminal = get_terminal_definition();
+    return terminal != 0 ? (*out_bitmap_reference = terminal->bitmap, 1) : 0;
+}
+
+bool c_story_data_component::get_strings_reference(s_tag_reference * out_strings_reference) const
+{
+    assert_tag_debug_untracked_jul_11_2011(200, out_strings_reference);
+    _terminal_definition const * terminal = get_terminal_definition();
+    return terminal != 0 ? (*out_strings_reference = terminal->strings, 1) : 0;
+}
+
+long c_story_data_component::get_page_count(void) const
+{
+    _terminal_definition const * terminal = get_terminal_definition();
+    return terminal != 0 ? terminal->pages.count : 0;
+}
+
+bool c_story_data_component::get_page_count(long * out_page_count) const
+{
+    assert_tag_debug_untracked_jul_11_2011(217, out_page_count);
+    _terminal_definition const * terminal = get_terminal_definition();
+    return terminal != 0 ? (*out_page_count = terminal->pages.count, 1) : 0;
+}
+
+bool c_story_data_component::get_page_bitmap_sequence_index(long page_index, short * out_page_bitmap_sequence_index) const
+{
+    assert_tag_debug_untracked_jul_11_2011(230, out_page_bitmap_sequence_index);
+    s_terminal_page_definition const * page = get_terminal_page_definition(page_index);
+    return page != 0 ? (*out_page_bitmap_sequence_index = page->bitmap_sequence_index, 1) : 0;
+}
+
+bool c_story_data_component::get_page_bitmap_sprite_index(long page_index, short * out_page_bitmap_sprite_index) const
+{
+    assert_tag_debug_untracked_jul_11_2011(243, out_page_bitmap_sprite_index);
+    s_terminal_page_definition const * page = get_terminal_page_definition(page_index);
+    return page != 0 ? (*out_page_bitmap_sprite_index = page->bitmap_sprite_index, 1) : 0;
+}
+
+bool c_story_data_component::get_page_text_id(long page_index, c_cui_string_id * out_page_text_id) const
+{
+    assert_tag_debug_untracked_jul_11_2011(256, out_page_text_id);
+    s_terminal_page_definition const * page = get_terminal_page_definition(page_index);
+    return page != 0 ? (*out_page_text_id = page->text, 1) : 0;
+}
+
+_terminal_definition const * c_story_data_component::get_terminal_definition(void) const
+{
+    c_cui_story_pipe const * pipe = get_pipe();
+    terminal_definition const * definition = pipe != 0 ? pipe->get_terminal_definition() : 0;
+    return definition != 0 ? &definition->terminal : 0;
+}
+
+terminal_definition const * c_cui_story_pipe::get_terminal_definition(void) const
+{
+    return m_parameters.get_terminal_definition();
+}
+
+terminal_definition const * c_cui_story_parameters::get_terminal_definition(void) const
+{
+    return m_terminal_definition_index != NONE ? static_cast<terminal_definition const *>(tag_get(TERMINAL_DEFINITION_TAG, m_terminal_definition_index)) : 0;
+}
+
+c_cui_story_pipe * c_story_pipe_client_component::get_pipe(void) const
+{
+    c_story_pipe_component const * pipe_component = cui_dynamic_cast<c_story_pipe_component const *>(get_pipe_component());
+    return pipe_component != 0 ? pipe_component->get_pipe() : 0;
+}
+
+c_cui_story_pipe * c_story_pipe_component::get_pipe(void) const
+{
+    return static_cast<c_cui_story_pipe *>(c_screen_pipe_component::get_pipe());
+}
+
+s_terminal_page_definition const * c_story_data_component::get_terminal_page_definition(long page_index) const
+{
+    return ::get_terminal_page_definition(get_terminal_definition(), page_index);
+}
+
 /* ---------- private code */
 
-/* ---------- reverse engineering */
+static s_terminal_page_definition const * get_terminal_page_definition(_terminal_definition const * terminal_definition, long page_index)
+{
+    return (page_index >= 0 && page_index < terminal_definition->pages.count) ? static_cast<s_terminal_page_definition const *>(tag_block_get_element_with_size(&terminal_definition->pages, page_index, sizeof(s_terminal_page_definition))) : 0;
+}
 
-// private: static struct s_cui_component_description const c_cui_class_component_description<class c_story_data_component>::g_instance; // "?g_instance@?$c_cui_class_component_description@Vc_story_data_component@@@@0Us_cui_component_description@@B"
-// private: static struct s_cui_component_description const c_cui_class_component_description<class c_story_pipe_component>::g_instance; // "?g_instance@?$c_cui_class_component_description@Vc_story_pipe_component@@@@0Us_cui_component_description@@B"
-// private: static class c_cui_object_property_table c_cui_class_property_table<class c_story_data_component>::g_instance; // "?g_instance@?$c_cui_class_property_table@Vc_story_data_component@@@@0Vc_cui_object_property_table@@A"
-// private: static class c_cui_object_property_table c_cui_class_property_table<class c_story_pipe_component>::g_instance; // "?g_instance@?$c_cui_class_property_table@Vc_story_pipe_component@@@@0Vc_cui_object_property_table@@A"
-
-// public: c_story_pipe_component::c_story_pipe_component(void);
-// merged_84B935A8;
-// public: virtual c_story_pipe_component::~c_story_pipe_component(void);
-// protected: virtual class c_cui_screen_pipe * c_story_pipe_component::do_create_pipe(void);
-// public: c_cui_story_pipe::c_cui_story_pipe(void);
-// public: c_cui_story_parameters::c_cui_story_parameters(void);
-// public: c_story_data_component::c_story_data_component(void);
-// protected: c_story_pipe_client_component::c_story_pipe_client_component(struct s_cui_component_description const *, class c_cui_object_property_table *);
-// merged_84B93788;
-// public: virtual c_story_pipe_client_component::~c_story_pipe_client_component(void);
-// merged_84B937F8;
-// public: virtual c_story_data_component::~c_story_data_component(void);
-// public: bool c_story_data_component::get_story_name(class c_cui_string_id *) const;
-// public: bool c_story_data_component::get_bitmap_reference(struct s_tag_reference *) const;
-// public: bool c_story_data_component::get_strings_reference(struct s_tag_reference *) const;
-// public: long c_story_data_component::get_page_count(void) const;
-// public: bool c_story_data_component::get_page_count(long *) const;
-// public: bool c_story_data_component::get_page_bitmap_sequence_index(long, short *) const;
-// public: bool c_story_data_component::get_page_bitmap_sprite_index(long, short *) const;
-// public: bool c_story_data_component::get_page_text_id(long, class c_cui_string_id *) const;
-// private: struct _terminal_definition const * c_story_data_component::get_terminal_definition(void) const;
-// public: struct terminal_definition const * c_cui_story_pipe::get_terminal_definition(void) const;
-// public: struct terminal_definition const * c_cui_story_parameters::get_terminal_definition(void) const;
-// public: class c_cui_story_pipe * c_story_pipe_client_component::get_pipe(void) const;
-// public: class c_cui_story_pipe * c_story_pipe_component::get_pipe(void) const;
-// private: struct s_terminal_page_definition const * c_story_data_component::get_terminal_page_definition(long) const;
-// struct s_terminal_page_definition const * get_terminal_page_definition(struct _terminal_definition const *, long);
-// public: static class c_cui_object_property_table * c_cui_class_property_table<class c_story_pipe_component>::get_instance(void);
-// public: static class c_cui_object_property_table * c_cui_class_property_table<class c_story_data_component>::get_instance(void);
-// class c_story_pipe_component const * cui_dynamic_cast<class c_story_pipe_component const *>(class c_cui_component *);
-// bool cui_try_get_scalar_property_by_out_pointer<class c_story_data_component, class c_cui_string_id, bool & (c_story_data_component::get_story_name::*)(class c_cui_string_id *)>(void const *, long, struct s_cui_property_value *);
-// bool cui_try_get_scalar_property_by_out_pointer<class c_story_data_component, struct s_tag_reference, bool & (c_story_data_component::get_bitmap_reference::*)(struct s_tag_reference *)>(void const *, long, struct s_cui_property_value *);
-// bool cui_try_get_scalar_property_by_out_pointer<class c_story_data_component, struct s_tag_reference, bool & (c_story_data_component::get_strings_reference::*)(struct s_tag_reference *)>(void const *, long, struct s_cui_property_value *);
-// bool cui_try_get_scalar_property_by_out_pointer<class c_story_data_component, long, bool & (c_story_data_component::get_page_count::*)(long *)>(void const *, long, struct s_cui_property_value *);
-// long cui_object_component_get_property_element_count<class c_story_data_component, long & (c_story_data_component::get_page_count::*)(void)>(void const *);
-// bool cui_try_get_array_property_element_by_out_pointer<class c_story_data_component, short, long & (c_story_data_component::get_page_count::*)(void), bool & (c_story_data_component::get_page_bitmap_sequence_index::*)(long, short *)>(void const *, long, struct s_cui_property_value *);
-// bool cui_try_get_array_property_element_by_out_pointer<class c_story_data_component, short, long & (c_story_data_component::get_page_count::*)(void), bool & (c_story_data_component::get_page_bitmap_sprite_index::*)(long, short *)>(void const *, long, struct s_cui_property_value *);
-// bool cui_try_get_array_property_element_by_out_pointer<class c_story_data_component, class c_cui_string_id, long & (c_story_data_component::get_page_count::*)(void), bool & (c_story_data_component::get_page_text_id::*)(long, class c_cui_string_id *)>(void const *, long, struct s_cui_property_value *);
-// public: static class c_story_pipe_component const * s_cui_dynamic_cast<class c_story_pipe_component const *>::cast(class c_cui_component const *);
-// class c_cui_component * cui_component_create<class c_story_pipe_component>(void);
-// class c_cui_component * cui_component_clone<class c_story_pipe_component>(class c_cui_component const *);
-// public: c_story_pipe_component::c_story_pipe_component(class c_story_pipe_component const &);
-// class c_cui_component * cui_component_create<class c_story_data_component>(void);
-// class c_cui_component * cui_component_clone<class c_story_data_component>(class c_cui_component const *);
-// public: c_story_data_component::c_story_data_component(class c_story_data_component const &);
-// public: c_story_pipe_client_component::c_story_pipe_client_component(class c_story_pipe_client_component const &);
-
-//public: c_story_pipe_component::c_story_pipe_component(void)
-//{
-//    mangled_ppc("??0c_story_pipe_component@@QAA@XZ");
-//};
-
-//merged_84B935A8
-//{
-//    mangled_ppc("merged_84B935A8");
-//};
-
-//public: virtual c_story_pipe_component::~c_story_pipe_component(void)
-//{
-//    mangled_ppc("??1c_story_pipe_component@@UAA@XZ");
-//};
-
-//protected: virtual class c_cui_screen_pipe * c_story_pipe_component::do_create_pipe(void)
-//{
-//    mangled_ppc("?do_create_pipe@c_story_pipe_component@@MAAPAVc_cui_screen_pipe@@XZ");
-//};
-
-//public: c_cui_story_pipe::c_cui_story_pipe(void)
-//{
-//    mangled_ppc("??0c_cui_story_pipe@@QAA@XZ");
-//};
-
-//public: c_cui_story_parameters::c_cui_story_parameters(void)
-//{
-//    mangled_ppc("??0c_cui_story_parameters@@QAA@XZ");
-//};
-
-//public: c_story_data_component::c_story_data_component(void)
-//{
-//    mangled_ppc("??0c_story_data_component@@QAA@XZ");
-//};
-
-//protected: c_story_pipe_client_component::c_story_pipe_client_component(struct s_cui_component_description const *, class c_cui_object_property_table *)
-//{
-//    mangled_ppc("??0c_story_pipe_client_component@@IAA@PBUs_cui_component_description@@PAVc_cui_object_property_table@@@Z");
-//};
-
-//merged_84B93788
-//{
-//    mangled_ppc("merged_84B93788");
-//};
-
-//public: virtual c_story_pipe_client_component::~c_story_pipe_client_component(void)
-//{
-//    mangled_ppc("??1c_story_pipe_client_component@@UAA@XZ");
-//};
-
-//merged_84B937F8
-//{
-//    mangled_ppc("merged_84B937F8");
-//};
-
-//public: virtual c_story_data_component::~c_story_data_component(void)
-//{
-//    mangled_ppc("??1c_story_data_component@@UAA@XZ");
-//};
-
-//public: bool c_story_data_component::get_story_name(class c_cui_string_id *) const
-//{
-//    mangled_ppc("?get_story_name@c_story_data_component@@QBA_NPAVc_cui_string_id@@@Z");
-//};
-
-//public: bool c_story_data_component::get_bitmap_reference(struct s_tag_reference *) const
-//{
-//    mangled_ppc("?get_bitmap_reference@c_story_data_component@@QBA_NPAUs_tag_reference@@@Z");
-//};
-
-//public: bool c_story_data_component::get_strings_reference(struct s_tag_reference *) const
-//{
-//    mangled_ppc("?get_strings_reference@c_story_data_component@@QBA_NPAUs_tag_reference@@@Z");
-//};
-
-//public: long c_story_data_component::get_page_count(void) const
-//{
-//    mangled_ppc("?get_page_count@c_story_data_component@@QBAJXZ");
-//};
-
-//public: bool c_story_data_component::get_page_count(long *) const
-//{
-//    mangled_ppc("?get_page_count@c_story_data_component@@QBA_NPAJ@Z");
-//};
-
-//public: bool c_story_data_component::get_page_bitmap_sequence_index(long, short *) const
-//{
-//    mangled_ppc("?get_page_bitmap_sequence_index@c_story_data_component@@QBA_NJPAF@Z");
-//};
-
-//public: bool c_story_data_component::get_page_bitmap_sprite_index(long, short *) const
-//{
-//    mangled_ppc("?get_page_bitmap_sprite_index@c_story_data_component@@QBA_NJPAF@Z");
-//};
-
-//public: bool c_story_data_component::get_page_text_id(long, class c_cui_string_id *) const
-//{
-//    mangled_ppc("?get_page_text_id@c_story_data_component@@QBA_NJPAVc_cui_string_id@@@Z");
-//};
-
-//private: struct _terminal_definition const * c_story_data_component::get_terminal_definition(void) const
-//{
-//    mangled_ppc("?get_terminal_definition@c_story_data_component@@ABAPBU_terminal_definition@@XZ");
-//};
-
-//public: struct terminal_definition const * c_cui_story_pipe::get_terminal_definition(void) const
-//{
-//    mangled_ppc("?get_terminal_definition@c_cui_story_pipe@@QBAPBUterminal_definition@@XZ");
-//};
-
-//public: struct terminal_definition const * c_cui_story_parameters::get_terminal_definition(void) const
-//{
-//    mangled_ppc("?get_terminal_definition@c_cui_story_parameters@@QBAPBUterminal_definition@@XZ");
-//};
-
-//public: class c_cui_story_pipe * c_story_pipe_client_component::get_pipe(void) const
-//{
-//    mangled_ppc("?get_pipe@c_story_pipe_client_component@@QBAPAVc_cui_story_pipe@@XZ");
-//};
-
-//public: class c_cui_story_pipe * c_story_pipe_component::get_pipe(void) const
-//{
-//    mangled_ppc("?get_pipe@c_story_pipe_component@@QBAPAVc_cui_story_pipe@@XZ");
-//};
-
-//private: struct s_terminal_page_definition const * c_story_data_component::get_terminal_page_definition(long) const
-//{
-//    mangled_ppc("?get_terminal_page_definition@c_story_data_component@@ABAPBUs_terminal_page_definition@@J@Z");
-//};
-
-//struct s_terminal_page_definition const * get_terminal_page_definition(struct _terminal_definition const *, long)
-//{
-//    mangled_ppc("?get_terminal_page_definition@@YAPBUs_terminal_page_definition@@PBU_terminal_definition@@J@Z");
-//};
-
-//public: static class c_cui_object_property_table * c_cui_class_property_table<class c_story_pipe_component>::get_instance(void)
-//{
-//    mangled_ppc("?get_instance@?$c_cui_class_property_table@Vc_story_pipe_component@@@@SAPAVc_cui_object_property_table@@XZ");
-//};
-
-//public: static class c_cui_object_property_table * c_cui_class_property_table<class c_story_data_component>::get_instance(void)
-//{
-//    mangled_ppc("?get_instance@?$c_cui_class_property_table@Vc_story_data_component@@@@SAPAVc_cui_object_property_table@@XZ");
-//};
-
-//class c_story_pipe_component const * cui_dynamic_cast<class c_story_pipe_component const *>(class c_cui_component *)
-//{
-//    mangled_ppc("??$cui_dynamic_cast@PBVc_story_pipe_component@@@@YAPBVc_story_pipe_component@@PAVc_cui_component@@@Z");
-//};
-
-//bool cui_try_get_scalar_property_by_out_pointer<class c_story_data_component, class c_cui_string_id, bool & (c_story_data_component::get_story_name::*)(class c_cui_string_id *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_scalar_property_by_out_pointer@Vc_story_data_component@@Vc_cui_string_id@@$1?get_story_name@1@QBA_NPAV2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_try_get_scalar_property_by_out_pointer<class c_story_data_component, struct s_tag_reference, bool & (c_story_data_component::get_bitmap_reference::*)(struct s_tag_reference *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_scalar_property_by_out_pointer@Vc_story_data_component@@Us_tag_reference@@$1?get_bitmap_reference@1@QBA_NPAU2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_try_get_scalar_property_by_out_pointer<class c_story_data_component, struct s_tag_reference, bool & (c_story_data_component::get_strings_reference::*)(struct s_tag_reference *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_scalar_property_by_out_pointer@Vc_story_data_component@@Us_tag_reference@@$1?get_strings_reference@1@QBA_NPAU2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_try_get_scalar_property_by_out_pointer<class c_story_data_component, long, bool & (c_story_data_component::get_page_count::*)(long *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_scalar_property_by_out_pointer@Vc_story_data_component@@J$1?get_page_count@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//long cui_object_component_get_property_element_count<class c_story_data_component, long & (c_story_data_component::get_page_count::*)(void)>(void const *)
-//{
-//    mangled_ppc("??$cui_object_component_get_property_element_count@Vc_story_data_component@@$1?get_page_count@1@QBAJXZ@@YAJPBX@Z");
-//};
-
-//bool cui_try_get_array_property_element_by_out_pointer<class c_story_data_component, short, long & (c_story_data_component::get_page_count::*)(void), bool & (c_story_data_component::get_page_bitmap_sequence_index::*)(long, short *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_array_property_element_by_out_pointer@Vc_story_data_component@@F$1?get_page_count@1@QBAJXZ$1?get_page_bitmap_sequence_index@1@QBA_NJPAF@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_try_get_array_property_element_by_out_pointer<class c_story_data_component, short, long & (c_story_data_component::get_page_count::*)(void), bool & (c_story_data_component::get_page_bitmap_sprite_index::*)(long, short *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_array_property_element_by_out_pointer@Vc_story_data_component@@F$1?get_page_count@1@QBAJXZ$1?get_page_bitmap_sprite_index@1@QBA_NJPAF@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_try_get_array_property_element_by_out_pointer<class c_story_data_component, class c_cui_string_id, long & (c_story_data_component::get_page_count::*)(void), bool & (c_story_data_component::get_page_text_id::*)(long, class c_cui_string_id *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_array_property_element_by_out_pointer@Vc_story_data_component@@Vc_cui_string_id@@$1?get_page_count@1@QBAJXZ$1?get_page_text_id@1@QBA_NJPAV2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: static class c_story_pipe_component const * s_cui_dynamic_cast<class c_story_pipe_component const *>::cast(class c_cui_component const *)
-//{
-//    mangled_ppc("?cast@?$s_cui_dynamic_cast@PBVc_story_pipe_component@@@@SAPBVc_story_pipe_component@@PBVc_cui_component@@@Z");
-//};
-
-//class c_cui_component * cui_component_create<class c_story_pipe_component>(void)
-//{
-//    mangled_ppc("??$cui_component_create@Vc_story_pipe_component@@@@YAPAVc_cui_component@@XZ");
-//};
-
-//class c_cui_component * cui_component_clone<class c_story_pipe_component>(class c_cui_component const *)
-//{
-//    mangled_ppc("??$cui_component_clone@Vc_story_pipe_component@@@@YAPAVc_cui_component@@PBV0@@Z");
-//};
-
-//public: c_story_pipe_component::c_story_pipe_component(class c_story_pipe_component const &)
-//{
-//    mangled_ppc("??0c_story_pipe_component@@QAA@ABV0@@Z");
-//};
-
-//class c_cui_component * cui_component_create<class c_story_data_component>(void)
-//{
-//    mangled_ppc("??$cui_component_create@Vc_story_data_component@@@@YAPAVc_cui_component@@XZ");
-//};
-
-//class c_cui_component * cui_component_clone<class c_story_data_component>(class c_cui_component const *)
-//{
-//    mangled_ppc("??$cui_component_clone@Vc_story_data_component@@@@YAPAVc_cui_component@@PBV0@@Z");
-//};
-
-//public: c_story_data_component::c_story_data_component(class c_story_data_component const &)
-//{
-//    mangled_ppc("??0c_story_data_component@@QAA@ABV0@@Z");
-//};
-
-//public: c_story_pipe_client_component::c_story_pipe_client_component(class c_story_pipe_client_component const &)
-//{
-//    mangled_ppc("??0c_story_pipe_client_component@@QAA@ABV0@@Z");
-//};
-
+#pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")

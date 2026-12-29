@@ -5,6 +5,7 @@
 /* ---------- headers */
 
 #include "omaha\saved_games\content\content.h"
+#include "omaha\saved_games\content\content_overlapped_tasks.h"
 
 /* ---------- constants */
 
@@ -31,7 +32,9 @@ public:
     c_ui_content_enumerate_items_task(
         c_flags<e_content_origin, unsigned char, k_content_origin_count> origins,
         c_flags<e_content_item_type, unsigned short, k_content_item_type_count> types);
-    virtual ~c_ui_content_enumerate_items_task(void);
+
+private:
+    unsigned char m_buffer[k_maximum_item_count * 360 + 12];
 };
 
 class c_ui_content_enumerate_cross_title_items_task_base :
@@ -44,6 +47,35 @@ public:
         unsigned int buffer_size);
     virtual ~c_ui_content_enumerate_cross_title_items_task_base(void);
     bool has_remaining_items(void) const;
+};
+
+template<unsigned int k_maximum_item_count>
+class c_ui_content_enumerate_cross_title_items_task :
+    public c_ui_content_enumerate_cross_title_items_task_base
+{
+public:
+    c_ui_content_enumerate_cross_title_items_task(
+        c_flags<e_content_origin, unsigned char, k_content_origin_count> origins);
+
+private:
+    unsigned char m_buffer[k_maximum_item_count * 324];
+};
+
+class c_ui_content_open_cross_title_item_task :
+    public c_content_open_cross_title_items_task
+{
+public:
+    c_ui_content_open_cross_title_item_task(s_content_cross_title_enumeration_result const * input) :
+        c_content_open_cross_title_items_task()
+    {
+        assert_decomp(input, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/content/user_interface_content_tasks.h", 241);
+        m_input = *input;
+        initialize(&m_input, 1, m_buffer, sizeof(m_buffer));
+    }
+
+private:
+    s_content_cross_title_enumeration_result m_input;
+    unsigned char m_buffer[1016];
 };
 
 class c_ui_content_open_item_task :
@@ -72,6 +104,56 @@ private:
 /* ---------- globals */
 
 /* ---------- public code */
+
+inline c_ui_content_enumerate_items_task_base::c_ui_content_enumerate_items_task_base(
+    c_flags<e_content_origin, unsigned char, k_content_origin_count> origins,
+    c_flags<e_content_item_type, unsigned short, k_content_item_type_count> types,
+    void * buffer,
+    unsigned int buffer_size) :
+    c_content_enumerate_items_task()
+{
+    assert_decomp(buffer, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/content/user_interface_content_tasks.h", 38);
+    assert_decomp(buffer_size, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/content/user_interface_content_tasks.h", 39);
+    initialize(origins, types, static_cast<unsigned char *>(buffer), buffer_size);
+}
+
+inline bool c_ui_content_enumerate_items_task_base::has_remaining_items(void) const
+{
+    assert_decomp(is_complete(), "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/content/user_interface_content_tasks.h", 24);
+    return get_results()->more_results_available;
+}
+
+template<unsigned int k_maximum_item_count>
+inline c_ui_content_enumerate_items_task<k_maximum_item_count>::c_ui_content_enumerate_items_task(
+    c_flags<e_content_origin, unsigned char, k_content_origin_count> origins,
+    c_flags<e_content_item_type, unsigned short, k_content_item_type_count> types) :
+    c_ui_content_enumerate_items_task_base(origins, types, m_buffer, sizeof(m_buffer))
+{
+}
+
+inline c_ui_content_enumerate_cross_title_items_task_base::c_ui_content_enumerate_cross_title_items_task_base(
+    c_flags<e_content_origin, unsigned char, k_content_origin_count> origins,
+    void * buffer,
+    unsigned int buffer_size) :
+    c_content_enumerate_cross_title_items_task()
+{
+    assert_decomp(buffer, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/content/user_interface_content_tasks.h", 93);
+    assert_decomp(buffer_size, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/content/user_interface_content_tasks.h", 94);
+    initialize(origins, static_cast<unsigned char *>(buffer), buffer_size);
+}
+
+template<unsigned int k_maximum_item_count>
+inline c_ui_content_enumerate_cross_title_items_task<k_maximum_item_count>::c_ui_content_enumerate_cross_title_items_task(
+    c_flags<e_content_origin, unsigned char, k_content_origin_count> origins) :
+    c_ui_content_enumerate_cross_title_items_task_base(origins, m_buffer, sizeof(m_buffer))
+{
+}
+
+inline bool c_ui_content_enumerate_cross_title_items_task_base::has_remaining_items(void) const
+{
+    assert_decomp(is_complete(), "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/content/user_interface_content_tasks.h", 80);
+    return get_results()->more_results_available;
+}
 
 #endif // __USER_INTERFACE_CONTENT_TASKS_H__
 

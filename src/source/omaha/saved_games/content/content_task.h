@@ -61,6 +61,7 @@ public:
     bool in_progress(void) const;
     bool is_complete(void) const;
     bool is_complete_and_succeeded(void) const;
+    bool is_complete_and_failed(void) const;
     e_controller_index get_controller_index(void) const;
 
     c_typed_opaque_data<s_content_task_private_data, 36, 4> m_private_data;

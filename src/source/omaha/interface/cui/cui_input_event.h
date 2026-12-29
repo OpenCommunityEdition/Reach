@@ -106,10 +106,13 @@ public:
     void set_controller_index(e_controller_index controller_index);
     void set_controller_component(e_controller_component component);
     void set_input_value(short value);
+    bool is_consumed(void) const;
+    void set_consumed(bool consumed);
 
 private:
     enum e_flags
     {
+        _flag_consumed = 0,
         k_flag_count = 1
     };
 
@@ -147,6 +150,22 @@ inline long cui_input_event_get_name(c_cui_input_event const * input_event)
 {
     assert_tag_debug_untracked_jul_11_2011(184, input_event);
     return cui_input_event_get_name(input_event->get_event_record());
+}
+
+inline bool c_cui_input_event::is_consumed(void) const
+{
+    return m_flags.test(_flag_consumed);
+}
+
+inline void c_cui_input_event::set_consumed(bool consumed)
+{
+    m_flags.set(_flag_consumed, consumed);
+}
+
+inline e_cui_input_event_id cui_input_event_get_id(c_cui_input_event const * input_event)
+{
+    assert_tag_debug_untracked_jul_11_2011(160, input_event);
+    return cui_input_event_get_id(input_event->get_event_record());
 }
 
 #pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")

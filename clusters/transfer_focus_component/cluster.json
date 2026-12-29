@@ -1,0 +1,117 @@
+{
+  "cluster": "transfer_focus_component",
+  "description": "source/omaha/interface/components/transfer_focus_component.cpp (15 functions, 1,056B .text)",
+  "tus": [
+    "src/source/omaha/interface/components/transfer_focus_component.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/components/transfer_focus_component.h"
+  ],
+  "functions": [
+    {
+      "name": "create@c_transfer_focus_component",
+      "symbol": "?create@c_transfer_focus_component@@SAPAVc_cui_component@@XZ",
+      "rva": "0x84B9FF20",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/components/transfer_focus_component.cpp"
+    },
+    {
+      "name": "clone@c_transfer_focus_component",
+      "symbol": "?clone@c_transfer_focus_component@@SAPAVc_cui_component@@PBV2@@Z",
+      "rva": "0x84B9FF80",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/transfer_focus_component.cpp"
+    },
+    {
+      "name": "destroy@c_transfer_focus_component",
+      "symbol": "?destroy@c_transfer_focus_component@@SAXPAVc_cui_component@@@Z",
+      "rva": "0x84B9FFE8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/transfer_focus_component.cpp"
+    },
+    {
+      "name": "0c_transfer_focus_component",
+      "symbol": "??0c_transfer_focus_component@@QAA@XZ",
+      "rva": "0x84BA0010",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/transfer_focus_component.cpp"
+    },
+    {
+      "name": "merged_84BA0078",
+      "symbol": "merged_84BA0078",
+      "rva": "0x84BA0078",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/transfer_focus_component.cpp"
+    },
+    {
+      "name": "1c_transfer_focus_component",
+      "symbol": "??1c_transfer_focus_component@@UAA@XZ",
+      "rva": "0x84BA00C0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/transfer_focus_component.cpp"
+    },
+    {
+      "name": "0c_transfer_focus_component",
+      "symbol": "??0c_transfer_focus_component@@IAA@ABV0@@Z",
+      "rva": "0x84BA00E8",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/interface/components/transfer_focus_component.cpp"
+    },
+    {
+      "name": "do_handle_event@c_transfer_focus_component",
+      "symbol": "?do_handle_event@c_transfer_focus_component@@MAAXPAVc_cui_update_context@@PAVc_event_component@@@Z",
+      "rva": "0x84BA0140",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/transfer_focus_component.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_transfer_focus_component",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_transfer_focus_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84BA0188",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/transfer_focus_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_transfer_focus_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_transfer_focus_component@@PAVc_cui_widget@@$1?get_focus_to@1@QBAPAV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84BA0198",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/transfer_focus_component.cpp"
+    },
+    {
+      "name": "get_focus_to@c_transfer_focus_component",
+      "symbol": "?get_focus_to@c_transfer_focus_component@@QBAPAVc_cui_widget@@XZ",
+      "rva": "0x84BA01E0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/transfer_focus_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_transfer_focus_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_transfer_focus_component@@PAVc_cui_widget@@$1?set_focus_to@1@QAAXPAV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84BA01F0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/transfer_focus_component.cpp"
+    },
+    {
+      "name": "set_focus_to@c_transfer_focus_component",
+      "symbol": "?set_focus_to@c_transfer_focus_component@@QAAXPAVc_cui_widget@@@Z",
+      "rva": "0x84BA0258",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/transfer_focus_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_component_description@Vc_transfer_focus_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_component_description@Vc_transfer_focus_component@@@@0Us_cui_component_description@@B@@YAXXZ",
+      "rva": "0x850EE9C0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/transfer_focus_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_transfer_focus_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_transfer_focus_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x850EEA48",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/transfer_focus_component.cpp"
+    }
+  ]
+}

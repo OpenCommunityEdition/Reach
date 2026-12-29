@@ -20,6 +20,7 @@ public:
     void clear(c_forge_pipe::e_forge_menu_type menu_type);
     long get_stack_item_name(c_forge_pipe::e_forge_menu_type menu_type, long stack_index);
     void set_stack_item_name(c_forge_pipe::e_forge_menu_type menu_type, long stack_index, long item_name);
+    long get_stack_item_count(c_forge_pipe::e_forge_menu_type menu_type);
 
 private:
     struct s_menu_stack_state

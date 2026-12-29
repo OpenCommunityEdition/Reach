@@ -1,0 +1,182 @@
+{
+  "cluster": "start_menu_save_map_event_component",
+  "description": "source/omaha/interface/components/start_menu_save_map_event_component.cpp (24 functions, 6,088B .text)",
+  "tus": [
+    "src/source/omaha/interface/components/start_menu_save_map_event_component.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/components/start_menu_save_map_event_component.h",
+    "src/source/omaha/interface/user_interface_internal.h",
+    "src/source/omaha/saved_games/saved_game_file_tasks.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_start_menu_save_map_event_component",
+      "symbol": "??0c_start_menu_save_map_event_component@@QAA@XZ",
+      "rva": "0x84B91A30",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/interface/components/start_menu_save_map_event_component.cpp"
+    },
+    {
+      "name": "merged_84B91B10",
+      "symbol": "merged_84B91B10",
+      "rva": "0x84B91B10",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/start_menu_save_map_event_component.cpp"
+    },
+    {
+      "name": "0c_start_menu_save_map_event_component",
+      "symbol": "??0c_start_menu_save_map_event_component@@QAA@ABV0@@Z",
+      "rva": "0x84B91B58",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/components/start_menu_save_map_event_component.cpp"
+    },
+    {
+      "name": "1c_start_menu_save_map_event_component",
+      "symbol": "??1c_start_menu_save_map_event_component@@UAA@XZ",
+      "rva": "0x84B91C20",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/interface/components/start_menu_save_map_event_component.cpp"
+    },
+    {
+      "name": "do_update@c_start_menu_save_map_event_component",
+      "symbol": "?do_update@c_start_menu_save_map_event_component@@MAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x84B91D00",
+      "size_bytes": 440,
+      "tu_file": "src/source/omaha/interface/components/start_menu_save_map_event_component.cpp"
+    },
+    {
+      "name": "do_handle_event@c_start_menu_save_map_event_component",
+      "symbol": "?do_handle_event@c_start_menu_save_map_event_component@@MAAXPAVc_cui_update_context@@PAVc_event_component@@@Z",
+      "rva": "0x84B91EB8",
+      "size_bytes": 592,
+      "tu_file": "src/source/omaha/interface/components/start_menu_save_map_event_component.cpp"
+    },
+    {
+      "name": "save@c_start_menu_save_map_event_component",
+      "symbol": "?save@c_start_menu_save_map_event_component@@AAAXPAVc_cui_update_context@@ABVc_cui_input_event@@@Z",
+      "rva": "0x84B92108",
+      "size_bytes": 1120,
+      "tu_file": "src/source/omaha/interface/components/start_menu_save_map_event_component.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_start_menu_save_map_event_component",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_start_menu_save_map_event_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84B92568",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/start_menu_save_map_event_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_pointer@Vc_start_menu_save_map_event_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_start_menu_save_map_event_component@@PAVc_input_event_component@@$1?get_result_event_component@1@QBA_NPAPAV2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B92578",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/start_menu_save_map_event_component.cpp"
+    },
+    {
+      "name": "get_result_event_component@c_start_menu_save_map_event_component",
+      "symbol": "?get_result_event_component@c_start_menu_save_map_event_component@@QBA_NPAPAVc_input_event_component@@@Z",
+      "rva": "0x84B925E0",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/components/start_menu_save_map_event_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_start_menu_save_map_event_component",
+      "symbol": "??$cui_component_create@Vc_start_menu_save_map_event_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84B926A8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/start_menu_save_map_event_component.cpp"
+    },
+    {
+      "name": "$cui_component_clone@Vc_start_menu_save_map_event_component",
+      "symbol": "??$cui_component_clone@Vc_start_menu_save_map_event_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84B92710",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/start_menu_save_map_event_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x850E7D58",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/interface/components/start_menu_save_map_event_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x850E7DF8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/start_menu_save_map_event_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x850E7E28",
+      "size_bytes": 480,
+      "tu_file": "src/source/omaha/interface/components/start_menu_save_map_event_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x850E8008",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/start_menu_save_map_event_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x850E8020",
+      "size_bytes": 896,
+      "tu_file": "src/source/omaha/interface/components/start_menu_save_map_event_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x850E83A0",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/interface/components/start_menu_save_map_event_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x850E84D0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/start_menu_save_map_event_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x850E84E8",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/start_menu_save_map_event_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x850E8558",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/components/start_menu_save_map_event_component.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x850E8620",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/interface/components/start_menu_save_map_event_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_component_description@Vc_start_menu_save_map_event_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_component_description@Vc_start_menu_save_map_event_component@@@@0Us_cui_component_description@@B@@YAXXZ",
+      "rva": "0x850E8700",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/start_menu_save_map_event_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_start_menu_save_map_event_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_start_menu_save_map_event_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x850E8788",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/start_menu_save_map_event_component.cpp"
+    }
+  ]
+}

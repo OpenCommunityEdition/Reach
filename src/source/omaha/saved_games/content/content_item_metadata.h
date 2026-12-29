@@ -196,6 +196,7 @@ extern void content_item_metadata_create_or_modify(s_content_item_metadata * met
 extern unsigned __int64 content_item_metadata_get_built_in_timestamp(void);
 extern void content_item_metadata_initialize_built_in_history(s_content_item_metadata * metadata, unsigned __int64 timestamp);
 extern e_content_item_category content_item_metadata_get_category(e_content_item_type type);
+extern e_content_item_category content_item_metadata_get_category(s_content_item_metadata const * metadata);
 extern void content_item_metadata_set_display_name(s_content_item_metadata * metadata, wchar_t const * display_name);
 extern void content_item_metadata_set_display_description(s_content_item_metadata * metadata, wchar_t const * display_description);
 extern void content_item_metadata_set_display_information(s_content_item_metadata * metadata, wchar_t const * name, wchar_t const * description);

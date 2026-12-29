@@ -57,6 +57,23 @@ struct s_storage_context
         end_time = encode(time);
     }
 
+    float get_start(void)
+    {
+        return decode(start_time);
+    }
+
+    float get_end(void)
+    {
+        return decode(end_time);
+    }
+
+    float decode(unsigned short value)
+    {
+        float result = static_cast<float>(value);
+        result = result / 512.0f;
+        return result;
+    }
+
     // 7.9 fixed point milliseconds
     unsigned short encode(float time)
     {

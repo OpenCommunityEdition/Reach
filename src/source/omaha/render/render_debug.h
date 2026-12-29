@@ -26,6 +26,8 @@ public:
     void set_color(union argb_color const * color);
     void set_color(unsigned long color);
     void add_line_2d(union int16_point2d const * p0, union int16_point2d const * p1);
+    void add_line_2d(union real_point2d const * p0, union real_point2d const * p1);
+    void add_line_2d(union real_point2d const * p0, union real_point2d const * p1, unsigned long color0, unsigned long color1);
     void add_line_3d_unclipped(union real_point3d const * p0, union real_point3d const * p1);
 
 private:

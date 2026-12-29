@@ -18,6 +18,8 @@ public:
     void draw(long column, long row, unsigned long color, char const * format, ...);
     void get_text_row_column_from_screen_pos(union int16_point2d position, long * column, long * row) const;
     void get_text_row_column_from_screen_pos(union real_point2d const * position, long * column, long * row) const;
+    void get_screen_pos_from_text_column_row(long column, long row, union int16_point2d * position) const;
+    long get_column_width(long column_count) const { return m_max_column / column_count; }
     long get_max_column(void) const;
     long get_max_row(void) const;
 

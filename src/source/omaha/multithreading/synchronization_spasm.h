@@ -44,6 +44,7 @@ enum e_critical_sections
     _critical_section_tag_resource_cache_thread_lock_rw = 55,
     _critical_section_tag_resource_cache_thread_lock_publish = 56,
     _critical_section_web_cache = 59,
+    _critical_section_profiler_display = 60,
     _critical_section_profiler_register = 61,
     _critical_section_block_detection = 63,
     _critical_section_global_preferences = 65,

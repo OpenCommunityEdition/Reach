@@ -372,6 +372,7 @@ public:
     void display_timings_scroll(long delta);
     void gather_budgets_data(s_profiler_performance_budgets_data * data);
     void collect_immediatly(void);
+    void render_display(void);
 
     s_profile_session_collection m_session_collections[k_total_profile_sessions]; // 0x00000
     __int64 m_last_update_ticks;                                                  // 0x1C3100
@@ -555,6 +556,7 @@ extern char const * profiler_get_budget_name(long index);
 extern char const * profiler_get_definition_name(long index);
 extern s_profile_definition const * profiler_get_definition_internal(long definition_index);
 extern s_profile_definition const * profiler_get_definition(long definition_index);
+extern bool profiler_substring_filtering_active(void);
 extern s_profiler_map_data const * profiler_get_map_data(void);
 extern s_profiler_sampled_performance_data * profiler_try_and_get_sampled_performance_data(void);
 extern void profiler_release_sampled_performance_data(void);

@@ -1,0 +1,234 @@
+{
+  "cluster": "profiler_display",
+  "description": "source/omaha/profiler/profiler_display.cpp (31 functions, 18,568B .text)",
+  "tus": [
+    "src/source/omaha/profiler/profiler_display.cpp"
+  ],
+  "headers": [
+    "src/source/foundation/threadlib/multithreading/profiler/mt_profiler_store.h",
+    "src/source/omaha/multithreading/synchronization_spasm.h",
+    "src/source/omaha/profiler/profiler_definitions.h",
+    "src/source/omaha/profiler/profiler_display.h",
+    "src/source/omaha/render/render_debug.h",
+    "src/source/omaha/render/simple_font.h"
+  ],
+  "functions": [
+    {
+      "name": "push_bar",
+      "symbol": "?push_bar@@YAXTreal_point2d@@0KKKKVc_render_debug_line_drawer@@@Z",
+      "rva": "0x833554C8",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/profiler/profiler_display.cpp"
+    },
+    {
+      "name": "push_text",
+      "symbol": "?push_text@@YAXTreal_point2d@@0PBDAAVc_simple_font_screen_display@@@Z",
+      "rva": "0x83355578",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/profiler/profiler_display.cpp"
+    },
+    {
+      "name": "render_display@c_profiler_performance_monitor",
+      "symbol": "?render_display@c_profiler_performance_monitor@@QAAXXZ",
+      "rva": "0x83355660",
+      "size_bytes": 14040,
+      "tu_file": "src/source/omaha/profiler/profiler_display.cpp"
+    },
+    {
+      "name": "get_column_width@c_simple_font_screen_display",
+      "symbol": "?get_column_width@c_simple_font_screen_display@@QBAJJ@Z",
+      "rva": "0x83358D38",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/profiler/profiler_display.cpp"
+    },
+    {
+      "name": "get_start@s_storage_context",
+      "symbol": "?get_start@s_storage_context@@QAAMXZ",
+      "rva": "0x83358D68",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/profiler/profiler_display.cpp"
+    },
+    {
+      "name": "decode@s_storage_context",
+      "symbol": "?decode@s_storage_context@@QAAMG@Z",
+      "rva": "0x83358D98",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/profiler/profiler_display.cpp"
+    },
+    {
+      "name": "get_end@s_storage_context",
+      "symbol": "?get_end@s_storage_context@@QAAMXZ",
+      "rva": "0x83358DD8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/profiler/profiler_display.cpp"
+    },
+    {
+      "name": "get_context_ptr@s_profiler_frame_header",
+      "symbol": "?get_context_ptr@s_profiler_frame_header@@QAAPAUs_storage_context@@XZ",
+      "rva": "0x83358E08",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/profiler/profiler_display.cpp"
+    },
+    {
+      "name": "get_thread_ptr@s_profiler_frame_header",
+      "symbol": "?get_thread_ptr@s_profiler_frame_header@@QAAPAUs_storage_thread@@XZ",
+      "rva": "0x83358E18",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/profiler/profiler_display.cpp"
+    },
+    {
+      "name": "get_color_from_index",
+      "symbol": "?get_color_from_index@@YA?BKJ@Z",
+      "rva": "0x83358E50",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/profiler/profiler_display.cpp"
+    },
+    {
+      "name": "render_profile_section_text",
+      "symbol": "?render_profile_section_text@@YAXAAVc_simple_font_screen_display@@JABVc_profiler_timing_report@@JJ@Z",
+      "rva": "0x83358E90",
+      "size_bytes": 920,
+      "tu_file": "src/source/omaha/profiler/profiler_display.cpp"
+    },
+    {
+      "name": "profiler_display_render",
+      "symbol": "?profiler_display_render@@YAXXZ",
+      "rva": "0x83359228",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/profiler/profiler_display.cpp"
+    },
+    {
+      "name": "profiler_display_enable",
+      "symbol": "?profiler_display_enable@@YAX_N@Z",
+      "rva": "0x83359250",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/profiler/profiler_display.cpp"
+    },
+    {
+      "name": "profiler_display_freeze_toggle",
+      "symbol": "?profiler_display_freeze_toggle@@YAXXZ",
+      "rva": "0x83359280",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/profiler/profiler_display.cpp"
+    },
+    {
+      "name": "profiler_display_session_cycle",
+      "symbol": "?profiler_display_session_cycle@@YAXJ@Z",
+      "rva": "0x833592B0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/profiler/profiler_display.cpp"
+    },
+    {
+      "name": "profiler_display_sort_method_cycle",
+      "symbol": "?profiler_display_sort_method_cycle@@YAXJ@Z",
+      "rva": "0x833592E0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/profiler/profiler_display.cpp"
+    },
+    {
+      "name": "profiler_display_attribute_class_cycle",
+      "symbol": "?profiler_display_attribute_class_cycle@@YAXJ@Z",
+      "rva": "0x83359310",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/profiler/profiler_display.cpp"
+    },
+    {
+      "name": "profiler_display_update_type_cycle",
+      "symbol": "?profiler_display_update_type_cycle@@YAXJ@Z",
+      "rva": "0x83359340",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/profiler/profiler_display.cpp"
+    },
+    {
+      "name": "profiler_display_layout_type_cycle",
+      "symbol": "?profiler_display_layout_type_cycle@@YAXJ@Z",
+      "rva": "0x83359370",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/profiler/profiler_display.cpp"
+    },
+    {
+      "name": "profiler_display_timings_scroll",
+      "symbol": "?profiler_display_timings_scroll@@YAXJ@Z",
+      "rva": "0x833593A0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/profiler/profiler_display.cpp"
+    },
+    {
+      "name": "$element@J@?$s_static_array@Us_budget_display_data",
+      "symbol": "??$element@J@?$s_static_array@Us_budget_display_data@@$0M@@@QAAAAUs_budget_display_data@@J@Z",
+      "rva": "0x833593D0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/profiler/profiler_display.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84FB89E0",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/profiler/profiler_display.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84FB8A80",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/profiler/profiler_display.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84FB8AB0",
+      "size_bytes": 480,
+      "tu_file": "src/source/omaha/profiler/profiler_display.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84FB8C90",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/profiler/profiler_display.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84FB8CA8",
+      "size_bytes": 896,
+      "tu_file": "src/source/omaha/profiler/profiler_display.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84FB9028",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/profiler/profiler_display.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84FB9158",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/profiler/profiler_display.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84FB9170",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/profiler/profiler_display.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84FB91E0",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/profiler/profiler_display.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84FB92A8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/profiler/profiler_display.cpp"
+    }
+  ]
+}

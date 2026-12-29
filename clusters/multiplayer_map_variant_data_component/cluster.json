@@ -1,0 +1,1127 @@
+{
+  "cluster": "multiplayer_map_variant_data_component",
+  "description": "source/omaha/interface/components/multiplayer_map_variant_data_component.cpp (159 functions, 24,104B .text)",
+  "tus": [
+    "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/components/multiplayer_map_variant_data_component.h",
+    "src/source/omaha/scenario/scenario_map_variant.h",
+    "src/source/omaha/text/static_wchar_string.h"
+  ],
+  "functions": [
+    {
+      "name": "update@c_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component",
+      "symbol": "?update@c_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component@@QAA?AW4e_async_pending_bool@@PAUs_file_reference@@PAVc_synchronized_int32@@@Z",
+      "rva": "0x84B02A50",
+      "size_bytes": 368,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "Rs_on_enumerate_content@c_multiplayer_map_variant_data_component",
+      "symbol": "??Rs_on_enumerate_content@c_multiplayer_map_variant_data_component@@QAA_NPBUs_content_enumeration_result@@@Z",
+      "rva": "0x84B02BC0",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "handle_addition@c_content_change_listener@c_multiplayer_map_variant_data_component",
+      "symbol": "?handle_addition@c_content_change_listener@c_multiplayer_map_variant_data_component@@UAAXW4e_controller_index@@ABUs_content_enumeration_result@@@Z",
+      "rva": "0x84B02C40",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "handle_deletion@c_content_change_listener@c_multiplayer_map_variant_data_component",
+      "symbol": "?handle_deletion@c_content_change_listener@c_multiplayer_map_variant_data_component@@UAAXW4e_controller_index@@ABUs_content_enumeration_result@@@Z",
+      "rva": "0x84B02C90",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "0c_item@c_multiplayer_map_variant_data_component",
+      "symbol": "??0c_item@c_multiplayer_map_variant_data_component@@QAA@W4e_map_id@@PB_W1@Z",
+      "rva": "0x84B02CE0",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "0c_item@c_multiplayer_map_variant_data_component",
+      "symbol": "??0c_item@c_multiplayer_map_variant_data_component@@QAA@JW4e_map_id@@PB_W1@Z",
+      "rva": "0x84B02DE0",
+      "size_bytes": 368,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "0c_item@c_multiplayer_map_variant_data_component",
+      "symbol": "??0c_item@c_multiplayer_map_variant_data_component@@QAA@PBDW4e_map_id@@PB_W2@Z",
+      "rva": "0x84B02F50",
+      "size_bytes": 352,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "0c_item@c_multiplayer_map_variant_data_component",
+      "symbol": "??0c_item@c_multiplayer_map_variant_data_component@@QAA@_KW4e_map_id@@PB_W2@Z",
+      "rva": "0x84B030B0",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "0c_item@c_multiplayer_map_variant_data_component",
+      "symbol": "??0c_item@c_multiplayer_map_variant_data_component@@QAA@ABUs_content_enumeration_result@@@Z",
+      "rva": "0x84B031C0",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "get_map_id@c_item@c_multiplayer_map_variant_data_component",
+      "symbol": "?get_map_id@c_item@c_multiplayer_map_variant_data_component@@QBA?AW4e_map_id@@XZ",
+      "rva": "0x84B03218",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "get_name@c_item@c_multiplayer_map_variant_data_component",
+      "symbol": "?get_name@c_item@c_multiplayer_map_variant_data_component@@QBAPB_WXZ",
+      "rva": "0x84B032D0",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "get_description@c_item@c_multiplayer_map_variant_data_component",
+      "symbol": "?get_description@c_item@c_multiplayer_map_variant_data_component@@QBAPB_WXZ",
+      "rva": "0x84B033A0",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "get_file_reference@c_item@c_multiplayer_map_variant_data_component",
+      "symbol": "?get_file_reference@c_item@c_multiplayer_map_variant_data_component@@QBAXPAUs_file_reference@@@Z",
+      "rva": "0x84B03450",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "is_mvar_file@c_item@c_multiplayer_map_variant_data_component",
+      "symbol": "?is_mvar_file@c_item@c_multiplayer_map_variant_data_component@@QBA_NXZ",
+      "rva": "0x84B03520",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "0c_multiplayer_map_variant_data_component",
+      "symbol": "??0c_multiplayer_map_variant_data_component@@QAA@XZ",
+      "rva": "0x84B03540",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "0c_content_change_listener@c_multiplayer_map_variant_data_component",
+      "symbol": "??0c_content_change_listener@c_multiplayer_map_variant_data_component@@QAA@XZ",
+      "rva": "0x84B03648",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "set_data@c_content_change_listener@c_multiplayer_map_variant_data_component",
+      "symbol": "?set_data@c_content_change_listener@c_multiplayer_map_variant_data_component@@QAAXPAV2@@Z",
+      "rva": "0x84B03690",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "merged_84B036A8",
+      "symbol": "merged_84B036A8",
+      "rva": "0x84B036A8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "1c_content_change_listener@c_multiplayer_map_variant_data_component",
+      "symbol": "??1c_content_change_listener@c_multiplayer_map_variant_data_component@@UAA@XZ",
+      "rva": "0x84B036F0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "merged_84B03718",
+      "symbol": "merged_84B03718",
+      "rva": "0x84B03718",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "0<unnamed-type-m_mvar_file_enumeration>@c_multiplayer_map_variant_data_component",
+      "symbol": "??0<unnamed-type-m_mvar_file_enumeration>@c_multiplayer_map_variant_data_component@@QAA@XZ",
+      "rva": "0x84B03760",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "1c_multiplayer_map_variant_data_component",
+      "symbol": "??1c_multiplayer_map_variant_data_component@@UAA@XZ",
+      "rva": "0x84B037B8",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "1<unnamed-type-m_mvar_file_enumeration>@c_multiplayer_map_variant_data_component",
+      "symbol": "??1<unnamed-type-m_mvar_file_enumeration>@c_multiplayer_map_variant_data_component@@QAA@XZ",
+      "rva": "0x84B03888",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "get_controller_index@c_multiplayer_map_variant_data_component",
+      "symbol": "?get_controller_index@c_multiplayer_map_variant_data_component@@UBA?AV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B038E0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "is_busy@c_multiplayer_map_variant_data_component",
+      "symbol": "?is_busy@c_multiplayer_map_variant_data_component@@UBA_NXZ",
+      "rva": "0x84B03918",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "get_item_count@c_multiplayer_map_variant_data_component",
+      "symbol": "?get_item_count@c_multiplayer_map_variant_data_component@@UBAJXZ",
+      "rva": "0x84B039A8",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "get_default_map_variant@c_multiplayer_map_variant_data_component",
+      "symbol": "?get_default_map_variant@c_multiplayer_map_variant_data_component@@UBA_NJPAVc_map_variant@@@Z",
+      "rva": "0x84B03A28",
+      "size_bytes": 744,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "is_default@c_item@c_multiplayer_map_variant_data_component",
+      "symbol": "?is_default@c_item@c_multiplayer_map_variant_data_component@@QBA_NXZ",
+      "rva": "0x84B03D10",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "is_tag_mvar@c_item@c_multiplayer_map_variant_data_component",
+      "symbol": "?is_tag_mvar@c_item@c_multiplayer_map_variant_data_component@@QBA_NXZ",
+      "rva": "0x84B03D30",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "get_definition_index@c_item@c_multiplayer_map_variant_data_component",
+      "symbol": "?get_definition_index@c_item@c_multiplayer_map_variant_data_component@@QBAJXZ",
+      "rva": "0x84B03D50",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "get_content_enumeration_result@c_multiplayer_map_variant_data_component",
+      "symbol": "?get_content_enumeration_result@c_multiplayer_map_variant_data_component@@UBA_NJPAUs_content_enumeration_result@@@Z",
+      "rva": "0x84B03DD0",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "is_content_item@c_item@c_multiplayer_map_variant_data_component",
+      "symbol": "?is_content_item@c_item@c_multiplayer_map_variant_data_component@@QBA_NXZ",
+      "rva": "0x84B03EC0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "get_content_enumeration_result@c_item@c_multiplayer_map_variant_data_component",
+      "symbol": "?get_content_enumeration_result@c_item@c_multiplayer_map_variant_data_component@@QBAABUs_content_enumeration_result@@XZ",
+      "rva": "0x84B03EE0",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "get_mvar_file_reference@c_multiplayer_map_variant_data_component",
+      "symbol": "?get_mvar_file_reference@c_multiplayer_map_variant_data_component@@UBA_NJPAUs_file_reference@@@Z",
+      "rva": "0x84B03F60",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "get_marketplace_offer_id@c_multiplayer_map_variant_data_component",
+      "symbol": "?get_marketplace_offer_id@c_multiplayer_map_variant_data_component@@UBA_NJPA_K@Z",
+      "rva": "0x84B04040",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "is_dlc@c_item@c_multiplayer_map_variant_data_component",
+      "symbol": "?is_dlc@c_item@c_multiplayer_map_variant_data_component@@QBA_NXZ",
+      "rva": "0x84B04128",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "get_marketplace_offer_id@c_item@c_multiplayer_map_variant_data_component",
+      "symbol": "?get_marketplace_offer_id@c_item@c_multiplayer_map_variant_data_component@@QBA_KXZ",
+      "rva": "0x84B04148",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "get_item_modification_author_gamertag@c_multiplayer_map_variant_data_component",
+      "symbol": "?get_item_modification_author_gamertag@c_multiplayer_map_variant_data_component@@QBAPBDJ@Z",
+      "rva": "0x84B041C8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "do_update@c_multiplayer_map_variant_data_component",
+      "symbol": "?do_update@c_multiplayer_map_variant_data_component@@MAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x84B04250",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "compare_items@c_multiplayer_map_variant_data_component",
+      "symbol": "?compare_items@c_multiplayer_map_variant_data_component@@CAJABVc_item@1@0@Z",
+      "rva": "0x84B042F0",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "get_type@c_item@c_multiplayer_map_variant_data_component",
+      "symbol": "?get_type@c_item@c_multiplayer_map_variant_data_component@@QBA?AW4e_type@12@XZ",
+      "rva": "0x84B043A0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "is_built_in@c_item@c_multiplayer_map_variant_data_component",
+      "symbol": "?is_built_in@c_item@c_multiplayer_map_variant_data_component@@QBA_NXZ",
+      "rva": "0x84B043B0",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "compare_items_sort@c_multiplayer_map_variant_data_component",
+      "symbol": "?compare_items_sort@c_multiplayer_map_variant_data_component@@CA_NPBX00@Z",
+      "rva": "0x84B04428",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "sort_items@c_multiplayer_map_variant_data_component",
+      "symbol": "?sort_items@c_multiplayer_map_variant_data_component@@CAXPAVc_item@1@0@Z",
+      "rva": "0x84B04490",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "add_default_items@c_multiplayer_map_variant_data_component",
+      "symbol": "?add_default_items@c_multiplayer_map_variant_data_component@@AAAXXZ",
+      "rva": "0x84B04548",
+      "size_bytes": 616,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "update_enumerate_defaults@c_multiplayer_map_variant_data_component",
+      "symbol": "?update_enumerate_defaults@c_multiplayer_map_variant_data_component@@AAAXXZ",
+      "rva": "0x84B047B0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "update_enumerate_tag_mvars@c_multiplayer_map_variant_data_component",
+      "symbol": "?update_enumerate_tag_mvars@c_multiplayer_map_variant_data_component@@AAAXXZ",
+      "rva": "0x84B047F8",
+      "size_bytes": 312,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "update_enumerate_mvar_files@c_multiplayer_map_variant_data_component",
+      "symbol": "?update_enumerate_mvar_files@c_multiplayer_map_variant_data_component@@AAAXXZ",
+      "rva": "0x84B04930",
+      "size_bytes": 760,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "0c_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component",
+      "symbol": "??0c_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component@@QAA@PAV1@@Z",
+      "rva": "0x84B04C28",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "1c_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component",
+      "symbol": "??1c_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component@@QAA@XZ",
+      "rva": "0x84B04CB8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "update_enumerate_content_items@c_multiplayer_map_variant_data_component",
+      "symbol": "?update_enumerate_content_items@c_multiplayer_map_variant_data_component@@AAAXXZ",
+      "rva": "0x84B04CE8",
+      "size_bytes": 440,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "0s_on_enumerate_content@c_multiplayer_map_variant_data_component",
+      "symbol": "??0s_on_enumerate_content@c_multiplayer_map_variant_data_component@@QAA@PAV1@@Z",
+      "rva": "0x84B04EA0",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "restart_content_item_enumeration@c_multiplayer_map_variant_data_component",
+      "symbol": "?restart_content_item_enumeration@c_multiplayer_map_variant_data_component@@AAAXXZ",
+      "rva": "0x84B04F20",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "on_enumerate_content@c_multiplayer_map_variant_data_component",
+      "symbol": "?on_enumerate_content@c_multiplayer_map_variant_data_component@@AAA_NABUs_content_enumeration_result@@@Z",
+      "rva": "0x84B04FC8",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "handle_content_addition@c_multiplayer_map_variant_data_component",
+      "symbol": "?handle_content_addition@c_multiplayer_map_variant_data_component@@AAAXW4e_controller_index@@ABUs_content_enumeration_result@@@Z",
+      "rva": "0x84B05058",
+      "size_bytes": 376,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "handle_content_deletion@c_multiplayer_map_variant_data_component",
+      "symbol": "?handle_content_deletion@c_multiplayer_map_variant_data_component@@AAAXW4e_controller_index@@ABUs_content_enumeration_result@@@Z",
+      "rva": "0x84B051D0",
+      "size_bytes": 352,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "size@?$c_cui_static_vector@Vc_item@c_multiplayer_map_variant_data_component",
+      "symbol": "?size@?$c_cui_static_vector@Vc_item@c_multiplayer_map_variant_data_component@@$0JG@@@QBAIXZ",
+      "rva": "0x84B05330",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "full@?$c_cui_static_vector@Vc_item@c_multiplayer_map_variant_data_component",
+      "symbol": "?full@?$c_cui_static_vector@Vc_item@c_multiplayer_map_variant_data_component@@$0JG@@@QBA_NXZ",
+      "rva": "0x84B05348",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "begin@?$c_cui_static_vector@Vc_item@c_multiplayer_map_variant_data_component",
+      "symbol": "?begin@?$c_cui_static_vector@Vc_item@c_multiplayer_map_variant_data_component@@$0JG@@@QAAPAVc_item@c_multiplayer_map_variant_data_component@@XZ",
+      "rva": "0x84B05380",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "end@?$c_cui_static_vector@Vc_item@c_multiplayer_map_variant_data_component",
+      "symbol": "?end@?$c_cui_static_vector@Vc_item@c_multiplayer_map_variant_data_component@@$0JG@@@QAAPAVc_item@c_multiplayer_map_variant_data_component@@XZ",
+      "rva": "0x84B053A8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "A?$c_cui_static_vector@Vc_item@c_multiplayer_map_variant_data_component",
+      "symbol": "??A?$c_cui_static_vector@Vc_item@c_multiplayer_map_variant_data_component@@$0JG@@@QBAABVc_item@c_multiplayer_map_variant_data_component@@I@Z",
+      "rva": "0x84B053F0",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "0?$c_typed_opaque_data@V?$c_find_files_async@Vc_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component",
+      "symbol": "??0?$c_typed_opaque_data@V?$c_find_files_async@Vc_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component@@@@$0BLPFI@$07@@QAA@XZ",
+      "rva": "0x84B05480",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "1?$c_typed_opaque_data@V?$c_find_files_async@Vc_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component",
+      "symbol": "??1?$c_typed_opaque_data@V?$c_find_files_async@Vc_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component@@@@$0BLPFI@$07@@QAA@XZ",
+      "rva": "0x84B054A0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "destruct@?$c_typed_opaque_data@V?$c_find_files_async@Vc_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component",
+      "symbol": "?destruct@?$c_typed_opaque_data@V?$c_find_files_async@Vc_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component@@@@$0BLPFI@$07@@QAAXXZ",
+      "rva": "0x84B054E0",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "get@?$c_typed_opaque_data@V?$c_find_files_async@Vc_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component",
+      "symbol": "?get@?$c_typed_opaque_data@V?$c_find_files_async@Vc_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component@@@@$0BLPFI@$07@@QAAPAV?$c_find_files_async@Vc_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component@@@@XZ",
+      "rva": "0x84B05588",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_multiplayer_map_variant_data_component",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_multiplayer_map_variant_data_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84B05610",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "_G?$c_find_files_async@Vc_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component",
+      "symbol": "??_G?$c_find_files_async@Vc_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component@@@@QAAPAXI@Z",
+      "rva": "0x84B05620",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "1?$c_find_files_async@Vc_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component",
+      "symbol": "??1?$c_find_files_async@Vc_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component@@@@QAA@XZ",
+      "rva": "0x84B05668",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "data@?$c_cui_static_vector@Vc_item@c_multiplayer_map_variant_data_component",
+      "symbol": "?data@?$c_cui_static_vector@Vc_item@c_multiplayer_map_variant_data_component@@$0JG@@@QAAPAVc_item@c_multiplayer_map_variant_data_component@@XZ",
+      "rva": "0x84B05698",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "data@?$c_cui_static_vector@Vc_item@c_multiplayer_map_variant_data_component",
+      "symbol": "?data@?$c_cui_static_vector@Vc_item@c_multiplayer_map_variant_data_component@@$0JG@@@QBAPBVc_item@c_multiplayer_map_variant_data_component@@XZ",
+      "rva": "0x84B056A8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "submit@?$c_find_files_async@Vc_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component",
+      "symbol": "?submit@?$c_find_files_async@Vc_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component@@@@SA_NPAV1@KPAUs_file_reference@@PBDPAVc_synchronized_int32@@PAV?$c_async_task@W4e_async_completion@@@@@Z",
+      "rva": "0x84B056B8",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "exit_current_state@?$c_find_files_async@Vc_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component",
+      "symbol": "?exit_current_state@?$c_find_files_async@Vc_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component@@@@AAAXXZ",
+      "rva": "0x84B05748",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "0?$c_cui_static_vector@Vc_item@c_multiplayer_map_variant_data_component",
+      "symbol": "??0?$c_cui_static_vector@Vc_item@c_multiplayer_map_variant_data_component@@$0JG@@@QAA@XZ",
+      "rva": "0x84B05830",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "1?$c_cui_static_vector@Vc_item@c_multiplayer_map_variant_data_component",
+      "symbol": "??1?$c_cui_static_vector@Vc_item@c_multiplayer_map_variant_data_component@@$0JG@@@QAA@XZ",
+      "rva": "0x84B05850",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "push_back@?$c_cui_static_vector@Vc_item@c_multiplayer_map_variant_data_component",
+      "symbol": "?push_back@?$c_cui_static_vector@Vc_item@c_multiplayer_map_variant_data_component@@$0JG@@@QAAXABVc_item@c_multiplayer_map_variant_data_component@@@Z",
+      "rva": "0x84B05878",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "erase@?$c_cui_static_vector@Vc_item@c_multiplayer_map_variant_data_component",
+      "symbol": "?erase@?$c_cui_static_vector@Vc_item@c_multiplayer_map_variant_data_component@@$0JG@@@QAAPAVc_item@c_multiplayer_map_variant_data_component@@PBV23@0@Z",
+      "rva": "0x84B05978",
+      "size_bytes": 312,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "erase@?$c_cui_static_vector@Vc_item@c_multiplayer_map_variant_data_component",
+      "symbol": "?erase@?$c_cui_static_vector@Vc_item@c_multiplayer_map_variant_data_component@@$0JG@@@QAAPAVc_item@c_multiplayer_map_variant_data_component@@PBV23@@Z",
+      "rva": "0x84B05AB0",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_multiplayer_map_variant_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_multiplayer_map_variant_data_component@@J$1?get_filter_map_id@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B05B40",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "get_filter_map_id@c_multiplayer_map_variant_data_component",
+      "symbol": "?get_filter_map_id@c_multiplayer_map_variant_data_component@@QBAJXZ",
+      "rva": "0x84B05B88",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_multiplayer_map_variant_data_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_multiplayer_map_variant_data_component@@J$1?set_filter_map_id@1@QAAXJ@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B05B98",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "set_filter_map_id@c_multiplayer_map_variant_data_component",
+      "symbol": "?set_filter_map_id@c_multiplayer_map_variant_data_component@@QAAXJ@Z",
+      "rva": "0x84B05C00",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_multiplayer_map_variant_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_multiplayer_map_variant_data_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1??_P_91@$BEM@AA@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B05C18",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_multiplayer_map_variant_data_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_multiplayer_map_variant_data_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?set_controller_index@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B05C68",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "set_controller_index@c_multiplayer_map_variant_data_component",
+      "symbol": "?set_controller_index@c_multiplayer_map_variant_data_component@@QAAXV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84B05CD8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_multiplayer_map_variant_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_multiplayer_map_variant_data_component@@V?$c_enum@W4e_content_controller_state@@D$0A@$02Us_default_enum_string_resolver@@@@$1?get_controller_content_state@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B05D10",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "get_controller_content_state@c_multiplayer_map_variant_data_component",
+      "symbol": "?get_controller_content_state@c_multiplayer_map_variant_data_component@@QBA?AV?$c_enum@W4e_content_controller_state@@D$0A@$02Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B05D60",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_multiplayer_map_variant_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_multiplayer_map_variant_data_component@@_N$1??_91@$BFA@AA@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B05D98",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_multiplayer_map_variant_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_multiplayer_map_variant_data_component@@J$1??_91@$BFE@AA@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B05DE0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "$cui_object_component_get_property_element_count@Vc_multiplayer_map_variant_data_component",
+      "symbol": "??$cui_object_component_get_property_element_count@Vc_multiplayer_map_variant_data_component@@$1??_91@$BFE@AA@@YAJPBX@Z",
+      "rva": "0x84B05E28",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_multiplayer_map_variant_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_multiplayer_map_variant_data_component@@_N$1??_91@$BFE@AA$1?is_item_built_in@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B05E58",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "is_item_built_in@c_multiplayer_map_variant_data_component",
+      "symbol": "?is_item_built_in@c_multiplayer_map_variant_data_component@@QBA_NJ@Z",
+      "rva": "0x84B05EE0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_multiplayer_map_variant_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_multiplayer_map_variant_data_component@@_N$1??_91@$BFE@AA$1?is_item_dlc@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B05F18",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "is_item_dlc@c_multiplayer_map_variant_data_component",
+      "symbol": "?is_item_dlc@c_multiplayer_map_variant_data_component@@QBA_NJ@Z",
+      "rva": "0x84B05FA0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_multiplayer_map_variant_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_multiplayer_map_variant_data_component@@J$1??_91@$BFE@AA$1?get_item_map_id@1@QBAJJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B05FD8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "get_item_map_id@c_multiplayer_map_variant_data_component",
+      "symbol": "?get_item_map_id@c_multiplayer_map_variant_data_component@@QBAJJ@Z",
+      "rva": "0x84B06060",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_multiplayer_map_variant_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_multiplayer_map_variant_data_component@@PBD$1??_91@$BFE@AA$1?get_item_modification_author_gamertag@1@QBAPBDJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B06098",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_multiplayer_map_variant_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_multiplayer_map_variant_data_component@@PB_W$1??_91@$BFE@AA$1?get_item_name@1@QBAPB_WJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B06120",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "get_item_name@c_multiplayer_map_variant_data_component",
+      "symbol": "?get_item_name@c_multiplayer_map_variant_data_component@@QBAPB_WJ@Z",
+      "rva": "0x84B061A8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_multiplayer_map_variant_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_multiplayer_map_variant_data_component@@PB_W$1??_91@$BFE@AA$1?get_item_description@1@QBAPB_WJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B061E0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "get_item_description@c_multiplayer_map_variant_data_component",
+      "symbol": "?get_item_description@c_multiplayer_map_variant_data_component@@QBAPB_WJ@Z",
+      "rva": "0x84B06268",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "$construct@PAVc_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component",
+      "symbol": "??$construct@PAVc_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component@@@?$c_typed_opaque_data@V?$c_find_files_async@Vc_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component@@@@$0BLPFI@$07@@QAAPAV?$c_find_files_async@Vc_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component@@@@PAVc_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component@@@Z",
+      "rva": "0x84B062A0",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "$update@Us_on_enumerate_content@c_multiplayer_map_variant_data_component",
+      "symbol": "??$update@Us_on_enumerate_content@c_multiplayer_map_variant_data_component@@@c_ui_content_enumerator@@QAA_NUs_on_enumerate_content@c_multiplayer_map_variant_data_component@@@Z",
+      "rva": "0x84B06388",
+      "size_bytes": 800,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "$cui_static_vector_push_back@Vc_item@c_multiplayer_map_variant_data_component",
+      "symbol": "??$cui_static_vector_push_back@Vc_item@c_multiplayer_map_variant_data_component@@$0JG@@@YA_NAAV?$c_cui_static_vector@Vc_item@c_multiplayer_map_variant_data_component@@$0JG@@@ABVc_item@c_multiplayer_map_variant_data_component@@@Z",
+      "rva": "0x84B066A8",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "get@?$c_cui_static_vector@Vc_item@c_multiplayer_map_variant_data_component",
+      "symbol": "?get@?$c_cui_static_vector@Vc_item@c_multiplayer_map_variant_data_component@@$0JG@@@AAAPAVc_item@c_multiplayer_map_variant_data_component@@I@Z",
+      "rva": "0x84B06700",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "iterator_valid@?$c_cui_static_vector@Vc_item@c_multiplayer_map_variant_data_component",
+      "symbol": "?iterator_valid@?$c_cui_static_vector@Vc_item@c_multiplayer_map_variant_data_component@@$0JG@@@ABA_NPBVc_item@c_multiplayer_map_variant_data_component@@@Z",
+      "rva": "0x84B06738",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "position_valid@?$c_cui_static_vector@Vc_item@c_multiplayer_map_variant_data_component",
+      "symbol": "?position_valid@?$c_cui_static_vector@Vc_item@c_multiplayer_map_variant_data_component@@$0JG@@@ABA_NPBVc_item@c_multiplayer_map_variant_data_component@@@Z",
+      "rva": "0x84B067A0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "begin@?$c_cui_static_vector@Vc_item@c_multiplayer_map_variant_data_component",
+      "symbol": "?begin@?$c_cui_static_vector@Vc_item@c_multiplayer_map_variant_data_component@@$0JG@@@QBAPBVc_item@c_multiplayer_map_variant_data_component@@XZ",
+      "rva": "0x84B06808",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "end@?$c_cui_static_vector@Vc_item@c_multiplayer_map_variant_data_component",
+      "symbol": "?end@?$c_cui_static_vector@Vc_item@c_multiplayer_map_variant_data_component@@$0JG@@@QBAPBVc_item@c_multiplayer_map_variant_data_component@@XZ",
+      "rva": "0x84B06830",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "0?$c_find_files_async@Vc_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component",
+      "symbol": "??0?$c_find_files_async@Vc_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component@@@@QAA@PBVc_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component@@@Z",
+      "rva": "0x84B06878",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "0c_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component",
+      "symbol": "??0c_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component@@QAA@ABV01@@Z",
+      "rva": "0x84B068D8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "update@?$c_find_files_async@Vc_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component",
+      "symbol": "?update@?$c_find_files_async@Vc_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component@@@@QAA?AW4e_async_completion@@KPAUs_file_reference@@PBDPAVc_synchronized_int32@@@Z",
+      "rva": "0x84B06920",
+      "size_bytes": 504,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "$async_function_make@W4e_async_completion",
+      "symbol": "??$async_function_make@W4e_async_completion@@V?$c_find_files_async@Vc_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component@@@@KPAUs_file_reference@@PBDPAVc_synchronized_int32@@KPAU3@PBDPAV4@@@YA?AV?$c_async_member_function4@W4e_async_completion@@P8?$c_find_files_async@Vc_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component@@@@AA?AW41@KPAUs_file_reference@@PBDPAVc_synchronized_int32@@@ZV2@KPAU3@PBDPAV4@@@P8?$c_find_files_async@Vc_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component@@@@AA?AW4e_async_completion@@KPAUs_file_reference@@PBDPAVc_synchronized_int32@@@ZPAV1@K012@Z",
+      "rva": "0x84B06B18",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "$async_function_submit@W4e_async_completion",
+      "symbol": "??$async_function_submit@W4e_async_completion@@V?$c_async_member_function4@W4e_async_completion@@P8?$c_find_files_async@Vc_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component@@@@AA?AW41@KPAUs_file_reference@@PBDPAVc_synchronized_int32@@@ZV2@KPAU3@PBDPAV4@@@@@YA_NABV?$c_async_member_function4@W4e_async_completion@@P8?$c_find_files_async@Vc_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component@@@@AA?AW41@KPAUs_file_reference@@PBDPAVc_synchronized_int32@@@ZV2@KPAU3@PBDPAV4@@@JJPAV?$c_async_task@W4e_async_completion@@@@@Z",
+      "rva": "0x84B06B78",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "clear@?$c_cui_static_vector@Vc_item@c_multiplayer_map_variant_data_component",
+      "symbol": "?clear@?$c_cui_static_vector@Vc_item@c_multiplayer_map_variant_data_component@@$0JG@@@QAAXXZ",
+      "rva": "0x84B06BB8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "collapse@?$c_cui_static_vector@Vc_item@c_multiplayer_map_variant_data_component",
+      "symbol": "?collapse@?$c_cui_static_vector@Vc_item@c_multiplayer_map_variant_data_component@@$0JG@@@AAAPAVc_item@c_multiplayer_map_variant_data_component@@PBV23@0@Z",
+      "rva": "0x84B06BF8",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "get@?$c_opaque_data@V?$c_find_files_async@Vc_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component",
+      "symbol": "?get@?$c_opaque_data@V?$c_find_files_async@Vc_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component@@@@$0BLPFI@$07@@QAAPAV?$c_find_files_async@Vc_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component@@@@XZ",
+      "rva": "0x84B06CC8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "$process_results@PBUs_content_enumeration_result",
+      "symbol": "??$process_results@PBUs_content_enumeration_result@@Us_on_enumerate_content@c_multiplayer_map_variant_data_component@@@c_ui_content_enumerator@@ABA_NPBUs_content_enumeration_result@@0Us_on_enumerate_content@c_multiplayer_map_variant_data_component@@@Z",
+      "rva": "0x84B06CE8",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "$process_results@PAUs_content_enumeration_result",
+      "symbol": "??$process_results@PAUs_content_enumeration_result@@Us_on_enumerate_content@c_multiplayer_map_variant_data_component@@@c_ui_content_enumerator@@ABA_NPAUs_content_enumeration_result@@0Us_on_enumerate_content@c_multiplayer_map_variant_data_component@@@Z",
+      "rva": "0x84B06D98",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "switch_state@?$c_find_files_async@Vc_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component",
+      "symbol": "?switch_state@?$c_find_files_async@Vc_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component@@@@AAAXW4e_state@1@@Z",
+      "rva": "0x84B06E48",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "empty@?$c_cui_static_vector@Vc_item@c_multiplayer_map_variant_data_component",
+      "symbol": "?empty@?$c_cui_static_vector@Vc_item@c_multiplayer_map_variant_data_component@@$0JG@@@QBA_NXZ",
+      "rva": "0x84B06E68",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "get_mutable_iterator@?$c_cui_static_vector@Vc_item@c_multiplayer_map_variant_data_component",
+      "symbol": "?get_mutable_iterator@?$c_cui_static_vector@Vc_item@c_multiplayer_map_variant_data_component@@$0JG@@@AAAPAVc_item@c_multiplayer_map_variant_data_component@@PBV23@@Z",
+      "rva": "0x84B06EA0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "can_exit_current_state@?$c_find_files_async@Vc_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component",
+      "symbol": "?can_exit_current_state@?$c_find_files_async@Vc_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component@@@@ABA_NXZ",
+      "rva": "0x84B06EB0",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "enter_desired_state@?$c_find_files_async@Vc_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component",
+      "symbol": "?enter_desired_state@?$c_find_files_async@Vc_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component@@@@AAAXXZ",
+      "rva": "0x84B06FA0",
+      "size_bytes": 408,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "update_start@?$c_find_files_async@Vc_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component",
+      "symbol": "?update_start@?$c_find_files_async@Vc_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component@@@@AAA?AW4e_async_completion@@KPAUs_file_reference@@PBD@Z",
+      "rva": "0x84B07138",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "update_next@?$c_find_files_async@Vc_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component",
+      "symbol": "?update_next@?$c_find_files_async@Vc_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component@@@@AAAXXZ",
+      "rva": "0x84B07220",
+      "size_bytes": 248,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "update_inner@?$c_find_files_async@Vc_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component",
+      "symbol": "?update_inner@?$c_find_files_async@Vc_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component@@@@AAAXPAVc_synchronized_int32@@@Z",
+      "rva": "0x84B07318",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "update_finish@?$c_find_files_async@Vc_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component",
+      "symbol": "?update_finish@?$c_find_files_async@Vc_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component@@@@AAA?AW4e_async_completion@@XZ",
+      "rva": "0x84B073E8",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "0?$c_async_member_function4@W4e_async_completion",
+      "symbol": "??0?$c_async_member_function4@W4e_async_completion@@P8?$c_find_files_async@Vc_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component@@@@AA?AW41@KPAUs_file_reference@@PBDPAVc_synchronized_int32@@@ZV2@KPAU3@PBDPAV4@@@QAA@P8?$c_find_files_async@Vc_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component@@@@AA?AW4e_async_completion@@KPAUs_file_reference@@PBDPAVc_synchronized_int32@@@ZPAV1@K012@Z",
+      "rva": "0x84B074A0",
+      "size_bytes": 296,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "$submit@W4e_async_completion",
+      "symbol": "??$submit@W4e_async_completion@@V?$c_async_member_function4@W4e_async_completion@@P8?$c_find_files_async@Vc_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component@@@@AA?AW41@KPAUs_file_reference@@PBDPAVc_synchronized_int32@@@ZV2@KPAU3@PBDPAV4@@@@s_async_task_functions@@SA_NABV?$c_async_member_function4@W4e_async_completion@@P8?$c_find_files_async@Vc_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component@@@@AA?AW41@KPAUs_file_reference@@PBDPAVc_synchronized_int32@@@ZV2@KPAU3@PBDPAV4@@@JJPAV?$c_async_task@W4e_async_completion@@@@@Z",
+      "rva": "0x84B075C8",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "pop_back@?$c_cui_static_vector@Vc_item@c_multiplayer_map_variant_data_component",
+      "symbol": "?pop_back@?$c_cui_static_vector@Vc_item@c_multiplayer_map_variant_data_component@@$0JG@@@QAAXXZ",
+      "rva": "0x84B076F8",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "$async_function_make@W4e_async_pending_bool",
+      "symbol": "??$async_function_make@W4e_async_pending_bool@@Vc_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component@@PAUs_file_reference@@PAVc_synchronized_int32@@PAU4@PAV5@@@YA?AV?$c_async_member_function2@W4e_async_pending_bool@@P8c_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component@@AA?AW41@PAUs_file_reference@@PAVc_synchronized_int32@@@ZV23@PAU4@PAV5@@@P8c_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component@@AA?AW4e_async_pending_bool@@PAUs_file_reference@@PAVc_synchronized_int32@@@ZPAV12@01@Z",
+      "rva": "0x84B077B8",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "$async_function_submit@_NV?$c_async_member_function2@W4e_async_pending_bool",
+      "symbol": "??$async_function_submit@_NV?$c_async_member_function2@W4e_async_pending_bool@@P8c_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component@@AA?AW41@PAUs_file_reference@@PAVc_synchronized_int32@@@ZV23@PAU4@PAV5@@@@@YA_NABV?$c_async_member_function2@W4e_async_pending_bool@@P8c_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component@@AA?AW41@PAUs_file_reference@@PAVc_synchronized_int32@@@ZV23@PAU4@PAV5@@@JJPAV?$c_async_task@_N@@@Z",
+      "rva": "0x84B07808",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "callback@?$s_async_callback_context@W4e_async_completion",
+      "symbol": "?callback@?$s_async_callback_context@W4e_async_completion@@V?$c_async_member_function4@W4e_async_completion@@P8?$c_find_files_async@Vc_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component@@@@AA?AW41@KPAUs_file_reference@@PBDPAVc_synchronized_int32@@@ZV2@KPAU3@PBDPAV4@@@@@SA?AW4e_async_completion@@PAX@Z",
+      "rva": "0x84B07848",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "0?$s_async_callback_context@W4e_async_completion",
+      "symbol": "??0?$s_async_callback_context@W4e_async_completion@@V?$c_async_member_function4@W4e_async_completion@@P8?$c_find_files_async@Vc_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component@@@@AA?AW41@KPAUs_file_reference@@PBDPAVc_synchronized_int32@@@ZV2@KPAU3@PBDPAV4@@@@@QAA@PAV?$c_async_task@W4e_async_completion@@@@ABV?$c_async_member_function4@W4e_async_completion@@P8?$c_find_files_async@Vc_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component@@@@AA?AW41@KPAUs_file_reference@@PBDPAVc_synchronized_int32@@@ZV2@KPAU3@PBDPAV4@@@@Z",
+      "rva": "0x84B078A0",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "$async_task_add@U?$s_async_callback_context@W4e_async_completion",
+      "symbol": "??$async_task_add@U?$s_async_callback_context@W4e_async_completion@@V?$c_async_member_function4@W4e_async_completion@@P8?$c_find_files_async@Vc_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component@@@@AA?AW41@KPAUs_file_reference@@PBDPAVc_synchronized_int32@@@ZV2@KPAU3@PBDPAV4@@@@@@@YA?AUs_async_task_id@@JPBU?$s_async_callback_context@W4e_async_completion@@V?$c_async_member_function4@W4e_async_completion@@P8?$c_find_files_async@Vc_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component@@@@AA?AW41@KPAUs_file_reference@@PBDPAVc_synchronized_int32@@@ZV2@KPAU3@PBDPAV4@@@@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@@Z",
+      "rva": "0x84B07918",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "0?$c_async_member_function2@W4e_async_pending_bool",
+      "symbol": "??0?$c_async_member_function2@W4e_async_pending_bool@@P8c_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component@@AA?AW41@PAUs_file_reference@@PAVc_synchronized_int32@@@ZV23@PAU4@PAV5@@@QAA@P8c_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component@@AA?AW4e_async_pending_bool@@PAUs_file_reference@@PAVc_synchronized_int32@@@ZPAV12@01@Z",
+      "rva": "0x84B07970",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "$submit@_NV?$c_async_member_function2@W4e_async_pending_bool",
+      "symbol": "??$submit@_NV?$c_async_member_function2@W4e_async_pending_bool@@P8c_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component@@AA?AW41@PAUs_file_reference@@PAVc_synchronized_int32@@@ZV23@PAU4@PAV5@@@@s_async_task_functions@@SA_NABV?$c_async_member_function2@W4e_async_pending_bool@@P8c_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component@@AA?AW41@PAUs_file_reference@@PAVc_synchronized_int32@@@ZV23@PAU4@PAV5@@@JJPAV?$c_async_task@_N@@@Z",
+      "rva": "0x84B07A78",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "R?$c_async_member_function4@W4e_async_completion",
+      "symbol": "??R?$c_async_member_function4@W4e_async_completion@@P8?$c_find_files_async@Vc_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component@@@@AA?AW41@KPAUs_file_reference@@PBDPAVc_synchronized_int32@@@ZV2@KPAU3@PBDPAV4@@@QAA?AW4e_async_completion@@XZ",
+      "rva": "0x84B07BA8",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "$async_task_add_ex@U?$s_async_callback_context@W4e_async_completion",
+      "symbol": "??$async_task_add_ex@U?$s_async_callback_context@W4e_async_completion@@V?$c_async_member_function4@W4e_async_completion@@P8?$c_find_files_async@Vc_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component@@@@AA?AW41@KPAUs_file_reference@@PBDPAVc_synchronized_int32@@@ZV2@KPAU3@PBDPAV4@@@@@@@YA?AUs_async_task_id@@JPBU?$s_async_callback_context@W4e_async_completion@@V?$c_async_member_function4@W4e_async_completion@@P8?$c_find_files_async@Vc_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component@@@@AA?AW41@KPAUs_file_reference@@PBDPAVc_synchronized_int32@@@ZV2@KPAU3@PBDPAV4@@@@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@W4e_async_block_if_full@@@Z",
+      "rva": "0x84B07C00",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "callback@?$s_async_callback_context@_NV?$c_async_member_function2@W4e_async_pending_bool",
+      "symbol": "?callback@?$s_async_callback_context@_NV?$c_async_member_function2@W4e_async_pending_bool@@P8c_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component@@AA?AW41@PAUs_file_reference@@PAVc_synchronized_int32@@@ZV23@PAU4@PAV5@@@@@SA?AW4e_async_completion@@PAX@Z",
+      "rva": "0x84B07C68",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "0?$s_async_callback_context@_NV?$c_async_member_function2@W4e_async_pending_bool",
+      "symbol": "??0?$s_async_callback_context@_NV?$c_async_member_function2@W4e_async_pending_bool@@P8c_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component@@AA?AW41@PAUs_file_reference@@PAVc_synchronized_int32@@@ZV23@PAU4@PAV5@@@@@QAA@PAV?$c_async_task@_N@@ABV?$c_async_member_function2@W4e_async_pending_bool@@P8c_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component@@AA?AW41@PAUs_file_reference@@PAVc_synchronized_int32@@@ZV23@PAU4@PAV5@@@@Z",
+      "rva": "0x84B07CD8",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "$async_task_add@U?$s_async_callback_context@_NV?$c_async_member_function2@W4e_async_pending_bool",
+      "symbol": "??$async_task_add@U?$s_async_callback_context@_NV?$c_async_member_function2@W4e_async_pending_bool@@P8c_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component@@AA?AW41@PAUs_file_reference@@PAVc_synchronized_int32@@@ZV23@PAU4@PAV5@@@@@@@YA?AUs_async_task_id@@JPBU?$s_async_callback_context@_NV?$c_async_member_function2@W4e_async_pending_bool@@P8c_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component@@AA?AW41@PAUs_file_reference@@PAVc_synchronized_int32@@@ZV23@PAU4@PAV5@@@@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@@Z",
+      "rva": "0x84B07D50",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "R?$c_async_member_function2@W4e_async_pending_bool",
+      "symbol": "??R?$c_async_member_function2@W4e_async_pending_bool@@P8c_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component@@AA?AW41@PAUs_file_reference@@PAVc_synchronized_int32@@@ZV23@PAU4@PAV5@@@QAA?AW4e_async_pending_bool@@XZ",
+      "rva": "0x84B07DA8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "$async_task_add_ex@U?$s_async_callback_context@_NV?$c_async_member_function2@W4e_async_pending_bool",
+      "symbol": "??$async_task_add_ex@U?$s_async_callback_context@_NV?$c_async_member_function2@W4e_async_pending_bool@@P8c_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component@@AA?AW41@PAUs_file_reference@@PAVc_synchronized_int32@@@ZV23@PAU4@PAV5@@@@@@@YA?AUs_async_task_id@@JPBU?$s_async_callback_context@_NV?$c_async_member_function2@W4e_async_pending_bool@@P8c_enumerate_mvar_file_async@c_multiplayer_map_variant_data_component@@AA?AW41@PAUs_file_reference@@PAVc_synchronized_int32@@@ZV23@PAU4@PAV5@@@@@JP6A?AW4e_async_completion@@PAX@ZPAVc_async_completion_flag@@W4e_async_block_if_full@@@Z",
+      "rva": "0x84B07DF0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "_9c_multiplayer_map_variant_data_component",
+      "symbol": "??_9c_multiplayer_map_variant_data_component@@$BFA@AA",
+      "rva": "0x84B07E58",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "_P_9c_multiplayer_map_variant_data_component",
+      "symbol": "??_P_9c_multiplayer_map_variant_data_component@@$BEM@AA",
+      "rva": "0x84B07E68",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "_9c_multiplayer_map_variant_data_component",
+      "symbol": "??_9c_multiplayer_map_variant_data_component@@$BFE@AA",
+      "rva": "0x84B07E78",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_multiplayer_map_variant_data_component",
+      "symbol": "??$cui_component_create@Vc_multiplayer_map_variant_data_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84B07E88",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x850A68E0",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x850A6980",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x850A69B0",
+      "size_bytes": 480,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x850A6B90",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x850A6BA8",
+      "size_bytes": 896,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x850A6F28",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x850A7058",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x850A7070",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x850A70E0",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_component_description@Vc_multiplayer_map_variant_data_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_component_description@Vc_multiplayer_map_variant_data_component@@@@0Us_cui_component_description@@B@@YAXXZ",
+      "rva": "0x850A71A8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_multiplayer_map_variant_data_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_multiplayer_map_variant_data_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x850A7230",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_data_component.cpp"
+    }
+  ]
+}

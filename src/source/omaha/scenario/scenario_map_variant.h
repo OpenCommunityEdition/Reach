@@ -294,3 +294,5 @@ extern char const * const k_shipping_map_variants_directory;
 extern char const * const k_shipping_map_variants_search_spec;
 
 #endif // __SCENARIO_MAP_VARIANT_H__
+
+extern char const * const k_shipping_map_variants_extension;

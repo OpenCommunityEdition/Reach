@@ -28,6 +28,7 @@ public:
     static bool get_force_smaller_screenshot_tiles(void);
     static void set_force_smaller_screenshot_tiles(bool force_smaller_tiles);
     static bool get_skinning_constants_owned(void) { return m_skinning_constants_owned; }
+    static void set_skinning_constants_owned(bool owned);
 
 private:
     static unsigned long m_frame_index;

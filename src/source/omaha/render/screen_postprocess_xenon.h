@@ -38,6 +38,18 @@ public:
         float scale_a,
         real_rectangle2d const * bounds);
     static void paint(long explicit_shader, e_surface target, long color, real_rectangle2d const * bounds);
+    static void blit(
+        long explicit_shader_index,
+        e_surface source_surface,
+        e_surface destination_surface,
+        e_sampler_filter_mode filter_mode,
+        e_sampler_address_mode address_mode,
+        float scale_r,
+        float scale_g,
+        float scale_b,
+        float scale_a,
+        real_rectangle2d const * source_bounds,
+        real_rectangle2d const * destination_bounds);
     static void blur_surface_explicit(
         float horizontal_blur_size,
         float vertical_blur_size,

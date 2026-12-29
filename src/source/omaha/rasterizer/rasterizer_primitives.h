@@ -101,6 +101,7 @@ public:
     static void prepare_for_tag_reload(void);
     static D3DDevice * get_device(void);
     static bool get_is_widescreen(void);
+    static bool end_albedo(short_rectangle2d const * bounds, bool clear_stencil, bool & out_result);
     static e_platform get_runtime_platform(void);
     static bool end_frame(void);
     static void wait_for_gpu_idle(void);

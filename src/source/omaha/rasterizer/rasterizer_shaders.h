@@ -28,6 +28,7 @@ enum e_vertex_type;
 enum e_gpr_allocation
 {
     _gpr_allocation_default = 0,
+    _gpr_allocation_static_lighting = 2,
     _gpr_allocation_screen_fog = 9,
 };
 struct s_gpr_allocation;

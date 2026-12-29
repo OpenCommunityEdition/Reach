@@ -101,6 +101,8 @@ public:
     static c_render_method const *get(long tag_index);
     static bool get_is_transparent(long tag_index);
     static long get_culling_mode(long tag_index);
+    static bool get_is_transparent_for_rendering(long tag_index);
+    static bool get_is_decal(long tag_index);
     s_render_method_postprocess_definition *get_postprocess_definition();
     s_render_method_postprocess_definition const *get_postprocess_definition() const;
     s_render_method_option_parameter const *get_default_parameter(char const *category, char const *name) const;

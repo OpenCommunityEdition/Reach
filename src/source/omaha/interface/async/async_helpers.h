@@ -630,6 +630,41 @@ c_async_member_function3<t_result, t_result (t_object::*)(t_param0, t_param1, t_
         arg2);
 }
 
+template<typename t_class, typename t_arg0, typename t_arg1, typename t_arg2>
+struct s_async_indirect_function3
+{
+    s_async_indirect_function3(t_class * in_function) :
+        function(in_function)
+    {
+#pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+#undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/async/async_helpers.h"
+        assert_tag_debug_untracked_jul_11_2011(977, function);
+#pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+    }
+
+    enum e_async_pending_bool operator()(t_arg0 arg0, t_arg1 arg1, t_arg2 arg2)
+    {
+        return (*function)(arg0, arg1, arg2);
+    }
+
+    t_class * function;
+};
+
+template<typename t_class, typename t_arg0, typename t_arg1, typename t_arg2>
+c_async_function3<enum e_async_pending_bool, s_async_indirect_function3<t_class, t_arg0, t_arg1, t_arg2>, t_arg0, t_arg1, t_arg2> async_function_make(
+    t_class * object,
+    t_arg0 arg0,
+    t_arg1 arg1,
+    t_arg2 arg2)
+{
+    return c_async_function3<enum e_async_pending_bool, s_async_indirect_function3<t_class, t_arg0, t_arg1, t_arg2>, t_arg0, t_arg1, t_arg2>(
+        s_async_indirect_function3<t_class, t_arg0, t_arg1, t_arg2>(object),
+        arg0,
+        arg1,
+        arg2);
+}
+
 inline void c_async_task_base::set_priority(long priority)
 {
     async_task_change_priority(m_task_id, priority);

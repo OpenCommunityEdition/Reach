@@ -48,6 +48,12 @@ unsigned long c_aligned_stored_buffered_file_writer<k_buffer_size_val>::get_posi
 }
 
 template<long k_buffer_size_val>
+bool c_aligned_stored_buffered_file_writer<k_buffer_size_val>::set_position(unsigned long position)
+{
+    return m_writer.set_position(position);
+}
+
+template<long k_buffer_size_val>
 c_aligned_stored_buffered_file_writer<k_buffer_size_val>::c_aligned_stored_buffered_file_writer(void)
 {
 }

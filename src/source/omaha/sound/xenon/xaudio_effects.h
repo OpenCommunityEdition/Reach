@@ -443,4 +443,14 @@ inline float XAudioVolumeToDecibels(float Volume)
     return (float)(20.0 * log10((double)Volume));
 }
 
+extern "C"
+{
+    long XAudioVoice_SetVoiceOutputVolume(IXAudioVoice * pVoice, XAUDIOVOICEOUTPUTVOLUME const * pVolume);
+}
+
+inline long IXAudioVoice::SetVoiceOutputVolume(XAUDIOVOICEOUTPUTVOLUME const * pVolume)
+{
+    return XAudioVoice_SetVoiceOutputVolume(this, pVolume);
+}
+
 #endif // __XAUDIO_EFFECTS_H__

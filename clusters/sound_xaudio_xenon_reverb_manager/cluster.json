@@ -1,0 +1,154 @@
+{
+  "cluster": "sound_xaudio_xenon_reverb_manager",
+  "description": "source/omaha/sound/sound_xaudio_xenon_reverb_manager.cpp (20 functions, 3,656B .text)",
+  "tus": [
+    "src/source/omaha/sound/sound_xaudio_xenon_reverb_manager.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/sound/sound_dsp_settings_definitions.h",
+    "src/source/omaha/sound/sound_xaudio_xenon_reverb_manager.h",
+    "src/source/omaha/sound/xenon/xaudio_effects.h"
+  ],
+  "functions": [
+    {
+      "name": "initialize@c_xenon_audio_reverb_manager",
+      "symbol": "?initialize@c_xenon_audio_reverb_manager@@QAAXPAVc_xenon_audio_dsp_manager@@@Z",
+      "rva": "0x835FA8F8",
+      "size_bytes": 544,
+      "tu_file": "src/source/omaha/sound/sound_xaudio_xenon_reverb_manager.cpp"
+    },
+    {
+      "name": "dispose@c_xenon_audio_reverb_manager",
+      "symbol": "?dispose@c_xenon_audio_reverb_manager@@QAAXXZ",
+      "rva": "0x835FAB18",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/sound/sound_xaudio_xenon_reverb_manager.cpp"
+    },
+    {
+      "name": "azimuth_intersection",
+      "symbol": "?azimuth_intersection@@YAMMMMM@Z",
+      "rva": "0x835FAB78",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/sound/sound_xaudio_xenon_reverb_manager.cpp"
+    },
+    {
+      "name": "reverb_calculate_speaker_volume",
+      "symbol": "?reverb_calculate_speaker_volume@@YAMW4e_reverb_speaker@@PBUs_sound_azimuth_image@@@Z",
+      "rva": "0x835FAC18",
+      "size_bytes": 320,
+      "tu_file": "src/source/omaha/sound/sound_xaudio_xenon_reverb_manager.cpp"
+    },
+    {
+      "name": "update_reverb@c_xenon_audio_reverb_manager",
+      "symbol": "?update_reverb@c_xenon_audio_reverb_manager@@AAAXJPBUs_platform_sound_listener_reverb@@@Z",
+      "rva": "0x835FAD58",
+      "size_bytes": 840,
+      "tu_file": "src/source/omaha/sound/sound_xaudio_xenon_reverb_manager.cpp"
+    },
+    {
+      "name": "update_reverbs@c_xenon_audio_reverb_manager",
+      "symbol": "?update_reverbs@c_xenon_audio_reverb_manager@@QAAXJPBUs_platform_sound_listener_reverb@@@Z",
+      "rva": "0x835FB0A0",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/sound/sound_xaudio_xenon_reverb_manager.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@PAUIXAudioSubmixVoice",
+      "symbol": "??$?AJ@?$s_static_array@PAUIXAudioSubmixVoice@@$01@@QAAAAPAUIXAudioSubmixVoice@@J@Z",
+      "rva": "0x835FB170",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/sound/sound_xaudio_xenon_reverb_manager.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@Us_sound_reverb_settings",
+      "symbol": "??$?AJ@?$s_static_array@Us_sound_reverb_settings@@$01@@QAAAAUs_sound_reverb_settings@@J@Z",
+      "rva": "0x835FB1F8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/sound/sound_xaudio_xenon_reverb_manager.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@M$01",
+      "symbol": "??$?AJ@?$s_static_array@M$01@@QAAAAMJ@Z",
+      "rva": "0x835FB280",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/sound/sound_xaudio_xenon_reverb_manager.cpp"
+    },
+    {
+      "name": "$valid@J@?$s_static_array@PAUIXAudioSubmixVoice",
+      "symbol": "??$valid@J@?$s_static_array@PAUIXAudioSubmixVoice@@$01@@SA_NJ@Z",
+      "rva": "0x835FB308",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/sound/sound_xaudio_xenon_reverb_manager.cpp"
+    },
+    {
+      "name": "$valid@J@?$s_static_array@Us_sound_reverb_settings",
+      "symbol": "??$valid@J@?$s_static_array@Us_sound_reverb_settings@@$01@@SA_NJ@Z",
+      "rva": "0x835FB348",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/sound/sound_xaudio_xenon_reverb_manager.cpp"
+    },
+    {
+      "name": "$valid@J@?$s_static_array@M$01",
+      "symbol": "??$valid@J@?$s_static_array@M$01@@SA_NJ@Z",
+      "rva": "0x835FB388",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/sound/sound_xaudio_xenon_reverb_manager.cpp"
+    },
+    {
+      "name": "SetVoiceOutputVolume@IXAudioVoice",
+      "symbol": "?SetVoiceOutputVolume@IXAudioVoice@@QAAJPBUXAUDIOVOICEOUTPUTVOLUME@@@Z",
+      "rva": "0x835FB3C8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/sound/sound_xaudio_xenon_reverb_manager.cpp"
+    },
+    {
+      "name": "__Ek_full_circle",
+      "symbol": "??__Ek_full_circle@@YAXXZ",
+      "rva": "0x84FF08A8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/sound/sound_xaudio_xenon_reverb_manager.cpp"
+    },
+    {
+      "name": "__Ek_eighth_circle",
+      "symbol": "??__Ek_eighth_circle@@YAXXZ",
+      "rva": "0x84FF08C0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/sound/sound_xaudio_xenon_reverb_manager.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84FF08D8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/sound/sound_xaudio_xenon_reverb_manager.cpp"
+    },
+    {
+      "name": "__Ek_front_left_ranges",
+      "symbol": "??__Ek_front_left_ranges@@YAXXZ",
+      "rva": "0x84FF0918",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/sound/sound_xaudio_xenon_reverb_manager.cpp"
+    },
+    {
+      "name": "__Ek_front_right_ranges",
+      "symbol": "??__Ek_front_right_ranges@@YAXXZ",
+      "rva": "0x84FF09C8",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/sound/sound_xaudio_xenon_reverb_manager.cpp"
+    },
+    {
+      "name": "__Ek_back_left_ranges",
+      "symbol": "??__Ek_back_left_ranges@@YAXXZ",
+      "rva": "0x84FF0A78",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/sound/sound_xaudio_xenon_reverb_manager.cpp"
+    },
+    {
+      "name": "__Ek_back_right_ranges",
+      "symbol": "??__Ek_back_right_ranges@@YAXXZ",
+      "rva": "0x84FF0B28",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/sound/sound_xaudio_xenon_reverb_manager.cpp"
+    }
+  ]
+}

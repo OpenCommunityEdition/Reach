@@ -1,0 +1,425 @@
+{
+  "cluster": "pgcr_multi_player_medal_list_data_component",
+  "description": "source/interfacelib/pgcr_multi_player_medal_list_data_component.cpp (59 functions, 8,448B .text)",
+  "tus": [
+    "src/source/interfacelib/pgcr_multi_player_medal_list_data_component.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/pgcr_multi_player_medal_list_data_component.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_pgcr_multi_player_medal_list_data_component",
+      "symbol": "??0c_pgcr_multi_player_medal_list_data_component@@QAA@XZ",
+      "rva": "0x84B2F868",
+      "size_bytes": 192,
+      "tu_file": "src/source/interfacelib/pgcr_multi_player_medal_list_data_component.cpp"
+    },
+    {
+      "name": "get_element_width_units@c_pgcr_multi_player_medal_list_data_component",
+      "symbol": "?get_element_width_units@c_pgcr_multi_player_medal_list_data_component@@UBAJJ@Z",
+      "rva": "0x84B2F928",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/pgcr_multi_player_medal_list_data_component.cpp"
+    },
+    {
+      "name": "get_medal_is_commendation@c_pgcr_multi_player_medal_list_data_component",
+      "symbol": "?get_medal_is_commendation@c_pgcr_multi_player_medal_list_data_component@@QBA_NJ@Z",
+      "rva": "0x84B2F970",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/pgcr_multi_player_medal_list_data_component.cpp"
+    },
+    {
+      "name": "get_element_selectable@c_pgcr_multi_player_medal_list_data_component",
+      "symbol": "?get_element_selectable@c_pgcr_multi_player_medal_list_data_component@@UBAJJ@Z",
+      "rva": "0x84B2F9B0",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/pgcr_multi_player_medal_list_data_component.cpp"
+    },
+    {
+      "name": "merged_84B2F9C0",
+      "symbol": "merged_84B2F9C0",
+      "rva": "0x84B2F9C0",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/pgcr_multi_player_medal_list_data_component.cpp"
+    },
+    {
+      "name": "0?$s_static_array@V?$c_static_wchar_string@$0EAA",
+      "symbol": "??0?$s_static_array@V?$c_static_wchar_string@$0EAA@@@$0BAA@@@QAA@XZ",
+      "rva": "0x84B2FA08",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/pgcr_multi_player_medal_list_data_component.cpp"
+    },
+    {
+      "name": "1c_pgcr_multi_player_medal_list_data_component",
+      "symbol": "??1c_pgcr_multi_player_medal_list_data_component@@UAA@XZ",
+      "rva": "0x84B2FA48",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/pgcr_multi_player_medal_list_data_component.cpp"
+    },
+    {
+      "name": "do_update@c_pgcr_multi_player_medal_list_data_component",
+      "symbol": "?do_update@c_pgcr_multi_player_medal_list_data_component@@MAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x84B2FA70",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/pgcr_multi_player_medal_list_data_component.cpp"
+    },
+    {
+      "name": "update_items@c_pgcr_multi_player_medal_list_data_component",
+      "symbol": "?update_items@c_pgcr_multi_player_medal_list_data_component@@AAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x84B2FAC0",
+      "size_bytes": 168,
+      "tu_file": "src/source/interfacelib/pgcr_multi_player_medal_list_data_component.cpp"
+    },
+    {
+      "name": "clear_items@c_pgcr_multi_player_medal_list_data_component",
+      "symbol": "?clear_items@c_pgcr_multi_player_medal_list_data_component@@AAAXXZ",
+      "rva": "0x84B2FB68",
+      "size_bytes": 32,
+      "tu_file": "src/source/interfacelib/pgcr_multi_player_medal_list_data_component.cpp"
+    },
+    {
+      "name": "get_game_results",
+      "symbol": "?get_game_results@@YAPBVc_game_results@@XZ",
+      "rva": "0x84B2FB88",
+      "size_bytes": 32,
+      "tu_file": "src/source/interfacelib/pgcr_multi_player_medal_list_data_component.cpp"
+    },
+    {
+      "name": "player_index_from_identifier",
+      "symbol": "?player_index_from_identifier@@YAFPBVc_game_results@@PBUs_player_identifier@@@Z",
+      "rva": "0x84B2FBA8",
+      "size_bytes": 184,
+      "tu_file": "src/source/interfacelib/pgcr_multi_player_medal_list_data_component.cpp"
+    },
+    {
+      "name": "add_player_commendations@c_pgcr_multi_player_medal_list_data_component",
+      "symbol": "?add_player_commendations@c_pgcr_multi_player_medal_list_data_component@@AAAXJPBVc_game_results@@@Z",
+      "rva": "0x84B2FC60",
+      "size_bytes": 920,
+      "tu_file": "src/source/interfacelib/pgcr_multi_player_medal_list_data_component.cpp"
+    },
+    {
+      "name": "add_player_medals@c_pgcr_multi_player_medal_list_data_component",
+      "symbol": "?add_player_medals@c_pgcr_multi_player_medal_list_data_component@@AAAXJPBVc_game_results@@@Z",
+      "rva": "0x84B2FFF8",
+      "size_bytes": 592,
+      "tu_file": "src/source/interfacelib/pgcr_multi_player_medal_list_data_component.cpp"
+    },
+    {
+      "name": "get_player_identifier@c_pgcr_multi_player_medal_list_data_component",
+      "symbol": "?get_player_identifier@c_pgcr_multi_player_medal_list_data_component@@QBA?AUs_player_identifier@@XZ",
+      "rva": "0x84B30248",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/pgcr_multi_player_medal_list_data_component.cpp"
+    },
+    {
+      "name": "set_player_identifier@c_pgcr_multi_player_medal_list_data_component",
+      "symbol": "?set_player_identifier@c_pgcr_multi_player_medal_list_data_component@@QAAXABUs_player_identifier@@@Z",
+      "rva": "0x84B30270",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/pgcr_multi_player_medal_list_data_component.cpp"
+    },
+    {
+      "name": "get_medal_type@c_pgcr_multi_player_medal_list_data_component",
+      "symbol": "?get_medal_type@c_pgcr_multi_player_medal_list_data_component@@QBA?AV?$c_enum@W4e_pgcr_award_type@c_pgcr_campaign_data_component@@E$0A@$01Us_default_enum_string_resolver@@@@J@Z",
+      "rva": "0x84B302B0",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/pgcr_multi_player_medal_list_data_component.cpp"
+    },
+    {
+      "name": "get_medal_name@c_pgcr_multi_player_medal_list_data_component",
+      "symbol": "?get_medal_name@c_pgcr_multi_player_medal_list_data_component@@QBA?AVc_cui_string_id@@J@Z",
+      "rva": "0x84B30338",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/pgcr_multi_player_medal_list_data_component.cpp"
+    },
+    {
+      "name": "get_medal_description@c_pgcr_multi_player_medal_list_data_component",
+      "symbol": "?get_medal_description@c_pgcr_multi_player_medal_list_data_component@@QBA?AVc_cui_string_id@@J@Z",
+      "rva": "0x84B303C0",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/pgcr_multi_player_medal_list_data_component.cpp"
+    },
+    {
+      "name": "get_medal_awarded_count@c_pgcr_multi_player_medal_list_data_component",
+      "symbol": "?get_medal_awarded_count@c_pgcr_multi_player_medal_list_data_component@@QBAJJ@Z",
+      "rva": "0x84B30448",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/pgcr_multi_player_medal_list_data_component.cpp"
+    },
+    {
+      "name": "get_medal_commendation_level@c_pgcr_multi_player_medal_list_data_component",
+      "symbol": "?get_medal_commendation_level@c_pgcr_multi_player_medal_list_data_component@@QBA?AV?$c_enum@W4e_commendation_progression_level@@D$0?0$06Us_default_enum_string_resolver@@@@J@Z",
+      "rva": "0x84B304B0",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/pgcr_multi_player_medal_list_data_component.cpp"
+    },
+    {
+      "name": "get_medal_commendation_medal_sprite_index@c_pgcr_multi_player_medal_list_data_component",
+      "symbol": "?get_medal_commendation_medal_sprite_index@c_pgcr_multi_player_medal_list_data_component@@QBAFJ@Z",
+      "rva": "0x84B30538",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/pgcr_multi_player_medal_list_data_component.cpp"
+    },
+    {
+      "name": "get_medal_commendation_game_type_sprite_index@c_pgcr_multi_player_medal_list_data_component",
+      "symbol": "?get_medal_commendation_game_type_sprite_index@c_pgcr_multi_player_medal_list_data_component@@QBAFJ@Z",
+      "rva": "0x84B305A0",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/pgcr_multi_player_medal_list_data_component.cpp"
+    },
+    {
+      "name": "get_count@?$s_static_array@Us_pgcr_player_commendation_or_medal@c_pgcr_campaign_data_component",
+      "symbol": "?get_count@?$s_static_array@Us_pgcr_player_commendation_or_medal@c_pgcr_campaign_data_component@@$0BAA@@@SAJXZ",
+      "rva": "0x84B30608",
+      "size_bytes": 8,
+      "tu_file": "src/source/interfacelib/pgcr_multi_player_medal_list_data_component.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_pgcr_multi_player_medal_list_data_component",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_pgcr_multi_player_medal_list_data_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84B30610",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/pgcr_multi_player_medal_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_pgcr_multi_player_medal_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_pgcr_multi_player_medal_list_data_component@@Us_player_identifier@@$1?get_player_identifier@1@QBA?AU2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B30620",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/pgcr_multi_player_medal_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_const_reference@Vc_pgcr_multi_player_medal_list_data_component",
+      "symbol": "??$cui_set_scalar_property_by_const_reference@Vc_pgcr_multi_player_medal_list_data_component@@Us_player_identifier@@$1?set_player_identifier@1@QAAXABU2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B30670",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/pgcr_multi_player_medal_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_pgcr_multi_player_medal_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_pgcr_multi_player_medal_list_data_component@@J$1?get_medal_count@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B306D8",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/pgcr_multi_player_medal_list_data_component.cpp"
+    },
+    {
+      "name": "get_medal_count@c_pgcr_multi_player_medal_list_data_component",
+      "symbol": "?get_medal_count@c_pgcr_multi_player_medal_list_data_component@@QBAJXZ",
+      "rva": "0x84B30720",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/pgcr_multi_player_medal_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_object_component_get_property_element_count@Vc_pgcr_multi_player_medal_list_data_component",
+      "symbol": "??$cui_object_component_get_property_element_count@Vc_pgcr_multi_player_medal_list_data_component@@$1?get_medal_count@1@QBAJXZ@@YAJPBX@Z",
+      "rva": "0x84B30738",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/pgcr_multi_player_medal_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_pgcr_multi_player_medal_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_pgcr_multi_player_medal_list_data_component@@V?$c_enum@W4e_pgcr_award_type@c_pgcr_campaign_data_component@@E$0A@$01Us_default_enum_string_resolver@@@@$1?get_medal_count@1@QBAJXZ$1?get_medal_type@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B30768",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/pgcr_multi_player_medal_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_pgcr_multi_player_medal_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_pgcr_multi_player_medal_list_data_component@@_N$1?get_medal_count@1@QBAJXZ$1?get_medal_is_commendation@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B307F0",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/pgcr_multi_player_medal_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_pgcr_multi_player_medal_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_pgcr_multi_player_medal_list_data_component@@_N$1?get_medal_count@1@QBAJXZ$1?get_medal_is_medal@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B30878",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/pgcr_multi_player_medal_list_data_component.cpp"
+    },
+    {
+      "name": "get_medal_is_medal@c_pgcr_multi_player_medal_list_data_component",
+      "symbol": "?get_medal_is_medal@c_pgcr_multi_player_medal_list_data_component@@QBA_NJ@Z",
+      "rva": "0x84B30900",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/pgcr_multi_player_medal_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_pgcr_multi_player_medal_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_pgcr_multi_player_medal_list_data_component@@Vc_cui_string_id@@$1?get_medal_count@1@QBAJXZ$1?get_medal_name@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B30940",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/pgcr_multi_player_medal_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_pgcr_multi_player_medal_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_pgcr_multi_player_medal_list_data_component@@Vc_cui_string_id@@$1?get_medal_count@1@QBAJXZ$1?get_medal_description@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B309C8",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/pgcr_multi_player_medal_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_pgcr_multi_player_medal_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_pgcr_multi_player_medal_list_data_component@@J$1?get_medal_count@1@QBAJXZ$1?get_medal_awarded_count@1@QBAJJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B30A50",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/pgcr_multi_player_medal_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_pgcr_multi_player_medal_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_pgcr_multi_player_medal_list_data_component@@V?$c_enum@W4e_commendation_progression_level@@D$0?0$06Us_default_enum_string_resolver@@@@$1?get_medal_count@1@QBAJXZ$1?get_medal_commendation_level@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B30AD8",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/pgcr_multi_player_medal_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_pgcr_multi_player_medal_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_pgcr_multi_player_medal_list_data_component@@F$1?get_medal_count@1@QBAJXZ$1?get_medal_commendation_medal_sprite_index@1@QBAFJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B30B60",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/pgcr_multi_player_medal_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_pgcr_multi_player_medal_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_pgcr_multi_player_medal_list_data_component@@F$1?get_medal_count@1@QBAJXZ$1?get_medal_commendation_game_type_sprite_index@1@QBAFJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B30BE8",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/pgcr_multi_player_medal_list_data_component.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@Us_pgcr_player_commendation_or_medal@c_pgcr_campaign_data_component",
+      "symbol": "??$?AJ@?$s_static_array@Us_pgcr_player_commendation_or_medal@c_pgcr_campaign_data_component@@$0BAA@@@QAAAAUs_pgcr_player_commendation_or_medal@c_pgcr_campaign_data_component@@J@Z",
+      "rva": "0x84B30C70",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/pgcr_multi_player_medal_list_data_component.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@Us_pgcr_player_commendation_or_medal@c_pgcr_campaign_data_component",
+      "symbol": "??$?AJ@?$s_static_array@Us_pgcr_player_commendation_or_medal@c_pgcr_campaign_data_component@@$0BAA@@@QBAABUs_pgcr_player_commendation_or_medal@c_pgcr_campaign_data_component@@J@Z",
+      "rva": "0x84B30CF8",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/pgcr_multi_player_medal_list_data_component.cpp"
+    },
+    {
+      "name": "$valid@J@?$s_static_array@Us_pgcr_player_commendation_or_medal@c_pgcr_campaign_data_component",
+      "symbol": "??$valid@J@?$s_static_array@Us_pgcr_player_commendation_or_medal@c_pgcr_campaign_data_component@@$0BAA@@@SA_NJ@Z",
+      "rva": "0x84B30D80",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/pgcr_multi_player_medal_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_pgcr_multi_player_medal_list_data_component",
+      "symbol": "??$cui_component_create@Vc_pgcr_multi_player_medal_list_data_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84B30DC0",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/pgcr_multi_player_medal_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_component_clone@Vc_pgcr_multi_player_medal_list_data_component",
+      "symbol": "??$cui_component_clone@Vc_pgcr_multi_player_medal_list_data_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84B30E28",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/pgcr_multi_player_medal_list_data_component.cpp"
+    },
+    {
+      "name": "0c_pgcr_multi_player_medal_list_data_component",
+      "symbol": "??0c_pgcr_multi_player_medal_list_data_component@@QAA@ABV0@@Z",
+      "rva": "0x84B30E98",
+      "size_bytes": 224,
+      "tu_file": "src/source/interfacelib/pgcr_multi_player_medal_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x850B5FC8",
+      "size_bytes": 160,
+      "tu_file": "src/source/interfacelib/pgcr_multi_player_medal_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x850B6068",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/pgcr_multi_player_medal_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x850B6098",
+      "size_bytes": 480,
+      "tu_file": "src/source/interfacelib/pgcr_multi_player_medal_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x850B6278",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/pgcr_multi_player_medal_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x850B6290",
+      "size_bytes": 896,
+      "tu_file": "src/source/interfacelib/pgcr_multi_player_medal_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x850B6610",
+      "size_bytes": 304,
+      "tu_file": "src/source/interfacelib/pgcr_multi_player_medal_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x850B6740",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/pgcr_multi_player_medal_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x850B6758",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/pgcr_multi_player_medal_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x850B67C8",
+      "size_bytes": 200,
+      "tu_file": "src/source/interfacelib/pgcr_multi_player_medal_list_data_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_component_description@Vc_pgcr_multi_player_medal_list_data_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_component_description@Vc_pgcr_multi_player_medal_list_data_component@@@@0Us_cui_component_description@@B@@YAXXZ",
+      "rva": "0x850B6890",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/pgcr_multi_player_medal_list_data_component.cpp"
+    },
+    {
+      "name": "__Eg_pgcr_award_type_enum_table",
+      "symbol": "??__Eg_pgcr_award_type_enum_table@@YAXXZ",
+      "rva": "0x850B6918",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/pgcr_multi_player_medal_list_data_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_pgcr_multi_player_medal_list_data_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_pgcr_multi_player_medal_list_data_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x850B6958",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/pgcr_multi_player_medal_list_data_component.cpp"
+    },
+    {
+      "name": "__Fg_pgcr_award_type_enum_table",
+      "symbol": "??__Fg_pgcr_award_type_enum_table@@YAXXZ",
+      "rva": "0x85182208",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/pgcr_multi_player_medal_list_data_component.cpp"
+    }
+  ]
+}

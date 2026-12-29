@@ -23,6 +23,22 @@ enum e_sound_equalizer_band_type
 
 /* ---------- definitions */
 
+struct s_sound_reverb_settings
+{
+    real_decibel room_intensity; // 0x0
+    real_decibel room_intensity_hf; // 0x4
+    float room_rolloff; // 0x8
+    float decay_time; // 0xC
+    float decay_hf_ratio; // 0x10
+    real_decibel reflections_intensity; // 0x14
+    float reflections_delay; // 0x18
+    real_decibel reverb_intensity; // 0x1C
+    float reverb_delay; // 0x20
+    float diffusion; // 0x24
+    float density; // 0x28
+    float hf_reference; // 0x2C
+};
+
 struct s_sound_lowpass_settings
 {
     float cutoff_frequency; // 0x0

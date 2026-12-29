@@ -34,6 +34,15 @@ enum e_surface
     _surface_screen_fog_lut = 86,
     _surface_window_31 = 31,
     _surface_window_32 = 32,
+    _surface_screenshot_composite_8bit = 20,
+    _surface_screenshot_display = 21,
+    _surface_screenshot_depth = 23,
+    _surface_display_pre_gamma = 25,
+    _surface_screenshot_composite_16i = 28,
+    _surface_screenshot_composite_16f = 41,
+    _surface_aux_bloom = 42,
+    _surface_aux_small = 43,
+    _surface_depth_of_field_blur = 56,
 };
 
 /* ---------- definitions */

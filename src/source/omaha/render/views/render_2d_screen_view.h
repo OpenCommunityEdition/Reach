@@ -24,6 +24,7 @@ public:
 
     void setup_camera(s_observer_result const * observer, e_surface render_surface);
     void render(void);
+    void set_is_screenshot(bool is_screenshot);
 
 private:
     bool m_is_screenshot;      // 0x0

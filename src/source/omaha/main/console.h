@@ -43,6 +43,7 @@ extern bool debugging_system_has_focus(void);
 
 extern void status_line_draw(void);
 extern void console_close(void);
+extern void console_clear(void);
 extern void output_message(char const * format, ...);
 
 /* ---------- globals */

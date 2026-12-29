@@ -13,6 +13,7 @@ enum e_sampler_address_mode
 
     _sampler_address_wrap = 0,
     _sampler_address_clamp = 1,
+    _sampler_address_border = 3,
 };
 
 enum e_sampler_filter_mode
@@ -32,6 +33,8 @@ public:
     static void set_sampler_filter_mode(long sampler_index, e_sampler_filter_mode mode);
     static void set_sampler_texture(long sampler_index, c_rasterizer_texture_ref texture);
     static void clear_sampler_textures(unsigned long mask);
+    static void set_sampler_texture_direct(long sampler_index, struct D3DTexture * texture);
+    static void force_clear_sampler_textures(unsigned long mask);
 
     static int g_alpha_test_reference;
     static long x_last_sampler_textures[26];

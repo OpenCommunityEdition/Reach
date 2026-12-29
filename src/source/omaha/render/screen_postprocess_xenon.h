@@ -13,6 +13,11 @@
 
 union real_rectangle2d;
 struct D3DSurface;
+struct s_observer_depth_of_field;
+class c_camera_fx_values;
+union short_rectangle2d;
+union vector4d;
+enum e_splitscreen_res;
 class c_rasterizer_texture_ref;
 
 class c_screen_postprocess
@@ -25,6 +30,37 @@ public:
 
     static void accept_edited_settings(void);
     static s_settings x_editable_settings;
+    static s_settings const *const x_settings;
+    static void restore_surface_to_EDRAM(e_surface surface, long explicit_shader_index);
+    static void apply_binary_op_ex(
+        long explicit_shader_index,
+        e_surface source_surface_0,
+        e_surface source_surface_1,
+        e_surface destination_surface,
+        e_sampler_filter_mode filter_mode,
+        e_sampler_address_mode address_mode,
+        float scale_r,
+        float scale_g,
+        float scale_b,
+        float scale_a,
+        real_rectangle2d const * bounds);
+    static void gaussian_blur_arbitrary(e_surface source_surface, e_surface destination_surface, float horizontal_blur_size, float vertical_blur_size);
+    static bool postprocess_final_composite(
+        long explicit_shader_index,
+        e_surface destination_surface,
+        e_surface bloom_surface,
+        float exposure_scale,
+        bool tone_curve,
+        bool gamma_correct,
+        bool depth_of_field,
+        float z_near,
+        float z_far,
+        float dof_near,
+        float dof_far,
+        short_rectangle2d const * bounds,
+        vector4d * tile_transform,
+        s_observer_depth_of_field const * dof_settings);
+    static e_surface postprocess_bloom_buffer(e_surface source_surface, c_camera_fx_values & camera_fx_values, e_splitscreen_res splitscreen_res);
     static void setup_rasterizer_for_postprocess(bool use_z_buffer);
     static void copy(
         long explicit_shader_index,
@@ -64,6 +100,8 @@ private:
 };
 
 /* ---------- prototypes */
+
+extern e_surface get_splitscreen_res_surface(e_surface surface, e_splitscreen_res splitscreen_res);
 
 /* ---------- globals */
 

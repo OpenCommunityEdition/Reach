@@ -36,6 +36,8 @@ class c_game_results;
 /* ---------- prototypes */
 
 extern void network_banhammer_update_for_new_map(void);
+extern void network_banhammer_notify_controller_upload_failure(enum e_controller_index controller_index, enum e_network_banhammer_upload_failure_type failure_type);
+extern void network_banhammer_set_machine_locality(s_machine_locality const * machine_locality);
 
 extern s_machine_locality const * network_banhammer_get_machine_locality(void);
 

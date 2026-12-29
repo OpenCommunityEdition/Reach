@@ -222,6 +222,22 @@ public:
     void start(void);
     long finish(void);
 
+    template<typename t_chunk>
+    t_chunk * add_chunk(void)
+    {
+        long bytes_remaining;
+        t_chunk * result = NULL;
+        bytes_remaining = m_buffer_bytes - m_current_buffer_byte;
+        long chunk_size = sizeof(t_chunk);
+        long eof_size = sizeof(s_blf_chunk_end_of_file);
+        assert_decomp(m_current_buffer_byte != 0, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\networking/tools/network_blf.h", 318);
+        if (bytes_remaining - chunk_size >= eof_size)
+        {
+            result = add_chunk_internal<t_chunk>();
+        }
+        return result;
+    }
+
 private:
     template<typename t_chunk>
     t_chunk * add_chunk_internal(void)

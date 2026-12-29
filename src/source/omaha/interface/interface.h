@@ -7,6 +7,12 @@
 enum e_text_style
 {
     _text_style_none = -1,
+    _text_style_plain = -1,
+    _text_style_bold = 0,
+    _text_style_italic,
+    _text_style_condense,
+    _text_style_underline,
+    k_text_style_count,
 };
 
 extern void interface_initialize(void);

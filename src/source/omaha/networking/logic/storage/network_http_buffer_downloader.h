@@ -60,6 +60,7 @@ public:
     virtual ~c_http_buffer_downloader(void);
     void set_download_buffer(char * buffer, long buffer_length);
     bool set_url(c_downloader_url const * url);
+    void set_http_post_source(class c_http_post_source const * post_source);
     e_download_status get_download_status(void) const;
     c_downloader_url const * get_url(void) const;
     void reset(void);

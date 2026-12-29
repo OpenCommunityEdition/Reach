@@ -6,6 +6,7 @@
 
 #include "foundation\baselib\datatypes\static_string.h"
 #include "omaha\game\player_rewards\internal\player_reward_persistence.h"
+#include "omaha\networking\logic\storage\network_http_buffer_downloader.h"
 
 /* ---------- constants */
 
@@ -80,6 +81,99 @@ extern void lsp_sync_completed_callback(
     s_lsp_download_reward_state const * downloaded_state);
 
 /* ---------- globals */
+
+enum e_reward_lsp_sync_stage
+{
+    _reward_lsp_sync_stage_none = 0,
+    _reward_lsp_sync_stage_begin_transfer = 1,
+    _reward_lsp_sync_stage_waiting_for_response = 2,
+    _reward_lsp_sync_stage_waiting_to_retry = 3,
+    k_reward_lsp_sync_stage_count = 4
+};
+
+enum
+{
+    k_upload_blf_buffer_size = 2137
+};
+
+#pragma pack(push, 1)
+
+struct s_reward_persistence_upload_to_lsp_blf_chunk
+{
+    enum
+    {
+        k_chunk_type = 'rpul',
+        k_version_major = 3,
+        k_version_minor = 1
+    };
+
+    s_reward_persistence_upload_to_lsp_blf_chunk(void);
+
+    s_blf_header header; // 0x0
+    s_lsp_upload_reward_state upload_reward_state; // 0xC
+}; // 0x784
+
+struct s_blf_chunk_local_address
+{
+    enum
+    {
+        k_chunk_type = 'loca',
+        k_version_major = 1,
+        k_version_minor = 1
+    };
+
+    s_blf_chunk_local_address(void);
+
+    s_blf_header header; // 0x0
+    s_transport_secure_address address; // 0xC
+}; // 0x30
+
+#pragma pack(pop)
+
+class c_controller_retry_state
+{
+public:
+    void reset(void);
+    void notify_start_attempt(void);
+    void notify_success(void);
+    void notify_failure(void);
+    float get_current_timeout_seconds(void) const;
+    float get_retry_wait_duration_seconds(void) const;
+    long get_failure_duration_milliseconds(void) const;
+
+private:
+    static float const k_lsp_failure_retry_seconds_min;
+    static float const k_lsp_failure_retry_seconds_max;
+    static float const k_lsp_failure_retry_seconds_growth_multiplier_on_failure;
+
+    float m_retry_wait_duration_seconds; // 0x0
+    long m_failure_count; // 0x4
+    unsigned long m_first_attempt_timestamp; // 0x8
+}; // 0xC
+
+struct s_reward_lsp_sync_state
+{
+    c_enum<e_reward_lsp_sync_stage, char, _reward_lsp_sync_stage_none, k_reward_lsp_sync_stage_count> stage; // 0x0000
+    unsigned char m_reserved_0001[7];
+    __int64 transfer_start_time; // 0x0008
+    unsigned char upload_blf_buffer[k_upload_blf_buffer_size]; // 0x0010
+    unsigned char m_reserved_0869[3];
+    long upload_blf_size; // 0x086C
+    unsigned char m_reserved_0870[1244];
+    c_http_stored_buffer_downloader<k_upload_blf_buffer_size> downloader; // 0x0D4C
+    __int64 retry_start_time; // 0x1C38
+}; // 0x1C40
+
+struct s_reward_persistence_lsp_globals
+{
+    bool initialized; // 0x0000
+    c_flags<e_controller_index, unsigned char, k_number_of_controllers> reward_state_sync_in_progress_mask; // 0x0001
+    unsigned char m_reserved_0002[6];
+    s_static_array<s_reward_lsp_sync_state, k_number_of_controllers> controller_sync_states; // 0x0008
+    s_static_array<c_controller_retry_state, k_number_of_controllers> controller_retry_states; // 0x7108
+    reward_persistence_lsp_sync_completed_callback sync_completed_callback; // 0x7138
+    reward_persistence_lsp_sync_failing_callback sync_failing_callback; // 0x713C
+}; // 0x7140
 
 /* ---------- public code */
 

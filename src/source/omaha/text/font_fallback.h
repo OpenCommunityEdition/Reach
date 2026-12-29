@@ -53,6 +53,8 @@ struct s_font_header
 
 /* ---------- prototypes */
 
+extern long font_get_line_height(s_font_header const * header);
+extern short font_get_kerning_pair_offset(s_font_header const * header, unsigned long first_character, unsigned long second_character);
 extern void font_header_byteswap(s_font_header * header);
 extern void font_kerning_pairs_byteswap(s_kerning_pair * kerning_pairs, long kerning_pair_count);
 extern bool font_header_validate(s_font_header const * header);

@@ -1,0 +1,610 @@
+{
+  "cluster": "draw_string",
+  "description": "source/omaha/text/draw_string.cpp (85 functions, 25,808B .text)",
+  "tus": [
+    "src/source/omaha/text/draw_string.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/interface.h",
+    "src/source/omaha/text/draw_string.h",
+    "src/source/omaha/text/font_fallback.h",
+    "src/source/omaha/text/unicode.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_draw_string",
+      "symbol": "??0c_draw_string@@QAA@XZ",
+      "rva": "0x82DCF2D8",
+      "size_bytes": 824,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "merged_82DCF610",
+      "symbol": "merged_82DCF610",
+      "rva": "0x82DCF610",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "1c_draw_string",
+      "symbol": "??1c_draw_string@@UAA@XZ",
+      "rva": "0x82DCF658",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "valid_state@c_draw_string",
+      "symbol": "?valid_state@c_draw_string@@QBA_NXZ",
+      "rva": "0x82DCF670",
+      "size_bytes": 720,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "set_permutation_proc@c_draw_string",
+      "symbol": "?set_permutation_proc@c_draw_string@@QAAXP6A_NPAUdynamic_screen_vertex@@PAX@Z1@Z",
+      "rva": "0x82DCF940",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "get_line_height@c_draw_string",
+      "symbol": "?get_line_height@c_draw_string@@QBAFXZ",
+      "rva": "0x82DCF968",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "get_color@c_draw_string",
+      "symbol": "?get_color@c_draw_string@@QBAKXZ",
+      "rva": "0x82DCF9D8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "get_color@c_draw_string",
+      "symbol": "?get_color@c_draw_string@@QBAPATargb_color@@PAT2@@Z",
+      "rva": "0x82DCFA08",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "get_shadow_color@c_draw_string",
+      "symbol": "?get_shadow_color@c_draw_string@@QBAKXZ",
+      "rva": "0x82DCFAD0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "get_shadow_color@c_draw_string",
+      "symbol": "?get_shadow_color@c_draw_string@@QBAPATargb_color@@PAT2@@Z",
+      "rva": "0x82DCFB00",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "set_color@c_draw_string",
+      "symbol": "?set_color@c_draw_string@@QAAXK@Z",
+      "rva": "0x82DCFBC8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "set_color_deprecated@c_draw_string",
+      "symbol": "?set_color_deprecated@c_draw_string@@QAAXK_N@Z",
+      "rva": "0x82DCFC08",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "set_color@c_draw_string",
+      "symbol": "?set_color@c_draw_string@@QAAXPBTargb_color@@@Z",
+      "rva": "0x82DCFC58",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "set_color_deprecated@c_draw_string",
+      "symbol": "?set_color_deprecated@c_draw_string@@QAAXPBTargb_color@@_N@Z",
+      "rva": "0x82DCFC90",
+      "size_bytes": 1736,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "set_shadow_color@c_draw_string",
+      "symbol": "?set_shadow_color@c_draw_string@@QAAXK@Z",
+      "rva": "0x82DD0358",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "set_shadow_color@c_draw_string",
+      "symbol": "?set_shadow_color@c_draw_string@@QAAXPBTargb_color@@@Z",
+      "rva": "0x82DD0398",
+      "size_bytes": 1176,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "set_tab_stops@c_draw_string",
+      "symbol": "?set_tab_stops@c_draw_string@@QAAXPBFF@Z",
+      "rva": "0x82DD0830",
+      "size_bytes": 288,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "set_indents@c_draw_string",
+      "symbol": "?set_indents@c_draw_string@@QAAXFF@Z",
+      "rva": "0x82DD0950",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "set_font@c_draw_string",
+      "symbol": "?set_font@c_draw_string@@QAAXW4e_font_id@@@Z",
+      "rva": "0x82DD0A28",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "set_style@c_draw_string",
+      "symbol": "?set_style@c_draw_string@@QAAXW4e_text_style@@@Z",
+      "rva": "0x82DD0AF8",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "set_justification@c_draw_string",
+      "symbol": "?set_justification@c_draw_string@@QAAXW4e_text_justification@@@Z",
+      "rva": "0x82DD0C28",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "set_wrap_horizontally@c_draw_string",
+      "symbol": "?set_wrap_horizontally@c_draw_string@@QAAX_N@Z",
+      "rva": "0x82DD0CB0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "set_wrap_vertically@c_draw_string",
+      "symbol": "?set_wrap_vertically@c_draw_string@@QAAX_N@Z",
+      "rva": "0x82DD0CE8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "set_center_vertically@c_draw_string",
+      "symbol": "?set_center_vertically@c_draw_string@@QAAX_N@Z",
+      "rva": "0x82DD0D20",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "set_align_bottom_vertically@c_draw_string",
+      "symbol": "?set_align_bottom_vertically@c_draw_string@@QAAX_N@Z",
+      "rva": "0x82DD0D58",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "set_height_adjust@c_draw_string",
+      "symbol": "?set_height_adjust@c_draw_string@@QAAXF@Z",
+      "rva": "0x82DD0D90",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "set_initial_indent@c_draw_string",
+      "symbol": "?set_initial_indent@c_draw_string@@QAAXF@Z",
+      "rva": "0x82DD0DA8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "set_paragraph_indent@c_draw_string",
+      "symbol": "?set_paragraph_indent@c_draw_string@@QAAXF@Z",
+      "rva": "0x82DD0DC0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "set_bounds@c_draw_string",
+      "symbol": "?set_bounds@c_draw_string@@QAAXPBTshort_rectangle2d@@0@Z",
+      "rva": "0x82DD0DD8",
+      "size_bytes": 384,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "set_bounds@c_draw_string",
+      "symbol": "?set_bounds@c_draw_string@@QAAXPBTreal_rectangle2d@@0@Z",
+      "rva": "0x82DD0F58",
+      "size_bytes": 312,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "set_bounds@c_draw_string",
+      "symbol": "?set_bounds@c_draw_string@@QAAXPBTshort_rectangle2d@@@Z",
+      "rva": "0x82DD1090",
+      "size_bytes": 296,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "set_bounds@c_draw_string",
+      "symbol": "?set_bounds@c_draw_string@@QAAXPBTreal_rectangle2d@@@Z",
+      "rva": "0x82DD11B8",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "get_bounds@c_draw_string",
+      "symbol": "?get_bounds@c_draw_string@@QBAPATshort_rectangle2d@@PAT2@@Z",
+      "rva": "0x82DD12A0",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "get_bounds@c_draw_string",
+      "symbol": "?get_bounds@c_draw_string@@QBAPATreal_rectangle2d@@PAT2@@Z",
+      "rva": "0x82DD1388",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "set_precache_required@c_draw_string",
+      "symbol": "?set_precache_required@c_draw_string@@QAAX_N@Z",
+      "rva": "0x82DD1450",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "draw@c_draw_string",
+      "symbol": "?draw@c_draw_string@@UAA_NPAVc_font_cache_base@@PBD@Z",
+      "rva": "0x82DD1488",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "draw@c_draw_string",
+      "symbol": "?draw@c_draw_string@@UAA_NPAVc_font_cache_base@@PB_W@Z",
+      "rva": "0x82DD1578",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "draw@c_draw_string",
+      "symbol": "?draw@c_draw_string@@UAA_NPAVc_font_cache_base@@PBUutf32@@@Z",
+      "rva": "0x82DD1668",
+      "size_bytes": 880,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "draw_more@c_draw_string",
+      "symbol": "?draw_more@c_draw_string@@QAA_NPAVc_font_cache_base@@PBD@Z",
+      "rva": "0x82DD19D8",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "draw_more@c_draw_string",
+      "symbol": "?draw_more@c_draw_string@@QAA_NPAVc_font_cache_base@@PB_W@Z",
+      "rva": "0x82DD1A90",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "draw_more@c_draw_string",
+      "symbol": "?draw_more@c_draw_string@@QAA_NPAVc_font_cache_base@@PBUutf32@@@Z",
+      "rva": "0x82DD1B50",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "draw_character@c_draw_string",
+      "symbol": "?draw_character@c_draw_string@@EAAXPAVc_font_cache_base@@W4e_font_id@@W4e_utf32@@KKMMMMMM@Z",
+      "rva": "0x82DD1BC8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "get_cursor@c_draw_string",
+      "symbol": "?get_cursor@c_draw_string@@QBAXPATint16_point2d@@@Z",
+      "rva": "0x82DD1C00",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "get_cursor@c_draw_string",
+      "symbol": "?get_cursor@c_draw_string@@QBAXPATreal_point2d@@@Z",
+      "rva": "0x82DD1CA8",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "compute_char_string_bounds@c_draw_string",
+      "symbol": "?compute_char_string_bounds@c_draw_string@@QAA_NPAVc_font_cache_base@@PBDPATshort_rectangle2d@@2@Z",
+      "rva": "0x82DD1D28",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "compute_wchar_string_bounds@c_draw_string",
+      "symbol": "?compute_wchar_string_bounds@c_draw_string@@QAA_NPAVc_font_cache_base@@PB_WPATshort_rectangle2d@@2@Z",
+      "rva": "0x82DD1DE8",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "compute_utf32_string_bounds@c_draw_string",
+      "symbol": "?compute_utf32_string_bounds@c_draw_string@@QAA_NPAVc_font_cache_base@@PBUutf32@@PATshort_rectangle2d@@2@Z",
+      "rva": "0x82DD1EA8",
+      "size_bytes": 632,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "precache_char_string_for_font@c_draw_string",
+      "symbol": "?precache_char_string_for_font@c_draw_string@@QAA_NPAVc_font_cache_base@@PBDW4e_font_id@@@Z",
+      "rva": "0x82DD2120",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "precache_wchar_string_for_font@c_draw_string",
+      "symbol": "?precache_wchar_string_for_font@c_draw_string@@QAA_NPAVc_font_cache_base@@PB_WW4e_font_id@@@Z",
+      "rva": "0x82DD2188",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "precache_utf32_string_for_font@c_draw_string",
+      "symbol": "?precache_utf32_string_for_font@c_draw_string@@QAA_NPAVc_font_cache_base@@PBUutf32@@W4e_font_id@@@Z",
+      "rva": "0x82DD21F0",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "precache_char_string@c_draw_string",
+      "symbol": "?precache_char_string@c_draw_string@@QAA_NPAVc_font_cache_base@@PBD@Z",
+      "rva": "0x82DD22A8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "precache_wchar_string@c_draw_string",
+      "symbol": "?precache_wchar_string@c_draw_string@@QAA_NPAVc_font_cache_base@@PB_W@Z",
+      "rva": "0x82DD22E8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "precache_utf32_string@c_draw_string",
+      "symbol": "?precache_utf32_string@c_draw_string@@QAA_NPAVc_font_cache_base@@PBUutf32@@@Z",
+      "rva": "0x82DD2328",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "draw_internal@c_draw_string",
+      "symbol": "?draw_internal@c_draw_string@@AAA_NPAVc_font_cache_base@@PBUutf32@@@Z",
+      "rva": "0x82DD2368",
+      "size_bytes": 2592,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "adjust_bounds_for_vertical_alignment@c_draw_string",
+      "symbol": "?adjust_bounds_for_vertical_alignment@c_draw_string@@AAAXPAVc_font_cache_base@@PBUutf32@@PATreal_rectangle2d@@_N3@Z",
+      "rva": "0x82DD2D88",
+      "size_bytes": 616,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "get_styled_font@c_draw_string",
+      "symbol": "?get_styled_font@c_draw_string@@ABA?AW4e_font_id@@XZ",
+      "rva": "0x82DD2FF0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "parse_string_new@c_draw_string",
+      "symbol": "?parse_string_new@c_draw_string@@AAA_NW4e_font_id@@PBUutf32@@PAUs_parse_string_state@1@@Z",
+      "rva": "0x82DD3008",
+      "size_bytes": 320,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "get_justification@c_draw_string",
+      "symbol": "?get_justification@c_draw_string@@QBA?AW4e_text_justification@@XZ",
+      "rva": "0x82DD3148",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "parse_string@c_draw_string",
+      "symbol": "?parse_string@c_draw_string@@AAAXPAUs_parse_string_state@1@@Z",
+      "rva": "0x82DD3158",
+      "size_bytes": 1568,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "draw_partial@c_draw_string",
+      "symbol": "?draw_partial@c_draw_string@@AAAXPAVc_font_cache_base@@PAUs_parse_string_state@1@J@Z",
+      "rva": "0x82DD3778",
+      "size_bytes": 1568,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "recache_font_header@c_draw_string",
+      "symbol": "?recache_font_header@c_draw_string@@AAA_NXZ",
+      "rva": "0x82DD3D98",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "text_bounds_draw_character@c_draw_string",
+      "symbol": "?text_bounds_draw_character@c_draw_string@@AAAXMMMM@Z",
+      "rva": "0x82DD3DF0",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "build_one_line_of_text_to_draw@c_draw_string",
+      "symbol": "?build_one_line_of_text_to_draw@c_draw_string@@AAA?AUs_line_results@1@PAVc_font_cache_base@@PAUs_parse_string_state@1@PBTreal_rectangle2d@@M@Z",
+      "rva": "0x82DD3EF0",
+      "size_bytes": 904,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "draw_string_get_glyph_scaling_for_display_settings",
+      "symbol": "?draw_string_get_glyph_scaling_for_display_settings@@YAMXZ",
+      "rva": "0x82DD4278",
+      "size_bytes": 344,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "unicode_set_font_change_character_sequence",
+      "symbol": "?unicode_set_font_change_character_sequence@@YAXW4e_font_id@@QA_W@Z",
+      "rva": "0x82DD43D0",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "utf32_get_font_change_character_sequence",
+      "symbol": "?utf32_get_font_change_character_sequence@@YA_NPBUutf32@@PAJPAW4e_font_id@@@Z",
+      "rva": "0x82DD44B8",
+      "size_bytes": 416,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "unicode_set_color_change_character_sequence",
+      "symbol": "?unicode_set_color_change_character_sequence@@YAXKQA_W@Z",
+      "rva": "0x82DD4658",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "utf32_get_color_change_character_sequence",
+      "symbol": "?utf32_get_color_change_character_sequence@@YA_NPBUutf32@@PAJPAK@Z",
+      "rva": "0x82DD4740",
+      "size_bytes": 496,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "ascii_parse_set_color_sequence",
+      "symbol": "?ascii_parse_set_color_sequence@@YAXPBDPAPBDPAUutf32@@JPAJ@Z",
+      "rva": "0x82DD4930",
+      "size_bytes": 808,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "parse_ascii_hexadecimal_digit",
+      "symbol": "?parse_ascii_hexadecimal_digit@@YA_NDJPAK@Z",
+      "rva": "0x82DD4C58",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "wchar_parse_set_color_sequence",
+      "symbol": "?wchar_parse_set_color_sequence@@YAXPB_WPAPB_WPAUutf32@@JPAJ@Z",
+      "rva": "0x82DD4D38",
+      "size_bytes": 808,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "parse_wchar_hexadecimal_digit",
+      "symbol": "?parse_wchar_hexadecimal_digit@@YA_N_WJPAK@Z",
+      "rva": "0x82DD5060",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "wchar_string_to_clean_wchar_string",
+      "symbol": "?wchar_string_to_clean_wchar_string@@YAXPB_WPA_WJPAJ@Z",
+      "rva": "0x82DD5120",
+      "size_bytes": 608,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "test@?$c_flags_no_init@W4e_text_flags@c_draw_string",
+      "symbol": "?test@?$c_flags_no_init@W4e_text_flags@c_draw_string@@K$06Us_default_enum_string_resolver@@@@QBA_NW4e_text_flags@c_draw_string@@@Z",
+      "rva": "0x82DD5380",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "set@?$c_flags_no_init@W4e_text_flags@c_draw_string",
+      "symbol": "?set@?$c_flags_no_init@W4e_text_flags@c_draw_string@@K$06Us_default_enum_string_resolver@@@@QAAXW4e_text_flags@c_draw_string@@_N@Z",
+      "rva": "0x82DD5428",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "valid@?$c_flags_no_init@W4e_text_flags@c_draw_string",
+      "symbol": "?valid@?$c_flags_no_init@W4e_text_flags@c_draw_string@@K$06Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x82DD54F0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "0?$c_flags@W4e_text_flags@c_draw_string",
+      "symbol": "??0?$c_flags@W4e_text_flags@c_draw_string@@K$06Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x82DD5558",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "clear@?$c_flags_no_init@W4e_text_flags@c_draw_string",
+      "symbol": "?clear@?$c_flags_no_init@W4e_text_flags@c_draw_string@@K$06Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x82DD55D8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "is_clear@?$c_flags_no_init@W4e_text_flags@c_draw_string",
+      "symbol": "?is_clear@?$c_flags_no_init@W4e_text_flags@c_draw_string@@K$06Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x82DD55F0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "valid_bit@?$c_flags_no_init@W4e_text_flags@c_draw_string",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_text_flags@c_draw_string@@K$06Us_default_enum_string_resolver@@@@SA_NW4e_text_flags@c_draw_string@@@Z",
+      "rva": "0x82DD5630",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "flag_size_type@?$c_flags_no_init@W4e_text_flags@c_draw_string",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_text_flags@c_draw_string@@K$06Us_default_enum_string_resolver@@@@CAKW4e_text_flags@c_draw_string@@@Z",
+      "rva": "0x82DD5678",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@W4e_text_flags@c_draw_string",
+      "symbol": "?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@W4e_text_flags@c_draw_string@@K$06Us_default_enum_string_resolver@@@@CAKXZ",
+      "rva": "0x82DD5698",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "make_N_bit_mask_size_type@?$c_flags_no_init@W4e_text_flags@c_draw_string",
+      "symbol": "?make_N_bit_mask_size_type@?$c_flags_no_init@W4e_text_flags@c_draw_string@@K$06Us_default_enum_string_resolver@@@@CAKW4e_text_flags@c_draw_string@@@Z",
+      "rva": "0x82DD56C8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "offset_real_rectangle2d",
+      "symbol": "?offset_real_rectangle2d@@YAPATreal_rectangle2d@@PAT1@MM@Z",
+      "rva": "0x82DD56F0",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84F4F3F0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/text/draw_string.cpp"
+    }
+  ]
+}

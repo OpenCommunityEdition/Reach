@@ -68,14 +68,20 @@ enum e_display_brightness;
 enum e_button_action;
 enum e_button_remapping_failure_reason;
 
+template<unsigned long t_max_string_count, unsigned long t_max_string_length>
+class c_verify_strings_task;
 
 class c_player_profile_interface
 {
 public:
+    friend void player_profile_clear_to_default_values_hs(e_controller_index controller_index);
     enum e_player_profile_interface_flags
     {
         _player_profile_interface_flag_dirty_7 = 7,
+        _update_from_storage_bit = 8,
         _player_profile_interface_flag_dirty_9 = 9,
+        _async_io_busy_bit = 10,
+        _unsafe_to_save_bit = 12,
         k_player_profile_interface_flags_count = 15
     };
 
@@ -97,11 +103,28 @@ public:
     }
     void set_viewed_global_nag_message(long message_id);
     void set_viewed_per_user_nag_message(long message_id);
+    c_player_profile_interface(void);
+    c_player_profile_interface(bool is_controller_profile);
+    void initialize(e_controller_index controller_index, c_verify_strings_task<2, 5> * verify_strings_task);
+    void signed_out(void);
+    void update(e_controller_index controller_index);
     void mark_for_update_to_storage(void)
     {
         reinterpret_cast<c_flags<e_player_profile_interface_flags, unsigned short, k_player_profile_interface_flags_count> *>(m_pad_000)->set(_player_profile_interface_flag_dirty_7, true);
         reinterpret_cast<c_flags<e_player_profile_interface_flags, unsigned short, k_player_profile_interface_flags_count> *>(m_pad_000)->set(_player_profile_interface_flag_dirty_9, true);
     }
+    void mark_for_update_from_storage(bool unsafe_to_save);
+    bool contents_are_valid(void) const;
+    bool get_unsafe_to_save(void) const;
+    void set_achievements_report_as_obtained(bool report);
+    void set_map_completed_at_difficulty_level(e_campaign_game_mode mode, long level_index, e_campaign_difficulty_level difficulty, bool completed, bool mark_dirty);
+    void player_campaign_progress_set_map(short level_index, bool unlocked, bool mark_dirty);
+    void player_campaign_progress_set_insertion_point(short level_index, short insertion_index, bool unlocked, bool mark_dirty);
+    void set_campaign_awarded_skull_bitvector(c_flags<e_game_skulls, unsigned long, 17> bitvector, bool mark_dirty);
+    void set_primary_change_color(e_player_color_index color, bool mark_dirty);
+    void set_secondary_change_color(e_player_color_index color, bool mark_dirty);
+    void set_tertiary_change_color(e_player_color_index color, bool mark_dirty);
+    void set_nag_nessage_data(long global_id, long per_user_id, long global_view_count, long per_user_view_count);
 
     e_controller_index get_controller_index(void) const
     {
@@ -232,11 +255,17 @@ public:
 
 
 private:
+    void initialize_to_default_settings(void);
+    union
+    {
     unsigned char m_pad_000[0x00C];
+        c_flags_no_init<e_player_profile_interface_flags, unsigned short, k_player_profile_interface_flags_count> m_flags; // 0x000
+    };
     e_controller_index m_controller_index; // 0x00C
     union
     {
     unsigned char m_pad_010[0xAF4 - 0x010];
+        bool m_achievements_report_as_obtained; // 0x010
         struct
         {
             unsigned char m_data_010[0x1BB - 0x010];
@@ -258,6 +287,7 @@ private:
         };
     };
     c_flags<e_waypoint_integration_flags, unsigned long, k_waypoint_integration_flags_count> m_waypoint_integration_flags; // 0xAF4
+    unsigned char m_pad_AF8[0xB08 - 0xAF8];
 };
 
 /* ---------- prototypes */

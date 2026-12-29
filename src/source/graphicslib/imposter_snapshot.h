@@ -62,6 +62,9 @@ private:
     static bool save_object_skinning_info(char const * base_filename, long object_index, char * error_message);
     static bool save_object_snapshot_settings(char const * base_filename, char const * model_filename, long object_index, long width, long height, char * error_message);
     static void render_thumbnail_mesh(long object_index, long render_region_count, long const * region_indices, long const * permutation_indices, e_pass pass, bool render_transparent);
+    static void generate_instance_snapshot(long bsp_index, long instance_index);
+    static void capture_instance(long bsp_index, long instance_index, long view_index, bool alpha_test);
+    static bool save_structure_snapshot_settings(char const * filename, long bsp_index, long instance_index, real_point3d center, float radius, long width, long height);
 };
 
 /* ---------- prototypes */

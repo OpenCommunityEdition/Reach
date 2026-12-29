@@ -8,6 +8,16 @@
 
 /* ---------- definitions */
 
+enum e_pass;
+enum e_render_method_extern;
+
+class c_lights_view
+{
+public:
+    struct s_simple_light;
+    static void submit_light_draw_list_to_shader(s_simple_light const * lights, long count);
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

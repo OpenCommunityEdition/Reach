@@ -1,0 +1,1527 @@
+{
+  "cluster": "c_controller",
+  "description": "source/omaha/interface/c_controller.cpp (216 functions, 35,488B .text)",
+  "tus": [
+    "src/source/omaha/interface/c_controller.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/c_controller.h",
+    "src/source/omaha/interface/c_player_profile.h",
+    "src/source/omaha/interface/user_interface_error_manager.h",
+    "src/source/omaha/interface/user_interface_messages.h"
+  ],
+  "functions": [
+    {
+      "name": "controllers_initialize",
+      "symbol": "?controllers_initialize@@YAXXZ",
+      "rva": "0x848F7D98",
+      "size_bytes": 312,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "get_player_profile_interface_unsafe@c_controller_interface",
+      "symbol": "?get_player_profile_interface_unsafe@c_controller_interface@@QAAPAVc_player_profile_interface@@XZ",
+      "rva": "0x848F7ED0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "controllers_dispose",
+      "symbol": "?controllers_dispose@@YAXXZ",
+      "rva": "0x848F7EE0",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "controllers_update",
+      "symbol": "?controllers_update@@YAXK@Z",
+      "rva": "0x848F7F40",
+      "size_bytes": 424,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "controllers_render",
+      "symbol": "?controllers_render@@YAXXZ",
+      "rva": "0x848F80E8",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "controller_get",
+      "symbol": "?controller_get@@YAPAVc_controller_interface@@W4e_controller_index@@@Z",
+      "rva": "0x848F8140",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "controller_get_first_signed_in_controller",
+      "symbol": "?controller_get_first_signed_in_controller@@YA?AW4e_controller_index@@XZ",
+      "rva": "0x848F81C8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "controller_get_first_non_guest_signed_in_controller",
+      "symbol": "?controller_get_first_non_guest_signed_in_controller@@YA?AW4e_controller_index@@XZ",
+      "rva": "0x848F8230",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "controller_get_first_signed_in_controller_with_real_profile",
+      "symbol": "?controller_get_first_signed_in_controller_with_real_profile@@YA?AW4e_controller_index@@XZ",
+      "rva": "0x848F82B0",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "controller_index_from_output_user_index",
+      "symbol": "?controller_index_from_output_user_index@@YA?AW4e_controller_index@@W4e_output_user_index@@@Z",
+      "rva": "0x848F8348",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "was_in_use@c_controller_interface",
+      "symbol": "?was_in_use@c_controller_interface@@QBA_NXZ",
+      "rva": "0x848F8438",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "was_signed_in_to_machine@c_controller_interface",
+      "symbol": "?was_signed_in_to_machine@c_controller_interface@@QBA_NXZ",
+      "rva": "0x848F84A0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "debug_controller_index_from_output_user_index",
+      "symbol": "?debug_controller_index_from_output_user_index@@YA?AW4e_controller_index@@W4e_output_user_index@@@Z",
+      "rva": "0x848F84B0",
+      "size_bytes": 296,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "controller_get_game_render_window",
+      "symbol": "?controller_get_game_render_window@@YA?AW4e_window_index@@W4e_controller_index@@@Z",
+      "rva": "0x848F85D8",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "controller_activate_as_unsigned_in_user",
+      "symbol": "?controller_activate_as_unsigned_in_user@@YAXW4e_controller_index@@_N@Z",
+      "rva": "0x848F8668",
+      "size_bytes": 640,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "controller_display_storage_device_selection",
+      "symbol": "?controller_display_storage_device_selection@@YAXW4e_controller_index@@@Z",
+      "rva": "0x848F88E8",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "get_controller_index_from_xuid",
+      "symbol": "?get_controller_index_from_xuid@@YA?AW4e_controller_index@@_K@Z",
+      "rva": "0x848F89A0",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "debug_set_controller_look_inverted",
+      "symbol": "?debug_set_controller_look_inverted@@YAXW4e_controller_index@@_N@Z",
+      "rva": "0x848F8A48",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "debug_set_controller_vibration_enabled",
+      "symbol": "?debug_set_controller_vibration_enabled@@YAXW4e_controller_index@@_N@Z",
+      "rva": "0x848F8B38",
+      "size_bytes": 312,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "debug_set_controller_flight_stick_aircraft_controls",
+      "symbol": "?debug_set_controller_flight_stick_aircraft_controls@@YAXW4e_controller_index@@_N@Z",
+      "rva": "0x848F8C70",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "debug_set_controller_auto_center_look",
+      "symbol": "?debug_set_controller_auto_center_look@@YAXW4e_controller_index@@_N@Z",
+      "rva": "0x848F8D60",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "debug_set_controller_crouch_lock",
+      "symbol": "?debug_set_controller_crouch_lock@@YAXW4e_controller_index@@_N@Z",
+      "rva": "0x848F8E50",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "debug_set_controller_southpaw",
+      "symbol": "?debug_set_controller_southpaw@@YAXW4e_controller_index@@_N@Z",
+      "rva": "0x848F8F40",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "debug_set_controller_clench_protection",
+      "symbol": "?debug_set_controller_clench_protection@@YAXW4e_controller_index@@_N@Z",
+      "rva": "0x848F9030",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "debug_set_button_preset",
+      "symbol": "?debug_set_button_preset@@YAXW4e_controller_index@@W4e_button_presets@@@Z",
+      "rva": "0x848F9120",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "debug_set_custom_button",
+      "symbol": "?debug_set_custom_button@@YAXW4e_controller_index@@JJ@Z",
+      "rva": "0x848F9210",
+      "size_bytes": 608,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "debug_set_joystick_preset",
+      "symbol": "?debug_set_joystick_preset@@YAXW4e_controller_index@@W4e_joystick_presets@@@Z",
+      "rva": "0x848F9470",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "debug_set_look_sensitivity",
+      "symbol": "?debug_set_look_sensitivity@@YAXW4e_controller_index@@F@Z",
+      "rva": "0x848F9560",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "debug_unlock_all_single_player_levels",
+      "symbol": "?debug_unlock_all_single_player_levels@@YAXW4e_controller_index@@@Z",
+      "rva": "0x848F9650",
+      "size_bytes": 584,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "debug_lock_all_single_player_levels",
+      "symbol": "?debug_lock_all_single_player_levels@@YAXW4e_controller_index@@@Z",
+      "rva": "0x848F9898",
+      "size_bytes": 504,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "debug_unlock_all_skulls",
+      "symbol": "?debug_unlock_all_skulls@@YAXW4e_controller_index@@@Z",
+      "rva": "0x848F9A90",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "debug_lock_all_skulls",
+      "symbol": "?debug_lock_all_skulls@@YAXW4e_controller_index@@@Z",
+      "rva": "0x848F9B18",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "debug_unlock_all_models",
+      "symbol": "?debug_unlock_all_models@@YAXW4e_controller_index@@@Z",
+      "rva": "0x848F9BA0",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "set_achievements_report_as_obtained@c_player_profile_interface",
+      "symbol": "?set_achievements_report_as_obtained@c_player_profile_interface@@QAAX_N@Z",
+      "rva": "0x848F9C10",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "debug_lock_all_models",
+      "symbol": "?debug_lock_all_models@@YAXW4e_controller_index@@@Z",
+      "rva": "0x848F9C28",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "debug_set_single_player_level_completed",
+      "symbol": "?debug_set_single_player_level_completed@@YAXW4e_controller_index@@J_NW4e_campaign_difficulty_level@@1@Z",
+      "rva": "0x848F9C98",
+      "size_bytes": 392,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "debug_set_single_player_level_unlocked",
+      "symbol": "?debug_set_single_player_level_unlocked@@YAXW4e_controller_index@@F_N@Z",
+      "rva": "0x848F9E20",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "debug_set_primary_change_color",
+      "symbol": "?debug_set_primary_change_color@@YAXW4e_controller_index@@F@Z",
+      "rva": "0x848F9EC8",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "debug_set_secondary_change_color",
+      "symbol": "?debug_set_secondary_change_color@@YAXW4e_controller_index@@F@Z",
+      "rva": "0x848F9FB8",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "debug_set_tertiary_change_color",
+      "symbol": "?debug_set_tertiary_change_color@@YAXW4e_controller_index@@F@Z",
+      "rva": "0x848FA0A8",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "debug_set_primary_emblem_color",
+      "symbol": "?debug_set_primary_emblem_color@@YAXW4e_controller_index@@F@Z",
+      "rva": "0x848FA198",
+      "size_bytes": 392,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "debug_set_secondary_emblem_color",
+      "symbol": "?debug_set_secondary_emblem_color@@YAXW4e_controller_index@@F@Z",
+      "rva": "0x848FA320",
+      "size_bytes": 392,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "debug_set_background_emblem_color",
+      "symbol": "?debug_set_background_emblem_color@@YAXW4e_controller_index@@F@Z",
+      "rva": "0x848FA4A8",
+      "size_bytes": 392,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "debug_set_player_model_choice",
+      "symbol": "?debug_set_player_model_choice@@YAXW4e_controller_index@@W4e_player_model_choice@@@Z",
+      "rva": "0x848FA630",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "debug_set_emblem_info",
+      "symbol": "?debug_set_emblem_info@@YAXW4e_controller_index@@FF@Z",
+      "rva": "0x848FA720",
+      "size_bytes": 352,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "debug_set_voice_output_setting",
+      "symbol": "?debug_set_voice_output_setting@@YAXW4e_controller_index@@W4e_voice_output_setting@@@Z",
+      "rva": "0x848FA880",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "debug_set_subtitle_setting",
+      "symbol": "?debug_set_subtitle_setting@@YAXW4e_controller_index@@W4e_subtitle_setting@@@Z",
+      "rva": "0x848FA970",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "debug_set_nag_message_data",
+      "symbol": "?debug_set_nag_message_data@@YAXFJJJJ@Z",
+      "rva": "0x848FAA60",
+      "size_bytes": 280,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "set_debug_temporary_user_controllers_always_attached",
+      "symbol": "?set_debug_temporary_user_controllers_always_attached@@YAX_N@Z",
+      "rva": "0x848FAB78",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "get_debug_temporary_user_controllers_always_attached",
+      "symbol": "?get_debug_temporary_user_controllers_always_attached@@YA_NXZ",
+      "rva": "0x848FAB90",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "debug_set_new_user_experience",
+      "symbol": "?debug_set_new_user_experience@@YAXW4e_controller_index@@_N@Z",
+      "rva": "0x848FABA0",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "debug_set_initial_bonus",
+      "symbol": "?debug_set_initial_bonus@@YAXW4e_controller_index@@_N@Z",
+      "rva": "0x848FAC30",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "debug_set_loyalty_bonus",
+      "symbol": "?debug_set_loyalty_bonus@@YAXW4e_controller_index@@F@Z",
+      "rva": "0x848FACC0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "debug_set_generic_bonus",
+      "symbol": "?debug_set_generic_bonus@@YAXW4e_controller_index@@F@Z",
+      "rva": "0x848FAD48",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "player_profile_clear_to_default_values_hs",
+      "symbol": "?player_profile_clear_to_default_values_hs@@YAXW4e_controller_index@@@Z",
+      "rva": "0x848FADD0",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "get_async_io_busy@c_player_profile_interface",
+      "symbol": "?get_async_io_busy@c_player_profile_interface@@QBA_NXZ",
+      "rva": "0x848FAED8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "controller_get_default_profile",
+      "symbol": "?controller_get_default_profile@@YAPBVc_player_profile_interface@@XZ",
+      "rva": "0x848FAF08",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "controllers_process_messages",
+      "symbol": "?controllers_process_messages@@YAXXZ",
+      "rva": "0x848FAF20",
+      "size_bytes": 480,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "mark_for_update_from_storage@c_player_profile_interface",
+      "symbol": "?mark_for_update_from_storage@c_player_profile_interface@@QAAX_N@Z",
+      "rva": "0x848FB100",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "0c_controller_interface",
+      "symbol": "??0c_controller_interface@@QAA@XZ",
+      "rva": "0x848FB150",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "set_output_user_index@c_controller_interface",
+      "symbol": "?set_output_user_index@c_controller_interface@@QAAXW4e_output_user_index@@_N@Z",
+      "rva": "0x848FB208",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "get_controller_index@c_controller_interface",
+      "symbol": "?get_controller_index@c_controller_interface@@QBA?AW4e_controller_index@@XZ",
+      "rva": "0x848FB2F8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "reset_output_user_index@c_controller_interface",
+      "symbol": "?reset_output_user_index@c_controller_interface@@QAAXXZ",
+      "rva": "0x848FB340",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "get_or_create_output_user_index@c_controller_interface",
+      "symbol": "?get_or_create_output_user_index@c_controller_interface@@QAA?AW4e_output_user_index@@XZ",
+      "rva": "0x848FB3D0",
+      "size_bytes": 600,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "get_player_identifier@c_controller_interface",
+      "symbol": "?get_player_identifier@c_controller_interface@@QBAPBUs_player_identifier@@PAU2@@Z",
+      "rva": "0x848FB628",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "get_player_xuid@c_controller_interface",
+      "symbol": "?get_player_xuid@c_controller_interface@@QBA?B_KXZ",
+      "rva": "0x848FB708",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "get_button_down_frames@c_controller_interface",
+      "symbol": "?get_button_down_frames@c_controller_interface@@QAAJW4e_gamepad_button@@@Z",
+      "rva": "0x848FB768",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "get_player_profile_interface@c_controller_interface",
+      "symbol": "?get_player_profile_interface@c_controller_interface@@QBAPBVc_player_profile_interface@@XZ",
+      "rva": "0x848FB7C0",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "contents_are_valid@c_player_profile_interface",
+      "symbol": "?contents_are_valid@c_player_profile_interface@@QBA_NXZ",
+      "rva": "0x848FB818",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "get_unsafe_to_save@c_player_profile_interface",
+      "symbol": "?get_unsafe_to_save@c_player_profile_interface@@QBA_NXZ",
+      "rva": "0x848FB850",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "get_player_profile_interface_writable@c_controller_interface",
+      "symbol": "?get_player_profile_interface_writable@c_controller_interface@@QAAPAVc_player_profile_interface@@XZ",
+      "rva": "0x848FB880",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "try_and_get_player_profile_interface_writable@c_controller_interface",
+      "symbol": "?try_and_get_player_profile_interface_writable@c_controller_interface@@QAAPAVc_player_profile_interface@@XZ",
+      "rva": "0x848FB928",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "player_profile_interface_has_valid_contents@c_controller_interface",
+      "symbol": "?player_profile_interface_has_valid_contents@c_controller_interface@@QBA_NXZ",
+      "rva": "0x848FB978",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "storage_device_valid@c_controller_interface",
+      "symbol": "?storage_device_valid@c_controller_interface@@QAA_NXZ",
+      "rva": "0x848FB9A8",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "set_as_unsigned_in_user@c_controller_interface",
+      "symbol": "?set_as_unsigned_in_user@c_controller_interface@@QAAX_N@Z",
+      "rva": "0x848FBA00",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "sign_in_state_changed@c_controller_interface",
+      "symbol": "?sign_in_state_changed@c_controller_interface@@SAXXZ",
+      "rva": "0x848FBA60",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "is_signed_in_to_machine@c_controller_interface",
+      "symbol": "?is_signed_in_to_machine@c_controller_interface@@QBA_NXZ",
+      "rva": "0x848FBA68",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "is_signed_in_to_live@c_controller_interface",
+      "symbol": "?is_signed_in_to_live@c_controller_interface@@QBA_NXZ",
+      "rva": "0x848FBB20",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "is_silver_or_gold_live@c_controller_interface",
+      "symbol": "?is_silver_or_gold_live@c_controller_interface@@QBA_NXZ",
+      "rva": "0x848FBBD0",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "is_gold_live@c_controller_interface",
+      "symbol": "?is_gold_live@c_controller_interface@@QBA_NXZ",
+      "rva": "0x848FBC80",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "is_guest@c_controller_interface",
+      "symbol": "?is_guest@c_controller_interface@@QBA_NXZ",
+      "rva": "0x848FBD90",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "is_zombie@c_controller_interface",
+      "symbol": "?is_zombie@c_controller_interface@@QBA_NXZ",
+      "rva": "0x848FBDF0",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "is_allowed_online_multiplayer_gaming@c_controller_interface",
+      "symbol": "?is_allowed_online_multiplayer_gaming@c_controller_interface@@QBA_NXZ",
+      "rva": "0x848FBE50",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "is_allowed_communications@c_controller_interface",
+      "symbol": "?is_allowed_communications@c_controller_interface@@QBA_NPA_N@Z",
+      "rva": "0x848FBEA0",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "is_allowed_profile_viewing@c_controller_interface",
+      "symbol": "?is_allowed_profile_viewing@c_controller_interface@@QBA_NPA_N@Z",
+      "rva": "0x848FBF78",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "is_allowed_presence@c_controller_interface",
+      "symbol": "?is_allowed_presence@c_controller_interface@@QBA_NPA_N@Z",
+      "rva": "0x848FC050",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "is_allowed_user_created_content@c_controller_interface",
+      "symbol": "?is_allowed_user_created_content@c_controller_interface@@QBA_NPA_N@Z",
+      "rva": "0x848FC128",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "is_content_created_by_xuid_allowed@c_controller_interface",
+      "symbol": "?is_content_created_by_xuid_allowed@c_controller_interface@@QBA_N_K@Z",
+      "rva": "0x848FC1C0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "get_hash_bits@c_controller_interface",
+      "symbol": "?get_hash_bits@c_controller_interface@@QAA_KJ@Z",
+      "rva": "0x848FC200",
+      "size_bytes": 424,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "get_state_flags@c_controller_interface",
+      "symbol": "?get_state_flags@c_controller_interface@@QBA?AV?$c_flags@W4e_controller_state_flags@@K$0BF@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x848FC3A8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "initialize@c_controller_interface",
+      "symbol": "?initialize@c_controller_interface@@QAAXXZ",
+      "rva": "0x848FC3C8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "dispose@c_controller_interface",
+      "symbol": "?dispose@c_controller_interface@@QAAXXZ",
+      "rva": "0x848FC408",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "update@c_controller_interface",
+      "symbol": "?update@c_controller_interface@@QAAXK@Z",
+      "rva": "0x848FC438",
+      "size_bytes": 280,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "render@c_controller_interface",
+      "symbol": "?render@c_controller_interface@@QAAXXZ",
+      "rva": "0x848FC550",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "update_controller_properties@c_controller_interface",
+      "symbol": "?update_controller_properties@c_controller_interface@@AAAXXZ",
+      "rva": "0x848FC5E0",
+      "size_bytes": 2416,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "network_time_get",
+      "symbol": "?network_time_get@@YAKXZ",
+      "rva": "0x848FCF50",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "network_time_get_exact",
+      "symbol": "?network_time_get_exact@@YAKXZ",
+      "rva": "0x848FCFA0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "network_time_since",
+      "symbol": "?network_time_since@@YAJK@Z",
+      "rva": "0x848FCFC0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "network_time_difference_msec",
+      "symbol": "?network_time_difference_msec@@YAJKK@Z",
+      "rva": "0x848FCFF0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "output_user_valid_and_signed_in",
+      "symbol": "?output_user_valid_and_signed_in@@YA_NW4e_output_user_index@@@Z",
+      "rva": "0x848FD008",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "0s_controller_change_notification_state",
+      "symbol": "??0s_controller_change_notification_state@@QAA@XZ",
+      "rva": "0x848FD058",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "sign_in_controller@c_controller_interface",
+      "symbol": "?sign_in_controller@c_controller_interface@@AAAXPBUs_player_identifier@@_N@Z",
+      "rva": "0x848FD088",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "remove_controller_from_network_session@c_controller_interface",
+      "symbol": "?remove_controller_from_network_session@c_controller_interface@@AAAXXZ",
+      "rva": "0x848FD140",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "generate_random_display_name@c_controller_interface",
+      "symbol": "?generate_random_display_name@c_controller_interface@@AAAXXZ",
+      "rva": "0x848FD180",
+      "size_bytes": 328,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "sign_out_controller@c_controller_interface",
+      "symbol": "?sign_out_controller@c_controller_interface@@AAAX_N@Z",
+      "rva": "0x848FD2C8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "update_for_sign_in_change@c_controller_interface",
+      "symbol": "?update_for_sign_in_change@c_controller_interface@@AAAXXZ",
+      "rva": "0x848FD350",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "controller_reset_achievements@c_controller_interface",
+      "symbol": "?controller_reset_achievements@c_controller_interface@@IAAXXZ",
+      "rva": "0x848FD390",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "controller_has_achievement@c_controller_interface",
+      "symbol": "?controller_has_achievement@c_controller_interface@@QBA_NW4e_achievement@@@Z",
+      "rva": "0x848FD3C0",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "controller_get_achievements@c_controller_interface",
+      "symbol": "?controller_get_achievements@c_controller_interface@@QBAXPAV?$c_big_flags_typed_no_init@J$0BAA@@@@Z",
+      "rva": "0x848FD418",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "controller_grant_achievement@c_controller_interface",
+      "symbol": "?controller_grant_achievement@c_controller_interface@@IAAXW4e_achievement@@@Z",
+      "rva": "0x848FD4E0",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "0c_signed_in_users_watcher",
+      "symbol": "??0c_signed_in_users_watcher@@QAA@W4e_watched_state@0@@Z",
+      "rva": "0x848FD530",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "have_users_changed@c_signed_in_users_watcher",
+      "symbol": "?have_users_changed@c_signed_in_users_watcher@@QAA_NXZ",
+      "rva": "0x848FD578",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "0c_controller_monitor",
+      "symbol": "??0c_controller_monitor@@QAA@XZ",
+      "rva": "0x848FD668",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "0?$s_static_array@Us_controller_monitor_controller@c_controller_monitor",
+      "symbol": "??0?$s_static_array@Us_controller_monitor_controller@c_controller_monitor@@$03@@QAA@XZ",
+      "rva": "0x848FD6B8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "0s_controller_monitor_controller@c_controller_monitor",
+      "symbol": "??0s_controller_monitor_controller@c_controller_monitor@@QAA@XZ",
+      "rva": "0x848FD6F8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "build_flags_from_controller_state_flags@c_controller_monitor",
+      "symbol": "?build_flags_from_controller_state_flags@c_controller_monitor@@SA?AV?$c_flags@W4e_controller_monitor_flags@@E$02Us_default_enum_string_resolver@@@@V?$c_flags@W4e_controller_state_flags@@K$0BF@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x848FD728",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "controller_being_monitored@c_controller_monitor",
+      "symbol": "?controller_being_monitored@c_controller_monitor@@QBA_NW4e_controller_index@@@Z",
+      "rva": "0x848FD7B8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "controller_get_xuid@c_controller_monitor",
+      "symbol": "?controller_get_xuid@c_controller_monitor@@QBA_KW4e_controller_index@@@Z",
+      "rva": "0x848FD7F8",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "controller_get_monitored_time_milliseconds@c_controller_monitor",
+      "symbol": "?controller_get_monitored_time_milliseconds@c_controller_monitor@@QBAKW4e_controller_index@@@Z",
+      "rva": "0x848FD888",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "notify_controller_sign_in@c_controller_monitor",
+      "symbol": "?notify_controller_sign_in@c_controller_monitor@@QAAXW4e_controller_index@@V?$c_flags@W4e_controller_monitor_flags@@E$02Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x848FD930",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "notify_controller_sign_out@c_controller_monitor",
+      "symbol": "?notify_controller_sign_out@c_controller_monitor@@QAAXW4e_controller_index@@@Z",
+      "rva": "0x848FD9E8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "notify_controller_state_changed@c_controller_monitor",
+      "symbol": "?notify_controller_state_changed@c_controller_monitor@@QAAXW4e_controller_index@@V?$c_flags@W4e_controller_monitor_flags@@E$02Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x848FDA30",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "controller_start_monitor@c_controller_monitor",
+      "symbol": "?controller_start_monitor@c_controller_monitor@@AAAXW4e_controller_index@@@Z",
+      "rva": "0x848FDB40",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "controller_stop_monitor@c_controller_monitor",
+      "symbol": "?controller_stop_monitor@c_controller_monitor@@AAAXW4e_controller_index@@@Z",
+      "rva": "0x848FDC28",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "controller_change_notification_initialize",
+      "symbol": "?controller_change_notification_initialize@@YAXXZ",
+      "rva": "0x848FDCE8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "controller_change_notification_notify_controller_signed_in",
+      "symbol": "?controller_change_notification_notify_controller_signed_in@@YAXW4e_controller_index@@V?$c_flags@W4e_controller_monitor_flags@@E$02Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x848FDD30",
+      "size_bytes": 400,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "controller_change_notification_notify_controller_signed_out",
+      "symbol": "?controller_change_notification_notify_controller_signed_out@@YAXW4e_controller_index@@@Z",
+      "rva": "0x848FDEC0",
+      "size_bytes": 376,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "controller_change_notification_notify_controller_state_changed",
+      "symbol": "?controller_change_notification_notify_controller_state_changed@@YAXW4e_controller_index@@V?$c_flags@W4e_controller_monitor_flags@@E$02Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x848FE038",
+      "size_bytes": 400,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "controller_change_notification_register",
+      "symbol": "?controller_change_notification_register@@YA_NPAVc_controller_monitor@@@Z",
+      "rva": "0x848FE1C8",
+      "size_bytes": 680,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "has_notified_monitors_of_sign_in@c_controller_interface",
+      "symbol": "?has_notified_monitors_of_sign_in@c_controller_interface@@QBA_NXZ",
+      "rva": "0x848FE470",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "controller_change_notification_unregister",
+      "symbol": "?controller_change_notification_unregister@@YA_NPAVc_controller_monitor@@@Z",
+      "rva": "0x848FE4A0",
+      "size_bytes": 536,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "set_memory@?$s_static_array@Us_controller_monitor_controller@c_controller_monitor",
+      "symbol": "?set_memory@?$s_static_array@Us_controller_monitor_controller@c_controller_monitor@@$03@@QAAXJ@Z",
+      "rva": "0x848FE6B8",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "get_count@?$s_static_array@PAVc_controller_monitor",
+      "symbol": "?get_count@?$s_static_array@PAVc_controller_monitor@@$0BB@@@SAJXZ",
+      "rva": "0x848FE798",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "set_all@?$s_static_array@PAVc_controller_monitor",
+      "symbol": "?set_all@?$s_static_array@PAVc_controller_monitor@@$0BB@@@QAAXABQAVc_controller_monitor@@@Z",
+      "rva": "0x848FE7A0",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "0?$c_enum@W4e_button_action",
+      "symbol": "??0?$c_enum@W4e_button_action@@D$0A@$09Us_default_enum_string_resolver@@@@QAA@W4e_button_action@@@Z",
+      "rva": "0x848FE7F0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "test@?$c_flags_no_init@W4e_player_profile_interface_flags@c_player_profile_interface",
+      "symbol": "?test@?$c_flags_no_init@W4e_player_profile_interface_flags@c_player_profile_interface@@G$0P@Us_default_enum_string_resolver@@@@QBA_NW4e_player_profile_interface_flags@c_player_profile_interface@@@Z",
+      "rva": "0x848FE810",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "clear@?$c_flags_no_init@W4e_controller_state_flags",
+      "symbol": "?clear@?$c_flags_no_init@W4e_controller_state_flags@@K$0BF@Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x848FE8C8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "0?$c_flags@W4e_controller_state_flags",
+      "symbol": "??0?$c_flags@W4e_controller_state_flags@@K$0BF@Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x848FE8E0",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "test@?$c_flags_no_init@W4e_controller_change_notification_flags@c_controller_monitor",
+      "symbol": "?test@?$c_flags_no_init@W4e_controller_change_notification_flags@c_controller_monitor@@E$00Us_default_enum_string_resolver@@@@QBA_NW4e_controller_change_notification_flags@c_controller_monitor@@@Z",
+      "rva": "0x848FE960",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "set@?$c_flags_no_init@W4e_controller_change_notification_flags@c_controller_monitor",
+      "symbol": "?set@?$c_flags_no_init@W4e_controller_change_notification_flags@c_controller_monitor@@E$00Us_default_enum_string_resolver@@@@QAAXW4e_controller_change_notification_flags@c_controller_monitor@@_N@Z",
+      "rva": "0x848FEA18",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "0?$c_flags@W4e_controller_change_notification_flags@c_controller_monitor",
+      "symbol": "??0?$c_flags@W4e_controller_change_notification_flags@c_controller_monitor@@E$00Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x848FEAF0",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "set@?$c_flags_no_init@W4e_controller_monitor_flags",
+      "symbol": "?set@?$c_flags_no_init@W4e_controller_monitor_flags@@E$02Us_default_enum_string_resolver@@@@QAAXW4e_controller_monitor_flags@@_N@Z",
+      "rva": "0x848FEB70",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "0?$c_flags@W4e_controller_monitor_flags",
+      "symbol": "??0?$c_flags@W4e_controller_monitor_flags@@E$02Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x848FEC48",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "$?AW4e_controller_index",
+      "symbol": "??$?AW4e_controller_index@@@?$s_static_array@Vc_controller_interface@@$03@@QAAAAVc_controller_interface@@W4e_controller_index@@@Z",
+      "rva": "0x848FECC8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "$?AW4e_controller_index",
+      "symbol": "??$?AW4e_controller_index@@@?$s_static_array@V?$c_verify_strings_task@$01$04@@$03@@QAAAAV?$c_verify_strings_task@$01$04@@W4e_controller_index@@@Z",
+      "rva": "0x848FED50",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "$?AH@?$s_static_array@Vc_controller_interface",
+      "symbol": "??$?AH@?$s_static_array@Vc_controller_interface@@$03@@QAAAAVc_controller_interface@@H@Z",
+      "rva": "0x848FEDD8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "$ui_track_delete@$$CBVc_message",
+      "symbol": "??$ui_track_delete@$$CBVc_message@@@@YAXPBVc_message@@@Z",
+      "rva": "0x848FEE60",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@Vc_controller_interface",
+      "symbol": "??$?AJ@?$s_static_array@Vc_controller_interface@@$03@@QAAAAVc_controller_interface@@J@Z",
+      "rva": "0x848FEEF0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "$?AW4e_controller_index",
+      "symbol": "??$?AW4e_controller_index@@@?$s_static_array@Us_controller_monitor_controller@c_controller_monitor@@$03@@QBAABUs_controller_monitor_controller@c_controller_monitor@@W4e_controller_index@@@Z",
+      "rva": "0x848FEF78",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "$?AW4e_controller_index",
+      "symbol": "??$?AW4e_controller_index@@@?$s_static_array@Us_controller_monitor_controller@c_controller_monitor@@$03@@QAAAAUs_controller_monitor_controller@c_controller_monitor@@W4e_controller_index@@@Z",
+      "rva": "0x848FF000",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@PAVc_controller_monitor",
+      "symbol": "??$?AJ@?$s_static_array@PAVc_controller_monitor@@$0BB@@@QAAAAPAVc_controller_monitor@@J@Z",
+      "rva": "0x848FF088",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "is_clear@?$c_flags_no_init@W4e_controller_state_flags",
+      "symbol": "?is_clear@?$c_flags_no_init@W4e_controller_state_flags@@K$0BF@Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x848FF110",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "clear@?$c_flags_no_init@W4e_controller_change_notification_flags@c_controller_monitor",
+      "symbol": "?clear@?$c_flags_no_init@W4e_controller_change_notification_flags@c_controller_monitor@@E$00Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x848FF150",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "is_clear@?$c_flags_no_init@W4e_controller_change_notification_flags@c_controller_monitor",
+      "symbol": "?is_clear@?$c_flags_no_init@W4e_controller_change_notification_flags@c_controller_monitor@@E$00Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x848FF168",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "valid_bit@?$c_flags_no_init@W4e_controller_change_notification_flags@c_controller_monitor",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_controller_change_notification_flags@c_controller_monitor@@E$00Us_default_enum_string_resolver@@@@SA_NW4e_controller_change_notification_flags@c_controller_monitor@@@Z",
+      "rva": "0x848FF1B8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "flag_size_type@?$c_flags_no_init@W4e_controller_change_notification_flags@c_controller_monitor",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_controller_change_notification_flags@c_controller_monitor@@E$00Us_default_enum_string_resolver@@@@CAEW4e_controller_change_notification_flags@c_controller_monitor@@@Z",
+      "rva": "0x848FF200",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "clear@?$c_flags_no_init@W4e_controller_monitor_flags",
+      "symbol": "?clear@?$c_flags_no_init@W4e_controller_monitor_flags@@E$02Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x848FF220",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "is_clear@?$c_flags_no_init@W4e_controller_monitor_flags",
+      "symbol": "?is_clear@?$c_flags_no_init@W4e_controller_monitor_flags@@E$02Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x848FF238",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "$valid@W4e_controller_index",
+      "symbol": "??$valid@W4e_controller_index@@@?$s_static_array@Vc_controller_interface@@$03@@SA_NW4e_controller_index@@@Z",
+      "rva": "0x848FF288",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "$valid@W4e_controller_index",
+      "symbol": "??$valid@W4e_controller_index@@@?$s_static_array@V?$c_verify_strings_task@$01$04@@$03@@SA_NW4e_controller_index@@@Z",
+      "rva": "0x848FF2C8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "$valid@H@?$s_static_array@Vc_controller_interface",
+      "symbol": "??$valid@H@?$s_static_array@Vc_controller_interface@@$03@@SA_NH@Z",
+      "rva": "0x848FF308",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "$valid@J@?$s_static_array@Vc_controller_interface",
+      "symbol": "??$valid@J@?$s_static_array@Vc_controller_interface@@$03@@SA_NJ@Z",
+      "rva": "0x848FF348",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "$valid@W4e_controller_index",
+      "symbol": "??$valid@W4e_controller_index@@@?$s_static_array@Us_controller_monitor_controller@c_controller_monitor@@$03@@SA_NW4e_controller_index@@@Z",
+      "rva": "0x848FF388",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "$valid@J@?$s_static_array@PAVc_controller_monitor",
+      "symbol": "??$valid@J@?$s_static_array@PAVc_controller_monitor@@$0BB@@@SA_NJ@Z",
+      "rva": "0x848FF3C8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@W4e_controller_state_flags",
+      "symbol": "?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@W4e_controller_state_flags@@K$0BF@Us_default_enum_string_resolver@@@@CAKXZ",
+      "rva": "0x848FF408",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@W4e_controller_change_notification_flags@c_controller_monitor",
+      "symbol": "?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@W4e_controller_change_notification_flags@c_controller_monitor@@E$00Us_default_enum_string_resolver@@@@CAEXZ",
+      "rva": "0x848FF438",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@W4e_controller_monitor_flags",
+      "symbol": "?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@W4e_controller_monitor_flags@@E$02Us_default_enum_string_resolver@@@@CAEXZ",
+      "rva": "0x848FF468",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "make_N_bit_mask_size_type@?$c_flags_no_init@W4e_controller_state_flags",
+      "symbol": "?make_N_bit_mask_size_type@?$c_flags_no_init@W4e_controller_state_flags@@K$0BF@Us_default_enum_string_resolver@@@@CAKW4e_controller_state_flags@@@Z",
+      "rva": "0x848FF498",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "make_N_bit_mask_size_type@?$c_flags_no_init@W4e_controller_change_notification_flags@c_controller_monitor",
+      "symbol": "?make_N_bit_mask_size_type@?$c_flags_no_init@W4e_controller_change_notification_flags@c_controller_monitor@@E$00Us_default_enum_string_resolver@@@@CAEW4e_controller_change_notification_flags@c_controller_monitor@@@Z",
+      "rva": "0x848FF4C0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "make_N_bit_mask_size_type@?$c_flags_no_init@W4e_controller_monitor_flags",
+      "symbol": "?make_N_bit_mask_size_type@?$c_flags_no_init@W4e_controller_monitor_flags@@E$02Us_default_enum_string_resolver@@@@CAEW4e_controller_monitor_flags@@@Z",
+      "rva": "0x848FF4F0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "get_type@c_message",
+      "symbol": "?get_type@c_message@@QBA?AW4e_ui_message_type@@XZ",
+      "rva": "0x848FF520",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "get_xenon_message_type@c_xenon_message",
+      "symbol": "?get_xenon_message_type@c_xenon_message@@QBA?AW4e_xenon_message_type@1@XZ",
+      "rva": "0x848FF530",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "get_event_value@c_xenon_message",
+      "symbol": "?get_event_value@c_xenon_message@@QBAJXZ",
+      "rva": "0x848FF540",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "0s_controller_globals",
+      "symbol": "??0s_controller_globals@@QAA@XZ",
+      "rva": "0x848FF550",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "0?$s_static_array@Vc_controller_interface",
+      "symbol": "??0?$s_static_array@Vc_controller_interface@@$03@@QAA@XZ",
+      "rva": "0x848FF5A0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "0?$s_static_array@V?$c_verify_strings_task@$01$04",
+      "symbol": "??0?$s_static_array@V?$c_verify_strings_task@$01$04@@$03@@QAA@XZ",
+      "rva": "0x848FF5E0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "0?$c_verify_strings_task@$01$04",
+      "symbol": "??0?$c_verify_strings_task@$01$04@@QAA@XZ",
+      "rva": "0x848FF620",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "reset@?$c_verify_strings_task@$01$04",
+      "symbol": "?reset@?$c_verify_strings_task@$01$04@@UAAXXZ",
+      "rva": "0x848FF680",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "get_string_count@c_verify_strings_task_base",
+      "symbol": "?get_string_count@c_verify_strings_task_base@@QBAJXZ",
+      "rva": "0x848FF700",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "start@?$c_verify_strings_task@$01$04",
+      "symbol": "?start@?$c_verify_strings_task@$01$04@@UAAKPAX@Z",
+      "rva": "0x848FF710",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "get_language@c_verify_strings_task_base",
+      "symbol": "?get_language@c_verify_strings_task_base@@QBA?AW4e_language@@XZ",
+      "rva": "0x848FF810",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "merged_848FF820",
+      "symbol": "merged_848FF820",
+      "rva": "0x848FF820",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "1?$c_verify_strings_task@$01$04",
+      "symbol": "??1?$c_verify_strings_task@$01$04@@UAA@XZ",
+      "rva": "0x848FF868",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "0?$s_static_array@V?$c_static_wchar_string@$04",
+      "symbol": "??0?$s_static_array@V?$c_static_wchar_string@$04@@$01@@QAA@XZ",
+      "rva": "0x848FF890",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "begin@?$s_static_array@U_STRING_DATA",
+      "symbol": "?begin@?$s_static_array@U_STRING_DATA@@$01@@QAAPAU_STRING_DATA@@XZ",
+      "rva": "0x848FF8D0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@V?$c_static_wchar_string@$04",
+      "symbol": "??$?AJ@?$s_static_array@V?$c_static_wchar_string@$04@@$01@@QAAAAV?$c_static_wchar_string@$04@@J@Z",
+      "rva": "0x848FF8E0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "0?$c_static_wchar_string@$04",
+      "symbol": "??0?$c_static_wchar_string@$04@@QAA@XZ",
+      "rva": "0x848FF968",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "clear@?$c_static_wchar_string@$04",
+      "symbol": "?clear@?$c_static_wchar_string@$04@@QAAXXZ",
+      "rva": "0x848FF980",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "length@?$c_static_wchar_string@$04",
+      "symbol": "?length@?$c_static_wchar_string@$04@@QBAJXZ",
+      "rva": "0x848FF998",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "get_buffer@?$c_static_wchar_string@$04",
+      "symbol": "?get_buffer@?$c_static_wchar_string@$04@@QAAAAY04_WXZ",
+      "rva": "0x848FF9C8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@U_STRING_DATA",
+      "symbol": "??$?AJ@?$s_static_array@U_STRING_DATA@@$01@@QAAAAU_STRING_DATA@@J@Z",
+      "rva": "0x848FF9D8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "$valid@J@?$s_static_array@V?$c_static_wchar_string@$04",
+      "symbol": "??$valid@J@?$s_static_array@V?$c_static_wchar_string@$04@@$01@@SA_NJ@Z",
+      "rva": "0x848FFA60",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "$valid@J@?$s_static_array@U_STRING_DATA",
+      "symbol": "??$valid@J@?$s_static_array@U_STRING_DATA@@$01@@SA_NJ@Z",
+      "rva": "0x848FFAA0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "1s_controller_globals",
+      "symbol": "??1s_controller_globals@@QAA@XZ",
+      "rva": "0x848FFAE0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "1?$s_static_array@V?$c_verify_strings_task@$01$04",
+      "symbol": "??1?$s_static_array@V?$c_verify_strings_task@$01$04@@$03@@QAA@XZ",
+      "rva": "0x848FFB10",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x8502C6C0",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x8502C760",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x8502C790",
+      "size_bytes": 480,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x8502C970",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x8502C988",
+      "size_bytes": 896,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x8502CD08",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x8502CE38",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x8502CE50",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x8502CEC0",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x8502CF88",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x8502D068",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x8502D098",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x8502D0C8",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x8502D230",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x8502D260",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x8502D290",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x8502D2C0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x8502D2F0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x8502D320",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "__Eg_controller_globals",
+      "symbol": "??__Eg_controller_globals@@YAXXZ",
+      "rva": "0x8502D350",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    },
+    {
+      "name": "__Fg_controller_globals",
+      "symbol": "??__Fg_controller_globals@@YAXXZ",
+      "rva": "0x85181330",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/c_controller.cpp"
+    }
+  ]
+}

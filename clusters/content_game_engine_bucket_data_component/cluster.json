@@ -1,0 +1,572 @@
+{
+  "cluster": "content_game_engine_bucket_data_component",
+  "description": "source/omaha/interface/components/content_game_engine_bucket_data_component.cpp (80 functions, 8,880B .text)",
+  "tus": [
+    "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/components/content_game_engine_bucket_data_component.h"
+  ],
+  "functions": [
+    {
+      "name": "Rs_on_enumerate_content@c_content_game_engine_bucket_data_component",
+      "symbol": "??Rs_on_enumerate_content@c_content_game_engine_bucket_data_component@@QAA_NPBUs_content_enumeration_result@@@Z",
+      "rva": "0x84A63DC0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "handle_addition@c_content_change_listener@c_content_game_engine_bucket_data_component",
+      "symbol": "?handle_addition@c_content_change_listener@c_content_game_engine_bucket_data_component@@UAAXW4e_controller_index@@ABUs_content_enumeration_result@@@Z",
+      "rva": "0x84A63E48",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "handle_deletion@c_content_change_listener@c_content_game_engine_bucket_data_component",
+      "symbol": "?handle_deletion@c_content_change_listener@c_content_game_engine_bucket_data_component@@UAAXW4e_controller_index@@ABUs_content_enumeration_result@@@Z",
+      "rva": "0x84A63E98",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "0c_content_game_engine_bucket_data_component",
+      "symbol": "??0c_content_game_engine_bucket_data_component@@QAA@XZ",
+      "rva": "0x84A63EE8",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "0c_content_change_listener@c_content_game_engine_bucket_data_component",
+      "symbol": "??0c_content_change_listener@c_content_game_engine_bucket_data_component@@QAA@XZ",
+      "rva": "0x84A63FC8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "set_bucket_data@c_content_change_listener@c_content_game_engine_bucket_data_component",
+      "symbol": "?set_bucket_data@c_content_change_listener@c_content_game_engine_bucket_data_component@@QAAXPAV2@@Z",
+      "rva": "0x84A64010",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "get_controller_index@c_content_game_engine_bucket_data_component",
+      "symbol": "?get_controller_index@c_content_game_engine_bucket_data_component@@UBA?AV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84A64028",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "is_busy@c_content_game_engine_bucket_data_component",
+      "symbol": "?is_busy@c_content_game_engine_bucket_data_component@@UBA_NXZ",
+      "rva": "0x84A64060",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "merged_84A64090",
+      "symbol": "merged_84A64090",
+      "rva": "0x84A64090",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "1c_content_change_listener@c_content_game_engine_bucket_data_component",
+      "symbol": "??1c_content_change_listener@c_content_game_engine_bucket_data_component@@UAA@XZ",
+      "rva": "0x84A640D8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "merged_84A64100",
+      "symbol": "merged_84A64100",
+      "rva": "0x84A64100",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "1c_content_game_engine_bucket_data_component",
+      "symbol": "??1c_content_game_engine_bucket_data_component@@UAA@XZ",
+      "rva": "0x84A64148",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "do_update@c_content_game_engine_bucket_data_component",
+      "symbol": "?do_update@c_content_game_engine_bucket_data_component@@MAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x84A64198",
+      "size_bytes": 456,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "0s_on_enumerate_content@c_content_game_engine_bucket_data_component",
+      "symbol": "??0s_on_enumerate_content@c_content_game_engine_bucket_data_component@@QAA@PAV1@@Z",
+      "rva": "0x84A64360",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "initialize_buckets@c_content_game_engine_bucket_data_component",
+      "symbol": "?initialize_buckets@c_content_game_engine_bucket_data_component@@AAAXXZ",
+      "rva": "0x84A643E0",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "0s_bucket@c_content_game_engine_bucket_data_component",
+      "symbol": "??0s_bucket@c_content_game_engine_bucket_data_component@@QAA@W4e_game_engine_type@@@Z",
+      "rva": "0x84A644B0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "find_bucket@c_content_game_engine_bucket_data_component",
+      "symbol": "?find_bucket@c_content_game_engine_bucket_data_component@@AAAPAUs_bucket@1@W4e_game_engine_type@@@Z",
+      "rva": "0x84A644D8",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "on_enumerate_content@c_content_game_engine_bucket_data_component",
+      "symbol": "?on_enumerate_content@c_content_game_engine_bucket_data_component@@AAAXABUs_content_enumeration_result@@@Z",
+      "rva": "0x84A64568",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "handle_content_addition@c_content_game_engine_bucket_data_component",
+      "symbol": "?handle_content_addition@c_content_game_engine_bucket_data_component@@AAAXW4e_controller_index@@ABUs_content_enumeration_result@@@Z",
+      "rva": "0x84A645E8",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "handle_content_deletion@c_content_game_engine_bucket_data_component",
+      "symbol": "?handle_content_deletion@c_content_game_engine_bucket_data_component@@AAAXW4e_controller_index@@ABUs_content_enumeration_result@@@Z",
+      "rva": "0x84A64648",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "begin@?$c_cui_static_vector@Us_bucket@c_content_game_engine_bucket_data_component",
+      "symbol": "?begin@?$c_cui_static_vector@Us_bucket@c_content_game_engine_bucket_data_component@@$03@@QAAPAUs_bucket@c_content_game_engine_bucket_data_component@@XZ",
+      "rva": "0x84A64708",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "end@?$c_cui_static_vector@Us_bucket@c_content_game_engine_bucket_data_component",
+      "symbol": "?end@?$c_cui_static_vector@Us_bucket@c_content_game_engine_bucket_data_component@@$03@@QAAPAUs_bucket@c_content_game_engine_bucket_data_component@@XZ",
+      "rva": "0x84A64730",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "size@?$c_cui_static_vector@Us_bucket@c_content_game_engine_bucket_data_component",
+      "symbol": "?size@?$c_cui_static_vector@Us_bucket@c_content_game_engine_bucket_data_component@@$03@@QBAIXZ",
+      "rva": "0x84A64778",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_content_game_engine_bucket_data_component",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_content_game_engine_bucket_data_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84A64788",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "data@?$c_cui_static_vector@Us_bucket@c_content_game_engine_bucket_data_component",
+      "symbol": "?data@?$c_cui_static_vector@Us_bucket@c_content_game_engine_bucket_data_component@@$03@@QAAPAUs_bucket@c_content_game_engine_bucket_data_component@@XZ",
+      "rva": "0x84A64798",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "0?$c_cui_static_vector@Us_bucket@c_content_game_engine_bucket_data_component",
+      "symbol": "??0?$c_cui_static_vector@Us_bucket@c_content_game_engine_bucket_data_component@@$03@@QAA@XZ",
+      "rva": "0x84A647A8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "1?$c_cui_static_vector@Us_bucket@c_content_game_engine_bucket_data_component",
+      "symbol": "??1?$c_cui_static_vector@Us_bucket@c_content_game_engine_bucket_data_component@@$03@@QAA@XZ",
+      "rva": "0x84A647C0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "push_back@?$c_cui_static_vector@Us_bucket@c_content_game_engine_bucket_data_component",
+      "symbol": "?push_back@?$c_cui_static_vector@Us_bucket@c_content_game_engine_bucket_data_component@@$03@@QAAXABUs_bucket@c_content_game_engine_bucket_data_component@@@Z",
+      "rva": "0x84A647E8",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "clear@?$c_cui_static_vector@Us_bucket@c_content_game_engine_bucket_data_component",
+      "symbol": "?clear@?$c_cui_static_vector@Us_bucket@c_content_game_engine_bucket_data_component@@$03@@QAAXXZ",
+      "rva": "0x84A648D0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_content_game_engine_bucket_data_component",
+      "symbol": "??$cui_component_create@Vc_content_game_engine_bucket_data_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84A64910",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_content_game_engine_bucket_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_content_game_engine_bucket_data_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1??_P_91@$BEM@AA@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A64970",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_content_game_engine_bucket_data_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_content_game_engine_bucket_data_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?set_controller_index@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A649C0",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "set_controller_index@c_content_game_engine_bucket_data_component",
+      "symbol": "?set_controller_index@c_content_game_engine_bucket_data_component@@QAAXV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84A64A30",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_content_game_engine_bucket_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_content_game_engine_bucket_data_component@@_N$1?get_show_megalo@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A64A68",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "get_show_megalo@c_content_game_engine_bucket_data_component",
+      "symbol": "?get_show_megalo@c_content_game_engine_bucket_data_component@@QBA_NXZ",
+      "rva": "0x84A64AB0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_content_game_engine_bucket_data_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_content_game_engine_bucket_data_component@@_N$1?set_show_megalo@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A64AC0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "set_show_megalo@c_content_game_engine_bucket_data_component",
+      "symbol": "?set_show_megalo@c_content_game_engine_bucket_data_component@@QAAX_N@Z",
+      "rva": "0x84A64B28",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_content_game_engine_bucket_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_content_game_engine_bucket_data_component@@_N$1?get_show_forge@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A64B40",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "get_show_forge@c_content_game_engine_bucket_data_component",
+      "symbol": "?get_show_forge@c_content_game_engine_bucket_data_component@@QBA_NXZ",
+      "rva": "0x84A64B88",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_content_game_engine_bucket_data_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_content_game_engine_bucket_data_component@@_N$1?set_show_forge@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A64B98",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "set_show_forge@c_content_game_engine_bucket_data_component",
+      "symbol": "?set_show_forge@c_content_game_engine_bucket_data_component@@QAAX_N@Z",
+      "rva": "0x84A64C00",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_content_game_engine_bucket_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_content_game_engine_bucket_data_component@@_N$1?get_show_firefight@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A64C18",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "get_show_firefight@c_content_game_engine_bucket_data_component",
+      "symbol": "?get_show_firefight@c_content_game_engine_bucket_data_component@@QBA_NXZ",
+      "rva": "0x84A64C60",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_content_game_engine_bucket_data_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_content_game_engine_bucket_data_component@@_N$1?set_show_firefight@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A64C70",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "set_show_firefight@c_content_game_engine_bucket_data_component",
+      "symbol": "?set_show_firefight@c_content_game_engine_bucket_data_component@@QAAX_N@Z",
+      "rva": "0x84A64CD8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_content_game_engine_bucket_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_content_game_engine_bucket_data_component@@_N$1?get_show_campaign@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A64CF0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "get_show_campaign@c_content_game_engine_bucket_data_component",
+      "symbol": "?get_show_campaign@c_content_game_engine_bucket_data_component@@QBA_NXZ",
+      "rva": "0x84A64D38",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_content_game_engine_bucket_data_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_content_game_engine_bucket_data_component@@_N$1?set_show_campaign@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A64D48",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "set_show_campaign@c_content_game_engine_bucket_data_component",
+      "symbol": "?set_show_campaign@c_content_game_engine_bucket_data_component@@QAAX_N@Z",
+      "rva": "0x84A64DB0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_content_game_engine_bucket_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_content_game_engine_bucket_data_component@@V?$c_enum@W4e_content_controller_state@@D$0A@$02Us_default_enum_string_resolver@@@@$1?get_controller_content_state@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A64DC8",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "get_controller_content_state@c_content_game_engine_bucket_data_component",
+      "symbol": "?get_controller_content_state@c_content_game_engine_bucket_data_component@@QBA?AV?$c_enum@W4e_content_controller_state@@D$0A@$02Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84A64E18",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_content_game_engine_bucket_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_content_game_engine_bucket_data_component@@_N$1??_91@$BFA@AA@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A64E50",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_content_game_engine_bucket_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_content_game_engine_bucket_data_component@@J$1?get_bucket_count@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A64E98",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "get_bucket_count@c_content_game_engine_bucket_data_component",
+      "symbol": "?get_bucket_count@c_content_game_engine_bucket_data_component@@QBAJXZ",
+      "rva": "0x84A64EE0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "$cui_object_component_get_property_element_count@Vc_content_game_engine_bucket_data_component",
+      "symbol": "??$cui_object_component_get_property_element_count@Vc_content_game_engine_bucket_data_component@@$1?get_bucket_count@1@QBAJXZ@@YAJPBX@Z",
+      "rva": "0x84A64F10",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_content_game_engine_bucket_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_content_game_engine_bucket_data_component@@V?$c_enum@W4e_game_engine_type@@E$0A@$04Us_game_engine_type_string_resolver@@@@$1?get_bucket_count@1@QBAJXZ$1?get_bucket_game_engine_type@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A64F40",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "get_bucket_game_engine_type@c_content_game_engine_bucket_data_component",
+      "symbol": "?get_bucket_game_engine_type@c_content_game_engine_bucket_data_component@@QBA?AV?$c_enum@W4e_game_engine_type@@E$0A@$04Us_game_engine_type_string_resolver@@@@J@Z",
+      "rva": "0x84A64FC8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "A?$c_cui_static_vector@Us_bucket@c_content_game_engine_bucket_data_component",
+      "symbol": "??A?$c_cui_static_vector@Us_bucket@c_content_game_engine_bucket_data_component@@$03@@QBAABUs_bucket@c_content_game_engine_bucket_data_component@@I@Z",
+      "rva": "0x84A65010",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "data@?$c_cui_static_vector@Us_bucket@c_content_game_engine_bucket_data_component",
+      "symbol": "?data@?$c_cui_static_vector@Us_bucket@c_content_game_engine_bucket_data_component@@$03@@QBAPBUs_bucket@c_content_game_engine_bucket_data_component@@XZ",
+      "rva": "0x84A650A0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_content_game_engine_bucket_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_content_game_engine_bucket_data_component@@K$1?get_bucket_count@1@QBAJXZ$1?get_bucket_item_count@1@QBAKJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A650B0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "get_bucket_item_count@c_content_game_engine_bucket_data_component",
+      "symbol": "?get_bucket_item_count@c_content_game_engine_bucket_data_component@@QBAKJ@Z",
+      "rva": "0x84A65138",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "$update@Us_on_enumerate_content@c_content_game_engine_bucket_data_component",
+      "symbol": "??$update@Us_on_enumerate_content@c_content_game_engine_bucket_data_component@@@c_ui_content_enumerator@@QAA_NUs_on_enumerate_content@c_content_game_engine_bucket_data_component@@@Z",
+      "rva": "0x84A65170",
+      "size_bytes": 800,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "empty@?$c_cui_static_vector@Us_bucket@c_content_game_engine_bucket_data_component",
+      "symbol": "?empty@?$c_cui_static_vector@Us_bucket@c_content_game_engine_bucket_data_component@@$03@@QBA_NXZ",
+      "rva": "0x84A65490",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "full@?$c_cui_static_vector@Us_bucket@c_content_game_engine_bucket_data_component",
+      "symbol": "?full@?$c_cui_static_vector@Us_bucket@c_content_game_engine_bucket_data_component@@$03@@QBA_NXZ",
+      "rva": "0x84A654C8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "get@?$c_cui_static_vector@Us_bucket@c_content_game_engine_bucket_data_component",
+      "symbol": "?get@?$c_cui_static_vector@Us_bucket@c_content_game_engine_bucket_data_component@@$03@@AAAPAUs_bucket@c_content_game_engine_bucket_data_component@@I@Z",
+      "rva": "0x84A65500",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "pop_back@?$c_cui_static_vector@Us_bucket@c_content_game_engine_bucket_data_component",
+      "symbol": "?pop_back@?$c_cui_static_vector@Us_bucket@c_content_game_engine_bucket_data_component@@$03@@QAAXXZ",
+      "rva": "0x84A65538",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "$process_results@PBUs_content_enumeration_result",
+      "symbol": "??$process_results@PBUs_content_enumeration_result@@Us_on_enumerate_content@c_content_game_engine_bucket_data_component@@@c_ui_content_enumerator@@ABA_NPBUs_content_enumeration_result@@0Us_on_enumerate_content@c_content_game_engine_bucket_data_component@@@Z",
+      "rva": "0x84A655E0",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "$process_results@PAUs_content_enumeration_result",
+      "symbol": "??$process_results@PAUs_content_enumeration_result@@Us_on_enumerate_content@c_content_game_engine_bucket_data_component@@@c_ui_content_enumerator@@ABA_NPAUs_content_enumeration_result@@0Us_on_enumerate_content@c_content_game_engine_bucket_data_component@@@Z",
+      "rva": "0x84A65690",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "_9c_content_game_engine_bucket_data_component",
+      "symbol": "??_9c_content_game_engine_bucket_data_component@@$BFA@AA",
+      "rva": "0x84A65740",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "_P_9c_content_game_engine_bucket_data_component",
+      "symbol": "??_P_9c_content_game_engine_bucket_data_component@@$BEM@AA",
+      "rva": "0x84A65750",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x850642E0",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x85064380",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x850643B0",
+      "size_bytes": 480,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x85064590",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x850645A8",
+      "size_bytes": 896,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x85064928",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x85064A58",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x85064A70",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x85064AE0",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_content_game_engine_bucket_data_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_content_game_engine_bucket_data_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x85064BA8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp"
+    }
+  ]
+}

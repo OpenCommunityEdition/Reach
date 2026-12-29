@@ -11,11 +11,14 @@
 struct s_render_geometry;
 struct s_mesh;
 struct s_part;
+enum e_pass;
 
 class c_structure_renderer
 {
 public:
     static void reset(void);
+    static bool lightmaps_available(long bsp_index);
+    static void render_instance_direct(long bsp_index, long instance_index, e_pass pass, bool alpha_test);
     static void render_vertical_rain_sheet_mesh_part(s_render_geometry const * render_geometry, s_mesh const * mesh, s_part const * part, long structure_design_index, long instance_index);
 };
 

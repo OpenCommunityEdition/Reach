@@ -122,6 +122,8 @@ public:
     };
 
     c_xenon_message(e_controller_index controller, e_xenon_message_type type, long event_value);
+    e_xenon_message_type get_xenon_message_type(void) const;
+    long get_event_value(void) const;
 
 private:
     e_xenon_message_type m_xenon_message_type;
@@ -194,6 +196,21 @@ inline long c_message::get_game_time_at_creation(void) const
 }
 
 inline long c_controller_input_message::get_event_value(void) const
+{
+    return m_event_value;
+}
+
+inline e_ui_message_type c_message::get_type(void) const
+{
+    return m_type;
+}
+
+inline c_xenon_message::e_xenon_message_type c_xenon_message::get_xenon_message_type(void) const
+{
+    return m_xenon_message_type;
+}
+
+inline long c_xenon_message::get_event_value(void) const
 {
     return m_event_value;
 }

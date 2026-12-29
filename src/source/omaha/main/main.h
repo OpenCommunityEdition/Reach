@@ -50,6 +50,7 @@ extern bool render_thread_is_halted_waiting_for_lock(void);
 extern void main_lights_reset(void);
 extern void main_reload_active_zone_set(void);
 extern void main_switch_zone_set(char const * zone_set_name);
+extern void main_switch_zone_set(long zone_set_index);
 extern void main_switch_zone_set_by_mask(unsigned long structure_bsp_mask, unsigned long structure_design_mask);
 extern void main_status(char const * status_name, char const * format, ...);
 extern bool main_events_pending(void);

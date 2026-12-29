@@ -62,6 +62,7 @@ public:
     void clear_all_errors(void);
     c_gui_queued_error const * get_error(e_controller_index controller_index, s_cui_alert_parameters const * alert_parameters) const;
     void clear_error_with_custom_message(long alert_name, e_controller_index controller_index, wchar_t const * custom_message);
+    bool any_error_active_for_controller(e_controller_index controller_index);
 };
 
 /* ---------- prototypes */

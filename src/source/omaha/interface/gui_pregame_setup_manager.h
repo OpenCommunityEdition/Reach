@@ -10,6 +10,7 @@ enum e_gui_game_mode;
 
 /* ---------- definitions */
 
+struct c_gui_single_game_setup_storage;
 struct s_game_state_header;
 struct s_owned_content_item;
 enum e_controller_index;
@@ -21,6 +22,7 @@ public:
     bool initialize_game_mode(e_gui_game_mode game_mode, bool new_squad);
     void update(void);
     void restore_from_last(e_gui_game_mode game_mode);
+    void restore_game_setup(c_gui_single_game_setup_storage const * setup);
     bool restore_campaign_setup_from_game_state_header(s_game_state_header const * header);
 };
 

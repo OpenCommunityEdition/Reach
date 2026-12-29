@@ -1,0 +1,142 @@
+{
+  "cluster": "imposter_snapshot_structure",
+  "description": "source/omaha/render/imposters/imposter_snapshot_structure.cpp (18 functions, 6,192B .text)",
+  "tus": [
+    "src/source/omaha/render/imposters/imposter_snapshot_structure.cpp"
+  ],
+  "headers": [
+    "src/source/graphicslib/imposter_snapshot.h",
+    "src/source/omaha/main/main.h",
+    "src/source/omaha/render/imposters/imposter_snapshot_structure.h",
+    "src/source/omaha/render/render_structure.h",
+    "src/source/omaha/structures/structure_bsp_definitions.h"
+  ],
+  "functions": [
+    {
+      "name": "switch_to_zone_set_containing_bsp",
+      "symbol": "?switch_to_zone_set_containing_bsp@@YA_NJ@Z",
+      "rva": "0x84C07B20",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/render/imposters/imposter_snapshot_structure.cpp"
+    },
+    {
+      "name": "generate_instance_snapshot@c_imposter_snapshot",
+      "symbol": "?generate_instance_snapshot@c_imposter_snapshot@@CAXJJ@Z",
+      "rva": "0x84C07C30",
+      "size_bytes": 672,
+      "tu_file": "src/source/omaha/render/imposters/imposter_snapshot_structure.cpp"
+    },
+    {
+      "name": "generate_structure_snapshots@c_imposter_snapshot",
+      "symbol": "?generate_structure_snapshots@c_imposter_snapshot@@CAXXZ",
+      "rva": "0x84C07ED0",
+      "size_bytes": 536,
+      "tu_file": "src/source/omaha/render/imposters/imposter_snapshot_structure.cpp"
+    },
+    {
+      "name": "setup_state",
+      "symbol": "?setup_state@@YAXXZ",
+      "rva": "0x84C080E8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/render/imposters/imposter_snapshot_structure.cpp"
+    },
+    {
+      "name": "restore_state",
+      "symbol": "?restore_state@@YAXXZ",
+      "rva": "0x84C08128",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/render/imposters/imposter_snapshot_structure.cpp"
+    },
+    {
+      "name": "capture_instance@c_imposter_snapshot",
+      "symbol": "?capture_instance@c_imposter_snapshot@@CAXJJJ_N@Z",
+      "rva": "0x84C08168",
+      "size_bytes": 1280,
+      "tu_file": "src/source/omaha/render/imposters/imposter_snapshot_structure.cpp"
+    },
+    {
+      "name": "D3DDevice_GpuOwnVertexShaderConstantF",
+      "symbol": "D3DDevice_GpuOwnVertexShaderConstantF",
+      "rva": "0x84C08668",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/render/imposters/imposter_snapshot_structure.cpp"
+    },
+    {
+      "name": "D3DTag_Index",
+      "symbol": "D3DTag_Index",
+      "rva": "0x84C086D0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/render/imposters/imposter_snapshot_structure.cpp"
+    },
+    {
+      "name": "D3DTag_ShaderConstantMask",
+      "symbol": "D3DTag_ShaderConstantMask",
+      "rva": "0x84C086E0",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/render/imposters/imposter_snapshot_structure.cpp"
+    },
+    {
+      "name": "D3DTag_SubsetMask",
+      "symbol": "D3DTag_SubsetMask",
+      "rva": "0x84C08730",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/render/imposters/imposter_snapshot_structure.cpp"
+    },
+    {
+      "name": "D3DTagCollection_Clear",
+      "symbol": "D3DTagCollection_Clear",
+      "rva": "0x84C08790",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/render/imposters/imposter_snapshot_structure.cpp"
+    },
+    {
+      "name": "D3DDevice_GpuDisownVertexShaderConstantF",
+      "symbol": "D3DDevice_GpuDisownVertexShaderConstantF",
+      "rva": "0x84C087D0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/render/imposters/imposter_snapshot_structure.cpp"
+    },
+    {
+      "name": "D3DTagCollection_Set",
+      "symbol": "D3DTagCollection_Set",
+      "rva": "0x84C08838",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/render/imposters/imposter_snapshot_structure.cpp"
+    },
+    {
+      "name": "find_instance_group_index_slow",
+      "symbol": "?find_instance_group_index_slow@@YAJPBUstructure_bsp@@J@Z",
+      "rva": "0x84C08870",
+      "size_bytes": 312,
+      "tu_file": "src/source/omaha/render/imposters/imposter_snapshot_structure.cpp"
+    },
+    {
+      "name": "save_structure_snapshot_settings@c_imposter_snapshot",
+      "symbol": "?save_structure_snapshot_settings@c_imposter_snapshot@@CA_NPBDJJTreal_point3d@@MJJ@Z",
+      "rva": "0x84C089A8",
+      "size_bytes": 2328,
+      "tu_file": "src/source/omaha/render/imposters/imposter_snapshot_structure.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_cutoff",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_cutoff@@YAXXZ",
+      "rva": "0x851066B0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/render/imposters/imposter_snapshot_structure.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_max",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_max@@YAXXZ",
+      "rva": "0x851066E0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/render/imposters/imposter_snapshot_structure.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_min",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_min@@YAXXZ",
+      "rva": "0x85106710",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/render/imposters/imposter_snapshot_structure.cpp"
+    }
+  ]
+}

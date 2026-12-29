@@ -159,6 +159,13 @@ struct structure_bsp
             unsigned char unknown_140_to_error_geometry[0x218 - 0x140];
             s_tag_block error_geometry;     // 0x218
         };
+        struct
+        {
+            unsigned char unknown_140_to_instance_groups[0x230 - 0x140];
+            s_tag_block instance_group_to_instance_mopps; // 0x230
+            unsigned char unknown_23C_to_248[0x248 - 0x23C];
+            s_tag_block instance_groups;    // 0x248
+        };
     };
     s_tag_block instanced_geometry_instances;
     unsigned char unknown_260[0x44C - 0x260];
@@ -168,6 +175,13 @@ struct structure_bsp
 };
 
 extern long structure_bsp_get_instance_name(structure_bsp const * bsp, long instance_index);
+
+struct s_structure_instance_group
+{
+    unsigned char unknown_00[0x28];
+    long get_instance_index_count(void) const;
+    unsigned short * get_instance_index(long index);
+};
 
 struct s_instanced_geometry_physics_definition
 {

@@ -210,6 +210,12 @@ public:
         return *(data() + size() - 1);
     }
 
+    t_element * push_back(void)
+    {
+        assert_decomp(!full(), "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/cui/cui_vector.h", 879);
+        return get(m_count++);
+    }
+
     void push_back(t_element const & value)
     {
         assert_decomp(!full(), "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/cui/cui_vector.h", 870);

@@ -32,6 +32,13 @@ inline void cui_property_value_set(s_cui_property_value * property_value, s_embl
     *reinterpret_cast<s_emblem_info *>(property_value->storage) = *emblem_info;
 }
 
+inline void cui_property_value_set(s_cui_property_value * property_value, s_emblem_info const & emblem_info)
+{
+    assert_decomp(property_value, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/cui/properties/cui_emblem_info_property.h", 43);
+    property_value->type = _cui_property_type_emblem_info;
+    memcpy(property_value->storage, &emblem_info, sizeof(s_emblem_info));
+}
+
 inline bool cui_property_value_get(s_cui_property_value const * property_value, s_emblem_info * out_emblem_info_value)
 {
     assert_decomp(property_value, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/cui/properties/cui_emblem_info_property.h", 27);

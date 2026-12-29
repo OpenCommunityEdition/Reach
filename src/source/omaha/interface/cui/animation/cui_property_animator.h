@@ -53,6 +53,7 @@ public:
     c_cui_property_animator(long property_name, e_cui_property_absolute_composition_type absolute_composition, e_cui_property_relative_composition_type relative_composition, argb_color const * value);
     c_cui_property_animator(long property_name, e_cui_property_absolute_composition_type absolute_composition, e_cui_property_relative_composition_type relative_composition, argb_color const * value, argb_color const * secondary_value);
 
+    void get(c_cui_animated_value<long> * out_animated_value) const;
     void get(c_cui_animated_value<float> * value) const;
     void get(c_cui_animated_value<argb_color> * out_animated_value) const;
     void get_absolute_argb_color(argb_color * out_argb_color) const;
@@ -101,6 +102,12 @@ private:
 
 /* ---------- public code */
 
+inline void c_cui_property_animator::get(c_cui_animated_value<long> * out_animated_value) const
+{
+    assert_decomp(out_animated_value, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/cui/animation/cui_property_animator.h", 129);
+    out_animated_value->set(get_absolute_long(), get_relative_long());
+}
+
 inline void c_cui_property_animator::get(c_cui_animated_value<argb_color> * out_animated_value) const
 {
     assert_decomp(out_animated_value, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/cui/animation/cui_property_animator.h", 145);
@@ -128,9 +135,19 @@ inline e_cui_property_type c_cui_property_animator::get_property_type(void) cons
     return static_cast<e_cui_property_type>(m_property_type);
 }
 
+inline long c_cui_property_animator::get_absolute_long(void) const
+{
+    return cui_property_value_get_long(&m_value);
+}
+
 inline long c_cui_property_animator::get_initial_relative_long(void) const
 {
     return cui_property_value_get_long(&m_secondary_value);
+}
+
+inline long c_cui_property_animator::get_relative_long(void) const
+{
+    return cui_property_value_get_long(&m_relative_identity_value);
 }
 
 inline bool c_cui_property_animator::composite_absolute_long(unsigned long priority, long value)

@@ -56,4 +56,14 @@ extern bool g_profiler_collection_enabled;
 
 /* ---------- public code */
 
+
+enum e_profiler_pulse_types;
+extern float profiler_get_pulse_rate(e_profiler_pulse_types type);
+extern float profiler_estimate_pulse_rate(e_profiler_pulse_types type);
+namespace mt_profiler_internal
+{
+    extern void set_vsync_point(void);
+}
+extern void profiler_notify_game_time_advance(void);
+
 #endif // __PROFILER_H__

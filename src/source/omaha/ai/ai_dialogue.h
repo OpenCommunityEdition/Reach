@@ -27,6 +27,7 @@ enum e_dialogue_state
 /* ---------- definitions */
 
 struct ai_information_packet;
+struct ai_information_data;
 struct unit_speech_item;
 struct s_data_array;
 
@@ -125,6 +126,8 @@ class c_dialogue_event
 public:
     unsigned char pad0[0x0C];
     e_dialogue_state m_required_state;
+    unsigned char m_storage_tail[0x40];
+    c_dialogue_event(short vocalization_type, long speaker_object_index, long cause_object_index, long target_object_index, short priority, ai_information_data const * information_data);
 };
 
 /* ---------- prototypes */
@@ -141,6 +144,7 @@ extern void vocalization_get_name(short vocalization_index, char * buffer, long 
 extern short dialogue_team_get(e_campaign_team team_index);
 extern team_dialogue_state * team_dialogue_state_get(e_campaign_team team_index);
 extern char const * vocalization_get_line(short vocalization_index);
+extern bool ai_dialogue_event(c_dialogue_event * dialogue_event);
 
 /* ---------- globals */
 

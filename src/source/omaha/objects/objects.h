@@ -685,6 +685,8 @@ extern real_point3d * object_get_center_of_mass_interpolated(long object_index, 
 extern bool object_has_multiplayer_properties(long object_index);
 extern bool object_is_at_rest(long object_index);
 extern bool object_is_hidden(long object_index);
+extern bool object_is_hidden_non_recursive(long object_index);
+extern bool object_has_animation_manager(long object_index);
 extern long object_local_physics_object_get(long object_index);
 extern void object_set_at_rest(long object_index, bool at_rest);
 extern void object_set_damage_owner(long object_index, s_damage_owner const * damage_owner, bool recursive);

@@ -2,7 +2,40 @@
 
 #include "omaha\interface\components\bitmap_widget.h"
 
+#include "interfacelib\explicit_shader_component.h"
+#include "omaha\bitmaps\bitmap_group.h"
+#include "omaha\cseries\cseries.h"
+#include "omaha\interface\cui\animation\cui_property_animator.h"
+#include "omaha\interface\cui\cui_component_description.h"
+#include "omaha\interface\cui\cui_object_component.h"
+#include "omaha\interface\cui\cui_render.h"
+#include "omaha\interface\cui\cui_render_buffer.h"
+#include "omaha\interface\cui\cui_render_context.h"
+#include "omaha\interface\cui\cui_update_context.h"
+#include "omaha\interface\cui\properties\cui_bool_property.h"
+#include "omaha\interface\cui\properties\cui_long_property.h"
+#include "omaha\interface\cui\properties\cui_tag_reference_property.h"
+#include "omaha\math\real_math.h"
+#include "omaha\memory\wrapped_arrays.h"
+
 /* ---------- constants */
+
+enum
+{
+    k_bitmap_widget_type_name = 0x00100012,
+    k_bitmap_widget_type_category = 10,
+
+    k_bitmap_widget_flag_flip_x = 10,
+    k_bitmap_widget_flag_flip_y = 11,
+
+    k_bitmap_widget_property_bitmap_reference = 0x000E004C,
+    k_bitmap_widget_property_sequence_index = 0x000E0599,
+    k_bitmap_widget_property_sprite_frame = 0x000E05D7,
+    k_bitmap_widget_property_flip_x = 0x000E0049,
+    k_bitmap_widget_property_flip_y = 0x000E004A,
+
+    k_explicit_shader_component_type_name = 0x00100050,
+};
 
 /* ---------- definitions */
 
@@ -10,281 +43,326 @@
 
 /* ---------- globals */
 
+template<>
+s_cui_component_description const c_cui_class_component_description<c_bitmap_widget>::g_instance =
+{
+    const_cast<s_cui_component_description *>(c_cui_class_component_description<c_bitmap_widget_base>::get()),
+    k_bitmap_widget_type_name,
+    k_bitmap_widget_type_category,
+    cui_component_create<c_bitmap_widget>,
+    cui_component_clone<c_bitmap_widget>,
+    cui_component_destroy,
+};
+
+static s_cui_object_property_table_entry g_bitmap_widget_properties[] =
+{
+    {
+        {
+            k_bitmap_widget_property_bitmap_reference,
+            _cui_property_type_tag_reference,
+            3,
+            0,
+        },
+        0,
+        cui_get_scalar_property_by_out_pointer<
+            c_bitmap_widget,
+            s_tag_reference,
+            &c_bitmap_widget::get_bitmap_reference>,
+        cui_try_set_scalar_property_by_const_pointer<
+            c_bitmap_widget,
+            s_tag_reference,
+            &c_bitmap_widget::set_bitmap_reference>,
+    },
+    {
+        {
+            k_bitmap_widget_property_sequence_index,
+            _cui_property_type_long,
+            11,
+            0,
+        },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_bitmap_widget,
+            long,
+            &c_bitmap_widget::get_sequence_index>,
+        cui_set_scalar_property_by_value<
+            c_bitmap_widget,
+            long,
+            &c_bitmap_widget::set_sequence_index>,
+    },
+    {
+        {
+            k_bitmap_widget_property_sprite_frame,
+            _cui_property_type_long,
+            11,
+            0,
+        },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_bitmap_widget,
+            long,
+            &c_bitmap_widget::get_sprite_frame>,
+        cui_set_scalar_property_by_value<
+            c_bitmap_widget,
+            long,
+            &c_bitmap_widget::set_sprite_frame>,
+    },
+    {
+        {
+            k_bitmap_widget_property_flip_x,
+            _cui_property_type_bool,
+            1,
+            0,
+        },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_bitmap_widget,
+            bool,
+            &c_bitmap_widget::get_flip_x>,
+        cui_set_scalar_property_by_value<
+            c_bitmap_widget,
+            bool,
+            &c_bitmap_widget::set_flip_x>,
+    },
+    {
+        {
+            k_bitmap_widget_property_flip_y,
+            _cui_property_type_bool,
+            1,
+            0,
+        },
+        0,
+        cui_get_scalar_property_by_return_value<
+            c_bitmap_widget,
+            bool,
+            &c_bitmap_widget::get_flip_y>,
+        cui_set_scalar_property_by_value<
+            c_bitmap_widget,
+            bool,
+            &c_bitmap_widget::set_flip_y>,
+    },
+};
+
+template<>
+c_cui_object_property_table c_cui_class_property_table<c_bitmap_widget>::g_instance(
+    c_cui_class_property_table<c_bitmap_widget_base>::get_instance(),
+    g_bitmap_widget_properties,
+    5);
+
 /* ---------- public code */
+
+c_bitmap_widget::c_bitmap_widget(void) :
+    c_bitmap_widget_base(
+        c_cui_class_component_description<c_bitmap_widget>::get(),
+        c_cui_class_property_table<c_bitmap_widget>::get_instance(),
+        0x40),
+    m_sequence_index(0),
+    m_sprite_frame(0)
+{
+    cui_tag_reference_initialize(&m_bitmap_reference);
+}
+
+c_bitmap_widget::c_bitmap_widget(
+    s_cui_component_description const * description,
+    c_cui_object_property_table * property_table,
+    unsigned long flags) :
+    c_bitmap_widget_base(description, property_table, flags),
+    m_sequence_index(0),
+    m_sprite_frame(0)
+{
+    cui_tag_reference_initialize(&m_bitmap_reference);
+}
+
+c_bitmap_widget::c_bitmap_widget(c_bitmap_widget const & other) :
+    c_bitmap_widget_base(other),
+    m_bitmap_reference(other.m_bitmap_reference),
+    m_sequence_index(other.m_sequence_index),
+    m_sprite_frame(other.m_sprite_frame)
+{
+}
+
+bool c_bitmap_widget::set_bitmap_reference(s_tag_reference const * bitmap_reference)
+{
+    assert_decomp(bitmap_reference, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface\\components\\bitmap_widget.cpp", 119);
+
+    bool result = false;
+    if (cui_tag_reference_property_valid(
+            get_name(),
+            "c_bitmap_widget::set_bitmap_reference",
+            bitmap_reference,
+            BITMAP_GROUP_TAG))
+    {
+        m_bitmap_reference = *bitmap_reference;
+        result = true;
+    }
+    return result;
+}
+
+long c_bitmap_widget::get_sequence_index(void) const
+{
+    return m_sequence_index.get_additive();
+}
+
+void c_bitmap_widget::set_sequence_index(long sequence_index)
+{
+    m_sequence_index.set(sequence_index);
+}
+
+long c_bitmap_widget::get_sprite_frame(void) const
+{
+    return m_sprite_frame.get_additive();
+}
+
+void c_bitmap_widget::set_sprite_frame(long sprite_frame)
+{
+    m_sprite_frame.set(sprite_frame);
+}
+
+bool c_bitmap_widget::get_flip_x(void) const
+{
+    return test_flag(k_bitmap_widget_flag_flip_x);
+}
+
+void c_bitmap_widget::set_flip_x(bool flip_x)
+{
+    set_flag(k_bitmap_widget_flag_flip_x, flip_x);
+}
+
+bool c_bitmap_widget::get_flip_y(void) const
+{
+    return test_flag(k_bitmap_widget_flag_flip_y);
+}
+
+void c_bitmap_widget::set_flip_y(bool flip_y)
+{
+    set_flag(k_bitmap_widget_flag_flip_y, flip_y);
+}
 
 /* ---------- private code */
 
-/* ---------- reverse engineering */
+void c_bitmap_widget::do_update(c_cui_update_context * update_context)
+{
+    c_cui_widget::do_update(update_context);
 
-// public: static int const c_enum_no_init<enum c_bitmap_widget_base::e_horizontal_alignment, char, 0, 3, struct s_default_enum_string_resolver>::k_minimum_value; // "?k_minimum_value@?$c_enum_no_init@W4e_horizontal_alignment@c_bitmap_widget_base@@D$0A@$02Us_default_enum_string_resolver@@@@2HB"
-// public: static enum c_bitmap_widget_base::e_horizontal_alignment const c_enum_no_init<enum c_bitmap_widget_base::e_horizontal_alignment, char, 0, 3, struct s_default_enum_string_resolver>::k_maximum_value_plus_one; // "?k_maximum_value_plus_one@?$c_enum_no_init@W4e_horizontal_alignment@c_bitmap_widget_base@@D$0A@$02Us_default_enum_string_resolver@@@@2W4e_horizontal_alignment@c_bitmap_widget_base@@B"
-// public: static int const c_enum_no_init<enum c_bitmap_widget_base::e_vertical_alignment, char, 0, 3, struct s_default_enum_string_resolver>::k_minimum_value; // "?k_minimum_value@?$c_enum_no_init@W4e_vertical_alignment@c_bitmap_widget_base@@D$0A@$02Us_default_enum_string_resolver@@@@2HB"
-// public: static enum c_bitmap_widget_base::e_vertical_alignment const c_enum_no_init<enum c_bitmap_widget_base::e_vertical_alignment, char, 0, 3, struct s_default_enum_string_resolver>::k_maximum_value_plus_one; // "?k_maximum_value_plus_one@?$c_enum_no_init@W4e_vertical_alignment@c_bitmap_widget_base@@D$0A@$02Us_default_enum_string_resolver@@@@2W4e_vertical_alignment@c_bitmap_widget_base@@B"
-// private: static struct s_cui_component_description const c_cui_class_component_description<class c_bitmap_widget>::g_instance; // "?g_instance@?$c_cui_class_component_description@Vc_bitmap_widget@@@@0Us_cui_component_description@@B"
-// private: static class c_cui_object_property_table c_cui_class_property_table<class c_bitmap_widget>::g_instance; // "?g_instance@?$c_cui_class_property_table@Vc_bitmap_widget@@@@0Vc_cui_object_property_table@@A"
+    c_cui_animation_manager * animation_manager = get_animation_manager();
+    if (animation_manager->any_active())
+    {
+        c_cui_property_animator sequence_index_animator(
+            k_bitmap_widget_property_sequence_index,
+            _cui_property_absolute_composition_relative,
+            _cui_property_relative_composition_add,
+            m_sequence_index.get_absolute());
+        c_cui_property_animator sprite_frame_animator(
+            k_bitmap_widget_property_sprite_frame,
+            _cui_property_absolute_composition_relative,
+            _cui_property_relative_composition_add,
+            m_sprite_frame.get_absolute());
 
-// public: c_bitmap_widget::c_bitmap_widget(void);
-// merged_84A53F78;
-// public: virtual c_bitmap_widget::~c_bitmap_widget(void);
-// public: virtual c_bitmap_widget_base::~c_bitmap_widget_base(void);
-// public: c_bitmap_widget::c_bitmap_widget(struct s_cui_component_description const *, class c_cui_object_property_table *, unsigned long);
-// public: bool c_bitmap_widget::set_bitmap_reference(struct s_tag_reference const *);
-// protected: virtual void c_bitmap_widget::do_update(class c_cui_update_context *);
-// public: void c_cui_property_animator::get(class c_cui_animated_value<long> *) const;
-// public: long c_cui_property_animator::get_absolute_long(void) const;
-// public: long c_cui_property_animator::get_relative_long(void) const;
-// protected: virtual void c_bitmap_widget::do_render(class c_cui_render_context *) const;
-// protected: void c_bitmap_widget::render_bitmap(class c_cui_render_context *, union real_rectangle2d const *) const;
-// public: long c_bitmap_widget::get_sequence_index(void) const;
-// public: long c_bitmap_widget::get_sprite_frame(void) const;
-// public: bool c_bitmap_widget::get_flip_x(void) const;
-// public: bool c_bitmap_widget::get_flip_y(void) const;
-// public: c_cui_animated_value<long>::c_cui_animated_value<long>(long);
-// public: long c_cui_animated_value<long>::get_absolute(void) const;
-// public: void c_cui_animated_value<long>::set(long, long);
-// public: long c_cui_animated_value<long>::get_additive(void) const;
-// public: static class c_cui_object_property_table * c_cui_class_property_table<class c_bitmap_widget>::get_instance(void);
-// bool cui_get_scalar_property_by_out_pointer<class c_bitmap_widget, struct s_tag_reference, void & (c_bitmap_widget::get_bitmap_reference::*)(struct s_tag_reference *)>(void const *, long, struct s_cui_property_value *);
-// public: void c_bitmap_widget::get_bitmap_reference(struct s_tag_reference *) const;
-// bool cui_try_set_scalar_property_by_const_pointer<class c_bitmap_widget, struct s_tag_reference, bool & (c_bitmap_widget::set_bitmap_reference::*)(struct s_tag_reference const *)>(void *, long, struct s_cui_property_value const *);
-// bool cui_get_scalar_property_by_return_value<class c_bitmap_widget, long, long & (c_bitmap_widget::get_sequence_index::*)(void)>(void const *, long, struct s_cui_property_value *);
-// bool cui_set_scalar_property_by_value<class c_bitmap_widget, long, void & (c_bitmap_widget::set_sequence_index::*)(long)>(void *, long, struct s_cui_property_value const *);
-// public: void c_bitmap_widget::set_sequence_index(long);
-// public: void c_cui_animated_value<long>::set(long);
-// bool cui_get_scalar_property_by_return_value<class c_bitmap_widget, long, long & (c_bitmap_widget::get_sprite_frame::*)(void)>(void const *, long, struct s_cui_property_value *);
-// bool cui_set_scalar_property_by_value<class c_bitmap_widget, long, void & (c_bitmap_widget::set_sprite_frame::*)(long)>(void *, long, struct s_cui_property_value const *);
-// public: void c_bitmap_widget::set_sprite_frame(long);
-// bool cui_get_scalar_property_by_return_value<class c_bitmap_widget, bool, bool & (c_bitmap_widget::get_flip_x::*)(void)>(void const *, long, struct s_cui_property_value *);
-// bool cui_set_scalar_property_by_value<class c_bitmap_widget, bool, void & (c_bitmap_widget::set_flip_x::*)(bool)>(void *, long, struct s_cui_property_value const *);
-// public: void c_bitmap_widget::set_flip_x(bool);
-// bool cui_get_scalar_property_by_return_value<class c_bitmap_widget, bool, bool & (c_bitmap_widget::get_flip_y::*)(void)>(void const *, long, struct s_cui_property_value *);
-// bool cui_set_scalar_property_by_value<class c_bitmap_widget, bool, void & (c_bitmap_widget::set_flip_y::*)(bool)>(void *, long, struct s_cui_property_value const *);
-// public: void c_bitmap_widget::set_flip_y(bool);
-// public: static struct s_cui_component_description const * c_cui_class_component_description<class c_bitmap_widget_base>::get(void);
-// class c_cui_component * cui_component_create<class c_bitmap_widget>(void);
-// class c_cui_component * cui_component_clone<class c_bitmap_widget>(class c_cui_component const *);
-// public: c_bitmap_widget::c_bitmap_widget(class c_bitmap_widget const &);
-// public: c_bitmap_widget_base::c_bitmap_widget_base(class c_bitmap_widget_base const &);
-// merged_84A550C0;
-// public: static class c_cui_object_property_table * c_cui_class_property_table<class c_bitmap_widget_base>::get_instance(void);
+        c_cui_property_animator * animators[2];
+        animators[0] = &sequence_index_animator;
+        animators[1] = &sprite_frame_animator;
 
-//public: c_bitmap_widget::c_bitmap_widget(void)
-//{
-//    mangled_ppc("??0c_bitmap_widget@@QAA@XZ");
-//};
+        animation_manager->animate(
+            update_context->get_milliseconds(),
+            animators,
+            NUMBEROF(animators));
 
-//merged_84A53F78
-//{
-//    mangled_ppc("merged_84A53F78");
-//};
+        sequence_index_animator.get(&m_sequence_index);
+        sprite_frame_animator.get(&m_sprite_frame);
+    }
+}
 
-//public: virtual c_bitmap_widget::~c_bitmap_widget(void)
-//{
-//    mangled_ppc("??1c_bitmap_widget@@UAA@XZ");
-//};
+void c_bitmap_widget::do_render(c_cui_render_context * render_context) const
+{
+    render_bitmap(render_context, 0);
+}
 
-//public: virtual c_bitmap_widget_base::~c_bitmap_widget_base(void)
-//{
-//    mangled_ppc("??1c_bitmap_widget_base@@UAA@XZ");
-//};
+void c_bitmap_widget::render_bitmap(
+    c_cui_render_context * render_context,
+    real_rectangle2d const * texture_coordinates) const
+{
+    long sequence_index = get_sequence_index();
+    long sprite_frame = get_sprite_frame();
+    c_rasterizer_texture_ref texture_ref;
+    real_rectangle2d bounds;
+    bitmap_data const * bitmap = 0;
 
-//public: c_bitmap_widget::c_bitmap_widget(struct s_cui_component_description const *, class c_cui_object_property_table *, unsigned long)
-//{
-//    mangled_ppc("??0c_bitmap_widget@@QAA@PBUs_cui_component_description@@PAVc_cui_object_property_table@@K@Z");
-//};
+    if (get_mode() == _cui_component_mode_running &&
+        m_bitmap_reference.index != NONE &&
+        sequence_index != NONE &&
+        sprite_frame != NONE &&
+        cui_render_get_bitmap_texture_ref_and_data(
+            m_bitmap_reference.index,
+            sequence_index,
+            sprite_frame,
+            &texture_ref,
+            &bitmap))
+    {
+        real_rectangle2d const * bounding_rect = bitmap_group_get_bounding_rect_from_sequence(
+            m_bitmap_reference.index,
+            static_cast<short>(sequence_index),
+            static_cast<short>(sprite_frame));
 
-//public: bool c_bitmap_widget::set_bitmap_reference(struct s_tag_reference const *)
-//{
-//    mangled_ppc("?set_bitmap_reference@c_bitmap_widget@@QAA_NPBUs_tag_reference@@@Z");
-//};
+        float sprite_width = 0.0f;
+        float sprite_height = 0.0f;
+        c_shader_base_component const * custom_shader = get_shader();
 
-//protected: virtual void c_bitmap_widget::do_update(class c_cui_update_context *)
-//{
-//    mangled_ppc("?do_update@c_bitmap_widget@@MAAXPAVc_cui_update_context@@@Z");
-//};
+        real_rectangle2d tex_coords;
+        if (bounding_rect != 0)
+        {
+            tex_coords = *bounding_rect;
+        }
+        else if (texture_coordinates != 0)
+        {
+            tex_coords = *texture_coordinates;
+        }
+        else
+        {
+            tex_coords.x0 = 0.0f;
+            tex_coords.y0 = 0.0f;
+            tex_coords.x1 = 1.0f;
+            tex_coords.y1 = 1.0f;
+        }
 
-//public: void c_cui_property_animator::get(class c_cui_animated_value<long> *) const
-//{
-//    mangled_ppc("?get@c_cui_property_animator@@QBAXPAV?$c_cui_animated_value@J@@@Z");
-//};
+        if (get_flip_x())
+        {
+            float temp = tex_coords.x0;
+            tex_coords.x0 = tex_coords.x1;
+            tex_coords.x1 = temp;
+        }
+        if (get_flip_y())
+        {
+            float temp = tex_coords.y0;
+            tex_coords.y0 = tex_coords.y1;
+            tex_coords.y1 = temp;
+        }
 
-//public: long c_cui_property_animator::get_absolute_long(void) const
-//{
-//    mangled_ppc("?get_absolute_long@c_cui_property_animator@@QBAJXZ");
-//};
+        sprite_width = bitmap->width * ((tex_coords.x1 - tex_coords.x0) >= 0.0f ? (tex_coords.x1 - tex_coords.x0) : -(tex_coords.x1 - tex_coords.x0));
+        sprite_height = bitmap->height * ((tex_coords.y1 - tex_coords.y0) >= 0.0f ? (tex_coords.y1 - tex_coords.y0) : -(tex_coords.y1 - tex_coords.y0));
 
-//public: long c_cui_property_animator::get_relative_long(void) const
-//{
-//    mangled_ppc("?get_relative_long@c_cui_property_animator@@QBAJXZ");
-//};
+        adjust_scale_and_aspect(sprite_width, sprite_height, &bounds);
 
-//protected: virtual void c_bitmap_widget::do_render(class c_cui_render_context *) const
-//{
-//    mangled_ppc("?do_render@c_bitmap_widget@@MBAXPAVc_cui_render_context@@@Z");
-//};
-
-//protected: void c_bitmap_widget::render_bitmap(class c_cui_render_context *, union real_rectangle2d const *) const
-//{
-//    mangled_ppc("?render_bitmap@c_bitmap_widget@@IBAXPAVc_cui_render_context@@PBTreal_rectangle2d@@@Z");
-//};
-
-//public: long c_bitmap_widget::get_sequence_index(void) const
-//{
-//    mangled_ppc("?get_sequence_index@c_bitmap_widget@@QBAJXZ");
-//};
-
-//public: long c_bitmap_widget::get_sprite_frame(void) const
-//{
-//    mangled_ppc("?get_sprite_frame@c_bitmap_widget@@QBAJXZ");
-//};
-
-//public: bool c_bitmap_widget::get_flip_x(void) const
-//{
-//    mangled_ppc("?get_flip_x@c_bitmap_widget@@QBA_NXZ");
-//};
-
-//public: bool c_bitmap_widget::get_flip_y(void) const
-//{
-//    mangled_ppc("?get_flip_y@c_bitmap_widget@@QBA_NXZ");
-//};
-
-//public: c_cui_animated_value<long>::c_cui_animated_value<long>(long)
-//{
-//    mangled_ppc("??0?$c_cui_animated_value@J@@QAA@J@Z");
-//};
-
-//public: long c_cui_animated_value<long>::get_absolute(void) const
-//{
-//    mangled_ppc("?get_absolute@?$c_cui_animated_value@J@@QBAJXZ");
-//};
-
-//public: void c_cui_animated_value<long>::set(long, long)
-//{
-//    mangled_ppc("?set@?$c_cui_animated_value@J@@QAAXJJ@Z");
-//};
-
-//public: long c_cui_animated_value<long>::get_additive(void) const
-//{
-//    mangled_ppc("?get_additive@?$c_cui_animated_value@J@@QBAJXZ");
-//};
-
-//public: static class c_cui_object_property_table * c_cui_class_property_table<class c_bitmap_widget>::get_instance(void)
-//{
-//    mangled_ppc("?get_instance@?$c_cui_class_property_table@Vc_bitmap_widget@@@@SAPAVc_cui_object_property_table@@XZ");
-//};
-
-//bool cui_get_scalar_property_by_out_pointer<class c_bitmap_widget, struct s_tag_reference, void & (c_bitmap_widget::get_bitmap_reference::*)(struct s_tag_reference *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_out_pointer@Vc_bitmap_widget@@Us_tag_reference@@$1?get_bitmap_reference@1@QBAXPAU2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: void c_bitmap_widget::get_bitmap_reference(struct s_tag_reference *) const
-//{
-//    mangled_ppc("?get_bitmap_reference@c_bitmap_widget@@QBAXPAUs_tag_reference@@@Z");
-//};
-
-//bool cui_try_set_scalar_property_by_const_pointer<class c_bitmap_widget, struct s_tag_reference, bool & (c_bitmap_widget::set_bitmap_reference::*)(struct s_tag_reference const *)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_try_set_scalar_property_by_const_pointer@Vc_bitmap_widget@@Us_tag_reference@@$1?set_bitmap_reference@1@QAA_NPBU2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_bitmap_widget, long, long & (c_bitmap_widget::get_sequence_index::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_bitmap_widget@@J$1?get_sequence_index@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_bitmap_widget, long, void & (c_bitmap_widget::set_sequence_index::*)(long)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_bitmap_widget@@J$1?set_sequence_index@1@QAAXJ@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_bitmap_widget::set_sequence_index(long)
-//{
-//    mangled_ppc("?set_sequence_index@c_bitmap_widget@@QAAXJ@Z");
-//};
-
-//public: void c_cui_animated_value<long>::set(long)
-//{
-//    mangled_ppc("?set@?$c_cui_animated_value@J@@QAAXJ@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_bitmap_widget, long, long & (c_bitmap_widget::get_sprite_frame::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_bitmap_widget@@J$1?get_sprite_frame@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_bitmap_widget, long, void & (c_bitmap_widget::set_sprite_frame::*)(long)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_bitmap_widget@@J$1?set_sprite_frame@1@QAAXJ@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_bitmap_widget::set_sprite_frame(long)
-//{
-//    mangled_ppc("?set_sprite_frame@c_bitmap_widget@@QAAXJ@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_bitmap_widget, bool, bool & (c_bitmap_widget::get_flip_x::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_bitmap_widget@@_N$1?get_flip_x@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_bitmap_widget, bool, void & (c_bitmap_widget::set_flip_x::*)(bool)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_bitmap_widget@@_N$1?set_flip_x@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_bitmap_widget::set_flip_x(bool)
-//{
-//    mangled_ppc("?set_flip_x@c_bitmap_widget@@QAAX_N@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_bitmap_widget, bool, bool & (c_bitmap_widget::get_flip_y::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_bitmap_widget@@_N$1?get_flip_y@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_bitmap_widget, bool, void & (c_bitmap_widget::set_flip_y::*)(bool)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_bitmap_widget@@_N$1?set_flip_y@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_bitmap_widget::set_flip_y(bool)
-//{
-//    mangled_ppc("?set_flip_y@c_bitmap_widget@@QAAX_N@Z");
-//};
-
-//public: static struct s_cui_component_description const * c_cui_class_component_description<class c_bitmap_widget_base>::get(void)
-//{
-//    mangled_ppc("?get@?$c_cui_class_component_description@Vc_bitmap_widget_base@@@@SAPBUs_cui_component_description@@XZ");
-//};
-
-//class c_cui_component * cui_component_create<class c_bitmap_widget>(void)
-//{
-//    mangled_ppc("??$cui_component_create@Vc_bitmap_widget@@@@YAPAVc_cui_component@@XZ");
-//};
-
-//class c_cui_component * cui_component_clone<class c_bitmap_widget>(class c_cui_component const *)
-//{
-//    mangled_ppc("??$cui_component_clone@Vc_bitmap_widget@@@@YAPAVc_cui_component@@PBV0@@Z");
-//};
-
-//public: c_bitmap_widget::c_bitmap_widget(class c_bitmap_widget const &)
-//{
-//    mangled_ppc("??0c_bitmap_widget@@QAA@ABV0@@Z");
-//};
-
-//public: c_bitmap_widget_base::c_bitmap_widget_base(class c_bitmap_widget_base const &)
-//{
-//    mangled_ppc("??0c_bitmap_widget_base@@QAA@ABV0@@Z");
-//};
-
-//merged_84A550C0
-//{
-//    mangled_ppc("merged_84A550C0");
-//};
-
-//public: static class c_cui_object_property_table * c_cui_class_property_table<class c_bitmap_widget_base>::get_instance(void)
-//{
-//    mangled_ppc("?get_instance@?$c_cui_class_property_table@Vc_bitmap_widget_base@@@@SAPAVc_cui_object_property_table@@XZ");
-//};
-
+        if (custom_shader == 0)
+        {
+            render_context->render_textured_quad(
+                &bounds,
+                global_real_argb_white,
+                texture_ref,
+                &tex_coords);
+        }
+        else if (cui_component_is_type(custom_shader, k_explicit_shader_component_type_name))
+        {
+            c_explicit_shader_component const * explicit_shader = static_cast<c_explicit_shader_component const *>(custom_shader);
+            c_static_sized_dynamic_array<s_cui_render_explicit_shader_constant, 14> outputs;
+            explicit_shader->get_outputs(&outputs);
+            render_context->render_explicitly_shaded_quad(
+                &bounds,
+                global_real_argb_white,
+                texture_ref,
+                explicit_shader->get_additional_texture_ref(),
+                &tex_coords,
+                explicit_shader->get_shader_index(),
+                &outputs);
+        }
+    }
+}

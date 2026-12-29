@@ -35,6 +35,7 @@ struct cheat_globals
     bool chevy; // 0xB
     bool m_unknown_0C; // 0xC
     bool active_camouflage[k_number_of_input_users]; // 0xD
+    bool infinite_equipment; // 0x11
 };
 
 struct s_dropped_tag

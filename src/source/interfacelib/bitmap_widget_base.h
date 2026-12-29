@@ -64,5 +64,12 @@ protected:
 
 /* ---------- public code */
 
+inline c_bitmap_widget_base::c_bitmap_widget_base(c_bitmap_widget_base const & other) :
+    c_cui_widget(other),
+    m_horizontal_alignment(other.m_horizontal_alignment),
+    m_vertical_alignment(other.m_vertical_alignment)
+{
+}
+
 #endif // __BITMAP_WIDGET_BASE_H__
 

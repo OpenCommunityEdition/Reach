@@ -1,0 +1,258 @@
+{
+  "cluster": "pose_blend_channel",
+  "description": "source/omaha/animations/mixing_board/channels/pose_blend_channel.cpp (34 functions, 13,448B .text)",
+  "tus": [
+    "src/source/omaha/animations/mixing_board/channels/pose_blend_channel.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/animations/animation.h",
+    "src/source/omaha/animations/animation_compute_orientations.h",
+    "src/source/omaha/animations/animation_data.h",
+    "src/source/omaha/animations/animation_definitions.h",
+    "src/source/omaha/animations/animation_graph.h",
+    "src/source/omaha/animations/animation_inline.h",
+    "src/source/omaha/animations/codecs/quantized_data_types.h",
+    "src/source/omaha/animations/mixing_board/channels/pose_blend_channel.h",
+    "src/source/omaha/memory/static_arrays.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_pose_blend_channel",
+      "symbol": "??0c_pose_blend_channel@@QAA@XZ",
+      "rva": "0x8329FD50",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/pose_blend_channel.cpp"
+    },
+    {
+      "name": "1c_pose_blend_channel",
+      "symbol": "??1c_pose_blend_channel@@QAA@XZ",
+      "rva": "0x8329FD88",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/pose_blend_channel.cpp"
+    },
+    {
+      "name": "initialize@c_pose_blend_channel",
+      "symbol": "?initialize@c_pose_blend_channel@@QAAXXZ",
+      "rva": "0x8329FDB8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/pose_blend_channel.cpp"
+    },
+    {
+      "name": "reset@c_pose_blend_channel",
+      "symbol": "?reset@c_pose_blend_channel@@QAAXXZ",
+      "rva": "0x8329FDE8",
+      "size_bytes": 432,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/pose_blend_channel.cpp"
+    },
+    {
+      "name": "internal_compute_aim_target@c_pose_blend_channel",
+      "symbol": "?internal_compute_aim_target@c_pose_blend_channel@@AAAXPBTeuler_angles2d@@MPATvector3d@@@Z",
+      "rva": "0x8329FF98",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/pose_blend_channel.cpp"
+    },
+    {
+      "name": "append_debug_string@c_pose_blend_channel",
+      "symbol": "?append_debug_string@c_pose_blend_channel@@QBAXPBD0PADH@Z",
+      "rva": "0x832A0038",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/pose_blend_channel.cpp"
+    },
+    {
+      "name": "get_object_space_parent_orientation_is_valid@c_pose_blend_channel",
+      "symbol": "?get_object_space_parent_orientation_is_valid@c_pose_blend_channel@@QAA_NF@Z",
+      "rva": "0x832A00F8",
+      "size_bytes": 416,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/pose_blend_channel.cpp"
+    },
+    {
+      "name": "get_object_space_nodes@c_model_animation",
+      "symbol": "?get_object_space_nodes@c_model_animation@@QBAABUs_tag_block@@XZ",
+      "rva": "0x832A0298",
+      "size_bytes": 488,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/pose_blend_channel.cpp"
+    },
+    {
+      "name": "get_object_space_parent_orientation@c_pose_blend_channel",
+      "symbol": "?get_object_space_parent_orientation@c_pose_blend_channel@@QAAXFPAUreal_orientation@@@Z",
+      "rva": "0x832A0480",
+      "size_bytes": 368,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/pose_blend_channel.cpp"
+    },
+    {
+      "name": "decompress@c_quantized_orientation",
+      "symbol": "?decompress@c_quantized_orientation@@QBAXPAUreal_orientation@@@Z",
+      "rva": "0x832A05F0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/pose_blend_channel.cpp"
+    },
+    {
+      "name": "__stvx",
+      "symbol": "__stvx",
+      "rva": "0x832A0658",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/pose_blend_channel.cpp"
+    },
+    {
+      "name": "apply_node_orientations@c_pose_blend_channel",
+      "symbol": "?apply_node_orientations@c_pose_blend_channel@@QAAXJPBUrender_model_definition@@MPBV?$c_big_flags_typed_no_init@J$0BAA@@@JPBUreal_orientation@@JPAU4@P6AXJPBVc_model_animation_graph@@Vc_animation_id@@PBKM@ZJ@Z",
+      "rva": "0x832A0680",
+      "size_bytes": 1104,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/pose_blend_channel.cpp"
+    },
+    {
+      "name": "is_currently_interpolating@c_pose_blend_channel",
+      "symbol": "?is_currently_interpolating@c_pose_blend_channel@@QBA_NXZ",
+      "rva": "0x832A0AD0",
+      "size_bytes": 480,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/pose_blend_channel.cpp"
+    },
+    {
+      "name": "set_euler_angles@c_pose_blend_channel",
+      "symbol": "?set_euler_angles@c_pose_blend_channel@@QAAXABTeuler_angles2d@@@Z",
+      "rva": "0x832A0CB0",
+      "size_bytes": 616,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/pose_blend_channel.cpp"
+    },
+    {
+      "name": "set_weight@c_pose_blend_channel",
+      "symbol": "?set_weight@c_pose_blend_channel@@QAAXM@Z",
+      "rva": "0x832A0F18",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/pose_blend_channel.cpp"
+    },
+    {
+      "name": "set_euler_angles_and_weight@c_pose_blend_channel",
+      "symbol": "?set_euler_angles_and_weight@c_pose_blend_channel@@QAAXABTeuler_angles2d@@M@Z",
+      "rva": "0x832A0F98",
+      "size_bytes": 632,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/pose_blend_channel.cpp"
+    },
+    {
+      "name": "internal_set_target_yaw@c_pose_blend_channel",
+      "symbol": "?internal_set_target_yaw@c_pose_blend_channel@@AAAXM@Z",
+      "rva": "0x832A1210",
+      "size_bytes": 872,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/pose_blend_channel.cpp"
+    },
+    {
+      "name": "internal_set_target_pitch@c_pose_blend_channel",
+      "symbol": "?internal_set_target_pitch@c_pose_blend_channel@@AAAXM@Z",
+      "rva": "0x832A1578",
+      "size_bytes": 728,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/pose_blend_channel.cpp"
+    },
+    {
+      "name": "internal_set_target_weight@c_pose_blend_channel",
+      "symbol": "?internal_set_target_weight@c_pose_blend_channel@@AAAXM@Z",
+      "rva": "0x832A1850",
+      "size_bytes": 328,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/pose_blend_channel.cpp"
+    },
+    {
+      "name": "get_aiming_screen_bounds@c_pose_blend_channel",
+      "symbol": "?get_aiming_screen_bounds@c_pose_blend_channel@@QBAPBUanimation_aiming_screen_bounds@@XZ",
+      "rva": "0x832A1998",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/pose_blend_channel.cpp"
+    },
+    {
+      "name": "get_channel_settings@c_pose_blend_channel",
+      "symbol": "?get_channel_settings@c_pose_blend_channel@@QBAXPAVc_pose_blend_channel_settings@@@Z",
+      "rva": "0x832A1A60",
+      "size_bytes": 288,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/pose_blend_channel.cpp"
+    },
+    {
+      "name": "set_bounds_override@c_pose_blend_channel",
+      "symbol": "?set_bounds_override@c_pose_blend_channel@@QAAXPBTreal_rectangle2d@@@Z",
+      "rva": "0x832A1B80",
+      "size_bytes": 328,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/pose_blend_channel.cpp"
+    },
+    {
+      "name": "setup_channel@c_pose_blend_channel",
+      "symbol": "?setup_channel@c_pose_blend_channel@@AAA_NPBVc_pose_blend_channel_settings@@@Z",
+      "rva": "0x832A1CC8",
+      "size_bytes": 2232,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/pose_blend_channel.cpp"
+    },
+    {
+      "name": "update@c_pose_blend_channel",
+      "symbol": "?update@c_pose_blend_channel@@QAA_NXZ",
+      "rva": "0x832A2580",
+      "size_bytes": 280,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/pose_blend_channel.cpp"
+    },
+    {
+      "name": "internal_compute_ultimate_parent_node_index@c_pose_blend_channel",
+      "symbol": "?internal_compute_ultimate_parent_node_index@c_pose_blend_channel@@AAAXXZ",
+      "rva": "0x832A2698",
+      "size_bytes": 352,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/pose_blend_channel.cpp"
+    },
+    {
+      "name": "get_node_count@c_animation_data",
+      "symbol": "?get_node_count@c_animation_data@@QBAJXZ",
+      "rva": "0x832A27F8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/pose_blend_channel.cpp"
+    },
+    {
+      "name": "internal_interpolate_across_sphere@c_pose_blend_channel",
+      "symbol": "?internal_interpolate_across_sphere@c_pose_blend_channel@@AAA_NXZ",
+      "rva": "0x832A2808",
+      "size_bytes": 1552,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/pose_blend_channel.cpp"
+    },
+    {
+      "name": "internal_interpolate_through_sphere@c_pose_blend_channel",
+      "symbol": "?internal_interpolate_through_sphere@c_pose_blend_channel@@AAA_NXZ",
+      "rva": "0x832A2E18",
+      "size_bytes": 576,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/pose_blend_channel.cpp"
+    },
+    {
+      "name": "set_bits_direct_destructive@?$c_big_flags_typed_no_init@J$0BAA",
+      "symbol": "?set_bits_direct_destructive@?$c_big_flags_typed_no_init@J$0BAA@@@QAAXJPBK@Z",
+      "rva": "0x832A3058",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/pose_blend_channel.cpp"
+    },
+    {
+      "name": "clear@?$c_flags_no_init@W4e_pose_blend_channel_flags",
+      "symbol": "?clear@?$c_flags_no_init@W4e_pose_blend_channel_flags@@D$05Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x832A3148",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/pose_blend_channel.cpp"
+    },
+    {
+      "name": "__Ek_pose_interpolation_stop_delta",
+      "symbol": "??__Ek_pose_interpolation_stop_delta@@YAXXZ",
+      "rva": "0x84FA1C68",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/pose_blend_channel.cpp"
+    },
+    {
+      "name": "__Ek_pose_interpolation_start_delta",
+      "symbol": "??__Ek_pose_interpolation_start_delta@@YAXXZ",
+      "rva": "0x84FA1C88",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/pose_blend_channel.cpp"
+    },
+    {
+      "name": "__Ek_through_sphere_interpolation_threshold",
+      "symbol": "??__Ek_through_sphere_interpolation_threshold@@YAXXZ",
+      "rva": "0x84FA1CA8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/pose_blend_channel.cpp"
+    },
+    {
+      "name": "__Ek_pose_interpolation_large_yaw_delta",
+      "symbol": "??__Ek_pose_interpolation_large_yaw_delta@@YAXXZ",
+      "rva": "0x84FA1CC8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/pose_blend_channel.cpp"
+    }
+  ]
+}

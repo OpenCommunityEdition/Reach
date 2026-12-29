@@ -8,10 +8,15 @@
 
 /* ---------- definitions */
 
+struct s_render_geometry;
+struct s_mesh;
+struct s_part;
+
 class c_structure_renderer
 {
 public:
     static void reset(void);
+    static void render_vertical_rain_sheet_mesh_part(s_render_geometry const * render_geometry, s_mesh const * mesh, s_part const * part, long structure_design_index, long instance_index);
 };
 
 /* ---------- prototypes */

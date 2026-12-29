@@ -168,6 +168,26 @@ inline e_cui_input_event_id cui_input_event_get_id(c_cui_input_event const * inp
     return cui_input_event_get_id(input_event->get_event_record());
 }
 
+inline void c_cui_input_event::set_event_type(e_event_type event_type)
+{
+    m_event_record.type = event_type;
+}
+
+inline void c_cui_input_event::set_controller_index(e_controller_index controller_index)
+{
+    m_event_record.controller = controller_index;
+}
+
+inline void c_cui_input_event::set_controller_component(e_controller_component component)
+{
+    m_event_record.component = component;
+}
+
+inline void c_cui_input_event::set_input_value(short value)
+{
+    m_event_record.event_value = value;
+}
+
 #pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
 
 #endif // __CUI_INPUT_EVENT_H__

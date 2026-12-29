@@ -208,6 +208,7 @@ public:
     s_tag_block const & get_effect_events(void) const;
     s_tag_block const & get_dialogue_events(void) const;
     s_tag_block const & get_object_functions(void) const;
+    s_tag_block const & get_object_space_nodes(void) const;
     long get_total_keyframe_events(void) const;
     s_frame_event const * get_keyframe_event(long index) const;
     long get_total_sound_events(void) const;

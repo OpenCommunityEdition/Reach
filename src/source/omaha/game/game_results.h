@@ -7,6 +7,7 @@
 #include "omaha\game\game_options.h"
 #include "omaha\game\player_rewards\player_cookies.h"
 #include "omaha\memory\static_arrays.h"
+#include "omaha\objects\damage_reporting.h"
 
 /* ---------- constants */
 
@@ -18,6 +19,15 @@ enum e_game_results_player_griefing_statistic
     _game_results_player_griefing_statistic_betrayal_penalty = 3,
     _game_results_player_griefing_statistic_shield_damage_penalty = 4,
     _game_results_player_griefing_statistic_body_damage_penalty = 5,
+};
+
+enum e_game_results_damage_statistic
+{
+    _game_results_damage_statistic_kills = 0,
+    _game_results_damage_statistic_deaths = 1,
+    _game_results_damage_statistic_betrayals = 2,
+    _game_results_damage_statistic_suicides = 3,
+    _game_results_damage_statistic_headshots = 4,
 };
 
 enum e_game_results_game_end_reason
@@ -64,6 +74,9 @@ struct s_game_results_game_description
 
 class c_bitstream;
 struct s_machine_identifier;
+struct s_player_identifier;
+enum e_campaign_difficulty_level;
+enum e_map_id;
 
 struct s_game_results_game_engine_snapshot
 {
@@ -75,6 +88,11 @@ struct s_integer_statistic
     unsigned short value : 15;
     unsigned short unused : 1;
 };
+
+struct s_game_results_damage_statistic
+{
+    s_integer_statistic stats[6]; // 0x00
+}; // 0x0C
 
 struct s_game_results_player_data
 {
@@ -94,6 +112,17 @@ struct s_game_results_player_data
             unsigned char m_pad_before_configuration[0x10];
             unsigned char configuration_data[sizeof(s_player_configuration)];
         };
+        struct
+        {
+            unsigned char m_pad_before_id[0x07];
+            unsigned char identifier[8]; // 0x07
+            unsigned char m_pad_before_score[0x124 - 0x0F];
+            long score; // 0x124
+            unsigned char m_pad_128[0x12C - 0x128];
+            long best_kill_bucket_type; // 0x12C
+            long best_kill_bucket_class; // 0x130
+            long best_kill_kills; // 0x134
+        };
     };
 }; // 0x140
 
@@ -106,6 +135,11 @@ struct s_game_results_team_statistics
 {
     s_integer_statistic statistics[0x26 / 2]; // 0x0
 }; // 0x26
+
+struct s_game_results_enemy_statistics
+{
+    s_integer_statistic buckets[35][8][2]; // 0x460
+}; // 0x460
 
 struct s_game_results_machine_data
 {
@@ -203,6 +237,26 @@ public:
             unsigned char m_pad_F994[0xF9A0 - 0xF994];
             wchar_t map_variant_name[128]; // 0xF9A0
         };
+        struct
+        {
+            unsigned char m_pad_before_time_info[0xD0 - 0x1C - sizeof(s_game_matchmaking_options)];
+            bool has_teams; // 0xD0
+            unsigned char m_pad_d1[3];
+            long game_mode; // 0xD4
+            unsigned long campaign_skulls; // 0xD8
+            e_campaign_difficulty_level difficulty; // 0xDC
+            unsigned char m_pad_e0[0xF990 - 0xE0];
+            e_map_id map_id_enum; // 0xF990
+            unsigned char m_pad_f994[0xFAE8 - 0xF994];
+            float stat_fae8; // 0xFAE8
+            float stat_faec; // 0xFAEC
+            float stat_faf0; // 0xFAF0
+            unsigned char m_pad_faf4[4];
+            long stat_faf8; // 0xFAF8
+            long stat_fafc; // 0xFAFC
+            long stat_fb00; // 0xFB00
+            unsigned long survival_skulls; // 0xFB04
+        };
     };
     s_game_results_player_data players[k_maximum_players]; // 0xFB08
     struct s_game_results_team_data
@@ -261,6 +315,8 @@ extern void game_results_local_commendation_increment(e_controller_index control
 extern long game_results_statistic_get_current(long player_absolute_index, e_multiplayer_team team_index, e_game_results_statistic statistic);
 extern void game_results_notify_active_teams_changed(void);
 extern void game_results_statistic_increment(long player_absolute_index, e_multiplayer_team team_index, e_game_results_statistic statistic, long amount);
+extern long game_results_count_damage_statistic(long player_index, e_game_results_damage_statistic statistic, e_damage_reporting_breakdown_type breakdown_type);
+extern void game_results_post_game_sort_player_indices_for_game_results(long player_indices[], long count, c_game_results const * game_results);
 
 extern void game_results_medal_increment(long player_index, long medal_index, long count);
 extern void game_results_handle_incident(long incident_name, long cause_player_index, long cause_object_index, long effect_player_index, long effect_object_index, s_damage_reporting_info const & damage_reporting_info);

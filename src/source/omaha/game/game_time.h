@@ -91,6 +91,7 @@ extern float game_time_get_speed(void);
 extern float game_time_get_safe_in_seconds(void);
 extern void game_time_set_speed(float speed);
 extern float game_tick_length(void);
+extern bool game_time_matching_remote_time(void);
 extern long game_tick_rate(void);
 extern long game_ticks_to_seconds_ceil(long ticks);
 extern long game_seconds_integer_to_ticks(int seconds);

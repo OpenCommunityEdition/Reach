@@ -128,6 +128,8 @@ extern bool dangerous_effects_near_player(void);
 extern long effect_new_weather(c_tag_index tag_index);
 extern void effect_refresh_location(long effect_index, s_cluster_reference const * cluster_reference);
 extern void effect_handle_deleted_atmosphere(long effect_index);
+extern bool effect_ping(long effect_index, long effect_definition_index, float scale_a, float scale_b, bool loop);
+extern void effect_delete(long effect_index);
 
 #endif // __EFFECTS_H__
 

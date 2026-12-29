@@ -94,6 +94,7 @@ public:
     static void rasterizer_device_release_thread(void);
     static void prepare_for_fatal_guide_ui(void);
     static void window_reset(void);
+    static float get_vblank_rate(void);
     static s_rasterizer_render_globals render_globals;
     static s_model_skinning_matrix const * last_skinning_matrix_pointer_of_this_frame;
     static long last_skinning_matrix_count_of_this_frame;

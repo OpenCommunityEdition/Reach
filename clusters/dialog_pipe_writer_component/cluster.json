@@ -1,0 +1,290 @@
+{
+  "cluster": "dialog_pipe_writer_component",
+  "description": "source/interfacelib/dialog_pipe_writer_component.cpp (39 functions, 3,856B .text)",
+  "tus": [
+    "src/source/interfacelib/dialog_pipe_writer_component.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/dialog_pipe_writer_component.h",
+    "src/source/omaha/interface/components/dialog_pipe_client_component.h",
+    "src/source/omaha/interface/components/input_event_component.h",
+    "src/source/omaha/interface/cui/cui_dialog.h",
+    "src/source/omaha/interface/cui/cui_input_event.h",
+    "src/source/omaha/interface/cui/cui_object_component.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_dialog_pipe_writer_component",
+      "symbol": "??0c_dialog_pipe_writer_component@@QAA@XZ",
+      "rva": "0x84A7C120",
+      "size_bytes": 88,
+      "tu_file": "src/source/interfacelib/dialog_pipe_writer_component.cpp"
+    },
+    {
+      "name": "merged_84A7C178",
+      "symbol": "merged_84A7C178",
+      "rva": "0x84A7C178",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/dialog_pipe_writer_component.cpp"
+    },
+    {
+      "name": "1c_dialog_pipe_writer_component",
+      "symbol": "??1c_dialog_pipe_writer_component@@UAA@XZ",
+      "rva": "0x84A7C1C0",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/dialog_pipe_writer_component.cpp"
+    },
+    {
+      "name": "set_input_event_component@c_dialog_pipe_writer_component",
+      "symbol": "?set_input_event_component@c_dialog_pipe_writer_component@@QAA_NPAVc_input_event_component@@@Z",
+      "rva": "0x84A7C1E8",
+      "size_bytes": 232,
+      "tu_file": "src/source/interfacelib/dialog_pipe_writer_component.cpp"
+    },
+    {
+      "name": "set_event_type@c_cui_input_event",
+      "symbol": "?set_event_type@c_cui_input_event@@QAAXW4e_event_type@@@Z",
+      "rva": "0x84A7C2D0",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/dialog_pipe_writer_component.cpp"
+    },
+    {
+      "name": "set_controller_index@c_cui_input_event",
+      "symbol": "?set_controller_index@c_cui_input_event@@QAAXW4e_controller_index@@@Z",
+      "rva": "0x84A7C2E8",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/dialog_pipe_writer_component.cpp"
+    },
+    {
+      "name": "set_controller_component@c_cui_input_event",
+      "symbol": "?set_controller_component@c_cui_input_event@@QAAXW4e_controller_component@@@Z",
+      "rva": "0x84A7C300",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/dialog_pipe_writer_component.cpp"
+    },
+    {
+      "name": "set_input_value@c_cui_input_event",
+      "symbol": "?set_input_value@c_cui_input_event@@QAAXF@Z",
+      "rva": "0x84A7C318",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/dialog_pipe_writer_component.cpp"
+    },
+    {
+      "name": "get_input_value@c_input_event_component",
+      "symbol": "?get_input_value@c_input_event_component@@QBAFXZ",
+      "rva": "0x84A7C330",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/dialog_pipe_writer_component.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_dialog_pipe_writer_component",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_dialog_pipe_writer_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84A7C360",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/dialog_pipe_writer_component.cpp"
+    },
+    {
+      "name": "$cui_try_set_scalar_property_by_value@Vc_dialog_pipe_client_component",
+      "symbol": "??$cui_try_set_scalar_property_by_value@Vc_dialog_pipe_client_component@@Vc_cui_string_id@@$1?set_dialog_name@1@QAA_NV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A7C370",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/dialog_pipe_writer_component.cpp"
+    },
+    {
+      "name": "set_dialog_name@c_dialog_pipe_client_component",
+      "symbol": "?set_dialog_name@c_dialog_pipe_client_component@@QAA_NVc_cui_string_id@@@Z",
+      "rva": "0x84A7C3E0",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/dialog_pipe_writer_component.cpp"
+    },
+    {
+      "name": "$cui_try_set_scalar_property_by_value@Vc_dialog_pipe_client_component",
+      "symbol": "??$cui_try_set_scalar_property_by_value@Vc_dialog_pipe_client_component@@Vc_cui_string_id@@$1?set_title_text_id@1@QAA_NV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A7C448",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/dialog_pipe_writer_component.cpp"
+    },
+    {
+      "name": "set_title_text_id@c_dialog_pipe_client_component",
+      "symbol": "?set_title_text_id@c_dialog_pipe_client_component@@QAA_NVc_cui_string_id@@@Z",
+      "rva": "0x84A7C4B8",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/dialog_pipe_writer_component.cpp"
+    },
+    {
+      "name": "$cui_try_set_scalar_property_by_value@Vc_dialog_pipe_client_component",
+      "symbol": "??$cui_try_set_scalar_property_by_value@Vc_dialog_pipe_client_component@@Vc_cui_string_id@@$1?set_message_text_id@1@QAA_NV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A7C520",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/dialog_pipe_writer_component.cpp"
+    },
+    {
+      "name": "set_message_text_id@c_dialog_pipe_client_component",
+      "symbol": "?set_message_text_id@c_dialog_pipe_client_component@@QAA_NVc_cui_string_id@@@Z",
+      "rva": "0x84A7C590",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/dialog_pipe_writer_component.cpp"
+    },
+    {
+      "name": "$cui_try_set_scalar_property_by_value@Vc_dialog_pipe_client_component",
+      "symbol": "??$cui_try_set_scalar_property_by_value@Vc_dialog_pipe_client_component@@J$1?set_option_count@1@QAA_NJ@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A7C5F8",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/dialog_pipe_writer_component.cpp"
+    },
+    {
+      "name": "set_option_count@c_dialog_pipe_client_component",
+      "symbol": "?set_option_count@c_dialog_pipe_client_component@@QAA_NJ@Z",
+      "rva": "0x84A7C660",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/dialog_pipe_writer_component.cpp"
+    },
+    {
+      "name": "$cui_try_set_array_property_element_by_value@Vc_dialog_pipe_client_component",
+      "symbol": "??$cui_try_set_array_property_element_by_value@Vc_dialog_pipe_client_component@@Vc_cui_string_id@@$1?get_option_count@1@QBAJXZ$1?set_option_name@1@QAA_NJV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A7C6C8",
+      "size_bytes": 152,
+      "tu_file": "src/source/interfacelib/dialog_pipe_writer_component.cpp"
+    },
+    {
+      "name": "set_option_name@c_dialog_pipe_client_component",
+      "symbol": "?set_option_name@c_dialog_pipe_client_component@@QAA_NJVc_cui_string_id@@@Z",
+      "rva": "0x84A7C760",
+      "size_bytes": 216,
+      "tu_file": "src/source/interfacelib/dialog_pipe_writer_component.cpp"
+    },
+    {
+      "name": "$cui_try_set_scalar_property_by_value@Vc_dialog_pipe_client_component",
+      "symbol": "??$cui_try_set_scalar_property_by_value@Vc_dialog_pipe_client_component@@Vc_cui_string_id@@$1?set_help_text_id@1@QAA_NV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A7C838",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/dialog_pipe_writer_component.cpp"
+    },
+    {
+      "name": "set_help_text_id@c_dialog_pipe_client_component",
+      "symbol": "?set_help_text_id@c_dialog_pipe_client_component@@QAA_NVc_cui_string_id@@@Z",
+      "rva": "0x84A7C8A8",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/dialog_pipe_writer_component.cpp"
+    },
+    {
+      "name": "$cui_try_set_scalar_property_by_value@Vc_dialog_pipe_client_component",
+      "symbol": "??$cui_try_set_scalar_property_by_value@Vc_dialog_pipe_client_component@@Vc_cui_string_id@@$1?set_default_option_name@1@QAA_NV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A7C910",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/dialog_pipe_writer_component.cpp"
+    },
+    {
+      "name": "set_default_option_name@c_dialog_pipe_client_component",
+      "symbol": "?set_default_option_name@c_dialog_pipe_client_component@@QAA_NVc_cui_string_id@@@Z",
+      "rva": "0x84A7C980",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/dialog_pipe_writer_component.cpp"
+    },
+    {
+      "name": "$cui_try_set_scalar_property_by_value@Vc_dialog_pipe_client_component",
+      "symbol": "??$cui_try_set_scalar_property_by_value@Vc_dialog_pipe_client_component@@Vc_cui_string_id@@$1?set_abort_option_name@1@QAA_NV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A7C9E8",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/dialog_pipe_writer_component.cpp"
+    },
+    {
+      "name": "set_abort_option_name@c_dialog_pipe_client_component",
+      "symbol": "?set_abort_option_name@c_dialog_pipe_client_component@@QAA_NVc_cui_string_id@@@Z",
+      "rva": "0x84A7CA58",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/dialog_pipe_writer_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_dialog_pipe_writer_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_dialog_pipe_writer_component@@PAVc_input_event_component@@$1?get_input_event_component@1@QBAPAV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A7CAC0",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/dialog_pipe_writer_component.cpp"
+    },
+    {
+      "name": "get_input_event_component@c_dialog_pipe_writer_component",
+      "symbol": "?get_input_event_component@c_dialog_pipe_writer_component@@QBAPAVc_input_event_component@@XZ",
+      "rva": "0x84A7CB08",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/dialog_pipe_writer_component.cpp"
+    },
+    {
+      "name": "$cui_try_set_scalar_property_by_value@Vc_dialog_pipe_writer_component",
+      "symbol": "??$cui_try_set_scalar_property_by_value@Vc_dialog_pipe_writer_component@@PAVc_input_event_component@@$1?set_input_event_component@1@QAA_NPAV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A7CB18",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/dialog_pipe_writer_component.cpp"
+    },
+    {
+      "name": "cui_property_value_get",
+      "symbol": "?cui_property_value_get@@YA_NPBUs_cui_property_value@@PAPAVc_input_event_component@@@Z",
+      "rva": "0x84A7CB80",
+      "size_bytes": 296,
+      "tu_file": "src/source/interfacelib/dialog_pipe_writer_component.cpp"
+    },
+    {
+      "name": "$cui_try_set_scalar_property_by_value@Vc_dialog_pipe_client_component",
+      "symbol": "??$cui_try_set_scalar_property_by_value@Vc_dialog_pipe_client_component@@J$1?set_selected_option_index@1@QAA_NJ@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A7CCA8",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/dialog_pipe_writer_component.cpp"
+    },
+    {
+      "name": "set_selected_option_index@c_dialog_pipe_client_component",
+      "symbol": "?set_selected_option_index@c_dialog_pipe_client_component@@QAA_NJ@Z",
+      "rva": "0x84A7CD10",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/dialog_pipe_writer_component.cpp"
+    },
+    {
+      "name": "$cui_try_set_scalar_property_by_value@Vc_dialog_pipe_client_component",
+      "symbol": "??$cui_try_set_scalar_property_by_value@Vc_dialog_pipe_client_component@@Vc_cui_string_id@@$1?set_selected_option_name@1@QAA_NV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A7CD78",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/dialog_pipe_writer_component.cpp"
+    },
+    {
+      "name": "set_selected_option_name@c_dialog_pipe_client_component",
+      "symbol": "?set_selected_option_name@c_dialog_pipe_client_component@@QAA_NVc_cui_string_id@@@Z",
+      "rva": "0x84A7CDE8",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/dialog_pipe_writer_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_dialog_pipe_writer_component",
+      "symbol": "??$cui_component_create@Vc_dialog_pipe_writer_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84A7CE50",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/dialog_pipe_writer_component.cpp"
+    },
+    {
+      "name": "$cui_component_clone@Vc_dialog_pipe_writer_component",
+      "symbol": "??$cui_component_clone@Vc_dialog_pipe_writer_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84A7CEB0",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/dialog_pipe_writer_component.cpp"
+    },
+    {
+      "name": "0c_dialog_pipe_writer_component",
+      "symbol": "??0c_dialog_pipe_writer_component@@QAA@ABV0@@Z",
+      "rva": "0x84A7CF18",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/dialog_pipe_writer_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_component_description@Vc_dialog_pipe_writer_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_component_description@Vc_dialog_pipe_writer_component@@@@0Us_cui_component_description@@B@@YAXXZ",
+      "rva": "0x8506A0C0",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/dialog_pipe_writer_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_dialog_pipe_writer_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_dialog_pipe_writer_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x8506A148",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/dialog_pipe_writer_component.cpp"
+    }
+  ]
+}

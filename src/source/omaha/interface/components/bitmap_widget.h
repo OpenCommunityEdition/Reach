@@ -20,8 +20,15 @@ public:
     c_bitmap_widget(c_bitmap_widget const & other);
 
     void get_bitmap_reference(s_tag_reference * out_reference) const;
+    bool set_bitmap_reference(s_tag_reference const * bitmap_reference);
     long get_sequence_index(void) const;
     long get_sprite_frame(void) const;
+    void set_sequence_index(long sequence_index);
+    void set_sprite_frame(long sprite_frame);
+    bool get_flip_x(void) const;
+    void set_flip_x(bool flip_x);
+    bool get_flip_y(void) const;
+    void set_flip_y(bool flip_y);
 
 protected:
     virtual void do_update(c_cui_update_context * update_context);
@@ -38,6 +45,12 @@ protected:
 /* ---------- globals */
 
 /* ---------- public code */
+
+inline void c_bitmap_widget::get_bitmap_reference(s_tag_reference * out_bitmap_reference) const
+{
+    assert_decomp(out_bitmap_reference, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/components/bitmap_widget.h", 63);
+    *out_bitmap_reference = m_bitmap_reference;
+}
 
 #endif // __BITMAP_WIDGET_H__
 

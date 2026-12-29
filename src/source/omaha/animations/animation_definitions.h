@@ -7,10 +7,54 @@
 #include "omaha\animations\animation.h"
 #include "omaha\math\real_math.h"
 #include "omaha\animations\animation_id.h"
+#include "omaha\animations\codecs\quantized_data_types.h"
 
 /* ---------- constants */
 
+enum e_animation_blend_screen_flags
+{
+    _animation_blend_screen_flag_use_yaw_pitch_bounds = 0,
+    _animation_blend_screen_flag_use_object_space_override,
+    _animation_blend_screen_flag_has_object_space_parent_nodes,
+    k_animation_blend_screen_flag_count,
+};
+typedef c_flags_no_init<e_animation_blend_screen_flags, unsigned long, k_animation_blend_screen_flag_count> c_animation_blend_screen_flags;
+
 /* ---------- definitions */
+
+struct animation_aiming_screen_bounds
+{
+    float right_yaw_per_frame;
+    float left_yaw_per_frame;
+    short right_frame_count;
+    short left_frame_count;
+    float down_pitch_per_frame;
+    float up_pitch_per_frame;
+    short down_pitch_frame_count;
+    short up_pitch_frame_count;
+};
+
+struct s_animation_node_mask
+{
+    long name;
+    s_tag_block nodes;
+    c_big_flags_typed_no_init<long, 256> node_flags;
+};
+
+struct s_animation_inheritance
+{
+    s_tag_reference inherited_graph;
+    s_tag_block node_map;
+    s_tag_block node_map_flags;
+    long inheritance_flags;
+};
+
+struct s_object_space_node_data
+{
+    short node_index;
+    unsigned short component_flags;
+    c_quantized_orientation orientation;
+};
 
 struct s_animation_graph_node
 {

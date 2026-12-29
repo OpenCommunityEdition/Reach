@@ -3,6 +3,7 @@
 #define __ANIMATION_MANAGER_H__
 
 #include "omaha\math\fixed_point_math.h"
+#include "omaha\animations\animation_constants.h"
 
 /* ---------- constants */
 
@@ -31,6 +32,29 @@ enum e_unit_slider
 
 class c_model_animation_graph;
 class c_mixing_board_slider;
+
+enum e_setup_animation_channel_flags
+{
+    _setup_animation_channel_flag_2 = 2,
+    k_setup_animation_channel_flag_count = 3,
+};
+
+struct s_animation_auxillary_settings
+{
+    s_animation_auxillary_settings(void)
+    {
+    }
+
+    void clear(void)
+    {
+        flags.clear();
+        auxillary_animation_index = 0;
+    }
+
+    c_flags<e_setup_animation_channel_flags, unsigned long, k_setup_animation_channel_flag_count> flags;
+    long auxillary_animation_index;
+};
+
 
 struct s_animation_state_change_settings
 {
@@ -70,6 +94,8 @@ public:
     c_animation_channel const * get_state_channel(void) const;
     c_facial_animation_channel * get_mixing_board_facial_animation_channel(void) const;
     c_mixing_board_slider * get_mixing_board_slider(long slider_index) const;
+    bool set_goal(long graph_index, long mode_name, long weapon_class, long weapon_type, e_physics_animation_state state, c_animation_state_change_flags state_change_flags, c_animation_playback_flags playback_flags);
+    void locate_auxilary_animations(void * settings, long object_index);
 
 private:
     unsigned char m_data[548];

@@ -77,5 +77,6 @@ extern bool biped_fell_to_death(long biped_index);
 extern bool biped_in_airborne_state(long biped_index);
 extern void unit_get_looking_vector(long unit_index, union vector3d * looking_vector);
 extern void biped_reset_pathfinding_location(long biped_index);
+extern bool biped_is_standing_on_biped(long biped_index);
 
 #endif // __BIPEDS_H__

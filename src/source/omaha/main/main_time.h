@@ -29,4 +29,23 @@ extern bool display_framerate;
 
 /* ---------- public code */
 
+
+extern void main_time_initialize(void);
+extern float main_time_update(void);
+extern long main_time_get_vblank_rate(void);
+extern long main_time_get_native_tick_rate(void);
+extern __int64 main_time_get_absolute_milliseconds(void);
+extern void main_time_throttle(__int64 target_vblank_index);
+extern bool main_time_running_at_infinite_framerate(void);
+extern bool main_time_is_throttled(void);
+extern void main_time_frame_rate_debug(void);
+extern void main_time_mark_input_collection_time(void);
+extern void main_time_mark_publishing_start_time(void);
+extern void main_time_mark_publishing_end_time(void);
+extern long main_time_get_time_since_input_collection(__int64 time);
+extern __int64 main_time_get_target_display_vblank_index(void);
+extern long main_time_get_current_frame_rate(void);
+extern void main_time_reset_framerate_datamining(void);
+extern void main_time_update_framerate_datamining(void);
+
 #endif // __MAIN_TIME_H__

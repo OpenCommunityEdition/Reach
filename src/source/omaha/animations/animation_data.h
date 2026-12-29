@@ -194,6 +194,8 @@ public:
     void flag_nodes_moved_by_animation(c_big_flags_typed_no_init<long, 256> * nodes_touched) const;
     void byte_swap(bool swapping_to_native_endian_format);
     long get_frame_count(void) const;
+    long get_node_count(void) const;
+    unsigned long const * get_animated_rotation_flags(void) const;
     bool node_or_any_parent_contains_animated_translation_data(c_model_animation_graph const * graph, short node_index) const;
 
 private:
@@ -315,6 +317,11 @@ inline void * c_animation_data::get_frame_info(short frame_index, short type_siz
 
     unsigned char const * movement_data = get_data(_data_type_movement);
     return const_cast<unsigned char *>(&movement_data[frame_index * type_size]);
+}
+
+inline long c_animation_data::get_node_count(void) const
+{
+    return m_node_count;
 }
 
 #pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")

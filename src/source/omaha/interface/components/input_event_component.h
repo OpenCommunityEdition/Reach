@@ -80,6 +80,20 @@ inline t_input_event_controller_index c_input_event_component::get_controller_in
     return m_input_event.get_controller_index();
 }
 
+inline short c_input_event_component::get_input_value(void) const
+{
+    return m_input_event.get_input_value();
+}
+
+inline bool cui_property_value_get(s_cui_property_value const * property_value, c_input_event_component ** out_input_event_component)
+{
+    assert_tag_debug_untracked_jul_11_2011(65, property_value);
+    assert_tag_debug_untracked_jul_11_2011(66, property_value->type == _cui_property_type_component_ptr);
+    assert_tag_debug_untracked_jul_11_2011(67, out_input_event_component);
+    *out_input_event_component = cui_dynamic_cast<c_input_event_component *>(property_value->component_ptr_value);
+    return true;
+}
+
 #pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
 
 #endif // __INPUT_EVENT_COMPONENT_H__

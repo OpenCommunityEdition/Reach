@@ -470,5 +470,6 @@ extern bool unit_does_not_show_readied_weapon(long unit_index);
 extern bool any_unit_is_dangerous(long * out_object_index);
 
 extern float unit_get_zoom_magnification(long unit_index, short zoom_level);
+extern void unit_unzoom(long unit_index, bool immediate);
 
 #endif // __UNITS_H__

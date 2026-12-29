@@ -1,0 +1,430 @@
+{
+  "cluster": "transport_security",
+  "description": "source/omaha/networking/transport/transport_security.cpp (60 functions, 11,632B .text)",
+  "tus": [
+    "src/source/omaha/networking/transport/transport_security.cpp"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "transport_security_initialize",
+      "symbol": "?transport_security_initialize@@YAXXZ",
+      "rva": "0x8287FD10",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/networking/transport/transport_security.cpp"
+    },
+    {
+      "name": "transport_security_startup",
+      "symbol": "?transport_security_startup@@YAXXZ",
+      "rva": "0x8287FE18",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/transport/transport_security.cpp"
+    },
+    {
+      "name": "transport_security_incompatible_version_detected",
+      "symbol": "?transport_security_incompatible_version_detected@@YA_NPA_N@Z",
+      "rva": "0x8287FE40",
+      "size_bytes": 320,
+      "tu_file": "src/source/omaha/networking/transport/transport_security.cpp"
+    },
+    {
+      "name": "transport_security_incompatible_version_clear",
+      "symbol": "?transport_security_incompatible_version_clear@@YAXXZ",
+      "rva": "0x8287FF80",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/transport/transport_security.cpp"
+    },
+    {
+      "name": "transport_secure_key_create",
+      "symbol": "?transport_secure_key_create@@YA_NPAUs_transport_session_description@@W4e_transport_platform@@@Z",
+      "rva": "0x8287FFA8",
+      "size_bytes": 576,
+      "tu_file": "src/source/omaha/networking/transport/transport_security.cpp"
+    },
+    {
+      "name": "transport_secure_key_register",
+      "symbol": "?transport_secure_key_register@@YA_NPAUs_transport_session_description@@W4e_transport_platform@@@Z",
+      "rva": "0x828801E8",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/networking/transport/transport_security.cpp"
+    },
+    {
+      "name": "transport_secure_key_unregister",
+      "symbol": "?transport_secure_key_unregister@@YAXPAUs_transport_session_description@@W4e_transport_platform@@@Z",
+      "rva": "0x828802D0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/networking/transport/transport_security.cpp"
+    },
+    {
+      "name": "transport_secure_address_reset_for_new_networking_mode",
+      "symbol": "?transport_secure_address_reset_for_new_networking_mode@@YAXPAX@Z",
+      "rva": "0x82880318",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/networking/transport/transport_security.cpp"
+    },
+    {
+      "name": "transport_secure_address_pending",
+      "symbol": "?transport_secure_address_pending@@YA_NXZ",
+      "rva": "0x82880330",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/transport/transport_security.cpp"
+    },
+    {
+      "name": "transport_secure_address_resolve",
+      "symbol": "?transport_secure_address_resolve@@YA_NXZ",
+      "rva": "0x82880350",
+      "size_bytes": 464,
+      "tu_file": "src/source/omaha/networking/transport/transport_security.cpp"
+    },
+    {
+      "name": "transport_secure_address_get",
+      "symbol": "?transport_secure_address_get@@YA_NPAUs_transport_secure_address@@@Z",
+      "rva": "0x82880520",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/networking/transport/transport_security.cpp"
+    },
+    {
+      "name": "transport_secure_address_get_safe",
+      "symbol": "?transport_secure_address_get_safe@@YAPBUs_transport_secure_address@@XZ",
+      "rva": "0x828805C0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/transport/transport_security.cpp"
+    },
+    {
+      "name": "transport_secure_address_get_insecure",
+      "symbol": "?transport_secure_address_get_insecure@@YA_NPAUtransport_address@@@Z",
+      "rva": "0x828805E0",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/networking/transport/transport_security.cpp"
+    },
+    {
+      "name": "transport_secure_address_sanitize_out_ip_information",
+      "symbol": "?transport_secure_address_sanitize_out_ip_information@@YAXPAUs_transport_secure_address@@@Z",
+      "rva": "0x828806C8",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/networking/transport/transport_security.cpp"
+    },
+    {
+      "name": "transport_secure_address_decode",
+      "symbol": "?transport_secure_address_decode@@YA_NPBUs_transport_session_description@@PBUs_transport_secure_address@@GPAUtransport_address@@@Z",
+      "rva": "0x82880728",
+      "size_bytes": 544,
+      "tu_file": "src/source/omaha/networking/transport/transport_security.cpp"
+    },
+    {
+      "name": "transport_secure_address_retrieve",
+      "symbol": "?transport_secure_address_retrieve@@YA_NPBUtransport_address@@W4e_transport_platform@@PAUs_transport_secure_address@@@Z",
+      "rva": "0x82880948",
+      "size_bytes": 384,
+      "tu_file": "src/source/omaha/networking/transport/transport_security.cpp"
+    },
+    {
+      "name": "transport_secure_identifier_invalidate",
+      "symbol": "?transport_secure_identifier_invalidate@@YAXPAUs_transport_secure_identifier@@@Z",
+      "rva": "0x82880AC8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/transport/transport_security.cpp"
+    },
+    {
+      "name": "transport_secure_identifier_valid",
+      "symbol": "?transport_secure_identifier_valid@@YA_NPBUs_transport_secure_identifier@@@Z",
+      "rva": "0x82880AF8",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/networking/transport/transport_security.cpp"
+    },
+    {
+      "name": "transport_secure_identifier_retrieve",
+      "symbol": "?transport_secure_identifier_retrieve@@YA_NPBUtransport_address@@W4e_transport_platform@@PAUs_transport_secure_identifier@@PAUs_transport_secure_address@@@Z",
+      "rva": "0x82880B50",
+      "size_bytes": 480,
+      "tu_file": "src/source/omaha/networking/transport/transport_security.cpp"
+    },
+    {
+      "name": "transport_secure_identifier_compare",
+      "symbol": "?transport_secure_identifier_compare@@YA_NPBUs_transport_secure_identifier@@0@Z",
+      "rva": "0x82880D30",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/transport/transport_security.cpp"
+    },
+    {
+      "name": "transport_secure_address_compare",
+      "symbol": "?transport_secure_address_compare@@YA_NPBUs_transport_secure_address@@0@Z",
+      "rva": "0x82880D70",
+      "size_bytes": 320,
+      "tu_file": "src/source/omaha/networking/transport/transport_security.cpp"
+    },
+    {
+      "name": "transport_secure_address_extract_identifier",
+      "symbol": "?transport_secure_address_extract_identifier@@YAXPBUs_transport_secure_address@@PAUs_transport_unique_identifier@@@Z",
+      "rva": "0x82880EB0",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/networking/transport/transport_security.cpp"
+    },
+    {
+      "name": "transport_secure_address_extract_identifier_into_qword",
+      "symbol": "?transport_secure_address_extract_identifier_into_qword@@YA_KPBUs_transport_secure_address@@@Z",
+      "rva": "0x82880F10",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/networking/transport/transport_security.cpp"
+    },
+    {
+      "name": "transport_secure_address_build_from_identifier",
+      "symbol": "?transport_secure_address_build_from_identifier@@YAXPBUs_transport_unique_identifier@@PAUs_transport_secure_address@@@Z",
+      "rva": "0x82880F78",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/networking/transport/transport_security.cpp"
+    },
+    {
+      "name": "transport_secure_address_get_secure_machine_id",
+      "symbol": "?transport_secure_address_get_secure_machine_id@@YA_NPBUs_transport_secure_address@@PA_K@Z",
+      "rva": "0x82880FE8",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/networking/transport/transport_security.cpp"
+    },
+    {
+      "name": "transport_secure_address_get_local_secure_machine_id",
+      "symbol": "?transport_secure_address_get_local_secure_machine_id@@YA_NPA_K@Z",
+      "rva": "0x82881048",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/networking/transport/transport_security.cpp"
+    },
+    {
+      "name": "transport_secure_connection_initiate",
+      "symbol": "?transport_secure_connection_initiate@@YA_NPBUtransport_address@@@Z",
+      "rva": "0x828810C0",
+      "size_bytes": 384,
+      "tu_file": "src/source/omaha/networking/transport/transport_security.cpp"
+    },
+    {
+      "name": "transport_secure_connection_status",
+      "symbol": "?transport_secure_connection_status@@YA?AW4e_transport_secure_connection@@PBUtransport_address@@@Z",
+      "rva": "0x82881240",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/networking/transport/transport_security.cpp"
+    },
+    {
+      "name": "transport_secure_connection_terminate",
+      "symbol": "?transport_secure_connection_terminate@@YAXPBUtransport_address@@@Z",
+      "rva": "0x828813A8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/networking/transport/transport_security.cpp"
+    },
+    {
+      "name": "transport_secure_nonce_generate",
+      "symbol": "?transport_secure_nonce_generate@@YA_KXZ",
+      "rva": "0x82881410",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/transport/transport_security.cpp"
+    },
+    {
+      "name": "transport_secure_nonce_get_string",
+      "symbol": "?transport_secure_nonce_get_string@@YAPBD_K@Z",
+      "rva": "0x82881450",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/networking/transport/transport_security.cpp"
+    },
+    {
+      "name": "transport_secure_nonce_compare",
+      "symbol": "?transport_secure_nonce_compare@@YA_N_K0@Z",
+      "rva": "0x828814F8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/networking/transport/transport_security.cpp"
+    },
+    {
+      "name": "transport_secure_nonce_valid",
+      "symbol": "?transport_secure_nonce_valid@@YA_N_K@Z",
+      "rva": "0x82881530",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/transport/transport_security.cpp"
+    },
+    {
+      "name": "transport_secure_random",
+      "symbol": "?transport_secure_random@@YAXJPAE@Z",
+      "rva": "0x82881560",
+      "size_bytes": 344,
+      "tu_file": "src/source/omaha/networking/transport/transport_security.cpp"
+    },
+    {
+      "name": "transport_local_machine_nonce_get",
+      "symbol": "?transport_local_machine_nonce_get@@YA_KXZ",
+      "rva": "0x828816B8",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/networking/transport/transport_security.cpp"
+    },
+    {
+      "name": "transport_unique_identifier_get",
+      "symbol": "?transport_unique_identifier_get@@YAPBUs_transport_unique_identifier@@XZ",
+      "rva": "0x82881768",
+      "size_bytes": 296,
+      "tu_file": "src/source/omaha/networking/transport/transport_security.cpp"
+    },
+    {
+      "name": "transport_secure_address_get_mac_string",
+      "symbol": "?transport_secure_address_get_mac_string@@YAPBDPBUs_transport_secure_address@@@Z",
+      "rva": "0x82881890",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/networking/transport/transport_security.cpp"
+    },
+    {
+      "name": "transport_unique_identifier_get_string",
+      "symbol": "?transport_unique_identifier_get_string@@YAPBDPBUs_transport_unique_identifier@@@Z",
+      "rva": "0x828818C8",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/networking/transport/transport_security.cpp"
+    },
+    {
+      "name": "transport_unique_identifier_compare",
+      "symbol": "?transport_unique_identifier_compare@@YA_NPBUs_transport_unique_identifier@@0@Z",
+      "rva": "0x82881988",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/networking/transport/transport_security.cpp"
+    },
+    {
+      "name": "transport_session_description_get_string",
+      "symbol": "?transport_session_description_get_string@@YAPBDPBUs_transport_session_description@@@Z",
+      "rva": "0x828819D8",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/networking/transport/transport_security.cpp"
+    },
+    {
+      "name": "transport_secure_address_get_string",
+      "symbol": "?transport_secure_address_get_string@@YAPADPBUs_transport_secure_address@@@Z",
+      "rva": "0x82881A88",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/networking/transport/transport_security.cpp"
+    },
+    {
+      "name": "transport_secure_address_to_string",
+      "symbol": "?transport_secure_address_to_string@@YAPADPBUs_transport_secure_address@@PADJ_N2@Z",
+      "rva": "0x82881AD0",
+      "size_bytes": 528,
+      "tu_file": "src/source/omaha/networking/transport/transport_security.cpp"
+    },
+    {
+      "name": "transport_secure_identifier_get_string",
+      "symbol": "?transport_secure_identifier_get_string@@YAPBDPBUs_transport_secure_identifier@@@Z",
+      "rva": "0x82881CE0",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/networking/transport/transport_security.cpp"
+    },
+    {
+      "name": "0?$s_static_array@V?$c_static_string@$0CA",
+      "symbol": "??0?$s_static_array@V?$c_static_string@$0CA@@@$02@@QAA@XZ",
+      "rva": "0x82881DF0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/transport/transport_security.cpp"
+    },
+    {
+      "name": "transport_unique_identifier_resolve",
+      "symbol": "?transport_unique_identifier_resolve@@YAXXZ",
+      "rva": "0x82881E30",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/networking/transport/transport_security.cpp"
+    },
+    {
+      "name": "transport_address_get_insecure_xbox_address",
+      "symbol": "?transport_address_get_insecure_xbox_address@@YA_NPBUtransport_address@@PAUin_addr@@@Z",
+      "rva": "0x82881EE8",
+      "size_bytes": 280,
+      "tu_file": "src/source/omaha/networking/transport/transport_security.cpp"
+    },
+    {
+      "name": "get_count@?$s_static_array@V?$c_static_string@$0CA",
+      "symbol": "?get_count@?$s_static_array@V?$c_static_string@$0CA@@@$02@@SAJXZ",
+      "rva": "0x82882000",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/networking/transport/transport_security.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@V?$c_static_string@$0CA",
+      "symbol": "??$?AJ@?$s_static_array@V?$c_static_string@$0CA@@@$02@@QAAAAV?$c_static_string@$0CA@@@J@Z",
+      "rva": "0x82882008",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/transport/transport_security.cpp"
+    },
+    {
+      "name": "print@?$s_static_string@$0CA",
+      "symbol": "?print@?$s_static_string@$0CA@@@QAAPBDPBDZZ",
+      "rva": "0x82882090",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/networking/transport/transport_security.cpp"
+    },
+    {
+      "name": "$valid@J@?$s_static_array@V?$c_static_string@$0CA",
+      "symbol": "??$valid@J@?$s_static_array@V?$c_static_string@$0CA@@@$02@@SA_NJ@Z",
+      "rva": "0x82882148",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/transport/transport_security.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84EACA28",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/networking/transport/transport_security.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84EACAC8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/transport/transport_security.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84EACAF8",
+      "size_bytes": 480,
+      "tu_file": "src/source/omaha/networking/transport/transport_security.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84EACCD8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/networking/transport/transport_security.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84EACCF0",
+      "size_bytes": 896,
+      "tu_file": "src/source/omaha/networking/transport/transport_security.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84EAD070",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/networking/transport/transport_security.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84EAD1A0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/networking/transport/transport_security.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84EAD1B8",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/networking/transport/transport_security.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84EAD228",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/networking/transport/transport_security.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84EAD2F0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/transport/transport_security.cpp"
+    }
+  ]
+}

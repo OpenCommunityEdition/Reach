@@ -1,0 +1,394 @@
+{
+  "cluster": "main_time",
+  "description": "source/omaha/main/main_time.cpp (54 functions, 9,712B .text)",
+  "tus": [
+    "src/source/omaha/main/main_time.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/data_mining/data_mining.h",
+    "src/source/omaha/game/game_time.h",
+    "src/source/omaha/main/main_time.h",
+    "src/source/omaha/profiler/profiler.h",
+    "src/source/omaha/rasterizer/rasterizer_primitives.h"
+  ],
+  "functions": [
+    {
+      "name": "main_time_globals_post_copy_update",
+      "symbol": "?main_time_globals_post_copy_update@@YAXPAX@Z",
+      "rva": "0x82D89AB8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/main/main_time.cpp"
+    },
+    {
+      "name": "__tls_set_g_main_time_globals_allocator",
+      "symbol": "?__tls_set_g_main_time_globals_allocator@@YAXPAX@Z",
+      "rva": "0x82D89AF0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/main/main_time.cpp"
+    },
+    {
+      "name": "main_time_initialize",
+      "symbol": "?main_time_initialize@@YAXXZ",
+      "rva": "0x82D89B08",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/main/main_time.cpp"
+    },
+    {
+      "name": "main_time_reset",
+      "symbol": "?main_time_reset@@YAXXZ",
+      "rva": "0x82D89BC8",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/main/main_time.cpp"
+    },
+    {
+      "name": "main_time_restore",
+      "symbol": "?main_time_restore@@YAXJ@Z",
+      "rva": "0x82D89C40",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/main/main_time.cpp"
+    },
+    {
+      "name": "main_time_update",
+      "symbol": "?main_time_update@@YAMXZ",
+      "rva": "0x82D89C68",
+      "size_bytes": 1472,
+      "tu_file": "src/source/omaha/main/main_time.cpp"
+    },
+    {
+      "name": "main_time_get_absolute",
+      "symbol": "?main_time_get_absolute@@YA_JXZ",
+      "rva": "0x82D8A228",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/main/main_time.cpp"
+    },
+    {
+      "name": "main_time_get_absolute_rate",
+      "symbol": "?main_time_get_absolute_rate@@YAJXZ",
+      "rva": "0x82D8A240",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/main/main_time.cpp"
+    },
+    {
+      "name": "main_time_get_vblank_rate",
+      "symbol": "?main_time_get_vblank_rate@@YAJXZ",
+      "rva": "0x82D8A260",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/main/main_time.cpp"
+    },
+    {
+      "name": "main_time_get_native_tick_rate",
+      "symbol": "?main_time_get_native_tick_rate@@YAJXZ",
+      "rva": "0x82D8A2B8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/main/main_time.cpp"
+    },
+    {
+      "name": "main_time_get_absolute_milliseconds",
+      "symbol": "?main_time_get_absolute_milliseconds@@YA_JXZ",
+      "rva": "0x82D8A2E0",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/main/main_time.cpp"
+    },
+    {
+      "name": "main_time_throttle",
+      "symbol": "?main_time_throttle@@YAX_J@Z",
+      "rva": "0x82D8A3B8",
+      "size_bytes": 904,
+      "tu_file": "src/source/omaha/main/main_time.cpp"
+    },
+    {
+      "name": "main_time_running_at_infinite_framerate",
+      "symbol": "?main_time_running_at_infinite_framerate@@YA_NXZ",
+      "rva": "0x82D8A740",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/main/main_time.cpp"
+    },
+    {
+      "name": "main_time_is_throttled",
+      "symbol": "?main_time_is_throttled@@YA_NXZ",
+      "rva": "0x82D8A798",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/main/main_time.cpp"
+    },
+    {
+      "name": "main_time_frame_rate_display",
+      "symbol": "?main_time_frame_rate_display@@YAXXZ",
+      "rva": "0x82D8A7F8",
+      "size_bytes": 1408,
+      "tu_file": "src/source/omaha/main/main_time.cpp"
+    },
+    {
+      "name": "main_time_frame_rate_debug",
+      "symbol": "?main_time_frame_rate_debug@@YAXXZ",
+      "rva": "0x82D8AD78",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/main/main_time.cpp"
+    },
+    {
+      "name": "main_time_mark_input_collection_time",
+      "symbol": "?main_time_mark_input_collection_time@@YAXXZ",
+      "rva": "0x82D8AD80",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/main/main_time.cpp"
+    },
+    {
+      "name": "main_time_mark_publishing_start_time",
+      "symbol": "?main_time_mark_publishing_start_time@@YAXXZ",
+      "rva": "0x82D8ADB0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/main/main_time.cpp"
+    },
+    {
+      "name": "main_time_mark_publishing_end_time",
+      "symbol": "?main_time_mark_publishing_end_time@@YAXXZ",
+      "rva": "0x82D8ADE0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/main/main_time.cpp"
+    },
+    {
+      "name": "main_time_get_input_collection_time",
+      "symbol": "?main_time_get_input_collection_time@@YA_JXZ",
+      "rva": "0x82D8AE10",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/main/main_time.cpp"
+    },
+    {
+      "name": "main_time_get_publishing_start_time",
+      "symbol": "?main_time_get_publishing_start_time@@YA_JXZ",
+      "rva": "0x82D8AE28",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/main/main_time.cpp"
+    },
+    {
+      "name": "main_time_get_publishing_end_time",
+      "symbol": "?main_time_get_publishing_end_time@@YA_JXZ",
+      "rva": "0x82D8AE40",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/main/main_time.cpp"
+    },
+    {
+      "name": "main_time_get_time_since_input_collection",
+      "symbol": "?main_time_get_time_since_input_collection@@YAJ_J@Z",
+      "rva": "0x82D8AE58",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/main/main_time.cpp"
+    },
+    {
+      "name": "main_time_get_target_display_vblank_index",
+      "symbol": "?main_time_get_target_display_vblank_index@@YA_JXZ",
+      "rva": "0x82D8AE80",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/main/main_time.cpp"
+    },
+    {
+      "name": "main_time_get_current_frame_rate",
+      "symbol": "?main_time_get_current_frame_rate@@YAJXZ",
+      "rva": "0x82D8AE98",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/main/main_time.cpp"
+    },
+    {
+      "name": "main_time_compute_frame_rate_average",
+      "symbol": "?main_time_compute_frame_rate_average@@YAMXZ",
+      "rva": "0x82D8AF38",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/main/main_time.cpp"
+    },
+    {
+      "name": "main_time_reset_framerate_datamining",
+      "symbol": "?main_time_reset_framerate_datamining@@YAXXZ",
+      "rva": "0x82D8AFB0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/main/main_time.cpp"
+    },
+    {
+      "name": "main_time_update_framerate_datamining",
+      "symbol": "?main_time_update_framerate_datamining@@YAXXZ",
+      "rva": "0x82D8B018",
+      "size_bytes": 560,
+      "tu_file": "src/source/omaha/main/main_time.cpp"
+    },
+    {
+      "name": "reserve_memory@?$t_restricted_allocation_manager@$03$0A@$1?main_time_globals_post_copy_update",
+      "symbol": "?reserve_memory@?$t_restricted_allocation_manager@$03$0A@$1?main_time_globals_post_copy_update@@YAXPAX@Z$1?__tls_set_g_main_time_globals_allocator@@YAX0@Z@@QAAPAXPBD0IJ@Z",
+      "rva": "0x82D8B248",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/main/main_time.cpp"
+    },
+    {
+      "name": "valid@?$t_restricted_allocation_manager@$03$0A@$1?main_time_globals_post_copy_update",
+      "symbol": "?valid@?$t_restricted_allocation_manager@$03$0A@$1?main_time_globals_post_copy_update@@YAXPAX@Z$1?__tls_set_g_main_time_globals_allocator@@YAX0@Z@@QBA_NXZ",
+      "rva": "0x82D8B320",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/main/main_time.cpp"
+    },
+    {
+      "name": "$?AW4e_synchronization_busy_waits",
+      "symbol": "??$?AW4e_synchronization_busy_waits@@@?$s_static_array@Us_busy_wait@@$07@@QAAAAUs_busy_wait@@W4e_synchronization_busy_waits@@@Z",
+      "rva": "0x82D8B3A8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/main/main_time.cpp"
+    },
+    {
+      "name": "$valid@W4e_synchronization_busy_waits",
+      "symbol": "??$valid@W4e_synchronization_busy_waits@@@?$s_static_array@Us_busy_wait@@$07@@SA_NW4e_synchronization_busy_waits@@@Z",
+      "rva": "0x82D8B430",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/main/main_time.cpp"
+    },
+    {
+      "name": "0?$t_restricted_allocation_manager@$03$0A@$1?main_time_globals_post_copy_update",
+      "symbol": "??0?$t_restricted_allocation_manager@$03$0A@$1?main_time_globals_post_copy_update@@YAXPAX@Z$1?__tls_set_g_main_time_globals_allocator@@YAX0@Z@@QAA@XZ",
+      "rva": "0x82D8B470",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/main/main_time.cpp"
+    },
+    {
+      "name": "allocate@?$t_restricted_allocation_manager@$03$0A@$1?main_time_globals_post_copy_update",
+      "symbol": "?allocate@?$t_restricted_allocation_manager@$03$0A@$1?main_time_globals_post_copy_update@@YAXPAX@Z$1?__tls_set_g_main_time_globals_allocator@@YAX0@Z@@UAAPAXIPBDJ000@Z",
+      "rva": "0x82D8B4C8",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/main/main_time.cpp"
+    },
+    {
+      "name": "deallocate@?$t_restricted_allocation_manager@$03$0A@$1?main_time_globals_post_copy_update",
+      "symbol": "?deallocate@?$t_restricted_allocation_manager@$03$0A@$1?main_time_globals_post_copy_update@@YAXPAX@Z$1?__tls_set_g_main_time_globals_allocator@@YAX0@Z@@UAAXPAXPBDJ@Z",
+      "rva": "0x82D8B518",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/main/main_time.cpp"
+    },
+    {
+      "name": "free_memory@?$t_restricted_allocation_manager@$03$0A@$1?main_time_globals_post_copy_update",
+      "symbol": "?free_memory@?$t_restricted_allocation_manager@$03$0A@$1?main_time_globals_post_copy_update@@YAXPAX@Z$1?__tls_set_g_main_time_globals_allocator@@YAX0@Z@@QAAXXZ",
+      "rva": "0x82D8B550",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/main/main_time.cpp"
+    },
+    {
+      "name": "1?$t_restricted_allocation_manager@$03$0A@$1?main_time_globals_post_copy_update",
+      "symbol": "??1?$t_restricted_allocation_manager@$03$0A@$1?main_time_globals_post_copy_update@@YAXPAX@Z$1?__tls_set_g_main_time_globals_allocator@@YAX0@Z@@QAA@XZ",
+      "rva": "0x82D8B638",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/main/main_time.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84F4ACC0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/main/main_time.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84F4ACF0",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/main/main_time.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84F4AD90",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/main/main_time.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84F4ADC0",
+      "size_bytes": 480,
+      "tu_file": "src/source/omaha/main/main_time.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84F4AFA0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/main/main_time.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84F4AFB8",
+      "size_bytes": 896,
+      "tu_file": "src/source/omaha/main/main_time.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84F4B338",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/main/main_time.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84F4B468",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/main/main_time.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84F4B480",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/main/main_time.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84F4B4F0",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/main/main_time.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84F4B5B8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/main/main_time.cpp"
+    },
+    {
+      "name": "__Eg_main_time_globals_allocator",
+      "symbol": "??__Eg_main_time_globals_allocator@@YAXXZ",
+      "rva": "0x84F4B5F8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/main/main_time.cpp"
+    },
+    {
+      "name": "__Eg_last_render_frame_time_ms",
+      "symbol": "??__Eg_last_render_frame_time_ms@@YAXXZ",
+      "rva": "0x84F4B630",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/main/main_time.cpp"
+    },
+    {
+      "name": "__Eg_last_framerate",
+      "symbol": "??__Eg_last_framerate@@YAXXZ",
+      "rva": "0x84F4B668",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/main/main_time.cpp"
+    },
+    {
+      "name": "__Fg_main_time_globals_allocator",
+      "symbol": "??__Fg_main_time_globals_allocator@@YAXXZ",
+      "rva": "0x8517EB48",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/main/main_time.cpp"
+    },
+    {
+      "name": "__Fg_last_render_frame_time_ms",
+      "symbol": "??__Fg_last_render_frame_time_ms@@YAXXZ",
+      "rva": "0x8517EB70",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/main/main_time.cpp"
+    },
+    {
+      "name": "__Fg_last_framerate",
+      "symbol": "??__Fg_last_framerate@@YAXXZ",
+      "rva": "0x8517EB98",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/main/main_time.cpp"
+    }
+  ]
+}

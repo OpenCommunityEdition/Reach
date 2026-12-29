@@ -41,6 +41,9 @@ class c_animation_graph_search_cache;
 class c_animation_set;
 class c_model_animation;
 struct s_animation_graph_node;
+struct animation_aiming_screen_bounds;
+struct s_animation_inheritance;
+enum e_internal_data_type;
 
 struct s_new_animation_blend_screen
 {
@@ -119,6 +122,13 @@ public:
     s_animation_graph_node * get_node(long node_index) const;
     s_additional_node_data const * get_additional_node_data(long node_index) const;
     bool get_animation_data(c_animation_id animation_id, c_animation_data * animation_data) const;
+    bool animation_contains_data(c_animation_id animation_id, e_internal_data_type data_type) const;
+    animation_aiming_screen_bounds const * get_blend_screen_bounds(c_animation_id animation_id) const;
+    s_animation_inheritance const * get_node_remap_data_for_graph(long graph_index) const;
+    s_tag_block const & get_node_masks(void) const
+    {
+        return *reinterpret_cast<s_tag_block const *>(definitions.pad_00 + 0x24);
+    }
     bool get_local_animation_data(c_model_animation const * animation, c_animation_data * animation_data) const;
     c_animation_mode const * find_mode(long mode_name, c_animation_graph_search_cache * search_cache) const;
     static c_model_animation_graph const * get(long graph_index);

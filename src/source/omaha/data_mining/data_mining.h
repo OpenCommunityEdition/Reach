@@ -21,6 +21,7 @@ public:
     void add_point(char const * name, real_point3d const * point);
     void add_camera(void);
     void add_args(char const * format, char * arg_list);
+    void commit(void);
 
 private:
     unsigned char m_storage[0x618];

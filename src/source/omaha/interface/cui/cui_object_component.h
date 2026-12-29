@@ -320,6 +320,23 @@ bool cui_set_array_property_element_by_value(void * object, long element_index, 
     return result;
 }
 
+template<typename t_object, typename t_value, long (t_object::*t_get_element_count)(void) const, bool (t_object::*t_setter)(long, t_value)>
+bool cui_try_set_array_property_element_by_value(void * object, long element_index, s_cui_property_value const * value)
+{
+    t_object * typed_object = static_cast<t_object *>(object);
+    long element_count = (typed_object->*t_get_element_count)();
+    bool result = false;
+    if (element_index >= 0 && element_index < element_count)
+    {
+        t_value typed_value;
+        if (cui_property_value_get(value, &typed_value))
+        {
+            result = (typed_object->*t_setter)(element_index, typed_value);
+        }
+    }
+    return result;
+}
+
 /* ---------- globals */
 
 /* ---------- public code */

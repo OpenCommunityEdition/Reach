@@ -23,6 +23,32 @@ enum e_multiplayer_powerup_flavor
     _powerup_flavor_none = -1,
 };
 
+enum e_equipment_flag
+{
+    _equipment_desires_3rd_person_camera_bit = 4,
+    _equipment_forces_3rd_person_camera_bit = 5,
+    _equipment_desires_hidden_reticule_bit = 6,
+    _equipment_cannot_activate_bit = 7,
+    _equipment_cannot_activate_in_air_bit = 8,
+    _equipment_cannot_activate_on_biped_bit = 9,
+    _equipment_cannot_activate_in_vehicle_bit = 10,
+    _equipment_suppresses_weapon_usage_bit = 11,
+    _equipment_suppresses_melee_bit = 12,
+    _equipment_suppresses_grenade_usage_bit = 13,
+    _equipment_suppresses_device_interaction_bit = 14,
+    _equipment_desires_sound_ducking_bit = 17,
+    _equipment_blocks_tracking_bit = 18,
+    _equipment_readies_weapon_on_deactivate_bit = 19,
+    k_equipment_flag_count = 24,
+};
+
+enum e_equipment_spawn_type
+{
+    _equipment_spawn_type_camera_position = 0,
+    _equipment_spawn_type_foot_position = 1,
+    _equipment_spawn_type_foot_position_z_plane = 2,
+};
+
 /* ---------- definitions */
 
 struct s_equipment_type_spawner
@@ -197,6 +223,87 @@ extern s_equipment_type_special_move const * equipment_get_special_move_definiti
 extern s_equipment_type_special_weapon const * equipment_get_special_weapon_definition(long definition_index);
 
 extern s_equipment_type_ammo_pack const * equipment_get_ammo_pack_definition(long definition_index);
+
+struct s_melee_damage_effects;
+struct s_game_engine_player_traits;
+struct s_unit_camera;
+class c_global_material_type;
+
+struct s_equipment_type_power_fist
+{
+    unsigned char melee_damage_effects_storage[0x20];
+    unsigned char melee_response_effects_storage[0x20];
+};
+
+struct s_equipment_type_player_trait_field
+{
+    s_game_engine_player_traits const * get_player_traits(bool active) const;
+};
+
+struct s_equipment_invincibility_mode_definition_view
+{
+    unsigned char pad_00[0x04];
+    unsigned char override_damage_material_storage[0x02];
+    unsigned char pad_06[0x1C - 0x06];
+    long collision_damage_index;
+    unsigned char pad_20[0x2C - 0x20];
+    long melee_reflect_response_damage_index;
+    unsigned char pad_30[0x3C - 0x30];
+    long melee_reflect_secondary_damage_index;
+};
+
+struct s_equipment_daddy_definition_view
+{
+    unsigned char pad_00[0x14];
+    float energy_change_per_shield_damage;
+};
+
+struct s_equipment_jet_pack_definition_view
+{
+    unsigned char pad_00[0x28];
+    float landing_anticipation_time;
+};
+
+struct s_equipment_full_definition
+{
+    unsigned char pad_000[0x234];
+    float warmup_time;
+    float active_duration;
+    float action_suppression_duration;
+    float phantom_update_delay;
+    float recharge_delay;
+    float minimum_activation_energy;
+    float energy_change_on_activation;
+    float energy_change_on_deactivation;
+    float energy_change_per_second;
+    float energy_recharge_time;
+    c_function_definition energy_drain_by_speed;
+    float maximum_speed;
+    c_flags_no_init<e_equipment_flag, unsigned long, k_equipment_flag_count> flags;
+    short max_charges;
+    unsigned char pad_27A[0x27B - 0x27A];
+    char noise_volume_adjustment;
+    unsigned char pad_27C[0x2B0 - 0x27C];
+    s_tag_block unit_camera_overrides;
+    unsigned char pad_2BC[0x3F0 - 0x2BC];
+    long pickup_sound_tag_index;
+    unsigned char pad_3F4[0x400 - 0x3F4];
+    long disabled_sound_tag_index;
+    unsigned char pad_404[0x410 - 0x404];
+    long activate_effect_tag_index;
+    unsigned char pad_414[0x420 - 0x414];
+    long active_effect_tag_index;
+    unsigned char pad_424[0x430 - 0x424];
+    long deactivate_effect_tag_index;
+    unsigned char pad_434[0x440 - 0x434];
+    long full_energy_effect_tag_index;
+    long activation_animation;
+    unsigned char pad_448[0x44C - 0x448];
+    long activation_flags;
+};
+
+extern s_equipment_type_power_fist const * equipment_get_power_fist_definition(long definition_index);
+extern s_equipment_type_player_trait_field const * equipment_get_player_trait_field_definition(long definition_index);
 
 /* ---------- globals */
 

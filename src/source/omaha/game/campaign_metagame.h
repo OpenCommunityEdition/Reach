@@ -43,6 +43,7 @@ struct s_campaign_metagame_runtime_globals_secondary
         return *reinterpret_cast<s_static_array<s_metagame_state_secondary, 4> const *>(m_pad_04);
     }
 }; // 0x74
+enum e_campaign_difficulty_level;
 enum e_game_skulls;
 struct s_campaign_metagame_bucket;
 struct s_damage_reporting_info;
@@ -58,6 +59,8 @@ extern bool campaign_metagame_enabled(void);
 extern long campaign_metagame_get_player_score(long player_index);
 extern s_campaign_metagame_runtime_globals const * campaign_metagame_runtime_globals_get(void);
 extern s_campaign_metagame_runtime_globals_secondary const * campaign_metagame_runtime_globals_secondary_get(void);
+extern float campaign_metagame_scenario_difficulty_multiplier_get(e_campaign_difficulty_level difficulty);
+extern float campaign_metagame_scenario_skull_multiplier_get(e_game_skulls skull);
 extern float campaign_metagame_scenario_skull_multiplier_get(c_flags<e_game_skulls, unsigned long, 17> skulls);
 extern s_campaign_metagame_bucket const * campaign_metagame_object_bucket_get(long object_index);
 extern void campaign_metagame_handle_incident_begin(void);

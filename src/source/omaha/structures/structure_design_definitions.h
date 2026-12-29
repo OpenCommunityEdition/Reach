@@ -4,6 +4,7 @@
 
 /* ---------- headers */
 
+#include "omaha\geometry\geometry_definitions.h"
 #include "omaha\structures\structure_physics_definitions.h"
 
 /* ---------- constants */
@@ -23,6 +24,9 @@ struct s_structure_design
     s_structure_design_physics physics;
     unsigned char m_pad_70[0x7C - 0x70];
     s_tag_block mopp_codes;
+    s_render_geometry render_geometry;
+    unsigned char m_pad_124[0x0C];
+    s_tag_block rain_sheets;
 };
 
 class c_structure_design_vtable

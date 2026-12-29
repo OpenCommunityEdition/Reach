@@ -9,7 +9,30 @@
 enum e_equipment_type
 {
     _equipment_type_daddy = 11,
+    _equipment_type_multiplayer_powerup = 0,
+    _equipment_type_spawner = 1,
+    _equipment_type_proximity_mine = 2,
+    _equipment_type_motion_tracker_noise = 3,
+    _equipment_type_showme = 4,
+    _equipment_type_invincibility_mode = 5,
+    _equipment_type_treeoflife = 6,
+    _equipment_type_shapeshifter = 7,
+    _equipment_type_player_trait_field = 8,
+    _equipment_type_ai_trait_field = 9,
+    _equipment_type_repulsor_field = 10,
     _equipment_type_laser_designation = 12
+    ,
+    _equipment_type_super_jump = 13,
+    _equipment_type_ammo_pack = 14,
+    _equipment_type_power_fist = 15,
+    _equipment_type_health_pack = 16,
+    _equipment_type_jet_pack = 17,
+    _equipment_type_hologram = 18,
+    _equipment_type_special_weapon = 19,
+    _equipment_type_special_move = 20,
+    _equipment_type_engineer_shields = 21,
+    _equipment_type_sprint = 22,
+    k_equipment_type_count = 23
 };
 
 /* ---------- definitions */

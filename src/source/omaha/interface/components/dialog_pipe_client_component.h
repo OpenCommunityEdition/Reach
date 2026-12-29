@@ -20,20 +20,30 @@ public:
     c_cui_dialog_pipe * get_pipe(void) const;
 
     bool get_dialog_name(c_cui_string_id * out_dialog_name) const;
+    bool set_dialog_name(c_cui_string_id dialog_name);
     bool get_title_text_id(c_cui_string_id * out_title_text_id) const;
+    bool set_title_text_id(c_cui_string_id title_text_id);
     bool get_message_text_id(c_cui_string_id * out_message_text_id) const;
+    bool set_message_text_id(c_cui_string_id message_text_id);
     bool get_option_count(long * out_option_count) const;
     long get_option_count(void) const;
+    bool set_option_count(long option_count);
     bool get_option_name(long index, c_cui_string_id * out_option_name) const;
+    bool set_option_name(long index, c_cui_string_id option_name);
     bool get_help_text_id(c_cui_string_id * out_help_text_id) const;
+    bool set_help_text_id(c_cui_string_id help_text_id);
     bool get_default_option_name(c_cui_string_id * out_default_option_name) const;
+    bool set_default_option_name(c_cui_string_id default_option_name);
     bool get_default_option_index(long * out_default_option_index) const;
     bool get_abort_input_event_id(long * out_abort_input_event_id) const;
     bool get_abort_input_event_name(c_cui_string_id * out_abort_input_event_name) const;
     bool get_abort_option_name(c_cui_string_id * out_abort_option_name) const;
+    bool set_abort_option_name(c_cui_string_id abort_option_name);
     bool get_user_long(long * out_user_long) const;
     bool get_selected_option_index(long * out_selected_option_index) const;
+    bool set_selected_option_index(long selected_option_index);
     bool get_selected_option_name(c_cui_string_id * out_selected_option_name) const;
+    bool set_selected_option_name(c_cui_string_id selected_option_name);
 
 protected:
     c_dialog_pipe_client_component(
@@ -167,6 +177,68 @@ inline bool c_dialog_pipe_client_component::get_selected_option_name(c_cui_strin
     assert_decomp(out_selected_option_name, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/components/dialog_pipe_client_component.h", 267);
     c_cui_dialog_pipe * pipe = get_pipe();
     return (pipe != NULL) ? (*out_selected_option_name = pipe->m_result.selection_value, 1) : 0;
+}
+
+inline bool c_dialog_pipe_client_component::set_dialog_name(c_cui_string_id dialog_name)
+{
+    c_cui_dialog_pipe * pipe = get_pipe();
+    return (pipe != NULL) ? (*reinterpret_cast<long *>(pipe->m_parameters.m_data_00 + 0x00) = dialog_name, 1) : 0;
+}
+
+inline bool c_dialog_pipe_client_component::set_title_text_id(c_cui_string_id title_text_id)
+{
+    c_cui_dialog_pipe * pipe = get_pipe();
+    return (pipe != NULL) ? (*reinterpret_cast<long *>(pipe->m_parameters.m_data_00 + 0x04) = title_text_id, 1) : 0;
+}
+
+inline bool c_dialog_pipe_client_component::set_message_text_id(c_cui_string_id message_text_id)
+{
+    c_cui_dialog_pipe * pipe = get_pipe();
+    return (pipe != NULL) ? (*reinterpret_cast<long *>(pipe->m_parameters.m_data_00 + 0x08) = message_text_id, 1) : 0;
+}
+
+inline bool c_dialog_pipe_client_component::set_option_count(long option_count)
+{
+    c_cui_dialog_pipe * pipe = get_pipe();
+    return (pipe != NULL) ? (*reinterpret_cast<long *>(pipe->m_parameters.m_data_00 + 0x1C) = option_count, 1) : 0;
+}
+
+inline bool c_dialog_pipe_client_component::set_option_name(long index, c_cui_string_id option_name)
+{
+    assert_decomp(VALID_INDEX(index, s_cui_dialog_parameters::k_max_option_count), "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/components/dialog_pipe_client_component.h", 158);
+    c_cui_dialog_pipe * pipe = get_pipe();
+    // Preserve retail XDK 9328 /Od two-step address calculation (&pipe->m_parameters, then +0x0C for option_names).
+    return (pipe != NULL) ? (reinterpret_cast<long *>(reinterpret_cast<unsigned char *>(&pipe->m_parameters) - (-0x0C))[index] = option_name, 1) : 0;
+}
+
+inline bool c_dialog_pipe_client_component::set_help_text_id(c_cui_string_id help_text_id)
+{
+    c_cui_dialog_pipe * pipe = get_pipe();
+    return (pipe != NULL) ? (*reinterpret_cast<long *>(pipe->m_parameters.m_data_00 + 0x20) = help_text_id, 1) : 0;
+}
+
+inline bool c_dialog_pipe_client_component::set_default_option_name(c_cui_string_id default_option_name)
+{
+    c_cui_dialog_pipe * pipe = get_pipe();
+    return (pipe != NULL) ? (*reinterpret_cast<long *>(pipe->m_parameters.m_data_00 + 0x24) = default_option_name, 1) : 0;
+}
+
+inline bool c_dialog_pipe_client_component::set_abort_option_name(c_cui_string_id abort_option_name)
+{
+    c_cui_dialog_pipe * pipe = get_pipe();
+    return (pipe != NULL) ? (*reinterpret_cast<long *>(pipe->m_parameters.m_data_00 + 0x2C) = abort_option_name, 1) : 0;
+}
+
+inline bool c_dialog_pipe_client_component::set_selected_option_index(long selected_option_index)
+{
+    c_cui_dialog_pipe * pipe = get_pipe();
+    return (pipe != NULL) ? (pipe->m_result.selection_index = selected_option_index, 1) : 0;
+}
+
+inline bool c_dialog_pipe_client_component::set_selected_option_name(c_cui_string_id selected_option_name)
+{
+    c_cui_dialog_pipe * pipe = get_pipe();
+    return (pipe != NULL) ? (pipe->m_result.selection_value = selected_option_name, 1) : 0;
 }
 
 #endif // __DIALOG_PIPE_CLIENT_COMPONENT_H__

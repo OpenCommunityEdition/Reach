@@ -623,6 +623,7 @@ public:
     bool valid(void) const;
     void invert(void);
     void set_range(t_enum first_bit, t_enum last_bit, bool enable);
+    void set_bits_direct_destructive(long count, unsigned long const * bits);
     bool operator==(c_big_flags_typed_no_init const & rhs) const;
     c_big_flags_typed_no_init & operator<<=(long shift);
     c_big_flags_typed_no_init & operator>>=(long shift);
@@ -1185,6 +1186,14 @@ bool c_flags_no_init<t_enum, t_storage, k_max, t_string_resolver>::any_flagged_o
     mask = make_mask_from_range(first_bit, last_bit);
     outside = *this & ~mask;
     return !outside.is_clear();
+}
+
+template<typename t_enum, long k_bit_count>
+void c_big_flags_typed_no_init<t_enum, k_bit_count>::set_bits_direct_destructive(long count, unsigned long const * bits)
+{
+    vassert_tag_debug_untracked_jul_11_2011(3090, (count >= 0 && count <= k_bit_count), "IN_RANGE_INCLUSIVE(count, 0, t_maximum_count)");
+    memcpy(m_storage, bits, ((count + 31) >> 5) * sizeof(unsigned long));
+    assert_tag_debug_untracked_jul_11_2011(3093, valid());
 }
 
 #pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")

@@ -112,5 +112,6 @@ extern void untracked_scripted_sound_new_with_effect_id(long sound_index, long o
 extern void scripted_sound_stop(long sound_index);
 
 extern void scripted_sound_new_with_effect_id(long sound_index, long object_index, float scale, long effect_id, float * out_duration);
+extern long object_unattached_impulse_sound_new(long object_index, long sound_definition_index, struct s_sound_location const * location, float scale);
 
 #endif // __GAME_SOUND_H__

@@ -1,0 +1,407 @@
+{
+  "cluster": "pgcr_campaign_data_component",
+  "description": "source/interfacelib/pgcr_campaign_data_component.cpp (56 functions, 13,808B .text)",
+  "tus": [
+    "src/source/interfacelib/pgcr_campaign_data_component.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/game/campaign_metagame.h",
+    "src/source/omaha/game/game_results.h",
+    "src/source/omaha/interface/user_interface.h",
+    "src/source/omaha/objects/damage_reporting.h"
+  ],
+  "functions": [
+    {
+      "name": "pgcr_enemy_to_category_mapping_try_and_get",
+      "symbol": "?pgcr_enemy_to_category_mapping_try_and_get@@YAPBUs_pgcr_enemy_to_category_mapping@@XZ",
+      "rva": "0x84B1F590",
+      "size_bytes": 120,
+      "tu_file": "src/source/interfacelib/pgcr_campaign_data_component.cpp"
+    },
+    {
+      "name": "commendation_compare",
+      "symbol": "?commendation_compare@@YAHPBX0@Z",
+      "rva": "0x84B1F608",
+      "size_bytes": 176,
+      "tu_file": "src/source/interfacelib/pgcr_campaign_data_component.cpp"
+    },
+    {
+      "name": "medal_compare",
+      "symbol": "?medal_compare@@YAHPBX0@Z",
+      "rva": "0x84B1F6B8",
+      "size_bytes": 192,
+      "tu_file": "src/source/interfacelib/pgcr_campaign_data_component.cpp"
+    },
+    {
+      "name": "0c_pgcr_campaign_data_component",
+      "symbol": "??0c_pgcr_campaign_data_component@@QAA@XZ",
+      "rva": "0x84B1F778",
+      "size_bytes": 128,
+      "tu_file": "src/source/interfacelib/pgcr_campaign_data_component.cpp"
+    },
+    {
+      "name": "merged_84B1F7F8",
+      "symbol": "merged_84B1F7F8",
+      "rva": "0x84B1F7F8",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/pgcr_campaign_data_component.cpp"
+    },
+    {
+      "name": "0s_pgcr_data@c_pgcr_campaign_data_component",
+      "symbol": "??0s_pgcr_data@c_pgcr_campaign_data_component@@QAA@XZ",
+      "rva": "0x84B1F840",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/pgcr_campaign_data_component.cpp"
+    },
+    {
+      "name": "1c_pgcr_campaign_data_component",
+      "symbol": "??1c_pgcr_campaign_data_component@@UAA@XZ",
+      "rva": "0x84B1F8A8",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/pgcr_campaign_data_component.cpp"
+    },
+    {
+      "name": "0s_pgcr_player@c_pgcr_campaign_data_component",
+      "symbol": "??0s_pgcr_player@c_pgcr_campaign_data_component@@QAA@XZ",
+      "rva": "0x84B1F8D0",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/pgcr_campaign_data_component.cpp"
+    },
+    {
+      "name": "0s_pgcr_team@c_pgcr_campaign_data_component",
+      "symbol": "??0s_pgcr_team@c_pgcr_campaign_data_component@@QAA@XZ",
+      "rva": "0x84B1F900",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/pgcr_campaign_data_component.cpp"
+    },
+    {
+      "name": "do_update@c_pgcr_campaign_data_component",
+      "symbol": "?do_update@c_pgcr_campaign_data_component@@MAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x84B1F930",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/pgcr_campaign_data_component.cpp"
+    },
+    {
+      "name": "update_items@c_pgcr_campaign_data_component",
+      "symbol": "?update_items@c_pgcr_campaign_data_component@@AAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x84B1F980",
+      "size_bytes": 152,
+      "tu_file": "src/source/interfacelib/pgcr_campaign_data_component.cpp"
+    },
+    {
+      "name": "fill_data@c_pgcr_campaign_data_component",
+      "symbol": "?fill_data@c_pgcr_campaign_data_component@@AAAXPAUs_pgcr_data@1@PBUs_pgcr_enemy_to_category_mapping@@PBVc_game_results@@@Z",
+      "rva": "0x84B1FA18",
+      "size_bytes": 1248,
+      "tu_file": "src/source/interfacelib/pgcr_campaign_data_component.cpp"
+    },
+    {
+      "name": "fill_page@c_pgcr_campaign_data_component",
+      "symbol": "?fill_page@c_pgcr_campaign_data_component@@AAAXPAUs_pgcr_page@1@W4e_pgcr_stat_type@1@PBVc_game_results@@PBUs_tag_block@@@Z",
+      "rva": "0x84B1FEF8",
+      "size_bytes": 216,
+      "tu_file": "src/source/interfacelib/pgcr_campaign_data_component.cpp"
+    },
+    {
+      "name": "fill_column@c_pgcr_campaign_data_component",
+      "symbol": "?fill_column@c_pgcr_campaign_data_component@@AAAXPAUs_pgcr_page@1@JW4e_pgcr_stat_type@1@PBVc_game_results@@PBUs_pgcr_enemy_to_category_list@@@Z",
+      "rva": "0x84B1FFD0",
+      "size_bytes": 208,
+      "tu_file": "src/source/interfacelib/pgcr_campaign_data_component.cpp"
+    },
+    {
+      "name": "fill_cell@c_pgcr_campaign_data_component",
+      "symbol": "?fill_cell@c_pgcr_campaign_data_component@@AAAXPAUs_pgcr_page@1@JJJW4e_pgcr_stat_type@1@PBVc_game_results@@PBUs_pgcr_enemy_to_category_list@@@Z",
+      "rva": "0x84B200A0",
+      "size_bytes": 1072,
+      "tu_file": "src/source/interfacelib/pgcr_campaign_data_component.cpp"
+    },
+    {
+      "name": "initialise_data@c_pgcr_campaign_data_component",
+      "symbol": "?initialise_data@c_pgcr_campaign_data_component@@AAAXPAUs_pgcr_data@1@@Z",
+      "rva": "0x84B204D0",
+      "size_bytes": 184,
+      "tu_file": "src/source/interfacelib/pgcr_campaign_data_component.cpp"
+    },
+    {
+      "name": "initialise_page@c_pgcr_campaign_data_component",
+      "symbol": "?initialise_page@c_pgcr_campaign_data_component@@AAAXPAUs_pgcr_page@1@J@Z",
+      "rva": "0x84B20588",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/pgcr_campaign_data_component.cpp"
+    },
+    {
+      "name": "add_column@c_pgcr_campaign_data_component",
+      "symbol": "?add_column@c_pgcr_campaign_data_component@@AAAXPAUs_pgcr_page@1@PBUs_pgcr_enemy_to_category_list@@@Z",
+      "rva": "0x84B205E8",
+      "size_bytes": 248,
+      "tu_file": "src/source/interfacelib/pgcr_campaign_data_component.cpp"
+    },
+    {
+      "name": "add_team@c_pgcr_campaign_data_component",
+      "symbol": "?add_team@c_pgcr_campaign_data_component@@AAAXPAUs_pgcr_data@1@JPBVc_game_results@@@Z",
+      "rva": "0x84B206E0",
+      "size_bytes": 512,
+      "tu_file": "src/source/interfacelib/pgcr_campaign_data_component.cpp"
+    },
+    {
+      "name": "add_player@c_pgcr_campaign_data_component",
+      "symbol": "?add_player@c_pgcr_campaign_data_component@@AAAXPAUs_pgcr_data@1@JPBUs_pgcr_enemy_to_category_mapping@@PBVc_game_results@@@Z",
+      "rva": "0x84B208E0",
+      "size_bytes": 1280,
+      "tu_file": "src/source/interfacelib/pgcr_campaign_data_component.cpp"
+    },
+    {
+      "name": "add_player_commendations@c_pgcr_campaign_data_component",
+      "symbol": "?add_player_commendations@c_pgcr_campaign_data_component@@AAAXPAUs_pgcr_player@1@JPBVc_game_results@@@Z",
+      "rva": "0x84B20DE0",
+      "size_bytes": 816,
+      "tu_file": "src/source/interfacelib/pgcr_campaign_data_component.cpp"
+    },
+    {
+      "name": "add_player_medals@c_pgcr_campaign_data_component",
+      "symbol": "?add_player_medals@c_pgcr_campaign_data_component@@AAAXPAUs_pgcr_player@1@JPBVc_game_results@@@Z",
+      "rva": "0x84B21110",
+      "size_bytes": 496,
+      "tu_file": "src/source/interfacelib/pgcr_campaign_data_component.cpp"
+    },
+    {
+      "name": "add_player_best_kill@c_pgcr_campaign_data_component",
+      "symbol": "?add_player_best_kill@c_pgcr_campaign_data_component@@AAAXPAUs_pgcr_player@1@JPBUs_pgcr_enemy_to_category_mapping@@PBVc_game_results@@@Z",
+      "rva": "0x84B21300",
+      "size_bytes": 544,
+      "tu_file": "src/source/interfacelib/pgcr_campaign_data_component.cpp"
+    },
+    {
+      "name": "add_player_best_weapon@c_pgcr_campaign_data_component",
+      "symbol": "?add_player_best_weapon@c_pgcr_campaign_data_component@@AAAXPAUs_pgcr_player@1@JPBVc_game_results@@@Z",
+      "rva": "0x84B21520",
+      "size_bytes": 360,
+      "tu_file": "src/source/interfacelib/pgcr_campaign_data_component.cpp"
+    },
+    {
+      "name": "sort_pages@c_pgcr_campaign_data_component",
+      "symbol": "?sort_pages@c_pgcr_campaign_data_component@@AAAXPAUs_pgcr_data@1@@Z",
+      "rva": "0x84B21688",
+      "size_bytes": 208,
+      "tu_file": "src/source/interfacelib/pgcr_campaign_data_component.cpp"
+    },
+    {
+      "name": "sort_columns@c_pgcr_campaign_data_component",
+      "symbol": "?sort_columns@c_pgcr_campaign_data_component@@AAAXPAUs_pgcr_page@1@@Z",
+      "rva": "0x84B21758",
+      "size_bytes": 240,
+      "tu_file": "src/source/interfacelib/pgcr_campaign_data_component.cpp"
+    },
+    {
+      "name": "sort_rows@c_pgcr_campaign_data_component",
+      "symbol": "?sort_rows@c_pgcr_campaign_data_component@@AAAXPAUs_pgcr_data@1@PBVc_game_results@@@Z",
+      "rva": "0x84B21848",
+      "size_bytes": 1120,
+      "tu_file": "src/source/interfacelib/pgcr_campaign_data_component.cpp"
+    },
+    {
+      "name": "8?$c_enum_no_init@W4e_campaign_metagame_bucket_type",
+      "symbol": "??8?$c_enum_no_init@W4e_campaign_metagame_bucket_type@@D$0A@$0CD@Us_default_enum_string_resolver@@@@QBA_NW4e_campaign_metagame_bucket_type@@@Z",
+      "rva": "0x84B21CA8",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/pgcr_campaign_data_component.cpp"
+    },
+    {
+      "name": "8?$c_enum_no_init@W4e_campaign_metagame_bucket_class",
+      "symbol": "??8?$c_enum_no_init@W4e_campaign_metagame_bucket_class@@D$0A@$07Us_default_enum_string_resolver@@@@QBA_NW4e_campaign_metagame_bucket_class@@@Z",
+      "rva": "0x84B21CD8",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/pgcr_campaign_data_component.cpp"
+    },
+    {
+      "name": "B?$c_enum_no_init@W4e_pgcr_player_type",
+      "symbol": "??B?$c_enum_no_init@W4e_pgcr_player_type@@D$0A@$01Us_default_enum_string_resolver@@@@QBA?AW4e_pgcr_player_type@@XZ",
+      "rva": "0x84B21D08",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/pgcr_campaign_data_component.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_pgcr_campaign_data_component",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_pgcr_campaign_data_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84B21D20",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/pgcr_campaign_data_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_pgcr_campaign_data_component",
+      "symbol": "??$cui_component_create@Vc_pgcr_campaign_data_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84B21D30",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/pgcr_campaign_data_component.cpp"
+    },
+    {
+      "name": "$cui_component_clone@Vc_pgcr_campaign_data_component",
+      "symbol": "??$cui_component_clone@Vc_pgcr_campaign_data_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84B21D98",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/pgcr_campaign_data_component.cpp"
+    },
+    {
+      "name": "test@?$c_flags_no_init@W4e_pgcr_enemy_to_category_entry_flag",
+      "symbol": "?test@?$c_flags_no_init@W4e_pgcr_enemy_to_category_entry_flag@@E$00Us_default_enum_string_resolver@@@@QBA_NW4e_pgcr_enemy_to_category_entry_flag@@@Z",
+      "rva": "0x84B21E08",
+      "size_bytes": 184,
+      "tu_file": "src/source/interfacelib/pgcr_campaign_data_component.cpp"
+    },
+    {
+      "name": "0c_pgcr_campaign_data_component",
+      "symbol": "??0c_pgcr_campaign_data_component@@QAA@ABV0@@Z",
+      "rva": "0x84B21EC0",
+      "size_bytes": 120,
+      "tu_file": "src/source/interfacelib/pgcr_campaign_data_component.cpp"
+    },
+    {
+      "name": "valid_bit@?$c_flags_no_init@W4e_pgcr_enemy_to_category_entry_flag",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_pgcr_enemy_to_category_entry_flag@@E$00Us_default_enum_string_resolver@@@@SA_NW4e_pgcr_enemy_to_category_entry_flag@@@Z",
+      "rva": "0x84B21F38",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/pgcr_campaign_data_component.cpp"
+    },
+    {
+      "name": "flag_size_type@?$c_flags_no_init@W4e_pgcr_enemy_to_category_entry_flag",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_pgcr_enemy_to_category_entry_flag@@E$00Us_default_enum_string_resolver@@@@CAEW4e_pgcr_enemy_to_category_entry_flag@@@Z",
+      "rva": "0x84B21F80",
+      "size_bytes": 32,
+      "tu_file": "src/source/interfacelib/pgcr_campaign_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x850B2910",
+      "size_bytes": 160,
+      "tu_file": "src/source/interfacelib/pgcr_campaign_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x850B29B0",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/pgcr_campaign_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x850B29E0",
+      "size_bytes": 480,
+      "tu_file": "src/source/interfacelib/pgcr_campaign_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x850B2BC0",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/pgcr_campaign_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x850B2BD8",
+      "size_bytes": 896,
+      "tu_file": "src/source/interfacelib/pgcr_campaign_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x850B2F58",
+      "size_bytes": 304,
+      "tu_file": "src/source/interfacelib/pgcr_campaign_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x850B3088",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/pgcr_campaign_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x850B30A0",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/pgcr_campaign_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x850B3110",
+      "size_bytes": 200,
+      "tu_file": "src/source/interfacelib/pgcr_campaign_data_component.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x850B31D8",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/pgcr_campaign_data_component.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x850B3208",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/pgcr_campaign_data_component.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x850B3238",
+      "size_bytes": 360,
+      "tu_file": "src/source/interfacelib/pgcr_campaign_data_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x850B33A0",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/pgcr_campaign_data_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x850B33D0",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/pgcr_campaign_data_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x850B3400",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/pgcr_campaign_data_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x850B3430",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/pgcr_campaign_data_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x850B3460",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/pgcr_campaign_data_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x850B3490",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/pgcr_campaign_data_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_pgcr_campaign_data_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_pgcr_campaign_data_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x850B34C0",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/pgcr_campaign_data_component.cpp"
+    }
+  ]
+}

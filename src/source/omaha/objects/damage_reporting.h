@@ -69,6 +69,7 @@ extern e_damage_reporting_breakdown_type damage_reporting_get_breakdown_type(e_d
 
 struct s_string_list_definition;
 extern s_string_list_definition global_damage_reporting_enum_definition;
+extern long const g_damage_reporting_type_string_list[];
 
 /* ---------- public code */
 

@@ -82,6 +82,32 @@ inline c_cui_animated_value<t_value>::c_cui_animated_value(t_value base, t_value
 {
 }
 
+template<typename t_value>
+inline t_value c_cui_animated_value<t_value>::get_absolute(void) const
+{
+    return m_base;
+}
+
+template<typename t_value>
+inline t_value c_cui_animated_value<t_value>::get_additive(void) const
+{
+    return m_base + m_relative;
+}
+
+template<typename t_value>
+inline void c_cui_animated_value<t_value>::set(t_value value)
+{
+    m_base = value;
+    m_relative = 0;
+}
+
+template<typename t_value>
+inline void c_cui_animated_value<t_value>::set(t_value base, t_value relative)
+{
+    m_base = base;
+    m_relative = relative;
+}
+
 inline c_cui_animated_value<argb_color>::c_cui_animated_value(argb_color const * value)
 {
     assert_decomp(value, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/cui/animation/cui_animated_value.h", 79);

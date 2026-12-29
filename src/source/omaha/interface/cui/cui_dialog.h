@@ -58,6 +58,7 @@ public:
     friend class c_cui_dialog_reference;
     friend class c_dialog_pipe_client_component;
     friend class c_close_dialog_component;
+    friend class c_dialog_pipe_writer_component;
 
 private:
     c_cui_dialog_parameters m_parameters;

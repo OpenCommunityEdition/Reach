@@ -38,12 +38,6 @@ enum
     k_pgcr_multi_player_list_data_component_category = 9,
 };
 
-enum e_game_results_damage_statistic
-{
-    _game_results_damage_statistic_kills = 0,
-    _game_results_damage_statistic_headshots = 4,
-};
-
 /* ---------- prototypes */
 
 extern void game_results_post_game_sort_player_indices_for_game_results(

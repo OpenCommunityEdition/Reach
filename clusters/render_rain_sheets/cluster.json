@@ -1,0 +1,175 @@
+{
+  "cluster": "render_rain_sheets",
+  "description": "source/omaha/render/render_rain_sheets.cpp (23 functions, 6,472B .text)",
+  "tus": [
+    "src/source/omaha/render/render_rain_sheets.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/render/render_rain_sheets.h",
+    "src/source/omaha/render/render_structure.h",
+    "src/source/omaha/structures/structure_design_definitions.h"
+  ],
+  "functions": [
+    {
+      "name": "render_debug_rain_fog",
+      "symbol": "?render_debug_rain_fog@@YAX_N@Z",
+      "rva": "0x82778BE0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/render/render_rain_sheets.cpp"
+    },
+    {
+      "name": "XMMATRIX_to_real_vector4d",
+      "symbol": "?XMMATRIX_to_real_vector4d@@YAPATvector4d@@U__vector4@@PAT1@@Z",
+      "rva": "0x82778BF8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/render/render_rain_sheets.cpp"
+    },
+    {
+      "name": "frame_advance_all@c_rain_sheets",
+      "symbol": "?frame_advance_all@c_rain_sheets@@SAXM@Z",
+      "rva": "0x82778C40",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/render/render_rain_sheets.cpp"
+    },
+    {
+      "name": "0c_rain_sheets",
+      "symbol": "??0c_rain_sheets@@QAA@XZ",
+      "rva": "0x82778C68",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/render/render_rain_sheets.cpp"
+    },
+    {
+      "name": "set_rasterizer_state@c_rain_sheets",
+      "symbol": "?set_rasterizer_state@c_rain_sheets@@CAXJ@Z",
+      "rva": "0x82778CA0",
+      "size_bytes": 504,
+      "tu_file": "src/source/omaha/render/render_rain_sheets.cpp"
+    },
+    {
+      "name": "D3DDevice_SetPixelShaderConstantF",
+      "symbol": "D3DDevice_SetPixelShaderConstantF",
+      "rva": "0x82778E98",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/render/render_rain_sheets.cpp"
+    },
+    {
+      "name": "D3DTag_ShaderConstantMask",
+      "symbol": "D3DTag_ShaderConstantMask",
+      "rva": "0x82778F38",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/render/render_rain_sheets.cpp"
+    },
+    {
+      "name": "D3DTag_SubsetMask",
+      "symbol": "D3DTag_SubsetMask",
+      "rva": "0x82778F88",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/render/render_rain_sheets.cpp"
+    },
+    {
+      "name": "D3DDevice_SetPixelShaderConstantF1",
+      "symbol": "D3DDevice_SetPixelShaderConstantF1",
+      "rva": "0x82778FE8",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/render/render_rain_sheets.cpp"
+    },
+    {
+      "name": "D3DVECTOR4_SetX",
+      "symbol": "D3DVECTOR4_SetX",
+      "rva": "0x827790D8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/render/render_rain_sheets.cpp"
+    },
+    {
+      "name": "D3DVECTOR4_SetY",
+      "symbol": "D3DVECTOR4_SetY",
+      "rva": "0x827790F0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/render/render_rain_sheets.cpp"
+    },
+    {
+      "name": "D3DVECTOR4_SetZ",
+      "symbol": "D3DVECTOR4_SetZ",
+      "rva": "0x82779108",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/render/render_rain_sheets.cpp"
+    },
+    {
+      "name": "D3DVECTOR4_SetW",
+      "symbol": "D3DVECTOR4_SetW",
+      "rva": "0x82779120",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/render/render_rain_sheets.cpp"
+    },
+    {
+      "name": "D3DTag_Index",
+      "symbol": "D3DTag_Index",
+      "rva": "0x82779138",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/render/render_rain_sheets.cpp"
+    },
+    {
+      "name": "D3DTagCollection_Set",
+      "symbol": "D3DTagCollection_Set",
+      "rva": "0x82779148",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/render/render_rain_sheets.cpp"
+    },
+    {
+      "name": "handle_sideway_movement@c_rain_sheets",
+      "symbol": "?handle_sideway_movement@c_rain_sheets@@AAAXPBTreal_point3d@@PBTvector3d@@PBUs_rain_parameters@@PATvector4d@@@Z",
+      "rva": "0x82779180",
+      "size_bytes": 736,
+      "tu_file": "src/source/omaha/render/render_rain_sheets.cpp"
+    },
+    {
+      "name": "update_vertex_buffer",
+      "symbol": "?update_vertex_buffer@@YAXPAUs_rain_sheet_vertex@@M@Z",
+      "rva": "0x82779460",
+      "size_bytes": 720,
+      "tu_file": "src/source/omaha/render/render_rain_sheets.cpp"
+    },
+    {
+      "name": "render_rain_sheets@c_rain_sheets",
+      "symbol": "?render_rain_sheets@c_rain_sheets@@QAAXPBTreal_point3d@@PBTvector3d@@1PBTshort_rectangle2d@@2PBUreal_matrix4x3@@MQAY03$$CBM@Z",
+      "rva": "0x82779730",
+      "size_bytes": 2656,
+      "tu_file": "src/source/omaha/render/render_rain_sheets.cpp"
+    },
+    {
+      "name": "preprocess_data",
+      "symbol": "?preprocess_data@@YAXPBUreal_matrix4x3@@QAY03$$CBMPAU_XMMATRIX@@2@Z",
+      "rva": "0x8277A190",
+      "size_bytes": 320,
+      "tu_file": "src/source/omaha/render/render_rain_sheets.cpp"
+    },
+    {
+      "name": "render_vertical_rain_sheets@c_rain_sheets",
+      "symbol": "?render_vertical_rain_sheets@c_rain_sheets@@AAAXXZ",
+      "rva": "0x8277A2D0",
+      "size_bytes": 352,
+      "tu_file": "src/source/omaha/render/render_rain_sheets.cpp"
+    },
+    {
+      "name": "normalize2d",
+      "symbol": "?normalize2d@@YAMPATvector2d@@@Z",
+      "rva": "0x8277A430",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/render/render_rain_sheets.cpp"
+    },
+    {
+      "name": "scale_vector2d",
+      "symbol": "?scale_vector2d@@YAPATvector2d@@PBT1@MPAT1@@Z",
+      "rva": "0x8277A4B0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/render/render_rain_sheets.cpp"
+    },
+    {
+      "name": "magnitude2d",
+      "symbol": "?magnitude2d@@YAMPBTvector2d@@@Z",
+      "rva": "0x8277A4F8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/render/render_rain_sheets.cpp"
+    }
+  ]
+}

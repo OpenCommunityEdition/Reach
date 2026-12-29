@@ -378,6 +378,122 @@ private:
     unsigned char m_data100D4[0x100D8 - 0x100D4];
     s_bitstream_position m_position_stack[k_bitstream_maximum_position_stack_size]; // 0x100D8
     unsigned char m_data10158[0x10160 - 0x10158];
+public:
+    enum e_bitstream_state
+    {
+        _bitstream_state_none = 0,
+        _bitstream_state_writing,
+        _bitstream_state_write_finished,
+        _bitstream_state_reading,
+        _bitstream_state_read_consistency_check,
+        _bitstream_state_read_finished,
+        k_bitstream_state_count,
+    };
+
+    enum e_should_verify_trailing_bits_are_zeroes
+    {
+        _do_not_verify_trailing_bits_are_zeroes = 0,
+        _verify_trailing_bits_are_zeroes = 1,
+    };
+
+    struct s_bitstream_data
+    {
+        long current_memory_bit_position; // 0x00
+        long current_stream_bit_position; // 0x04
+        unsigned __int64 accumulator; // 0x08
+        long accumulator_bit_count; // 0x10
+        unsigned char * next_data; // 0x14
+        long potential_bit_count; // 0x18
+        long value_count; // 0x1C
+    };
+
+    struct s_structure_description
+    {
+        unsigned long tag; // 0x00
+        unsigned long flags; // 0x04
+        unsigned short value_count_or_bits : 8; // 0x08
+        unsigned short depth : 4;
+        unsigned short type : 4;
+        short bit_position_delta; // 0x0A
+        long value; // 0x0C
+    };
+
+    struct s_structure_stack_entry
+    {
+        long bit_position; // 0x00
+        long structure_description_index; // 0x04
+    };
+
+    struct s_bitstream_layout
+    {
+        unsigned char * data; // 0x00
+        unsigned char * data_max; // 0x04
+        long data_size_bytes; // 0x08
+        long data_size_alignment; // 0x0C
+        long state; // 0x10
+        bool error_occurred; // 0x14
+        unsigned char pad_15[3]; // 0x15
+        s_bitstream_data bitstream_data; // 0x18
+        long potential_space_used_in_bits; // 0x38
+        bool data_is_untrusted; // 0x3C
+        bool reading_structure_descriptions; // 0x3D
+        bool structure_error_occurred; // 0x3E
+        unsigned char pad_3F; // 0x3F
+        long structure_description_count; // 0x40
+        long structure_description_index; // 0x44
+        s_structure_description structure_descriptions[4096]; // 0x48
+        long structure_stack_depth; // 0x10048
+        s_structure_stack_entry structure_stack[16]; // 0x1004C
+        bool assume_next_structure_is_correct; // 0x100CC
+        unsigned char pad_100CD[3]; // 0x100CD
+        long position_stack_depth; // 0x100D0
+        unsigned char pad_100D4[4]; // 0x100D4
+        s_bitstream_data position_stack[k_bitstream_maximum_position_stack_size]; // 0x100D8
+        long writing_trailing_zero_bits; // 0x10158
+        long writing_trailing_zero_bytes; // 0x1015C
+    };
+
+    void writing_potential_bits(long potential_bits);
+    void writing_potential_bits(long potential_bits, long count);
+    void writing_potential_bytes(long potential_bytes, long count);
+    void discard_remaining_data(void);
+    bool is_alphanumeric(wchar_t character);
+    bool is_alphanumeric(wchar_t const * string, long max_string_size);
+    void write_point3d(char const * name, union int32_point3d const * point, long axis_encoding_size_in_bits);
+    void write_point3d_efficient(char const * name, union int32_point3d const * point, union int32_point3d const * per_axis_encoding_size_in_bits);
+    void write_string_alphanumeric(char const * name, wchar_t const * string, long max_string_size);
+    static void axes_compute_reference_internal(vector3d const * up, vector3d * forward_reference, vector3d * left_reference);
+    static float axes_to_angle_internal(vector3d const * forward, vector3d const * up);
+    static void angle_to_axes_internal(vector3d const * up, float angle, vector3d * forward);
+    void write_logarithmic_quantized_real(char const * name, float value, float min_value, float max_value, long size_in_bits);
+    void write_unit_vector(char const * name, vector3d const * value, long size_in_bits);
+    void read_point3d(char const * name, union int32_point3d * point, long axis_encoding_size_in_bits);
+    void read_point3d_efficient(char const * name, union int32_point3d * point, union int32_point3d const * per_axis_encoding_size_in_bits);
+    void read_string_alphanumeric(char const * name, wchar_t * string, long max_string_size);
+    float read_logarithmic_quantized_real(char const * name, float min_value, float max_value, long size_in_bits);
+    void read_unit_vector(char const * name, vector3d * value, long size_in_bits);
+    static bool compare_logarithmic_quantized_reals(float a, float b, float min_value, float max_value, long size_in_bits);
+    static bool compare_unit_vectors(vector3d const * a, vector3d const * b, long size_in_bits);
+    static bool compare_axes(long forward_bits, long up_bits, vector3d const * forward1, vector3d const * up1, vector3d const * forward2, vector3d const * up2);
+    void skip(long bits_to_skip);
+    void dump_structure(void);
+
+private:
+    static bool const * m_debug_print_errors;
+    void write_bits_internal(unsigned char const * data, long size_in_bits, e_should_verify_trailing_bits_are_zeroes verify_trailing_zeroes);
+    void read_bits_internal(unsigned char * data, long size_in_bits);
+    void assume_next_structure_is_correct(void);
+    void append_structure_descriptions(c_bitstream const * stream);
+    static char const * value_type_to_string(e_bitstream_value_type value_type);
+    static unsigned long convert_string_to_tag(char const * name);
+    void generate_read_error(char const * format, ...);
+    unsigned __int64 decode_qword_from_memory(void);
+    void encode_qword_to_memory(unsigned __int64 value, long size_in_bits);
+    void write_accumulator_to_memory(unsigned __int64 value, long size_in_bits);
+    void write_qword_internal(unsigned __int64 value, long size_in_bits);
+    bool read_bit_internal(void);
+    unsigned __int64 read_accumulator_from_memory(long size_in_bits);
+    unsigned __int64 read_qword_internal(long size_in_bits);
 };
 
 class c_scoped_bitstream_structure

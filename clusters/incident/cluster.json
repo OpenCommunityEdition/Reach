@@ -1,0 +1,1368 @@
+{
+  "cluster": "incident",
+  "description": "source/omaha/game/incidents/incident.cpp (194 functions, 44,024B .text)",
+  "tus": [
+    "src/source/omaha/game/incidents/incident.cpp"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "__tls_set_g_incident_globals_allocator",
+      "symbol": "?__tls_set_g_incident_globals_allocator@@YAXPAX@Z",
+      "rva": "0x830EA130",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "incident_definition_identifier_compare",
+      "symbol": "?incident_definition_identifier_compare@@YA_NPBX00@Z",
+      "rva": "0x830EA148",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "incident_initialize",
+      "symbol": "?incident_initialize@@YAXXZ",
+      "rva": "0x830EA1A0",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "incident_dispose",
+      "symbol": "?incident_dispose@@YAXXZ",
+      "rva": "0x830EA250",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "incident_initialize_for_new_map",
+      "symbol": "?incident_initialize_for_new_map@@YAXXZ",
+      "rva": "0x830EA258",
+      "size_bytes": 664,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "get_incident_globals_index@c_incident_iterator",
+      "symbol": "?get_incident_globals_index@c_incident_iterator@@QBAJXZ",
+      "rva": "0x830EA4F0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "get_incident_index@c_incident_iterator",
+      "symbol": "?get_incident_index@c_incident_iterator@@QBAJXZ",
+      "rva": "0x830EA500",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "incident_dispose_from_old_map",
+      "symbol": "?incident_dispose_from_old_map@@YAXXZ",
+      "rva": "0x830EA510",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "incident_initialize_for_saved_game",
+      "symbol": "?incident_initialize_for_saved_game@@YAXJ@Z",
+      "rva": "0x830EA518",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "incident_event_with_information",
+      "symbol": "?incident_event_with_information@@YAXW4e_event_level@@PBDJABUs_incident_metadata@@@Z",
+      "rva": "0x830EA5B0",
+      "size_bytes": 760,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "incident_update",
+      "symbol": "?incident_update@@YAXXZ",
+      "rva": "0x830EA8A8",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "incident_update_player",
+      "symbol": "?incident_update_player@@YAXJ@Z",
+      "rva": "0x830EA998",
+      "size_bytes": 408,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "incident_notify_player_deleted",
+      "symbol": "?incident_notify_player_deleted@@YAXJ@Z",
+      "rva": "0x830EAB30",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "incident_notify_player_changed_indices",
+      "symbol": "?incident_notify_player_changed_indices@@YAXJJ@Z",
+      "rva": "0x830EAB70",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "incident_promote_to_authority",
+      "symbol": "?incident_promote_to_authority@@YAXXZ",
+      "rva": "0x830EABB8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "incident_get_paused",
+      "symbol": "?incident_get_paused@@YA_NXZ",
+      "rva": "0x830EABF0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "incident_set_paused",
+      "symbol": "?incident_set_paused@@YAX_N@Z",
+      "rva": "0x830EAC08",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "incident_submit_from_network",
+      "symbol": "?incident_submit_from_network@@YAXPBUs_incident_networked@@@Z",
+      "rva": "0x830EAC80",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "incident_handle_incident_internal",
+      "symbol": "?incident_handle_incident_internal@@YAXJABUs_incident_metadata@@@Z",
+      "rva": "0x830EAD40",
+      "size_bytes": 568,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "increment_incident_accumulators",
+      "symbol": "?increment_incident_accumulators@@YAXJJ@Z",
+      "rva": "0x830EAF78",
+      "size_bytes": 320,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "process_incidents",
+      "symbol": "?process_incidents@@YAXXZ",
+      "rva": "0x830EB0B8",
+      "size_bytes": 536,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "dispatch_incident_begin",
+      "symbol": "?dispatch_incident_begin@@YAXXZ",
+      "rva": "0x830EB2D0",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "dispatch_incident",
+      "symbol": "?dispatch_incident@@YAXJABV?$c_flags@W4e_suppressed_incident_flags@@E$05Us_default_enum_string_resolver@@@@ABUs_incident_metadata@@@Z",
+      "rva": "0x830EB370",
+      "size_bytes": 320,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "dispatch_incident_end",
+      "symbol": "?dispatch_incident_end@@YAXXZ",
+      "rva": "0x830EB4B0",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "display_incident_begin",
+      "symbol": "?display_incident_begin@@YAXXZ",
+      "rva": "0x830EB550",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "display_incident_client_responses",
+      "symbol": "?display_incident_client_responses@@YAXJABV?$c_flags@W4e_suppressed_incident_flags@@E$05Us_default_enum_string_resolver@@@@ABUs_incident_metadata@@@Z",
+      "rva": "0x830EB5D8",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "display_incident_end",
+      "symbol": "?display_incident_end@@YAXXZ",
+      "rva": "0x830EB668",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "incident_accumulator_get",
+      "symbol": "?incident_accumulator_get@@YAJJJ@Z",
+      "rva": "0x830EB6F0",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "incident_accumulator_get_or_create",
+      "symbol": "?incident_accumulator_get_or_create@@YAJJJ@Z",
+      "rva": "0x830EB7B0",
+      "size_bytes": 592,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "delete_incident_accumulator",
+      "symbol": "?delete_incident_accumulator@@YAXJ@Z",
+      "rva": "0x830EBA00",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "enqueue_incident",
+      "symbol": "?enqueue_incident@@YAXJABUs_incident_metadata@@@Z",
+      "rva": "0x830EBB08",
+      "size_bytes": 336,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "add_suppressed_incident",
+      "symbol": "?add_suppressed_incident@@YAXJABV?$c_flags@W4e_suppressed_incident_flags@@E$05Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x830EBC58",
+      "size_bytes": 536,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "incident_test_object_properties",
+      "symbol": "?incident_test_object_properties@@YA_NJPBUs_specialized_incident_object_properties_definition@@_N@Z",
+      "rva": "0x830EBE70",
+      "size_bytes": 2352,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "enqueue_incident_if_specialized",
+      "symbol": "?enqueue_incident_if_specialized@@YAXPBUs_incident_definition@@JABUs_incident_metadata@@@Z",
+      "rva": "0x830EC7A0",
+      "size_bytes": 1328,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "enqueue_incident_if_accumulated",
+      "symbol": "?enqueue_incident_if_accumulated@@YAXPBUs_incident_definition@@JABUs_incident_metadata@@@Z",
+      "rva": "0x830ECCD0",
+      "size_bytes": 1056,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "add_incident_to_queue",
+      "symbol": "?add_incident_to_queue@@YAXJABUs_incident_metadata@@@Z",
+      "rva": "0x830ED0F0",
+      "size_bytes": 384,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "incident_metadata_initialize",
+      "symbol": "?incident_metadata_initialize@@YAXPAUs_incident_metadata@@@Z",
+      "rva": "0x830ED270",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "game_team_from_object_and_player",
+      "symbol": "?game_team_from_object_and_player@@YA_NJJPAPBVc_game_team@@@Z",
+      "rva": "0x830ED320",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "multiplayer_team_from_object_and_player",
+      "symbol": "?multiplayer_team_from_object_and_player@@YA?AW4e_multiplayer_team@@JJ@Z",
+      "rva": "0x830ED3F0",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "incident_metadata_set_data_from_object_and_player_internal",
+      "symbol": "?incident_metadata_set_data_from_object_and_player_internal@@YAXJJPAJ0PAV?$c_enum_no_init@W4e_multiplayer_team@@D$0?0$0BA@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x830ED450",
+      "size_bytes": 328,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "incident_metadata_set_cause_data_from_object_and_player",
+      "symbol": "?incident_metadata_set_cause_data_from_object_and_player@@YAXJJPAUs_incident_metadata@@@Z",
+      "rva": "0x830ED598",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "incident_metadata_set_effect_data_from_object_and_player",
+      "symbol": "?incident_metadata_set_effect_data_from_object_and_player@@YAXJJPAUs_incident_metadata@@@Z",
+      "rva": "0x830ED5E0",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "incident_metadata_set_cause_data_from_object",
+      "symbol": "?incident_metadata_set_cause_data_from_object@@YAXJPAUs_incident_metadata@@@Z",
+      "rva": "0x830ED630",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "incident_metadata_set_effect_data_from_object",
+      "symbol": "?incident_metadata_set_effect_data_from_object@@YAXJPAUs_incident_metadata@@@Z",
+      "rva": "0x830ED6A8",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "incident_metadata_set_cause_data_from_effect_data",
+      "symbol": "?incident_metadata_set_cause_data_from_effect_data@@YAXPAUs_incident_metadata@@PBU1@@Z",
+      "rva": "0x830ED720",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "incident_metadata_set_effect_data_from_cause_data",
+      "symbol": "?incident_metadata_set_effect_data_from_cause_data@@YAXPAUs_incident_metadata@@PBU1@@Z",
+      "rva": "0x830ED760",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "incident_metadata_set_cause_data_from_player",
+      "symbol": "?incident_metadata_set_cause_data_from_player@@YAXJPAUs_incident_metadata@@@Z",
+      "rva": "0x830ED7A0",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "incident_metadata_set_effect_data_from_player",
+      "symbol": "?incident_metadata_set_effect_data_from_player@@YAXJPAUs_incident_metadata@@@Z",
+      "rva": "0x830ED878",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "incident_metadata_set_cause_data_from_team",
+      "symbol": "?incident_metadata_set_cause_data_from_team@@YAXW4e_multiplayer_team@@PAUs_incident_metadata@@@Z",
+      "rva": "0x830ED950",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "incident_metadata_set_effect_data_from_team",
+      "symbol": "?incident_metadata_set_effect_data_from_team@@YAXW4e_multiplayer_team@@PAUs_incident_metadata@@@Z",
+      "rva": "0x830ED9A0",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "incident_metadata_set_damage_reporting_info",
+      "symbol": "?incident_metadata_set_damage_reporting_info@@YAXABUs_damage_reporting_info@@PAUs_incident_metadata@@@Z",
+      "rva": "0x830ED9F0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "incident_metadata_set_special_kill_flags",
+      "symbol": "?incident_metadata_set_special_kill_flags@@YAXABV?$c_flags@W4e_incident_special_kill_type@@K$0L@Us_default_enum_string_resolver@@@@PAUs_incident_metadata@@@Z",
+      "rva": "0x830EDA10",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "submit_incident_with_cause_player",
+      "symbol": "?submit_incident_with_cause_player@@YAXJJ@Z",
+      "rva": "0x830EDA30",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "submit_incident_for_campaign_team",
+      "symbol": "?submit_incident_for_campaign_team@@YAXJW4e_campaign_team@@@Z",
+      "rva": "0x830EDB10",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "submit_incident_with_cause_team",
+      "symbol": "?submit_incident_with_cause_team@@YAXJW4e_multiplayer_team@@@Z",
+      "rva": "0x830EDC20",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "submit_incident_with_cause_player_and_effect_player",
+      "symbol": "?submit_incident_with_cause_player_and_effect_player@@YAXJJJ@Z",
+      "rva": "0x830EDC70",
+      "size_bytes": 280,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "submit_incident_with_cause_player_and_effect_team",
+      "symbol": "?submit_incident_with_cause_player_and_effect_team@@YAXJJW4e_multiplayer_team@@@Z",
+      "rva": "0x830EDD88",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "submit_incident_with_cause_team_and_effect_player",
+      "symbol": "?submit_incident_with_cause_team_and_effect_player@@YAXJW4e_multiplayer_team@@J@Z",
+      "rva": "0x830EDE78",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "submit_incident_with_cause_team_and_effect_team",
+      "symbol": "?submit_incident_with_cause_team_and_effect_team@@YAXJW4e_multiplayer_team@@0@Z",
+      "rva": "0x830EDF68",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "submit_incident",
+      "symbol": "?submit_incident@@YAXJ@Z",
+      "rva": "0x830EDFC8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "submit_incident",
+      "symbol": "?submit_incident@@YAXJABUs_incident_metadata@@@Z",
+      "rva": "0x830EE008",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "submit_incident_content_defined",
+      "symbol": "?submit_incident_content_defined@@YAXJABUs_incident_metadata@@@Z",
+      "rva": "0x830EE040",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "submit_incident_local_only",
+      "symbol": "?submit_incident_local_only@@YAXJABUs_incident_metadata@@@Z",
+      "rva": "0x830EE0C0",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "incident_player_kill_add_built_in_specialized_incidents",
+      "symbol": "?incident_player_kill_add_built_in_specialized_incidents@@YAXJJJABVc_game_team@@JJ_NABUs_incident_metadata@@ABV?$c_flags@W4e_incident_special_kill_type@@K$0L@Us_default_enum_string_resolver@@@@W4e_damage_reporting_type@@1@Z",
+      "rva": "0x830EE188",
+      "size_bytes": 4344,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "incident_player_kill",
+      "symbol": "?incident_player_kill@@YAXJJABVc_game_team@@JABUs_damage_reporting_info@@_N22@Z",
+      "rva": "0x830EF280",
+      "size_bytes": 2600,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "incident_process_kill",
+      "symbol": "?incident_process_kill@@YAXJJJABVc_game_team@@ABUs_damage_reporting_info@@M_N@Z",
+      "rva": "0x830EFCA8",
+      "size_bytes": 2912,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "encode@s_incident_networked",
+      "symbol": "?encode@s_incident_networked@@QBAXPAVc_bitstream@@_N@Z",
+      "rva": "0x830F0808",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "decode@s_incident_networked",
+      "symbol": "?decode@s_incident_networked@@QAA_NPAVc_bitstream@@_N@Z",
+      "rva": "0x830F0970",
+      "size_bytes": 416,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "incident_identifier_encode",
+      "symbol": "?incident_identifier_encode@@YAXPAVc_bitstream@@J@Z",
+      "rva": "0x830F0B10",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "incident_identifier_decode",
+      "symbol": "?incident_identifier_decode@@YA_NPAVc_bitstream@@PAJ@Z",
+      "rva": "0x830F0B48",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "incident_handle_script_verification",
+      "symbol": "?incident_handle_script_verification@@YAXXZ",
+      "rva": "0x830F0B90",
+      "size_bytes": 632,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "incident_get_player_kills_in_a_row",
+      "symbol": "?incident_get_player_kills_in_a_row@@YAJJ@Z",
+      "rva": "0x830F0E08",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "bug_now_on_next_kill",
+      "symbol": "?bug_now_on_next_kill@@YAXPBD@Z",
+      "rva": "0x830F0E88",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "0c_incident_networking",
+      "symbol": "??0c_incident_networking@@QAA@XZ",
+      "rva": "0x830F0EC0",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "0?$s_static_array@Us_network_queued_incident",
+      "symbol": "??0?$s_static_array@Us_network_queued_incident@@$0BAA@@@QAA@XZ",
+      "rva": "0x830F0F10",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "0s_network_queued_incident",
+      "symbol": "??0s_network_queued_incident@@QAA@XZ",
+      "rva": "0x830F0F50",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "reset@c_incident_networking",
+      "symbol": "?reset@c_incident_networking@@QAAXXZ",
+      "rva": "0x830F0F88",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "queue_and_network_incident@c_incident_networking",
+      "symbol": "?queue_and_network_incident@c_incident_networking@@QAAXJABV?$c_flags@W4e_suppressed_incident_flags@@E$05Us_default_enum_string_resolver@@@@ABUs_incident_metadata@@PBUs_incident_definition@@@Z",
+      "rva": "0x830F0FE8",
+      "size_bytes": 528,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "send_incident_to_clients",
+      "symbol": "?send_incident_to_clients@@YAXPBUs_incident_networked@@_N@Z",
+      "rva": "0x830F11F8",
+      "size_bytes": 328,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "incident_build_player_response_list",
+      "symbol": "?incident_build_player_response_list@@YAXPBUs_incident_networked@@PAJJ1@Z",
+      "rva": "0x830F1340",
+      "size_bytes": 616,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "handle_incident_from_network@c_incident_networking",
+      "symbol": "?handle_incident_from_network@c_incident_networking@@QAAXPBUs_incident_networked@@@Z",
+      "rva": "0x830F15A8",
+      "size_bytes": 1704,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "dispatch_queued_incidents@c_incident_networking",
+      "symbol": "?dispatch_queued_incidents@c_incident_networking@@QAAX_N@Z",
+      "rva": "0x830F1C50",
+      "size_bytes": 424,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "promote_to_authority@c_incident_networking",
+      "symbol": "?promote_to_authority@c_incident_networking@@QAAXXZ",
+      "rva": "0x830F1DF8",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "notify_player_deleted@c_incident_networking",
+      "symbol": "?notify_player_deleted@c_incident_networking@@QAAXJ@Z",
+      "rva": "0x830F1E50",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "notify_player_changed_indices@c_incident_networking",
+      "symbol": "?notify_player_changed_indices@c_incident_networking@@QAAXJJ@Z",
+      "rva": "0x830F1F08",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "postprocess_networked_incident_after_queue_insertion@c_incident_networking",
+      "symbol": "?postprocess_networked_incident_after_queue_insertion@c_incident_networking@@AAAXPAUs_network_queued_incident@@@Z",
+      "rva": "0x830F1FC8",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "close_window_as_far_as_possible@c_incident_networking",
+      "symbol": "?close_window_as_far_as_possible@c_incident_networking@@AAAXPAVc_sliding_window@@@Z",
+      "rva": "0x830F2080",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "minimally_offset_sequence_number_from_sequence_identifier@c_incident_networking",
+      "symbol": "?minimally_offset_sequence_number_from_sequence_identifier@c_incident_networking@@ABAJJ@Z",
+      "rva": "0x830F2138",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "sequence_identifier_from_sequence_number@c_incident_networking",
+      "symbol": "?sequence_identifier_from_sequence_number@c_incident_networking@@CAJJ@Z",
+      "rva": "0x830F21D8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "player_rewards_get_cookie_total_for_game",
+      "symbol": "?player_rewards_get_cookie_total_for_game@@YAJW4e_controller_index@@@Z",
+      "rva": "0x830F21E8",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "compare_incident_identifier",
+      "symbol": "?compare_incident_identifier@@YAJPBX00@Z",
+      "rva": "0x830F2268",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "incident_globals_find_incident_by_name",
+      "symbol": "?incident_globals_find_incident_by_name@@YAPBUs_incident_definition@@J@Z",
+      "rva": "0x830F22A0",
+      "size_bytes": 376,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "player_holding_achievement_oddball",
+      "symbol": "?player_holding_achievement_oddball@@YA_NJ@Z",
+      "rva": "0x830F2418",
+      "size_bytes": 320,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "4?$c_flags@W4e_suppressed_incident_flags",
+      "symbol": "??4?$c_flags@W4e_suppressed_incident_flags@@E$05Us_default_enum_string_resolver@@@@QAAAAV0@ABV?$c_flags_no_init@W4e_suppressed_incident_flags@@E$05Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x830F2558",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "B?$c_enum_no_init@W4e_incident_special_kill_type",
+      "symbol": "??B?$c_enum_no_init@W4e_incident_special_kill_type@@D$0A@$0L@Us_default_enum_string_resolver@@@@QBA?AW4e_incident_special_kill_type@@XZ",
+      "rva": "0x830F2598",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "8?$c_enum_no_init@W4e_incident_accumulator_aggregation_method",
+      "symbol": "??8?$c_enum_no_init@W4e_incident_accumulator_aggregation_method@@D$0A@$01Us_default_enum_string_resolver@@@@QBA_NW4e_incident_accumulator_aggregation_method@@@Z",
+      "rva": "0x830F25B0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "B?$c_enum_no_init@W4e_incident_accumulator_reset",
+      "symbol": "??B?$c_enum_no_init@W4e_incident_accumulator_reset@@E$0A@$03Us_default_enum_string_resolver@@@@QBA?AW4e_incident_accumulator_reset@@XZ",
+      "rva": "0x830F25E0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "get_count@?$s_static_array@Us_network_queued_incident",
+      "symbol": "?get_count@?$s_static_array@Us_network_queued_incident@@$0BAA@@@SAJXZ",
+      "rva": "0x830F25F0",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "set_memory@?$s_static_array@Us_network_queued_incident",
+      "symbol": "?set_memory@?$s_static_array@Us_network_queued_incident@@$0BAA@@@QAAXJ@Z",
+      "rva": "0x830F25F8",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "get_elements@?$s_static_array@Us_active_incident_definition_identifier",
+      "symbol": "?get_elements@?$s_static_array@Us_active_incident_definition_identifier@@$0CLM@@@QAAPAUs_active_incident_definition_identifier@@XZ",
+      "rva": "0x830F26D8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "reserve_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_incident_globals_allocator",
+      "symbol": "?reserve_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_incident_globals_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z",
+      "rva": "0x830F26E8",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "count@?$c_static_stack@J$04",
+      "symbol": "?count@?$c_static_stack@J$04@@QBAJXZ",
+      "rva": "0x830F27B8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "push@?$c_static_stack@J$04",
+      "symbol": "?push@?$c_static_stack@J$04@@QAAJXZ",
+      "rva": "0x830F27C8",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "A?$c_static_stack@J$04",
+      "symbol": "??A?$c_static_stack@J$04@@QAAAAJJ@Z",
+      "rva": "0x830F2860",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "0?$c_static_stack@J$04",
+      "symbol": "??0?$c_static_stack@J$04@@QAA@XZ",
+      "rva": "0x830F28F0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "valid@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_incident_globals_allocator",
+      "symbol": "?valid@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_incident_globals_allocator@@YAXPAX@Z@@QBA_NXZ",
+      "rva": "0x830F2908",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "valid@?$c_static_stack@J$04",
+      "symbol": "?valid@?$c_static_stack@J$04@@QBA_NJ@Z",
+      "rva": "0x830F2990",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "full@?$c_static_stack@J$04",
+      "symbol": "?full@?$c_static_stack@J$04@@QBA_NXZ",
+      "rva": "0x830F2A48",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "valid@?$c_static_stack@J$04",
+      "symbol": "?valid@?$c_static_stack@J$04@@QBA_NXZ",
+      "rva": "0x830F2AD8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "U?$c_flags_no_init@W4e_suppressed_incident_flags",
+      "symbol": "??U?$c_flags_no_init@W4e_suppressed_incident_flags@@E$05Us_default_enum_string_resolver@@@@QBA?AV0@ABV0@@Z",
+      "rva": "0x830F2B20",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "_5?$c_flags_no_init@W4e_suppressed_incident_flags",
+      "symbol": "??_5?$c_flags_no_init@W4e_suppressed_incident_flags@@E$05Us_default_enum_string_resolver@@@@QAAAAV0@ABV0@@Z",
+      "rva": "0x830F2B78",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "get_unsafe@?$c_flags_no_init@W4e_suppressed_incident_flags",
+      "symbol": "?get_unsafe@?$c_flags_no_init@W4e_suppressed_incident_flags@@E$05Us_default_enum_string_resolver@@@@QBAEXZ",
+      "rva": "0x830F2C18",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "set_unsafe@?$c_flags_no_init@W4e_suppressed_incident_flags",
+      "symbol": "?set_unsafe@?$c_flags_no_init@W4e_suppressed_incident_flags@@E$05Us_default_enum_string_resolver@@@@QAAXE@Z",
+      "rva": "0x830F2C28",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "test@?$c_flags_no_init@W4e_specialized_incident_object_properties_flags",
+      "symbol": "?test@?$c_flags_no_init@W4e_specialized_incident_object_properties_flags@@F$0N@Us_default_enum_string_resolver@@@@QBA_NW4e_specialized_incident_object_properties_flags@@@Z",
+      "rva": "0x830F2CB0",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "test@?$c_flags_no_init@W4e_incident_definition_flag",
+      "symbol": "?test@?$c_flags_no_init@W4e_incident_definition_flag@@E$03Us_default_enum_string_resolver@@@@QBA_NW4e_incident_definition_flag@@@Z",
+      "rva": "0x830F2D68",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "test@?$c_flags_no_init@W4e_incident_special_kill_type",
+      "symbol": "?test@?$c_flags_no_init@W4e_incident_special_kill_type@@K$0L@Us_default_enum_string_resolver@@@@QBA_NW4e_incident_special_kill_type@@@Z",
+      "rva": "0x830F2E20",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "set@?$c_flags_no_init@W4e_incident_special_kill_type",
+      "symbol": "?set@?$c_flags_no_init@W4e_incident_special_kill_type@@K$0L@Us_default_enum_string_resolver@@@@QAAXW4e_incident_special_kill_type@@_N@Z",
+      "rva": "0x830F2EC8",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "test@?$c_flags_no_init@W4e_network_queued_incident_flag",
+      "symbol": "?test@?$c_flags_no_init@W4e_network_queued_incident_flag@@E$01Us_default_enum_string_resolver@@@@QBA_NW4e_network_queued_incident_flag@@@Z",
+      "rva": "0x830F2F90",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "set@?$c_flags_no_init@W4e_network_queued_incident_flag",
+      "symbol": "?set@?$c_flags_no_init@W4e_network_queued_incident_flag@@E$01Us_default_enum_string_resolver@@@@QAAXW4e_network_queued_incident_flag@@_N@Z",
+      "rva": "0x830F3048",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "0?$c_flags@W4e_network_queued_incident_flag",
+      "symbol": "??0?$c_flags@W4e_network_queued_incident_flag@@E$01Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x830F3120",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "$zero_and_reconstruct@Us_incident_globals",
+      "symbol": "??$zero_and_reconstruct@Us_incident_globals@@@@YAXPAUs_incident_globals@@@Z",
+      "rva": "0x830F31A0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@Us_active_incident_definition_identifier",
+      "symbol": "??$?AJ@?$s_static_array@Us_active_incident_definition_identifier@@$0CLM@@@QAAAAUs_active_incident_definition_identifier@@J@Z",
+      "rva": "0x830F31E0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@Us_incident_accumulator",
+      "symbol": "??$?AJ@?$s_static_array@Us_incident_accumulator@@$0BCM@@@QAAAAUs_incident_accumulator@@J@Z",
+      "rva": "0x830F3268",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@Us_incident_with_metadata",
+      "symbol": "??$?AJ@?$s_static_array@Us_incident_with_metadata@@$0GE@@@QAAAAUs_incident_with_metadata@@J@Z",
+      "rva": "0x830F32F0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@Us_suppressed_incident",
+      "symbol": "??$?AJ@?$s_static_array@Us_suppressed_incident@@$09@@QAAAAUs_suppressed_incident@@J@Z",
+      "rva": "0x830F3378",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@Us_incident_history_entry",
+      "symbol": "??$?AJ@?$s_static_array@Us_incident_history_entry@@$0DOI@@@QAAAAUs_incident_history_entry@@J@Z",
+      "rva": "0x830F3400",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "set_char@?$c_static_wchar_string@$0CA",
+      "symbol": "?set_char@?$c_static_wchar_string@$0CA@@@QAAXPBD@Z",
+      "rva": "0x830F3488",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "is_equal@?$c_static_wchar_string@$0CA",
+      "symbol": "?is_equal@?$c_static_wchar_string@$0CA@@@QBA_NPB_W@Z",
+      "rva": "0x830F34C0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "$write_flags@V?$c_flags@W4e_suppressed_incident_flags",
+      "symbol": "??$write_flags@V?$c_flags@W4e_suppressed_incident_flags@@E$05Us_default_enum_string_resolver@@@@@c_bitstream@@QAAXPBDV?$c_flags@W4e_suppressed_incident_flags@@E$05Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x830F34F8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "$write_flags@V?$c_flags@W4e_incident_special_kill_type",
+      "symbol": "??$write_flags@V?$c_flags@W4e_incident_special_kill_type@@K$0L@Us_default_enum_string_resolver@@@@@c_bitstream@@QAAXPBDV?$c_flags@W4e_incident_special_kill_type@@K$0L@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x830F3540",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "$read_flags@V?$c_flags@W4e_suppressed_incident_flags",
+      "symbol": "??$read_flags@V?$c_flags@W4e_suppressed_incident_flags@@E$05Us_default_enum_string_resolver@@@@@c_bitstream@@QAAXPBDPAV?$c_flags@W4e_suppressed_incident_flags@@E$05Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x830F3588",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "$read_flags@V?$c_flags@W4e_incident_special_kill_type",
+      "symbol": "??$read_flags@V?$c_flags@W4e_incident_special_kill_type@@K$0L@Us_default_enum_string_resolver@@@@@c_bitstream@@QAAXPBDPAV?$c_flags@W4e_incident_special_kill_type@@K$0L@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x830F35D0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@Us_network_queued_incident",
+      "symbol": "??$?AJ@?$s_static_array@Us_network_queued_incident@@$0BAA@@@QAAAAUs_network_queued_incident@@J@Z",
+      "rva": "0x830F3618",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "valid@?$c_flags_no_init@W4e_suppressed_incident_flags",
+      "symbol": "?valid@?$c_flags_no_init@W4e_suppressed_incident_flags@@E$05Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x830F36A0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "valid_bit@?$c_flags_no_init@W4e_specialized_incident_object_properties_flags",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_specialized_incident_object_properties_flags@@F$0N@Us_default_enum_string_resolver@@@@SA_NW4e_specialized_incident_object_properties_flags@@@Z",
+      "rva": "0x830F3708",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "flag_size_type@?$c_flags_no_init@W4e_specialized_incident_object_properties_flags",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_specialized_incident_object_properties_flags@@F$0N@Us_default_enum_string_resolver@@@@CAFW4e_specialized_incident_object_properties_flags@@@Z",
+      "rva": "0x830F3750",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "valid_bit@?$c_flags_no_init@W4e_incident_definition_flag",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_incident_definition_flag@@E$03Us_default_enum_string_resolver@@@@SA_NW4e_incident_definition_flag@@@Z",
+      "rva": "0x830F3770",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "flag_size_type@?$c_flags_no_init@W4e_incident_definition_flag",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_incident_definition_flag@@E$03Us_default_enum_string_resolver@@@@CAEW4e_incident_definition_flag@@@Z",
+      "rva": "0x830F37B8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "valid_bit@?$c_flags_no_init@W4e_incident_special_kill_type",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_incident_special_kill_type@@K$0L@Us_default_enum_string_resolver@@@@SA_NW4e_incident_special_kill_type@@@Z",
+      "rva": "0x830F37D8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "get_unsafe@?$c_flags_no_init@W4e_incident_special_kill_type",
+      "symbol": "?get_unsafe@?$c_flags_no_init@W4e_incident_special_kill_type@@K$0L@Us_default_enum_string_resolver@@@@QBAKXZ",
+      "rva": "0x830F3820",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "set_unsafe@?$c_flags_no_init@W4e_incident_special_kill_type",
+      "symbol": "?set_unsafe@?$c_flags_no_init@W4e_incident_special_kill_type@@K$0L@Us_default_enum_string_resolver@@@@QAAXK@Z",
+      "rva": "0x830F3830",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "flag_size_type@?$c_flags_no_init@W4e_incident_special_kill_type",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_incident_special_kill_type@@K$0L@Us_default_enum_string_resolver@@@@CAKW4e_incident_special_kill_type@@@Z",
+      "rva": "0x830F38B8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "clear@?$c_flags_no_init@W4e_network_queued_incident_flag",
+      "symbol": "?clear@?$c_flags_no_init@W4e_network_queued_incident_flag@@E$01Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x830F38D8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "is_clear@?$c_flags_no_init@W4e_network_queued_incident_flag",
+      "symbol": "?is_clear@?$c_flags_no_init@W4e_network_queued_incident_flag@@E$01Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x830F38F0",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "valid_bit@?$c_flags_no_init@W4e_network_queued_incident_flag",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_network_queued_incident_flag@@E$01Us_default_enum_string_resolver@@@@SA_NW4e_network_queued_incident_flag@@@Z",
+      "rva": "0x830F3940",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "flag_size_type@?$c_flags_no_init@W4e_network_queued_incident_flag",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_network_queued_incident_flag@@E$01Us_default_enum_string_resolver@@@@CAEW4e_network_queued_incident_flag@@@Z",
+      "rva": "0x830F3988",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "$reconstruct@Us_incident_globals",
+      "symbol": "??$reconstruct@Us_incident_globals@@@@YAXPAUs_incident_globals@@@Z",
+      "rva": "0x830F39A8",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "$valid@J@?$s_static_array@Us_active_incident_definition_identifier",
+      "symbol": "??$valid@J@?$s_static_array@Us_active_incident_definition_identifier@@$0CLM@@@SA_NJ@Z",
+      "rva": "0x830F3A00",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "$valid@J@?$s_static_array@Us_incident_accumulator",
+      "symbol": "??$valid@J@?$s_static_array@Us_incident_accumulator@@$0BCM@@@SA_NJ@Z",
+      "rva": "0x830F3A40",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "$valid@J@?$s_static_array@Us_incident_with_metadata",
+      "symbol": "??$valid@J@?$s_static_array@Us_incident_with_metadata@@$0GE@@@SA_NJ@Z",
+      "rva": "0x830F3A80",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "$valid@J@?$s_static_array@Us_suppressed_incident",
+      "symbol": "??$valid@J@?$s_static_array@Us_suppressed_incident@@$09@@SA_NJ@Z",
+      "rva": "0x830F3AC0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "$valid@J@?$s_static_array@Us_incident_history_entry",
+      "symbol": "??$valid@J@?$s_static_array@Us_incident_history_entry@@$0DOI@@@SA_NJ@Z",
+      "rva": "0x830F3B00",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "is_equal@?$c_static_wchar_string@$0CA",
+      "symbol": "?is_equal@?$c_static_wchar_string@$0CA@@@QBA_NPB_W_N@Z",
+      "rva": "0x830F3B40",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "$valid@J@?$s_static_array@Us_network_queued_incident",
+      "symbol": "??$valid@J@?$s_static_array@Us_network_queued_incident@@$0BAA@@@SA_NJ@Z",
+      "rva": "0x830F3BC8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "0s_incident_globals",
+      "symbol": "??0s_incident_globals@@QAA@XZ",
+      "rva": "0x830F3C08",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "0?$s_static_array@Us_suppressed_incident",
+      "symbol": "??0?$s_static_array@Us_suppressed_incident@@$09@@QAA@XZ",
+      "rva": "0x830F3C68",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "0?$s_static_array@Us_incident_with_metadata",
+      "symbol": "??0?$s_static_array@Us_incident_with_metadata@@$0GE@@@QAA@XZ",
+      "rva": "0x830F3CA8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "0?$s_static_array@Us_incident_history_entry",
+      "symbol": "??0?$s_static_array@Us_incident_history_entry@@$0DOI@@@QAA@XZ",
+      "rva": "0x830F3CE8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "0s_suppressed_incident",
+      "symbol": "??0s_suppressed_incident@@QAA@XZ",
+      "rva": "0x830F3D28",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "0s_incident_with_metadata",
+      "symbol": "??0s_incident_with_metadata@@QAA@XZ",
+      "rva": "0x830F3D58",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "0s_incident_history_entry",
+      "symbol": "??0s_incident_history_entry@@QAA@XZ",
+      "rva": "0x830F3D88",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "valid@?$c_flags_no_init@W4e_incident_special_kill_type",
+      "symbol": "?valid@?$c_flags_no_init@W4e_incident_special_kill_type@@K$0L@Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x830F3DB8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@W4e_network_queued_incident_flag",
+      "symbol": "?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@W4e_network_queued_incident_flag@@E$01Us_default_enum_string_resolver@@@@CAEXZ",
+      "rva": "0x830F3E20",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "make_N_bit_mask_size_type@?$c_flags_no_init@W4e_network_queued_incident_flag",
+      "symbol": "?make_N_bit_mask_size_type@?$c_flags_no_init@W4e_network_queued_incident_flag@@E$01Us_default_enum_string_resolver@@@@CAEW4e_network_queued_incident_flag@@@Z",
+      "rva": "0x830F3E50",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "0?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_incident_globals_allocator",
+      "symbol": "??0?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_incident_globals_allocator@@YAXPAX@Z@@QAA@XZ",
+      "rva": "0x830F3E80",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_incident_globals_allocator",
+      "symbol": "?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_incident_globals_allocator@@YAXPAX@Z@@UAAPAXIPBDJ000@Z",
+      "rva": "0x830F3ED8",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_incident_globals_allocator",
+      "symbol": "?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_incident_globals_allocator@@YAXPAX@Z@@UAAXPAXPBDJ@Z",
+      "rva": "0x830F3F28",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "free_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_incident_globals_allocator",
+      "symbol": "?free_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_incident_globals_allocator@@YAXPAX@Z@@QAAXXZ",
+      "rva": "0x830F3F60",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "1?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_incident_globals_allocator",
+      "symbol": "??1?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_incident_globals_allocator@@YAXPAX@Z@@QAA@XZ",
+      "rva": "0x830F4048",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84F77A68",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84F77A98",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84F77AC8",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x84F77C30",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x84F77C60",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x84F77C90",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x84F77CC0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x84F77CF0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x84F77D20",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84F77D50",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84F77D80",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84F77E20",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84F77E50",
+      "size_bytes": 480,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84F78030",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84F78048",
+      "size_bytes": 896,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84F783C8",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84F784F8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84F78510",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84F78580",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84F78648",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "__Ek_hint_broadly_facing_dot",
+      "symbol": "??__Ek_hint_broadly_facing_dot@@YAXXZ",
+      "rva": "0x84F78688",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "__Ek_leader_ideal_fraction",
+      "symbol": "??__Ek_leader_ideal_fraction@@YAXXZ",
+      "rva": "0x84F786A0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "__Ek_leader_combat_range_scale",
+      "symbol": "??__Ek_leader_combat_range_scale@@YAXXZ",
+      "rva": "0x84F786B8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "__Eg_incident_globals_allocator",
+      "symbol": "??__Eg_incident_globals_allocator@@YAXXZ",
+      "rva": "0x84F786D0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    },
+    {
+      "name": "__Fg_incident_globals_allocator",
+      "symbol": "??__Fg_incident_globals_allocator@@YAXXZ",
+      "rva": "0x8517FD20",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/game/incidents/incident.cpp"
+    }
+  ]
+}

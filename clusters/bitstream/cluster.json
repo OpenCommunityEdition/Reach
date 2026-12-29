@@ -1,0 +1,607 @@
+{
+  "cluster": "bitstream",
+  "description": "source/omaha/memory/bitstream.cpp (85 functions, 31,664B .text)",
+  "tus": [
+    "src/source/omaha/memory/bitstream.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/memory/bitstream.h"
+  ],
+  "functions": [
+    {
+      "name": "would_overflow@c_bitstream",
+      "symbol": "?would_overflow@c_bitstream@@QBA_NJ@Z",
+      "rva": "0x8308D5F8",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "error_occurred@c_bitstream",
+      "symbol": "?error_occurred@c_bitstream@@QBA_NXZ",
+      "rva": "0x8308D6B0",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "get_data@c_bitstream",
+      "symbol": "?get_data@c_bitstream@@QBAPBEPAJ@Z",
+      "rva": "0x8308D710",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "set_data@c_bitstream",
+      "symbol": "?set_data@c_bitstream@@QAAXPAEJ@Z",
+      "rva": "0x8308D7F0",
+      "size_bytes": 248,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "pop_position@c_bitstream",
+      "symbol": "?pop_position@c_bitstream@@QAAX_N@Z",
+      "rva": "0x8308D8E8",
+      "size_bytes": 944,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "write_identifier@c_bitstream",
+      "symbol": "?write_identifier@c_bitstream@@QAAXPBD@Z",
+      "rva": "0x8308DC98",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "read_identifier@c_bitstream",
+      "symbol": "?read_identifier@c_bitstream@@QAAXPBD@Z",
+      "rva": "0x8308DD40",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "writing_potential_bits@c_bitstream",
+      "symbol": "?writing_potential_bits@c_bitstream@@QAAXJ@Z",
+      "rva": "0x8308DDE8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "writing_potential_bits@c_bitstream",
+      "symbol": "?writing_potential_bits@c_bitstream@@QAAXJJ@Z",
+      "rva": "0x8308DE10",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "writing_potential_bytes@c_bitstream",
+      "symbol": "?writing_potential_bytes@c_bitstream@@QAAXJ@Z",
+      "rva": "0x8308DE50",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "writing_potential_bytes@c_bitstream",
+      "symbol": "?writing_potential_bytes@c_bitstream@@QAAXJJ@Z",
+      "rva": "0x8308DE88",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "begin_writing@c_bitstream",
+      "symbol": "?begin_writing@c_bitstream@@QAAXJ@Z",
+      "rva": "0x8308DEC8",
+      "size_bytes": 320,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "begin_reading@c_bitstream",
+      "symbol": "?begin_reading@c_bitstream@@QAAXXZ",
+      "rva": "0x8308E008",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "begin_consistency_check@c_bitstream",
+      "symbol": "?begin_consistency_check@c_bitstream@@QAA_NXZ",
+      "rva": "0x8308E088",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "finish_writing@c_bitstream",
+      "symbol": "?finish_writing@c_bitstream@@QAAXPAJ@Z",
+      "rva": "0x8308E110",
+      "size_bytes": 712,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "finish_reading@c_bitstream",
+      "symbol": "?finish_reading@c_bitstream@@QAAXXZ",
+      "rva": "0x8308E3D8",
+      "size_bytes": 416,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "finish_consistency_check@c_bitstream",
+      "symbol": "?finish_consistency_check@c_bitstream@@QAAXXZ",
+      "rva": "0x8308E578",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "data_is_untrusted@c_bitstream",
+      "symbol": "?data_is_untrusted@c_bitstream@@QAAX_N@Z",
+      "rva": "0x8308E5A0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "discard_remaining_data@c_bitstream",
+      "symbol": "?discard_remaining_data@c_bitstream@@QAAXXZ",
+      "rva": "0x8308E5B8",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "is_alphanumeric@c_bitstream",
+      "symbol": "?is_alphanumeric@c_bitstream@@QAA_N_W@Z",
+      "rva": "0x8308E680",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "is_alphanumeric@c_bitstream",
+      "symbol": "?is_alphanumeric@c_bitstream@@QAA_NPB_WJ@Z",
+      "rva": "0x8308E718",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "write_point3d@c_bitstream",
+      "symbol": "?write_point3d@c_bitstream@@QAAXPBDPBTint32_point3d@@J@Z",
+      "rva": "0x8308E7C0",
+      "size_bytes": 384,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "write_point3d_efficient@c_bitstream",
+      "symbol": "?write_point3d_efficient@c_bitstream@@QAAXPBDPBTint32_point3d@@1@Z",
+      "rva": "0x8308E940",
+      "size_bytes": 456,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "write_string@c_bitstream",
+      "symbol": "?write_string@c_bitstream@@QAAXPBD0J@Z",
+      "rva": "0x8308EB08",
+      "size_bytes": 640,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "write_string_utf8@c_bitstream",
+      "symbol": "?write_string_utf8@c_bitstream@@QAAXPBDPBUutf8@@J@Z",
+      "rva": "0x8308ED88",
+      "size_bytes": 648,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "write_string_wchar@c_bitstream",
+      "symbol": "?write_string_wchar@c_bitstream@@QAAXPBDPB_WJ@Z",
+      "rva": "0x8308F010",
+      "size_bytes": 560,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "write_string_alphanumeric@c_bitstream",
+      "symbol": "?write_string_alphanumeric@c_bitstream@@QAAXPBDPB_WJ@Z",
+      "rva": "0x8308F240",
+      "size_bytes": 1072,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "write_string_id@c_bitstream",
+      "symbol": "?write_string_id@c_bitstream@@QAAXPBDJ@Z",
+      "rva": "0x8308F670",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "axes_compute_reference_internal@c_bitstream",
+      "symbol": "?axes_compute_reference_internal@c_bitstream@@SAXPBTvector3d@@PAT2@1@Z",
+      "rva": "0x8308F6B0",
+      "size_bytes": 1208,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "axes_to_angle_internal@c_bitstream",
+      "symbol": "?axes_to_angle_internal@c_bitstream@@SAMPBTvector3d@@0@Z",
+      "rva": "0x8308FB68",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "angle_to_axes_internal@c_bitstream",
+      "symbol": "?angle_to_axes_internal@c_bitstream@@SAXPBTvector3d@@MPAT2@@Z",
+      "rva": "0x8308FBD0",
+      "size_bytes": 472,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "write_quantized_real@c_bitstream",
+      "symbol": "?write_quantized_real@c_bitstream@@QAAXPBDMMMJ_N1@Z",
+      "rva": "0x8308FDA8",
+      "size_bytes": 440,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "write_logarithmic_quantized_real@c_bitstream",
+      "symbol": "?write_logarithmic_quantized_real@c_bitstream@@QAAXPBDMMMJ@Z",
+      "rva": "0x8308FF60",
+      "size_bytes": 248,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "write_unit_vector@c_bitstream",
+      "symbol": "?write_unit_vector@c_bitstream@@QAAXPBDPBTvector3d@@J@Z",
+      "rva": "0x83090058",
+      "size_bytes": 392,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "write_vector@c_bitstream",
+      "symbol": "?write_vector@c_bitstream@@QAAXPBDPBTvector3d@@MMJJ@Z",
+      "rva": "0x830901E0",
+      "size_bytes": 528,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "write_secure_address@c_bitstream",
+      "symbol": "?write_secure_address@c_bitstream@@QAAXPBDPBUs_transport_secure_address@@@Z",
+      "rva": "0x830903F0",
+      "size_bytes": 288,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "read_point3d@c_bitstream",
+      "symbol": "?read_point3d@c_bitstream@@QAAXPBDPATint32_point3d@@J@Z",
+      "rva": "0x83090510",
+      "size_bytes": 456,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "read_point3d_efficient@c_bitstream",
+      "symbol": "?read_point3d_efficient@c_bitstream@@QAAXPBDPATint32_point3d@@PBT2@@Z",
+      "rva": "0x830906D8",
+      "size_bytes": 520,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "read_string@c_bitstream",
+      "symbol": "?read_string@c_bitstream@@QAAXPBDPADJ@Z",
+      "rva": "0x830908E0",
+      "size_bytes": 536,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "read_string_utf8@c_bitstream",
+      "symbol": "?read_string_utf8@c_bitstream@@QAAXPBDPAUutf8@@J@Z",
+      "rva": "0x83090AF8",
+      "size_bytes": 544,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "read_string_wchar@c_bitstream",
+      "symbol": "?read_string_wchar@c_bitstream@@QAAXPBDPA_WJ@Z",
+      "rva": "0x83090D18",
+      "size_bytes": 552,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "read_string_alphanumeric@c_bitstream",
+      "symbol": "?read_string_alphanumeric@c_bitstream@@QAAXPBDPA_WJ@Z",
+      "rva": "0x83090F40",
+      "size_bytes": 808,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "read_string_id@c_bitstream",
+      "symbol": "?read_string_id@c_bitstream@@QAAXPBDPAJ@Z",
+      "rva": "0x83091268",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "read_quantized_real@c_bitstream",
+      "symbol": "?read_quantized_real@c_bitstream@@QAAMPBDMMJ_N1@Z",
+      "rva": "0x830912A8",
+      "size_bytes": 520,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "read_logarithmic_quantized_real@c_bitstream",
+      "symbol": "?read_logarithmic_quantized_real@c_bitstream@@QAAMPBDMMJ@Z",
+      "rva": "0x830914B0",
+      "size_bytes": 392,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "read_unit_vector@c_bitstream",
+      "symbol": "?read_unit_vector@c_bitstream@@QAAXPBDPATvector3d@@J@Z",
+      "rva": "0x83091638",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "read_vector@c_bitstream",
+      "symbol": "?read_vector@c_bitstream@@QAAXPBDPATvector3d@@MMJJ@Z",
+      "rva": "0x830916B8",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "read_secure_address@c_bitstream",
+      "symbol": "?read_secure_address@c_bitstream@@QAAXPBDPAUs_transport_secure_address@@@Z",
+      "rva": "0x830917A8",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "compare_quantized_reals@c_bitstream",
+      "symbol": "?compare_quantized_reals@c_bitstream@@SA_NMMMMJ_N00@Z",
+      "rva": "0x830918B8",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "compare_logarithmic_quantized_reals@c_bitstream",
+      "symbol": "?compare_logarithmic_quantized_reals@c_bitstream@@SA_NMMMMJ@Z",
+      "rva": "0x83091928",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "compare_vectors@c_bitstream",
+      "symbol": "?compare_vectors@c_bitstream@@SA_NPBTvector3d@@0MMJJ@Z",
+      "rva": "0x83091980",
+      "size_bytes": 1032,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "compare_unit_vectors@c_bitstream",
+      "symbol": "?compare_unit_vectors@c_bitstream@@SA_NPBTvector3d@@0J@Z",
+      "rva": "0x83091D88",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "compare_axes@c_bitstream",
+      "symbol": "?compare_axes@c_bitstream@@SA_NJJPBTvector3d@@000@Z",
+      "rva": "0x83091DC0",
+      "size_bytes": 376,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "set_debug_parameters@c_bitstream",
+      "symbol": "?set_debug_parameters@c_bitstream@@SAXPB_N@Z",
+      "rva": "0x83091F38",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "reset@c_bitstream",
+      "symbol": "?reset@c_bitstream@@AAAXJ@Z",
+      "rva": "0x83091F50",
+      "size_bytes": 456,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "write_bits_internal@c_bitstream",
+      "symbol": "?write_bits_internal@c_bitstream@@AAAXPBEJW4e_should_verify_trailing_bits_are_zeroes@1@@Z",
+      "rva": "0x83092118",
+      "size_bytes": 392,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "read_bits_internal@c_bitstream",
+      "symbol": "?read_bits_internal@c_bitstream@@AAAXPAEJ@Z",
+      "rva": "0x830922A0",
+      "size_bytes": 368,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "append@c_bitstream",
+      "symbol": "?append@c_bitstream@@QAAXPBV1@@Z",
+      "rva": "0x83092410",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "get_current_stream_bit_position@c_bitstream",
+      "symbol": "?get_current_stream_bit_position@c_bitstream@@QBAJXZ",
+      "rva": "0x83092578",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "skip@c_bitstream",
+      "symbol": "?skip@c_bitstream@@QAAXJ@Z",
+      "rva": "0x83092588",
+      "size_bytes": 296,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "push_structure_internal@c_bitstream",
+      "symbol": "?push_structure_internal@c_bitstream@@AAAXPBDJKW4e_bitstream_value_type@1@@Z",
+      "rva": "0x830926B0",
+      "size_bytes": 2072,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "pop_structure_internal@c_bitstream",
+      "symbol": "?pop_structure_internal@c_bitstream@@AAAXPBDJW4e_bitstream_value_type@1@@Z",
+      "rva": "0x83092EC8",
+      "size_bytes": 1960,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "assume_next_structure_is_correct@c_bitstream",
+      "symbol": "?assume_next_structure_is_correct@c_bitstream@@AAAXXZ",
+      "rva": "0x83093670",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "dump_structure@c_bitstream",
+      "symbol": "?dump_structure@c_bitstream@@QAAXXZ",
+      "rva": "0x830936F8",
+      "size_bytes": 376,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "append_structure_descriptions@c_bitstream",
+      "symbol": "?append_structure_descriptions@c_bitstream@@AAAXPBV1@@Z",
+      "rva": "0x83093870",
+      "size_bytes": 656,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "value_type_to_string@c_bitstream",
+      "symbol": "?value_type_to_string@c_bitstream@@CAPBDW4e_bitstream_value_type@1@@Z",
+      "rva": "0x83093B00",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "convert_string_to_tag@c_bitstream",
+      "symbol": "?convert_string_to_tag@c_bitstream@@CAKPBD@Z",
+      "rva": "0x83093B48",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "generate_read_error@c_bitstream",
+      "symbol": "?generate_read_error@c_bitstream@@AAAXPBDZZ",
+      "rva": "0x83093C18",
+      "size_bytes": 432,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "decode_qword_from_memory@c_bitstream",
+      "symbol": "?decode_qword_from_memory@c_bitstream@@AAA_KXZ",
+      "rva": "0x83093DC8",
+      "size_bytes": 384,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "encode_qword_to_memory@c_bitstream",
+      "symbol": "?encode_qword_to_memory@c_bitstream@@AAAX_KJ@Z",
+      "rva": "0x83093F48",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "write_accumulator_to_memory@c_bitstream",
+      "symbol": "?write_accumulator_to_memory@c_bitstream@@AAAX_KJ@Z",
+      "rva": "0x83094028",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "write_qword_internal@c_bitstream",
+      "symbol": "?write_qword_internal@c_bitstream@@AAAX_KJ@Z",
+      "rva": "0x83094100",
+      "size_bytes": 432,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "read_bit_internal@c_bitstream",
+      "symbol": "?read_bit_internal@c_bitstream@@AAA_NXZ",
+      "rva": "0x830942B0",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "read_accumulator_from_memory@c_bitstream",
+      "symbol": "?read_accumulator_from_memory@c_bitstream@@AAA_KJ@Z",
+      "rva": "0x830943A0",
+      "size_bytes": 344,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "read_dword_internal@c_bitstream",
+      "symbol": "?read_dword_internal@c_bitstream@@AAAKJ@Z",
+      "rva": "0x830944F8",
+      "size_bytes": 368,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "read_qword_internal@c_bitstream",
+      "symbol": "?read_qword_internal@c_bitstream@@AAA_KJ@Z",
+      "rva": "0x83094668",
+      "size_bytes": 432,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "bitstream_test",
+      "symbol": "?bitstream_test@@YAXXZ",
+      "rva": "0x83094818",
+      "size_bytes": 856,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "$left_shift_fast@J",
+      "symbol": "??$left_shift_fast@J@@YAJJJ@Z",
+      "rva": "0x83094B70",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "$left_shift_fast@_K",
+      "symbol": "??$left_shift_fast@_K@@YA_K_KJ@Z",
+      "rva": "0x83094BF8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "$left_shift_fast@H",
+      "symbol": "??$left_shift_fast@H@@YAHHJ@Z",
+      "rva": "0x83094C80",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "$right_shift_fast@E",
+      "symbol": "??$right_shift_fast@E@@YAEEJ@Z",
+      "rva": "0x83094D08",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "$right_shift_fast@_K",
+      "symbol": "??$right_shift_fast@_K@@YA_K_KJ@Z",
+      "rva": "0x83094D90",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "$left_shift_safe@_K",
+      "symbol": "??$left_shift_safe@_K@@YA_K_KJ@Z",
+      "rva": "0x83094E18",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "quantize_real_logarithmic",
+      "symbol": "?quantize_real_logarithmic@@YAJMMMJ@Z",
+      "rva": "0x83094E50",
+      "size_bytes": 464,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    },
+    {
+      "name": "dequantize_real_logarithmic",
+      "symbol": "?dequantize_real_logarithmic@@YAMJMMJ@Z",
+      "rva": "0x83095020",
+      "size_bytes": 392,
+      "tu_file": "src/source/omaha/memory/bitstream.cpp"
+    }
+  ]
+}

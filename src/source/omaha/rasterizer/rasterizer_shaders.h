@@ -80,6 +80,12 @@ public:
     static void set_pixel_shader_constant_bool(long start_register, long count, int const * data);
     static void begin_vertex_shader_constant(long start_register, long vector_count, vector4d ** constant_address);
     static void end_vertex_shader_constant(void);
+    static bool set_vertex_shader(class c_rasterizer_vertex_shader const * vertex_shader, e_vertex_type vertex_type, e_transfer_vector_vertex_types transfer_type, e_entry_point entry_point);
+    static class c_rasterizer_constant_table_definition const * get_shader_constant_table(class c_rasterizer_vertex_shader const * vertex_shader, e_platform platform, e_vertex_type vertex_type, e_entry_point entry_point, long register_count);
+    static class c_rasterizer_constant_table_definition const * get_shader_constant_table(class c_rasterizer_compiled_vertex_shader const * vertex_shader, e_platform platform);
+    static void set_stream(class c_rasterizer_stream_constant * stream, c_rasterizer_vertex_buffer * buffer, unsigned long offset_in_bytes, GPUSURFACESWAP swap, GPUSURFACENUMBER number, GPUCOLORFORMAT format, GPUENDIAN128 endian);
+    static bool begin_export(long export_index, c_rasterizer_vertex_buffer * buffer);
+    static bool end_export(long export_index, c_rasterizer_vertex_buffer * buffer);
     static bool set_explicit_pixel_shader(long shader_index, e_entry_point entry_point);
     static e_gpr_allocation get_gprs_allocation(s_gpr_allocation * allocation);
     static e_gpr_allocation set_gprs_allocation(e_gpr_allocation allocation);

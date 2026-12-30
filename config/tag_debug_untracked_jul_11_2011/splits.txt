@@ -20807,7 +20807,7 @@ source/interfacelib/player_equipment_info_component.cpp:
 	.pdata      start:0x82628930 end:0x82628980
 	.text       start:0x84B37FA8 end:0x84B38F90
 	.text       start:0x850BDA08 end:0x850BDD48 rename:.text$yc
-	.data       start:0x86D15D34 end:0x86D15D80 rename:.bss
+	.data       start:0x86D15D34 end:0x86D15D7C rename:.bss
 
 source/interfacelib/player_model_base_list_data_component.cpp:
 	.rdata      start:0x824EB744 end:0x824EB88C
@@ -20815,7 +20815,7 @@ source/interfacelib/player_model_base_list_data_component.cpp:
 	.pdata      start:0x82628980 end:0x826289C8
 	.text       start:0x84B38F90 end:0x84B3A468
 	.text       start:0x850BDD48 end:0x850BE728 rename:.text$yc
-	.data       start:0x86D15D80 end:0x86D15DE4 rename:.bss
+	.data       start:0x86D15D7C end:0x86D15DE4 rename:.bss
 
 source/interfacelib/player_model_color_list_data_component.cpp:
 	.rdata      start:0x824EB88C end:0x824EB8F8
@@ -20866,7 +20866,7 @@ source/interfacelib/player_model_race_change_event_handler_component.cpp:
 	.text       start:0x84B3FAA0 end:0x84B40458
 	.text       start:0x850C15E0 end:0x850C2058 rename:.text$yc
 	.data       start:0x8538D6AC end:0x8538D8A4
-	.data       start:0x86D15FF4 end:0x86D16060 rename:.bss
+	.data       start:0x86D15FF4 end:0x86D1605C rename:.bss
 
 source/interfacelib/player_model_section_list_data_component.cpp:
 	.rdata      start:0x824EBE50 end:0x824EBF30
@@ -20874,7 +20874,7 @@ source/interfacelib/player_model_section_list_data_component.cpp:
 	.pdata      start:0x82628BE0 end:0x82628C28
 	.text       start:0x84B40458 end:0x84B41140
 	.text       start:0x850C2058 end:0x850C2A38 rename:.text$yc
-	.data       start:0x86D16060 end:0x86D160C4 rename:.bss
+	.data       start:0x86D1605C end:0x86D160C4 rename:.bss
 
 source/interfacelib/player_model_set_camera_event_handler_component.cpp:
 	.rdata      start:0x824EBF30 end:0x824EC0C0

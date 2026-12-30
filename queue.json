@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T08:11:59Z",
+  "updated_at": "2026-12-30T19:06:06Z",
   "sprint": "mega_batch_sprint",
   "blockers": [
     {
@@ -469,13 +469,6 @@
       "size_bytes": 1356,
       "oracle_verdict": "COFF extract failed for merged_* + ??_7 vtable reloc '??_E...' weak-external mismatch",
       "reason": "Frozen 9804af2 tools/ppc_coff_oracle.py lacks COFF weak-external (scl=105) + merged_* scalar-deleting-destructor resolution. Pre-screened and swapped cleanly to megalogamengine.cpp."
-    },
-    {
-      "tu_file": "src/source/omaha/rasterizer/rasterizer_hue_saturation.cpp",
-      "category": "frozen_oracle_limitation",
-      "blocked_function": "D3DTag_SubsetMask",
-      "rva": "0x826A7EA8",
-      "reason": "Frozen resolve_reference_extent() cannot establish exact leaf extent for D3DTag_SubsetMask @ 0x826a7ea8."
     },
     {
       "tu_file": "src/source/omaha/objects/light_definitions.cpp",
@@ -1637,13 +1630,6 @@
       "reason": "First slot of ??_7c_managed_session_overlapped_task@@6B@ (0x8207B50C) is 0x828E63F8, anchored only as merged_828E63F8. XDK 9328 /Od emits 72-byte ??_Gc_managed_session_overlapped_task@@UAAPAXI@Z and a weak ??_E alias, neither anchored. Frozen verifier finds zero COFF definitions for merged_828E63F8 and rejects the constructor at 0x828E6240 +0x28 on the ??_E vtable relocation. The ordinary implicit destructor at 0x828E6440 matches 40/40 bytes."
     },
     {
-      "tu_file": "src/source/omaha/game/game_results.cpp",
-      "category": "split_boundary",
-      "blocked_function": "?game_results_post_game_mvp_sort_player_indices_for_game_results@@YAXQAJJPBVc_game_results@@@Z",
-      "rva": "0x830AE9C0",
-      "reason": "XDK 9328 /Od probe at VA 0x830AE9C0 (RVA 0x010AE9C0, 316 B) fails only REFHI/REFLO at +0x100 and +0x120 for the mutable static sort context stored before qsort and cleared after. post_game_carnage_mvp_sort_proc at 0x830B1FD8 (224 B) fails loading that same pointer at +0x6C. Symbols give only lbl_86304A30 (4-byte label), with no named object anchor. 0x86304A30 falls in determinism_debug_manager.cpp BSS [0x86304A28,0x86304A38), eight bytes before game_results.cpp BSS [0x86304A38,0x8633C904). The frozen oracle rejects it as outside TU .data spans."
-    },
-    {
       "tu_file": "src/source/omaha/hs/hs.cpp",
       "category": "split_boundary",
       "blocked_function": "?hs_recompile@@YAXXZ",
@@ -2181,13 +2167,6 @@
       "blocked_function": "??__Esound_response_definition_struct_vtable_shim@@YAXXZ",
       "rva": "0x84FF0D98",
       "reason": "Pinned XDK 9328 /Od emits the dynamically initialized static const c_legacy_tag_struct_vtable_shim in BSS. The const legacy vtable and manual fixup descriptor references pass, but the frozen oracle rejects the shim's own REFHI/REFLO at +0x1C/+0x20 targeting 0x869B6EC4. Only lbl_869B6EC4 exists, outside this TU's .data [0x85313FAC,0x85314494) and zero-initialized .data [0x869B6EE8,0x869B6F30). Initializers 0x84FF0DD0 and 0x84FF0E08 fail identically at 0x869B6ED0 and 0x869B6EDC."
-    },
-    {
-      "tu_file": "src/source/omaha/networking/online/online_session_search_xenon.cpp",
-      "category": "frozen_oracle_limitation",
-      "blocked_function": "?get_context_string@c_session_search_overlapped_task@@UBAPBDXZ",
-      "rva": "0x827D9D68",
-      "reason": "Frozen resolve_reference_extent raises Cannot establish exact leaf extent. No symbol size or .pdata entry. In the 48-byte span to 0x827D9D98, beq at +0x10 targets +0x24 and b at +0x1C targets blr at +0x2C. Both paths skip +0x20 (0x4800000C), so bounded_leaf_extent reaches 11 of 12 words and rejects the gap."
     },
     {
       "tu_file": "src/source/omaha/physics/havok_vehicle_physics.cpp",
@@ -4119,13 +4098,6 @@
       "reason": "Verified frozen resolve_reference_extent failure. Symbol size is zero and .pdata supplies no extent. In the leaf bounded by 0x82670C70, bounded_leaf_extent returns None. Opcode 31 shifts srad at +0x3C (0x7D285E34, XO 794) and srd at +0x54 (0x7D031C36, XO 539) are unsupported before blr at +0x58."
     },
     {
-      "tu_file": "src/source/omaha/interface/components/content_category_bucket_data_component.cpp",
-      "category": "frozen_oracle_limitation",
-      "blocked_function": "??Bc_ui_content_cache_ptr@@QBAPQ0@PAVc_ui_content_cache@@XZ / ??_9c_content_category_bucket_data_component@@$BFA@AA / ??_P_9c_content_category_bucket_data_component@@$BEM@AA",
-      "rva": "0x84A639E0 / 0x84A63D90 / 0x84A63DA0",
-      "reason": "Frozen resolve_reference_extent raised ValueError (Cannot establish exact leaf extent) for all three symbols in the owning .text split [0x84A62398, 0x84A63DC0). Each has symbols.txt size 0 and no PE .pdata entry. The bounded leaf check failed with next-symbol bounds 0x84A63A00, 0x84A63DA0 and 0x84A63DB0 respectively. Sizes remain unknown. The listed VAs correspond to RVAs 0x02A639E0, 0x02A63D90 and 0x02A63DA0 at PE base 0x82000000."
-    },
-    {
       "tu_file": "src/source/omaha/render/render_debug_graph.cpp",
       "category": "frozen_oracle_limitation",
       "blocked_function": "?debug_graph_legend_qsort_proc@@YAHPBX0@Z",
@@ -4663,13 +4635,6 @@
       "blocked_function": "D3DTag_SubsetMask",
       "rva": "0x827787E8",
       "reason": "The symbol has no recorded size and no .pdata entry. The frozen leaf scanner cannot establish an exact extent because its allowlist excludes srad r8,r9,r11 (0x7D285E34) at +0x3C."
-    },
-    {
-      "tu_file": "src/source/omaha/rasterizer/rasterizer_samplers.cpp",
-      "category": "frozen_oracle_limitation",
-      "blocked_function": "D3DTag_SubsetMask",
-      "rva": "0x82680C10",
-      "reason": "D3DTag_SubsetMask has no recorded size. The frozen reference resolver cannot establish its exact leaf extent, so the byte range for comparison is unknown."
     },
     {
       "tu_file": "src/source/omaha/interface/components/content_game_engine_bucket_data_component.cpp",
@@ -15327,6 +15292,56 @@
       "text_bytes": 15612,
       "commit": "6e71e21e",
       "batch": "wave49a"
+    },
+    {
+      "cluster": "game_results",
+      "tu_file": "src/source/omaha/game/game_results.cpp",
+      "matched_functions": 260,
+      "total_functions": 260,
+      "unique_bodies": 239,
+      "text_bytes": 104296,
+      "commit": "8e290f45",
+      "batch": "wave49b"
+    },
+    {
+      "cluster": "rasterizer_hue_saturation",
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_hue_saturation.cpp",
+      "matched_functions": 26,
+      "total_functions": 26,
+      "unique_bodies": 26,
+      "text_bytes": 5320,
+      "commit": "8e290f45",
+      "batch": "wave49b"
+    },
+    {
+      "cluster": "rasterizer_samplers",
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_samplers.cpp",
+      "matched_functions": 37,
+      "total_functions": 37,
+      "unique_bodies": 37,
+      "text_bytes": 8288,
+      "commit": "8e290f45",
+      "batch": "wave49b"
+    },
+    {
+      "cluster": "content_category_bucket_data_component",
+      "tu_file": "src/source/omaha/interface/components/content_category_bucket_data_component.cpp",
+      "matched_functions": 86,
+      "total_functions": 86,
+      "unique_bodies": 67,
+      "text_bytes": 8872,
+      "commit": "8e290f45",
+      "batch": "wave49b"
+    },
+    {
+      "cluster": "online_session_search_xenon",
+      "tu_file": "src/source/omaha/networking/online/online_session_search_xenon.cpp",
+      "matched_functions": 42,
+      "total_functions": 42,
+      "unique_bodies": 38,
+      "text_bytes": 8744,
+      "commit": "8e290f45",
+      "batch": "wave49b"
     }
   ],
   "purviews": {

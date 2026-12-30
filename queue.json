@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T20:14:39Z",
+  "updated_at": "2026-12-30T20:59:02Z",
   "sprint": "mega_batch_sprint",
   "blockers": [
     {
@@ -4831,13 +4831,6 @@
       "blocked_function": "?conditional_index_valid@@YA_NJ@Z",
       "rva": "0x8271BCA8",
       "reason": "The symbol has no recorded size or PE .pdata entry. The verifier cannot establish an exact leaf extent because it rejects the sld instruction at +0x38 (0x8271BCE0, word 0x7CA43036, opcode 31, XO 27)."
-    },
-    {
-      "tu_file": "src/source/omaha/render/views/render_player_view.cpp",
-      "category": "frozen_oracle_limitation",
-      "blocked_function": "D3DTag_SubsetMask",
-      "rva": "0x8272AD20",
-      "reason": "The symbol has no recorded size. The frozen oracle cannot establish its exact leaf extent, so the byte range for comparison is unknown."
     },
     {
       "tu_file": "src/source/omaha/rasterizer/rasterizer_loading_screen_auntie_dot.cpp",
@@ -15375,6 +15368,16 @@
       "text_bytes": 3064,
       "commit": "ee924eec",
       "batch": "wave50d"
+    },
+    {
+      "cluster": "render_player_view",
+      "tu_file": "src/source/omaha/render/views/render_player_view.cpp",
+      "matched_functions": 110,
+      "total_functions": 110,
+      "unique_bodies": 101,
+      "text_bytes": 36188,
+      "commit": "577777fe",
+      "batch": "wave51a"
     }
   ],
   "purviews": {

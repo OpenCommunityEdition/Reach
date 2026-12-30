@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T19:30:54Z",
+  "updated_at": "2026-12-30T19:42:41Z",
   "sprint": "mega_batch_sprint",
   "blockers": [
     {
@@ -2423,13 +2423,6 @@
       "size_bytes": 108,
       "oracle_verdict": "92.59%, +0x28 REFHI/REFLO '?crash_text_buffer_upload_callback@@YAX_NPAX@Z' failed (unsupported/misaligned reloc type 0x10 at +0x8 in local .text).",
       "reason": "The callback itself at 0x830BCD10 is BYTE_MATCH (28 B), but the frozen local payload check rejects its REFHI to g_crash_text when verifying its caller."
-    },
-    {
-      "tu_file": "src/source/omaha/motor/weapon_actions.cpp",
-      "category": "frozen_oracle_limitation",
-      "blocked_function": "?cast_to@c_motor_request_weapon_animation@@UBAPBXW4e_motor_task@@@Z / ?cast_to@c_motor_request_weapon_draw@@UBAPBXW4e_motor_task@@@Z",
-      "rva": "0x82CCA350 / 0x82CD1B08",
-      "reason": "Frozen resolve_reference_extent cannot establish exact leaf extents for 2/67 owned functions. No symbols.txt sizes, alternate anchors, or .pdata sizes at the failing addresses. Each affected cast_to fails bounded_leaf_extent on non-contiguous control flow coverage (line 263)."
     },
     {
       "tu_file": "src/source/omaha/physics/havok_memory.cpp",
@@ -15363,6 +15356,16 @@
       "text_bytes": 15264,
       "commit": "128c8d5f",
       "batch": "wave49c2"
+    },
+    {
+      "cluster": "weapon_actions",
+      "tu_file": "src/source/omaha/motor/weapon_actions.cpp",
+      "matched_functions": 67,
+      "total_functions": 67,
+      "unique_bodies": 64,
+      "text_bytes": 33056,
+      "commit": "4e1f8988",
+      "batch": "wave50b2"
     }
   ],
   "purviews": {

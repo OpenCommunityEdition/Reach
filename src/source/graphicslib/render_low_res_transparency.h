@@ -13,6 +13,7 @@
 class c_low_res_transparency
 {
 public:
+    static void initialize(void);
     static bool g_enabled;
     static bool g_edram_overdraw_initialized;
 

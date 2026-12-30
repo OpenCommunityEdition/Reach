@@ -29,6 +29,7 @@ public:
     static void set_force_smaller_screenshot_tiles(bool force_smaller_tiles);
     static bool get_skinning_constants_owned(void) { return m_skinning_constants_owned; }
     static void set_skinning_constants_owned(bool owned);
+    static void set_weather_occlusion_available(bool available);
 
 private:
     static unsigned long m_frame_index;
@@ -49,5 +50,16 @@ private:
 extern bool render_sky_enabled;
 
 /* ---------- public code */
+
+
+inline void c_render_globals::set_skinning_constants_owned(bool owned)
+{
+    m_skinning_constants_owned = owned;
+}
+
+inline void c_render_globals::set_weather_occlusion_available(bool available)
+{
+    m_weather_occlusion_available = available;
+}
 
 #endif // __RENDER_GLOBALS_H__

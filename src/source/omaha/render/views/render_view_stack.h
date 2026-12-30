@@ -20,6 +20,7 @@ public:
     static void abort_current_view_stack(void);
     static long get_current_stack_level(void);
     void get_matrix(real_matrix4x3 * camera);
+    void set_cameras(render_camera const * render_cam, render_camera const * rasterizer_cam);
 
     render_camera * get_rasterizer_camera_modifiable(void);
     render_camera const * get_rasterizer_camera(void) const;

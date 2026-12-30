@@ -64,6 +64,7 @@ public:
     static void set_performance_throttle(char const * throttle_name, long num_players, float value);
     static float get_performance_throttle(char const * throttle_name, long num_players);
     static void update_single_pass_rendering_only(bool single_pass_only);
+    static bool is_single_pass_rendering_only(void);
 
     static s_performance_throttles m_playtest_throttles;
     static s_performance_throttles m_default_throttles[k_maximum_player_windows];

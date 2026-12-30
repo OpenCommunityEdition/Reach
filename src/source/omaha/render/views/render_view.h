@@ -17,7 +17,21 @@ enum e_output_user_index;
 struct s_frame_texture_camera
 {
     real_point3d position;
+    union
+    {
     unsigned char pad_0C[0x194 - 0x0C];
+        struct
+        {
+            vector3d forward;
+            vector3d up;
+            unsigned char reserved_24[0x88 - 0x24];
+            float vertical_field_of_view;
+            float horizontal_field_of_view;
+            short width;
+            short height;
+            char name[256];
+        };
+    };
 };
 
 struct s_render_visibility_object_data

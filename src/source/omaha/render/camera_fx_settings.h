@@ -7,12 +7,37 @@
 /* ---------- constants */
 
 /* ---------- definitions */
+class c_camera_fx_settings
+{
+public:
+    struct s_real_exposure_parameter
+    {
+        unsigned char pad_00[0x2C];
+        float m_exposure_adjustment;
+    };
+};
+
+struct s_scripted_exposure
+{
+    float render_apply_scripted_exposure(float exposure);
+};
+
 
 class c_camera_fx_values
 {
 public:
     float get_render_exposure(void);
     static float g_HDR_target_stops;
+    float get_illum_render_scale(void);
+    c_camera_fx_settings::s_real_exposure_parameter const * update(
+        c_camera_fx_settings const * a1,
+        c_camera_fx_settings const * a2,
+        struct scenario_camera_fx_palette_entry const * a3,
+        c_camera_fx_settings const * a4,
+        c_camera_fx_settings const * a5,
+        float elapsed_time);
+    void display_exposure(struct c_camera_fx_settings::s_real_exposure_parameter const * params);
+    static float g_exposure_stops;
 
 private:
     unsigned long m_storage[0x15C / sizeof(unsigned long)];

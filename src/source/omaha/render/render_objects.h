@@ -80,9 +80,13 @@ public:
     static void render_single_pass_lighting(c_flags<e_object_entry_point_flags, unsigned long, k_object_entry_point_flag_count> entry_points);
     static void render_static_lighting(c_flags<e_object_entry_point_flags, unsigned long, k_object_entry_point_flag_count> entry_points);
     static void render_albedo(c_flags<e_object_entry_point_flags, unsigned long, k_object_entry_point_flag_count> entry_points);
+    static void render_object_occlusion_boxes(long player_window_index);
     static void render_z_prepass(c_flags<e_object_entry_point_flags, unsigned long, k_object_entry_point_flag_count> entry_points);
     static void render_lights(e_pass pass, c_flags<e_object_entry_point_flags, unsigned long, k_object_entry_point_flag_count> entry_points);
     static void render_imposters(c_flags<e_object_entry_point_flags, unsigned long, k_object_entry_point_flag_count> entry_points, long render_mode);
+    static void render_albedo_decals(c_flags<e_object_entry_point_flags, unsigned long, k_object_entry_point_flag_count> entry_points);
+    static void submit_and_render_sky(long a1, long player_window_index);
+    static void render_transparents(void);
 
 protected:
     static void setup_shared_state_for_mesh_part(

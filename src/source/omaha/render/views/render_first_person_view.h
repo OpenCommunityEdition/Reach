@@ -21,6 +21,8 @@ public:
     c_first_person_view(void);
 
     static c_view_stack * get_stack_element(void);
+    static c_first_person_view * get(void) { return &g_first_person_view; }
+    friend class c_player_view;
     void set_camera_squish_ratio(float squish_ratio);
     void override_projection(bool apply_squish);
     void compute_visibility(e_output_user_index user_index, bool include_first_person_attachments);

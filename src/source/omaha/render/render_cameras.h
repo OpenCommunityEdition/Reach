@@ -26,6 +26,17 @@ extern bool render_camera_world_to_screen(
 struct s_observer_result;
 struct s_atmosphere_parameters;
 class c_view_stack;
+struct s_screen_effect_settings;
+struct s_screen_effect_shader_sample_result;
+struct s_observer_depth_of_field;
+enum e_pass;
+enum e_effect_pass;
+enum e_splitscreen_res;
+enum e_surface;
+enum e_window_index;
+class c_patchy_fog;
+class c_rain_sheets;
+
 
 struct s_scenario_instance_bit_vector
 {
@@ -115,6 +126,47 @@ public:
         return m_output_user_index;
     }
     void restore_to_display_surface(void);
+    void update_first_person_camera_squish_ratio(float squish_ratio);
+    void setup_camera_fx_parameters(float elapsed_time, bool a2);
+protected:
+    void compute_atmosphere_values_from_camera(void);
+    void submit_attachments(void);
+    void setup_cinematic_clip_planes(void);
+    void setup_dynamic_light_list(e_output_user_index output_user_index, long player_window_index);
+    void render_screen_space_fogs(void);
+    long submit_atmospheric_fog_constants(long a1);
+    void render_z_prepass(void);
+    bool render_albedo(bool & out_rendered_albedo);
+    void render_first_person_pass(e_pass pass);
+    static void render_albedo_decals(bool a1, bool a2);
+    void distortion_generate(void);
+    static void generate_distortions_callback(long a1);
+    void generate_distortions(void);
+    void apply_distortions(vector3d * a1);
+    void submit_occlusion_tests(bool submit_objects, bool submit_first_person);
+    void render_single_pass_lighting(void);
+    void render_first_person_single_pass(void);
+    void render_static_lighting(void);
+    bool render_fullscreen_shadow_buffer(bool a1);
+    void apply_lightmap_shadows_to_single_pass(bool a1);
+    void render_rain_occlusion_map(void);
+    void render_first_person_static_lighting(bool a1);
+    void static_lighting_setup_internals(void);
+    void render_transparents(void);
+    void render_lens_flares(void);
+    void render_rain(void);
+    void queue_rain_sheet(void);
+    void render_weather_occlusion(void);
+    void queue_patchy_fog(void);
+    void render_misc_transparents(void);
+    void render_effects(e_effect_pass pass);
+    void postprocess_window(s_screen_effect_settings & settings);
+    void render_postprocess_blur(s_screen_effect_settings & settings);
+    void render_2d_game_elements(s_screen_effect_settings & settings, s_screen_effect_shader_sample_result & sample_result);
+public:
+    void render_rain_sheet(void);
+    void render_patchy_fog(void);
+
     static s_scenario_instance_bit_vector scenario_instance_bit_vector;
 
     struct s_postprocess_view_access
@@ -169,9 +221,45 @@ public:
             float m_camera_move_distance;
             unsigned char m_reserved_A28[0x8];
         };
+        struct
+        {
+            unsigned char m_reserved_until_previous_projection[0x750];
+            s_rasterizer_projection m_previous_rasterizer_projection;
+        };
+        struct
+        {
+            unsigned char m_reserved_until_camera_cut[0xA28];
+            bool m_camera_cut;
+        };
+        struct
+        {
+            unsigned char m_pv_pad_00[0x00C];
+            float m_illum_render_scale;
+            unsigned char m_pv_pad_10[0x378 - 0x010];
+            unsigned char m_rain_sheets_storage[0x10];
+            long m_player_window_index;
+            long m_player_window_count;
+            long m_player_window_arrangement;
+            unsigned char m_pv_pad_394[0x398 - 0x394];
+            e_window_index m_window_index;
+            e_splitscreen_res m_splitscreen_res;
+            e_surface m_splitscreen_resolve_surface;
+            float m_first_person_camera_squish_ratio;
+            unsigned char m_blur_storage[0x441 - 0x3A8];
+            bool m_disable_distortion_occlusion;
+            unsigned char m_blur_storage_tail[0x468 - 0x442];
+            vector2d m_projection_offset;
+            real_rectangle2d m_restore_bounds;
+        };
+        struct
+        {
+            unsigned char m_pv_pad_00b[0x024];
+            unsigned char m_patchy_fog_storage[0x354];
+        };
     };
 
 protected:
+    static c_view_stack g_player_view_stack_element;
     static c_player_view * x_current_player_view;
 
 public:
@@ -184,11 +272,13 @@ public:
     void setup_for_frame(void);
     void tick(void);
     void wait_for_pending_requests(void);
+    void force_one_time_state(void) {}
 };
 
 class c_cpu_gpu_synchronizer
 {
 public:
+    static void wait_for_gpu_to_catch_up(void);
     static void insert_fence_at_beginning_of_frame(void);
 };
 

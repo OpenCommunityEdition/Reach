@@ -146,6 +146,7 @@ public:
     static void draw_debug_line_list2d_explicit(rasterizer_vertex_debug const * vertices, long line_count);
     static void draw_debug_polygon(rasterizer_vertex_debug const * vertices, long polygon_count, e_primitive_type primitive_type);
     static void draw_debug_polygon2d(rasterizer_vertex_debug const * vertices, long polygon_count, e_primitive_type primitive_type);
+    static void implicit_geometry_submit(long player_window_index);
 };
 
 /* ---------- prototypes */

@@ -68,6 +68,7 @@ struct s_atmosphere_parameters
     vector4d screen_fog_LUT_constants[4];
 
     s_atmosphere_parameters(bool disabled);
+    s_atmosphere_parameters(void);
 
     void reset(void);
     void accum(long atmosphere_index, real weight);

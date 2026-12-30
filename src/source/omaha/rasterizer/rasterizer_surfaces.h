@@ -52,6 +52,7 @@ public:
     D3DSurface * get_d3d_surface(void);
     D3DTexture * get_d3d_texture(void);
     s_surface_description const & get_surface_description(void) const;
+    void set_debug_state_resolved(void) const;
 
 private:
     D3DSurface * m_d3d_surface;
@@ -138,6 +139,9 @@ public:
 
     static e_screen_resolution g_screen_resolution;
     static e_screen_resolution g_screen_resolution_debug;
+    static e_splitscreen_res g_current_splitscreen_res;
+    static void debug_save_surface_as_format(e_surface surface, long format, char const * path);
+    static void debug_save_surface(e_surface surface, char const * path);
 };
 
 /* ---------- prototypes */
@@ -145,5 +149,7 @@ public:
 /* ---------- globals */
 
 /* ---------- public code */
+
+
 
 #endif // __RASTERIZER_SURFACES_H__

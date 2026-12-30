@@ -3,10 +3,14 @@
 #pragma once
 
 /* ---------- headers */
+#include "omaha\math\real_math.h"
+#include "omaha\math\integer_math.h"
+
 
 /* ---------- constants */
 
 /* ---------- definitions */
+enum e_transparent_sort_layer;
 
 union real_point3d;
 struct plane3d;
@@ -21,6 +25,10 @@ public:
         void const * data, long index, short sub_index, short flags, float bias, bool first_person);
     static void push_marker(void);
     static void pop_marker(void);
+    static void set_active_camo_bounds(short_rectangle2d const * viewport_bounds, short_rectangle2d const * render_bounds);
+    static void sort(void);
+    static void render(void);
+    static void render(bool a1);
 };
 
 /* ---------- prototypes */

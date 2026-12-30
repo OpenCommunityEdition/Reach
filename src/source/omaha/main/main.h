@@ -20,6 +20,10 @@ enum e_single_threaded_request_flags
 
 struct s_game_tick_time_samples
 {
+    float sample_00;
+    float sample_04;
+    float sample_08;
+    float delta_time;
     void reset(void);
 };
 

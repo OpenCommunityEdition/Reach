@@ -66,6 +66,7 @@ private:
     s_observer_result const * m_current_observer_result;
 };
 
+#ifndef __RENDER_INFORMATION_H__
 struct s_render_fullscreen_text_context
 {
     char const * string;
@@ -73,6 +74,7 @@ struct s_render_fullscreen_text_context
     union rgb_color const * shadow_color;
     float font_scale;
 };
+#endif
 
 struct pregame_frame_definition
 {

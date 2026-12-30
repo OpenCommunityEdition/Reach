@@ -23,6 +23,7 @@ struct s_render_time
     float unknown_10;
     float unknown_14;
     float total_time_seconds;
+    void update(float elapsed_time);
 };
 
 /* ---------- prototypes */

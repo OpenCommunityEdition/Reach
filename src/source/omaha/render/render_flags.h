@@ -18,6 +18,16 @@ class c_render_flags
 {
 public:
     enum { MAXIMUM_PLAYER_WINDOWS = 4 };
+    enum e_frame_bit
+    {
+        _frame_bit_0 = 0,
+    };
+    static bool test_frame_bit(e_frame_bit bit)
+    {
+        return (g_this_frame & (1 << bit)) != 0;
+    }
+    static void set_frame_bit(e_frame_bit bit, unsigned long value);
+
 
     static void prepare_for_frame(void)
     {

@@ -337,6 +337,7 @@ struct scenario
     s_tag_block atmosphere;
     union
     {
+    s_tag_block camera_fx_palette;
     unsigned char pad_554[0x604 - 0x554];
         struct
         {
@@ -392,13 +393,18 @@ struct scenario
             s_tag_reference objectives_reference;
             unsigned char pad_6B8[0x6C8 - 0x6B8];
             s_tag_block shared_references;
+            union
+            {
             unsigned char pad_6D4[0x754 - 0x6D4];
+                s_tag_reference camera_fx_settings;
+            };
             s_tag_block ai_reference_frames;
         };
         struct
         {
             unsigned char pad_694_to_screen_effect[0x6E4 - 0x694];
             s_tag_reference global_screen_effect;
+            s_tag_reference ssao;
         };
     };
     s_tag_block objectives;

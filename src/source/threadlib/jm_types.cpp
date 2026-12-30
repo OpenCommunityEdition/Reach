@@ -1,25 +1,13 @@
 /* ---------- headers */
 
 #include "threadlib\jm_types.h"
-
-/* ---------- constants */
-
-/* ---------- definitions */
-
-/* ---------- prototypes */
-
-/* ---------- globals */
+#include "foundation\threadlib\jobmanager\work_unit\work_unit.h"
 
 /* ---------- public code */
 
-/* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// public: c_job_handle::c_job_handle(class c_job_handle_internal &);
-
-//public: c_job_handle::c_job_handle(class c_job_handle_internal &)
-//{
-//    mangled_ppc("??0c_job_handle@@QAA@AAVc_job_handle_internal@@@Z");
-//};
-
+c_job_handle::c_job_handle(c_job_handle_internal & internal_handle)
+{
+    m_usage = internal_handle.get_usage();
+    m_index = internal_handle.get_index();
+    m_unused = 0;
+}

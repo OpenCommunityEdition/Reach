@@ -1,0 +1,20 @@
+{
+  "cluster": "system_debugger_windows",
+  "description": "source/baselib/system_debugger_windows.cpp (1 function, 40B .text)",
+  "tus": [
+    "src/source/baselib/system_debugger_windows.cpp"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "system_output_debug_string",
+      "symbol": "?system_output_debug_string@@YAXPBD@Z",
+      "rva": "0x837550F0",
+      "size_bytes": 40,
+      "tu_file": "src/source/baselib/system_debugger_windows.cpp"
+    }
+  ],
+  "single_function_tu_allowlist": {
+    "src/source/baselib/system_debugger_windows.cpp": "splits.txt assigns exactly one function to this translation unit"
+  }
+}

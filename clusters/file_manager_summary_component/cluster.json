@@ -1,0 +1,20 @@
+{
+  "cluster": "file_manager_summary_component",
+  "description": "source/interfacelib/file_manager_summary_component.cpp (1 function, 80B .text)",
+  "tus": [
+    "src/source/interfacelib/file_manager_summary_component.cpp"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "0c_file_manager_summary_component",
+      "symbol": "??0c_file_manager_summary_component@@QAA@PBUs_cui_component_description@@PAVc_cui_object_property_table@@@Z",
+      "rva": "0x84BD75D0",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/file_manager_summary_component.cpp"
+    }
+  ],
+  "single_function_tu_allowlist": {
+    "src/source/interfacelib/file_manager_summary_component.cpp": "splits.txt assigns exactly one function to this translation unit"
+  }
+}

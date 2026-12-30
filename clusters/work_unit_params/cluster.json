@@ -1,0 +1,20 @@
+{
+  "cluster": "work_unit_params",
+  "description": "source/threadlib/work_unit_params.cpp (1 function, 96B .text)",
+  "tus": [
+    "src/source/threadlib/work_unit_params.cpp"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "0s_work_unit_params",
+      "symbol": "??0s_work_unit_params@@QAA@KUs_critical_section@@00Us_semaphore@@@Z",
+      "rva": "0x84BF0F80",
+      "size_bytes": 96,
+      "tu_file": "src/source/threadlib/work_unit_params.cpp"
+    }
+  ],
+  "single_function_tu_allowlist": {
+    "src/source/threadlib/work_unit_params.cpp": "splits.txt assigns exactly one function to this translation unit"
+  }
+}

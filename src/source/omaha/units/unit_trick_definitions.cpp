@@ -1,21 +1,12 @@
 /* ---------- headers */
 
 #include "omaha\units\unit_trick_definitions.h"
-
-/* ---------- constants */
-
-/* ---------- definitions */
-
-/* ---------- prototypes */
+#include "omaha\tag_files\tag_group_definitions.h"
 
 /* ---------- globals */
 
-/* ---------- public code */
-
-/* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// struct s_tag_struct_definition unit_trick_definition_block_struct_definition; // "?unit_trick_definition_block_struct_definition@@3Us_tag_struct_definition@@A"
-// struct s_tag_block_definition unit_trick_definition_block; // "?unit_trick_definition_block@@3Us_tag_block_definition@@A"
-
+static s_tag_struct_legacy_vtable const unit_trick_definition_block_struct_definition_legacy_vtable = {};
+static s_tag_struct_manual_fixup_definition const unit_trick_definition_block_struct_definition_manual_fixup = { NULL, NULL };
+static c_legacy_tag_struct_vtable_shim unit_trick_definition_block_struct_definition_vtable_shim(
+    &unit_trick_definition_block_struct_definition_legacy_vtable,
+    &unit_trick_definition_block_struct_definition_manual_fixup);

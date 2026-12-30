@@ -1,0 +1,20 @@
+{
+  "cluster": "unit_trick_definitions",
+  "description": "source/omaha/units/unit_trick_definitions.cpp (1 function, 56B .text)",
+  "tus": [
+    "src/source/omaha/units/unit_trick_definitions.cpp"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "__Eunit_trick_definition_block_struct_definition_vtable_shim",
+      "symbol": "??__Eunit_trick_definition_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84F3B1A0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/units/unit_trick_definitions.cpp"
+    }
+  ],
+  "single_function_tu_allowlist": {
+    "src/source/omaha/units/unit_trick_definitions.cpp": "splits.txt assigns exactly one function to this translation unit"
+  }
+}

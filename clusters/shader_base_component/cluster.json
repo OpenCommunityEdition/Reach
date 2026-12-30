@@ -1,0 +1,22 @@
+{
+  "cluster": "shader_base_component",
+  "description": "source/interfacelib/shader_base_component.cpp (1 function, 80B .text)",
+  "tus": [
+    "src/source/interfacelib/shader_base_component.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/shader_base_component.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_shader_base_component",
+      "symbol": "??0c_shader_base_component@@IAA@PBUs_cui_component_description@@PAVc_cui_object_property_table@@@Z",
+      "rva": "0x84BAB358",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/shader_base_component.cpp"
+    }
+  ],
+  "single_function_tu_allowlist": {
+    "src/source/interfacelib/shader_base_component.cpp": "splits.txt assigns exactly one function to this translation unit"
+  }
+}

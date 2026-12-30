@@ -1,0 +1,22 @@
+{
+  "cluster": "actor_types",
+  "description": "source/omaha/ai/actor_types.cpp (1 function, 328B .text)",
+  "tus": [
+    "src/source/omaha/ai/actor_types.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/ai/actor_types.h"
+  ],
+  "functions": [
+    {
+      "name": "actor_is_leader",
+      "symbol": "?actor_is_leader@@YA_NJJ@Z",
+      "rva": "0x8391E368",
+      "size_bytes": 328,
+      "tu_file": "src/source/omaha/ai/actor_types.cpp"
+    }
+  ],
+  "single_function_tu_allowlist": {
+    "src/source/omaha/ai/actor_types.cpp": "splits.txt assigns exactly one function to this translation unit"
+  }
+}

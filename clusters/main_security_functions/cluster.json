@@ -1,0 +1,20 @@
+{
+  "cluster": "main_security_functions",
+  "description": "source/omaha/main/main_security_functions.cpp (1 function, 352B .text)",
+  "tus": [
+    "src/source/omaha/main/main_security_functions.cpp"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "security_calculate_hash_and_pump_main_loop_pregame",
+      "symbol": "?security_calculate_hash_and_pump_main_loop_pregame@@YA_NPBXK_NPAUs_network_http_request_hash@@@Z",
+      "rva": "0x83710B20",
+      "size_bytes": 352,
+      "tu_file": "src/source/omaha/main/main_security_functions.cpp"
+    }
+  ],
+  "single_function_tu_allowlist": {
+    "src/source/omaha/main/main_security_functions.cpp": "splits.txt assigns exactly one function to this translation unit"
+  }
+}

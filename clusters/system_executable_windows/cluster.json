@@ -1,0 +1,22 @@
+{
+  "cluster": "system_executable_windows",
+  "description": "source/baselib/system_executable_windows.cpp (1 function, 80B .text)",
+  "tus": [
+    "src/source/baselib/system_executable_windows.cpp"
+  ],
+  "headers": [
+    "src/source/baselib/system_executable_windows.h"
+  ],
+  "functions": [
+    {
+      "name": "system_executable_is_address_constant_and_static",
+      "symbol": "?system_executable_is_address_constant_and_static@@YA_NPDX@Z",
+      "rva": "0x8373E730",
+      "size_bytes": 80,
+      "tu_file": "src/source/baselib/system_executable_windows.cpp"
+    }
+  ],
+  "single_function_tu_allowlist": {
+    "src/source/baselib/system_executable_windows.cpp": "splits.txt assigns exactly one function to this translation unit"
+  }
+}

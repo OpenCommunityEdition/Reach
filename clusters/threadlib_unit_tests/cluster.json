@@ -1,0 +1,22 @@
+{
+  "cluster": "threadlib_unit_tests",
+  "description": "source/threadlib/threadlib_unit_tests.cpp (1 function, 160B .text)",
+  "tus": [
+    "src/source/threadlib/threadlib_unit_tests.cpp"
+  ],
+  "headers": [
+    "src/source/threadlib/threadlib_unit_tests.h"
+  ],
+  "functions": [
+    {
+      "name": "threadlib_run_unit_tests",
+      "symbol": "?threadlib_run_unit_tests@@YAXXZ",
+      "rva": "0x84BF18C8",
+      "size_bytes": 160,
+      "tu_file": "src/source/threadlib/threadlib_unit_tests.cpp"
+    }
+  ],
+  "single_function_tu_allowlist": {
+    "src/source/threadlib/threadlib_unit_tests.cpp": "splits.txt assigns exactly one function to this translation unit"
+  }
+}

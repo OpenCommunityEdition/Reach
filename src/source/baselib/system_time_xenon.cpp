@@ -1,25 +1,11 @@
 /* ---------- headers */
 
 #include "baselib\system_time_xenon.h"
-
-/* ---------- constants */
-
-/* ---------- definitions */
-
-/* ---------- prototypes */
-
-/* ---------- globals */
+#include <xtl.h>
 
 /* ---------- public code */
 
-/* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// unsigned long system_milliseconds(void);
-
-//unsigned long system_milliseconds(void)
-//{
-//    mangled_ppc("?system_milliseconds@@YAKXZ");
-//};
-
+unsigned long system_milliseconds(void)
+{
+    return GetTickCount();
+}

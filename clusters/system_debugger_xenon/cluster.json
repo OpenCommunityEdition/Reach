@@ -1,0 +1,22 @@
+{
+  "cluster": "system_debugger_xenon",
+  "description": "source/baselib/system_debugger_xenon.cpp (1 function, 64B .text)",
+  "tus": [
+    "src/source/baselib/system_debugger_xenon.cpp"
+  ],
+  "headers": [
+    "src/source/baselib/system_debugger_xenon.h"
+  ],
+  "functions": [
+    {
+      "name": "system_is_debugger_present",
+      "symbol": "?system_is_debugger_present@@YA_NXZ",
+      "rva": "0x8374C9A0",
+      "size_bytes": 64,
+      "tu_file": "src/source/baselib/system_debugger_xenon.cpp"
+    }
+  ],
+  "single_function_tu_allowlist": {
+    "src/source/baselib/system_debugger_xenon.cpp": "splits.txt assigns exactly one function to this translation unit"
+  }
+}

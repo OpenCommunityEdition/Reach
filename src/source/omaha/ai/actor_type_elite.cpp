@@ -2,19 +2,7 @@
 
 #include "omaha\ai\actor_type_elite.h"
 
-/* ---------- constants */
-
-/* ---------- definitions */
-
-/* ---------- prototypes */
-
 /* ---------- globals */
 
-/* ---------- public code */
-
-/* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// class Behavior_impulse charge_when_cornered_impulse; // "?charge_when_cornered_impulse@@3VBehavior_impulse@@A"
-
+long charge_when_cornered_impulse_condition_flags = 0xFFF007E0L;
+Behavior_impulse charge_when_cornered_impulse(91, charge_when_cornered_impulse_condition_flags, berserk_get_impulse);

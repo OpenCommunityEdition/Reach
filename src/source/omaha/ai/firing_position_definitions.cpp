@@ -1,25 +1,12 @@
 /* ---------- headers */
 
 #include "omaha\ai\firing_position_definitions.h"
-
-/* ---------- constants */
-
-/* ---------- definitions */
-
-/* ---------- prototypes */
+#include "omaha\tag_files\tag_group_definitions.h"
 
 /* ---------- globals */
 
-/* ---------- public code */
-
-/* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// char const **g_firing_position_flags_strings; // "?g_firing_position_flags_strings@@3PAPBDA"
-// struct s_string_list_definition g_firing_position_flags; // "?g_firing_position_flags@@3Us_string_list_definition@@A"
-// char const **g_firing_position_posture_flags_strings; // "?g_firing_position_posture_flags_strings@@3PAPBDA"
-// struct s_string_list_definition g_firing_position_posture_flags; // "?g_firing_position_posture_flags@@3Us_string_list_definition@@A"
-// struct s_tag_block_definition firing_positions_block; // "?firing_positions_block@@3Us_tag_block_definition@@A"
-// struct s_tag_struct_definition firing_positions_block_struct_definition; // "?firing_positions_block_struct_definition@@3Us_tag_struct_definition@@A"
-
+static s_tag_struct_legacy_vtable const firing_positions_block_struct_definition_legacy_vtable = {};
+static s_tag_struct_manual_fixup_definition const firing_positions_block_struct_definition_manual_fixup = { NULL, NULL };
+static c_legacy_tag_struct_vtable_shim firing_positions_block_struct_definition_vtable_shim(
+    &firing_positions_block_struct_definition_legacy_vtable,
+    &firing_positions_block_struct_definition_manual_fixup);

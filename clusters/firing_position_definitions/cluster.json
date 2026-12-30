@@ -1,0 +1,20 @@
+{
+  "cluster": "firing_position_definitions",
+  "description": "source/omaha/ai/firing_position_definitions.cpp (1 function, 56B .text)",
+  "tus": [
+    "src/source/omaha/ai/firing_position_definitions.cpp"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "__Efiring_positions_block_struct_definition_vtable_shim",
+      "symbol": "??__Efiring_positions_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x8500DA60",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/ai/firing_position_definitions.cpp"
+    }
+  ],
+  "single_function_tu_allowlist": {
+    "src/source/omaha/ai/firing_position_definitions.cpp": "splits.txt assigns exactly one function to this translation unit"
+  }
+}

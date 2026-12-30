@@ -1,0 +1,20 @@
+{
+  "cluster": "rasterizer_stream_constant",
+  "description": "source/omaha/rasterizer/rasterizer_stream_constant.cpp (1 function, 88B .text)",
+  "tus": [
+    "src/source/omaha/rasterizer/rasterizer_stream_constant.cpp"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "set_d3d_stream@c_rasterizer_stream_constant",
+      "symbol": "?set_d3d_stream@c_rasterizer_stream_constant@@QAAXPAXKW4GPUSURFACESWAP@@W4GPUSURFACENUMBER@@W4GPUCOLORFORMAT@@W4GPUENDIAN128@@@Z",
+      "rva": "0x82706190",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_stream_constant.cpp"
+    }
+  ],
+  "single_function_tu_allowlist": {
+    "src/source/omaha/rasterizer/rasterizer_stream_constant.cpp": "splits.txt assigns exactly one function to this translation unit"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "cluster": "spring_acceleration",
+  "description": "source/blamlib/spring_acceleration.cpp (1 function, 1,872B .text)",
+  "tus": [
+    "src/source/blamlib/spring_acceleration.cpp"
+  ],
+  "headers": [
+    "src/source/blamlib/spring_acceleration.h"
+  ],
+  "functions": [
+    {
+      "name": "spring_acceleration_state_update",
+      "symbol": "?spring_acceleration_state_update@@YAXPAUs_spring_acceleration_state@@JPBTvector3d@@_N@Z",
+      "rva": "0x8323EF88",
+      "size_bytes": 1872,
+      "tu_file": "src/source/blamlib/spring_acceleration.cpp"
+    }
+  ],
+  "single_function_tu_allowlist": {
+    "src/source/blamlib/spring_acceleration.cpp": "splits.txt assigns exactly one function to this translation unit"
+  }
+}

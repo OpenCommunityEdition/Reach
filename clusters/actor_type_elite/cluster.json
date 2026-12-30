@@ -1,0 +1,22 @@
+{
+  "cluster": "actor_type_elite",
+  "description": "source/omaha/ai/actor_type_elite.cpp (1 function, 64B .text)",
+  "tus": [
+    "src/source/omaha/ai/actor_type_elite.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/ai/actor_type_elite.h"
+  ],
+  "functions": [
+    {
+      "name": "__Echarge_when_cornered_impulse",
+      "symbol": "??__Echarge_when_cornered_impulse@@YAXXZ",
+      "rva": "0x8500D678",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/ai/actor_type_elite.cpp"
+    }
+  ],
+  "single_function_tu_allowlist": {
+    "src/source/omaha/ai/actor_type_elite.cpp": "splits.txt assigns exactly one function to this translation unit"
+  }
+}

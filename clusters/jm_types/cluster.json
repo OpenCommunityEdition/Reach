@@ -1,0 +1,20 @@
+{
+  "cluster": "jm_types",
+  "description": "source/threadlib/jm_types.cpp (1 function, 88B .text)",
+  "tus": [
+    "src/source/threadlib/jm_types.cpp"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "0c_job_handle",
+      "symbol": "??0c_job_handle@@QAA@AAVc_job_handle_internal@@@Z",
+      "rva": "0x84BFEED8",
+      "size_bytes": 88,
+      "tu_file": "src/source/threadlib/jm_types.cpp"
+    }
+  ],
+  "single_function_tu_allowlist": {
+    "src/source/threadlib/jm_types.cpp": "splits.txt assigns exactly one function to this translation unit"
+  }
+}

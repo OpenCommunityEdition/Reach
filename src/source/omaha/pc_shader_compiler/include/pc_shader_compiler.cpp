@@ -2,24 +2,18 @@
 
 #include "omaha\pc_shader_compiler\include\pc_shader_compiler.h"
 
-/* ---------- constants */
-
-/* ---------- definitions */
-
-/* ---------- prototypes */
-
-/* ---------- globals */
-
 /* ---------- public code */
 
-/* ---------- private code */
-
-/* ---------- reverse engineering */
-
-
-// long shader_compiler_pc(char const *, unsigned int, struct _D3DXMACRO const *, struct ID3DXInclude *, char const *, char const *, unsigned long, struct ID3DXBuffer **, struct ID3DXBuffer **);
-
-//long shader_compiler_pc(char const *, unsigned int, struct _D3DXMACRO const *, struct ID3DXInclude *, char const *, char const *, unsigned long, struct ID3DXBuffer **, struct ID3DXBuffer **)
-//{
-//    mangled_ppc("?shader_compiler_pc@@YAJPBDIPBU_D3DXMACRO@@PAUID3DXInclude@@00KPAPAUID3DXBuffer@@3@Z");
-//};
+long shader_compiler_pc(
+    char const * source_data,
+    unsigned int source_data_length,
+    _D3DXMACRO const * defines,
+    ID3DXInclude * include,
+    char const * function_name,
+    char const * profile,
+    unsigned long flags,
+    ID3DXBuffer ** shader,
+    ID3DXBuffer ** error_messages)
+{
+    return 0x80004005L;
+}

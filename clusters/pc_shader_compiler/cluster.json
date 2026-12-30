@@ -1,0 +1,22 @@
+{
+  "cluster": "pc_shader_compiler",
+  "description": "source/omaha/pc_shader_compiler/include/pc_shader_compiler.cpp (1 function, 48B .text)",
+  "tus": [
+    "src/source/omaha/pc_shader_compiler/include/pc_shader_compiler.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/pc_shader_compiler/include/pc_shader_compiler.h"
+  ],
+  "functions": [
+    {
+      "name": "shader_compiler_pc",
+      "symbol": "?shader_compiler_pc@@YAJPBDIPBU_D3DXMACRO@@PAUID3DXInclude@@00KPAPAUID3DXBuffer@@3@Z",
+      "rva": "0x82799D10",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/pc_shader_compiler/include/pc_shader_compiler.cpp"
+    }
+  ],
+  "single_function_tu_allowlist": {
+    "src/source/omaha/pc_shader_compiler/include/pc_shader_compiler.cpp": "splits.txt assigns exactly one function to this translation unit"
+  }
+}

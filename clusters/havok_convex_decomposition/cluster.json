@@ -1,0 +1,22 @@
+{
+  "cluster": "havok_convex_decomposition",
+  "description": "source/blamlib/havok_convex_decomposition.cpp (1 function, 8B .text)",
+  "tus": [
+    "src/source/blamlib/havok_convex_decomposition.cpp"
+  ],
+  "headers": [
+    "src/source/blamlib/havok_convex_decomposition.h"
+  ],
+  "functions": [
+    {
+      "name": "havok_convex_decomposition_render_debug",
+      "symbol": "?havok_convex_decomposition_render_debug@@YAXXZ",
+      "rva": "0x82F972E8",
+      "size_bytes": 8,
+      "tu_file": "src/source/blamlib/havok_convex_decomposition.cpp"
+    }
+  ],
+  "single_function_tu_allowlist": {
+    "src/source/blamlib/havok_convex_decomposition.cpp": "splits.txt assigns exactly one function to this translation unit"
+  }
+}

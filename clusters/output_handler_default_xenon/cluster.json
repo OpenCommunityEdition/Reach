@@ -1,0 +1,22 @@
+{
+  "cluster": "output_handler_default_xenon",
+  "description": "source/baselib/output_handler_default_xenon.cpp (1 function, 64B .text)",
+  "tus": [
+    "src/source/baselib/output_handler_default_xenon.cpp"
+  ],
+  "headers": [
+    "src/source/baselib/system_debugger_xenon.h"
+  ],
+  "functions": [
+    {
+      "name": "handle_output_debug@c_default_output_handler",
+      "symbol": "?handle_output_debug@c_default_output_handler@@UAAXPBD@Z",
+      "rva": "0x8374C960",
+      "size_bytes": 64,
+      "tu_file": "src/source/baselib/output_handler_default_xenon.cpp"
+    }
+  ],
+  "single_function_tu_allowlist": {
+    "src/source/baselib/output_handler_default_xenon.cpp": "splits.txt assigns exactly one function to this translation unit"
+  }
+}

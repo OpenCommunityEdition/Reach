@@ -152,6 +152,7 @@ public:
     float down_amount(void);
     unsigned char down_frames(void) const;
     unsigned short down_msec(void);
+    bool access_valid(void) const;
     void latch(void);
     bool locked(void) const;
     void unlock(void);
@@ -162,6 +163,60 @@ private:
 
     unsigned char m_data[0x10];
 };
+
+inline void c_abstract_button::latch(void)
+{
+    set_latch_bit(true);
+}
+
+inline void c_abstract_button::set_latch_bit(bool latch)
+{
+    unsigned char set_flag;
+    unsigned char updated_flag;
+    if (latch)
+    {
+        set_flag = m_data[3] | 1;
+        m_data[3] = set_flag;
+        updated_flag = set_flag;
+    }
+    else
+    {
+        unsigned char cleared_flag = m_data[3] & ~1;
+        m_data[3] = cleared_flag;
+        updated_flag = cleared_flag;
+    }
+}
+
+inline unsigned char c_abstract_button::down_frames(void) const
+{
+    unsigned char result = 0;
+    if (!latched() && access_valid())
+    {
+        result = m_data[2];
+    }
+    return result;
+}
+
+inline bool c_abstract_button::latched(void) const
+{
+    return (m_data[3] & 1) != 0;
+}
+
+inline float c_abstract_button::down_amount(void)
+{
+    float result = 0.0f;
+    if (!latched() && access_valid())
+    {
+        result = *reinterpret_cast<float const *>(&m_data[4]);
+    }
+    return result;
+}
+
+inline bool c_abstract_button::access_valid(void) const
+{
+    return *reinterpret_cast<long const *>(&m_data[12]) == k_button_action_invalid
+        || *reinterpret_cast<long const *>(&m_data[12]) == *reinterpret_cast<long const *>(&m_data[8]);
+}
 
 struct s_stick_throw_data
 {

@@ -105,6 +105,23 @@ enum e_hs_type
 
 /* ---------- definitions */
 
+template<typename t_element>
+class c_wrapped_array;
+
+class c_hs_compile_error_listener
+{
+public:
+    c_hs_compile_error_listener(void) {}
+    virtual ~c_hs_compile_error_listener(void) {}
+    virtual void handle_error(
+        char const * file_name,
+        long line_number,
+        char const * error_message,
+        char const * error_source,
+        c_wrapped_array<char const> * line_text,
+        char const * additional_info) = 0;
+};
+
 struct hs_global_external
 {
     char const *name;
@@ -176,6 +193,8 @@ extern hs_global_external * hs_global_external_get(short global_index);
 // void hs_build_source_directory(char const *, char *, long, char *, long);
 // bool hs_compile_register_error_listener(class c_hs_compile_error_listener *);
 // void hs_compile_unregister_error_listener(class c_hs_compile_error_listener *);
+extern bool hs_compile_register_error_listener(class c_hs_compile_error_listener *);
+extern void hs_compile_unregister_error_listener(class c_hs_compile_error_listener *);
 extern void hs_compile_source_error(char const * file_name, char const * error_message, char const * error_source, char const * source);
 // void hs_help(char const *);
 // void hs_doc(void);

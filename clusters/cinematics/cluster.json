@@ -1,0 +1,1926 @@
+{
+  "cluster": "cinematics",
+  "description": "source/omaha/cutscene/cinematics.cpp (273 functions, 54,968B .text)",
+  "tus": [
+    "src/source/omaha/cutscene/cinematics.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/cutscene/cinematics.h",
+    "src/source/omaha/hs/hs.h",
+    "src/source/omaha/input/input_abstraction.h",
+    "src/source/omaha/toolbox/stop_watch.h"
+  ],
+  "functions": [
+    {
+      "name": "__tls_set_g_cinematic_globals_allocator",
+      "symbol": "?__tls_set_g_cinematic_globals_allocator@@YAXPAX@Z",
+      "rva": "0x82E0C188",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "__tls_set_g_cinematic_globals_non_deterministic_allocator",
+      "symbol": "?__tls_set_g_cinematic_globals_non_deterministic_allocator@@YAXPAX@Z",
+      "rva": "0x82E0C1A0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "__tls_set_g_cinematic_new_globals_allocator",
+      "symbol": "?__tls_set_g_cinematic_new_globals_allocator@@YAXPAX@Z",
+      "rva": "0x82E0C1B8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "__tls_set_g_cinematic_light_globals_allocator",
+      "symbol": "?__tls_set_g_cinematic_light_globals_allocator@@YAXPAX@Z",
+      "rva": "0x82E0C1D0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_new_globals_initialize",
+      "symbol": "?cinematic_new_globals_initialize@@YAXXZ",
+      "rva": "0x82E0C1E8",
+      "size_bytes": 792,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_initialize",
+      "symbol": "?cinematic_initialize@@YAXXZ",
+      "rva": "0x82E0C500",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_dispose",
+      "symbol": "?cinematic_dispose@@YAXXZ",
+      "rva": "0x82E0C600",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_initialize_for_new_map",
+      "symbol": "?cinematic_initialize_for_new_map@@YAXXZ",
+      "rva": "0x82E0C630",
+      "size_bytes": 464,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_dispose_from_old_map",
+      "symbol": "?cinematic_dispose_from_old_map@@YAXXZ",
+      "rva": "0x82E0C800",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_prepare_for_new_zone_set",
+      "symbol": "?cinematic_prepare_for_new_zone_set@@YAXKK@Z",
+      "rva": "0x82E0C8B0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_initialize_for_new_structure_bsp",
+      "symbol": "?cinematic_initialize_for_new_structure_bsp@@YAXK@Z",
+      "rva": "0x82E0C8C0",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_dispose_from_old_structure_bsp",
+      "symbol": "?cinematic_dispose_from_old_structure_bsp@@YAXK@Z",
+      "rva": "0x82E0C8C8",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_attach_resources_to_bsp_zone",
+      "symbol": "?cinematic_attach_resources_to_bsp_zone@@YAXJJPAVc_game_system_resource_registrar@@@Z",
+      "rva": "0x82E0C8D0",
+      "size_bytes": 496,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_prepare_for_non_bsp_zone_set_switch",
+      "symbol": "?cinematic_prepare_for_non_bsp_zone_set_switch@@YAXPBUs_game_non_bsp_zone_set@@0PAVc_scenario_resource_registry@@@Z",
+      "rva": "0x82E0CAC0",
+      "size_bytes": 432,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_initialize_for_new_non_bsp_zone_set",
+      "symbol": "?cinematic_initialize_for_new_non_bsp_zone_set@@YAXPBUs_game_non_bsp_zone_set@@@Z",
+      "rva": "0x82E0CC70",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_dispose_from_old_non_bsp_zone_set",
+      "symbol": "?cinematic_dispose_from_old_non_bsp_zone_set@@YAXPBUs_game_non_bsp_zone_set@@@Z",
+      "rva": "0x82E0CC78",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_load_from_game_state",
+      "symbol": "?cinematic_load_from_game_state@@YAXJ@Z",
+      "rva": "0x82E0CC80",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_start",
+      "symbol": "?cinematic_start@@YAXXZ",
+      "rva": "0x82E0CD38",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_stop",
+      "symbol": "?cinematic_stop@@YAXXZ",
+      "rva": "0x82E0CE00",
+      "size_bytes": 344,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_game_pause_handler",
+      "symbol": "?cinematic_game_pause_handler@@YAX_N@Z",
+      "rva": "0x82E0CF58",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_can_be_skipped",
+      "symbol": "?cinematic_can_be_skipped@@YA_NXZ",
+      "rva": "0x82E0CFB0",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_skip_ui_get_active",
+      "symbol": "?cinematic_skip_ui_get_active@@YA_NXZ",
+      "rva": "0x82E0D0B8",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_skip_ui_set_active",
+      "symbol": "?cinematic_skip_ui_set_active@@YAX_N@Z",
+      "rva": "0x82E0D1A8",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_suppressing_bsp_object_creation",
+      "symbol": "?cinematic_suppressing_bsp_object_creation@@YA_NXZ",
+      "rva": "0x82E0D208",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_skip_start",
+      "symbol": "?cinematic_skip_start@@YAXXZ",
+      "rva": "0x82E0D220",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_skip_stop",
+      "symbol": "?cinematic_skip_stop@@YAXXZ",
+      "rva": "0x82E0D238",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_show_letterbox",
+      "symbol": "?cinematic_show_letterbox@@YAX_N@Z",
+      "rva": "0x82E0D250",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_show_letterbox_immediate",
+      "symbol": "?cinematic_show_letterbox_immediate@@YAX_N@Z",
+      "rva": "0x82E0D270",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_outro_start",
+      "symbol": "?cinematic_outro_start@@YAXXZ",
+      "rva": "0x82E0D2C8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_prefetch_next_level_start",
+      "symbol": "?cinematic_prefetch_next_level_start@@YAXXZ",
+      "rva": "0x82E0D2E0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_should_prefetch_next_level",
+      "symbol": "?cinematic_should_prefetch_next_level@@YA_NXZ",
+      "rva": "0x82E0D2F8",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "draw_quad",
+      "symbol": "?draw_quad@@YAXPBTshort_rectangle2d@@K@Z",
+      "rva": "0x82E0D370",
+      "size_bytes": 248,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_set_title",
+      "symbol": "?cinematic_set_title@@YAXF@Z",
+      "rva": "0x82E0D468",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_set_title_delayed",
+      "symbol": "?cinematic_set_title_delayed@@YAXFM@Z",
+      "rva": "0x82E0D498",
+      "size_bytes": 408,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_force_title",
+      "symbol": "?cinematic_force_title@@YAXF@Z",
+      "rva": "0x82E0D630",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_set_chud_objective",
+      "symbol": "?cinematic_set_chud_objective@@YAXF@Z",
+      "rva": "0x82E0D660",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_set_chud_objective",
+      "symbol": "?cinematic_set_chud_objective@@YAXJF@Z",
+      "rva": "0x82E0D738",
+      "size_bytes": 312,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_scripting_suppress_bsp_object_creation",
+      "symbol": "?cinematic_scripting_suppress_bsp_object_creation@@YAX_N@Z",
+      "rva": "0x82E0D870",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_create_and_attach_players_weapon",
+      "symbol": "?cinematic_create_and_attach_players_weapon@@YAXJJJ@Z",
+      "rva": "0x82E0D890",
+      "size_bytes": 1472,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_move_attached_objects",
+      "symbol": "?cinematic_move_attached_objects@@YAXJJJJ@Z",
+      "rva": "0x82E0DE50",
+      "size_bytes": 312,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_debug_camera_control_update",
+      "symbol": "?cinematic_debug_camera_control_update@@YAXXZ",
+      "rva": "0x82E0DF88",
+      "size_bytes": 1792,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "latch@c_abstract_button",
+      "symbol": "?latch@c_abstract_button@@QAAXXZ",
+      "rva": "0x82E0E688",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "set_latch_bit@c_abstract_button",
+      "symbol": "?set_latch_bit@c_abstract_button@@AAAX_N@Z",
+      "rva": "0x82E0E6B8",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "down_frames@c_abstract_button",
+      "symbol": "?down_frames@c_abstract_button@@QBAEXZ",
+      "rva": "0x82E0E728",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "latched@c_abstract_button",
+      "symbol": "?latched@c_abstract_button@@QBA_NXZ",
+      "rva": "0x82E0E788",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "down_amount@c_abstract_button",
+      "symbol": "?down_amount@c_abstract_button@@QAAMXZ",
+      "rva": "0x82E0E7B0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "access_valid@c_abstract_button",
+      "symbol": "?access_valid@c_abstract_button@@QBA_NXZ",
+      "rva": "0x82E0E818",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "predict_shot_dialogue_by_frame",
+      "symbol": "?predict_shot_dialogue_by_frame@@YAXPAUs_cinematic_scene@@JJJ@Z",
+      "rva": "0x82E0E868",
+      "size_bytes": 248,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "predict_shot_dialogue",
+      "symbol": "?predict_shot_dialogue@@YAXPAUs_cinematic_scene@@JJPAVc_tag_resource_collector@@@Z",
+      "rva": "0x82E0E960",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_get_fade_amount",
+      "symbol": "?cinematic_get_fade_amount@@YAMXZ",
+      "rva": "0x82E0E9A0",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_update",
+      "symbol": "?cinematic_update@@YAXXZ",
+      "rva": "0x82E0EAB0",
+      "size_bytes": 1592,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_get_default_chapter_title_bounds",
+      "symbol": "?cinematic_get_default_chapter_title_bounds@@YAXPATshort_rectangle2d@@@Z",
+      "rva": "0x82E0F0E8",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_render",
+      "symbol": "?cinematic_render@@YAX_N0@Z",
+      "rva": "0x82E0F1A8",
+      "size_bytes": 3920,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_is_letterbox",
+      "symbol": "?cinematic_is_letterbox@@YA_NXZ",
+      "rva": "0x82E100F8",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_reverts_when_skipped",
+      "symbol": "?cinematic_reverts_when_skipped@@YA_NXZ",
+      "rva": "0x82E101D0",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_in_progress",
+      "symbol": "?cinematic_in_progress@@YA_NXZ",
+      "rva": "0x82E10290",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_skip_in_progress",
+      "symbol": "?cinematic_skip_in_progress@@YA_NXZ",
+      "rva": "0x82E102C8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_get_tag_index",
+      "symbol": "?cinematic_get_tag_index@@YAJXZ",
+      "rva": "0x82E10300",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_get_channel_type",
+      "symbol": "?cinematic_get_channel_type@@YA?AW4e_cinematic_channel_type@@XZ",
+      "rva": "0x82E10338",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_clear_letterbox_bars",
+      "symbol": "?cinematic_clear_letterbox_bars@@YAX_N@Z",
+      "rva": "0x82E103E0",
+      "size_bytes": 296,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "scripted_time_code_show",
+      "symbol": "?scripted_time_code_show@@YAX_N@Z",
+      "rva": "0x82E10508",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "scripted_time_code_start",
+      "symbol": "?scripted_time_code_start@@YAX_N@Z",
+      "rva": "0x82E10520",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "scripted_time_code_reset",
+      "symbol": "?scripted_time_code_reset@@YAXXZ",
+      "rva": "0x82E10598",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "subtitle_update",
+      "symbol": "?subtitle_update@@YAXXZ",
+      "rva": "0x82E10618",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "subtitle_delete",
+      "symbol": "?subtitle_delete@@YAXXZ",
+      "rva": "0x82E10700",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_get_letterbox_coverage",
+      "symbol": "?cinematic_get_letterbox_coverage@@YAMXZ",
+      "rva": "0x82E10738",
+      "size_bytes": 528,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "get_cinematic_bounds",
+      "symbol": "?get_cinematic_bounds@@YAXPATshort_rectangle2d@@00@Z",
+      "rva": "0x82E10948",
+      "size_bytes": 1448,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "get_cinematic_bounds_screen_space",
+      "symbol": "?get_cinematic_bounds_screen_space@@YAXPATshort_rectangle2d@@00@Z",
+      "rva": "0x82E10EF0",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "subtitle_render",
+      "symbol": "?subtitle_render@@YAXXZ",
+      "rva": "0x82E10F68",
+      "size_bytes": 2864,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "subtitle_compute_alpha",
+      "symbol": "?subtitle_compute_alpha@@YAMPBUs_subtitle@@@Z",
+      "rva": "0x82E11A98",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "subtitle_should_render",
+      "symbol": "?subtitle_should_render@@YA_NXZ",
+      "rva": "0x82E11B10",
+      "size_bytes": 248,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "hs_subtitle",
+      "symbol": "?hs_subtitle@@YAXJM@Z",
+      "rva": "0x82E11C08",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "hs_subtitle",
+      "symbol": "?hs_subtitle@@YAXJMJ@Z",
+      "rva": "0x82E11C40",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "subtitle_add",
+      "symbol": "?subtitle_add@@YAXJMJ@Z",
+      "rva": "0x82E11C78",
+      "size_bytes": 512,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_set_post_core_load_transition",
+      "symbol": "?cinematic_set_post_core_load_transition@@YAXJ@Z",
+      "rva": "0x82E11E78",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_set",
+      "symbol": "?cinematic_set@@YAXJ@Z",
+      "rva": "0x82E11E98",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_set_shot",
+      "symbol": "?cinematic_set_shot@@YAXJJ@Z",
+      "rva": "0x82E11ED8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_get_shot",
+      "symbol": "?cinematic_get_shot@@YAXXZ",
+      "rva": "0x82E11F10",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_get_shot_index",
+      "symbol": "?cinematic_get_shot_index@@YAJXZ",
+      "rva": "0x82E11F90",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_set_early_exit",
+      "symbol": "?cinematic_set_early_exit@@YAXJ@Z",
+      "rva": "0x82E11FA8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_get_early_exit",
+      "symbol": "?cinematic_get_early_exit@@YAJXZ",
+      "rva": "0x82E11FC8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_object_create",
+      "symbol": "?cinematic_object_create@@YAJJJJK@Z",
+      "rva": "0x82E11FE0",
+      "size_bytes": 992,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_object_create_from_cinematic_scene",
+      "symbol": "?cinematic_object_create_from_cinematic_scene@@YAXJ@Z",
+      "rva": "0x82E123C0",
+      "size_bytes": 680,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_object_get_internal",
+      "symbol": "?cinematic_object_get_internal@@YAJJ@Z",
+      "rva": "0x82E12668",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "get_cinematic_light_globals",
+      "symbol": "?get_cinematic_light_globals@@YAPAUs_cinematic_light_globals@@XZ",
+      "rva": "0x82E12730",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "global_cinematic_scene_try_and_get",
+      "symbol": "?global_cinematic_scene_try_and_get@@YAPAUs_cinematic_scene@@XZ",
+      "rva": "0x82E12740",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_object_try_and_get_by_index",
+      "symbol": "?cinematic_object_try_and_get_by_index@@YAJJ@Z",
+      "rva": "0x82E127B8",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_try_and_find_object_index",
+      "symbol": "?cinematic_try_and_find_object_index@@YAJJ@Z",
+      "rva": "0x82E128B8",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_scene_object_try_and_get_by_name",
+      "symbol": "?cinematic_scene_object_try_and_get_by_name@@YAJJ@Z",
+      "rva": "0x82E12950",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_object_get_name_from_object_index",
+      "symbol": "?cinematic_object_get_name_from_object_index@@YA_NJPADJ@Z",
+      "rva": "0x82E12A30",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_object_destroy_internal",
+      "symbol": "?cinematic_object_destroy_internal@@YAXJ@Z",
+      "rva": "0x82E12B20",
+      "size_bytes": 376,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_object_destroy",
+      "symbol": "?cinematic_object_destroy@@YAXJ@Z",
+      "rva": "0x82E12C98",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_objects_destroy_all",
+      "symbol": "?cinematic_objects_destroy_all@@YAXXZ",
+      "rva": "0x82E12D20",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_tag_reference_get_screen_effect",
+      "symbol": "?cinematic_tag_reference_get_screen_effect@@YAJJJJ@Z",
+      "rva": "0x82E12D80",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_screen_effect_new",
+      "symbol": "?cinematic_screen_effect_new@@YAXJJJ@Z",
+      "rva": "0x82E12EE8",
+      "size_bytes": 312,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_screen_effect_destroy_internal",
+      "symbol": "?cinematic_screen_effect_destroy_internal@@YAXJ@Z",
+      "rva": "0x82E13020",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_screen_effect_destroy",
+      "symbol": "?cinematic_screen_effect_destroy@@YAXJJJ@Z",
+      "rva": "0x82E130D8",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematics_assemble_screen_effects",
+      "symbol": "?cinematics_assemble_screen_effects@@YAXPAVc_global_screen_effect_state@@@Z",
+      "rva": "0x82E131A8",
+      "size_bytes": 288,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_tag_reference_get_cinematic",
+      "symbol": "?cinematic_tag_reference_get_cinematic@@YAJJ@Z",
+      "rva": "0x82E132C8",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_tag_reference_get_scene",
+      "symbol": "?cinematic_tag_reference_get_scene@@YAJJ@Z",
+      "rva": "0x82E13318",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_tag_reference_get_effect",
+      "symbol": "?cinematic_tag_reference_get_effect@@YAJJJJJ@Z",
+      "rva": "0x82E133C8",
+      "size_bytes": 392,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_tag_reference_get_dialogue",
+      "symbol": "?cinematic_tag_reference_get_dialogue@@YAJJJJJ@Z",
+      "rva": "0x82E13550",
+      "size_bytes": 392,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_tag_reference_get_music",
+      "symbol": "?cinematic_tag_reference_get_music@@YAJJJJJ@Z",
+      "rva": "0x82E136D8",
+      "size_bytes": 392,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_tag_reference_get_music_looping",
+      "symbol": "?cinematic_tag_reference_get_music_looping@@YAJJJJJ@Z",
+      "rva": "0x82E13860",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_tag_reference_get_animation",
+      "symbol": "?cinematic_tag_reference_get_animation@@YAJJJJ@Z",
+      "rva": "0x82E138A0",
+      "size_bytes": 336,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_tag_reference_get_bink",
+      "symbol": "?cinematic_tag_reference_get_bink@@YAJJ@Z",
+      "rva": "0x82E139F0",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_destroy",
+      "symbol": "?cinematic_destroy@@YAXXZ",
+      "rva": "0x82E13A88",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_get_local_player_to_display",
+      "symbol": "?cinematic_get_local_player_to_display@@YAJXZ",
+      "rva": "0x82E13B50",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_render_prepare_for_window",
+      "symbol": "?cinematic_render_prepare_for_window@@YAXXZ",
+      "rva": "0x82E13BF8",
+      "size_bytes": 456,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_clips_initialize_for_shot",
+      "symbol": "?cinematic_clips_initialize_for_shot@@YAXJ@Z",
+      "rva": "0x82E13DC0",
+      "size_bytes": 920,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_clips_destroy",
+      "symbol": "?cinematic_clips_destroy@@YAXXZ",
+      "rva": "0x82E14158",
+      "size_bytes": 344,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_get_clip_planes",
+      "symbol": "?cinematic_get_clip_planes@@YAQBUs_cinematic_clip_global@@PAJ@Z",
+      "rva": "0x82E142B0",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_object_create_cinematic_anchor",
+      "symbol": "?cinematic_object_create_cinematic_anchor@@YAXJ@Z",
+      "rva": "0x82E14300",
+      "size_bytes": 384,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_reset",
+      "symbol": "?cinematic_reset@@YAXXZ",
+      "rva": "0x82E14480",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_handle_thread_delete",
+      "symbol": "?cinematic_handle_thread_delete@@YAXJ@Z",
+      "rva": "0x82E14550",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematics_game_tick",
+      "symbol": "?cinematics_game_tick@@YAXXZ",
+      "rva": "0x82E14578",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_set_frame_status",
+      "symbol": "?cinematic_set_frame_status@@YAXJJJJJ@Z",
+      "rva": "0x82E14668",
+      "size_bytes": 736,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_print",
+      "symbol": "?cinematic_print@@YAXPBD@Z",
+      "rva": "0x82E14948",
+      "size_bytes": 352,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_status_draw",
+      "symbol": "?cinematic_status_draw@@YAXXZ",
+      "rva": "0x82E14AA8",
+      "size_bytes": 1264,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematics_handle_tag_reload",
+      "symbol": "?cinematics_handle_tag_reload@@YAXXZ",
+      "rva": "0x82E14F98",
+      "size_bytes": 288,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "scenario_get_cinematic_index",
+      "symbol": "?scenario_get_cinematic_index@@YAJJJ@Z",
+      "rva": "0x82E150B8",
+      "size_bytes": 328,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_get_scene_index",
+      "symbol": "?cinematic_get_scene_index@@YAJJJ@Z",
+      "rva": "0x82E15200",
+      "size_bytes": 328,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_get_cinematic_player_index_from_object",
+      "symbol": "?cinematic_get_cinematic_player_index_from_object@@YAJJ@Z",
+      "rva": "0x82E15348",
+      "size_bytes": 576,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_get_descriptor",
+      "symbol": "?cinematic_get_descriptor@@YAFXZ",
+      "rva": "0x82E15588",
+      "size_bytes": 328,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_try_to_add_facial_animation_tag_resource",
+      "symbol": "?cinematic_try_to_add_facial_animation_tag_resource@@YAXPAVc_tag_resource_collector@@J@Z",
+      "rva": "0x82E156D0",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_predict_shot",
+      "symbol": "?cinematic_predict_shot@@YAXPAUs_cinematic_scene@@JJPAVc_tag_resource_collector@@@Z",
+      "rva": "0x82E15780",
+      "size_bytes": 392,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "iterate_future_shots",
+      "symbol": "?iterate_future_shots@@YAXJP6AXPAUs_cinematic_scene@@JJPAVc_tag_resource_collector@@@Z1@Z",
+      "rva": "0x82E15908",
+      "size_bytes": 592,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_demand_important_resources",
+      "symbol": "?cinematic_demand_important_resources@@YAXPAVc_tag_resource_collector@@@Z",
+      "rva": "0x82E15B58",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_demand_predicted_resources",
+      "symbol": "?cinematic_demand_predicted_resources@@YAXPAVc_tag_resource_collector@@@Z",
+      "rva": "0x82E15C20",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_fade_active",
+      "symbol": "?cinematic_fade_active@@YA_NXZ",
+      "rva": "0x82E15CF0",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_fade_active_for_user_skip",
+      "symbol": "?cinematic_fade_active_for_user_skip@@YA_NXZ",
+      "rva": "0x82E15D60",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_fade_out",
+      "symbol": "?cinematic_fade_out@@YAXMMMJ@Z",
+      "rva": "0x82E15D78",
+      "size_bytes": 600,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_fade_in",
+      "symbol": "?cinematic_fade_in@@YAXMMMJ@Z",
+      "rva": "0x82E15FD0",
+      "size_bytes": 600,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_start_user_skip_fade_out",
+      "symbol": "?cinematic_start_user_skip_fade_out@@YAXXZ",
+      "rva": "0x82E16228",
+      "size_bytes": 280,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_set_debug_mode",
+      "symbol": "?cinematic_set_debug_mode@@YAX_N@Z",
+      "rva": "0x82E16340",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_get_debug_mode",
+      "symbol": "?cinematic_get_debug_mode@@YA_NXZ",
+      "rva": "0x82E16358",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_find_cinematic_by_name",
+      "symbol": "?cinematic_find_cinematic_by_name@@YAJJ@Z",
+      "rva": "0x82E16368",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cinematic_run_hs_script_by_name",
+      "symbol": "?cinematic_run_hs_script_by_name@@YAXJ@Z",
+      "rva": "0x82E16450",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "reserve_memory@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_cinematic_globals_allocator",
+      "symbol": "?reserve_memory@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_cinematic_globals_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z",
+      "rva": "0x82E16530",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "reserve_memory@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_cinematic_globals_non_deterministic_allocator",
+      "symbol": "?reserve_memory@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_cinematic_globals_non_deterministic_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z",
+      "rva": "0x82E16600",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "get_elements@?$s_static_array@Us_cinematic_clip_global",
+      "symbol": "?get_elements@?$s_static_array@Us_cinematic_clip_global@@$0CA@@@QAAPAUs_cinematic_clip_global@@XZ",
+      "rva": "0x82E166D0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "reserve_memory@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_cinematic_new_globals_allocator",
+      "symbol": "?reserve_memory@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_cinematic_new_globals_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z",
+      "rva": "0x82E166E0",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "reserve_memory@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_cinematic_light_globals_allocator",
+      "symbol": "?reserve_memory@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_cinematic_light_globals_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z",
+      "rva": "0x82E167B0",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "start@?$c_stop_watch_template@Vc_game_time_stop_watch_traits",
+      "symbol": "?start@?$c_stop_watch_template@Vc_game_time_stop_watch_traits@@@@QAA_JXZ",
+      "rva": "0x82E16880",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "hold@?$c_stop_watch_template@Vc_game_time_stop_watch_traits",
+      "symbol": "?hold@?$c_stop_watch_template@Vc_game_time_stop_watch_traits@@@@QAA_JXZ",
+      "rva": "0x82E168D8",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "reset@?$c_stop_watch_template@Vc_game_time_stop_watch_traits",
+      "symbol": "?reset@?$c_stop_watch_template@Vc_game_time_stop_watch_traits@@@@QAA_JXZ",
+      "rva": "0x82E16938",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "stop@?$c_stop_watch_template@Vc_game_time_stop_watch_traits",
+      "symbol": "?stop@?$c_stop_watch_template@Vc_game_time_stop_watch_traits@@@@QAA_JXZ",
+      "rva": "0x82E16970",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "paused@?$c_stop_watch_template@Vc_game_time_stop_watch_traits",
+      "symbol": "?paused@?$c_stop_watch_template@Vc_game_time_stop_watch_traits@@@@QBA_NXZ",
+      "rva": "0x82E169B0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "total_elapsed_time_in_cycles@?$c_stop_watch_template@Vc_game_time_stop_watch_traits",
+      "symbol": "?total_elapsed_time_in_cycles@?$c_stop_watch_template@Vc_game_time_stop_watch_traits@@@@QBA_JXZ",
+      "rva": "0x82E169C0",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cycles_per_second@?$c_stop_watch_template@Vc_game_time_stop_watch_traits",
+      "symbol": "?cycles_per_second@?$c_stop_watch_template@Vc_game_time_stop_watch_traits@@@@SA_JXZ",
+      "rva": "0x82E16A18",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "start@?$c_stop_watch_template@Vc_rasterizer_frame_stop_watch_traits",
+      "symbol": "?start@?$c_stop_watch_template@Vc_rasterizer_frame_stop_watch_traits@@@@QAA_JXZ",
+      "rva": "0x82E16A38",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "hold@?$c_stop_watch_template@Vc_rasterizer_frame_stop_watch_traits",
+      "symbol": "?hold@?$c_stop_watch_template@Vc_rasterizer_frame_stop_watch_traits@@@@QAA_JXZ",
+      "rva": "0x82E16A90",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "reset@?$c_stop_watch_template@Vc_rasterizer_frame_stop_watch_traits",
+      "symbol": "?reset@?$c_stop_watch_template@Vc_rasterizer_frame_stop_watch_traits@@@@QAA_JXZ",
+      "rva": "0x82E16AF0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "stop@?$c_stop_watch_template@Vc_rasterizer_frame_stop_watch_traits",
+      "symbol": "?stop@?$c_stop_watch_template@Vc_rasterizer_frame_stop_watch_traits@@@@QAA_JXZ",
+      "rva": "0x82E16B28",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cycles_to_seconds@?$c_stop_watch_template@Vc_rasterizer_frame_stop_watch_traits",
+      "symbol": "?cycles_to_seconds@?$c_stop_watch_template@Vc_rasterizer_frame_stop_watch_traits@@@@SAM_J@Z",
+      "rva": "0x82E16B68",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "total_elapsed_time_in_cycles@?$c_stop_watch_template@Vc_rasterizer_frame_stop_watch_traits",
+      "symbol": "?total_elapsed_time_in_cycles@?$c_stop_watch_template@Vc_rasterizer_frame_stop_watch_traits@@@@QBA_JXZ",
+      "rva": "0x82E16C08",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "cycles_per_second@?$c_stop_watch_template@Vc_rasterizer_frame_stop_watch_traits",
+      "symbol": "?cycles_per_second@?$c_stop_watch_template@Vc_rasterizer_frame_stop_watch_traits@@@@SA_JXZ",
+      "rva": "0x82E16C60",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "empty@?$c_static_stack@J$03",
+      "symbol": "?empty@?$c_static_stack@J$03@@QBA_NXZ",
+      "rva": "0x82E16C80",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "count@?$c_static_stack@J$03",
+      "symbol": "?count@?$c_static_stack@J$03@@QBAJXZ",
+      "rva": "0x82E16D08",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "push_back@?$c_static_stack@J$03",
+      "symbol": "?push_back@?$c_static_stack@J$03@@QAAXABJ@Z",
+      "rva": "0x82E16D18",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "get@?$c_static_stack@J$03",
+      "symbol": "?get@?$c_static_stack@J$03@@QAAPAJJ@Z",
+      "rva": "0x82E16D60",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "0?$c_static_stack@J$03",
+      "symbol": "??0?$c_static_stack@J$03@@QAA@XZ",
+      "rva": "0x82E16DF0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "valid@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_cinematic_globals_allocator",
+      "symbol": "?valid@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_cinematic_globals_allocator@@YAXPAX@Z@@QBA_NXZ",
+      "rva": "0x82E16E08",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "valid@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_cinematic_globals_non_deterministic_allocator",
+      "symbol": "?valid@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_cinematic_globals_non_deterministic_allocator@@YAXPAX@Z@@QBA_NXZ",
+      "rva": "0x82E16E90",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "valid@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_cinematic_new_globals_allocator",
+      "symbol": "?valid@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_cinematic_new_globals_allocator@@YAXPAX@Z@@QBA_NXZ",
+      "rva": "0x82E16F18",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "valid@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_cinematic_light_globals_allocator",
+      "symbol": "?valid@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_cinematic_light_globals_allocator@@YAXPAX@Z@@QBA_NXZ",
+      "rva": "0x82E16FA0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "get_current_delta@?$c_stop_watch_template@Vc_game_time_stop_watch_traits",
+      "symbol": "?get_current_delta@?$c_stop_watch_template@Vc_game_time_stop_watch_traits@@@@QBA_JXZ",
+      "rva": "0x82E17028",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "get_current_delta@?$c_stop_watch_template@Vc_rasterizer_frame_stop_watch_traits",
+      "symbol": "?get_current_delta@?$c_stop_watch_template@Vc_rasterizer_frame_stop_watch_traits@@@@QBA_JXZ",
+      "rva": "0x82E170D0",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "valid@?$c_static_stack@J$03",
+      "symbol": "?valid@?$c_static_stack@J$03@@QBA_NXZ",
+      "rva": "0x82E17178",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "valid@?$c_static_stack@J$03",
+      "symbol": "?valid@?$c_static_stack@J$03@@QBA_NJ@Z",
+      "rva": "0x82E171C0",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "push@?$c_static_stack@J$03",
+      "symbol": "?push@?$c_static_stack@J$03@@QAAJXZ",
+      "rva": "0x82E17278",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "full@?$c_static_stack@J$03",
+      "symbol": "?full@?$c_static_stack@J$03@@QBA_NXZ",
+      "rva": "0x82E17310",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "test@?$c_flags_no_init@W4e_scene_object_attachment_flags",
+      "symbol": "?test@?$c_flags_no_init@W4e_scene_object_attachment_flags@@E$00Us_default_enum_string_resolver@@@@QBA_NW4e_scene_object_attachment_flags@@@Z",
+      "rva": "0x82E173A0",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "test@?$c_flags_no_init@W4e_cinematic_reference_flags",
+      "symbol": "?test@?$c_flags_no_init@W4e_cinematic_reference_flags@@E$00Us_default_enum_string_resolver@@@@QBA_NW4e_cinematic_reference_flags@@@Z",
+      "rva": "0x82E17458",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "set@?$c_static_wchar_string@$0BAA",
+      "symbol": "?set@?$c_static_wchar_string@$0BAA@@@QAAXPB_W@Z",
+      "rva": "0x82E17510",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "get_string@?$c_static_wchar_string@$0BAA",
+      "symbol": "?get_string@?$c_static_wchar_string@$0BAA@@@QBAPB_WXZ",
+      "rva": "0x82E17548",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "get_buffer@?$c_static_wchar_string@$0BAA",
+      "symbol": "?get_buffer@?$c_static_wchar_string@$0BAA@@@QAAAAY0BAA@_WXZ",
+      "rva": "0x82E17558",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "print@?$s_static_string@$0GE",
+      "symbol": "?print@?$s_static_string@$0GE@@@QAAPBDPBDZZ",
+      "rva": "0x82E17568",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "append_print@?$s_static_string@$0GE",
+      "symbol": "?append_print@?$s_static_string@$0GE@@@QAAPBDPBDZZ",
+      "rva": "0x82E17620",
+      "size_bytes": 296,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "get_string@?$s_static_string@$0GE",
+      "symbol": "?get_string@?$s_static_string@$0GE@@@QBAPBDXZ",
+      "rva": "0x82E17748",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "get_buffer@?$s_static_string@$0EAA",
+      "symbol": "?get_buffer@?$s_static_string@$0EAA@@@QAAAAY0EAA@DXZ",
+      "rva": "0x82E17758",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "length@?$c_static_wchar_string@$0EAA",
+      "symbol": "?length@?$c_static_wchar_string@$0EAA@@@QBAJXZ",
+      "rva": "0x82E17768",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "B?$c_static_wchar_string@$0EAA",
+      "symbol": "??B?$c_static_wchar_string@$0EAA@@@QBAPB_WXZ",
+      "rva": "0x82E17798",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "get_buffer@?$c_static_wchar_string@$0EAA",
+      "symbol": "?get_buffer@?$c_static_wchar_string@$0EAA@@@QAAAAY0EAA@_WXZ",
+      "rva": "0x82E177A8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@Us_cinematic_object",
+      "symbol": "??$?AJ@?$s_static_array@Us_cinematic_object@@$0MI@@@QAAAAUs_cinematic_object@@J@Z",
+      "rva": "0x82E177B8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@Us_cinematic_screen_effect",
+      "symbol": "??$?AJ@?$s_static_array@Us_cinematic_screen_effect@@$04@@QAAAAUs_cinematic_screen_effect@@J@Z",
+      "rva": "0x82E17840",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@Us_cinematic_clip_global",
+      "symbol": "??$?AJ@?$s_static_array@Us_cinematic_clip_global@@$0CA@@@QAAAAUs_cinematic_clip_global@@J@Z",
+      "rva": "0x82E178C8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@J$0BI",
+      "symbol": "??$?AJ@?$s_static_array@J$0BI@@@QAAAAJJ@Z",
+      "rva": "0x82E17950",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "valid_bit@?$c_flags_no_init@W4e_scene_object_attachment_flags",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_scene_object_attachment_flags@@E$00Us_default_enum_string_resolver@@@@SA_NW4e_scene_object_attachment_flags@@@Z",
+      "rva": "0x82E179D8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "flag_size_type@?$c_flags_no_init@W4e_scene_object_attachment_flags",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_scene_object_attachment_flags@@E$00Us_default_enum_string_resolver@@@@CAEW4e_scene_object_attachment_flags@@@Z",
+      "rva": "0x82E17A20",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "valid_bit@?$c_flags_no_init@W4e_cinematic_reference_flags",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_cinematic_reference_flags@@E$00Us_default_enum_string_resolver@@@@SA_NW4e_cinematic_reference_flags@@@Z",
+      "rva": "0x82E17A40",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "flag_size_type@?$c_flags_no_init@W4e_cinematic_reference_flags",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_cinematic_reference_flags@@E$00Us_default_enum_string_resolver@@@@CAEW4e_cinematic_reference_flags@@@Z",
+      "rva": "0x82E17A88",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "length@?$s_static_string@$0GE",
+      "symbol": "?length@?$s_static_string@$0GE@@@QBAJXZ",
+      "rva": "0x82E17AA8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "$valid@J@?$s_static_array@Us_cinematic_object",
+      "symbol": "??$valid@J@?$s_static_array@Us_cinematic_object@@$0MI@@@SA_NJ@Z",
+      "rva": "0x82E17AD8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "$valid@J@?$s_static_array@Us_cinematic_screen_effect",
+      "symbol": "??$valid@J@?$s_static_array@Us_cinematic_screen_effect@@$04@@SA_NJ@Z",
+      "rva": "0x82E17B18",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "$valid@J@?$s_static_array@Us_cinematic_clip_global",
+      "symbol": "??$valid@J@?$s_static_array@Us_cinematic_clip_global@@$0CA@@@SA_NJ@Z",
+      "rva": "0x82E17B58",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "$valid@J@?$s_static_array@J$0BI",
+      "symbol": "??$valid@J@?$s_static_array@J$0BI@@@SA_NJ@Z",
+      "rva": "0x82E17B98",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "0?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_cinematic_globals_allocator",
+      "symbol": "??0?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_cinematic_globals_allocator@@YAXPAX@Z@@QAA@XZ",
+      "rva": "0x82E17BD8",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "allocate@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_cinematic_globals_allocator",
+      "symbol": "?allocate@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_cinematic_globals_allocator@@YAXPAX@Z@@UAAPAXIPBDJ000@Z",
+      "rva": "0x82E17C30",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "deallocate@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_cinematic_globals_allocator",
+      "symbol": "?deallocate@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_cinematic_globals_allocator@@YAXPAX@Z@@UAAXPAXPBDJ@Z",
+      "rva": "0x82E17C80",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "free_memory@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_cinematic_globals_allocator",
+      "symbol": "?free_memory@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_cinematic_globals_allocator@@YAXPAX@Z@@QAAXXZ",
+      "rva": "0x82E17CB8",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "0?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_cinematic_globals_non_deterministic_allocator",
+      "symbol": "??0?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_cinematic_globals_non_deterministic_allocator@@YAXPAX@Z@@QAA@XZ",
+      "rva": "0x82E17DA0",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "allocate@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_cinematic_globals_non_deterministic_allocator",
+      "symbol": "?allocate@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_cinematic_globals_non_deterministic_allocator@@YAXPAX@Z@@UAAPAXIPBDJ000@Z",
+      "rva": "0x82E17DF8",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "deallocate@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_cinematic_globals_non_deterministic_allocator",
+      "symbol": "?deallocate@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_cinematic_globals_non_deterministic_allocator@@YAXPAX@Z@@UAAXPAXPBDJ@Z",
+      "rva": "0x82E17E48",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "free_memory@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_cinematic_globals_non_deterministic_allocator",
+      "symbol": "?free_memory@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_cinematic_globals_non_deterministic_allocator@@YAXPAX@Z@@QAAXXZ",
+      "rva": "0x82E17E80",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "0?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_cinematic_new_globals_allocator",
+      "symbol": "??0?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_cinematic_new_globals_allocator@@YAXPAX@Z@@QAA@XZ",
+      "rva": "0x82E17F68",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "allocate@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_cinematic_new_globals_allocator",
+      "symbol": "?allocate@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_cinematic_new_globals_allocator@@YAXPAX@Z@@UAAPAXIPBDJ000@Z",
+      "rva": "0x82E17FC0",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "deallocate@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_cinematic_new_globals_allocator",
+      "symbol": "?deallocate@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_cinematic_new_globals_allocator@@YAXPAX@Z@@UAAXPAXPBDJ@Z",
+      "rva": "0x82E18010",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "free_memory@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_cinematic_new_globals_allocator",
+      "symbol": "?free_memory@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_cinematic_new_globals_allocator@@YAXPAX@Z@@QAAXXZ",
+      "rva": "0x82E18048",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "0?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_cinematic_light_globals_allocator",
+      "symbol": "??0?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_cinematic_light_globals_allocator@@YAXPAX@Z@@QAA@XZ",
+      "rva": "0x82E18130",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "allocate@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_cinematic_light_globals_allocator",
+      "symbol": "?allocate@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_cinematic_light_globals_allocator@@YAXPAX@Z@@UAAPAXIPBDJ000@Z",
+      "rva": "0x82E18188",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "deallocate@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_cinematic_light_globals_allocator",
+      "symbol": "?deallocate@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_cinematic_light_globals_allocator@@YAXPAX@Z@@UAAXPAXPBDJ@Z",
+      "rva": "0x82E181D8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "free_memory@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_cinematic_light_globals_allocator",
+      "symbol": "?free_memory@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_cinematic_light_globals_allocator@@YAXPAX@Z@@QAAXXZ",
+      "rva": "0x82E18210",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "0<unnamed-type-cinematic_static_globals>",
+      "symbol": "??0<unnamed-type-cinematic_static_globals>@@QAA@XZ",
+      "rva": "0x82E182F8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "0c_hs_compile_dump_cinematic_error_listener",
+      "symbol": "??0c_hs_compile_dump_cinematic_error_listener@@QAA@XZ",
+      "rva": "0x82E18328",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "0c_hs_compile_error_listener",
+      "symbol": "??0c_hs_compile_error_listener@@QAA@XZ",
+      "rva": "0x82E18368",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "merged_82E18388",
+      "symbol": "merged_82E18388",
+      "rva": "0x82E18388",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "1c_hs_compile_error_listener",
+      "symbol": "??1c_hs_compile_error_listener@@UAA@XZ",
+      "rva": "0x82E183D0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "handle_error@c_hs_compile_dump_cinematic_error_listener",
+      "symbol": "?handle_error@c_hs_compile_dump_cinematic_error_listener@@UAAXPBDJ00PAV?$c_wrapped_array@$$CBD@@0@Z",
+      "rva": "0x82E183E8",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "merged_82E18550",
+      "symbol": "merged_82E18550",
+      "rva": "0x82E18550",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "1c_hs_compile_dump_cinematic_error_listener",
+      "symbol": "??1c_hs_compile_dump_cinematic_error_listener@@UAA@XZ",
+      "rva": "0x82E18598",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "0?$c_stop_watch_template@Vc_game_time_stop_watch_traits",
+      "symbol": "??0?$c_stop_watch_template@Vc_game_time_stop_watch_traits@@@@QAA@_J_N@Z",
+      "rva": "0x82E185D0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "0?$c_stop_watch_template@Vc_rasterizer_frame_stop_watch_traits",
+      "symbol": "??0?$c_stop_watch_template@Vc_rasterizer_frame_stop_watch_traits@@@@QAA@_J_N@Z",
+      "rva": "0x82E18608",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "0?$c_stop_watch_template@Vc_default_stop_watch_traits",
+      "symbol": "??0?$c_stop_watch_template@Vc_default_stop_watch_traits@@@@QAA@_J_N@Z",
+      "rva": "0x82E18640",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "0s_cinematic_status_line",
+      "symbol": "??0s_cinematic_status_line@@QAA@XZ",
+      "rva": "0x82E18678",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "0?$c_static_string@$0GE",
+      "symbol": "??0?$c_static_string@$0GE@@@QAA@XZ",
+      "rva": "0x82E186A8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "clear@?$s_static_string@$0GE",
+      "symbol": "?clear@?$s_static_string@$0GE@@@QAAXXZ",
+      "rva": "0x82E186D8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "1?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_cinematic_globals_allocator",
+      "symbol": "??1?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_cinematic_globals_allocator@@YAXPAX@Z@@QAA@XZ",
+      "rva": "0x82E186F0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "1?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_cinematic_globals_non_deterministic_allocator",
+      "symbol": "??1?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_cinematic_globals_non_deterministic_allocator@@YAXPAX@Z@@QAA@XZ",
+      "rva": "0x82E18708",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "1?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_cinematic_new_globals_allocator",
+      "symbol": "??1?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_cinematic_new_globals_allocator@@YAXPAX@Z@@QAA@XZ",
+      "rva": "0x82E18720",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "1?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_cinematic_light_globals_allocator",
+      "symbol": "??1?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_cinematic_light_globals_allocator@@YAXPAX@Z@@QAA@XZ",
+      "rva": "0x82E18738",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "1<unnamed-type-cinematic_static_globals>",
+      "symbol": "??1<unnamed-type-cinematic_static_globals>@@QAA@XZ",
+      "rva": "0x82E18750",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84F50B60",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84F50BA0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84F50BD0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84F50C00",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x84F50D68",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x84F50D98",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x84F50DC8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x84F50DF8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x84F50E28",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x84F50E58",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84F50E88",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "__Ek_hint_broadly_facing_dot",
+      "symbol": "??__Ek_hint_broadly_facing_dot@@YAXXZ",
+      "rva": "0x84F50EB8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_cutoff",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_cutoff@@YAXXZ",
+      "rva": "0x84F50ED0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_max",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_max@@YAXXZ",
+      "rva": "0x84F50F00",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_min",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_min@@YAXXZ",
+      "rva": "0x84F50F30",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84F50F60",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84F51000",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84F51030",
+      "size_bytes": 480,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84F51210",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84F51228",
+      "size_bytes": 896,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84F515A8",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84F516D8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84F516F0",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84F51760",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x84F51828",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "__Eg_cinematic_globals_allocator",
+      "symbol": "??__Eg_cinematic_globals_allocator@@YAXXZ",
+      "rva": "0x84F51908",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "__Eg_cinematic_globals_non_deterministic_allocator",
+      "symbol": "??__Eg_cinematic_globals_non_deterministic_allocator@@YAXXZ",
+      "rva": "0x84F51940",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "__Eg_cinematic_new_globals_allocator",
+      "symbol": "??__Eg_cinematic_new_globals_allocator@@YAXXZ",
+      "rva": "0x84F51978",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "__Eg_cinematic_light_globals_allocator",
+      "symbol": "??__Eg_cinematic_light_globals_allocator@@YAXXZ",
+      "rva": "0x84F519B0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "__Ecinematic_static_globals",
+      "symbol": "??__Ecinematic_static_globals@@YAXXZ",
+      "rva": "0x84F519E8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "__Eg_time_code_status_line",
+      "symbol": "??__Eg_time_code_status_line@@YAXXZ",
+      "rva": "0x84F51A20",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "__Eg_time_code_stopwatch",
+      "symbol": "??__Eg_time_code_stopwatch@@YAXXZ",
+      "rva": "0x84F51A58",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "__Eg_time_code_reference_stopwatch",
+      "symbol": "??__Eg_time_code_reference_stopwatch@@YAXXZ",
+      "rva": "0x84F51A88",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "__Eg_time_code_absolute_stopwatch",
+      "symbol": "??__Eg_time_code_absolute_stopwatch@@YAXXZ",
+      "rva": "0x84F51AB8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "__Ecinematic_bottom_status_lines",
+      "symbol": "??__Ecinematic_bottom_status_lines@@YAXXZ",
+      "rva": "0x84F51AE8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "__Ecinematic_top_status_line",
+      "symbol": "??__Ecinematic_top_status_line@@YAXXZ",
+      "rva": "0x84F51B20",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "__Fg_cinematic_globals_allocator",
+      "symbol": "??__Fg_cinematic_globals_allocator@@YAXXZ",
+      "rva": "0x8517EF40",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "__Fg_cinematic_globals_non_deterministic_allocator",
+      "symbol": "??__Fg_cinematic_globals_non_deterministic_allocator@@YAXXZ",
+      "rva": "0x8517EF68",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "__Fg_cinematic_new_globals_allocator",
+      "symbol": "??__Fg_cinematic_new_globals_allocator@@YAXXZ",
+      "rva": "0x8517EF90",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "__Fg_cinematic_light_globals_allocator",
+      "symbol": "??__Fg_cinematic_light_globals_allocator@@YAXXZ",
+      "rva": "0x8517EFB8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    },
+    {
+      "name": "__Fcinematic_static_globals",
+      "symbol": "??__Fcinematic_static_globals@@YAXXZ",
+      "rva": "0x8517EFE0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/cutscene/cinematics.cpp"
+    }
+  ]
+}

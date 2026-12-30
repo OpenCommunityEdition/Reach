@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T06:02:38Z",
+  "updated_at": "2026-12-30T06:18:25Z",
   "sprint": "mega_batch_sprint",
   "blockers": [
     {
@@ -974,11 +974,6 @@
       "tu_file": "src/source/omaha/ai/ai_dialogue_queue.cpp",
       "category": "time_boxed_partial_probe",
       "reason": "21/24 BYTE_MATCH (5,992/8,960B); 3 exact-size stack-slot funcs"
-    },
-    {
-      "tu_file": "src/source/omaha/objects/object_lights.cpp",
-      "category": "time_boxed_partial_probe",
-      "reason": "12/14 BYTE_MATCH (2,388/9,252B); 2 exact-size stack-slot funcs"
     },
     {
       "tu_file": "src/source/omaha/structures/structures.cpp",
@@ -2294,13 +2289,6 @@
       "reason": "c_big_flags_typed_no_init<long,196>::set uses an indexed SET_FLAG ternary. Retail spills the updated word to 80(r1) at +0xA0 or 88(r1) at +0xF4 before stwx, then copies it to 84(r1). XDK 9328 /Od stores directly at +0xB0 and +0x10C and reloads the indexed word for the ternary result. For 196, 212 (0x82D3EBB0) and 2 (0x82D3F680) bits the oracle reports 396 B versus retail 380 B, with the first difference at +0x8 (96-byte frame versus 112)."
     },
     {
-      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp",
-      "category": "frozen_oracle_limitation",
-      "blocked_function": "__stvx",
-      "rva": "0x832CCF40",
-      "reason": "Frozen resolve_reference_extent raises Cannot establish exact leaf extent for __stvx at VA 0x832CCF40 (RVA 0x012CCF40) and __lvx at VA 0x832CE688 (RVA 0x012CE688). Neither has a positive symbol or PE .pdata size and bounded_leaf_extent fails for both despite blr at +0x24 and +0x14 respectively. The frozen oracle cannot score all 98 functions."
-    },
-    {
       "tu_file": "src/source/omaha/networking/online/online_lsp_xenon.cpp",
       "category": "frozen_oracle_limitation",
       "blocked_function": "??0c_lsp_search_task@@QAA@PBDJ@Z / merged_82924C68",
@@ -2376,13 +2364,6 @@
       "blocked_function": "?set@?$c_big_flags_typed_no_init@J$0BAA@@@QAAXJ_N@Z",
       "rva": "0x829AEDF0",
       "reason": "c_big_flags_typed_no_init<long,256>::set (image RVA 0x009AEDF0). Retail 380 B, 112-byte frame. Each ternary arm saves the updated word before the indexed store (+0xA0 to sp+80, +0xF4 to sp+88), then reuses the saved word for sp+84. Locked XDK 9328 /Od produced 396 B, 96-byte frame for both compound and explicit assignments. Both store to the array directly (+0xB0, +0x10C), then recompute the index and reload from the array for sp+80. First difference +0x08, 0x9421FFA0 versus retail 0x9421FF90."
-    },
-    {
-      "tu_file": "src/source/omaha/saved_games/content/content.cpp",
-      "category": "frozen_oracle_limitation",
-      "blocked_function": "??0c_content_open_items_task@@QAA@XZ",
-      "rva": "0x83196128",
-      "reason": "XDK 9328 /Od /Z7 emits the 120-byte constructor and 104-byte destructor (0x831961E8). The frozen oracle rejects only their vtable REFHI/REFLO at +0x18 and +0x10 respectively. PE vtable 0x821E9944 slot 0 targets merged_831961A0. COFF ADDR32 points to ??_Ec_content_open_items_task@@UAAPAXI@Z (index 51, weak external class 105, fallback 50 to ??_G). Neither decorated symbol is anchored. The 72-byte ??_G definition in section 12 is not resolved through the weak external and merged_831961A0 has no COFF definition."
     },
     {
       "tu_file": "src/source/omaha/physics/collision_bsp_definitions.cpp",
@@ -3535,13 +3516,6 @@
       "blocked_function": "??0c_cui_widget@@IAA@PBUs_cui_component_description@@PAVc_cui_object_property_table@@@Z",
       "rva": "0x849B8280",
       "reason": "XDK 9328 /Od constructor 0x849B8280 +0x28 fails frozen vtable verification. PE 0x824D29E8 slot 0 points to 0x849B8118 named only merged_849B8118. COFF ??_Ec_cui_widget@@UAAPAXI@Z is weak external #54 (class 105), fallback #53 ??_Gc_cui_widget@@UAAPAXI@Z, defined at #81. Its 72B body agrees on all 16 nonrelocated words. The other 23 vtable slots have matching names. Oracle finds no merged_849B8118 COFF definition and rejects the nested .rdata+0x0 relocation, also at 0x849B8378 +0x2C."
-    },
-    {
-      "tu_file": "src/source/omaha/interface/widgets/content_item_screenshot_widget.cpp",
-      "category": "frozen_oracle_limitation",
-      "blocked_function": "??0c_content_item_screenshot_widget@@QAA@XZ",
-      "rva": "0x84A6DBF0",
-      "reason": "XDK 9328 /Od /Z7 emitted the 224 B constructor, but +0x34 REFHI/REFLO fails on vtable 0x824DF8C8 slot zero. Its COFF ADDR32 names ??_Ec_content_item_screenshot_widget@@UAAPAXI@Z (weak external class 105, section 0, fallback ??_G). PE slot 0x84A6DCD0 is anchored only as merged_84A6DCD0. Same failure in 172 B ??0c_custom_bitmap_widget@@QAA@ABV0@@Z at 0x84A6DE08 +0x20, vtable 0x824DF928, weak ??_Ec_custom_bitmap_widget@@UAAPAXI@Z, PE merged_84A6DEF8. Both actual ??_G bodies occupy 72 B .text sections, but frozen verify_function reports 'Could not determine aligned byte extent' for each ??_G, and neither merged_ name has a COFF definition."
     },
     {
       "tu_file": "src/source/omaha/interface/components/party_details_components.cpp",
@@ -15244,6 +15218,46 @@
       "text_bytes": 2712,
       "commit": "f146eb15",
       "batch": "wave46a"
+    },
+    {
+      "cluster": "object_lights",
+      "tu_file": "src/source/omaha/objects/object_lights.cpp",
+      "matched_functions": 14,
+      "total_functions": 14,
+      "unique_bodies": 14,
+      "text_bytes": 9252,
+      "commit": "2502ce83",
+      "batch": "wave46f"
+    },
+    {
+      "cluster": "content_item_screenshot_widget",
+      "tu_file": "src/source/omaha/interface/widgets/content_item_screenshot_widget.cpp",
+      "matched_functions": 117,
+      "total_functions": 117,
+      "unique_bodies": 93,
+      "text_bytes": 14620,
+      "commit": "2502ce83",
+      "batch": "wave46f"
+    },
+    {
+      "cluster": "content",
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp",
+      "matched_functions": 237,
+      "total_functions": 237,
+      "unique_bodies": 157,
+      "text_bytes": 35380,
+      "commit": "2502ce83",
+      "batch": "wave46f"
+    },
+    {
+      "cluster": "animation_compute_orientations",
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp",
+      "matched_functions": 98,
+      "total_functions": 98,
+      "unique_bodies": 92,
+      "text_bytes": 111548,
+      "commit": "2502ce83",
+      "batch": "wave46f"
     }
   ],
   "purviews": {

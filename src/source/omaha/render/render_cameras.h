@@ -203,6 +203,12 @@ extern void render_camera_build_with_z_bound(render_camera * camera, s_observer_
 extern bool render_camera_build_viewport_frustum_bounds(render_camera const * camera, real_rectangle2d * frustum_bounds);
 extern void render_camera_build_projection(render_camera const * camera, real_rectangle2d const * frustum_bounds, render_projection * projection, float desired_aspect_ratio);
 extern void render_set_camera_into_vertex_constants(render_camera const * camera, render_projection const * projection);
+extern bool render_camera_world_to_window(
+    render_camera const * camera,
+    render_projection const * projection,
+    short_rectangle2d const * window_bounds,
+    real_point3d const * world_point,
+    real_point2d * window_point);
 
 /* ---------- globals */
 

@@ -168,7 +168,6 @@ class c_simple_font_draw_string : public c_draw_string
 {
 public:
     c_simple_font_draw_string(void);
-    virtual ~c_simple_font_draw_string(void);
     virtual bool draw(c_font_cache_base * font_cache, char const * string);
 
 protected:

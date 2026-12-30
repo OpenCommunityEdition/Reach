@@ -18,6 +18,11 @@ enum e_auto_graph_domain
 /* ---------- prototypes */
 
 extern void render_debug_auto_graph(char const * name, float value, e_auto_graph_domain domain);
+extern void render_debug_auto_graph_initialize(void);
+extern void render_debug_auto_graph_dispose(void);
+extern void render_debug_auto_graph_update(float dt);
+extern void render_debug_auto_graph_game_tick(void);
+extern void render_debug_auto_graph_draw(void);
 
 /* ---------- globals */
 

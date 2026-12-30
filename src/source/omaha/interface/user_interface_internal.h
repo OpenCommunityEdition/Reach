@@ -101,7 +101,9 @@ union argb_color;
 union real_point3d;
 struct real_matrix4x3;
 struct rasterizer_vertex_transparent;
+struct rasterizer_vertex_debug;
 enum e_alpha_blend_mode;
+enum e_primitive_type;
 struct s_content_enumeration_result;
 extern void user_interface_content_broadcast_addition_change(e_controller_index controller_index, s_content_enumeration_result const & result);
 
@@ -120,6 +122,12 @@ public:
     static void draw_fullscreen_quad_with_texture_xform(int width, int height, union real_rectangle2d const * src_rect);
     static void draw_worldspace_polygon(real_point3d const * vertices, long vertex_count);
     static void draw_textured_screen_quad(float x0, float y0, float x1, float y1);
+    static void draw_debug_line(real_point3d const & p0, real_point3d const & p1, unsigned long color0, unsigned long color1);
+    static void draw_debug_line2d(real_point3d const & p0, real_point3d const & p1, unsigned long color0, unsigned long color1);
+    static void draw_debug_line_list_explicit(rasterizer_vertex_debug const * vertices, long line_count, bool enable_zbuffer);
+    static void draw_debug_line_list2d_explicit(rasterizer_vertex_debug const * vertices, long line_count);
+    static void draw_debug_polygon(rasterizer_vertex_debug const * vertices, long polygon_count, e_primitive_type primitive_type);
+    static void draw_debug_polygon2d(rasterizer_vertex_debug const * vertices, long polygon_count, e_primitive_type primitive_type);
 };
 
 /* ---------- prototypes */

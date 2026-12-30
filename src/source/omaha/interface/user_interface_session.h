@@ -186,4 +186,6 @@ extern long user_interface_posse_get_player_count(void);
 extern long user_interface_group_get_player_count(void);
 extern bool user_interface_squad_can_new_user_join(enum e_output_user_index user_index);
 
+extern bool user_interface_squad_is_booting_allowed(void);
+
 #endif // __USER_INTERFACE_SESSION_H__

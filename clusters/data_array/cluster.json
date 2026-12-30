@@ -1,0 +1,313 @@
+{
+  "cluster": "data_array",
+  "description": "source/foundation/baselib/datatypes/data_array.cpp (43 functions, 19,756B .text)",
+  "tus": [
+    "src/source/foundation/baselib/datatypes/data_array.cpp"
+  ],
+  "headers": [
+    "src/source/foundation/baselib/datatypes/data_array_internal.h"
+  ],
+  "functions": [
+    {
+      "name": "data_new",
+      "symbol": "?data_new@@YAPAUs_data_array@@PBDJIJ0JPAVc_allocation_interface@@@Z",
+      "rva": "0x83722DC0",
+      "size_bytes": 260,
+      "tu_file": "src/source/foundation/baselib/datatypes/data_array.cpp"
+    },
+    {
+      "name": "data_new_disconnected",
+      "symbol": "?data_new_disconnected@@YAPAUs_data_array@@PBDJIJ0JPAVc_allocation_interface@@@Z",
+      "rva": "0x83722EC8",
+      "size_bytes": 200,
+      "tu_file": "src/source/foundation/baselib/datatypes/data_array.cpp"
+    },
+    {
+      "name": "data_dispose",
+      "symbol": "?data_dispose@@YAXPAUs_data_array@@PBDJ@Z",
+      "rva": "0x83722F90",
+      "size_bytes": 344,
+      "tu_file": "src/source/foundation/baselib/datatypes/data_array.cpp"
+    },
+    {
+      "name": "data_allocation_size",
+      "symbol": "?data_allocation_size@@YAIJIJ@Z",
+      "rva": "0x837230E8",
+      "size_bytes": 480,
+      "tu_file": "src/source/foundation/baselib/datatypes/data_array.cpp"
+    },
+    {
+      "name": "data_initialize",
+      "symbol": "?data_initialize@@YAXPAUs_data_array@@PBDJIJPAVc_allocation_interface@@@Z",
+      "rva": "0x837232C8",
+      "size_bytes": 396,
+      "tu_file": "src/source/foundation/baselib/datatypes/data_array.cpp"
+    },
+    {
+      "name": "data_initialize_disconnected",
+      "symbol": "?data_initialize_disconnected@@YAXPAUs_data_array@@PBDJIJPAVc_allocation_interface@@PAK@Z",
+      "rva": "0x83723458",
+      "size_bytes": 1124,
+      "tu_file": "src/source/foundation/baselib/datatypes/data_array.cpp"
+    },
+    {
+      "name": "data_connect",
+      "symbol": "?data_connect@@YAXPAUs_data_array@@JPAX@Z",
+      "rva": "0x837238C0",
+      "size_bytes": 1288,
+      "tu_file": "src/source/foundation/baselib/datatypes/data_array.cpp"
+    },
+    {
+      "name": "data_disconnect",
+      "symbol": "?data_disconnect@@YAXPAUs_data_array@@@Z",
+      "rva": "0x83723DC8",
+      "size_bytes": 328,
+      "tu_file": "src/source/foundation/baselib/datatypes/data_array.cpp"
+    },
+    {
+      "name": "data_make_valid",
+      "symbol": "?data_make_valid@@YAXPAUs_data_array@@@Z",
+      "rva": "0x83723F10",
+      "size_bytes": 60,
+      "tu_file": "src/source/foundation/baselib/datatypes/data_array.cpp"
+    },
+    {
+      "name": "data_make_invalid",
+      "symbol": "?data_make_invalid@@YAXPAUs_data_array@@@Z",
+      "rva": "0x83723F50",
+      "size_bytes": 52,
+      "tu_file": "src/source/foundation/baselib/datatypes/data_array.cpp"
+    },
+    {
+      "name": "data_copy",
+      "symbol": "?data_copy@@YAXPBUs_data_array@@PAU1@@Z",
+      "rva": "0x83723F88",
+      "size_bytes": 680,
+      "tu_file": "src/source/foundation/baselib/datatypes/data_array.cpp"
+    },
+    {
+      "name": "data_delete_all",
+      "symbol": "?data_delete_all@@YAXPAUs_data_array@@@Z",
+      "rva": "0x83724230",
+      "size_bytes": 960,
+      "tu_file": "src/source/foundation/baselib/datatypes/data_array.cpp"
+    },
+    {
+      "name": "datum_new",
+      "symbol": "?datum_new@@YAJPAUs_data_array@@@Z",
+      "rva": "0x837245F0",
+      "size_bytes": 1100,
+      "tu_file": "src/source/foundation/baselib/datatypes/data_array.cpp"
+    },
+    {
+      "name": "datum_available_at_index",
+      "symbol": "?datum_available_at_index@@YA_NPBUs_data_array@@J@Z",
+      "rva": "0x83724A40",
+      "size_bytes": 352,
+      "tu_file": "src/source/foundation/baselib/datatypes/data_array.cpp"
+    },
+    {
+      "name": "datum_new_at_index",
+      "symbol": "?datum_new_at_index@@YAJPAUs_data_array@@J@Z",
+      "rva": "0x83724BA0",
+      "size_bytes": 752,
+      "tu_file": "src/source/foundation/baselib/datatypes/data_array.cpp"
+    },
+    {
+      "name": "datum_new_at_absolute_index",
+      "symbol": "?datum_new_at_absolute_index@@YAJPAUs_data_array@@J@Z",
+      "rva": "0x83724E90",
+      "size_bytes": 800,
+      "tu_file": "src/source/foundation/baselib/datatypes/data_array.cpp"
+    },
+    {
+      "name": "datum_new_in_range",
+      "symbol": "?datum_new_in_range@@YAJPAUs_data_array@@JJW4e_datum_salt@@@Z",
+      "rva": "0x837251B0",
+      "size_bytes": 1288,
+      "tu_file": "src/source/foundation/baselib/datatypes/data_array.cpp"
+    },
+    {
+      "name": "datum_clear",
+      "symbol": "?datum_clear@@YAXPAXI@Z",
+      "rva": "0x837256B8",
+      "size_bytes": 288,
+      "tu_file": "src/source/foundation/baselib/datatypes/data_array.cpp"
+    },
+    {
+      "name": "datum_delete",
+      "symbol": "?datum_delete@@YAXPAUs_data_array@@J@Z",
+      "rva": "0x837257D8",
+      "size_bytes": 648,
+      "tu_file": "src/source/foundation/baselib/datatypes/data_array.cpp"
+    },
+    {
+      "name": "datum_get",
+      "symbol": "?datum_get@@YAPAXPAUs_data_array@@J@Z",
+      "rva": "0x83725A60",
+      "size_bytes": 1036,
+      "tu_file": "src/source/foundation/baselib/datatypes/data_array.cpp"
+    },
+    {
+      "name": "datum_get_absolute",
+      "symbol": "?datum_get_absolute@@YAPAXPAUs_data_array@@J@Z",
+      "rva": "0x83725E70",
+      "size_bytes": 844,
+      "tu_file": "src/source/foundation/baselib/datatypes/data_array.cpp"
+    },
+    {
+      "name": "datum_try_and_get",
+      "symbol": "?datum_try_and_get@@YAPAXPAUs_data_array@@J@Z",
+      "rva": "0x837261C0",
+      "size_bytes": 716,
+      "tu_file": "src/source/foundation/baselib/datatypes/data_array.cpp"
+    },
+    {
+      "name": "datum_try_and_get_unsafe",
+      "symbol": "?datum_try_and_get_unsafe@@YAPAXPAUs_data_array@@J@Z",
+      "rva": "0x83726490",
+      "size_bytes": 488,
+      "tu_file": "src/source/foundation/baselib/datatypes/data_array.cpp"
+    },
+    {
+      "name": "datum_try_and_get_absolute",
+      "symbol": "?datum_try_and_get_absolute@@YAPAXPAUs_data_array@@J@Z",
+      "rva": "0x83726678",
+      "size_bytes": 692,
+      "tu_file": "src/source/foundation/baselib/datatypes/data_array.cpp"
+    },
+    {
+      "name": "datum_absolute_index_to_index",
+      "symbol": "?datum_absolute_index_to_index@@YAJPBUs_data_array@@J@Z",
+      "rva": "0x83726930",
+      "size_bytes": 124,
+      "tu_file": "src/source/foundation/baselib/datatypes/data_array.cpp"
+    },
+    {
+      "name": "data_iterator_begin",
+      "symbol": "?data_iterator_begin@@YAXPAUs_data_iterator@@PBUs_data_array@@@Z",
+      "rva": "0x837269B0",
+      "size_bytes": 180,
+      "tu_file": "src/source/foundation/baselib/datatypes/data_array.cpp"
+    },
+    {
+      "name": "data_iterator_next",
+      "symbol": "?data_iterator_next@@YAPBXPAUs_data_iterator@@@Z",
+      "rva": "0x83726A68",
+      "size_bytes": 668,
+      "tu_file": "src/source/foundation/baselib/datatypes/data_array.cpp"
+    },
+    {
+      "name": "data_next_index",
+      "symbol": "?data_next_index@@YAJPBUs_data_array@@J@Z",
+      "rva": "0x83726D08",
+      "size_bytes": 80,
+      "tu_file": "src/source/foundation/baselib/datatypes/data_array.cpp"
+    },
+    {
+      "name": "data_last_index",
+      "symbol": "?data_last_index@@YAJPBUs_data_array@@@Z",
+      "rva": "0x83726D58",
+      "size_bytes": 184,
+      "tu_file": "src/source/foundation/baselib/datatypes/data_array.cpp"
+    },
+    {
+      "name": "data_previous_index",
+      "symbol": "?data_previous_index@@YAJPBUs_data_array@@J@Z",
+      "rva": "0x83726E10",
+      "size_bytes": 392,
+      "tu_file": "src/source/foundation/baselib/datatypes/data_array.cpp"
+    },
+    {
+      "name": "data_verify",
+      "symbol": "?data_verify@@YAXPBUs_data_array@@@Z",
+      "rva": "0x83726F98",
+      "size_bytes": 440,
+      "tu_file": "src/source/foundation/baselib/datatypes/data_array.cpp"
+    },
+    {
+      "name": "data_is_empty",
+      "symbol": "?data_is_empty@@YA_NPBUs_data_array@@@Z",
+      "rva": "0x83727150",
+      "size_bytes": 208,
+      "tu_file": "src/source/foundation/baselib/datatypes/data_array.cpp"
+    },
+    {
+      "name": "data_is_full",
+      "symbol": "?data_is_full@@YA_NPBUs_data_array@@@Z",
+      "rva": "0x83727220",
+      "size_bytes": 220,
+      "tu_file": "src/source/foundation/baselib/datatypes/data_array.cpp"
+    },
+    {
+      "name": "data_get_count",
+      "symbol": "?data_get_count@@YAJPBUs_data_array@@@Z",
+      "rva": "0x83727300",
+      "size_bytes": 196,
+      "tu_file": "src/source/foundation/baselib/datatypes/data_array.cpp"
+    },
+    {
+      "name": "data_get_watermark",
+      "symbol": "?data_get_watermark@@YAJPBUs_data_array@@@Z",
+      "rva": "0x837273C8",
+      "size_bytes": 196,
+      "tu_file": "src/source/foundation/baselib/datatypes/data_array.cpp"
+    },
+    {
+      "name": "data_unprotect_all",
+      "symbol": "?data_unprotect_all@@YAXPBUs_data_array@@@Z",
+      "rva": "0x83727490",
+      "size_bytes": 48,
+      "tu_file": "src/source/foundation/baselib/datatypes/data_array.cpp"
+    },
+    {
+      "name": "data_set_new_base_address",
+      "symbol": "?data_set_new_base_address@@YAXPAPAUs_data_array@@PAU1@@Z",
+      "rva": "0x837274C0",
+      "size_bytes": 228,
+      "tu_file": "src/source/foundation/baselib/datatypes/data_array.cpp"
+    },
+    {
+      "name": "data_update_protection",
+      "symbol": "?data_update_protection@@YAXPBUs_data_array@@@Z",
+      "rva": "0x837275A8",
+      "size_bytes": 48,
+      "tu_file": "src/source/foundation/baselib/datatypes/data_array.cpp"
+    },
+    {
+      "name": "data_make_first_identifier",
+      "symbol": "?data_make_first_identifier@@YAFPBUs_data_array@@@Z",
+      "rva": "0x837275D8",
+      "size_bytes": 96,
+      "tu_file": "src/source/foundation/baselib/datatypes/data_array.cpp"
+    },
+    {
+      "name": "datum_initialize",
+      "symbol": "?datum_initialize@@YAXPAUs_data_array@@PAUs_datum_header@@PAF@Z",
+      "rva": "0x83727638",
+      "size_bytes": 876,
+      "tu_file": "src/source/foundation/baselib/datatypes/data_array.cpp"
+    },
+    {
+      "name": "data_next_absolute_index",
+      "symbol": "?data_next_absolute_index@@YAJPBUs_data_array@@J@Z",
+      "rva": "0x837279A8",
+      "size_bytes": 340,
+      "tu_file": "src/source/foundation/baselib/datatypes/data_array.cpp"
+    },
+    {
+      "name": "data_should_verify_data_pattern",
+      "symbol": "?data_should_verify_data_pattern@@YA_NPBUs_data_array@@@Z",
+      "rva": "0x83727B00",
+      "size_bytes": 44,
+      "tu_file": "src/source/foundation/baselib/datatypes/data_array.cpp"
+    },
+    {
+      "name": "data_set_protection",
+      "symbol": "?data_set_protection@@YAXPBUs_data_array@@J@Z",
+      "rva": "0x83727B30",
+      "size_bytes": 12,
+      "tu_file": "src/source/foundation/baselib/datatypes/data_array.cpp"
+    }
+  ]
+}

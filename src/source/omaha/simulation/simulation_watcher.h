@@ -49,6 +49,8 @@ public:
     virtual void notify_channel_died(long channel_index);
 
     void initialize_watcher(c_simulation_world * world);
+    c_network_session * get_session(void) const;
+    c_network_channel_manager * get_observer(void) const;
     void destroy_watcher(void);
     void reset_tracking_arrays(void);
     void setup_connection(void);

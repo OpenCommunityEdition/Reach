@@ -6,6 +6,7 @@
 
 #include "omaha/math/color_math.h"
 #include "omaha/math/function_definitions.h"
+#include "omaha/memory/static_arrays.h"
 
 /* ---------- constants */
 
@@ -72,12 +73,34 @@ struct s_chud_minimap_ping_definition
 
 struct s_chud_globals_definition
 {
+    enum e_motion_sensor_flags
+    {
+        _motion_sensor_show_offscreen_blips_bit = 1,
+        _motion_sensor_3d_bit = 3,
+        k_motion_sensor_flags_count = 4
+    };
+
     union
     {
         struct
         {
             s_tag_block skins;
             s_tag_block shaders;
+        };
+        struct
+        {
+            unsigned char pad_00_to_70[0x70];
+            c_flags_no_init<e_motion_sensor_flags, unsigned char, k_motion_sensor_flags_count> motion_sensor_flags; // 0x70
+            unsigned char pad_71_to_80[0x80 - 0x71];
+            float vehicle_3d_motion_tracker_range; // 0x80
+            unsigned char pad_84_to_88[0x88 - 0x84];
+            float up_movement_registration_percentage; // 0x88
+            float down_movement_registration_percentage; // 0x8C
+            float default_max_distance; // 0x90
+            float gutter_range; // 0x94
+            float vehicle_gutter_range; // 0x98
+            unsigned char pad_9C_to_C8[0xC8 - 0x9C];
+            float motion_sensor_velocity_threshold_non_players; // 0xC8
         };
     unsigned char pad_00[0xFC];
     };

@@ -10,6 +10,8 @@
 
 /* ---------- constants */
 
+#ifndef __E_PLAYER_CHARACTER_TYPE_DEFINED__
+#define __E_PLAYER_CHARACTER_TYPE_DEFINED__
 enum e_player_character_type
 {
     _player_character_type_spartan = 0,
@@ -17,6 +19,7 @@ enum e_player_character_type
     _player_character_type_monitor,
     k_player_character_type_count,
 };
+#endif
 
 enum e_night_vision_sound
 {

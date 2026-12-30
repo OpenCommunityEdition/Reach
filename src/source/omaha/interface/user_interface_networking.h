@@ -106,6 +106,8 @@ extern bool user_interface_networking_xbox_guide_was_active_recently(void);
 
 extern bool user_interface_networking_dialogs_handle_results(c_dialog_result_message const * message);
 extern bool user_interface_xbox_guide_is_active(void);
+extern bool user_interface_squad_get_session_id(s_transport_secure_identifier * out_session_id);
+extern c_game_variant const * user_interface_squad_get_game_variant(void);
 extern bool user_interface_interactive_session_get_campaign_quit(void);
 extern bool user_interface_interactive_session_request_campaign_quit(e_network_session_request_campaign_quit_reason reason);
 extern bool user_interface_network_get_is_processing_sign_in_error(void);

@@ -37,6 +37,15 @@ enum e_simulation_update_metadata_flags
     k_simulation_update_metadata_flags_count = 3
 };
 
+enum e_simulation_update_high_level_flags
+{
+    _simulation_update_high_level_0_bit = 0,
+    _simulation_update_high_level_1_bit = 1,
+    _simulation_update_high_level_2_bit = 2,
+    _simulation_update_high_level_game_simulation_queue_requires_application_bit = 3,
+    k_simulation_update_high_level_flags_count = 5
+};
+
 enum e_simulation_node_space_encoding_type
 {
     _simulation_node_space_encoding_type_object = 0,
@@ -72,10 +81,37 @@ struct simulation_update
     simulation_update(void);
 
     long update_number;
+    union
+    {
     unsigned char m_data_0004[0x0008 - 0x0004];
+        c_flags_no_init<e_simulation_update_high_level_flags, unsigned short, k_simulation_update_high_level_flags_count, s_default_enum_string_resolver> high_level_flags;
+    };
+    union
+    {
     unsigned long player_flags; // 0x8
+        c_flags_no_init<long, unsigned long, 16> player_flags_mask; // 0x8
+    };
     s_player_action player_actions[16]; // 0x10
+    union
+    {
     unsigned char m_data_0B90[0x1CD0 - 0x0B90];
+        struct
+        {
+            unsigned long valid_actor_mask; // 0x0B90
+            long actor_unit_indices[16]; // 0x0B94
+            unsigned char m_pad_0BD4[4];
+            unit_control_data actor_controls[16]; // 0x0BD8
+            bool machine_update_exists; // 0x14D8
+            unsigned char m_pad_14D9[3];
+            simulation_machine_update machine_update; // 0x14DC
+            unsigned long valid_player_prediction_mask; // 0x1540
+            s_player_prediction player_prediction[16]; // 0x1544
+            c_flags_no_init<long, unsigned long, 16> valid_client_rtt_ticks_mask; // 0x1C84
+            s_static_array<long, 16> client_rtt_ticks; // 0x1C88
+            long verify_game_time; // 0x1CC8
+            unsigned long verify_random; // 0x1CCC
+        };
+    };
     unsigned char m_data_1CD0[0x1CF0 - 0x1CD0];
     unsigned char m_data_1CF0[0x1D18 - 0x1CF0];
     c_simulation_queue bookkeeping_simulation_queue;
@@ -89,7 +125,11 @@ struct s_simulation_update_metadata
     c_flags<e_simulation_update_metadata_flags, unsigned short, k_simulation_update_metadata_flags_count> flags;
     long saved_film_position;
     long saved_film_tick;
+    union
+    {
     long m_unknown_0C;
+        long update_number;
+    };
 };
 
 /* ---------- prototypes */

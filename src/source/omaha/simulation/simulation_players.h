@@ -33,6 +33,11 @@ class c_simulation_player
 public:
     bool exists(void) const;
     bool is_local(void) const;
+    bool is_predictive(void) const;
+    bool active(void) const;
+    bool pending_deletion(void) const;
+    void get_identifier(struct s_player_identifier * player_identifier) const;
+    void get_machine_identifier(struct s_machine_identifier * player_machine_identifier) const;
     long get_control_index(void) const;
     long get_player_index(void) const;
 
@@ -136,5 +141,58 @@ extern bool simulation_player_update_apply_configuration(simulation_player_updat
 /* ---------- globals */
 
 /* ---------- public code */
+
+
+#pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+#undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\simulation\\simulation_players.h"
+inline bool c_simulation_player::exists(void) const
+{
+    return m_absolute_player_index != NONE;
+}
+inline bool c_simulation_player::is_local(void) const
+{
+    assert_tag_debug_untracked_jul_11_2011(223, exists());
+    assert_tag_debug_untracked_jul_11_2011(224, m_player_type>=0 && m_player_type<k_simulation_player_type_count);
+    return m_player_type == _simulation_player_type_0 || m_player_type == _simulation_player_type_1 || m_player_type == _simulation_player_type_2;
+}
+inline bool c_simulation_player::is_predictive(void) const
+{
+    assert_tag_debug_untracked_jul_11_2011(235, exists());
+    assert_tag_debug_untracked_jul_11_2011(236, m_player_type>=0 && m_player_type<k_simulation_player_type_count);
+    return m_player_type == 4;
+}
+inline bool c_simulation_player::active(void) const
+{
+    assert_tag_debug_untracked_jul_11_2011(245, exists());
+    return m_active;
+}
+inline bool c_simulation_player::pending_deletion(void) const
+{
+    assert_tag_debug_untracked_jul_11_2011(253, exists());
+    return m_pending_deletion;
+}
+inline long c_simulation_player::get_control_index(void) const
+{
+    return m_absolute_player_index;
+}
+inline long c_simulation_player::get_player_index(void) const
+{
+    assert_tag_debug_untracked_jul_11_2011(269, exists());
+    return m_player_datum_index;
+}
+inline void c_simulation_player::get_identifier(s_player_identifier * player_identifier) const
+{
+    assert_tag_debug_untracked_jul_11_2011(277, exists());
+    assert_tag_debug_untracked_jul_11_2011(278, player_identifier);
+    *player_identifier = m_player_identifier;
+}
+inline void c_simulation_player::get_machine_identifier(s_machine_identifier * player_machine_identifier) const
+{
+    assert_tag_debug_untracked_jul_11_2011(288, exists());
+    assert_tag_debug_untracked_jul_11_2011(289, player_machine_identifier);
+    *player_machine_identifier = m_machine_identifier;
+}
+#pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
 
 #endif // __SIMULATION_PLAYERS_H__

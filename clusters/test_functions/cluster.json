@@ -1,0 +1,587 @@
+{
+  "cluster": "test_functions",
+  "description": "source/omaha/test/test_functions.cpp (81 functions, 21,356B .text)",
+  "tus": [
+    "src/source/omaha/test/test_functions.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/game/game_results.h",
+    "src/source/omaha/game/player_appearance.h",
+    "src/source/omaha/input/input_xinput.h",
+    "src/source/omaha/interface/cui/cui_component.h",
+    "src/source/omaha/interface/user_interface_networking.h",
+    "src/source/omaha/interface/widgets/list_widget.h",
+    "src/source/omaha/saved_games/saved_film.h",
+    "src/source/omaha/test/test_functions.h",
+    "src/source/omaha/toolbox/file_helpers.h"
+  ],
+  "functions": [
+    {
+      "name": "test_functions_update",
+      "symbol": "?test_functions_update@@YAXXZ",
+      "rva": "0x83435188",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "test_xcr_monkey_enable",
+      "symbol": "?test_xcr_monkey_enable@@YAX_N@Z",
+      "rva": "0x834351A8",
+      "size_bytes": 644,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "test_show_guide_status",
+      "symbol": "?test_show_guide_status@@YAXXZ",
+      "rva": "0x83435430",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "test_show_users_xuids",
+      "symbol": "?test_show_users_xuids@@YAXXZ",
+      "rva": "0x83435520",
+      "size_bytes": 720,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "test_show_are_users_friends",
+      "symbol": "?test_show_are_users_friends@@YAXJPBD@Z",
+      "rva": "0x834357F0",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "test_invite_friend",
+      "symbol": "?test_invite_friend@@YAXJPBD@Z",
+      "rva": "0x83435920",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "test_get_squad_session_id",
+      "symbol": "?test_get_squad_session_id@@YAXXZ",
+      "rva": "0x834359C8",
+      "size_bytes": 248,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "test_download_storage_file",
+      "symbol": "?test_download_storage_file@@YAXPBD0@Z",
+      "rva": "0x83435AC0",
+      "size_bytes": 356,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "test_game_results_save_to_file",
+      "symbol": "?test_game_results_save_to_file@@YAXPBD@Z",
+      "rva": "0x83435C28",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "test_game_results_load_from_file",
+      "symbol": "?test_game_results_load_from_file@@YAXPBD@Z",
+      "rva": "0x83435CA8",
+      "size_bytes": 248,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "test_game_results_make_random",
+      "symbol": "?test_game_results_make_random@@YAXXZ",
+      "rva": "0x83435DA0",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "test_fragment_utility_drive",
+      "symbol": "?test_fragment_utility_drive@@YAXJJJ@Z",
+      "rva": "0x83435EB0",
+      "size_bytes": 1480,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "c_file_reference_ctor",
+      "symbol": "??0c_file_reference@@QAA@PBUs_file_reference@@K@Z",
+      "rva": "0x83436478",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "test_auto_cui_get_active_screens",
+      "symbol": "?test_auto_cui_get_active_screens@@YAXJ@Z",
+      "rva": "0x83436518",
+      "size_bytes": 328,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "get_name@c_cui_component",
+      "symbol": "?get_name@c_cui_component@@QBAJXZ",
+      "rva": "0x83436660",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "test_auto_cui_get_screen_components",
+      "symbol": "?test_auto_cui_get_screen_components@@YAXJJ@Z",
+      "rva": "0x83436670",
+      "size_bytes": 420,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "test_auto_cui_get_screen_components_internal",
+      "symbol": "?test_auto_cui_get_screen_components_internal@@YAXJPAVc_cui_component@@H@Z",
+      "rva": "0x83436818",
+      "size_bytes": 472,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "get_first_child@c_cui_component",
+      "symbol": "?get_first_child@c_cui_component@@QBAPAV1@XZ",
+      "rva": "0x834369F0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "get_next_child@c_cui_component",
+      "symbol": "?get_next_child@c_cui_component@@QBAPAV1@PBV1@@Z",
+      "rva": "0x83436A28",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "test_auto_cui_get_component_properties",
+      "symbol": "?test_auto_cui_get_component_properties@@YAXJJJ@Z",
+      "rva": "0x83436AA0",
+      "size_bytes": 1124,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "get_property_count@c_cui_component",
+      "symbol": "?get_property_count@c_cui_component@@QBAJXZ",
+      "rva": "0x83436F08",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "get_property_description@c_cui_component",
+      "symbol": "?get_property_description@c_cui_component@@QBA_NJPAUs_cui_property_description@@@Z",
+      "rva": "0x83436F40",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "get_property_element_count@c_cui_component",
+      "symbol": "?get_property_element_count@c_cui_component@@QBAJJ@Z",
+      "rva": "0x83437020",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "get_property_element@c_cui_component",
+      "symbol": "?get_property_element@c_cui_component@@QBA_NJJPAUs_cui_property_value@@@Z",
+      "rva": "0x834370B0",
+      "size_bytes": 308,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "test_auto_cui_send_button_press",
+      "symbol": "?test_auto_cui_send_button_press@@YAXJJJPBD@Z",
+      "rva": "0x834371E8",
+      "size_bytes": 780,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "test_auto_cui_invoke_list_item_by_string_id",
+      "symbol": "?test_auto_cui_invoke_list_item_by_string_id@@YAXJJJJJJ@Z",
+      "rva": "0x834374F8",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "test_auto_cui_invoke_list_item_by_long",
+      "symbol": "?test_auto_cui_invoke_list_item_by_long@@YAXJJJJJJ@Z",
+      "rva": "0x83437570",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "test_auto_cui_invoke_list_item_by_boolean",
+      "symbol": "?test_auto_cui_invoke_list_item_by_boolean@@YAXJJJJJ_N@Z",
+      "rva": "0x834375E8",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "test_auto_cui_invoke_list_item_by_text",
+      "symbol": "?test_auto_cui_invoke_list_item_by_text@@YAXJJJJJPBD@Z",
+      "rva": "0x83437660",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "test_auto_cui_invoke_list_item_internal",
+      "symbol": "?test_auto_cui_invoke_list_item_internal@@YAXPBDJJJJJ0PAUs_cui_property_value@@@Z",
+      "rva": "0x834376D8",
+      "size_bytes": 1328,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "get_property_index@c_cui_component",
+      "symbol": "?get_property_index@c_cui_component@@QBAJJ@Z",
+      "rva": "0x83437C08",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "test_auto_invoke_list_item_by_index_internal",
+      "symbol": "?test_auto_invoke_list_item_by_index_internal@@YAXJPBDPAVc_cui_screen_widget@@JJ@Z",
+      "rva": "0x83437C48",
+      "size_bytes": 524,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "set_selected_item_index@c_list_widget",
+      "symbol": "?set_selected_item_index@c_list_widget@@QAAXJ@Z",
+      "rva": "0x83437E58",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "test_auto_find_component_by_name",
+      "symbol": "?test_auto_find_component_by_name@@YAPAVc_cui_component@@PAV1@J@Z",
+      "rva": "0x83437E70",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "get_xuid_from_string",
+      "symbol": "?get_xuid_from_string@@YA_KPBD@Z",
+      "rva": "0x83437F18",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "test_download_storage_file_update",
+      "symbol": "?test_download_storage_file_update@@YAXXZ",
+      "rva": "0x83437F68",
+      "size_bytes": 712,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "test_create_content_item_slayer",
+      "symbol": "?test_create_content_item_slayer@@YAXXZ",
+      "rva": "0x83438230",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "test_create_content_item_screenshot",
+      "symbol": "?test_create_content_item_screenshot@@YAXXZ",
+      "rva": "0x83438238",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "test_create_content_blf_screenshot",
+      "symbol": "?test_create_content_blf_screenshot@@YAXPBD0@Z",
+      "rva": "0x83438240",
+      "size_bytes": 444,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "s_blf_saved_screenshot_ctor",
+      "symbol": "??0s_blf_saved_screenshot@@QAA@XZ",
+      "rva": "0x83438400",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "s_blf_chunk_saved_screenshot_data_ctor",
+      "symbol": "??0s_blf_chunk_saved_screenshot_data@@QAA@XZ",
+      "rva": "0x83438448",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "s_blf_chunk_saved_screenshot_camera_ctor",
+      "symbol": "??0s_blf_chunk_saved_screenshot_camera@@QAA@XZ",
+      "rva": "0x83438488",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "s_screenshot_player_info_ctor",
+      "symbol": "??0s_screenshot_player_info@@QAA@XZ",
+      "rva": "0x834384D8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "s_screenshot_player_info_player_ctor",
+      "symbol": "??0s_screenshot_player_info_player@@QAA@XZ",
+      "rva": "0x83438518",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "test_create_content_blf_film",
+      "symbol": "?test_create_content_blf_film@@YAXPBD0@Z",
+      "rva": "0x83438548",
+      "size_bytes": 588,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "s_blf_saved_film_ctor",
+      "symbol": "??0s_blf_saved_film@@QAA@XZ",
+      "rva": "0x83438798",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "s_blf_chunk_server_signature_ctor",
+      "symbol": "??0s_blf_chunk_server_signature@@QAA@XZ",
+      "rva": "0x83438808",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "s_blf_chunk_saved_film_header_ctor",
+      "symbol": "??0s_blf_chunk_saved_film_header@s_blf_saved_film@@QAA@XZ",
+      "rva": "0x83438858",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "get_major_version@s_blf_chunk_saved_film_header",
+      "symbol": "?get_major_version@s_blf_chunk_saved_film_header@s_blf_saved_film@@SAJXZ",
+      "rva": "0x834388C8",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "s_blf_chunk_saved_film_data_ctor",
+      "symbol": "??0s_blf_chunk_saved_film_data@s_blf_saved_film@@QAA@XZ",
+      "rva": "0x83438930",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "s_saved_film_marker_ctor",
+      "symbol": "??0s_saved_film_marker@@QAA@XZ",
+      "rva": "0x83438970",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "test_create_content_blf_film_clip",
+      "symbol": "?test_create_content_blf_film_clip@@YAXPBD0@Z",
+      "rva": "0x834389A0",
+      "size_bytes": 596,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "test_create_content_blf_game_variant",
+      "symbol": "?test_create_content_blf_game_variant@@YAXPBD0@Z",
+      "rva": "0x83438BF8",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "test_create_content_blf_map_variant",
+      "symbol": "?test_create_content_blf_map_variant@@YAXPBD0@Z",
+      "rva": "0x83438C08",
+      "size_bytes": 472,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "test_player_appearance_encode_for_sneakernet",
+      "symbol": "?test_player_appearance_encode_for_sneakernet@@YAXXZ",
+      "rva": "0x83438DE0",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "test_player_appearance_decode_from_sneakernet",
+      "symbol": "?test_player_appearance_decode_from_sneakernet@@YAXPBD@Z",
+      "rva": "0x83438EF0",
+      "size_bytes": 356,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "parse_button_text",
+      "symbol": "?parse_button_text@@YA_NPBDPAW4e_event_type@@PAW4e_controller_component@@@Z",
+      "rva": "0x83439058",
+      "size_bytes": 952,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "component_property_type_is_comparable",
+      "symbol": "?component_property_type_is_comparable@@YA_NW4e_cui_property_type@@0@Z",
+      "rva": "0x83439410",
+      "size_bytes": 260,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "component_property_type_is_string",
+      "symbol": "?component_property_type_is_string@@YA_NW4e_cui_property_type@@@Z",
+      "rva": "0x83439518",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "component_property_equals",
+      "symbol": "?component_property_equals@@YA_NPAUs_cui_property_value@@0@Z",
+      "rva": "0x83439560",
+      "size_bytes": 636,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "component_property_get_string",
+      "symbol": "?component_property_get_string@@YA_NPAUs_cui_property_value@@PAV?$c_static_wchar_string@$0BAA@@@@Z",
+      "rva": "0x834397E0",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "get_property_type_name",
+      "symbol": "?get_property_type_name@@YAPBDW4e_cui_property_type@@@Z",
+      "rva": "0x83439878",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "??4?$c_enum_no_init@W4e_campaign_difficulty_level@@D$0A@$03Us_default_enum_string_resolver@@@@QAAAAV0@W4e_campaign_difficulty_level@@@Z",
+      "symbol": "??4?$c_enum_no_init@W4e_campaign_difficulty_level@@D$0A@$03Us_default_enum_string_resolver@@@@QAAAAV0@W4e_campaign_difficulty_level@@@Z",
+      "rva": "0x834399E0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "??4?$c_enum_no_init@W4e_campaign_metagame_scoring@@D$0A@$02Us_default_enum_string_resolver@@@@QAAAAV0@W4e_campaign_metagame_scoring@@@Z",
+      "symbol": "??4?$c_enum_no_init@W4e_campaign_metagame_scoring@@D$0A@$02Us_default_enum_string_resolver@@@@QAAAAV0@W4e_campaign_metagame_scoring@@@Z",
+      "rva": "0x83439A00",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "is_equal@c_static_wchar_string",
+      "symbol": "?is_equal@?$c_static_wchar_string@$0BAA@@@QBA_NPB_W_N@Z",
+      "rva": "0x83439A20",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "is_equal@c_static_wchar_string",
+      "symbol": "?is_equal@?$c_static_wchar_string@$0BAA@@@QBA_NPB_W@Z",
+      "rva": "0x83439AA8",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "cui_dynamic_cast@PAVc_list_widget",
+      "symbol": "??$cui_dynamic_cast@PAVc_list_widget@@@@YAPAVc_list_widget@@PAVc_cui_component@@@Z",
+      "rva": "0x83439AE0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "cast@s_cui_dynamic_cast",
+      "symbol": "?cast@?$s_cui_dynamic_cast@PAVc_list_widget@@@@SAPAVc_list_widget@@PAVc_cui_component@@@Z",
+      "rva": "0x83439B08",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "get@c_cui_class_component_description",
+      "symbol": "?get@?$c_cui_class_component_description@Vc_list_widget@@@@SAPBUs_cui_component_description@@XZ",
+      "rva": "0x83439B68",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84FCD2D0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84FCD300",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84FCD3A0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84FCD3D0",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84FCD5B0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84FCD5C8",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84FCD948",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84FCDA78",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84FCDA90",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84FCDB00",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x84FCDBC8",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84FCDCA8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/test/test_functions.cpp"
+    }
+  ]
+}

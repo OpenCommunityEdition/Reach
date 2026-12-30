@@ -697,6 +697,7 @@ extern char const * scenario_zone_set_string_get(void);
 // void scenario_zone_set_debug_status(char const *, long);
 // bool scenario_prepare_to_switch_zone_set(long);
 // void scenario_do_resource_fixup_for_havok(void);
+extern void scenario_do_resource_fixup_for_havok(void);
 // bool scenario_modify_zone_activation_internal(long, unsigned long, unsigned long, unsigned long, struct s_scenario_zone_change const *, unsigned long, bool);
 // bool scenario_disconnect_game_from_old_bsps(unsigned long, unsigned long);
 // void scenario_unload_old_bsps(unsigned long, unsigned long, bool);

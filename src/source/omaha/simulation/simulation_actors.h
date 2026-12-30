@@ -23,6 +23,7 @@ class c_simulation_actor
 public:
     bool exists(void) const;
     long get_control_index(void) const;
+    long get_unit_index(void) const;
     void initialize(c_simulation_world * world, long simulation_actor_index, long unit_index);
     void destroy(void);
     void handle_authority_control(unit_control_data const * control);
@@ -43,6 +44,26 @@ private:
 /* ---------- globals */
 
 /* ---------- public code */
+
+
+#pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+#undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\simulation\\simulation_actors.h"
+inline bool c_simulation_actor::exists(void) const
+{
+    return m_simulation_actor_index != NONE;
+}
+inline long c_simulation_actor::get_control_index(void) const
+{
+    assert_tag_debug_untracked_jul_11_2011(107, exists());
+    return m_simulation_actor_index + 16;
+}
+inline long c_simulation_actor::get_unit_index(void) const
+{
+    assert_tag_debug_untracked_jul_11_2011(115, exists());
+    return m_unit_index;
+}
+#pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
 
 #endif // __SIMULATION_ACTORS_H__
 

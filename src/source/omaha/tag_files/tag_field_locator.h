@@ -95,6 +95,8 @@ public:
 	__int64 external_element_locator_base(void) const;
 	__int64 try_to_get_external_element_locator_base(void) const;
 	c_tag_field_scanner(s_tag_block const *block, long element_index);
+	long get_state_index(void) const { return reinterpret_cast<short const *>(m_storage)[25]; }
+	s_tag_field const *extract_field_from_stack(long index) const;
 
 private:
 	unsigned long m_storage[52];

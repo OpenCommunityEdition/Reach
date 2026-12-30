@@ -18,7 +18,15 @@ enum e_creature_ai_type
 
 struct creature_datum
 {
+    union
+    {
+        struct
+        {
+            unsigned char pad_000_to_1BA[0x1BA];
+            c_enum_no_init<e_campaign_team, char, k_campaign_team_none, k_campaign_team_count, s_default_enum_string_resolver> campaign_team; // 0x1BA
+        };
     unsigned char pad_000[0x1BC];
+    };
     e_creature_ai_type ai_type;
     object_header_block_reference ai_data;
 };

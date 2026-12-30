@@ -55,6 +55,14 @@ class c_file_reference :
     public s_file_reference
 {
 public:
+    c_file_reference(s_file_reference const * file, unsigned long flags)
+    {
+        file_reference_create(this, -1);
+        file_reference_copy(this, file);
+        unsigned long error_code;
+        m_is_open = find_or_create(flags) && file_open(this, flags, &error_code);
+    }
+
     c_file_reference(char const * path, unsigned long flags)
     {
 #line 20

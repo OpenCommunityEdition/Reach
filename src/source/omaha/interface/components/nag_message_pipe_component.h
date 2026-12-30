@@ -30,5 +30,10 @@ private:
 
 /* ---------- public code */
 
+inline c_cui_nag_message_pipe * c_nag_message_pipe_component::get_pipe(void) const
+{
+    return static_cast<c_cui_nag_message_pipe *>(c_screen_pipe_component::get_pipe());
+}
+
 #endif // __NAG_MESSAGE_PIPE_COMPONENT_H__
 

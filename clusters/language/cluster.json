@@ -1,0 +1,132 @@
+{
+  "cluster": "language",
+  "description": "source/omaha/cseries/language.cpp (17 functions, 4,228B .text)",
+  "tus": [
+    "src/source/omaha/cseries/language.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/cseries/language.h",
+    "src/source/omaha/sound/sound_manager.h"
+  ],
+  "functions": [
+    {
+      "name": "get_current_language",
+      "symbol": "?get_current_language@@YA?AW4e_language@@XZ",
+      "rva": "0x830951A8",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/cseries/language.cpp"
+    },
+    {
+      "name": "get_language_from_display_name_slow",
+      "symbol": "?get_language_from_display_name_slow@@YA?AW4e_language@@PBD@Z",
+      "rva": "0x830951F0",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/cseries/language.cpp"
+    },
+    {
+      "name": "set_current_language",
+      "symbol": "?set_current_language@@YAXW4e_language@@@Z",
+      "rva": "0x83095268",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/cseries/language.cpp"
+    },
+    {
+      "name": "set_current_language_from_display_name_slow",
+      "symbol": "?set_current_language_from_display_name_slow@@YAXPBD@Z",
+      "rva": "0x83095308",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/cseries/language.cpp"
+    },
+    {
+      "name": "does_current_language_have_supported_fonts",
+      "symbol": "?does_current_language_have_supported_fonts@@YA_NXZ",
+      "rva": "0x830953C0",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/cseries/language.cpp"
+    },
+    {
+      "name": "get_language_suffix",
+      "symbol": "?get_language_suffix@@YAPBDW4e_language@@_N@Z",
+      "rva": "0x83095418",
+      "size_bytes": 436,
+      "tu_file": "src/source/omaha/cseries/language.cpp"
+    },
+    {
+      "name": "get_current_language_suffix",
+      "symbol": "?get_current_language_suffix@@YAPBD_N@Z",
+      "rva": "0x830955D0",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/cseries/language.cpp"
+    },
+    {
+      "name": "get_language_display_name",
+      "symbol": "?get_language_display_name@@YAPBDW4e_language@@@Z",
+      "rva": "0x83095610",
+      "size_bytes": 308,
+      "tu_file": "src/source/omaha/cseries/language.cpp"
+    },
+    {
+      "name": "get_language_iso_639_1_name",
+      "symbol": "?get_language_iso_639_1_name@@YAPBDW4e_language@@@Z",
+      "rva": "0x83095748",
+      "size_bytes": 308,
+      "tu_file": "src/source/omaha/cseries/language.cpp"
+    },
+    {
+      "name": "get_localized_data_directory_name",
+      "symbol": "?get_localized_data_directory_name@@YAXW4e_language@@PADJ@Z",
+      "rva": "0x83095880",
+      "size_bytes": 292,
+      "tu_file": "src/source/omaha/cseries/language.cpp"
+    },
+    {
+      "name": "get_current_locale",
+      "symbol": "?get_current_locale@@YA?AW4e_locale@@XZ",
+      "rva": "0x830959A8",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/cseries/language.cpp"
+    },
+    {
+      "name": "get_xbox_locale_from_e_locale",
+      "symbol": "?get_xbox_locale_from_e_locale@@YAJW4e_locale@@@Z",
+      "rva": "0x830959F0",
+      "size_bytes": 640,
+      "tu_file": "src/source/omaha/cseries/language.cpp"
+    },
+    {
+      "name": "get_e_locale_from_xbox_locale",
+      "symbol": "?get_e_locale_from_xbox_locale@@YA?AW4e_locale@@J@Z",
+      "rva": "0x83095C70",
+      "size_bytes": 652,
+      "tu_file": "src/source/omaha/cseries/language.cpp"
+    },
+    {
+      "name": "get_current_region",
+      "symbol": "?get_current_region@@YA?AW4e_region@@XZ",
+      "rva": "0x83095F00",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/cseries/language.cpp"
+    },
+    {
+      "name": "get_e_region_from_xbox_region",
+      "symbol": "?get_e_region_from_xbox_region@@YA?AW4e_region@@J@Z",
+      "rva": "0x83095F48",
+      "size_bytes": 340,
+      "tu_file": "src/source/omaha/cseries/language.cpp"
+    },
+    {
+      "name": "get_e_language_from_xbox_language",
+      "symbol": "?get_e_language_from_xbox_language@@YA?AW4e_language@@K@Z",
+      "rva": "0x830960A0",
+      "size_bytes": 384,
+      "tu_file": "src/source/omaha/cseries/language.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84F6C010",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/cseries/language.cpp"
+    }
+  ]
+}

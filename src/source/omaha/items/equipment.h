@@ -125,5 +125,7 @@ extern bool equipment_deactivate(long equipment_index, e_equipment_activation_so
 
 /* ---------- public code */
 
+extern bool equipment_is_active_noise_maker(long equipment_index);
+
 #endif // __EQUIPMENT_H__
 

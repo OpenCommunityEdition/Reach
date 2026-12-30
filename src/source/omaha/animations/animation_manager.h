@@ -77,9 +77,11 @@ class c_model_animation;
 class c_animation_channel;
 class c_facial_animation_channel;
 
+class suspension_animation_iterator;
 class c_animation_manager
 {
 public:
+    bool find_next_vehicle_suspension(suspension_animation_iterator * iterator) const;
     bool valid(void) const;
     bool active_channel_playing(void) const;
     bool state_channel_reached_last_frame(void) const;

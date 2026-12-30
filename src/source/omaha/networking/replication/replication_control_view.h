@@ -4,9 +4,14 @@
 
 /* ---------- headers */
 
+#include "foundation\baselib\memory\platform\platform_memory.h"
 #include "omaha\game\player_control.h"
 #include "omaha\memory\static_arrays.h"
 #include "omaha\networking\replication\replication_scheduler.h"
+
+#pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+#undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\networking\\replication\\replication_control_view.h"
 
 /* ---------- constants */
 
@@ -46,6 +51,7 @@ public:
     virtual void process_incoming_request(s_replication_incoming_request * request);
     virtual void notify_packet_acknowledged(long packet_sequence_number, bool a2);
     virtual void notify_packet_retired(long packet_sequence_number, bool delivered, bool unknown);
+    void prefetch_motion_memory(long control_index);
     void send_motion(long control_index, s_player_motion const * motion);
     bool retrieve_motion(long control_index, s_player_motion * motion);
     void send_prediction(long control_index, s_player_prediction const * prediction);
@@ -71,5 +77,13 @@ char const * control_view_get_data_block_type_name(enum control_view_data_block_
 /* ---------- globals */
 
 /* ---------- public code */
+
+inline void c_replication_control_view::prefetch_motion_memory(long control_index)
+{
+    assert_tag_debug_untracked_jul_11_2011(84, VALID_INDEX(control_index, k_network_maximum_control_streams));
+    prefetch(&m_motion[control_index]);
+}
+
+#pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
 
 #endif // __REPLICATION_CONTROL_VIEW_H__

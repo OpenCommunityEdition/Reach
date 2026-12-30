@@ -239,6 +239,7 @@ public:
     void synchronous_halt_countdown_set(long milliseconds);
 
     bool exists(void) const;
+    bool ready_to_establish(void) const;
     bool client_in_game(void) const;
     c_flags_no_init<long, unsigned long, 16> get_acknowledged_player_mask(void) const;
     c_replication_control_view * get_control_view(void);
@@ -401,6 +402,36 @@ extern char const * k_simulation_view_synchronous_catchup_manager_state_strings[
 extern bool g_dump_game_options_on_establish_fail;
 
 /* ---------- public code */
+
+inline bool c_simulation_view::ready_to_establish(void) const
+{
+    assert_tag_debug_untracked_jul_11_2011(667, exists());
+    return m_view_establishment_mode == _simulation_view_establishment_mode_connected && m_remote_establishment_mode == _simulation_view_establishment_mode_connected;
+}
+inline bool c_simulation_view::client_in_game(void) const
+{
+    bool in_game = true;
+    assert_tag_debug_untracked_jul_11_2011(677, exists());
+    assert_tag_debug_untracked_jul_11_2011(678, is_client_view());
+    if (m_view_type == _simulation_view_type_synchronous_to_remote_client)
+    {
+        in_game = m_view_establishment_mode >= _simulation_view_establishment_mode_active;
+    }
+    else if (m_view_type == _simulation_view_type_distributed_to_remote_client)
+    {
+        in_game = m_view_establishment_mode >= _simulation_view_establishment_mode_ready;
+    }
+    else
+    {
+        vassert_tag_debug_untracked_jul_11_2011(694, false, "unreachable");
+    }
+    return in_game;
+}
+inline bool c_simulation_view::is_client_view(void) const
+{
+    assert_tag_debug_untracked_jul_11_2011(529, exists());
+    return ((1 << m_view_type) & ((1 << _simulation_view_type_synchronous_to_remote_client) | (1 << _simulation_view_type_distributed_to_remote_client))) != 0;
+}
 
 #pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
 

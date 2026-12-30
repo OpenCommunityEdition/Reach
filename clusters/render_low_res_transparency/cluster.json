@@ -1,0 +1,144 @@
+{
+  "cluster": "render_low_res_transparency",
+  "description": "source/graphicslib/render_low_res_transparency.cpp (18 functions, 5,148B .text)",
+  "tus": [
+    "src/source/graphicslib/render_low_res_transparency.cpp"
+  ],
+  "headers": [
+    "src/source/graphicslib/render_low_res_transparency.h",
+    "src/source/omaha/effects/effect_lightprobe.h",
+    "src/source/omaha/effects/particle_definitions.h",
+    "src/source/omaha/interface/user_interface_internal.h",
+    "src/source/omaha/rasterizer/rasterizer_surface_declarations.h",
+    "src/source/omaha/rasterizer/rasterizer_surfaces.h",
+    "src/source/omaha/render_methods/render_method_types.h"
+  ],
+  "functions": [
+    {
+      "name": "blend_mode_supported",
+      "symbol": "?blend_mode_supported@@YA_NW4e_alpha_blend_mode@@PAKPAW41@PAW4e_separate_alpha_blend_mode@@PAJ@Z",
+      "rva": "0x82753818",
+      "size_bytes": 432,
+      "tu_file": "src/source/graphicslib/render_low_res_transparency.cpp"
+    },
+    {
+      "name": "blend_modes_compatible",
+      "symbol": "?blend_modes_compatible@@YA_NW4e_alpha_blend_mode@@0@Z",
+      "rva": "0x827539C8",
+      "size_bytes": 268,
+      "tu_file": "src/source/graphicslib/render_low_res_transparency.cpp"
+    },
+    {
+      "name": "pre_render_finalize_pending_incompatible_renders@c_low_res_transparency",
+      "symbol": "?pre_render_finalize_pending_incompatible_renders@c_low_res_transparency@@SAXW4e_alpha_blend_mode@@_N@Z",
+      "rva": "0x82753AD8",
+      "size_bytes": 128,
+      "tu_file": "src/source/graphicslib/render_low_res_transparency.cpp"
+    },
+    {
+      "name": "pre_render_setup@c_low_res_transparency",
+      "symbol": "?pre_render_setup@c_low_res_transparency@@SA_NW4e_alpha_blend_mode@@_N1JJ@Z",
+      "rva": "0x82753B58",
+      "size_bytes": 444,
+      "tu_file": "src/source/graphicslib/render_low_res_transparency.cpp"
+    },
+    {
+      "name": "finalize_pending_renders@c_low_res_transparency",
+      "symbol": "?finalize_pending_renders@c_low_res_transparency@@SAXXZ",
+      "rva": "0x82753D18",
+      "size_bytes": 48,
+      "tu_file": "src/source/graphicslib/render_low_res_transparency.cpp"
+    },
+    {
+      "name": "setup_smoke_lighting_constants@c_low_res_transparency",
+      "symbol": "?setup_smoke_lighting_constants@c_low_res_transparency@@CAXXZ",
+      "rva": "0x82753D48",
+      "size_bytes": 1980,
+      "tu_file": "src/source/graphicslib/render_low_res_transparency.cpp"
+    },
+    {
+      "name": "D3DDevice_SetPixelShaderConstantF",
+      "symbol": "D3DDevice_SetPixelShaderConstantF",
+      "rva": "0x82754508",
+      "size_bytes": 156,
+      "tu_file": "src/source/graphicslib/render_low_res_transparency.cpp"
+    },
+    {
+      "name": "D3DTag_ShaderConstantMask",
+      "symbol": "D3DTag_ShaderConstantMask",
+      "rva": "0x827545A8",
+      "size_bytes": 80,
+      "tu_file": "src/source/graphicslib/render_low_res_transparency.cpp"
+    },
+    {
+      "name": "D3DTag_SubsetMask",
+      "symbol": "D3DTag_SubsetMask",
+      "rva": "0x827545F8",
+      "size_bytes": 92,
+      "tu_file": "src/source/graphicslib/render_low_res_transparency.cpp"
+    },
+    {
+      "name": "D3DDevice_SetPixelShaderConstantF1",
+      "symbol": "D3DDevice_SetPixelShaderConstantF1",
+      "rva": "0x82754658",
+      "size_bytes": 240,
+      "tu_file": "src/source/graphicslib/render_low_res_transparency.cpp"
+    },
+    {
+      "name": "D3DVECTOR4_SetX",
+      "symbol": "D3DVECTOR4_SetX",
+      "rva": "0x82754748",
+      "size_bytes": 24,
+      "tu_file": "src/source/graphicslib/render_low_res_transparency.cpp"
+    },
+    {
+      "name": "D3DVECTOR4_SetY",
+      "symbol": "D3DVECTOR4_SetY",
+      "rva": "0x82754760",
+      "size_bytes": 24,
+      "tu_file": "src/source/graphicslib/render_low_res_transparency.cpp"
+    },
+    {
+      "name": "D3DVECTOR4_SetZ",
+      "symbol": "D3DVECTOR4_SetZ",
+      "rva": "0x82754778",
+      "size_bytes": 24,
+      "tu_file": "src/source/graphicslib/render_low_res_transparency.cpp"
+    },
+    {
+      "name": "D3DVECTOR4_SetW",
+      "symbol": "D3DVECTOR4_SetW",
+      "rva": "0x82754790",
+      "size_bytes": 24,
+      "tu_file": "src/source/graphicslib/render_low_res_transparency.cpp"
+    },
+    {
+      "name": "D3DTag_Index",
+      "symbol": "D3DTag_Index",
+      "rva": "0x827547A8",
+      "size_bytes": 16,
+      "tu_file": "src/source/graphicslib/render_low_res_transparency.cpp"
+    },
+    {
+      "name": "D3DTagCollection_Set",
+      "symbol": "D3DTagCollection_Set",
+      "rva": "0x827547B8",
+      "size_bytes": 56,
+      "tu_file": "src/source/graphicslib/render_low_res_transparency.cpp"
+    },
+    {
+      "name": "finalize_render_internal@c_low_res_transparency",
+      "symbol": "?finalize_render_internal@c_low_res_transparency@@CAXXZ",
+      "rva": "0x827547F0",
+      "size_bytes": 1068,
+      "tu_file": "src/source/graphicslib/render_low_res_transparency.cpp"
+    },
+    {
+      "name": "__Ek_longer_than_instant_event_duration",
+      "symbol": "??__Ek_longer_than_instant_event_duration@@YAXXZ",
+      "rva": "0x84E91260",
+      "size_bytes": 44,
+      "tu_file": "src/source/graphicslib/render_low_res_transparency.cpp"
+    }
+  ]
+}

@@ -109,6 +109,11 @@ struct _unit_definition
     unsigned char pad_000[0x488];
         struct
         {
+            unsigned char pad_to_blip_type[0x420];
+            short blip_type; // 0x420
+        };
+        struct
+        {
             unsigned char pad_to_item_scale[0x422];
             unsigned short item_scale;
         };

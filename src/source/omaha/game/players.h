@@ -49,6 +49,8 @@ enum e_player_flags
 
 e_none_sentinel const k_player_index_none = NONE;
 
+#ifndef __E_PLAYER_CHARACTER_TYPE_DEFINED__
+#define __E_PLAYER_CHARACTER_TYPE_DEFINED__
 enum e_player_character_type
 {
     _player_character_type_spartan = 0,
@@ -56,6 +58,7 @@ enum e_player_character_type
     _player_character_type_monitor,
     k_player_character_type_count
 };
+#endif
 
 enum e_player_respawn_failure
 {
@@ -340,5 +343,8 @@ extern float g_objective_dead_cam_respawning_respawn_time_on_player_seconds;
 /* ---------- public code */
 
 extern void game_engine_boot_player(long booted_player_index, long booting_player_index);
+
+struct s_game_globals_player_information;
+extern s_game_globals_player_information const * player_get_global_player_information(long player_index);
 
 #endif // __PLAYERS_H__

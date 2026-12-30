@@ -58,7 +58,11 @@ struct s_exit_experience_result
     bool show_postgame_stats;
     bool auto_display;
     s_player_configuration configuration;
+    union
+    {
+        rgb_color model_colors[4];
     rgb_color colors[k_maximum_change_colors];
+    };
 };
 
 struct s_user_interface_exit_experience_globals

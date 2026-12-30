@@ -82,6 +82,7 @@ public:
 };
 
 union short_rectangle2d;
+union vector4d;
 
 class c_surface_group
 {
@@ -122,6 +123,7 @@ public:
     static void resolve(e_surface surface, long index, short_rectangle2d const * source_rect, long a4, long a5);
     static void resolve(c_rasterizer_texture_ref texture_ref, long index);
     static void resolve(c_rasterizer_texture_ref texture_ref, long index, short_rectangle2d const * source_rect, long a4, long a5);
+    static void resolve_and_clear(e_surface surface, long index, vector4d * clear_color);
     static void set_resolve_surface(long index, e_surface surface);
     static void set_possibly_stale_surface_as_texture(long sampler, e_surface surface);
     static void set_depth_stencil(e_surface surface);

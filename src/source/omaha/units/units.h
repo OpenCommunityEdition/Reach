@@ -27,6 +27,7 @@ enum e_weapon_addition_method
 enum e_unit_flags
 {
     _unit_invincible_bit = 16,
+    _unit_crouching_bit = 20,
     _unit_armor_lock_bit = 28,
     _unit_armor_lock_active_bit = 29,
     _unit_armor_lock_releasing_bit = 30,
@@ -255,6 +256,12 @@ struct s_unit_data
 #endif
     union
     {
+        struct
+        {
+            unsigned char pad_2DC_to_32C[0x32C - 0x2DC];
+            unsigned char primary_fire_timer; // 0x32C
+            unsigned char secondary_fire_timer; // 0x32D
+        };
     unsigned char pad_2DC[0x32E - 0x2DC];
         unsigned char target_tracking_system_storage[0x3C]; // 0x2DC
     };
@@ -395,6 +402,8 @@ extern void unit_control_verify(unit_control_data const * control);
 extern long unit_get_current_equipment(long unit_index);
 extern long unit_get_ultimate_weapon_control_unit_index(long unit_index);
 extern long unit_get_ultimate_motion_control_unit_index(long unit_index);
+enum e_vehicle_type;
+extern bool unit_is_in_specific_vehicle(long unit_index, e_vehicle_type vehicle_type);
 extern bool unit_desires_blocked_tracking(long unit_index);
 extern bool unit_seat_filled(long unit_index, short seat_index);
 extern bool unit_add_weapon_to_inventory(long unit_index, long weapon_index, e_weapon_addition_method weapon_addition_method);

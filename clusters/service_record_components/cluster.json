@@ -1,0 +1,3136 @@
+{
+  "cluster": "service_record_components",
+  "description": "source/omaha/interface/components/service_record_components.cpp (445 functions, 55,384B .text)",
+  "tus": [
+    "src/source/omaha/interface/components/service_record_components.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/components/screen_pipe_component.h",
+    "src/source/omaha/interface/components/service_record_components.h",
+    "src/source/omaha/interface/cui/cui_screen_pipe.h",
+    "src/source/omaha/interface/cui/cui_service_record.h",
+    "src/source/omaha/interface/cui/cui_vector.h",
+    "src/source/omaha/interface/cui/properties/cui_const_char_ptr_property.h",
+    "src/source/omaha/interface/cui/properties/cui_const_wchar_ptr_property.h",
+    "src/source/omaha/interface/cui/properties/cui_long_property.h",
+    "src/source/omaha/interface/cui/properties/cui_player_configuration_ptr_property.h",
+    "src/source/omaha/interface/cui/properties/cui_qword_property.h"
+  ],
+  "functions": [
+    {
+      "name": "c_service_record_pipe_component_ctor",
+      "symbol": "??0c_service_record_pipe_component@@QAA@XZ",
+      "rva": "0x849CFB50",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "merged_849CFBA8",
+      "symbol": "merged_849CFBA8",
+      "rva": "0x849CFBA8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "c_service_record_pipe_component_dtor",
+      "symbol": "??1c_service_record_pipe_component@@UAA@XZ",
+      "rva": "0x849CFBF0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "c_screen_pipe_component_dtor",
+      "symbol": "??1c_screen_pipe_component@@UAA@XZ",
+      "rva": "0x849CFC18",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "do_create_pipe@c_service_record_pipe_component",
+      "symbol": "?do_create_pipe@c_service_record_pipe_component@@EAAPAVc_cui_screen_pipe@@XZ",
+      "rva": "0x849CFC50",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "c_service_record_pipe_writer_component_ctor",
+      "symbol": "??0c_service_record_pipe_writer_component@@QAA@XZ",
+      "rva": "0x849CFCB8",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "c_service_record_pipe_client_component_ctor",
+      "symbol": "??0c_service_record_pipe_client_component@@IAA@PBUs_cui_component_description@@PAVc_cui_object_property_table@@@Z",
+      "rva": "0x849CFD10",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "merged_849CFD60",
+      "symbol": "merged_849CFD60",
+      "rva": "0x849CFD60",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "c_service_record_pipe_client_component_dtor",
+      "symbol": "??1c_service_record_pipe_client_component@@UAA@XZ",
+      "rva": "0x849CFDA8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "c_screen_pipe_client_component_dtor",
+      "symbol": "??1c_screen_pipe_client_component@@UAA@XZ",
+      "rva": "0x849CFDD0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "merged_849CFDF8",
+      "symbol": "merged_849CFDF8",
+      "rva": "0x849CFDF8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "c_service_record_pipe_writer_component_dtor",
+      "symbol": "??1c_service_record_pipe_writer_component@@UAA@XZ",
+      "rva": "0x849CFE40",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "c_service_record_data_component_ctor",
+      "symbol": "??0c_service_record_data_component@@QAA@XZ",
+      "rva": "0x849CFE68",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "merged_849CFF30",
+      "symbol": "merged_849CFF30",
+      "rva": "0x849CFF30",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "c_service_record_data_component_dtor",
+      "symbol": "??1c_service_record_data_component@@UAA@XZ",
+      "rva": "0x849CFF78",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "get_download_status@c_service_record_data_component",
+      "symbol": "?get_download_status@c_service_record_data_component@@QBA_NPAV?$c_enum@W4e_download_status@@D$0A@$04Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x849CFFB0",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "get_download_status@c_cui_service_record_pipe",
+      "symbol": "?get_download_status@c_cui_service_record_pipe@@QBA?AW4e_download_status@@XZ",
+      "rva": "0x849D00A0",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "get_pipe@c_service_record_pipe_client_component",
+      "symbol": "?get_pipe@c_service_record_pipe_client_component@@QBAPAVc_cui_service_record_pipe@@XZ",
+      "rva": "0x849D0128",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "get_pipe_component@c_screen_pipe_client_component",
+      "symbol": "?get_pipe_component@c_screen_pipe_client_component@@QBAPAVc_screen_pipe_component@@XZ",
+      "rva": "0x849D0180",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "get_pipe@c_service_record_pipe_component",
+      "symbol": "?get_pipe@c_service_record_pipe_component@@QBAPAVc_cui_service_record_pipe@@XZ",
+      "rva": "0x849D0190",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "get_pipe@c_screen_pipe_component",
+      "symbol": "?get_pipe@c_screen_pipe_component@@QBAPAVc_cui_screen_pipe@@XZ",
+      "rva": "0x849D01B8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "do_update@c_service_record_data_component",
+      "symbol": "?do_update@c_service_record_data_component@@MAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x849D01E8",
+      "size_bytes": 556,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "get_xuid@c_cui_service_record_pipe",
+      "symbol": "?get_xuid@c_cui_service_record_pipe@@QBA_KXZ",
+      "rva": "0x849D0418",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "update@c_cui_service_record_pipe",
+      "symbol": "?update@c_cui_service_record_pipe@@QAA?AW4e_download_status@@XZ",
+      "rva": "0x849D0428",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "get_service_record@c_cui_service_record_pipe",
+      "symbol": "?get_service_record@c_cui_service_record_pipe@@QBAABUs_service_record@@XZ",
+      "rva": "0x849D0460",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "build_test_service_record@c_service_record_data_component",
+      "symbol": "?build_test_service_record@c_service_record_data_component@@CAXPAUs_service_record@@@Z",
+      "rva": "0x849D04E0",
+      "size_bytes": 2012,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "update_top_commendations@c_service_record_data_component",
+      "symbol": "?update_top_commendations@c_service_record_data_component@@AAAXXZ",
+      "rva": "0x849D0CC0",
+      "size_bytes": 840,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "c_service_record_matchmaking_arena_season_data_component_ctor",
+      "symbol": "??0c_service_record_matchmaking_arena_season_data_component@@QAA@XZ",
+      "rva": "0x849D1008",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "merged_849D1078",
+      "symbol": "merged_849D1078",
+      "rva": "0x849D1078",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "c_service_record_matchmaking_arena_season_data_component_dtor",
+      "symbol": "??1c_service_record_matchmaking_arena_season_data_component@@UAA@XZ",
+      "rva": "0x849D10C0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "compare_commendation_stats_sort",
+      "symbol": "?compare_commendation_stats_sort@@YA_NPBX00@Z",
+      "rva": "0x849D10E8",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_commendation_definition",
+      "symbol": "?try_get_commendation_definition@@YAPBUs_commendation_definition@@PBUs_commendation_globals_definition@@J@Z",
+      "rva": "0x849D1468",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "begin@s_static_array",
+      "symbol": "?begin@?$s_static_array@Us_service_record_commendation_stat@@$0BA@@@QAAPAUs_service_record_commendation_stat@@XZ",
+      "rva": "0x849D14D8",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "capacity@c_cui_static_vector",
+      "symbol": "?capacity@?$c_cui_static_vector@Us_service_record_commendation_stat@@$0BA@@@QBAIXZ",
+      "rva": "0x849D14E8",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "get_instance@c_cui_class_property_table",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_service_record_pipe_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x849D14F8",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "get_instance@c_cui_class_property_table",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_service_record_pipe_writer_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x849D1508",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "get_instance@c_cui_class_property_table",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_service_record_data_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x849D1518",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "get_instance@c_cui_class_property_table",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_service_record_matchmaking_arena_season_data_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x849D1528",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "c_enum_ctor",
+      "symbol": "??0?$c_enum@W4e_download_status@@D$0A@$04Us_default_enum_string_resolver@@@@QAA@W4e_download_status@@@Z",
+      "rva": "0x849D1538",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "size@c_cui_static_vector",
+      "symbol": "?size@?$c_cui_static_vector@Us_service_record_commendation_stat@@$0DA@@@QBAIXZ",
+      "rva": "0x849D1558",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "empty@c_cui_static_vector",
+      "symbol": "?empty@?$c_cui_static_vector@Us_service_record_commendation_stat@@$0DA@@@QBA_NXZ",
+      "rva": "0x849D1568",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "begin@c_cui_static_vector",
+      "symbol": "?begin@?$c_cui_static_vector@Us_service_record_commendation_stat@@$0DA@@@QAAPAUs_service_record_commendation_stat@@XZ",
+      "rva": "0x849D15A0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "data@c_cui_static_vector",
+      "symbol": "?data@?$c_cui_static_vector@Us_service_record_commendation_stat@@$0DA@@@QAAPAUs_service_record_commendation_stat@@XZ",
+      "rva": "0x849D15C8",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "get_const@c_opaque_data",
+      "symbol": "?get_const@?$c_opaque_data@Us_player_appearance@@$0CI@$03@@QBAPBUs_player_appearance@@XZ",
+      "rva": "0x849D15D8",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_dynamic_cast@PAVc_service_record_pipe_component",
+      "symbol": "??$cui_dynamic_cast@PAVc_service_record_pipe_component@@@@YAPAVc_service_record_pipe_component@@PAVc_cui_component@@@Z",
+      "rva": "0x849D15F8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "c_cui_static_vector_ctor",
+      "symbol": "??0?$c_cui_static_vector@Us_service_record_commendation_stat@@$0BA@@@QAA@XZ",
+      "rva": "0x849D1620",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "c_cui_static_vector_dtor",
+      "symbol": "??1?$c_cui_static_vector@Us_service_record_commendation_stat@@$0BA@@@QAA@XZ",
+      "rva": "0x849D1638",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "clear@c_cui_static_vector",
+      "symbol": "?clear@?$c_cui_static_vector@Us_service_record_commendation_stat@@$0BA@@@QAAXXZ",
+      "rva": "0x849D1660",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_scalar_property_by_out_pointer@Vc_service_record_pipe_writer_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_service_record_pipe_writer_component@@_K$1?get_xuid@1@QBA_NPA_K@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D16A0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "get_xuid@c_service_record_pipe_writer_component",
+      "symbol": "?get_xuid@c_service_record_pipe_writer_component@@QBA_NPA_K@Z",
+      "rva": "0x849D1708",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_set_scalar_property_by_value@Vc_service_record_pipe_writer_component",
+      "symbol": "??$cui_try_set_scalar_property_by_value@Vc_service_record_pipe_writer_component@@_K$1?set_xuid@1@QAA_N_K@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x849D1718",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "set_xuid@c_service_record_pipe_writer_component",
+      "symbol": "?set_xuid@c_service_record_pipe_writer_component@@QAA_N_K@Z",
+      "rva": "0x849D1780",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component@@V?$c_enum@W4e_download_status@@D$0A@$04Us_default_enum_string_resolver@@@@$1?get_download_status@1@QBA_NPAV2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D17E8",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_get_scalar_property_by_return_value@Vc_service_record_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_service_record_data_component@@_N$1?get_service_record_data_valid@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D1858",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "get_service_record_data_valid@c_service_record_data_component",
+      "symbol": "?get_service_record_data_valid@c_service_record_data_component@@QBA_NXZ",
+      "rva": "0x849D18A0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "get_service_record_data@c_service_record_data_component",
+      "symbol": "?get_service_record_data@c_service_record_data_component@@QBAPBUs_service_record_data@@XZ",
+      "rva": "0x849D18D8",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_get_scalar_property_by_return_value@Vc_service_record_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_service_record_data_component@@PB_W$1?get_player_name@1@QBAPB_WXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D1920",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "get_player_name@c_service_record_data_component",
+      "symbol": "?get_player_name@c_service_record_data_component@@QBAPB_WXZ",
+      "rva": "0x849D1968",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component@@PBUs_player_configuration@@$1?get_player_configuration@1@QBA_NPAPBU2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D19A0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "get_player_configuration@c_service_record_data_component",
+      "symbol": "?get_player_configuration@c_service_record_data_component@@QBA_NPAPBUs_player_configuration@@@Z",
+      "rva": "0x849D1A08",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_get_scalar_property_by_return_value@Vc_service_record_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_service_record_data_component@@_N$1?get_campaign_stats_valid@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D1A50",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "get_campaign_stats_valid@c_service_record_data_component",
+      "symbol": "?get_campaign_stats_valid@c_service_record_data_component@@QBA_NXZ",
+      "rva": "0x849D1A98",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "get_campaign_stats@c_service_record_data_component",
+      "symbol": "?get_campaign_stats@c_service_record_data_component@@QBAPBUs_service_record_campaign_stats@@XZ",
+      "rva": "0x849D1AD0",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component@@K$1??$try_get_structure_member@Us_service_record_campaign_summary_stats@@$1?get_campaign_summary_stats@c_service_record_data_component@@QBAPBU1@XZK$0A@@1@QBA_NPAK@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D1B38",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_structure_member@Us_service_record_campaign_summary_stats",
+      "symbol": "??$try_get_structure_member@Us_service_record_campaign_summary_stats@@$1?get_campaign_summary_stats@c_service_record_data_component@@QBAPBU1@XZK$0A@@c_service_record_data_component@@QBA_NPAK@Z",
+      "rva": "0x849D1BA0",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "get_campaign_summary_stats@c_service_record_data_component",
+      "symbol": "?get_campaign_summary_stats@c_service_record_data_component@@QBAPBUs_service_record_campaign_summary_stats@@XZ",
+      "rva": "0x849D1C50",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component@@V?$c_enum@W4e_campaign_progress@@D$0A@$08Us_default_enum_string_resolver@@@@$1?get_campaign_summary_progress@1@QBA_NPAV2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D1CA8",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "get_campaign_summary_progress@c_service_record_data_component",
+      "symbol": "?get_campaign_summary_progress@c_service_record_data_component@@QBA_NPAV?$c_enum@W4e_campaign_progress@@D$0A@$08Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x849D1D18",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component@@J$1??$try_get_structure_member@Us_service_record_campaign_summary_stats@@$1?get_campaign_summary_stats@c_service_record_data_component@@QBAPBU1@XZJ$07@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D1DD8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_structure_member@Us_service_record_campaign_summary_stats",
+      "symbol": "??$try_get_structure_member@Us_service_record_campaign_summary_stats@@$1?get_campaign_summary_stats@c_service_record_data_component@@QBAPBU1@XZJ$07@c_service_record_data_component@@QBA_NPAJ@Z",
+      "rva": "0x849D1E40",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component@@J$1??$try_get_structure_member@Us_service_record_campaign_summary_stats@@$1?get_campaign_summary_stats@c_service_record_data_component@@QBAPBU1@XZJ$0M@@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D1EF0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_structure_member@Us_service_record_campaign_summary_stats",
+      "symbol": "??$try_get_structure_member@Us_service_record_campaign_summary_stats@@$1?get_campaign_summary_stats@c_service_record_data_component@@QBAPBU1@XZJ$0M@@c_service_record_data_component@@QBA_NPAJ@Z",
+      "rva": "0x849D1F58",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component@@K$1??$try_get_structure_member@Us_service_record_campaign_summary_stats@@$1?get_campaign_summary_stats@c_service_record_data_component@@QBAPBU1@XZK$0BA@@1@QBA_NPAK@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D2008",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_structure_member@Us_service_record_campaign_summary_stats",
+      "symbol": "??$try_get_structure_member@Us_service_record_campaign_summary_stats@@$1?get_campaign_summary_stats@c_service_record_data_component@@QBAPBU1@XZK$0BA@@c_service_record_data_component@@QBA_NPAK@Z",
+      "rva": "0x849D2070",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_get_scalar_property_by_return_value@Vc_service_record_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_service_record_data_component@@J$1?get_campaign_difficulty_stats_count@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D2120",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "get_campaign_difficulty_stats_count@c_service_record_data_component",
+      "symbol": "?get_campaign_difficulty_stats_count@c_service_record_data_component@@QBAJXZ",
+      "rva": "0x849D2168",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_object_component_get_property_element_count@Vc_service_record_data_component",
+      "symbol": "??$cui_object_component_get_property_element_count@Vc_service_record_data_component@@$1?get_campaign_difficulty_stats_count@1@QBAJXZ@@YAJPBX@Z",
+      "rva": "0x849D21A8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_get_array_property_element_by_return_value@Vc_service_record_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_service_record_data_component@@V?$c_enum@W4e_service_record_campaign_difficulty@@D$0A@$02Us_default_enum_string_resolver@@@@$1?get_campaign_difficulty_stats_count@1@QBAJXZ$1?get_campaign_difficulty_difficulty@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D21D8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "get_campaign_difficulty_difficulty@c_service_record_data_component",
+      "symbol": "?get_campaign_difficulty_difficulty@c_service_record_data_component@@QBA?AV?$c_enum@W4e_service_record_campaign_difficulty@@D$0A@$02Us_default_enum_string_resolver@@@@J@Z",
+      "rva": "0x849D2260",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "c_enum_ctor",
+      "symbol": "??0?$c_enum@W4e_service_record_campaign_difficulty@@D$0A@$02Us_default_enum_string_resolver@@@@QAA@W4e_service_record_campaign_difficulty@@@Z",
+      "rva": "0x849D2298",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_array_property_element_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_array_property_element_by_out_pointer@Vc_service_record_data_component@@J$1?get_campaign_difficulty_stats_count@1@QBAJXZ$1??$try_get_array_structure_member@Us_service_record_campaign_difficulty_stats@@$1?get_campaign_difficulty_stats@c_service_record_data_component@@QBAPBU1@J@ZJ$0A@@1@QBA_NJPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D22B8",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_array_structure_member@Us_service_record_campaign_difficulty_stats",
+      "symbol": "??$try_get_array_structure_member@Us_service_record_campaign_difficulty_stats@@$1?get_campaign_difficulty_stats@c_service_record_data_component@@QBAPBU1@J@ZJ$0A@@c_service_record_data_component@@QBA_NJPAJ@Z",
+      "rva": "0x849D2350",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "get_campaign_difficulty_stats@c_service_record_data_component",
+      "symbol": "?get_campaign_difficulty_stats@c_service_record_data_component@@QBAPBUs_service_record_campaign_difficulty_stats@@J@Z",
+      "rva": "0x849D2408",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Us_service_record_campaign_difficulty_stats@@$02@@QBAABUs_service_record_campaign_difficulty_stats@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Us_service_record_campaign_difficulty_stats@@$02@@QBAABUs_service_record_campaign_difficulty_stats@@J@Z",
+      "rva": "0x849D2468",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_array_property_element_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_array_property_element_by_out_pointer@Vc_service_record_data_component@@J$1?get_campaign_difficulty_stats_count@1@QBAJXZ$1??$try_get_array_structure_member@Us_service_record_campaign_difficulty_stats@@$1?get_campaign_difficulty_stats@c_service_record_data_component@@QBAPBU1@J@ZJ$03@1@QBA_NJPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D24F0",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_array_structure_member@Us_service_record_campaign_difficulty_stats",
+      "symbol": "??$try_get_array_structure_member@Us_service_record_campaign_difficulty_stats@@$1?get_campaign_difficulty_stats@c_service_record_data_component@@QBAPBU1@J@ZJ$03@c_service_record_data_component@@QBA_NJPAJ@Z",
+      "rva": "0x849D2588",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_array_property_element_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_array_property_element_by_out_pointer@Vc_service_record_data_component@@J$1?get_campaign_difficulty_stats_count@1@QBAJXZ$1??$try_get_array_structure_member@Us_service_record_campaign_difficulty_stats@@$1?get_campaign_difficulty_stats@c_service_record_data_component@@QBAPBU1@J@ZJ$07@1@QBA_NJPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D2640",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_array_structure_member@Us_service_record_campaign_difficulty_stats",
+      "symbol": "??$try_get_array_structure_member@Us_service_record_campaign_difficulty_stats@@$1?get_campaign_difficulty_stats@c_service_record_data_component@@QBAPBU1@J@ZJ$07@c_service_record_data_component@@QBA_NJPAJ@Z",
+      "rva": "0x849D26D8",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_array_property_element_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_array_property_element_by_out_pointer@Vc_service_record_data_component@@J$1?get_campaign_difficulty_stats_count@1@QBAJXZ$1??$try_get_array_structure_member@Us_service_record_campaign_difficulty_stats@@$1?get_campaign_difficulty_stats@c_service_record_data_component@@QBAPBU1@J@ZJ$0M@@1@QBA_NJPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D2790",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_array_structure_member@Us_service_record_campaign_difficulty_stats",
+      "symbol": "??$try_get_array_structure_member@Us_service_record_campaign_difficulty_stats@@$1?get_campaign_difficulty_stats@c_service_record_data_component@@QBAPBU1@J@ZJ$0M@@c_service_record_data_component@@QBA_NJPAJ@Z",
+      "rva": "0x849D2828",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_array_property_element_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_array_property_element_by_out_pointer@Vc_service_record_data_component@@J$1?get_campaign_difficulty_stats_count@1@QBAJXZ$1??$try_get_array_structure_member@Us_service_record_campaign_difficulty_stats@@$1?get_campaign_difficulty_stats@c_service_record_data_component@@QBAPBU1@J@ZJ$0BA@@1@QBA_NJPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D28E0",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_array_structure_member@Us_service_record_campaign_difficulty_stats",
+      "symbol": "??$try_get_array_structure_member@Us_service_record_campaign_difficulty_stats@@$1?get_campaign_difficulty_stats@c_service_record_data_component@@QBAPBU1@J@ZJ$0BA@@c_service_record_data_component@@QBA_NJPAJ@Z",
+      "rva": "0x849D2978",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_get_scalar_property_by_return_value@Vc_service_record_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_service_record_data_component@@J$1?get_campaign_commendation_count@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D2A30",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "get_campaign_commendation_count@c_service_record_data_component",
+      "symbol": "?get_campaign_commendation_count@c_service_record_data_component@@QBAJXZ",
+      "rva": "0x849D2A78",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_object_component_get_property_element_count@Vc_service_record_data_component",
+      "symbol": "??$cui_object_component_get_property_element_count@Vc_service_record_data_component@@$1?get_campaign_commendation_count@1@QBAJXZ@@YAJPBX@Z",
+      "rva": "0x849D2AD0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_array_property_element_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_array_property_element_by_out_pointer@Vc_service_record_data_component@@J$1?get_campaign_commendation_count@1@QBAJXZ$1??$try_get_array_structure_member@Us_service_record_commendation_stat@@$1?get_campaign_commendation@c_service_record_data_component@@QBAPBU1@J@ZJ$0A@@1@QBA_NJPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D2B00",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_array_structure_member@Us_service_record_commendation_stat",
+      "symbol": "??$try_get_array_structure_member@Us_service_record_commendation_stat@@$1?get_campaign_commendation@c_service_record_data_component@@QBAPBU1@J@ZJ$0A@@c_service_record_data_component@@QBA_NJPAJ@Z",
+      "rva": "0x849D2B98",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "get_campaign_commendation@c_service_record_data_component",
+      "symbol": "?get_campaign_commendation@c_service_record_data_component@@QBAPBUs_service_record_commendation_stat@@J@Z",
+      "rva": "0x849D2C50",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Us_service_record_commendation_stat@@$0BA@@@QBAABUs_service_record_commendation_stat@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Us_service_record_commendation_stat@@$0BA@@@QBAABUs_service_record_commendation_stat@@J@Z",
+      "rva": "0x849D2CB0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_array_property_element_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_array_property_element_by_out_pointer@Vc_service_record_data_component@@J$1?get_campaign_commendation_count@1@QBAJXZ$1??$try_get_array_structure_member@Us_service_record_commendation_stat@@$1?get_campaign_commendation@c_service_record_data_component@@QBAPBU1@J@ZJ$03@1@QBA_NJPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D2D38",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_array_structure_member@Us_service_record_commendation_stat",
+      "symbol": "??$try_get_array_structure_member@Us_service_record_commendation_stat@@$1?get_campaign_commendation@c_service_record_data_component@@QBAPBU1@J@ZJ$03@c_service_record_data_component@@QBA_NJPAJ@Z",
+      "rva": "0x849D2DD0",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_get_scalar_property_by_return_value@Vc_service_record_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_service_record_data_component@@_N$1?get_firefight_stats_valid@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D2E88",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "get_firefight_stats_valid@c_service_record_data_component",
+      "symbol": "?get_firefight_stats_valid@c_service_record_data_component@@QBA_NXZ",
+      "rva": "0x849D2ED0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "get_firefight_stats@c_service_record_data_component",
+      "symbol": "?get_firefight_stats@c_service_record_data_component@@QBAPBUs_service_record_firefight_stats@@XZ",
+      "rva": "0x849D2F08",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component@@J$1??$try_get_structure_member@Us_service_record_firefight_summary_stats@@$1?get_firefight_summary_stats@c_service_record_data_component@@QBAPBU1@XZJ$0A@@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D2F70",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_structure_member@Us_service_record_firefight_summary_stats",
+      "symbol": "??$try_get_structure_member@Us_service_record_firefight_summary_stats@@$1?get_firefight_summary_stats@c_service_record_data_component@@QBAPBU1@XZJ$0A@@c_service_record_data_component@@QBA_NPAJ@Z",
+      "rva": "0x849D2FD8",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "get_firefight_summary_stats@c_service_record_data_component",
+      "symbol": "?get_firefight_summary_stats@c_service_record_data_component@@QBAPBUs_service_record_firefight_summary_stats@@XZ",
+      "rva": "0x849D3088",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component@@J$1??$try_get_structure_member@Us_service_record_firefight_summary_stats@@$1?get_firefight_summary_stats@c_service_record_data_component@@QBAPBU1@XZJ$03@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D30E0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_structure_member@Us_service_record_firefight_summary_stats",
+      "symbol": "??$try_get_structure_member@Us_service_record_firefight_summary_stats@@$1?get_firefight_summary_stats@c_service_record_data_component@@QBAPBU1@XZJ$03@c_service_record_data_component@@QBA_NPAJ@Z",
+      "rva": "0x849D3148",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component@@J$1??$try_get_structure_member@Us_service_record_firefight_summary_stats@@$1?get_firefight_summary_stats@c_service_record_data_component@@QBAPBU1@XZJ$07@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D31F8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_structure_member@Us_service_record_firefight_summary_stats",
+      "symbol": "??$try_get_structure_member@Us_service_record_firefight_summary_stats@@$1?get_firefight_summary_stats@c_service_record_data_component@@QBAPBU1@XZJ$07@c_service_record_data_component@@QBA_NPAJ@Z",
+      "rva": "0x849D3260",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component@@J$1??$try_get_structure_member@Us_service_record_firefight_summary_stats@@$1?get_firefight_summary_stats@c_service_record_data_component@@QBAPBU1@XZJ$0M@@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D3310",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_structure_member@Us_service_record_firefight_summary_stats",
+      "symbol": "??$try_get_structure_member@Us_service_record_firefight_summary_stats@@$1?get_firefight_summary_stats@c_service_record_data_component@@QBAPBU1@XZJ$0M@@c_service_record_data_component@@QBA_NPAJ@Z",
+      "rva": "0x849D3378",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component@@J$1??$try_get_structure_member@Us_service_record_firefight_summary_stats@@$1?get_firefight_summary_stats@c_service_record_data_component@@QBAPBU1@XZJ$0BA@@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D3428",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_structure_member@Us_service_record_firefight_summary_stats",
+      "symbol": "??$try_get_structure_member@Us_service_record_firefight_summary_stats@@$1?get_firefight_summary_stats@c_service_record_data_component@@QBAPBU1@XZJ$0BA@@c_service_record_data_component@@QBA_NPAJ@Z",
+      "rva": "0x849D3490",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component@@J$1??$try_get_structure_member@Us_service_record_firefight_summary_stats@@$1?get_firefight_summary_stats@c_service_record_data_component@@QBAPBU1@XZJ$0BE@@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D3540",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_structure_member@Us_service_record_firefight_summary_stats",
+      "symbol": "??$try_get_structure_member@Us_service_record_firefight_summary_stats@@$1?get_firefight_summary_stats@c_service_record_data_component@@QBAPBU1@XZJ$0BE@@c_service_record_data_component@@QBA_NPAJ@Z",
+      "rva": "0x849D35A8",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component@@J$1??$try_get_structure_member@Us_service_record_firefight_summary_stats@@$1?get_firefight_summary_stats@c_service_record_data_component@@QBAPBU1@XZJ$0BI@@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D3658",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_structure_member@Us_service_record_firefight_summary_stats",
+      "symbol": "??$try_get_structure_member@Us_service_record_firefight_summary_stats@@$1?get_firefight_summary_stats@c_service_record_data_component@@QBAPBU1@XZJ$0BI@@c_service_record_data_component@@QBA_NPAJ@Z",
+      "rva": "0x849D36C0",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_get_scalar_property_by_return_value@Vc_service_record_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_service_record_data_component@@J$1?get_firefight_difficulty_stats_count@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D3770",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "get_firefight_difficulty_stats_count@c_service_record_data_component",
+      "symbol": "?get_firefight_difficulty_stats_count@c_service_record_data_component@@QBAJXZ",
+      "rva": "0x849D37B8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_object_component_get_property_element_count@Vc_service_record_data_component",
+      "symbol": "??$cui_object_component_get_property_element_count@Vc_service_record_data_component@@$1?get_firefight_difficulty_stats_count@1@QBAJXZ@@YAJPBX@Z",
+      "rva": "0x849D37F8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_get_array_property_element_by_return_value@Vc_service_record_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_service_record_data_component@@V?$c_enum@W4e_service_record_firefight_difficulty@@D$0A@$02Us_default_enum_string_resolver@@@@$1?get_firefight_difficulty_stats_count@1@QBAJXZ$1?get_firefight_difficulty_difficulty@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D3828",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "get_firefight_difficulty_difficulty@c_service_record_data_component",
+      "symbol": "?get_firefight_difficulty_difficulty@c_service_record_data_component@@QBA?AV?$c_enum@W4e_service_record_firefight_difficulty@@D$0A@$02Us_default_enum_string_resolver@@@@J@Z",
+      "rva": "0x849D38B0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "c_enum_ctor",
+      "symbol": "??0?$c_enum@W4e_service_record_firefight_difficulty@@D$0A@$02Us_default_enum_string_resolver@@@@QAA@W4e_service_record_firefight_difficulty@@@Z",
+      "rva": "0x849D38E8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_array_property_element_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_array_property_element_by_out_pointer@Vc_service_record_data_component@@J$1?get_firefight_difficulty_stats_count@1@QBAJXZ$1??$try_get_array_structure_member@Us_service_record_firefight_difficulty_stats@@$1?get_firefight_difficulty_stats@c_service_record_data_component@@QBAPBU1@J@ZJ$0A@@1@QBA_NJPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D3908",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_array_structure_member@Us_service_record_firefight_difficulty_stats",
+      "symbol": "??$try_get_array_structure_member@Us_service_record_firefight_difficulty_stats@@$1?get_firefight_difficulty_stats@c_service_record_data_component@@QBAPBU1@J@ZJ$0A@@c_service_record_data_component@@QBA_NJPAJ@Z",
+      "rva": "0x849D39A0",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "get_firefight_difficulty_stats@c_service_record_data_component",
+      "symbol": "?get_firefight_difficulty_stats@c_service_record_data_component@@QBAPBUs_service_record_firefight_difficulty_stats@@J@Z",
+      "rva": "0x849D3A58",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Us_service_record_firefight_difficulty_stats@@$02@@QBAABUs_service_record_firefight_difficulty_stats@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Us_service_record_firefight_difficulty_stats@@$02@@QBAABUs_service_record_firefight_difficulty_stats@@J@Z",
+      "rva": "0x849D3AB8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_array_property_element_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_array_property_element_by_out_pointer@Vc_service_record_data_component@@J$1?get_firefight_difficulty_stats_count@1@QBAJXZ$1??$try_get_array_structure_member@Us_service_record_firefight_difficulty_stats@@$1?get_firefight_difficulty_stats@c_service_record_data_component@@QBAPBU1@J@ZJ$03@1@QBA_NJPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D3B40",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_array_structure_member@Us_service_record_firefight_difficulty_stats",
+      "symbol": "??$try_get_array_structure_member@Us_service_record_firefight_difficulty_stats@@$1?get_firefight_difficulty_stats@c_service_record_data_component@@QBAPBU1@J@ZJ$03@c_service_record_data_component@@QBA_NJPAJ@Z",
+      "rva": "0x849D3BD8",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_array_property_element_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_array_property_element_by_out_pointer@Vc_service_record_data_component@@J$1?get_firefight_difficulty_stats_count@1@QBAJXZ$1??$try_get_array_structure_member@Us_service_record_firefight_difficulty_stats@@$1?get_firefight_difficulty_stats@c_service_record_data_component@@QBAPBU1@J@ZJ$07@1@QBA_NJPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D3C90",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_array_structure_member@Us_service_record_firefight_difficulty_stats",
+      "symbol": "??$try_get_array_structure_member@Us_service_record_firefight_difficulty_stats@@$1?get_firefight_difficulty_stats@c_service_record_data_component@@QBAPBU1@J@ZJ$07@c_service_record_data_component@@QBA_NJPAJ@Z",
+      "rva": "0x849D3D28",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_array_property_element_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_array_property_element_by_out_pointer@Vc_service_record_data_component@@J$1?get_firefight_difficulty_stats_count@1@QBAJXZ$1??$try_get_array_structure_member@Us_service_record_firefight_difficulty_stats@@$1?get_firefight_difficulty_stats@c_service_record_data_component@@QBAPBU1@J@ZJ$0M@@1@QBA_NJPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D3DE0",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_array_structure_member@Us_service_record_firefight_difficulty_stats",
+      "symbol": "??$try_get_array_structure_member@Us_service_record_firefight_difficulty_stats@@$1?get_firefight_difficulty_stats@c_service_record_data_component@@QBAPBU1@J@ZJ$0M@@c_service_record_data_component@@QBA_NJPAJ@Z",
+      "rva": "0x849D3E78",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_array_property_element_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_array_property_element_by_out_pointer@Vc_service_record_data_component@@J$1?get_firefight_difficulty_stats_count@1@QBAJXZ$1??$try_get_array_structure_member@Us_service_record_firefight_difficulty_stats@@$1?get_firefight_difficulty_stats@c_service_record_data_component@@QBAPBU1@J@ZJ$0BA@@1@QBA_NJPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D3F30",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_array_structure_member@Us_service_record_firefight_difficulty_stats",
+      "symbol": "??$try_get_array_structure_member@Us_service_record_firefight_difficulty_stats@@$1?get_firefight_difficulty_stats@c_service_record_data_component@@QBAPBU1@J@ZJ$0BA@@c_service_record_data_component@@QBA_NJPAJ@Z",
+      "rva": "0x849D3FC8",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_array_property_element_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_array_property_element_by_out_pointer@Vc_service_record_data_component@@J$1?get_firefight_difficulty_stats_count@1@QBAJXZ$1??$try_get_array_structure_member@Us_service_record_firefight_difficulty_stats@@$1?get_firefight_difficulty_stats@c_service_record_data_component@@QBAPBU1@J@ZJ$0BE@@1@QBA_NJPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D4080",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_array_structure_member@Us_service_record_firefight_difficulty_stats",
+      "symbol": "??$try_get_array_structure_member@Us_service_record_firefight_difficulty_stats@@$1?get_firefight_difficulty_stats@c_service_record_data_component@@QBAPBU1@J@ZJ$0BE@@c_service_record_data_component@@QBA_NJPAJ@Z",
+      "rva": "0x849D4118",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_array_property_element_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_array_property_element_by_out_pointer@Vc_service_record_data_component@@J$1?get_firefight_difficulty_stats_count@1@QBAJXZ$1??$try_get_array_structure_member@Us_service_record_firefight_difficulty_stats@@$1?get_firefight_difficulty_stats@c_service_record_data_component@@QBAPBU1@J@ZJ$0BI@@1@QBA_NJPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D41D0",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_array_structure_member@Us_service_record_firefight_difficulty_stats",
+      "symbol": "??$try_get_array_structure_member@Us_service_record_firefight_difficulty_stats@@$1?get_firefight_difficulty_stats@c_service_record_data_component@@QBAPBU1@J@ZJ$0BI@@c_service_record_data_component@@QBA_NJPAJ@Z",
+      "rva": "0x849D4268",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_get_scalar_property_by_return_value@Vc_service_record_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_service_record_data_component@@J$1?get_firefight_commendation_count@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D4320",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "get_firefight_commendation_count@c_service_record_data_component",
+      "symbol": "?get_firefight_commendation_count@c_service_record_data_component@@QBAJXZ",
+      "rva": "0x849D4368",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_object_component_get_property_element_count@Vc_service_record_data_component",
+      "symbol": "??$cui_object_component_get_property_element_count@Vc_service_record_data_component@@$1?get_firefight_commendation_count@1@QBAJXZ@@YAJPBX@Z",
+      "rva": "0x849D43C0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_array_property_element_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_array_property_element_by_out_pointer@Vc_service_record_data_component@@J$1?get_firefight_commendation_count@1@QBAJXZ$1??$try_get_array_structure_member@Us_service_record_commendation_stat@@$1?get_firefight_commendation@c_service_record_data_component@@QBAPBU1@J@ZJ$0A@@1@QBA_NJPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D43F0",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_array_structure_member@Us_service_record_commendation_stat",
+      "symbol": "??$try_get_array_structure_member@Us_service_record_commendation_stat@@$1?get_firefight_commendation@c_service_record_data_component@@QBAPBU1@J@ZJ$0A@@c_service_record_data_component@@QBA_NJPAJ@Z",
+      "rva": "0x849D4488",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "get_firefight_commendation@c_service_record_data_component",
+      "symbol": "?get_firefight_commendation@c_service_record_data_component@@QBAPBUs_service_record_commendation_stat@@J@Z",
+      "rva": "0x849D4540",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_array_property_element_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_array_property_element_by_out_pointer@Vc_service_record_data_component@@J$1?get_firefight_commendation_count@1@QBAJXZ$1??$try_get_array_structure_member@Us_service_record_commendation_stat@@$1?get_firefight_commendation@c_service_record_data_component@@QBAPBU1@J@ZJ$03@1@QBA_NJPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D45A0",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_array_structure_member@Us_service_record_commendation_stat",
+      "symbol": "??$try_get_array_structure_member@Us_service_record_commendation_stat@@$1?get_firefight_commendation@c_service_record_data_component@@QBAPBU1@J@ZJ$03@c_service_record_data_component@@QBA_NJPAJ@Z",
+      "rva": "0x849D4638",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_get_scalar_property_by_return_value@Vc_service_record_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_service_record_data_component@@_N$1?get_matchmaking_stats_valid@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D46F0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "get_matchmaking_stats_valid@c_service_record_data_component",
+      "symbol": "?get_matchmaking_stats_valid@c_service_record_data_component@@QBA_NXZ",
+      "rva": "0x849D4738",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "get_matchmaking_stats@c_service_record_data_component",
+      "symbol": "?get_matchmaking_stats@c_service_record_data_component@@QBAPBUs_service_record_matchmaking_stats@@XZ",
+      "rva": "0x849D4770",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component@@J$1??$try_get_structure_member@Us_service_record_matchmaking_summary_stats@@$1?get_matchmaking_summary_stats@c_service_record_data_component@@QBAPBU1@XZJ$0A@@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D47D8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_structure_member@Us_service_record_matchmaking_summary_stats",
+      "symbol": "??$try_get_structure_member@Us_service_record_matchmaking_summary_stats@@$1?get_matchmaking_summary_stats@c_service_record_data_component@@QBAPBU1@XZJ$0A@@c_service_record_data_component@@QBA_NPAJ@Z",
+      "rva": "0x849D4840",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "get_matchmaking_summary_stats@c_service_record_data_component",
+      "symbol": "?get_matchmaking_summary_stats@c_service_record_data_component@@QBAPBUs_service_record_matchmaking_summary_stats@@XZ",
+      "rva": "0x849D48F0",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component@@J$1??$try_get_structure_member@Us_service_record_matchmaking_summary_stats@@$1?get_matchmaking_summary_stats@c_service_record_data_component@@QBAPBU1@XZJ$03@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D4948",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_structure_member@Us_service_record_matchmaking_summary_stats",
+      "symbol": "??$try_get_structure_member@Us_service_record_matchmaking_summary_stats@@$1?get_matchmaking_summary_stats@c_service_record_data_component@@QBAPBU1@XZJ$03@c_service_record_data_component@@QBA_NPAJ@Z",
+      "rva": "0x849D49B0",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component@@J$1??$try_get_structure_member@Us_service_record_matchmaking_summary_stats@@$1?get_matchmaking_summary_stats@c_service_record_data_component@@QBAPBU1@XZJ$07@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D4A60",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_structure_member@Us_service_record_matchmaking_summary_stats",
+      "symbol": "??$try_get_structure_member@Us_service_record_matchmaking_summary_stats@@$1?get_matchmaking_summary_stats@c_service_record_data_component@@QBAPBU1@XZJ$07@c_service_record_data_component@@QBA_NPAJ@Z",
+      "rva": "0x849D4AC8",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component@@J$1??$try_get_structure_member@Us_service_record_matchmaking_summary_stats@@$1?get_matchmaking_summary_stats@c_service_record_data_component@@QBAPBU1@XZJ$0M@@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D4B78",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_structure_member@Us_service_record_matchmaking_summary_stats",
+      "symbol": "??$try_get_structure_member@Us_service_record_matchmaking_summary_stats@@$1?get_matchmaking_summary_stats@c_service_record_data_component@@QBAPBU1@XZJ$0M@@c_service_record_data_component@@QBA_NPAJ@Z",
+      "rva": "0x849D4BE0",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_object_component_get_property_element_count@Vc_service_record_data_component",
+      "symbol": "??$cui_object_component_get_property_element_count@Vc_service_record_data_component@@$1?get_matchmaking_category_count@1@QBAJXZ@@YAJPBX@Z",
+      "rva": "0x849D4C90",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "get_matchmaking_category_count@c_service_record_data_component",
+      "symbol": "?get_matchmaking_category_count@c_service_record_data_component@@QBAJXZ",
+      "rva": "0x849D4CC0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_array_property_element_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_array_property_element_by_out_pointer@Vc_service_record_data_component@@J$1?get_matchmaking_category_count@1@QBAJXZ$1??$try_get_array_structure_member@Us_service_record_matchmaking_category_stats@@$1?get_matchmaking_category_stats@c_service_record_data_component@@QBAPBU1@J@ZJ$0A@@1@QBA_NJPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D4CD0",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_array_structure_member@Us_service_record_matchmaking_category_stats",
+      "symbol": "??$try_get_array_structure_member@Us_service_record_matchmaking_category_stats@@$1?get_matchmaking_category_stats@c_service_record_data_component@@QBAPBU1@J@ZJ$0A@@c_service_record_data_component@@QBA_NJPAJ@Z",
+      "rva": "0x849D4D68",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "get_matchmaking_category_stats@c_service_record_data_component",
+      "symbol": "?get_matchmaking_category_stats@c_service_record_data_component@@QBAPBUs_service_record_matchmaking_category_stats@@J@Z",
+      "rva": "0x849D4E20",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Us_service_record_matchmaking_category_stats@@$04@@QBAABUs_service_record_matchmaking_category_stats@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Us_service_record_matchmaking_category_stats@@$04@@QBAABUs_service_record_matchmaking_category_stats@@J@Z",
+      "rva": "0x849D4E80",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_array_property_element_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_array_property_element_by_out_pointer@Vc_service_record_data_component@@J$1?get_matchmaking_category_count@1@QBAJXZ$1??$try_get_array_structure_member@Us_service_record_matchmaking_category_stats@@$1?get_matchmaking_category_stats@c_service_record_data_component@@QBAPBU1@J@ZJ$03@1@QBA_NJPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D4F08",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_array_structure_member@Us_service_record_matchmaking_category_stats",
+      "symbol": "??$try_get_array_structure_member@Us_service_record_matchmaking_category_stats@@$1?get_matchmaking_category_stats@c_service_record_data_component@@QBAPBU1@J@ZJ$03@c_service_record_data_component@@QBA_NJPAJ@Z",
+      "rva": "0x849D4FA0",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_array_property_element_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_array_property_element_by_out_pointer@Vc_service_record_data_component@@J$1?get_matchmaking_category_count@1@QBAJXZ$1??$try_get_array_structure_member@Us_service_record_matchmaking_category_stats@@$1?get_matchmaking_category_stats@c_service_record_data_component@@QBAPBU1@J@ZJ$07@1@QBA_NJPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D5058",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_array_structure_member@Us_service_record_matchmaking_category_stats",
+      "symbol": "??$try_get_array_structure_member@Us_service_record_matchmaking_category_stats@@$1?get_matchmaking_category_stats@c_service_record_data_component@@QBAPBU1@J@ZJ$07@c_service_record_data_component@@QBA_NJPAJ@Z",
+      "rva": "0x849D50F0",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_array_property_element_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_array_property_element_by_out_pointer@Vc_service_record_data_component@@J$1?get_matchmaking_category_count@1@QBAJXZ$1??$try_get_array_structure_member@Us_service_record_matchmaking_category_stats@@$1?get_matchmaking_category_stats@c_service_record_data_component@@QBAPBU1@J@ZJ$0M@@1@QBA_NJPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D51A8",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_array_structure_member@Us_service_record_matchmaking_category_stats",
+      "symbol": "??$try_get_array_structure_member@Us_service_record_matchmaking_category_stats@@$1?get_matchmaking_category_stats@c_service_record_data_component@@QBAPBU1@J@ZJ$0M@@c_service_record_data_component@@QBA_NJPAJ@Z",
+      "rva": "0x849D5240",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_array_property_element_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_array_property_element_by_out_pointer@Vc_service_record_data_component@@J$1?get_matchmaking_category_count@1@QBAJXZ$1??$try_get_array_structure_member@Us_service_record_matchmaking_category_stats@@$1?get_matchmaking_category_stats@c_service_record_data_component@@QBAPBU1@J@ZJ$0BA@@1@QBA_NJPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D52F8",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_array_structure_member@Us_service_record_matchmaking_category_stats",
+      "symbol": "??$try_get_array_structure_member@Us_service_record_matchmaking_category_stats@@$1?get_matchmaking_category_stats@c_service_record_data_component@@QBAPBU1@J@ZJ$0BA@@c_service_record_data_component@@QBA_NJPAJ@Z",
+      "rva": "0x849D5390",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component@@J$1??$try_get_structure_member@Us_service_record_matchmaking_category_stats@@$1?get_matchmaking_arena_stats@c_service_record_data_component@@QBAPBU1@XZJ$0A@@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D5448",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_structure_member@Us_service_record_matchmaking_category_stats",
+      "symbol": "??$try_get_structure_member@Us_service_record_matchmaking_category_stats@@$1?get_matchmaking_arena_stats@c_service_record_data_component@@QBAPBU1@XZJ$0A@@c_service_record_data_component@@QBA_NPAJ@Z",
+      "rva": "0x849D54B0",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "get_matchmaking_arena_stats@c_service_record_data_component",
+      "symbol": "?get_matchmaking_arena_stats@c_service_record_data_component@@QBAPBUs_service_record_matchmaking_category_stats@@XZ",
+      "rva": "0x849D5560",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component@@J$1??$try_get_structure_member@Us_service_record_matchmaking_category_stats@@$1?get_matchmaking_arena_stats@c_service_record_data_component@@QBAPBU1@XZJ$03@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D5590",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_structure_member@Us_service_record_matchmaking_category_stats",
+      "symbol": "??$try_get_structure_member@Us_service_record_matchmaking_category_stats@@$1?get_matchmaking_arena_stats@c_service_record_data_component@@QBAPBU1@XZJ$03@c_service_record_data_component@@QBA_NPAJ@Z",
+      "rva": "0x849D55F8",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component@@J$1??$try_get_structure_member@Us_service_record_matchmaking_category_stats@@$1?get_matchmaking_arena_stats@c_service_record_data_component@@QBAPBU1@XZJ$07@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D56A8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_structure_member@Us_service_record_matchmaking_category_stats",
+      "symbol": "??$try_get_structure_member@Us_service_record_matchmaking_category_stats@@$1?get_matchmaking_arena_stats@c_service_record_data_component@@QBAPBU1@XZJ$07@c_service_record_data_component@@QBA_NPAJ@Z",
+      "rva": "0x849D5710",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component@@J$1??$try_get_structure_member@Us_service_record_matchmaking_category_stats@@$1?get_matchmaking_arena_stats@c_service_record_data_component@@QBAPBU1@XZJ$0M@@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D57C0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_structure_member@Us_service_record_matchmaking_category_stats",
+      "symbol": "??$try_get_structure_member@Us_service_record_matchmaking_category_stats@@$1?get_matchmaking_arena_stats@c_service_record_data_component@@QBAPBU1@XZJ$0M@@c_service_record_data_component@@QBA_NPAJ@Z",
+      "rva": "0x849D5828",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component@@J$1??$try_get_structure_member@Us_service_record_matchmaking_category_stats@@$1?get_matchmaking_arena_stats@c_service_record_data_component@@QBAPBU1@XZJ$0BA@@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D58D8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_structure_member@Us_service_record_matchmaking_category_stats",
+      "symbol": "??$try_get_structure_member@Us_service_record_matchmaking_category_stats@@$1?get_matchmaking_arena_stats@c_service_record_data_component@@QBAPBU1@XZJ$0BA@@c_service_record_data_component@@QBA_NPAJ@Z",
+      "rva": "0x849D5940",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component@@J$1??$try_get_structure_member@Us_service_record_matchmaking_category_stats@@$1?get_matchmaking_social_stats@c_service_record_data_component@@QBAPBU1@XZJ$0A@@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D59F0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_structure_member@Us_service_record_matchmaking_category_stats",
+      "symbol": "??$try_get_structure_member@Us_service_record_matchmaking_category_stats@@$1?get_matchmaking_social_stats@c_service_record_data_component@@QBAPBU1@XZJ$0A@@c_service_record_data_component@@QBA_NPAJ@Z",
+      "rva": "0x849D5A58",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "get_matchmaking_social_stats@c_service_record_data_component",
+      "symbol": "?get_matchmaking_social_stats@c_service_record_data_component@@QBAPBUs_service_record_matchmaking_category_stats@@XZ",
+      "rva": "0x849D5B08",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component@@J$1??$try_get_structure_member@Us_service_record_matchmaking_category_stats@@$1?get_matchmaking_social_stats@c_service_record_data_component@@QBAPBU1@XZJ$03@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D5B38",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_structure_member@Us_service_record_matchmaking_category_stats",
+      "symbol": "??$try_get_structure_member@Us_service_record_matchmaking_category_stats@@$1?get_matchmaking_social_stats@c_service_record_data_component@@QBAPBU1@XZJ$03@c_service_record_data_component@@QBA_NPAJ@Z",
+      "rva": "0x849D5BA0",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component@@J$1??$try_get_structure_member@Us_service_record_matchmaking_category_stats@@$1?get_matchmaking_social_stats@c_service_record_data_component@@QBAPBU1@XZJ$07@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D5C50",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_structure_member@Us_service_record_matchmaking_category_stats",
+      "symbol": "??$try_get_structure_member@Us_service_record_matchmaking_category_stats@@$1?get_matchmaking_social_stats@c_service_record_data_component@@QBAPBU1@XZJ$07@c_service_record_data_component@@QBA_NPAJ@Z",
+      "rva": "0x849D5CB8",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component@@J$1??$try_get_structure_member@Us_service_record_matchmaking_category_stats@@$1?get_matchmaking_social_stats@c_service_record_data_component@@QBAPBU1@XZJ$0M@@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D5D68",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_structure_member@Us_service_record_matchmaking_category_stats",
+      "symbol": "??$try_get_structure_member@Us_service_record_matchmaking_category_stats@@$1?get_matchmaking_social_stats@c_service_record_data_component@@QBAPBU1@XZJ$0M@@c_service_record_data_component@@QBA_NPAJ@Z",
+      "rva": "0x849D5DD0",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component@@J$1??$try_get_structure_member@Us_service_record_matchmaking_category_stats@@$1?get_matchmaking_social_stats@c_service_record_data_component@@QBAPBU1@XZJ$0BA@@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D5E80",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_structure_member@Us_service_record_matchmaking_category_stats",
+      "symbol": "??$try_get_structure_member@Us_service_record_matchmaking_category_stats@@$1?get_matchmaking_social_stats@c_service_record_data_component@@QBAPBU1@XZJ$0BA@@c_service_record_data_component@@QBA_NPAJ@Z",
+      "rva": "0x849D5EE8",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component@@J$1??$try_get_structure_member@Us_service_record_matchmaking_category_stats@@$1?get_matchmaking_invasion_stats@c_service_record_data_component@@QBAPBU1@XZJ$0A@@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D5F98",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_structure_member@Us_service_record_matchmaking_category_stats",
+      "symbol": "??$try_get_structure_member@Us_service_record_matchmaking_category_stats@@$1?get_matchmaking_invasion_stats@c_service_record_data_component@@QBAPBU1@XZJ$0A@@c_service_record_data_component@@QBA_NPAJ@Z",
+      "rva": "0x849D6000",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "get_matchmaking_invasion_stats@c_service_record_data_component",
+      "symbol": "?get_matchmaking_invasion_stats@c_service_record_data_component@@QBAPBUs_service_record_matchmaking_category_stats@@XZ",
+      "rva": "0x849D60B0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component@@J$1??$try_get_structure_member@Us_service_record_matchmaking_category_stats@@$1?get_matchmaking_invasion_stats@c_service_record_data_component@@QBAPBU1@XZJ$03@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D60E0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_structure_member@Us_service_record_matchmaking_category_stats",
+      "symbol": "??$try_get_structure_member@Us_service_record_matchmaking_category_stats@@$1?get_matchmaking_invasion_stats@c_service_record_data_component@@QBAPBU1@XZJ$03@c_service_record_data_component@@QBA_NPAJ@Z",
+      "rva": "0x849D6148",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component@@J$1??$try_get_structure_member@Us_service_record_matchmaking_category_stats@@$1?get_matchmaking_invasion_stats@c_service_record_data_component@@QBAPBU1@XZJ$07@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D61F8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_structure_member@Us_service_record_matchmaking_category_stats",
+      "symbol": "??$try_get_structure_member@Us_service_record_matchmaking_category_stats@@$1?get_matchmaking_invasion_stats@c_service_record_data_component@@QBAPBU1@XZJ$07@c_service_record_data_component@@QBA_NPAJ@Z",
+      "rva": "0x849D6260",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component@@J$1??$try_get_structure_member@Us_service_record_matchmaking_category_stats@@$1?get_matchmaking_invasion_stats@c_service_record_data_component@@QBAPBU1@XZJ$0M@@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D6310",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_structure_member@Us_service_record_matchmaking_category_stats",
+      "symbol": "??$try_get_structure_member@Us_service_record_matchmaking_category_stats@@$1?get_matchmaking_invasion_stats@c_service_record_data_component@@QBAPBU1@XZJ$0M@@c_service_record_data_component@@QBA_NPAJ@Z",
+      "rva": "0x849D6378",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component@@J$1??$try_get_structure_member@Us_service_record_matchmaking_category_stats@@$1?get_matchmaking_invasion_stats@c_service_record_data_component@@QBAPBU1@XZJ$0BA@@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D6428",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_structure_member@Us_service_record_matchmaking_category_stats",
+      "symbol": "??$try_get_structure_member@Us_service_record_matchmaking_category_stats@@$1?get_matchmaking_invasion_stats@c_service_record_data_component@@QBAPBU1@XZJ$0BA@@c_service_record_data_component@@QBA_NPAJ@Z",
+      "rva": "0x849D6490",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component@@J$1??$try_get_structure_member@Us_service_record_matchmaking_category_stats@@$1?get_matchmaking_firefight_stats@c_service_record_data_component@@QBAPBU1@XZJ$0A@@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D6540",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_structure_member@Us_service_record_matchmaking_category_stats",
+      "symbol": "??$try_get_structure_member@Us_service_record_matchmaking_category_stats@@$1?get_matchmaking_firefight_stats@c_service_record_data_component@@QBAPBU1@XZJ$0A@@c_service_record_data_component@@QBA_NPAJ@Z",
+      "rva": "0x849D65A8",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "get_matchmaking_firefight_stats@c_service_record_data_component",
+      "symbol": "?get_matchmaking_firefight_stats@c_service_record_data_component@@QBAPBUs_service_record_matchmaking_category_stats@@XZ",
+      "rva": "0x849D6658",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component@@J$1??$try_get_structure_member@Us_service_record_matchmaking_category_stats@@$1?get_matchmaking_firefight_stats@c_service_record_data_component@@QBAPBU1@XZJ$03@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D6688",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_structure_member@Us_service_record_matchmaking_category_stats",
+      "symbol": "??$try_get_structure_member@Us_service_record_matchmaking_category_stats@@$1?get_matchmaking_firefight_stats@c_service_record_data_component@@QBAPBU1@XZJ$03@c_service_record_data_component@@QBA_NPAJ@Z",
+      "rva": "0x849D66F0",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component@@J$1??$try_get_structure_member@Us_service_record_matchmaking_category_stats@@$1?get_matchmaking_firefight_stats@c_service_record_data_component@@QBAPBU1@XZJ$07@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D67A0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_structure_member@Us_service_record_matchmaking_category_stats",
+      "symbol": "??$try_get_structure_member@Us_service_record_matchmaking_category_stats@@$1?get_matchmaking_firefight_stats@c_service_record_data_component@@QBAPBU1@XZJ$07@c_service_record_data_component@@QBA_NPAJ@Z",
+      "rva": "0x849D6808",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component@@J$1??$try_get_structure_member@Us_service_record_matchmaking_category_stats@@$1?get_matchmaking_firefight_stats@c_service_record_data_component@@QBAPBU1@XZJ$0M@@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D68B8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_structure_member@Us_service_record_matchmaking_category_stats",
+      "symbol": "??$try_get_structure_member@Us_service_record_matchmaking_category_stats@@$1?get_matchmaking_firefight_stats@c_service_record_data_component@@QBAPBU1@XZJ$0M@@c_service_record_data_component@@QBA_NPAJ@Z",
+      "rva": "0x849D6920",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component@@J$1??$try_get_structure_member@Us_service_record_matchmaking_category_stats@@$1?get_matchmaking_firefight_stats@c_service_record_data_component@@QBAPBU1@XZJ$0BA@@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D69D0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_structure_member@Us_service_record_matchmaking_category_stats",
+      "symbol": "??$try_get_structure_member@Us_service_record_matchmaking_category_stats@@$1?get_matchmaking_firefight_stats@c_service_record_data_component@@QBAPBU1@XZJ$0BA@@c_service_record_data_component@@QBA_NPAJ@Z",
+      "rva": "0x849D6A38",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component@@J$1??$try_get_structure_member@Us_service_record_matchmaking_category_stats@@$1?get_matchmaking_campaign_stats@c_service_record_data_component@@QBAPBU1@XZJ$0A@@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D6AE8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_structure_member@Us_service_record_matchmaking_category_stats",
+      "symbol": "??$try_get_structure_member@Us_service_record_matchmaking_category_stats@@$1?get_matchmaking_campaign_stats@c_service_record_data_component@@QBAPBU1@XZJ$0A@@c_service_record_data_component@@QBA_NPAJ@Z",
+      "rva": "0x849D6B50",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "get_matchmaking_campaign_stats@c_service_record_data_component",
+      "symbol": "?get_matchmaking_campaign_stats@c_service_record_data_component@@QBAPBUs_service_record_matchmaking_category_stats@@XZ",
+      "rva": "0x849D6C00",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component@@J$1??$try_get_structure_member@Us_service_record_matchmaking_category_stats@@$1?get_matchmaking_campaign_stats@c_service_record_data_component@@QBAPBU1@XZJ$03@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D6C30",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_structure_member@Us_service_record_matchmaking_category_stats",
+      "symbol": "??$try_get_structure_member@Us_service_record_matchmaking_category_stats@@$1?get_matchmaking_campaign_stats@c_service_record_data_component@@QBAPBU1@XZJ$03@c_service_record_data_component@@QBA_NPAJ@Z",
+      "rva": "0x849D6C98",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component@@J$1??$try_get_structure_member@Us_service_record_matchmaking_category_stats@@$1?get_matchmaking_campaign_stats@c_service_record_data_component@@QBAPBU1@XZJ$07@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D6D48",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_structure_member@Us_service_record_matchmaking_category_stats",
+      "symbol": "??$try_get_structure_member@Us_service_record_matchmaking_category_stats@@$1?get_matchmaking_campaign_stats@c_service_record_data_component@@QBAPBU1@XZJ$07@c_service_record_data_component@@QBA_NPAJ@Z",
+      "rva": "0x849D6DB0",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component@@J$1??$try_get_structure_member@Us_service_record_matchmaking_category_stats@@$1?get_matchmaking_campaign_stats@c_service_record_data_component@@QBAPBU1@XZJ$0M@@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D6E60",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_structure_member@Us_service_record_matchmaking_category_stats",
+      "symbol": "??$try_get_structure_member@Us_service_record_matchmaking_category_stats@@$1?get_matchmaking_campaign_stats@c_service_record_data_component@@QBAPBU1@XZJ$0M@@c_service_record_data_component@@QBA_NPAJ@Z",
+      "rva": "0x849D6EC8",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component@@J$1??$try_get_structure_member@Us_service_record_matchmaking_category_stats@@$1?get_matchmaking_campaign_stats@c_service_record_data_component@@QBAPBU1@XZJ$0BA@@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D6F78",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_structure_member@Us_service_record_matchmaking_category_stats",
+      "symbol": "??$try_get_structure_member@Us_service_record_matchmaking_category_stats@@$1?get_matchmaking_campaign_stats@c_service_record_data_component@@QBAPBU1@XZJ$0BA@@c_service_record_data_component@@QBA_NPAJ@Z",
+      "rva": "0x849D6FE0",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_get_scalar_property_by_return_value@Vc_service_record_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_service_record_data_component@@J$1?get_matchmaking_arena_season_count@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D7090",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "get_matchmaking_arena_season_count@c_service_record_data_component",
+      "symbol": "?get_matchmaking_arena_season_count@c_service_record_data_component@@QBAJXZ",
+      "rva": "0x849D70D8",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_object_component_get_property_element_count@Vc_service_record_data_component",
+      "symbol": "??$cui_object_component_get_property_element_count@Vc_service_record_data_component@@$1?get_matchmaking_arena_season_count@1@QBAJXZ@@YAJPBX@Z",
+      "rva": "0x849D7130",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_array_property_element_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_array_property_element_by_out_pointer@Vc_service_record_data_component@@J$1?get_matchmaking_arena_season_count@1@QBAJXZ$1?get_matchmaking_arena_season_index@1@QBA_NJPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D7160",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "get_matchmaking_arena_season_index@c_service_record_data_component",
+      "symbol": "?get_matchmaking_arena_season_index@c_service_record_data_component@@QBA_NJPAJ@Z",
+      "rva": "0x849D71F8",
+      "size_bytes": 228,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Us_service_record_matchmaking_arena_season_stats@@$02@@QBAABUs_service_record_matchmaking_arena_season_stats@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Us_service_record_matchmaking_arena_season_stats@@$02@@QBAABUs_service_record_matchmaking_arena_season_stats@@J@Z",
+      "rva": "0x849D72E0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_get_scalar_property_by_return_value@Vc_service_record_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_service_record_data_component@@J$1?get_matchmaking_commendation_count@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D7368",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "get_matchmaking_commendation_count@c_service_record_data_component",
+      "symbol": "?get_matchmaking_commendation_count@c_service_record_data_component@@QBAJXZ",
+      "rva": "0x849D73B0",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_object_component_get_property_element_count@Vc_service_record_data_component",
+      "symbol": "??$cui_object_component_get_property_element_count@Vc_service_record_data_component@@$1?get_matchmaking_commendation_count@1@QBAJXZ@@YAJPBX@Z",
+      "rva": "0x849D7408",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_array_property_element_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_array_property_element_by_out_pointer@Vc_service_record_data_component@@J$1?get_matchmaking_commendation_count@1@QBAJXZ$1??$try_get_array_structure_member@Us_service_record_commendation_stat@@$1?get_matchmaking_commendation@c_service_record_data_component@@QBAPBU1@J@ZJ$0A@@1@QBA_NJPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D7438",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_array_structure_member@Us_service_record_commendation_stat",
+      "symbol": "??$try_get_array_structure_member@Us_service_record_commendation_stat@@$1?get_matchmaking_commendation@c_service_record_data_component@@QBAPBU1@J@ZJ$0A@@c_service_record_data_component@@QBA_NJPAJ@Z",
+      "rva": "0x849D74D0",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "get_matchmaking_commendation@c_service_record_data_component",
+      "symbol": "?get_matchmaking_commendation@c_service_record_data_component@@QBAPBUs_service_record_commendation_stat@@J@Z",
+      "rva": "0x849D7588",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_array_property_element_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_array_property_element_by_out_pointer@Vc_service_record_data_component@@J$1?get_matchmaking_commendation_count@1@QBAJXZ$1??$try_get_array_structure_member@Us_service_record_commendation_stat@@$1?get_matchmaking_commendation@c_service_record_data_component@@QBAPBU1@J@ZJ$03@1@QBA_NJPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D75E8",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_array_structure_member@Us_service_record_commendation_stat",
+      "symbol": "??$try_get_array_structure_member@Us_service_record_commendation_stat@@$1?get_matchmaking_commendation@c_service_record_data_component@@QBAPBU1@J@ZJ$03@c_service_record_data_component@@QBA_NJPAJ@Z",
+      "rva": "0x849D7680",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_get_scalar_property_by_return_value@Vc_service_record_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_service_record_data_component@@_N$1?get_custom_games_stats_valid@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D7738",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "get_custom_games_stats_valid@c_service_record_data_component",
+      "symbol": "?get_custom_games_stats_valid@c_service_record_data_component@@QBA_NXZ",
+      "rva": "0x849D7780",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "get_custom_games_stats@c_service_record_data_component",
+      "symbol": "?get_custom_games_stats@c_service_record_data_component@@QBAPBUs_service_record_custom_games_stats@@XZ",
+      "rva": "0x849D77B8",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component@@J$1??$try_get_structure_member@Us_service_record_custom_games_stats@@$1?get_custom_games_stats@c_service_record_data_component@@QBAPBU1@XZJ$00@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D7820",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_structure_member@Us_service_record_custom_games_stats",
+      "symbol": "??$try_get_structure_member@Us_service_record_custom_games_stats@@$1?get_custom_games_stats@c_service_record_data_component@@QBAPBU1@XZJ$00@c_service_record_data_component@@QBA_NPAJ@Z",
+      "rva": "0x849D7888",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component@@J$1??$try_get_structure_member@Us_service_record_custom_games_stats@@$1?get_custom_games_stats@c_service_record_data_component@@QBAPBU1@XZJ$04@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D7938",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_structure_member@Us_service_record_custom_games_stats",
+      "symbol": "??$try_get_structure_member@Us_service_record_custom_games_stats@@$1?get_custom_games_stats@c_service_record_data_component@@QBAPBU1@XZJ$04@c_service_record_data_component@@QBA_NPAJ@Z",
+      "rva": "0x849D79A0",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component@@J$1??$try_get_structure_member@Us_service_record_custom_games_stats@@$1?get_custom_games_stats@c_service_record_data_component@@QBAPBU1@XZJ$08@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D7A50",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_structure_member@Us_service_record_custom_games_stats",
+      "symbol": "??$try_get_structure_member@Us_service_record_custom_games_stats@@$1?get_custom_games_stats@c_service_record_data_component@@QBAPBU1@XZJ$08@c_service_record_data_component@@QBA_NPAJ@Z",
+      "rva": "0x849D7AB8",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component@@J$1??$try_get_structure_member@Us_service_record_custom_games_stats@@$1?get_custom_games_stats@c_service_record_data_component@@QBAPBU1@XZJ$0N@@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D7B68",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_structure_member@Us_service_record_custom_games_stats",
+      "symbol": "??$try_get_structure_member@Us_service_record_custom_games_stats@@$1?get_custom_games_stats@c_service_record_data_component@@QBAPBU1@XZJ$0N@@c_service_record_data_component@@QBA_NPAJ@Z",
+      "rva": "0x849D7BD0",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_get_scalar_property_by_return_value@Vc_service_record_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_service_record_data_component@@_N$1?get_legacy_stats_valid@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D7C80",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "get_legacy_stats_valid@c_service_record_data_component",
+      "symbol": "?get_legacy_stats_valid@c_service_record_data_component@@QBA_NXZ",
+      "rva": "0x849D7CC8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "get_legacy_stats@c_service_record_data_component",
+      "symbol": "?get_legacy_stats@c_service_record_data_component@@QBAPBUs_service_record_legacy_stats@@XZ",
+      "rva": "0x849D7D00",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component@@K$1??$try_get_structure_member@Us_service_record_legacy_summary_stats@@$1?get_legacy_summary_stats@c_service_record_data_component@@QBAPBU1@XZK$0A@@1@QBA_NPAK@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D7D68",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_structure_member@Us_service_record_legacy_summary_stats",
+      "symbol": "??$try_get_structure_member@Us_service_record_legacy_summary_stats@@$1?get_legacy_summary_stats@c_service_record_data_component@@QBAPBU1@XZK$0A@@c_service_record_data_component@@QBA_NPAK@Z",
+      "rva": "0x849D7DD0",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "get_legacy_summary_stats@c_service_record_data_component",
+      "symbol": "?get_legacy_summary_stats@c_service_record_data_component@@QBAPBUs_service_record_legacy_summary_stats@@XZ",
+      "rva": "0x849D7E80",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component@@K$1??$try_get_structure_member@Us_service_record_legacy_summary_stats@@$1?get_legacy_summary_stats@c_service_record_data_component@@QBAPBU1@XZK$03@1@QBA_NPAK@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D7ED8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_structure_member@Us_service_record_legacy_summary_stats",
+      "symbol": "??$try_get_structure_member@Us_service_record_legacy_summary_stats@@$1?get_legacy_summary_stats@c_service_record_data_component@@QBAPBU1@XZK$03@c_service_record_data_component@@QBA_NPAK@Z",
+      "rva": "0x849D7F40",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component@@K$1??$try_get_structure_member@Us_service_record_legacy_summary_stats@@$1?get_legacy_summary_stats@c_service_record_data_component@@QBAPBU1@XZK$07@1@QBA_NPAK@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D7FF0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_structure_member@Us_service_record_legacy_summary_stats",
+      "symbol": "??$try_get_structure_member@Us_service_record_legacy_summary_stats@@$1?get_legacy_summary_stats@c_service_record_data_component@@QBAPBU1@XZK$07@c_service_record_data_component@@QBA_NPAK@Z",
+      "rva": "0x849D8058",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component@@V?$c_enum@W4e_campaign_progress@@D$0A@$08Us_default_enum_string_resolver@@@@$1?get_legacy_halo2_campaign_progress@1@QBA_NPAV2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D8108",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "get_legacy_halo2_campaign_progress@c_service_record_data_component",
+      "symbol": "?get_legacy_halo2_campaign_progress@c_service_record_data_component@@QBA_NPAV?$c_enum@W4e_campaign_progress@@D$0A@$08Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x849D8178",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "get_legacy_halo2_stats@c_service_record_data_component",
+      "symbol": "?get_legacy_halo2_stats@c_service_record_data_component@@QBAPBUs_service_record_legacy_halo2_stats@@XZ",
+      "rva": "0x849D8238",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component@@J$1??$try_get_structure_member@Us_service_record_legacy_halo2_stats@@$1?get_legacy_halo2_stats@c_service_record_data_component@@QBAPBU1@XZJ$03@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D8290",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_structure_member@Us_service_record_legacy_halo2_stats",
+      "symbol": "??$try_get_structure_member@Us_service_record_legacy_halo2_stats@@$1?get_legacy_halo2_stats@c_service_record_data_component@@QBAPBU1@XZJ$03@c_service_record_data_component@@QBA_NPAJ@Z",
+      "rva": "0x849D82F8",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component@@J$1??$try_get_structure_member@Us_service_record_legacy_halo2_stats@@$1?get_legacy_halo2_stats@c_service_record_data_component@@QBAPBU1@XZJ$07@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D83A8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_structure_member@Us_service_record_legacy_halo2_stats",
+      "symbol": "??$try_get_structure_member@Us_service_record_legacy_halo2_stats@@$1?get_legacy_halo2_stats@c_service_record_data_component@@QBAPBU1@XZJ$07@c_service_record_data_component@@QBA_NPAJ@Z",
+      "rva": "0x849D8410",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component@@V?$c_enum@W4e_campaign_progress@@D$0A@$08Us_default_enum_string_resolver@@@@$1?get_legacy_halo3_campaign_progress@1@QBA_NPAV2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D84C0",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "get_legacy_halo3_campaign_progress@c_service_record_data_component",
+      "symbol": "?get_legacy_halo3_campaign_progress@c_service_record_data_component@@QBA_NPAV?$c_enum@W4e_campaign_progress@@D$0A@$08Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x849D8530",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "get_legacy_halo3_stats@c_service_record_data_component",
+      "symbol": "?get_legacy_halo3_stats@c_service_record_data_component@@QBAPBUs_service_record_legacy_halo3_stats@@XZ",
+      "rva": "0x849D85F0",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component@@J$1??$try_get_structure_member@Us_service_record_legacy_halo3_stats@@$1?get_legacy_halo3_stats@c_service_record_data_component@@QBAPBU1@XZJ$03@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D8648",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_structure_member@Us_service_record_legacy_halo3_stats",
+      "symbol": "??$try_get_structure_member@Us_service_record_legacy_halo3_stats@@$1?get_legacy_halo3_stats@c_service_record_data_component@@QBAPBU1@XZJ$03@c_service_record_data_component@@QBA_NPAJ@Z",
+      "rva": "0x849D86B0",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component@@J$1??$try_get_structure_member@Us_service_record_legacy_halo3_stats@@$1?get_legacy_halo3_stats@c_service_record_data_component@@QBAPBU1@XZJ$07@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D8760",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_structure_member@Us_service_record_legacy_halo3_stats",
+      "symbol": "??$try_get_structure_member@Us_service_record_legacy_halo3_stats@@$1?get_legacy_halo3_stats@c_service_record_data_component@@QBAPBU1@XZJ$07@c_service_record_data_component@@QBA_NPAJ@Z",
+      "rva": "0x849D87C8",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component@@V?$c_enum@W4e_campaign_progress@@D$0A@$08Us_default_enum_string_resolver@@@@$1?get_legacy_halo3_odst_campaign_progress@1@QBA_NPAV2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D8878",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "get_legacy_halo3_odst_campaign_progress@c_service_record_data_component",
+      "symbol": "?get_legacy_halo3_odst_campaign_progress@c_service_record_data_component@@QBA_NPAV?$c_enum@W4e_campaign_progress@@D$0A@$08Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x849D88E8",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "get_legacy_halo3_odst_stats@c_service_record_data_component",
+      "symbol": "?get_legacy_halo3_odst_stats@c_service_record_data_component@@QBAPBUs_service_record_legacy_halo3odst_stats@@XZ",
+      "rva": "0x849D89A8",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_pointer@Vc_service_record_data_component@@J$1??$try_get_structure_member@Us_service_record_legacy_halo3odst_stats@@$1?get_legacy_halo3_odst_stats@c_service_record_data_component@@QBAPBU1@XZJ$03@1@QBA_NPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D8A00",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_structure_member@Us_service_record_legacy_halo3odst_stats",
+      "symbol": "??$try_get_structure_member@Us_service_record_legacy_halo3odst_stats@@$1?get_legacy_halo3_odst_stats@c_service_record_data_component@@QBAPBU1@XZJ$03@c_service_record_data_component@@QBA_NPAJ@Z",
+      "rva": "0x849D8A68",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_get_scalar_property_by_return_value@Vc_service_record_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_service_record_data_component@@_N$1?get_top_commendations_valid@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D8B18",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "get_top_commendations_valid@c_service_record_data_component",
+      "symbol": "?get_top_commendations_valid@c_service_record_data_component@@QBA_NXZ",
+      "rva": "0x849D8B60",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_get_scalar_property_by_return_value@Vc_service_record_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_service_record_data_component@@J$1?get_top_commendation_count@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D8B70",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "get_top_commendation_count@c_service_record_data_component",
+      "symbol": "?get_top_commendation_count@c_service_record_data_component@@QBAJXZ",
+      "rva": "0x849D8BB8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "size@c_cui_static_vector",
+      "symbol": "?size@?$c_cui_static_vector@Us_service_record_commendation_stat@@$0BA@@@QBAIXZ",
+      "rva": "0x849D8BE8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_object_component_get_property_element_count@Vc_service_record_data_component",
+      "symbol": "??$cui_object_component_get_property_element_count@Vc_service_record_data_component@@$1?get_top_commendation_count@1@QBAJXZ@@YAJPBX@Z",
+      "rva": "0x849D8BF8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_array_property_element_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_array_property_element_by_out_pointer@Vc_service_record_data_component@@J$1?get_top_commendation_count@1@QBAJXZ$1??$try_get_array_structure_member@Us_service_record_commendation_stat@@$1?get_top_commendation@c_service_record_data_component@@QBAPBU1@J@ZJ$0A@@1@QBA_NJPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D8C28",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_array_structure_member@Us_service_record_commendation_stat",
+      "symbol": "??$try_get_array_structure_member@Us_service_record_commendation_stat@@$1?get_top_commendation@c_service_record_data_component@@QBAPBU1@J@ZJ$0A@@c_service_record_data_component@@QBA_NJPAJ@Z",
+      "rva": "0x849D8CC0",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "get_top_commendation@c_service_record_data_component",
+      "symbol": "?get_top_commendation@c_service_record_data_component@@QBAPBUs_service_record_commendation_stat@@J@Z",
+      "rva": "0x849D8D78",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "??A?$c_cui_static_vector@Us_service_record_commendation_stat@@$0BA@@@QBAABUs_service_record_commendation_stat@@I@Z",
+      "symbol": "??A?$c_cui_static_vector@Us_service_record_commendation_stat@@$0BA@@@QBAABUs_service_record_commendation_stat@@I@Z",
+      "rva": "0x849D8DB0",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "data@c_cui_static_vector",
+      "symbol": "?data@?$c_cui_static_vector@Us_service_record_commendation_stat@@$0BA@@@QBAPBUs_service_record_commendation_stat@@XZ",
+      "rva": "0x849D8E40",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_array_property_element_by_out_pointer@Vc_service_record_data_component",
+      "symbol": "??$cui_try_get_array_property_element_by_out_pointer@Vc_service_record_data_component@@J$1?get_top_commendation_count@1@QBAJXZ$1??$try_get_array_structure_member@Us_service_record_commendation_stat@@$1?get_top_commendation@c_service_record_data_component@@QBAPBU1@J@ZJ$03@1@QBA_NJPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D8E50",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_array_structure_member@Us_service_record_commendation_stat",
+      "symbol": "??$try_get_array_structure_member@Us_service_record_commendation_stat@@$1?get_top_commendation@c_service_record_data_component@@QBAPBU1@J@ZJ$03@c_service_record_data_component@@QBA_NJPAJ@Z",
+      "rva": "0x849D8EE8",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_component_create@Vc_service_record_matchmaking_arena_season_data_component",
+      "symbol": "??$cui_component_create@Vc_service_record_matchmaking_arena_season_data_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x849D8FA0",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_component_clone@Vc_service_record_matchmaking_arena_season_data_component",
+      "symbol": "??$cui_component_clone@Vc_service_record_matchmaking_arena_season_data_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x849D9000",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_get_scalar_property_by_return_value@Vc_service_record_matchmaking_arena_season_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_service_record_matchmaking_arena_season_data_component@@PAVc_service_record_data_component@@$1?get_service_record_data_component@1@QBAPAV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D9068",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "get_service_record_data_component@c_service_record_matchmaking_arena_season_data_component",
+      "symbol": "?get_service_record_data_component@c_service_record_matchmaking_arena_season_data_component@@QBAPAVc_service_record_data_component@@XZ",
+      "rva": "0x849D90B0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_property_value_set",
+      "symbol": "?cui_property_value_set@@YAXPAUs_cui_property_value@@PAVc_service_record_data_component@@@Z",
+      "rva": "0x849D90C0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_set_scalar_property_by_value@Vc_service_record_matchmaking_arena_season_data_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_service_record_matchmaking_arena_season_data_component@@PAVc_service_record_data_component@@$1?set_service_record_data_component@1@QAAXPAV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x849D9148",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "set_service_record_data_component@c_service_record_matchmaking_arena_season_data_component",
+      "symbol": "?set_service_record_data_component@c_service_record_matchmaking_arena_season_data_component@@QAAXPAVc_service_record_data_component@@@Z",
+      "rva": "0x849D91B0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_property_value_get",
+      "symbol": "?cui_property_value_get@@YA_NPBUs_cui_property_value@@PAPAVc_service_record_data_component@@@Z",
+      "rva": "0x849D91C8",
+      "size_bytes": 292,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_dynamic_cast@PAVc_service_record_data_component",
+      "symbol": "??$cui_dynamic_cast@PAVc_service_record_data_component@@@@YAPAVc_service_record_data_component@@PAVc_cui_component@@@Z",
+      "rva": "0x849D92F0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_get_scalar_property_by_return_value@Vc_service_record_matchmaking_arena_season_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_service_record_matchmaking_arena_season_data_component@@J$1?get_season_index@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D9318",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "get_season_index@c_service_record_matchmaking_arena_season_data_component",
+      "symbol": "?get_season_index@c_service_record_matchmaking_arena_season_data_component@@QBAJXZ",
+      "rva": "0x849D9360",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_set_scalar_property_by_value@Vc_service_record_matchmaking_arena_season_data_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_service_record_matchmaking_arena_season_data_component@@J$1?set_season_index@1@QAAXJ@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x849D9370",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "set_season_index@c_service_record_matchmaking_arena_season_data_component",
+      "symbol": "?set_season_index@c_service_record_matchmaking_arena_season_data_component@@QAAXJ@Z",
+      "rva": "0x849D93D8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_get_scalar_property_by_return_value@Vc_service_record_matchmaking_arena_season_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_service_record_matchmaking_arena_season_data_component@@J$1?get_hopper_count@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D93F0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "get_hopper_count@c_service_record_matchmaking_arena_season_data_component",
+      "symbol": "?get_hopper_count@c_service_record_matchmaking_arena_season_data_component@@QBAJXZ",
+      "rva": "0x849D9438",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "get_season_stats@c_service_record_matchmaking_arena_season_data_component",
+      "symbol": "?get_season_stats@c_service_record_matchmaking_arena_season_data_component@@ABAPBUs_service_record_matchmaking_arena_season_stats@@XZ",
+      "rva": "0x849D9490",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_object_component_get_property_element_count@Vc_service_record_matchmaking_arena_season_data_component",
+      "symbol": "??$cui_object_component_get_property_element_count@Vc_service_record_matchmaking_arena_season_data_component@@$1?get_hopper_count@1@QBAJXZ@@YAJPBX@Z",
+      "rva": "0x849D9540",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_get_array_property_element_by_return_value@Vc_service_record_matchmaking_arena_season_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_service_record_matchmaking_arena_season_data_component@@PBD$1?get_hopper_count@1@QBAJXZ$1?get_hopper_name@1@QBAPBDJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D9570",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "get_hopper_name@c_service_record_matchmaking_arena_season_data_component",
+      "symbol": "?get_hopper_name@c_service_record_matchmaking_arena_season_data_component@@QBAPBDJ@Z",
+      "rva": "0x849D95F8",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "get_hopper_stats@c_service_record_matchmaking_arena_season_data_component",
+      "symbol": "?get_hopper_stats@c_service_record_matchmaking_arena_season_data_component@@QBAPBUs_service_record_matchmaking_hopper_arena_stats@@J@Z",
+      "rva": "0x849D9658",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Us_service_record_matchmaking_hopper_arena_stats@@$07@@QBAABUs_service_record_matchmaking_hopper_arena_stats@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Us_service_record_matchmaking_hopper_arena_stats@@$07@@QBAABUs_service_record_matchmaking_hopper_arena_stats@@J@Z",
+      "rva": "0x849D96D8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_array_property_element_by_out_pointer@Vc_service_record_matchmaking_arena_season_data_component",
+      "symbol": "??$cui_try_get_array_property_element_by_out_pointer@Vc_service_record_matchmaking_arena_season_data_component@@J$1?get_hopper_count@1@QBAJXZ$1??$try_get_array_structure_member@Us_service_record_matchmaking_hopper_arena_stats@@$1?get_hopper_stats@c_service_record_matchmaking_arena_season_data_component@@QBAPBU1@J@ZJ$0CA@@1@QBA_NJPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D9760",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_array_structure_member@Us_service_record_matchmaking_hopper_arena_stats",
+      "symbol": "??$try_get_array_structure_member@Us_service_record_matchmaking_hopper_arena_stats@@$1?get_hopper_stats@c_service_record_matchmaking_arena_season_data_component@@QBAPBU1@J@ZJ$0CA@@c_service_record_matchmaking_arena_season_data_component@@QBA_NJPAJ@Z",
+      "rva": "0x849D97F8",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_array_property_element_by_out_pointer@Vc_service_record_matchmaking_arena_season_data_component",
+      "symbol": "??$cui_try_get_array_property_element_by_out_pointer@Vc_service_record_matchmaking_arena_season_data_component@@J$1?get_hopper_count@1@QBAJXZ$1??$try_get_array_structure_member@Us_service_record_matchmaking_hopper_arena_stats@@$1?get_hopper_stats@c_service_record_matchmaking_arena_season_data_component@@QBAPBU1@J@ZJ$0CE@@1@QBA_NJPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D98B0",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_array_structure_member@Us_service_record_matchmaking_hopper_arena_stats",
+      "symbol": "??$try_get_array_structure_member@Us_service_record_matchmaking_hopper_arena_stats@@$1?get_hopper_stats@c_service_record_matchmaking_arena_season_data_component@@QBAPBU1@J@ZJ$0CE@@c_service_record_matchmaking_arena_season_data_component@@QBA_NJPAJ@Z",
+      "rva": "0x849D9948",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_array_property_element_by_out_pointer@Vc_service_record_matchmaking_arena_season_data_component",
+      "symbol": "??$cui_try_get_array_property_element_by_out_pointer@Vc_service_record_matchmaking_arena_season_data_component@@J$1?get_hopper_count@1@QBAJXZ$1??$try_get_array_structure_member@Us_service_record_matchmaking_hopper_arena_stats@@$1?get_hopper_stats@c_service_record_matchmaking_arena_season_data_component@@QBAPBU1@J@ZJ$0CI@@1@QBA_NJPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D9A00",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_array_structure_member@Us_service_record_matchmaking_hopper_arena_stats",
+      "symbol": "??$try_get_array_structure_member@Us_service_record_matchmaking_hopper_arena_stats@@$1?get_hopper_stats@c_service_record_matchmaking_arena_season_data_component@@QBAPBU1@J@ZJ$0CI@@c_service_record_matchmaking_arena_season_data_component@@QBA_NJPAJ@Z",
+      "rva": "0x849D9A98",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_array_property_element_by_out_pointer@Vc_service_record_matchmaking_arena_season_data_component",
+      "symbol": "??$cui_try_get_array_property_element_by_out_pointer@Vc_service_record_matchmaking_arena_season_data_component@@J$1?get_hopper_count@1@QBAJXZ$1??$try_get_array_structure_member@Us_service_record_matchmaking_hopper_arena_stats@@$1?get_hopper_stats@c_service_record_matchmaking_arena_season_data_component@@QBAPBU1@J@ZJ$0CM@@1@QBA_NJPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D9B50",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_array_structure_member@Us_service_record_matchmaking_hopper_arena_stats",
+      "symbol": "??$try_get_array_structure_member@Us_service_record_matchmaking_hopper_arena_stats@@$1?get_hopper_stats@c_service_record_matchmaking_arena_season_data_component@@QBAPBU1@J@ZJ$0CM@@c_service_record_matchmaking_arena_season_data_component@@QBA_NJPAJ@Z",
+      "rva": "0x849D9BE8",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_array_property_element_by_out_pointer@Vc_service_record_matchmaking_arena_season_data_component",
+      "symbol": "??$cui_try_get_array_property_element_by_out_pointer@Vc_service_record_matchmaking_arena_season_data_component@@J$1?get_hopper_count@1@QBAJXZ$1??$try_get_array_structure_member@Us_service_record_matchmaking_hopper_arena_stats@@$1?get_hopper_stats@c_service_record_matchmaking_arena_season_data_component@@QBAPBU1@J@ZJ$0DA@@1@QBA_NJPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D9CA0",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_array_structure_member@Us_service_record_matchmaking_hopper_arena_stats",
+      "symbol": "??$try_get_array_structure_member@Us_service_record_matchmaking_hopper_arena_stats@@$1?get_hopper_stats@c_service_record_matchmaking_arena_season_data_component@@QBAPBU1@J@ZJ$0DA@@c_service_record_matchmaking_arena_season_data_component@@QBA_NJPAJ@Z",
+      "rva": "0x849D9D38",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_array_property_element_by_out_pointer@Vc_service_record_matchmaking_arena_season_data_component",
+      "symbol": "??$cui_try_get_array_property_element_by_out_pointer@Vc_service_record_matchmaking_arena_season_data_component@@J$1?get_hopper_count@1@QBAJXZ$1??$try_get_array_structure_member@Us_service_record_matchmaking_hopper_arena_stats@@$1?get_hopper_stats@c_service_record_matchmaking_arena_season_data_component@@QBAPBU1@J@ZJ$0DE@@1@QBA_NJPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D9DF0",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_array_structure_member@Us_service_record_matchmaking_hopper_arena_stats",
+      "symbol": "??$try_get_array_structure_member@Us_service_record_matchmaking_hopper_arena_stats@@$1?get_hopper_stats@c_service_record_matchmaking_arena_season_data_component@@QBAPBU1@J@ZJ$0DE@@c_service_record_matchmaking_arena_season_data_component@@QBA_NJPAJ@Z",
+      "rva": "0x849D9E88",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_array_property_element_by_out_pointer@Vc_service_record_matchmaking_arena_season_data_component",
+      "symbol": "??$cui_try_get_array_property_element_by_out_pointer@Vc_service_record_matchmaking_arena_season_data_component@@J$1?get_hopper_count@1@QBAJXZ$1??$try_get_array_structure_member@Us_service_record_matchmaking_hopper_arena_stats@@$1?get_hopper_stats@c_service_record_matchmaking_arena_season_data_component@@QBAPBU1@J@ZJ$0DI@@1@QBA_NJPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849D9F40",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_array_structure_member@Us_service_record_matchmaking_hopper_arena_stats",
+      "symbol": "??$try_get_array_structure_member@Us_service_record_matchmaking_hopper_arena_stats@@$1?get_hopper_stats@c_service_record_matchmaking_arena_season_data_component@@QBAPBU1@J@ZJ$0DI@@c_service_record_matchmaking_arena_season_data_component@@QBA_NJPAJ@Z",
+      "rva": "0x849D9FD8",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_array_property_element_by_out_pointer@Vc_service_record_matchmaking_arena_season_data_component",
+      "symbol": "??$cui_try_get_array_property_element_by_out_pointer@Vc_service_record_matchmaking_arena_season_data_component@@J$1?get_hopper_count@1@QBAJXZ$1??$try_get_array_structure_member@Us_service_record_matchmaking_hopper_arena_stats@@$1?get_hopper_stats@c_service_record_matchmaking_arena_season_data_component@@QBAPBU1@J@ZJ$0DM@@1@QBA_NJPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849DA090",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_array_structure_member@Us_service_record_matchmaking_hopper_arena_stats",
+      "symbol": "??$try_get_array_structure_member@Us_service_record_matchmaking_hopper_arena_stats@@$1?get_hopper_stats@c_service_record_matchmaking_arena_season_data_component@@QBAPBU1@J@ZJ$0DM@@c_service_record_matchmaking_arena_season_data_component@@QBA_NJPAJ@Z",
+      "rva": "0x849DA128",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_array_property_element_by_out_pointer@Vc_service_record_matchmaking_arena_season_data_component",
+      "symbol": "??$cui_try_get_array_property_element_by_out_pointer@Vc_service_record_matchmaking_arena_season_data_component@@J$1?get_hopper_count@1@QBAJXZ$1??$try_get_array_structure_member@Us_service_record_matchmaking_hopper_arena_stats@@$1?get_hopper_stats@c_service_record_matchmaking_arena_season_data_component@@QBAPBU1@J@ZJ$0EA@@1@QBA_NJPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849DA1E0",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_array_structure_member@Us_service_record_matchmaking_hopper_arena_stats",
+      "symbol": "??$try_get_array_structure_member@Us_service_record_matchmaking_hopper_arena_stats@@$1?get_hopper_stats@c_service_record_matchmaking_arena_season_data_component@@QBAPBU1@J@ZJ$0EA@@c_service_record_matchmaking_arena_season_data_component@@QBA_NJPAJ@Z",
+      "rva": "0x849DA278",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_array_property_element_by_out_pointer@Vc_service_record_matchmaking_arena_season_data_component",
+      "symbol": "??$cui_try_get_array_property_element_by_out_pointer@Vc_service_record_matchmaking_arena_season_data_component@@J$1?get_hopper_count@1@QBAJXZ$1??$try_get_array_structure_member@Us_service_record_matchmaking_hopper_arena_stats@@$1?get_hopper_stats@c_service_record_matchmaking_arena_season_data_component@@QBAPBU1@J@ZJ$0EE@@1@QBA_NJPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849DA330",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_array_structure_member@Us_service_record_matchmaking_hopper_arena_stats",
+      "symbol": "??$try_get_array_structure_member@Us_service_record_matchmaking_hopper_arena_stats@@$1?get_hopper_stats@c_service_record_matchmaking_arena_season_data_component@@QBAPBU1@J@ZJ$0EE@@c_service_record_matchmaking_arena_season_data_component@@QBA_NJPAJ@Z",
+      "rva": "0x849DA3C8",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_array_property_element_by_out_pointer@Vc_service_record_matchmaking_arena_season_data_component",
+      "symbol": "??$cui_try_get_array_property_element_by_out_pointer@Vc_service_record_matchmaking_arena_season_data_component@@J$1?get_hopper_count@1@QBAJXZ$1??$try_get_array_structure_member@Us_service_record_matchmaking_hopper_arena_stats@@$1?get_hopper_stats@c_service_record_matchmaking_arena_season_data_component@@QBAPBU1@J@ZJ$0EI@@1@QBA_NJPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849DA480",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_array_structure_member@Us_service_record_matchmaking_hopper_arena_stats",
+      "symbol": "??$try_get_array_structure_member@Us_service_record_matchmaking_hopper_arena_stats@@$1?get_hopper_stats@c_service_record_matchmaking_arena_season_data_component@@QBAPBU1@J@ZJ$0EI@@c_service_record_matchmaking_arena_season_data_component@@QBA_NJPAJ@Z",
+      "rva": "0x849DA518",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_array_property_element_by_out_pointer@Vc_service_record_matchmaking_arena_season_data_component",
+      "symbol": "??$cui_try_get_array_property_element_by_out_pointer@Vc_service_record_matchmaking_arena_season_data_component@@J$1?get_hopper_count@1@QBAJXZ$1??$try_get_array_structure_member@Us_service_record_matchmaking_hopper_arena_stats@@$1?get_hopper_stats@c_service_record_matchmaking_arena_season_data_component@@QBAPBU1@J@ZJ$0EM@@1@QBA_NJPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849DA5D0",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_array_structure_member@Us_service_record_matchmaking_hopper_arena_stats",
+      "symbol": "??$try_get_array_structure_member@Us_service_record_matchmaking_hopper_arena_stats@@$1?get_hopper_stats@c_service_record_matchmaking_arena_season_data_component@@QBAPBU1@J@ZJ$0EM@@c_service_record_matchmaking_arena_season_data_component@@QBA_NJPAJ@Z",
+      "rva": "0x849DA668",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_array_property_element_by_out_pointer@Vc_service_record_matchmaking_arena_season_data_component",
+      "symbol": "??$cui_try_get_array_property_element_by_out_pointer@Vc_service_record_matchmaking_arena_season_data_component@@J$1?get_hopper_count@1@QBAJXZ$1??$try_get_array_structure_member@Us_service_record_matchmaking_hopper_arena_stats@@$1?get_hopper_stats@c_service_record_matchmaking_arena_season_data_component@@QBAPBU1@J@ZJ$0FA@@1@QBA_NJPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849DA720",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_array_structure_member@Us_service_record_matchmaking_hopper_arena_stats",
+      "symbol": "??$try_get_array_structure_member@Us_service_record_matchmaking_hopper_arena_stats@@$1?get_hopper_stats@c_service_record_matchmaking_arena_season_data_component@@QBAPBU1@J@ZJ$0FA@@c_service_record_matchmaking_arena_season_data_component@@QBA_NJPAJ@Z",
+      "rva": "0x849DA7B8",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_array_property_element_by_out_pointer@Vc_service_record_matchmaking_arena_season_data_component",
+      "symbol": "??$cui_try_get_array_property_element_by_out_pointer@Vc_service_record_matchmaking_arena_season_data_component@@J$1?get_hopper_count@1@QBAJXZ$1??$try_get_array_structure_member@Us_service_record_matchmaking_hopper_arena_stats@@$1?get_hopper_stats@c_service_record_matchmaking_arena_season_data_component@@QBAPBU1@J@ZJ$0FE@@1@QBA_NJPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849DA870",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_array_structure_member@Us_service_record_matchmaking_hopper_arena_stats",
+      "symbol": "??$try_get_array_structure_member@Us_service_record_matchmaking_hopper_arena_stats@@$1?get_hopper_stats@c_service_record_matchmaking_arena_season_data_component@@QBAPBU1@J@ZJ$0FE@@c_service_record_matchmaking_arena_season_data_component@@QBA_NJPAJ@Z",
+      "rva": "0x849DA908",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_array_property_element_by_out_pointer@Vc_service_record_matchmaking_arena_season_data_component",
+      "symbol": "??$cui_try_get_array_property_element_by_out_pointer@Vc_service_record_matchmaking_arena_season_data_component@@J$1?get_hopper_count@1@QBAJXZ$1??$try_get_array_structure_member@Us_service_record_matchmaking_hopper_arena_stats@@$1?get_hopper_stats@c_service_record_matchmaking_arena_season_data_component@@QBAPBU1@J@ZJ$0FI@@1@QBA_NJPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849DA9C0",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_array_structure_member@Us_service_record_matchmaking_hopper_arena_stats",
+      "symbol": "??$try_get_array_structure_member@Us_service_record_matchmaking_hopper_arena_stats@@$1?get_hopper_stats@c_service_record_matchmaking_arena_season_data_component@@QBAPBU1@J@ZJ$0FI@@c_service_record_matchmaking_arena_season_data_component@@QBA_NJPAJ@Z",
+      "rva": "0x849DAA58",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_array_property_element_by_out_pointer@Vc_service_record_matchmaking_arena_season_data_component",
+      "symbol": "??$cui_try_get_array_property_element_by_out_pointer@Vc_service_record_matchmaking_arena_season_data_component@@J$1?get_hopper_count@1@QBAJXZ$1??$try_get_array_structure_member@Us_service_record_matchmaking_hopper_arena_stats@@$1?get_hopper_stats@c_service_record_matchmaking_arena_season_data_component@@QBAPBU1@J@ZJ$0FM@@1@QBA_NJPAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849DAB10",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_array_structure_member@Us_service_record_matchmaking_hopper_arena_stats",
+      "symbol": "??$try_get_array_structure_member@Us_service_record_matchmaking_hopper_arena_stats@@$1?get_hopper_stats@c_service_record_matchmaking_arena_season_data_component@@QBAPBU1@J@ZJ$0FM@@c_service_record_matchmaking_arena_season_data_component@@QBA_NJPAJ@Z",
+      "rva": "0x849DABA8",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_array_property_element_by_out_pointer@Vc_service_record_matchmaking_arena_season_data_component",
+      "symbol": "??$cui_try_get_array_property_element_by_out_pointer@Vc_service_record_matchmaking_arena_season_data_component@@M$1?get_hopper_count@1@QBAJXZ$1??$try_get_array_structure_member@Us_service_record_matchmaking_hopper_arena_stats@@$1?get_hopper_stats@c_service_record_matchmaking_arena_season_data_component@@QBAPBU1@J@ZM$0GA@@1@QBA_NJPAM@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849DAC60",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_array_structure_member@Us_service_record_matchmaking_hopper_arena_stats",
+      "symbol": "??$try_get_array_structure_member@Us_service_record_matchmaking_hopper_arena_stats@@$1?get_hopper_stats@c_service_record_matchmaking_arena_season_data_component@@QBAPBU1@J@ZM$0GA@@c_service_record_matchmaking_arena_season_data_component@@QBA_NJPAM@Z",
+      "rva": "0x849DACF8",
+      "size_bytes": 188,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_try_get_array_property_element_by_out_pointer@Vc_service_record_matchmaking_arena_season_data_component",
+      "symbol": "??$cui_try_get_array_property_element_by_out_pointer@Vc_service_record_matchmaking_arena_season_data_component@@M$1?get_hopper_count@1@QBAJXZ$1??$try_get_array_structure_member@Us_service_record_matchmaking_hopper_arena_stats@@$1?get_hopper_stats@c_service_record_matchmaking_arena_season_data_component@@QBAPBU1@J@ZM$0GE@@1@QBA_NJPAM@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x849DADB8",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "try_get_array_structure_member@Us_service_record_matchmaking_hopper_arena_stats",
+      "symbol": "??$try_get_array_structure_member@Us_service_record_matchmaking_hopper_arena_stats@@$1?get_hopper_stats@c_service_record_matchmaking_arena_season_data_component@@QBAPBU1@J@ZM$0GE@@c_service_record_matchmaking_arena_season_data_component@@QBA_NJPAM@Z",
+      "rva": "0x849DAE50",
+      "size_bytes": 188,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Us_service_record_campaign_difficulty_stats@@$02@@QAAAAUs_service_record_campaign_difficulty_stats@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Us_service_record_campaign_difficulty_stats@@$02@@QAAAAUs_service_record_campaign_difficulty_stats@@J@Z",
+      "rva": "0x849DAF10",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Us_service_record_firefight_difficulty_stats@@$02@@QAAAAUs_service_record_firefight_difficulty_stats@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Us_service_record_firefight_difficulty_stats@@$02@@QAAAAUs_service_record_firefight_difficulty_stats@@J@Z",
+      "rva": "0x849DAF98",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Us_service_record_matchmaking_category_stats@@$04@@QAAAAUs_service_record_matchmaking_category_stats@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Us_service_record_matchmaking_category_stats@@$04@@QAAAAUs_service_record_matchmaking_category_stats@@J@Z",
+      "rva": "0x849DB020",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Us_service_record_matchmaking_arena_season_stats@@$02@@QAAAAUs_service_record_matchmaking_arena_season_stats@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Us_service_record_matchmaking_arena_season_stats@@$02@@QAAAAUs_service_record_matchmaking_arena_season_stats@@J@Z",
+      "rva": "0x849DB0A8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Us_service_record_matchmaking_hopper_arena_stats@@$07@@QAAAAUs_service_record_matchmaking_hopper_arena_stats@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Us_service_record_matchmaking_hopper_arena_stats@@$07@@QAAAAUs_service_record_matchmaking_hopper_arena_stats@@J@Z",
+      "rva": "0x849DB130",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Us_service_record_commendation_stat@@$0BA@@@QAAAAUs_service_record_commendation_stat@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Us_service_record_commendation_stat@@$0BA@@@QAAAAUs_service_record_commendation_stat@@J@Z",
+      "rva": "0x849DB1B8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "c_cui_static_vector_ctor",
+      "symbol": "??0?$c_cui_static_vector@Us_service_record_commendation_stat@@$0DA@@@QAA@XZ",
+      "rva": "0x849DB240",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "c_cui_static_vector_dtor",
+      "symbol": "??1?$c_cui_static_vector@Us_service_record_commendation_stat@@$0DA@@@QAA@XZ",
+      "rva": "0x849DB258",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "push_back@c_cui_static_vector",
+      "symbol": "?push_back@?$c_cui_static_vector@Us_service_record_commendation_stat@@$0DA@@@QAAXABUs_service_record_commendation_stat@@@Z",
+      "rva": "0x849DB280",
+      "size_bytes": 228,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "assign@PAUs_service_record_commendation_stat",
+      "symbol": "??$assign@PAUs_service_record_commendation_stat@@@?$c_cui_static_vector@Us_service_record_commendation_stat@@$0BA@@@QAAXPAUs_service_record_commendation_stat@@0@Z",
+      "rva": "0x849DB368",
+      "size_bytes": 432,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "c_service_record_matchmaking_arena_season_data_component_ctor",
+      "symbol": "??0c_service_record_matchmaking_arena_season_data_component@@QAA@ABV0@@Z",
+      "rva": "0x849DB518",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "empty@c_cui_static_vector",
+      "symbol": "?empty@?$c_cui_static_vector@Us_service_record_commendation_stat@@$0BA@@@QBA_NXZ",
+      "rva": "0x849DB580",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "at@c_cui_static_vector",
+      "symbol": "?at@?$c_cui_static_vector@Us_service_record_commendation_stat@@$0BA@@@QAAAAUs_service_record_commendation_stat@@I@Z",
+      "rva": "0x849DB5B8",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "c_enum_ctor",
+      "symbol": "??0?$c_enum@W4e_download_status@@D$0A@$04Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x849DB648",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "full@c_cui_static_vector",
+      "symbol": "?full@?$c_cui_static_vector@Us_service_record_commendation_stat@@$0DA@@@QBA_NXZ",
+      "rva": "0x849DB658",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "get@c_cui_static_vector",
+      "symbol": "?get@?$c_cui_static_vector@Us_service_record_commendation_stat@@$0DA@@@AAAPAUs_service_record_commendation_stat@@I@Z",
+      "rva": "0x849DB690",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "data@c_cui_static_vector",
+      "symbol": "?data@?$c_cui_static_vector@Us_service_record_commendation_stat@@$0BA@@@QAAPAUs_service_record_commendation_stat@@XZ",
+      "rva": "0x849DB6C8",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cast@s_cui_dynamic_cast",
+      "symbol": "?cast@?$s_cui_dynamic_cast@PAVc_service_record_pipe_component@@@@SAPAVc_service_record_pipe_component@@PAVc_cui_component@@@Z",
+      "rva": "0x849DB6D8",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "push_back@c_cui_static_vector",
+      "symbol": "?push_back@?$c_cui_static_vector@Us_service_record_commendation_stat@@$0BA@@@QAAXABUs_service_record_commendation_stat@@@Z",
+      "rva": "0x849DB738",
+      "size_bytes": 228,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "pop_back@c_cui_static_vector",
+      "symbol": "?pop_back@?$c_cui_static_vector@Us_service_record_commendation_stat@@$0BA@@@QAAXXZ",
+      "rva": "0x849DB820",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@Us_service_record_campaign_difficulty_stats@@$02@@SA_NJ@Z",
+      "rva": "0x849DB8C8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@Us_service_record_commendation_stat@@$0BA@@@SA_NJ@Z",
+      "rva": "0x849DB908",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@Us_service_record_firefight_difficulty_stats@@$02@@SA_NJ@Z",
+      "rva": "0x849DB948",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@Us_service_record_matchmaking_category_stats@@$04@@SA_NJ@Z",
+      "rva": "0x849DB988",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@Us_service_record_matchmaking_arena_season_stats@@$02@@SA_NJ@Z",
+      "rva": "0x849DB9C8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@Us_service_record_matchmaking_hopper_arena_stats@@$07@@SA_NJ@Z",
+      "rva": "0x849DBA08",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cast@s_cui_dynamic_cast",
+      "symbol": "?cast@?$s_cui_dynamic_cast@PAVc_service_record_data_component@@@@SAPAVc_service_record_data_component@@PAVc_cui_component@@@Z",
+      "rva": "0x849DBA48",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_property_value_set@W4e_download_status",
+      "symbol": "??$cui_property_value_set@W4e_download_status@@D$0A@$04Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_download_status@@D$0A@$04Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x849DBAA8",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_property_value_set@W4e_campaign_progress",
+      "symbol": "??$cui_property_value_set@W4e_campaign_progress@@D$0A@$08Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_campaign_progress@@D$0A@$08Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x849DBB38",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_property_value_set@W4e_service_record_campaign_difficulty",
+      "symbol": "??$cui_property_value_set@W4e_service_record_campaign_difficulty@@D$0A@$02Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_service_record_campaign_difficulty@@D$0A@$02Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x849DBBC8",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_property_value_set@W4e_service_record_firefight_difficulty",
+      "symbol": "??$cui_property_value_set@W4e_service_record_firefight_difficulty@@D$0A@$02Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_service_record_firefight_difficulty@@D$0A@$02Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x849DBC58",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "clear@c_cui_static_vector",
+      "symbol": "?clear@?$c_cui_static_vector@Us_service_record_commendation_stat@@$0DA@@@QAAXXZ",
+      "rva": "0x849DBCE8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "full@c_cui_static_vector",
+      "symbol": "?full@?$c_cui_static_vector@Us_service_record_commendation_stat@@$0BA@@@QBA_NXZ",
+      "rva": "0x849DBD28",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "get@c_cui_static_vector",
+      "symbol": "?get@?$c_cui_static_vector@Us_service_record_commendation_stat@@$0BA@@@AAAPAUs_service_record_commendation_stat@@I@Z",
+      "rva": "0x849DBD60",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "??B?$c_enum_no_init@W4e_service_record_campaign_difficulty@@D$0A@$02Us_default_enum_string_resolver@@@@QBA?AW4e_service_record_campaign_difficulty@@XZ",
+      "symbol": "??B?$c_enum_no_init@W4e_service_record_campaign_difficulty@@D$0A@$02Us_default_enum_string_resolver@@@@QBA?AW4e_service_record_campaign_difficulty@@XZ",
+      "rva": "0x849DBD98",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "??B?$c_enum_no_init@W4e_service_record_firefight_difficulty@@D$0A@$02Us_default_enum_string_resolver@@@@QBA?AW4e_service_record_firefight_difficulty@@XZ",
+      "symbol": "??B?$c_enum_no_init@W4e_service_record_firefight_difficulty@@D$0A@$02Us_default_enum_string_resolver@@@@QBA?AW4e_service_record_firefight_difficulty@@XZ",
+      "rva": "0x849DBDB0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "??B?$c_enum_no_init@W4e_download_status@@D$0A@$04Us_default_enum_string_resolver@@@@QBA?AW4e_download_status@@XZ",
+      "symbol": "??B?$c_enum_no_init@W4e_download_status@@D$0A@$04Us_default_enum_string_resolver@@@@QBA?AW4e_download_status@@XZ",
+      "rva": "0x849DBDC8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "pop_back@c_cui_static_vector",
+      "symbol": "?pop_back@?$c_cui_static_vector@Us_service_record_commendation_stat@@$0DA@@@QAAXXZ",
+      "rva": "0x849DBDE0",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "time",
+      "symbol": "time",
+      "rva": "0x849DBE88",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_property_value_get",
+      "symbol": "?cui_property_value_get@@YA_NPBUs_cui_property_value@@PAJ@Z",
+      "rva": "0x849DBEB0",
+      "size_bytes": 288,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_property_value_set",
+      "symbol": "?cui_property_value_set@@YAXPAUs_cui_property_value@@J@Z",
+      "rva": "0x849DBFD0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_property_value_set",
+      "symbol": "?cui_property_value_set@@YAXPAUs_cui_property_value@@K@Z",
+      "rva": "0x849DC058",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_property_value_get",
+      "symbol": "?cui_property_value_get@@YA_NPBUs_cui_property_value@@PA_K@Z",
+      "rva": "0x849DC0E0",
+      "size_bytes": 288,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_property_value_set",
+      "symbol": "?cui_property_value_set@@YAXPAUs_cui_property_value@@_K@Z",
+      "rva": "0x849DC200",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_property_value_set",
+      "symbol": "?cui_property_value_set@@YAXPAUs_cui_property_value@@PB_W@Z",
+      "rva": "0x849DC288",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_property_value_set",
+      "symbol": "?cui_property_value_set@@YAXPAUs_cui_property_value@@PBD@Z",
+      "rva": "0x849DC310",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_property_value_set",
+      "symbol": "?cui_property_value_set@@YAXPAUs_cui_property_value@@PBUs_player_configuration@@@Z",
+      "rva": "0x849DC398",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "get@c_cui_class_component_description",
+      "symbol": "?get@?$c_cui_class_component_description@Vc_screen_pipe_component@@@@SAPBUs_cui_component_description@@XZ",
+      "rva": "0x849DC420",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_component_create@Vc_service_record_pipe_component",
+      "symbol": "??$cui_component_create@Vc_service_record_pipe_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x849DC430",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_component_clone@Vc_service_record_pipe_component",
+      "symbol": "??$cui_component_clone@Vc_service_record_pipe_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x849DC490",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "c_service_record_pipe_component_ctor",
+      "symbol": "??0c_service_record_pipe_component@@QAA@ABV0@@Z",
+      "rva": "0x849DC4F8",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "c_screen_pipe_component_ctor",
+      "symbol": "??0c_screen_pipe_component@@QAA@ABV0@@Z",
+      "rva": "0x849DC540",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "merged_849DC5B8",
+      "symbol": "merged_849DC5B8",
+      "rva": "0x849DC5B8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "c_cui_screen_pipe_endpoint_ctor",
+      "symbol": "??0c_cui_screen_pipe_endpoint@@QAA@ABV0@@Z",
+      "rva": "0x849DC600",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "get_instance@c_cui_class_property_table",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_screen_pipe_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x849DC640",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "get@c_cui_class_component_description",
+      "symbol": "?get@?$c_cui_class_component_description@Vc_screen_pipe_client_component@@@@SAPBUs_cui_component_description@@XZ",
+      "rva": "0x849DC650",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_component_create@Vc_service_record_pipe_writer_component",
+      "symbol": "??$cui_component_create@Vc_service_record_pipe_writer_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x849DC660",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_component_clone@Vc_service_record_pipe_writer_component",
+      "symbol": "??$cui_component_clone@Vc_service_record_pipe_writer_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x849DC6C0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "c_service_record_pipe_writer_component_ctor",
+      "symbol": "??0c_service_record_pipe_writer_component@@QAA@ABV0@@Z",
+      "rva": "0x849DC728",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "c_service_record_pipe_client_component_ctor",
+      "symbol": "??0c_service_record_pipe_client_component@@QAA@ABV0@@Z",
+      "rva": "0x849DC770",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "c_screen_pipe_client_component_ctor",
+      "symbol": "??0c_screen_pipe_client_component@@QAA@ABV0@@Z",
+      "rva": "0x849DC7B8",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "merged_849DC810",
+      "symbol": "merged_849DC810",
+      "rva": "0x849DC810",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "get_instance@c_cui_class_property_table",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_screen_pipe_client_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x849DC858",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_component_create@Vc_service_record_data_component",
+      "symbol": "??$cui_component_create@Vc_service_record_data_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x849DC868",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "cui_component_clone@Vc_service_record_data_component",
+      "symbol": "??$cui_component_clone@Vc_service_record_data_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x849DC8C8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "c_service_record_data_component_ctor",
+      "symbol": "??0c_service_record_data_component@@QAA@ABV0@@Z",
+      "rva": "0x849DC930",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "c_cui_static_vector_ctor",
+      "symbol": "??0?$c_cui_static_vector@Us_service_record_commendation_stat@@$0BA@@@QAA@ABV0@@Z",
+      "rva": "0x849DC9E8",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "begin@c_cui_static_vector",
+      "symbol": "?begin@?$c_cui_static_vector@Us_service_record_commendation_stat@@$0BA@@@QBAPBUs_service_record_commendation_stat@@XZ",
+      "rva": "0x849DCA60",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "end@c_cui_static_vector",
+      "symbol": "?end@?$c_cui_static_vector@Us_service_record_commendation_stat@@$0BA@@@QBAPBUs_service_record_commendation_stat@@XZ",
+      "rva": "0x849DCA88",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x85046DC8",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x85046E68",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x85046E98",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x85047078",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x85047090",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x85047410",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x85047540",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x85047558",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x850475C8",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "??__E?g_instance@?$c_cui_class_component_description@Vc_service_record_pipe_component@@@@0Us_cui_component_description@@B@@YAXXZ",
+      "symbol": "??__E?g_instance@?$c_cui_class_component_description@Vc_service_record_pipe_component@@@@0Us_cui_component_description@@B@@YAXXZ",
+      "rva": "0x85047690",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "??__E?g_instance@?$c_cui_class_property_table@Vc_service_record_pipe_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_service_record_pipe_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x85047718",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "??__E?g_instance@?$c_cui_class_component_description@Vc_service_record_pipe_writer_component@@@@0Us_cui_component_description@@B@@YAXXZ",
+      "symbol": "??__E?g_instance@?$c_cui_class_component_description@Vc_service_record_pipe_writer_component@@@@0Us_cui_component_description@@B@@YAXXZ",
+      "rva": "0x85047750",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "??__E?g_instance@?$c_cui_class_property_table@Vc_service_record_pipe_writer_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_service_record_pipe_writer_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x850477D8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "??__E?g_instance@?$c_cui_class_component_description@Vc_service_record_data_component@@@@0Us_cui_component_description@@B@@YAXXZ",
+      "symbol": "??__E?g_instance@?$c_cui_class_component_description@Vc_service_record_data_component@@@@0Us_cui_component_description@@B@@YAXXZ",
+      "rva": "0x85047820",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "__Eg_download_status_enum_table",
+      "symbol": "??__Eg_download_status_enum_table@@YAXXZ",
+      "rva": "0x850478A8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "__Eg_service_record_campaign_difficulty_enum_table",
+      "symbol": "??__Eg_service_record_campaign_difficulty_enum_table@@YAXXZ",
+      "rva": "0x850478E8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "__Eg_service_record_firefight_difficulty_enum_table",
+      "symbol": "??__Eg_service_record_firefight_difficulty_enum_table@@YAXXZ",
+      "rva": "0x85047928",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "??__E?g_instance@?$c_cui_class_property_table@Vc_service_record_data_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_service_record_data_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x85047968",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "??__E?g_instance@?$c_cui_class_property_table@Vc_service_record_matchmaking_arena_season_data_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_service_record_matchmaking_arena_season_data_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x850479B0",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "__Fg_download_status_enum_table",
+      "symbol": "??__Fg_download_status_enum_table@@YAXXZ",
+      "rva": "0x85181768",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "__Fg_service_record_campaign_difficulty_enum_table",
+      "symbol": "??__Fg_service_record_campaign_difficulty_enum_table@@YAXXZ",
+      "rva": "0x85181790",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    },
+    {
+      "name": "__Fg_service_record_firefight_difficulty_enum_table",
+      "symbol": "??__Fg_service_record_firefight_difficulty_enum_table@@YAXXZ",
+      "rva": "0x851817B8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp"
+    }
+  ]
+}

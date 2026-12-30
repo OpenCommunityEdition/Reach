@@ -111,6 +111,7 @@ public:
     void create_default(e_map_id map_id);
     void unregister_all_objects(void);
     void reregister_all_objects(void);
+    void recover_from_promotion_to_simulation_authority(void);
     s_variant_object_datum const * get_variant_object_datum(long variant_object_index) const;
     bool get_built_in(void) const;
     char const * get_megalo_label_string(long label_index) const;

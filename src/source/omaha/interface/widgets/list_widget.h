@@ -60,6 +60,7 @@ public:
     bool get_manual_mode(void) const;
     bool is_vertical(void) const;
     c_enum<e_input_mode, unsigned char, _input_mode_default, k_input_mode_count> get_alternate_input_mode(void) const;
+    void test_activate_selected_item(c_cui_update_context * update_context, c_enum<e_controller_index, short, -1, 255> controller_index);
 
 protected:
     virtual bool do_initialize_mode(e_cui_component_mode mode);
@@ -135,6 +136,8 @@ protected:
 /* ---------- globals */
 
 /* ---------- public code */
+
+inline void c_list_widget::set_selected_item_index(long index) { m_selected_item_index = index; }
 
 #endif // __LIST_WIDGET_H__
 

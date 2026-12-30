@@ -1,0 +1,413 @@
+{
+  "cluster": "player_cookie_purchase_definitions",
+  "description": "source/omaha/game/player_rewards/player_cookie_purchase_definitions.cpp (57 functions, 7,916B .text)",
+  "tus": [
+    "src/source/omaha/game/player_rewards/player_cookie_purchase_definitions.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/game/player_rewards/player_cookie_purchase_definitions.h",
+    "src/source/omaha/game/player_rewards/player_cookie_purchases.h",
+    "src/source/omaha/interface/user_interface.h"
+  ],
+  "functions": [
+    {
+      "name": "cookie_purchase_get_top_level_item_count_in_category",
+      "symbol": "?cookie_purchase_get_top_level_item_count_in_category@@YAJV?$c_enum@W4e_purchase_category@@D$0?0$0N@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x83397AC8",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookie_purchase_definitions.cpp"
+    },
+    {
+      "name": "cookie_purchase_get_top_level_item_handle",
+      "symbol": "?cookie_purchase_get_top_level_item_handle@@YA?AUs_purchasable_item_handle@@V?$c_enum@W4e_purchase_category@@D$0?0$0N@Us_default_enum_string_resolver@@@@J@Z",
+      "rva": "0x83397BB0",
+      "size_bytes": 320,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookie_purchase_definitions.cpp"
+    },
+    {
+      "name": "s_purchasable_item_handle_ctor",
+      "symbol": "??0s_purchasable_item_handle@@QAA@XZ",
+      "rva": "0x83397CF0",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookie_purchase_definitions.cpp"
+    },
+    {
+      "name": "cookie_purchase_get_family_count_in_category",
+      "symbol": "?cookie_purchase_get_family_count_in_category@@YAJV?$c_enum@W4e_purchase_category@@D$0?0$0N@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x83397D28",
+      "size_bytes": 244,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookie_purchase_definitions.cpp"
+    },
+    {
+      "name": "cookie_purchase_get_family_handle",
+      "symbol": "?cookie_purchase_get_family_handle@@YA?AUs_purchasable_family_handle@@V?$c_enum@W4e_purchase_category@@D$0?0$0N@Us_default_enum_string_resolver@@@@J@Z",
+      "rva": "0x83397E20",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookie_purchase_definitions.cpp"
+    },
+    {
+      "name": "s_purchasable_family_handle_ctor",
+      "symbol": "??0s_purchasable_family_handle@@QAA@XZ",
+      "rva": "0x83397F88",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookie_purchase_definitions.cpp"
+    },
+    {
+      "name": "cookie_purchase_get_family_item_handle",
+      "symbol": "?cookie_purchase_get_family_item_handle@@YA?AUs_purchasable_item_handle@@Us_purchasable_family_handle@@J@Z",
+      "rva": "0x83397FC0",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookie_purchase_definitions.cpp"
+    },
+    {
+      "name": "cookie_purchase_get_global_item_count",
+      "symbol": "?cookie_purchase_get_global_item_count@@YAJXZ",
+      "rva": "0x83398060",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookie_purchase_definitions.cpp"
+    },
+    {
+      "name": "cookie_purchase_global_item_get_definition",
+      "symbol": "?cookie_purchase_global_item_get_definition@@YAPBUs_cookie_purchase_definition@@J@Z",
+      "rva": "0x833980A8",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookie_purchase_definitions.cpp"
+    },
+    {
+      "name": "cookie_purchase_family_get_definition",
+      "symbol": "?cookie_purchase_family_get_definition@@YAPBUs_cookie_purchase_family_definition@@Us_purchasable_family_handle@@@Z",
+      "rva": "0x833980F0",
+      "size_bytes": 324,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookie_purchase_definitions.cpp"
+    },
+    {
+      "name": "cookie_purchase_get_family_item_count",
+      "symbol": "?cookie_purchase_get_family_item_count@@YAJUs_purchasable_family_handle@@@Z",
+      "rva": "0x83398238",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookie_purchase_definitions.cpp"
+    },
+    {
+      "name": "cookie_purchase_item_get_definition",
+      "symbol": "?cookie_purchase_item_get_definition@@YAPBUs_cookie_purchase_definition@@Us_purchasable_item_handle@@@Z",
+      "rva": "0x83398288",
+      "size_bytes": 652,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookie_purchase_definitions.cpp"
+    },
+    {
+      "name": "cookie_purchase_item_get_absolute_index",
+      "symbol": "?cookie_purchase_item_get_absolute_index@@YAJUs_purchasable_item_handle@@@Z",
+      "rva": "0x83398518",
+      "size_bytes": 392,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookie_purchase_definitions.cpp"
+    },
+    {
+      "name": "cookie_purchase_definition_generate_checksum",
+      "symbol": "?cookie_purchase_definition_generate_checksum@@YAKXZ",
+      "rva": "0x833986A0",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookie_purchase_definitions.cpp"
+    },
+    {
+      "name": "cookie_purchase_get_string_id_for_purchase_category",
+      "symbol": "?cookie_purchase_get_string_id_for_purchase_category@@YAJW4e_purchase_category@@@Z",
+      "rva": "0x83398790",
+      "size_bytes": 320,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookie_purchase_definitions.cpp"
+    },
+    {
+      "name": "cookie_purchase_item_unlocked_by_dlc",
+      "symbol": "?cookie_purchase_item_unlocked_by_dlc@@YA_NKJ@Z",
+      "rva": "0x833988D0",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookie_purchase_definitions.cpp"
+    },
+    {
+      "name": "cookie_purchase_item_can_be_unlocked_by_dlc",
+      "symbol": "?cookie_purchase_item_can_be_unlocked_by_dlc@@YA_NJ@Z",
+      "rva": "0x83398930",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookie_purchase_definitions.cpp"
+    },
+    {
+      "name": "cookie_purchase_item_unlocked_by_waypoint",
+      "symbol": "?cookie_purchase_item_unlocked_by_waypoint@@YA_NKJ@Z",
+      "rva": "0x83398988",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookie_purchase_definitions.cpp"
+    },
+    {
+      "name": "8s_purchasable_item_handle",
+      "symbol": "??8s_purchasable_item_handle@@QBA_NABU0@@Z",
+      "rva": "0x833989E8",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookie_purchase_definitions.cpp"
+    },
+    {
+      "name": "is_valid@s_purchasable_item_handle",
+      "symbol": "?is_valid@s_purchasable_item_handle@@QAA_NXZ",
+      "rva": "0x83398A80",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookie_purchase_definitions.cpp"
+    },
+    {
+      "name": "set_invalid@s_purchasable_item_handle",
+      "symbol": "?set_invalid@s_purchasable_item_handle@@QAAXXZ",
+      "rva": "0x83398B20",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookie_purchase_definitions.cpp"
+    },
+    {
+      "name": "8s_purchasable_family_handle",
+      "symbol": "??8s_purchasable_family_handle@@QBA_NABU0@@Z",
+      "rva": "0x83398B70",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookie_purchase_definitions.cpp"
+    },
+    {
+      "name": "is_valid@s_purchasable_family_handle",
+      "symbol": "?is_valid@s_purchasable_family_handle@@QAA_NXZ",
+      "rva": "0x83398BF0",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookie_purchase_definitions.cpp"
+    },
+    {
+      "name": "set_invalid@s_purchasable_family_handle",
+      "symbol": "?set_invalid@s_purchasable_family_handle@@QAAXXZ",
+      "rva": "0x83398C68",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookie_purchase_definitions.cpp"
+    },
+    {
+      "name": "cookie_purchase_globals_try_and_get",
+      "symbol": "?cookie_purchase_globals_try_and_get@@YAPBUs_cookie_purchase_globals_definition@@XZ",
+      "rva": "0x83398CB0",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookie_purchase_definitions.cpp"
+    },
+    {
+      "name": "find_unnamed_family_index",
+      "symbol": "?find_unnamed_family_index@@YAJV?$c_enum@W4e_purchase_category@@D$0?0$0N@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x83398D50",
+      "size_bytes": 392,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookie_purchase_definitions.cpp"
+    },
+    {
+      "name": "find_unnamed_family",
+      "symbol": "?find_unnamed_family@@YA?AUs_purchasable_family_handle@@V?$c_enum@W4e_purchase_category@@D$0?0$0N@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x83398ED8",
+      "size_bytes": 296,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookie_purchase_definitions.cpp"
+    },
+    {
+      "name": "build_family_handle",
+      "symbol": "?build_family_handle@@YA?AUs_purchasable_family_handle@@V?$c_enum@W4e_purchase_category@@D$0?0$0N@Us_default_enum_string_resolver@@@@J@Z",
+      "rva": "0x83399000",
+      "size_bytes": 236,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookie_purchase_definitions.cpp"
+    },
+    {
+      "name": "build_family_handle_from_item_handle",
+      "symbol": "?build_family_handle_from_item_handle@@YA?AUs_purchasable_family_handle@@Us_purchasable_item_handle@@@Z",
+      "rva": "0x833990F0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookie_purchase_definitions.cpp"
+    },
+    {
+      "name": "cookie_purchase_get_family_count_in_category_internal",
+      "symbol": "?cookie_purchase_get_family_count_in_category_internal@@YAJV?$c_enum@W4e_purchase_category@@D$0?0$0N@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x83399128",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookie_purchase_definitions.cpp"
+    },
+    {
+      "name": "is_external_unlockable_item_unlocked",
+      "symbol": "?is_external_unlockable_item_unlocked@@YA_NPBUs_tag_block@@KJ@Z",
+      "rva": "0x83399258",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookie_purchase_definitions.cpp"
+    },
+    {
+      "name": "is_item_externally_unlockable",
+      "symbol": "?is_item_externally_unlockable@@YA_NPBUs_tag_block@@J@Z",
+      "rva": "0x83399360",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookie_purchase_definitions.cpp"
+    },
+    {
+      "name": "cookie_purchase_globals_postprocess",
+      "symbol": "?cookie_purchase_globals_postprocess@@YA_NJ_N@Z",
+      "rva": "0x83399448",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookie_purchase_definitions.cpp"
+    },
+    {
+      "name": "c_enum_ctor",
+      "symbol": "??0?$c_enum@W4e_purchase_category@@D$0?0$0N@Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x833994F8",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookie_purchase_definitions.cpp"
+    },
+    {
+      "name": "c_enum_ctor",
+      "symbol": "??0?$c_enum@W4e_purchase_category@@D$0?0$0N@Us_default_enum_string_resolver@@@@QAA@W4e_purchase_category@@@Z",
+      "rva": "0x83399508",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookie_purchase_definitions.cpp"
+    },
+    {
+      "name": "??B?$c_enum_no_init@W4e_purchase_category@@D$0?0$0N@Us_default_enum_string_resolver@@@@QBA?AW4e_purchase_category@@XZ",
+      "symbol": "??B?$c_enum_no_init@W4e_purchase_category@@D$0?0$0N@Us_default_enum_string_resolver@@@@QBA?AW4e_purchase_category@@XZ",
+      "rva": "0x83399528",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookie_purchase_definitions.cpp"
+    },
+    {
+      "name": "??8?$c_enum_no_init@W4e_purchase_category@@D$0?0$0N@Us_default_enum_string_resolver@@@@QBA_NW4e_purchase_category@@@Z",
+      "symbol": "??8?$c_enum_no_init@W4e_purchase_category@@D$0?0$0N@Us_default_enum_string_resolver@@@@QBA_NW4e_purchase_category@@@Z",
+      "rva": "0x83399540",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookie_purchase_definitions.cpp"
+    },
+    {
+      "name": "in_range@c_enum_no_init",
+      "symbol": "?in_range@?$c_enum_no_init@W4e_purchase_category@@D$0?0$0N@Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x83399570",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookie_purchase_definitions.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84FBD730",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookie_purchase_definitions.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84FBD760",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookie_purchase_definitions.cpp"
+    },
+    {
+      "name": "__Epurchase_definition_reference_struct_vtable_shim",
+      "symbol": "??__Epurchase_definition_reference_struct_vtable_shim@@YAXXZ",
+      "rva": "0x84FBD7A0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookie_purchase_definitions.cpp"
+    },
+    {
+      "name": "__Epurchase_prerequisite_grade_definition_block_struct_definition_vtable_shim",
+      "symbol": "??__Epurchase_prerequisite_grade_definition_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84FBD7D8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookie_purchase_definitions.cpp"
+    },
+    {
+      "name": "__Epurchase_prerequisite_purchased_item_definition_block_struct_definition_vtable_shim",
+      "symbol": "??__Epurchase_prerequisite_purchased_item_definition_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84FBD810",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookie_purchase_definitions.cpp"
+    },
+    {
+      "name": "__Epurchase_prerequisites_unlockable_definition_block_struct_definition_vtable_shim",
+      "symbol": "??__Epurchase_prerequisites_unlockable_definition_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84FBD848",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookie_purchase_definitions.cpp"
+    },
+    {
+      "name": "__Epurchase_prerequisites_definition_block_vtable_shim",
+      "symbol": "??__Epurchase_prerequisites_definition_block_vtable_shim@@YAXXZ",
+      "rva": "0x84FBD880",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookie_purchase_definitions.cpp"
+    },
+    {
+      "name": "__Epurchase_player_appearance_effect_model_permutation_block_struct_definition_vtable_shim",
+      "symbol": "??__Epurchase_player_appearance_effect_model_permutation_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84FBD8B8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookie_purchase_definitions.cpp"
+    },
+    {
+      "name": "__Epurchase_player_appearance_effect_non_model_permutation_block_struct_definition_vtable_shim",
+      "symbol": "??__Epurchase_player_appearance_effect_non_model_permutation_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84FBD8F0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookie_purchase_definitions.cpp"
+    },
+    {
+      "name": "__Epurchase_player_appearance_effect_visor_tint_block_struct_definition_vtable_shim",
+      "symbol": "??__Epurchase_player_appearance_effect_visor_tint_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84FBD928",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookie_purchase_definitions.cpp"
+    },
+    {
+      "name": "__Epurchase_player_appearance_effect_emblem_index_block_struct_definition_vtable_shim",
+      "symbol": "??__Epurchase_player_appearance_effect_emblem_index_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84FBD960",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookie_purchase_definitions.cpp"
+    },
+    {
+      "name": "__Epurchase_player_appearance_effect_voice_block_struct_definition_vtable_shim",
+      "symbol": "??__Epurchase_player_appearance_effect_voice_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84FBD998",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookie_purchase_definitions.cpp"
+    },
+    {
+      "name": "__Epurchase_player_appearance_struct_vtable_shim",
+      "symbol": "??__Epurchase_player_appearance_struct_vtable_shim@@YAXXZ",
+      "rva": "0x84FBD9D0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookie_purchase_definitions.cpp"
+    },
+    {
+      "name": "__Ecookie_purchase_definition_block_struct_definition_vtable_shim",
+      "symbol": "??__Ecookie_purchase_definition_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84FBDA08",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookie_purchase_definitions.cpp"
+    },
+    {
+      "name": "__Ecookie_purchase_definition_reference_block_struct_definition_vtable_shim",
+      "symbol": "??__Ecookie_purchase_definition_reference_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84FBDA40",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookie_purchase_definitions.cpp"
+    },
+    {
+      "name": "__Ecookie_purchase_family_definition_block_struct_definition_vtable_shim",
+      "symbol": "??__Ecookie_purchase_family_definition_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84FBDA78",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookie_purchase_definitions.cpp"
+    },
+    {
+      "name": "__Ecookie_purchase_external_unlockable_block_definition_struct_definition_vtable_shim",
+      "symbol": "??__Ecookie_purchase_external_unlockable_block_definition_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84FBDAB0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookie_purchase_definitions.cpp"
+    },
+    {
+      "name": "__Ecookie_purchase_globals_struct_definition_vtable_shim",
+      "symbol": "??__Ecookie_purchase_globals_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84FBDAE8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookie_purchase_definitions.cpp"
+    },
+    {
+      "name": "__Elegacy_cookie_purchase_globals_vtable_shim",
+      "symbol": "??__Elegacy_cookie_purchase_globals_vtable_shim@@YAXXZ",
+      "rva": "0x84FBDB20",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookie_purchase_definitions.cpp"
+    }
+  ]
+}

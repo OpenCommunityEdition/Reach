@@ -13,6 +13,9 @@
 #include "omaha\interface\cui\properties\cui_string_id_property.h"
 #include "omaha\math\color_math.h"
 
+#include "omaha\interface\cui\cui_component_description.h"
+#include "omaha\interface\cui\cui_screen_pipe.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -25,11 +28,26 @@ class c_exit_experience_pipe :
 public:
     enum e_state
     {
+        _state_none = 0,
+        _state_game_complete = 1,
+        _state_time_spent = 2,
+        _state_winning = 3,
+        _state_hopper = 4,
+        _state_invasion = 5,
+        _state_commendation = 6,
+        _state_unused_7 = 7,
+        _state_challenge = 8,
+        _state_achievement = 9,
+        _state_jackpot = 10,
+        _state_heat = 11,
+        _state_summary = 12,
+        _state_sub_rank_up = 13,
+        _state_rank_up = 14,
+        _state_complete = 15,
         k_state_count = 16,
     };
 
     c_exit_experience_pipe(void);
-    virtual ~c_exit_experience_pipe(void);
 
     void update(c_cui_update_context * update_context);
     unsigned long get_last_update_time(void);
@@ -195,11 +213,20 @@ public:
     }
 
 private:
+    void clear_items(void);
+    void add_item(
+        long title_string_id,
+        long cookie_amount,
+        c_enum<e_state, unsigned char, _state_none, k_state_count, s_default_enum_string_resolver> state,
+        s_tag_reference const & sound);
+    void add_commendation(long name, long previous_progress, long current_progress);
+    void add_challenge(long name, long cookie_reward);
+
     struct s_item
     {
         long name;
         long value;
-        c_enum<e_state, unsigned char, static_cast<unsigned char>(0), k_state_count> bonus_type;
+        e_state bonus_type;
         s_tag_reference sound_reference;
     };
 
@@ -238,7 +265,11 @@ private:
     long m_cookies_new_value;
     long m_credits_previous_value;
     long m_credits_new_value;
+    union
+    {
+        long m_is_matchmade_game;
     unsigned long m_last_update_time;
+    };
     e_controller_index m_driving_controller_index;
     bool m_test_mode;
     bool m_skip_animation;
@@ -250,7 +281,11 @@ private:
     long m_went_to_next_item_event_name;
     long m_rank_increased_event_name;
     long m_subrank_increased_event_name;
+    union
+    {
+        unsigned long m_last_update_milliseconds;
     long m_challenge_completed_event_name;
+    };
     s_player_configuration m_player_configuration;
     argb_color m_player_primary_model_tint_color;
     argb_color m_player_secondary_model_tint_color;
@@ -264,7 +299,6 @@ class c_exit_experience_pipe_component :
 public:
     c_exit_experience_pipe_component(void);
     c_exit_experience_pipe_component(c_exit_experience_pipe_component const & other);
-    virtual ~c_exit_experience_pipe_component(void);
 
     c_exit_experience_pipe * get_pipe(void) const;
 

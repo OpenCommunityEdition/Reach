@@ -1,0 +1,492 @@
+{
+  "cluster": "chud_motion_sensor",
+  "description": "source/omaha/interface/chud/chud_motion_sensor.cpp (67 functions, 15,148B .text)",
+  "tus": [
+    "src/source/omaha/interface/chud/chud_motion_sensor.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/ai/ai_creatures.h",
+    "src/source/omaha/creatures/creature_definitions.h",
+    "src/source/omaha/game/game_allegiance.h",
+    "src/source/omaha/game/game_player_globals.h",
+    "src/source/omaha/game/players.h",
+    "src/source/omaha/interface/chud/chud_equipment_effects.h",
+    "src/source/omaha/interface/chud/chud_globals_definitions.h",
+    "src/source/omaha/interface/chud/chud_motion_sensor.h",
+    "src/source/omaha/interface/chud/chud_navpoints.h",
+    "src/source/omaha/items/equipment.h",
+    "src/source/omaha/units/unit_definitions.h",
+    "src/source/omaha/units/units.h"
+  ],
+  "functions": [
+    {
+      "name": "c_chud_motion_sensor_ctor",
+      "symbol": "??0c_chud_motion_sensor@@QAA@XZ",
+      "rva": "0x84A06A38",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/interface/chud/chud_motion_sensor.cpp"
+    },
+    {
+      "name": "s_motion_sensor_history_ctor",
+      "symbol": "??0s_motion_sensor_history@c_chud_motion_sensor@@QAA@XZ",
+      "rva": "0x84A06AC0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/chud/chud_motion_sensor.cpp"
+    },
+    {
+      "name": "s_motion_sensor_blip_ctor",
+      "symbol": "??0s_motion_sensor_blip@c_chud_motion_sensor@@QAA@XZ",
+      "rva": "0x84A06B00",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/chud/chud_motion_sensor.cpp"
+    },
+    {
+      "name": "s_motion_sensor_scripted_ping_ctor",
+      "symbol": "??0s_motion_sensor_scripted_ping@c_chud_motion_sensor@@QAA@XZ",
+      "rva": "0x84A06B48",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/chud/chud_motion_sensor.cpp"
+    },
+    {
+      "name": "initialize@c_chud_motion_sensor",
+      "symbol": "?initialize@c_chud_motion_sensor@@QAAXW4e_output_user_index@@@Z",
+      "rva": "0x84A06B90",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/interface/chud/chud_motion_sensor.cpp"
+    },
+    {
+      "name": "reset@c_chud_motion_sensor",
+      "symbol": "?reset@c_chud_motion_sensor@@QAAXXZ",
+      "rva": "0x84A06BD8",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/interface/chud/chud_motion_sensor.cpp"
+    },
+    {
+      "name": "enemies_nearby@c_chud_motion_sensor",
+      "symbol": "?enemies_nearby@c_chud_motion_sensor@@QAA_NXZ",
+      "rva": "0x84A06C28",
+      "size_bytes": 392,
+      "tu_file": "src/source/omaha/interface/chud/chud_motion_sensor.cpp"
+    },
+    {
+      "name": "slow_moving_boardable_enemy_vehicles_nearby@c_chud_motion_sensor",
+      "symbol": "?slow_moving_boardable_enemy_vehicles_nearby@c_chud_motion_sensor@@QAA_NXZ",
+      "rva": "0x84A06DB0",
+      "size_bytes": 696,
+      "tu_file": "src/source/omaha/interface/chud/chud_motion_sensor.cpp"
+    },
+    {
+      "name": "should_use_3d_motion_tracker@c_chud_motion_sensor",
+      "symbol": "?should_use_3d_motion_tracker@c_chud_motion_sensor@@SA_NW4e_output_user_index@@@Z",
+      "rva": "0x84A07068",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/interface/chud/chud_motion_sensor.cpp"
+    },
+    {
+      "name": "relative_to_player_camera_space@c_chud_motion_sensor",
+      "symbol": "?relative_to_player_camera_space@c_chud_motion_sensor@@SA_NW4e_output_user_index@@@Z",
+      "rva": "0x84A070A0",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/chud/chud_motion_sensor.cpp"
+    },
+    {
+      "name": "get_sensor_origin@c_chud_motion_sensor",
+      "symbol": "?get_sensor_origin@c_chud_motion_sensor@@AAA_NPATreal_point3d@@@Z",
+      "rva": "0x84A07130",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/interface/chud/chud_motion_sensor.cpp"
+    },
+    {
+      "name": "invalidate_tracked_entity@c_chud_motion_sensor",
+      "symbol": "?invalidate_tracked_entity@c_chud_motion_sensor@@AAAXJ@Z",
+      "rva": "0x84A071B0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/chud/chud_motion_sensor.cpp"
+    },
+    {
+      "name": "invalidate@c_chud_motion_sensor",
+      "symbol": "?invalidate@c_chud_motion_sensor@@QAAXXZ",
+      "rva": "0x84A071D0",
+      "size_bytes": 284,
+      "tu_file": "src/source/omaha/interface/chud/chud_motion_sensor.cpp"
+    },
+    {
+      "name": "object_get_position@c_chud_motion_sensor",
+      "symbol": "?object_get_position@c_chud_motion_sensor@@AAAXJPATreal_point3d@@@Z",
+      "rva": "0x84A072F0",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/interface/chud/chud_motion_sensor.cpp"
+    },
+    {
+      "name": "get_gutter_distance_squared@c_chud_motion_sensor",
+      "symbol": "?get_gutter_distance_squared@c_chud_motion_sensor@@AAAMJ@Z",
+      "rva": "0x84A07348",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/interface/chud/chud_motion_sensor.cpp"
+    },
+    {
+      "name": "object_should_be_tracked@c_chud_motion_sensor",
+      "symbol": "?object_should_be_tracked@c_chud_motion_sensor@@AAA_NJ@Z",
+      "rva": "0x84A073E0",
+      "size_bytes": 708,
+      "tu_file": "src/source/omaha/interface/chud/chud_motion_sensor.cpp"
+    },
+    {
+      "name": "new_tracked_entity@c_chud_motion_sensor",
+      "symbol": "?new_tracked_entity@c_chud_motion_sensor@@AAAJJ@Z",
+      "rva": "0x84A076A8",
+      "size_bytes": 704,
+      "tu_file": "src/source/omaha/interface/chud/chud_motion_sensor.cpp"
+    },
+    {
+      "name": "update_tracked_entity@c_chud_motion_sensor",
+      "symbol": "?update_tracked_entity@c_chud_motion_sensor@@AAAXJ@Z",
+      "rva": "0x84A07968",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/interface/chud/chud_motion_sensor.cpp"
+    },
+    {
+      "name": "update_user_properties@c_chud_motion_sensor",
+      "symbol": "?update_user_properties@c_chud_motion_sensor@@AAAXXZ",
+      "rva": "0x84A079F0",
+      "size_bytes": 552,
+      "tu_file": "src/source/omaha/interface/chud/chud_motion_sensor.cpp"
+    },
+    {
+      "name": "should_use_vehicle_3d_motion_tracker@c_chud_motion_sensor",
+      "symbol": "?should_use_vehicle_3d_motion_tracker@c_chud_motion_sensor@@QAA_NXZ",
+      "rva": "0x84A07C18",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/chud/chud_motion_sensor.cpp"
+    },
+    {
+      "name": "update_scripted_pings@c_chud_motion_sensor",
+      "symbol": "?update_scripted_pings@c_chud_motion_sensor@@AAAXXZ",
+      "rva": "0x84A07C28",
+      "size_bytes": 808,
+      "tu_file": "src/source/omaha/interface/chud/chud_motion_sensor.cpp"
+    },
+    {
+      "name": "update_tracked_entities@c_chud_motion_sensor",
+      "symbol": "?update_tracked_entities@c_chud_motion_sensor@@AAAX_N@Z",
+      "rva": "0x84A07F50",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/interface/chud/chud_motion_sensor.cpp"
+    },
+    {
+      "name": "entity_is_equipment@c_chud_motion_sensor",
+      "symbol": "?entity_is_equipment@c_chud_motion_sensor@@AAA_NJ@Z",
+      "rva": "0x84A08130",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/interface/chud/chud_motion_sensor.cpp"
+    },
+    {
+      "name": "object_get_scripted_ping_time@c_chud_motion_sensor",
+      "symbol": "?object_get_scripted_ping_time@c_chud_motion_sensor@@AAAJJ@Z",
+      "rva": "0x84A081D0",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/interface/chud/chud_motion_sensor.cpp"
+    },
+    {
+      "name": "create_new_blip@s_motion_sensor_history",
+      "symbol": "?create_new_blip@s_motion_sensor_history@c_chud_motion_sensor@@QAAPAUs_motion_sensor_blip@2@ABTreal_point3d@@@Z",
+      "rva": "0x84A08288",
+      "size_bytes": 472,
+      "tu_file": "src/source/omaha/interface/chud/chud_motion_sensor.cpp"
+    },
+    {
+      "name": "entity_create_blip@c_chud_motion_sensor",
+      "symbol": "?entity_create_blip@c_chud_motion_sensor@@AAA_NJPBTreal_point3d@@M@Z",
+      "rva": "0x84A08460",
+      "size_bytes": 788,
+      "tu_file": "src/source/omaha/interface/chud/chud_motion_sensor.cpp"
+    },
+    {
+      "name": "entity_create_blip@c_chud_motion_sensor",
+      "symbol": "?entity_create_blip@c_chud_motion_sensor@@AAA_NJJM@Z",
+      "rva": "0x84A08778",
+      "size_bytes": 1328,
+      "tu_file": "src/source/omaha/interface/chud/chud_motion_sensor.cpp"
+    },
+    {
+      "name": "create_custom_blip@c_chud_motion_sensor",
+      "symbol": "?create_custom_blip@c_chud_motion_sensor@@AAA_NPBTreal_point3d@@PAUs_motion_sensor_blip@1@M@Z",
+      "rva": "0x84A08CA8",
+      "size_bytes": 444,
+      "tu_file": "src/source/omaha/interface/chud/chud_motion_sensor.cpp"
+    },
+    {
+      "name": "entity_should_ping@c_chud_motion_sensor",
+      "symbol": "?entity_should_ping@c_chud_motion_sensor@@ABA_NJ@Z",
+      "rva": "0x84A08E68",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/chud/chud_motion_sensor.cpp"
+    },
+    {
+      "name": "entity_create_ping_blip@c_chud_motion_sensor",
+      "symbol": "?entity_create_ping_blip@c_chud_motion_sensor@@AAAXJPBUs_motion_sensor_blip@1@@Z",
+      "rva": "0x84A08ED0",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/interface/chud/chud_motion_sensor.cpp"
+    },
+    {
+      "name": "build_new_history@c_chud_motion_sensor",
+      "symbol": "?build_new_history@c_chud_motion_sensor@@AAAXPBVc_chud_navpoint_manager@@@Z",
+      "rva": "0x84A08F78",
+      "size_bytes": 796,
+      "tu_file": "src/source/omaha/interface/chud/chud_motion_sensor.cpp"
+    },
+    {
+      "name": "update@c_chud_motion_sensor",
+      "symbol": "?update@c_chud_motion_sensor@@QAAX_NPBVc_chud_navpoint_manager@@@Z",
+      "rva": "0x84A09298",
+      "size_bytes": 312,
+      "tu_file": "src/source/omaha/interface/chud/chud_motion_sensor.cpp"
+    },
+    {
+      "name": "object_get_blip_type@c_chud_motion_sensor",
+      "symbol": "?object_get_blip_type@c_chud_motion_sensor@@AAA?AW4e_blip_type@1@J@Z",
+      "rva": "0x84A093D0",
+      "size_bytes": 852,
+      "tu_file": "src/source/omaha/interface/chud/chud_motion_sensor.cpp"
+    },
+    {
+      "name": "object_get_blip_size@c_chud_motion_sensor",
+      "symbol": "?object_get_blip_size@c_chud_motion_sensor@@CA?AW4e_blip_size@1@J@Z",
+      "rva": "0x84A09728",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/interface/chud/chud_motion_sensor.cpp"
+    },
+    {
+      "name": "object_should_show_on_sensor@c_chud_motion_sensor",
+      "symbol": "?object_should_show_on_sensor@c_chud_motion_sensor@@AAA_NJ@Z",
+      "rva": "0x84A09838",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/interface/chud/chud_motion_sensor.cpp"
+    },
+    {
+      "name": "object_velocity_exceeds_threshold@c_chud_motion_sensor",
+      "symbol": "?object_velocity_exceeds_threshold@c_chud_motion_sensor@@SA_NJ@Z",
+      "rva": "0x84A09948",
+      "size_bytes": 540,
+      "tu_file": "src/source/omaha/interface/chud/chud_motion_sensor.cpp"
+    },
+    {
+      "name": "set_radar_distance@c_chud_motion_sensor",
+      "symbol": "?set_radar_distance@c_chud_motion_sensor@@AAAXM@Z",
+      "rva": "0x84A09B68",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/interface/chud/chud_motion_sensor.cpp"
+    },
+    {
+      "name": "scripted_ping_valid@c_chud_motion_sensor",
+      "symbol": "?scripted_ping_valid@c_chud_motion_sensor@@AAA_NJ@Z",
+      "rva": "0x84A09C40",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/interface/chud/chud_motion_sensor.cpp"
+    },
+    {
+      "name": "submit_scripted_ping@c_chud_motion_sensor",
+      "symbol": "?submit_scripted_ping@c_chud_motion_sensor@@QAAXJJM@Z",
+      "rva": "0x84A09CC0",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/interface/chud/chud_motion_sensor.cpp"
+    },
+    {
+      "name": "c_enum_ctor",
+      "symbol": "??0?$c_enum@W4e_blip_type@c_chud_motion_sensor@@E$0A@$07Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x84A09E28",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/interface/chud/chud_motion_sensor.cpp"
+    },
+    {
+      "name": "c_enum_ctor",
+      "symbol": "??0?$c_enum@W4e_blip_type@c_chud_motion_sensor@@E$0A@$07Us_default_enum_string_resolver@@@@QAA@W4e_blip_type@c_chud_motion_sensor@@@Z",
+      "rva": "0x84A09E38",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/chud/chud_motion_sensor.cpp"
+    },
+    {
+      "name": "c_enum_ctor",
+      "symbol": "??0?$c_enum@W4e_blip_size@c_chud_motion_sensor@@E$0A@$02Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x84A09E58",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/interface/chud/chud_motion_sensor.cpp"
+    },
+    {
+      "name": "c_enum_ctor",
+      "symbol": "??0?$c_enum@W4e_blip_size@c_chud_motion_sensor@@E$0A@$02Us_default_enum_string_resolver@@@@QAA@W4e_blip_size@c_chud_motion_sensor@@@Z",
+      "rva": "0x84A09E68",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/chud/chud_motion_sensor.cpp"
+    },
+    {
+      "name": "c_enum_ctor",
+      "symbol": "??0?$c_enum@W4e_blip_shape@c_chud_motion_sensor@@E$0A@$05Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x84A09E88",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/interface/chud/chud_motion_sensor.cpp"
+    },
+    {
+      "name": "c_enum_ctor",
+      "symbol": "??0?$c_enum@W4e_blip_shape@c_chud_motion_sensor@@E$0A@$05Us_default_enum_string_resolver@@@@QAA@W4e_blip_shape@c_chud_motion_sensor@@@Z",
+      "rva": "0x84A09E98",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/chud/chud_motion_sensor.cpp"
+    },
+    {
+      "name": "test@c_flags_no_init",
+      "symbol": "?test@?$c_flags_no_init@W4e_motion_sensor_flags@s_chud_globals_definition@@E$03Us_default_enum_string_resolver@@@@QBA_NW4e_motion_sensor_flags@s_chud_globals_definition@@@Z",
+      "rva": "0x84A09EB8",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/interface/chud/chud_motion_sensor.cpp"
+    },
+    {
+      "name": "clear@c_flags_no_init",
+      "symbol": "?clear@?$c_flags_no_init@W4e_motion_sensor_tracking_flags@c_chud_motion_sensor@@K$04Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x84A09F70",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/chud/chud_motion_sensor.cpp"
+    },
+    {
+      "name": "test@c_flags_no_init",
+      "symbol": "?test@?$c_flags_no_init@W4e_motion_sensor_tracking_flags@c_chud_motion_sensor@@K$04Us_default_enum_string_resolver@@@@QBA_NW4e_motion_sensor_tracking_flags@c_chud_motion_sensor@@@Z",
+      "rva": "0x84A09F88",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/interface/chud/chud_motion_sensor.cpp"
+    },
+    {
+      "name": "set@c_flags_no_init",
+      "symbol": "?set@?$c_flags_no_init@W4e_motion_sensor_tracking_flags@c_chud_motion_sensor@@K$04Us_default_enum_string_resolver@@@@QAAXW4e_motion_sensor_tracking_flags@c_chud_motion_sensor@@_N@Z",
+      "rva": "0x84A0A030",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/chud/chud_motion_sensor.cpp"
+    },
+    {
+      "name": "c_flags_ctor",
+      "symbol": "??0?$c_flags@W4e_motion_sensor_tracking_flags@c_chud_motion_sensor@@K$04Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x84A0A0F8",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/interface/chud/chud_motion_sensor.cpp"
+    },
+    {
+      "name": "valid_bit@c_flags_no_init",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_motion_sensor_flags@s_chud_globals_definition@@E$03Us_default_enum_string_resolver@@@@SA_NW4e_motion_sensor_flags@s_chud_globals_definition@@@Z",
+      "rva": "0x84A0A178",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/interface/chud/chud_motion_sensor.cpp"
+    },
+    {
+      "name": "flag_size_type@c_flags_no_init",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_motion_sensor_flags@s_chud_globals_definition@@E$03Us_default_enum_string_resolver@@@@CAEW4e_motion_sensor_flags@s_chud_globals_definition@@@Z",
+      "rva": "0x84A0A1C0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/chud/chud_motion_sensor.cpp"
+    },
+    {
+      "name": "is_clear@c_flags_no_init",
+      "symbol": "?is_clear@?$c_flags_no_init@W4e_motion_sensor_tracking_flags@c_chud_motion_sensor@@K$04Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x84A0A1E0",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/interface/chud/chud_motion_sensor.cpp"
+    },
+    {
+      "name": "valid_bit@c_flags_no_init",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_motion_sensor_tracking_flags@c_chud_motion_sensor@@K$04Us_default_enum_string_resolver@@@@SA_NW4e_motion_sensor_tracking_flags@c_chud_motion_sensor@@@Z",
+      "rva": "0x84A0A220",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/interface/chud/chud_motion_sensor.cpp"
+    },
+    {
+      "name": "flag_size_type@c_flags_no_init",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_motion_sensor_tracking_flags@c_chud_motion_sensor@@K$04Us_default_enum_string_resolver@@@@CAKW4e_motion_sensor_tracking_flags@c_chud_motion_sensor@@@Z",
+      "rva": "0x84A0A268",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/interface/chud/chud_motion_sensor.cpp"
+    },
+    {
+      "name": "make_mask_with_all_valid_bits_on_size_type@c_flags_no_init",
+      "symbol": "?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@W4e_motion_sensor_tracking_flags@c_chud_motion_sensor@@K$04Us_default_enum_string_resolver@@@@CAKXZ",
+      "rva": "0x84A0A288",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/chud/chud_motion_sensor.cpp"
+    },
+    {
+      "name": "make_N_bit_mask_size_type@c_flags_no_init",
+      "symbol": "?make_N_bit_mask_size_type@?$c_flags_no_init@W4e_motion_sensor_tracking_flags@c_chud_motion_sensor@@K$04Us_default_enum_string_resolver@@@@CAKW4e_motion_sensor_tracking_flags@c_chud_motion_sensor@@@Z",
+      "rva": "0x84A0A2B8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/chud/chud_motion_sensor.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x8504F610",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/chud/chud_motion_sensor.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x8504F640",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/chud/chud_motion_sensor.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x8504F670",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/interface/chud/chud_motion_sensor.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x8504F7D8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/chud/chud_motion_sensor.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x8504F808",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/chud/chud_motion_sensor.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x8504F838",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/chud/chud_motion_sensor.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x8504F868",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/chud/chud_motion_sensor.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x8504F898",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/chud/chud_motion_sensor.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x8504F8C8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/chud/chud_motion_sensor.cpp"
+    },
+    {
+      "name": "__Ek_maximum_state_timer_msec",
+      "symbol": "??__Ek_maximum_state_timer_msec@@YAXXZ",
+      "rva": "0x8504F8F8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/chud/chud_motion_sensor.cpp"
+    }
+  ]
+}

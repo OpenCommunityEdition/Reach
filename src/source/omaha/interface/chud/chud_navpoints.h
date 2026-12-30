@@ -50,6 +50,7 @@ enum e_chud_navpoint_flags
     _chud_navpoint_firing_bit = 1,
     _chud_navpoint_taking_damage_bit = 2,
     _chud_navpoint_speaking_bit = 3,
+    _chud_navpoint_custom_blip_bit = 4,
     _chud_navpoint_name_bit = 5,
     _chud_navpoint_show_on_motion_sensor_bit = 6,
     _chud_navpoint_can_display_distance_bit = 7,
@@ -101,6 +102,30 @@ struct c_chud_navpoint
     float progress; // 0x4C
 };
 
+
+class c_chud_navpoint_manager
+{
+public:
+    enum
+    {
+        k_managed_navpoint_count = 20
+    };
+
+    struct s_managed_navpoint_state
+    {
+        bool valid;
+        unsigned char pad_01;
+    };
+
+    struct s_managed_navpoint
+    {
+        c_chud_navpoint navpoint;
+        unsigned char pad_50[0x88 - 0x50];
+    };
+
+    s_managed_navpoint_state m_managed_navpoint_states[k_managed_navpoint_count];
+    s_managed_navpoint m_managed_navpoints[k_managed_navpoint_count];
+};
 /* ---------- prototypes */
 
 /* ---------- globals */

@@ -226,6 +226,29 @@ void cui_property_value_set(
     s_cui_property_value * property_value,
     c_enum_no_init<t_enum, t_storage, k_min, k_max_plus_one, t_string_resolver> const & enum_value);
 
+inline bool cui_property_value_get(s_cui_property_value const * property_value, long * out_long_value)
+{
+    assert_tag_debug_untracked_jul_11_2011(134, property_value);
+    assert_tag_debug_untracked_jul_11_2011(135, property_value->type == _cui_property_type_long);
+    assert_tag_debug_untracked_jul_11_2011(136, out_long_value);
+    *out_long_value = property_value->long_value;
+    return true;
+}
+
+inline void cui_property_value_set(s_cui_property_value * property_value, long value)
+{
+    assert_tag_debug_untracked_jul_11_2011(146, property_value);
+    property_value->type = _cui_property_type_long;
+    property_value->long_value = value;
+}
+
+inline void cui_property_value_set(s_cui_property_value * property_value, unsigned long value)
+{
+    assert_tag_debug_untracked_jul_11_2011(190, property_value);
+    property_value->type = _cui_property_type_long;
+    property_value->long_value = static_cast<long>(value);
+}
+
 #pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
 
 #endif // __CUI_LONG_PROPERTY_H__

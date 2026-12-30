@@ -72,4 +72,28 @@ extern bool cookie_purchase_item_unlocked_by_waypoint(unsigned long waypoint_unl
 
 /* ---------- public code */
 
+enum
+{
+    COOKIE_PURCHASE_GLOBALS_DEFINITION_TAG = 'cpgd'
+};
+
+struct s_cookie_purchase_definition_reference
+{
+    short item_reference; // 0x0
+    unsigned char unused[2]; // 0x2
+}; // 0x4
+
+struct s_cookie_purchase_external_unlockable_definition
+{
+    s_tag_block purchasable_items; // 0x0
+}; // 0xC
+
+struct s_cookie_purchase_globals_definition
+{
+    s_tag_block purchasable_families_by_category[13]; // 0x00 .. 0x9C
+    s_tag_block purchasable_items; // 0x9C
+    s_tag_block dlc_unlockables; // 0xA8
+    s_tag_block waypoint_unlockables; // 0xB4
+}; // 0xC0
+
 #endif // __PLAYER_COOKIE_PURCHASE_DEFINITIONS_H__

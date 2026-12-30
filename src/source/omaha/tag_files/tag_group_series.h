@@ -70,6 +70,7 @@ enum e_tag_field_base_type
 /* ---------- definitions */
 
 struct s_tag_struct_definition;
+struct s_tag_field;
 struct s_string_list_definition;
 struct byte_swap_definition;
 class c_tag_struct_vtable_interface;
@@ -103,6 +104,7 @@ struct s_tag_block_definition
     long maximum_element_count;
     char const *maximum_element_count_string;
     s_tag_struct_definition *struct_definition;
+    s_tag_field const *get_fields(void) const;
     __int64 get_exploded_maximum_block_size(void) const;
     char const *get_block_name(void) const;
     long get_alignment_bits(void) const;
@@ -279,6 +281,21 @@ typename s_tag_field_base_type_traits<k_field_base_type>::t_definition const *ge
     assert_tag_debug_untracked_jul_11_2011(61, field);
     assert_tag_debug_untracked_jul_11_2011(62, tag_field_get_base_type(field)==k_field_base_type);
     return static_cast<typename s_tag_field_base_type_traits<k_field_base_type>::t_definition const *>(field->definition);
+}
+
+#pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+
+
+#pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+#undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\tag_files\\tag_group_series.h"
+
+template<e_tag_field k_field_type>
+typename s_tag_field_type_traits<k_field_type>::t_definition *get_field_definition(s_tag_field const *field)
+{
+    assert_tag_debug_untracked_jul_11_2011(23, field);
+    assert_tag_debug_untracked_jul_11_2011(24, field->type==k_field_type);
+    return static_cast<typename s_tag_field_type_traits<k_field_type>::t_definition *>(const_cast<void *>(field->definition));
 }
 
 #pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")

@@ -72,7 +72,11 @@ struct s_network_globals
     bool m_skip_host_delegation; // 0x062
     bool m_unknown_063; // 0x063
     bool m_detached_controller_check_disabled; // 0x064
+    union
+    {
     unsigned char m_pad_065[0x068 - 0x065];
+        bool m_ignore_out_of_sync; // 0x065
+    };
     long simulation_stream_bandwidth; // 0x068
     bool m_distributed_simulation_forced; // 0x06C
     bool m_distributed_simulation_disabled; // 0x06D
@@ -83,7 +87,16 @@ struct s_network_globals
     bool m_bandwidth_tracking_minimum_duration_disabled; // 0x16E
     unsigned char m_pad_16F[0x174 - 0x16F];
     long m_matchmaking_jackpot_override; // 0x174
+    union
+    {
     unsigned char m_pad_178[0x17B - 0x178];
+        bool m_simulation_synchronous_halt_disabled; // 0x178
+        struct
+        {
+            unsigned char m_pad_178_179;
+            bool m_simulation_synchronous_halt_disable_boot; // 0x179
+        };
+    };
     bool m_send_logging_enabled; // 0x17B
 };
 

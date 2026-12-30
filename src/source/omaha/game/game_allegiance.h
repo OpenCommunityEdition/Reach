@@ -42,6 +42,7 @@ public:
 
 extern c_game_team game_get_player_team(long player_index);
 extern bool game_player_is_enemy(long player_index, long other_player_index);
+extern bool game_campaign_team_is_enemy(e_campaign_team team_a, e_campaign_team team_b);
 extern bool game_team_is_enemy(c_game_team const & a, c_game_team const & b);
 extern bool game_team_is_not_enemy(c_game_team const & a, c_game_team const & b);
 extern bool game_team_is_traitor(c_game_team const & a, c_game_team const & b);

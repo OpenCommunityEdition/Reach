@@ -273,6 +273,7 @@ public:
     s_game_results_player_statistics player_statistics[k_maximum_players]; // 0x110C8
     unsigned char m_pad_17C48[0x191C8 - 0x17C48];
     s_game_results_team_statistics team_statistics[k_maximum_players]; // 0x191C8
+    unsigned char m_remaining_results[0x378F0 - 0x191C8 - sizeof(s_game_results_team_statistics) * k_maximum_players]; // 0x19428
 };
 
 struct s_damage_reporting_info;
@@ -321,7 +322,12 @@ extern void game_results_post_game_sort_player_indices_for_game_results(long pla
 extern void game_results_medal_increment(long player_index, long medal_index, long count);
 extern void game_results_handle_incident(long incident_name, long cause_player_index, long cause_object_index, long effect_player_index, long effect_object_index, s_damage_reporting_info const & damage_reporting_info);
 
+extern void game_results_randomize_realistic(long seed);
+extern void game_results_copy_current_game_variant(void);
+
 /* ---------- globals */
+
+extern c_game_results g_current_game_results;
 
 /* ---------- public code */
 

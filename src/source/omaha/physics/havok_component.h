@@ -110,6 +110,8 @@ enum e_havok_group;
 class c_havok_component
 {
 public:
+    void update_phantom_physics_version(void);
+    void move_aabb_phantom(real_rectangle3d const * bounds);
     struct s_powered_chain_link_reference
     {
         short constraint_index;

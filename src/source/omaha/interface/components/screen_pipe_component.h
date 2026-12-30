@@ -22,7 +22,6 @@ class c_screen_pipe_component :
 public:
     c_screen_pipe_component(void);
     c_screen_pipe_component(c_screen_pipe_component const & other);
-    virtual ~c_screen_pipe_component(void);
 
     static bool connect(c_screen_pipe_component * left_pipe_component, c_screen_pipe_component * right_pipe_component);
     static bool connect(c_screen_pipe_component * pipe_component, c_cui_screen_widget * screen);
@@ -65,7 +64,6 @@ class c_screen_pipe_client_component :
 public:
     c_screen_pipe_client_component(void);
     c_screen_pipe_client_component(c_screen_pipe_client_component const & other);
-    virtual ~c_screen_pipe_client_component(void);
 
     c_screen_pipe_component * get_pipe_component(void) const;
     void set_pipe_component(c_screen_pipe_component * pipe_component);
@@ -101,6 +99,30 @@ inline void cui_property_value_set(s_cui_property_value * property_value, c_scre
 inline bool c_screen_pipe_component::is_open(void) const
 {
     return m_endpoint.is_open();
+}
+
+inline c_screen_pipe_component::c_screen_pipe_component(c_screen_pipe_component const & other) :
+    c_cui_object_component(other),
+    m_endpoint(other.m_endpoint),
+    m_was_connected(other.m_was_connected),
+    m_close_screen_on_disconnect(other.m_close_screen_on_disconnect)
+{
+}
+
+inline c_cui_screen_pipe * c_screen_pipe_component::get_pipe(void) const
+{
+    return m_endpoint.get_pipe();
+}
+
+inline c_screen_pipe_client_component::c_screen_pipe_client_component(c_screen_pipe_client_component const & other) :
+    c_cui_object_component(other),
+    m_pipe_component(other.m_pipe_component)
+{
+}
+
+inline c_screen_pipe_component * c_screen_pipe_client_component::get_pipe_component(void) const
+{
+    return m_pipe_component;
 }
 
 #endif // __SCREEN_PIPE_COMPONENT_H__

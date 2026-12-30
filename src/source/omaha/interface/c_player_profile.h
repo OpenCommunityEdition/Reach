@@ -39,6 +39,8 @@ enum e_gamepad_button;
 enum e_look_sensitivity;
 enum e_campaign_game_mode;
 enum e_campaign_difficulty_level;
+enum e_player_grade;
+enum e_player_sub_grade;
 enum e_game_skulls;
 
 enum e_campaign_game_mode
@@ -196,6 +198,10 @@ public:
     bool get_recently_advanced_grades(void) const;
     bool get_recently_advanced_sub_grades(void) const;
     bool test_new_user_experience_flag(e_new_user_experience flag) const;
+    e_player_grade get_last_viewed_player_grade(void) const;
+    e_player_sub_grade get_last_viewed_player_sub_grade(void) const;
+    void set_last_viewed_player_grade(e_player_grade grade, bool mark_dirty);
+    void set_last_viewed_player_sub_grade(e_player_sub_grade sub_grade, bool mark_dirty);
     c_big_flags<256> get_viewed_purchase_flags(void) const;
     void set_viewed_purchase_flags(c_big_flags<256> viewed_purchase_flags, bool mark_dirty);
     c_big_flags<256> get_notified_purchase_flags(void) const

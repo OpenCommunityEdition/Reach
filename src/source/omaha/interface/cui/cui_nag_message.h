@@ -49,6 +49,7 @@ public:
     c_cui_nag_message_pipe(s_cui_nag_message_parameters const & parameters);
 
 private:
+    friend class c_nag_message_data_component;
     c_cui_nag_message_parameters m_parameters;
 };
 

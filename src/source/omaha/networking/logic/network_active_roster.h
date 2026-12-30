@@ -139,4 +139,6 @@ extern bool network_active_roster_get_player_count(long * out_player_count);
 extern bool network_active_roster_get_player(long absolute_player_index, s_network_active_roster_player * out_player);
 extern bool network_active_roster_set_player_detail_level(long absolute_player_index, e_active_roster_player_detail_level detail_level);
 
+extern long network_active_roster_get_player_index_by_xuid(unsigned __int64 xuid);
+
 #endif // __NETWORK_ACTIVE_ROSTER_H__

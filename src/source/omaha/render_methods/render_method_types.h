@@ -236,6 +236,7 @@ class c_render_method_shader_particle : public c_render_method
 public:
     static bool new_block_proc(void *block);
     float defaults[9];
+    s_tag_reference palette_texture;
 };
 
 class c_render_method_shader_contrail : public c_render_method

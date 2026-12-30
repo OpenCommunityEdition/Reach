@@ -145,6 +145,35 @@ public:
         return reinterpret_cast<t_element const *>(m_storage);
     }
 
+    unsigned int capacity(void) const
+    {
+        return k_maximum_count;
+    }
+
+    template<typename t_iterator>
+    void assign(t_iterator first, t_iterator last)
+    {
+        assert_decomp(first <= last, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/cui/cui_vector.h", 815);
+        unsigned int count = last - first;
+        enum { Capacity = k_maximum_count };
+        assert_decomp(count <= Capacity, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/cui/cui_vector.h", 819);
+        unsigned int copy_count = int_min(size(), count);
+        unsigned int copy_index;
+        for (copy_index = 0; copy_index < copy_count; copy_index++)
+        {
+            at(copy_index) = *first;
+            first++;
+        }
+        for (; copy_index < count; copy_index++)
+        {
+            push_back(*first++);
+        }
+        while (size() > count)
+        {
+            pop_back();
+        }
+    }
+
     unsigned int size(void) const
     {
         return m_count;

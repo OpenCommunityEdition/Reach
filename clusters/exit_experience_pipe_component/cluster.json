@@ -1,0 +1,266 @@
+{
+  "cluster": "exit_experience_pipe_component",
+  "description": "source/omaha/interface/components/exit_experience_pipe_component.cpp (36 functions, 10,708B .text)",
+  "tus": [
+    "src/source/omaha/interface/components/exit_experience_pipe_component.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/c_player_profile.h",
+    "src/source/omaha/interface/components/exit_experience_pipe_component.h",
+    "src/source/omaha/interface/user_interface_exit_experience.h"
+  ],
+  "functions": [
+    {
+      "name": "exit_experience_set_test_parameters_hs",
+      "symbol": "?exit_experience_set_test_parameters_hs@@YAXJPBDJJJJJ@Z",
+      "rva": "0x849FFD38",
+      "size_bytes": 712,
+      "tu_file": "src/source/omaha/interface/components/exit_experience_pipe_component.cpp"
+    },
+    {
+      "name": "c_exit_experience_pipe_ctor",
+      "symbol": "??0c_exit_experience_pipe@@QAA@XZ",
+      "rva": "0x84A00000",
+      "size_bytes": 460,
+      "tu_file": "src/source/omaha/interface/components/exit_experience_pipe_component.cpp"
+    },
+    {
+      "name": "merged_84A001D0",
+      "symbol": "merged_84A001D0",
+      "rva": "0x84A001D0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/exit_experience_pipe_component.cpp"
+    },
+    {
+      "name": "c_exit_experience_pipe_dtor",
+      "symbol": "??1c_exit_experience_pipe@@UAA@XZ",
+      "rva": "0x84A00218",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/exit_experience_pipe_component.cpp"
+    },
+    {
+      "name": "update@c_exit_experience_pipe",
+      "symbol": "?update@c_exit_experience_pipe@@QAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x84A00240",
+      "size_bytes": 3860,
+      "tu_file": "src/source/omaha/interface/components/exit_experience_pipe_component.cpp"
+    },
+    {
+      "name": "clear_items@c_exit_experience_pipe",
+      "symbol": "?clear_items@c_exit_experience_pipe@@AAAXXZ",
+      "rva": "0x84A01158",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/components/exit_experience_pipe_component.cpp"
+    },
+    {
+      "name": "add_item@c_exit_experience_pipe",
+      "symbol": "?add_item@c_exit_experience_pipe@@AAAXJJV?$c_enum@W4e_state@c_exit_experience_pipe@@E$0A@$0BA@Us_default_enum_string_resolver@@@@ABUs_tag_reference@@@Z",
+      "rva": "0x84A01178",
+      "size_bytes": 320,
+      "tu_file": "src/source/omaha/interface/components/exit_experience_pipe_component.cpp"
+    },
+    {
+      "name": "add_commendation@c_exit_experience_pipe",
+      "symbol": "?add_commendation@c_exit_experience_pipe@@AAAXJJJ@Z",
+      "rva": "0x84A012B8",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/interface/components/exit_experience_pipe_component.cpp"
+    },
+    {
+      "name": "add_challenge@c_exit_experience_pipe",
+      "symbol": "?add_challenge@c_exit_experience_pipe@@AAAXJJ@Z",
+      "rva": "0x84A01350",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/exit_experience_pipe_component.cpp"
+    },
+    {
+      "name": "c_exit_experience_pipe_component_ctor",
+      "symbol": "??0c_exit_experience_pipe_component@@QAA@XZ",
+      "rva": "0x84A013C0",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/exit_experience_pipe_component.cpp"
+    },
+    {
+      "name": "merged_84A01430",
+      "symbol": "merged_84A01430",
+      "rva": "0x84A01430",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/exit_experience_pipe_component.cpp"
+    },
+    {
+      "name": "c_exit_experience_pipe_component_dtor",
+      "symbol": "??1c_exit_experience_pipe_component@@UAA@XZ",
+      "rva": "0x84A01478",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/exit_experience_pipe_component.cpp"
+    },
+    {
+      "name": "do_update@c_exit_experience_pipe_component",
+      "symbol": "?do_update@c_exit_experience_pipe_component@@EAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x84A014A0",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/interface/components/exit_experience_pipe_component.cpp"
+    },
+    {
+      "name": "get_last_update_time@c_exit_experience_pipe",
+      "symbol": "?get_last_update_time@c_exit_experience_pipe@@QAAKXZ",
+      "rva": "0x84A01580",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/exit_experience_pipe_component.cpp"
+    },
+    {
+      "name": "set_go_to_next_item@c_exit_experience_pipe",
+      "symbol": "?set_go_to_next_item@c_exit_experience_pipe@@QAAXXZ",
+      "rva": "0x84A01590",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/components/exit_experience_pipe_component.cpp"
+    },
+    {
+      "name": "set_skip_to_end@c_exit_experience_pipe",
+      "symbol": "?set_skip_to_end@c_exit_experience_pipe@@QAAXXZ",
+      "rva": "0x84A015A8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/components/exit_experience_pipe_component.cpp"
+    },
+    {
+      "name": "get_pipe@c_exit_experience_pipe_component",
+      "symbol": "?get_pipe@c_exit_experience_pipe_component@@QBAPAVc_exit_experience_pipe@@XZ",
+      "rva": "0x84A015C0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/exit_experience_pipe_component.cpp"
+    },
+    {
+      "name": "do_create_pipe@c_exit_experience_pipe_component",
+      "symbol": "?do_create_pipe@c_exit_experience_pipe_component@@EAAPAVc_cui_screen_pipe@@XZ",
+      "rva": "0x84A015E8",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/interface/components/exit_experience_pipe_component.cpp"
+    },
+    {
+      "name": "c_enum_ctor",
+      "symbol": "??0?$c_enum@W4e_state@c_exit_experience_pipe@@E$0A@$0BA@Us_default_enum_string_resolver@@@@QAA@W4e_state@c_exit_experience_pipe@@@Z",
+      "rva": "0x84A01650",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/components/exit_experience_pipe_component.cpp"
+    },
+    {
+      "name": "??B?$c_enum_no_init@W4e_state@c_exit_experience_pipe@@E$0A@$0BA@Us_default_enum_string_resolver@@@@QBA?AW4e_state@c_exit_experience_pipe@@XZ",
+      "symbol": "??B?$c_enum_no_init@W4e_state@c_exit_experience_pipe@@E$0A@$0BA@Us_default_enum_string_resolver@@@@QBA?AW4e_state@c_exit_experience_pipe@@XZ",
+      "rva": "0x84A01670",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/exit_experience_pipe_component.cpp"
+    },
+    {
+      "name": "real_rgb_to_real_argb",
+      "symbol": "?real_rgb_to_real_argb@@YA?ATargb_color@@Trgb_color@@@Z",
+      "rva": "0x84A01680",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/interface/components/exit_experience_pipe_component.cpp"
+    },
+    {
+      "name": "cui_component_create@Vc_exit_experience_pipe_component",
+      "symbol": "??$cui_component_create@Vc_exit_experience_pipe_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84A01700",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/components/exit_experience_pipe_component.cpp"
+    },
+    {
+      "name": "cui_component_clone@Vc_exit_experience_pipe_component",
+      "symbol": "??$cui_component_clone@Vc_exit_experience_pipe_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84A01760",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/exit_experience_pipe_component.cpp"
+    },
+    {
+      "name": "c_exit_experience_pipe_component_ctor",
+      "symbol": "??0c_exit_experience_pipe_component@@QAA@ABV0@@Z",
+      "rva": "0x84A017C8",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/interface/components/exit_experience_pipe_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x8504D538",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/interface/components/exit_experience_pipe_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x8504D5D8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/components/exit_experience_pipe_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x8504D608",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/interface/components/exit_experience_pipe_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x8504D7E8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/components/exit_experience_pipe_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x8504D800",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/interface/components/exit_experience_pipe_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x8504DB80",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/interface/components/exit_experience_pipe_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x8504DCB0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/components/exit_experience_pipe_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x8504DCC8",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/interface/components/exit_experience_pipe_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x8504DD38",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/components/exit_experience_pipe_component.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x8504DE00",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/interface/components/exit_experience_pipe_component.cpp"
+    },
+    {
+      "name": "__Eg_matchmaking_result",
+      "symbol": "??__Eg_matchmaking_result@@YAXXZ",
+      "rva": "0x8504DEE0",
+      "size_bytes": 1260,
+      "tu_file": "src/source/omaha/interface/components/exit_experience_pipe_component.cpp"
+    },
+    {
+      "name": "??__E?g_instance@?$c_cui_class_component_description@Vc_exit_experience_pipe_component@@@@0Us_cui_component_description@@B@@YAXXZ",
+      "symbol": "??__E?g_instance@?$c_cui_class_component_description@Vc_exit_experience_pipe_component@@@@0Us_cui_component_description@@B@@YAXXZ",
+      "rva": "0x8504E3D0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/exit_experience_pipe_component.cpp"
+    }
+  ]
+}

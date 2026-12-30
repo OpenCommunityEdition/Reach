@@ -87,6 +87,10 @@ public:
     c_cui_service_record_pipe(void);
     c_cui_service_record_pipe(s_cui_service_record_parameters const & parameters);
     void set_xuid(unsigned __int64 xuid);
+    unsigned __int64 get_xuid(void) const;
+    e_download_status get_download_status(void) const;
+    e_download_status update(void);
+    s_service_record const & get_service_record(void) const;
 
 private:
     void update_downloader(void);
@@ -123,5 +127,34 @@ private:
 /* ---------- globals */
 
 /* ---------- public code */
+
+inline unsigned __int64 c_cui_service_record_pipe::get_xuid(void) const
+{
+    return m_parameters.xuid;
+}
+
+inline e_download_status c_cui_service_record_pipe::get_download_status(void) const
+{
+    e_download_status status = m_downloader.get_download_status();
+    if (status == _http_download_status_succeeded &&
+        (m_service_record_chunk.header.chunk_type != s_service_record_blf_chunk::k_chunk_type ||
+         m_service_record_chunk.header.major_version != s_service_record_blf_chunk::k_version_major ||
+         m_service_record_chunk.header.minor_version < s_service_record_blf_chunk::k_version_minor))
+    {
+        status = _http_download_status_failed;
+    }
+    return status;
+}
+
+inline e_download_status c_cui_service_record_pipe::update(void)
+{
+    return m_downloader.get_data(0, 0);
+}
+
+inline s_service_record const & c_cui_service_record_pipe::get_service_record(void) const
+{
+    assert_decomp(m_downloader.get_download_status() == _http_download_status_succeeded, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/cui/cui_service_record.h", 76);
+    return m_service_record_chunk.service_record;
+}
 
 #endif // __CUI_SERVICE_RECORD_H__

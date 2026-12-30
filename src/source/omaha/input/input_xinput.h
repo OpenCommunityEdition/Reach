@@ -67,11 +67,38 @@ struct gamepad_state
 
 namespace XCR
 {
+    struct Result
+    {
+        unsigned long code;
+    };
+
     namespace ControlUnit
     {
         class Core
         {
         public:
+            virtual void LogMessage(char const * message) = 0;
+            virtual bool IsConnected(unsigned long port) const = 0;
+            virtual void const * GetCapabilities(unsigned long port) const = 0;
+            virtual void const * GetGamepadState(unsigned long port) const = 0;
+            virtual void const * GetKeyboardState(unsigned long port) const = 0;
+            virtual unsigned long const GetDeviceType(unsigned long port) const = 0;
+            virtual void Connect(unsigned long port, void const * capabilities) = 0;
+            virtual void Disconnect(unsigned long port) = 0;
+            virtual void SetGamepadState(unsigned long port, void const * gamepad) = 0;
+            virtual void SetKeyboardState(unsigned long port, void const * keystroke) = 0;
+            virtual void SetDeviceType(unsigned long port, unsigned long device_type) = 0;
+            virtual void GetComponentNames(void * out_names) const = 0;
+            virtual Result SetComponentStringProperty(char const * component, char const * property_name, char const * value_a, char const * value_b) = 0;
+            virtual Result SetComponentDefault(char const * component) = 0;
+            virtual Result StartComponent(char const * component) = 0;
+            virtual Result StartComponent(char const * component, bool wait) = 0;
+            virtual Result StopComponent(char const * component) = 0;
+            virtual Result SelectComponent(char const * component) = 0;
+            virtual Result SelectComponent(char const * component, bool wait) = 0;
+            virtual Result GetComponentStatus(char const * component) const = 0;
+            virtual Result GetComponentStatus2(char const * component) const = 0;
+
             unsigned long __cdecl InputGetState(unsigned long user_index, _XINPUT_STATE * state);
             unsigned long __cdecl InputSetState(unsigned long user_index, _XINPUT_VIBRATION * vibration);
         };

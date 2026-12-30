@@ -8,7 +8,11 @@
 
 /* ---------- definitions */
 
+struct s_geometry_sample;
+
 /* ---------- prototypes */
+
+extern s_geometry_sample const * effect_lightprobe_get_geometry_sample(long lightprobe_index);
 
 /* ---------- globals */
 

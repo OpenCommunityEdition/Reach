@@ -129,7 +129,11 @@ struct s_user_interface_tag_globals
     s_tag_block player_model_camera_settings;
     s_tag_block player_model_input_settings;
     s_tag_block player_model_camera_transition_settings;
+    union
+    {
     unsigned char m_pad_6c[0x94 - 0x6C];
+        s_tag_reference cookie_purchase_globals;
+    };
     long pgcr_enemy_to_category_mapping_tag_index; // 0x94
 };
 

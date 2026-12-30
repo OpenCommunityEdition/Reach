@@ -37,22 +37,25 @@ struct s_purchasable_item_handle
 {
     c_enum<e_purchase_category, char, _purchase_category_none, k_purchase_category_count> category;
     unsigned char family_index;
-    unsigned short item_index;
+    unsigned char item_index;
+    unsigned char unused;
 
     s_purchasable_item_handle(void);
     void set_invalid(void);
     bool is_valid(void);
+    bool operator==(s_purchasable_item_handle const & other) const;
 };
 
 struct s_purchasable_family_handle
 {
     c_enum<e_purchase_category, char, _purchase_category_none, k_purchase_category_count> category;
     unsigned char family_index;
-    unsigned short unused;
+    unsigned char unused[2];
 
     s_purchasable_family_handle(void);
     void set_invalid(void);
     bool is_valid(void);
+    bool operator==(s_purchasable_family_handle const & other) const;
 };
 
 struct s_cookie_purchase_family_definition
@@ -61,6 +64,7 @@ struct s_cookie_purchase_family_definition
     long display_description; // 0x4
     s_tag_reference display_bitmap; // 0x8
     long sprite_index; // 0x18
+    s_tag_block purchasable_item_index; // 0x1C
 };
 
 /* ---------- prototypes */

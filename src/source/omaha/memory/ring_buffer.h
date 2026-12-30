@@ -58,6 +58,11 @@ public:
         vassert_tag_debug_untracked_jul_11_2011(75, element_index>=0 && element_index<k_element_count, "element_index>=0 && element_index<COUNT");
         return m_elements[element_index];
     }
+    t_element const & get_element(long element_index) const
+    {
+        vassert_tag_debug_untracked_jul_11_2011(69, element_index>=0 && element_index<k_element_count, "element_index>=0 && element_index<COUNT");
+        return m_elements[element_index];
+    }
 
 private:
     t_element m_elements[k_element_count];

@@ -10,6 +10,8 @@
 
 enum e_optional_cache_user
 {
+    _optional_cache_user_game_state_saving = 3,
+    _optional_cache_user_game_state_loading = 4,
     k_optional_cache_user_count = 6,
 };
 
@@ -38,6 +40,10 @@ public:
 /* ---------- prototypes */
 
 char const * optional_cache_user_get_name(enum e_optional_cache_user user);
+extern void optional_cache_register_user(e_optional_cache_user user, c_optional_cache_user_callback * callback);
+extern void optional_cache_unregister_user(e_optional_cache_user user, c_optional_cache_user_callback * callback);
+extern void * _optional_cache_try_to_allocate(e_optional_cache_user user, e_optional_cache_user_priority priority, char const * file, long line, long size, c_optional_cache_user_callback * callback);
+extern void _optional_cache_free(e_optional_cache_user user, char const * file, long line, void * memory);
 
 /* ---------- globals */
 

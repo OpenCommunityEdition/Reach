@@ -138,7 +138,15 @@ struct s_player_action
     unsigned __int64 alignment_anchor;
     unsigned char m_data_08[0x78 - 0x08];
     unsigned char m_targeting_data[0xA0 - 0x78]; // c_opaque_data<s_aim_assist_targeting_result, 40, 4>
+    union
+    {
     unsigned char m_data_A0[0xAC - 0xA0];
+        struct
+        {
+            unsigned char m_data_A0_A8[0xA8 - 0xA0];
+            unsigned long creation_time_milliseconds; // 0xA8, local system clock
+        };
+    };
     unsigned long creation_time;
     long age_msec;
     long m_unknown_B4;

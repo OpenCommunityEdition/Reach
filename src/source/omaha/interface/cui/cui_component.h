@@ -203,6 +203,53 @@ inline c_cui_component * c_cui_component::get_last_child() const
     return do_get_last_child();
 }
 
+inline long c_cui_component::get_name() const
+{
+    return m_name;
+}
+
+inline c_cui_component * c_cui_component::get_first_child() const
+{
+    return do_get_first_child();
+}
+
+inline c_cui_component * c_cui_component::get_next_child(c_cui_component const * child) const
+{
+    assert_decomp(child, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/cui/cui_component.h", 264);
+    return child->get_next_sibling();
+}
+
+inline long c_cui_component::get_property_count() const
+{
+    return do_get_property_count();
+}
+
+inline long c_cui_component::get_property_index(long property_id) const
+{
+    return do_get_property_index(property_id);
+}
+
+inline bool c_cui_component::get_property_description(long property_index, s_cui_property_description * out_property_description) const
+{
+    assert_decomp(property_index >= 0, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/cui/cui_component.h", 317);
+    assert_decomp(out_property_description, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/cui/cui_component.h", 318);
+    return do_get_property_description(property_index, out_property_description);
+}
+
+inline long c_cui_component::get_property_element_count(long property_index) const
+{
+    assert_decomp(property_index >= 0, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/cui/cui_component.h", 326);
+    return do_get_property_element_count(property_index);
+}
+
+inline bool c_cui_component::get_property_element(long property_index, long element_index, s_cui_property_value * out_property_value) const
+{
+    assert_decomp(property_index >= 0, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/cui/cui_component.h", 336);
+    assert_decomp(element_index >= 0, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/cui/cui_component.h", 337);
+    assert_decomp(out_property_value, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/cui/cui_component.h", 338);
+    return do_get_property(property_index, element_index, out_property_value);
+}
+
 inline c_cui_component * c_cui_component::get_prev_child(c_cui_component const * child) const
 {
     assert_decomp(child, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/cui/cui_component.h", 256);

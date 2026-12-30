@@ -97,6 +97,8 @@ struct s_sound_source
 
 extern void sound_manager_prepare_for_tag_reload(void);
 extern void sound_manager_handle_tag_reload(void);
+extern void sound_manager_prepare_for_language_change(void);
+extern void sound_manager_handle_language_change(void);
 extern s_sound_listener const * sound_manager_get_listener(e_output_user_index output_user_index);
 extern float aggregate_wetmix(float wetmix_a, float wetmix_b);
 extern bool sound_is_active(void);

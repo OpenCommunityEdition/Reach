@@ -48,6 +48,7 @@ extern void game_state_security_invalidate_signature(void);
 extern bool game_state_security_verify_signature_secure(void * header);
 extern bool game_state_security_verify_signature_insecure(void * header);
 extern bool game_state_is_locked(void);
+extern void game_state_buffer_handle_read(void);
 
 /* ---------- globals */
 

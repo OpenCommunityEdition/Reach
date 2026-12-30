@@ -22,6 +22,7 @@ enum e_creature_definition_flags
     _creature_definition_unused_2_bit = 2,
     _creature_definition_zapped_by_shields_bit = 3,
     _creature_definition_attach_upon_impact_bit = 4,
+    _creature_definition_hide_on_motion_sensor_bit = 5,
     k_creature_definition_flags_count = 7
 };
 
@@ -31,7 +32,11 @@ struct s_creature_definition_data
 {
     c_flags_no_init<e_creature_definition_flags, unsigned long, k_creature_definition_flags_count, s_default_enum_string_resolver> flags;
     short default_team;
+    union
+    {
+        short blip_type; // 0x17E
     unsigned char movement_data[0x190 - 0x17E];
+    };
     s_character_physics_definition physics;
     s_tag_reference impact_damage;
     s_tag_reference impact_shield_damage;

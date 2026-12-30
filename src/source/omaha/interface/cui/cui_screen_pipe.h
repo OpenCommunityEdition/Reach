@@ -16,6 +16,8 @@ class c_cui_screen_pipe_endpoint
 {
 public:
     c_cui_screen_pipe_endpoint(void);
+    c_cui_screen_pipe_endpoint(c_cui_screen_pipe_endpoint const & other);
+    ~c_cui_screen_pipe_endpoint(void);
     static bool connect(c_cui_screen_pipe_endpoint * left_endpoint, c_cui_screen_pipe_endpoint * right_endpoint);
     void connect(c_cui_screen_pipe * pipe);
     void disconnect(void);
@@ -84,6 +86,12 @@ inline void c_cui_screen_pipe_endpoint::connect(c_cui_screen_pipe * pipe)
     assert_decomp(pipe, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/cui/cui_screen_pipe.h", 94);
     release_pipe();
     m_pipe = pipe;
+    acquire_pipe();
+}
+
+inline c_cui_screen_pipe_endpoint::c_cui_screen_pipe_endpoint(c_cui_screen_pipe_endpoint const & other) :
+    m_pipe(other.m_pipe)
+{
     acquire_pipe();
 }
 

@@ -44,6 +44,7 @@ public:
     static unsigned long get_xenon_d3d_format(bitmap_data const * bitmap);
 
     void clear(void);
+    long const get_datum_ref(void) const;
     bool valid(void) const;
     void copy_from_bitmap(bitmap_data const * bitmap);
     D3DBaseTexture * get_d3d_texture(void) const;

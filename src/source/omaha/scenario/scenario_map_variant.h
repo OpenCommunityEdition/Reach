@@ -283,6 +283,11 @@ extern struct s_scenario_multiplayer_object_properties const * scenario_multipla
 
 /* ---------- public code */
 
+inline unsigned __int64 c_map_variant::get_unique_id(void) const
+{
+    return *reinterpret_cast<unsigned __int64 const *>(m_data_00 + 8);
+}
+
 inline e_map_id c_map_variant::get_map_id(void) const
 {
     return m_map_id;

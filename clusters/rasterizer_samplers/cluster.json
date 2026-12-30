@@ -1,0 +1,272 @@
+{
+  "cluster": "rasterizer_samplers",
+  "description": "source/omaha/rasterizer/rasterizer_samplers.cpp (37 functions, 8,288B .text)",
+  "tus": [
+    "src/source/omaha/rasterizer/rasterizer_samplers.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/rasterizer/rasterizer_samplers.h",
+    "src/source/omaha/rasterizer/rasterizer_textures.h"
+  ],
+  "functions": [
+    {
+      "name": "set_sampler_address_mode_custom_device_no_cache@c_rasterizer_samplers",
+      "symbol": "?set_sampler_address_mode_custom_device_no_cache@c_rasterizer_samplers@@SAXPAUD3DDevice@@JW4e_sampler_address_mode@@11@Z",
+      "rva": "0x8267F218",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_samplers.cpp"
+    },
+    {
+      "name": "set_sampler_address_mode@c_rasterizer_samplers",
+      "symbol": "?set_sampler_address_mode@c_rasterizer_samplers@@SAXJW4e_sampler_address_mode@@00@Z",
+      "rva": "0x8267F2B8",
+      "size_bytes": 288,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_samplers.cpp"
+    },
+    {
+      "name": "set_sampler_filter_mode_custom_device_no_cache@c_rasterizer_samplers",
+      "symbol": "?set_sampler_filter_mode_custom_device_no_cache@c_rasterizer_samplers@@SAXPAUD3DDevice@@JW4e_sampler_filter_mode@@@Z",
+      "rva": "0x8267F3D8",
+      "size_bytes": 800,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_samplers.cpp"
+    },
+    {
+      "name": "set_sampler_mip_bias_mode@c_rasterizer_samplers",
+      "symbol": "?set_sampler_mip_bias_mode@c_rasterizer_samplers@@SAXJW4e_sampler_mip_bias_mode@@@Z",
+      "rva": "0x8267F6F8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_samplers.cpp"
+    },
+    {
+      "name": "set_sampler_mip_bias_mode_custom_device_no_cache@c_rasterizer_samplers",
+      "symbol": "?set_sampler_mip_bias_mode_custom_device_no_cache@c_rasterizer_samplers@@SAXPAUD3DDevice@@JW4e_sampler_mip_bias_mode@@@Z",
+      "rva": "0x8267F738",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_samplers.cpp"
+    },
+    {
+      "name": "set_sampler_filter_mode@c_rasterizer_samplers",
+      "symbol": "?set_sampler_filter_mode@c_rasterizer_samplers@@SAXJW4e_sampler_filter_mode@@@Z",
+      "rva": "0x8267F7A8",
+      "size_bytes": 772,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_samplers.cpp"
+    },
+    {
+      "name": "clear_sampler_texture_cache@c_rasterizer_samplers",
+      "symbol": "?clear_sampler_texture_cache@c_rasterizer_samplers@@SAXJ@Z",
+      "rva": "0x8267FAB0",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_samplers.cpp"
+    },
+    {
+      "name": "set_sampler_texture_custom_device_no_cache@c_rasterizer_samplers",
+      "symbol": "?set_sampler_texture_custom_device_no_cache@c_rasterizer_samplers@@SAXPAUD3DDevice@@JVc_rasterizer_texture_ref@@@Z",
+      "rva": "0x8267FB40",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_samplers.cpp"
+    },
+    {
+      "name": "get_datum_ref@c_rasterizer_texture_ref",
+      "symbol": "?get_datum_ref@c_rasterizer_texture_ref@@QBA?BJXZ",
+      "rva": "0x8267FBD8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_samplers.cpp"
+    },
+    {
+      "name": "valid@c_rasterizer_texture_ref",
+      "symbol": "?valid@c_rasterizer_texture_ref@@QBA_NXZ",
+      "rva": "0x8267FBE8",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_samplers.cpp"
+    },
+    {
+      "name": "set_sampler_texture@c_rasterizer_samplers",
+      "symbol": "?set_sampler_texture@c_rasterizer_samplers@@SAXJVc_rasterizer_texture_ref@@@Z",
+      "rva": "0x8267FC58",
+      "size_bytes": 1572,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_samplers.cpp"
+    },
+    {
+      "name": "set_vertex_sampler_address_mode@c_rasterizer_samplers",
+      "symbol": "?set_vertex_sampler_address_mode@c_rasterizer_samplers@@SAXJW4e_sampler_address_mode@@@Z",
+      "rva": "0x82680280",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_samplers.cpp"
+    },
+    {
+      "name": "set_vertex_sampler_filter_mode@c_rasterizer_samplers",
+      "symbol": "?set_vertex_sampler_filter_mode@c_rasterizer_samplers@@SAXJW4e_sampler_filter_mode@@@Z",
+      "rva": "0x82680318",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_samplers.cpp"
+    },
+    {
+      "name": "set_vertex_sampler_texture@c_rasterizer_samplers",
+      "symbol": "?set_vertex_sampler_texture@c_rasterizer_samplers@@SAXJVc_rasterizer_texture_ref@@@Z",
+      "rva": "0x826803B0",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_samplers.cpp"
+    },
+    {
+      "name": "set_sampler_texture_direct@c_rasterizer_samplers",
+      "symbol": "?set_sampler_texture_direct@c_rasterizer_samplers@@SAXJPAUD3DTexture@@@Z",
+      "rva": "0x82680468",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_samplers.cpp"
+    },
+    {
+      "name": "set_vertex_sampler_d3d_texture@c_rasterizer_samplers",
+      "symbol": "?set_vertex_sampler_d3d_texture@c_rasterizer_samplers@@SAXJPAUD3DTexture@@@Z",
+      "rva": "0x826804A8",
+      "size_bytes": 188,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_samplers.cpp"
+    },
+    {
+      "name": "set_sampler_aniso_filter_custom_device_no_cache@c_rasterizer_samplers",
+      "symbol": "?set_sampler_aniso_filter_custom_device_no_cache@c_rasterizer_samplers@@SAXPAUD3DDevice@@JJ@Z",
+      "rva": "0x82680568",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_samplers.cpp"
+    },
+    {
+      "name": "get_forced_aniso_filter@c_rasterizer_samplers",
+      "symbol": "?get_forced_aniso_filter@c_rasterizer_samplers@@SAJXZ",
+      "rva": "0x826805B8",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_samplers.cpp"
+    },
+    {
+      "name": "clear_sampler_textures@c_rasterizer_samplers",
+      "symbol": "?clear_sampler_textures@c_rasterizer_samplers@@SAXK@Z",
+      "rva": "0x826805D8",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_samplers.cpp"
+    },
+    {
+      "name": "force_clear_sampler_textures@c_rasterizer_samplers",
+      "symbol": "?force_clear_sampler_textures@c_rasterizer_samplers@@SAXK@Z",
+      "rva": "0x826806A8",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_samplers.cpp"
+    },
+    {
+      "name": "D3DDevice_SetTexture_Inline",
+      "symbol": "D3DDevice_SetTexture_Inline",
+      "rva": "0x82680748",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_samplers.cpp"
+    },
+    {
+      "name": "D3DDevice_SetSamplerState",
+      "symbol": "D3DDevice_SetSamplerState",
+      "rva": "0x826807C8",
+      "size_bytes": 864,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_samplers.cpp"
+    },
+    {
+      "name": "D3DDevice_SetSamplerState_AddressU_Inline",
+      "symbol": "D3DDevice_SetSamplerState_AddressU_Inline",
+      "rva": "0x82680B28",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_samplers.cpp"
+    },
+    {
+      "name": "D3DTag_Index",
+      "symbol": "D3DTag_Index",
+      "rva": "0x82680BC8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_samplers.cpp"
+    },
+    {
+      "name": "D3DTag_SamplerMask",
+      "symbol": "D3DTag_SamplerMask",
+      "rva": "0x82680BD8",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_samplers.cpp"
+    },
+    {
+      "name": "D3DTag_SubsetMask",
+      "symbol": "D3DTag_SubsetMask",
+      "rva": "0x82680C10",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_samplers.cpp"
+    },
+    {
+      "name": "D3DTagCollection_Set",
+      "symbol": "D3DTagCollection_Set",
+      "rva": "0x82680C70",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_samplers.cpp"
+    },
+    {
+      "name": "D3DDevice_SetSamplerState_AddressV_Inline",
+      "symbol": "D3DDevice_SetSamplerState_AddressV_Inline",
+      "rva": "0x82680CA8",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_samplers.cpp"
+    },
+    {
+      "name": "D3DDevice_SetSamplerState_AddressW_Inline",
+      "symbol": "D3DDevice_SetSamplerState_AddressW_Inline",
+      "rva": "0x82680D48",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_samplers.cpp"
+    },
+    {
+      "name": "D3DDevice_SetSamplerState_MipFilter_Inline",
+      "symbol": "D3DDevice_SetSamplerState_MipFilter_Inline",
+      "rva": "0x82680DE8",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_samplers.cpp"
+    },
+    {
+      "name": "D3DDevice_SetSamplerState_BorderColor_Inline",
+      "symbol": "D3DDevice_SetSamplerState_BorderColor_Inline",
+      "rva": "0x82680E90",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_samplers.cpp"
+    },
+    {
+      "name": "D3DDevice_SetSamplerState_TrilinearThreshold_Inline",
+      "symbol": "D3DDevice_SetSamplerState_TrilinearThreshold_Inline",
+      "rva": "0x82680F40",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_samplers.cpp"
+    },
+    {
+      "name": "D3DDevice_SetSamplerState_HGradientExpBias_Inline",
+      "symbol": "D3DDevice_SetSamplerState_HGradientExpBias_Inline",
+      "rva": "0x82680FE8",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_samplers.cpp"
+    },
+    {
+      "name": "D3DDevice_SetSamplerState_VGradientExpBias_Inline",
+      "symbol": "D3DDevice_SetSamplerState_VGradientExpBias_Inline",
+      "rva": "0x82681090",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_samplers.cpp"
+    },
+    {
+      "name": "D3DDevice_SetSamplerState_WhiteBorderColorW_Inline",
+      "symbol": "D3DDevice_SetSamplerState_WhiteBorderColorW_Inline",
+      "rva": "0x82681138",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_samplers.cpp"
+    },
+    {
+      "name": "D3DDevice_SetSamplerState_PointBorderEnable_Inline",
+      "symbol": "D3DDevice_SetSamplerState_PointBorderEnable_Inline",
+      "rva": "0x826811E0",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_samplers.cpp"
+    },
+    {
+      "name": "SetSamplerState_Inline@D3DDevice",
+      "symbol": "?SetSamplerState_Inline@D3DDevice@@QAAJKW4_D3DSAMPLERSTATETYPE@@K@Z",
+      "rva": "0x82681290",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_samplers.cpp"
+    }
+  ]
+}

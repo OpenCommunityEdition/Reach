@@ -31,6 +31,7 @@ typedef s_static_array<s_metagame_state_secondary, 4> t_metagame_secondary_stats
 
 struct s_campaign_metagame_runtime_globals
 {
+    enum e_metagame_flags { k_metagame_flag_count = 4 };
     s_static_array<s_metagame_state, 4> stats; // 0x0
 };
 

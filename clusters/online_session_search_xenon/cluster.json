@@ -1,0 +1,306 @@
+{
+  "cluster": "online_session_search_xenon",
+  "description": "source/omaha/networking/online/online_session_search_xenon.cpp (42 functions, 8,744B .text)",
+  "tus": [
+    "src/source/omaha/networking/online/online_session_search_xenon.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/networking/online/online_session_search_xenon_internal.h"
+  ],
+  "functions": [
+    {
+      "name": "online_session_search_initialize",
+      "symbol": "?online_session_search_initialize@@YAXXZ",
+      "rva": "0x827D9C18",
+      "size_bytes": 252,
+      "tu_file": "src/source/omaha/networking/online/online_session_search_xenon.cpp"
+    },
+    {
+      "name": "c_session_search_overlapped_task_ctor",
+      "symbol": "??0c_session_search_overlapped_task@@QAA@PBDJ@Z",
+      "rva": "0x827D9D18",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/networking/online/online_session_search_xenon.cpp"
+    },
+    {
+      "name": "get_context_string@c_session_search_overlapped_task",
+      "symbol": "?get_context_string@c_session_search_overlapped_task@@UBAPBDXZ",
+      "rva": "0x827D9D68",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/online/online_session_search_xenon.cpp"
+    },
+    {
+      "name": "start@c_session_search_overlapped_task",
+      "symbol": "?start@c_session_search_overlapped_task@@UAAKPAX@Z",
+      "rva": "0x827D9D98",
+      "size_bytes": 596,
+      "tu_file": "src/source/omaha/networking/online/online_session_search_xenon.cpp"
+    },
+    {
+      "name": "merged_827D9FF0",
+      "symbol": "merged_827D9FF0",
+      "rva": "0x827D9FF0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/networking/online/online_session_search_xenon.cpp"
+    },
+    {
+      "name": "c_session_search_overlapped_task_dtor",
+      "symbol": "??1c_session_search_overlapped_task@@UAA@XZ",
+      "rva": "0x827DA038",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/online/online_session_search_xenon.cpp"
+    },
+    {
+      "name": "c_session_search_by_id_overlapped_task_ctor",
+      "symbol": "??0c_session_search_by_id_overlapped_task@@QAA@PBDJ@Z",
+      "rva": "0x827DA060",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/networking/online/online_session_search_xenon.cpp"
+    },
+    {
+      "name": "get_context_string@c_session_search_by_id_overlapped_task",
+      "symbol": "?get_context_string@c_session_search_by_id_overlapped_task@@UBAPBDXZ",
+      "rva": "0x827DA0B0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/online/online_session_search_xenon.cpp"
+    },
+    {
+      "name": "start@c_session_search_by_id_overlapped_task",
+      "symbol": "?start@c_session_search_by_id_overlapped_task@@UAAKPAX@Z",
+      "rva": "0x827DA0C0",
+      "size_bytes": 260,
+      "tu_file": "src/source/omaha/networking/online/online_session_search_xenon.cpp"
+    },
+    {
+      "name": "merged_827DA1C8",
+      "symbol": "merged_827DA1C8",
+      "rva": "0x827DA1C8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/networking/online/online_session_search_xenon.cpp"
+    },
+    {
+      "name": "c_session_search_by_id_overlapped_task_dtor",
+      "symbol": "??1c_session_search_by_id_overlapped_task@@UAA@XZ",
+      "rva": "0x827DA210",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/online/online_session_search_xenon.cpp"
+    },
+    {
+      "name": "online_session_search_dispose",
+      "symbol": "?online_session_search_dispose@@YAXXZ",
+      "rva": "0x827DA238",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/networking/online/online_session_search_xenon.cpp"
+    },
+    {
+      "name": "online_session_search_initiate",
+      "symbol": "?online_session_search_initiate@@YA_NPBUs_online_session_search_parameters@@@Z",
+      "rva": "0x827DA288",
+      "size_bytes": 468,
+      "tu_file": "src/source/omaha/networking/online/online_session_search_xenon.cpp"
+    },
+    {
+      "name": "initialize@c_session_search_overlapped_task",
+      "symbol": "?initialize@c_session_search_overlapped_task@@QAAXPBUs_online_session_search_parameters_internal@@@Z",
+      "rva": "0x827DA460",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/networking/online/online_session_search_xenon.cpp"
+    },
+    {
+      "name": "online_session_search_get_status",
+      "symbol": "?online_session_search_get_status@@YA?AW4e_online_session_search_status@@XZ",
+      "rva": "0x827DA4B8",
+      "size_bytes": 284,
+      "tu_file": "src/source/omaha/networking/online/online_session_search_xenon.cpp"
+    },
+    {
+      "name": "online_session_search_get_results",
+      "symbol": "?online_session_search_get_results@@YA_NPAUs_online_session_search_results@@@Z",
+      "rva": "0x827DA5D8",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/networking/online/online_session_search_xenon.cpp"
+    },
+    {
+      "name": "online_session_search_by_id_initiate",
+      "symbol": "?online_session_search_by_id_initiate@@YA_NJPBUs_transport_secure_identifier@@W4e_controller_index@@@Z",
+      "rva": "0x827DA6B8",
+      "size_bytes": 404,
+      "tu_file": "src/source/omaha/networking/online/online_session_search_xenon.cpp"
+    },
+    {
+      "name": "initialize@c_session_search_by_id_overlapped_task",
+      "symbol": "?initialize@c_session_search_by_id_overlapped_task@@QAAXJPBUs_transport_secure_identifier@@W4e_controller_index@@@Z",
+      "rva": "0x827DA850",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/networking/online/online_session_search_xenon.cpp"
+    },
+    {
+      "name": "online_session_search_by_id_get_status",
+      "symbol": "?online_session_search_by_id_get_status@@YA?AW4e_online_session_search_status@@XZ",
+      "rva": "0x827DA950",
+      "size_bytes": 284,
+      "tu_file": "src/source/omaha/networking/online/online_session_search_xenon.cpp"
+    },
+    {
+      "name": "online_session_search_by_id_get_results",
+      "symbol": "?online_session_search_by_id_get_results@@YA_NPAUs_online_session_search_by_id_results@@@Z",
+      "rva": "0x827DAA70",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/networking/online/online_session_search_xenon.cpp"
+    },
+    {
+      "name": "online_session_search_build_internal_search_parameters",
+      "symbol": "?online_session_search_build_internal_search_parameters@@YA_NPBUs_online_session_search_parameters@@PAUs_online_session_search_parameters_internal@@@Z",
+      "rva": "0x827DAB50",
+      "size_bytes": 1124,
+      "tu_file": "src/source/omaha/networking/online/online_session_search_xenon.cpp"
+    },
+    {
+      "name": "online_session_build_search_result_from_results_buffer",
+      "symbol": "?online_session_build_search_result_from_results_buffer@@YA_NPBXPAUs_online_session_search_results@@@Z",
+      "rva": "0x827DAFB8",
+      "size_bytes": 1548,
+      "tu_file": "src/source/omaha/networking/online/online_session_search_xenon.cpp"
+    },
+    {
+      "name": "online_session_build_id_search_result_from_results_buffer",
+      "symbol": "?online_session_build_id_search_result_from_results_buffer@@YA_NPBXPAUs_online_session_search_by_id_results@@@Z",
+      "rva": "0x827DB5C8",
+      "size_bytes": 496,
+      "tu_file": "src/source/omaha/networking/online/online_session_search_xenon.cpp"
+    },
+    {
+      "name": "??8?$c_enum_no_init@W4e_online_data_type@@E$0A@$0PP@Us_default_enum_string_resolver@@@@QBA_NW4e_online_data_type@@@Z",
+      "symbol": "??8?$c_enum_no_init@W4e_online_data_type@@E$0A@$0PP@Us_default_enum_string_resolver@@@@QBA_NW4e_online_data_type@@@Z",
+      "rva": "0x827DB7B8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/online/online_session_search_xenon.cpp"
+    },
+    {
+      "name": "get_elements@s_static_array",
+      "symbol": "?get_elements@?$s_static_array@Us_transport_secure_identifier@@$0BA@@@QAAPAUs_transport_secure_identifier@@XZ",
+      "rva": "0x827DB7E0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/networking/online/online_session_search_xenon.cpp"
+    },
+    {
+      "name": "get_count@s_static_array",
+      "symbol": "?get_count@?$s_static_array@Us_transport_secure_identifier@@$0BA@@@SAJXZ",
+      "rva": "0x827DB7F0",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/networking/online/online_session_search_xenon.cpp"
+    },
+    {
+      "name": "overlapped_track_delete@Vc_session_search_overlapped_task",
+      "symbol": "??$overlapped_track_delete@Vc_session_search_overlapped_task@@@@YAXPAVc_session_search_overlapped_task@@@Z",
+      "rva": "0x827DB7F8",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/networking/online/online_session_search_xenon.cpp"
+    },
+    {
+      "name": "overlapped_track_delete@Vc_session_search_by_id_overlapped_task",
+      "symbol": "??$overlapped_track_delete@Vc_session_search_by_id_overlapped_task@@@@YAXPAVc_session_search_by_id_overlapped_task@@@Z",
+      "rva": "0x827DB888",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/networking/online/online_session_search_xenon.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Us_online_context@@$05@@QBAABUs_online_context@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Us_online_context@@$05@@QBAABUs_online_context@@J@Z",
+      "rva": "0x827DB918",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/online/online_session_search_xenon.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Us_online_property@@$0BH@@@QBAABUs_online_property@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Us_online_property@@$0BH@@@QBAABUs_online_property@@J@Z",
+      "rva": "0x827DB9A0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/online/online_session_search_xenon.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Us_online_weighted_property@@$0BB@@@QBAABUs_online_weighted_property@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Us_online_weighted_property@@$0BB@@@QBAABUs_online_weighted_property@@J@Z",
+      "rva": "0x827DBA28",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/online/online_session_search_xenon.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Us_online_session_search_result@@$0DC@@@QAAAAUs_online_session_search_result@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Us_online_session_search_result@@$0DC@@@QAAAAUs_online_session_search_result@@J@Z",
+      "rva": "0x827DBAB0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/online/online_session_search_xenon.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Us_online_context@@$01@@QAAAAUs_online_context@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Us_online_context@@$01@@QAAAAUs_online_context@@J@Z",
+      "rva": "0x827DBB38",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/online/online_session_search_xenon.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Us_online_property@@$03@@QAAAAUs_online_property@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Us_online_property@@$03@@QAAAAUs_online_property@@J@Z",
+      "rva": "0x827DBBC0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/online/online_session_search_xenon.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Us_online_session_search_by_id_result@@$0BA@@@QAAAAUs_online_session_search_by_id_result@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Us_online_session_search_by_id_result@@$0BA@@@QAAAAUs_online_session_search_by_id_result@@J@Z",
+      "rva": "0x827DBC48",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/online/online_session_search_xenon.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@Us_online_context@@$05@@SA_NJ@Z",
+      "rva": "0x827DBCD0",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/networking/online/online_session_search_xenon.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@Us_online_property@@$0BH@@@SA_NJ@Z",
+      "rva": "0x827DBD10",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/networking/online/online_session_search_xenon.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@Us_online_weighted_property@@$0BB@@@SA_NJ@Z",
+      "rva": "0x827DBD50",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/networking/online/online_session_search_xenon.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@Us_online_session_search_result@@$0DC@@@SA_NJ@Z",
+      "rva": "0x827DBD90",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/networking/online/online_session_search_xenon.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@Us_online_context@@$01@@SA_NJ@Z",
+      "rva": "0x827DBDD0",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/networking/online/online_session_search_xenon.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@Us_online_property@@$03@@SA_NJ@Z",
+      "rva": "0x827DBE10",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/networking/online/online_session_search_xenon.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@Us_online_session_search_by_id_result@@$0BA@@@SA_NJ@Z",
+      "rva": "0x827DBE50",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/networking/online/online_session_search_xenon.cpp"
+    }
+  ]
+}

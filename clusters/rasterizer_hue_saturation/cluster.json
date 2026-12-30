@@ -1,0 +1,194 @@
+{
+  "cluster": "rasterizer_hue_saturation",
+  "description": "source/omaha/rasterizer/rasterizer_hue_saturation.cpp (26 functions, 5,320B .text)",
+  "tus": [
+    "src/source/omaha/rasterizer/rasterizer_hue_saturation.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/rasterizer/rasterizer_hue_saturation.h"
+  ],
+  "functions": [
+    {
+      "name": "build_saturation_matrix",
+      "symbol": "?build_saturation_matrix@@YAXMPAU_XMMATRIX@@@Z",
+      "rva": "0x826A6E78",
+      "size_bytes": 580,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_hue_saturation.cpp"
+    },
+    {
+      "name": "xrotatemat",
+      "symbol": "?xrotatemat@@YAXPAU_XMMATRIX@@MM@Z",
+      "rva": "0x826A70C0",
+      "size_bytes": 260,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_hue_saturation.cpp"
+    },
+    {
+      "name": "yrotatemat",
+      "symbol": "?yrotatemat@@YAXPAU_XMMATRIX@@MM@Z",
+      "rva": "0x826A71C8",
+      "size_bytes": 260,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_hue_saturation.cpp"
+    },
+    {
+      "name": "zrotatemat",
+      "symbol": "?zrotatemat@@YAXPAU_XMMATRIX@@MM@Z",
+      "rva": "0x826A72D0",
+      "size_bytes": 260,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_hue_saturation.cpp"
+    },
+    {
+      "name": "zshearmat",
+      "symbol": "?zshearmat@@YAXPAU_XMMATRIX@@MM@Z",
+      "rva": "0x826A73D8",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_hue_saturation.cpp"
+    },
+    {
+      "name": "xformpnt",
+      "symbol": "?xformpnt@@YAXPBU_XMMATRIX@@MMMPAM11@Z",
+      "rva": "0x826A74E0",
+      "size_bytes": 260,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_hue_saturation.cpp"
+    },
+    {
+      "name": "build_hue_matrix",
+      "symbol": "?build_hue_matrix@@YAXMPAU_XMMATRIX@@@Z",
+      "rva": "0x826A75E8",
+      "size_bytes": 644,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_hue_saturation.cpp"
+    },
+    {
+      "name": "reset@c_hue_saturation_control",
+      "symbol": "?reset@c_hue_saturation_control@@QAAXXZ",
+      "rva": "0x826A7870",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_hue_saturation.cpp"
+    },
+    {
+      "name": "render_postprocess_reset_color_tweaking",
+      "symbol": "?render_postprocess_reset_color_tweaking@@YAXXZ",
+      "rva": "0x826A78C8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_hue_saturation.cpp"
+    },
+    {
+      "name": "set_hue_saturaton_and_color_filters@c_hue_saturation_control",
+      "symbol": "?set_hue_saturaton_and_color_filters@c_hue_saturation_control@@QAAXMMMPAUreal_linear_rgb_color@@0@Z",
+      "rva": "0x826A78F0",
+      "size_bytes": 1220,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_hue_saturation.cpp"
+    },
+    {
+      "name": "D3DDevice_SetPixelShaderConstantF",
+      "symbol": "D3DDevice_SetPixelShaderConstantF",
+      "rva": "0x826A7DB8",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_hue_saturation.cpp"
+    },
+    {
+      "name": "D3DTag_ShaderConstantMask",
+      "symbol": "D3DTag_ShaderConstantMask",
+      "rva": "0x826A7E58",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_hue_saturation.cpp"
+    },
+    {
+      "name": "D3DTag_SubsetMask",
+      "symbol": "D3DTag_SubsetMask",
+      "rva": "0x826A7EA8",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_hue_saturation.cpp"
+    },
+    {
+      "name": "D3DDevice_SetPixelShaderConstantF1",
+      "symbol": "D3DDevice_SetPixelShaderConstantF1",
+      "rva": "0x826A7F08",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_hue_saturation.cpp"
+    },
+    {
+      "name": "D3DVECTOR4_SetX",
+      "symbol": "D3DVECTOR4_SetX",
+      "rva": "0x826A7FF8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_hue_saturation.cpp"
+    },
+    {
+      "name": "D3DVECTOR4_SetY",
+      "symbol": "D3DVECTOR4_SetY",
+      "rva": "0x826A8010",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_hue_saturation.cpp"
+    },
+    {
+      "name": "D3DVECTOR4_SetZ",
+      "symbol": "D3DVECTOR4_SetZ",
+      "rva": "0x826A8028",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_hue_saturation.cpp"
+    },
+    {
+      "name": "D3DVECTOR4_SetW",
+      "symbol": "D3DVECTOR4_SetW",
+      "rva": "0x826A8040",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_hue_saturation.cpp"
+    },
+    {
+      "name": "D3DTag_Index",
+      "symbol": "D3DTag_Index",
+      "rva": "0x826A8058",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_hue_saturation.cpp"
+    },
+    {
+      "name": "D3DTagCollection_Set",
+      "symbol": "D3DTagCollection_Set",
+      "rva": "0x826A8068",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_hue_saturation.cpp"
+    },
+    {
+      "name": "fmod",
+      "symbol": "?fmod@@YAMMM@Z",
+      "rva": "0x826A80A0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_hue_saturation.cpp"
+    },
+    {
+      "name": "fmodf",
+      "symbol": "fmodf",
+      "rva": "0x826A80D0",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_hue_saturation.cpp"
+    },
+    {
+      "name": "D_XMMATRIX",
+      "symbol": "??D_XMMATRIX@@QBA?AU0@ABU0@@Z",
+      "rva": "0x826A8108",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_hue_saturation.cpp"
+    },
+    {
+      "name": "safe_xmmatrix_multiply",
+      "symbol": "?safe_xmmatrix_multiply@@YA?AU_XMMATRIX@@ABU1@0@Z",
+      "rva": "0x826A8178",
+      "size_bytes": 212,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_hue_saturation.cpp"
+    },
+    {
+      "name": "safe_xmmatrix_transpose",
+      "symbol": "?safe_xmmatrix_transpose@@YA?AU_XMMATRIX@@ABU1@@Z",
+      "rva": "0x826A8250",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_hue_saturation.cpp"
+    },
+    {
+      "name": "??__E?x_exposed_to_hs@c_hue_saturation_control@@2V1@A@@YAXXZ",
+      "symbol": "??__E?x_exposed_to_hs@c_hue_saturation_control@@2V1@A@@YAXXZ",
+      "rva": "0x84E89AD0",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_hue_saturation.cpp"
+    }
+  ]
+}

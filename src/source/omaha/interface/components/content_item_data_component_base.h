@@ -38,7 +38,6 @@ protected:
     c_content_item_data_component_base(s_cui_component_description const * description, c_cui_object_property_table * property_table);
 
 public:
-    virtual ~c_content_item_data_component_base(void);
     virtual c_enum<e_controller_index, short, k_no_controller, k_any_controller, s_default_enum_string_resolver> get_controller_index(void) const;
     virtual bool is_busy(void) const;
     virtual long get_item_count(void) const;

@@ -609,6 +609,7 @@ template<typename t_enum, long k_bit_count>
 class c_big_flags_typed_no_init
 {
 public:
+    typedef t_enum t_flag_enum;
     static long const k_maximum_count = k_bit_count;
     static long const k_flag_chunk_count = (k_bit_count + 31) / 32;
 
@@ -625,6 +626,7 @@ public:
     void set_range(t_enum first_bit, t_enum last_bit, bool enable);
     void set_bits_direct_destructive(long count, unsigned long const * bits);
     bool operator==(c_big_flags_typed_no_init const & rhs) const;
+    bool operator!=(c_big_flags_typed_no_init const & rhs) const { return !(*this == rhs); }
     c_big_flags_typed_no_init & operator<<=(long shift);
     c_big_flags_typed_no_init & operator>>=(long shift);
     c_big_flags_typed_no_init & operator&=(c_big_flags_typed_no_init const & rhs);
@@ -1039,6 +1041,7 @@ class c_big_flags_typed :
     public c_big_flags_typed_no_init<t_enum, k_bit_count>
 {
 public:
+    typedef t_enum t_flag_enum;
     explicit c_big_flags_typed(bool value)
     {
         this->m_storage[this->k_flag_chunk_count - 1] = 0;

@@ -125,6 +125,19 @@ float c_weighted_randomizer<t_type, k_maximum_element_count>::get_total_weight(v
     return total_weight;
 }
 
+template<typename t_flags>
+void _random_flags(unsigned long * seed, char const * purpose, char const * file, unsigned long line, t_flags * flags)
+{
+    assert_tag_debug_untracked_jul_11_2011(182, flags);
+    random_seed_debug(seed, "random_flags", purpose, file, line);
+    flags->clear();
+    for (long bit_index = 0; bit_index < t_flags::k_maximum_count; bit_index++)
+    {
+        *seed = 1664525UL * *seed + 1013904223UL;
+        flags->set(static_cast<typename t_flags::t_flag_enum>(bit_index), (*seed & 0x80000000UL) > 0);
+    }
+}
+
 #pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
 
 #endif // __RANDOM_MATH_H__

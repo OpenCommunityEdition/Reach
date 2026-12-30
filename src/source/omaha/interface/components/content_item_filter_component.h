@@ -25,7 +25,6 @@ protected:
     bool filter_mini_metadata(s_content_item_mini_metadata const * mini_metadata) const;
 
 public:
-    virtual ~c_content_item_filter_component(void);
 
     c_enum<e_content_item_category, char, k_content_item_category_none, k_content_item_category_count, s_default_enum_string_resolver> get_filter_content_item_category(void) const;
     void set_filter_content_item_category(c_enum<e_content_item_category, char, k_content_item_category_none, k_content_item_category_count, s_default_enum_string_resolver> category);

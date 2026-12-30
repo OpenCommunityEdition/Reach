@@ -65,10 +65,23 @@ enum e_squad_join_permission
 struct s_user_interface_session_player_index
 {
     s_user_interface_session_player_index(void);
+    void clear(void);
 
     e_life_cycle_session_type session_type;
     long absolute_player_index;
 };
+
+inline s_user_interface_session_player_index::s_user_interface_session_player_index(void)
+{
+    clear();
+}
+
+inline void s_user_interface_session_player_index::clear(void)
+{
+    session_type = static_cast<e_life_cycle_session_type>(-1);
+    absolute_player_index = -1;
+}
+
 
 enum e_gui_network_session_advertisement_mode;
 

@@ -1,0 +1,1047 @@
+{
+  "cluster": "synchronization_manager",
+  "description": "source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp (147 functions, 24,176B .text)",
+  "tus": [
+    "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+  ],
+  "headers": [
+    "src/source/baselib/synchronized_value_windows.h",
+    "src/source/foundation/baselib/multithreading/primitives/synchronized_array.h",
+    "src/source/foundation/baselib/multithreading/synchronization/critical_section_windows.h",
+    "src/source/foundation/baselib/multithreading/synchronization/lock_hierarchy.h",
+    "src/source/foundation/baselib/multithreading/synchronization/lock_tracker.h",
+    "src/source/foundation/baselib/multithreading/synchronization/semaphore_windows.h",
+    "src/source/foundation/baselib/multithreading/synchronization/synchronization_object.h"
+  ],
+  "functions": [
+    {
+      "name": "synchronization_manager_initialize",
+      "symbol": "?synchronization_manager_initialize@@YAXPAVc_allocation_interface@@@Z",
+      "rva": "0x83733230",
+      "size_bytes": 240,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "synchronization_manager_dispose",
+      "symbol": "?synchronization_manager_dispose@@YAXXZ",
+      "rva": "0x83733320",
+      "size_bytes": 376,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "synchronization_manager_initialized",
+      "symbol": "?synchronization_manager_initialized@@YA_NXZ",
+      "rva": "0x83733498",
+      "size_bytes": 16,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "synchronization_declare_object_group",
+      "symbol": "?synchronization_declare_object_group@@YAJXZ",
+      "rva": "0x837334A8",
+      "size_bytes": 168,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "synchronization_create_object_group",
+      "symbol": "?synchronization_create_object_group@@YAXJ@Z",
+      "rva": "0x83733550",
+      "size_bytes": 1480,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "synchronization_destroy_object_group",
+      "symbol": "?synchronization_destroy_object_group@@YAXJ@Z",
+      "rva": "0x83733B18",
+      "size_bytes": 1504,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "synchronization_object_group_created",
+      "symbol": "?synchronization_object_group_created@@YA_NJ@Z",
+      "rva": "0x837340F8",
+      "size_bytes": 224,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "synchronization_declare_threads_explicit",
+      "symbol": "?synchronization_declare_threads_explicit@@YAXPBJJ@Z",
+      "rva": "0x837341D8",
+      "size_bytes": 392,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "synchronization_declare_threads",
+      "symbol": "?synchronization_declare_threads@@YAXJPAJ@Z",
+      "rva": "0x83734360",
+      "size_bytes": 568,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "synchronization_register_thread",
+      "symbol": "?synchronization_register_thread@@YAXJ@Z",
+      "rva": "0x83734598",
+      "size_bytes": 520,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "synchronization_unregister_thread",
+      "symbol": "?synchronization_unregister_thread@@YAXJ@Z",
+      "rva": "0x837347A0",
+      "size_bytes": 592,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "synchronization_is_thread_registered",
+      "symbol": "?synchronization_is_thread_registered@@YA_NXZ",
+      "rva": "0x837349F0",
+      "size_bytes": 16,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "synchronization_get_maximum_declared_threads",
+      "symbol": "?synchronization_get_maximum_declared_threads@@YAJXZ",
+      "rva": "0x83734A00",
+      "size_bytes": 8,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "synchronization_get_declared_threads",
+      "symbol": "?synchronization_get_declared_threads@@YAJXZ",
+      "rva": "0x83734A08",
+      "size_bytes": 208,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "synchronization_get_available_thread_declarations",
+      "symbol": "?synchronization_get_available_thread_declarations@@YAJXZ",
+      "rva": "0x83734AD8",
+      "size_bytes": 56,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "synchronization_release_objects_owned_by_thread",
+      "symbol": "?synchronization_release_objects_owned_by_thread@@YAXXZ",
+      "rva": "0x83734B10",
+      "size_bytes": 496,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "synchronization_release_crash_required_objects_owned_by_thread",
+      "symbol": "?synchronization_release_crash_required_objects_owned_by_thread@@YAXXZ",
+      "rva": "0x83734D00",
+      "size_bytes": 240,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "synchronization_enable_lock_enforcement",
+      "symbol": "?synchronization_enable_lock_enforcement@@YAX_N@Z",
+      "rva": "0x83734DF0",
+      "size_bytes": 144,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "synchronization_get_current_thread_index",
+      "symbol": "?synchronization_get_current_thread_index@@YAJXZ",
+      "rva": "0x83734E80",
+      "size_bytes": 224,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "synchronization_get_lock_hierarchy",
+      "symbol": "?synchronization_get_lock_hierarchy@@YAPAVc_lock_hierarchy@@XZ",
+      "rva": "0x83734F60",
+      "size_bytes": 216,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "is_finalized@c_lock_hierarchy",
+      "symbol": "?is_finalized@c_lock_hierarchy@@QBA_NXZ",
+      "rva": "0x83735038",
+      "size_bytes": 16,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "synchronization_get_lock_hierarchy_const",
+      "symbol": "?synchronization_get_lock_hierarchy_const@@YAPBVc_lock_hierarchy@@XZ",
+      "rva": "0x83735048",
+      "size_bytes": 120,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "synchronization_declare_critical_section",
+      "symbol": "?synchronization_declare_critical_section@@YAKJPBUs_critical_section_definition@@@Z",
+      "rva": "0x837350C0",
+      "size_bytes": 392,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "synchronization_declare_mutex",
+      "symbol": "?synchronization_declare_mutex@@YAKJPBUs_mutex_definition@@@Z",
+      "rva": "0x83735248",
+      "size_bytes": 376,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "synchronization_declare_synchronization_event",
+      "symbol": "?synchronization_declare_synchronization_event@@YAKJPBUs_synchronization_event_definition@@@Z",
+      "rva": "0x837353C0",
+      "size_bytes": 336,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "synchronization_declare_semaphore",
+      "symbol": "?synchronization_declare_semaphore@@YAKJPBUs_semaphore_definition@@@Z",
+      "rva": "0x83735510",
+      "size_bytes": 440,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "synchronization_declare_busy_wait",
+      "symbol": "?synchronization_declare_busy_wait@@YAKJPBUs_busy_wait_definition@@@Z",
+      "rva": "0x837356C8",
+      "size_bytes": 256,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "synchronization_declare_virtual_guard_block",
+      "symbol": "?synchronization_declare_virtual_guard_block@@YAKJPBUs_virtual_guard_block_definition@@@Z",
+      "rva": "0x837357C8",
+      "size_bytes": 376,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "synchronization_object_get_name",
+      "symbol": "?synchronization_object_get_name@@YAPBDK@Z",
+      "rva": "0x83735940",
+      "size_bytes": 544,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "synchronization_object_get_lock_node_index",
+      "symbol": "?synchronization_object_get_lock_node_index@@YAJK@Z",
+      "rva": "0x83735B60",
+      "size_bytes": 728,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "synchronization_get_object",
+      "symbol": "?synchronization_get_object@@YAPAVc_synchronization_object@@K@Z",
+      "rva": "0x83735E38",
+      "size_bytes": 520,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "synchronization_get_critical_section",
+      "symbol": "?synchronization_get_critical_section@@YAPAVc_critical_section_instance@@K@Z",
+      "rva": "0x83736040",
+      "size_bytes": 416,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "synchronization_get_mutex",
+      "symbol": "?synchronization_get_mutex@@YAPAVc_synchronization_handle@@K@Z",
+      "rva": "0x837361E0",
+      "size_bytes": 416,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "synchronization_get_synchronization_event",
+      "symbol": "?synchronization_get_synchronization_event@@YAPAVc_synchronization_handle@@K@Z",
+      "rva": "0x83736380",
+      "size_bytes": 416,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "synchronization_get_semaphore",
+      "symbol": "?synchronization_get_semaphore@@YAPAVc_semaphore_instance@@K@Z",
+      "rva": "0x83736520",
+      "size_bytes": 416,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "synchronization_get_virtual_guard_block",
+      "symbol": "?synchronization_get_virtual_guard_block@@YAPAVc_synchronization_object@@K@Z",
+      "rva": "0x837366C0",
+      "size_bytes": 416,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "synchronization_get_synchronization_event_definition",
+      "symbol": "?synchronization_get_synchronization_event_definition@@YAPBUs_synchronization_event_definition@@K@Z",
+      "rva": "0x83736860",
+      "size_bytes": 232,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "synchronization_get_semaphore_definition",
+      "symbol": "?synchronization_get_semaphore_definition@@YAPBUs_semaphore_definition@@K@Z",
+      "rva": "0x83736948",
+      "size_bytes": 232,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "wait_for_single_object_internal",
+      "symbol": "?wait_for_single_object_internal@@YA_NPAXJ@Z",
+      "rva": "0x83736A30",
+      "size_bytes": 472,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "0c_synchronization_block_timer",
+      "symbol": "??0c_synchronization_block_timer@@QAA@KJ@Z",
+      "rva": "0x83736C08",
+      "size_bytes": 48,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "1c_synchronization_block_timer",
+      "symbol": "??1c_synchronization_block_timer@@QAA@XZ",
+      "rva": "0x83736C38",
+      "size_bytes": 48,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "create_lock_node_index",
+      "symbol": "?create_lock_node_index@@YAJJKPBD@Z",
+      "rva": "0x83736C68",
+      "size_bytes": 96,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "valid@?$c_static_stack@Us_critical_section_declaration",
+      "symbol": "?valid@?$c_static_stack@Us_critical_section_declaration@@$0GE@@@QBA_NJ@Z",
+      "rva": "0x83736CC8",
+      "size_bytes": 184,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "full@?$c_static_stack@Us_critical_section_declaration",
+      "symbol": "?full@?$c_static_stack@Us_critical_section_declaration@@$0GE@@@QBA_NXZ",
+      "rva": "0x83736D80",
+      "size_bytes": 144,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "count@?$c_static_stack@Us_critical_section_declaration",
+      "symbol": "?count@?$c_static_stack@Us_critical_section_declaration@@$0GE@@@QBAJXZ",
+      "rva": "0x83736E10",
+      "size_bytes": 16,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "clear@?$c_static_stack@Us_critical_section_declaration",
+      "symbol": "?clear@?$c_static_stack@Us_critical_section_declaration@@$0GE@@@QAAXXZ",
+      "rva": "0x83736E20",
+      "size_bytes": 24,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "resize@?$c_static_stack@Us_critical_section_declaration",
+      "symbol": "?resize@?$c_static_stack@Us_critical_section_declaration@@$0GE@@@QAAXJ@Z",
+      "rva": "0x83736E38",
+      "size_bytes": 136,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "push@?$c_static_stack@Us_critical_section_declaration",
+      "symbol": "?push@?$c_static_stack@Us_critical_section_declaration@@$0GE@@@QAAJXZ",
+      "rva": "0x83736EC0",
+      "size_bytes": 152,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "A?$c_static_stack@Us_critical_section_declaration",
+      "symbol": "??A?$c_static_stack@Us_critical_section_declaration@@$0GE@@@QAAAAUs_critical_section_declaration@@J@Z",
+      "rva": "0x83736F58",
+      "size_bytes": 144,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "valid@?$c_static_stack@Us_mutex_declaration",
+      "symbol": "?valid@?$c_static_stack@Us_mutex_declaration@@$03@@QBA_NJ@Z",
+      "rva": "0x83736FE8",
+      "size_bytes": 184,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "full@?$c_static_stack@Us_mutex_declaration",
+      "symbol": "?full@?$c_static_stack@Us_mutex_declaration@@$03@@QBA_NXZ",
+      "rva": "0x837370A0",
+      "size_bytes": 144,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "count@?$c_static_stack@Us_mutex_declaration",
+      "symbol": "?count@?$c_static_stack@Us_mutex_declaration@@$03@@QBAJXZ",
+      "rva": "0x83737130",
+      "size_bytes": 16,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "clear@?$c_static_stack@Us_mutex_declaration",
+      "symbol": "?clear@?$c_static_stack@Us_mutex_declaration@@$03@@QAAXXZ",
+      "rva": "0x83737140",
+      "size_bytes": 24,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "resize@?$c_static_stack@Us_mutex_declaration",
+      "symbol": "?resize@?$c_static_stack@Us_mutex_declaration@@$03@@QAAXJ@Z",
+      "rva": "0x83737158",
+      "size_bytes": 136,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "push@?$c_static_stack@Us_mutex_declaration",
+      "symbol": "?push@?$c_static_stack@Us_mutex_declaration@@$03@@QAAJXZ",
+      "rva": "0x837371E0",
+      "size_bytes": 152,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "A?$c_static_stack@Us_mutex_declaration",
+      "symbol": "??A?$c_static_stack@Us_mutex_declaration@@$03@@QAAAAUs_mutex_declaration@@J@Z",
+      "rva": "0x83737278",
+      "size_bytes": 144,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "valid@?$c_static_stack@Us_event_declaration",
+      "symbol": "?valid@?$c_static_stack@Us_event_declaration@@$09@@QBA_NJ@Z",
+      "rva": "0x83737308",
+      "size_bytes": 184,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "full@?$c_static_stack@Us_event_declaration",
+      "symbol": "?full@?$c_static_stack@Us_event_declaration@@$09@@QBA_NXZ",
+      "rva": "0x837373C0",
+      "size_bytes": 144,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "count@?$c_static_stack@Us_event_declaration",
+      "symbol": "?count@?$c_static_stack@Us_event_declaration@@$09@@QBAJXZ",
+      "rva": "0x83737450",
+      "size_bytes": 16,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "clear@?$c_static_stack@Us_event_declaration",
+      "symbol": "?clear@?$c_static_stack@Us_event_declaration@@$09@@QAAXXZ",
+      "rva": "0x83737460",
+      "size_bytes": 24,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "resize@?$c_static_stack@Us_event_declaration",
+      "symbol": "?resize@?$c_static_stack@Us_event_declaration@@$09@@QAAXJ@Z",
+      "rva": "0x83737478",
+      "size_bytes": 136,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "push@?$c_static_stack@Us_event_declaration",
+      "symbol": "?push@?$c_static_stack@Us_event_declaration@@$09@@QAAJXZ",
+      "rva": "0x83737500",
+      "size_bytes": 152,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "A?$c_static_stack@Us_event_declaration",
+      "symbol": "??A?$c_static_stack@Us_event_declaration@@$09@@QAAAAUs_event_declaration@@J@Z",
+      "rva": "0x83737598",
+      "size_bytes": 144,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "valid@?$c_static_stack@Us_semaphore_declaration",
+      "symbol": "?valid@?$c_static_stack@Us_semaphore_declaration@@$0N@@@QBA_NJ@Z",
+      "rva": "0x83737628",
+      "size_bytes": 184,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "full@?$c_static_stack@Us_semaphore_declaration",
+      "symbol": "?full@?$c_static_stack@Us_semaphore_declaration@@$0N@@@QBA_NXZ",
+      "rva": "0x837376E0",
+      "size_bytes": 144,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "count@?$c_static_stack@Us_semaphore_declaration",
+      "symbol": "?count@?$c_static_stack@Us_semaphore_declaration@@$0N@@@QBAJXZ",
+      "rva": "0x83737770",
+      "size_bytes": 16,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "clear@?$c_static_stack@Us_semaphore_declaration",
+      "symbol": "?clear@?$c_static_stack@Us_semaphore_declaration@@$0N@@@QAAXXZ",
+      "rva": "0x83737780",
+      "size_bytes": 24,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "resize@?$c_static_stack@Us_semaphore_declaration",
+      "symbol": "?resize@?$c_static_stack@Us_semaphore_declaration@@$0N@@@QAAXJ@Z",
+      "rva": "0x83737798",
+      "size_bytes": 136,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "push@?$c_static_stack@Us_semaphore_declaration",
+      "symbol": "?push@?$c_static_stack@Us_semaphore_declaration@@$0N@@@QAAJXZ",
+      "rva": "0x83737820",
+      "size_bytes": 152,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "A?$c_static_stack@Us_semaphore_declaration",
+      "symbol": "??A?$c_static_stack@Us_semaphore_declaration@@$0N@@@QAAAAUs_semaphore_declaration@@J@Z",
+      "rva": "0x837378B8",
+      "size_bytes": 144,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "valid@?$c_static_stack@Us_busy_wait_declaration",
+      "symbol": "?valid@?$c_static_stack@Us_busy_wait_declaration@@$09@@QBA_NJ@Z",
+      "rva": "0x83737948",
+      "size_bytes": 184,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "full@?$c_static_stack@Us_busy_wait_declaration",
+      "symbol": "?full@?$c_static_stack@Us_busy_wait_declaration@@$09@@QBA_NXZ",
+      "rva": "0x83737A00",
+      "size_bytes": 144,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "count@?$c_static_stack@Us_busy_wait_declaration",
+      "symbol": "?count@?$c_static_stack@Us_busy_wait_declaration@@$09@@QBAJXZ",
+      "rva": "0x83737A90",
+      "size_bytes": 16,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "clear@?$c_static_stack@Us_busy_wait_declaration",
+      "symbol": "?clear@?$c_static_stack@Us_busy_wait_declaration@@$09@@QAAXXZ",
+      "rva": "0x83737AA0",
+      "size_bytes": 24,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "resize@?$c_static_stack@Us_busy_wait_declaration",
+      "symbol": "?resize@?$c_static_stack@Us_busy_wait_declaration@@$09@@QAAXJ@Z",
+      "rva": "0x83737AB8",
+      "size_bytes": 136,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "push@?$c_static_stack@Us_busy_wait_declaration",
+      "symbol": "?push@?$c_static_stack@Us_busy_wait_declaration@@$09@@QAAJXZ",
+      "rva": "0x83737B40",
+      "size_bytes": 152,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "A?$c_static_stack@Us_busy_wait_declaration",
+      "symbol": "??A?$c_static_stack@Us_busy_wait_declaration@@$09@@QAAAAUs_busy_wait_declaration@@J@Z",
+      "rva": "0x83737BD8",
+      "size_bytes": 144,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "valid@?$c_static_stack@Us_virtual_guard_block_declaration",
+      "symbol": "?valid@?$c_static_stack@Us_virtual_guard_block_declaration@@$02@@QBA_NJ@Z",
+      "rva": "0x83737C68",
+      "size_bytes": 184,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "full@?$c_static_stack@Us_virtual_guard_block_declaration",
+      "symbol": "?full@?$c_static_stack@Us_virtual_guard_block_declaration@@$02@@QBA_NXZ",
+      "rva": "0x83737D20",
+      "size_bytes": 144,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "count@?$c_static_stack@Us_virtual_guard_block_declaration",
+      "symbol": "?count@?$c_static_stack@Us_virtual_guard_block_declaration@@$02@@QBAJXZ",
+      "rva": "0x83737DB0",
+      "size_bytes": 16,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "clear@?$c_static_stack@Us_virtual_guard_block_declaration",
+      "symbol": "?clear@?$c_static_stack@Us_virtual_guard_block_declaration@@$02@@QAAXXZ",
+      "rva": "0x83737DC0",
+      "size_bytes": 24,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "resize@?$c_static_stack@Us_virtual_guard_block_declaration",
+      "symbol": "?resize@?$c_static_stack@Us_virtual_guard_block_declaration@@$02@@QAAXJ@Z",
+      "rva": "0x83737DD8",
+      "size_bytes": 136,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "push@?$c_static_stack@Us_virtual_guard_block_declaration",
+      "symbol": "?push@?$c_static_stack@Us_virtual_guard_block_declaration@@$02@@QAAJXZ",
+      "rva": "0x83737E60",
+      "size_bytes": 152,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "A?$c_static_stack@Us_virtual_guard_block_declaration",
+      "symbol": "??A?$c_static_stack@Us_virtual_guard_block_declaration@@$02@@QAAAAUs_virtual_guard_block_declaration@@J@Z",
+      "rva": "0x83737EF8",
+      "size_bytes": 144,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "clear@?$c_synchronized_bitvector@$0BH",
+      "symbol": "?clear@?$c_synchronized_bitvector@$0BH@@@QAAXXZ",
+      "rva": "0x83737F88",
+      "size_bytes": 48,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "test_bit@?$c_synchronized_bitvector@$0BH",
+      "symbol": "?test_bit@?$c_synchronized_bitvector@$0BH@@@QBA_NJ@Z",
+      "rva": "0x83737FB8",
+      "size_bytes": 120,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "set_bit@?$c_synchronized_bitvector@$0BH",
+      "symbol": "?set_bit@?$c_synchronized_bitvector@$0BH@@@QAAXJ_N@Z",
+      "rva": "0x83738030",
+      "size_bytes": 144,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "valid@?$c_static_stack@Us_critical_section_declaration",
+      "symbol": "?valid@?$c_static_stack@Us_critical_section_declaration@@$0GE@@@QBA_NXZ",
+      "rva": "0x837380C0",
+      "size_bytes": 72,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "valid@?$c_static_stack@Us_mutex_declaration",
+      "symbol": "?valid@?$c_static_stack@Us_mutex_declaration@@$03@@QBA_NXZ",
+      "rva": "0x83738108",
+      "size_bytes": 72,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "valid@?$c_static_stack@Us_event_declaration",
+      "symbol": "?valid@?$c_static_stack@Us_event_declaration@@$09@@QBA_NXZ",
+      "rva": "0x83738150",
+      "size_bytes": 72,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "valid@?$c_static_stack@Us_semaphore_declaration",
+      "symbol": "?valid@?$c_static_stack@Us_semaphore_declaration@@$0N@@@QBA_NXZ",
+      "rva": "0x83738198",
+      "size_bytes": 72,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "valid@?$c_static_stack@Us_busy_wait_declaration",
+      "symbol": "?valid@?$c_static_stack@Us_busy_wait_declaration@@$09@@QBA_NXZ",
+      "rva": "0x837381E0",
+      "size_bytes": 72,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "valid@?$c_static_stack@Us_virtual_guard_block_declaration",
+      "symbol": "?valid@?$c_static_stack@Us_virtual_guard_block_declaration@@$02@@QBA_NXZ",
+      "rva": "0x83738228",
+      "size_bytes": 72,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "get_member@?$c_synchronized_int32_array@$00",
+      "symbol": "?get_member@?$c_synchronized_int32_array@$00@@QAAAAVc_synchronized_int32@@J@Z",
+      "rva": "0x83738270",
+      "size_bytes": 144,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "get_member_const@?$c_synchronized_int32_array@$00",
+      "symbol": "?get_member_const@?$c_synchronized_int32_array@$00@@QBAABVc_synchronized_int32@@J@Z",
+      "rva": "0x83738300",
+      "size_bytes": 144,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "set_array@?$c_synchronized_int32_array@$00",
+      "symbol": "?set_array@?$c_synchronized_int32_array@$00@@QAAXJ@Z",
+      "rva": "0x83738390",
+      "size_bytes": 104,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@Vc_critical_section_instance",
+      "symbol": "??$?AJ@?$s_static_array@Vc_critical_section_instance@@$0GE@@@QAAAAVc_critical_section_instance@@J@Z",
+      "rva": "0x837383F8",
+      "size_bytes": 136,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@Vc_synchronization_handle",
+      "symbol": "??$?AJ@?$s_static_array@Vc_synchronization_handle@@$03@@QAAAAVc_synchronization_handle@@J@Z",
+      "rva": "0x83738480",
+      "size_bytes": 136,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@Vc_synchronization_handle",
+      "symbol": "??$?AJ@?$s_static_array@Vc_synchronization_handle@@$09@@QAAAAVc_synchronization_handle@@J@Z",
+      "rva": "0x83738508",
+      "size_bytes": 136,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@Vc_semaphore_instance",
+      "symbol": "??$?AJ@?$s_static_array@Vc_semaphore_instance@@$0N@@@QAAAAVc_semaphore_instance@@J@Z",
+      "rva": "0x83738590",
+      "size_bytes": 136,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@Vc_synchronization_object",
+      "symbol": "??$?AJ@?$s_static_array@Vc_synchronization_object@@$02@@QAAAAVc_synchronization_object@@J@Z",
+      "rva": "0x83738618",
+      "size_bytes": 136,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@Vc_lock_tracker",
+      "symbol": "??$?AJ@?$s_static_array@Vc_lock_tracker@@$0BH@@@QAAAAVc_lock_tracker@@J@Z",
+      "rva": "0x837386A0",
+      "size_bytes": 136,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "$valid@J@?$s_static_array@Vc_critical_section_instance",
+      "symbol": "??$valid@J@?$s_static_array@Vc_critical_section_instance@@$0GE@@@SA_NJ@Z",
+      "rva": "0x83738728",
+      "size_bytes": 64,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "$valid@J@?$s_static_array@Vc_synchronization_handle",
+      "symbol": "??$valid@J@?$s_static_array@Vc_synchronization_handle@@$03@@SA_NJ@Z",
+      "rva": "0x83738768",
+      "size_bytes": 64,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "$valid@J@?$s_static_array@Vc_synchronization_handle",
+      "symbol": "??$valid@J@?$s_static_array@Vc_synchronization_handle@@$09@@SA_NJ@Z",
+      "rva": "0x837387A8",
+      "size_bytes": 64,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "$valid@J@?$s_static_array@Vc_semaphore_instance",
+      "symbol": "??$valid@J@?$s_static_array@Vc_semaphore_instance@@$0N@@@SA_NJ@Z",
+      "rva": "0x837387E8",
+      "size_bytes": 64,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "$valid@J@?$s_static_array@Vc_synchronization_object",
+      "symbol": "??$valid@J@?$s_static_array@Vc_synchronization_object@@$02@@SA_NJ@Z",
+      "rva": "0x83738828",
+      "size_bytes": 64,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "$valid@J@?$s_static_array@Vc_lock_tracker",
+      "symbol": "??$valid@J@?$s_static_array@Vc_lock_tracker@@$0BH@@@SA_NJ@Z",
+      "rva": "0x83738868",
+      "size_bytes": 64,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "0s_synchronization_globals",
+      "symbol": "??0s_synchronization_globals@@QAA@XZ",
+      "rva": "0x837388A8",
+      "size_bytes": 216,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "0c_lock_hierarchy",
+      "symbol": "??0c_lock_hierarchy@@QAA@XZ",
+      "rva": "0x83738980",
+      "size_bytes": 16,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "0?$s_static_array@Vc_critical_section_instance",
+      "symbol": "??0?$s_static_array@Vc_critical_section_instance@@$0GE@@@QAA@XZ",
+      "rva": "0x83738990",
+      "size_bytes": 64,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "0c_critical_section_instance",
+      "symbol": "??0c_critical_section_instance@@QAA@XZ",
+      "rva": "0x837389D0",
+      "size_bytes": 48,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "0c_synchronization_object",
+      "symbol": "??0c_synchronization_object@@QAA@XZ",
+      "rva": "0x83738A00",
+      "size_bytes": 64,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "0?$s_static_array@Vc_synchronization_handle",
+      "symbol": "??0?$s_static_array@Vc_synchronization_handle@@$03@@QAA@XZ",
+      "rva": "0x83738A40",
+      "size_bytes": 64,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "0c_synchronization_handle",
+      "symbol": "??0c_synchronization_handle@@QAA@XZ",
+      "rva": "0x83738A80",
+      "size_bytes": 56,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "0?$s_static_array@Vc_synchronization_handle",
+      "symbol": "??0?$s_static_array@Vc_synchronization_handle@@$09@@QAA@XZ",
+      "rva": "0x83738AB8",
+      "size_bytes": 64,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "0?$s_static_array@Vc_semaphore_instance",
+      "symbol": "??0?$s_static_array@Vc_semaphore_instance@@$0N@@@QAA@XZ",
+      "rva": "0x83738AF8",
+      "size_bytes": 64,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "0c_semaphore_instance",
+      "symbol": "??0c_semaphore_instance@@QAA@XZ",
+      "rva": "0x83738B38",
+      "size_bytes": 56,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "0?$s_static_array@Vc_synchronization_object",
+      "symbol": "??0?$s_static_array@Vc_synchronization_object@@$02@@QAA@XZ",
+      "rva": "0x83738B70",
+      "size_bytes": 64,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "0?$s_static_array@Vc_lock_tracker",
+      "symbol": "??0?$s_static_array@Vc_lock_tracker@@$0BH@@@QAA@XZ",
+      "rva": "0x83738BB0",
+      "size_bytes": 64,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "0c_lock_tracker",
+      "symbol": "??0c_lock_tracker@@QAA@XZ",
+      "rva": "0x83738BF0",
+      "size_bytes": 48,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "0?$c_static_stack@Us_lock_tracker_entry",
+      "symbol": "??0?$c_static_stack@Us_lock_tracker_entry@@$0CA@@@QAA@XZ",
+      "rva": "0x83738C20",
+      "size_bytes": 24,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "0?$c_static_stack@Us_critical_section_declaration",
+      "symbol": "??0?$c_static_stack@Us_critical_section_declaration@@$0GE@@@QAA@XZ",
+      "rva": "0x83738C38",
+      "size_bytes": 24,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "0?$c_static_stack@Us_mutex_declaration",
+      "symbol": "??0?$c_static_stack@Us_mutex_declaration@@$03@@QAA@XZ",
+      "rva": "0x83738C50",
+      "size_bytes": 24,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "0?$c_static_stack@Us_event_declaration",
+      "symbol": "??0?$c_static_stack@Us_event_declaration@@$09@@QAA@XZ",
+      "rva": "0x83738C68",
+      "size_bytes": 24,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "0?$c_static_stack@Us_semaphore_declaration",
+      "symbol": "??0?$c_static_stack@Us_semaphore_declaration@@$0N@@@QAA@XZ",
+      "rva": "0x83738C80",
+      "size_bytes": 24,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "0?$c_static_stack@Us_busy_wait_declaration",
+      "symbol": "??0?$c_static_stack@Us_busy_wait_declaration@@$09@@QAA@XZ",
+      "rva": "0x83738C98",
+      "size_bytes": 24,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "0?$c_static_stack@Us_virtual_guard_block_declaration",
+      "symbol": "??0?$c_static_stack@Us_virtual_guard_block_declaration@@$02@@QAA@XZ",
+      "rva": "0x83738CB0",
+      "size_bytes": 24,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "0?$c_synchronized_bitvector@$0BH",
+      "symbol": "??0?$c_synchronized_bitvector@$0BH@@@QAA@XZ",
+      "rva": "0x83738CC8",
+      "size_bytes": 48,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "0?$c_synchronized_int32_array@$00",
+      "symbol": "??0?$c_synchronized_int32_array@$00@@QAA@XZ",
+      "rva": "0x83738CF8",
+      "size_bytes": 72,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "1s_synchronization_globals",
+      "symbol": "??1s_synchronization_globals@@QAA@XZ",
+      "rva": "0x83738D40",
+      "size_bytes": 144,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "1c_lock_hierarchy",
+      "symbol": "??1c_lock_hierarchy@@QAA@XZ",
+      "rva": "0x83738DD0",
+      "size_bytes": 8,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "1?$s_static_array@Vc_critical_section_instance",
+      "symbol": "??1?$s_static_array@Vc_critical_section_instance@@$0GE@@@QAA@XZ",
+      "rva": "0x83738DD8",
+      "size_bytes": 56,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "1c_critical_section_instance",
+      "symbol": "??1c_critical_section_instance@@QAA@XZ",
+      "rva": "0x83738E10",
+      "size_bytes": 40,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "1c_synchronization_object",
+      "symbol": "??1c_synchronization_object@@QAA@XZ",
+      "rva": "0x83738E38",
+      "size_bytes": 56,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "1?$s_static_array@Vc_synchronization_handle",
+      "symbol": "??1?$s_static_array@Vc_synchronization_handle@@$03@@QAA@XZ",
+      "rva": "0x83738E70",
+      "size_bytes": 56,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "1c_synchronization_handle",
+      "symbol": "??1c_synchronization_handle@@QAA@XZ",
+      "rva": "0x83738EA8",
+      "size_bytes": 40,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "1?$s_static_array@Vc_synchronization_handle",
+      "symbol": "??1?$s_static_array@Vc_synchronization_handle@@$09@@QAA@XZ",
+      "rva": "0x83738ED0",
+      "size_bytes": 56,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "1?$s_static_array@Vc_semaphore_instance",
+      "symbol": "??1?$s_static_array@Vc_semaphore_instance@@$0N@@@QAA@XZ",
+      "rva": "0x83738F08",
+      "size_bytes": 56,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "1c_semaphore_instance",
+      "symbol": "??1c_semaphore_instance@@QAA@XZ",
+      "rva": "0x83738F40",
+      "size_bytes": 40,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "1?$s_static_array@Vc_synchronization_object",
+      "symbol": "??1?$s_static_array@Vc_synchronization_object@@$02@@QAA@XZ",
+      "rva": "0x83738F68",
+      "size_bytes": 56,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "1?$s_static_array@Vc_lock_tracker",
+      "symbol": "??1?$s_static_array@Vc_lock_tracker@@$0BH@@@QAA@XZ",
+      "rva": "0x83738FA0",
+      "size_bytes": 56,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "1c_lock_tracker",
+      "symbol": "??1c_lock_tracker@@QAA@XZ",
+      "rva": "0x83738FD8",
+      "size_bytes": 8,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "1?$c_synchronized_bitvector@$0BH",
+      "symbol": "??1?$c_synchronized_bitvector@$0BH@@@QAA@XZ",
+      "rva": "0x83738FE0",
+      "size_bytes": 40,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "1?$c_synchronized_int32_array@$00",
+      "symbol": "??1?$c_synchronized_int32_array@$00@@QAA@XZ",
+      "rva": "0x83739008",
+      "size_bytes": 56,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "__Eg_synchronization_globals",
+      "symbol": "??__Eg_synchronization_globals@@YAXXZ",
+      "rva": "0x84FF8500",
+      "size_bytes": 56,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    },
+    {
+      "name": "__Fg_synchronization_globals",
+      "symbol": "??__Fg_synchronization_globals@@YAXXZ",
+      "rva": "0x85180A60",
+      "size_bytes": 40,
+      "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp"
+    }
+  ]
+}

@@ -140,6 +140,9 @@ struct s_large_bsp3d_types
     static long bsp3d_node_index_from_child_index(long child_index);
     static long bsp3d_child_index_from_node_index(long node_index);
     static long bsp3d_child_index_from_leaf_index(long leaf_index);
+    static long bsp3d_plane_designator(long plane_index, bool negated);
+    static long bsp3d_plane_index(long plane_designator);
+    static bool bsp3d_plane_is_negated(long plane_designator);
 };
 
 /* ---------- prototypes */

@@ -47,6 +47,10 @@ public:
     char const * get_description(void);
     void iterator_new(c_transport_address_list_iterator * iterator) const;
     bool iterator_next(c_transport_address_list_iterator * iterator, transport_address * address) const;
+    void clear(void);
+    void add(transport_address const * address);
+    long count(void) const;
+    bool get_first(transport_address * address) const;
 
 private:
     unsigned char m_data[292];

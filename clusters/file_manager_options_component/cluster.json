@@ -1,0 +1,334 @@
+{
+  "cluster": "file_manager_options_component",
+  "description": "source/omaha/interface/components/file_manager_options_component.cpp (46 functions, 6,296B .text)",
+  "tus": [
+    "src/source/omaha/interface/components/file_manager_options_component.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/components/file_manager_options_component.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_file_manager_options_component",
+      "symbol": "??0c_file_manager_options_component@@QAA@XZ",
+      "rva": "0x84A9B0A8",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/interface/components/file_manager_options_component.cpp"
+    },
+    {
+      "name": "merged_84A9B140",
+      "symbol": "merged_84A9B140",
+      "rva": "0x84A9B140",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/file_manager_options_component.cpp"
+    },
+    {
+      "name": "1c_file_manager_options_component",
+      "symbol": "??1c_file_manager_options_component@@UAA@XZ",
+      "rva": "0x84A9B188",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/file_manager_options_component.cpp"
+    },
+    {
+      "name": "0c_file_manager_options_component",
+      "symbol": "??0c_file_manager_options_component@@QAA@ABV0@@Z",
+      "rva": "0x84A9B1B0",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/interface/components/file_manager_options_component.cpp"
+    },
+    {
+      "name": "do_update@c_file_manager_options_component",
+      "symbol": "?do_update@c_file_manager_options_component@@MAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x84A9B260",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/file_manager_options_component.cpp"
+    },
+    {
+      "name": "test_items_local_files@c_file_manager_options_component",
+      "symbol": "?test_items_local_files@c_file_manager_options_component@@AAAJXZ",
+      "rva": "0x84A9B2A8",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/interface/components/file_manager_options_component.cpp"
+    },
+    {
+      "name": "test_items_my_file_manager@c_file_manager_options_component",
+      "symbol": "?test_items_my_file_manager@c_file_manager_options_component@@AAAJXZ",
+      "rva": "0x84A9B398",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/interface/components/file_manager_options_component.cpp"
+    },
+    {
+      "name": "test_items_not_my_file_manager@c_file_manager_options_component",
+      "symbol": "?test_items_not_my_file_manager@c_file_manager_options_component@@AAAJXZ",
+      "rva": "0x84A9B488",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/components/file_manager_options_component.cpp"
+    },
+    {
+      "name": "update_items@c_file_manager_options_component",
+      "symbol": "?update_items@c_file_manager_options_component@@AAAXXZ",
+      "rva": "0x84A9B550",
+      "size_bytes": 672,
+      "tu_file": "src/source/omaha/interface/components/file_manager_options_component.cpp"
+    },
+    {
+      "name": "clear_items@c_file_manager_options_component",
+      "symbol": "?clear_items@c_file_manager_options_component@@AAAXXZ",
+      "rva": "0x84A9B7F0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/file_manager_options_component.cpp"
+    },
+    {
+      "name": "add_item@c_file_manager_options_component",
+      "symbol": "?add_item@c_file_manager_options_component@@AAAXJ_N@Z",
+      "rva": "0x84A9B808",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/components/file_manager_options_component.cpp"
+    },
+    {
+      "name": "get_file_manager_component@c_file_manager_options_component",
+      "symbol": "?get_file_manager_component@c_file_manager_options_component@@QBAPAVc_cui_component@@XZ",
+      "rva": "0x84A9B868",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/file_manager_options_component.cpp"
+    },
+    {
+      "name": "set_file_manager_component@c_file_manager_options_component",
+      "symbol": "?set_file_manager_component@c_file_manager_options_component@@QAAXPAVc_cui_component@@@Z",
+      "rva": "0x84A9B898",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/components/file_manager_options_component.cpp"
+    },
+    {
+      "name": "get_file_type@c_file_manager_options_component",
+      "symbol": "?get_file_type@c_file_manager_options_component@@QBA?AV?$c_enum@W4e_content_item_category@@D$0?0$04Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84A9B8E8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/file_manager_options_component.cpp"
+    },
+    {
+      "name": "set_file_type@c_file_manager_options_component",
+      "symbol": "?set_file_type@c_file_manager_options_component@@QAAXV?$c_enum@W4e_content_item_category@@D$0?0$04Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84A9B920",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/file_manager_options_component.cpp"
+    },
+    {
+      "name": "get_file_index@c_file_manager_options_component",
+      "symbol": "?get_file_index@c_file_manager_options_component@@QBAJXZ",
+      "rva": "0x84A9B958",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/file_manager_options_component.cpp"
+    },
+    {
+      "name": "set_file_index@c_file_manager_options_component",
+      "symbol": "?set_file_index@c_file_manager_options_component@@QAAXJ@Z",
+      "rva": "0x84A9B968",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/file_manager_options_component.cpp"
+    },
+    {
+      "name": "get_item_name@c_file_manager_options_component",
+      "symbol": "?get_item_name@c_file_manager_options_component@@QBA?AVc_cui_string_id@@J@Z",
+      "rva": "0x84A9B980",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/interface/components/file_manager_options_component.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_file_manager_options_component",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_file_manager_options_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84A9BA28",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/file_manager_options_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_file_manager_options_component",
+      "symbol": "??$cui_component_create@Vc_file_manager_options_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84A9BA38",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/components/file_manager_options_component.cpp"
+    },
+    {
+      "name": "$cui_component_clone@Vc_file_manager_options_component",
+      "symbol": "??$cui_component_clone@Vc_file_manager_options_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84A9BA98",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/file_manager_options_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_file_manager_options_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_file_manager_options_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?get_driving_controller_index@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A9BB00",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/components/file_manager_options_component.cpp"
+    },
+    {
+      "name": "get_driving_controller_index@c_file_manager_options_component",
+      "symbol": "?get_driving_controller_index@c_file_manager_options_component@@QBA?AV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84A9BB50",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/file_manager_options_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_file_manager_options_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_file_manager_options_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?set_driving_controller_index@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A9BB88",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/file_manager_options_component.cpp"
+    },
+    {
+      "name": "set_driving_controller_index@c_file_manager_options_component",
+      "symbol": "?set_driving_controller_index@c_file_manager_options_component@@QAAXV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84A9BBF8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/file_manager_options_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_file_manager_options_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_file_manager_options_component@@PAVc_cui_component@@$1?get_file_manager_component@1@QBAPAV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A9BC30",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/file_manager_options_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_file_manager_options_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_file_manager_options_component@@PAVc_cui_component@@$1?set_file_manager_component@1@QAAXPAV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A9BC78",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/file_manager_options_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_file_manager_options_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_file_manager_options_component@@V?$c_enum@W4e_content_item_category@@D$0?0$04Us_default_enum_string_resolver@@@@$1?get_file_type@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A9BCE0",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/components/file_manager_options_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_file_manager_options_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_file_manager_options_component@@V?$c_enum@W4e_content_item_category@@D$0?0$04Us_default_enum_string_resolver@@@@$1?set_file_type@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A9BD30",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/file_manager_options_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_file_manager_options_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_file_manager_options_component@@J$1?get_file_index@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A9BDA0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/file_manager_options_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_file_manager_options_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_file_manager_options_component@@J$1?set_file_index@1@QAAXJ@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A9BDE8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/file_manager_options_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_file_manager_options_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_file_manager_options_component@@J$1?get_item_count@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A9BE50",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/file_manager_options_component.cpp"
+    },
+    {
+      "name": "get_item_count@c_file_manager_options_component",
+      "symbol": "?get_item_count@c_file_manager_options_component@@QBAJXZ",
+      "rva": "0x84A9BE98",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/file_manager_options_component.cpp"
+    },
+    {
+      "name": "$cui_object_component_get_property_element_count@Vc_file_manager_options_component",
+      "symbol": "??$cui_object_component_get_property_element_count@Vc_file_manager_options_component@@$1?get_item_count@1@QBAJXZ@@YAJPBX@Z",
+      "rva": "0x84A9BEA8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/file_manager_options_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_file_manager_options_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_file_manager_options_component@@Vc_cui_string_id@@$1?get_item_count@1@QBAJXZ$1?get_item_name@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A9BED8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/file_manager_options_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x85077C88",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/interface/components/file_manager_options_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x85077D28",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/file_manager_options_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x85077D58",
+      "size_bytes": 480,
+      "tu_file": "src/source/omaha/interface/components/file_manager_options_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x85077F38",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/file_manager_options_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x85077F50",
+      "size_bytes": 896,
+      "tu_file": "src/source/omaha/interface/components/file_manager_options_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x850782D0",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/interface/components/file_manager_options_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x85078400",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/file_manager_options_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x85078418",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/file_manager_options_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x85078488",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/components/file_manager_options_component.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x85078550",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/interface/components/file_manager_options_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_file_manager_options_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_file_manager_options_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x85078630",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/file_manager_options_component.cpp"
+    }
+  ]
+}

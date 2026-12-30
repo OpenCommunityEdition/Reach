@@ -86,6 +86,9 @@ private:
 class c_synchronization_handle : public c_synchronization_object
 {
 public:
+    c_synchronization_handle(void) : m_handle(reinterpret_cast<void *>(-1))
+    {
+    }
     void * get_handle(void) const;
     void set_handle(void * handle);
 

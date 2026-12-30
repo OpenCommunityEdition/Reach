@@ -27,6 +27,9 @@ struct s_semaphore_definition
 class c_semaphore_instance : public c_synchronization_handle
 {
 public:
+    c_semaphore_instance(void) : m_universal_reference_count(false)
+    {
+    }
     bool is_universal(void) const;
     long get_reference_count(void) const;
     void add_reference(void);

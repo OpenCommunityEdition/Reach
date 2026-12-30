@@ -1,0 +1,441 @@
+{
+  "cluster": "leaf_map",
+  "description": "source/omaha/structures/leaf_map.cpp (61 functions, 18,752B .text)",
+  "tus": [
+    "src/source/omaha/structures/leaf_map.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/memory/array.h",
+    "src/source/omaha/physics/bsp3d.h",
+    "src/source/omaha/structures/leaf_map.h"
+  ],
+  "functions": [
+    {
+      "name": "leaf_map_initialize",
+      "symbol": "?leaf_map_initialize@@YAXPAUleaf_map@@@Z",
+      "rva": "0x82FE1E00",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/structures/leaf_map.cpp"
+    },
+    {
+      "name": "leaf_map_new",
+      "symbol": "?leaf_map_new@@YA_NPAUleaf_map@@PBUleaf_map_input_data@@M@Z",
+      "rva": "0x82FE1EA8",
+      "size_bytes": 1000,
+      "tu_file": "src/source/omaha/structures/leaf_map.cpp"
+    },
+    {
+      "name": "leaf_map_update_indices",
+      "symbol": "?leaf_map_update_indices@@YAXPAUleaf_map@@JPBJJ1J1@Z",
+      "rva": "0x82FE2290",
+      "size_bytes": 1128,
+      "tu_file": "src/source/omaha/structures/leaf_map.cpp"
+    },
+    {
+      "name": "bsp3d_plane_designator@s_large_bsp3d_types",
+      "symbol": "?bsp3d_plane_designator@s_large_bsp3d_types@@SAJJ_N@Z",
+      "rva": "0x82FE26F8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/structures/leaf_map.cpp"
+    },
+    {
+      "name": "bsp3d_plane_index@s_large_bsp3d_types",
+      "symbol": "?bsp3d_plane_index@s_large_bsp3d_types@@SAJJ@Z",
+      "rva": "0x82FE2738",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/structures/leaf_map.cpp"
+    },
+    {
+      "name": "bsp3d_plane_is_negated@s_large_bsp3d_types",
+      "symbol": "?bsp3d_plane_is_negated@s_large_bsp3d_types@@SA_NJ@Z",
+      "rva": "0x82FE2748",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/structures/leaf_map.cpp"
+    },
+    {
+      "name": "build_leaf_map",
+      "symbol": "?build_leaf_map@@YA_NPAUleaf_map@@PBUleaf_map_input_data@@M@Z",
+      "rva": "0x82FE2768",
+      "size_bytes": 464,
+      "tu_file": "src/source/omaha/structures/leaf_map.cpp"
+    },
+    {
+      "name": "0build_leaf_map_data",
+      "symbol": "??0build_leaf_map_data@@QAA@XZ",
+      "rva": "0x82FE2938",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/structures/leaf_map.cpp"
+    },
+    {
+      "name": "init@build_leaf_map_data",
+      "symbol": "?init@build_leaf_map_data@@QAA_NXZ",
+      "rva": "0x82FE2970",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/structures/leaf_map.cpp"
+    },
+    {
+      "name": "_Gbuild_leaf_map_data",
+      "symbol": "??_Gbuild_leaf_map_data@@QAAPAXI@Z",
+      "rva": "0x82FE2A50",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/structures/leaf_map.cpp"
+    },
+    {
+      "name": "1build_leaf_map_data",
+      "symbol": "??1build_leaf_map_data@@QAA@XZ",
+      "rva": "0x82FE2A98",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/structures/leaf_map.cpp"
+    },
+    {
+      "name": "build_leaf_map_recursive",
+      "symbol": "?build_leaf_map_recursive@@YA_NPAUbuild_leaf_map_data@@J@Z",
+      "rva": "0x82FE2B38",
+      "size_bytes": 1344,
+      "tu_file": "src/source/omaha/structures/leaf_map.cpp"
+    },
+    {
+      "name": "get_bsp_node",
+      "symbol": "?get_bsp_node@@YAPBUlarge_bsp3d_node@@PBUleaf_map_input_data@@J@Z",
+      "rva": "0x82FE3078",
+      "size_bytes": 528,
+      "tu_file": "src/source/omaha/structures/leaf_map.cpp"
+    },
+    {
+      "name": "build_leaf_map_clip_face",
+      "symbol": "?build_leaf_map_clip_face@@YAXPBUbuild_leaf_map_data@@J_NPAJAAV?$s_static_array@Treal_point3d@@$0CAA@@@J@Z",
+      "rva": "0x82FE3288",
+      "size_bytes": 320,
+      "tu_file": "src/source/omaha/structures/leaf_map.cpp"
+    },
+    {
+      "name": "leaf_map_clip_polygon",
+      "symbol": "?leaf_map_clip_polygon@@YAJPBUleaf_map_input_data@@M_NJJPBTreal_point3d@@JAAV?$s_static_array@Treal_point3d@@$0CAA@@@@Z",
+      "rva": "0x82FE33C8",
+      "size_bytes": 320,
+      "tu_file": "src/source/omaha/structures/leaf_map.cpp"
+    },
+    {
+      "name": "get_bsp_plane",
+      "symbol": "?get_bsp_plane@@YAPBUplane3d@@PBUleaf_map_input_data@@J@Z",
+      "rva": "0x82FE3508",
+      "size_bytes": 528,
+      "tu_file": "src/source/omaha/structures/leaf_map.cpp"
+    },
+    {
+      "name": "build_leaf_map_node_face",
+      "symbol": "?build_leaf_map_node_face@@YAXPBUbuild_leaf_map_data@@J_NPAJAAV?$s_static_array@Treal_point3d@@$0CAA@@@@Z",
+      "rva": "0x82FE3718",
+      "size_bytes": 528,
+      "tu_file": "src/source/omaha/structures/leaf_map.cpp"
+    },
+    {
+      "name": "build_infinite_polygon_on_plane",
+      "symbol": "?build_infinite_polygon_on_plane@@YAJPBUplane3d@@PBTreal_rectangle3d@@AAV?$s_static_array@Treal_point3d@@$0CAA@@@@Z",
+      "rva": "0x82FE3928",
+      "size_bytes": 504,
+      "tu_file": "src/source/omaha/structures/leaf_map.cpp"
+    },
+    {
+      "name": "bsp3d_build_back_and_front_connections",
+      "symbol": "?bsp3d_build_back_and_front_connections@@YA_NPBUbuild_leaf_map_data@@JJPBTreal_point3d@@@Z",
+      "rva": "0x82FE3B20",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/structures/leaf_map.cpp"
+    },
+    {
+      "name": "bsp3d_build_front_connections",
+      "symbol": "?bsp3d_build_front_connections@@YA_NPBUbsp3d_clip_connection_data@@JJPBTreal_point3d@@@Z",
+      "rva": "0x82FE3BD0",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/structures/leaf_map.cpp"
+    },
+    {
+      "name": "bsp3d_build_single_connection",
+      "symbol": "?bsp3d_build_single_connection@@YA_NPBUbsp3d_clip_connection_data@@JJPBTreal_point3d@@@Z",
+      "rva": "0x82FE3C88",
+      "size_bytes": 584,
+      "tu_file": "src/source/omaha/structures/leaf_map.cpp"
+    },
+    {
+      "name": "bsp3d_clip_connection_recursive",
+      "symbol": "?bsp3d_clip_connection_recursive@@YA_NPBUbsp3d_clip_connection_data@@JFPBTreal_point3d@@@Z",
+      "rva": "0x82FE3ED0",
+      "size_bytes": 416,
+      "tu_file": "src/source/omaha/structures/leaf_map.cpp"
+    },
+    {
+      "name": "build_leaf_map_leaf_faces",
+      "symbol": "?build_leaf_map_leaf_faces@@YA_NPAUbuild_leaf_map_data@@J@Z",
+      "rva": "0x82FE4070",
+      "size_bytes": 896,
+      "tu_file": "src/source/omaha/structures/leaf_map.cpp"
+    },
+    {
+      "name": "remove_sliver_connections",
+      "symbol": "?remove_sliver_connections@@YA_NPAUleaf_map@@PBUleaf_map_input_data@@@Z",
+      "rva": "0x82FE43F0",
+      "size_bytes": 496,
+      "tu_file": "src/source/omaha/structures/leaf_map.cpp"
+    },
+    {
+      "name": "leaf_map_detect_sliver_connection",
+      "symbol": "?leaf_map_detect_sliver_connection@@YA_NPBUleaf_map@@MJPBTreal_point3d@@@Z",
+      "rva": "0x82FE45E0",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/structures/leaf_map.cpp"
+    },
+    {
+      "name": "build_leaf_connection_designators",
+      "symbol": "?build_leaf_connection_designators@@YA_NPAUleaf_map@@@Z",
+      "rva": "0x82FE4678",
+      "size_bytes": 320,
+      "tu_file": "src/source/omaha/structures/leaf_map.cpp"
+    },
+    {
+      "name": "leaf_map_delete",
+      "symbol": "?leaf_map_delete@@YAXPAUleaf_map@@@Z",
+      "rva": "0x82FE47B8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/structures/leaf_map.cpp"
+    },
+    {
+      "name": "leaf_map_get_leaf_bounds",
+      "symbol": "?leaf_map_get_leaf_bounds@@YAXPBUleaf_map@@JPATreal_point3d@@PAM_N@Z",
+      "rva": "0x82FE47F8",
+      "size_bytes": 848,
+      "tu_file": "src/source/omaha/structures/leaf_map.cpp"
+    },
+    {
+      "name": "leaf_map_close_connection",
+      "symbol": "?leaf_map_close_connection@@YAXPAUleaf_map@@J@Z",
+      "rva": "0x82FE4B48",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/structures/leaf_map.cpp"
+    },
+    {
+      "name": "leaf_map_closure",
+      "symbol": "?leaf_map_closure@@YA_NPBUleaf_map@@PBKPAK@Z",
+      "rva": "0x82FE4CB0",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/structures/leaf_map.cpp"
+    },
+    {
+      "name": "leaf_map_family_mark",
+      "symbol": "?leaf_map_family_mark@@YAXPBUleaf_map@@PAKJ@Z",
+      "rva": "0x82FE4D80",
+      "size_bytes": 424,
+      "tu_file": "src/source/omaha/structures/leaf_map.cpp"
+    },
+    {
+      "name": "render_debug_leaf",
+      "symbol": "?render_debug_leaf@@YAXPBUleaf_map@@J_N111@Z",
+      "rva": "0x82FE4F28",
+      "size_bytes": 664,
+      "tu_file": "src/source/omaha/structures/leaf_map.cpp"
+    },
+    {
+      "name": "render_debug_leaf_connection",
+      "symbol": "?render_debug_leaf_connection@@YAXPBUleaf_map@@J_N1@Z",
+      "rva": "0x82FE51C0",
+      "size_bytes": 528,
+      "tu_file": "src/source/omaha/structures/leaf_map.cpp"
+    },
+    {
+      "name": "render_debug_leaf_path",
+      "symbol": "?render_debug_leaf_path@@YAXPBUleaf_map@@JJ@Z",
+      "rva": "0x82FE53D0",
+      "size_bytes": 680,
+      "tu_file": "src/source/omaha/structures/leaf_map.cpp"
+    },
+    {
+      "name": "leaf_map_find_path",
+      "symbol": "?leaf_map_find_path@@YAJPBUleaf_map@@JJJPAUvisited_leaf_storage@@JPAJ2PATreal_point3d@@3@Z",
+      "rva": "0x82FE5678",
+      "size_bytes": 2360,
+      "tu_file": "src/source/omaha/structures/leaf_map.cpp"
+    },
+    {
+      "name": "get_elements@?$s_static_array@Treal_point3d",
+      "symbol": "?get_elements@?$s_static_array@Treal_point3d@@$0CAA@@@QBAPBTreal_point3d@@XZ",
+      "rva": "0x82FE5FB0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/structures/leaf_map.cpp"
+    },
+    {
+      "name": "get_elements@?$s_static_array@Treal_point3d",
+      "symbol": "?get_elements@?$s_static_array@Treal_point3d@@$0CAA@@@QAAPATreal_point3d@@XZ",
+      "rva": "0x82FE5FC0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/structures/leaf_map.cpp"
+    },
+    {
+      "name": "get_count@?$s_static_array@Treal_point3d",
+      "symbol": "?get_count@?$s_static_array@Treal_point3d@@$0CAA@@@SAJXZ",
+      "rva": "0x82FE5FD0",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/structures/leaf_map.cpp"
+    },
+    {
+      "name": "get_count@?$s_static_array@PAUbuild_leaf_map_face_set",
+      "symbol": "?get_count@?$s_static_array@PAUbuild_leaf_map_face_set@@$0IA@@@SAJXZ",
+      "rva": "0x82FE5FD8",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/structures/leaf_map.cpp"
+    },
+    {
+      "name": "bit_vector_new@?$array_template@K",
+      "symbol": "?bit_vector_new@?$array_template@K@@QAAXJ@Z",
+      "rva": "0x82FE5FE0",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/structures/leaf_map.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@PAUbuild_leaf_map_face_set",
+      "symbol": "??$?AJ@?$s_static_array@PAUbuild_leaf_map_face_set@@$0IA@@@QAAAAPAUbuild_leaf_map_face_set@@J@Z",
+      "rva": "0x82FE60A8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/structures/leaf_map.cpp"
+    },
+    {
+      "name": "$?AH@?$s_static_array@PAUbuild_leaf_map_face_set",
+      "symbol": "??$?AH@?$s_static_array@PAUbuild_leaf_map_face_set@@$0IA@@@QAAAAPAUbuild_leaf_map_face_set@@H@Z",
+      "rva": "0x82FE6130",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/structures/leaf_map.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@Ubuild_leaf_map_face",
+      "symbol": "??$?AJ@?$s_static_array@Ubuild_leaf_map_face@@$0IB@@@QAAAAUbuild_leaf_map_face@@J@Z",
+      "rva": "0x82FE61B8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/structures/leaf_map.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@Ubuild_leaf_map_face",
+      "symbol": "??$?AJ@?$s_static_array@Ubuild_leaf_map_face@@$0IB@@@QBAABUbuild_leaf_map_face@@J@Z",
+      "rva": "0x82FE6240",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/structures/leaf_map.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@J$0IA",
+      "symbol": "??$?AJ@?$s_static_array@J$0IA@@@QAAAAJJ@Z",
+      "rva": "0x82FE62C8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/structures/leaf_map.cpp"
+    },
+    {
+      "name": "$?AF@?$s_static_array@J$0IA",
+      "symbol": "??$?AF@?$s_static_array@J$0IA@@@QBAABJF@Z",
+      "rva": "0x82FE6350",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/structures/leaf_map.cpp"
+    },
+    {
+      "name": "$other_index@J",
+      "symbol": "??$other_index@J@@YAJPBJJ@Z",
+      "rva": "0x82FE63E0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/structures/leaf_map.cpp"
+    },
+    {
+      "name": "$valid@J@?$s_static_array@PAUbuild_leaf_map_face_set",
+      "symbol": "??$valid@J@?$s_static_array@PAUbuild_leaf_map_face_set@@$0IA@@@SA_NJ@Z",
+      "rva": "0x82FE6420",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/structures/leaf_map.cpp"
+    },
+    {
+      "name": "$valid@H@?$s_static_array@PAUbuild_leaf_map_face_set",
+      "symbol": "??$valid@H@?$s_static_array@PAUbuild_leaf_map_face_set@@$0IA@@@SA_NH@Z",
+      "rva": "0x82FE6460",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/structures/leaf_map.cpp"
+    },
+    {
+      "name": "$valid@J@?$s_static_array@Ubuild_leaf_map_face",
+      "symbol": "??$valid@J@?$s_static_array@Ubuild_leaf_map_face@@$0IB@@@SA_NJ@Z",
+      "rva": "0x82FE64A0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/structures/leaf_map.cpp"
+    },
+    {
+      "name": "$valid@J@?$s_static_array@J$0IA",
+      "symbol": "??$valid@J@?$s_static_array@J$0IA@@@SA_NJ@Z",
+      "rva": "0x82FE64E0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/structures/leaf_map.cpp"
+    },
+    {
+      "name": "$valid@F@?$s_static_array@J$0IA",
+      "symbol": "??$valid@F@?$s_static_array@J$0IA@@@SA_NF@Z",
+      "rva": "0x82FE6520",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/structures/leaf_map.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_cutoff",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_cutoff@@YAXXZ",
+      "rva": "0x84F65090",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/structures/leaf_map.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_max",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_max@@YAXXZ",
+      "rva": "0x84F650C0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/structures/leaf_map.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_min",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_min@@YAXXZ",
+      "rva": "0x84F650F0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/structures/leaf_map.cpp"
+    },
+    {
+      "name": "__Emap_leaf_face_vertex_block_struct_definition_vtable_shim",
+      "symbol": "??__Emap_leaf_face_vertex_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84F65120",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/structures/leaf_map.cpp"
+    },
+    {
+      "name": "__Emap_leaf_face_block_struct_definition_vtable_shim",
+      "symbol": "??__Emap_leaf_face_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84F65158",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/structures/leaf_map.cpp"
+    },
+    {
+      "name": "__Emap_leaf_connection_index_block_struct_definition_vtable_shim",
+      "symbol": "??__Emap_leaf_connection_index_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84F65190",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/structures/leaf_map.cpp"
+    },
+    {
+      "name": "__Eglobal_map_leaf_block_struct_definition_vtable_shim",
+      "symbol": "??__Eglobal_map_leaf_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84F651C8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/structures/leaf_map.cpp"
+    },
+    {
+      "name": "__Eleaf_connection_vertex_block_struct_definition_vtable_shim",
+      "symbol": "??__Eleaf_connection_vertex_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84F65200",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/structures/leaf_map.cpp"
+    },
+    {
+      "name": "__Eglobal_leaf_connection_block_struct_definition_vtable_shim",
+      "symbol": "??__Eglobal_leaf_connection_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84F65238",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/structures/leaf_map.cpp"
+    }
+  ]
+}

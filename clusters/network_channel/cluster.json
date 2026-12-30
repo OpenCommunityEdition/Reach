@@ -1,0 +1,709 @@
+{
+  "cluster": "network_channel",
+  "description": "source/omaha/networking/delivery/network_channel.cpp (99 functions, 32,824B .text)",
+  "tus": [
+    "src/source/omaha/networking/delivery/network_channel.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/networking/delivery/network_channel.h",
+    "src/source/omaha/networking/delivery/network_channel_manager.h",
+    "src/source/omaha/networking/delivery/network_connection.h",
+    "src/source/omaha/networking/network_globals.h",
+    "src/source/omaha/networking/transport/transport_address.h"
+  ],
+  "functions": [
+    {
+      "name": "valid_channel_flags@c_network_channel",
+      "symbol": "?valid_channel_flags@c_network_channel@@SA_NK@Z",
+      "rva": "0x82972CF8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "allocate@c_network_channel",
+      "symbol": "?allocate@c_network_channel@@QAAXKPBDPAVc_network_link@@PAVc_network_channel_manager@@PAVc_network_message_gateway@@PAVc_network_message_handler@@PBVc_network_message_type_collection@@PBUs_channel_configuration@@@Z",
+      "rva": "0x82972D80",
+      "size_bytes": 1464,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "network_time_get",
+      "symbol": "?network_time_get@@YAKXZ",
+      "rva": "0x82973338",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "network_time_get_exact",
+      "symbol": "?network_time_get_exact@@YAKXZ",
+      "rva": "0x82973388",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "open@c_network_channel",
+      "symbol": "?open@c_network_channel@@QAAXPBVc_transport_address_list@@_NJ@Z",
+      "rva": "0x829733A8",
+      "size_bytes": 896,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "establish@c_network_channel",
+      "symbol": "?establish@c_network_channel@@QAAXK@Z",
+      "rva": "0x82973728",
+      "size_bytes": 960,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "idle@c_network_channel",
+      "symbol": "?idle@c_network_channel@@QAA_NXZ",
+      "rva": "0x82973AE8",
+      "size_bytes": 2344,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "network_time_since",
+      "symbol": "?network_time_since@@YAJK@Z",
+      "rva": "0x82974410",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "network_time_difference_msec",
+      "symbol": "?network_time_difference_msec@@YAJKK@Z",
+      "rva": "0x82974440",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "simulation_profiler_recorder_set_current_machine_index",
+      "symbol": "?simulation_profiler_recorder_set_current_machine_index@@YAXJ@Z",
+      "rva": "0x82974458",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "close@c_network_channel",
+      "symbol": "?close@c_network_channel@@QAAXW4e_network_channel_closure_reason@@@Z",
+      "rva": "0x82974460",
+      "size_bytes": 1744,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "deallocate@c_network_channel",
+      "symbol": "?deallocate@c_network_channel@@QAAXXZ",
+      "rva": "0x82974B30",
+      "size_bytes": 288,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "allocated@c_network_connection",
+      "symbol": "?allocated@c_network_connection@@QBA_NXZ",
+      "rva": "0x82974C50",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "attach_simulation@c_network_channel",
+      "symbol": "?attach_simulation@c_network_channel@@QAAXPAVc_network_channel_simulation_interface@@@Z",
+      "rva": "0x82974C60",
+      "size_bytes": 288,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "detach_simulation@c_network_channel",
+      "symbol": "?detach_simulation@c_network_channel@@QAAXPAVc_network_channel_simulation_interface@@@Z",
+      "rva": "0x82974D80",
+      "size_bytes": 296,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "receive_packet@c_network_channel",
+      "symbol": "?receive_packet@c_network_channel@@QAA_NPAVc_bitstream@@JK_N@Z",
+      "rva": "0x82974EA8",
+      "size_bytes": 3096,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "set_read_simulation_data_expected@c_network_channel_simulation_gatekeeper",
+      "symbol": "?set_read_simulation_data_expected@c_network_channel_simulation_gatekeeper@@QAAX_N@Z",
+      "rva": "0x82975AC0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "send_packet@c_network_channel",
+      "symbol": "?send_packet@c_network_channel@@AAAXPAVc_bitstream@@_N1JPBXPAJ33@Z",
+      "rva": "0x82975AD8",
+      "size_bytes": 3328,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "set_write_simulation_data_available@c_network_channel_simulation_gatekeeper",
+      "symbol": "?set_write_simulation_data_available@c_network_channel_simulation_gatekeeper@@QAAX_N@Z",
+      "rva": "0x829767D8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "generate_outgoing_message_summary@c_network_channel",
+      "symbol": "?generate_outgoing_message_summary@c_network_channel@@QBAXXZ",
+      "rva": "0x829767F0",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "reset_message_queues@c_network_channel",
+      "symbol": "?reset_message_queues@c_network_channel@@QAAXXZ",
+      "rva": "0x829768C0",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "send_message@c_network_channel",
+      "symbol": "?send_message@c_network_channel@@QAAXW4e_network_channel_message_queue@@W4e_network_message_type@@JPBX@Z",
+      "rva": "0x82976988",
+      "size_bytes": 688,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "set_message_queue_fragment_send_count@c_network_channel",
+      "symbol": "?set_message_queue_fragment_send_count@c_network_channel@@QAAXJ@Z",
+      "rva": "0x82976C38",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "message_queues_have_delayed_fragments@c_network_channel",
+      "symbol": "?message_queues_have_delayed_fragments@c_network_channel@@QAA_NXZ",
+      "rva": "0x82976CA8",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "notify_destination_unreachable@c_network_channel",
+      "symbol": "?notify_destination_unreachable@c_network_channel@@QAAXXZ",
+      "rva": "0x82976D38",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "reset_activity_times@c_network_channel",
+      "symbol": "?reset_activity_times@c_network_channel@@QAAXXZ",
+      "rva": "0x82976D78",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "update_activity@c_network_channel",
+      "symbol": "?update_activity@c_network_channel@@QAAXW4e_network_channel_activity@@@Z",
+      "rva": "0x82976DD0",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "last_activity_time@c_network_channel",
+      "symbol": "?last_activity_time@c_network_channel@@QBAKW4e_network_channel_activity@@@Z",
+      "rva": "0x82976E68",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "get_channel_stats@c_network_channel",
+      "symbol": "?get_channel_stats@c_network_channel@@QBAXPAJ0@Z",
+      "rva": "0x82976F20",
+      "size_bytes": 288,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "update_packet_delivery@c_network_channel",
+      "symbol": "?update_packet_delivery@c_network_channel@@AAAXXZ",
+      "rva": "0x82977040",
+      "size_bytes": 1016,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "get_connection_window_size_bytes@c_network_channel",
+      "symbol": "?get_connection_window_size_bytes@c_network_channel@@QBAJXZ",
+      "rva": "0x82977438",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "get_connection_window_size_packets@c_network_channel",
+      "symbol": "?get_connection_window_size_packets@c_network_channel@@QBAJXZ",
+      "rva": "0x82977488",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "get_connection_safe_sequence_range@c_network_channel",
+      "symbol": "?get_connection_safe_sequence_range@c_network_channel@@QBAJXZ",
+      "rva": "0x829774D8",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "get_connection_safe_sequence_range_remaining@c_network_channel",
+      "symbol": "?get_connection_safe_sequence_range_remaining@c_network_channel@@QBAJXZ",
+      "rva": "0x82977528",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "get_message_space_available@c_network_channel",
+      "symbol": "?get_message_space_available@c_network_channel@@QBAJW4e_network_channel_message_queue@@@Z",
+      "rva": "0x82977578",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "get_message_space_maximum_size_bytes@c_network_channel",
+      "symbol": "?get_message_space_maximum_size_bytes@c_network_channel@@QBAJW4e_network_channel_message_queue@@@Z",
+      "rva": "0x829775D8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "set_message_send_logging_enabled@c_network_channel",
+      "symbol": "?set_message_send_logging_enabled@c_network_channel@@QAAXW4e_network_channel_message_queue@@_N@Z",
+      "rva": "0x82977610",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "get_state_string@c_network_channel",
+      "symbol": "?get_state_string@c_network_channel@@SAPBDW4e_network_channel_state@@@Z",
+      "rva": "0x82977660",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "get_closure_reason_string@c_network_channel",
+      "symbol": "?get_closure_reason_string@c_network_channel@@SAPBDW4e_network_channel_closure_reason@@@Z",
+      "rva": "0x82977710",
+      "size_bytes": 472,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "get_name@c_network_channel",
+      "symbol": "?get_name@c_network_channel@@QBAPBDXZ",
+      "rva": "0x829778E8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "get_short_name@c_network_channel",
+      "symbol": "?get_short_name@c_network_channel@@QBAPBDXZ",
+      "rva": "0x829778F8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "set_remote_host_name@c_network_channel",
+      "symbol": "?set_remote_host_name@c_network_channel@@QAAXPBD@Z",
+      "rva": "0x82977908",
+      "size_bytes": 288,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "rebuild_channel_description@c_network_channel",
+      "symbol": "?rebuild_channel_description@c_network_channel@@AAAXXZ",
+      "rva": "0x82977A28",
+      "size_bytes": 488,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "check_to_send_connect_packet@c_network_channel",
+      "symbol": "?check_to_send_connect_packet@c_network_channel@@AAAXXZ",
+      "rva": "0x82977C10",
+      "size_bytes": 520,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "send_connection_established@c_network_channel",
+      "symbol": "?send_connection_established@c_network_channel@@AAAX_N@Z",
+      "rva": "0x82977E18",
+      "size_bytes": 392,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "check_establishment_timeout@c_network_channel",
+      "symbol": "?check_establishment_timeout@c_network_channel@@AAAXXZ",
+      "rva": "0x82977FA0",
+      "size_bytes": 344,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "complete_establishment@c_network_channel",
+      "symbol": "?complete_establishment@c_network_channel@@AAAXXZ",
+      "rva": "0x829780F8",
+      "size_bytes": 312,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "register_base_client@c_network_channel",
+      "symbol": "?register_base_client@c_network_channel@@AAAXKPAVc_network_channel_client@@@Z",
+      "rva": "0x82978230",
+      "size_bytes": 624,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "iterator_begin@c_network_channel",
+      "symbol": "?iterator_begin@c_network_channel@@CAXPAUs_client_iterator@1@K@Z",
+      "rva": "0x829784A0",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "iterator_next@c_network_channel",
+      "symbol": "?iterator_next@c_network_channel@@ABA_NPAUs_client_iterator@1@@Z",
+      "rva": "0x82978550",
+      "size_bytes": 1592,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "set_remote_address_list@c_network_channel",
+      "symbol": "?set_remote_address_list@c_network_channel@@QAAXPAVc_transport_address_list@@@Z",
+      "rva": "0x82978B88",
+      "size_bytes": 736,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "set_state_internal@c_network_channel",
+      "symbol": "?set_state_internal@c_network_channel@@AAAXW4e_network_channel_state@@@Z",
+      "rva": "0x82978E68",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "initialize@c_network_channel_simulation_interface",
+      "symbol": "?initialize@c_network_channel_simulation_interface@@QAAX_N0PAXP6AX1@ZJPBKPAPAVc_network_channel_client@@@Z",
+      "rva": "0x82978F68",
+      "size_bytes": 1080,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "dispose@c_network_channel_simulation_interface",
+      "symbol": "?dispose@c_network_channel_simulation_interface@@QAAXXZ",
+      "rva": "0x829793A0",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "set_established@c_network_channel_simulation_interface",
+      "symbol": "?set_established@c_network_channel_simulation_interface@@QAAX_N@Z",
+      "rva": "0x82979420",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "established@c_network_channel_simulation_interface",
+      "symbol": "?established@c_network_channel_simulation_interface@@QBA_NXZ",
+      "rva": "0x829794A0",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "data_expected@c_network_channel_simulation_interface",
+      "symbol": "?data_expected@c_network_channel_simulation_interface@@QBA_NXZ",
+      "rva": "0x82979518",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "using_distributed_replication_model@c_network_channel_simulation_interface",
+      "symbol": "?using_distributed_replication_model@c_network_channel_simulation_interface@@QBA_NXZ",
+      "rva": "0x82979590",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "is_authority@c_network_channel_simulation_interface",
+      "symbol": "?is_authority@c_network_channel_simulation_interface@@QBA_NXZ",
+      "rva": "0x82979608",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "notify_closed@c_network_channel_simulation_interface",
+      "symbol": "?notify_closed@c_network_channel_simulation_interface@@QBAXXZ",
+      "rva": "0x82979680",
+      "size_bytes": 296,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "get_clients@c_network_channel_simulation_interface",
+      "symbol": "?get_clients@c_network_channel_simulation_interface@@QAAJPAPBUs_network_channel_client_info@@@Z",
+      "rva": "0x829797A8",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "get_client_name@c_network_channel_simulation_gatekeeper",
+      "symbol": "?get_client_name@c_network_channel_simulation_gatekeeper@@UBAPBDXZ",
+      "rva": "0x82979880",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "connection_lost@c_network_channel_simulation_gatekeeper",
+      "symbol": "?connection_lost@c_network_channel_simulation_gatekeeper@@UBA_NPAW4e_network_channel_closure_reason@@@Z",
+      "rva": "0x829798A0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "has_data_to_transmit@c_network_channel_simulation_gatekeeper",
+      "symbol": "?has_data_to_transmit@c_network_channel_simulation_gatekeeper@@UBA_NPA_N@Z",
+      "rva": "0x829798B0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "space_required_bits@c_network_channel_simulation_gatekeeper",
+      "symbol": "?space_required_bits@c_network_channel_simulation_gatekeeper@@UAAJJJ@Z",
+      "rva": "0x829798C0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "write_to_packet@c_network_channel_simulation_gatekeeper",
+      "symbol": "?write_to_packet@c_network_channel_simulation_gatekeeper@@UAA_NJPAVc_bitstream@@JJ@Z",
+      "rva": "0x829798D8",
+      "size_bytes": 392,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "read_from_packet@c_network_channel_simulation_gatekeeper",
+      "symbol": "?read_from_packet@c_network_channel_simulation_gatekeeper@@UAA?AW4e_network_read_result@@PAUs_received_packet_info@@PAVc_bitstream@@@Z",
+      "rva": "0x82979A60",
+      "size_bytes": 328,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "notify_packet_acknowledged@c_network_channel_simulation_gatekeeper",
+      "symbol": "?notify_packet_acknowledged@c_network_channel_simulation_gatekeeper@@UAAXJ_N@Z",
+      "rva": "0x82979BA8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "notify_packet_retired@c_network_channel_simulation_gatekeeper",
+      "symbol": "?notify_packet_retired@c_network_channel_simulation_gatekeeper@@UAAXJ_N0@Z",
+      "rva": "0x82979C10",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "set_all@?$s_static_array@J$0DB",
+      "symbol": "?set_all@?$s_static_array@J$0DB@@@QAAXABJ@Z",
+      "rva": "0x82979C80",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "$?AW4e_network_channel_message_queue",
+      "symbol": "??$?AW4e_network_channel_message_queue@@@?$s_static_array@Vc_network_message_queue@@$01@@QAAAAVc_network_message_queue@@W4e_network_channel_message_queue@@@Z",
+      "rva": "0x82979CD0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "$?AW4e_network_message_type",
+      "symbol": "??$?AW4e_network_message_type@@@?$s_static_array@J$0DB@@@QAAAAJW4e_network_message_type@@@Z",
+      "rva": "0x82979D58",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@J$0DB",
+      "symbol": "??$?AJ@?$s_static_array@J$0DB@@@QAAAAJJ@Z",
+      "rva": "0x82979DE0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "$valid@W4e_network_message_type",
+      "symbol": "??$valid@W4e_network_message_type@@@?$s_static_array@J$0DB@@@SA_NW4e_network_message_type@@@Z",
+      "rva": "0x82979E68",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "$valid@J@?$s_static_array@J$0DB",
+      "symbol": "??$valid@J@?$s_static_array@J$0DB@@@SA_NJ@Z",
+      "rva": "0x82979EA8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84ED51A8",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84ED5248",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84ED5278",
+      "size_bytes": 480,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84ED5458",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84ED5470",
+      "size_bytes": 896,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84ED57F0",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84ED5920",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84ED5938",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84ED59A8",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84ED5A70",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "__Ek_base_squad_matchmaking_session_parameter_mask",
+      "symbol": "??__Ek_base_squad_matchmaking_session_parameter_mask@@YAXXZ",
+      "rva": "0x84ED5AA0",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "__Ek_base_posse_matchmaking_session_parameter_mask",
+      "symbol": "??__Ek_base_posse_matchmaking_session_parameter_mask@@YAXXZ",
+      "rva": "0x84ED5B18",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "__Ek_base_group_matchmaking_session_parameter_mask",
+      "symbol": "??__Ek_base_group_matchmaking_session_parameter_mask@@YAXXZ",
+      "rva": "0x84ED5B30",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84ED5C08",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84ED5C38",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84ED5C68",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x84ED5DD0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x84ED5E00",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x84ED5E30",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x84ED5E60",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x84ED5E90",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x84ED5EC0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84ED5EF0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    },
+    {
+      "name": "__Ek_simulation_queue_bookkeeping_element_mask",
+      "symbol": "??__Ek_simulation_queue_bookkeeping_element_mask@@YAXXZ",
+      "rva": "0x84ED5F30",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/networking/delivery/network_channel.cpp"
+    }
+  ]
+}

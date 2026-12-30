@@ -1,0 +1,59 @@
+{
+  "cluster": "platform_tracking_xenon",
+  "description": "source/baselib/platform_tracking_xenon.cpp (7 functions, 1,496B .text)",
+  "tus": [
+    "src/source/baselib/platform_tracking_xenon.cpp"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "debug_platform_memory_consumer",
+      "symbol": "?debug_platform_memory_consumer@@YAXPBD0J@Z",
+      "rva": "0x83721140",
+      "size_bytes": 80,
+      "tu_file": "src/source/baselib/platform_tracking_xenon.cpp"
+    },
+    {
+      "name": "debug_platform_memory_tracking_thread_enable",
+      "symbol": "?debug_platform_memory_tracking_thread_enable@@YAX_N@Z",
+      "rva": "0x83721190",
+      "size_bytes": 24,
+      "tu_file": "src/source/baselib/platform_tracking_xenon.cpp"
+    },
+    {
+      "name": "XMemAlloc_tracked",
+      "symbol": "?XMemAlloc_tracked@@YAPAXKK@Z",
+      "rva": "0x837211A8",
+      "size_bytes": 496,
+      "tu_file": "src/source/baselib/platform_tracking_xenon.cpp"
+    },
+    {
+      "name": "XMemFree_tracked",
+      "symbol": "?XMemFree_tracked@@YAXPAXK@Z",
+      "rva": "0x83721398",
+      "size_bytes": 352,
+      "tu_file": "src/source/baselib/platform_tracking_xenon.cpp"
+    },
+    {
+      "name": "XMemSize_tracked",
+      "symbol": "?XMemSize_tracked@@YAKPAXK@Z",
+      "rva": "0x837214F8",
+      "size_bytes": 56,
+      "tu_file": "src/source/baselib/platform_tracking_xenon.cpp"
+    },
+    {
+      "name": "xenon_allocator_tracking_enabled",
+      "symbol": "?xenon_allocator_tracking_enabled@@YA_NXZ",
+      "rva": "0x83721530",
+      "size_bytes": 16,
+      "tu_file": "src/source/baselib/platform_tracking_xenon.cpp"
+    },
+    {
+      "name": "xenon_allocator_type",
+      "symbol": "?xenon_allocator_type@@YAPBDKK@Z",
+      "rva": "0x83721540",
+      "size_bytes": 472,
+      "tu_file": "src/source/baselib/platform_tracking_xenon.cpp"
+    }
+  ]
+}

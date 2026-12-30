@@ -28,9 +28,19 @@ struct s_network_globals
     unsigned char m_pad_009[0x010 - 0x009];
     bool enable_bitstream_structure_capture; // 0x010
     bool m_print_replication_requests; // 0x011
+    union
+    {
     unsigned char m_pad_012[0x013 - 0x012];
+        bool m_dump_bitstream_structures;
+    };
     bool m_use_experimental_packets; // 0x013
+#pragma pack(push, 1)
+    union
+    {
     unsigned char m_pad_014[0x02D - 0x014];
+        long m_channel_idle_timeout_seconds;
+    };
+#pragma pack(pop)
     bool m_skip_countdown; // 0x02D
     union
     {
@@ -51,7 +61,11 @@ struct s_network_globals
     long m_online_nat_type_override; // 0x04C
     long experience_base_override; // 0x050
     long ranked_games_played_override; // 0x054
+    union
+    {
     unsigned char m_pad_058[0x05C - 0x058];
+        long m_spam_reliable_queue_percentage;
+    };
     long m_matchmaking_hopper_id_adjustment; // 0x05C
     bool m_security_challenges_never_timeout; // 0x060
     bool m_matchmaking_skip_host_migration; // 0x061

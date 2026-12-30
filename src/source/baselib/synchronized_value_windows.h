@@ -73,6 +73,8 @@ public:
         add(value);
         return *this;
     }
+    c_synchronized_int32 & operator&=(long value);
+    c_synchronized_int32 & operator|=(long value);
 
     long peek(void) const volatile;
     long set(long value);

@@ -119,6 +119,9 @@ public:
     long new_element_index(void);
     long append(t_type const & element);
     void append(t_type const * source, long add_count);
+    void bit_vector_new(long bit_count);
+    void bit_vector_set_flag(long bit_index, bool value);
+    bool bit_vector_test_flag(long bit_index) const;
 
 protected:
     void signal_out_of_memory(void) const;
@@ -327,6 +330,18 @@ void array_template<t_type>::signal_out_of_memory(void) const
 {
     debug_notify_out_of_memory(__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__, 163);
     halt_tag_debug_untracked_jul_11_2011(163, "dyanamic array out of memory");
+}
+
+template<typename t_type>
+void array_template<t_type>::bit_vector_new(long bit_count)
+{
+#line 303
+    assert_tag_debug_untracked_jul_11_2011(303, bit_count>=0);
+    resize((bit_count + 31) >> 5);
+    if (bit_count > 0)
+    {
+        memset(dynamic_array_elements_get(this), 0, (((count * 32) + 31) >> 5) * sizeof(unsigned long));
+    }
 }
 
 #pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")

@@ -33,6 +33,7 @@ enum e_network_channel_owner_state
 
 enum e_network_message_type;
 enum e_network_quality_context;
+enum e_network_packet_event;
 
 class c_network_channel;
 struct s_network_message_connect_request;
@@ -169,6 +170,11 @@ public:
     static long get_packet_minimum_game_data_bytes(void);
     long get_latency_to_simulation_authority(void) const;
     void channel_set_waiting_on_backlog(e_network_channel_manager_owner owner, long channel_index, e_network_message_type message_type, bool a4);
+    void handle_packet_event(c_network_channel const * channel, e_network_packet_event event_type, long sequence_number, long round_trip_msec, long size_bytes, bool unknown);
+    bool channel_should_send_packet(c_network_channel const * channel, bool has_urgent_data, bool has_delayed_data, bool has_data, bool * out_send_sequenced, bool * out_send_voice, long * out_game_data_size, long * out_voice_data_size, long maximum_voice_data_size, void * voice_data);
+    void output_channel_state(c_network_channel const * channel);
+    void notify_channel_packet_sent(c_network_channel const * channel, long sequence_number, long size_bytes, bool has_data, long unsequenced_bytes, long filler_bits, long total_bits);
+    void notify_channel_packet_received(c_network_channel const * channel, long size_on_wire);
 };
 
 /* ---------- prototypes */

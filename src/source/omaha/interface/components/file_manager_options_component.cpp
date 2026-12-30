@@ -2,7 +2,54 @@
 
 #include "omaha\interface\components\file_manager_options_component.h"
 
+#include "core\corelib\cseries\cseries_asserts.h"
+#include "core\corelib\cseries\cseries_events.h"
+#include "core\corelib\cseries\cseries_macros.h"
+#include "interfacelib\cui_global_enum_tables.h"
+#include "omaha\interface\components\file_share_listing_component.h"
+#include "omaha\interface\cui\cui_component_description.h"
+#include "omaha\interface\cui\properties\cui_component_ptr_property.h"
+#include "omaha\interface\cui\properties\cui_long_property.h"
+#include "omaha\interface\cui\properties\cui_string_id_property.h"
+#include "omaha\networking\session\network_session_parameter_types.h"
+
 /* ---------- constants */
+
+enum
+{
+    k_file_manager_options_component_type_name = 0x00100060,
+    k_file_manager_options_component_category = 9,
+};
+
+enum e_file_manager_option
+{
+    _file_manager_option_upload = 0,
+    _file_manager_option_download,
+    _file_manager_option_cancel_upload,
+    _file_manager_option_cancel_download,
+    _file_manager_option_delete,
+    _file_manager_option_edit_title,
+    _file_manager_option_edit_description,
+    _file_manager_option_recommend,
+    _file_manager_option_find_similar,
+    k_file_manager_option_count,
+};
+
+enum
+{
+    k_string_id_upload = 0x000201C8,
+    k_string_id_cancel_upload = 0x000201C9,
+    k_string_id_cancel_download = 0x000201CA,
+    k_string_id_find_similar = 0x000201CB,
+    k_string_id_download = 0x000201DD,
+    k_string_id_recommend = 0x000201DE,
+    k_string_id_delete = 0x000201DF,
+    k_string_id_edit_title = 0x000202F2,
+    k_string_id_edit_description = 0x000202F3,
+};
+
+#define SET_OPTION_BIT(flags, bit, condition) ((condition) ? ((flags) |= FLAG(bit)) : ((flags) &= ~FLAG(bit)))
+#define TEST_OPTION_BIT(flags, bit) (((flags) & FLAG(bit)) != 0)
 
 /* ---------- definitions */
 
@@ -10,223 +57,238 @@
 
 /* ---------- globals */
 
+static s_cui_object_property_table_entry g_file_manager_options_component_properties[] =
+{
+    {
+        { 0x000E01F0, _cui_property_type_long, 1, &g_controller_index_enum_table },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_file_manager_options_component, c_file_manager_options_component::t_controller_index_enum, &c_file_manager_options_component::get_driving_controller_index>,
+        cui_set_scalar_property_by_value<c_file_manager_options_component, c_file_manager_options_component::t_controller_index_enum, &c_file_manager_options_component::set_driving_controller_index>,
+    },
+    {
+        { 0x000E0215, _cui_property_type_component_ptr, 3, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_file_manager_options_component, c_cui_component *, &c_file_manager_options_component::get_file_manager_component>,
+        cui_set_scalar_property_by_value<c_file_manager_options_component, c_cui_component *, &c_file_manager_options_component::set_file_manager_component>,
+    },
+    {
+        { 0x000E021C, _cui_property_type_long, 1, &g_content_item_category_enum_table },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_file_manager_options_component, c_file_manager_options_component::t_content_item_category_enum, &c_file_manager_options_component::get_file_type>,
+        cui_set_scalar_property_by_value<c_file_manager_options_component, c_file_manager_options_component::t_content_item_category_enum, &c_file_manager_options_component::set_file_type>,
+    },
+    {
+        { 0x000E0214, _cui_property_type_long, 1, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_file_manager_options_component, long, &c_file_manager_options_component::get_file_index>,
+        cui_set_scalar_property_by_value<c_file_manager_options_component, long, &c_file_manager_options_component::set_file_index>,
+    },
+    {
+        { 0x000E032F, _cui_property_type_long, 2, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_file_manager_options_component, long, &c_file_manager_options_component::get_item_count>,
+        NULL,
+    },
+    {
+        { 0x000E036B, _cui_property_type_string_id, 2, NULL },
+        cui_object_component_get_property_element_count<c_file_manager_options_component, &c_file_manager_options_component::get_item_count>,
+        cui_get_array_property_element_by_return_value<c_file_manager_options_component, c_cui_string_id, &c_file_manager_options_component::get_item_count, &c_file_manager_options_component::get_item_name>,
+        NULL,
+    },
+};
+
+s_cui_component_description const c_cui_class_component_description<c_file_manager_options_component>::g_instance =
+{
+    NULL,
+    k_file_manager_options_component_type_name,
+    k_file_manager_options_component_category,
+    cui_component_create<c_file_manager_options_component>,
+    cui_component_clone<c_file_manager_options_component>,
+    cui_component_destroy,
+};
+
+c_cui_object_property_table c_cui_class_property_table<c_file_manager_options_component>::g_instance(
+    g_file_manager_options_component_properties,
+    NUMBEROF(g_file_manager_options_component_properties));
+
 /* ---------- public code */
+
+c_file_manager_options_component::c_file_manager_options_component(void) :
+    c_cui_object_component(
+        c_cui_class_component_description<c_file_manager_options_component>::get(),
+        c_cui_class_property_table<c_file_manager_options_component>::get_instance()),
+    m_file_manager_component(NULL),
+    m_file_type(k_content_item_category_none),
+    m_file_index(-1),
+    m_item_count(0),
+    m_driving_controller_index(k_any_controller)
+{
+}
+
+c_file_manager_options_component::c_file_manager_options_component(
+    c_file_manager_options_component const & other) :
+    c_cui_object_component(other),
+    m_file_manager_component(other.m_file_manager_component),
+    m_file_type(other.m_file_type),
+    m_file_index(other.m_file_index),
+    m_item_count(other.m_item_count),
+    m_driving_controller_index(other.m_driving_controller_index)
+{
+    memcpy(m_items, other.m_items, sizeof(m_items));
+}
+
+c_cui_component * c_file_manager_options_component::get_file_manager_component(void) const
+{
+    c_cui_component * result = NULL;
+    if (m_file_manager_component != NULL)
+    {
+        result = m_file_manager_component;
+    }
+    return result;
+}
+
+void c_file_manager_options_component::set_file_manager_component(c_cui_component * component)
+{
+    if (get_mode() == _cui_component_mode_running)
+    {
+        c_file_share_listing_component * listing = cui_dynamic_cast<c_file_share_listing_component *>(component);
+        m_file_manager_component = listing;
+    }
+}
+
+c_file_manager_options_component::t_content_item_category_enum c_file_manager_options_component::get_file_type(void) const
+{
+    return t_content_item_category_enum(m_file_type);
+}
+
+void c_file_manager_options_component::set_file_type(t_content_item_category_enum file_type)
+{
+    m_file_type = file_type;
+}
+
+long c_file_manager_options_component::get_file_index(void) const
+{
+    return m_file_index;
+}
+
+void c_file_manager_options_component::set_file_index(long file_index)
+{
+    m_file_index = file_index;
+}
+
+c_file_manager_options_component::t_controller_index_enum c_file_manager_options_component::get_driving_controller_index(void) const
+{
+    return t_controller_index_enum(m_driving_controller_index);
+}
+
+void c_file_manager_options_component::set_driving_controller_index(t_controller_index_enum controller_index)
+{
+    m_driving_controller_index = controller_index;
+}
+
+long c_file_manager_options_component::get_item_count(void) const
+{
+    return m_item_count;
+}
+
+c_cui_string_id c_file_manager_options_component::get_item_name(long element_index) const
+{
+    assert_decomp(
+        VALID_INDEX(element_index, m_item_count),
+        "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface\\components\\file_manager_options_component.cpp",
+        305);
+    return c_cui_string_id(m_items[element_index]);
+}
 
 /* ---------- private code */
 
-/* ---------- reverse engineering */
+void c_file_manager_options_component::do_update(c_cui_update_context * update_context)
+{
+    c_cui_component::do_update(update_context);
+    if (get_mode() == _cui_component_mode_running)
+    {
+        update_items();
+    }
+}
 
-// private: static struct s_cui_component_description const c_cui_class_component_description<class c_file_manager_options_component>::g_instance; // "?g_instance@?$c_cui_class_component_description@Vc_file_manager_options_component@@@@0Us_cui_component_description@@B"
-// private: static class c_cui_object_property_table c_cui_class_property_table<class c_file_manager_options_component>::g_instance; // "?g_instance@?$c_cui_class_property_table@Vc_file_manager_options_component@@@@0Vc_cui_object_property_table@@A"
+long c_file_manager_options_component::test_items_local_files(void)
+{
+    long option_flags = 0;
+    SET_OPTION_BIT(option_flags, _file_manager_option_upload, true);
+    SET_OPTION_BIT(option_flags, _file_manager_option_cancel_upload, true);
+    SET_OPTION_BIT(option_flags, _file_manager_option_delete, true);
+    SET_OPTION_BIT(option_flags, _file_manager_option_edit_title, true);
+    SET_OPTION_BIT(option_flags, _file_manager_option_edit_description, true);
+    return option_flags;
+}
 
-// public: c_file_manager_options_component::c_file_manager_options_component(void);
-// merged_84A9B140;
-// public: virtual c_file_manager_options_component::~c_file_manager_options_component(void);
-// public: c_file_manager_options_component::c_file_manager_options_component(class c_file_manager_options_component const &);
-// protected: virtual void c_file_manager_options_component::do_update(class c_cui_update_context *);
-// private: long c_file_manager_options_component::test_items_local_files(void);
-// private: long c_file_manager_options_component::test_items_my_file_manager(void);
-// private: long c_file_manager_options_component::test_items_not_my_file_manager(void);
-// private: void c_file_manager_options_component::update_items(void);
-// private: void c_file_manager_options_component::clear_items(void);
-// private: void c_file_manager_options_component::add_item(long, bool);
-// public: class c_cui_component * c_file_manager_options_component::get_file_manager_component(void) const;
-// public: void c_file_manager_options_component::set_file_manager_component(class c_cui_component *);
-// public: class c_enum<enum e_content_item_category, char, -1, 5, struct s_default_enum_string_resolver> c_file_manager_options_component::get_file_type(void) const;
-// public: void c_file_manager_options_component::set_file_type(class c_enum<enum e_content_item_category, char, -1, 5, struct s_default_enum_string_resolver>);
-// public: long c_file_manager_options_component::get_file_index(void) const;
-// public: void c_file_manager_options_component::set_file_index(long);
-// public: class c_cui_string_id c_file_manager_options_component::get_item_name(long) const;
-// public: static class c_cui_object_property_table * c_cui_class_property_table<class c_file_manager_options_component>::get_instance(void);
-// class c_cui_component * cui_component_create<class c_file_manager_options_component>(void);
-// class c_cui_component * cui_component_clone<class c_file_manager_options_component>(class c_cui_component const *);
-// ??$cui_get_scalar_property_by_return_value@Vc_file_manager_options_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?get_driving_controller_index@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// public: class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver> c_file_manager_options_component::get_driving_controller_index(void) const;
-// bool cui_set_scalar_property_by_value<class c_file_manager_options_component, class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>, void & (c_file_manager_options_component::set_driving_controller_index::*)(class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>)>(void *, long, struct s_cui_property_value const *);
-// public: void c_file_manager_options_component::set_driving_controller_index(class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>);
-// bool cui_get_scalar_property_by_return_value<class c_file_manager_options_component, class c_cui_component *, class c_cui_component *& (c_file_manager_options_component::get_file_manager_component::*)(void)>(void const *, long, struct s_cui_property_value *);
-// bool cui_set_scalar_property_by_value<class c_file_manager_options_component, class c_cui_component *, void & (c_file_manager_options_component::set_file_manager_component::*)(class c_cui_component *)>(void *, long, struct s_cui_property_value const *);
-// ??$cui_get_scalar_property_by_return_value@Vc_file_manager_options_component@@V?$c_enum@W4e_content_item_category@@D$0?0$04Us_default_enum_string_resolver@@@@$1?get_file_type@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// bool cui_set_scalar_property_by_value<class c_file_manager_options_component, class c_enum<enum e_content_item_category, char, -1, 5, struct s_default_enum_string_resolver>, void & (c_file_manager_options_component::set_file_type::*)(class c_enum<enum e_content_item_category, char, -1, 5, struct s_default_enum_string_resolver>)>(void *, long, struct s_cui_property_value const *);
-// bool cui_get_scalar_property_by_return_value<class c_file_manager_options_component, long, long & (c_file_manager_options_component::get_file_index::*)(void)>(void const *, long, struct s_cui_property_value *);
-// bool cui_set_scalar_property_by_value<class c_file_manager_options_component, long, void & (c_file_manager_options_component::set_file_index::*)(long)>(void *, long, struct s_cui_property_value const *);
-// bool cui_get_scalar_property_by_return_value<class c_file_manager_options_component, long, long & (c_file_manager_options_component::get_item_count::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: long c_file_manager_options_component::get_item_count(void) const;
-// long cui_object_component_get_property_element_count<class c_file_manager_options_component, long & (c_file_manager_options_component::get_item_count::*)(void)>(void const *);
-// ??$cui_get_array_property_element_by_return_value@Vc_file_manager_options_component@@Vc_cui_string_id@@$1?get_item_count@1@QBAJXZ$1?get_item_name@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z;
+long c_file_manager_options_component::test_items_my_file_manager(void)
+{
+    long option_flags = 0;
+    SET_OPTION_BIT(option_flags, _file_manager_option_download, true);
+    SET_OPTION_BIT(option_flags, _file_manager_option_cancel_download, true);
+    SET_OPTION_BIT(option_flags, _file_manager_option_delete, true);
+    SET_OPTION_BIT(option_flags, _file_manager_option_recommend, true);
+    SET_OPTION_BIT(option_flags, _file_manager_option_find_similar, true);
+    return option_flags;
+}
 
-//public: c_file_manager_options_component::c_file_manager_options_component(void)
-//{
-//    mangled_ppc("??0c_file_manager_options_component@@QAA@XZ");
-//};
+long c_file_manager_options_component::test_items_not_my_file_manager(void)
+{
+    long option_flags = 0;
+    SET_OPTION_BIT(option_flags, _file_manager_option_download, true);
+    SET_OPTION_BIT(option_flags, _file_manager_option_cancel_download, true);
+    SET_OPTION_BIT(option_flags, _file_manager_option_recommend, true);
+    SET_OPTION_BIT(option_flags, _file_manager_option_find_similar, true);
+    return option_flags;
+}
 
-//merged_84A9B140
-//{
-//    mangled_ppc("merged_84A9B140");
-//};
+void c_file_manager_options_component::update_items(void)
+{
+    long option_flags = 0;
+    if (!VALID_CONTROLLER(m_driving_controller_index))
+    {
+        static long warning_count = 0;
+        if (warning_count++ < 1)
+        {
+            generate_event(_event_warning, "UI:Start Menu Options: no driving controller bound, your options will be borked");
+        }
+    }
 
-//public: virtual c_file_manager_options_component::~c_file_manager_options_component(void)
-//{
-//    mangled_ppc("??1c_file_manager_options_component@@UAA@XZ");
-//};
+    if (VALID_CONTROLLER(m_driving_controller_index) && m_file_manager_component != NULL)
+    {
+        if (m_file_manager_component->file_share_is_owned_by_current_user())
+        {
+            option_flags = test_items_my_file_manager();
+        }
+        else
+        {
+            option_flags = test_items_not_my_file_manager();
+        }
+    }
 
-//public: c_file_manager_options_component::c_file_manager_options_component(class c_file_manager_options_component const &)
-//{
-//    mangled_ppc("??0c_file_manager_options_component@@QAA@ABV0@@Z");
-//};
+    clear_items();
+    add_item(k_string_id_upload, TEST_OPTION_BIT(option_flags, _file_manager_option_upload));
+    add_item(k_string_id_download, TEST_OPTION_BIT(option_flags, _file_manager_option_download));
+    add_item(k_string_id_cancel_upload, TEST_OPTION_BIT(option_flags, _file_manager_option_cancel_upload));
+    add_item(k_string_id_cancel_download, TEST_OPTION_BIT(option_flags, _file_manager_option_cancel_download));
+    add_item(k_string_id_delete, TEST_OPTION_BIT(option_flags, _file_manager_option_delete));
+    add_item(k_string_id_edit_title, TEST_OPTION_BIT(option_flags, _file_manager_option_edit_title));
+    add_item(k_string_id_edit_description, TEST_OPTION_BIT(option_flags, _file_manager_option_edit_description));
+    add_item(k_string_id_recommend, TEST_OPTION_BIT(option_flags, _file_manager_option_recommend));
+    add_item(k_string_id_find_similar, TEST_OPTION_BIT(option_flags, _file_manager_option_find_similar));
+}
 
-//protected: virtual void c_file_manager_options_component::do_update(class c_cui_update_context *)
-//{
-//    mangled_ppc("?do_update@c_file_manager_options_component@@MAAXPAVc_cui_update_context@@@Z");
-//};
+void c_file_manager_options_component::clear_items(void)
+{
+    m_item_count = 0;
+}
 
-//private: long c_file_manager_options_component::test_items_local_files(void)
-//{
-//    mangled_ppc("?test_items_local_files@c_file_manager_options_component@@AAAJXZ");
-//};
-
-//private: long c_file_manager_options_component::test_items_my_file_manager(void)
-//{
-//    mangled_ppc("?test_items_my_file_manager@c_file_manager_options_component@@AAAJXZ");
-//};
-
-//private: long c_file_manager_options_component::test_items_not_my_file_manager(void)
-//{
-//    mangled_ppc("?test_items_not_my_file_manager@c_file_manager_options_component@@AAAJXZ");
-//};
-
-//private: void c_file_manager_options_component::update_items(void)
-//{
-//    mangled_ppc("?update_items@c_file_manager_options_component@@AAAXXZ");
-//};
-
-//private: void c_file_manager_options_component::clear_items(void)
-//{
-//    mangled_ppc("?clear_items@c_file_manager_options_component@@AAAXXZ");
-//};
-
-//private: void c_file_manager_options_component::add_item(long, bool)
-//{
-//    mangled_ppc("?add_item@c_file_manager_options_component@@AAAXJ_N@Z");
-//};
-
-//public: class c_cui_component * c_file_manager_options_component::get_file_manager_component(void) const
-//{
-//    mangled_ppc("?get_file_manager_component@c_file_manager_options_component@@QBAPAVc_cui_component@@XZ");
-//};
-
-//public: void c_file_manager_options_component::set_file_manager_component(class c_cui_component *)
-//{
-//    mangled_ppc("?set_file_manager_component@c_file_manager_options_component@@QAAXPAVc_cui_component@@@Z");
-//};
-
-//public: class c_enum<enum e_content_item_category, char, -1, 5, struct s_default_enum_string_resolver> c_file_manager_options_component::get_file_type(void) const
-//{
-//    mangled_ppc("?get_file_type@c_file_manager_options_component@@QBA?AV?$c_enum@W4e_content_item_category@@D$0?0$04Us_default_enum_string_resolver@@@@XZ");
-//};
-
-//public: void c_file_manager_options_component::set_file_type(class c_enum<enum e_content_item_category, char, -1, 5, struct s_default_enum_string_resolver>)
-//{
-//    mangled_ppc("?set_file_type@c_file_manager_options_component@@QAAXV?$c_enum@W4e_content_item_category@@D$0?0$04Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//public: long c_file_manager_options_component::get_file_index(void) const
-//{
-//    mangled_ppc("?get_file_index@c_file_manager_options_component@@QBAJXZ");
-//};
-
-//public: void c_file_manager_options_component::set_file_index(long)
-//{
-//    mangled_ppc("?set_file_index@c_file_manager_options_component@@QAAXJ@Z");
-//};
-
-//public: class c_cui_string_id c_file_manager_options_component::get_item_name(long) const
-//{
-//    mangled_ppc("?get_item_name@c_file_manager_options_component@@QBA?AVc_cui_string_id@@J@Z");
-//};
-
-//public: static class c_cui_object_property_table * c_cui_class_property_table<class c_file_manager_options_component>::get_instance(void)
-//{
-//    mangled_ppc("?get_instance@?$c_cui_class_property_table@Vc_file_manager_options_component@@@@SAPAVc_cui_object_property_table@@XZ");
-//};
-
-//class c_cui_component * cui_component_create<class c_file_manager_options_component>(void)
-//{
-//    mangled_ppc("??$cui_component_create@Vc_file_manager_options_component@@@@YAPAVc_cui_component@@XZ");
-//};
-
-//class c_cui_component * cui_component_clone<class c_file_manager_options_component>(class c_cui_component const *)
-//{
-//    mangled_ppc("??$cui_component_clone@Vc_file_manager_options_component@@@@YAPAVc_cui_component@@PBV0@@Z");
-//};
-
-//??$cui_get_scalar_property_by_return_value@Vc_file_manager_options_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?get_driving_controller_index@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_file_manager_options_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?get_driving_controller_index@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver> c_file_manager_options_component::get_driving_controller_index(void) const
-//{
-//    mangled_ppc("?get_driving_controller_index@c_file_manager_options_component@@QBA?AV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@XZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_file_manager_options_component, class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>, void & (c_file_manager_options_component::set_driving_controller_index::*)(class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_file_manager_options_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?set_driving_controller_index@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_file_manager_options_component::set_driving_controller_index(class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>)
-//{
-//    mangled_ppc("?set_driving_controller_index@c_file_manager_options_component@@QAAXV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_file_manager_options_component, class c_cui_component *, class c_cui_component *& (c_file_manager_options_component::get_file_manager_component::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_file_manager_options_component@@PAVc_cui_component@@$1?get_file_manager_component@1@QBAPAV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_file_manager_options_component, class c_cui_component *, void & (c_file_manager_options_component::set_file_manager_component::*)(class c_cui_component *)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_file_manager_options_component@@PAVc_cui_component@@$1?set_file_manager_component@1@QAAXPAV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//??$cui_get_scalar_property_by_return_value@Vc_file_manager_options_component@@V?$c_enum@W4e_content_item_category@@D$0?0$04Us_default_enum_string_resolver@@@@$1?get_file_type@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_file_manager_options_component@@V?$c_enum@W4e_content_item_category@@D$0?0$04Us_default_enum_string_resolver@@@@$1?get_file_type@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_file_manager_options_component, class c_enum<enum e_content_item_category, char, -1, 5, struct s_default_enum_string_resolver>, void & (c_file_manager_options_component::set_file_type::*)(class c_enum<enum e_content_item_category, char, -1, 5, struct s_default_enum_string_resolver>)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_file_manager_options_component@@V?$c_enum@W4e_content_item_category@@D$0?0$04Us_default_enum_string_resolver@@@@$1?set_file_type@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_file_manager_options_component, long, long & (c_file_manager_options_component::get_file_index::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_file_manager_options_component@@J$1?get_file_index@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_file_manager_options_component, long, void & (c_file_manager_options_component::set_file_index::*)(long)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_file_manager_options_component@@J$1?set_file_index@1@QAAXJ@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_file_manager_options_component, long, long & (c_file_manager_options_component::get_item_count::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_file_manager_options_component@@J$1?get_item_count@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: long c_file_manager_options_component::get_item_count(void) const
-//{
-//    mangled_ppc("?get_item_count@c_file_manager_options_component@@QBAJXZ");
-//};
-
-//long cui_object_component_get_property_element_count<class c_file_manager_options_component, long & (c_file_manager_options_component::get_item_count::*)(void)>(void const *)
-//{
-//    mangled_ppc("??$cui_object_component_get_property_element_count@Vc_file_manager_options_component@@$1?get_item_count@1@QBAJXZ@@YAJPBX@Z");
-//};
-
-//??$cui_get_array_property_element_by_return_value@Vc_file_manager_options_component@@Vc_cui_string_id@@$1?get_item_count@1@QBAJXZ$1?get_item_name@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_array_property_element_by_return_value@Vc_file_manager_options_component@@Vc_cui_string_id@@$1?get_item_count@1@QBAJXZ$1?get_item_name@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
+void c_file_manager_options_component::add_item(long item_name, bool enabled)
+{
+    if (enabled && m_item_count < NUMBEROF(m_items))
+    {
+        m_items[m_item_count] = item_name;
+        m_item_count++;
+    }
+}

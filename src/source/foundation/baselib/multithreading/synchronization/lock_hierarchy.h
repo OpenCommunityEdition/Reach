@@ -73,7 +73,17 @@ struct s_lock_node
 class c_lock_hierarchy
 {
 public:
+    c_lock_hierarchy(void)
+    {
+    }
+    ~c_lock_hierarchy(void)
+    {
+    }
     void initialize(c_allocation_interface * allocator);
+    bool is_finalized(void) const
+    {
+        return m_finalized;
+    }
     long declare_object(unsigned long object_id, char const * name);
     void declare_blocking_dependency(long parent_node_index, long child_node_index);
     void declare_optional_dependency(long parent_node_index, long child_node_index);

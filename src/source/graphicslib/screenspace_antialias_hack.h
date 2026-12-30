@@ -4,6 +4,9 @@
 
 /* ---------- headers */
 
+#include <xtl.h>
+#include "omaha\render\render_blurs.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */

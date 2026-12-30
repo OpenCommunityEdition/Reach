@@ -100,6 +100,8 @@ struct s_owned_content_item
 union argb_color;
 union real_point3d;
 struct real_matrix4x3;
+struct rasterizer_vertex_world;
+struct rasterizer_vertex_screen;
 struct rasterizer_vertex_transparent;
 struct rasterizer_vertex_debug;
 enum e_alpha_blend_mode;
@@ -110,6 +112,21 @@ extern void user_interface_content_broadcast_addition_change(e_controller_index 
 class c_rasterizer_dynamic_geometry
 {
 public:
+    struct s_rasterizer_dynamic_geometry_user_data;
+
+    static void draw_dynamic_geometry(void (**callback)(s_rasterizer_dynamic_geometry_user_data *), s_rasterizer_dynamic_geometry_user_data * user_data);
+    static void * allocate_dynamic_buffer(long size_in_bytes);
+    static void kickoff_indexed_dynamic_geometry(e_primitive_type type, unsigned short * indices, unsigned short index_count, void const * vertices);
+    static void kickoff_dynamic_geometry(e_primitive_type type, unsigned short vertex_count, void const * vertices);
+
+    static void draw_tesselated_fullscreen_quad_GPU_rect(int rects_x, int rects_y, int target_width, int target_height);
+    static void draw_textured_screen_quad(rasterizer_vertex_screen const * vertices, bool strip);
+    static void draw_textured_screen_triangle_list(rasterizer_vertex_screen const * vertices, long triangle_count);
+    static void draw_textured_screen_quad_list(rasterizer_vertex_screen const * vertices, long quad_count);
+    static void draw_worldspace_polygon(rasterizer_vertex_world const * vertices, long vertex_count);
+    static void draw_rigid_world_geometry(rasterizer_vertex_transparent const * vertices, long vertex_count, e_alpha_blend_mode alpha_blend_mode, e_primitive_type primitive_type, bool skip_shader_setup, bool use_pixel_shader);
+    static void draw_textured_transparent_polygons(rasterizer_vertex_transparent const * vertices, long vertex_count, e_alpha_blend_mode alpha_blend_mode, e_primitive_type primitive_type);
+    static void normalize_screenspace_vertices(float one_over_screen_bounds_width, float one_over_screen_bounds_height, float x0, float y0, rasterizer_vertex_screen * vertices, long count);
     static void draw_debug_linestrip2d(int16_point2d const * points, long point_count, unsigned long color);
     static void draw_textured_transparent_quad(rasterizer_vertex_transparent const * vertices, e_alpha_blend_mode alpha_blend_mode);
     static void submit_implicit_sphere_transparent(long shader_index, argb_color const * color, real_matrix4x3 const * transform, float radius, long flags);

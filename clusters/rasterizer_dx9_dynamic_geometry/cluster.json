@@ -1,0 +1,386 @@
+{
+  "cluster": "rasterizer_dx9_dynamic_geometry",
+  "description": "source/omaha/rasterizer/dx9/rasterizer_dx9_dynamic_geometry.cpp (53 functions, 15,612B .text)",
+  "tus": [
+    "src/source/omaha/rasterizer/dx9/rasterizer_dx9_dynamic_geometry.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/user_interface_internal.h",
+    "src/source/omaha/rasterizer/dx9/rasterizer_dx9_dynamic_geometry.h",
+    "src/source/omaha/rasterizer/rasterizer_global_definitions.h",
+    "src/source/omaha/rasterizer/rasterizer_vertex_definitions.h"
+  ],
+  "functions": [
+    {
+      "name": "draw_dynamic_geometry@c_rasterizer_dynamic_geometry",
+      "symbol": "?draw_dynamic_geometry@c_rasterizer_dynamic_geometry@@SAXPAP6AXPAUs_rasterizer_dynamic_geometry_user_data@1@@Z0@Z",
+      "rva": "0x826812D8",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/rasterizer/dx9/rasterizer_dx9_dynamic_geometry.cpp"
+    },
+    {
+      "name": "allocate_dynamic_buffer@c_rasterizer_dynamic_geometry",
+      "symbol": "?allocate_dynamic_buffer@c_rasterizer_dynamic_geometry@@SAPAXJ@Z",
+      "rva": "0x826812E8",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/rasterizer/dx9/rasterizer_dx9_dynamic_geometry.cpp"
+    },
+    {
+      "name": "kickoff_indexed_dynamic_geometry@c_rasterizer_dynamic_geometry",
+      "symbol": "?kickoff_indexed_dynamic_geometry@c_rasterizer_dynamic_geometry@@SAXW4e_primitive_type@@PAGGPBX@Z",
+      "rva": "0x826812F8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/rasterizer/dx9/rasterizer_dx9_dynamic_geometry.cpp"
+    },
+    {
+      "name": "kickoff_dynamic_geometry@c_rasterizer_dynamic_geometry",
+      "symbol": "?kickoff_dynamic_geometry@c_rasterizer_dynamic_geometry@@SAXW4e_primitive_type@@GPBX@Z",
+      "rva": "0x82681310",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/rasterizer/dx9/rasterizer_dx9_dynamic_geometry.cpp"
+    },
+    {
+      "name": "draw_tesselated_quad",
+      "symbol": "?draw_tesselated_quad@@YAXXZ",
+      "rva": "0x82681320",
+      "size_bytes": 1024,
+      "tu_file": "src/source/omaha/rasterizer/dx9/rasterizer_dx9_dynamic_geometry.cpp"
+    },
+    {
+      "name": "build_single_quad",
+      "symbol": "?build_single_quad@@YAXPAUrasterizer_vertex_screen@@JMMMM@Z",
+      "rva": "0x82681720",
+      "size_bytes": 292,
+      "tu_file": "src/source/omaha/rasterizer/dx9/rasterizer_dx9_dynamic_geometry.cpp"
+    },
+    {
+      "name": "draw_fullscreen_quad@c_rasterizer_dynamic_geometry",
+      "symbol": "?draw_fullscreen_quad@c_rasterizer_dynamic_geometry@@SAXXZ",
+      "rva": "0x82681848",
+      "size_bytes": 260,
+      "tu_file": "src/source/omaha/rasterizer/dx9/rasterizer_dx9_dynamic_geometry.cpp"
+    },
+    {
+      "name": "draw_fullscreen_quad@c_rasterizer_dynamic_geometry",
+      "symbol": "?draw_fullscreen_quad@c_rasterizer_dynamic_geometry@@SAXHH@Z",
+      "rva": "0x82681950",
+      "size_bytes": 396,
+      "tu_file": "src/source/omaha/rasterizer/dx9/rasterizer_dx9_dynamic_geometry.cpp"
+    },
+    {
+      "name": "draw_fullscreen_quad_msaa@c_rasterizer_dynamic_geometry",
+      "symbol": "?draw_fullscreen_quad_msaa@c_rasterizer_dynamic_geometry@@SAXHH@Z",
+      "rva": "0x82681AE0",
+      "size_bytes": 528,
+      "tu_file": "src/source/omaha/rasterizer/dx9/rasterizer_dx9_dynamic_geometry.cpp"
+    },
+    {
+      "name": "draw_tesselated_fullscreen_quad_GPU@c_rasterizer_dynamic_geometry",
+      "symbol": "?draw_tesselated_fullscreen_quad_GPU@c_rasterizer_dynamic_geometry@@SAXHHHH@Z",
+      "rva": "0x82681CF0",
+      "size_bytes": 664,
+      "tu_file": "src/source/omaha/rasterizer/dx9/rasterizer_dx9_dynamic_geometry.cpp"
+    },
+    {
+      "name": "draw_tesselated_fullscreen_quad_GPU_rect@c_rasterizer_dynamic_geometry",
+      "symbol": "?draw_tesselated_fullscreen_quad_GPU_rect@c_rasterizer_dynamic_geometry@@SAXHHHH@Z",
+      "rva": "0x82681F88",
+      "size_bytes": 664,
+      "tu_file": "src/source/omaha/rasterizer/dx9/rasterizer_dx9_dynamic_geometry.cpp"
+    },
+    {
+      "name": "draw_fullscreen_quad_with_texture_xform@c_rasterizer_dynamic_geometry",
+      "symbol": "?draw_fullscreen_quad_with_texture_xform@c_rasterizer_dynamic_geometry@@SAXHHPBTreal_rectangle2d@@@Z",
+      "rva": "0x82682220",
+      "size_bytes": 400,
+      "tu_file": "src/source/omaha/rasterizer/dx9/rasterizer_dx9_dynamic_geometry.cpp"
+    },
+    {
+      "name": "draw_screen_quad_with_texture_transform@c_rasterizer_dynamic_geometry",
+      "symbol": "?draw_screen_quad_with_texture_transform@c_rasterizer_dynamic_geometry@@SAXHHPBTreal_rectangle2d@@0@Z",
+      "rva": "0x826823B0",
+      "size_bytes": 548,
+      "tu_file": "src/source/omaha/rasterizer/dx9/rasterizer_dx9_dynamic_geometry.cpp"
+    },
+    {
+      "name": "draw_textured_screen_quad@c_rasterizer_dynamic_geometry",
+      "symbol": "?draw_textured_screen_quad@c_rasterizer_dynamic_geometry@@SAXMMMM@Z",
+      "rva": "0x826825D8",
+      "size_bytes": 252,
+      "tu_file": "src/source/omaha/rasterizer/dx9/rasterizer_dx9_dynamic_geometry.cpp"
+    },
+    {
+      "name": "draw_textured_screen_quad@c_rasterizer_dynamic_geometry",
+      "symbol": "?draw_textured_screen_quad@c_rasterizer_dynamic_geometry@@SAXPBUrasterizer_vertex_screen@@_N@Z",
+      "rva": "0x826826D8",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/rasterizer/dx9/rasterizer_dx9_dynamic_geometry.cpp"
+    },
+    {
+      "name": "draw_textured_screen_triangle_list@c_rasterizer_dynamic_geometry",
+      "symbol": "?draw_textured_screen_triangle_list@c_rasterizer_dynamic_geometry@@SAXPBUrasterizer_vertex_screen@@J@Z",
+      "rva": "0x82682778",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/rasterizer/dx9/rasterizer_dx9_dynamic_geometry.cpp"
+    },
+    {
+      "name": "draw_textured_screen_quad_list@c_rasterizer_dynamic_geometry",
+      "symbol": "?draw_textured_screen_quad_list@c_rasterizer_dynamic_geometry@@SAXPBUrasterizer_vertex_screen@@J@Z",
+      "rva": "0x826827F0",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/rasterizer/dx9/rasterizer_dx9_dynamic_geometry.cpp"
+    },
+    {
+      "name": "draw_worldspace_polygon@c_rasterizer_dynamic_geometry",
+      "symbol": "?draw_worldspace_polygon@c_rasterizer_dynamic_geometry@@SAXPBTreal_point3d@@J@Z",
+      "rva": "0x82682868",
+      "size_bytes": 252,
+      "tu_file": "src/source/omaha/rasterizer/dx9/rasterizer_dx9_dynamic_geometry.cpp"
+    },
+    {
+      "name": "draw_worldspace_polygon@c_rasterizer_dynamic_geometry",
+      "symbol": "?draw_worldspace_polygon@c_rasterizer_dynamic_geometry@@SAXPBUrasterizer_vertex_world@@J@Z",
+      "rva": "0x82682968",
+      "size_bytes": 196,
+      "tu_file": "src/source/omaha/rasterizer/dx9/rasterizer_dx9_dynamic_geometry.cpp"
+    },
+    {
+      "name": "draw_debug_line@c_rasterizer_dynamic_geometry",
+      "symbol": "?draw_debug_line@c_rasterizer_dynamic_geometry@@SAXABTreal_point3d@@0KK@Z",
+      "rva": "0x82682A30",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/rasterizer/dx9/rasterizer_dx9_dynamic_geometry.cpp"
+    },
+    {
+      "name": "rasterizer_set_explicit_debug_shader",
+      "symbol": "?rasterizer_set_explicit_debug_shader@@YA_NW4e_explicit_shader@c_rasterizer_globals@@@Z",
+      "rva": "0x82682B00",
+      "size_bytes": 628,
+      "tu_file": "src/source/omaha/rasterizer/dx9/rasterizer_dx9_dynamic_geometry.cpp"
+    },
+    {
+      "name": "get@c_rasterizer_vertex_shader",
+      "symbol": "?get@c_rasterizer_vertex_shader@@SAPBV1@J@Z",
+      "rva": "0x82682D78",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/rasterizer/dx9/rasterizer_dx9_dynamic_geometry.cpp"
+    },
+    {
+      "name": "get@c_rasterizer_pixel_shader",
+      "symbol": "?get@c_rasterizer_pixel_shader@@SAPBV1@J@Z",
+      "rva": "0x82682DA8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/rasterizer/dx9/rasterizer_dx9_dynamic_geometry.cpp"
+    },
+    {
+      "name": "get_explicit_vertex_shader_ref@c_rasterizer_globals",
+      "symbol": "?get_explicit_vertex_shader_ref@c_rasterizer_globals@@QBAPBUs_tag_reference@@J@Z",
+      "rva": "0x82682DD8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/rasterizer/dx9/rasterizer_dx9_dynamic_geometry.cpp"
+    },
+    {
+      "name": "get_explicit_pixel_shader_ref@c_rasterizer_globals",
+      "symbol": "?get_explicit_pixel_shader_ref@c_rasterizer_globals@@QBAPBUs_tag_reference@@J@Z",
+      "rva": "0x82682E60",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/rasterizer/dx9/rasterizer_dx9_dynamic_geometry.cpp"
+    },
+    {
+      "name": "draw_debug_line_list_explicit@c_rasterizer_dynamic_geometry",
+      "symbol": "?draw_debug_line_list_explicit@c_rasterizer_dynamic_geometry@@SAXPBUrasterizer_vertex_debug@@J_N@Z",
+      "rva": "0x82682EE8",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/rasterizer/dx9/rasterizer_dx9_dynamic_geometry.cpp"
+    },
+    {
+      "name": "draw_debug_polygon@c_rasterizer_dynamic_geometry",
+      "symbol": "?draw_debug_polygon@c_rasterizer_dynamic_geometry@@SAXPBUrasterizer_vertex_debug@@JW4e_primitive_type@@@Z",
+      "rva": "0x82682F88",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/rasterizer/dx9/rasterizer_dx9_dynamic_geometry.cpp"
+    },
+    {
+      "name": "draw_debug_polygon2d@c_rasterizer_dynamic_geometry",
+      "symbol": "?draw_debug_polygon2d@c_rasterizer_dynamic_geometry@@SAXPBUrasterizer_vertex_debug@@JW4e_primitive_type@@@Z",
+      "rva": "0x82683010",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/rasterizer/dx9/rasterizer_dx9_dynamic_geometry.cpp"
+    },
+    {
+      "name": "draw_debug_line2d@c_rasterizer_dynamic_geometry",
+      "symbol": "?draw_debug_line2d@c_rasterizer_dynamic_geometry@@SAXABTreal_point3d@@0KK@Z",
+      "rva": "0x826830A0",
+      "size_bytes": 724,
+      "tu_file": "src/source/omaha/rasterizer/dx9/rasterizer_dx9_dynamic_geometry.cpp"
+    },
+    {
+      "name": "draw_debug_line_list2d_explicit@c_rasterizer_dynamic_geometry",
+      "symbol": "?draw_debug_line_list2d_explicit@c_rasterizer_dynamic_geometry@@SAXPBUrasterizer_vertex_debug@@J@Z",
+      "rva": "0x82683378",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/rasterizer/dx9/rasterizer_dx9_dynamic_geometry.cpp"
+    },
+    {
+      "name": "draw_debug_linestrip2d@c_rasterizer_dynamic_geometry",
+      "symbol": "?draw_debug_linestrip2d@c_rasterizer_dynamic_geometry@@SAXPBTint16_point2d@@JK@Z",
+      "rva": "0x82683408",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/rasterizer/dx9/rasterizer_dx9_dynamic_geometry.cpp"
+    },
+    {
+      "name": "draw_rigid_world_geometry@c_rasterizer_dynamic_geometry",
+      "symbol": "?draw_rigid_world_geometry@c_rasterizer_dynamic_geometry@@SAXPBUrasterizer_vertex_transparent@@JW4e_alpha_blend_mode@@W4e_primitive_type@@_N3@Z",
+      "rva": "0x82683570",
+      "size_bytes": 928,
+      "tu_file": "src/source/omaha/rasterizer/dx9/rasterizer_dx9_dynamic_geometry.cpp"
+    },
+    {
+      "name": "draw_textured_transparent_polygons@c_rasterizer_dynamic_geometry",
+      "symbol": "?draw_textured_transparent_polygons@c_rasterizer_dynamic_geometry@@SAXPBUrasterizer_vertex_transparent@@JW4e_alpha_blend_mode@@W4e_primitive_type@@@Z",
+      "rva": "0x82683910",
+      "size_bytes": 944,
+      "tu_file": "src/source/omaha/rasterizer/dx9/rasterizer_dx9_dynamic_geometry.cpp"
+    },
+    {
+      "name": "draw_textured_transparent_quad@c_rasterizer_dynamic_geometry",
+      "symbol": "?draw_textured_transparent_quad@c_rasterizer_dynamic_geometry@@SAXPBUrasterizer_vertex_transparent@@W4e_alpha_blend_mode@@@Z",
+      "rva": "0x82683CC0",
+      "size_bytes": 668,
+      "tu_file": "src/source/omaha/rasterizer/dx9/rasterizer_dx9_dynamic_geometry.cpp"
+    },
+    {
+      "name": "rasterizer_quad_screenspace",
+      "symbol": "?rasterizer_quad_screenspace@@YAXAAY03$$CBTint16_point2d@@KPBUs_tag_reference@@F_N@Z",
+      "rva": "0x82683F60",
+      "size_bytes": 456,
+      "tu_file": "src/source/omaha/rasterizer/dx9/rasterizer_dx9_dynamic_geometry.cpp"
+    },
+    {
+      "name": "get_default_texture_ref@c_rasterizer_globals",
+      "symbol": "?get_default_texture_ref@c_rasterizer_globals@@QBAPBUs_tag_reference@@J@Z",
+      "rva": "0x82684128",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/rasterizer/dx9/rasterizer_dx9_dynamic_geometry.cpp"
+    },
+    {
+      "name": "rasterizer_quad_screenspace_explicit",
+      "symbol": "?rasterizer_quad_screenspace_explicit@@YAXAAY03$$CBTint16_point2d@@KVc_rasterizer_texture_ref@@_NW4e_alpha_blend_mode@@@Z",
+      "rva": "0x826841D0",
+      "size_bytes": 580,
+      "tu_file": "src/source/omaha/rasterizer/dx9/rasterizer_dx9_dynamic_geometry.cpp"
+    },
+    {
+      "name": "DrawPrimitiveUP@D3DDevice",
+      "symbol": "?DrawPrimitiveUP@D3DDevice@@QAAJW4_D3DPRIMITIVETYPE@@IPBXI@Z",
+      "rva": "0x82684418",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/rasterizer/dx9/rasterizer_dx9_dynamic_geometry.cpp"
+    },
+    {
+      "name": "rasterizer_dynamic_screen_geometry_parameters_ctor",
+      "symbol": "??0rasterizer_dynamic_screen_geometry_parameters@@QAA@XZ",
+      "rva": "0x82684498",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/rasterizer/dx9/rasterizer_dx9_dynamic_geometry.cpp"
+    },
+    {
+      "name": "rasterizer_psuedo_dynamic_screen_quad_draw",
+      "symbol": "?rasterizer_psuedo_dynamic_screen_quad_draw@@YAXPBUrasterizer_dynamic_screen_geometry_parameters@@PAUrasterizer_vertex_screen@@@Z",
+      "rva": "0x826844D8",
+      "size_bytes": 1284,
+      "tu_file": "src/source/omaha/rasterizer/dx9/rasterizer_dx9_dynamic_geometry.cpp"
+    },
+    {
+      "name": "normalize_screenspace_vertices@c_rasterizer_dynamic_geometry",
+      "symbol": "?normalize_screenspace_vertices@c_rasterizer_dynamic_geometry@@SAXMMMMPAUrasterizer_vertex_screen@@J@Z",
+      "rva": "0x826849E0",
+      "size_bytes": 356,
+      "tu_file": "src/source/omaha/rasterizer/dx9/rasterizer_dx9_dynamic_geometry.cpp"
+    },
+    {
+      "name": "SetIndices@D3DDevice",
+      "symbol": "?SetIndices@D3DDevice@@QAAJPAUD3DIndexBuffer@@@Z",
+      "rva": "0x82684B48",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/rasterizer/dx9/rasterizer_dx9_dynamic_geometry.cpp"
+    },
+    {
+      "name": "D3DDevice_SetPixelShaderConstantF",
+      "symbol": "D3DDevice_SetPixelShaderConstantF",
+      "rva": "0x82684B80",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/rasterizer/dx9/rasterizer_dx9_dynamic_geometry.cpp"
+    },
+    {
+      "name": "D3DTag_ShaderConstantMask",
+      "symbol": "D3DTag_ShaderConstantMask",
+      "rva": "0x82684C20",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/rasterizer/dx9/rasterizer_dx9_dynamic_geometry.cpp"
+    },
+    {
+      "name": "D3DTag_SubsetMask",
+      "symbol": "D3DTag_SubsetMask",
+      "rva": "0x82684C70",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/rasterizer/dx9/rasterizer_dx9_dynamic_geometry.cpp"
+    },
+    {
+      "name": "D3DDevice_SetPixelShaderConstantF1",
+      "symbol": "D3DDevice_SetPixelShaderConstantF1",
+      "rva": "0x82684CD0",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/rasterizer/dx9/rasterizer_dx9_dynamic_geometry.cpp"
+    },
+    {
+      "name": "D3DVECTOR4_SetX",
+      "symbol": "D3DVECTOR4_SetX",
+      "rva": "0x82684DC0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/rasterizer/dx9/rasterizer_dx9_dynamic_geometry.cpp"
+    },
+    {
+      "name": "D3DVECTOR4_SetY",
+      "symbol": "D3DVECTOR4_SetY",
+      "rva": "0x82684DD8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/rasterizer/dx9/rasterizer_dx9_dynamic_geometry.cpp"
+    },
+    {
+      "name": "D3DVECTOR4_SetZ",
+      "symbol": "D3DVECTOR4_SetZ",
+      "rva": "0x82684DF0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/rasterizer/dx9/rasterizer_dx9_dynamic_geometry.cpp"
+    },
+    {
+      "name": "D3DVECTOR4_SetW",
+      "symbol": "D3DVECTOR4_SetW",
+      "rva": "0x82684E08",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/rasterizer/dx9/rasterizer_dx9_dynamic_geometry.cpp"
+    },
+    {
+      "name": "D3DTag_Index",
+      "symbol": "D3DTag_Index",
+      "rva": "0x82684E20",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/rasterizer/dx9/rasterizer_dx9_dynamic_geometry.cpp"
+    },
+    {
+      "name": "D3DTagCollection_Set",
+      "symbol": "D3DTagCollection_Set",
+      "rva": "0x82684E30",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/rasterizer/dx9/rasterizer_dx9_dynamic_geometry.cpp"
+    },
+    {
+      "name": "rasterizer_draw_screen_facing_lens_flare",
+      "symbol": "?rasterizer_draw_screen_facing_lens_flare@@YAXQBUrasterizer_vertex_screen@@JJMMM@Z",
+      "rva": "0x82684E68",
+      "size_bytes": 452,
+      "tu_file": "src/source/omaha/rasterizer/dx9/rasterizer_dx9_dynamic_geometry.cpp"
+    }
+  ]
+}

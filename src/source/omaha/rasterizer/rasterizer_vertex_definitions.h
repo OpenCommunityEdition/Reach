@@ -97,7 +97,15 @@ struct rasterizer_vertex_transparent
 struct rasterizer_vertex_screen
 {
     real_point2d position;
+    union
+    {
+        struct
+        {
+            vector2d texcoord;
+            unsigned long color;
+        };
     unsigned char reserved_08[0x14 - 0x08];
+    };
 };
 
 struct s_raw_vertex

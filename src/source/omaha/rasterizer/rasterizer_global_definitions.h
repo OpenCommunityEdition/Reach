@@ -41,6 +41,13 @@ public:
 
     enum e_explicit_shader
     {
+        _shader_debug = 0,
+        _shader_debug2d = 1,
+        _shader_copy_scaled = 2,
+        _shader_transparent = 20,
+        _shader_lens_flare = 46,
+        _shader_rigid_world_geometry = 156,
+        _shader_lens_flare_debug = 157,
         _shader_contrail_spawn = 43,
         _shader_contrail_update = 44,
         _shader_particle_spawn = 45,
@@ -124,6 +131,47 @@ private:
 /* ---------- globals */
 
 /* ---------- public code */
+
+inline s_tag_reference const * c_rasterizer_globals::get_default_texture_ref(long index) const
+{
+    if (!(index >= 0 && index <= m_default_bitmaps.count - 1) &&
+        !assert_handle(
+            "index >= 0 && index <= m_default_textures_refs.count-1",
+            "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\rasterizer\\rasterizer_global_definitions.h",
+            402))
+    {
+        if (assert_is_debugger_present())
+        {
+            __debugbreak();
+        }
+        else
+        {
+            assert_halt();
+        }
+    }
+    s_global_bitmaps * element = static_cast<s_global_bitmaps *>(tag_block_get_element_with_size(&m_default_bitmaps, index, sizeof(s_global_bitmaps)));
+    return &element->bitmap;
+}
+
+inline s_tag_reference const * c_rasterizer_globals::get_explicit_vertex_shader_ref(long index) const
+{
+    s_explicit_shader const * shader = get_explicit_shaders(index);
+    assert_decomp(
+        shader,
+        "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\rasterizer\\rasterizer_global_definitions.h",
+        473);
+    return &shader->vertex_shader;
+}
+
+inline s_tag_reference const * c_rasterizer_globals::get_explicit_pixel_shader_ref(long index) const
+{
+    s_explicit_shader const * shader = get_explicit_shaders(index);
+    assert_decomp(
+        shader,
+        "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\rasterizer\\rasterizer_global_definitions.h",
+        481);
+    return &shader->pixel_shader;
+}
 
 #endif // __RASTERIZER_GLOBAL_DEFINITIONS_H__
 

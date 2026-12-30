@@ -1,0 +1,40 @@
+{
+  "cluster": "triangle_strip_utilities",
+  "description": "source/omaha/geometry/triangle_strip_utilities.cpp (4 functions, 1,524B .text)",
+  "tus": [
+    "src/source/omaha/geometry/triangle_strip_utilities.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/geometry/triangle_strip_utilities.h"
+  ],
+  "functions": [
+    {
+      "name": "count_strip_triangles",
+      "symbol": "?count_strip_triangles@@YAXPBGJPAJ1@Z",
+      "rva": "0x833E8FB0",
+      "size_bytes": 368,
+      "tu_file": "src/source/omaha/geometry/triangle_strip_utilities.cpp"
+    },
+    {
+      "name": "find_next_valid_strip_triangle",
+      "symbol": "?find_next_valid_strip_triangle@@YAJPBGJJ@Z",
+      "rva": "0x833E9120",
+      "size_bytes": 252,
+      "tu_file": "src/source/omaha/geometry/triangle_strip_utilities.cpp"
+    },
+    {
+      "name": "find_triangle",
+      "symbol": "?find_triangle@@YAJGGGPBGJ_NPAJ@Z",
+      "rva": "0x833E9220",
+      "size_bytes": 452,
+      "tu_file": "src/source/omaha/geometry/triangle_strip_utilities.cpp"
+    },
+    {
+      "name": "find_triangle_long",
+      "symbol": "?find_triangle_long@@YAJJJJPBJJ_NPAJ@Z",
+      "rva": "0x833E93E8",
+      "size_bytes": 452,
+      "tu_file": "src/source/omaha/geometry/triangle_strip_utilities.cpp"
+    }
+  ]
+}

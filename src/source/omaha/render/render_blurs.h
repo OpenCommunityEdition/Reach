@@ -42,9 +42,12 @@ struct s_screen_blur_state
     s_blur_this_frame m_this_frame;
 };
 
+struct object_marker;
+
 class c_screenspace_antialias_scale_hack
 {
 public:
+    void update_speed_first_person_weapon(e_output_user_index user_index, long object_index, vector3d * out_speed);
     void update_speed_special_object(e_output_user_index output_user_index, long object_index, vector3d * out_velocity);
     static float apply_first_person_weapon_speed_adjust(float speed);
     static float apply_special_object_speed_adjust(float speed);
@@ -53,6 +56,26 @@ public:
     static float first_person_speed_mapping_scale;
     static float special_object_speed_mapping_offset;
     static float special_object_speed_mapping_scale;
+
+private:
+    enum
+    {
+        k_maximum_output_users_for_antialias_hack = 4,
+        k_maximum_special_object_cache_entries = 8,
+    };
+
+    struct s_cache_entry
+    {
+        long last_frame_index;
+        real_point3d last_position;
+        vector3d last_speed;
+        long object_index;
+    };
+
+    void update_speed_internal(s_cache_entry * entry, long object_index, object_marker & marker, vector3d * out_speed);
+
+    s_cache_entry m_first_person_entries[k_maximum_output_users_for_antialias_hack];
+    s_cache_entry m_special_object_entries[k_maximum_output_users_for_antialias_hack][k_maximum_special_object_cache_entries];
 };
 
 class c_blur

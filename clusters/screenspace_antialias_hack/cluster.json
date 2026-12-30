@@ -1,0 +1,42 @@
+{
+  "cluster": "screenspace_antialias_hack",
+  "description": "source/graphicslib/screenspace_antialias_hack.cpp (4 functions, 1,772B .text)",
+  "tus": [
+    "src/source/graphicslib/screenspace_antialias_hack.cpp"
+  ],
+  "headers": [
+    "src/source/graphicslib/screenspace_antialias_hack.h",
+    "src/source/omaha/interface/first_person_weapons.h",
+    "src/source/omaha/render/render_blurs.h"
+  ],
+  "functions": [
+    {
+      "name": "update_speed_internal@c_screenspace_antialias_scale_hack",
+      "symbol": "?update_speed_internal@c_screenspace_antialias_scale_hack@@AAAXPAUs_cache_entry@1@JAAUobject_marker@@PATvector3d@@@Z",
+      "rva": "0x8279EAB0",
+      "size_bytes": 328,
+      "tu_file": "src/source/graphicslib/screenspace_antialias_hack.cpp"
+    },
+    {
+      "name": "update_speed_first_person_weapon@c_screenspace_antialias_scale_hack",
+      "symbol": "?update_speed_first_person_weapon@c_screenspace_antialias_scale_hack@@QAAXW4e_output_user_index@@JPATvector3d@@@Z",
+      "rva": "0x8279EBF8",
+      "size_bytes": 400,
+      "tu_file": "src/source/graphicslib/screenspace_antialias_hack.cpp"
+    },
+    {
+      "name": "update_speed_special_object@c_screenspace_antialias_scale_hack",
+      "symbol": "?update_speed_special_object@c_screenspace_antialias_scale_hack@@QAAXW4e_output_user_index@@JPATvector3d@@@Z",
+      "rva": "0x8279ED88",
+      "size_bytes": 728,
+      "tu_file": "src/source/graphicslib/screenspace_antialias_hack.cpp"
+    },
+    {
+      "name": "XMVector3Transform",
+      "symbol": "?XMVector3Transform@@YA?AU__vector4@@U1@U_XMMATRIX@@@Z",
+      "rva": "0x8279F060",
+      "size_bytes": 316,
+      "tu_file": "src/source/graphicslib/screenspace_antialias_hack.cpp"
+    }
+  ]
+}

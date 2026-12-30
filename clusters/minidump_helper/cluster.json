@@ -1,0 +1,138 @@
+{
+  "cluster": "minidump_helper",
+  "description": "source/blamlib/minidump_helper.cpp (18 functions, 1,128B .text)",
+  "tus": [
+    "src/source/blamlib/minidump_helper.cpp"
+  ],
+  "headers": [
+    "src/source/blamlib/minidump_helper.h"
+  ],
+  "functions": [
+    {
+      "name": "bytes_swap",
+      "symbol": "?bytes_swap@@YAEE@Z",
+      "rva": "0x83333050",
+      "size_bytes": 12,
+      "tu_file": "src/source/blamlib/minidump_helper.cpp"
+    },
+    {
+      "name": "bytes_swap",
+      "symbol": "?bytes_swap@@YAGG@Z",
+      "rva": "0x83333060",
+      "size_bytes": 20,
+      "tu_file": "src/source/blamlib/minidump_helper.cpp"
+    },
+    {
+      "name": "bytes_swap",
+      "symbol": "?bytes_swap@@YAII@Z",
+      "rva": "0x83333078",
+      "size_bytes": 36,
+      "tu_file": "src/source/blamlib/minidump_helper.cpp"
+    },
+    {
+      "name": "bytes_swap",
+      "symbol": "?bytes_swap@@YAKK@Z",
+      "rva": "0x833330A0",
+      "size_bytes": 28,
+      "tu_file": "src/source/blamlib/minidump_helper.cpp"
+    },
+    {
+      "name": "bytes_swap",
+      "symbol": "?bytes_swap@@YA_K_K@Z",
+      "rva": "0x833330C0",
+      "size_bytes": 40,
+      "tu_file": "src/source/blamlib/minidump_helper.cpp"
+    },
+    {
+      "name": "bytes_swap",
+      "symbol": "?bytes_swap@@YACC@Z",
+      "rva": "0x833330E8",
+      "size_bytes": 12,
+      "tu_file": "src/source/blamlib/minidump_helper.cpp"
+    },
+    {
+      "name": "bytes_swap",
+      "symbol": "?bytes_swap@@YAFF@Z",
+      "rva": "0x833330F8",
+      "size_bytes": 28,
+      "tu_file": "src/source/blamlib/minidump_helper.cpp"
+    },
+    {
+      "name": "bytes_swap",
+      "symbol": "?bytes_swap@@YAHH@Z",
+      "rva": "0x83333118",
+      "size_bytes": 36,
+      "tu_file": "src/source/blamlib/minidump_helper.cpp"
+    },
+    {
+      "name": "bytes_swap",
+      "symbol": "?bytes_swap@@YAJJ@Z",
+      "rva": "0x83333140",
+      "size_bytes": 36,
+      "tu_file": "src/source/blamlib/minidump_helper.cpp"
+    },
+    {
+      "name": "bytes_swap",
+      "symbol": "?bytes_swap@@YA_J_J@Z",
+      "rva": "0x83333168",
+      "size_bytes": 48,
+      "tu_file": "src/source/blamlib/minidump_helper.cpp"
+    },
+    {
+      "name": "bytes_swap",
+      "symbol": "?bytes_swap@@YAXPAG@Z",
+      "rva": "0x83333198",
+      "size_bytes": 76,
+      "tu_file": "src/source/blamlib/minidump_helper.cpp"
+    },
+    {
+      "name": "bytes_swap",
+      "symbol": "?bytes_swap@@YAXPA_W@Z",
+      "rva": "0x833331E8",
+      "size_bytes": 40,
+      "tu_file": "src/source/blamlib/minidump_helper.cpp"
+    },
+    {
+      "name": "bytes_swap",
+      "symbol": "?bytes_swap@@YAMM@Z",
+      "rva": "0x83333210",
+      "size_bytes": 36,
+      "tu_file": "src/source/blamlib/minidump_helper.cpp"
+    },
+    {
+      "name": "bytes_swap",
+      "symbol": "?bytes_swap@@YANN@Z",
+      "rva": "0x83333238",
+      "size_bytes": 48,
+      "tu_file": "src/source/blamlib/minidump_helper.cpp"
+    },
+    {
+      "name": "convert_32bit_address_to_64bit_value",
+      "symbol": "?convert_32bit_address_to_64bit_value@@YA_JPBX@Z",
+      "rva": "0x83333268",
+      "size_bytes": 16,
+      "tu_file": "src/source/blamlib/minidump_helper.cpp"
+    },
+    {
+      "name": "ansi_to_wide",
+      "symbol": "?ansi_to_wide@@YA_NPBDPAGJ@Z",
+      "rva": "0x83333278",
+      "size_bytes": 192,
+      "tu_file": "src/source/blamlib/minidump_helper.cpp"
+    },
+    {
+      "name": "ansi_to_wide",
+      "symbol": "?ansi_to_wide@@YA_NPBDPA_WJ@Z",
+      "rva": "0x83333338",
+      "size_bytes": 56,
+      "tu_file": "src/source/blamlib/minidump_helper.cpp"
+    },
+    {
+      "name": "is_bad_read_ptr",
+      "symbol": "?is_bad_read_ptr@@YA_NPBXK@Z",
+      "rva": "0x83333378",
+      "size_bytes": 368,
+      "tu_file": "src/source/blamlib/minidump_helper.cpp"
+    }
+  ]
+}

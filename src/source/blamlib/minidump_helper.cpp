@@ -1,127 +1,151 @@
-/* ---------- headers */
-
 #include "blamlib\minidump_helper.h"
 
-/* ---------- constants */
+#include <stdlib.h>
+#include <string.h>
 
-/* ---------- definitions */
+unsigned char bytes_swap(unsigned char value)
+{
+    return value;
+}
 
-/* ---------- prototypes */
+unsigned short bytes_swap(unsigned short value)
+{
+    return _byteswap_ushort(value);
+}
 
-/* ---------- globals */
+unsigned int bytes_swap(unsigned int value)
+{
+    unsigned long result = _byteswap_ulong(value);
+    return result;
+}
 
-/* ---------- public code */
+unsigned long bytes_swap(unsigned long value)
+{
+    return _byteswap_ulong(value);
+}
 
-/* ---------- private code */
+unsigned __int64 bytes_swap(unsigned __int64 value)
+{
+    return _byteswap_uint64(value);
+}
 
-/* ---------- reverse engineering */
+signed char bytes_swap(signed char value)
+{
+    return value;
+}
 
-// unsigned char bytes_swap(unsigned char);
-// unsigned short bytes_swap(unsigned short);
-// unsigned int bytes_swap(unsigned int);
-// unsigned long bytes_swap(unsigned long);
-// unsigned __int64 bytes_swap(unsigned __int64);
-// signed char bytes_swap(signed char);
-// short bytes_swap(short);
-// int bytes_swap(int);
-// long bytes_swap(long);
-// __int64 bytes_swap(__int64);
-// void bytes_swap(unsigned short *);
-// void bytes_swap(wchar_t *);
-// float bytes_swap(float);
-// double bytes_swap(double);
-// __int64 convert_32bit_address_to_64bit_value(void const *);
-// bool ansi_to_wide(char const *, unsigned short *, long);
-// bool ansi_to_wide(char const *, wchar_t *, long);
-// bool is_bad_read_ptr(void const *, unsigned long);
+short bytes_swap(short value)
+{
+    unsigned short result = _byteswap_ushort(value);
+    return static_cast<short>(result);
+}
 
-//unsigned char bytes_swap(unsigned char)
-//{
-//    mangled_ppc("?bytes_swap@@YAEE@Z");
-//};
+int bytes_swap(int value)
+{
+    unsigned long result = _byteswap_ulong(value);
+    return static_cast<int>(result);
+}
 
-//unsigned short bytes_swap(unsigned short)
-//{
-//    mangled_ppc("?bytes_swap@@YAGG@Z");
-//};
+long bytes_swap(long value)
+{
+    unsigned long result = _byteswap_ulong(value);
+    return static_cast<long>(result);
+}
 
-//unsigned int bytes_swap(unsigned int)
-//{
-//    mangled_ppc("?bytes_swap@@YAII@Z");
-//};
+__int64 bytes_swap(__int64 value)
+{
+    unsigned __int64 result = _byteswap_uint64(value);
+    return static_cast<__int64>(result);
+}
 
-//unsigned long bytes_swap(unsigned long)
-//{
-//    mangled_ppc("?bytes_swap@@YAKK@Z");
-//};
+void bytes_swap(unsigned short * value)
+{
+    if (value)
+    {
+        while (*value)
+        {
+            *value = _byteswap_ushort(*value);
+            ++value;
+        }
+    }
+}
 
-//unsigned __int64 bytes_swap(unsigned __int64)
-//{
-//    mangled_ppc("?bytes_swap@@YA_K_K@Z");
-//};
+void bytes_swap(wchar_t * value)
+{
+    bytes_swap(reinterpret_cast<unsigned short *>(value));
+}
 
-//signed char bytes_swap(signed char)
-//{
-//    mangled_ppc("?bytes_swap@@YACC@Z");
-//};
+float bytes_swap(float value)
+{
+    unsigned long result = _byteswap_ulong(reinterpret_cast<unsigned long &>(value));
+    return reinterpret_cast<float &>(result);
+}
 
-//short bytes_swap(short)
-//{
-//    mangled_ppc("?bytes_swap@@YAFF@Z");
-//};
+double bytes_swap(double value)
+{
+    unsigned __int64 result = _byteswap_uint64(reinterpret_cast<unsigned __int64 &>(value));
+    return reinterpret_cast<double &>(result);
+}
 
-//int bytes_swap(int)
-//{
-//    mangled_ppc("?bytes_swap@@YAHH@Z");
-//};
+__int64 convert_32bit_address_to_64bit_value(void const * address)
+{
+    return reinterpret_cast<long>(address);
+}
 
-//long bytes_swap(long)
-//{
-//    mangled_ppc("?bytes_swap@@YAJJ@Z");
-//};
+bool ansi_to_wide(char const * source, unsigned short * destination, long capacity)
+{
+    bool result = false;
+    long index = 0;
+    if (source && destination && capacity > 0)
+    {
+        while (index < capacity - 1 && *source)
+        {
+            *destination = static_cast<unsigned short>(*source);
+            ++destination;
+            ++source;
+            ++index;
+        }
+        *destination = 0;
+        result = true;
+    }
+    return result;
+}
 
-//__int64 bytes_swap(__int64)
-//{
-//    mangled_ppc("?bytes_swap@@YA_J_J@Z");
-//};
+bool ansi_to_wide(char const * source, wchar_t * destination, long capacity)
+{
+    return ansi_to_wide(source, reinterpret_cast<unsigned short *>(destination), capacity);
+}
 
-//void bytes_swap(unsigned short *)
-//{
-//    mangled_ppc("?bytes_swap@@YAXPAG@Z");
-//};
-
-//void bytes_swap(wchar_t *)
-//{
-//    mangled_ppc("?bytes_swap@@YAXPA_W@Z");
-//};
-
-//float bytes_swap(float)
-//{
-//    mangled_ppc("?bytes_swap@@YAMM@Z");
-//};
-
-//double bytes_swap(double)
-//{
-//    mangled_ppc("?bytes_swap@@YANN@Z");
-//};
-
-//__int64 convert_32bit_address_to_64bit_value(void const *)
-//{
-//    mangled_ppc("?convert_32bit_address_to_64bit_value@@YA_JPBX@Z");
-//};
-
-//bool ansi_to_wide(char const *, unsigned short *, long)
-//{
-//    mangled_ppc("?ansi_to_wide@@YA_NPBDPAGJ@Z");
-//};
-
-//bool ansi_to_wide(char const *, wchar_t *, long)
-//{
-//    mangled_ppc("?ansi_to_wide@@YA_NPBDPA_WJ@Z");
-//};
-
-//bool is_bad_read_ptr(void const *, unsigned long)
-//{
-//    mangled_ppc("?is_bad_read_ptr@@YA_NPBXK@Z");
-//};
-
+bool is_bad_read_ptr(void const * pointer, unsigned long byte_count)
+{
+    bool bad_pointer = false;
+    unsigned long read_size = 0;
+    unsigned long const read_sizes[] = { 8, 4, 2, 1 };
+    for (unsigned long index = 0; index < sizeof(read_sizes) / sizeof(read_sizes[0]); ++index)
+    {
+        if (byte_count % read_sizes[index] == 0)
+        {
+            read_size = read_sizes[index];
+            break;
+        }
+    }
+    if (read_size > 0)
+    {
+        unsigned __int64 read_buffer = 0;
+        unsigned char const * read_address = static_cast<unsigned char const *>(pointer);
+        __try
+        {
+            for (unsigned long index = 0; index < byte_count / read_size; ++index)
+                memmove(&read_buffer, read_address + index * read_size, read_size);
+        }
+        __except (1)
+        {
+            bad_pointer = true;
+        }
+    }
+    else
+    {
+        bad_pointer = true;
+    }
+    return bad_pointer;
+}

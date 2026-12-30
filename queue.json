@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T06:18:25Z",
+  "updated_at": "2026-12-30T06:37:19Z",
   "sprint": "mega_batch_sprint",
   "blockers": [
     {
@@ -206,16 +206,6 @@
       "size_bytes": 1944,
       "oracle_verdict": "UNMATCHED (40/53 in scratch: size/codegen divergences in internal_calculate 1936B!=1944B, insert_point 5104B!=5144B, edge_is_legal 1356B!=1340B, plus local bss k_delaunay_* outside TU .data spans)",
       "reason": "Parked after Batch B preflight due to 15.00.8153 codegen/oracle blockers in remaining 13/53 functions."
-    },
-    {
-      "tu_file": "src/source/foundation/baselib/datatypes/data_array.cpp",
-      "category": "compiler_version_codegen_mismatch",
-      "matched_without_blocker": "Pre-screened in scratch before Batch B",
-      "blocked_function": "?data_new@@YAPAUs_data_array@@PBDJIJ0JPAVc_allocation_interface@@@Z",
-      "rva": "0x83722DC0",
-      "size_bytes": 260,
-      "oracle_verdict": "UNMATCHED in scratch preflight (15.00.8153 /Od codegen divergence)",
-      "reason": "Parked before Batch B dispatch due to XDK 9328 cl.exe 15.00.8153 /Od compiler-version codegen divergence."
     },
     {
       "tu_file": "src/source/omaha/cache/cache_file_bulk_reader.cpp",
@@ -1046,11 +1036,6 @@
       "reason": "initializers 0x84fc69e8, 0x84fc6a10; proposed .data start 0x8647f878 -> 0x8647f870 (debug_director.cpp end); 148/153 funcs not attempted"
     },
     {
-      "tu_file": "src/source/omaha/saved_games/game_state_xenon.cpp",
-      "category": "split_boundary",
-      "reason": "53/125 funcs use statics outside the split; proposed .bss start 0x864510b0 -> 0x86450f48 (sound_classes.cpp end) plus .data 0x852d0ce0-0x852d0ec8 (from sound_manager_events.cpp). TU not written"
-    },
-    {
       "tu_file": "src/source/omaha/saved_games/storage_device_manager.cpp",
       "category": "split_boundary",
       "reason": "11 header initializers; proposed .data 0x86360928-0x86360ae8 -> 0x863608d0-0x86360a80, game_allegiance end 0x863608d0, storage_device.cpp gets 0x86360a80-0x86360ae8. 45 funcs not attempted"
@@ -1715,13 +1700,6 @@
       "reason": "Frozen resolve_reference_extent failed on 3 of 838 functions, each with zero symbol and .pdata sizes. At 0x832445f8 the unconditional branch at +0x48 to +0x58 leaves +0x4c through +0x54 unreachable before blr at +0x5c. bounded_leaf_extent requires contiguous reachable words (21 reached vs 24 through blr). Also confirmed unreachable +0x38 in sort_largest_track_weights_first at 0x832477b0 and +0x14 through +0x58 in c_long_designator<6,0>::set_designator_internal at 0x83254018. Reference extents cannot be established independently of candidate code."
     },
     {
-      "tu_file": "src/source/omaha/game/player_rewards/player_cookie_purchase_definitions.cpp",
-      "category": "frozen_oracle_limitation",
-      "blocked_function": "?cookie_purchase_get_string_id_for_purchase_category@@YAJW4e_purchase_category@@@Z",
-      "rva": "0x83398790",
-      "reason": "Frozen resolve_reference_extent raises Cannot establish exact leaf extent. The symbol has size 0 and no .pdata entry. The 13-way switch at 0x83398790 dispatches via bctr at +0x38 (0x833987C8, opcode 19, XO 528), which bounded_leaf_extent rejects before the jump table at 0x833987CC. The next function starts at 0x833988D0."
-    },
-    {
       "tu_file": "src/source/omaha/simulation/game_interface/simulation_game_engine_megalo_state_data.cpp",
       "category": "split_boundary",
       "blocked_function": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
@@ -2009,13 +1987,6 @@
       "reason": "Verified resolve_reference_extent raises Cannot establish exact leaf extent at 0x827CFBA8. Symbol size is 0, no .pdata entry, and both next symbol and split end are 0x827CFBD8. The retail srd r6, r7, r8 at +0x1C (0x827CFBC4) has opcode 31, XO 539, absent from bounded_leaf_extent's allowlist. The oracle rejects it before the blr at +0x28, independently of candidate code."
     },
     {
-      "tu_file": "src/source/omaha/simulation/simulation_world.cpp",
-      "category": "set_flag_temp_spill",
-      "blocked_function": "?build_player_actions@c_simulation_world@@QAAXPAUsimulation_update@@@Z",
-      "rva": "0x8280D200",
-      "reason": "c_simulation_world::build_player_actions (VA 0x8280D200). The three SET_FLAG expressions for player actions, predictions and actor controls spill each arm before updating the field at +0x24C/+0x284, +0x3C0/+0x3F8 and +0x5D8/+0x610. Retail uses r1+216/224, 228/236 and 240/248, then copies each result to r1+220, 232 or 244. Locked XDK 9328 /Od stores directly to the field and reloads it for the result, losing one instruction per arm. Probe produced 1580 B and a 240 B frame versus retail 1604 B and 272 B."
-    },
-    {
       "tu_file": "src/source/omaha/game/game_engine_communication_sound_definitions.cpp",
       "category": "needs_non_natural_source",
       "blocked_function": "?communication_get_location_sound_index@@YAJPBV?$c_static_wchar_string@$0CA@@@@Z",
@@ -2254,13 +2225,6 @@
       "reason": "XDK 9328 /Od constructor +0x28 REFHI/REFLO fails vftable ??_7c_arbitration_overlapped_task@@6B@ slot 0. PE 0x820D5600 points to 0x82AAD7B8, anchored only as merged_82AAD7B8. Original map lists both ??_Ec_arbitration_overlapped_task@@UAAPAXI@Z and ??_Gc_arbitration_overlapped_task@@UAAPAXI@Z there. COFF vtable relocates to weak external ??_E (index 51, class 105, fallback 50 ??_G). Direct frozen verify_function finds no ??_E definition and cannot determine aligned extent of ??_G (index 65, 72-byte .text section 14)."
     },
     {
-      "tu_file": "src/source/omaha/tag_files/tag_group_editing.cpp",
-      "category": "frozen_oracle_limitation",
-      "blocked_function": "?tag_field_type_get_base_type@@YA?AW4e_tag_field_base_type@@W4e_tag_field@@@Z",
-      "rva": "0x82F56408",
-      "reason": "The frozen resolve_reference_extent has no positive symbol or .pdata size for this leaf. Retail dispatches 50 cases through bctr at 0x82F56440 (+0x38) with an inline jump table at 0x82F56444. The frozen bounded_leaf_extent rejects this instruction (op 19, XO 528) and returned None on the PE span bounded by the next function at 0x82F56580. Verification stops before COFF comparison."
-    },
-    {
       "tu_file": "src/source/omaha/physics/breakable_surfaces.cpp",
       "category": "set_flag_temp_spill",
       "blocked_function": "?set@?$c_big_flags_typed_no_init@J$0DPPPI@@@QAAXJ_N@Z",
@@ -2494,13 +2458,6 @@
       "size_bytes": 108,
       "oracle_verdict": "92.59%, +0x28 REFHI/REFLO '?crash_text_buffer_upload_callback@@YAX_NPAX@Z' failed (unsupported/misaligned reloc type 0x10 at +0x8 in local .text).",
       "reason": "The callback itself at 0x830BCD10 is BYTE_MATCH (28 B), but the frozen local payload check rejects its REFHI to g_crash_text when verifying its caller."
-    },
-    {
-      "tu_file": "src/source/omaha/motor/vehicle_motor_program.cpp",
-      "category": "frozen_oracle_limitation",
-      "blocked_function": "?vehicle_program_activate@@YA_NJ@Z / ?vehicle_flip_submit@@YA?AW4e_motor_result@@JPBVc_motor_request_base@@@Z",
-      "rva": "0x82CFF778 / 0x82CFF238",
-      "reason": "Fresh XDK 9328 /Od /Z7 probe reproduced 23/34 BYTE_MATCH (2,744/14,468 B). Frozen oracle rejects duplicate .rdata REFHI/REFLO constants despite matching 4-byte payloads. vehicle_program_activate +0xA8 references __real@00000000 at 0x82126EF0 vs symbols.txt 0x82001670. vehicle_flip_submit +0x140 references __real@3f3504f3 at 0x82126FD8 vs 0x823BABFC. Other differences include stack offsets, the vehicle_program_task_list payload and vehicle_program_update (3456 vs 3500 B)."
     },
     {
       "tu_file": "src/source/omaha/motor/weapon_actions.cpp",
@@ -3427,13 +3384,6 @@
       "reason": "XDK 9328 /Od constructor (208 B) fails frozen REFHI/REFLO +0x30 for vtable ??_7c_upload_user_image_component@@6B@ at 0x824F2760. Slot 0 targets 0x84BA4808 (72 B PE .pdata), named merged_84BA4808 alone in symbols.txt. Retail MAP assigns both ??_Ec_upload_user_image_component@@UAAPAXI@Z and ??_Gc_upload_user_image_component@@UAAPAXI@Z there. COFF ??_E is a weak external (index 116, fallback 115 ??_G). The real ??_G definition at index 141 occupies .text section 25 (72 B). Frozen verify_function finds 0 definitions for ??_E and cannot determine aligned byte extent for ??_G. The same slot fails in the copy constructor 0x84BA4850 +0x20 and destructor 0x84BA4918 +0x10."
     },
     {
-      "tu_file": "src/source/omaha/interface/components/exit_experience_pipe_component.cpp",
-      "category": "frozen_oracle_limitation",
-      "blocked_function": "merged_84A01430",
-      "rva": "0x84A01430",
-      "reason": "PE vtable ??_7c_exit_experience_pipe_component@@6B@ at 0x824D8D70 points to the 72B deleting destructor at 0x84A01430, anchored only as merged_84A01430. Locked XDK /Od emits a 72B ??_Gc_exit_experience_pipe_component@@UAAPAXI@Z section and vtable slot 0 references its weak ??_E alias. Frozen oracle finds 0 definitions for merged_84A01430 and rejects the 100B copy constructor at 0x84A017C8 +0x20 (local .rdata reloc +0x0 ??_E MISMATCH, pe=0x84a01430). The ordinary destructor at 0x84A01478 matches all 40B."
-    },
-    {
       "tu_file": "src/source/omaha/interface/components/loadout_list_data_component.cpp",
       "category": "frozen_oracle_limitation",
       "blocked_function": "merged_84AD8ED8",
@@ -4155,13 +4105,6 @@
       "reason": "Verified frozen resolve_reference_extent failure. Symbol size is zero and .pdata supplies no extent. In the leaf bounded by 0x82FDF8E0, bounded_leaf_extent returns None. Opcode 31 shifts srad at +0x3C (0x7D285E34, XO 794) and srd at +0x54 (0x7D031C36, XO 539) are unsupported before blr at +0x58."
     },
     {
-      "tu_file": "src/source/graphicslib/render_low_res_transparency.cpp",
-      "category": "frozen_oracle_limitation",
-      "blocked_function": "?blend_mode_supported@@YA_NW4e_alpha_blend_mode@@PAKPAW41@PAW4e_separate_alpha_blend_mode@@PAJ@Z",
-      "rva": "0x82753818",
-      "reason": "Frozen resolve_reference_extent raised 'Cannot establish exact leaf extent' for three targets. Each has a zero symbol size, no PE .pdata size and bounded_leaf_extent returned None. blend_mode_supported at 0x82753818 and ?blend_modes_compatible@@YA_NW4e_alpha_blend_mode@@0@Z at 0x827539C8 use jump-table bctr at 0x8275386C (+0x54) and 0x82753A10 (+0x48), excluded by the opcode 19 whitelist. D3DTag_SubsetMask at 0x827545F8 contains srad at 0x82754634 (+0x3C), excluded by the opcode 31 whitelist (XO 794). No exact lengths or byte credit."
-    },
-    {
       "tu_file": "src/source/graphicslib/rain_particles.cpp",
       "category": "frozen_oracle_limitation",
       "blocked_function": "D3DTag_SubsetMask",
@@ -4386,13 +4329,6 @@
       "reason": "XDK 9328 /Od /Z7 with canonical network_session_parameter_types.h emits 156/156 bytes at VA 0x85044F48 (image RVA 0x03044F48). Ten relocations verify. Frozen oracle rejects local .bss REFHI/REFLO at +0x88/+0x8C for k_network_session_parameter_high_priority_mask. PE 3D6086CF 386BEC48 targets zero-filled lbl_86CEEC48 in source/omaha/interface/cui/cui_widget.cpp [0x86CEE428,0x86CEECC0), outside forge_menus .data [0x86CEECC0,0x86CEECD8). The static const mask is dynamically constructed. All nine network mask initializers reproduce the same local .bss failure, including activities at 0x85044FE8 (44/44 bytes, +0x10/+0x14 to lbl_86CEEC50)."
     },
     {
-      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp",
-      "category": "frozen_oracle_limitation",
-      "blocked_function": "??0c_service_record_pipe_component@@QAA@XZ",
-      "rva": "0x849CFB50",
-      "reason": "XDK 9328 /Od constructor 88/88 B, 90.91%, 3 relocations verified. At +0x30/+0x34 frozen REFHI/REFLO rejects ??_7c_service_record_pipe_component@@6B@ (0x824D5070) slot 0. Retail points to 0x849CFBA8 (72 B, only merged_849CFBA8). COFF #30 ??_Ec_service_record_pipe_component@@UAAPAXI@Z is a weak external (105) defaulting to #29 ??_Gc_service_record_pipe_component@@UAAPAXI@Z (definition #55, section 10). Neither is anchored. The frozen oracle reports local .rdata reloc +0x0 MISMATCH (pe=0x849cfba8). The real scalar deleting destructor also fails COFF aligned extent extraction at that VA. Ordinary destructor matches 40 B. Copy constructor repeats the slot failure at +0x20."
-    },
-    {
       "tu_file": "src/source/omaha/ai/ai_script.cpp",
       "category": "frozen_oracle_limitation",
       "blocked_function": "?point_compare@@YA_NJJPAX@Z",
@@ -4566,13 +4502,6 @@
       "blocked_function": "??0c_debug_menu_item_type_bool@@QAA@PAVc_debug_menu@@PBD_N1PA_N@Z",
       "rva": "0x84BB3640",
       "reason": "The retail constructor stores m_value_pointer at this+0x1C before constructing m_value at this+0x20. The header declares m_value before m_value_pointer, reversing the initialization order. At +0x4C the compiled constructor loads the variable name (0x80810094) where retail loads this (0x81010074)."
-    },
-    {
-      "tu_file": "src/source/omaha/interface/chud/chud_motion_sensor.cpp",
-      "category": "header_conflict",
-      "blocked_function": "?build_new_history@c_chud_motion_sensor@@AAAXPBVc_chud_navpoint_manager@@@Z",
-      "rva": "0x84A08F78",
-      "reason": "At +0x11C, retail loads flag index 4 for the navpoint test. The candidate uses _chud_navpoint_show_on_motion_sensor_bit from chud_navpoints.h, which loads 6. The other 198 instruction words match and all 17 relocations were verified."
     },
     {
       "tu_file": "src/source/omaha/interface/cui/cui_screen_parameters.cpp",
@@ -5161,13 +5090,6 @@
       "blocked_function": "??0c_async_completion_flag@@QAA@XZ",
       "rva": "0x82643190",
       "reason": "XDK 9328 locked /Od /Z7, both implicit and explicit member construction/destruction. The two c_synchronized_int32 members at +0 and +4 call exact 24B and 8B ctor/dtor bodies. c_async_completion_flag ctor emits 56B vs retail 68B and dtor 0x82643258 emits 52B vs 64B. Both first differ at +0x8 (9421FFA0 vs FBE1FFF0), using 116(r1) without the retail r31 frame save, setup and restore. Both required 40B cleanup funclets __unwind$97031 at 0x826431D4 and __unwind$97084 at 0x82643298 call the first member destructor via 116(r31). Frozen oracle found zero definitions for either in the compiled object."
-    },
-    {
-      "tu_file": "src/source/omaha/test/test_functions.cpp",
-      "category": "frozen_oracle_limitation",
-      "blocked_function": "?get_property_type_name@@YAPBDW4e_cui_property_type@@@Z",
-      "rva": "0x83439878",
-      "reason": "Frozen resolve_reference_extent reports \"Cannot establish exact leaf extent\" at VA 0x83439878 (image-relative 0x01439878). No usable symbol or .pdata size. The PE dispatches via bctr at +0x38 (0x834398B0, word 0x4E800420) to a 14-entry jump table at 0x834398B4. Frozen bounded_leaf_extent rejects opcode 19 XO 528, so the reference cannot be graded."
     },
     {
       "tu_file": "src/source/omaha/motor/motor_animation.cpp",
@@ -6136,13 +6058,6 @@
       "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x836037C8 as ??_Gc_mesh_shape@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_836037C8 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
     },
     {
-      "tu_file": "src/source/interfacelib/nag_message_data_component.cpp",
-      "category": "compiler_version_codegen_mismatch",
-      "blocked_function": "merged_84B07F48",
-      "rva": "0x84B07F48",
-      "reason": "29/33: 15.00.8153 double-addi fold diff"
-    },
-    {
       "tu_file": "src/source/interfacelib/timer_event_component.cpp",
       "category": "frozen_oracle_limitation",
       "blocked_function": "merged_84B9EF58",
@@ -6897,13 +6812,6 @@
       "blocked_function": "merged_84A74728",
       "rva": "0x84A74728",
       "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84A74728 as ??_Gc_custom_animation_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84A74728 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name. The full XDK 9328 /Od /Z7 probe had no COFF definition for merged_84A74728."
-    },
-    {
-      "tu_file": "src/source/interfacelib/roster_player_options_component.cpp",
-      "category": "frozen_oracle_limitation",
-      "blocked_function": "merged_84B66068",
-      "rva": "0x84B66068",
-      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84B66068 as ??_Gc_roster_player_options_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84B66068 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
     },
     {
       "tu_file": "src/source/interfacelib/spinner_widget.cpp",
@@ -15258,6 +15166,146 @@
       "text_bytes": 111548,
       "commit": "2502ce83",
       "batch": "wave46f"
+    },
+    {
+      "cluster": "game_state_xenon",
+      "tu_file": "src/source/omaha/saved_games/game_state_xenon.cpp",
+      "matched_functions": 125,
+      "total_functions": 125,
+      "unique_bodies": 110,
+      "text_bytes": 25896,
+      "commit": "9d4daa83",
+      "batch": "wave46l"
+    },
+    {
+      "cluster": "chud_motion_sensor",
+      "tu_file": "src/source/omaha/interface/chud/chud_motion_sensor.cpp",
+      "matched_functions": 67,
+      "total_functions": 67,
+      "unique_bodies": 63,
+      "text_bytes": 15148,
+      "commit": "9d4daa83",
+      "batch": "wave46l"
+    },
+    {
+      "cluster": "exit_experience_pipe_component",
+      "tu_file": "src/source/omaha/interface/components/exit_experience_pipe_component.cpp",
+      "matched_functions": 36,
+      "total_functions": 36,
+      "unique_bodies": 32,
+      "text_bytes": 10708,
+      "commit": "9d4daa83",
+      "batch": "wave46l"
+    },
+    {
+      "cluster": "player_cookie_purchase_definitions",
+      "tu_file": "src/source/omaha/game/player_rewards/player_cookie_purchase_definitions.cpp",
+      "matched_functions": 57,
+      "total_functions": 57,
+      "unique_bodies": 41,
+      "text_bytes": 7916,
+      "commit": "9d4daa83",
+      "batch": "wave46l"
+    },
+    {
+      "cluster": "nag_message_data_component",
+      "tu_file": "src/source/interfacelib/nag_message_data_component.cpp",
+      "matched_functions": 33,
+      "total_functions": 33,
+      "unique_bodies": 22,
+      "text_bytes": 2560,
+      "commit": "9d4daa83",
+      "batch": "wave46l"
+    },
+    {
+      "cluster": "service_record_components",
+      "tu_file": "src/source/omaha/interface/components/service_record_components.cpp",
+      "matched_functions": 445,
+      "total_functions": 445,
+      "unique_bodies": 199,
+      "text_bytes": 55384,
+      "commit": "9d4daa83",
+      "batch": "wave46l"
+    },
+    {
+      "cluster": "simulation_world",
+      "tu_file": "src/source/omaha/simulation/simulation_world.cpp",
+      "matched_functions": 302,
+      "total_functions": 302,
+      "unique_bodies": 289,
+      "text_bytes": 110356,
+      "commit": "9d4daa83",
+      "batch": "wave46l"
+    },
+    {
+      "cluster": "language",
+      "tu_file": "src/source/omaha/cseries/language.cpp",
+      "matched_functions": 17,
+      "total_functions": 17,
+      "unique_bodies": 14,
+      "text_bytes": 4228,
+      "commit": "9d4daa83",
+      "batch": "wave46l"
+    },
+    {
+      "cluster": "roster_player_options_component",
+      "tu_file": "src/source/interfacelib/roster_player_options_component.cpp",
+      "matched_functions": 84,
+      "total_functions": 84,
+      "unique_bodies": 76,
+      "text_bytes": 12420,
+      "commit": "9d4daa83",
+      "batch": "wave46l"
+    },
+    {
+      "cluster": "test_functions",
+      "tu_file": "src/source/omaha/test/test_functions.cpp",
+      "matched_functions": 81,
+      "total_functions": 81,
+      "unique_bodies": 78,
+      "text_bytes": 21356,
+      "commit": "9d4daa83",
+      "batch": "wave46l"
+    },
+    {
+      "cluster": "data_array",
+      "tu_file": "src/source/foundation/baselib/datatypes/data_array.cpp",
+      "matched_functions": 43,
+      "total_functions": 43,
+      "unique_bodies": 43,
+      "text_bytes": 19756,
+      "commit": "9d4daa83",
+      "batch": "wave46l"
+    },
+    {
+      "cluster": "vehicle_motor_program",
+      "tu_file": "src/source/omaha/motor/vehicle_motor_program.cpp",
+      "matched_functions": 34,
+      "total_functions": 34,
+      "unique_bodies": 31,
+      "text_bytes": 14468,
+      "commit": "9d4daa83",
+      "batch": "wave46l"
+    },
+    {
+      "cluster": "render_low_res_transparency",
+      "tu_file": "src/source/graphicslib/render_low_res_transparency.cpp",
+      "matched_functions": 18,
+      "total_functions": 18,
+      "unique_bodies": 18,
+      "text_bytes": 5148,
+      "commit": "9d4daa83",
+      "batch": "wave46l"
+    },
+    {
+      "cluster": "tag_group_editing",
+      "tu_file": "src/source/omaha/tag_files/tag_group_editing.cpp",
+      "matched_functions": 106,
+      "total_functions": 106,
+      "unique_bodies": 105,
+      "text_bytes": 38000,
+      "commit": "9d4daa83",
+      "batch": "wave46l"
     }
   ],
   "purviews": {

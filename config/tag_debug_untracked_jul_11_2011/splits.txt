@@ -2388,7 +2388,7 @@ source/omaha/simulation/game_interface/simulation_map_variant.cpp:
 	.text       start:0x82A57E50 end:0x82A5B358
 	.text       start:0x84F01060 end:0x84F01EE0 rename:.text$yc
 	.text       start:0x8517DDB8 end:0x8517DDE0 rename:.text$yd
-	.data       start:0x85918EC0 end:0x85918EDC rename:.bss
+	.data       start:0x85918EC0 end:0x85918ED8 rename:.bss
 
 source/omaha/simulation/game_interface/simulation_game_statborg.cpp:
 	.rdata      start:0x820C6128 end:0x820C67C0
@@ -2398,7 +2398,7 @@ source/omaha/simulation/game_interface/simulation_game_statborg.cpp:
 	.text       start:0x82A5B358 end:0x82A5CFA8
 	.text       start:0x84F01EE0 end:0x84F02850 rename:.text$yc
 	.text       start:0x8517DDE0 end:0x8517DE08 rename:.text$yd
-	.data       start:0x85918EDC end:0x85918F6C rename:.bss
+	.data       start:0x85918ED8 end:0x85918F6C rename:.bss
 
 source/omaha/simulation/game_interface/simulation_game_engine_megalo_team.cpp:
 	.rdata      start:0x820C67C0 end:0x820C6C28
@@ -7227,7 +7227,7 @@ source/omaha/sound/sound_cache_file_definitions.cpp:
 	.text       start:0x833AD9E0 end:0x833ADA58
 	.text       start:0x84FC0FA8 end:0x84FC13A0 rename:.text$yc
 	.data       start:0x852E45C8 end:0x852E4E40
-	.data       start:0x8647CE68 end:0x8647D1AC rename:.bss
+	.data       start:0x8647CE68 end:0x8647D188 rename:.bss
 
 source/omaha/sound/platform_sound_effect_definitions.cpp:
 	.rdata      start:0x82247F8C end:0x82248504
@@ -7236,7 +7236,7 @@ source/omaha/sound/platform_sound_effect_definitions.cpp:
 	.text       start:0x833ADA58 end:0x833AE540
 	.text       start:0x84FC13A0 end:0x84FC1530 rename:.text$yc
 	.data       start:0x852E4E40 end:0x852E5368
-	.data       start:0x8647D1AC end:0x8647D2B4 rename:.bss
+	.data       start:0x8647D188 end:0x8647D2B4 rename:.bss
 
 source/omaha/sound/sound_effect_definition.cpp:
 	.rdata      start:0x82248504 end:0x82248D64

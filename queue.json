@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T19:42:41Z",
+  "updated_at": "2026-12-30T20:06:05Z",
   "sprint": "mega_batch_sprint",
   "blockers": [
     {
@@ -6205,13 +6205,6 @@
       "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84ABE2B0 as ??_Gc_game_settings_pipe_writer_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84ABE2B0 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
     },
     {
-      "tu_file": "src/source/interfacelib/player_model_section_list_data_component.cpp",
-      "category": "splits_bss_boundary_gap",
-      "blocked_function": "merged_84B404F8",
-      "rva": "0x84B404F8",
-      "reason": "40/41: 4B splits.txt .bss gap at 0x86D1605C (warning_count)"
-    },
-    {
       "tu_file": "src/source/interfacelib/file_manager_delete_component.cpp",
       "category": "frozen_oracle_limitation",
       "blocked_function": "merged_84A94308",
@@ -6434,13 +6427,6 @@
       "blocked_function": "merged_84B4DCF8",
       "rva": "0x84B4DCF8",
       "reason": "50/51: 4B splits.txt .bss gap at 0x86D16478 (insn-exact)"
-    },
-    {
-      "tu_file": "src/source/interfacelib/player_model_base_list_data_component.cpp",
-      "category": "splits_bss_boundary_gap",
-      "blocked_function": "merged_84B39050",
-      "rva": "0x84B39050",
-      "reason": "52/53: 4B splits.txt .bss gap at 0x86D15D7C (warning_count)"
     },
     {
       "tu_file": "src/source/interfacelib/load_content_item_map_variant_component.cpp",
@@ -15366,6 +15352,26 @@
       "text_bytes": 33056,
       "commit": "4e1f8988",
       "batch": "wave50b2"
+    },
+    {
+      "cluster": "player_model_base_list_data_component",
+      "tu_file": "src/source/interfacelib/player_model_base_list_data_component.cpp",
+      "matched_functions": 53,
+      "total_functions": 53,
+      "unique_bodies": 46,
+      "text_bytes": 7740,
+      "commit": "95bfa48e",
+      "batch": "wave50c"
+    },
+    {
+      "cluster": "player_model_section_list_data_component",
+      "tu_file": "src/source/interfacelib/player_model_section_list_data_component.cpp",
+      "matched_functions": 41,
+      "total_functions": 41,
+      "unique_bodies": 38,
+      "text_bytes": 5756,
+      "commit": "95bfa48e",
+      "batch": "wave50c"
     }
   ],
   "purviews": {

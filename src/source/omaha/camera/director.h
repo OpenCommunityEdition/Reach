@@ -67,6 +67,7 @@ public:
     bool set_camera_mode(e_camera_mode camera_mode, float transition_time);
     bool in_free_camera_mode(void) const;
     long get_watched_player(void) const;
+    long get_currently_viewed_player(void) const;
     void set_watched_player(long player_index);
 
 protected:

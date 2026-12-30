@@ -68,6 +68,7 @@ class c_cui_object_component :
 {
 public:
     c_cui_object_component(s_cui_component_description const * description, c_cui_object_property_table * property_table);
+    virtual ~c_cui_object_component();
 
 protected:
     c_cui_object_component(c_cui_object_component const & other);

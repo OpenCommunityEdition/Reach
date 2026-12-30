@@ -1,0 +1,561 @@
+{
+  "cluster": "film_camera_list_data_component",
+  "description": "source/interfacelib/film_camera_list_data_component.cpp (78 functions, 9,864B .text)",
+  "tus": [
+    "src/source/interfacelib/film_camera_list_data_component.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/film_camera_list_data_component.h",
+    "src/source/omaha/camera/director.h",
+    "src/source/omaha/game/game.h",
+    "src/source/omaha/interface/cui/cui_object_component.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_film_camera_list_data_component",
+      "symbol": "??0c_film_camera_list_data_component@@QAA@XZ",
+      "rva": "0x84AA4428",
+      "size_bytes": 168,
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp"
+    },
+    {
+      "name": "merged_84AA44D0",
+      "symbol": "merged_84AA44D0",
+      "rva": "0x84AA44D0",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp"
+    },
+    {
+      "name": "1c_film_camera_list_data_component",
+      "symbol": "??1c_film_camera_list_data_component@@UAA@XZ",
+      "rva": "0x84AA4518",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp"
+    },
+    {
+      "name": "do_update@c_film_camera_list_data_component",
+      "symbol": "?do_update@c_film_camera_list_data_component@@MAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x84AA4550",
+      "size_bytes": 304,
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp"
+    },
+    {
+      "name": "populate@c_film_camera_list_data_component",
+      "symbol": "?populate@c_film_camera_list_data_component@@IAAXW4e_controller_index@@@Z",
+      "rva": "0x84AA4680",
+      "size_bytes": 776,
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp"
+    },
+    {
+      "name": "0s_camera_entry@c_film_camera_list_data_component",
+      "symbol": "??0s_camera_entry@c_film_camera_list_data_component@@QAA@JW4e_camera_entry_type@1@@Z",
+      "rva": "0x84AA4988",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp"
+    },
+    {
+      "name": "populate_respawn_state@c_film_camera_list_data_component",
+      "symbol": "?populate_respawn_state@c_film_camera_list_data_component@@IAAXW4e_controller_index@@@Z",
+      "rva": "0x84AA49B8",
+      "size_bytes": 1048,
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp"
+    },
+    {
+      "name": "get_current_selection@c_film_camera_list_data_component",
+      "symbol": "?get_current_selection@c_film_camera_list_data_component@@QBA_NAAJ@Z",
+      "rva": "0x84AA4DD0",
+      "size_bytes": 256,
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp"
+    },
+    {
+      "name": "player_configuration_valid@c_film_camera_list_data_component",
+      "symbol": "?player_configuration_valid@c_film_camera_list_data_component@@QBA_NXZ",
+      "rva": "0x84AA4ED0",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp"
+    },
+    {
+      "name": "count@?$c_static_stack@Us_camera_entry@c_film_camera_list_data_component",
+      "symbol": "?count@?$c_static_stack@Us_camera_entry@c_film_camera_list_data_component@@$0BE@@@QBAJXZ",
+      "rva": "0x84AA4F58",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp"
+    },
+    {
+      "name": "clear@?$c_static_stack@Us_camera_entry@c_film_camera_list_data_component",
+      "symbol": "?clear@?$c_static_stack@Us_camera_entry@c_film_camera_list_data_component@@$0BE@@@QAAXXZ",
+      "rva": "0x84AA4F68",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp"
+    },
+    {
+      "name": "push_back@?$c_static_stack@Us_camera_entry@c_film_camera_list_data_component",
+      "symbol": "?push_back@?$c_static_stack@Us_camera_entry@c_film_camera_list_data_component@@$0BE@@@QAAXABUs_camera_entry@c_film_camera_list_data_component@@@Z",
+      "rva": "0x84AA4F80",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp"
+    },
+    {
+      "name": "A?$c_static_stack@Us_camera_entry@c_film_camera_list_data_component",
+      "symbol": "??A?$c_static_stack@Us_camera_entry@c_film_camera_list_data_component@@$0BE@@@QBAABUs_camera_entry@c_film_camera_list_data_component@@J@Z",
+      "rva": "0x84AA4FD0",
+      "size_bytes": 144,
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp"
+    },
+    {
+      "name": "0?$c_static_stack@Us_camera_entry@c_film_camera_list_data_component",
+      "symbol": "??0?$c_static_stack@Us_camera_entry@c_film_camera_list_data_component@@$0BE@@@QAA@XZ",
+      "rva": "0x84AA5060",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp"
+    },
+    {
+      "name": "0s_camera_entry@c_film_camera_list_data_component",
+      "symbol": "??0s_camera_entry@c_film_camera_list_data_component@@QAA@XZ",
+      "rva": "0x84AA50B0",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_film_camera_list_data_component",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_film_camera_list_data_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84AA50D8",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp"
+    },
+    {
+      "name": "valid@?$c_static_stack@Us_camera_entry@c_film_camera_list_data_component",
+      "symbol": "?valid@?$c_static_stack@Us_camera_entry@c_film_camera_list_data_component@@$0BE@@@QBA_NJ@Z",
+      "rva": "0x84AA50E8",
+      "size_bytes": 184,
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp"
+    },
+    {
+      "name": "push@?$c_static_stack@Us_camera_entry@c_film_camera_list_data_component",
+      "symbol": "?push@?$c_static_stack@Us_camera_entry@c_film_camera_list_data_component@@$0BE@@@QAAJXZ",
+      "rva": "0x84AA51A0",
+      "size_bytes": 152,
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp"
+    },
+    {
+      "name": "get@?$c_static_stack@Us_camera_entry@c_film_camera_list_data_component",
+      "symbol": "?get@?$c_static_stack@Us_camera_entry@c_film_camera_list_data_component@@$0BE@@@QAAPAUs_camera_entry@c_film_camera_list_data_component@@J@Z",
+      "rva": "0x84AA5238",
+      "size_bytes": 144,
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp"
+    },
+    {
+      "name": "valid@?$c_static_stack@Us_camera_entry@c_film_camera_list_data_component",
+      "symbol": "?valid@?$c_static_stack@Us_camera_entry@c_film_camera_list_data_component@@$0BE@@@QBA_NXZ",
+      "rva": "0x84AA52C8",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp"
+    },
+    {
+      "name": "full@?$c_static_stack@Us_camera_entry@c_film_camera_list_data_component",
+      "symbol": "?full@?$c_static_stack@Us_camera_entry@c_film_camera_list_data_component@@$0BE@@@QBA_NXZ",
+      "rva": "0x84AA5310",
+      "size_bytes": 144,
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_film_camera_list_data_component",
+      "symbol": "??$cui_component_create@Vc_film_camera_list_data_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84AA53A0",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_component_clone@Vc_film_camera_list_data_component",
+      "symbol": "??$cui_component_clone@Vc_film_camera_list_data_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84AA5400",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_film_camera_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_film_camera_list_data_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?get_driving_controller_index@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AA5468",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp"
+    },
+    {
+      "name": "get_driving_controller_index@c_film_camera_list_data_component",
+      "symbol": "?get_driving_controller_index@c_film_camera_list_data_component@@QBA?AV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84AA54B8",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_film_camera_list_data_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_film_camera_list_data_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?set_driving_controller_index@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84AA54F0",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp"
+    },
+    {
+      "name": "set_driving_controller_index@c_film_camera_list_data_component",
+      "symbol": "?set_driving_controller_index@c_film_camera_list_data_component@@QAAXV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84AA5560",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_film_camera_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_film_camera_list_data_component@@J$1?get_item_count@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AA5598",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp"
+    },
+    {
+      "name": "get_item_count@c_film_camera_list_data_component",
+      "symbol": "?get_item_count@c_film_camera_list_data_component@@QBAJXZ",
+      "rva": "0x84AA55E0",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_object_component_get_property_element_count@Vc_film_camera_list_data_component",
+      "symbol": "??$cui_object_component_get_property_element_count@Vc_film_camera_list_data_component@@$1?get_item_count@1@QBAJXZ@@YAJPBX@Z",
+      "rva": "0x84AA5610",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_film_camera_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_film_camera_list_data_component@@PBUs_player_configuration@@$1?get_item_count@1@QBAJXZ$1?get_player_configuration@1@QBAPBU2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AA5640",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp"
+    },
+    {
+      "name": "get_player_configuration@c_film_camera_list_data_component",
+      "symbol": "?get_player_configuration@c_film_camera_list_data_component@@QBAPBUs_player_configuration@@J@Z",
+      "rva": "0x84AA56C8",
+      "size_bytes": 32,
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_array_property_element_by_out_pointer@Vc_film_camera_list_data_component",
+      "symbol": "??$cui_try_get_array_property_element_by_out_pointer@Vc_film_camera_list_data_component@@Us_emblem_info@@$1?get_item_count@1@QBAJXZ$1?get_emblem_info@1@QBA_NJPAU2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AA56E8",
+      "size_bytes": 152,
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp"
+    },
+    {
+      "name": "get_emblem_info@c_film_camera_list_data_component",
+      "symbol": "?get_emblem_info@c_film_camera_list_data_component@@QBA_NJPAUs_emblem_info@@@Z",
+      "rva": "0x84AA5780",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_try_get_scalar_property_by_out_reference@Vc_film_camera_list_data_component",
+      "symbol": "??$cui_try_get_scalar_property_by_out_reference@Vc_film_camera_list_data_component@@J$1?get_current_selection@1@QBA_NAAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AA57D0",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_film_camera_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_film_camera_list_data_component@@_N$1?player_configuration_valid@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AA5838",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_film_camera_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_film_camera_list_data_component@@PB_W$1?get_display_name@1@QBAPB_WXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AA5880",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp"
+    },
+    {
+      "name": "get_display_name@c_film_camera_list_data_component",
+      "symbol": "?get_display_name@c_film_camera_list_data_component@@QBAPB_WXZ",
+      "rva": "0x84AA58C8",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_film_camera_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_film_camera_list_data_component@@_N$1?get_can_change_target@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AA58F8",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp"
+    },
+    {
+      "name": "get_can_change_target@c_film_camera_list_data_component",
+      "symbol": "?get_can_change_target@c_film_camera_list_data_component@@QBA_NXZ",
+      "rva": "0x84AA5940",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_film_camera_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_film_camera_list_data_component@@_N$1?get_can_use_flying_camera@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AA5950",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp"
+    },
+    {
+      "name": "get_can_use_flying_camera@c_film_camera_list_data_component",
+      "symbol": "?get_can_use_flying_camera@c_film_camera_list_data_component@@QBA_NXZ",
+      "rva": "0x84AA5998",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_film_camera_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_film_camera_list_data_component@@_N$1?get_can_choose_spawn_location@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AA59A8",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp"
+    },
+    {
+      "name": "get_can_choose_spawn_location@c_film_camera_list_data_component",
+      "symbol": "?get_can_choose_spawn_location@c_film_camera_list_data_component@@QBA_NXZ",
+      "rva": "0x84AA59F0",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_film_camera_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_film_camera_list_data_component@@_N$1?get_is_before_round_start@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AA5A00",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp"
+    },
+    {
+      "name": "get_is_before_round_start@c_film_camera_list_data_component",
+      "symbol": "?get_is_before_round_start@c_film_camera_list_data_component@@QBA_NXZ",
+      "rva": "0x84AA5A48",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_film_camera_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_film_camera_list_data_component@@_N$1?get_has_lives_remaining@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AA5A58",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp"
+    },
+    {
+      "name": "get_has_lives_remaining@c_film_camera_list_data_component",
+      "symbol": "?get_has_lives_remaining@c_film_camera_list_data_component@@QBA_NXZ",
+      "rva": "0x84AA5AA0",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_film_camera_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_film_camera_list_data_component@@_N$1?get_is_respawning_allowed@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AA5AB0",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp"
+    },
+    {
+      "name": "get_is_respawning_allowed@c_film_camera_list_data_component",
+      "symbol": "?get_is_respawning_allowed@c_film_camera_list_data_component@@QBA_NXZ",
+      "rva": "0x84AA5AF8",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_film_camera_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_film_camera_list_data_component@@J$1?get_respawn_time@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AA5B08",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp"
+    },
+    {
+      "name": "get_respawn_time@c_film_camera_list_data_component",
+      "symbol": "?get_respawn_time@c_film_camera_list_data_component@@QBAJXZ",
+      "rva": "0x84AA5B50",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_film_camera_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_film_camera_list_data_component@@V?$c_enum@W4e_player_respawn_failure@@E$0A@$0P@Us_default_enum_string_resolver@@@@$1?get_safety_status@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AA5B60",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp"
+    },
+    {
+      "name": "get_safety_status@c_film_camera_list_data_component",
+      "symbol": "?get_safety_status@c_film_camera_list_data_component@@QBA?AV?$c_enum@W4e_player_respawn_failure@@E$0A@$0P@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84AA5BB0",
+      "size_bytes": 32,
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp"
+    },
+    {
+      "name": "0c_film_camera_list_data_component",
+      "symbol": "??0c_film_camera_list_data_component@@QAA@ABV0@@Z",
+      "rva": "0x84AA5BD0",
+      "size_bytes": 288,
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_property_value_set@W4e_player_respawn_failure",
+      "symbol": "??$cui_property_value_set@W4e_player_respawn_failure@@E$0A@$0P@Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_player_respawn_failure@@E$0A@$0P@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84AA5CF0",
+      "size_bytes": 144,
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x8507C580",
+      "size_bytes": 160,
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x8507C620",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x8507C650",
+      "size_bytes": 480,
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x8507C830",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x8507C848",
+      "size_bytes": 896,
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x8507CBC8",
+      "size_bytes": 304,
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x8507CCF8",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x8507CD10",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x8507CD80",
+      "size_bytes": 200,
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x8507CE48",
+      "size_bytes": 224,
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x8507CF28",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x8507CF58",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x8507CF88",
+      "size_bytes": 360,
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x8507D0F0",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x8507D120",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x8507D150",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x8507D180",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x8507D1B0",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x8507D1E0",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp"
+    },
+    {
+      "name": "__Eg_player_respawn_failure_enum_table",
+      "symbol": "??__Eg_player_respawn_failure_enum_table@@YAXXZ",
+      "rva": "0x8507D210",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_film_camera_list_data_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_film_camera_list_data_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x8507D250",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp"
+    },
+    {
+      "name": "__Fg_player_respawn_failure_enum_table",
+      "symbol": "??__Fg_player_respawn_failure_enum_table@@YAXXZ",
+      "rva": "0x85181CE0",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/film_camera_list_data_component.cpp"
+    }
+  ]
+}

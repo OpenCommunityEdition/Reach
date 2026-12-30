@@ -21,6 +21,7 @@ enum e_file_browser_result
     _file_browser_result_success,
     _file_browser_result_success_cached,
     _file_browser_result_unavailable,
+    _file_browser_result_service_unavailable,
 
     k_file_browser_result_count
 };

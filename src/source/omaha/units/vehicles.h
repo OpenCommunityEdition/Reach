@@ -109,6 +109,7 @@ extern long vehicle_unit_occupant(long vehicle_index, long * unit_index, bool in
 extern void vehicle_eject_all_players(long vehicle_index);
 
 extern long vehicle_get_ultimate_parent(long vehicle_index);
+extern void vehicle_get_seat_position(long vehicle_index, short seat_index, real_point3d * position);
 
 #define vehicle_get(vehicle_index) static_cast<vehicle_datum *>(object_get_and_verify_type((vehicle_index), _object_type_mask_vehicle))
 

@@ -1,0 +1,258 @@
+{
+  "cluster": "player_model_list_data_component",
+  "description": "source/interfacelib/player_model_list_data_component.cpp (35 functions, 5,496B .text)",
+  "tus": [
+    "src/source/interfacelib/player_model_list_data_component.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/player_model_list_data_component.h",
+    "src/source/omaha/game/player_rewards/player_cookie_purchases.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_player_model_list_data_component",
+      "symbol": "??0c_player_model_list_data_component@@QAA@XZ",
+      "rva": "0x84B3C030",
+      "size_bytes": 176,
+      "tu_file": "src/source/interfacelib/player_model_list_data_component.cpp"
+    },
+    {
+      "name": "merged_84B3C0E0",
+      "symbol": "merged_84B3C0E0",
+      "rva": "0x84B3C0E0",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/player_model_list_data_component.cpp"
+    },
+    {
+      "name": "1c_player_model_list_data_component",
+      "symbol": "??1c_player_model_list_data_component@@UAA@XZ",
+      "rva": "0x84B3C128",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/player_model_list_data_component.cpp"
+    },
+    {
+      "name": "0c_player_model_list_data_component",
+      "symbol": "??0c_player_model_list_data_component@@QAA@ABV0@@Z",
+      "rva": "0x84B3C150",
+      "size_bytes": 176,
+      "tu_file": "src/source/interfacelib/player_model_list_data_component.cpp"
+    },
+    {
+      "name": "do_update@c_player_model_list_data_component",
+      "symbol": "?do_update@c_player_model_list_data_component@@MAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x84B3C200",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/player_model_list_data_component.cpp"
+    },
+    {
+      "name": "update_items@c_player_model_list_data_component",
+      "symbol": "?update_items@c_player_model_list_data_component@@AAAXXZ",
+      "rva": "0x84B3C248",
+      "size_bytes": 1024,
+      "tu_file": "src/source/interfacelib/player_model_list_data_component.cpp"
+    },
+    {
+      "name": "clear_items@c_player_model_list_data_component",
+      "symbol": "?clear_items@c_player_model_list_data_component@@AAAXXZ",
+      "rva": "0x84B3C648",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/player_model_list_data_component.cpp"
+    },
+    {
+      "name": "add_item@c_player_model_list_data_component",
+      "symbol": "?add_item@c_player_model_list_data_component@@AAAXJV?$c_enum_no_init@W4e_player_model_choice@@D$0A@$01Us_default_enum_string_resolver@@@@J@Z",
+      "rva": "0x84B3C660",
+      "size_bytes": 152,
+      "tu_file": "src/source/interfacelib/player_model_list_data_component.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_player_model_list_data_component",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_player_model_list_data_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84B3C6F8",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/player_model_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_player_model_list_data_component",
+      "symbol": "??$cui_component_create@Vc_player_model_list_data_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84B3C708",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/player_model_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_component_clone@Vc_player_model_list_data_component",
+      "symbol": "??$cui_component_clone@Vc_player_model_list_data_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84B3C768",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/player_model_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_player_model_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_player_model_list_data_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?get_driving_controller_index@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B3C7D0",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/player_model_list_data_component.cpp"
+    },
+    {
+      "name": "get_driving_controller_index@c_player_model_list_data_component",
+      "symbol": "?get_driving_controller_index@c_player_model_list_data_component@@QBA?AV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B3C820",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/player_model_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_player_model_list_data_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_player_model_list_data_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?set_driving_controller_index@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B3C858",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/player_model_list_data_component.cpp"
+    },
+    {
+      "name": "set_driving_controller_index@c_player_model_list_data_component",
+      "symbol": "?set_driving_controller_index@c_player_model_list_data_component@@QAAXV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84B3C8C8",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/player_model_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_player_model_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_player_model_list_data_component@@J$1?get_item_count@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B3C900",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/player_model_list_data_component.cpp"
+    },
+    {
+      "name": "get_item_count@c_player_model_list_data_component",
+      "symbol": "?get_item_count@c_player_model_list_data_component@@QBAJXZ",
+      "rva": "0x84B3C948",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/player_model_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_object_component_get_property_element_count@Vc_player_model_list_data_component",
+      "symbol": "??$cui_object_component_get_property_element_count@Vc_player_model_list_data_component@@$1?get_item_count@1@QBAJXZ@@YAJPBX@Z",
+      "rva": "0x84B3C958",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/player_model_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_player_model_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_player_model_list_data_component@@Vc_cui_string_id@@$1?get_item_count@1@QBAJXZ$1?get_item_name@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B3C988",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/player_model_list_data_component.cpp"
+    },
+    {
+      "name": "get_item_name@c_player_model_list_data_component",
+      "symbol": "?get_item_name@c_player_model_list_data_component@@QBA?AVc_cui_string_id@@J@Z",
+      "rva": "0x84B3CA10",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/player_model_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_player_model_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_player_model_list_data_component@@V?$c_enum_no_init@W4e_player_model_choice@@D$0A@$01Us_default_enum_string_resolver@@@@$1?get_item_count@1@QBAJXZ$1?get_item_model@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B3CA58",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/player_model_list_data_component.cpp"
+    },
+    {
+      "name": "get_item_model@c_player_model_list_data_component",
+      "symbol": "?get_item_model@c_player_model_list_data_component@@QBA?AV?$c_enum_no_init@W4e_player_model_choice@@D$0A@$01Us_default_enum_string_resolver@@@@J@Z",
+      "rva": "0x84B3CAE0",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/player_model_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_player_model_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_player_model_list_data_component@@J$1?get_item_count@1@QBAJXZ$1?get_item_player_model_elite@1@QBAJJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B3CB18",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/player_model_list_data_component.cpp"
+    },
+    {
+      "name": "get_item_player_model_elite@c_player_model_list_data_component",
+      "symbol": "?get_item_player_model_elite@c_player_model_list_data_component@@QBAJJ@Z",
+      "rva": "0x84B3CBA0",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/player_model_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x850BF4C0",
+      "size_bytes": 160,
+      "tu_file": "src/source/interfacelib/player_model_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x850BF560",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/player_model_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x850BF590",
+      "size_bytes": 480,
+      "tu_file": "src/source/interfacelib/player_model_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x850BF770",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/player_model_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x850BF788",
+      "size_bytes": 896,
+      "tu_file": "src/source/interfacelib/player_model_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x850BFB08",
+      "size_bytes": 304,
+      "tu_file": "src/source/interfacelib/player_model_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x850BFC38",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/player_model_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x850BFC50",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/player_model_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x850BFCC0",
+      "size_bytes": 200,
+      "tu_file": "src/source/interfacelib/player_model_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x850BFD88",
+      "size_bytes": 224,
+      "tu_file": "src/source/interfacelib/player_model_list_data_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_player_model_list_data_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_player_model_list_data_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x850BFE68",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/player_model_list_data_component.cpp"
+    }
+  ]
+}

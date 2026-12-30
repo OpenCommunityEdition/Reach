@@ -1,0 +1,481 @@
+{
+  "cluster": "change_teams_list_data_component",
+  "description": "source/interfacelib/change_teams_list_data_component.cpp (67 functions, 9,056B .text)",
+  "tus": [
+    "src/source/interfacelib/change_teams_list_data_component.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/change_teams_list_data_component.h"
+  ],
+  "functions": [
+    {
+      "name": "current_variant_get",
+      "symbol": "?current_variant_get@@YAPBVc_game_variant@@XZ",
+      "rva": "0x84A5ED18",
+      "size_bytes": 88,
+      "tu_file": "src/source/interfacelib/change_teams_list_data_component.cpp"
+    },
+    {
+      "name": "current_map_id_get",
+      "symbol": "?current_map_id_get@@YA?AW4e_map_id@@XZ",
+      "rva": "0x84A5ED70",
+      "size_bytes": 144,
+      "tu_file": "src/source/interfacelib/change_teams_list_data_component.cpp"
+    },
+    {
+      "name": "0c_change_teams_list_data_component",
+      "symbol": "??0c_change_teams_list_data_component@@QAA@XZ",
+      "rva": "0x84A5EE00",
+      "size_bytes": 208,
+      "tu_file": "src/source/interfacelib/change_teams_list_data_component.cpp"
+    },
+    {
+      "name": "merged_84A5EED0",
+      "symbol": "merged_84A5EED0",
+      "rva": "0x84A5EED0",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/change_teams_list_data_component.cpp"
+    },
+    {
+      "name": "0s_team@c_change_teams_list_data_component",
+      "symbol": "??0s_team@c_change_teams_list_data_component@@QAA@XZ",
+      "rva": "0x84A5EF18",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/change_teams_list_data_component.cpp"
+    },
+    {
+      "name": "1c_change_teams_list_data_component",
+      "symbol": "??1c_change_teams_list_data_component@@UAA@XZ",
+      "rva": "0x84A5EF48",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/change_teams_list_data_component.cpp"
+    },
+    {
+      "name": "do_update@c_change_teams_list_data_component",
+      "symbol": "?do_update@c_change_teams_list_data_component@@MAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x84A5EF70",
+      "size_bytes": 88,
+      "tu_file": "src/source/interfacelib/change_teams_list_data_component.cpp"
+    },
+    {
+      "name": "update_items@c_change_teams_list_data_component",
+      "symbol": "?update_items@c_change_teams_list_data_component@@AAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x84A5EFC8",
+      "size_bytes": 480,
+      "tu_file": "src/source/interfacelib/change_teams_list_data_component.cpp"
+    },
+    {
+      "name": "clear_items@c_change_teams_list_data_component",
+      "symbol": "?clear_items@c_change_teams_list_data_component@@AAAXXZ",
+      "rva": "0x84A5F1A8",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/change_teams_list_data_component.cpp"
+    },
+    {
+      "name": "add_item@c_change_teams_list_data_component",
+      "symbol": "?add_item@c_change_teams_list_data_component@@AAAXW4e_multiplayer_team@@@Z",
+      "rva": "0x84A5F1C0",
+      "size_bytes": 520,
+      "tu_file": "src/source/interfacelib/change_teams_list_data_component.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_change_teams_list_data_component",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_change_teams_list_data_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84A5F3C8",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/change_teams_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_change_teams_list_data_component",
+      "symbol": "??$cui_component_create@Vc_change_teams_list_data_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84A5F3D8",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/change_teams_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_component_clone@Vc_change_teams_list_data_component",
+      "symbol": "??$cui_component_clone@Vc_change_teams_list_data_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84A5F438",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/change_teams_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_change_teams_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_change_teams_list_data_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?get_driving_controller_index@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A5F4A0",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/change_teams_list_data_component.cpp"
+    },
+    {
+      "name": "get_driving_controller_index@c_change_teams_list_data_component",
+      "symbol": "?get_driving_controller_index@c_change_teams_list_data_component@@QBA?AV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84A5F4F0",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/change_teams_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_change_teams_list_data_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_change_teams_list_data_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?set_driving_controller_index@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A5F528",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/change_teams_list_data_component.cpp"
+    },
+    {
+      "name": "set_driving_controller_index@c_change_teams_list_data_component",
+      "symbol": "?set_driving_controller_index@c_change_teams_list_data_component@@QAAXV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84A5F598",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/change_teams_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_change_teams_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_change_teams_list_data_component@@J$1?get_team_switch_duration@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A5F5D0",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/change_teams_list_data_component.cpp"
+    },
+    {
+      "name": "get_team_switch_duration@c_change_teams_list_data_component",
+      "symbol": "?get_team_switch_duration@c_change_teams_list_data_component@@QBAJXZ",
+      "rva": "0x84A5F618",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/change_teams_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_change_teams_list_data_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_change_teams_list_data_component@@J$1?set_team_switch_duration@1@QAAXJ@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A5F648",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/change_teams_list_data_component.cpp"
+    },
+    {
+      "name": "set_team_switch_duration@c_change_teams_list_data_component",
+      "symbol": "?set_team_switch_duration@c_change_teams_list_data_component@@QAAXJ@Z",
+      "rva": "0x84A5F6B0",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/change_teams_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_change_teams_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_change_teams_list_data_component@@J$1?get_team_count@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A5F6E8",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/change_teams_list_data_component.cpp"
+    },
+    {
+      "name": "get_team_count@c_change_teams_list_data_component",
+      "symbol": "?get_team_count@c_change_teams_list_data_component@@QBAJXZ",
+      "rva": "0x84A5F730",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/change_teams_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_object_component_get_property_element_count@Vc_change_teams_list_data_component",
+      "symbol": "??$cui_object_component_get_property_element_count@Vc_change_teams_list_data_component@@$1?get_team_count@1@QBAJXZ@@YAJPBX@Z",
+      "rva": "0x84A5F740",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/change_teams_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_change_teams_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_change_teams_list_data_component@@Vc_cui_string_id@@$1?get_team_count@1@QBAJXZ$1?get_team_string_id@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A5F770",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/change_teams_list_data_component.cpp"
+    },
+    {
+      "name": "get_team_string_id@c_change_teams_list_data_component",
+      "symbol": "?get_team_string_id@c_change_teams_list_data_component@@QBA?AVc_cui_string_id@@J@Z",
+      "rva": "0x84A5F7F8",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/change_teams_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_change_teams_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_change_teams_list_data_component@@PB_W$1?get_team_count@1@QBAJXZ$1?get_team_name@1@QBAPB_WJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A5F848",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/change_teams_list_data_component.cpp"
+    },
+    {
+      "name": "get_team_name@c_change_teams_list_data_component",
+      "symbol": "?get_team_name@c_change_teams_list_data_component@@QBAPB_WJ@Z",
+      "rva": "0x84A5F8D0",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/change_teams_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_change_teams_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_change_teams_list_data_component@@V?$c_enum_no_init@W4e_multiplayer_team@@D$0?0$0BA@Us_default_enum_string_resolver@@@@$1?get_team_count@1@QBAJXZ$1?get_team_index@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A5F910",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/change_teams_list_data_component.cpp"
+    },
+    {
+      "name": "get_team_index@c_change_teams_list_data_component",
+      "symbol": "?get_team_index@c_change_teams_list_data_component@@QBA?AV?$c_enum_no_init@W4e_multiplayer_team@@D$0?0$0BA@Us_default_enum_string_resolver@@@@J@Z",
+      "rva": "0x84A5F998",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/change_teams_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_out_pointer@Vc_change_teams_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_out_pointer@Vc_change_teams_list_data_component@@Targb_color@@$1?get_team_count@1@QBAJXZ$1?get_team_text_tint_color@1@QBAXJPAT2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A5F9C8",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/change_teams_list_data_component.cpp"
+    },
+    {
+      "name": "get_team_text_tint_color@c_change_teams_list_data_component",
+      "symbol": "?get_team_text_tint_color@c_change_teams_list_data_component@@QBAXJPATargb_color@@@Z",
+      "rva": "0x84A5FA50",
+      "size_bytes": 216,
+      "tu_file": "src/source/interfacelib/change_teams_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_out_pointer@Vc_change_teams_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_out_pointer@Vc_change_teams_list_data_component@@Targb_color@@$1?get_team_count@1@QBAJXZ$1?get_team_bitmap_tint_color@1@QBAXJPAT2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A5FB28",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/change_teams_list_data_component.cpp"
+    },
+    {
+      "name": "get_team_bitmap_tint_color@c_change_teams_list_data_component",
+      "symbol": "?get_team_bitmap_tint_color@c_change_teams_list_data_component@@QBAXJPATargb_color@@@Z",
+      "rva": "0x84A5FBB0",
+      "size_bytes": 216,
+      "tu_file": "src/source/interfacelib/change_teams_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_change_teams_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_change_teams_list_data_component@@_N$1?is_player_switching_teams@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A5FC88",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/change_teams_list_data_component.cpp"
+    },
+    {
+      "name": "is_player_switching_teams@c_change_teams_list_data_component",
+      "symbol": "?is_player_switching_teams@c_change_teams_list_data_component@@QBA_NXZ",
+      "rva": "0x84A5FCD0",
+      "size_bytes": 192,
+      "tu_file": "src/source/interfacelib/change_teams_list_data_component.cpp"
+    },
+    {
+      "name": "get_player_team_index@c_change_teams_list_data_component",
+      "symbol": "?get_player_team_index@c_change_teams_list_data_component@@QBA?AV?$c_enum_no_init@W4e_multiplayer_team@@D$0?0$0BA@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84A5FD90",
+      "size_bytes": 32,
+      "tu_file": "src/source/interfacelib/change_teams_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_change_teams_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_change_teams_list_data_component@@V?$c_enum_no_init@W4e_multiplayer_team@@D$0?0$0BA@Us_default_enum_string_resolver@@@@$1?get_player_team_index@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A5FDB0",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/change_teams_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_change_teams_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_change_teams_list_data_component@@J$1?get_player_selected_team_index@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A5FE00",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/change_teams_list_data_component.cpp"
+    },
+    {
+      "name": "get_player_selected_team_index@c_change_teams_list_data_component",
+      "symbol": "?get_player_selected_team_index@c_change_teams_list_data_component@@QBAJXZ",
+      "rva": "0x84A5FE48",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/change_teams_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_change_teams_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_change_teams_list_data_component@@V?$c_enum_no_init@W4e_multiplayer_team@@D$0?0$0BA@Us_default_enum_string_resolver@@@@$1?get_player_desired_team@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A5FE58",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/change_teams_list_data_component.cpp"
+    },
+    {
+      "name": "get_player_desired_team@c_change_teams_list_data_component",
+      "symbol": "?get_player_desired_team@c_change_teams_list_data_component@@QBA?AV?$c_enum_no_init@W4e_multiplayer_team@@D$0?0$0BA@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84A5FEA8",
+      "size_bytes": 176,
+      "tu_file": "src/source/interfacelib/change_teams_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_change_teams_list_data_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_change_teams_list_data_component@@V?$c_enum_no_init@W4e_multiplayer_team@@D$0?0$0BA@Us_default_enum_string_resolver@@@@$1?set_player_desired_team@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A5FF58",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/change_teams_list_data_component.cpp"
+    },
+    {
+      "name": "set_player_desired_team@c_change_teams_list_data_component",
+      "symbol": "?set_player_desired_team@c_change_teams_list_data_component@@QAAXV?$c_enum_no_init@W4e_multiplayer_team@@D$0?0$0BA@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84A5FFC0",
+      "size_bytes": 320,
+      "tu_file": "src/source/interfacelib/change_teams_list_data_component.cpp"
+    },
+    {
+      "name": "0c_change_teams_list_data_component",
+      "symbol": "??0c_change_teams_list_data_component@@QAA@ABV0@@Z",
+      "rva": "0x84A60100",
+      "size_bytes": 248,
+      "tu_file": "src/source/interfacelib/change_teams_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_property_value_set@W4e_multiplayer_team",
+      "symbol": "??$cui_property_value_set@W4e_multiplayer_team@@D$0?0$0BA@Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum_no_init@W4e_multiplayer_team@@D$0?0$0BA@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84A601F8",
+      "size_bytes": 144,
+      "tu_file": "src/source/interfacelib/change_teams_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_property_value_get@W4e_multiplayer_team",
+      "symbol": "??$cui_property_value_get@W4e_multiplayer_team@@D$0?0$0BA@Us_default_enum_string_resolver@@@@YA_NPBUs_cui_property_value@@PAV?$c_enum_no_init@W4e_multiplayer_team@@D$0?0$0BA@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84A60288",
+      "size_bytes": 296,
+      "tu_file": "src/source/interfacelib/change_teams_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x85062030",
+      "size_bytes": 160,
+      "tu_file": "src/source/interfacelib/change_teams_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x850620D0",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/change_teams_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x85062100",
+      "size_bytes": 480,
+      "tu_file": "src/source/interfacelib/change_teams_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x850622E0",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/change_teams_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x850622F8",
+      "size_bytes": 896,
+      "tu_file": "src/source/interfacelib/change_teams_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x85062678",
+      "size_bytes": 304,
+      "tu_file": "src/source/interfacelib/change_teams_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x850627A8",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/change_teams_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x850627C0",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/change_teams_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x85062830",
+      "size_bytes": 200,
+      "tu_file": "src/source/interfacelib/change_teams_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x850628F8",
+      "size_bytes": 224,
+      "tu_file": "src/source/interfacelib/change_teams_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x850629D8",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/change_teams_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x85062A08",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/change_teams_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x85062A38",
+      "size_bytes": 360,
+      "tu_file": "src/source/interfacelib/change_teams_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x85062BA0",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/change_teams_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x85062BD0",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/change_teams_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x85062C00",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/change_teams_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x85062C30",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/change_teams_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x85062C60",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/change_teams_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x85062C90",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/change_teams_list_data_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_change_teams_list_data_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_change_teams_list_data_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x85062CC0",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/change_teams_list_data_component.cpp"
+    }
+  ]
+}

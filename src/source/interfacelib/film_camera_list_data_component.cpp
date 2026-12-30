@@ -2,7 +2,61 @@
 
 #include "interfacelib\film_camera_list_data_component.h"
 
+#include "core\corelib\cseries\cseries_events.h"
+#include "core\corelib\cseries\cseries_macros.h"
+#include "interfacelib\cui_global_enum_tables.h"
+#include "omaha\camera\camera.h"
+#include "omaha\camera\director.h"
+#include "omaha\game\game.h"
+#include "omaha\game\game_engine.h"
+#include "omaha\game\game_engine_coop_spawning.h"
+#include "omaha\game\game_engine_internal.h"
+#include "omaha\game\game_engine_survival.h"
+#include "omaha\game\location_name_definitions.h"
+#include "omaha\game\player_control.h"
+#include "omaha\game\player_mapping.h"
+#include "omaha\game\players.h"
+#include "omaha\interface\c_controller.h"
+#include "omaha\interface\cui\cui_component_description.h"
+#include "omaha\interface\cui\properties\cui_bool_property.h"
+#include "omaha\interface\cui\properties\cui_const_wchar_ptr_property.h"
+#include "omaha\interface\cui\properties\cui_emblem_info_property.h"
+#include "omaha\interface\cui\properties\cui_long_property.h"
+#include "omaha\interface\cui\properties\cui_player_configuration_ptr_property.h"
+#include "omaha\networking\session\network_session_parameter_types.h"
+#include "omaha\objects\objects.h"
+#include "omaha\units\units.h"
+
+#include <string.h>
+
 /* ---------- constants */
+
+enum
+{
+    k_cui_component_type_film_camera_list_data = 0x0010006A,
+    k_cui_component_category_data = 9,
+    k_cui_property_driving_controller_index = 0x000E01F0,
+    k_cui_property_item_count = 0x000E032F,
+    k_cui_property_player_configuration = 0x000E049D,
+    k_cui_property_emblem_info = 0x000E01FC,
+    k_cui_property_current_selection = 0x000E01B8,
+    k_cui_property_player_configuration_valid = 0x000E049F,
+    k_cui_property_display_name = 0x000E0336,
+    k_cui_property_can_change_target = 0x000E009E,
+    k_cui_property_can_use_flying_camera = 0x000E00A3,
+    k_cui_property_can_choose_spawn_location = 0x000E009F,
+    k_cui_property_is_before_round_start = 0x000E02FD,
+    k_cui_property_has_lives_remaining = 0x000E0296,
+    k_cui_property_is_respawning_allowed = 0x000E0315,
+    k_cui_property_respawn_time = 0x000E0540,
+    k_cui_property_safety_status = 0x000E0555,
+    k_cui_property_flag_read_write = 1,
+    k_cui_property_flag_read_only = 2,
+    k_player_respawn_failure_target_near_enemy = 14,
+};
+
+typedef c_enum<e_controller_index, short, k_no_controller, k_any_controller> t_controller_index_enum;
+typedef c_enum<e_player_respawn_failure, unsigned char, _player_respawn_failure_none, k_player_respawn_failure_count> t_safety_status_enum;
 
 /* ---------- definitions */
 
@@ -10,356 +64,391 @@
 
 /* ---------- globals */
 
+static c_cui_long_property_enum_table::s_entry const k_player_respawn_failure_enum_table_entries[] =
+{
+    { 0, -1 },
+    { 1, -1 },
+    { 2, -1 },
+    { 3, -1 },
+    { 4, -1 },
+    { 5, -1 },
+    { 6, -1 },
+    { 7, -1 },
+    { 8, -1 },
+    { 9, -1 },
+    { 10, -1 },
+    { 11, -1 },
+    { 12, -1 },
+    { 13, -1 },
+    { 14, -1 },
+};
+
+static c_cui_long_property_enum_table g_player_respawn_failure_enum_table(
+    k_player_respawn_failure_enum_table_entries,
+    NUMBEROF(k_player_respawn_failure_enum_table_entries));
+
+static s_cui_object_property_table_entry g_film_camera_list_data_component_property_entries[] =
+{
+    {
+        { k_cui_property_driving_controller_index, _cui_property_type_long, k_cui_property_flag_read_write, &g_controller_index_enum_table },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_film_camera_list_data_component, t_controller_index_enum, &c_film_camera_list_data_component::get_driving_controller_index>,
+        cui_set_scalar_property_by_value<c_film_camera_list_data_component, t_controller_index_enum, &c_film_camera_list_data_component::set_driving_controller_index>,
+    },
+    {
+        { k_cui_property_item_count, _cui_property_type_long, k_cui_property_flag_read_only, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_film_camera_list_data_component, long, &c_film_camera_list_data_component::get_item_count>,
+        NULL,
+    },
+    {
+        { k_cui_property_player_configuration, _cui_property_type_player_configuration_ptr, k_cui_property_flag_read_only, NULL },
+        cui_object_component_get_property_element_count<c_film_camera_list_data_component, &c_film_camera_list_data_component::get_item_count>,
+        cui_get_array_property_element_by_return_value<c_film_camera_list_data_component, s_player_configuration const *, &c_film_camera_list_data_component::get_item_count, &c_film_camera_list_data_component::get_player_configuration>,
+        NULL,
+    },
+    {
+        { k_cui_property_emblem_info, _cui_property_type_emblem_info, k_cui_property_flag_read_only, NULL },
+        cui_object_component_get_property_element_count<c_film_camera_list_data_component, &c_film_camera_list_data_component::get_item_count>,
+        cui_try_get_array_property_element_by_out_pointer<c_film_camera_list_data_component, s_emblem_info, &c_film_camera_list_data_component::get_item_count, &c_film_camera_list_data_component::get_emblem_info>,
+        NULL,
+    },
+    {
+        { k_cui_property_current_selection, _cui_property_type_long, k_cui_property_flag_read_only, NULL },
+        NULL,
+        cui_try_get_scalar_property_by_out_reference<c_film_camera_list_data_component, long, &c_film_camera_list_data_component::get_current_selection>,
+        NULL,
+    },
+    {
+        { k_cui_property_player_configuration_valid, _cui_property_type_bool, k_cui_property_flag_read_only, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_film_camera_list_data_component, bool, &c_film_camera_list_data_component::player_configuration_valid>,
+        NULL,
+    },
+    {
+        { k_cui_property_display_name, _cui_property_type_const_wchar_ptr, k_cui_property_flag_read_only, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_film_camera_list_data_component, wchar_t const *, &c_film_camera_list_data_component::get_display_name>,
+        NULL,
+    },
+    {
+        { k_cui_property_can_change_target, _cui_property_type_bool, k_cui_property_flag_read_only, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_film_camera_list_data_component, bool, &c_film_camera_list_data_component::get_can_change_target>,
+        NULL,
+    },
+    {
+        { k_cui_property_can_use_flying_camera, _cui_property_type_bool, k_cui_property_flag_read_only, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_film_camera_list_data_component, bool, &c_film_camera_list_data_component::get_can_use_flying_camera>,
+        NULL,
+    },
+    {
+        { k_cui_property_can_choose_spawn_location, _cui_property_type_bool, k_cui_property_flag_read_only, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_film_camera_list_data_component, bool, &c_film_camera_list_data_component::get_can_choose_spawn_location>,
+        NULL,
+    },
+    {
+        { k_cui_property_is_before_round_start, _cui_property_type_bool, k_cui_property_flag_read_only, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_film_camera_list_data_component, bool, &c_film_camera_list_data_component::get_is_before_round_start>,
+        NULL,
+    },
+    {
+        { k_cui_property_has_lives_remaining, _cui_property_type_bool, k_cui_property_flag_read_only, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_film_camera_list_data_component, bool, &c_film_camera_list_data_component::get_has_lives_remaining>,
+        NULL,
+    },
+    {
+        { k_cui_property_is_respawning_allowed, _cui_property_type_bool, k_cui_property_flag_read_only, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_film_camera_list_data_component, bool, &c_film_camera_list_data_component::get_is_respawning_allowed>,
+        NULL,
+    },
+    {
+        { k_cui_property_respawn_time, _cui_property_type_long, k_cui_property_flag_read_only, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_film_camera_list_data_component, long, &c_film_camera_list_data_component::get_respawn_time>,
+        NULL,
+    },
+    {
+        { k_cui_property_safety_status, _cui_property_type_long, k_cui_property_flag_read_only, &g_player_respawn_failure_enum_table },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_film_camera_list_data_component, t_safety_status_enum, &c_film_camera_list_data_component::get_safety_status>,
+        NULL,
+    },
+};
+
+s_cui_component_description const c_cui_class_component_description<c_film_camera_list_data_component>::g_instance =
+{
+    NULL,
+    k_cui_component_type_film_camera_list_data,
+    k_cui_component_category_data,
+    cui_component_create<c_film_camera_list_data_component>,
+    cui_component_clone<c_film_camera_list_data_component>,
+    cui_component_destroy,
+};
+
+c_cui_object_property_table c_cui_class_property_table<c_film_camera_list_data_component>::g_instance(
+    g_film_camera_list_data_component_property_entries,
+    NUMBEROF(g_film_camera_list_data_component_property_entries));
+
 /* ---------- public code */
+
+c_film_camera_list_data_component::c_film_camera_list_data_component(void) :
+    c_cui_object_component(
+        c_cui_class_component_description<c_film_camera_list_data_component>::get(),
+        c_cui_class_property_table<c_film_camera_list_data_component>::get_instance()),
+    m_driving_controller_index(k_no_controller),
+    m_camera_entries(),
+    m_display_name(),
+    m_safety_status()
+{
+}
+
+c_film_camera_list_data_component::~c_film_camera_list_data_component(void)
+{
+}
+
+t_controller_index_enum c_film_camera_list_data_component::get_driving_controller_index(void) const
+{
+    return m_driving_controller_index;
+}
+
+void c_film_camera_list_data_component::set_driving_controller_index(t_controller_index_enum controller_index)
+{
+    m_driving_controller_index = controller_index;
+}
+
+long c_film_camera_list_data_component::get_item_count(void) const
+{
+    return m_camera_entries.count();
+}
+
+s_player_configuration const * c_film_camera_list_data_component::get_player_configuration(long item_index) const
+{
+    return &m_player_configurations[item_index];
+}
+
+bool c_film_camera_list_data_component::get_emblem_info(long item_index, s_emblem_info * out_emblem_info) const
+{
+    memcpy(out_emblem_info, &m_player_configurations[item_index].client.appearance.emblem_info, sizeof(s_emblem_info));
+    return true;
+}
+
+bool c_film_camera_list_data_component::get_current_selection(long & out_selection) const
+{
+    bool result = false;
+    if (VALID_CONTROLLER(m_driving_controller_index))
+    {
+        c_controller_interface const * controller = controller_get(m_driving_controller_index);
+        long currently_viewed_player = director_get(controller->get_output_user_index())->get_currently_viewed_player();
+        for (long index = 0; index < m_camera_entries.count(); index++)
+        {
+            if (m_camera_entries[index].type == _camera_entry_type_player &&
+                currently_viewed_player == m_camera_entries[index].index)
+            {
+                out_selection = index;
+                result = true;
+                break;
+            }
+        }
+    }
+    return result;
+}
+
+bool c_film_camera_list_data_component::player_configuration_valid(void) const
+{
+    bool result = false;
+    if (VALID_CONTROLLER(m_driving_controller_index))
+    {
+        c_controller_interface const * controller = controller_get(m_driving_controller_index);
+        result = director_get(controller->get_output_user_index())->get_currently_viewed_player() != NONE;
+    }
+    return result;
+}
+
+wchar_t const * c_film_camera_list_data_component::get_display_name(void) const
+{
+    return m_display_name.get_string();
+}
+
+bool c_film_camera_list_data_component::get_can_change_target(void) const
+{
+    return m_can_change_target;
+}
+
+bool c_film_camera_list_data_component::get_can_use_flying_camera(void) const
+{
+    return m_can_use_flying_camera;
+}
+
+bool c_film_camera_list_data_component::get_can_choose_spawn_location(void) const
+{
+    return m_can_choose_spawn_location;
+}
+
+bool c_film_camera_list_data_component::get_is_before_round_start(void) const
+{
+    return m_is_before_round_start;
+}
+
+bool c_film_camera_list_data_component::get_has_lives_remaining(void) const
+{
+    return m_has_lives_remaining;
+}
+
+bool c_film_camera_list_data_component::get_is_respawning_allowed(void) const
+{
+    return m_is_respawning_allowed;
+}
+
+long c_film_camera_list_data_component::get_respawn_time(void) const
+{
+    return m_respawn_time;
+}
+
+t_safety_status_enum c_film_camera_list_data_component::get_safety_status(void) const
+{
+    return m_safety_status;
+}
 
 /* ---------- private code */
 
-/* ---------- reverse engineering */
+void c_film_camera_list_data_component::do_update(c_cui_update_context * update_context)
+{
+    c_cui_component::do_update(update_context);
+    if (get_mode() == _cui_component_mode_running)
+    {
+        if (!VALID_CONTROLLER(m_driving_controller_index))
+        {
+            static long s_warning_count = 0;
+            if (s_warning_count++ < 1)
+            {
+                generate_event(_event_warning, "UI:c_film_camera_list_data_component: no driving controller bound, can't set mute");
+            }
+        }
+        if (VALID_CONTROLLER(m_driving_controller_index))
+        {
+            populate(m_driving_controller_index);
+            populate_respawn_state(m_driving_controller_index);
+        }
+    }
+}
 
-// private: static unsigned int const c_film_camera_list_data_component::k_maximum_camera_entries; // "?k_maximum_camera_entries@c_film_camera_list_data_component@@0IB"
-// private: static struct s_cui_component_description const c_cui_class_component_description<class c_film_camera_list_data_component>::g_instance; // "?g_instance@?$c_cui_class_component_description@Vc_film_camera_list_data_component@@@@0Us_cui_component_description@@B"
-// private: static class c_cui_object_property_table c_cui_class_property_table<class c_film_camera_list_data_component>::g_instance; // "?g_instance@?$c_cui_class_property_table@Vc_film_camera_list_data_component@@@@0Vc_cui_object_property_table@@A"
+void c_film_camera_list_data_component::populate(e_controller_index controller_index)
+{
+    c_controller_interface const * controller = controller_get(controller_index);
+    long player_index = player_mapping_get_player_by_output_user(controller->get_output_user_index());
+    c_game_team local_player_team = director_player_get_team_index(player_index);
+    m_camera_entries.clear();
+    s_camera_entry entry(NONE, _camera_entry_type_player);
 
-// public: c_film_camera_list_data_component::c_film_camera_list_data_component(void);
-// merged_84AA44D0;
-// public: virtual c_film_camera_list_data_component::~c_film_camera_list_data_component(void);
-// protected: virtual void c_film_camera_list_data_component::do_update(class c_cui_update_context *);
-// protected: void c_film_camera_list_data_component::populate(enum e_controller_index);
-// public: c_film_camera_list_data_component::s_camera_entry::s_camera_entry(long, enum c_film_camera_list_data_component::e_camera_entry_type);
-// protected: void c_film_camera_list_data_component::populate_respawn_state(enum e_controller_index);
-// public: bool c_film_camera_list_data_component::get_current_selection(long &) const;
-// public: bool c_film_camera_list_data_component::player_configuration_valid(void) const;
-// public: long c_static_stack<struct c_film_camera_list_data_component::s_camera_entry, 20>::count(void) const;
-// public: void c_static_stack<struct c_film_camera_list_data_component::s_camera_entry, 20>::clear(void);
-// public: void c_static_stack<struct c_film_camera_list_data_component::s_camera_entry, 20>::push_back(struct c_film_camera_list_data_component::s_camera_entry const &);
-// public: struct c_film_camera_list_data_component::s_camera_entry const & c_static_stack<struct c_film_camera_list_data_component::s_camera_entry, 20>::operator[](long) const;
-// public: c_static_stack<struct c_film_camera_list_data_component::s_camera_entry, 20>::c_static_stack<struct c_film_camera_list_data_component::s_camera_entry, 20>(void);
-// public: c_film_camera_list_data_component::s_camera_entry::s_camera_entry(void);
-// public: static class c_cui_object_property_table * c_cui_class_property_table<class c_film_camera_list_data_component>::get_instance(void);
-// public: bool c_static_stack<struct c_film_camera_list_data_component::s_camera_entry, 20>::valid(long) const;
-// public: long c_static_stack<struct c_film_camera_list_data_component::s_camera_entry, 20>::push(void);
-// public: struct c_film_camera_list_data_component::s_camera_entry * c_static_stack<struct c_film_camera_list_data_component::s_camera_entry, 20>::get(long);
-// public: bool c_static_stack<struct c_film_camera_list_data_component::s_camera_entry, 20>::valid(void) const;
-// public: bool c_static_stack<struct c_film_camera_list_data_component::s_camera_entry, 20>::full(void) const;
-// class c_cui_component * cui_component_create<class c_film_camera_list_data_component>(void);
-// class c_cui_component * cui_component_clone<class c_film_camera_list_data_component>(class c_cui_component const *);
-// ??$cui_get_scalar_property_by_return_value@Vc_film_camera_list_data_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?get_driving_controller_index@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// public: class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver> c_film_camera_list_data_component::get_driving_controller_index(void) const;
-// bool cui_set_scalar_property_by_value<class c_film_camera_list_data_component, class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>, void & (c_film_camera_list_data_component::set_driving_controller_index::*)(class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>)>(void *, long, struct s_cui_property_value const *);
-// public: void c_film_camera_list_data_component::set_driving_controller_index(class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>);
-// bool cui_get_scalar_property_by_return_value<class c_film_camera_list_data_component, long, long & (c_film_camera_list_data_component::get_item_count::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: long c_film_camera_list_data_component::get_item_count(void) const;
-// long cui_object_component_get_property_element_count<class c_film_camera_list_data_component, long & (c_film_camera_list_data_component::get_item_count::*)(void)>(void const *);
-// bool cui_get_array_property_element_by_return_value<class c_film_camera_list_data_component, struct s_player_configuration const *, long & (c_film_camera_list_data_component::get_item_count::*)(void), struct s_player_configuration const *& (c_film_camera_list_data_component::get_player_configuration::*)(long)>(void const *, long, struct s_cui_property_value *);
-// public: struct s_player_configuration const * c_film_camera_list_data_component::get_player_configuration(long) const;
-// bool cui_try_get_array_property_element_by_out_pointer<class c_film_camera_list_data_component, struct s_emblem_info, long & (c_film_camera_list_data_component::get_item_count::*)(void), bool & (c_film_camera_list_data_component::get_emblem_info::*)(long, struct s_emblem_info *)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_film_camera_list_data_component::get_emblem_info(long, struct s_emblem_info *) const;
-// bool cui_try_get_scalar_property_by_out_reference<class c_film_camera_list_data_component, long, bool & (c_film_camera_list_data_component::get_current_selection::*)(long &)>(void const *, long, struct s_cui_property_value *);
-// bool cui_get_scalar_property_by_return_value<class c_film_camera_list_data_component, bool, bool & (c_film_camera_list_data_component::player_configuration_valid::*)(void)>(void const *, long, struct s_cui_property_value *);
-// bool cui_get_scalar_property_by_return_value<class c_film_camera_list_data_component, wchar_t const *, wchar_t const *& (c_film_camera_list_data_component::get_display_name::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: wchar_t const * c_film_camera_list_data_component::get_display_name(void) const;
-// bool cui_get_scalar_property_by_return_value<class c_film_camera_list_data_component, bool, bool & (c_film_camera_list_data_component::get_can_change_target::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_film_camera_list_data_component::get_can_change_target(void) const;
-// bool cui_get_scalar_property_by_return_value<class c_film_camera_list_data_component, bool, bool & (c_film_camera_list_data_component::get_can_use_flying_camera::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_film_camera_list_data_component::get_can_use_flying_camera(void) const;
-// bool cui_get_scalar_property_by_return_value<class c_film_camera_list_data_component, bool, bool & (c_film_camera_list_data_component::get_can_choose_spawn_location::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_film_camera_list_data_component::get_can_choose_spawn_location(void) const;
-// bool cui_get_scalar_property_by_return_value<class c_film_camera_list_data_component, bool, bool & (c_film_camera_list_data_component::get_is_before_round_start::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_film_camera_list_data_component::get_is_before_round_start(void) const;
-// bool cui_get_scalar_property_by_return_value<class c_film_camera_list_data_component, bool, bool & (c_film_camera_list_data_component::get_has_lives_remaining::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_film_camera_list_data_component::get_has_lives_remaining(void) const;
-// bool cui_get_scalar_property_by_return_value<class c_film_camera_list_data_component, bool, bool & (c_film_camera_list_data_component::get_is_respawning_allowed::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_film_camera_list_data_component::get_is_respawning_allowed(void) const;
-// bool cui_get_scalar_property_by_return_value<class c_film_camera_list_data_component, long, long & (c_film_camera_list_data_component::get_respawn_time::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: long c_film_camera_list_data_component::get_respawn_time(void) const;
-// ??$cui_get_scalar_property_by_return_value@Vc_film_camera_list_data_component@@V?$c_enum@W4e_player_respawn_failure@@E$0A@$0P@Us_default_enum_string_resolver@@@@$1?get_safety_status@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// public: class c_enum<enum e_player_respawn_failure, unsigned char, 0, 15, struct s_default_enum_string_resolver> c_film_camera_list_data_component::get_safety_status(void) const;
-// public: c_film_camera_list_data_component::c_film_camera_list_data_component(class c_film_camera_list_data_component const &);
-// void cui_property_value_set<enum e_player_respawn_failure, unsigned char, 0, 15, struct s_default_enum_string_resolver>(struct s_cui_property_value *, class c_enum<enum e_player_respawn_failure, unsigned char, 0, 15, struct s_default_enum_string_resolver> const &);
-// void g_player_respawn_failure_enum_table::`dynamic atexit destructor'(void);
+    c_player_in_game_iterator player_iterator;
+    player_iterator.begin();
+    while (player_iterator.next())
+    {
+        player_datum * player = player_iterator.get_datum();
+        c_game_team target_team = director_player_get_team_index(player_iterator.get_index());
+        if (target_team == local_player_team)
+        {
+            if (player != NULL)
+            {
+                memcpy(&m_player_configurations[m_camera_entries.count()], &player->current_configuration, sizeof(s_player_configuration));
+            }
+            else
+            {
+                memset(&m_player_configurations[m_camera_entries.count()], 0, sizeof(s_player_configuration));
+            }
+            entry.index = player_iterator.get_index();
+            m_camera_entries.push_back(entry);
+        }
+    }
 
-//public: c_film_camera_list_data_component::c_film_camera_list_data_component(void)
-//{
-//    mangled_ppc("??0c_film_camera_list_data_component@@QAA@XZ");
-//};
+    {
+        real_point3d position;
+        long target_object_index = director_get(controller->get_output_user_index())->get_camera()->get_target();
+        if (target_object_index != NONE)
+        {
+            object_get_center_of_mass(target_object_index, &position);
+            location_names_get_name_string(
+                location_names_get_name(location_names_get_name_index_for_point(&position)),
+                &m_display_name);
+            generate_event(_event_status, "Populated camera list with location %i= %S from camera target", entry.index, m_display_name.get_string());
+        }
+        else
+        {
+            director_get(controller->get_output_user_index())->get_position(&position);
+            location_names_get_name_string(
+                location_names_get_name(location_names_get_name_index_for_point(&position)),
+                &m_display_name);
+            generate_event(_event_status, "Populated camera list with location %i= %S from camera position", entry.index, m_display_name.get_string());
+        }
+    }
+}
 
-//merged_84AA44D0
-//{
-//    mangled_ppc("merged_84AA44D0");
-//};
+void c_film_camera_list_data_component::populate_respawn_state(e_controller_index controller_index)
+{
+    c_controller_interface const * controller = controller_get(controller_index);
+    long player_index = player_mapping_get_player_by_output_user(controller->get_output_user_index());
+    if (player_index != NONE)
+    {
+        player_datum * player = static_cast<player_datum *>(datum_get(player_data, player_index));
+        m_can_choose_spawn_location = game_engine_coop_spawning_enabled(player_index);
+        m_is_before_round_start = game_engine_round_condition_test(_game_engine_round_condition_4);
+        m_can_use_flying_camera = false;
 
-//public: virtual c_film_camera_list_data_component::~c_film_camera_list_data_component(void)
-//{
-//    mangled_ppc("??1c_film_camera_list_data_component@@UAA@XZ");
-//};
+        if (game_is_campaign() && game_is_cooperative())
+        {
+            m_is_respawning_allowed = game_coop_allow_respawn();
+            m_has_lives_remaining = true;
+        }
+        else if (game_is_survival())
+        {
+            m_is_respawning_allowed = game_survival_allow_respawn(player_index) || player->flags.test(_player_flag_15);
+            m_has_lives_remaining = survival_mode_has_lives(player->team.get_campaign_team()) || player->flags.test(_player_flag_15);
+            m_can_use_flying_camera = !m_is_respawning_allowed || !m_has_lives_remaining;
+        }
+        else if (game_is_multiplayer())
+        {
+            m_is_respawning_allowed = true;
+            m_has_lives_remaining = !game_engine_player_is_out_of_lives(player_index);
+        }
+        else
+        {
+            m_is_respawning_allowed = true;
+            m_has_lives_remaining = true;
+        }
 
-//protected: virtual void c_film_camera_list_data_component::do_update(class c_cui_update_context *)
-//{
-//    mangled_ppc("?do_update@c_film_camera_list_data_component@@MAAXPAVc_cui_update_context@@@Z");
-//};
+        m_respawn_time = player->respawn_timer_seconds;
+        m_can_change_target = m_camera_entries.count() > 1 ||
+            (m_can_choose_spawn_location && m_has_lives_remaining && !m_is_before_round_start);
+        m_safety_status = player->respawn_safety_status;
 
-//protected: void c_film_camera_list_data_component::populate(enum e_controller_index)
-//{
-//    mangled_ppc("?populate@c_film_camera_list_data_component@@IAAXW4e_controller_index@@@Z");
-//};
-
-//public: c_film_camera_list_data_component::s_camera_entry::s_camera_entry(long, enum c_film_camera_list_data_component::e_camera_entry_type)
-//{
-//    mangled_ppc("??0s_camera_entry@c_film_camera_list_data_component@@QAA@JW4e_camera_entry_type@1@@Z");
-//};
-
-//protected: void c_film_camera_list_data_component::populate_respawn_state(enum e_controller_index)
-//{
-//    mangled_ppc("?populate_respawn_state@c_film_camera_list_data_component@@IAAXW4e_controller_index@@@Z");
-//};
-
-//public: bool c_film_camera_list_data_component::get_current_selection(long &) const
-//{
-//    mangled_ppc("?get_current_selection@c_film_camera_list_data_component@@QBA_NAAJ@Z");
-//};
-
-//public: bool c_film_camera_list_data_component::player_configuration_valid(void) const
-//{
-//    mangled_ppc("?player_configuration_valid@c_film_camera_list_data_component@@QBA_NXZ");
-//};
-
-//public: long c_static_stack<struct c_film_camera_list_data_component::s_camera_entry, 20>::count(void) const
-//{
-//    mangled_ppc("?count@?$c_static_stack@Us_camera_entry@c_film_camera_list_data_component@@$0BE@@@QBAJXZ");
-//};
-
-//public: void c_static_stack<struct c_film_camera_list_data_component::s_camera_entry, 20>::clear(void)
-//{
-//    mangled_ppc("?clear@?$c_static_stack@Us_camera_entry@c_film_camera_list_data_component@@$0BE@@@QAAXXZ");
-//};
-
-//public: void c_static_stack<struct c_film_camera_list_data_component::s_camera_entry, 20>::push_back(struct c_film_camera_list_data_component::s_camera_entry const &)
-//{
-//    mangled_ppc("?push_back@?$c_static_stack@Us_camera_entry@c_film_camera_list_data_component@@$0BE@@@QAAXABUs_camera_entry@c_film_camera_list_data_component@@@Z");
-//};
-
-//public: struct c_film_camera_list_data_component::s_camera_entry const & c_static_stack<struct c_film_camera_list_data_component::s_camera_entry, 20>::operator[](long) const
-//{
-//    mangled_ppc("??A?$c_static_stack@Us_camera_entry@c_film_camera_list_data_component@@$0BE@@@QBAABUs_camera_entry@c_film_camera_list_data_component@@J@Z");
-//};
-
-//public: c_static_stack<struct c_film_camera_list_data_component::s_camera_entry, 20>::c_static_stack<struct c_film_camera_list_data_component::s_camera_entry, 20>(void)
-//{
-//    mangled_ppc("??0?$c_static_stack@Us_camera_entry@c_film_camera_list_data_component@@$0BE@@@QAA@XZ");
-//};
-
-//public: c_film_camera_list_data_component::s_camera_entry::s_camera_entry(void)
-//{
-//    mangled_ppc("??0s_camera_entry@c_film_camera_list_data_component@@QAA@XZ");
-//};
-
-//public: static class c_cui_object_property_table * c_cui_class_property_table<class c_film_camera_list_data_component>::get_instance(void)
-//{
-//    mangled_ppc("?get_instance@?$c_cui_class_property_table@Vc_film_camera_list_data_component@@@@SAPAVc_cui_object_property_table@@XZ");
-//};
-
-//public: bool c_static_stack<struct c_film_camera_list_data_component::s_camera_entry, 20>::valid(long) const
-//{
-//    mangled_ppc("?valid@?$c_static_stack@Us_camera_entry@c_film_camera_list_data_component@@$0BE@@@QBA_NJ@Z");
-//};
-
-//public: long c_static_stack<struct c_film_camera_list_data_component::s_camera_entry, 20>::push(void)
-//{
-//    mangled_ppc("?push@?$c_static_stack@Us_camera_entry@c_film_camera_list_data_component@@$0BE@@@QAAJXZ");
-//};
-
-//public: struct c_film_camera_list_data_component::s_camera_entry * c_static_stack<struct c_film_camera_list_data_component::s_camera_entry, 20>::get(long)
-//{
-//    mangled_ppc("?get@?$c_static_stack@Us_camera_entry@c_film_camera_list_data_component@@$0BE@@@QAAPAUs_camera_entry@c_film_camera_list_data_component@@J@Z");
-//};
-
-//public: bool c_static_stack<struct c_film_camera_list_data_component::s_camera_entry, 20>::valid(void) const
-//{
-//    mangled_ppc("?valid@?$c_static_stack@Us_camera_entry@c_film_camera_list_data_component@@$0BE@@@QBA_NXZ");
-//};
-
-//public: bool c_static_stack<struct c_film_camera_list_data_component::s_camera_entry, 20>::full(void) const
-//{
-//    mangled_ppc("?full@?$c_static_stack@Us_camera_entry@c_film_camera_list_data_component@@$0BE@@@QBA_NXZ");
-//};
-
-//class c_cui_component * cui_component_create<class c_film_camera_list_data_component>(void)
-//{
-//    mangled_ppc("??$cui_component_create@Vc_film_camera_list_data_component@@@@YAPAVc_cui_component@@XZ");
-//};
-
-//class c_cui_component * cui_component_clone<class c_film_camera_list_data_component>(class c_cui_component const *)
-//{
-//    mangled_ppc("??$cui_component_clone@Vc_film_camera_list_data_component@@@@YAPAVc_cui_component@@PBV0@@Z");
-//};
-
-//??$cui_get_scalar_property_by_return_value@Vc_film_camera_list_data_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?get_driving_controller_index@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_film_camera_list_data_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?get_driving_controller_index@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver> c_film_camera_list_data_component::get_driving_controller_index(void) const
-//{
-//    mangled_ppc("?get_driving_controller_index@c_film_camera_list_data_component@@QBA?AV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@XZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_film_camera_list_data_component, class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>, void & (c_film_camera_list_data_component::set_driving_controller_index::*)(class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_film_camera_list_data_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?set_driving_controller_index@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_film_camera_list_data_component::set_driving_controller_index(class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>)
-//{
-//    mangled_ppc("?set_driving_controller_index@c_film_camera_list_data_component@@QAAXV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_film_camera_list_data_component, long, long & (c_film_camera_list_data_component::get_item_count::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_film_camera_list_data_component@@J$1?get_item_count@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: long c_film_camera_list_data_component::get_item_count(void) const
-//{
-//    mangled_ppc("?get_item_count@c_film_camera_list_data_component@@QBAJXZ");
-//};
-
-//long cui_object_component_get_property_element_count<class c_film_camera_list_data_component, long & (c_film_camera_list_data_component::get_item_count::*)(void)>(void const *)
-//{
-//    mangled_ppc("??$cui_object_component_get_property_element_count@Vc_film_camera_list_data_component@@$1?get_item_count@1@QBAJXZ@@YAJPBX@Z");
-//};
-
-//bool cui_get_array_property_element_by_return_value<class c_film_camera_list_data_component, struct s_player_configuration const *, long & (c_film_camera_list_data_component::get_item_count::*)(void), struct s_player_configuration const *& (c_film_camera_list_data_component::get_player_configuration::*)(long)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_array_property_element_by_return_value@Vc_film_camera_list_data_component@@PBUs_player_configuration@@$1?get_item_count@1@QBAJXZ$1?get_player_configuration@1@QBAPBU2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: struct s_player_configuration const * c_film_camera_list_data_component::get_player_configuration(long) const
-//{
-//    mangled_ppc("?get_player_configuration@c_film_camera_list_data_component@@QBAPBUs_player_configuration@@J@Z");
-//};
-
-//bool cui_try_get_array_property_element_by_out_pointer<class c_film_camera_list_data_component, struct s_emblem_info, long & (c_film_camera_list_data_component::get_item_count::*)(void), bool & (c_film_camera_list_data_component::get_emblem_info::*)(long, struct s_emblem_info *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_array_property_element_by_out_pointer@Vc_film_camera_list_data_component@@Us_emblem_info@@$1?get_item_count@1@QBAJXZ$1?get_emblem_info@1@QBA_NJPAU2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_film_camera_list_data_component::get_emblem_info(long, struct s_emblem_info *) const
-//{
-//    mangled_ppc("?get_emblem_info@c_film_camera_list_data_component@@QBA_NJPAUs_emblem_info@@@Z");
-//};
-
-//bool cui_try_get_scalar_property_by_out_reference<class c_film_camera_list_data_component, long, bool & (c_film_camera_list_data_component::get_current_selection::*)(long &)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_try_get_scalar_property_by_out_reference@Vc_film_camera_list_data_component@@J$1?get_current_selection@1@QBA_NAAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_film_camera_list_data_component, bool, bool & (c_film_camera_list_data_component::player_configuration_valid::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_film_camera_list_data_component@@_N$1?player_configuration_valid@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_film_camera_list_data_component, wchar_t const *, wchar_t const *& (c_film_camera_list_data_component::get_display_name::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_film_camera_list_data_component@@PB_W$1?get_display_name@1@QBAPB_WXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: wchar_t const * c_film_camera_list_data_component::get_display_name(void) const
-//{
-//    mangled_ppc("?get_display_name@c_film_camera_list_data_component@@QBAPB_WXZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_film_camera_list_data_component, bool, bool & (c_film_camera_list_data_component::get_can_change_target::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_film_camera_list_data_component@@_N$1?get_can_change_target@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_film_camera_list_data_component::get_can_change_target(void) const
-//{
-//    mangled_ppc("?get_can_change_target@c_film_camera_list_data_component@@QBA_NXZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_film_camera_list_data_component, bool, bool & (c_film_camera_list_data_component::get_can_use_flying_camera::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_film_camera_list_data_component@@_N$1?get_can_use_flying_camera@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_film_camera_list_data_component::get_can_use_flying_camera(void) const
-//{
-//    mangled_ppc("?get_can_use_flying_camera@c_film_camera_list_data_component@@QBA_NXZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_film_camera_list_data_component, bool, bool & (c_film_camera_list_data_component::get_can_choose_spawn_location::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_film_camera_list_data_component@@_N$1?get_can_choose_spawn_location@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_film_camera_list_data_component::get_can_choose_spawn_location(void) const
-//{
-//    mangled_ppc("?get_can_choose_spawn_location@c_film_camera_list_data_component@@QBA_NXZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_film_camera_list_data_component, bool, bool & (c_film_camera_list_data_component::get_is_before_round_start::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_film_camera_list_data_component@@_N$1?get_is_before_round_start@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_film_camera_list_data_component::get_is_before_round_start(void) const
-//{
-//    mangled_ppc("?get_is_before_round_start@c_film_camera_list_data_component@@QBA_NXZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_film_camera_list_data_component, bool, bool & (c_film_camera_list_data_component::get_has_lives_remaining::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_film_camera_list_data_component@@_N$1?get_has_lives_remaining@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_film_camera_list_data_component::get_has_lives_remaining(void) const
-//{
-//    mangled_ppc("?get_has_lives_remaining@c_film_camera_list_data_component@@QBA_NXZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_film_camera_list_data_component, bool, bool & (c_film_camera_list_data_component::get_is_respawning_allowed::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_film_camera_list_data_component@@_N$1?get_is_respawning_allowed@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_film_camera_list_data_component::get_is_respawning_allowed(void) const
-//{
-//    mangled_ppc("?get_is_respawning_allowed@c_film_camera_list_data_component@@QBA_NXZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_film_camera_list_data_component, long, long & (c_film_camera_list_data_component::get_respawn_time::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_film_camera_list_data_component@@J$1?get_respawn_time@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: long c_film_camera_list_data_component::get_respawn_time(void) const
-//{
-//    mangled_ppc("?get_respawn_time@c_film_camera_list_data_component@@QBAJXZ");
-//};
-
-//??$cui_get_scalar_property_by_return_value@Vc_film_camera_list_data_component@@V?$c_enum@W4e_player_respawn_failure@@E$0A@$0P@Us_default_enum_string_resolver@@@@$1?get_safety_status@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_film_camera_list_data_component@@V?$c_enum@W4e_player_respawn_failure@@E$0A@$0P@Us_default_enum_string_resolver@@@@$1?get_safety_status@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_enum<enum e_player_respawn_failure, unsigned char, 0, 15, struct s_default_enum_string_resolver> c_film_camera_list_data_component::get_safety_status(void) const
-//{
-//    mangled_ppc("?get_safety_status@c_film_camera_list_data_component@@QBA?AV?$c_enum@W4e_player_respawn_failure@@E$0A@$0P@Us_default_enum_string_resolver@@@@XZ");
-//};
-
-//public: c_film_camera_list_data_component::c_film_camera_list_data_component(class c_film_camera_list_data_component const &)
-//{
-//    mangled_ppc("??0c_film_camera_list_data_component@@QAA@ABV0@@Z");
-//};
-
-//void cui_property_value_set<enum e_player_respawn_failure, unsigned char, 0, 15, struct s_default_enum_string_resolver>(struct s_cui_property_value *, class c_enum<enum e_player_respawn_failure, unsigned char, 0, 15, struct s_default_enum_string_resolver> const &)
-//{
-//    mangled_ppc("??$cui_property_value_set@W4e_player_respawn_failure@@E$0A@$0P@Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_player_respawn_failure@@E$0A@$0P@Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//void g_player_respawn_failure_enum_table::`dynamic atexit destructor'(void)
-//{
-//    mangled_ppc("??__Fg_player_respawn_failure_enum_table@@YAXXZ");
-//};
-
+        long target_object_index = director_get(controller->get_output_user_index())->get_camera()->get_target();
+        if (target_object_index != NONE &&
+            (m_safety_status == _player_respawn_failure_none || m_safety_status == _player_respawn_failure_waiting_on_respawn_timer))
+        {
+            if (((1 << object_get_type(target_object_index)) & 0x1003) == 0)
+            {
+                if (c_coop_spawning::target_is_near_enemy(player_index, target_object_index))
+                {
+                    m_safety_status = static_cast<e_player_respawn_failure>(k_player_respawn_failure_target_near_enemy);
+                }
+            }
+        }
+    }
+    else
+    {
+        m_can_change_target = true;
+        m_can_use_flying_camera = true;
+        m_can_choose_spawn_location = false;
+        m_is_before_round_start = false;
+        m_is_respawning_allowed = true;
+        m_has_lives_remaining = true;
+        m_respawn_time = 0;
+        m_safety_status = _player_respawn_failure_none;
+    }
+}

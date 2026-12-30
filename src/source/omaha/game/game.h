@@ -83,6 +83,8 @@ extern bool game_survival_allow_respawn(long player_index);
 extern bool game_options_valid(void);
 extern bool game_is_finished(void);
 extern struct s_game_performance_throttle_profile const * game_performance_throttle_profile_get(void);
+extern bool game_is_cooperative(void);
+extern bool game_coop_allow_respawn(void);
 
 /* ---------- globals */
 

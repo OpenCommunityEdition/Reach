@@ -41,6 +41,7 @@ public:
     static void set_lightmap_sample_constants(s_lightmap_sample const * sample, float scale, bool flag);
     static bool setup_object_lighting_for_pass(render_lighting const * lighting, float alpha, e_pass pass);
     static bool set_simple_directional_light(vector3d const * light_direction, rgb_color const * light_color);
+    static void setup_default_lighting(void);
 };
 
 /* ---------- prototypes */

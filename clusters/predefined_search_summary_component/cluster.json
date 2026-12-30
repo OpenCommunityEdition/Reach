@@ -1,0 +1,370 @@
+{
+  "cluster": "predefined_search_summary_component",
+  "description": "source/interfacelib/predefined_search_summary_component.cpp (51 functions, 7,944B .text)",
+  "tus": [
+    "src/source/interfacelib/predefined_search_summary_component.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/predefined_search_summary_component.h",
+    "src/source/omaha/interface/components/file_browser_pipe_component.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_predefined_search_summary_component",
+      "symbol": "??0c_predefined_search_summary_component@@QAA@XZ",
+      "rva": "0x84B4DC10",
+      "size_bytes": 232,
+      "tu_file": "src/source/interfacelib/predefined_search_summary_component.cpp"
+    },
+    {
+      "name": "merged_84B4DCF8",
+      "symbol": "merged_84B4DCF8",
+      "rva": "0x84B4DCF8",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/predefined_search_summary_component.cpp"
+    },
+    {
+      "name": "1c_predefined_search_summary_component",
+      "symbol": "??1c_predefined_search_summary_component@@UAA@XZ",
+      "rva": "0x84B4DD40",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/predefined_search_summary_component.cpp"
+    },
+    {
+      "name": "0c_predefined_search_summary_component",
+      "symbol": "??0c_predefined_search_summary_component@@QAA@ABV0@@Z",
+      "rva": "0x84B4DD68",
+      "size_bytes": 312,
+      "tu_file": "src/source/interfacelib/predefined_search_summary_component.cpp"
+    },
+    {
+      "name": "do_update@c_predefined_search_summary_component",
+      "symbol": "?do_update@c_predefined_search_summary_component@@MAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x84B4DEA0",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/predefined_search_summary_component.cpp"
+    },
+    {
+      "name": "initialize_internal@c_predefined_search_summary_component",
+      "symbol": "?initialize_internal@c_predefined_search_summary_component@@IAAXXZ",
+      "rva": "0x84B4DEE8",
+      "size_bytes": 520,
+      "tu_file": "src/source/interfacelib/predefined_search_summary_component.cpp"
+    },
+    {
+      "name": "update_internal@c_predefined_search_summary_component",
+      "symbol": "?update_internal@c_predefined_search_summary_component@@IAAXXZ",
+      "rva": "0x84B4E0F0",
+      "size_bytes": 296,
+      "tu_file": "src/source/interfacelib/predefined_search_summary_component.cpp"
+    },
+    {
+      "name": "update_user@c_predefined_search_summary_component",
+      "symbol": "?update_user@c_predefined_search_summary_component@@IAAXXZ",
+      "rva": "0x84B4E218",
+      "size_bytes": 8,
+      "tu_file": "src/source/interfacelib/predefined_search_summary_component.cpp"
+    },
+    {
+      "name": "update_enumeration@c_predefined_search_summary_component",
+      "symbol": "?update_enumeration@c_predefined_search_summary_component@@IAAXXZ",
+      "rva": "0x84B4E220",
+      "size_bytes": 1128,
+      "tu_file": "src/source/interfacelib/predefined_search_summary_component.cpp"
+    },
+    {
+      "name": "get_enumeration_state@c_predefined_search_summary_component",
+      "symbol": "?get_enumeration_state@c_predefined_search_summary_component@@UBA?AV?$c_enum@W4e_enumeration_state@c_file_manager_summary_component@@E$0A@$03Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B4E688",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/predefined_search_summary_component.cpp"
+    },
+    {
+      "name": "has_new_items@c_predefined_search_summary_component",
+      "symbol": "?has_new_items@c_predefined_search_summary_component@@UBA_NXZ",
+      "rva": "0x84B4E6C0",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/predefined_search_summary_component.cpp"
+    },
+    {
+      "name": "get_item_count@c_predefined_search_summary_component",
+      "symbol": "?get_item_count@c_predefined_search_summary_component@@UBAJW4e_content_item_category@@@Z",
+      "rva": "0x84B4E6F8",
+      "size_bytes": 184,
+      "tu_file": "src/source/interfacelib/predefined_search_summary_component.cpp"
+    },
+    {
+      "name": "get_search_query@c_predefined_search_summary_component",
+      "symbol": "?get_search_query@c_predefined_search_summary_component@@IBAPBUs_online_file_predefined_search_query@@XZ",
+      "rva": "0x84B4E7B0",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/predefined_search_summary_component.cpp"
+    },
+    {
+      "name": "get_search_summary_listing@c_predefined_search_summary_component",
+      "symbol": "?get_search_summary_listing@c_predefined_search_summary_component@@IBAPBUs_online_file_summary_listing_entry@@XZ",
+      "rva": "0x84B4E7E0",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/predefined_search_summary_component.cpp"
+    },
+    {
+      "name": "fetch_search_query@c_predefined_search_summary_component",
+      "symbol": "?fetch_search_query@c_predefined_search_summary_component@@IAA?AW4e_file_browser_result@@_KJPAPBUs_online_file_predefined_search_query@@@Z",
+      "rva": "0x84B4E810",
+      "size_bytes": 272,
+      "tu_file": "src/source/interfacelib/predefined_search_summary_component.cpp"
+    },
+    {
+      "name": "fetch_search_summary_listing@c_predefined_search_summary_component",
+      "symbol": "?fetch_search_summary_listing@c_predefined_search_summary_component@@IAA?AW4e_file_browser_result@@_KPBUs_online_file_predefined_search_query@@PAPBUs_online_file_summary_listing_entry@@@Z",
+      "rva": "0x84B4E920",
+      "size_bytes": 520,
+      "tu_file": "src/source/interfacelib/predefined_search_summary_component.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_predefined_search_summary_component",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_predefined_search_summary_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84B4EB28",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/predefined_search_summary_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_predefined_search_summary_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_predefined_search_summary_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?get_driving_controller_index@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B4EB38",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/predefined_search_summary_component.cpp"
+    },
+    {
+      "name": "get_driving_controller_index@c_predefined_search_summary_component",
+      "symbol": "?get_driving_controller_index@c_predefined_search_summary_component@@QBA?AV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B4EB88",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/predefined_search_summary_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_predefined_search_summary_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_predefined_search_summary_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?set_driving_controller_index@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B4EBC0",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/predefined_search_summary_component.cpp"
+    },
+    {
+      "name": "set_driving_controller_index@c_predefined_search_summary_component",
+      "symbol": "?set_driving_controller_index@c_predefined_search_summary_component@@QAAXV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84B4EC30",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/predefined_search_summary_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_predefined_search_summary_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_predefined_search_summary_component@@PAVc_screen_pipe_component@@$1?get_pipe_component@1@QBAPAV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B4EC68",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/predefined_search_summary_component.cpp"
+    },
+    {
+      "name": "get_pipe_component@c_predefined_search_summary_component",
+      "symbol": "?get_pipe_component@c_predefined_search_summary_component@@QBAPAVc_screen_pipe_component@@XZ",
+      "rva": "0x84B4ECB0",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/predefined_search_summary_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_predefined_search_summary_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_predefined_search_summary_component@@PAVc_screen_pipe_component@@$1?set_pipe_component@1@QAAXPAV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B4ECC0",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/predefined_search_summary_component.cpp"
+    },
+    {
+      "name": "set_pipe_component@c_predefined_search_summary_component",
+      "symbol": "?set_pipe_component@c_predefined_search_summary_component@@QAAXPAVc_screen_pipe_component@@@Z",
+      "rva": "0x84B4ED28",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/predefined_search_summary_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_predefined_search_summary_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_predefined_search_summary_component@@J$1?get_search_index@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B4ED60",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/predefined_search_summary_component.cpp"
+    },
+    {
+      "name": "get_search_index@c_predefined_search_summary_component",
+      "symbol": "?get_search_index@c_predefined_search_summary_component@@QBAJXZ",
+      "rva": "0x84B4EDA8",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/predefined_search_summary_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_predefined_search_summary_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_predefined_search_summary_component@@J$1?set_search_index@1@QAAXJ@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B4EDB8",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/predefined_search_summary_component.cpp"
+    },
+    {
+      "name": "set_search_index@c_predefined_search_summary_component",
+      "symbol": "?set_search_index@c_predefined_search_summary_component@@QAAXJ@Z",
+      "rva": "0x84B4EE20",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/predefined_search_summary_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_predefined_search_summary_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_predefined_search_summary_component@@_N$1?get_enabled@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B4EE38",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/predefined_search_summary_component.cpp"
+    },
+    {
+      "name": "get_enabled@c_predefined_search_summary_component",
+      "symbol": "?get_enabled@c_predefined_search_summary_component@@QBA_NXZ",
+      "rva": "0x84B4EE80",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/predefined_search_summary_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_predefined_search_summary_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_predefined_search_summary_component@@_N$1?set_enabled@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B4EE90",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/predefined_search_summary_component.cpp"
+    },
+    {
+      "name": "set_enabled@c_predefined_search_summary_component",
+      "symbol": "?set_enabled@c_predefined_search_summary_component@@QAAX_N@Z",
+      "rva": "0x84B4EEF8",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/predefined_search_summary_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_predefined_search_summary_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_predefined_search_summary_component@@_N$1?get_always_refresh@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B4EF10",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/predefined_search_summary_component.cpp"
+    },
+    {
+      "name": "get_always_refresh@c_predefined_search_summary_component",
+      "symbol": "?get_always_refresh@c_predefined_search_summary_component@@QBA_NXZ",
+      "rva": "0x84B4EF58",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/predefined_search_summary_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_predefined_search_summary_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_predefined_search_summary_component@@_N$1?set_always_refresh@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B4EF68",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/predefined_search_summary_component.cpp"
+    },
+    {
+      "name": "set_always_refresh@c_predefined_search_summary_component",
+      "symbol": "?set_always_refresh@c_predefined_search_summary_component@@QAAX_N@Z",
+      "rva": "0x84B4EFD0",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/predefined_search_summary_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_predefined_search_summary_component",
+      "symbol": "??$cui_component_create@Vc_predefined_search_summary_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84B4EFE8",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/predefined_search_summary_component.cpp"
+    },
+    {
+      "name": "$cui_component_clone@Vc_predefined_search_summary_component",
+      "symbol": "??$cui_component_clone@Vc_predefined_search_summary_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84B4F048",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/predefined_search_summary_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x850C84A8",
+      "size_bytes": 160,
+      "tu_file": "src/source/interfacelib/predefined_search_summary_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x850C8548",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/predefined_search_summary_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x850C8578",
+      "size_bytes": 480,
+      "tu_file": "src/source/interfacelib/predefined_search_summary_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x850C8758",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/predefined_search_summary_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x850C8770",
+      "size_bytes": 896,
+      "tu_file": "src/source/interfacelib/predefined_search_summary_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x850C8AF0",
+      "size_bytes": 304,
+      "tu_file": "src/source/interfacelib/predefined_search_summary_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x850C8C20",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/predefined_search_summary_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x850C8C38",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/predefined_search_summary_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x850C8CA8",
+      "size_bytes": 200,
+      "tu_file": "src/source/interfacelib/predefined_search_summary_component.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x850C8D70",
+      "size_bytes": 224,
+      "tu_file": "src/source/interfacelib/predefined_search_summary_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_component_description@Vc_predefined_search_summary_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_component_description@Vc_predefined_search_summary_component@@@@0Us_cui_component_description@@B@@YAXXZ",
+      "rva": "0x850C8E50",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/predefined_search_summary_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_predefined_search_summary_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_predefined_search_summary_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x850C8ED8",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/predefined_search_summary_component.cpp"
+    }
+  ]
+}

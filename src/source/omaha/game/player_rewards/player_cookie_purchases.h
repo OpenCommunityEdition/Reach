@@ -13,8 +13,19 @@
 enum e_purchase_category
 {
     _purchase_category_none = -1,
+    _purchase_category_helmet = 0,
+    _purchase_category_left_shoulder = 1,
+    _purchase_category_right_shoulder = 2,
+    _purchase_category_chest = 3,
+    _purchase_category_wrist = 4,
+    _purchase_category_utility = 5,
+    _purchase_category_visor = 6,
+    _purchase_category_knee_guards = 7,
+    _purchase_category_armor_effect = 8,
+    _purchase_category_elite_armor = 9,
     _purchase_category_foreground_emblem = 10,
     _purchase_category_background_emblem = 11,
+    _purchase_category_voice = 12,
     k_purchase_category_count = 13
 };
 
@@ -42,6 +53,14 @@ struct s_purchasable_family_handle
     s_purchasable_family_handle(void);
     void set_invalid(void);
     bool is_valid(void);
+};
+
+struct s_cookie_purchase_family_definition
+{
+    long display_name; // 0x0
+    long display_description; // 0x4
+    s_tag_reference display_bitmap; // 0x8
+    long sprite_index; // 0x18
 };
 
 /* ---------- prototypes */
@@ -73,6 +92,8 @@ extern long cookie_purchase_get_family_item_count(s_purchasable_family_handle fa
 extern s_purchasable_item_handle cookie_purchase_get_family_item_handle(s_purchasable_family_handle family_handle, long item_index);
 extern long cookie_purchase_item_get_absolute_index(s_purchasable_item_handle item_handle);
 extern long cookie_purchase_get_string_id_for_purchase_category(e_purchase_category category);
+extern s_cookie_purchase_family_definition const * cookie_purchase_family_get_definition(s_purchasable_family_handle family_handle);
+extern bool cookie_purchase_item_get_model_customization_selection(s_cookie_purchase_definition const * definition, long index, enum e_player_model_customization_area * out_area, long * out_selection_index);
 extern bool cookie_purchase_item_do_auto_buy(e_controller_index controller_index);
 extern bool cookie_purchase_item_test_new_items(
     e_controller_index controller_index,

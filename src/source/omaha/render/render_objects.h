@@ -68,6 +68,7 @@ public:
     static void render_albedo(c_flags<e_object_entry_point_flags, unsigned long, k_object_entry_point_flag_count> entry_points);
     static void render_z_prepass(c_flags<e_object_entry_point_flags, unsigned long, k_object_entry_point_flag_count> entry_points);
     static void render_lights(e_pass pass, c_flags<e_object_entry_point_flags, unsigned long, k_object_entry_point_flag_count> entry_points);
+    static void render_imposters(c_flags<e_object_entry_point_flags, unsigned long, k_object_entry_point_flag_count> entry_points, long render_mode);
 
 protected:
     static void setup_shared_state_for_mesh_part(

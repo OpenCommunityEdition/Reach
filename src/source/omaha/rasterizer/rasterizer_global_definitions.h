@@ -4,6 +4,7 @@
 
 /* ---------- headers */
 
+#include "core\corelib\cseries\cseries_asserts.h"
 #include "omaha\tag_files\tag_groups.h"
 
 /* ---------- constants */
@@ -60,6 +61,31 @@ public:
     }
 
     s_tag_reference const * get_default_texture_ref(long index) const;
+
+    enum e_material_texture
+    {
+        _material_texture_imposter_default = 0,
+    };
+
+    s_tag_reference const * get_material_texture_ref(e_material_texture index)
+    {
+        if (!(index >= 0 && index <= m_material_textures.count - 1) &&
+            !assert_handle(
+                "index >= 0 && index <= m_material_textures_refs.count-1",
+                "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\rasterizer\\rasterizer_global_definitions.h",
+                432))
+        {
+            if (assert_is_debugger_present())
+            {
+                __debugbreak();
+            }
+            else
+            {
+                assert_halt();
+            }
+        }
+        return (s_tag_reference const *)tag_block_get_element_with_size(&m_material_textures, index, sizeof(s_tag_reference));
+    }
 
     c_rasterizer_texture_ref const get_default_texture_rasterizer_texture_ref(long index) const;
     s_tag_reference const * get_default_performance_throttles_ref(void) const;

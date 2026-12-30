@@ -1,287 +1,337 @@
 /* ---------- headers */
 
+#include "foundation\baselib\datatypes\static_string.h"
 #include "omaha\interface\waypoint_profile_manager.h"
+#include "core\corelib\cseries\cseries_asserts.h"
+#include "core\corelib\cseries\cseries_events.h"
+#include "omaha\cseries\async_xoverlapped.h"
+#include "omaha\cseries\async_xoverlapped_memory.h"
+#include "omaha\interface\c_controller.h"
+#include "omaha\networking\session\network_session_parameter_types.h"
+
+#include <string.h>
+#include <xtl.h>
 
 /* ---------- constants */
 
+#undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface\\waypoint_profile_manager.cpp"
+
+enum
+{
+    k_waypoint_profile_setting_id = 0x63E83FFF,
+    k_waypoint_profile_title_id = 0x4D5308CE,
+    k_waypoint_profile_min_version = 0xCA0004
+};
+
+static unsigned long const k_waypoint_profile_setting_ids[1] =
+{
+    k_waypoint_profile_setting_id
+};
+
 /* ---------- definitions */
+
+struct s_waypoint_profile_header
+{
+    unsigned long version;
+    unsigned long flags;
+};
 
 /* ---------- prototypes */
 
+void waypoint_profile_manager_initialize_controller(
+    c_enum<e_controller_index, short, k_no_controller, k_any_controller> controller_index);
+void waypoint_profile_manager_update_read_task(void);
+
 /* ---------- globals */
+
+static s_waypoint_manager_globals waypoint_manager_globals;
 
 /* ---------- public code */
 
-/* ---------- private code */
+void waypoint_profile_manager_initialize(void)
+{
+    waypoint_manager_globals.read_task = new (
+        __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__,
+        158,
+        _overlapped_allocation_marker) c_waypoint_profile_read_overlapped_task(__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__, 158);
+    vassert_tag_debug_untracked_jul_11_2011(159, waypoint_manager_globals.read_task != NULL, "waypoint_manager_globals.read_task");
+    controller_change_notification_register(&waypoint_manager_globals.controller_monitor);
+    waypoint_manager_globals.initialized = true;
+}
 
-/* ---------- reverse engineering */
+c_waypoint_profile_read_overlapped_task::c_waypoint_profile_read_overlapped_task(char const * file, long line) :
+    c_overlapped_task(file, line)
+{
+}
 
-// public: static enum e_waypoint_manager_controller_flags const c_flags_no_init<enum e_waypoint_manager_controller_flags, unsigned char, 2, struct s_default_enum_string_resolver>::k_maximum_count; // "?k_maximum_count@?$c_flags_no_init@W4e_waypoint_manager_controller_flags@@E$01Us_default_enum_string_resolver@@@@2W4e_waypoint_manager_controller_flags@@B"
-// public: static long const s_static_array<struct s_waypoint_manager_internal_controller_data, 4>::k_element_count; // "?k_element_count@?$s_static_array@Us_waypoint_manager_internal_controller_data@@$03@@2JB"
-// struct s_waypoint_manager_globals waypoint_manager_globals; // "?waypoint_manager_globals@@3Us_waypoint_manager_globals@@A"
+char const * c_waypoint_profile_read_overlapped_task::get_context_string(void) const
+{
+    return "Waypoint XUserReadProfileSettings";
+}
 
-// void waypoint_profile_manager_initialize(void);
-// public: c_waypoint_profile_read_overlapped_task::c_waypoint_profile_read_overlapped_task(char const *, long);
-// public: virtual char const * c_waypoint_profile_read_overlapped_task::get_context_string(void) const;
-// public: virtual unsigned long c_waypoint_profile_read_overlapped_task::start(void *);
-// merged_849F4CA0;
-// public: virtual c_waypoint_profile_read_overlapped_task::~c_waypoint_profile_read_overlapped_task(void);
-// void waypoint_profile_manager_update(void);
-// void waypoint_profile_manager_dispose(void);
-// bool waypoint_profile_manager_get_controller_data(class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>, struct s_waypoint_controller_data *);
-// void waypoint_profile_manager_set_unlock_flag(enum e_controller_index, long, bool);
-// void waypoint_profile_manager_initialize_controller(class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>);
-// void waypoint_profile_manager_update_read_task(void);
-// public: void c_waypoint_profile_read_overlapped_task::initialize(enum e_controller_index, unsigned __int64);
-// public: enum e_controller_index c_waypoint_profile_read_overlapped_task::get_controller_index(void) const;
-// public: unsigned __int64 c_waypoint_profile_read_overlapped_task::get_controller_xuid(void) const;
-// public: unsigned char const * c_waypoint_profile_read_overlapped_task::get_results(void) const;
-// public: virtual bool c_waypoint_profile_controller_monitor::controller_should_be_monitored(enum e_controller_index, class c_flags<enum e_controller_monitor_flags, unsigned char, 3, struct s_default_enum_string_resolver>);
-// public: virtual void c_waypoint_profile_controller_monitor::handle_controller_sign_in(enum e_controller_index);
-// public: virtual void c_waypoint_profile_controller_monitor::handle_controller_sign_out(enum e_controller_index);
-// public: void c_flags_no_init<enum e_waypoint_profile_unlock_flags, unsigned short, 16, struct s_default_enum_string_resolver>::set(enum e_waypoint_profile_unlock_flags, bool);
-// public: void c_flags_no_init<enum e_waypoint_profile_unlock_flags, unsigned short, 16, struct s_default_enum_string_resolver>::set_unsafe(unsigned short);
-// public: class c_static_string<1024> c_flags_no_init<enum e_waypoint_profile_unlock_flags, unsigned short, 16, struct s_default_enum_string_resolver>::to_string(void) const;
-// public: bool c_flags_no_init<enum e_waypoint_manager_controller_flags, unsigned char, 2, struct s_default_enum_string_resolver>::test(enum e_waypoint_manager_controller_flags) const;
-// public: void c_flags_no_init<enum e_waypoint_manager_controller_flags, unsigned char, 2, struct s_default_enum_string_resolver>::set(enum e_waypoint_manager_controller_flags, bool);
-// void overlapped_track_delete<class c_waypoint_profile_read_overlapped_task>(class c_waypoint_profile_read_overlapped_task *);
-// public: struct s_waypoint_manager_internal_controller_data & s_static_array<struct s_waypoint_manager_internal_controller_data, 4>::operator[]<class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver> >(class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>);
-// public: struct s_waypoint_manager_internal_controller_data & s_static_array<struct s_waypoint_manager_internal_controller_data, 4>::operator[]<enum e_controller_index>(enum e_controller_index);
-// public: bool c_flags_no_init<enum e_waypoint_profile_unlock_flags, unsigned short, 16, struct s_default_enum_string_resolver>::test(enum e_waypoint_profile_unlock_flags) const;
-// public: static bool c_flags_no_init<enum e_waypoint_profile_unlock_flags, unsigned short, 16, struct s_default_enum_string_resolver>::valid_bit(enum e_waypoint_profile_unlock_flags);
-// public: bool c_flags_no_init<enum e_waypoint_profile_unlock_flags, unsigned short, 16, struct s_default_enum_string_resolver>::valid(void) const;
-// private: static unsigned short c_flags_no_init<enum e_waypoint_profile_unlock_flags, unsigned short, 16, struct s_default_enum_string_resolver>::flag_size_type(enum e_waypoint_profile_unlock_flags);
-// public: static bool c_flags_no_init<enum e_waypoint_manager_controller_flags, unsigned char, 2, struct s_default_enum_string_resolver>::valid_bit(enum e_waypoint_manager_controller_flags);
-// private: static unsigned char c_flags_no_init<enum e_waypoint_manager_controller_flags, unsigned char, 2, struct s_default_enum_string_resolver>::flag_size_type(enum e_waypoint_manager_controller_flags);
-// public: static bool s_static_array<struct s_waypoint_manager_internal_controller_data, 4>::valid<class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver> >(class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>);
-// public: static bool s_static_array<struct s_waypoint_manager_internal_controller_data, 4>::valid<enum e_controller_index>(enum e_controller_index);
-// public: s_waypoint_manager_globals::s_waypoint_manager_globals(void);
-// public: s_static_array<struct s_waypoint_manager_internal_controller_data, 4>::s_static_array<struct s_waypoint_manager_internal_controller_data, 4>(void);
-// public: c_waypoint_profile_controller_monitor::c_waypoint_profile_controller_monitor(void);
-// public: s_waypoint_manager_internal_controller_data::s_waypoint_manager_internal_controller_data(void);
-// public: c_flags<enum e_waypoint_manager_controller_flags, unsigned char, 2, struct s_default_enum_string_resolver>::c_flags<enum e_waypoint_manager_controller_flags, unsigned char, 2, struct s_default_enum_string_resolver>(void);
-// public: void c_flags_no_init<enum e_waypoint_manager_controller_flags, unsigned char, 2, struct s_default_enum_string_resolver>::clear(void);
-// public: bool c_flags_no_init<enum e_waypoint_manager_controller_flags, unsigned char, 2, struct s_default_enum_string_resolver>::is_clear(void) const;
-// private: static unsigned char c_flags_no_init<enum e_waypoint_manager_controller_flags, unsigned char, 2, struct s_default_enum_string_resolver>::make_mask_with_all_valid_bits_on_size_type(void);
-// private: static unsigned char c_flags_no_init<enum e_waypoint_manager_controller_flags, unsigned char, 2, struct s_default_enum_string_resolver>::make_N_bit_mask_size_type(enum e_waypoint_manager_controller_flags);
+unsigned long c_waypoint_profile_read_overlapped_task::start(void * platform_handle)
+{
+    unsigned long result;
+    {
+        unsigned long required_bytes = 0;
+        unsigned long hr = XUserReadProfileSettings(
+            k_waypoint_profile_title_id,
+            m_controller_index,
+            1,
+            k_waypoint_profile_setting_ids,
+            &required_bytes,
+            NULL,
+            NULL);
+        vassert_tag_debug_untracked_jul_11_2011(55, hr == ERROR_INSUFFICIENT_BUFFER, "hr==ERROR_INSUFFICIENT_BUFFER");
+        assert_tag_debug_untracked_jul_11_2011(56, required_bytes <= sizeof(m_result_buffer));
+    }
 
-//void waypoint_profile_manager_initialize(void)
-//{
-//    mangled_ppc("?waypoint_profile_manager_initialize@@YAXXZ");
-//};
+    result = controller_get(m_controller_index)->is_signed_in_to_machine()
+        ? XUserReadProfileSettings(
+            k_waypoint_profile_title_id,
+            m_controller_index,
+            1,
+            k_waypoint_profile_setting_ids,
+            &m_result_buffer_size,
+            reinterpret_cast<XUSER_READ_PROFILE_SETTING_RESULT *>(m_result_buffer),
+            static_cast<XOVERLAPPED *>(platform_handle))
+        : E_FAIL;
+    return result;
+}
 
-//public: c_waypoint_profile_read_overlapped_task::c_waypoint_profile_read_overlapped_task(char const *, long)
-//{
-//    mangled_ppc("??0c_waypoint_profile_read_overlapped_task@@QAA@PBDJ@Z");
-//};
+void waypoint_profile_manager_update(void)
+{
+    if (waypoint_manager_globals.initialized)
+    {
+        waypoint_profile_manager_update_read_task();
+    }
+}
 
-//public: virtual char const * c_waypoint_profile_read_overlapped_task::get_context_string(void) const
-//{
-//    mangled_ppc("?get_context_string@c_waypoint_profile_read_overlapped_task@@UBAPBDXZ");
-//};
+void waypoint_profile_manager_dispose(void)
+{
+    assert_tag_debug_untracked_jul_11_2011(183, waypoint_manager_globals.initialized);
+    overlapped_task_block_until_finished(waypoint_manager_globals.read_task);
+    waypoint_manager_globals.read_task->reset();
+    overlapped_track_delete(waypoint_manager_globals.read_task);
+    bool unregistration_success = controller_change_notification_unregister(&waypoint_manager_globals.controller_monitor);
+    assert_tag_debug_untracked_jul_11_2011(193, unregistration_success);
+    waypoint_manager_globals.initialized = false;
+}
 
-//public: virtual unsigned long c_waypoint_profile_read_overlapped_task::start(void *)
-//{
-//    mangled_ppc("?start@c_waypoint_profile_read_overlapped_task@@UAAKPAX@Z");
-//};
+bool waypoint_profile_manager_get_controller_data(
+    c_enum<e_controller_index, short, k_no_controller, k_any_controller> controller_index,
+    s_waypoint_controller_data * out_controller_data)
+{
+    bool result = false;
 
-//merged_849F4CA0
-//{
-//    mangled_ppc("merged_849F4CA0");
-//};
+    if (waypoint_manager_globals.initialized
+        && waypoint_manager_globals.controller_monitor.controller_being_monitored(controller_index))
+    {
+        s_waypoint_manager_internal_controller_data * controller_data = &waypoint_manager_globals.controllers[controller_index];
+        if (controller_data->flags.test(_waypoint_manager_controller_data_valid_bit))
+        {
+            *out_controller_data = controller_data->data;
+            result = true;
+        }
+    }
 
-//public: virtual c_waypoint_profile_read_overlapped_task::~c_waypoint_profile_read_overlapped_task(void)
-//{
-//    mangled_ppc("??1c_waypoint_profile_read_overlapped_task@@UAA@XZ");
-//};
+    return result;
+}
 
-//void waypoint_profile_manager_update(void)
-//{
-//    mangled_ppc("?waypoint_profile_manager_update@@YAXXZ");
-//};
+void waypoint_profile_manager_set_unlock_flag(e_controller_index controller_index, long flag_index, bool value)
+{
+    if (waypoint_manager_globals.initialized)
+    {
+        if (!waypoint_manager_globals.controller_monitor.controller_being_monitored(controller_index))
+        {
+            generate_event(_event_warning, "networking:waypoint: controller %d not signed in", controller_index);
+        }
+        else
+        {
+            s_waypoint_manager_internal_controller_data * controller_data = &waypoint_manager_globals.controllers[controller_index];
+            if (!controller_data->flags.test(_waypoint_manager_controller_data_valid_bit))
+            {
+                generate_event(_event_warning, "networking:waypoint: controller %d not valid", controller_index);
+            }
+            else if (flag_index < 0 || flag_index >= k_waypoint_profile_unlock_flags_count)
+            {
+                generate_event(_event_warning, "networking:waypoint: flag %d not valid", flag_index);
+            }
+            else
+            {
+                generate_event(
+                    _event_warning,
+                    "networking:waypoint: set flag %d for controller %d to %s",
+                    flag_index,
+                    controller_index,
+                    value ? "TRUE" : "FALSE");
+                controller_data->data.unlock_flags.set(static_cast<e_waypoint_profile_unlock_flags>(flag_index), value);
+            }
+        }
+    }
+}
 
-//void waypoint_profile_manager_dispose(void)
-//{
-//    mangled_ppc("?waypoint_profile_manager_dispose@@YAXXZ");
-//};
+void waypoint_profile_manager_initialize_controller(
+    c_enum<e_controller_index, short, k_no_controller, k_any_controller> controller_index)
+{
+    s_waypoint_manager_internal_controller_data * controller_data = &waypoint_manager_globals.controllers[controller_index];
+    memset(controller_data, 0, sizeof(s_waypoint_manager_internal_controller_data));
+}
 
-//bool waypoint_profile_manager_get_controller_data(class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>, struct s_waypoint_controller_data *)
-//{
-//    mangled_ppc("?waypoint_profile_manager_get_controller_data@@YA_NV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@PAUs_waypoint_controller_data@@@Z");
-//};
+void waypoint_profile_manager_update_read_task(void)
+{
+    e_overlapped_task_state task_state = waypoint_manager_globals.read_task->get_task_state();
+    if (task_state != _overlapped_task_state_none && !waypoint_manager_globals.read_task->busy())
+    {
+        e_controller_index controller_index = waypoint_manager_globals.read_task->get_controller_index();
+        unsigned __int64 controller_xuid = waypoint_manager_globals.read_task->get_controller_xuid();
+        if (!waypoint_manager_globals.controller_monitor.controller_being_monitored(controller_index))
+        {
+        }
+        else
+        {
+            if (waypoint_manager_globals.controller_monitor.controller_get_xuid(controller_index) != controller_xuid)
+            {
+                generate_event(
+                    _event_warning,
+                    "networking:waypoint: read complete, but with different controller xuid [cont %d]",
+                    controller_index);
+            }
+            else
+            {
+                s_waypoint_manager_internal_controller_data * controller_data = &waypoint_manager_globals.controllers[controller_index];
+                if (task_state != _overlapped_task_state_succeeded)
+                {
+                    generate_event(_event_message, "networking:waypoint: read failed for controler %d", controller_index);
+                }
+                else
+                {
+                    XUSER_READ_PROFILE_SETTING_RESULT const * results =
+                        reinterpret_cast<XUSER_READ_PROFILE_SETTING_RESULT const *>(waypoint_manager_globals.read_task->get_results());
+                    generate_event(
+                        _event_message,
+                        "networking:waypoint: read succeeded for controler %d [%d returned]",
+                        controller_index,
+                        results->dwSettingsLen);
+                    for (unsigned long setting_index = 0; setting_index < results->dwSettingsLen; setting_index++)
+                    {
+                        XUSER_PROFILE_SETTING const * setting = &results->pSettings[setting_index];
+                        if (setting->source == XSOURCE_TITLE
+                            && setting->data.type == XUSER_DATA_TYPE_BINARY
+                            && setting->dwSettingId == k_waypoint_profile_setting_id
+                            && setting->data.binary.pbData != NULL
+                            && setting->data.binary.cbData >= sizeof(s_waypoint_profile_header))
+                        {
+                            s_waypoint_profile_header const * header =
+                                reinterpret_cast<s_waypoint_profile_header const *>(setting->data.binary.pbData);
+                            if (header->version < k_waypoint_profile_min_version)
+                            {
+                                generate_event(
+                                    _event_message,
+                                    "networking:waypoint: found block for controller %d, but has invalid version %d",
+                                    controller_index,
+                                    header->version);
+                            }
+                            else
+                            {
+                                unsigned short raw_flags = static_cast<unsigned short>(header->flags);
+                                unsigned short flags = static_cast<unsigned short>(raw_flags >> 3);
+                                controller_data->data.unlock_flags.set_unsafe(flags);
+                                generate_event(
+                                    _event_message,
+                                    "networking:waypoint: read flags fopr controller %d [%s/%d]",
+                                    controller_index,
+                                    controller_data->data.unlock_flags.to_string().get_string(),
+                                    header->version);
+                            }
+                            break;
+                        }
+                    }
+                }
+                controller_data->flags.set(_waypoint_manager_controller_data_valid_bit, true);
+            }
+        }
+        waypoint_manager_globals.read_task->reset();
+    }
 
-//void waypoint_profile_manager_set_unlock_flag(enum e_controller_index, long, bool)
-//{
-//    mangled_ppc("?waypoint_profile_manager_set_unlock_flag@@YAXW4e_controller_index@@J_N@Z");
-//};
+    if (waypoint_manager_globals.read_task->get_task_state() == _overlapped_task_state_none)
+    {
+        for (e_controller_index controller_index = first_controller();
+            controller_index != k_no_controller;
+            controller_index = next_controller(controller_index))
+        {
+            if (waypoint_manager_globals.controller_monitor.controller_being_monitored(controller_index))
+            {
+                s_waypoint_manager_internal_controller_data * controller_data = &waypoint_manager_globals.controllers[controller_index];
+                if (controller_data->flags.test(_waypoint_manager_controller_data_pending_read_bit))
+                {
+                    assert_tag_debug_untracked_jul_11_2011(382, !controller_data->flags.test(_waypoint_manager_controller_data_valid_bit));
+                    waypoint_manager_globals.read_task->initialize(
+                        controller_index,
+                        waypoint_manager_globals.controller_monitor.controller_get_xuid(controller_index));
+                    if (overlapped_task_start_internal(
+                        waypoint_manager_globals.read_task,
+                        __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__,
+                        388))
+                    {
+                        generate_event(_event_message, "networking:waypoint: launched read task for controller %d", controller_index);
+                        controller_data->flags.set(_waypoint_manager_controller_data_pending_read_bit, false);
+                    }
+                    else
+                    {
+                        generate_event(_event_warning, "networking:waypoint: failed to launch read task for controller %d", controller_index);
+                        waypoint_manager_globals.read_task->reset();
+                    }
+                    break;
+                }
+            }
+        }
+    }
+}
 
-//void waypoint_profile_manager_initialize_controller(class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>)
-//{
-//    mangled_ppc("?waypoint_profile_manager_initialize_controller@@YAXV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@@Z");
-//};
+void c_waypoint_profile_read_overlapped_task::initialize(e_controller_index controller_index, unsigned __int64 controller_xuid)
+{
+    m_controller_index = controller_index;
+    m_controller_xuid = controller_xuid;
+    memset(m_result_buffer, 0, sizeof(m_result_buffer[0]));
+    m_result_buffer_size = sizeof(m_result_buffer);
+}
 
-//void waypoint_profile_manager_update_read_task(void)
-//{
-//    mangled_ppc("?waypoint_profile_manager_update_read_task@@YAXXZ");
-//};
+e_controller_index c_waypoint_profile_read_overlapped_task::get_controller_index(void) const
+{
+    return m_controller_index;
+}
 
-//public: void c_waypoint_profile_read_overlapped_task::initialize(enum e_controller_index, unsigned __int64)
-//{
-//    mangled_ppc("?initialize@c_waypoint_profile_read_overlapped_task@@QAAXW4e_controller_index@@_K@Z");
-//};
+unsigned __int64 c_waypoint_profile_read_overlapped_task::get_controller_xuid(void) const
+{
+    return m_controller_xuid;
+}
 
-//public: enum e_controller_index c_waypoint_profile_read_overlapped_task::get_controller_index(void) const
-//{
-//    mangled_ppc("?get_controller_index@c_waypoint_profile_read_overlapped_task@@QBA?AW4e_controller_index@@XZ");
-//};
+unsigned char const * c_waypoint_profile_read_overlapped_task::get_results(void) const
+{
+    return m_result_buffer;
+}
 
-//public: unsigned __int64 c_waypoint_profile_read_overlapped_task::get_controller_xuid(void) const
-//{
-//    mangled_ppc("?get_controller_xuid@c_waypoint_profile_read_overlapped_task@@QBA_KXZ");
-//};
+bool c_waypoint_profile_controller_monitor::controller_should_be_monitored(
+    e_controller_index controller_index,
+    c_flags<e_controller_monitor_flags, unsigned char, k_controller_monitor_flags_count> flags)
+{
+    bool result = false;
+    result = flags.test(_controller_monitor_flag_1_bit) && !flags.test(_controller_monitor_guest_bit);
+    return result;
+}
 
-//public: unsigned char const * c_waypoint_profile_read_overlapped_task::get_results(void) const
-//{
-//    mangled_ppc("?get_results@c_waypoint_profile_read_overlapped_task@@QBAPBEXZ");
-//};
+void c_waypoint_profile_controller_monitor::handle_controller_sign_in(e_controller_index controller_index)
+{
+    s_waypoint_manager_internal_controller_data * controller_data = &waypoint_manager_globals.controllers[controller_index];
+    generate_event(_event_message, "networking:waypoint: controller %d being tracked for waypoint", controller_index);
+    waypoint_profile_manager_initialize_controller(controller_index);
+    controller_data->flags.set(_waypoint_manager_controller_data_pending_read_bit, true);
+}
 
-//public: virtual bool c_waypoint_profile_controller_monitor::controller_should_be_monitored(enum e_controller_index, class c_flags<enum e_controller_monitor_flags, unsigned char, 3, struct s_default_enum_string_resolver>)
-//{
-//    mangled_ppc("?controller_should_be_monitored@c_waypoint_profile_controller_monitor@@UAA_NW4e_controller_index@@V?$c_flags@W4e_controller_monitor_flags@@E$02Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//public: virtual void c_waypoint_profile_controller_monitor::handle_controller_sign_in(enum e_controller_index)
-//{
-//    mangled_ppc("?handle_controller_sign_in@c_waypoint_profile_controller_monitor@@UAAXW4e_controller_index@@@Z");
-//};
-
-//public: virtual void c_waypoint_profile_controller_monitor::handle_controller_sign_out(enum e_controller_index)
-//{
-//    mangled_ppc("?handle_controller_sign_out@c_waypoint_profile_controller_monitor@@UAAXW4e_controller_index@@@Z");
-//};
-
-//public: void c_flags_no_init<enum e_waypoint_profile_unlock_flags, unsigned short, 16, struct s_default_enum_string_resolver>::set(enum e_waypoint_profile_unlock_flags, bool)
-//{
-//    mangled_ppc("?set@?$c_flags_no_init@W4e_waypoint_profile_unlock_flags@@G$0BA@Us_default_enum_string_resolver@@@@QAAXW4e_waypoint_profile_unlock_flags@@_N@Z");
-//};
-
-//public: void c_flags_no_init<enum e_waypoint_profile_unlock_flags, unsigned short, 16, struct s_default_enum_string_resolver>::set_unsafe(unsigned short)
-//{
-//    mangled_ppc("?set_unsafe@?$c_flags_no_init@W4e_waypoint_profile_unlock_flags@@G$0BA@Us_default_enum_string_resolver@@@@QAAXG@Z");
-//};
-
-//public: class c_static_string<1024> c_flags_no_init<enum e_waypoint_profile_unlock_flags, unsigned short, 16, struct s_default_enum_string_resolver>::to_string(void) const
-//{
-//    mangled_ppc("?to_string@?$c_flags_no_init@W4e_waypoint_profile_unlock_flags@@G$0BA@Us_default_enum_string_resolver@@@@QBA?AV?$c_static_string@$0EAA@@@XZ");
-//};
-
-//public: bool c_flags_no_init<enum e_waypoint_manager_controller_flags, unsigned char, 2, struct s_default_enum_string_resolver>::test(enum e_waypoint_manager_controller_flags) const
-//{
-//    mangled_ppc("?test@?$c_flags_no_init@W4e_waypoint_manager_controller_flags@@E$01Us_default_enum_string_resolver@@@@QBA_NW4e_waypoint_manager_controller_flags@@@Z");
-//};
-
-//public: void c_flags_no_init<enum e_waypoint_manager_controller_flags, unsigned char, 2, struct s_default_enum_string_resolver>::set(enum e_waypoint_manager_controller_flags, bool)
-//{
-//    mangled_ppc("?set@?$c_flags_no_init@W4e_waypoint_manager_controller_flags@@E$01Us_default_enum_string_resolver@@@@QAAXW4e_waypoint_manager_controller_flags@@_N@Z");
-//};
-
-//void overlapped_track_delete<class c_waypoint_profile_read_overlapped_task>(class c_waypoint_profile_read_overlapped_task *)
-//{
-//    mangled_ppc("??$overlapped_track_delete@Vc_waypoint_profile_read_overlapped_task@@@@YAXPAVc_waypoint_profile_read_overlapped_task@@@Z");
-//};
-
-//public: struct s_waypoint_manager_internal_controller_data & s_static_array<struct s_waypoint_manager_internal_controller_data, 4>::operator[]<class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver> >(class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>)
-//{
-//    mangled_ppc("??$?AV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@@?$s_static_array@Us_waypoint_manager_internal_controller_data@@$03@@QAAAAUs_waypoint_manager_internal_controller_data@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//public: struct s_waypoint_manager_internal_controller_data & s_static_array<struct s_waypoint_manager_internal_controller_data, 4>::operator[]<enum e_controller_index>(enum e_controller_index)
-//{
-//    mangled_ppc("??$?AW4e_controller_index@@@?$s_static_array@Us_waypoint_manager_internal_controller_data@@$03@@QAAAAUs_waypoint_manager_internal_controller_data@@W4e_controller_index@@@Z");
-//};
-
-//public: bool c_flags_no_init<enum e_waypoint_profile_unlock_flags, unsigned short, 16, struct s_default_enum_string_resolver>::test(enum e_waypoint_profile_unlock_flags) const
-//{
-//    mangled_ppc("?test@?$c_flags_no_init@W4e_waypoint_profile_unlock_flags@@G$0BA@Us_default_enum_string_resolver@@@@QBA_NW4e_waypoint_profile_unlock_flags@@@Z");
-//};
-
-//public: static bool c_flags_no_init<enum e_waypoint_profile_unlock_flags, unsigned short, 16, struct s_default_enum_string_resolver>::valid_bit(enum e_waypoint_profile_unlock_flags)
-//{
-//    mangled_ppc("?valid_bit@?$c_flags_no_init@W4e_waypoint_profile_unlock_flags@@G$0BA@Us_default_enum_string_resolver@@@@SA_NW4e_waypoint_profile_unlock_flags@@@Z");
-//};
-
-//public: bool c_flags_no_init<enum e_waypoint_profile_unlock_flags, unsigned short, 16, struct s_default_enum_string_resolver>::valid(void) const
-//{
-//    mangled_ppc("?valid@?$c_flags_no_init@W4e_waypoint_profile_unlock_flags@@G$0BA@Us_default_enum_string_resolver@@@@QBA_NXZ");
-//};
-
-//private: static unsigned short c_flags_no_init<enum e_waypoint_profile_unlock_flags, unsigned short, 16, struct s_default_enum_string_resolver>::flag_size_type(enum e_waypoint_profile_unlock_flags)
-//{
-//    mangled_ppc("?flag_size_type@?$c_flags_no_init@W4e_waypoint_profile_unlock_flags@@G$0BA@Us_default_enum_string_resolver@@@@CAGW4e_waypoint_profile_unlock_flags@@@Z");
-//};
-
-//public: static bool c_flags_no_init<enum e_waypoint_manager_controller_flags, unsigned char, 2, struct s_default_enum_string_resolver>::valid_bit(enum e_waypoint_manager_controller_flags)
-//{
-//    mangled_ppc("?valid_bit@?$c_flags_no_init@W4e_waypoint_manager_controller_flags@@E$01Us_default_enum_string_resolver@@@@SA_NW4e_waypoint_manager_controller_flags@@@Z");
-//};
-
-//private: static unsigned char c_flags_no_init<enum e_waypoint_manager_controller_flags, unsigned char, 2, struct s_default_enum_string_resolver>::flag_size_type(enum e_waypoint_manager_controller_flags)
-//{
-//    mangled_ppc("?flag_size_type@?$c_flags_no_init@W4e_waypoint_manager_controller_flags@@E$01Us_default_enum_string_resolver@@@@CAEW4e_waypoint_manager_controller_flags@@@Z");
-//};
-
-//public: static bool s_static_array<struct s_waypoint_manager_internal_controller_data, 4>::valid<class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver> >(class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>)
-//{
-//    mangled_ppc("??$valid@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@@?$s_static_array@Us_waypoint_manager_internal_controller_data@@$03@@SA_NV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//public: static bool s_static_array<struct s_waypoint_manager_internal_controller_data, 4>::valid<enum e_controller_index>(enum e_controller_index)
-//{
-//    mangled_ppc("??$valid@W4e_controller_index@@@?$s_static_array@Us_waypoint_manager_internal_controller_data@@$03@@SA_NW4e_controller_index@@@Z");
-//};
-
-//public: s_waypoint_manager_globals::s_waypoint_manager_globals(void)
-//{
-//    mangled_ppc("??0s_waypoint_manager_globals@@QAA@XZ");
-//};
-
-//public: s_static_array<struct s_waypoint_manager_internal_controller_data, 4>::s_static_array<struct s_waypoint_manager_internal_controller_data, 4>(void)
-//{
-//    mangled_ppc("??0?$s_static_array@Us_waypoint_manager_internal_controller_data@@$03@@QAA@XZ");
-//};
-
-//public: c_waypoint_profile_controller_monitor::c_waypoint_profile_controller_monitor(void)
-//{
-//    mangled_ppc("??0c_waypoint_profile_controller_monitor@@QAA@XZ");
-//};
-
-//public: s_waypoint_manager_internal_controller_data::s_waypoint_manager_internal_controller_data(void)
-//{
-//    mangled_ppc("??0s_waypoint_manager_internal_controller_data@@QAA@XZ");
-//};
-
-//public: c_flags<enum e_waypoint_manager_controller_flags, unsigned char, 2, struct s_default_enum_string_resolver>::c_flags<enum e_waypoint_manager_controller_flags, unsigned char, 2, struct s_default_enum_string_resolver>(void)
-//{
-//    mangled_ppc("??0?$c_flags@W4e_waypoint_manager_controller_flags@@E$01Us_default_enum_string_resolver@@@@QAA@XZ");
-//};
-
-//public: void c_flags_no_init<enum e_waypoint_manager_controller_flags, unsigned char, 2, struct s_default_enum_string_resolver>::clear(void)
-//{
-//    mangled_ppc("?clear@?$c_flags_no_init@W4e_waypoint_manager_controller_flags@@E$01Us_default_enum_string_resolver@@@@QAAXXZ");
-//};
-
-//public: bool c_flags_no_init<enum e_waypoint_manager_controller_flags, unsigned char, 2, struct s_default_enum_string_resolver>::is_clear(void) const
-//{
-//    mangled_ppc("?is_clear@?$c_flags_no_init@W4e_waypoint_manager_controller_flags@@E$01Us_default_enum_string_resolver@@@@QBA_NXZ");
-//};
-
-//private: static unsigned char c_flags_no_init<enum e_waypoint_manager_controller_flags, unsigned char, 2, struct s_default_enum_string_resolver>::make_mask_with_all_valid_bits_on_size_type(void)
-//{
-//    mangled_ppc("?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@W4e_waypoint_manager_controller_flags@@E$01Us_default_enum_string_resolver@@@@CAEXZ");
-//};
-
-//private: static unsigned char c_flags_no_init<enum e_waypoint_manager_controller_flags, unsigned char, 2, struct s_default_enum_string_resolver>::make_N_bit_mask_size_type(enum e_waypoint_manager_controller_flags)
-//{
-//    mangled_ppc("?make_N_bit_mask_size_type@?$c_flags_no_init@W4e_waypoint_manager_controller_flags@@E$01Us_default_enum_string_resolver@@@@CAEW4e_waypoint_manager_controller_flags@@@Z");
-//};
-
+void c_waypoint_profile_controller_monitor::handle_controller_sign_out(e_controller_index controller_index)
+{
+    generate_event(_event_message, "networking:waypoint: controller %d no longer being tracked for waypoint", controller_index);
+    waypoint_profile_manager_initialize_controller(controller_index);
+}

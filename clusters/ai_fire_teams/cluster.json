@@ -1,0 +1,334 @@
+{
+  "cluster": "ai_fire_teams",
+  "description": "source/omaha/ai/ai_fire_teams.cpp (46 functions, 6,544B .text)",
+  "tus": [
+    "src/source/omaha/ai/ai_fire_teams.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/units/vehicles.h"
+  ],
+  "functions": [
+    {
+      "name": "__tls_set_g_ai_directive_data_allocator",
+      "symbol": "?__tls_set_g_ai_directive_data_allocator@@YAXPAX@Z",
+      "rva": "0x83908480",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/ai/ai_fire_teams.cpp"
+    },
+    {
+      "name": "ai_fire_teams_initialize",
+      "symbol": "?ai_fire_teams_initialize@@YAXXZ",
+      "rva": "0x839084B8",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/ai/ai_fire_teams.cpp"
+    },
+    {
+      "name": "ai_fire_teams_dispose",
+      "symbol": "?ai_fire_teams_dispose@@YAXXZ",
+      "rva": "0x83908560",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/ai/ai_fire_teams.cpp"
+    },
+    {
+      "name": "ai_fire_teams_initialize_for_new_map",
+      "symbol": "?ai_fire_teams_initialize_for_new_map@@YAXXZ",
+      "rva": "0x83908568",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/ai/ai_fire_teams.cpp"
+    },
+    {
+      "name": "ai_fire_teams_dispose_from_old_map",
+      "symbol": "?ai_fire_teams_dispose_from_old_map@@YAXXZ",
+      "rva": "0x83908598",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/ai/ai_fire_teams.cpp"
+    },
+    {
+      "name": "ai_directive_new",
+      "symbol": "?ai_directive_new@@YAJXZ",
+      "rva": "0x839085C8",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/ai/ai_fire_teams.cpp"
+    },
+    {
+      "name": "ai_directive_delete",
+      "symbol": "?ai_directive_delete@@YAXJ@Z",
+      "rva": "0x83908628",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/ai/ai_fire_teams.cpp"
+    },
+    {
+      "name": "ai_directive_setup",
+      "symbol": "?ai_directive_setup@@YAXJJW4e_directive_types@@J@Z",
+      "rva": "0x839086C0",
+      "size_bytes": 560,
+      "tu_file": "src/source/omaha/ai/ai_fire_teams.cpp"
+    },
+    {
+      "name": "ai_directive_data_match",
+      "symbol": "?ai_directive_data_match@@YA_NJPBUfire_team_directive_data@@@Z",
+      "rva": "0x839088F0",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/ai/ai_fire_teams.cpp"
+    },
+    {
+      "name": "ai_directive_is_finished",
+      "symbol": "?ai_directive_is_finished@@YA_NJ@Z",
+      "rva": "0x839089D0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/ai/ai_fire_teams.cpp"
+    },
+    {
+      "name": "ai_directive_evaluate",
+      "symbol": "?ai_directive_evaluate@@YAXJPBUfire_team_directive_data@@@Z",
+      "rva": "0x83908A58",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/ai/ai_fire_teams.cpp"
+    },
+    {
+      "name": "ai_directive_activate",
+      "symbol": "?ai_directive_activate@@YAXJ@Z",
+      "rva": "0x83908B08",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/ai/ai_fire_teams.cpp"
+    },
+    {
+      "name": "ai_directive_deactivate",
+      "symbol": "?ai_directive_deactivate@@YAXJJ@Z",
+      "rva": "0x83908BB0",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/ai/ai_fire_teams.cpp"
+    },
+    {
+      "name": "ai_directive_handle_deleted_actor",
+      "symbol": "?ai_directive_handle_deleted_actor@@YAXJJ@Z",
+      "rva": "0x83908C60",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/ai/ai_fire_teams.cpp"
+    },
+    {
+      "name": "ai_directive_handle_deleted_object",
+      "symbol": "?ai_directive_handle_deleted_object@@YAXJJ@Z",
+      "rva": "0x83908C90",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/ai/ai_fire_teams.cpp"
+    },
+    {
+      "name": "ai_directive_clear",
+      "symbol": "?ai_directive_clear@@YAXJ@Z",
+      "rva": "0x83908CC0",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/ai/ai_fire_teams.cpp"
+    },
+    {
+      "name": "0ai_directive_score",
+      "symbol": "??0ai_directive_score@@QAA@XZ",
+      "rva": "0x83908D48",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/ai/ai_fire_teams.cpp"
+    },
+    {
+      "name": "ai_directive_has_been_scored",
+      "symbol": "?ai_directive_has_been_scored@@YA_NJ@Z",
+      "rva": "0x83908D70",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/ai/ai_fire_teams.cpp"
+    },
+    {
+      "name": "ai_directive_scoring_begin",
+      "symbol": "?ai_directive_scoring_begin@@YAXJ@Z",
+      "rva": "0x83908E58",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/ai/ai_fire_teams.cpp"
+    },
+    {
+      "name": "ai_directive_scoring_end",
+      "symbol": "?ai_directive_scoring_end@@YAXJ@Z",
+      "rva": "0x83908F18",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/ai/ai_fire_teams.cpp"
+    },
+    {
+      "name": "ai_directive_score_sort_callback",
+      "symbol": "?ai_directive_score_sort_callback@@YA_NPBX00@Z",
+      "rva": "0x83908FA0",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/ai/ai_fire_teams.cpp"
+    },
+    {
+      "name": "ai_directive_score_actor",
+      "symbol": "?ai_directive_score_actor@@YAXJJM@Z",
+      "rva": "0x83909010",
+      "size_bytes": 416,
+      "tu_file": "src/source/omaha/ai/ai_fire_teams.cpp"
+    },
+    {
+      "name": "ai_directive_get_next_scored_actor",
+      "symbol": "?ai_directive_get_next_scored_actor@@YAJJ@Z",
+      "rva": "0x839091B0",
+      "size_bytes": 576,
+      "tu_file": "src/source/omaha/ai/ai_fire_teams.cpp"
+    },
+    {
+      "name": "ai_fire_team_debug_render",
+      "symbol": "?ai_fire_team_debug_render@@YAXJ@Z",
+      "rva": "0x839093F0",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/ai/ai_fire_teams.cpp"
+    },
+    {
+      "name": "ai_directive_debug_render",
+      "symbol": "?ai_directive_debug_render@@YAXJ@Z",
+      "rva": "0x83909470",
+      "size_bytes": 512,
+      "tu_file": "src/source/omaha/ai/ai_fire_teams.cpp"
+    },
+    {
+      "name": "ai_directive_datum_available_to_current_thread",
+      "symbol": "?ai_directive_datum_available_to_current_thread@@YA_NXZ",
+      "rva": "0x83909670",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/ai/ai_fire_teams.cpp"
+    },
+    {
+      "name": "0?$c_enum@W4e_ai_directive_types",
+      "symbol": "??0?$c_enum@W4e_ai_directive_types@@G$0A@$05Us_default_enum_string_resolver@@@@QAA@W4e_ai_directive_types@@@Z",
+      "rva": "0x83909690",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/ai/ai_fire_teams.cpp"
+    },
+    {
+      "name": "B?$c_enum_no_init@W4e_ai_directive_types",
+      "symbol": "??B?$c_enum_no_init@W4e_ai_directive_types@@G$0A@$05Us_default_enum_string_resolver@@@@QBA?AW4e_ai_directive_types@@XZ",
+      "rva": "0x839096B0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/ai/ai_fire_teams.cpp"
+    },
+    {
+      "name": "set_all@?$s_static_array@Uai_directive_score",
+      "symbol": "?set_all@?$s_static_array@Uai_directive_score@@$0BA@@@QAAXABUai_directive_score@@@Z",
+      "rva": "0x839096C0",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/ai/ai_fire_teams.cpp"
+    },
+    {
+      "name": "sort@?$s_static_array@Uai_directive_score",
+      "symbol": "?sort@?$s_static_array@Uai_directive_score@@$0BA@@@QAAXQ6A_NPBX00@Z0@Z",
+      "rva": "0x83909710",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/ai/ai_fire_teams.cpp"
+    },
+    {
+      "name": "$?AH@?$s_static_array@Uai_directive_score",
+      "symbol": "??$?AH@?$s_static_array@Uai_directive_score@@$0BA@@@QAAAAUai_directive_score@@H@Z",
+      "rva": "0x83909750",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/ai/ai_fire_teams.cpp"
+    },
+    {
+      "name": "$ai_directive_get_data@Uai_directive_vehicle",
+      "symbol": "??$ai_directive_get_data@Uai_directive_vehicle@@@@YAPAUai_directive_vehicle@@PAUai_directive_datum@@@Z",
+      "rva": "0x839097D8",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/ai/ai_fire_teams.cpp"
+    },
+    {
+      "name": "$valid@H@?$s_static_array@Uai_directive_score",
+      "symbol": "??$valid@H@?$s_static_array@Uai_directive_score@@$0BA@@@SA_NH@Z",
+      "rva": "0x83909850",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/ai/ai_fire_teams.cpp"
+    },
+    {
+      "name": "0?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_ai_directive_data_allocator",
+      "symbol": "??0?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_ai_directive_data_allocator@@YAXPAX@Z@@QAA@XZ",
+      "rva": "0x83909890",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/ai/ai_fire_teams.cpp"
+    },
+    {
+      "name": "allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_ai_directive_data_allocator",
+      "symbol": "?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_ai_directive_data_allocator@@YAXPAX@Z@@UAAPAXIPBDJ000@Z",
+      "rva": "0x839098E8",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/ai/ai_fire_teams.cpp"
+    },
+    {
+      "name": "deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_ai_directive_data_allocator",
+      "symbol": "?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_ai_directive_data_allocator@@YAXPAX@Z@@UAAXPAXPBDJ@Z",
+      "rva": "0x83909938",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/ai/ai_fire_teams.cpp"
+    },
+    {
+      "name": "reserve_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_ai_directive_data_allocator",
+      "symbol": "?reserve_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_ai_directive_data_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z",
+      "rva": "0x83909970",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/ai/ai_fire_teams.cpp"
+    },
+    {
+      "name": "free_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_ai_directive_data_allocator",
+      "symbol": "?free_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_ai_directive_data_allocator@@YAXPAX@Z@@QAAXXZ",
+      "rva": "0x83909A40",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/ai/ai_fire_teams.cpp"
+    },
+    {
+      "name": "valid@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_ai_directive_data_allocator",
+      "symbol": "?valid@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_ai_directive_data_allocator@@YAXPAX@Z@@QBA_NXZ",
+      "rva": "0x83909B28",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/ai/ai_fire_teams.cpp"
+    },
+    {
+      "name": "1?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_ai_directive_data_allocator",
+      "symbol": "??1?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_ai_directive_data_allocator@@YAXPAX@Z@@QAA@XZ",
+      "rva": "0x83909BB0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/ai/ai_fire_teams.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x85007C08",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/ai/ai_fire_teams.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x85007C38",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/ai/ai_fire_teams.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x85007C68",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/ai/ai_fire_teams.cpp"
+    },
+    {
+      "name": "__Ek_vehicle_suspension_inverse_ray_test_overcast_factor",
+      "symbol": "??__Ek_vehicle_suspension_inverse_ray_test_overcast_factor@@YAXXZ",
+      "rva": "0x85007DD0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/ai/ai_fire_teams.cpp"
+    },
+    {
+      "name": "__Eg_ai_directive_data_allocator",
+      "symbol": "??__Eg_ai_directive_data_allocator@@YAXXZ",
+      "rva": "0x85007DF0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/ai/ai_fire_teams.cpp"
+    },
+    {
+      "name": "__Fg_ai_directive_data_allocator",
+      "symbol": "??__Fg_ai_directive_data_allocator@@YAXXZ",
+      "rva": "0x85180EC0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/ai/ai_fire_teams.cpp"
+    }
+  ]
+}

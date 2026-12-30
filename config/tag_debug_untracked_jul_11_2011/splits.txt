@@ -343,7 +343,7 @@ source/omaha/rasterizer/rasterizer_resource_definitions.cpp:
 	.pdata      start:0x82526488 end:0x82526530
 	.text       start:0x82690660 end:0x82692AA8
 	.data       start:0x851F9940 end:0x852017E8
-	.data       start:0x85464318 end:0x85464AEC rename:.bss
+	.data       start:0x85464318 end:0x85464AE8 rename:.bss
 
 source/omaha/render/screen_postprocess_xenon.cpp:
 	.rdata      start:0x8200AD0C end:0x8200B078
@@ -352,7 +352,7 @@ source/omaha/render/screen_postprocess_xenon.cpp:
 	.text       start:0x82692AA8 end:0x82697480
 	.text       start:0x84E898B8 end:0x84E898F0 rename:.text$yc
 	.data       start:0x852017E8 end:0x85201824
-	.data       start:0x85464AEC end:0x85464B24 rename:.bss
+	.data       start:0x85464AE8 end:0x85464B24 rename:.bss
 
 source/omaha/rasterizer/rasterizer_text.cpp:
 	.rdata      start:0x8200B078 end:0x8200C278
@@ -1010,14 +1010,14 @@ source/omaha/sky_atm/planar_fog.cpp:
 	.text       start:0x82787948 end:0x8278B620
 	.text       start:0x84E922C0 end:0x84E92660 rename:.text$yc
 	.data       start:0x85212E94 end:0x85213CE4
-	.data       start:0x85523360 end:0x85526C6C rename:.bss
+	.data       start:0x85523360 end:0x85526C68 rename:.bss
 
 source/omaha/render/imposters/render_imposter.cpp:
 	.rdata      start:0x82028ED0 end:0x82028FE4
 	.pdata      start:0x8252C740 end:0x8252C7D0
 	.text       start:0x8278B620 end:0x8278D398
 	.data       start:0x85213CE4 end:0x85213CE8
-	.data       start:0x85526C6C end:0x85526D10 rename:.bss
+	.data       start:0x85526C68 end:0x85526D10 rename:.bss
 
 source/graphicslib/rain_particles.cpp:
 	.rdata      start:0x82028FE4 end:0x8202914C
@@ -3620,7 +3620,7 @@ source/omaha/motor/creature_flying_motor_program.cpp:
 	.pdata      start:0x82615E98 end:0x82615EA0
 	.text       start:0x82CFAF80 end:0x82CFB6E8
 	.text       start:0x84F3BA58 end:0x84F3BB10 rename:.text$yc
-	.data       start:0x85958560 end:0x859585D8 rename:.bss
+	.data       start:0x85958560 end:0x859585A8 rename:.bss
 
 source/omaha/motor/creature_ground_motor_program.cpp:
 	.rdata      start:0x821267C0 end:0x82126A30
@@ -3628,7 +3628,7 @@ source/omaha/motor/creature_ground_motor_program.cpp:
 	.pdata      start:0x82615EA0 end:0x82615ED8
 	.text       start:0x82CFB6E8 end:0x82CFC918
 	.text       start:0x84F3BB10 end:0x84F3BE20 rename:.text$yc
-	.data       start:0x859585D8 end:0x85958640 rename:.bss
+	.data       start:0x859585A8 end:0x85958640 rename:.bss
 
 source/omaha/motor/unit_phase_motor_program.cpp:
 	.rdata      start:0x82126A30 end:0x82126AA4
@@ -4330,7 +4330,7 @@ source/omaha/game/player_mapping.cpp:
 	.text       start:0x82E67830 end:0x82E6AD50
 	.text       start:0x84F55350 end:0x84F556D0 rename:.text$yc
 	.text       start:0x8517F1C0 end:0x8517F1E8 rename:.text$yd
-	.data       start:0x85F68258 end:0x85F68384 rename:.bss
+	.data       start:0x85F68258 end:0x85F68268 rename:.bss
 	.tls        start:0x86DC51A8 end:0x86DC51AC rename:.tls$
 
 source/omaha/math/real_value_compression.cpp:
@@ -4346,7 +4346,7 @@ source/omaha/math/random_math.cpp:
 	.text       start:0x82E6D640 end:0x82E6EC10
 	.text       start:0x84F556D0 end:0x84F55750 rename:.text$yc
 	.text       start:0x8517F1E8 end:0x8517F210 rename:.text$yd
-	.data       start:0x85F68384 end:0x85F82550 rename:.bss
+	.data       start:0x85F68268 end:0x85F82550 rename:.bss
 	.tls        start:0x86DC51AC end:0x86DC51B0 rename:.tls$
 
 source/omaha/bitmaps/bitmaps.cpp:
@@ -5363,7 +5363,7 @@ source/omaha/saved_games/determinism_debug/determinism_debug_manager.cpp:
 	.text       start:0x84F6C0A0 end:0x84F6C418 rename:.text$yc
 	.text       start:0x8517FC80 end:0x8517FCA8 rename:.text$yd
 	.data       start:0x85292C40 end:0x85292D88
-	.data       start:0x86304A28 end:0x86304A38 rename:.bss
+	.data       start:0x86304A28 end:0x86304A30 rename:.bss
 
 source/omaha/game/game_results.cpp:
 	.rdata      start:0x821CBFA0 end:0x821CFAD8
@@ -5372,7 +5372,7 @@ source/omaha/game/game_results.cpp:
 	.text       start:0x8309EC48 end:0x830B7728
 	.text       start:0x84F6C418 end:0x84F6D2A8 rename:.text$yc
 	.data       start:0x85292D88 end:0x852938A8
-	.data       start:0x86304A38 end:0x8633C904 rename:.bss
+	.data       start:0x86304A30 end:0x8633C904 rename:.bss
 
 source/omaha/game/game_engine_simulation.cpp:
 	.rdata      start:0x821CFAD8 end:0x821CFD50
@@ -6784,7 +6784,7 @@ source/omaha/sound/sound_playback_controller.cpp:
 	.text       start:0x833254C8 end:0x83326C00
 	.text       start:0x84FA7AA0 end:0x84FA7B60 rename:.text$yc
 	.text       start:0x851804C0 end:0x851804E8 rename:.text$yd
-	.data       start:0x864461B8 end:0x86446248 rename:.bss
+	.data       start:0x864461B8 end:0x86446240 rename:.bss
 	.tls        start:0x86DC52EC end:0x86DC52F0 rename:.tls$
 
 source/omaha/sound/game_sound_transmission.cpp:
@@ -6803,7 +6803,7 @@ source/omaha/sound/sound_classes.cpp:
 	.text       start:0x84FA7CD0 end:0x84FB61C8 rename:.text$yc
 	.text       start:0x851804E8 end:0x85180510 rename:.text$yd
 	.data       start:0x852CFCCC end:0x852D097C
-	.data       start:0x86446248 end:0x864510B0 rename:.bss
+	.data       start:0x86446240 end:0x86450F48 rename:.bss
 	.tls        start:0x86DC52F0 end:0x86DC52F4 rename:.tls$
 
 source/omaha/sound/game_sound_dispatch.cpp:
@@ -6856,7 +6856,7 @@ source/omaha/saved_games/game_state_xenon.cpp:
 	.text       start:0x83333E78 end:0x83339AE8
 	.text       start:0x84FB6440 end:0x84FB6E00 rename:.text$yc
 	.text       start:0x85180538 end:0x85180560 rename:.text$yd
-	.data       start:0x864510B0 end:0x864510C8 rename:.bss
+	.data       start:0x86450F48 end:0x864510C8 rename:.bss
 
 source/omaha/game/game_save.cpp:
 	.rdata      start:0x82230988 end:0x8223119C
@@ -7763,7 +7763,7 @@ source/omaha/effects/particle_property_definitions.cpp:
 	.text       start:0x834215B0 end:0x83423008
 	.text       start:0x84FC9528 end:0x84FC96A8 rename:.text$yc
 	.data       start:0x852FAF98 end:0x852FB9E8
-	.data       start:0x86481158 end:0x864811C8 rename:.bss
+	.data       start:0x86481158 end:0x864811C0 rename:.bss
 
 source/omaha/effects/particle.cpp:
 	.rdata      start:0x8226C04C end:0x8226C218
@@ -7773,7 +7773,7 @@ source/omaha/effects/particle.cpp:
 	.text       start:0x83423008 end:0x83424118
 	.text       start:0x84FC96A8 end:0x84FC9750 rename:.text$yc
 	.text       start:0x851805D8 end:0x85180600 rename:.text$yd
-	.data       start:0x864811C8 end:0x86496620 rename:.bss
+	.data       start:0x864811C0 end:0x86496620 rename:.bss
 	.tls        start:0x86DC52FC end:0x86DC5300 rename:.tls$
 
 source/omaha/effects/particle_simulation.cpp:
@@ -10316,7 +10316,7 @@ source/omaha/ai/objectives.cpp:
 	.text       start:0x85007640 end:0x85007C08 rename:.text$yc
 	.text       start:0x85180E70 end:0x85180EC0 rename:.text$yd
 	.data       start:0x85335E6C end:0x853370EC
-	.data       start:0x86C393E0 end:0x86C39464 rename:.bss
+	.data       start:0x86C393E0 end:0x86C39448 rename:.bss
 	.tls        start:0x86DC55B8 end:0x86DC55C0 rename:.tls$
 
 source/omaha/ai/ai_fire_teams.cpp:
@@ -10324,16 +10324,16 @@ source/omaha/ai/ai_fire_teams.cpp:
 	.pdata      start:0x8259F498 end:0x8259F590
 	.pdata      start:0x82621608 end:0x82621628
 	.pdata      start:0x8262C758 end:0x8262C760
-	.text       start:0x83908480 end:0x83909BD0
+	.text       start:0x83908480 end:0x83909BC8
 	.text       start:0x85007C08 end:0x85007E28 rename:.text$yc
 	.text       start:0x85180EC0 end:0x85180EE8 rename:.text$yd
-	.data       start:0x86C39464 end:0x86C39478 rename:.bss
+	.data       start:0x86C39448 end:0x86C39478 rename:.bss
 	.tls        start:0x86DC55C0 end:0x86DC55C4 rename:.tls$
 
 source/omaha/ai/prop_dialogue.cpp:
 	.rdata      start:0x82332C54 end:0x82332E18
 	.pdata      start:0x8259F590 end:0x8259F620
-	.text       start:0x83909BD0 end:0x8390BBC0
+	.text       start:0x83909BC8 end:0x8390BBC0
 
 source/omaha/ai/actor_firing_position.cpp:
 	.rdata      start:0x82332E18 end:0x82334CAC
@@ -18660,7 +18660,7 @@ source/omaha/interface/widgets/list_widget.cpp:
 	.text       start:0x8504AB48 end:0x8504AC58 rename:.text$yc
 	.text       start:0x851817E0 end:0x85181808 rename:.text$yd
 	.data       start:0x8537B844 end:0x8537BD84
-	.data       start:0x86CF2650 end:0x86CF2720 rename:.bss
+	.data       start:0x86CF2650 end:0x86CF26C8 rename:.bss
 
 source/omaha/interface/waypoint_profile_manager.cpp:
 	.rdata      start:0x824D7824 end:0x824D7CF8
@@ -18668,7 +18668,7 @@ source/omaha/interface/waypoint_profile_manager.cpp:
 	.pdata      start:0x82624D60 end:0x82624DA8
 	.text       start:0x849F49E8 end:0x849F6678
 	.text       start:0x8504B600 end:0x8504BFD0 rename:.text$yc
-	.data       start:0x86CF2720 end:0x86CF2814 rename:.bss
+	.data       start:0x86CF26C8 end:0x86CF2814 rename:.bss
 
 source/omaha/interface/gui_location_manager.cpp:
 	.rdata      start:0x824D7CF8 end:0x824D7E7C
@@ -19206,7 +19206,7 @@ source/interfacelib/change_privacy_list_data_component.cpp:
 	.pdata      start:0x82625870 end:0x82625900
 	.text       start:0x84A5E1B8 end:0x84A5ED18
 	.text       start:0x85061368 end:0x85062030 rename:.text$yc
-	.data       start:0x86D0FFB4 end:0x86D10054 rename:.bss
+	.data       start:0x86D0FFB4 end:0x86D10050 rename:.bss
 
 source/interfacelib/change_teams_list_data_component.cpp:
 	.rdata      start:0x824DE7F4 end:0x824DE918
@@ -19215,7 +19215,7 @@ source/interfacelib/change_teams_list_data_component.cpp:
 	.text       start:0x84A5ED18 end:0x84A603B0
 	.text       start:0x85062030 end:0x85062CF8 rename:.text$yc
 	.data       start:0x8537F060 end:0x8537F064
-	.data       start:0x86D10054 end:0x86D10144 rename:.bss
+	.data       start:0x86D10050 end:0x86D10144 rename:.bss
 
 source/interfacelib/clear_new_user_armory_flag_event_handler_component.cpp:
 	.rdata      start:0x824DE918 end:0x824DE968
@@ -19665,7 +19665,7 @@ source/interfacelib/file_manager_listing_reader_component.cpp:
 	.text       start:0x850771A0 end:0x85077C88 rename:.text$yc
 	.text       start:0x85181BF0 end:0x85181C40 rename:.text$yd
 	.data       start:0x85382BA4 end:0x85382D64
-	.data       start:0x86D10EAC end:0x86D10F30 rename:.bss
+	.data       start:0x86D10EAC end:0x86D10F2C rename:.bss
 
 source/omaha/interface/components/file_manager_options_component.cpp:
 	.rdata      start:0x824E1E70 end:0x824E1F50
@@ -19673,7 +19673,7 @@ source/omaha/interface/components/file_manager_options_component.cpp:
 	.pdata      start:0x82626518 end:0x82626560
 	.text       start:0x84A9B0A8 end:0x84A9BF60
 	.text       start:0x85077C88 end:0x85078668 rename:.text$yc
-	.data       start:0x86D10F30 end:0x86D10F94 rename:.bss
+	.data       start:0x86D10F2C end:0x86D10F94 rename:.bss
 
 source/interfacelib/file_manager_submit_recommendation_event_handler_component.cpp:
 	.rdata      start:0x824E1F50 end:0x824E20F0
@@ -19732,7 +19732,7 @@ source/interfacelib/file_share_summary_component.cpp:
 	.text       start:0x8507BAD8 end:0x8507C580 rename:.text$yc
 	.text       start:0x85181CB8 end:0x85181CE0 rename:.text$yd
 	.data       start:0x853834E4 end:0x85383784
-	.data       start:0x86D111C8 end:0x86D1123C rename:.bss
+	.data       start:0x86D111C8 end:0x86D11238 rename:.bss
 
 source/interfacelib/film_camera_list_data_component.cpp:
 	.rdata      start:0x824E29F8 end:0x824E2B40
@@ -19742,7 +19742,7 @@ source/interfacelib/film_camera_list_data_component.cpp:
 	.text       start:0x84AA4428 end:0x84AA5D80
 	.text       start:0x8507C580 end:0x8507D288 rename:.text$yc
 	.text       start:0x85181CE0 end:0x85181D08 rename:.text$yd
-	.data       start:0x86D1123C end:0x86D11384 rename:.bss
+	.data       start:0x86D11238 end:0x86D11384 rename:.bss
 
 source/interfacelib/film_control_pad_eject_event_handler_component.cpp:
 	.rdata      start:0x824E2B40 end:0x824E2BA0
@@ -20556,7 +20556,7 @@ source/interfacelib/nightmap_bitmap_widget.cpp:
 	.text       start:0x84B11038 end:0x84B113B8
 	.text       start:0x850AC2F0 end:0x850ACC78 rename:.text$yc
 	.data       start:0x85389C3C end:0x85389EB4
-	.data       start:0x86D1312C end:0x86D1318C rename:.bss
+	.data       start:0x86D1312C end:0x86D13188 rename:.bss
 
 source/interfacelib/notify_new_user_bonuses_component.cpp:
 	.rdata      start:0x824E98E8 end:0x824E99B0
@@ -20564,7 +20564,7 @@ source/interfacelib/notify_new_user_bonuses_component.cpp:
 	.pdata      start:0x82627FF8 end:0x82628040
 	.text       start:0x84B113B8 end:0x84B12040
 	.text       start:0x850ACC78 end:0x850AD658 rename:.text$yc
-	.data       start:0x86D1318C end:0x86D131F4 rename:.bss
+	.data       start:0x86D13188 end:0x86D131F4 rename:.bss
 
 source/omaha/interface/components/number_animator_component.cpp:
 	.rdata      start:0x824E99B0 end:0x824E9AD0
@@ -20815,7 +20815,7 @@ source/interfacelib/player_model_base_list_data_component.cpp:
 	.pdata      start:0x82628980 end:0x826289C8
 	.text       start:0x84B38F90 end:0x84B3A468
 	.text       start:0x850BDD48 end:0x850BE728 rename:.text$yc
-	.data       start:0x86D15D80 end:0x86D15DE8 rename:.bss
+	.data       start:0x86D15D80 end:0x86D15DE4 rename:.bss
 
 source/interfacelib/player_model_color_list_data_component.cpp:
 	.rdata      start:0x824EB88C end:0x824EB8F8
@@ -20823,7 +20823,7 @@ source/interfacelib/player_model_color_list_data_component.cpp:
 	.pdata      start:0x826289C8 end:0x82628A18
 	.text       start:0x84B3A468 end:0x84B3B708
 	.text       start:0x850BE728 end:0x850BEA48 rename:.text$yc
-	.data       start:0x86D15DE8 end:0x86D15E28 rename:.bss
+	.data       start:0x86D15DE4 end:0x86D15E28 rename:.bss
 
 source/interfacelib/player_model_gender_change_event_handler_component.cpp:
 	.rdata      start:0x824EB8F8 end:0x824EB948
@@ -20832,7 +20832,7 @@ source/interfacelib/player_model_gender_change_event_handler_component.cpp:
 	.text       start:0x84B3B708 end:0x84B3C030
 	.text       start:0x850BEA48 end:0x850BF4C0 rename:.text$yc
 	.data       start:0x8538D234 end:0x8538D604
-	.data       start:0x86D15E28 end:0x86D15E90 rename:.bss
+	.data       start:0x86D15E28 end:0x86D15E8C rename:.bss
 
 source/interfacelib/player_model_list_data_component.cpp:
 	.rdata      start:0x824EB948 end:0x824EBAD8
@@ -20840,7 +20840,7 @@ source/interfacelib/player_model_list_data_component.cpp:
 	.pdata      start:0x82628A68 end:0x82628AB0
 	.text       start:0x84B3C030 end:0x84B3CBC8
 	.text       start:0x850BF4C0 end:0x850BFEA0 rename:.text$yc
-	.data       start:0x86D15E90 end:0x86D15EF8 rename:.bss
+	.data       start:0x86D15E8C end:0x86D15EF8 rename:.bss
 
 source/interfacelib/player_model_piece_list_data_component.cpp:
 	.rdata      start:0x824EBAD8 end:0x824EBC30
@@ -20892,7 +20892,7 @@ source/interfacelib/player_model_update_new_item_record_event_handler_component.
 	.text       start:0x84B41E80 end:0x84B42578
 	.text       start:0x850C34B0 end:0x850C3F18 rename:.text$yc
 	.data       start:0x8538D8D8 end:0x8538DB04
-	.data       start:0x86D1612C end:0x86D1619C rename:.bss
+	.data       start:0x86D1612C end:0x86D16194 rename:.bss
 
 source/omaha/interface/widgets/player_model_widget.cpp:
 	.rdata      start:0x824EC128 end:0x824EC360
@@ -20901,7 +20901,7 @@ source/omaha/interface/widgets/player_model_widget.cpp:
 	.text       start:0x84B42578 end:0x84B45980
 	.text       start:0x850C3F18 end:0x850C4990 rename:.text$yc
 	.data       start:0x8538DB04 end:0x8538DC24
-	.data       start:0x86D1619C end:0x86D16214 rename:.bss
+	.data       start:0x86D16194 end:0x86D16214 rename:.bss
 
 source/omaha/interface/components/player_muting_component.cpp:
 	.rdata      start:0x824EC360 end:0x824EC550
@@ -20919,7 +20919,7 @@ source/interfacelib/player_promote_to_leader_component.cpp:
 	.text       start:0x84B468B8 end:0x84B46C60
 	.text       start:0x850C5328 end:0x850C5CC0 rename:.text$yc
 	.data       start:0x8538DC58 end:0x8538DD88
-	.data       start:0x86D16270 end:0x86D162CC rename:.bss
+	.data       start:0x86D16270 end:0x86D162C8 rename:.bss
 
 source/interfacelib/player_rewards_update_auto_buy_component.cpp:
 	.rdata      start:0x824EC5A0 end:0x824EC678
@@ -20927,7 +20927,7 @@ source/interfacelib/player_rewards_update_auto_buy_component.cpp:
 	.pdata      start:0x82628DA8 end:0x82628DF0
 	.text       start:0x84B46C60 end:0x84B47180
 	.text       start:0x850C5CC0 end:0x850C66A0 rename:.text$yc
-	.data       start:0x86D162CC end:0x86D16334 rename:.bss
+	.data       start:0x86D162C8 end:0x86D16334 rename:.bss
 
 source/interfacelib/player_select_pipe_reader_component.cpp:
 	.rdata      start:0x824EC678 end:0x824EC7E8
@@ -20970,7 +20970,7 @@ source/omaha/interface/components/predefined_search_listing_component.cpp:
 	.text       start:0x84B4B158 end:0x84B4DC10
 	.text       start:0x850C7A40 end:0x850C84A8 rename:.text$yc
 	.data       start:0x8538E1A4 end:0x8538E2A4
-	.data       start:0x86D1640C end:0x86D16478 rename:.bss
+	.data       start:0x86D1640C end:0x86D16474 rename:.bss
 
 source/interfacelib/predefined_search_summary_component.cpp:
 	.rdata      start:0x824ECB40 end:0x824ECBE8
@@ -20979,7 +20979,7 @@ source/interfacelib/predefined_search_summary_component.cpp:
 	.text       start:0x84B4DC10 end:0x84B4F0B0
 	.text       start:0x850C84A8 end:0x850C8F10 rename:.text$yc
 	.data       start:0x8538E2A4 end:0x8538E420
-	.data       start:0x86D16478 end:0x86D164DC rename:.bss
+	.data       start:0x86D16474 end:0x86D164DC rename:.bss
 
 source/interfacelib/prepare_game_for_challenge_event_handler_component.cpp:
 	.rdata      start:0x824ECBE8 end:0x824ECF3C
@@ -21031,7 +21031,7 @@ source/omaha/interface/components/recommendation_listing_component.cpp:
 	.text       start:0x84B5A640 end:0x84B5C938
 	.text       start:0x850CBD80 end:0x850CC7E8 rename:.text$yc
 	.data       start:0x8538FC84 end:0x8538FD44
-	.data       start:0x86D166E0 end:0x86D16748 rename:.bss
+	.data       start:0x86D166E0 end:0x86D16744 rename:.bss
 
 source/interfacelib/recommendation_summary_component.cpp:
 	.rdata      start:0x824ED490 end:0x824ED4E8
@@ -21040,7 +21040,7 @@ source/interfacelib/recommendation_summary_component.cpp:
 	.text       start:0x84B5C938 end:0x84B5D848
 	.text       start:0x850CC7E8 end:0x850CD250 rename:.text$yc
 	.data       start:0x8538FD44 end:0x8538FDE4
-	.data       start:0x86D16748 end:0x86D167AC rename:.bss
+	.data       start:0x86D16744 end:0x86D167AC rename:.bss
 
 source/interfacelib/rename_content_item_component.cpp:
 	.rdata      start:0x824ED4E8 end:0x824ED5C8
@@ -21218,7 +21218,7 @@ source/interfacelib/saved_search_save_custom_search_event_handler_component.cpp:
 	.text       start:0x84B79698 end:0x84B7AB20
 	.text       start:0x850D70C0 end:0x850D7B38 rename:.text$yc
 	.data       start:0x853913C4 end:0x853914A4
-	.data       start:0x86D16E4C end:0x86D16EB8 rename:.bss
+	.data       start:0x86D16E4C end:0x86D16EB4 rename:.bss
 
 source/interfacelib/saved_search_summary_component.cpp:
 	.rdata      start:0x824EEF50 end:0x824EEFE8
@@ -21227,7 +21227,7 @@ source/interfacelib/saved_search_summary_component.cpp:
 	.text       start:0x84B7AB20 end:0x84B7BEF8
 	.text       start:0x850D7B38 end:0x850D85A0 rename:.text$yc
 	.data       start:0x853914A4 end:0x85391B3C
-	.data       start:0x86D16EB8 end:0x86D16F1C rename:.bss
+	.data       start:0x86D16EB4 end:0x86D16F1C rename:.bss
 
 source/interfacelib/saved_search_value_writer_component.cpp:
 	.rdata      start:0x824EEFE8 end:0x824EF054

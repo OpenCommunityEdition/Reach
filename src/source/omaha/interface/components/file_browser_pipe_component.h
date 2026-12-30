@@ -21,6 +21,7 @@ class c_file_browser_file_details_data;
 class c_file_browser_recommendation_data;
 class c_file_browser_new_item_data;
 class c_file_browser_remote_search_data;
+class c_file_browser_predefined_search_data;
 struct s_online_file_search_query;
 enum e_map_id;
 
@@ -49,6 +50,7 @@ public:
         return reinterpret_cast<c_file_browser_file_details_data *>(reinterpret_cast<unsigned char *>(this) + 0x4E248);
     }
     c_file_browser_remote_search_data * get_remote_search_data(void);
+    c_file_browser_predefined_search_data * get_predefined_search_data(void);
     c_file_browser_new_item_data * get_new_item_data(void);
     s_online_file_search_query const * get_custom_search_entry(void) const;
     void set_custom_search_entry(s_online_file_search_query const * query);

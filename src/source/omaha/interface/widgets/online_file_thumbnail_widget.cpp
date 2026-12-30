@@ -293,7 +293,7 @@ void c_online_file_thumbnail_widget::do_update(c_cui_update_context * update_con
                         }
                         m_needs_load = false;
                     }
-                    else if (fetch_result == _file_browser_result_unavailable || fetch_result == k_file_browser_result_count)
+                    else if (fetch_result == _file_browser_result_unavailable || fetch_result == _file_browser_result_service_unavailable)
                     {
                         m_needs_load = false;
                         generate_event(

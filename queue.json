@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29",
+  "updated_at": "2026-12-30T06:02:38Z",
   "sprint": "mega_batch_sprint",
   "blockers": [
     {
@@ -3373,7 +3373,7 @@
       "category": "frozen_oracle_limitation",
       "blocked_function": "merged_84AA62E0",
       "rva": "0x84AA62E0",
-      "reason": "The only frozen name at 0x84AA62E0 (72 B) is merged_84AA62E0. XDK 9328 /Od emits the 72 B scalar deleting destructor as ??_Gc_film_control_pad_options_component@@UAAPAXI@Z, with vtable slot 0 using weak external ??_Ec_film_control_pad_options_component@@UAAPAXI@Z (COFF #37 \u2192 #36). The oracle finds zero definitions for merged_84AA62E0 and rejects the slot against PE 0x84AA62E0 at copy constructor 0x84AA6328+0x20 (148 B) and destructor 0x84AA63C0+0x10 (84 B)."
+      "reason": "The only frozen name at 0x84AA62E0 (72 B) is merged_84AA62E0. XDK 9328 /Od emits the 72 B scalar deleting destructor as ??_Gc_film_control_pad_options_component@@UAAPAXI@Z, with vtable slot 0 using weak external ??_Ec_film_control_pad_options_component@@UAAPAXI@Z (COFF #37 → #36). The oracle finds zero definitions for merged_84AA62E0 and rejects the slot against PE 0x84AA62E0 at copy constructor 0x84AA6328+0x20 (148 B) and destructor 0x84AA63C0+0x10 (84 B)."
     },
     {
       "tu_file": "src/source/omaha/interface/content/user_interface_content_enumerator.cpp",
@@ -3863,7 +3863,7 @@
       "category": "split_boundary",
       "blocked_function": "?update@c_file_browser_pipe@@QAAXPAVc_cui_update_context@@@Z",
       "rva": "0x84A8C588",
-      "reason": "c_file_browser_pipe::update (VA 0x84A8C588, image-relative 0x02A8C588) compiles to 828/828 B. The frozen oracle verifies 21 relocations but rejects the three REFHI/REFLO pairs at +0x44/+0x48, +0x50/+0x54 and +0x5C/+0x60 for the one-shot warning counter (two loads and one store). Its target 0x86D10B3C has only lbl_86D10B3C, belongs to expression_component.cpp and is four bytes before this TU\u2019s uninitialized .data range [0x86D10B40,0x86D10BB0). No named local BSS anchor exists and the PE fallback is disabled by the TU split."
+      "reason": "c_file_browser_pipe::update (VA 0x84A8C588, image-relative 0x02A8C588) compiles to 828/828 B. The frozen oracle verifies 21 relocations but rejects the three REFHI/REFLO pairs at +0x44/+0x48, +0x50/+0x54 and +0x5C/+0x60 for the one-shot warning counter (two loads and one store). Its target 0x86D10B3C has only lbl_86D10B3C, belongs to expression_component.cpp and is four bytes before this TU’s uninitialized .data range [0x86D10B40,0x86D10BB0). No named local BSS anchor exists and the PE fallback is disabled by the TU split."
     },
     {
       "tu_file": "src/source/omaha/interface/components/paginator_data_component.cpp",
@@ -4150,7 +4150,7 @@
       "category": "frozen_oracle_limitation",
       "blocked_function": "D3DTag_SubsetMask",
       "rva": "0x827636F0",
-      "reason": "Frozen resolve_reference_extent failed: symbol size 0 and no PE .pdata entry. D3DTag_SubsetMask contains 0x7D285E34 at +0x3C (op 31, XO 794, srad) and 0x7D031C36 at +0x54 (op 31, XO 539, srd), both outside bounded_leaf_extent\u2019s accepted XO list. The next symbol at +0x60 provides an upper bound only."
+      "reason": "Frozen resolve_reference_extent failed: symbol size 0 and no PE .pdata entry. D3DTag_SubsetMask contains 0x7D285E34 at +0x3C (op 31, XO 794, srad) and 0x7D031C36 at +0x54 (op 31, XO 539, srd), both outside bounded_leaf_extent’s accepted XO list. The next symbol at +0x60 provides an upper bound only."
     },
     {
       "tu_file": "src/source/blamlib/game_variant_macro_hell.cpp",
@@ -4192,7 +4192,7 @@
       "category": "frozen_oracle_limitation",
       "blocked_function": "D3DTag_SubsetMask",
       "rva": "0x8278EAA8",
-      "reason": "Frozen resolve_reference_extent failed: symbol size 0 and no PE .pdata entry. D3DTag_SubsetMask contains 0x7D285E34 at +0x3C (op 31, XO 794, srad) and 0x7D031C36 at +0x54 (op 31, XO 539, srd), both outside bounded_leaf_extent\u2019s accepted XO list. The next symbol at +0x60 provides an upper bound only."
+      "reason": "Frozen resolve_reference_extent failed: symbol size 0 and no PE .pdata entry. D3DTag_SubsetMask contains 0x7D285E34 at +0x3C (op 31, XO 794, srad) and 0x7D031C36 at +0x54 (op 31, XO 539, srd), both outside bounded_leaf_extent’s accepted XO list. The next symbol at +0x60 provides an upper bound only."
     },
     {
       "tu_file": "src/source/omaha/render/render_rain_sheets.cpp",
@@ -4262,7 +4262,7 @@
       "category": "frozen_oracle_limitation",
       "blocked_function": "D3DTag_SubsetMask",
       "rva": "0x82DB28E0",
-      "reason": "Frozen resolve_reference_extent failed: symbol size 0 and no PE .pdata entry. D3DTag_SubsetMask contains 0x7D285E34 at +0x3C (op 31, XO 794, srad) and 0x7D031C36 at +0x54 (op 31, XO 539, srd), both outside bounded_leaf_extent\u2019s accepted XO list. The next symbol at +0x60 provides an upper bound only."
+      "reason": "Frozen resolve_reference_extent failed: symbol size 0 and no PE .pdata entry. D3DTag_SubsetMask contains 0x7D285E34 at +0x3C (op 31, XO 794, srad) and 0x7D031C36 at +0x54 (op 31, XO 539, srd), both outside bounded_leaf_extent’s accepted XO list. The next symbol at +0x60 provides an upper bound only."
     },
     {
       "tu_file": "src/source/omaha/interface/components/firefight_game_variant_data_component.cpp",
@@ -5138,13 +5138,6 @@
       "blocked_function": "?change_location@c_gui_location_manager@@AAAXW4e_gui_location@@J@Z",
       "rva": "0x849F6E08",
       "reason": "The same 664-byte change_location source produces a 176-byte stack frame with a 12-byte c_cui_update_context, matching retail at +0x10. The shared six-field, 24-byte type produces a 192-byte frame. All 22 differing words between the two probes involve stack offsets."
-    },
-    {
-      "tu_file": "src/source/baselib/thread_manipulation.cpp",
-      "category": "frozen_oracle_limitation",
-      "blocked_function": "?thread_set_current_thread_user_index@@YAXK@Z",
-      "rva": "0x83739418",
-      "reason": "Locked XDK /Od /Z7 produced 24/16/80/52 bytes as expected, but all four functions fail on six SECRELLO fixups. At +0x8 the setter emits 0x39400000 targeting the thread-local user index, while retail is 0x394004C8. With _tls_start at 0x86DC5000, the index (+0x4C8), 128-byte name (+0x4D0) and flag (+0x550) lack anchors at 0x86DC54C8, 0x86DC54D0 and 0x86DC5550 in frozen symbols.txt. Adjacent anchors 0x86DC54C0 and 0x86DC5558 belong to unrelated globals. The split owns only .text and .pdata. The oracle cannot resolve these TLS variables."
     },
     {
       "tu_file": "src/source/omaha/debugger_addin/exposed_variable.cpp",
@@ -6554,13 +6547,6 @@
       "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84B79E48 as ??_Gc_saved_search_save_custom_search_event_handler_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84B79E48 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
     },
     {
-      "tu_file": "src/source/interfacelib/saved_search_save_bookmark_event_handler_component.cpp",
-      "category": "compiler_version_codegen_mismatch",
-      "blocked_function": "merged_84B789F8",
-      "rva": "0x84B789F8",
-      "reason": "44/45: 15.00.8153 double-addi fold diff"
-    },
-    {
       "tu_file": "src/source/interfacelib/recommendation_summary_component.cpp",
       "category": "splits_bss_boundary_gap",
       "blocked_function": "merged_84B5CA00",
@@ -7072,13 +7058,6 @@
       "reason": "XDK 9328 /Od /Z7 verified 14 of 15 functions. The frozen COFF extractor cannot establish the aligned extent of ?postprocess@geometry_material@@SA_NJPAX_N@Z. The target size is 148 bytes. The candidate has no usable COFF function size or matching .pdata extent, and bounded leaf analysis fails."
     },
     {
-      "tu_file": "src/source/omaha/weather/render_wet.cpp",
-      "category": "frozen_oracle_limitation",
-      "blocked_function": "D3DTag_SubsetMask",
-      "rva": "0x8275B980",
-      "reason": "XDK 9328 /Od /Z7 verified 28 of 29 functions. The frozen COFF extractor cannot establish the aligned extent of D3DTag_SubsetMask. The target size is 92 bytes. The candidate has no usable COFF function size or matching .pdata extent, and bounded leaf analysis fails. The variable shifts srad at +0x3C and srd at +0x54 are outside the supported instruction set for leaf extent recovery."
-    },
-    {
       "tu_file": "src/source/omaha/structures/instance_imposter_definitions.cpp",
       "category": "frozen_oracle_limitation",
       "blocked_function": "?calculate_compression_info_from_bounding_box@@YAXPAUs_compression_optimized_info@@Treal_rectangle3d@@@Z",
@@ -7431,7 +7410,7 @@
       "rva": "see SCRATCH/w15/tag_dependency_index/RESULT.json",
       "size_bytes": 7792,
       "oracle_verdict": "UNMATCHED",
-      "reason": "Parked at fc08b4c5: 3 XDK 9328 STL diffs ([251] 288 vs 296B, [355]/[356] 328 vs 384B \u2014 all 10 blamlibXbox _Tree::find in PE are 384B/stwu -176), 1 c_big_flags_typed_no_init::set RHS-spill ([299] 396 vs 380B), and 17 exact-size/exact-opcode /Od stack-slot-ordering diffs (no Rule 7 hash-gaming)."
+      "reason": "Parked at fc08b4c5: 3 XDK 9328 STL diffs ([251] 288 vs 296B, [355]/[356] 328 vs 384B — all 10 blamlibXbox _Tree::find in PE are 384B/stwu -176), 1 c_big_flags_typed_no_init::set RHS-spill ([299] 396 vs 380B), and 17 exact-size/exact-opcode /Od stack-slot-ordering diffs (no Rule 7 hash-gaming)."
     },
     {
       "tu_file": "src/source/omaha/tag_files/single_tag_file_backend.cpp",
@@ -15235,6 +15214,36 @@
       "text_bytes": 15072,
       "commit": "f03a1b53",
       "batch": "codex-43c"
+    },
+    {
+      "cluster": "thread_manipulation",
+      "tu_file": "src/source/baselib/thread_manipulation.cpp",
+      "matched_functions": 4,
+      "total_functions": 4,
+      "unique_bodies": 4,
+      "text_bytes": 172,
+      "commit": "f146eb15",
+      "batch": "wave46a"
+    },
+    {
+      "cluster": "saved_search_save_bookmark_event_handler_component",
+      "tu_file": "src/source/interfacelib/saved_search_save_bookmark_event_handler_component.cpp",
+      "matched_functions": 45,
+      "total_functions": 45,
+      "unique_bodies": 38,
+      "text_bytes": 6008,
+      "commit": "f146eb15",
+      "batch": "wave46a"
+    },
+    {
+      "cluster": "render_wet",
+      "tu_file": "src/source/omaha/weather/render_wet.cpp",
+      "matched_functions": 29,
+      "total_functions": 29,
+      "unique_bodies": 21,
+      "text_bytes": 2712,
+      "commit": "f146eb15",
+      "batch": "wave46a"
     }
   ],
   "purviews": {

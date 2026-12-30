@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T19:06:06Z",
+  "updated_at": "2026-12-30T19:18:26Z",
   "sprint": "mega_batch_sprint",
   "blockers": [
     {
@@ -476,13 +476,6 @@
       "blocked_function": "?get_resoultion_from_surface@light_shadow_parameters@@SAJW4e_surface@@@Z",
       "rva": "0x82B71D20",
       "reason": "Frozen resolve_reference_extent() cannot establish exact leaf extent @ 0x82b71d20."
-    },
-    {
-      "tu_file": "src/source/omaha/render/render_tron_effect.cpp",
-      "category": "frozen_oracle_limitation",
-      "blocked_function": "D3DTag_SubsetMask",
-      "rva": "0x82784C88",
-      "reason": "Frozen resolve_reference_extent() cannot establish exact leaf extent for D3DTag_SubsetMask @ 0x82784c88."
     },
     {
       "tu_file": "src/source/omaha/networking/transport/transport_endpoint_set_winsock.cpp",
@@ -4049,13 +4042,6 @@
       "reason": "Reproduced frozen resolve_reference_extent failure for D3DTag_SubsetMask at 0x82b7de40. symbols.txt gives size 0 and PE .pdata has no entry. bounded_leaf_extent rejects srad at +0x3c (0x82b7de7c, 0x7d285e34, opcode 31 XO 794). The later srd at +0x54 (XO 539) is also outside its allowlist. No exact extent established."
     },
     {
-      "tu_file": "src/source/graphicslib/render_object_attachments.cpp",
-      "category": "frozen_oracle_limitation",
-      "blocked_function": "?list_iterator_next@?$c_simple_list@J$0EAA@@@QAAPAJPAJ@Z",
-      "rva": "0x8274F860",
-      "reason": "Reproduced resolve_reference_extent ValueError at VA 0x8274F860 (Cannot establish exact leaf extent). Symbol size is 0 with no .pdata entry. In the 112-byte window bounded by 0x8274F8D0, bge at +0x24 targets +0x5C and b at +0x54 targets blr at +0x6C. This leaves a second branch at +0x58 (0x8274F8B8) unreachable. Only 27 of 28 words are reachable, so bounded_leaf_extent rejects the gap at ppc_coff_oracle.py:263. Exact size unknown."
-    },
-    {
       "tu_file": "src/source/omaha/visibility/visibility_collection_render.cpp",
       "category": "frozen_oracle_limitation",
       "blocked_function": "D3DTag_SubsetMask",
@@ -4084,25 +4070,11 @@
       "reason": "Frozen resolve_reference_extent raised 'Cannot establish exact leaf extent' at VA 0x849CF158 (image-relative 0x029CF158). The only symbol has size 0 and there is no .pdata entry. Before the next symbol at 0x849CF178, bounded_leaf_extent rejects neg r3,r8 (0x7C6800D0, primary 31, XO 104) at +0x14, VA 0x849CF16C. XO 104 is absent from its allowlist. No verified size."
     },
     {
-      "tu_file": "src/source/omaha/interface/components/pgcr_multi_player_weapon_list_data_component.cpp",
-      "category": "frozen_oracle_limitation",
-      "blocked_function": "?pgcr_multi_player_weapon_compare@@YA_NJJPAX@Z",
-      "rva": "0x84B30F78",
-      "reason": "At VA 0x84B30F78 (image-relative 0x02B30F78) the frozen resolve_reference_extent raises Cannot establish exact leaf extent. The symbol has size 0 and no PE .pdata entry. Before the next symbol at 0x84B31050, unconditional branches to the blr at 0x84B3104C skip branch words at 0x84B31004, 0x84B31028 and 0x84B31044. Only 51 of 54 words in the bounded span are reachable, so bounded_leaf_extent fails its contiguous coverage check. Exact size unknown."
-    },
-    {
       "tu_file": "src/source/omaha/rasterizer/rasterizer_surface_tiling.cpp",
       "category": "frozen_oracle_limitation",
       "blocked_function": "D3DTag_SubsetMask",
       "rva": "0x82670C10",
       "reason": "Verified frozen resolve_reference_extent failure. Symbol size is zero and .pdata supplies no extent. In the leaf bounded by 0x82670C70, bounded_leaf_extent returns None. Opcode 31 shifts srad at +0x3C (0x7D285E34, XO 794) and srd at +0x54 (0x7D031C36, XO 539) are unsupported before blr at +0x58."
-    },
-    {
-      "tu_file": "src/source/omaha/render/render_debug_graph.cpp",
-      "category": "frozen_oracle_limitation",
-      "blocked_function": "?debug_graph_legend_qsort_proc@@YAHPBX0@Z",
-      "rva": "0x8279D630",
-      "reason": "Frozen resolve_reference_extent failed: symbol size 0 and no PE .pdata entry. The qsort leaf has an unreachable instruction at 0x8279D74C (+0x11C). The unconditional branch +0x118 targets +0x160, and the earlier conditional +0x10C skips to +0x120. bounded_leaf_extent requires every word through blr to be reachable. 0x8279D798 is only the next-symbol bound."
     },
     {
       "tu_file": "src/source/omaha/render/render_patchy_fog.cpp",
@@ -4609,13 +4581,6 @@
       "reason": "The reference lists no size for D3DTag_SubsetMask. The frozen verifier cannot establish an exact leaf extent. The next symbol at 0x8273E1C8 gives only a 96-byte upper bound."
     },
     {
-      "tu_file": "src/source/omaha/render/render_rain_occlusion.cpp",
-      "category": "frozen_oracle_limitation",
-      "blocked_function": "D3DTag_SubsetMask",
-      "rva": "0x82772FF0",
-      "reason": "The reference symbol has no recorded size, and the frozen oracle cannot establish its exact leaf extent. The next symbol at 0x82773050 supplies only an upper bound."
-    },
-    {
       "tu_file": "src/source/omaha/render/imposters/imposter_snapshot_structure.cpp",
       "category": "frozen_oracle_limitation",
       "blocked_function": "D3DTag_SubsetMask",
@@ -4691,13 +4656,6 @@
       "blocked_function": "D3DTag_SubsetMask",
       "rva": "0x827262E0",
       "reason": "The reference resolver could not establish exact leaf function lengths for D3DTag_SubsetMask, XMVectorGetZ (0x82727E38) or XMVectorGetW (0x82727E48)."
-    },
-    {
-      "tu_file": "src/source/omaha/interface/components/save_content_item_as_component.cpp",
-      "category": "frozen_oracle_limitation",
-      "blocked_function": "??B?$c_cui_unique_ptr@V?$c_content_open_create_close_items_async@Vc_save_as_async@c_save_content_item_as_component@@@@@@QBAPQ0@PAV?$c_content_open_create_close_items_async@Vc_save_as_async@c_save_content_item_as_component@@@@XZ",
-      "rva": "0x84B6D030",
-      "reason": "The c_cui_unique_ptr conversion has no recorded size. The frozen reference checker could not establish its exact leaf extent for byte comparison."
     },
     {
       "tu_file": "src/source/omaha/rasterizer/rasterizer_states.cpp",
@@ -4824,13 +4782,6 @@
       "blocked_function": "?set@?$c_synchronized_pointer@Vc_cui_render_buffer@@@@QCAPAVc_cui_render_buffer@@PAV2@@Z",
       "rva": "0x84959DB8",
       "reason": "The frozen reference resolver could not establish the exact leaf extent of c_synchronized_pointer<c_cui_render_buffer>::set. The next symbol at 0x84959DF8 gives only an upper bound for byte comparison."
-    },
-    {
-      "tu_file": "src/source/omaha/render/lighting_interface.cpp",
-      "category": "frozen_oracle_limitation",
-      "blocked_function": "D3DTag_SubsetMask",
-      "rva": "0x826DDA70",
-      "reason": "The frozen oracle cannot establish the exact leaf extent of D3DTag_SubsetMask. The symbol has no recorded size, and the next symbol at 0x826DDAD0 provides only an upper bound."
     },
     {
       "tu_file": "src/source/omaha/render/render_rain_light_volume.cpp",
@@ -15342,6 +15293,76 @@
       "text_bytes": 8744,
       "commit": "8e290f45",
       "batch": "wave49b"
+    },
+    {
+      "cluster": "lighting_interface",
+      "tu_file": "src/source/omaha/render/lighting_interface.cpp",
+      "matched_functions": 44,
+      "total_functions": 44,
+      "unique_bodies": 44,
+      "text_bytes": 12520,
+      "commit": "128c8d5f",
+      "batch": "wave49c2"
+    },
+    {
+      "cluster": "render_tron_effect",
+      "tu_file": "src/source/omaha/render/render_tron_effect.cpp",
+      "matched_functions": 13,
+      "total_functions": 13,
+      "unique_bodies": 13,
+      "text_bytes": 3968,
+      "commit": "128c8d5f",
+      "batch": "wave49c2"
+    },
+    {
+      "cluster": "render_object_attachments",
+      "tu_file": "src/source/graphicslib/render_object_attachments.cpp",
+      "matched_functions": 8,
+      "total_functions": 8,
+      "unique_bodies": 8,
+      "text_bytes": 3060,
+      "commit": "128c8d5f",
+      "batch": "wave49c2"
+    },
+    {
+      "cluster": "pgcr_multi_player_weapon_list_data_component",
+      "tu_file": "src/source/omaha/interface/components/pgcr_multi_player_weapon_list_data_component.cpp",
+      "matched_functions": 53,
+      "total_functions": 53,
+      "unique_bodies": 46,
+      "text_bytes": 7320,
+      "commit": "128c8d5f",
+      "batch": "wave49c2"
+    },
+    {
+      "cluster": "render_debug_graph",
+      "tu_file": "src/source/omaha/render/render_debug_graph.cpp",
+      "matched_functions": 36,
+      "total_functions": 36,
+      "unique_bodies": 31,
+      "text_bytes": 9348,
+      "commit": "128c8d5f",
+      "batch": "wave49c2"
+    },
+    {
+      "cluster": "render_rain_occlusion",
+      "tu_file": "src/source/omaha/render/render_rain_occlusion.cpp",
+      "matched_functions": 30,
+      "total_functions": 30,
+      "unique_bodies": 28,
+      "text_bytes": 5160,
+      "commit": "128c8d5f",
+      "batch": "wave49c2"
+    },
+    {
+      "cluster": "save_content_item_as_component",
+      "tu_file": "src/source/omaha/interface/components/save_content_item_as_component.cpp",
+      "matched_functions": 92,
+      "total_functions": 92,
+      "unique_bodies": 78,
+      "text_bytes": 15264,
+      "commit": "128c8d5f",
+      "batch": "wave49c2"
     }
   ],
   "purviews": {

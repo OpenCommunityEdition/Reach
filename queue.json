@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T20:06:05Z",
+  "updated_at": "2026-12-30T20:14:39Z",
   "sprint": "mega_batch_sprint",
   "blockers": [
     {
@@ -1838,13 +1838,6 @@
       "blocked_function": "?set@?$c_big_flags_typed_no_init@J$0BAAA@@@QAAXJ_N@Z",
       "rva": "0x8318C078",
       "reason": "c_big_flags_typed_no_init<long,4096>::set (image RVA 0x0118C078). Retail 380 B, 112-byte frame, saves the updated word at sp+80 (+0xA0) or sp+88 (+0xF4) before the array write and copies the saved result to sp+84. Locked XDK 9328 /Od ternary compound assignments yield 396 B, 96-byte frame, direct array stores (+0xB0/+0x10C) followed by reindexing and reloads. First diff +0x08 0x9421FFA0 vs 0x9421FF90. Independently the frozen oracle cannot establish eight leaf extents, first ?notify_has_physical_child_object@c_havok_component@@QAAXXZ at 0x83179FE0, then 0x8318D6C0, 0x8318D810, 0x8318D8B8, 0x8318DA88, 0x8318E080, 0x8318E130 and 0x8318E400."
-    },
-    {
-      "tu_file": "src/source/omaha/simulation/game_interface/simulation_game_statborg.cpp",
-      "category": "split_boundary",
-      "blocked_function": "??__Ek_player_grade_bits@@YAXXZ",
-      "rva": "0x84F01EE0",
-      "reason": "XDK 9328 /Od matched 43/44 (9556/9600 bytes). The 44-byte initializer computes static long const k_player_grade_bits via required_encoding_bits_for_count(21). Its REFHI/REFLO at +0x14/+0x18 stores to 0x85918ED8, owned by simulation_map_variant.cpp [0x85918EC0,0x85918EDC), 4 bytes before statborg's [0x85918EDC,0x85918F6C). Only lbl_85918ED8 labels that address. The frozen oracle rejects local BSS outside the TU without a named k_player_grade_bits anchor."
     },
     {
       "tu_file": "src/source/omaha/tag_files/tag_files.cpp",
@@ -7159,16 +7152,6 @@
       "size_bytes": 46936,
       "oracle_verdict": "BLOCKED",
       "reason": "Parked at fc08b4c5: oracle @@W3 blocker resolved by aeeb4c35 (330/330 extents resolve), now blocked on parked single_tag_file_backend.cpp (29 calls), monolithic_tag_file_index.cpp (13 calls), scatter_read_stream.cpp (8 calls), and 40/87 missing class definitions in live Reach/src headers."
-    },
-    {
-      "tu_file": "src/source/omaha/sound/platform_sound_effect_definitions.cpp",
-      "category": "frozen_splits_bss_boundary",
-      "matched_without_blocker": "54/55 BYTE_MATCH (3,008/3,064B)",
-      "blocked_function": "??__Esound_effect_playback_block_struct_definition_vtable_shim@@YAXXZ",
-      "rva": "0x84FC1430",
-      "size_bytes": 56,
-      "oracle_verdict": "UNMATCHED (splits.txt .bss starts 0x24B past unnamed static BSS structs)",
-      "reason": "Parked at 856b404c: 0 opcode/reg diffs; splits.txt starts TU .bss at 0x8647D1AC (0x24B past static lbl_8647D188 0x1C + lbl_8647D1A4 0x08). Probe preserved in SCRATCH/w15/platform_sound_effect_definitions/."
     },
     {
       "tu_file": "src/source/omaha/animations/mixing_board/channels/pose_blend_channel.cpp",
@@ -15372,6 +15355,26 @@
       "text_bytes": 5756,
       "commit": "95bfa48e",
       "batch": "wave50c"
+    },
+    {
+      "cluster": "simulation_game_statborg",
+      "tu_file": "src/source/omaha/simulation/game_interface/simulation_game_statborg.cpp",
+      "matched_functions": 44,
+      "total_functions": 44,
+      "unique_bodies": 41,
+      "text_bytes": 9600,
+      "commit": "ee924eec",
+      "batch": "wave50d"
+    },
+    {
+      "cluster": "platform_sound_effect_definitions",
+      "tu_file": "src/source/omaha/sound/platform_sound_effect_definitions.cpp",
+      "matched_functions": 55,
+      "total_functions": 55,
+      "unique_bodies": 33,
+      "text_bytes": 3064,
+      "commit": "ee924eec",
+      "batch": "wave50d"
     }
   ],
   "purviews": {

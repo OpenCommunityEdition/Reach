@@ -33,6 +33,18 @@ struct large_bsp2d
     s_tag_block nodes;
 };
 
+struct bsp2d_reference
+{
+    short plane_designator;
+    short root_index;
+};
+
+struct large_bsp2d_reference
+{
+    long plane_designator;
+    long root_index;
+};
+
 struct s_small_bsp2d_types
 {
     typedef bsp2d t_bsp;

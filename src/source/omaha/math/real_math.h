@@ -553,6 +553,7 @@ extern float tangent(float angle);
 extern vector3d * negate_vector3d(vector3d const * v, vector3d * result);
 extern vector3d * reflect_vector3d(vector3d const * v, vector3d const * n, vector3d * result);
 extern bool valid_real_vector3d(vector3d const * v);
+extern bool valid_real_plane3d(plane3d const * plane);
 extern vector3d * matrix4x3_inverse_transform_normal(real_matrix4x3 const * matrix, vector3d const * v, vector3d * result);
 extern vector3d * matrix4x3_transform_normal(real_matrix4x3 const * matrix, vector3d const * v, vector3d * result);
 extern void matrix4x3_inverse(real_matrix4x3 const * matrix, real_matrix4x3 * inverse);

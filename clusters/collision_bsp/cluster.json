@@ -1,0 +1,1201 @@
+{
+  "cluster": "collision_bsp",
+  "description": "source/omaha/physics/collision_bsp.cpp (169 functions, 73,672B .text)",
+  "tus": [
+    "src/source/omaha/physics/collision_bsp.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/math/real_math.h",
+    "src/source/omaha/physics/breakable_surfaces.h",
+    "src/source/omaha/physics/bsp2d.h",
+    "src/source/omaha/physics/bsp3d.h",
+    "src/source/omaha/physics/collision_bsp.h",
+    "src/source/omaha/physics/collision_bsp_definitions.h",
+    "src/source/omaha/physics/collision_bsp_internal.h"
+  ],
+  "functions": [
+    {
+      "name": "collision_edge_length",
+      "symbol": "?collision_edge_length@@YAMVc_collision_bsp_reference@@J@Z",
+      "rva": "0x82FF6700",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "collision_surface_edge_count",
+      "symbol": "?collision_surface_edge_count@@YAJVc_collision_bsp_reference@@J@Z",
+      "rva": "0x82FF6788",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "collision_surface_perimeter",
+      "symbol": "?collision_surface_perimeter@@YAMVc_collision_bsp_reference@@J@Z",
+      "rva": "0x82FF6838",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "collision_surface_area",
+      "symbol": "?collision_surface_area@@YAMVc_collision_bsp_reference@@J@Z",
+      "rva": "0x82FF6948",
+      "size_bytes": 592,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "collision_surface_project_point2d",
+      "symbol": "?collision_surface_project_point2d@@YAPATreal_point3d@@Vc_collision_bsp_reference@@JF_NPBTreal_point2d@@PAT1@@Z",
+      "rva": "0x82FF6B98",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "collision_surface_find_closest_point2d",
+      "symbol": "?collision_surface_find_closest_point2d@@YA_NVc_collision_bsp_reference@@JJ_NPBTreal_point2d@@PAT2@@Z",
+      "rva": "0x82FF6C08",
+      "size_bytes": 872,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "collision_surface_test_line2d",
+      "symbol": "?collision_surface_test_line2d@@YA_NVc_collision_bsp_reference@@JJ_NPBTreal_point2d@@PBTvector2d@@PAUcollision_surface_test_line2d_result@@@Z",
+      "rva": "0x82FF6F70",
+      "size_bytes": 856,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "collision_bsp_test_sphere",
+      "symbol": "?collision_bsp_test_sphere@@YA_NVc_collision_bsp_reference@@JPBUs_breakable_surface_set@@PBTreal_point3d@@MPAUcollision_bsp_test_sphere_result@@@Z",
+      "rva": "0x82FF72C8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "init@c_collision_bsp_test_vector_full_result",
+      "symbol": "?init@c_collision_bsp_test_vector_full_result@@QAAXM@Z",
+      "rva": "0x82FF7350",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "init@c_collision_bsp_test_vector_result",
+      "symbol": "?init@c_collision_bsp_test_vector_result@@QAAXM@Z",
+      "rva": "0x82FF73B8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "get_last_leaf_index@c_collision_bsp_test_vector_full_result",
+      "symbol": "?get_last_leaf_index@c_collision_bsp_test_vector_full_result@@QBAJXZ",
+      "rva": "0x82FF73D0",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "get_first_leaf_index@c_collision_bsp_test_vector_full_result",
+      "symbol": "?get_first_leaf_index@c_collision_bsp_test_vector_full_result@@QBAJXZ",
+      "rva": "0x82FF7430",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "render_debug_collision_vertex",
+      "symbol": "?render_debug_collision_vertex@@YAXVc_collision_bsp_reference@@JPBUreal_matrix4x3@@MPBTargb_color@@@Z",
+      "rva": "0x82FF7488",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "render_debug_collision_edge",
+      "symbol": "?render_debug_collision_edge@@YAXVc_collision_bsp_reference@@JPBUreal_matrix4x3@@PBTargb_color@@@Z",
+      "rva": "0x82FF7508",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "render_debug_collision_surface",
+      "symbol": "?render_debug_collision_surface@@YAXVc_collision_bsp_reference@@JPBUreal_matrix4x3@@PBTargb_color@@2_N3@Z",
+      "rva": "0x82FF75D8",
+      "size_bytes": 880,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "render_debug_collision_bsp",
+      "symbol": "?render_debug_collision_bsp@@YAXVc_collision_bsp_reference@@PBUreal_matrix4x3@@PBTargb_color@@2_N3@Z",
+      "rva": "0x82FF7948",
+      "size_bytes": 728,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "collision_surface_test_point2d",
+      "symbol": "?collision_surface_test_point2d@@YA_NVc_collision_bsp_reference@@JF_NPBTreal_point2d@@@Z",
+      "rva": "0x82FF7C20",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "collision_bsp_test_sphere",
+      "symbol": "?collision_bsp_test_sphere@@YA_NVc_collision_bsp_reference@@V?$c_flags@W4e_collision_bsp_test_sphere_flag@@K$02Us_default_enum_string_resolver@@@@JPBUs_breakable_surface_set@@PBTreal_point3d@@MPAUcollision_bsp_test_sphere_result@@@Z",
+      "rva": "0x82FF7CB8",
+      "size_bytes": 248,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "collision_bsp_find_leaf_for_sphere",
+      "symbol": "?collision_bsp_find_leaf_for_sphere@@YA_NVc_collision_bsp_reference@@PBTreal_point3d@@MPAJ@Z",
+      "rva": "0x82FF7DB0",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "collision_bsp_test_vector",
+      "symbol": "?collision_bsp_test_vector@@YA_NKVc_collision_bsp_reference@@PBUs_collision_materials_extant_flags@@FPBUs_breakable_surface_set@@PBTreal_point3d@@PBTvector3d@@MPAVc_collision_bsp_test_vector_result@@@Z",
+      "rva": "0x82FF7E58",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "collision_bsp_test_vector",
+      "symbol": "?collision_bsp_test_vector@@YA_NKVc_collision_bsp_reference@@PBUs_collision_materials_extant_flags@@FPBUs_breakable_surface_set@@PBTreal_point3d@@PBTvector3d@@MPAVc_collision_bsp_test_vector_full_result@@@Z",
+      "rva": "0x82FF7F48",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "collision_bsp_test_super_node",
+      "symbol": "?collision_bsp_test_super_node@@YA_NKVc_collision_bsp_reference@@JJPBUs_collision_materials_extant_flags@@JPBUs_breakable_surface_set@@PBTreal_point3d@@PBTvector3d@@MPAVc_collision_bsp_test_vector_full_attached_result@@@Z",
+      "rva": "0x82FF8038",
+      "size_bytes": 280,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "collision_bsp_test_pill",
+      "symbol": "?collision_bsp_test_pill@@YA_NVc_collision_bsp_reference@@PBTreal_point3d@@PBTvector3d@@MMPAUcollision_bsp_test_pill_result@@@Z",
+      "rva": "0x82FF8150",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "collision_surface_polygon",
+      "symbol": "?collision_surface_polygon@@YAJVc_collision_bsp_reference@@JPATreal_point3d@@@Z",
+      "rva": "0x82FF8210",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "collision_surface_polygon",
+      "symbol": "?collision_surface_polygon@@YAJPBUcollision_bsp@@JPATreal_point3d@@@Z",
+      "rva": "0x82FF8298",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "collision_surface_polygon",
+      "symbol": "?collision_surface_polygon@@YAJPBUlarge_collision_bsp@@JPATreal_point3d@@@Z",
+      "rva": "0x82FF82D0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@J$0CAA",
+      "symbol": "??$?AJ@?$s_static_array@J$0CAA@@@QBAABJJ@Z",
+      "rva": "0x82FF8308",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "$?AH@?$s_static_array@J$0CAA",
+      "symbol": "??$?AH@?$s_static_array@J$0CAA@@@QBAABJH@Z",
+      "rva": "0x82FF8390",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "$collision_surface_test_point2d_internal@Us_small_lite_results_collision_bsp_types",
+      "symbol": "??$collision_surface_test_point2d_internal@Us_small_lite_results_collision_bsp_types@@@@YA_NPBUcollision_bsp@@JF_NPBTreal_point2d@@@Z",
+      "rva": "0x82FF8418",
+      "size_bytes": 344,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "collision_bsp_get_surface@s_small_bsp_types",
+      "symbol": "?collision_bsp_get_surface@s_small_bsp_types@@SAPBUcollision_surface@@PBUcollision_bsp@@J@Z",
+      "rva": "0x82FF8570",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "collision_bsp_get_edge@s_small_bsp_types",
+      "symbol": "?collision_bsp_get_edge@s_small_bsp_types@@SAPBUcollision_edge@@PBUcollision_bsp@@J@Z",
+      "rva": "0x82FF85A8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "collision_bsp_get_vertex@s_small_bsp_types",
+      "symbol": "?collision_bsp_get_vertex@s_small_bsp_types@@SAPBUcollision_vertex@@PBUcollision_bsp@@J@Z",
+      "rva": "0x82FF85E0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "$collision_surface_test_point2d_internal@Us_large_lite_results_collision_bsp_types",
+      "symbol": "??$collision_surface_test_point2d_internal@Us_large_lite_results_collision_bsp_types@@@@YA_NPBUlarge_collision_bsp@@JF_NPBTreal_point2d@@@Z",
+      "rva": "0x82FF8618",
+      "size_bytes": 344,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "collision_bsp_get_surface@s_large_bsp_types",
+      "symbol": "?collision_bsp_get_surface@s_large_bsp_types@@SAPBUlarge_collision_surface@@PBUlarge_collision_bsp@@J@Z",
+      "rva": "0x82FF8770",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "collision_bsp_get_edge@s_large_bsp_types",
+      "symbol": "?collision_bsp_get_edge@s_large_bsp_types@@SAPBUlarge_collision_edge@@PBUlarge_collision_bsp@@J@Z",
+      "rva": "0x82FF87A8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "collision_bsp_get_vertex@s_large_bsp_types",
+      "symbol": "?collision_bsp_get_vertex@s_large_bsp_types@@SAPBUlarge_collision_vertex@@PBUlarge_collision_bsp@@J@Z",
+      "rva": "0x82FF87E0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "$collision_bsp_test_sphere_internal@Us_small_lite_results_collision_bsp_types",
+      "symbol": "??$collision_bsp_test_sphere_internal@Us_small_lite_results_collision_bsp_types@@@@YA_NPBUcollision_bsp@@V?$c_flags@W4e_collision_bsp_test_sphere_flag@@K$02Us_default_enum_string_resolver@@@@JPBUs_breakable_surface_set@@PBTreal_point3d@@MPAUcollision_bsp_test_sphere_result@@@Z",
+      "rva": "0x82FF8818",
+      "size_bytes": 312,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "$collision_bsp_test_sphere_internal@Us_large_lite_results_collision_bsp_types",
+      "symbol": "??$collision_bsp_test_sphere_internal@Us_large_lite_results_collision_bsp_types@@@@YA_NPBUlarge_collision_bsp@@V?$c_flags@W4e_collision_bsp_test_sphere_flag@@K$02Us_default_enum_string_resolver@@@@JPBUs_breakable_surface_set@@PBTreal_point3d@@MPAUcollision_bsp_test_sphere_result@@@Z",
+      "rva": "0x82FF8950",
+      "size_bytes": 312,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "$collision_bsp_find_leaf_for_sphere_internal@Us_small_lite_results_collision_bsp_types",
+      "symbol": "??$collision_bsp_find_leaf_for_sphere_internal@Us_small_lite_results_collision_bsp_types@@@@YA_NPBUcollision_bsp@@PBTreal_point3d@@MPAJ@Z",
+      "rva": "0x82FF8A88",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "$collision_bsp_find_leaf_for_sphere_internal@Us_large_lite_results_collision_bsp_types",
+      "symbol": "??$collision_bsp_find_leaf_for_sphere_internal@Us_large_lite_results_collision_bsp_types@@@@YA_NPBUlarge_collision_bsp@@PBTreal_point3d@@MPAJ@Z",
+      "rva": "0x82FF8BB8",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "$collision_bsp_test_vector_internal@Us_small_lite_results_collision_bsp_types",
+      "symbol": "??$collision_bsp_test_vector_internal@Us_small_lite_results_collision_bsp_types@@@@YA_NKPBUcollision_bsp@@PBUs_collision_materials_extant_flags@@FPBUs_breakable_surface_set@@PBTreal_point3d@@PBTvector3d@@MPAVc_collision_bsp_test_vector_result@@@Z",
+      "rva": "0x82FF8CE8",
+      "size_bytes": 248,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "write_super_node@c_collision_bsp_test_vector_result",
+      "symbol": "?write_super_node@c_collision_bsp_test_vector_result@@QAAJJJJ_N@Z",
+      "rva": "0x82FF8DE0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "$collision_bsp_test_vector_internal@Us_large_lite_results_collision_bsp_types",
+      "symbol": "??$collision_bsp_test_vector_internal@Us_large_lite_results_collision_bsp_types@@@@YA_NKPBUlarge_collision_bsp@@PBUs_collision_materials_extant_flags@@FPBUs_breakable_surface_set@@PBTreal_point3d@@PBTvector3d@@MPAVc_collision_bsp_test_vector_result@@@Z",
+      "rva": "0x82FF8E00",
+      "size_bytes": 248,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "$collision_bsp_test_vector_internal@Us_small_full_results_collision_bsp_types",
+      "symbol": "??$collision_bsp_test_vector_internal@Us_small_full_results_collision_bsp_types@@@@YA_NKPBUcollision_bsp@@PBUs_collision_materials_extant_flags@@FPBUs_breakable_surface_set@@PBTreal_point3d@@PBTvector3d@@MPAVc_collision_bsp_test_vector_full_result@@@Z",
+      "rva": "0x82FF8EF8",
+      "size_bytes": 248,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "write_super_node@c_collision_bsp_test_vector_full_result",
+      "symbol": "?write_super_node@c_collision_bsp_test_vector_full_result@@QAAJJJJ_N@Z",
+      "rva": "0x82FF8FF0",
+      "size_bytes": 448,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "$collision_bsp_test_vector_internal@Us_large_full_results_collision_bsp_types",
+      "symbol": "??$collision_bsp_test_vector_internal@Us_large_full_results_collision_bsp_types@@@@YA_NKPBUlarge_collision_bsp@@PBUs_collision_materials_extant_flags@@FPBUs_breakable_surface_set@@PBTreal_point3d@@PBTvector3d@@MPAVc_collision_bsp_test_vector_full_result@@@Z",
+      "rva": "0x82FF91B0",
+      "size_bytes": 248,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "$collision_bsp_test_super_node_internal@Us_small_full_attached_results_collision_bsp_types",
+      "symbol": "??$collision_bsp_test_super_node_internal@Us_small_full_attached_results_collision_bsp_types@@@@YA_NKPBUcollision_bsp@@JJPBUs_collision_materials_extant_flags@@JPBUs_breakable_surface_set@@PBTreal_point3d@@PBTvector3d@@MPAVc_collision_bsp_test_vector_full_attached_result@@@Z",
+      "rva": "0x82FF92A8",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "$collision_bsp_test_super_node_internal@Us_large_full_attached_results_collision_bsp_types",
+      "symbol": "??$collision_bsp_test_super_node_internal@Us_large_full_attached_results_collision_bsp_types@@@@YA_NKPBUlarge_collision_bsp@@JJPBUs_collision_materials_extant_flags@@JPBUs_breakable_surface_set@@PBTreal_point3d@@PBTvector3d@@MPAVc_collision_bsp_test_vector_full_attached_result@@@Z",
+      "rva": "0x82FF93B8",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "$collision_bsp_test_pill_internal@Us_small_lite_results_collision_bsp_types",
+      "symbol": "??$collision_bsp_test_pill_internal@Us_small_lite_results_collision_bsp_types@@@@YA_NPBUcollision_bsp@@PBTreal_point3d@@PBTvector3d@@MMPAUcollision_bsp_test_pill_result@@@Z",
+      "rva": "0x82FF94C8",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "$collision_bsp_test_pill_internal@Us_large_lite_results_collision_bsp_types",
+      "symbol": "??$collision_bsp_test_pill_internal@Us_large_lite_results_collision_bsp_types@@@@YA_NPBUlarge_collision_bsp@@PBTreal_point3d@@PBTvector3d@@MMPAUcollision_bsp_test_pill_result@@@Z",
+      "rva": "0x82FF9588",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "$collision_surface_polygon_internal@Us_small_lite_results_collision_bsp_types",
+      "symbol": "??$collision_surface_polygon_internal@Us_small_lite_results_collision_bsp_types@@@@YAJPBUcollision_bsp@@JPATreal_point3d@@@Z",
+      "rva": "0x82FF9648",
+      "size_bytes": 336,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "$collision_surface_polygon_internal@Us_large_lite_results_collision_bsp_types",
+      "symbol": "??$collision_surface_polygon_internal@Us_large_lite_results_collision_bsp_types@@@@YAJPBUlarge_collision_bsp@@JPATreal_point3d@@@Z",
+      "rva": "0x82FF9798",
+      "size_bytes": 328,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "0?$test_sphere_data@Ucollision_bsp",
+      "symbol": "??0?$test_sphere_data@Ucollision_bsp@@@@QAA@XZ",
+      "rva": "0x82FF98E0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "0?$test_sphere_data@Ularge_collision_bsp",
+      "symbol": "??0?$test_sphere_data@Ularge_collision_bsp@@@@QAA@XZ",
+      "rva": "0x82FF9910",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "$valid@H@?$s_static_array@J$0CAA",
+      "symbol": "??$valid@H@?$s_static_array@J$0CAA@@@SA_NH@Z",
+      "rva": "0x82FF9940",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "$bsp3d_test_sphere_recursive_internal@Us_small_lite_results_collision_bsp_types",
+      "symbol": "??$bsp3d_test_sphere_recursive_internal@Us_small_lite_results_collision_bsp_types@@@@YAXPAU?$test_sphere_data@Ucollision_bsp@@@@J@Z",
+      "rva": "0x82FF9980",
+      "size_bytes": 1784,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "bsp3d_child_index_from_node_index@s_small_bsp3d_types",
+      "symbol": "?bsp3d_child_index_from_node_index@s_small_bsp3d_types@@SAJJ@Z",
+      "rva": "0x82FFA078",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "bsp3d_plane_designator@s_small_bsp3d_types",
+      "symbol": "?bsp3d_plane_designator@s_small_bsp3d_types@@SAJJ_N@Z",
+      "rva": "0x82FFA088",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "bsp3d_plane_index@s_small_bsp3d_types",
+      "symbol": "?bsp3d_plane_index@s_small_bsp3d_types@@SAJJ@Z",
+      "rva": "0x82FFA0D0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "bsp3d_plane_is_negated@s_small_bsp3d_types",
+      "symbol": "?bsp3d_plane_is_negated@s_small_bsp3d_types@@SA_NJ@Z",
+      "rva": "0x82FFA0E0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "collision_bsp_get_bsp3d_node@s_small_bsp_types",
+      "symbol": "?collision_bsp_get_bsp3d_node@s_small_bsp_types@@SAPBUbsp3d_node@@PBUcollision_bsp@@J@Z",
+      "rva": "0x82FFA100",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "bsp3d_get_node@s_small_bsp3d_types",
+      "symbol": "?bsp3d_get_node@s_small_bsp3d_types@@SAPAUbsp3d_node@@PBUbsp3d@@J@Z",
+      "rva": "0x82FFA130",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "collision_bsp_get_leaf@s_small_bsp_types",
+      "symbol": "?collision_bsp_get_leaf@s_small_bsp_types@@SAPBUcollision_leaf@@PBUcollision_bsp@@J@Z",
+      "rva": "0x82FFA168",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "collision_bsp_get_plane@s_small_bsp_types",
+      "symbol": "?collision_bsp_get_plane@s_small_bsp_types@@SAPBUplane3d@@PBUcollision_bsp@@J@Z",
+      "rva": "0x82FFA1A0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "bsp3d_get_plane@s_small_bsp3d_types",
+      "symbol": "?bsp3d_get_plane@s_small_bsp3d_types@@SAPBUplane3d@@PBUbsp3d@@J@Z",
+      "rva": "0x82FFA1D0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "collision_bsp_get_bsp2d_reference@s_small_bsp_types",
+      "symbol": "?collision_bsp_get_bsp2d_reference@s_small_bsp_types@@SAPBUbsp2d_reference@@PBUcollision_bsp@@J@Z",
+      "rva": "0x82FFA208",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "$bsp3d_super_nodes_test_sphere_recursive_internal@Us_small_lite_results_collision_bsp_types",
+      "symbol": "??$bsp3d_super_nodes_test_sphere_recursive_internal@Us_small_lite_results_collision_bsp_types@@@@YAXPAU?$test_sphere_data@Ucollision_bsp@@@@JJJ@Z",
+      "rva": "0x82FFA240",
+      "size_bytes": 1432,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "$bsp3d_test_sphere_recursive_internal@Us_large_lite_results_collision_bsp_types",
+      "symbol": "??$bsp3d_test_sphere_recursive_internal@Us_large_lite_results_collision_bsp_types@@@@YAXPAU?$test_sphere_data@Ularge_collision_bsp@@@@J@Z",
+      "rva": "0x82FFA7D8",
+      "size_bytes": 1744,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "collision_bsp_get_bsp3d_node@s_large_bsp_types",
+      "symbol": "?collision_bsp_get_bsp3d_node@s_large_bsp_types@@SAPBUlarge_bsp3d_node@@PBUlarge_collision_bsp@@J@Z",
+      "rva": "0x82FFAEA8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "bsp3d_get_node@s_large_bsp3d_types",
+      "symbol": "?bsp3d_get_node@s_large_bsp3d_types@@SAPAUlarge_bsp3d_node@@PBUlarge_bsp3d@@J@Z",
+      "rva": "0x82FFAED8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "collision_bsp_get_leaf@s_large_bsp_types",
+      "symbol": "?collision_bsp_get_leaf@s_large_bsp_types@@SAPBUlarge_collision_leaf@@PBUlarge_collision_bsp@@J@Z",
+      "rva": "0x82FFAF10",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "collision_bsp_get_plane@s_large_bsp_types",
+      "symbol": "?collision_bsp_get_plane@s_large_bsp_types@@SAPBUplane3d@@PBUlarge_collision_bsp@@J@Z",
+      "rva": "0x82FFAF48",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "bsp3d_get_plane@s_large_bsp3d_types",
+      "symbol": "?bsp3d_get_plane@s_large_bsp3d_types@@SAPBUplane3d@@PBUlarge_bsp3d@@J@Z",
+      "rva": "0x82FFAF78",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "collision_bsp_get_bsp2d_reference@s_large_bsp_types",
+      "symbol": "?collision_bsp_get_bsp2d_reference@s_large_bsp_types@@SAPBUlarge_bsp2d_reference@@PBUlarge_collision_bsp@@J@Z",
+      "rva": "0x82FFAFB0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "$bsp3d_super_nodes_test_sphere_recursive_internal@Us_large_lite_results_collision_bsp_types",
+      "symbol": "??$bsp3d_super_nodes_test_sphere_recursive_internal@Us_large_lite_results_collision_bsp_types@@@@YAXPAU?$test_sphere_data@Ularge_collision_bsp@@@@JJJ@Z",
+      "rva": "0x82FFAFE8",
+      "size_bytes": 1432,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "$collision_bsp_test_vector_initialize_data_and_result@Us_small_lite_results_collision_bsp_types",
+      "symbol": "??$collision_bsp_test_vector_initialize_data_and_result@Us_small_lite_results_collision_bsp_types@@@@YA?AU__vector4@@PAU?$test_vector_data@Ucollision_bsp@@Vc_collision_bsp_test_vector_result@@@@KPBUcollision_bsp@@PBUs_collision_materials_extant_flags@@FPBUs_breakable_surface_set@@PBTreal_point3d@@PBTvector3d@@MPAVc_collision_bsp_test_vector_result@@@Z",
+      "rva": "0x82FFB580",
+      "size_bytes": 960,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "$collision_bsp_super_node_test_vector_recursive_simd@Us_small_lite_results_collision_bsp_types",
+      "symbol": "??$collision_bsp_super_node_test_vector_recursive_simd@Us_small_lite_results_collision_bsp_types@@@@YA_NPAU?$test_vector_data@Ucollision_bsp@@Vc_collision_bsp_test_vector_result@@@@JJJJU__vector4@@@Z",
+      "rva": "0x82FFB940",
+      "size_bytes": 1240,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "write_leaf@c_collision_bsp_test_vector_result",
+      "symbol": "?write_leaf@c_collision_bsp_test_vector_result@@QAAXJ@Z",
+      "rva": "0x82FFBE18",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "$collision_bsp_test_vector_recursive_simd@Us_small_lite_results_collision_bsp_types",
+      "symbol": "??$collision_bsp_test_vector_recursive_simd@Us_small_lite_results_collision_bsp_types@@@@YA_NPAU?$test_vector_data@Ucollision_bsp@@Vc_collision_bsp_test_vector_result@@@@JU__vector4@@@Z",
+      "rva": "0x82FFBE28",
+      "size_bytes": 2752,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "set_plane@c_collision_bsp_test_vector_result",
+      "symbol": "?set_plane@c_collision_bsp_test_vector_result@@QAAXPBUplane3d@@@Z",
+      "rva": "0x82FFC8E8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "set_leaf_index@c_collision_bsp_test_vector_result",
+      "symbol": "?set_leaf_index@c_collision_bsp_test_vector_result@@QAAXJ@Z",
+      "rva": "0x82FFC900",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "set_surface_index@c_collision_bsp_test_vector_result",
+      "symbol": "?set_surface_index@c_collision_bsp_test_vector_result@@QAAXJ@Z",
+      "rva": "0x82FFC918",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "set_plane_index@c_collision_bsp_test_vector_result",
+      "symbol": "?set_plane_index@c_collision_bsp_test_vector_result@@QAAXJ@Z",
+      "rva": "0x82FFC930",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "set_plane_negated@c_collision_bsp_test_vector_result",
+      "symbol": "?set_plane_negated@c_collision_bsp_test_vector_result@@QAAX_N@Z",
+      "rva": "0x82FFC948",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "set_flags@c_collision_bsp_test_vector_result",
+      "symbol": "?set_flags@c_collision_bsp_test_vector_result@@QAAXJ@Z",
+      "rva": "0x82FFC960",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "set_breakable_surface_index@c_collision_bsp_test_vector_result",
+      "symbol": "?set_breakable_surface_index@c_collision_bsp_test_vector_result@@QAAXJ@Z",
+      "rva": "0x82FFC980",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "set_breakable_surface_set_index@c_collision_bsp_test_vector_result",
+      "symbol": "?set_breakable_surface_set_index@c_collision_bsp_test_vector_result@@QAAXJ@Z",
+      "rva": "0x82FFC9A0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "set_material_index@c_collision_bsp_test_vector_result",
+      "symbol": "?set_material_index@c_collision_bsp_test_vector_result@@QAAXJ@Z",
+      "rva": "0x82FFC9C0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "test_point@c_collision_bsp_test_vector_result",
+      "symbol": "?test_point@c_collision_bsp_test_vector_result@@QBA_NPBTreal_point3d@@PBTvector3d@@U__vector4@@@Z",
+      "rva": "0x82FFC9E0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "$collision_bsp_test_vector_initialize_data_and_result@Us_large_lite_results_collision_bsp_types",
+      "symbol": "??$collision_bsp_test_vector_initialize_data_and_result@Us_large_lite_results_collision_bsp_types@@@@YA?AU__vector4@@PAU?$test_vector_data@Ularge_collision_bsp@@Vc_collision_bsp_test_vector_result@@@@KPBUlarge_collision_bsp@@PBUs_collision_materials_extant_flags@@FPBUs_breakable_surface_set@@PBTreal_point3d@@PBTvector3d@@MPAVc_collision_bsp_test_vector_result@@@Z",
+      "rva": "0x82FFCA00",
+      "size_bytes": 960,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "$collision_bsp_super_node_test_vector_recursive_simd@Us_large_lite_results_collision_bsp_types",
+      "symbol": "??$collision_bsp_super_node_test_vector_recursive_simd@Us_large_lite_results_collision_bsp_types@@@@YA_NPAU?$test_vector_data@Ularge_collision_bsp@@Vc_collision_bsp_test_vector_result@@@@JJJJU__vector4@@@Z",
+      "rva": "0x82FFCDC0",
+      "size_bytes": 1240,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "$collision_bsp_test_vector_recursive_simd@Us_large_lite_results_collision_bsp_types",
+      "symbol": "??$collision_bsp_test_vector_recursive_simd@Us_large_lite_results_collision_bsp_types@@@@YA_NPAU?$test_vector_data@Ularge_collision_bsp@@Vc_collision_bsp_test_vector_result@@@@JU__vector4@@@Z",
+      "rva": "0x82FFD298",
+      "size_bytes": 2736,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "$collision_bsp_test_vector_initialize_data_and_result@Us_small_full_results_collision_bsp_types",
+      "symbol": "??$collision_bsp_test_vector_initialize_data_and_result@Us_small_full_results_collision_bsp_types@@@@YA?AU__vector4@@PAU?$test_vector_data@Ucollision_bsp@@Vc_collision_bsp_test_vector_full_result@@@@KPBUcollision_bsp@@PBUs_collision_materials_extant_flags@@FPBUs_breakable_surface_set@@PBTreal_point3d@@PBTvector3d@@MPAVc_collision_bsp_test_vector_full_result@@@Z",
+      "rva": "0x82FFDD48",
+      "size_bytes": 960,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "$collision_bsp_super_node_test_vector_recursive_simd@Us_small_full_results_collision_bsp_types",
+      "symbol": "??$collision_bsp_super_node_test_vector_recursive_simd@Us_small_full_results_collision_bsp_types@@@@YA_NPAU?$test_vector_data@Ucollision_bsp@@Vc_collision_bsp_test_vector_full_result@@@@JJJJU__vector4@@@Z",
+      "rva": "0x82FFE108",
+      "size_bytes": 1240,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "write_leaf@c_collision_bsp_test_vector_full_result",
+      "symbol": "?write_leaf@c_collision_bsp_test_vector_full_result@@QAAXJ@Z",
+      "rva": "0x82FFE5E0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "write_leaf@c_collision_bsp_test_vector_full_result",
+      "symbol": "?write_leaf@c_collision_bsp_test_vector_full_result@@QAAJJJ@Z",
+      "rva": "0x82FFE620",
+      "size_bytes": 416,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "$collision_bsp_test_vector_recursive_simd@Us_small_full_results_collision_bsp_types",
+      "symbol": "??$collision_bsp_test_vector_recursive_simd@Us_small_full_results_collision_bsp_types@@@@YA_NPAU?$test_vector_data@Ucollision_bsp@@Vc_collision_bsp_test_vector_full_result@@@@JU__vector4@@@Z",
+      "rva": "0x82FFE7C0",
+      "size_bytes": 2752,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "$collision_bsp_test_vector_initialize_data_and_result@Us_large_full_results_collision_bsp_types",
+      "symbol": "??$collision_bsp_test_vector_initialize_data_and_result@Us_large_full_results_collision_bsp_types@@@@YA?AU__vector4@@PAU?$test_vector_data@Ularge_collision_bsp@@Vc_collision_bsp_test_vector_full_result@@@@KPBUlarge_collision_bsp@@PBUs_collision_materials_extant_flags@@FPBUs_breakable_surface_set@@PBTreal_point3d@@PBTvector3d@@MPAVc_collision_bsp_test_vector_full_result@@@Z",
+      "rva": "0x82FFF280",
+      "size_bytes": 960,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "$collision_bsp_super_node_test_vector_recursive_simd@Us_large_full_results_collision_bsp_types",
+      "symbol": "??$collision_bsp_super_node_test_vector_recursive_simd@Us_large_full_results_collision_bsp_types@@@@YA_NPAU?$test_vector_data@Ularge_collision_bsp@@Vc_collision_bsp_test_vector_full_result@@@@JJJJU__vector4@@@Z",
+      "rva": "0x82FFF640",
+      "size_bytes": 1240,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "$collision_bsp_test_vector_recursive_simd@Us_large_full_results_collision_bsp_types",
+      "symbol": "??$collision_bsp_test_vector_recursive_simd@Us_large_full_results_collision_bsp_types@@@@YA_NPAU?$test_vector_data@Ularge_collision_bsp@@Vc_collision_bsp_test_vector_full_result@@@@JU__vector4@@@Z",
+      "rva": "0x82FFFB18",
+      "size_bytes": 2736,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "$collision_bsp_test_vector_initialize_data_and_result@Us_small_full_attached_results_collision_bsp_types",
+      "symbol": "??$collision_bsp_test_vector_initialize_data_and_result@Us_small_full_attached_results_collision_bsp_types@@@@YA?AU__vector4@@PAU?$test_vector_data@Ucollision_bsp@@Vc_collision_bsp_test_vector_full_attached_result@@@@KPBUcollision_bsp@@PBUs_collision_materials_extant_flags@@FPBUs_breakable_surface_set@@PBTreal_point3d@@PBTvector3d@@MPAVc_collision_bsp_test_vector_full_attached_result@@@Z",
+      "rva": "0x830005C8",
+      "size_bytes": 960,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "$collision_bsp_super_node_test_vector_recursive_simd@Us_small_full_attached_results_collision_bsp_types",
+      "symbol": "??$collision_bsp_super_node_test_vector_recursive_simd@Us_small_full_attached_results_collision_bsp_types@@@@YA_NPAU?$test_vector_data@Ucollision_bsp@@Vc_collision_bsp_test_vector_full_attached_result@@@@JJJJU__vector4@@@Z",
+      "rva": "0x83000988",
+      "size_bytes": 1240,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "$collision_bsp_test_vector_initialize_data_and_result@Us_large_full_attached_results_collision_bsp_types",
+      "symbol": "??$collision_bsp_test_vector_initialize_data_and_result@Us_large_full_attached_results_collision_bsp_types@@@@YA?AU__vector4@@PAU?$test_vector_data@Ularge_collision_bsp@@Vc_collision_bsp_test_vector_full_attached_result@@@@KPBUlarge_collision_bsp@@PBUs_collision_materials_extant_flags@@FPBUs_breakable_surface_set@@PBTreal_point3d@@PBTvector3d@@MPAVc_collision_bsp_test_vector_full_attached_result@@@Z",
+      "rva": "0x83000E60",
+      "size_bytes": 960,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "$collision_bsp_super_node_test_vector_recursive_simd@Us_large_full_attached_results_collision_bsp_types",
+      "symbol": "??$collision_bsp_super_node_test_vector_recursive_simd@Us_large_full_attached_results_collision_bsp_types@@@@YA_NPAU?$test_vector_data@Ularge_collision_bsp@@Vc_collision_bsp_test_vector_full_attached_result@@@@JJJJU__vector4@@@Z",
+      "rva": "0x83001220",
+      "size_bytes": 1240,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "$bsp3d_test_pill_recursive@Us_small_lite_results_collision_bsp_types",
+      "symbol": "??$bsp3d_test_pill_recursive@Us_small_lite_results_collision_bsp_types@@@@YA_NPAU?$test_pill_data@Ucollision_bsp@@@@J@Z",
+      "rva": "0x830016F8",
+      "size_bytes": 2152,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "$bsp3d_super_node_test_pill_recursive@Us_small_lite_results_collision_bsp_types",
+      "symbol": "??$bsp3d_super_node_test_pill_recursive@Us_small_lite_results_collision_bsp_types@@@@YA_NPAU?$test_pill_data@Ucollision_bsp@@@@JJJ@Z",
+      "rva": "0x83001F60",
+      "size_bytes": 1088,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "$bsp3d_test_pill_recursive@Us_large_lite_results_collision_bsp_types",
+      "symbol": "??$bsp3d_test_pill_recursive@Us_large_lite_results_collision_bsp_types@@@@YA_NPAU?$test_pill_data@Ularge_collision_bsp@@@@J@Z",
+      "rva": "0x830023A0",
+      "size_bytes": 2120,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "$bsp3d_super_node_test_pill_recursive@Us_large_lite_results_collision_bsp_types",
+      "symbol": "??$bsp3d_super_node_test_pill_recursive@Us_large_lite_results_collision_bsp_types@@@@YA_NPAU?$test_pill_data@Ularge_collision_bsp@@@@JJJ@Z",
+      "rva": "0x83002BE8",
+      "size_bytes": 1088,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "test@?$c_flags_no_init@W4e_collision_bsp_test_sphere_flag",
+      "symbol": "?test@?$c_flags_no_init@W4e_collision_bsp_test_sphere_flag@@K$02Us_default_enum_string_resolver@@@@QBA_NW4e_collision_bsp_test_sphere_flag@@@Z",
+      "rva": "0x83003028",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "$prefetch_node@Us_small_lite_results_collision_bsp_types",
+      "symbol": "??$prefetch_node@Us_small_lite_results_collision_bsp_types@@@@YAXPBUcollision_bsp@@J@Z",
+      "rva": "0x830030D0",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "sse_prefetch_L1",
+      "symbol": "?sse_prefetch_L1@@YAXPBX@Z",
+      "rva": "0x83003170",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "$bsp2d_test_sphere_recursive@Us_small_lite_results_collision_bsp_types",
+      "symbol": "??$bsp2d_test_sphere_recursive@Us_small_lite_results_collision_bsp_types@@@@YAXPAU?$test_sphere_data@Ucollision_bsp@@@@JJ@Z",
+      "rva": "0x83003178",
+      "size_bytes": 328,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "bsp2d_child_index_is_node@s_small_bsp2d_types",
+      "symbol": "?bsp2d_child_index_is_node@s_small_bsp2d_types@@SA_NJ@Z",
+      "rva": "0x830032C0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "bsp2d_node_index_from_child_index@s_small_bsp2d_types",
+      "symbol": "?bsp2d_node_index_from_child_index@s_small_bsp2d_types@@SAJJ@Z",
+      "rva": "0x830032E0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "bsp2d_leaf_index_from_child_index@s_small_bsp2d_types",
+      "symbol": "?bsp2d_leaf_index_from_child_index@s_small_bsp2d_types@@SAJJ@Z",
+      "rva": "0x830032F0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "collision_bsp_get_bsp2d_node@s_small_bsp_types",
+      "symbol": "?collision_bsp_get_bsp2d_node@s_small_bsp_types@@SAPBUbsp2d_node@@PBUcollision_bsp@@J@Z",
+      "rva": "0x83003300",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "bsp2d_get_node@s_small_bsp2d_types",
+      "symbol": "?bsp2d_get_node@s_small_bsp2d_types@@SAPBUbsp2d_node@@PBUbsp2d@@J@Z",
+      "rva": "0x83003338",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "$prefetch_node@Us_large_lite_results_collision_bsp_types",
+      "symbol": "??$prefetch_node@Us_large_lite_results_collision_bsp_types@@@@YAXPBUlarge_collision_bsp@@J@Z",
+      "rva": "0x83003370",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "$bsp2d_test_sphere_recursive@Us_large_lite_results_collision_bsp_types",
+      "symbol": "??$bsp2d_test_sphere_recursive@Us_large_lite_results_collision_bsp_types@@@@YAXPAU?$test_sphere_data@Ularge_collision_bsp@@@@JJ@Z",
+      "rva": "0x83003410",
+      "size_bytes": 320,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "bsp2d_child_index_is_node@s_large_bsp2d_types",
+      "symbol": "?bsp2d_child_index_is_node@s_large_bsp2d_types@@SA_NJ@Z",
+      "rva": "0x83003550",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "bsp2d_node_index_from_child_index@s_large_bsp2d_types",
+      "symbol": "?bsp2d_node_index_from_child_index@s_large_bsp2d_types@@SAJJ@Z",
+      "rva": "0x83003570",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "bsp2d_leaf_index_from_child_index@s_large_bsp2d_types",
+      "symbol": "?bsp2d_leaf_index_from_child_index@s_large_bsp2d_types@@SAJJ@Z",
+      "rva": "0x83003580",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "collision_bsp_get_bsp2d_node@s_large_bsp_types",
+      "symbol": "?collision_bsp_get_bsp2d_node@s_large_bsp_types@@SAPBUlarge_bsp2d_node@@PBUlarge_collision_bsp@@J@Z",
+      "rva": "0x83003590",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "bsp2d_get_node@s_large_bsp2d_types",
+      "symbol": "?bsp2d_get_node@s_large_bsp2d_types@@SAPBUlarge_bsp2d_node@@PBUlarge_bsp2d@@J@Z",
+      "rva": "0x830035C8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "$collision_leaf_test_vector@Us_small_lite_results_collision_bsp_types",
+      "symbol": "??$collision_leaf_test_vector@Us_small_lite_results_collision_bsp_types@@@@YAJPBUcollision_bsp@@PBUs_collision_materials_extant_flags@@FPBUs_breakable_surface_set@@PBTreal_point3d@@PBTvector3d@@JJM_N@Z",
+      "rva": "0x83003600",
+      "size_bytes": 528,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "$collision_leaf_test_vector@Us_large_lite_results_collision_bsp_types",
+      "symbol": "??$collision_leaf_test_vector@Us_large_lite_results_collision_bsp_types@@@@YAJPBUlarge_collision_bsp@@PBUs_collision_materials_extant_flags@@FPBUs_breakable_surface_set@@PBTreal_point3d@@PBTvector3d@@JJM_N@Z",
+      "rva": "0x83003810",
+      "size_bytes": 520,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "$collision_leaf_test_vector@Us_small_full_results_collision_bsp_types",
+      "symbol": "??$collision_leaf_test_vector@Us_small_full_results_collision_bsp_types@@@@YAJPBUcollision_bsp@@PBUs_collision_materials_extant_flags@@FPBUs_breakable_surface_set@@PBTreal_point3d@@PBTvector3d@@JJM_N@Z",
+      "rva": "0x83003A18",
+      "size_bytes": 528,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "$collision_leaf_test_vector@Us_large_full_results_collision_bsp_types",
+      "symbol": "??$collision_leaf_test_vector@Us_large_full_results_collision_bsp_types@@@@YAJPBUlarge_collision_bsp@@PBUs_collision_materials_extant_flags@@FPBUs_breakable_surface_set@@PBTreal_point3d@@PBTvector3d@@JJM_N@Z",
+      "rva": "0x83003C28",
+      "size_bytes": 520,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "$collision_bsp_test_vector_recursive_simd@Us_small_full_attached_results_collision_bsp_types",
+      "symbol": "??$collision_bsp_test_vector_recursive_simd@Us_small_full_attached_results_collision_bsp_types@@@@YA_NPAU?$test_vector_data@Ucollision_bsp@@Vc_collision_bsp_test_vector_full_attached_result@@@@JU__vector4@@@Z",
+      "rva": "0x83003E30",
+      "size_bytes": 2752,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "test_point@c_collision_bsp_test_vector_full_attached_result",
+      "symbol": "?test_point@c_collision_bsp_test_vector_full_attached_result@@QBA_NPBTreal_point3d@@PBTvector3d@@U__vector4@@@Z",
+      "rva": "0x830048F0",
+      "size_bytes": 288,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@Us_super_node_reference@c_collision_bsp_test_vector_full_result",
+      "symbol": "??$?AJ@?$s_static_array@Us_super_node_reference@c_collision_bsp_test_vector_full_result@@$0BAA@@@QBAABUs_super_node_reference@c_collision_bsp_test_vector_full_result@@J@Z",
+      "rva": "0x83004A10",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "$collision_bsp_test_vector_recursive_simd@Us_large_full_attached_results_collision_bsp_types",
+      "symbol": "??$collision_bsp_test_vector_recursive_simd@Us_large_full_attached_results_collision_bsp_types@@@@YA_NPAU?$test_vector_data@Ularge_collision_bsp@@Vc_collision_bsp_test_vector_full_attached_result@@@@JU__vector4@@@Z",
+      "rva": "0x83004A98",
+      "size_bytes": 2736,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "$collision_surface_test_point@Us_small_lite_results_collision_bsp_types",
+      "symbol": "??$collision_surface_test_point@Us_small_lite_results_collision_bsp_types@@@@YA_NPBUcollision_bsp@@FPBUs_breakable_surface_set@@JF_NPBTreal_point2d@@@Z",
+      "rva": "0x83005548",
+      "size_bytes": 504,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "$bsp2d_test_pill_recursive@Us_small_lite_results_collision_bsp_types",
+      "symbol": "??$bsp2d_test_pill_recursive@Us_small_lite_results_collision_bsp_types@@@@YA_NPAU?$test_pill_data@Ucollision_bsp@@@@J@Z",
+      "rva": "0x83005740",
+      "size_bytes": 504,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "$collision_surface_test_point@Us_large_lite_results_collision_bsp_types",
+      "symbol": "??$collision_surface_test_point@Us_large_lite_results_collision_bsp_types@@@@YA_NPBUlarge_collision_bsp@@FPBUs_breakable_surface_set@@JF_NPBTreal_point2d@@@Z",
+      "rva": "0x83005938",
+      "size_bytes": 496,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "$bsp2d_test_pill_recursive@Us_large_lite_results_collision_bsp_types",
+      "symbol": "??$bsp2d_test_pill_recursive@Us_large_lite_results_collision_bsp_types@@@@YA_NPAU?$test_pill_data@Ularge_collision_bsp@@@@J@Z",
+      "rva": "0x83005B28",
+      "size_bytes": 496,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "$collision_surface_test_sphere@Us_small_lite_results_collision_bsp_types",
+      "symbol": "??$collision_surface_test_sphere@Us_small_lite_results_collision_bsp_types@@@@YAXPAU?$test_sphere_data@Ucollision_bsp@@@@JJ@Z",
+      "rva": "0x83005D18",
+      "size_bytes": 1160,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "add_feature",
+      "symbol": "?add_feature@@YAXPAJ00JJ@Z",
+      "rva": "0x830061A0",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "$collision_surface_test_sphere@Us_large_lite_results_collision_bsp_types",
+      "symbol": "??$collision_surface_test_sphere@Us_large_lite_results_collision_bsp_types@@@@YAXPAU?$test_sphere_data@Ularge_collision_bsp@@@@JJ@Z",
+      "rva": "0x83006268",
+      "size_bytes": 1152,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "$collision_surface_test_material_extant@Us_small_lite_results_collision_bsp_types",
+      "symbol": "??$collision_surface_test_material_extant@Us_small_lite_results_collision_bsp_types@@@@YA_NPBUcollision_bsp@@PBUs_collision_materials_extant_flags@@J@Z",
+      "rva": "0x830066E8",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "$collision_surface_test_material_extant@Us_large_lite_results_collision_bsp_types",
+      "symbol": "??$collision_surface_test_material_extant@Us_large_lite_results_collision_bsp_types@@@@YA_NPBUlarge_collision_bsp@@PBUs_collision_materials_extant_flags@@J@Z",
+      "rva": "0x83006760",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "$collision_surface_test_material_extant@Us_small_full_results_collision_bsp_types",
+      "symbol": "??$collision_surface_test_material_extant@Us_small_full_results_collision_bsp_types@@@@YA_NPBUcollision_bsp@@PBUs_collision_materials_extant_flags@@J@Z",
+      "rva": "0x830067D8",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "$collision_surface_test_point@Us_small_full_results_collision_bsp_types",
+      "symbol": "??$collision_surface_test_point@Us_small_full_results_collision_bsp_types@@@@YA_NPBUcollision_bsp@@FPBUs_breakable_surface_set@@JF_NPBTreal_point2d@@@Z",
+      "rva": "0x83006850",
+      "size_bytes": 504,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "$collision_surface_test_material_extant@Us_large_full_results_collision_bsp_types",
+      "symbol": "??$collision_surface_test_material_extant@Us_large_full_results_collision_bsp_types@@@@YA_NPBUlarge_collision_bsp@@PBUs_collision_materials_extant_flags@@J@Z",
+      "rva": "0x83006A48",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "$collision_surface_test_point@Us_large_full_results_collision_bsp_types",
+      "symbol": "??$collision_surface_test_point@Us_large_full_results_collision_bsp_types@@@@YA_NPBUlarge_collision_bsp@@FPBUs_breakable_surface_set@@JF_NPBTreal_point2d@@@Z",
+      "rva": "0x83006AC0",
+      "size_bytes": 496,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "$collision_leaf_test_vector@Us_small_full_attached_results_collision_bsp_types",
+      "symbol": "??$collision_leaf_test_vector@Us_small_full_attached_results_collision_bsp_types@@@@YAJPBUcollision_bsp@@PBUs_collision_materials_extant_flags@@FPBUs_breakable_surface_set@@PBTreal_point3d@@PBTvector3d@@JJM_N@Z",
+      "rva": "0x83006CB0",
+      "size_bytes": 528,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "$collision_leaf_test_vector@Us_large_full_attached_results_collision_bsp_types",
+      "symbol": "??$collision_leaf_test_vector@Us_large_full_attached_results_collision_bsp_types@@@@YAJPBUlarge_collision_bsp@@PBUs_collision_materials_extant_flags@@FPBUs_breakable_surface_set@@PBTreal_point3d@@PBTvector3d@@JJM_N@Z",
+      "rva": "0x83006EC0",
+      "size_bytes": 520,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "$collision_surface_test_pill@Us_small_lite_results_collision_bsp_types",
+      "symbol": "??$collision_surface_test_pill@Us_small_lite_results_collision_bsp_types@@@@YA_NPAU?$test_pill_data@Ucollision_bsp@@@@J@Z",
+      "rva": "0x830070C8",
+      "size_bytes": 520,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "pill_test_vector",
+      "symbol": "?pill_test_vector@@YA_NPBTreal_point3d@@PBTvector3d@@M01PAM2@Z",
+      "rva": "0x830072D0",
+      "size_bytes": 792,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "sphere_test_vector",
+      "symbol": "?sphere_test_vector@@YA_NPBTreal_point3d@@M0PBTvector3d@@PAM@Z",
+      "rva": "0x830075E8",
+      "size_bytes": 312,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "$collision_surface_test_pill@Us_large_lite_results_collision_bsp_types",
+      "symbol": "??$collision_surface_test_pill@Us_large_lite_results_collision_bsp_types@@@@YA_NPAU?$test_pill_data@Ularge_collision_bsp@@@@J@Z",
+      "rva": "0x83007720",
+      "size_bytes": 512,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "$collision_surface_test_material_extant@Us_small_full_attached_results_collision_bsp_types",
+      "symbol": "??$collision_surface_test_material_extant@Us_small_full_attached_results_collision_bsp_types@@@@YA_NPBUcollision_bsp@@PBUs_collision_materials_extant_flags@@J@Z",
+      "rva": "0x83007920",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "$collision_surface_test_point@Us_small_full_attached_results_collision_bsp_types",
+      "symbol": "??$collision_surface_test_point@Us_small_full_attached_results_collision_bsp_types@@@@YA_NPBUcollision_bsp@@FPBUs_breakable_surface_set@@JF_NPBTreal_point2d@@@Z",
+      "rva": "0x83007998",
+      "size_bytes": 504,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "$collision_surface_test_material_extant@Us_large_full_attached_results_collision_bsp_types",
+      "symbol": "??$collision_surface_test_material_extant@Us_large_full_attached_results_collision_bsp_types@@@@YA_NPBUlarge_collision_bsp@@PBUs_collision_materials_extant_flags@@J@Z",
+      "rva": "0x83007B90",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "$collision_surface_test_point@Us_large_full_attached_results_collision_bsp_types",
+      "symbol": "??$collision_surface_test_point@Us_large_full_attached_results_collision_bsp_types@@@@YA_NPBUlarge_collision_bsp@@FPBUs_breakable_surface_set@@JF_NPBTreal_point2d@@@Z",
+      "rva": "0x83007C08",
+      "size_bytes": 496,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "XMLoadFloat3",
+      "symbol": "?XMLoadFloat3@@YA?AU__vector4@@PBU_XMFLOAT3@@@Z",
+      "rva": "0x83007DF8",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "XMLoadFloat4",
+      "symbol": "?XMLoadFloat4@@YA?AU__vector4@@PBU_XMFLOAT4@@@Z",
+      "rva": "0x83007EE0",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "XMVectorSplatW",
+      "symbol": "?XMVectorSplatW@@YA?AU__vector4@@U1@@Z",
+      "rva": "0x83007FA0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "XMVectorSetW",
+      "symbol": "?XMVectorSetW@@YA?AU__vector4@@U1@M@Z",
+      "rva": "0x83007FC8",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "XMVectorPermuteControl",
+      "symbol": "?XMVectorPermuteControl@@YA?AU__vector4@@IIII@Z",
+      "rva": "0x83008020",
+      "size_bytes": 504,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "XMVectorPermute",
+      "symbol": "?XMVectorPermute@@YA?AU__vector4@@U1@00@Z",
+      "rva": "0x83008218",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "XMVectorMultiplyAdd",
+      "symbol": "?XMVectorMultiplyAdd@@YA?AU__vector4@@U1@00@Z",
+      "rva": "0x83008300",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "XMVectorReciprocal",
+      "symbol": "?XMVectorReciprocal@@YA?AU__vector4@@U1@@Z",
+      "rva": "0x83008348",
+      "size_bytes": 496,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "XMVector4GreaterR",
+      "symbol": "?XMVector4GreaterR@@YAIU__vector4@@0@Z",
+      "rva": "0x83008538",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "XMVector4GreaterOrEqualR",
+      "symbol": "?XMVector4GreaterOrEqualR@@YAIU__vector4@@0@Z",
+      "rva": "0x83008580",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "plane3d_distance_to_point_safe",
+      "symbol": "?plane3d_distance_to_point_safe@@YAMU__vector4@@0@Z",
+      "rva": "0x830085C8",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_cutoff",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_cutoff@@YAXXZ",
+      "rva": "0x84F666A0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_max",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_max@@YAXXZ",
+      "rva": "0x84F666D0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_min",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_min@@YAXXZ",
+      "rva": "0x84F66700",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/physics/collision_bsp.cpp"
+    }
+  ]
+}

@@ -19,6 +19,7 @@ enum
     k_bsp3d_kd_super_node_depth = 4,
     k_bsp3d_kd_super_node_plane_count = 15,
     k_bsp3d_kd_super_node_child_count = 31,
+    MAXIMUM_BSP3D_DEPTH = 128,
 };
 
 enum
@@ -120,7 +121,11 @@ struct s_small_bsp3d_types
     static bool bsp3d_child_index_is_leaf(long child_index);
     static long bsp3d_child_index_is_node(long child_index);
     static long bsp3d_leaf_index_from_child_index(long child_index);
+    static long bsp3d_child_index_from_node_index(long node_index);
     static long bsp3d_node_index_from_child_index(long child_index);
+    static long bsp3d_plane_designator(long plane_index, bool negated);
+    static long bsp3d_plane_index(long plane_designator);
+    static bool bsp3d_plane_is_negated(long plane_designator);
 };
 
 struct s_large_bsp3d_types

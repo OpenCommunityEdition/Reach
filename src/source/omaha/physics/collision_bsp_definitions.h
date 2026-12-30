@@ -3,7 +3,48 @@
 #define __COLLISION_BSP_DEFINITIONS_H__
 
 #include "omaha\math\real_math.h"
+#include "omaha\physics\bsp2d.h"
 #include "omaha\physics\bsp3d.h"
+
+enum
+{
+    MAXIMUM_VERTICES_PER_COLLISION_SURFACE = 8,
+    MAXIMUM_COLLISION_FEATURES_PER_SPHERE_TEST = 256,
+    k_maximum_leaves_per_test = 512,
+};
+
+enum
+{
+    _collision_leaf_contains_two_sided_bit = 0,
+    NUMBER_OF_COLLISION_LEAF_FLAGS,
+};
+
+enum
+{
+    _collision_surface_two_sided_bit = 0,
+    _collision_surface_invisible_bit,
+    _collision_surface_climbable_bit,
+    _collision_surface_breakable_bit,
+    _collision_surface_invalid_bit,
+    _collision_surface_conveyor_bit,
+    _collision_surface_slip_bit,
+    _collision_surface_plane_negated_bit,
+    NUMBER_OF_COLLISION_SURFACE_FLAGS,
+};
+
+struct collision_leaf
+{
+    unsigned char flags;
+    unsigned short bsp2d_reference_count;
+    unsigned long first_bsp2d_reference_index;
+};
+
+struct large_collision_leaf
+{
+    unsigned short flags;
+    short bsp2d_reference_count;
+    long first_bsp2d_reference_index;
+};
 
 struct collision_vertex
 {

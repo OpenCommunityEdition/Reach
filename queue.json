@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T18:40:53Z",
+  "updated_at": "2026-12-29",
   "sprint": "mega_batch_sprint",
   "blockers": [
     {
@@ -346,7 +346,7 @@
       "blocked_function": "SET_FLAG / host_transition / handoff methods",
       "rva": "0x82ACE7E8",
       "size_bytes": 35524,
-      "reason": "Parked after 49/58 BYTE_MATCH in nsm_probe.cpp; remaining functions diverge on SET_FLAG/compound lowering under XDK 9328 cl.exe 15.00.8153 vs retail 16.0.11886.0."
+      "reason": "55/58 BYTE_MATCH (27,764/35,524 B, 58/58 exact PE size, 0 header edits); remaining 3 ([16] 98.5%, [22] 98.0%, [24] 5,380B 83.1% non_disp=0) blocked on XDK 9328 (15.00.8153) Pass-1 vs Pass-2 SET_FLAG (T,R,F) temp-pool ordering (PE scan: 98/98 T<R<F)."
     },
     {
       "tu_file": "src/source/omaha/networking/delivery/network_connection.cpp",
@@ -364,7 +364,7 @@
       "blocked_function": "?idle_host_handoff@c_network_session@@AAAXXZ",
       "rva": "0x82A80990",
       "size_bytes": 26168,
-      "reason": "Parked after Batch J/K preflight at 52/53 BYTE_MATCH (21,604B) due to 15.00.8153 vs 16.0.11886.0 /Od SET_FLAG ternary codegen mismatch in idle_host_handoff."
+      "reason": "52/53 BYTE_MATCH (21,604/26,028 B, headers +N -0); remaining 1: idle_host_handoff (4,408/4,424B, 146/146 bl 1:1, -16B SET_FLAG temp-spill A,T,B vs A,B,T)."
     },
     {
       "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp",
@@ -1167,8 +1167,8 @@
     },
     {
       "tu_file": "src/source/omaha/tag_files/tag_resource_runtime.cpp",
-      "category": "wrapped_array_by_value_copy",
-      "reason": "111/113 (14,168B); report_brief @ 0x82f64a18 (and ctor 0x82f67780) need the c_wrapped_array template-ctor by-value copy; also needs vtable-order fixes in formatted_output.h (0x821a84b0) and debug_memory_reporting.h (0x821a86ec)"
+      "category": "compiler_version_codegen_mismatch",
+      "reason": "112/113 BYTE_MATCH (14,252/14,400 B, headers +N -0); remaining 1: report_brief (148B) blocked on cl.exe 15.00.8153 vs 16.0.11886.0 by-value c_wrapped_array<T> templated self-copy ctor divergence."
     },
     {
       "tu_file": "src/source/omaha/tag_files/monolithic_tag_file_resource_manager.cpp",
@@ -1532,10 +1532,10 @@
     },
     {
       "tu_file": "src/source/omaha/sound/sound_classes.cpp",
-      "category": "split_boundary",
+      "category": "compiler_version_codegen_mismatch",
       "blocked_function": "?sound_classes_initialized@@YA_NXZ",
       "rva": "0x8332B318",
-      "reason": "XDK 9328 /Od reproduced the 12-byte getter and 16-byte sound_classes_dispose_from_old_map (0x8332A0C8). At +0x0 in both, frozen REFHI/REFLO verification rejects local BSS sound_class_data_valid at PE 0x86446240. This writable flag has only the byte label lbl_86446240, 8 bytes before this TU's BSS [0x86446248,0x864510B0), inside sound_playback_controller.cpp [0x864461B8,0x86446248). Retail sound_classes_initialize_for_new_map stores 1 there at +0x14 and sound_class_datum_get checks it at +0x70 with assertion sound_class_data_valid."
+      "reason": "197/199 BYTE_MATCH (72,712/76,272 B, headers +N -0); remaining 2: sound_classes_tag_postprocess (3,076B, 77.2%, Pass-1 vs Pass-2 SET_FLAG_USHORT) & sound_class_set_gain_db_by_index (484B, 81.8%, fsel load-before-mfcr lowering)."
     },
     {
       "tu_file": "src/source/omaha/tag_files/tag_resource_internals.cpp",
@@ -2060,7 +2060,7 @@
       "category": "frozen_oracle_limitation",
       "blocked_function": "merged_84C3A3E8",
       "rva": "0x84C3A3E8",
-      "reason": "44/46: SEH except_data_84C3AAC0 (8B) and filter funclet lbl_84C3AB34 (68B)"
+      "reason": "44/44 verifiable TU symbols (5,064B) BYTE_MATCH + 0 header edits; preserved unstaged in SCRATCH\\w16\\thread_wrappers\\ because except_data_84C3AAC0 (8B) and lbl_84C3AB34 (68B) are SEH funclets with no standalone COFF definition."
     },
     {
       "tu_file": "src/source/omaha/saved_games/content/content_task.cpp",
@@ -2148,10 +2148,10 @@
     },
     {
       "tu_file": "src/source/omaha/game/campaign_metagame.cpp",
-      "category": "set_flag_temp_spill",
+      "category": "compiler_version_codegen_mismatch",
       "blocked_function": "?campaign_metagame_award_campaign_completion_achievements@@YAXW4e_controller_index@@@Z",
       "rva": "0x82E58808",
-      "reason": "For solo and co-op completion masks indexed by difficulty, retail spills the OR/AND results at +0x240, +0x288, +0x2D4 and +0x31C to r1 offsets 1444, 1452, 1456 and 1464. It reloads each value for stwx and the conditional result. XDK 9328 /Od with both SET_FLAG and explicit ternary assignments emits direct stwx then recomputes the index and rereads the array (first stwx +0x24C, lwzx +0x25C). Each arm adds one instruction, giving 1736 B versus 1720 B retail."
+      "reason": "131/132 BYTE_MATCH (25,216/26,936 B, 8 headers +N -0); remaining 1: campaign_metagame_award_campaign_completion_achievements (1,720/1,720B, 402/430w 93.5%, 0 reg/op diffs, Pass-1 vs Pass-2 SET_FLAG_ULONG vs e_none_sentinel temp pool)."
     },
     {
       "tu_file": "src/source/omaha/game/megalogamengine/megalogamengine_internal.cpp",
@@ -2162,10 +2162,10 @@
     },
     {
       "tu_file": "src/source/omaha/physics/collision_debug.cpp",
-      "category": "frozen_oracle_limitation",
+      "category": "compiler_version_codegen_mismatch",
       "blocked_function": "D3DTag_SubsetMask",
       "rva": "0x82FC4940",
-      "reason": "Frozen resolve_reference_extent raises Cannot establish exact leaf extent before candidate comparison. D3DTag_SubsetMask has size 0 in symbols.txt and no PE .pdata entry here. Within the bound ending at 0x82FC49A0, bounded_leaf_extent rejects srad at +0x3C (0x7D285E34, op 31 XO 794). The srd at +0x54 (XO 539) is also unsupported. Separately collision_debug_render (0x82FC0818) writes a flag at 0x8607B8EC (+0x2858) and three words at 0x8607B8E0 (+0x2860 base). Both have only lbl_ anchors and fall in havok.cpp before the collision_debug.cpp .data split at 0x8607B8ED."
+      "reason": "54/55 BYTE_MATCH (16,128/28,880 B, 9 headers +N -0); splits.txt .bss boundary fixed in 03c79916 (0x8607B8ED->0x8607B8E0); remaining miss collision_debug_render (12,752B, 95.8%, 105/3,188w, 0 op/reg diffs, 42/42 scopes exact) blocked on SET_FLAG const& temp-pool placement."
     },
     {
       "tu_file": "src/source/omaha/networking/logic/network_banhammer.cpp",
@@ -2323,10 +2323,10 @@
     },
     {
       "tu_file": "src/source/omaha/physics/character_physics.cpp",
-      "category": "set_flag_temp_spill",
+      "category": "compiler_version_codegen_mismatch",
       "blocked_function": "?character_physics_move_input_datum_initialize@@YAXPAUs_character_physics_move_input_datum@@PBVc_character_physics_component@@PBUs_character_physics_definition@@JJ_N3333333PBTreal_point3d@@PBTvector3d@@55@Z",
       "rva": "0x832385C0",
-      "reason": "At +0xB0 (0x83238670), retail spills the updated flags to 92(r1), loads that value for the +20 member store, then copies 92(r1) to 96(r1). The clear arm uses 100(r1). XDK 9328 /Od with canonical SET_FLAG stores directly to +20 and reloads the member, using only 92(r1) for the conditional result. Nine updates lose one instruction per arm, yielding 1104 vs 1176 bytes and a 144 vs 208 byte frame."
+      "reason": "29/31 BYTE_MATCH (13,092/18,044 B, 31/31 exact size, 12 headers +N -0); remaining 2 (move, update_input_datum_initialize) blocked on Pass-0 vs Pass-B SET_FLAG interleaving."
     },
     {
       "tu_file": "src/source/foundation/baselib/multithreading/synchronization/synchronization_manager.cpp",
@@ -3566,10 +3566,10 @@
     },
     {
       "tu_file": "src/source/omaha/interface/content/user_interface_content.cpp",
-      "category": "frozen_oracle_limitation",
+      "category": "compiler_version_codegen_mismatch",
       "blocked_function": "merged_84987198",
       "rva": "0x84987198",
-      "reason": "VA 0x84987198 (image RVA 0x02987198, 72 B) is the sole merged_84987198 anchor and slot 0 of the c_ui_content_change_listener vtable at 0x824AFC18. Locked XDK 9328 emits weak external ??_Ec_ui_content_change_listener@@UAAPAXI@Z (COFF #19) falling back to ??_Gc_ui_content_change_listener@@UAAPAXI@Z (#18, definition #25). Neither name has a reference anchor. The frozen oracle finds zero COFF definitions for merged_84987198 and ??_E and cannot determine the aligned COFF extent of ??_G. The same vtable .rdata+0x0 relocation to ??_E fails against PE 0x84987198 in both constructors (0x84987140+0x10, 0x849871E0+0x14) and the destructor (0x84987238+0x10)."
+      "reason": "114/115 BYTE_MATCH (15,708/16,132 B); remaining 1: c_ui_content_task_detail::release (424B, 101/106w 95.3%, 32/32 relocs) blocked on 5-word ref_count/event_wrapper compiler-temp stack-slot swap; user_interface_content.h also +30 -6."
     },
     {
       "tu_file": "src/source/omaha/interface/components/multiplayer_map_variant_bucket_data_component.cpp",
@@ -7339,10 +7339,10 @@
     },
     {
       "tu_file": "src/source/omaha/scenario/scenario_pvs_builder.cpp",
-      "category": "set_flag_temp_spill",
+      "category": "compiler_version_codegen_mismatch",
       "blocked_function": "?commute_pvs@@YAXJJPAUs_game_cluster_bit_vectors@@0@Z",
       "rva": "0x83303BC0",
-      "reason": "XDK 9328 /Od /Z7 verified 81 of 83 functions. At +0x140 and +0x1B8 commute_pvs needs a temporary before the 16-bit member store. The compiler stores directly and reloads the member (1604 bytes versus 1620). The same pattern in build_sky_visibility affects indexed flag words, starting at +0x5F4 (7604 bytes versus 7636)."
+      "reason": "81/83 BYTE_MATCH (17,288/26,544 B, 83/83 exact size, 0 header edits); remaining 2 (build_sky_visibility 98.6%, commute_pvs 96.8%) blocked on Pass-1 vs Pass-2 SET_FLAG c2 temp interleaving."
     },
     {
       "tu_file": "src/source/omaha/scenario/scenario_zone_resources.cpp",
@@ -7441,7 +7441,7 @@
       "rva": "0x835DDEF0 / 0x835E1E10 / 0x835E1E18",
       "size_bytes": 68,
       "oracle_verdict": "UNMATCHED",
-      "reason": "Parked at fc08b4c5: get_persist_writer (48B vs 52B) hits XDK 9328 15.00.8153 /Od folding addi 1112 + addi 4 -> addi 1116 whereas retail PE emits unfolded addi+addi (also seen at 0x835E86A8, 0x835E8B68); 2x @@W3 thunks emit exact 3863fffc 4bfffffc but frozen aeeb4c35 does not follow WEAK_EXTERNAL (sc=0x69) ??_E -> ??_G aliases for REL_REL24 targets pointing to merged_835DBDA8/merged_835DDB10."
+      "reason": "235/236 BYTE_MATCH (24,452/24,504 B, 99.79%; both 8B @@W3 thunks now pass under 6438ac5b); remaining 1: get_persist_writer (0x835DDEF0, 48B vs 52B) MI secondary-base this+1112+4 non-fold (not fixed by obj.*(&T::m))."
     },
     {
       "tu_file": "src/source/omaha/tag_files/monolithic_tag_file_backend.cpp",

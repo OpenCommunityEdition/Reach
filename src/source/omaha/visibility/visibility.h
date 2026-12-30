@@ -59,6 +59,7 @@ struct visibility_volume_intersection
     long light_projection_index;                 // 0x98
 };
 
+#ifndef __VISIBILITY_COLLECTION_H__
 struct visibility_cluster
 {
     unsigned char cluster_reference[2];   // 0x00
@@ -75,6 +76,8 @@ struct s_visibility_region
     short cluster_count;                  // 0xD30
     visibility_cluster clusters[1];       // 0xD32
 };
+
+#endif
 
 /* ---------- prototypes */
 

@@ -1,0 +1,105 @@
+{
+  "cluster": "render_tron_effect",
+  "description": "source/omaha/render/render_tron_effect.cpp (13 functions, 3,968B .text)",
+  "tus": [
+    "src/source/omaha/render/render_tron_effect.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/rasterizer/rasterizer_surfaces.h",
+    "src/source/omaha/render/render_objects.h",
+    "src/source/omaha/render/render_tron_effect.h"
+  ],
+  "functions": [
+    {
+      "name": "resolve_z_camera@c_tron_effect",
+      "symbol": "?resolve_z_camera@c_tron_effect@@SAXPBTshort_rectangle2d@@@Z",
+      "rva": "0x82783EF0",
+      "size_bytes": 2484,
+      "tu_file": "src/source/omaha/render/render_tron_effect.cpp"
+    },
+    {
+      "name": "process_z_camera@c_tron_effect",
+      "symbol": "?process_z_camera@c_tron_effect@@SAXXZ",
+      "rva": "0x827848A8",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/render/render_tron_effect.cpp"
+    },
+    {
+      "name": "render_tron_objects@c_tron_effect",
+      "symbol": "?render_tron_objects@c_tron_effect@@SA_NMMM@Z",
+      "rva": "0x827849A8",
+      "size_bytes": 492,
+      "tu_file": "src/source/omaha/render/render_tron_effect.cpp"
+    },
+    {
+      "name": "D3DDevice_SetPixelShaderConstantF",
+      "symbol": "D3DDevice_SetPixelShaderConstantF",
+      "rva": "0x82784B98",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/render/render_tron_effect.cpp"
+    },
+    {
+      "name": "D3DTag_ShaderConstantMask",
+      "symbol": "D3DTag_ShaderConstantMask",
+      "rva": "0x82784C38",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/render/render_tron_effect.cpp"
+    },
+    {
+      "name": "D3DTag_SubsetMask",
+      "symbol": "D3DTag_SubsetMask",
+      "rva": "0x82784C88",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/render/render_tron_effect.cpp"
+    },
+    {
+      "name": "D3DDevice_SetPixelShaderConstantF1",
+      "symbol": "D3DDevice_SetPixelShaderConstantF1",
+      "rva": "0x82784CE8",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/render/render_tron_effect.cpp"
+    },
+    {
+      "name": "D3DVECTOR4_SetX",
+      "symbol": "D3DVECTOR4_SetX",
+      "rva": "0x82784DD8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/render/render_tron_effect.cpp"
+    },
+    {
+      "name": "D3DVECTOR4_SetY",
+      "symbol": "D3DVECTOR4_SetY",
+      "rva": "0x82784DF0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/render/render_tron_effect.cpp"
+    },
+    {
+      "name": "D3DVECTOR4_SetZ",
+      "symbol": "D3DVECTOR4_SetZ",
+      "rva": "0x82784E08",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/render/render_tron_effect.cpp"
+    },
+    {
+      "name": "D3DVECTOR4_SetW",
+      "symbol": "D3DVECTOR4_SetW",
+      "rva": "0x82784E20",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/render/render_tron_effect.cpp"
+    },
+    {
+      "name": "D3DTag_Index",
+      "symbol": "D3DTag_Index",
+      "rva": "0x82784E38",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/render/render_tron_effect.cpp"
+    },
+    {
+      "name": "D3DTagCollection_Set",
+      "symbol": "D3DTagCollection_Set",
+      "rva": "0x82784E48",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/render/render_tron_effect.cpp"
+    }
+  ]
+}

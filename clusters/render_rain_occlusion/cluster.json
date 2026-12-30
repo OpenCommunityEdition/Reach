@@ -1,0 +1,230 @@
+{
+  "cluster": "render_rain_occlusion",
+  "description": "source/omaha/render/render_rain_occlusion.cpp (30 functions, 5,160B .text)",
+  "tus": [
+    "src/source/omaha/render/render_rain_occlusion.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/render/render_cameras.h",
+    "src/source/omaha/render/render_objects.h",
+    "src/source/omaha/render/render_rain_occlusion.h",
+    "src/source/omaha/render/render_rain_sheets.h",
+    "src/source/omaha/render/render_structure.h",
+    "src/source/omaha/render/views/render_player_view.h",
+    "src/source/omaha/structures/structure_design_definitions.h",
+    "src/source/omaha/visibility/visibility.h",
+    "src/source/omaha/visibility/visibility_collection.h"
+  ],
+  "functions": [
+    {
+      "name": "get_view_stack_element@c_rain_occlusion_view",
+      "symbol": "?get_view_stack_element@c_rain_occlusion_view@@SAPAVc_view_stack@@XZ",
+      "rva": "0x82772358",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/render/render_rain_occlusion.cpp"
+    },
+    {
+      "name": "setup_shadow_camera_and_projection@c_rain_occlusion_view",
+      "symbol": "?setup_shadow_camera_and_projection@c_rain_occlusion_view@@QAA_NJJ@Z",
+      "rva": "0x82772368",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/render/render_rain_occlusion.cpp"
+    },
+    {
+      "name": "build_visibility_projection@c_rain_occlusion_view",
+      "symbol": "?build_visibility_projection@c_rain_occlusion_view@@QAAXXZ",
+      "rva": "0x827723F0",
+      "size_bytes": 1052,
+      "tu_file": "src/source/omaha/render/render_rain_occlusion.cpp"
+    },
+    {
+      "name": "compute_visibility@c_rain_occlusion_view",
+      "symbol": "?compute_visibility@c_rain_occlusion_view@@QAAXXZ",
+      "rva": "0x82772810",
+      "size_bytes": 404,
+      "tu_file": "src/source/omaha/render/render_rain_occlusion.cpp"
+    },
+    {
+      "name": "render_setup@c_rain_occlusion_view",
+      "symbol": "?render_setup@c_rain_occlusion_view@@SAXXZ",
+      "rva": "0x827729A8",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/render/render_rain_occlusion.cpp"
+    },
+    {
+      "name": "submit_visibility_and_render@c_rain_occlusion_view",
+      "symbol": "?submit_visibility_and_render@c_rain_occlusion_view@@QAAXXZ",
+      "rva": "0x82772A38",
+      "size_bytes": 336,
+      "tu_file": "src/source/omaha/render/render_rain_occlusion.cpp"
+    },
+    {
+      "name": "render@c_rain_occlusion_view",
+      "symbol": "?render@c_rain_occlusion_view@@QAAXW4e_output_user_index@@J@Z",
+      "rva": "0x82772B88",
+      "size_bytes": 284,
+      "tu_file": "src/source/omaha/render/render_rain_occlusion.cpp"
+    },
+    {
+      "name": "set_rain_occlusion_setting@c_rain_occlusion_view",
+      "symbol": "?set_rain_occlusion_setting@c_rain_occlusion_view@@QAAXPAUs_rain_occlusion_parameter@@@Z",
+      "rva": "0x82772CA8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/render/render_rain_occlusion.cpp"
+    },
+    {
+      "name": "render_debug_rain_occlusion",
+      "symbol": "?render_debug_rain_occlusion@@YAX_N@Z",
+      "rva": "0x82772CC0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/render/render_rain_occlusion.cpp"
+    },
+    {
+      "name": "debug_render_rain_occlusion",
+      "symbol": "?debug_render_rain_occlusion@@YAXXZ",
+      "rva": "0x82772CD8",
+      "size_bytes": 552,
+      "tu_file": "src/source/omaha/render/render_rain_occlusion.cpp"
+    },
+    {
+      "name": "D3DDevice_SetPixelShaderConstantF",
+      "symbol": "D3DDevice_SetPixelShaderConstantF",
+      "rva": "0x82772F00",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/render/render_rain_occlusion.cpp"
+    },
+    {
+      "name": "D3DTag_ShaderConstantMask",
+      "symbol": "D3DTag_ShaderConstantMask",
+      "rva": "0x82772FA0",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/render/render_rain_occlusion.cpp"
+    },
+    {
+      "name": "D3DTag_SubsetMask",
+      "symbol": "D3DTag_SubsetMask",
+      "rva": "0x82772FF0",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/render/render_rain_occlusion.cpp"
+    },
+    {
+      "name": "D3DDevice_SetPixelShaderConstantF1",
+      "symbol": "D3DDevice_SetPixelShaderConstantF1",
+      "rva": "0x82773050",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/render/render_rain_occlusion.cpp"
+    },
+    {
+      "name": "D3DVECTOR4_SetX",
+      "symbol": "D3DVECTOR4_SetX",
+      "rva": "0x82773140",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/render/render_rain_occlusion.cpp"
+    },
+    {
+      "name": "D3DVECTOR4_SetY",
+      "symbol": "D3DVECTOR4_SetY",
+      "rva": "0x82773158",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/render/render_rain_occlusion.cpp"
+    },
+    {
+      "name": "D3DVECTOR4_SetZ",
+      "symbol": "D3DVECTOR4_SetZ",
+      "rva": "0x82773170",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/render/render_rain_occlusion.cpp"
+    },
+    {
+      "name": "D3DVECTOR4_SetW",
+      "symbol": "D3DVECTOR4_SetW",
+      "rva": "0x82773188",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/render/render_rain_occlusion.cpp"
+    },
+    {
+      "name": "D3DTag_Index",
+      "symbol": "D3DTag_Index",
+      "rva": "0x827731A0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/render/render_rain_occlusion.cpp"
+    },
+    {
+      "name": "D3DTagCollection_Set",
+      "symbol": "D3DTagCollection_Set",
+      "rva": "0x827731B0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/render/render_rain_occlusion.cpp"
+    },
+    {
+      "name": "rain_occlusion_from_design_tag@c_rain_occlusion_view",
+      "symbol": "?rain_occlusion_from_design_tag@c_rain_occlusion_view@@QAAXW4e_pass@@_N1@Z",
+      "rva": "0x827731E8",
+      "size_bytes": 720,
+      "tu_file": "src/source/omaha/render/render_rain_occlusion.cpp"
+    },
+    {
+      "name": "c_rain_occlusion_view_ctor",
+      "symbol": "??0c_rain_occlusion_view@@QAA@XZ",
+      "rva": "0x827734B8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/render/render_rain_occlusion.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84E91A98",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/render/render_rain_occlusion.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_cutoff",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_cutoff@@YAXXZ",
+      "rva": "0x84E91AD8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/render/render_rain_occlusion.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_max",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_max@@YAXXZ",
+      "rva": "0x84E91B08",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/render/render_rain_occlusion.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_min",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_min@@YAXXZ",
+      "rva": "0x84E91B38",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/render/render_rain_occlusion.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84E91B68",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/render/render_rain_occlusion.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84E91B98",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/render/render_rain_occlusion.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84E91BC8",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/render/render_rain_occlusion.cpp"
+    },
+    {
+      "name": "??__E?g_rain_occlusion_view@c_rain_occlusion_view@@2V1@A@@YAXXZ",
+      "symbol": "??__E?g_rain_occlusion_view@c_rain_occlusion_view@@2V1@A@@YAXXZ",
+      "rva": "0x84E91D30",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/render/render_rain_occlusion.cpp"
+    }
+  ]
+}

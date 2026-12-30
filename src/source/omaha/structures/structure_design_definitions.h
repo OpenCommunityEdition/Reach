@@ -27,6 +27,7 @@ struct s_structure_design
     s_render_geometry render_geometry;
     unsigned char m_pad_124[0x0C];
     s_tag_block rain_sheets;
+    s_tag_block rain_materials;
 };
 
 class c_structure_design_vtable

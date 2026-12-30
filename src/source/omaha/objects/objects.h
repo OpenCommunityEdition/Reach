@@ -265,6 +265,7 @@ struct s_object_data
     {
     unsigned char pad184[4];
         object_header_block_reference looping_sounds;
+        object_header_block_reference attachments;
     };
     object_header_block_reference damage_sections;
     unsigned char pad18C[4];

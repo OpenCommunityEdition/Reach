@@ -51,6 +51,21 @@ struct s_render_debug_graph_config
     c_render_debug_graph_iterator * m_iterator;
 };
 
+#include "foundation\baselib\datatypes\static_array.h"
+
+struct s_graph_series_legend
+{
+    c_static_string<256> name;
+    float sum;
+    long count;
+    float values[k_graph_column_count];
+};
+
+struct s_graph_series_legend_set
+{
+    s_static_array<s_graph_series_legend, 16> series;
+};
+
 /* ---------- prototypes */
 
 extern void render_debug_graph(s_render_debug_graph_config const * config);

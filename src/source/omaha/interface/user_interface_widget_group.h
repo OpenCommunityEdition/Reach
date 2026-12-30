@@ -121,7 +121,11 @@ struct s_user_interface_shared_globals
         {
             unsigned char pad_00[0x10];
             s_tag_reference ui_string_list;
+            union
+            {
             unsigned char pad_20[0x50 - 0x20];
+                s_tag_reference weapon_string_list;
+            };
             s_tag_reference main_menu_music;
             long main_menu_music_fade_time;
         };

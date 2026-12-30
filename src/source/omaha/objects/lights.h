@@ -5,6 +5,7 @@
 /* ---------- headers */
 
 #include "omaha\math\real_math.h"
+#include "omaha\math\color_math.h"
 
 /* ---------- constants */
 
@@ -14,12 +15,24 @@ enum e_output_user_index;
 
 struct light_datum
 {
+    union
+    {
+        struct
+        {
     unsigned short identifier;
     unsigned char pad_02[0xC0 - 0x02];
+        };
+        struct
+        {
+            unsigned char unknown_00[0xB4];
+            rgb_color animated_color;
+        };
+    };
 };
 
 /* ---------- prototypes */
 
+extern light_datum * animated_uber_light(long uber_light_index);
 extern long light_new_unattached(long definition_index, long object_index, short node_index, real_point3d const * position, vector3d const * forward, vector3d const * up, real scale, long, long);
 
 extern __declspec(thread) struct s_data_array * light_data;

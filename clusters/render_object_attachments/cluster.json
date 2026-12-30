@@ -1,0 +1,72 @@
+{
+  "cluster": "render_object_attachments",
+  "description": "source/graphicslib/render_object_attachments.cpp (8 functions, 3,060B .text)",
+  "tus": [
+    "src/source/graphicslib/render_object_attachments.cpp"
+  ],
+  "headers": [
+    "src/source/graphicslib/render_object_attachments.h",
+    "src/source/omaha/objects/object_definitions.h",
+    "src/source/omaha/objects/objects.h",
+    "src/source/omaha/render/render_objects.h",
+    "src/source/omaha/render/render_transparents.h"
+  ],
+  "functions": [
+    {
+      "name": "render_object_widgets@c_object_renderer",
+      "symbol": "?render_object_widgets@c_object_renderer@@SAXW4e_pass@@@Z",
+      "rva": "0x8274ED18",
+      "size_bytes": 152,
+      "tu_file": "src/source/graphicslib/render_object_attachments.cpp"
+    },
+    {
+      "name": "render_unattached_widgets@c_object_renderer",
+      "symbol": "?render_unattached_widgets@c_object_renderer@@SAXW4e_pass@@@Z",
+      "rva": "0x8274EDB0",
+      "size_bytes": 52,
+      "tu_file": "src/source/graphicslib/render_object_attachments.cpp"
+    },
+    {
+      "name": "first_person_get_markers_by_string_id",
+      "symbol": "?first_person_get_markers_by_string_id@@YAFW4e_output_user_index@@JPAUobject_marker@@J@Z",
+      "rva": "0x8274EDE8",
+      "size_bytes": 672,
+      "tu_file": "src/source/graphicslib/render_object_attachments.cpp"
+    },
+    {
+      "name": "render_attachments@c_object_renderer",
+      "symbol": "?render_attachments@c_object_renderer@@SAXW4e_output_user_index@@@Z",
+      "rva": "0x8274F088",
+      "size_bytes": 156,
+      "tu_file": "src/source/graphicslib/render_object_attachments.cpp"
+    },
+    {
+      "name": "render_object_attachments@c_object_renderer",
+      "symbol": "?render_object_attachments@c_object_renderer@@SAXW4e_output_user_index@@J@Z",
+      "rva": "0x8274F128",
+      "size_bytes": 1824,
+      "tu_file": "src/source/graphicslib/render_object_attachments.cpp"
+    },
+    {
+      "name": "??B?$c_enum_no_init@W4e_change_color_reference@@D$0A@$04Us_default_enum_string_resolver@@@@QBA?AW4e_change_color_reference@@XZ",
+      "symbol": "??B?$c_enum_no_init@W4e_change_color_reference@@D$0A@$04Us_default_enum_string_resolver@@@@QBA?AW4e_change_color_reference@@XZ",
+      "rva": "0x8274F848",
+      "size_bytes": 20,
+      "tu_file": "src/source/graphicslib/render_object_attachments.cpp"
+    },
+    {
+      "name": "list_iterator_next@c_simple_list",
+      "symbol": "?list_iterator_next@?$c_simple_list@J$0EAA@@@QAAPAJPAJ@Z",
+      "rva": "0x8274F860",
+      "size_bytes": 112,
+      "tu_file": "src/source/graphicslib/render_object_attachments.cpp"
+    },
+    {
+      "name": "list_iterator_new@c_simple_list",
+      "symbol": "?list_iterator_new@?$c_simple_list@J$0EAA@@@QAAPAJPAJ@Z",
+      "rva": "0x8274F8D0",
+      "size_bytes": 72,
+      "tu_file": "src/source/graphicslib/render_object_attachments.cpp"
+    }
+  ]
+}

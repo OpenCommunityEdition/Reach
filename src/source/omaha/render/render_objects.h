@@ -70,7 +70,13 @@ struct s_render_object_first_person_globals
 class c_object_renderer
 {
 public:
+    static void render_occlusions(c_flags<e_object_entry_point_flags, unsigned long, k_object_entry_point_flag_count> entry_points);
     static void initialize(void);
+    static void render_shadows_generate(long shadow_index, c_flags<e_object_entry_point_flags, unsigned long, k_object_entry_point_flag_count> entry_points, long render_mode, bool use_stencil);
+    static void render_object_widgets(e_pass pass);
+    static void render_unattached_widgets(e_pass pass);
+    static void render_attachments(e_output_user_index user_index);
+    static void render_object_attachments(e_output_user_index user_index, long object_index);
     static void render_single_pass_lighting(c_flags<e_object_entry_point_flags, unsigned long, k_object_entry_point_flag_count> entry_points);
     static void render_static_lighting(c_flags<e_object_entry_point_flags, unsigned long, k_object_entry_point_flag_count> entry_points);
     static void render_albedo(c_flags<e_object_entry_point_flags, unsigned long, k_object_entry_point_flag_count> entry_points);

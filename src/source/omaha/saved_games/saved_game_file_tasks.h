@@ -1941,4 +1941,376 @@ inline c_saved_game_file_seek_blf_chunk_async::s_parameters::s_parameters(
 {
 }
 
+#pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+#undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\saved_games/saved_game_file_tasks.h"
+
+template<typename t_inner_task>
+class c_content_open_create_close_items_async
+{
+    static long const k_async_priority = 0;
+    static long const k_async_category = 12;
+    enum e_state
+    {
+        _state_none = -1,
+        _state_open_first,
+        _state_create_second,
+        _state_inner,
+        _state_close_second,
+        _state_delete_second,
+        _state_close_first
+    };
+
+public:
+    static bool submit(c_content_open_create_close_items_async * other, c_synchronized_int32 * cancel,
+        c_async_task<e_async_pending_bool> * out_task)
+    {
+        assert_tag_debug_untracked_jul_11_2011(1021, other);
+        assert_tag_debug_untracked_jul_11_2011(1022, out_task);
+        if (cancel)
+        {
+            cancel->set(0);
+        }
+        return async_function_submit(async_function_make(&c_content_open_create_close_items_async::update, other, cancel),
+            k_async_priority, k_async_category, out_task);
+    }
+
+    c_content_open_create_close_items_async(
+        e_controller_index controller_index,
+        s_content_item_platform_handle const * first_platform_handle,
+        s_content_item_mini_metadata const * second_mini_metadata,
+        c_static_wchar_string<128> const * second_display_name,
+        unsigned int content_size,
+        bool delete_on_failure,
+        t_inner_task const & inner_task) :
+        m_controller_index(controller_index),
+        m_first_platform_handle(first_platform_handle),
+        m_second_mini_metadata(second_mini_metadata),
+        m_second_display_name(second_display_name),
+        m_content_size(content_size),
+        m_delete_on_failure(delete_on_failure),
+        m_inner_task(inner_task),
+        m_state(_state_none),
+        m_succeeded(false)
+    {
+        assert_tag_debug_untracked_jul_11_2011(1050, VALID_CONTROLLER(m_controller_index));
+        assert_tag_debug_untracked_jul_11_2011(1051, m_first_platform_handle);
+        assert_tag_debug_untracked_jul_11_2011(1052, m_second_mini_metadata);
+        assert_tag_debug_untracked_jul_11_2011(1053, m_second_display_name);
+        switch_state(_state_open_first);
+    }
+
+    ~c_content_open_create_close_items_async(void)
+    {
+        switch_state(_state_none);
+    }
+
+    s_content_item_platform_handle const & get_second_platform_handle(void) const
+    {
+        return m_second_item.platform_handle;
+    }
+
+    e_async_pending_bool update(c_synchronized_int32 * cancel)
+    {
+        e_async_pending_bool result = _async_pending_bool_pending;
+        switch (m_state)
+        {
+        case _state_open_first:
+            result = update_open_first(cancel);
+            break;
+        case _state_create_second:
+            update_create_second(cancel);
+            break;
+        case _state_inner:
+            update_inner(cancel);
+            break;
+        case _state_close_second:
+            update_close_second();
+            break;
+        case _state_delete_second:
+            update_delete_second();
+            break;
+        case _state_close_first:
+            result = update_close_first();
+            break;
+        }
+        return result;
+    }
+
+private:
+    void switch_state(e_state state)
+    {
+        switch (m_state)
+        {
+        case _state_open_first:
+            exit_open_first();
+            break;
+        case _state_create_second:
+            exit_create_second();
+            break;
+        case _state_inner:
+            exit_inner();
+            break;
+        case _state_close_second:
+            exit_close_first();
+            break;
+        case _state_delete_second:
+            exit_delete_second();
+            break;
+        case _state_close_first:
+            exit_close_first();
+            break;
+        }
+        m_state = state;
+        switch (m_state)
+        {
+        case _state_open_first:
+            enter_open_first();
+            break;
+        case _state_create_second:
+            enter_create_second();
+            break;
+        case _state_inner:
+            enter_inner();
+            break;
+        case _state_close_second:
+            enter_close_second();
+            break;
+        case _state_delete_second:
+            enter_delete_second();
+            break;
+        case _state_close_first:
+            enter_close_first();
+            break;
+        }
+    }
+
+    void enter_open_first(void)
+    {
+        c_ui_content_open_item_task * task = m_open_task.get();
+        new (task) c_ui_content_open_item_task(m_first_platform_handle, NULL);
+    }
+
+    void exit_open_first(void)
+    {
+        c_ui_content_open_item_task * task = m_open_task.get();
+        assert_tag_debug_untracked_jul_11_2011(1137, task->is_complete() || !task->in_progress());
+        task->~c_ui_content_open_item_task();
+    }
+
+    void enter_create_second(void)
+    {
+        c_ui_content_create_item_task * task = m_create_task.get();
+        new (task) c_ui_content_create_item_task(m_second_mini_metadata, m_second_display_name, m_content_size);
+    }
+
+    void exit_create_second(void)
+    {
+        c_ui_content_create_item_task * task = m_create_task.get();
+        assert_tag_debug_untracked_jul_11_2011(1146, task->is_complete() || !task->in_progress());
+        task->~c_ui_content_create_item_task();
+    }
+
+    void enter_inner(void)
+    {
+        c_async_task<bool> * task = m_inner_async_task.get();
+        new (task) c_async_task<bool>();
+    }
+
+    void exit_inner(void)
+    {
+        c_async_task<bool> * task = m_inner_async_task.get();
+        task->~c_async_task<bool>();
+    }
+
+    void enter_close_second(void)
+    {
+        c_ui_content_close_item_task * task = m_close_task.get();
+        new (task) c_ui_content_close_item_task(&m_second_item.platform_handle);
+    }
+
+    void enter_delete_second(void)
+    {
+        c_content_delete_item_task * task = m_delete_task.get();
+        new (task) c_content_delete_item_task();
+        task->initialize(&m_second_item.platform_handle);
+    }
+
+    void exit_delete_second(void)
+    {
+        c_content_delete_item_task * task = m_delete_task.get();
+        assert_tag_debug_untracked_jul_11_2011(1172, task->is_complete() || !task->in_progress());
+        task->~c_content_delete_item_task();
+    }
+
+    void enter_close_first(void)
+    {
+        c_ui_content_close_item_task * task = m_close_task.get();
+        new (task) c_ui_content_close_item_task(&m_first_item.platform_handle);
+    }
+
+    void exit_close_first(void)
+    {
+        c_ui_content_close_item_task * task = m_close_task.get();
+        assert_tag_debug_untracked_jul_11_2011(1181, task->is_complete() || !task->in_progress());
+        task->~c_ui_content_close_item_task();
+    }
+
+    e_async_pending_bool update_open_first(c_synchronized_int32 * cancel)
+    {
+        c_ui_content_open_item_task * task = m_open_task.get();
+        e_async_pending_bool result = _async_pending_bool_pending;
+        if (task->is_complete())
+        {
+            result = _async_pending_bool_false;
+            if (task->is_complete_and_succeeded())
+            {
+                c_content_open_items_task::s_results const * results = task->get_results();
+                if (results->results->valid())
+                {
+                    m_first_item = *results->results;
+                    switch_state(_state_create_second);
+                    result = _async_pending_bool_pending;
+                }
+            }
+        }
+        else if (!task->in_progress())
+        {
+            if ((cancel != NULL && cancel->peek() != 0) || !content_submit_task(m_controller_index, task))
+            {
+                result = _async_pending_bool_false;
+            }
+        }
+        return result;
+    }
+
+    void update_create_second(c_synchronized_int32 * cancel)
+    {
+        c_ui_content_create_item_task * task = m_create_task.get();
+        if (task->is_complete())
+        {
+            if (task->is_complete_and_succeeded())
+            {
+                m_second_item = task->get_result()->opened_content_item;
+                switch_state(_state_inner);
+            }
+            else
+            {
+                switch_state(_state_close_first);
+            }
+        }
+        else if (!task->in_progress())
+        {
+            if ((cancel != NULL && cancel->peek() != 0) || !content_submit_task(m_controller_index, task))
+            {
+                switch_state(_state_close_first);
+            }
+        }
+    }
+
+
+    void update_inner(c_synchronized_int32 * cancel)
+    {
+        c_async_task<bool> * task = m_inner_async_task.get();
+        if (!task->is_valid())
+        {
+            s_content_item_mini_metadata mini_metadata;
+            bool mini_metadata_valid = false;
+            mini_metadata.initialize_to_defaults();
+            mini_metadata_valid = content_item_build_mini_metadata_from_raw_container_name(
+                &mini_metadata, m_first_item.platform_handle.content_data.get_const()->szFileName);
+            if ((cancel && cancel->peek() != 0) || !mini_metadata_valid ||
+                !async_function_submit(
+                    async_function_make(&t_inner_task::update,
+                        m_inner_task.initialize(mini_metadata, m_first_item, *m_second_mini_metadata, m_second_item), cancel),
+                    t_inner_task::k_async_priority, t_inner_task::k_async_category, task))
+            {
+                switch_state(_state_close_second);
+            }
+        }
+        else if (task->is_complete())
+        {
+            m_succeeded = task->get_result();
+            switch_state(_state_close_second);
+        }
+    }
+
+    void update_close_second(void)
+    {
+        c_ui_content_close_item_task * task = m_close_task.get();
+        if (task->is_complete())
+        {
+            switch_state(!m_succeeded && m_delete_on_failure ? _state_delete_second : _state_close_first);
+        }
+        else if (!task->in_progress())
+        {
+            if (!content_submit_task(m_controller_index, task))
+            {
+                switch_state(!m_succeeded && m_delete_on_failure ? _state_delete_second : _state_close_first);
+            }
+        }
+    }
+
+    void update_delete_second(void)
+    {
+        c_content_delete_item_task * task = m_delete_task.get();
+        if (task->in_progress())
+        {
+            // Wait for the delete task before closing the original item.
+        }
+        else if (task->is_complete())
+        {
+            switch_state(_state_close_first);
+        }
+        else
+        {
+            assert_tag_debug_untracked_jul_11_2011(1434, !task->is_complete());
+            if (!content_submit_task(m_controller_index, task))
+            {
+                switch_state(_state_close_first);
+            }
+        }
+    }
+
+    e_async_pending_bool update_close_first(void)
+    {
+        c_ui_content_close_item_task * task = m_close_task.get();
+        e_async_pending_bool result = _async_pending_bool_pending;
+        if (task->is_complete())
+        {
+            result = m_succeeded ? _async_pending_bool_true : _async_pending_bool_false;
+        }
+        else if (!task->in_progress())
+        {
+            if (!content_submit_task(m_controller_index, task))
+            {
+                result = m_succeeded ? _async_pending_bool_true : _async_pending_bool_false;
+            }
+        }
+        return result;
+    }
+
+    e_controller_index m_controller_index;
+    s_content_item_platform_handle const * m_first_platform_handle;
+    s_content_item_mini_metadata const * m_second_mini_metadata;
+    c_static_wchar_string<128> const * m_second_display_name;
+    unsigned int m_content_size;
+    bool m_delete_on_failure;
+    t_inner_task m_inner_task;
+    e_state m_state;
+    s_opened_content_item m_first_item;
+    s_opened_content_item m_second_item;
+    bool m_succeeded;
+    __declspec(align(8)) union
+    {
+        c_opaque_data<c_ui_content_open_item_task, 2296, 4> m_open_task;
+        c_opaque_data<c_ui_content_create_item_task, 3992, 8> m_create_task;
+        c_opaque_data<c_async_task<bool>, 16, 4> m_inner_async_task;
+        c_opaque_data<c_ui_content_close_item_task, 1004, 4> m_close_task;
+        c_opaque_data<c_content_delete_item_task, 980, 4> m_delete_task;
+    };
+};
+
+#pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+
 #endif // __SAVED_GAME_FILE_TASKS_H__

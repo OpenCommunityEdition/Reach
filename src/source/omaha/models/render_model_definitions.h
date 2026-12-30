@@ -27,7 +27,52 @@ enum e_render_model_flags
     _render_model_has_node_maps_bit = 2,
 };
 
+enum e_render_geometry_user_data_type
+{
+    _user_data_prt_info = 0,
+};
+
 /* ---------- definitions */
+
+struct s_render_geometry_user_data_prt_info
+{
+    enum
+    {
+        _compressed_bit = 1,
+    };
+
+    long size_in_bytes(void)
+    {
+        return calculate_size_in_bytes(
+            m_num_coefficients,
+            m_num_lights,
+            m_num_vertices,
+            m_order);
+    }
+
+    static long calculate_size_in_bytes(long num_coefficients, long num_lights, long num_vertices, long order)
+    {
+        return header_size() + ((num_lights * (order + 1)) * num_coefficients * num_vertices) * sizeof(float);
+    }
+
+    static long header_size(void)
+    {
+        return sizeof(s_render_geometry_user_data_prt_info);
+    }
+
+    long m_num_coefficients;            // 0x00
+    long m_num_lights;                  // 0x04
+    long m_num_vertices;                // 0x08
+    long m_order;                       // 0x0C
+    long m_flags;                       // 0x10
+};
+
+struct s_render_geometry_user_data
+{
+    unsigned char user_data_type;       // 0x00
+    unsigned char pad01[3];             // 0x01
+    s_tag_data data;                    // 0x04 (address at 0x10)
+};
 
 struct s_render_geometry_part
 {

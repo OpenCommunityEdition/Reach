@@ -4,6 +4,7 @@
 
 /* ---------- headers */
 
+#include "omaha\cseries\location.h"
 #include "omaha\game\players.h"
 #include "omaha\math\integer_math.h"
 #include "omaha\math\real_math.h"
@@ -80,7 +81,15 @@ struct s_rain_parameters
     long screen_effect_index2;
     float screen_effect_weight;
     float screen_effect_weight2;
+    union
+    {
     unsigned char unknown_20[0x128 - 0x20];
+        struct
+        {
+            unsigned char unknown_20_to_114[0x114 - 0x20];
+            float light_scale;
+        };
+    };
 };
 #endif
 
@@ -119,6 +128,11 @@ public:
     union
     {
     unsigned char pad0[0xA24];
+        struct
+        {
+            unsigned short m_cluster_flags;
+            s_cluster_reference m_starting_cluster;
+        };
         struct
         {
             unsigned char m_reserved_00[4];

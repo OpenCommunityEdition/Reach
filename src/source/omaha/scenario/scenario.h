@@ -472,6 +472,7 @@ struct s_scenario_sky_reference
             float cloud_texture_scale;
             float cloud_texture_speed;
             float cloud_texture_direction;
+            s_tag_reference cloud_texture;
         };
     };
     short name_index;
@@ -531,6 +532,8 @@ private:
 };
 
 /* ---------- prototypes */
+
+extern long scenario_zone_set_structure_bsp_cluster_visible_sky_index_get(scenario const * scenario_ptr, long zone_set_index, long bsp_index, long cluster_index);
 
 extern scenario * global_scenario_get(void);
 extern char const * scenario_get_name(void);

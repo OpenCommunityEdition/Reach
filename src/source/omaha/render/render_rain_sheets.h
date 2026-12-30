@@ -41,10 +41,22 @@ struct s_rain_sheet_parameters
 
 struct s_rain_sheet_instance
 {
+    union
+    {
+        struct
+        {
     unsigned char m_pad_00[0x36];
     unsigned short flags;
     unsigned short mesh_index;
     unsigned char m_pad_3A[0xA0 - 0x3A];
+        };
+        struct
+        {
+            unsigned char m_reserved_00[0x64];
+            real_point3d center;
+            float radius;
+        };
+    };
 };
 
 class c_rain_sheets

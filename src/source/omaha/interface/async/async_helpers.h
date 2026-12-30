@@ -670,4 +670,44 @@ inline void c_async_task_base::set_priority(long priority)
     async_task_change_priority(m_task_id, priority);
 }
 
+#pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+#undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface/async/async_helpers.h"
+
+template<typename t_result, typename t_member_function, typename t_object, typename t_arg0>
+class c_async_member_function1
+{
+public:
+    c_async_member_function1(t_member_function member_function, t_object * object, t_arg0 arg0) :
+        m_member_function(member_function),
+        m_object(object),
+        m_arg0(arg0)
+    {
+        assert_tag_debug_untracked_jul_11_2011(482, m_member_function);
+        assert_tag_debug_untracked_jul_11_2011(483, m_object);
+    }
+
+    typedef t_result t_function_result;
+
+    t_result operator()(void)
+    {
+        return (m_object->*m_member_function)(m_arg0);
+    }
+
+private:
+    t_member_function m_member_function;
+    t_object * m_object;
+    t_arg0 m_arg0;
+};
+
+template<typename t_result, typename t_object, typename t_param0, typename t_arg0>
+c_async_member_function1<t_result, t_result (t_object::*)(t_param0), t_object, t_arg0> async_function_make(
+    t_result (t_object::*member_function)(t_param0), t_object * object, t_arg0 arg0)
+{
+    return c_async_member_function1<t_result, t_result (t_object::*)(t_param0), t_object, t_arg0>(
+        member_function, object, arg0);
+}
+
+#pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+
 #endif // __ASYNC_HELPERS_H__

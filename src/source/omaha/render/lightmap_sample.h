@@ -40,7 +40,11 @@ struct s_analytical_light
     };
     rgb_color color;
     bool is_directional_light;
+    union
+    {
     long unique_id;
+        long analytical_light_index;
+    };
 };
 
 struct s_lightmap_sample

@@ -28,6 +28,11 @@ struct s_geometry_sample
     unsigned char data[0xD4];
         struct
         {
+            unsigned char unknown_00_to_C8[0xC8];
+            long object_type;
+        };
+        struct
+        {
             unsigned char unknown_00[0x0C];
             s_lightmap_sample lightmap_sample;
         };

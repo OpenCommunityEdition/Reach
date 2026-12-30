@@ -16,6 +16,8 @@ enum e_pass;
 class c_structure_renderer
 {
 public:
+    static void render_occlusions(void);
+    static void render_rain_occluder_instance_mesh_part(s_render_geometry const * geometry, s_mesh const * mesh, s_part const * part, struct s_tag_reference const * material, e_pass pass, long design_index, long instance_index);
     static void reset(void);
     static bool lightmaps_available(long bsp_index);
     static void render_instance_direct(long bsp_index, long instance_index, e_pass pass, bool alpha_test);

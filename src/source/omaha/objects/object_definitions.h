@@ -90,7 +90,15 @@ struct s_object_definition_fields
         };
     };
     s_tag_reference material_effects;
+    union
+    {
     unsigned char m_pad_D0[0x114 - 0xD0];
+        struct
+        {
+            unsigned char unknown_D0_to_108[0x108 - 0xD0];
+            s_tag_block attachments;
+        };
+    };
     s_tag_block water_physics_hull_surfaces;
     unsigned char m_pad_120[0x150 - 0x120];
     s_tag_block multiplayer_object;
@@ -101,11 +109,21 @@ struct object_definition
     s_object_definition_fields object;
 };
 
+enum e_change_color_reference
+{
+    _change_color_none = 0,
+    k_change_color_reference_count = 5,
+};
+
 struct s_global_object_attachment_block
 {
     s_tag_reference type;
     long marker;
+    union
+    {
     char change_color;
+        c_enum_no_init<e_change_color_reference, char, 0, k_change_color_reference_count, s_default_enum_string_resolver> change_color_reference;
+    };
     unsigned char flags;
     unsigned short pad;
     long primary_scale;

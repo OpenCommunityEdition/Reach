@@ -1,0 +1,264 @@
+{
+  "cluster": "render_debug_graph",
+  "description": "source/omaha/render/render_debug_graph.cpp (36 functions, 9,348B .text)",
+  "tus": [
+    "src/source/omaha/render/render_debug_graph.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/render/render_debug_graph.h"
+  ],
+  "functions": [
+    {
+      "name": "render_debug_graph_get_column_name",
+      "symbol": "?render_debug_graph_get_column_name@@YAPBDW4e_graph_column@@@Z",
+      "rva": "0x8279C5C8",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/render/render_debug_graph.cpp"
+    },
+    {
+      "name": "render_debug_graph_draw_dashed_line",
+      "symbol": "?render_debug_graph_draw_dashed_line@@YAXPAVc_render_debug_line_drawer@@QATreal_point2d@@J@Z",
+      "rva": "0x8279C5E8",
+      "size_bytes": 288,
+      "tu_file": "src/source/omaha/render/render_debug_graph.cpp"
+    },
+    {
+      "name": "render_debug_graph_process_legend",
+      "symbol": "?render_debug_graph_process_legend@@YAJPBUs_render_debug_graph_config@@PAUs_graph_series_legend@@PAUs_graph_series_legend_set@@J@Z",
+      "rva": "0x8279C708",
+      "size_bytes": 608,
+      "tu_file": "src/source/omaha/render/render_debug_graph.cpp"
+    },
+    {
+      "name": "render_debug_graph_is_legend_in_legend_set",
+      "symbol": "?render_debug_graph_is_legend_in_legend_set@@YA_NPAUs_graph_series_legend@@PAUs_graph_series_legend_set@@J@Z",
+      "rva": "0x8279C968",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/render/render_debug_graph.cpp"
+    },
+    {
+      "name": "render_debug_graph_clear_legend",
+      "symbol": "?render_debug_graph_clear_legend@@YAXPBUs_render_debug_graph_config@@PAUs_graph_series_legend@@@Z",
+      "rva": "0x8279CA08",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/render/render_debug_graph.cpp"
+    },
+    {
+      "name": "render_debug_graph_data_with_legend",
+      "symbol": "?render_debug_graph_data_with_legend@@YAXPBUs_render_debug_graph_config@@PAVc_render_debug_line_drawer@@PAVc_simple_font_screen_display@@PBTreal_point2d@@3@Z",
+      "rva": "0x8279CA50",
+      "size_bytes": 1548,
+      "tu_file": "src/source/omaha/render/render_debug_graph.cpp"
+    },
+    {
+      "name": "get_text_row_column_from_screen_pos@c_simple_font_screen_display",
+      "symbol": "?get_text_row_column_from_screen_pos@c_simple_font_screen_display@@QBAXTint16_point2d@@PAJ1@Z",
+      "rva": "0x8279D060",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/render/render_debug_graph.cpp"
+    },
+    {
+      "name": "get_text_row_column_from_screen_pos@c_simple_font_screen_display",
+      "symbol": "?get_text_row_column_from_screen_pos@c_simple_font_screen_display@@QBAXPBTreal_point2d@@PAJ1@Z",
+      "rva": "0x8279D0F0",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/render/render_debug_graph.cpp"
+    },
+    {
+      "name": "render_debug_graph_clear_color_cache",
+      "symbol": "?render_debug_graph_clear_color_cache@@YAXXZ",
+      "rva": "0x8279D160",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/render/render_debug_graph.cpp"
+    },
+    {
+      "name": "render_debug_graph_color_cache_update",
+      "symbol": "?render_debug_graph_color_cache_update@@YAXXZ",
+      "rva": "0x8279D1A8",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/render/render_debug_graph.cpp"
+    },
+    {
+      "name": "render_debug_graph_lookup_in_color_cache",
+      "symbol": "?render_debug_graph_lookup_in_color_cache@@YAJPAUs_graph_series_legend@@@Z",
+      "rva": "0x8279D248",
+      "size_bytes": 628,
+      "tu_file": "src/source/omaha/render/render_debug_graph.cpp"
+    },
+    {
+      "name": "checksum_legend",
+      "symbol": "?checksum_legend@@YAJPAUs_graph_series_legend@@@Z",
+      "rva": "0x8279D4C0",
+      "size_bytes": 244,
+      "tu_file": "src/source/omaha/render/render_debug_graph.cpp"
+    },
+    {
+      "name": "fast_checksum_new",
+      "symbol": "?fast_checksum_new@@YAKXZ",
+      "rva": "0x8279D5B8",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/render/render_debug_graph.cpp"
+    },
+    {
+      "name": "render_debug_graph_legend_post_process",
+      "symbol": "?render_debug_graph_legend_post_process@@YAXPBUs_render_debug_graph_config@@PAUs_graph_series_legend_set@@J@Z",
+      "rva": "0x8279D5C0",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/render/render_debug_graph.cpp"
+    },
+    {
+      "name": "debug_graph_legend_qsort_proc",
+      "symbol": "?debug_graph_legend_qsort_proc@@YAHPBX0@Z",
+      "rva": "0x8279D630",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/render/render_debug_graph.cpp"
+    },
+    {
+      "name": "render_debug_graph_legend_draw",
+      "symbol": "?render_debug_graph_legend_draw@@YAXPBUs_render_debug_graph_config@@PAVc_simple_font_screen_display@@PAUs_graph_series_legend_set@@JJJ@Z",
+      "rva": "0x8279D798",
+      "size_bytes": 684,
+      "tu_file": "src/source/omaha/render/render_debug_graph.cpp"
+    },
+    {
+      "name": "s_graph_series_legend_set_ctor",
+      "symbol": "??0s_graph_series_legend_set@@QAA@XZ",
+      "rva": "0x8279DA48",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/render/render_debug_graph.cpp"
+    },
+    {
+      "name": "s_graph_series_legend_ctor",
+      "symbol": "??0s_graph_series_legend@@QAA@XZ",
+      "rva": "0x8279DA78",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/render/render_debug_graph.cpp"
+    },
+    {
+      "name": "s_static_array_ctor",
+      "symbol": "??0?$s_static_array@Us_graph_series_legend@@$0BA@@@QAA@XZ",
+      "rva": "0x8279DAA8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/render/render_debug_graph.cpp"
+    },
+    {
+      "name": "initialize_to_defaults@s_render_debug_graph_config",
+      "symbol": "?initialize_to_defaults@s_render_debug_graph_config@@QAAXXZ",
+      "rva": "0x8279DAE8",
+      "size_bytes": 380,
+      "tu_file": "src/source/omaha/render/render_debug_graph.cpp"
+    },
+    {
+      "name": "render_debug_graph",
+      "symbol": "?render_debug_graph@@YAXPBUs_render_debug_graph_config@@@Z",
+      "rva": "0x8279DC68",
+      "size_bytes": 828,
+      "tu_file": "src/source/omaha/render/render_debug_graph.cpp"
+    },
+    {
+      "name": "get_screen_pos_from_text_column_row@c_simple_font_screen_display",
+      "symbol": "?get_screen_pos_from_text_column_row@c_simple_font_screen_display@@QBAXJJPATint16_point2d@@@Z",
+      "rva": "0x8279DFA8",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/render/render_debug_graph.cpp"
+    },
+    {
+      "name": "render_debug_graph_draw_grid_lines",
+      "symbol": "?render_debug_graph_draw_grid_lines@@YAXPBUs_render_debug_graph_config@@PAVc_render_debug_line_drawer@@PAVc_simple_font_screen_display@@PBTreal_point2d@@3@Z",
+      "rva": "0x8279E010",
+      "size_bytes": 960,
+      "tu_file": "src/source/omaha/render/render_debug_graph.cpp"
+    },
+    {
+      "name": "set_memory@s_static_array",
+      "symbol": "?set_memory@?$s_static_array@Us_graph_series_legend@@$0BA@@@QAAXJ@Z",
+      "rva": "0x8279E3D0",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/render/render_debug_graph.cpp"
+    },
+    {
+      "name": "set_length@s_static_string",
+      "symbol": "?set_length@?$s_static_string@$0BAA@@@QAAXJ@Z",
+      "rva": "0x8279E4B0",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/render/render_debug_graph.cpp"
+    },
+    {
+      "name": "length@s_static_string",
+      "symbol": "?length@?$s_static_string@$0BAA@@@QBAJXZ",
+      "rva": "0x8279E4E8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/render/render_debug_graph.cpp"
+    },
+    {
+      "name": "get_string@s_static_string",
+      "symbol": "?get_string@?$s_static_string@$0EA@@@QBAPBDXZ",
+      "rva": "0x8279E518",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/render/render_debug_graph.cpp"
+    },
+    {
+      "name": "??$?AH@?$s_static_array@Us_graph_series_legend@@$0BA@@@QAAAAUs_graph_series_legend@@H@Z",
+      "symbol": "??$?AH@?$s_static_array@Us_graph_series_legend@@$0BA@@@QAAAAUs_graph_series_legend@@H@Z",
+      "rva": "0x8279E528",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/render/render_debug_graph.cpp"
+    },
+    {
+      "name": "print@s_static_string",
+      "symbol": "?print@?$s_static_string@$0BE@@@QAAPBDPBDZZ",
+      "rva": "0x8279E5B0",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/render/render_debug_graph.cpp"
+    },
+    {
+      "name": "get_string@s_static_string",
+      "symbol": "?get_string@?$s_static_string@$0BE@@@QBAPBDXZ",
+      "rva": "0x8279E668",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/render/render_debug_graph.cpp"
+    },
+    {
+      "name": "c_static_string_ctor",
+      "symbol": "??0?$c_static_string@$0BE@@@QAA@XZ",
+      "rva": "0x8279E678",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/render/render_debug_graph.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Us_graph_series_legend@@$0BA@@@QAAAAUs_graph_series_legend@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Us_graph_series_legend@@$0BA@@@QAAAAUs_graph_series_legend@@J@Z",
+      "rva": "0x8279E6A8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/render/render_debug_graph.cpp"
+    },
+    {
+      "name": "valid@H",
+      "symbol": "??$valid@H@?$s_static_array@Us_graph_series_legend@@$0BA@@@SA_NH@Z",
+      "rva": "0x8279E730",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/render/render_debug_graph.cpp"
+    },
+    {
+      "name": "clear@s_static_string",
+      "symbol": "?clear@?$s_static_string@$0BE@@@QAAXXZ",
+      "rva": "0x8279E770",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/render/render_debug_graph.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@Us_graph_series_legend@@$0BA@@@SA_NJ@Z",
+      "rva": "0x8279E788",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/render/render_debug_graph.cpp"
+    },
+    {
+      "name": "real_map_linear_intervals",
+      "symbol": "?real_map_linear_intervals@@YAMMMMMM@Z",
+      "rva": "0x8279E7C8",
+      "size_bytes": 740,
+      "tu_file": "src/source/omaha/render/render_debug_graph.cpp"
+    }
+  ]
+}

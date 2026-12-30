@@ -112,6 +112,7 @@ union short_rectangle2d;
 class c_surface
 {
 public:
+    static e_splitscreen_res get_current_splitscreen_res(void);
     static void set_current_splitscreen_res(e_splitscreen_res res);
     static e_surface get(long target_index);
     static void set_all(e_surface depth_stencil, e_surface color0, e_surface color1, e_surface color2, e_surface color3);

@@ -11,6 +11,16 @@
 
 enum e_pass;
 
+enum
+{
+    k_maximum_cached_lights = 10,
+};
+
+#define NOT_AN_UBER_LIGHT_ID        0
+#define INVALID_UBER_LIGHT_ID       0xFFABCD00u
+#define SKY_UBER_LIGHT_ID           0xFFBEEF00u
+#define FAKED_OBJECT_UBER_LIGHT_ID  0xFFCAFE00u
+
 /* ---------- definitions */
 
 struct render_lighting
@@ -27,9 +37,45 @@ union vector3d;
 union vector4d;
 union rgb_color;
 
+struct s_location;
+
+struct analytical_light_constants
+{
+    vector4d direction_and_cone;        // 0x00
+    vector4d color_and_falloff;         // 0x10
+    vector4d gel_projection[3];         // 0x20
+    long uber_light_index;              // 0x50
+    int is_directional_light;           // 0x54
+    int has_gel_texture;                // 0x58
+};
+
+struct cached_analytical_lights
+{
+    long uber_light_index;              // 0x00
+    long use_count;                     // 0x04
+    analytical_light_constants constants; // 0x08
+};
+
 class c_lighting_interface
 {
 public:
+    static void setup_structure_bounce_lighting_for_pass(e_pass pass);
+    static void setup_structure_lighting_for_pass(e_pass pass, long analytical_light_index, bool set_sky_vmf);
+    static void set_lightmap_vmf_constants(s_dual_vmf_basis const * vmf, float scale);
+    static bool convert_light_for_object_lighting(s_analytical_light * out_light, long uber_light_index, s_analytical_light const * directional_light);
+    static void set_lightmap_analytical_light_constants(s_analytical_light const * light, bool use_cache, float scale, s_analytical_light const * fallback_light);
+    static void set_lightmap_bounce_light_constants(s_analytical_light const * light, float scale);
+    static void get_0th_scenario_sky_light(s_analytical_light * out_light, s_dual_vmf_basis * out_vmf, long sky_index);
+    static void get_0th_scenario_sky_light(s_analytical_light * out_light, s_dual_vmf_basis * out_vmf, s_location * location);
+    static void process_prt(long prt_memory_designator, long render_model_index);
+    static analytical_light_constants * find_cached_lights(long uber_light_index);
+    static void cache_light(long uber_light_index, analytical_light_constants * constants);
+    static long m_last_analytical_light_index;
+    static long m_last_gel_texture_index;
+    static cached_analytical_lights m_cached_lights[k_maximum_cached_lights];
+    static long m_render_debug_lightprobes;
+    static long m_cached_light_stack_top;
+
     static void clear_cached_states(void);
     static void clear_cache_per_frame(void);
     static bool set_imposter_capturing_light(
@@ -50,6 +96,14 @@ public:
 /* ---------- prototypes */
 
 /* ---------- globals */
+
+extern bool render_debug_analytical_lightmap_light_enabled;
+extern bool render_debug_vmf_lightmap_light_enabled;
+extern bool render_debug_bounce_light_enabled;
+extern bool g_render_cloud_texture;
+
+extern short render_lightmap_debug_mode;
+extern bool rasterizer_force_default_lighting(void);
 
 /* ---------- public code */
 

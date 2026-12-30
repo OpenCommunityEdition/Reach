@@ -104,6 +104,12 @@ struct s_collisoin_hierarchy_cluster_iterator
 class c_visibility_collection
 {
 public:
+    friend class c_rain_occlusion_view;
+    c_visibility_collection(s_visibility_input * input);
+    ~c_visibility_collection(void);
+    c_visibility_collection * compute(e_collection_type type, long flags, struct visibility_projection const * projection,
+        long projection_count, real_point3d const * position, float radius, s_cluster_reference cluster, e_output_user_index user,
+        long player_window, real_point3d const * camera_position, float distance);
     e_collection_type get_collection_type(void) const
     {
 #line 97

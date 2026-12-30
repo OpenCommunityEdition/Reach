@@ -102,6 +102,7 @@ extern void user_interface_networking_handle_missing_required_dlc(void);
 extern void user_interface_network_update_live_service_qos(s_transport_qos_result const * qos_result);
 
 extern c_cui_challenge_toast_screen_reference * user_interface_networking_get_challenge_toast_screen_reference(e_controller_index controller_index);
+extern c_cui_arena_message_screen_reference * user_interface_networking_get_arena_message_screen_reference(void);
 extern bool user_interface_networking_xbox_guide_was_active_recently(void);
 
 extern bool user_interface_networking_dialogs_handle_results(c_dialog_result_message const * message);

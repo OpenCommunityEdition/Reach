@@ -95,5 +95,20 @@ inline c_cui_screen_pipe_endpoint::c_cui_screen_pipe_endpoint(c_cui_screen_pipe_
     acquire_pipe();
 }
 
+inline long c_cui_screen_pipe::get_reference_count(void) const
+{
+    return m_reference_count;
+}
+
+inline bool c_cui_screen_pipe_endpoint::is_open(void) const
+{
+    return m_pipe != 0;
+}
+
+inline bool c_cui_screen_pipe_endpoint::is_connected(void) const
+{
+    return is_open() && m_pipe->get_reference_count() > 1;
+}
+
 #endif // __CUI_SCREEN_PIPE_H__
 

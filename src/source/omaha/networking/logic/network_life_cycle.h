@@ -397,7 +397,7 @@ struct s_life_cycle_matchmaking_progress_configuring_match
     s_network_session_parameter_matchmaking_voting_descriptions voting_descriptions; // 0x014
     s_network_session_parameter_matchmaking_voting_results voting_results; // 0x110
     s_static_array<unsigned long, 4> vote_counts; // 0x128
-    c_flags_no_init<e_life_cycle_matchmaking_progress_configuring_match_flags, unsigned char, k_life_cycle_matchmaking_progress_configuring_match_flags_count> flags; // 0x138
+    c_flags<e_life_cycle_matchmaking_progress_configuring_match_flags, unsigned char, k_life_cycle_matchmaking_progress_configuring_match_flags_count> flags; // 0x138
     unsigned char m_pad_139[3];
     long local_peer_index; // 0x13C
     long local_peer_player_count; // 0x140

@@ -1,0 +1,166 @@
+{
+  "cluster": "cui_dialog",
+  "description": "source/omaha/interface/cui/cui_dialog.cpp (22 functions, 3,456B .text)",
+  "tus": [
+    "src/source/omaha/interface/cui/cui_dialog.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/cui/cui_dialog.h"
+  ],
+  "functions": [
+    {
+      "name": "c_cui_dialog_parameters_ctor",
+      "symbol": "??0c_cui_dialog_parameters@@QAA@XZ",
+      "rva": "0x849CA438",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/cui/cui_dialog.cpp"
+    },
+    {
+      "name": "c_cui_dialog_result_ctor",
+      "symbol": "??0c_cui_dialog_result@@QAA@XZ",
+      "rva": "0x849CA468",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/interface/cui/cui_dialog.cpp"
+    },
+    {
+      "name": "s_cui_dialog_result_ctor",
+      "symbol": "??0s_cui_dialog_result@@QAA@XZ",
+      "rva": "0x849CA4A0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/cui/cui_dialog.cpp"
+    },
+    {
+      "name": "c_cui_input_event_ctor",
+      "symbol": "??0c_cui_input_event@@QAA@XZ",
+      "rva": "0x849CA4D0",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/cui/cui_dialog.cpp"
+    },
+    {
+      "name": "create_by_tag_index@c_cui_dialog_reference",
+      "symbol": "?create_by_tag_index@c_cui_dialog_reference@@QAA_NPAVc_cui_screen_manager@@JPBUs_cui_screen_parameters@@PBUs_cui_dialog_parameters@@@Z",
+      "rva": "0x849CA530",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/interface/cui/cui_dialog.cpp"
+    },
+    {
+      "name": "create_by_name@c_cui_dialog_reference",
+      "symbol": "?create_by_name@c_cui_dialog_reference@@QAA_NPAVc_cui_screen_manager@@JPBUs_cui_screen_parameters@@PBUs_cui_dialog_parameters@@@Z",
+      "rva": "0x849CA5D8",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/interface/cui/cui_dialog.cpp"
+    },
+    {
+      "name": "create@c_cui_dialog_reference",
+      "symbol": "?create@c_cui_dialog_reference@@QAA_NPAVc_cui_screen_manager@@PBUs_cui_screen_parameters@@PBUs_cui_dialog_parameters@@@Z",
+      "rva": "0x849CA680",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/interface/cui/cui_dialog.cpp"
+    },
+    {
+      "name": "get_result@c_cui_dialog_reference",
+      "symbol": "?get_result@c_cui_dialog_reference@@QAA_NPAUs_cui_dialog_result@@@Z",
+      "rva": "0x849CA728",
+      "size_bytes": 336,
+      "tu_file": "src/source/omaha/interface/cui/cui_dialog.cpp"
+    },
+    {
+      "name": "do_create_pipe@c_cui_dialog_reference",
+      "symbol": "?do_create_pipe@c_cui_dialog_reference@@EAAPAVc_cui_screen_pipe@@PBX@Z",
+      "rva": "0x849CA878",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/interface/cui/cui_dialog.cpp"
+    },
+    {
+      "name": "c_cui_dialog_pipe_ctor",
+      "symbol": "??0c_cui_dialog_pipe@@QAA@ABUs_cui_dialog_parameters@@@Z",
+      "rva": "0x849CA8F0",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/interface/cui/cui_dialog.cpp"
+    },
+    {
+      "name": "c_cui_dialog_parameters_ctor",
+      "symbol": "??0c_cui_dialog_parameters@@QAA@ABUs_cui_dialog_parameters@@@Z",
+      "rva": "0x849CA950",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/cui/cui_dialog.cpp"
+    },
+    {
+      "name": "merged_849CA988",
+      "symbol": "merged_849CA988",
+      "rva": "0x849CA988",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/cui/cui_dialog.cpp"
+    },
+    {
+      "name": "c_cui_dialog_pipe_dtor",
+      "symbol": "??1c_cui_dialog_pipe@@UAA@XZ",
+      "rva": "0x849CA9D0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/cui/cui_dialog.cpp"
+    },
+    {
+      "name": "cui_dialog_parameters_set_defaults",
+      "symbol": "?cui_dialog_parameters_set_defaults@@YAXPAUs_cui_dialog_parameters@@@Z",
+      "rva": "0x849CA9F8",
+      "size_bytes": 276,
+      "tu_file": "src/source/omaha/interface/cui/cui_dialog.cpp"
+    },
+    {
+      "name": "cui_dialog_result_set_defaults",
+      "symbol": "?cui_dialog_result_set_defaults@@YAXPAUs_cui_dialog_result@@@Z",
+      "rva": "0x849CAB10",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/cui/cui_dialog.cpp"
+    },
+    {
+      "name": "cui_dialog_parameters_get_option_index",
+      "symbol": "?cui_dialog_parameters_get_option_index@@YAJPBUs_cui_dialog_parameters@@J@Z",
+      "rva": "0x849CABA0",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/interface/cui/cui_dialog.cpp"
+    },
+    {
+      "name": "cui_dialog_parameters_load",
+      "symbol": "?cui_dialog_parameters_load@@YA_NJPAUs_cui_dialog_parameters@@@Z",
+      "rva": "0x849CAC78",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/interface/cui/cui_dialog.cpp"
+    },
+    {
+      "name": "cui_dialog_reference_create",
+      "symbol": "?cui_dialog_reference_create@@YA_NPAVc_cui_dialog_reference@@PAVc_cui_update_context@@W4e_controller_index@@J@Z",
+      "rva": "0x849CAD78",
+      "size_bytes": 296,
+      "tu_file": "src/source/omaha/interface/cui/cui_dialog.cpp"
+    },
+    {
+      "name": "cui_dialog_result_make_message",
+      "symbol": "?cui_dialog_result_make_message@@YA?AVc_dialog_result_message@@PBUs_cui_dialog_result@@@Z",
+      "rva": "0x849CAEA0",
+      "size_bytes": 188,
+      "tu_file": "src/source/omaha/interface/cui/cui_dialog.cpp"
+    },
+    {
+      "name": "dialog_parameters_load",
+      "symbol": "?dialog_parameters_load@@YAXPBUs_gui_dialog_description@@PAUs_cui_dialog_parameters@@@Z",
+      "rva": "0x849CAF60",
+      "size_bytes": 596,
+      "tu_file": "src/source/omaha/interface/cui/cui_dialog.cpp"
+    },
+    {
+      "name": "??B?$c_enum_no_init@W4e_gui_dialog_choice@@F$0A@$03Us_default_enum_string_resolver@@@@QBA?AW4e_gui_dialog_choice@@XZ",
+      "symbol": "??B?$c_enum_no_init@W4e_gui_dialog_choice@@F$0A@$03Us_default_enum_string_resolver@@@@QBA?AW4e_gui_dialog_choice@@XZ",
+      "rva": "0x849CB1B8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/cui/cui_dialog.cpp"
+    },
+    {
+      "name": "??B?$c_enum_no_init@W4e_gui_dialog_b_button_action@@F$0A@$05Us_default_enum_string_resolver@@@@QBA?AW4e_gui_dialog_b_button_action@@XZ",
+      "symbol": "??B?$c_enum_no_init@W4e_gui_dialog_b_button_action@@F$0A@$05Us_default_enum_string_resolver@@@@QBA?AW4e_gui_dialog_b_button_action@@XZ",
+      "rva": "0x849CB1D0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/cui/cui_dialog.cpp"
+    }
+  ]
+}

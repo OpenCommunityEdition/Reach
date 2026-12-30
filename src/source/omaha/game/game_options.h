@@ -149,7 +149,14 @@ struct s_game_matchmaking_options
 {
     s_game_matchmaking_options(void);
 
+    union
+    {
     c_flags_no_init<e_game_matchmaking_options_flags, unsigned char, k_game_matchmaking_options_flags_count> flags;
+        struct
+        {
+            c_flags<e_game_matchmaking_options_flags, unsigned char, k_game_matchmaking_options_flags_count> matchmaking_flags;
+        };
+    };
     unsigned short hopper_identifier;
     unsigned char hopper_type;
     wchar_t hopper_name[32];
@@ -157,16 +164,37 @@ struct s_game_matchmaking_options
     long field_48;
     float field_4C;
     float field_50;
+    union
+    {
     c_flags_no_init<long, unsigned char, 1> field_54;
+        struct
+        {
+            c_enum<e_hopper_player_investment_category, unsigned char, 0, k_hopper_player_investment_category_count> player_investment_category;
+        };
+    };
     unsigned char m_pad_55[3];
     c_flags_no_init<long, long, 1> field_58;
     long field_5C;
     long field_60;
+    union
+    {
     c_flags_no_init<e_multiplayer_team, unsigned long, 16> team_flags;
+        struct
+        {
+            c_flags<e_multiplayer_team, unsigned long, 16> valid_teams;
+        };
+    };
     s_static_array<s_game_matchmaking_team_options, k_multiplayer_team_count> teams;
     e_game_engine_team_options_model_override_type model_override_type;
     long season_id;
+    union
+    {
     s_matchmaking_game_configuration_data game_configuration;
+        struct
+        {
+            s_game_set_replicated_data game_set_replicated_data;
+        };
+    };
 };
 
 struct game_machine_options

@@ -243,4 +243,9 @@ extern bool controller_change_notification_unregister(c_controller_monitor * con
 
 /* ---------- public code */
 
+inline e_output_user_index c_controller_interface::get_output_user_index(void) const
+{
+    return m_output_user_index;
+}
+
 #endif // __C_CONTROLLER_H__

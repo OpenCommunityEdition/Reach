@@ -9,6 +9,25 @@
 
 /* ---------- constants */
 
+enum
+{
+    k_cui_dialog_screen_name = 0x000800D7,
+    k_cui_dialog_pipe_type = 0x0010003C,
+    k_cui_dialog_option_count_max = 4,
+    k_cui_dialog_default_key_legend_string = 0x00020075
+};
+
+enum e_gui_dialog_b_button_action
+{
+    _gui_dialog_b_button_action_dismisses = 0,
+    _gui_dialog_b_button_action_disabled = 1,
+    _gui_dialog_b_button_action_first_activates = 2,
+    _gui_dialog_b_button_action_second_activates = 3,
+    _gui_dialog_b_button_action_third_activates = 4,
+    _gui_dialog_b_button_action_fourth_activates = 5,
+    k_gui_dialog_b_button_action_count
+};
+
 /* ---------- definitions */
 
 class c_dialog_result_message;
@@ -47,13 +66,14 @@ class c_cui_dialog_parameters : public s_cui_dialog_parameters
 {
 public:
     c_cui_dialog_parameters(void);
+    c_cui_dialog_parameters(s_cui_dialog_parameters const & parameters);
 };
 
 class c_cui_dialog_pipe : public c_cui_screen_pipe
 {
 public:
     c_cui_dialog_pipe(void);
-    virtual ~c_cui_dialog_pipe(void);
+    c_cui_dialog_pipe(s_cui_dialog_parameters const & parameters);
 
     friend class c_cui_dialog_reference;
     friend class c_dialog_pipe_client_component;
@@ -72,6 +92,7 @@ public:
     long get_name(void) const;
     bool create(c_cui_screen_manager * screen_manager, s_cui_screen_parameters const * screen_parameters, s_cui_dialog_parameters const * dialog_parameters);
     bool create_by_tag_index(c_cui_screen_manager * screen_manager, long tag_index, s_cui_screen_parameters const * screen_parameters, s_cui_dialog_parameters const * dialog_parameters);
+    bool create_by_name(c_cui_screen_manager * screen_manager, long screen_name, s_cui_screen_parameters const * screen_parameters, s_cui_dialog_parameters const * dialog_parameters);
     bool get_result(s_cui_dialog_result * out_result);
 
 protected:
@@ -83,6 +104,8 @@ private:
 
 /* ---------- prototypes */
 
+extern void cui_dialog_parameters_set_defaults(s_cui_dialog_parameters * parameters);
+extern void cui_dialog_result_set_defaults(s_cui_dialog_result * result);
 extern bool cui_dialog_parameters_load(long dialog_id, s_cui_dialog_parameters * out_parameters);
 extern bool cui_dialog_reference_create(c_cui_dialog_reference * reference, c_cui_update_context * update_context, e_controller_index controller_index, long dialog_name);
 extern long cui_dialog_parameters_get_option_index(s_cui_dialog_parameters const * parameters, long option_name);

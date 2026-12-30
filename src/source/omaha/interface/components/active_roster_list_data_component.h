@@ -33,15 +33,45 @@ enum e_queried_player_hopper_lsp_statistics_flags
 
 struct s_queried_player_hopper_lsp_statistics
 {
+    union
+    {
+        struct
+        {
     c_flags_no_init<e_queried_player_hopper_lsp_statistics_flags, unsigned char, k_queried_player_hopper_lsp_statistics_flags_count> flags; // 0x00
     unsigned char reserved_01[7];
+        };
+        struct
+        {
+            unsigned short m_pad_before_hopper;
+            unsigned short hopper_identifier; // 0x02
+            short day; // 0x04
+        };
+    };
     long day_rating_progress;                               // 0x08
+    union
+    {
     unsigned char reserved_0C[4];
+        long qual_season;
+    };
     long day_rating_progress_max;                           // 0x10
+    union
+    {
     unsigned char reserved_14[4];
+        long req_for_tier;
+    };
     short tier;                                             // 0x18
+    union
+    {
     unsigned char reserved_1A[2];
+        short tier_percentile;
+    };
     long day_rating;                                        // 0x1C
+};
+
+struct s_queried_player_statistics
+{
+    unsigned char reserved_00[0x1C];
+    s_queried_player_hopper_lsp_statistics hopper_lsp_statistics; // 0x1C
 };
 
 struct s_online_party_user

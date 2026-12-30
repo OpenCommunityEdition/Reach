@@ -1,0 +1,1562 @@
+{
+  "cluster": "network_lsp_leaderboard",
+  "description": "source/omaha/networking/logic/network_lsp_leaderboard.cpp (220 functions, 39,296B .text)",
+  "tus": [
+    "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/game/game_results.h",
+    "src/source/omaha/interface/c_controller.h",
+    "src/source/omaha/interface/c_player_profile.h",
+    "src/source/omaha/interface/components/active_roster_list_data_component.h",
+    "src/source/omaha/interface/cui/cui_screen_pipe.h",
+    "src/source/omaha/interface/cui/cui_screen_reference.h",
+    "src/source/omaha/interface/user_interface_networking.h",
+    "src/source/omaha/networking/logic/network_banhammer.h",
+    "src/source/omaha/networking/logic/network_life_cycle.h",
+    "src/source/omaha/networking/logic/network_lsp_leaderboard.h",
+    "src/source/omaha/networking/network_globals.h"
+  ],
+  "functions": [
+    {
+      "name": "network_lsp_leaderboard_initialize",
+      "symbol": "?network_lsp_leaderboard_initialize@@YA_NXZ",
+      "rva": "0x828B4B58",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "network_lsp_leaderboard_update",
+      "symbol": "?network_lsp_leaderboard_update@@YAXXZ",
+      "rva": "0x828B4BC8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "network_lsp_leaderboard_dispose",
+      "symbol": "?network_lsp_leaderboard_dispose@@YAXXZ",
+      "rva": "0x828B4C08",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "network_lsp_leaderboard_submit_results",
+      "symbol": "?network_lsp_leaderboard_submit_results@@YAXPBVc_game_results@@@Z",
+      "rva": "0x828B4C28",
+      "size_bytes": 2080,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "network_time_get",
+      "symbol": "?network_time_get@@YAKXZ",
+      "rva": "0x828B5448",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "network_time_get_exact",
+      "symbol": "?network_time_get_exact@@YAKXZ",
+      "rva": "0x828B5498",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "network_lsp_leaderboard_submission_in_progress",
+      "symbol": "?network_lsp_leaderboard_submission_in_progress@@YA_NXZ",
+      "rva": "0x828B54B8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "network_lsp_leaderboard_get_load_status",
+      "symbol": "?network_lsp_leaderboard_get_load_status@@YA?AW4e_network_file_load_status@@XZ",
+      "rva": "0x828B54D8",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "network_lsp_leaderboard_ready",
+      "symbol": "?network_lsp_leaderboard_ready@@YA_NXZ",
+      "rva": "0x828B5538",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "network_lsp_leaderboard_get_current_season",
+      "symbol": "?network_lsp_leaderboard_get_current_season@@YAJXZ",
+      "rva": "0x828B5588",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "network_lsp_leaderboard_enabled",
+      "symbol": "?network_lsp_leaderboard_enabled@@YA_NXZ",
+      "rva": "0x828B5600",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "network_lsp_leaderboard_force_set_season",
+      "symbol": "?network_lsp_leaderboard_force_set_season@@YAXJ@Z",
+      "rva": "0x828B5660",
+      "size_bytes": 744,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "network_lsp_leaderboard_suppress_popup",
+      "symbol": "?network_lsp_leaderboard_suppress_popup@@YAX_N@Z",
+      "rva": "0x828B5948",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "network_lsp_leaderboard_write_blfs_to_file",
+      "symbol": "?network_lsp_leaderboard_write_blfs_to_file@@YAX_N@Z",
+      "rva": "0x828B5960",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "network_lsp_leaderboard_test_screen",
+      "symbol": "?network_lsp_leaderboard_test_screen@@YAXW4e_controller_index@@JJJ@Z",
+      "rva": "0x828B5978",
+      "size_bytes": 880,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "s_lsp_leaderboard_user_previous_season_results_ctor",
+      "symbol": "??0s_lsp_leaderboard_user_previous_season_results@@QAA@XZ",
+      "rva": "0x828B5CE8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "network_lsp_leaderboard_set_stats",
+      "symbol": "?network_lsp_leaderboard_set_stats@@YAXW4e_controller_index@@JJ@Z",
+      "rva": "0x828B5D18",
+      "size_bytes": 392,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "controller_should_be_monitored@c_lsp_leaderboard_controller_monitor",
+      "symbol": "?controller_should_be_monitored@c_lsp_leaderboard_controller_monitor@@UAA_NW4e_controller_index@@V?$c_flags@W4e_controller_monitor_flags@@E$02Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x828B5EA0",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "handle_controller_sign_in@c_lsp_leaderboard_controller_monitor",
+      "symbol": "?handle_controller_sign_in@c_lsp_leaderboard_controller_monitor@@UAAXW4e_controller_index@@@Z",
+      "rva": "0x828B5F28",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "handle_controller_sign_out@c_lsp_leaderboard_controller_monitor",
+      "symbol": "?handle_controller_sign_out@c_lsp_leaderboard_controller_monitor@@UAAXW4e_controller_index@@@Z",
+      "rva": "0x828B5FD8",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "network_lsp_leaderboard_initialize_global_and_user_data",
+      "symbol": "?network_lsp_leaderboard_initialize_global_and_user_data@@YAXXZ",
+      "rva": "0x828B6088",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "network_lsp_leaderboard_initialize_user",
+      "symbol": "?network_lsp_leaderboard_initialize_user@@YAXV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x828B6110",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "network_lsp_leaderboard_register_online_user_notification",
+      "symbol": "?network_lsp_leaderboard_register_online_user_notification@@YAXXZ",
+      "rva": "0x828B6158",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "c_lsp_leaderboard_controller_monitor_ctor",
+      "symbol": "??0c_lsp_leaderboard_controller_monitor@@QAA@XZ",
+      "rva": "0x828B61C0",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "network_lsp_leaderboard_unregister_online_user_notification",
+      "symbol": "?network_lsp_leaderboard_unregister_online_user_notification@@YAXXZ",
+      "rva": "0x828B6200",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "network_lsp_leaderboard_get_current_squad_lsp_enabled_hopper",
+      "symbol": "?network_lsp_leaderboard_get_current_squad_lsp_enabled_hopper@@YAPBUs_network_session_matchmaking_hopper@@XZ",
+      "rva": "0x828B6280",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "network_lsp_leaderboard_get_current_squad_hopper_name",
+      "symbol": "?network_lsp_leaderboard_get_current_squad_hopper_name@@YAXGPAV?$c_static_wchar_string@$0CA@@@@Z",
+      "rva": "0x828B6340",
+      "size_bytes": 284,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "network_lsp_leaderboard_update_users",
+      "symbol": "?network_lsp_leaderboard_update_users@@YAXXZ",
+      "rva": "0x828B6460",
+      "size_bytes": 1200,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "network_time_since",
+      "symbol": "?network_time_since@@YAJK@Z",
+      "rva": "0x828B6910",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "network_time_difference_msec",
+      "symbol": "?network_time_difference_msec@@YAJKK@Z",
+      "rva": "0x828B6940",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "get_output_user_index@c_controller_interface",
+      "symbol": "?get_output_user_index@c_controller_interface@@QBA?AW4e_output_user_index@@XZ",
+      "rva": "0x828B6958",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "network_lsp_leaderboard_user_get_profile_data",
+      "symbol": "?network_lsp_leaderboard_user_get_profile_data@@YA_NW4e_controller_index@@PAUs_lsp_leaderboard_profile_arena_data@@@Z",
+      "rva": "0x828B6968",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "network_lsp_leaderboard_user_profile_handle_arena_welcome",
+      "symbol": "?network_lsp_leaderboard_user_profile_handle_arena_welcome@@YAXW4e_controller_index@@@Z",
+      "rva": "0x828B69E0",
+      "size_bytes": 368,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "network_lsp_leaderboard_user_set_profile_data",
+      "symbol": "?network_lsp_leaderboard_user_set_profile_data@@YA_NW4e_controller_index@@PBUs_lsp_leaderboard_profile_arena_data@@@Z",
+      "rva": "0x828B6B50",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "network_lsp_leaderboard_user_can_set_profile_data",
+      "symbol": "?network_lsp_leaderboard_user_can_set_profile_data@@YA_NW4e_controller_index@@@Z",
+      "rva": "0x828B6C80",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "s_lsp_leaderboard_profile_arena_data_ctor",
+      "symbol": "??0s_lsp_leaderboard_profile_arena_data@@QAA@XZ",
+      "rva": "0x828B6CD0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "s_static_array_ctor",
+      "symbol": "??0?$s_static_array@Us_lsp_leaderboard_profile_arena_hopper_data@@$07@@QAA@XZ",
+      "rva": "0x828B6D08",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "s_lsp_leaderboard_profile_arena_hopper_data_ctor",
+      "symbol": "??0s_lsp_leaderboard_profile_arena_hopper_data@@QAA@XZ",
+      "rva": "0x828B6D48",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "network_lsp_leaderboard_user_profile_handle_new_season",
+      "symbol": "?network_lsp_leaderboard_user_profile_handle_new_season@@YAXW4e_controller_index@@@Z",
+      "rva": "0x828B6D78",
+      "size_bytes": 536,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "network_lsp_leaderboard_user_profile_update_hopper",
+      "symbol": "?network_lsp_leaderboard_user_profile_update_hopper@@YAXW4e_controller_index@@PBUs_network_session_matchmaking_hopper@@@Z",
+      "rva": "0x828B6F90",
+      "size_bytes": 1500,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "network_lsp_leaderboard_update_users_build_hopper_stats",
+      "symbol": "?network_lsp_leaderboard_update_users_build_hopper_stats@@YAXPBUs_network_session_matchmaking_hopper@@PBUs_network_lsp_leaderboard_hopper_stats@@PAUs_queried_player_hopper_lsp_statistics@@@Z",
+      "rva": "0x828B7570",
+      "size_bytes": 280,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "network_lsp_leaderboard_user_get_current_season_hopper_stats",
+      "symbol": "?network_lsp_leaderboard_user_get_current_season_hopper_stats@@YAPAUs_network_lsp_leaderboard_hopper_stats_internal@@W4e_controller_index@@G@Z",
+      "rva": "0x828B7688",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "network_lsp_leaderboard_build_local_xuid_list",
+      "symbol": "?network_lsp_leaderboard_build_local_xuid_list@@YAXPAUs_lsp_leaderboard_xuid_list@@@Z",
+      "rva": "0x828B7738",
+      "size_bytes": 196,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "network_lsp_leaderboard_has_previous_season",
+      "symbol": "?network_lsp_leaderboard_has_previous_season@@YA_NXZ",
+      "rva": "0x828B7800",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "network_lsp_leaderboard_get_previous_season",
+      "symbol": "?network_lsp_leaderboard_get_previous_season@@YAJXZ",
+      "rva": "0x828B7850",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "network_lsp_leaderboard_in_matchmaking_arena_pre_game_lobby",
+      "symbol": "?network_lsp_leaderboard_in_matchmaking_arena_pre_game_lobby@@YA_NXZ",
+      "rva": "0x828B7930",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "network_lsp_leaderboard_update_toasts",
+      "symbol": "?network_lsp_leaderboard_update_toasts@@YAXXZ",
+      "rva": "0x828B7988",
+      "size_bytes": 880,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "network_lsp_leaderboard_update_queries",
+      "symbol": "?network_lsp_leaderboard_update_queries@@YAXXZ",
+      "rva": "0x828B7CF8",
+      "size_bytes": 1760,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "network_lsp_leaderboard_initiate_query",
+      "symbol": "?network_lsp_leaderboard_initiate_query@@YAXW4e_lsp_leaderboard_query_state@@@Z",
+      "rva": "0x828B83D8",
+      "size_bytes": 856,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "network_lsp_leaderboard_log_local_xuid_list",
+      "symbol": "?network_lsp_leaderboard_log_local_xuid_list@@YAXW4e_event_level@@PBUs_lsp_leaderboard_xuid_list@@@Z",
+      "rva": "0x828B8730",
+      "size_bytes": 376,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "network_lsp_leaderboard_handle_stat_query_result",
+      "symbol": "?network_lsp_leaderboard_handle_stat_query_result@@YA_NPBUs_network_lsp_leaderboard_player_stat_collection_blf_chunk@@PBUs_lsp_leaderboard_xuid_list@@@Z",
+      "rva": "0x828B88A8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "network_lsp_leaderboard_handle_stat_collection",
+      "symbol": "?network_lsp_leaderboard_handle_stat_collection@@YA_NPBUs_network_lsp_leaderboard_player_stat_collection@@PBUs_lsp_leaderboard_xuid_list@@_N@Z",
+      "rva": "0x828B88E8",
+      "size_bytes": 1756,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "network_lsp_leaderboard_get_local_user_by_xuid",
+      "symbol": "?network_lsp_leaderboard_get_local_user_by_xuid@@YA?AV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@_K@Z",
+      "rva": "0x828B8FC8",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "network_lsp_leaderboard_notify_users_current_season_stats_updated",
+      "symbol": "?network_lsp_leaderboard_notify_users_current_season_stats_updated@@YAXPBUs_lsp_leaderboard_xuid_list@@_N@Z",
+      "rva": "0x828B9088",
+      "size_bytes": 228,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "network_lsp_leaderboard_set_hopper_stats_for_user",
+      "symbol": "?network_lsp_leaderboard_set_hopper_stats_for_user@@YAXV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@PBUs_network_lsp_leaderboard_hopper_stats@@@Z",
+      "rva": "0x828B9170",
+      "size_bytes": 560,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "network_lsp_leaderboard_set_and_scrub_hopper_stats",
+      "symbol": "?network_lsp_leaderboard_set_and_scrub_hopper_stats@@YAXPBUs_network_lsp_leaderboard_hopper_stats@@PAUs_network_lsp_leaderboard_hopper_stats_internal@@_N@Z",
+      "rva": "0x828B93A0",
+      "size_bytes": 1156,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "network_lsp_leaderboard_stat_collection_valid",
+      "symbol": "?network_lsp_leaderboard_stat_collection_valid@@YA_NPBUs_network_lsp_leaderboard_player_stat_collection@@_N@Z",
+      "rva": "0x828B9828",
+      "size_bytes": 348,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "network_lsp_leaderboard_handle_season_results_query_result",
+      "symbol": "?network_lsp_leaderboard_handle_season_results_query_result@@YA_NPBUs_network_lsp_leaderboard_season_result_collection_blf_chunk@@PBUs_lsp_leaderboard_xuid_list@@J@Z",
+      "rva": "0x828B9988",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "network_lsp_leaderboard_handle_season_result_collection",
+      "symbol": "?network_lsp_leaderboard_handle_season_result_collection@@YA_NPBUs_network_lsp_leaderboard_player_season_result_collection@@PBUs_lsp_leaderboard_xuid_list@@J@Z",
+      "rva": "0x828B99D0",
+      "size_bytes": 1352,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "network_lsp_leaderboard_notify_users_previous_season_stats_updated",
+      "symbol": "?network_lsp_leaderboard_notify_users_previous_season_stats_updated@@YAXPBUs_lsp_leaderboard_xuid_list@@J@Z",
+      "rva": "0x828B9F18",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "network_lsp_leaderboard_set_previous_season_results_for_user",
+      "symbol": "?network_lsp_leaderboard_set_previous_season_results_for_user@@YAXV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@PBUs_network_lsp_leaderboard_player_season_result@@@Z",
+      "rva": "0x828B9FD0",
+      "size_bytes": 688,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "network_lsp_leaderboard_desires_current_season_stats",
+      "symbol": "?network_lsp_leaderboard_desires_current_season_stats@@YA_NXZ",
+      "rva": "0x828BA280",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "network_lsp_leaderboard_desires_previous_season_stats",
+      "symbol": "?network_lsp_leaderboard_desires_previous_season_stats@@YA_NXZ",
+      "rva": "0x828BA340",
+      "size_bytes": 364,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "network_lsp_leaderboard_update_submissions",
+      "symbol": "?network_lsp_leaderboard_update_submissions@@YAXXZ",
+      "rva": "0x828BA4B0",
+      "size_bytes": 848,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "network_lsp_leaderboard_handle_game_results_submission_result",
+      "symbol": "?network_lsp_leaderboard_handle_game_results_submission_result@@YA_NPBUs_network_lsp_leaderboard_player_stat_collection_blf_chunk@@PBUs_lsp_leaderboard_xuid_list@@@Z",
+      "rva": "0x828BA800",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "network_lsp_leaderboard_can_issue_queries",
+      "symbol": "?network_lsp_leaderboard_can_issue_queries@@YA_NXZ",
+      "rva": "0x828BA840",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "network_lsp_leaderboard_can_apply_query_results",
+      "symbol": "?network_lsp_leaderboard_can_apply_query_results@@YA_NXZ",
+      "rva": "0x828BA8D0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "network_lsp_leaderboard_can_submit_game_results",
+      "symbol": "?network_lsp_leaderboard_can_submit_game_results@@YA_NXZ",
+      "rva": "0x828BA8F0",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "network_lsp_leaderboard_can_apply_submitted_game_results",
+      "symbol": "?network_lsp_leaderboard_can_apply_submitted_game_results@@YA_NXZ",
+      "rva": "0x828BA950",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "network_lsp_leaderboard_can_display_user_messages",
+      "symbol": "?network_lsp_leaderboard_can_display_user_messages@@YA_NW4e_controller_index@@@Z",
+      "rva": "0x828BA970",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "network_lsp_leaderboard_in_arena_post_match_countdown",
+      "symbol": "?network_lsp_leaderboard_in_arena_post_match_countdown@@YA_NXZ",
+      "rva": "0x828BAA08",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "s_life_cycle_matchmaking_progress_ctor",
+      "symbol": "??0s_life_cycle_matchmaking_progress@@QAA@XZ",
+      "rva": "0x828BAA80",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "s_life_cycle_matchmaking_progress_configuring_match_ctor",
+      "symbol": "??0s_life_cycle_matchmaking_progress_configuring_match@@QAA@XZ",
+      "rva": "0x828BAAB0",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "network_lsp_leaderboard_user_message_active",
+      "symbol": "?network_lsp_leaderboard_user_message_active@@YA_NXZ",
+      "rva": "0x828BAAF0",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "is_valid@c_cui_screen_reference",
+      "symbol": "?is_valid@c_cui_screen_reference@@QBA_NXZ",
+      "rva": "0x828BAB50",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "is_connected@c_cui_screen_pipe_endpoint",
+      "symbol": "?is_connected@c_cui_screen_pipe_endpoint@@QBA_NXZ",
+      "rva": "0x828BAB80",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "get_reference_count@c_cui_screen_pipe",
+      "symbol": "?get_reference_count@c_cui_screen_pipe@@ABAJXZ",
+      "rva": "0x828BABE8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "is_open@c_cui_screen_pipe_endpoint",
+      "symbol": "?is_open@c_cui_screen_pipe_endpoint@@QBA_NXZ",
+      "rva": "0x828BABF8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "network_lsp_leaderboard_display_user_message",
+      "symbol": "?network_lsp_leaderboard_display_user_message@@YAXW4e_controller_index@@JPBUs_network_lsp_leaderboard_hopper_stats_internal@@PBUs_lsp_leaderboard_user_previous_season_results@@@Z",
+      "rva": "0x828BAC18",
+      "size_bytes": 988,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "network_lsp_leaderboard_get_season_days_remaining",
+      "symbol": "?network_lsp_leaderboard_get_season_days_remaining@@YAJXZ",
+      "rva": "0x828BAFF8",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "network_lsp_leaderboard_write_to_disk",
+      "symbol": "?network_lsp_leaderboard_write_to_disk@@YAXPBDPBXJ@Z",
+      "rva": "0x828BB050",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "get_elements@s_static_array",
+      "symbol": "?get_elements@?$s_static_array@_K$03@@QAAPA_KXZ",
+      "rva": "0x828BB108",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "c_enum_ctor",
+      "symbol": "??0?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@QAA@W4e_controller_index@@@Z",
+      "rva": "0x828BB118",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "??B?$c_enum_no_init@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@QBA?AW4e_controller_index@@XZ",
+      "symbol": "??B?$c_enum_no_init@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@QBA?AW4e_controller_index@@XZ",
+      "rva": "0x828BB138",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "set@c_flags_no_init",
+      "symbol": "?set@?$c_flags_no_init@W4e_queried_player_hopper_lsp_statistics_flags@@E$03Us_default_enum_string_resolver@@@@QAAXW4e_queried_player_hopper_lsp_statistics_flags@@_N@Z",
+      "rva": "0x828BB150",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "test@c_flags_no_init",
+      "symbol": "?test@?$c_flags_no_init@W4e_network_session_matchmaking_hopper_flags@@G$08Us_default_enum_string_resolver@@@@QBA_NW4e_network_session_matchmaking_hopper_flags@@@Z",
+      "rva": "0x828BB228",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "c_flags_ctor",
+      "symbol": "??0?$c_flags@W4e_life_cycle_matchmaking_progress_configuring_match_flags@@E$04Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x828BB2E0",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "clear@c_flags_no_init",
+      "symbol": "?clear@?$c_flags_no_init@W4e_lsp_leaderboard_profile_arena_hopper_flags@@E$01Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x828BB360",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "test@c_flags_no_init",
+      "symbol": "?test@?$c_flags_no_init@W4e_lsp_leaderboard_profile_arena_hopper_flags@@E$01Us_default_enum_string_resolver@@@@QBA_NW4e_lsp_leaderboard_profile_arena_hopper_flags@@@Z",
+      "rva": "0x828BB378",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "set@c_flags_no_init",
+      "symbol": "?set@?$c_flags_no_init@W4e_lsp_leaderboard_profile_arena_hopper_flags@@E$01Us_default_enum_string_resolver@@@@QAAXW4e_lsp_leaderboard_profile_arena_hopper_flags@@_N@Z",
+      "rva": "0x828BB430",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "c_flags_ctor",
+      "symbol": "??0?$c_flags@W4e_lsp_leaderboard_profile_arena_hopper_flags@@E$01Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x828BB508",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "test@c_flags_no_init",
+      "symbol": "?test@?$c_flags_no_init@W4e_lsp_leaderboard_profile_arena_flags@@E$00Us_default_enum_string_resolver@@@@QBA_NW4e_lsp_leaderboard_profile_arena_flags@@@Z",
+      "rva": "0x828BB588",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "set@c_flags_no_init",
+      "symbol": "?set@?$c_flags_no_init@W4e_lsp_leaderboard_profile_arena_flags@@E$00Us_default_enum_string_resolver@@@@QAAXW4e_lsp_leaderboard_profile_arena_flags@@_N@Z",
+      "rva": "0x828BB640",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "c_flags_ctor",
+      "symbol": "??0?$c_flags@W4e_lsp_leaderboard_profile_arena_flags@@E$00Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x828BB718",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Us_lsp_leaderboard_profile_arena_hopper_data@@$07@@QAAAAUs_lsp_leaderboard_profile_arena_hopper_data@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Us_lsp_leaderboard_profile_arena_hopper_data@@$07@@QAAAAUs_lsp_leaderboard_profile_arena_hopper_data@@J@Z",
+      "rva": "0x828BB798",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "c_static_wchar_string_ctor",
+      "symbol": "??0?$c_static_wchar_string@$0CA@@@QAA@XZ",
+      "rva": "0x828BB820",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "clear@c_static_wchar_string",
+      "symbol": "?clear@?$c_static_wchar_string@$0CA@@@QAAXXZ",
+      "rva": "0x828BB838",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "set_utf8@c_static_wchar_string",
+      "symbol": "?set_utf8@?$c_static_wchar_string@$0CA@@@QAAXPBUutf8@@@Z",
+      "rva": "0x828BB850",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "get_string@c_static_wchar_string",
+      "symbol": "?get_string@?$c_static_wchar_string@$0CA@@@QBAPB_WXZ",
+      "rva": "0x828BB888",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "test@c_flags_no_init",
+      "symbol": "?test@?$c_flags_no_init@W4e_lsp_leaderboard_user_current_season_flags@@E$01Us_default_enum_string_resolver@@@@QBA_NW4e_lsp_leaderboard_user_current_season_flags@@@Z",
+      "rva": "0x828BB898",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "set@c_flags_no_init",
+      "symbol": "?set@?$c_flags_no_init@W4e_lsp_leaderboard_user_current_season_flags@@E$01Us_default_enum_string_resolver@@@@QAAXW4e_lsp_leaderboard_user_current_season_flags@@_N@Z",
+      "rva": "0x828BB950",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "test@c_flags_no_init",
+      "symbol": "?test@?$c_flags_no_init@W4e_lsp_leaderboard_user_previous_season_flags@@E$00Us_default_enum_string_resolver@@@@QBA_NW4e_lsp_leaderboard_user_previous_season_flags@@@Z",
+      "rva": "0x828BBA28",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "set@c_flags_no_init",
+      "symbol": "?set@?$c_flags_no_init@W4e_lsp_leaderboard_user_previous_season_flags@@E$00Us_default_enum_string_resolver@@@@QAAXW4e_lsp_leaderboard_user_previous_season_flags@@_N@Z",
+      "rva": "0x828BBAE0",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "c_flags_ctor",
+      "symbol": "??0?$c_flags@W4e_lsp_leaderboard_user_previous_season_flags@@E$00Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x828BBBB8",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "test@c_flags_no_init",
+      "symbol": "?test@?$c_flags_no_init@W4e_lsp_leaderboard_user_flags@@E$01Us_default_enum_string_resolver@@@@QBA_NW4e_lsp_leaderboard_user_flags@@@Z",
+      "rva": "0x828BBC38",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "set@c_flags_no_init",
+      "symbol": "?set@?$c_flags_no_init@W4e_lsp_leaderboard_user_flags@@E$01Us_default_enum_string_resolver@@@@QAAXW4e_lsp_leaderboard_user_flags@@_N@Z",
+      "rva": "0x828BBCF0",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "test@c_flags_no_init",
+      "symbol": "?test@?$c_flags_no_init@W4e_lsp_leaderboard_global_data_flags@@E$00Us_default_enum_string_resolver@@@@QBA_NW4e_lsp_leaderboard_global_data_flags@@@Z",
+      "rva": "0x828BBDC8",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "set@c_flags_no_init",
+      "symbol": "?set@?$c_flags_no_init@W4e_lsp_leaderboard_global_data_flags@@E$00Us_default_enum_string_resolver@@@@QAAXW4e_lsp_leaderboard_global_data_flags@@_N@Z",
+      "rva": "0x828BBE80",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "test@c_flags_no_init",
+      "symbol": "?test@?$c_flags_no_init@W4e_lsp_leaderboard_flags@@E$00Us_default_enum_string_resolver@@@@QBA_NW4e_lsp_leaderboard_flags@@@Z",
+      "rva": "0x828BBF58",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "set@c_flags_no_init",
+      "symbol": "?set@?$c_flags_no_init@W4e_lsp_leaderboard_flags@@E$00Us_default_enum_string_resolver@@@@QAAXW4e_lsp_leaderboard_flags@@_N@Z",
+      "rva": "0x828BC010",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@_K$03@@QAAAA_KJ@Z",
+      "symbol": "??$?AJ@?$s_static_array@_K$03@@QAAAA_KJ@Z",
+      "rva": "0x828BC0E8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Us_network_lsp_leaderboard_player_game_results@@$03@@QAAAAUs_network_lsp_leaderboard_player_game_results@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Us_network_lsp_leaderboard_player_game_results@@$03@@QAAAAUs_network_lsp_leaderboard_player_game_results@@J@Z",
+      "rva": "0x828BC170",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "??$?AH@?$s_static_array@Us_network_lsp_leaderboard_player_season_result@@$07@@QAAAAUs_network_lsp_leaderboard_player_season_result@@H@Z",
+      "symbol": "??$?AH@?$s_static_array@Us_network_lsp_leaderboard_player_season_result@@$07@@QAAAAUs_network_lsp_leaderboard_player_season_result@@H@Z",
+      "rva": "0x828BC1F8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "??$?AW4e_controller_index@@@?$s_static_array@Us_lsp_leaderboard_user@@$03@@QAAAAUs_lsp_leaderboard_user@@W4e_controller_index@@@Z",
+      "symbol": "??$?AW4e_controller_index@@@?$s_static_array@Us_lsp_leaderboard_user@@$03@@QAAAAUs_lsp_leaderboard_user@@W4e_controller_index@@@Z",
+      "rva": "0x828BC280",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "??$?AH@?$s_static_array@Us_network_lsp_leaderboard_hopper_stats_internal@@$07@@QAAAAUs_network_lsp_leaderboard_hopper_stats_internal@@H@Z",
+      "symbol": "??$?AH@?$s_static_array@Us_network_lsp_leaderboard_hopper_stats_internal@@$07@@QAAAAUs_network_lsp_leaderboard_hopper_stats_internal@@H@Z",
+      "rva": "0x828BC308",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "??$?AV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@@?$s_static_array@Us_lsp_leaderboard_user@@$03@@QAAAAUs_lsp_leaderboard_user@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@@Z",
+      "symbol": "??$?AV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@@?$s_static_array@Us_lsp_leaderboard_user@@$03@@QAAAAUs_lsp_leaderboard_user@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x828BC390",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Us_network_lsp_leaderboard_hopper_stats_internal@@$07@@QAAAAUs_network_lsp_leaderboard_hopper_stats_internal@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Us_network_lsp_leaderboard_hopper_stats_internal@@$07@@QAAAAUs_network_lsp_leaderboard_hopper_stats_internal@@J@Z",
+      "rva": "0x828BC420",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@_K$03@@QBAAB_KJ@Z",
+      "symbol": "??$?AJ@?$s_static_array@_K$03@@QBAAB_KJ@Z",
+      "rva": "0x828BC4A8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "??$?AH@?$s_static_array@_K$03@@QBAAB_KH@Z",
+      "symbol": "??$?AH@?$s_static_array@_K$03@@QBAAB_KH@Z",
+      "rva": "0x828BC530",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "print@c_static_wchar_string",
+      "symbol": "?print@?$c_static_wchar_string@$0EAA@@@QAAPB_WPB_WZZ",
+      "rva": "0x828BC5B8",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "get_string@c_static_wchar_string",
+      "symbol": "?get_string@?$c_static_wchar_string@$0EAA@@@QBAPB_WXZ",
+      "rva": "0x828BC670",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Us_network_lsp_leaderboard_player_stats@@$0CA@@@QBAABUs_network_lsp_leaderboard_player_stats@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Us_network_lsp_leaderboard_player_stats@@$0CA@@@QBAABUs_network_lsp_leaderboard_player_stats@@J@Z",
+      "rva": "0x828BC680",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Us_network_lsp_leaderboard_player_season_result@@$07@@QAAAAUs_network_lsp_leaderboard_player_season_result@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Us_network_lsp_leaderboard_player_season_result@@$07@@QAAAAUs_network_lsp_leaderboard_player_season_result@@J@Z",
+      "rva": "0x828BC708",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Us_network_lsp_leaderboard_player_season_result@@$0CA@@@QBAABUs_network_lsp_leaderboard_player_season_result@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Us_network_lsp_leaderboard_player_season_result@@$0CA@@@QBAABUs_network_lsp_leaderboard_player_season_result@@J@Z",
+      "rva": "0x828BC790",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Us_network_lsp_leaderboard_player_season_result@@$07@@QBAABUs_network_lsp_leaderboard_player_season_result@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Us_network_lsp_leaderboard_player_season_result@@$07@@QBAABUs_network_lsp_leaderboard_player_season_result@@J@Z",
+      "rva": "0x828BC818",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "valid_bit@c_flags_no_init",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_network_session_matchmaking_hopper_flags@@G$08Us_default_enum_string_resolver@@@@SA_NW4e_network_session_matchmaking_hopper_flags@@@Z",
+      "rva": "0x828BC8A0",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "flag_size_type@c_flags_no_init",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_network_session_matchmaking_hopper_flags@@G$08Us_default_enum_string_resolver@@@@CAGW4e_network_session_matchmaking_hopper_flags@@@Z",
+      "rva": "0x828BC8E8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "clear@c_flags_no_init",
+      "symbol": "?clear@?$c_flags_no_init@W4e_life_cycle_matchmaking_progress_configuring_match_flags@@E$04Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x828BC908",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "is_clear@c_flags_no_init",
+      "symbol": "?is_clear@?$c_flags_no_init@W4e_life_cycle_matchmaking_progress_configuring_match_flags@@E$04Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x828BC920",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "is_clear@c_flags_no_init",
+      "symbol": "?is_clear@?$c_flags_no_init@W4e_lsp_leaderboard_profile_arena_hopper_flags@@E$01Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x828BC970",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "valid_bit@c_flags_no_init",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_lsp_leaderboard_profile_arena_hopper_flags@@E$01Us_default_enum_string_resolver@@@@SA_NW4e_lsp_leaderboard_profile_arena_hopper_flags@@@Z",
+      "rva": "0x828BC9C0",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "flag_size_type@c_flags_no_init",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_lsp_leaderboard_profile_arena_hopper_flags@@E$01Us_default_enum_string_resolver@@@@CAEW4e_lsp_leaderboard_profile_arena_hopper_flags@@@Z",
+      "rva": "0x828BCA08",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "clear@c_flags_no_init",
+      "symbol": "?clear@?$c_flags_no_init@W4e_lsp_leaderboard_profile_arena_flags@@E$00Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x828BCA28",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "is_clear@c_flags_no_init",
+      "symbol": "?is_clear@?$c_flags_no_init@W4e_lsp_leaderboard_profile_arena_flags@@E$00Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x828BCA40",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "valid_bit@c_flags_no_init",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_lsp_leaderboard_profile_arena_flags@@E$00Us_default_enum_string_resolver@@@@SA_NW4e_lsp_leaderboard_profile_arena_flags@@@Z",
+      "rva": "0x828BCA90",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "flag_size_type@c_flags_no_init",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_lsp_leaderboard_profile_arena_flags@@E$00Us_default_enum_string_resolver@@@@CAEW4e_lsp_leaderboard_profile_arena_flags@@@Z",
+      "rva": "0x828BCAD8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@Us_lsp_leaderboard_profile_arena_hopper_data@@$07@@SA_NJ@Z",
+      "rva": "0x828BCAF8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "valid_bit@c_flags_no_init",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_lsp_leaderboard_user_current_season_flags@@E$01Us_default_enum_string_resolver@@@@SA_NW4e_lsp_leaderboard_user_current_season_flags@@@Z",
+      "rva": "0x828BCB38",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "flag_size_type@c_flags_no_init",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_lsp_leaderboard_user_current_season_flags@@E$01Us_default_enum_string_resolver@@@@CAEW4e_lsp_leaderboard_user_current_season_flags@@@Z",
+      "rva": "0x828BCB80",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "clear@c_flags_no_init",
+      "symbol": "?clear@?$c_flags_no_init@W4e_lsp_leaderboard_user_previous_season_flags@@E$00Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x828BCBA0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "is_clear@c_flags_no_init",
+      "symbol": "?is_clear@?$c_flags_no_init@W4e_lsp_leaderboard_user_previous_season_flags@@E$00Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x828BCBB8",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "valid_bit@c_flags_no_init",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_lsp_leaderboard_user_previous_season_flags@@E$00Us_default_enum_string_resolver@@@@SA_NW4e_lsp_leaderboard_user_previous_season_flags@@@Z",
+      "rva": "0x828BCC08",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "flag_size_type@c_flags_no_init",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_lsp_leaderboard_user_previous_season_flags@@E$00Us_default_enum_string_resolver@@@@CAEW4e_lsp_leaderboard_user_previous_season_flags@@@Z",
+      "rva": "0x828BCC50",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "valid_bit@c_flags_no_init",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_lsp_leaderboard_user_flags@@E$01Us_default_enum_string_resolver@@@@SA_NW4e_lsp_leaderboard_user_flags@@@Z",
+      "rva": "0x828BCC70",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "flag_size_type@c_flags_no_init",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_lsp_leaderboard_user_flags@@E$01Us_default_enum_string_resolver@@@@CAEW4e_lsp_leaderboard_user_flags@@@Z",
+      "rva": "0x828BCCB8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "valid_bit@c_flags_no_init",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_lsp_leaderboard_global_data_flags@@E$00Us_default_enum_string_resolver@@@@SA_NW4e_lsp_leaderboard_global_data_flags@@@Z",
+      "rva": "0x828BCCD8",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "flag_size_type@c_flags_no_init",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_lsp_leaderboard_global_data_flags@@E$00Us_default_enum_string_resolver@@@@CAEW4e_lsp_leaderboard_global_data_flags@@@Z",
+      "rva": "0x828BCD20",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "valid_bit@c_flags_no_init",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_lsp_leaderboard_flags@@E$00Us_default_enum_string_resolver@@@@SA_NW4e_lsp_leaderboard_flags@@@Z",
+      "rva": "0x828BCD40",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "flag_size_type@c_flags_no_init",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_lsp_leaderboard_flags@@E$00Us_default_enum_string_resolver@@@@CAEW4e_lsp_leaderboard_flags@@@Z",
+      "rva": "0x828BCD88",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@_K$03@@SA_NJ@Z",
+      "rva": "0x828BCDA8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@Us_network_lsp_leaderboard_player_game_results@@$03@@SA_NJ@Z",
+      "rva": "0x828BCDE8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "valid@H",
+      "symbol": "??$valid@H@?$s_static_array@Us_network_lsp_leaderboard_player_season_result@@$07@@SA_NH@Z",
+      "rva": "0x828BCE28",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "valid@W4e_controller_index",
+      "symbol": "??$valid@W4e_controller_index@@@?$s_static_array@Us_lsp_leaderboard_user@@$03@@SA_NW4e_controller_index@@@Z",
+      "rva": "0x828BCE68",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "valid@H",
+      "symbol": "??$valid@H@?$s_static_array@Us_network_lsp_leaderboard_hopper_stats_internal@@$07@@SA_NH@Z",
+      "rva": "0x828BCEA8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "valid@V",
+      "symbol": "??$valid@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@@?$s_static_array@Us_lsp_leaderboard_user@@$03@@SA_NV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x828BCEE8",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@Us_network_lsp_leaderboard_hopper_stats_internal@@$07@@SA_NJ@Z",
+      "rva": "0x828BCF48",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "valid@H",
+      "symbol": "??$valid@H@?$s_static_array@_K$03@@SA_NH@Z",
+      "rva": "0x828BCF88",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@Us_network_lsp_leaderboard_player_stats@@$0CA@@@SA_NJ@Z",
+      "rva": "0x828BCFC8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@Us_network_lsp_leaderboard_player_season_result@@$07@@SA_NJ@Z",
+      "rva": "0x828BD008",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@Us_network_lsp_leaderboard_player_season_result@@$0CA@@@SA_NJ@Z",
+      "rva": "0x828BD048",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "make_mask_with_all_valid_bits_on_size_type@c_flags_no_init",
+      "symbol": "?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@W4e_life_cycle_matchmaking_progress_configuring_match_flags@@E$04Us_default_enum_string_resolver@@@@CAEXZ",
+      "rva": "0x828BD088",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "make_mask_with_all_valid_bits_on_size_type@c_flags_no_init",
+      "symbol": "?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@W4e_lsp_leaderboard_profile_arena_hopper_flags@@E$01Us_default_enum_string_resolver@@@@CAEXZ",
+      "rva": "0x828BD0B8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "make_mask_with_all_valid_bits_on_size_type@c_flags_no_init",
+      "symbol": "?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@W4e_lsp_leaderboard_profile_arena_flags@@E$00Us_default_enum_string_resolver@@@@CAEXZ",
+      "rva": "0x828BD0E8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "make_mask_with_all_valid_bits_on_size_type@c_flags_no_init",
+      "symbol": "?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@W4e_lsp_leaderboard_user_previous_season_flags@@E$00Us_default_enum_string_resolver@@@@CAEXZ",
+      "rva": "0x828BD118",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "make_N_bit_mask_size_type@c_flags_no_init",
+      "symbol": "?make_N_bit_mask_size_type@?$c_flags_no_init@W4e_life_cycle_matchmaking_progress_configuring_match_flags@@E$04Us_default_enum_string_resolver@@@@CAEW4e_life_cycle_matchmaking_progress_configuring_match_flags@@@Z",
+      "rva": "0x828BD148",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "make_N_bit_mask_size_type@c_flags_no_init",
+      "symbol": "?make_N_bit_mask_size_type@?$c_flags_no_init@W4e_lsp_leaderboard_profile_arena_hopper_flags@@E$01Us_default_enum_string_resolver@@@@CAEW4e_lsp_leaderboard_profile_arena_hopper_flags@@@Z",
+      "rva": "0x828BD178",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "make_N_bit_mask_size_type@c_flags_no_init",
+      "symbol": "?make_N_bit_mask_size_type@?$c_flags_no_init@W4e_lsp_leaderboard_profile_arena_flags@@E$00Us_default_enum_string_resolver@@@@CAEW4e_lsp_leaderboard_profile_arena_flags@@@Z",
+      "rva": "0x828BD1A8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "make_N_bit_mask_size_type@c_flags_no_init",
+      "symbol": "?make_N_bit_mask_size_type@?$c_flags_no_init@W4e_lsp_leaderboard_user_previous_season_flags@@E$00Us_default_enum_string_resolver@@@@CAEW4e_lsp_leaderboard_user_previous_season_flags@@@Z",
+      "rva": "0x828BD1D8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "difftime",
+      "symbol": "difftime",
+      "rva": "0x828BD208",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "time",
+      "symbol": "time",
+      "rva": "0x828BD238",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "s_network_lsp_leaderboard_globals_ctor",
+      "symbol": "??0s_network_lsp_leaderboard_globals@@QAA@XZ",
+      "rva": "0x828BD260",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "s_network_lsp_leaderboard_players_game_results_blf_chunk_ctor",
+      "symbol": "??0s_network_lsp_leaderboard_players_game_results_blf_chunk@@QAA@XZ",
+      "rva": "0x828BD2D8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "s_lsp_leaderboard_global_ctor",
+      "symbol": "??0s_lsp_leaderboard_global@@QAA@XZ",
+      "rva": "0x828BD318",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "s_static_array_ctor",
+      "symbol": "??0?$s_static_array@Us_lsp_leaderboard_user@@$03@@QAA@XZ",
+      "rva": "0x828BD348",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "s_lsp_leaderboard_user_ctor",
+      "symbol": "??0s_lsp_leaderboard_user@@QAA@XZ",
+      "rva": "0x828BD388",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "s_lsp_leaderboard_user_current_season_ctor",
+      "symbol": "??0s_lsp_leaderboard_user_current_season@@QAA@XZ",
+      "rva": "0x828BD3D0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "c_http_stored_buffer_downloader_ctor",
+      "symbol": "??0?$c_http_stored_buffer_downloader@$0HHA@@@QAA@XZ",
+      "rva": "0x828BD400",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "c_http_stored_buffer_downloader_ctor",
+      "symbol": "??0?$c_http_stored_buffer_downloader@$0DOC@@@QAA@XZ",
+      "rva": "0x828BD448",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "merged_828BD490",
+      "symbol": "merged_828BD490",
+      "rva": "0x828BD490",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "c_http_stored_buffer_downloader_dtor",
+      "symbol": "??1?$c_http_stored_buffer_downloader@$0HHA@@@UAA@XZ",
+      "rva": "0x828BD4D8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "merged_828BD500",
+      "symbol": "merged_828BD500",
+      "rva": "0x828BD500",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "c_http_stored_buffer_downloader_dtor",
+      "symbol": "??1?$c_http_stored_buffer_downloader@$0DOC@@@UAA@XZ",
+      "rva": "0x828BD548",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "c_flags_ctor",
+      "symbol": "??0?$c_flags@W4e_lsp_leaderboard_user_current_season_flags@@E$01Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x828BD570",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "c_flags_ctor",
+      "symbol": "??0?$c_flags@W4e_lsp_leaderboard_user_flags@@E$01Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x828BD5F0",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "c_flags_ctor",
+      "symbol": "??0?$c_flags@W4e_lsp_leaderboard_global_data_flags@@E$00Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x828BD670",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "c_flags_ctor",
+      "symbol": "??0?$c_flags@W4e_lsp_leaderboard_flags@@E$00Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x828BD6F0",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "clear@c_flags_no_init",
+      "symbol": "?clear@?$c_flags_no_init@W4e_lsp_leaderboard_user_current_season_flags@@E$01Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x828BD770",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "is_clear@c_flags_no_init",
+      "symbol": "?is_clear@?$c_flags_no_init@W4e_lsp_leaderboard_user_current_season_flags@@E$01Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x828BD788",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "clear@c_flags_no_init",
+      "symbol": "?clear@?$c_flags_no_init@W4e_lsp_leaderboard_user_flags@@E$01Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x828BD7D8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "is_clear@c_flags_no_init",
+      "symbol": "?is_clear@?$c_flags_no_init@W4e_lsp_leaderboard_user_flags@@E$01Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x828BD7F0",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "clear@c_flags_no_init",
+      "symbol": "?clear@?$c_flags_no_init@W4e_lsp_leaderboard_global_data_flags@@E$00Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x828BD840",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "is_clear@c_flags_no_init",
+      "symbol": "?is_clear@?$c_flags_no_init@W4e_lsp_leaderboard_global_data_flags@@E$00Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x828BD858",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "clear@c_flags_no_init",
+      "symbol": "?clear@?$c_flags_no_init@W4e_lsp_leaderboard_flags@@E$00Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x828BD8A8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "is_clear@c_flags_no_init",
+      "symbol": "?is_clear@?$c_flags_no_init@W4e_lsp_leaderboard_flags@@E$00Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x828BD8C0",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "make_mask_with_all_valid_bits_on_size_type@c_flags_no_init",
+      "symbol": "?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@W4e_lsp_leaderboard_user_current_season_flags@@E$01Us_default_enum_string_resolver@@@@CAEXZ",
+      "rva": "0x828BD910",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "make_mask_with_all_valid_bits_on_size_type@c_flags_no_init",
+      "symbol": "?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@W4e_lsp_leaderboard_user_flags@@E$01Us_default_enum_string_resolver@@@@CAEXZ",
+      "rva": "0x828BD940",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "make_mask_with_all_valid_bits_on_size_type@c_flags_no_init",
+      "symbol": "?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@W4e_lsp_leaderboard_global_data_flags@@E$00Us_default_enum_string_resolver@@@@CAEXZ",
+      "rva": "0x828BD970",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "make_mask_with_all_valid_bits_on_size_type@c_flags_no_init",
+      "symbol": "?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@W4e_lsp_leaderboard_flags@@E$00Us_default_enum_string_resolver@@@@CAEXZ",
+      "rva": "0x828BD9A0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "make_N_bit_mask_size_type@c_flags_no_init",
+      "symbol": "?make_N_bit_mask_size_type@?$c_flags_no_init@W4e_lsp_leaderboard_user_current_season_flags@@E$01Us_default_enum_string_resolver@@@@CAEW4e_lsp_leaderboard_user_current_season_flags@@@Z",
+      "rva": "0x828BD9D0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "make_N_bit_mask_size_type@c_flags_no_init",
+      "symbol": "?make_N_bit_mask_size_type@?$c_flags_no_init@W4e_lsp_leaderboard_user_flags@@E$01Us_default_enum_string_resolver@@@@CAEW4e_lsp_leaderboard_user_flags@@@Z",
+      "rva": "0x828BDA00",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "make_N_bit_mask_size_type@c_flags_no_init",
+      "symbol": "?make_N_bit_mask_size_type@?$c_flags_no_init@W4e_lsp_leaderboard_global_data_flags@@E$00Us_default_enum_string_resolver@@@@CAEW4e_lsp_leaderboard_global_data_flags@@@Z",
+      "rva": "0x828BDA30",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "make_N_bit_mask_size_type@c_flags_no_init",
+      "symbol": "?make_N_bit_mask_size_type@?$c_flags_no_init@W4e_lsp_leaderboard_flags@@E$00Us_default_enum_string_resolver@@@@CAEW4e_lsp_leaderboard_flags@@@Z",
+      "rva": "0x828BDA60",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "s_network_lsp_leaderboard_globals_dtor",
+      "symbol": "??1s_network_lsp_leaderboard_globals@@QAA@XZ",
+      "rva": "0x828BDA90",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84EB7AB8",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84EB7B58",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84EB7B88",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84EB7D68",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84EB7D80",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84EB8100",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84EB8230",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84EB8248",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84EB82B8",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84EB8380",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "__Ek_base_squad_matchmaking_session_parameter_mask",
+      "symbol": "??__Ek_base_squad_matchmaking_session_parameter_mask@@YAXXZ",
+      "rva": "0x84EB83B0",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "__Ek_base_posse_matchmaking_session_parameter_mask",
+      "symbol": "??__Ek_base_posse_matchmaking_session_parameter_mask@@YAXXZ",
+      "rva": "0x84EB8428",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "__Ek_base_group_matchmaking_session_parameter_mask",
+      "symbol": "??__Ek_base_group_matchmaking_session_parameter_mask@@YAXXZ",
+      "rva": "0x84EB8440",
+      "size_bytes": 212,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84EB8518",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x84EB8558",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "__Enetwork_lsp_leaderboard_globals",
+      "symbol": "??__Enetwork_lsp_leaderboard_globals@@YAXXZ",
+      "rva": "0x84EB8638",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    },
+    {
+      "name": "__Fnetwork_lsp_leaderboard_globals",
+      "symbol": "??__Fnetwork_lsp_leaderboard_globals@@YAXXZ",
+      "rva": "0x8517DB10",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp"
+    }
+  ]
+}

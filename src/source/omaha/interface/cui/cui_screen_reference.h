@@ -66,4 +66,9 @@ private:
 
 /* ---------- public code */
 
+inline bool c_cui_screen_reference::is_valid(void) const
+{
+    return m_endpoint.is_connected();
+}
+
 #endif // __CUI_SCREEN_REFERENCE_H__

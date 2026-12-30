@@ -30,6 +30,11 @@ enum e_game_results_damage_statistic
     _game_results_damage_statistic_headshots = 4,
 };
 
+enum e_game_results_event_type
+{
+    k_game_results_event_type_count = 9,
+};
+
 enum e_game_results_game_end_reason
 {
     _game_results_game_end_reason_none = 0,
@@ -111,6 +116,12 @@ struct s_game_results_player_data
         {
             unsigned char m_pad_before_configuration[0x10];
             unsigned char configuration_data[sizeof(s_player_configuration)];
+        };
+        struct
+        {
+            unsigned char m_pad_before_skill[0x80];
+            float mu;
+            float sigma;
         };
         struct
         {
@@ -200,7 +211,43 @@ struct s_game_results_incremental_update
     unsigned char m_pad_8BD8[0x9BE0 - 0x8BD8]; // game engine snapshot
 }; // 0x9BE0
 
-class c_game_results
+struct s_game_results_session
+{
+    c_enum<e_gui_game_mode, char, k_gui_game_mode_none, k_gui_game_mode_count> gui_game_mode; // 0x00
+    c_enum<e_game_engine_type, unsigned char, 0, k_game_engine_type_count, s_game_engine_type_string_resolver> game_engine_type; // 0x01
+    unsigned char m_data_02[0x06];
+};
+
+struct s_game_results_game_options
+{
+    unsigned char m_data_00[0x10];
+    c_flags<e_game_skulls, unsigned long, k_game_skulls_count> primary_skulls; // 0x10
+    unsigned char m_data_14[0x84];
+    c_game_variant game_variant; // 0x98
+    unsigned char m_map_data[0xFA3C - 0x98 - sizeof(c_game_variant)];
+    c_flags<e_game_skulls, unsigned long, k_game_skulls_count> secondary_skulls; // 0xFA3C
+};
+
+struct s_game_results_event
+{
+    c_enum<e_game_results_event_type, char, 0, k_game_results_event_type_count> type; // 0x00
+    unsigned char m_data[0x23];
+};
+
+struct s_game_results_medal_event
+{
+    c_enum<e_game_results_event_type, char, 0, k_game_results_event_type_count> type; // 0x00
+    unsigned char m_data[0x17];
+};
+
+struct s_game_results_events
+{
+    s_game_results_event events[2000]; // 0x00000
+    s_game_results_medal_event medal_events[2000]; // 0x11940
+    unsigned char m_data_1D4C0[0x1008];
+};
+
+struct s_game_results
 {
 public:
     bool initialized; // 0x0
@@ -219,12 +266,24 @@ public:
             bool has_stats; // 0x3
         };
     };
+    union
+    {
+        struct
+        {
+            c_enum<e_game_results_game_end_reason, unsigned char, _game_results_game_end_reason_none, k_game_results_game_end_reason_count> end_reason;
+        };
     c_enum_no_init<e_game_results_game_end_reason, unsigned char, _game_results_game_end_reason_none, k_game_results_game_end_reason_count> game_end_reason; // 0x5
+    };
     unsigned char m_pad_00006[0x18 - 0x06];
     bool is_matchmade_game; // 0x18
     s_game_matchmaking_options matchmaking_options; // 0x1C
     union
     {
+        struct
+        {
+            s_game_results_session session;
+            s_game_results_game_options game_options;
+        };
     unsigned char m_pad_after_matchmaking_options[0xFB08 - 0x1C - sizeof(s_game_matchmaking_options)];
         struct
         {
@@ -236,6 +295,11 @@ public:
             long map_id; // 0xF990
             unsigned char m_pad_F994[0xF9A0 - 0xF994];
             wchar_t map_variant_name[128]; // 0xF9A0
+        };
+        struct
+        {
+            unsigned char m_pad_before_game_instance[0xC8 - 0x1C - sizeof(s_game_matchmaking_options)];
+            unsigned __int64 game_instance;
         };
         struct
         {
@@ -269,11 +333,27 @@ public:
     {
     unsigned char m_pad_10F08[0x110C8 - 0x10F08];
         s_game_results_team_data teams[16];
+        struct
+        {
+            unsigned char m_team_data[sizeof(s_game_results_team_data) * k_maximum_players];
+            s_game_results_machine_data machines[16];
+        };
     };
     s_game_results_player_statistics player_statistics[k_maximum_players]; // 0x110C8
     unsigned char m_pad_17C48[0x191C8 - 0x17C48];
     s_game_results_team_statistics team_statistics[k_maximum_players]; // 0x191C8
+    union
+    {
+        struct
+        {
+            s_game_results_events events;
+        };
     unsigned char m_remaining_results[0x378F0 - 0x191C8 - sizeof(s_game_results_team_statistics) * k_maximum_players]; // 0x19428
+    };
+};
+
+class c_game_results : public s_game_results
+{
 };
 
 struct s_damage_reporting_info;
@@ -291,6 +371,7 @@ extern void game_results_notify_player_indices_changed(void);
 extern void game_results_post_game_sort_team_indices_for_game_results(long * const team_indices, long team_count, c_game_results const * game_results);
 extern void game_results_statistic_set(long player_absolute_index, e_multiplayer_team team_index, e_game_results_statistic statistic, long value);
 
+extern bool game_results_player_won(long player_index, c_game_results const * game_results);
 extern c_game_results const * game_results_get_final_results(void);
 extern void game_results_statistic_set(long player_index, e_multiplayer_team team_index, e_game_results_statistic statistic, long value);
 extern void game_results_griefing_statistic_increment(long player_index, e_game_results_player_griefing_statistic statistic, float amount);

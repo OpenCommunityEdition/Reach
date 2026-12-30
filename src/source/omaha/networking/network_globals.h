@@ -95,6 +95,7 @@ struct s_network_globals
         {
             unsigned char m_pad_178_179;
             bool m_simulation_synchronous_halt_disable_boot; // 0x179
+            bool net_disable_lsp_leaderboards; // 0x17A
         };
     };
     bool m_send_logging_enabled; // 0x17B

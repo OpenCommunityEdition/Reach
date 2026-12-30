@@ -16,6 +16,8 @@ enum e_action
     _action_none = -1,
     _action_custom_animation = 1,
     _action_stop_custom_animation = 2,
+    _action_get_infected = 5,
+    _action_ping = 8,
     _action_vehicle_exit = 12,
     _action_vehicle_exit_immediate = 21,
     _action_smash = 41,
@@ -117,6 +119,14 @@ struct action_request
             t_unit_melee_player_type type;
             long object_index;
         } player_melee;
+        struct
+        {
+            unsigned char damage_part;
+            unsigned char ping_type;
+            unsigned char pad_ping_02[2];
+            vector3d incoming_direction;
+            bool incoming_direction_valid;
+        } ping;
     };
     s_posture_action_request posture;
     unsigned char pad_28[0x20];

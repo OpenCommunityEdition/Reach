@@ -1,0 +1,308 @@
+{
+  "cluster": "notify_new_user_bonuses_component",
+  "description": "source/interfacelib/notify_new_user_bonuses_component.cpp (42 functions, 5,736B .text)",
+  "tus": [
+    "src/source/interfacelib/notify_new_user_bonuses_component.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/notify_new_user_bonuses_component.h",
+    "src/source/omaha/interface/c_player_profile.h",
+    "src/source/omaha/interface/user_interface_error_manager.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_notify_new_user_bonuses_component",
+      "symbol": "??0c_notify_new_user_bonuses_component@@QAA@XZ",
+      "rva": "0x84B113B8",
+      "size_bytes": 184,
+      "tu_file": "src/source/interfacelib/notify_new_user_bonuses_component.cpp"
+    },
+    {
+      "name": "merged_84B11470",
+      "symbol": "merged_84B11470",
+      "rva": "0x84B11470",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/notify_new_user_bonuses_component.cpp"
+    },
+    {
+      "name": "1c_notify_new_user_bonuses_component",
+      "symbol": "??1c_notify_new_user_bonuses_component@@UAA@XZ",
+      "rva": "0x84B114B8",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/notify_new_user_bonuses_component.cpp"
+    },
+    {
+      "name": "do_update@c_notify_new_user_bonuses_component",
+      "symbol": "?do_update@c_notify_new_user_bonuses_component@@EAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x84B114E0",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/notify_new_user_bonuses_component.cpp"
+    },
+    {
+      "name": "update@c_notify_new_user_bonuses_component",
+      "symbol": "?update@c_notify_new_user_bonuses_component@@AAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x84B11520",
+      "size_bytes": 952,
+      "tu_file": "src/source/interfacelib/notify_new_user_bonuses_component.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_notify_new_user_bonuses_component",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_notify_new_user_bonuses_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84B118D8",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/notify_new_user_bonuses_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_notify_new_user_bonuses_component",
+      "symbol": "??$cui_component_create@Vc_notify_new_user_bonuses_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84B118E8",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/notify_new_user_bonuses_component.cpp"
+    },
+    {
+      "name": "$cui_component_clone@Vc_notify_new_user_bonuses_component",
+      "symbol": "??$cui_component_clone@Vc_notify_new_user_bonuses_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84B11948",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/notify_new_user_bonuses_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_notify_new_user_bonuses_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_notify_new_user_bonuses_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?get_driving_controller_index@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B119B0",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/notify_new_user_bonuses_component.cpp"
+    },
+    {
+      "name": "get_driving_controller_index@c_notify_new_user_bonuses_component",
+      "symbol": "?get_driving_controller_index@c_notify_new_user_bonuses_component@@QBA?AV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B11A00",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/notify_new_user_bonuses_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_notify_new_user_bonuses_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_notify_new_user_bonuses_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?set_driving_controller_index@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B11A38",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/notify_new_user_bonuses_component.cpp"
+    },
+    {
+      "name": "set_driving_controller_index@c_notify_new_user_bonuses_component",
+      "symbol": "?set_driving_controller_index@c_notify_new_user_bonuses_component@@QAAXV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84B11AA8",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/notify_new_user_bonuses_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_notify_new_user_bonuses_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_notify_new_user_bonuses_component@@Vc_cui_string_id@@$1?get_initial_credits_message_string_id@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B11AE0",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/notify_new_user_bonuses_component.cpp"
+    },
+    {
+      "name": "get_initial_credits_message_string_id@c_notify_new_user_bonuses_component",
+      "symbol": "?get_initial_credits_message_string_id@c_notify_new_user_bonuses_component@@QBA?AVc_cui_string_id@@XZ",
+      "rva": "0x84B11B30",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/notify_new_user_bonuses_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_notify_new_user_bonuses_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_notify_new_user_bonuses_component@@Vc_cui_string_id@@$1?set_initial_credits_message_string_id@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B11B68",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/notify_new_user_bonuses_component.cpp"
+    },
+    {
+      "name": "set_initial_credits_message_string_id@c_notify_new_user_bonuses_component",
+      "symbol": "?set_initial_credits_message_string_id@c_notify_new_user_bonuses_component@@QAAXVc_cui_string_id@@@Z",
+      "rva": "0x84B11BD8",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/notify_new_user_bonuses_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_notify_new_user_bonuses_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_notify_new_user_bonuses_component@@Vc_cui_string_id@@$1?get_loyalty_credits_message_string_id@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B11C10",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/notify_new_user_bonuses_component.cpp"
+    },
+    {
+      "name": "get_loyalty_credits_message_string_id@c_notify_new_user_bonuses_component",
+      "symbol": "?get_loyalty_credits_message_string_id@c_notify_new_user_bonuses_component@@QBA?AVc_cui_string_id@@XZ",
+      "rva": "0x84B11C60",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/notify_new_user_bonuses_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_notify_new_user_bonuses_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_notify_new_user_bonuses_component@@Vc_cui_string_id@@$1?set_loyalty_credits_message_string_id@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B11C98",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/notify_new_user_bonuses_component.cpp"
+    },
+    {
+      "name": "set_loyalty_credits_message_string_id@c_notify_new_user_bonuses_component",
+      "symbol": "?set_loyalty_credits_message_string_id@c_notify_new_user_bonuses_component@@QAAXVc_cui_string_id@@@Z",
+      "rva": "0x84B11D08",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/notify_new_user_bonuses_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_notify_new_user_bonuses_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_notify_new_user_bonuses_component@@Vc_cui_string_id@@$1?get_generic_credits_message_string_id@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B11D40",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/notify_new_user_bonuses_component.cpp"
+    },
+    {
+      "name": "get_generic_credits_message_string_id@c_notify_new_user_bonuses_component",
+      "symbol": "?get_generic_credits_message_string_id@c_notify_new_user_bonuses_component@@QBA?AVc_cui_string_id@@XZ",
+      "rva": "0x84B11D90",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/notify_new_user_bonuses_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_notify_new_user_bonuses_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_notify_new_user_bonuses_component@@Vc_cui_string_id@@$1?set_generic_credits_message_string_id@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B11DC8",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/notify_new_user_bonuses_component.cpp"
+    },
+    {
+      "name": "set_generic_credits_message_string_id@c_notify_new_user_bonuses_component",
+      "symbol": "?set_generic_credits_message_string_id@c_notify_new_user_bonuses_component@@QAAXVc_cui_string_id@@@Z",
+      "rva": "0x84B11E38",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/notify_new_user_bonuses_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_notify_new_user_bonuses_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_notify_new_user_bonuses_component@@J$1?get_initial_credits_amount@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B11E70",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/notify_new_user_bonuses_component.cpp"
+    },
+    {
+      "name": "get_initial_credits_amount@c_notify_new_user_bonuses_component",
+      "symbol": "?get_initial_credits_amount@c_notify_new_user_bonuses_component@@QBAJXZ",
+      "rva": "0x84B11EB8",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/notify_new_user_bonuses_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_notify_new_user_bonuses_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_notify_new_user_bonuses_component@@J$1?get_loyalty_credits_amount@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B11EC8",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/notify_new_user_bonuses_component.cpp"
+    },
+    {
+      "name": "get_loyalty_credits_amount@c_notify_new_user_bonuses_component",
+      "symbol": "?get_loyalty_credits_amount@c_notify_new_user_bonuses_component@@QBAJXZ",
+      "rva": "0x84B11F10",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/notify_new_user_bonuses_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_notify_new_user_bonuses_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_notify_new_user_bonuses_component@@J$1?get_generic_credits_amount@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B11F20",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/notify_new_user_bonuses_component.cpp"
+    },
+    {
+      "name": "get_generic_credits_amount@c_notify_new_user_bonuses_component",
+      "symbol": "?get_generic_credits_amount@c_notify_new_user_bonuses_component@@QBAJXZ",
+      "rva": "0x84B11F68",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/notify_new_user_bonuses_component.cpp"
+    },
+    {
+      "name": "0c_notify_new_user_bonuses_component",
+      "symbol": "??0c_notify_new_user_bonuses_component@@QAA@ABV0@@Z",
+      "rva": "0x84B11F78",
+      "size_bytes": 200,
+      "tu_file": "src/source/interfacelib/notify_new_user_bonuses_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x850ACC78",
+      "size_bytes": 160,
+      "tu_file": "src/source/interfacelib/notify_new_user_bonuses_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x850ACD18",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/notify_new_user_bonuses_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x850ACD48",
+      "size_bytes": 480,
+      "tu_file": "src/source/interfacelib/notify_new_user_bonuses_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x850ACF28",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/notify_new_user_bonuses_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x850ACF40",
+      "size_bytes": 896,
+      "tu_file": "src/source/interfacelib/notify_new_user_bonuses_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x850AD2C0",
+      "size_bytes": 304,
+      "tu_file": "src/source/interfacelib/notify_new_user_bonuses_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x850AD3F0",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/notify_new_user_bonuses_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x850AD408",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/notify_new_user_bonuses_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x850AD478",
+      "size_bytes": 200,
+      "tu_file": "src/source/interfacelib/notify_new_user_bonuses_component.cpp"
+    },
+    {
+      "name": "__Ek_remappable_action_defaults",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x850AD540",
+      "size_bytes": 224,
+      "tu_file": "src/source/interfacelib/notify_new_user_bonuses_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_notify_new_user_bonuses_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_notify_new_user_bonuses_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x850AD620",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/notify_new_user_bonuses_component.cpp"
+    }
+  ]
+}

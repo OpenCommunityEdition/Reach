@@ -195,6 +195,7 @@ public:
     };
 
     e_mode get_mode(void) const;
+    void set_mode(e_mode mode);
     c_character_physics_mode_ground_datum * get_mode_ground(void);
     c_character_physics_mode_melee_datum * get_mode_melee(void);
     void update(s_character_physics_update_output_datum * physics_output, s_character_physics_update_input_datum const * physics_input);

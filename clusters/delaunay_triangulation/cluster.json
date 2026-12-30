@@ -1,0 +1,385 @@
+{
+  "cluster": "delaunay_triangulation",
+  "description": "source/omaha/math/delaunay_triangulation.cpp (53 functions, 21,096B .text)",
+  "tus": [
+    "src/source/omaha/math/delaunay_triangulation.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/math/delaunay_triangulation.h",
+    "src/source/omaha/math/triangulation.h",
+    "src/source/omaha/memory/array.h"
+  ],
+  "functions": [
+    {
+      "name": "get_data@c_delaunay_triangulation",
+      "symbol": "?get_data@c_delaunay_triangulation@@QAA_NPAU?$array_template@Us_delaunay_triangle@@@@@Z",
+      "rva": "0x835CB7A0",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/math/delaunay_triangulation.cpp"
+    },
+    {
+      "name": "internal_calculate@c_delaunay_triangulation",
+      "symbol": "?internal_calculate@c_delaunay_triangulation@@EAA_NPBTreal_point2d@@J@Z",
+      "rva": "0x835CB878",
+      "size_bytes": 1944,
+      "tu_file": "src/source/omaha/math/delaunay_triangulation.cpp"
+    },
+    {
+      "name": "0dag_node",
+      "symbol": "??0dag_node@@QAA@JJJ@Z",
+      "rva": "0x835CC010",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/math/delaunay_triangulation.cpp"
+    },
+    {
+      "name": "set@dag_node",
+      "symbol": "?set@dag_node@@QAAXJJJ@Z",
+      "rva": "0x835CC0A0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/math/delaunay_triangulation.cpp"
+    },
+    {
+      "name": "point_list_remove_duplicates@c_delaunay_triangulation",
+      "symbol": "?point_list_remove_duplicates@c_delaunay_triangulation@@AAA_NXZ",
+      "rva": "0x835CC0D8",
+      "size_bytes": 576,
+      "tu_file": "src/source/omaha/math/delaunay_triangulation.cpp"
+    },
+    {
+      "name": "unlink_triangle@c_delaunay_triangulation",
+      "symbol": "?unlink_triangle@c_delaunay_triangulation@@AAAXPAU?$array_template@Us_delaunay_triangle@@@@J@Z",
+      "rva": "0x835CC318",
+      "size_bytes": 376,
+      "tu_file": "src/source/omaha/math/delaunay_triangulation.cpp"
+    },
+    {
+      "name": "link_triangles@c_delaunay_triangulation",
+      "symbol": "?link_triangles@c_delaunay_triangulation@@AAAXPAU?$array_template@Us_delaunay_triangle@@@@JJJ@Z",
+      "rva": "0x835CC490",
+      "size_bytes": 1136,
+      "tu_file": "src/source/omaha/math/delaunay_triangulation.cpp"
+    },
+    {
+      "name": "initialize_dag_node_from_triangle_index@c_delaunay_triangulation",
+      "symbol": "?initialize_dag_node_from_triangle_index@c_delaunay_triangulation@@AAAXPAUdag_node@@J@Z",
+      "rva": "0x835CC900",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/math/delaunay_triangulation.cpp"
+    },
+    {
+      "name": "triangulation_legal@c_delaunay_triangulation",
+      "symbol": "?triangulation_legal@c_delaunay_triangulation@@AAA_NPAU?$array_template@Udag_node@@@@@Z",
+      "rva": "0x835CC9D8",
+      "size_bytes": 472,
+      "tu_file": "src/source/omaha/math/delaunay_triangulation.cpp"
+    },
+    {
+      "name": "point_on_triangle_boundary@c_delaunay_triangulation",
+      "symbol": "?point_on_triangle_boundary@c_delaunay_triangulation@@ABA_NPAU?$array_template@Udag_node@@@@JJPAJ@Z",
+      "rva": "0x835CCBB0",
+      "size_bytes": 544,
+      "tu_file": "src/source/omaha/math/delaunay_triangulation.cpp"
+    },
+    {
+      "name": "find_triangle_by_edge@c_delaunay_triangulation",
+      "symbol": "?find_triangle_by_edge@c_delaunay_triangulation@@AAAJPBUs_delaunay_edge@@PAU?$array_template@Udag_node@@@@@Z",
+      "rva": "0x835CCDD0",
+      "size_bytes": 400,
+      "tu_file": "src/source/omaha/math/delaunay_triangulation.cpp"
+    },
+    {
+      "name": "get_local_index_of_vertex@s_delaunay_triangle",
+      "symbol": "?get_local_index_of_vertex@s_delaunay_triangle@@QBAJJ@Z",
+      "rva": "0x835CCF60",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/math/delaunay_triangulation.cpp"
+    },
+    {
+      "name": "is_leaf@dag_node",
+      "symbol": "?is_leaf@dag_node@@QBA_NXZ",
+      "rva": "0x835CCFC0",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/math/delaunay_triangulation.cpp"
+    },
+    {
+      "name": "point_location@c_delaunay_triangulation",
+      "symbol": "?point_location@c_delaunay_triangulation@@AAAJPBTreal_point2d@@PAU?$array_template@Udag_node@@@@@Z",
+      "rva": "0x835CD050",
+      "size_bytes": 488,
+      "tu_file": "src/source/omaha/math/delaunay_triangulation.cpp"
+    },
+    {
+      "name": "insert_point@c_delaunay_triangulation",
+      "symbol": "?insert_point@c_delaunay_triangulation@@AAA_NJPAU?$array_template@Udag_node@@@@@Z",
+      "rva": "0x835CD238",
+      "size_bytes": 5144,
+      "tu_file": "src/source/omaha/math/delaunay_triangulation.cpp"
+    },
+    {
+      "name": "_Fdag_node",
+      "symbol": "??_Fdag_node@@QAAXXZ",
+      "rva": "0x835CE650",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/math/delaunay_triangulation.cpp"
+    },
+    {
+      "name": "fix_winding@c_delaunay_triangulation",
+      "symbol": "?fix_winding@c_delaunay_triangulation@@AAAXPAUs_delaunay_triangle@@@Z",
+      "rva": "0x835CE688",
+      "size_bytes": 824,
+      "tu_file": "src/source/omaha/math/delaunay_triangulation.cpp"
+    },
+    {
+      "name": "legalize_edge@c_delaunay_triangulation",
+      "symbol": "?legalize_edge@c_delaunay_triangulation@@AAAXJJABUs_delaunay_edge@@PAU?$array_template@J@@@Z",
+      "rva": "0x835CE9C0",
+      "size_bytes": 1240,
+      "tu_file": "src/source/omaha/math/delaunay_triangulation.cpp"
+    },
+    {
+      "name": "edge_is_legal_simple@c_delaunay_triangulation",
+      "symbol": "?edge_is_legal_simple@c_delaunay_triangulation@@AAA_NJJABUs_delaunay_edge@@PA_N@Z",
+      "rva": "0x835CEE98",
+      "size_bytes": 1024,
+      "tu_file": "src/source/omaha/math/delaunay_triangulation.cpp"
+    },
+    {
+      "name": "edge_is_legal@c_delaunay_triangulation",
+      "symbol": "?edge_is_legal@c_delaunay_triangulation@@AAA_NJJABUs_delaunay_edge@@J@Z",
+      "rva": "0x835CF298",
+      "size_bytes": 1344,
+      "tu_file": "src/source/omaha/math/delaunay_triangulation.cpp"
+    },
+    {
+      "name": "find_leaf_by_triangle_index@c_delaunay_triangulation",
+      "symbol": "?find_leaf_by_triangle_index@c_delaunay_triangulation@@AAAJPAU?$array_template@Udag_node@@@@JJ@Z",
+      "rva": "0x835CF7D8",
+      "size_bytes": 624,
+      "tu_file": "src/source/omaha/math/delaunay_triangulation.cpp"
+    },
+    {
+      "name": "find_leaf_that_contains_point@c_delaunay_triangulation",
+      "symbol": "?find_leaf_that_contains_point@c_delaunay_triangulation@@AAAJPAU?$array_template@Udag_node@@@@PBTreal_point2d@@J@Z",
+      "rva": "0x835CFA48",
+      "size_bytes": 728,
+      "tu_file": "src/source/omaha/math/delaunay_triangulation.cpp"
+    },
+    {
+      "name": "delete_element@?$array_template@Treal_point2d",
+      "symbol": "?delete_element@?$array_template@Treal_point2d@@@@QAAXJ@Z",
+      "rva": "0x835CFD20",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/math/delaunay_triangulation.cpp"
+    },
+    {
+      "name": "A?$array_template@Treal_point2d",
+      "symbol": "??A?$array_template@Treal_point2d@@@@QAAAATreal_point2d@@J@Z",
+      "rva": "0x835CFD68",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/math/delaunay_triangulation.cpp"
+    },
+    {
+      "name": "A?$array_template@Treal_point2d",
+      "symbol": "??A?$array_template@Treal_point2d@@@@QBAABTreal_point2d@@J@Z",
+      "rva": "0x835CFD98",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/math/delaunay_triangulation.cpp"
+    },
+    {
+      "name": "append@?$array_template@Us_delaunay_triangle",
+      "symbol": "?append@?$array_template@Us_delaunay_triangle@@@@QAAJABUs_delaunay_triangle@@@Z",
+      "rva": "0x835CFDC8",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/math/delaunay_triangulation.cpp"
+    },
+    {
+      "name": "clear@?$array_template@Us_delaunay_triangle",
+      "symbol": "?clear@?$array_template@Us_delaunay_triangle@@@@QAAXXZ",
+      "rva": "0x835CFE88",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/math/delaunay_triangulation.cpp"
+    },
+    {
+      "name": "copy_from@?$array_template@Us_delaunay_triangle",
+      "symbol": "?copy_from@?$array_template@Us_delaunay_triangle@@@@QAAXPBU1@@Z",
+      "rva": "0x835CFEB8",
+      "size_bytes": 392,
+      "tu_file": "src/source/omaha/math/delaunay_triangulation.cpp"
+    },
+    {
+      "name": "A?$array_template@Us_delaunay_triangle",
+      "symbol": "??A?$array_template@Us_delaunay_triangle@@@@QAAAAUs_delaunay_triangle@@J@Z",
+      "rva": "0x835D0040",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/math/delaunay_triangulation.cpp"
+    },
+    {
+      "name": "0?$array_template@Udag_node",
+      "symbol": "??0?$array_template@Udag_node@@@@QAA@XZ",
+      "rva": "0x835D0070",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/math/delaunay_triangulation.cpp"
+    },
+    {
+      "name": "1?$array_template@Udag_node",
+      "symbol": "??1?$array_template@Udag_node@@@@QAA@XZ",
+      "rva": "0x835D00A0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/math/delaunay_triangulation.cpp"
+    },
+    {
+      "name": "get_element@?$array_template@Udag_node",
+      "symbol": "?get_element@?$array_template@Udag_node@@@@QAAPAUdag_node@@J@Z",
+      "rva": "0x835D00D8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/math/delaunay_triangulation.cpp"
+    },
+    {
+      "name": "append@?$array_template@Udag_node",
+      "symbol": "?append@?$array_template@Udag_node@@@@QAAJABUdag_node@@@Z",
+      "rva": "0x835D0110",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/math/delaunay_triangulation.cpp"
+    },
+    {
+      "name": "size@?$array_template@Udag_node",
+      "symbol": "?size@?$array_template@Udag_node@@@@QBAIXZ",
+      "rva": "0x835D01D0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/math/delaunay_triangulation.cpp"
+    },
+    {
+      "name": "0?$array_template@Us_delaunay_edge",
+      "symbol": "??0?$array_template@Us_delaunay_edge@@@@QAA@XZ",
+      "rva": "0x835D01E0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/math/delaunay_triangulation.cpp"
+    },
+    {
+      "name": "1?$array_template@Us_delaunay_edge",
+      "symbol": "??1?$array_template@Us_delaunay_edge@@@@QAA@XZ",
+      "rva": "0x835D0210",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/math/delaunay_triangulation.cpp"
+    },
+    {
+      "name": "get_element@?$array_template@Us_delaunay_edge",
+      "symbol": "?get_element@?$array_template@Us_delaunay_edge@@@@QAAPAUs_delaunay_edge@@J@Z",
+      "rva": "0x835D0248",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/math/delaunay_triangulation.cpp"
+    },
+    {
+      "name": "append@?$array_template@Us_delaunay_edge",
+      "symbol": "?append@?$array_template@Us_delaunay_edge@@@@QAAJABUs_delaunay_edge@@@Z",
+      "rva": "0x835D0280",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/math/delaunay_triangulation.cpp"
+    },
+    {
+      "name": "delete_element@?$array_template@Us_delaunay_edge",
+      "symbol": "?delete_element@?$array_template@Us_delaunay_edge@@@@QAAXJ@Z",
+      "rva": "0x835D02F8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/math/delaunay_triangulation.cpp"
+    },
+    {
+      "name": "A?$array_template@Us_delaunay_edge",
+      "symbol": "??A?$array_template@Us_delaunay_edge@@@@QAAAAUs_delaunay_edge@@J@Z",
+      "rva": "0x835D0338",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/math/delaunay_triangulation.cpp"
+    },
+    {
+      "name": "element@?$array_template@Treal_point2d",
+      "symbol": "?element@?$array_template@Treal_point2d@@@@QBAABTreal_point2d@@J@Z",
+      "rva": "0x835D0368",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/math/delaunay_triangulation.cpp"
+    },
+    {
+      "name": "element@?$array_template@Treal_point2d",
+      "symbol": "?element@?$array_template@Treal_point2d@@@@QAAAATreal_point2d@@J@Z",
+      "rva": "0x835D03A0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/math/delaunay_triangulation.cpp"
+    },
+    {
+      "name": "element@?$array_template@Us_delaunay_triangle",
+      "symbol": "?element@?$array_template@Us_delaunay_triangle@@@@QAAAAUs_delaunay_triangle@@J@Z",
+      "rva": "0x835D03D8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/math/delaunay_triangulation.cpp"
+    },
+    {
+      "name": "new_element_index@?$array_template@Us_delaunay_triangle",
+      "symbol": "?new_element_index@?$array_template@Us_delaunay_triangle@@@@QAAJXZ",
+      "rva": "0x835D0410",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/math/delaunay_triangulation.cpp"
+    },
+    {
+      "name": "new_element_index@?$array_template@Udag_node",
+      "symbol": "?new_element_index@?$array_template@Udag_node@@@@QAAJXZ",
+      "rva": "0x835D04B0",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/math/delaunay_triangulation.cpp"
+    },
+    {
+      "name": "resize@?$array_template@Udag_node",
+      "symbol": "?resize@?$array_template@Udag_node@@@@QAAXJ@Z",
+      "rva": "0x835D0558",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/math/delaunay_triangulation.cpp"
+    },
+    {
+      "name": "element@?$array_template@Us_delaunay_edge",
+      "symbol": "?element@?$array_template@Us_delaunay_edge@@@@QAAAAUs_delaunay_edge@@J@Z",
+      "rva": "0x835D0590",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/math/delaunay_triangulation.cpp"
+    },
+    {
+      "name": "new_element_index@?$array_template@Us_delaunay_edge",
+      "symbol": "?new_element_index@?$array_template@Us_delaunay_edge@@@@QAAJXZ",
+      "rva": "0x835D05C8",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/math/delaunay_triangulation.cpp"
+    },
+    {
+      "name": "resize@?$array_template@Us_delaunay_edge",
+      "symbol": "?resize@?$array_template@Us_delaunay_edge@@@@QAAXJ@Z",
+      "rva": "0x835D0640",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/math/delaunay_triangulation.cpp"
+    },
+    {
+      "name": "signal_out_of_memory@?$array_template@Udag_node",
+      "symbol": "?signal_out_of_memory@?$array_template@Udag_node@@@@IBAXXZ",
+      "rva": "0x835D0678",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/math/delaunay_triangulation.cpp"
+    },
+    {
+      "name": "resize_fill@?$array_template@Udag_node",
+      "symbol": "?resize_fill@?$array_template@Udag_node@@@@QAAXJJ@Z",
+      "rva": "0x835D06E8",
+      "size_bytes": 368,
+      "tu_file": "src/source/omaha/math/delaunay_triangulation.cpp"
+    },
+    {
+      "name": "signal_out_of_memory@?$array_template@Us_delaunay_edge",
+      "symbol": "?signal_out_of_memory@?$array_template@Us_delaunay_edge@@@@IBAXXZ",
+      "rva": "0x835D0858",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/math/delaunay_triangulation.cpp"
+    },
+    {
+      "name": "resize_fill@?$array_template@Us_delaunay_edge",
+      "symbol": "?resize_fill@?$array_template@Us_delaunay_edge@@@@QAAXJJ@Z",
+      "rva": "0x835D08C8",
+      "size_bytes": 320,
+      "tu_file": "src/source/omaha/math/delaunay_triangulation.cpp"
+    }
+  ]
+}

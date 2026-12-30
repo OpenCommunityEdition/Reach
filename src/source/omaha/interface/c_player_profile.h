@@ -30,6 +30,8 @@ enum e_new_user_experience
 
 /* ---------- definitions */
 
+union argb_color;
+
 enum e_player_color_index;
 enum e_button_presets;
 enum e_joystick_presets;
@@ -137,7 +139,9 @@ public:
     }
     void set_waypoint_integration_flags(c_flags<e_waypoint_integration_flags, unsigned long, k_waypoint_integration_flags_count> flags);
 
+    short get_new_user_loyalty_bonus(void) const;
     void set_new_user_loyalty_bonus(short bonus, bool dirty);
+    short get_generic_bonus(void) const;
     void set_generic_bonus(short bonus, bool dirty);
     long get_pending_bonus_value(void) const;
     bool get_map_completed_at_difficulty_level(e_campaign_game_mode mode, long level_index, e_campaign_difficulty_level difficulty) const;
@@ -295,5 +299,10 @@ private:
 /* ---------- globals */
 
 /* ---------- public code */
+
+extern long player_profile_number_of_available_primary_colors(void);
+extern long player_visor_number_of_available_colors(void);
+extern argb_color player_profile_get_argb_color(long index);
+extern argb_color player_visor_get_argb_color(long index);
 
 #endif // __C_PLAYER_PROFILE_H__

@@ -148,7 +148,7 @@ struct s_postprocess_settings_layout
     bool m_tone_curve;
 };
 
-struct s_camera_fx_values_layout
+struct s_screenshot_camera_fx_values_layout
 {
     unsigned char m_reserved_00[0x34];
     float m_dof_param_34;
@@ -807,8 +807,8 @@ void c_screenshot_render_engine::bloom_accumulate_single_tile(long tile_x, long 
         bloom_surface,
         _sampler_filter_point,
         _sampler_address_clamp,
-        reinterpret_cast<s_camera_fx_values_layout *>(m_camera_fx_values)->m_bloom_point,
-        reinterpret_cast<s_camera_fx_values_layout *>(m_camera_fx_values)->m_bloom_inherent,
+        reinterpret_cast<s_screenshot_camera_fx_values_layout *>(m_camera_fx_values)->m_bloom_point,
+        reinterpret_cast<s_screenshot_camera_fx_values_layout *>(m_camera_fx_values)->m_bloom_inherent,
         1.0f,
         1.0f,
         NULL);

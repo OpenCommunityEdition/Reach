@@ -1,6 +1,21 @@
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\interfacelib\\player_model_color_list_data_component.cpp"
+
 /* ---------- headers */
 
 #include "interfacelib\player_model_color_list_data_component.h"
+
+#include "core\corelib\cseries\cseries_events.h"
+#include "interfacelib\cui_global_enum_tables.h"
+#include "omaha\game\player_control.h"
+#include "omaha\interface\c_player_profile.h"
+#include "omaha\interface\cui\cui_component_description.h"
+#include "omaha\interface\cui\properties\cui_argb_color_property.h"
+#include "omaha\interface\cui\properties\cui_bool_property.h"
+#include "omaha\interface\cui\properties\cui_long_property.h"
+#include "omaha\interface\cui\properties\cui_player_configuration_ptr_property.h"
+#include "omaha\units\units.h"
+
+#include <string.h>
 
 /* ---------- constants */
 
@@ -10,301 +25,320 @@
 
 /* ---------- globals */
 
+static s_cui_object_property_table_entry g_player_model_color_list_data_component_properties[] =
+{
+    {
+        { 0x000E01F0, _cui_property_type_long, 3, &g_controller_index_enum_table },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_player_model_color_list_data_component, t_color_list_controller_index, &c_player_model_color_list_data_component::get_driving_controller_index>,
+        cui_set_scalar_property_by_value<c_player_model_color_list_data_component, t_color_list_controller_index, &c_player_model_color_list_data_component::set_driving_controller_index>,
+    },
+    {
+        { 0x000E049D, _cui_property_type_player_configuration_ptr, 3, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_player_model_color_list_data_component, s_player_configuration const *, &c_player_model_color_list_data_component::get_player_configuration>,
+        cui_set_scalar_property_by_value<c_player_model_color_list_data_component, s_player_configuration const *, &c_player_model_color_list_data_component::set_player_configuration>,
+    },
+    {
+        { 0x000E00F2, _cui_property_type_long, 2, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_player_model_color_list_data_component, long, &c_player_model_color_list_data_component::get_color_count>,
+        NULL,
+    },
+    {
+        { 0x000E00F3, _cui_property_type_long, 2, NULL },
+        cui_object_component_get_property_element_count<c_player_model_color_list_data_component, &c_player_model_color_list_data_component::get_color_count>,
+        cui_get_array_property_element_by_return_value<c_player_model_color_list_data_component, t_player_color_index_enum, &c_player_model_color_list_data_component::get_color_count, &c_player_model_color_list_data_component::get_color_index>,
+        NULL,
+    },
+    {
+        { 0x000E00F7, _cui_property_type_argb_color, 2, NULL },
+        cui_object_component_get_property_element_count<c_player_model_color_list_data_component, &c_player_model_color_list_data_component::get_color_count>,
+        cui_get_array_property_element_by_out_pointer<c_player_model_color_list_data_component, argb_color, &c_player_model_color_list_data_component::get_color_count, &c_player_model_color_list_data_component::get_color_rgb>,
+        NULL,
+    },
+    {
+        { 0x000E0687, _cui_property_type_long, 2, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_player_model_color_list_data_component, long, &c_player_model_color_list_data_component::get_visor_color_count>,
+        NULL,
+    },
+    {
+        { 0x000E0688, _cui_property_type_long, 2, NULL },
+        cui_object_component_get_property_element_count<c_player_model_color_list_data_component, &c_player_model_color_list_data_component::get_visor_color_count>,
+        cui_get_array_property_element_by_return_value<c_player_model_color_list_data_component, t_player_color_index_enum, &c_player_model_color_list_data_component::get_visor_color_count, &c_player_model_color_list_data_component::get_visor_color_index>,
+        NULL,
+    },
+    {
+        { 0x000E068B, _cui_property_type_argb_color, 2, NULL },
+        cui_object_component_get_property_element_count<c_player_model_color_list_data_component, &c_player_model_color_list_data_component::get_visor_color_count>,
+        cui_get_array_property_element_by_out_pointer<c_player_model_color_list_data_component, argb_color, &c_player_model_color_list_data_component::get_visor_color_count, &c_player_model_color_list_data_component::get_visor_color_rgb>,
+        NULL,
+    },
+    {
+        { 0x000E0689, _cui_property_type_bool, 2, NULL },
+        cui_object_component_get_property_element_count<c_player_model_color_list_data_component, &c_player_model_color_list_data_component::get_visor_color_count>,
+        cui_get_array_property_element_by_return_value<c_player_model_color_list_data_component, bool, &c_player_model_color_list_data_component::get_visor_color_count, &c_player_model_color_list_data_component::get_visor_color_locked>,
+        NULL,
+    },
+    {
+        { 0x000E068A, _cui_property_type_bool, 2, NULL },
+        cui_object_component_get_property_element_count<c_player_model_color_list_data_component, &c_player_model_color_list_data_component::get_visor_color_count>,
+        cui_get_array_property_element_by_return_value<c_player_model_color_list_data_component, bool, &c_player_model_color_list_data_component::get_visor_color_count, &c_player_model_color_list_data_component::get_visor_color_new>,
+        NULL,
+    },
+    {
+        { 0x000E02EA, _cui_property_type_long, 2, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_player_model_color_list_data_component, long, &c_player_model_color_list_data_component::get_initial_primary_color_index>,
+        NULL,
+    },
+    {
+        { 0x000E02EC, _cui_property_type_long, 2, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_player_model_color_list_data_component, long, &c_player_model_color_list_data_component::get_initial_secondary_color_index>,
+        NULL,
+    },
+    {
+        { 0x000E02F2, _cui_property_type_long, 2, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_player_model_color_list_data_component, long, &c_player_model_color_list_data_component::get_initial_tertiary_color_index>,
+        NULL,
+    },
+    {
+        { 0x000E02F6, _cui_property_type_long, 2, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<c_player_model_color_list_data_component, long, &c_player_model_color_list_data_component::get_initial_visor_color_index>,
+        NULL,
+    },
+};
+
+s_cui_component_description const c_cui_class_component_description<c_player_model_color_list_data_component>::g_instance =
+{
+    NULL,
+    0x001000F7,
+    9,
+    cui_component_create<c_player_model_color_list_data_component>,
+    cui_component_clone<c_player_model_color_list_data_component>,
+    cui_component_destroy,
+};
+
+c_cui_object_property_table c_cui_class_property_table<c_player_model_color_list_data_component>::g_instance(
+    g_player_model_color_list_data_component_properties,
+    sizeof(g_player_model_color_list_data_component_properties) / sizeof(g_player_model_color_list_data_component_properties[0]));
+
 /* ---------- public code */
+
+c_player_model_color_list_data_component::c_player_model_color_list_data_component(void) :
+    c_cui_object_component(
+        c_cui_class_component_description<c_player_model_color_list_data_component>::get(),
+        c_cui_class_property_table<c_player_model_color_list_data_component>::get_instance()),
+    m_color_count(NONE),
+    m_visor_color_count(NONE),
+    m_driving_controller_index(k_any_controller),
+    m_initial_primary_color_index(NONE),
+    m_initial_secondary_color_index(NONE),
+    m_initial_tertiary_color_index(NONE),
+    m_initial_visor_color_index(NONE)
+{
+    memset(m_colors, 0, sizeof(m_colors));
+    memset(m_visor_colors, 0, sizeof(m_visor_colors));
+    memset(&m_player_configuration, 0, sizeof(m_player_configuration));
+    update_items();
+}
+
+c_player_model_color_list_data_component::c_player_model_color_list_data_component(
+    c_player_model_color_list_data_component const & other) :
+    c_cui_object_component(other),
+    m_color_count(other.m_color_count),
+    m_visor_color_count(other.m_visor_color_count),
+    m_driving_controller_index(other.m_driving_controller_index),
+    m_initial_primary_color_index(other.m_initial_primary_color_index),
+    m_initial_secondary_color_index(other.m_initial_secondary_color_index),
+    m_initial_tertiary_color_index(other.m_initial_tertiary_color_index),
+    m_initial_visor_color_index(other.m_initial_visor_color_index)
+{
+    memcpy(m_colors, other.m_colors, sizeof(m_colors));
+    memcpy(m_visor_colors, other.m_visor_colors, sizeof(m_visor_colors));
+    memcpy(&m_player_configuration, &other.m_player_configuration, sizeof(m_player_configuration));
+}
+
+t_color_list_controller_index c_player_model_color_list_data_component::get_driving_controller_index(void) const
+{
+    return t_color_list_controller_index(m_driving_controller_index);
+}
+
+void c_player_model_color_list_data_component::set_driving_controller_index(t_color_list_controller_index driving_controller_index)
+{
+    m_driving_controller_index = driving_controller_index;
+}
+
+s_player_configuration const * c_player_model_color_list_data_component::get_player_configuration(void) const
+{
+    return &m_player_configuration;
+}
+
+void c_player_model_color_list_data_component::set_player_configuration(s_player_configuration const * player_configuration)
+{
+    if (player_configuration != NULL)
+    {
+        memcpy(&m_player_configuration, player_configuration, sizeof(m_player_configuration));
+        update_initial_indices();
+    }
+}
+
+long c_player_model_color_list_data_component::get_color_count(void) const
+{
+    return m_color_count;
+}
+
+t_player_color_index_enum c_player_model_color_list_data_component::get_color_index(long index) const
+{
+    return m_colors[index].color_index;
+}
+
+void c_player_model_color_list_data_component::get_color_rgb(long index, argb_color * out_rgb) const
+{
+    memcpy(out_rgb, &m_colors[index].rgb, sizeof(argb_color));
+}
+
+long c_player_model_color_list_data_component::get_visor_color_count(void) const
+{
+    return m_visor_color_count;
+}
+
+t_player_color_index_enum c_player_model_color_list_data_component::get_visor_color_index(long index) const
+{
+    return m_visor_colors[index].color_index;
+}
+
+void c_player_model_color_list_data_component::get_visor_color_rgb(long index, argb_color * out_rgb) const
+{
+    memcpy(out_rgb, &m_visor_colors[index].rgb, sizeof(argb_color));
+}
+
+bool c_player_model_color_list_data_component::get_visor_color_locked(long index) const
+{
+    return m_visor_colors[index].locked;
+}
+
+bool c_player_model_color_list_data_component::get_visor_color_new(long index) const
+{
+    return m_visor_colors[index].is_new;
+}
+
+long c_player_model_color_list_data_component::get_initial_primary_color_index(void) const
+{
+    return m_initial_primary_color_index;
+}
+
+long c_player_model_color_list_data_component::get_initial_secondary_color_index(void) const
+{
+    return m_initial_secondary_color_index;
+}
+
+long c_player_model_color_list_data_component::get_initial_tertiary_color_index(void) const
+{
+    return m_initial_tertiary_color_index;
+}
+
+long c_player_model_color_list_data_component::get_initial_visor_color_index(void) const
+{
+    return m_initial_visor_color_index;
+}
 
 /* ---------- private code */
 
-/* ---------- reverse engineering */
+void c_player_model_color_list_data_component::update_items(void)
+{
+    if (m_driving_controller_index < _controller_0 || m_driving_controller_index >= k_number_of_controllers)
+    {
+        static long s_event_count = 0;
+        if (s_event_count++ < 1)
+        {
+            generate_event(_event_warning, "UI:Start Menu Options: no driving controller bound, your options will be borked");
+        }
+    }
+    clear_items();
+    update_color();
+    update_visor_color();
+    update_initial_indices();
+}
 
-// private: static struct s_cui_component_description const c_cui_class_component_description<class c_player_model_color_list_data_component>::g_instance; // "?g_instance@?$c_cui_class_component_description@Vc_player_model_color_list_data_component@@@@0Us_cui_component_description@@B"
-// private: static class c_cui_object_property_table c_cui_class_property_table<class c_player_model_color_list_data_component>::g_instance; // "?g_instance@?$c_cui_class_property_table@Vc_player_model_color_list_data_component@@@@0Vc_cui_object_property_table@@A"
+void c_player_model_color_list_data_component::clear_items(void)
+{
+    m_color_count = 0;
+    m_visor_color_count = 0;
+}
 
-// public: c_player_model_color_list_data_component::c_player_model_color_list_data_component(void);
-// merged_84B3A568;
-// public: virtual c_player_model_color_list_data_component::~c_player_model_color_list_data_component(void);
-// public: c_player_model_color_list_data_component::c_player_model_color_list_data_component(class c_player_model_color_list_data_component const &);
-// public: void c_player_model_color_list_data_component::set_player_configuration(struct s_player_configuration const *);
-// private: void c_player_model_color_list_data_component::update_items(void);
-// private: void c_player_model_color_list_data_component::clear_items(void);
-// private: void c_player_model_color_list_data_component::update_color(void);
-// private: void c_player_model_color_list_data_component::update_visor_color(void);
-// private: void c_player_model_color_list_data_component::update_initial_indices(void);
-// private: void c_player_model_color_list_data_component::add_color(enum e_player_color_index);
-// private: void c_player_model_color_list_data_component::add_visor_color(enum e_player_color_index, bool, bool);
-// public: static class c_cui_object_property_table * c_cui_class_property_table<class c_player_model_color_list_data_component>::get_instance(void);
-// class c_cui_component * cui_component_create<class c_player_model_color_list_data_component>(void);
-// class c_cui_component * cui_component_clone<class c_player_model_color_list_data_component>(class c_cui_component const *);
-// ??$cui_get_scalar_property_by_return_value@Vc_player_model_color_list_data_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?get_driving_controller_index@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// public: class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver> c_player_model_color_list_data_component::get_driving_controller_index(void) const;
-// bool cui_set_scalar_property_by_value<class c_player_model_color_list_data_component, class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>, void & (c_player_model_color_list_data_component::set_driving_controller_index::*)(class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>)>(void *, long, struct s_cui_property_value const *);
-// public: void c_player_model_color_list_data_component::set_driving_controller_index(class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>);
-// bool cui_get_scalar_property_by_return_value<class c_player_model_color_list_data_component, struct s_player_configuration const *, struct s_player_configuration const *& (c_player_model_color_list_data_component::get_player_configuration::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: struct s_player_configuration const * c_player_model_color_list_data_component::get_player_configuration(void) const;
-// bool cui_set_scalar_property_by_value<class c_player_model_color_list_data_component, struct s_player_configuration const *, void & (c_player_model_color_list_data_component::set_player_configuration::*)(struct s_player_configuration const *)>(void *, long, struct s_cui_property_value const *);
-// bool cui_get_scalar_property_by_return_value<class c_player_model_color_list_data_component, long, long & (c_player_model_color_list_data_component::get_color_count::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: long c_player_model_color_list_data_component::get_color_count(void) const;
-// long cui_object_component_get_property_element_count<class c_player_model_color_list_data_component, long & (c_player_model_color_list_data_component::get_color_count::*)(void)>(void const *);
-// ??$cui_get_array_property_element_by_return_value@Vc_player_model_color_list_data_component@@V?$c_enum_no_init@W4e_player_color_index@@D$0?0$0CA@Us_default_enum_string_resolver@@@@$1?get_color_count@1@QBAJXZ$1?get_color_index@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// public: class c_enum_no_init<enum e_player_color_index, char, -1, 32, struct s_default_enum_string_resolver> c_player_model_color_list_data_component::get_color_index(long) const;
-// bool cui_get_array_property_element_by_out_pointer<class c_player_model_color_list_data_component, union argb_color, long & (c_player_model_color_list_data_component::get_color_count::*)(void), void & (c_player_model_color_list_data_component::get_color_rgb::*)(long, union argb_color *)>(void const *, long, struct s_cui_property_value *);
-// public: void c_player_model_color_list_data_component::get_color_rgb(long, union argb_color *) const;
-// bool cui_get_scalar_property_by_return_value<class c_player_model_color_list_data_component, long, long & (c_player_model_color_list_data_component::get_visor_color_count::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: long c_player_model_color_list_data_component::get_visor_color_count(void) const;
-// long cui_object_component_get_property_element_count<class c_player_model_color_list_data_component, long & (c_player_model_color_list_data_component::get_visor_color_count::*)(void)>(void const *);
-// ??$cui_get_array_property_element_by_return_value@Vc_player_model_color_list_data_component@@V?$c_enum_no_init@W4e_player_color_index@@D$0?0$0CA@Us_default_enum_string_resolver@@@@$1?get_visor_color_count@1@QBAJXZ$1?get_visor_color_index@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// public: class c_enum_no_init<enum e_player_color_index, char, -1, 32, struct s_default_enum_string_resolver> c_player_model_color_list_data_component::get_visor_color_index(long) const;
-// bool cui_get_array_property_element_by_out_pointer<class c_player_model_color_list_data_component, union argb_color, long & (c_player_model_color_list_data_component::get_visor_color_count::*)(void), void & (c_player_model_color_list_data_component::get_visor_color_rgb::*)(long, union argb_color *)>(void const *, long, struct s_cui_property_value *);
-// public: void c_player_model_color_list_data_component::get_visor_color_rgb(long, union argb_color *) const;
-// bool cui_get_array_property_element_by_return_value<class c_player_model_color_list_data_component, bool, long & (c_player_model_color_list_data_component::get_visor_color_count::*)(void), bool & (c_player_model_color_list_data_component::get_visor_color_locked::*)(long)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_player_model_color_list_data_component::get_visor_color_locked(long) const;
-// bool cui_get_array_property_element_by_return_value<class c_player_model_color_list_data_component, bool, long & (c_player_model_color_list_data_component::get_visor_color_count::*)(void), bool & (c_player_model_color_list_data_component::get_visor_color_new::*)(long)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_player_model_color_list_data_component::get_visor_color_new(long) const;
-// bool cui_get_scalar_property_by_return_value<class c_player_model_color_list_data_component, long, long & (c_player_model_color_list_data_component::get_initial_primary_color_index::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: long c_player_model_color_list_data_component::get_initial_primary_color_index(void) const;
-// bool cui_get_scalar_property_by_return_value<class c_player_model_color_list_data_component, long, long & (c_player_model_color_list_data_component::get_initial_secondary_color_index::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: long c_player_model_color_list_data_component::get_initial_secondary_color_index(void) const;
-// bool cui_get_scalar_property_by_return_value<class c_player_model_color_list_data_component, long, long & (c_player_model_color_list_data_component::get_initial_tertiary_color_index::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: long c_player_model_color_list_data_component::get_initial_tertiary_color_index(void) const;
-// bool cui_get_scalar_property_by_return_value<class c_player_model_color_list_data_component, long, long & (c_player_model_color_list_data_component::get_initial_visor_color_index::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: long c_player_model_color_list_data_component::get_initial_visor_color_index(void) const;
+void c_player_model_color_list_data_component::update_color(void)
+{
+    long color_count = player_profile_number_of_available_primary_colors();
+    for (long i = 0; i < color_count; ++i)
+    {
+        add_color(static_cast<e_player_color_index>(i));
+    }
+}
 
-//public: c_player_model_color_list_data_component::c_player_model_color_list_data_component(void)
-//{
-//    mangled_ppc("??0c_player_model_color_list_data_component@@QAA@XZ");
-//};
+void c_player_model_color_list_data_component::update_visor_color(void)
+{
+    long visor_color_count = player_visor_number_of_available_colors();
+    for (long i = 0; i < visor_color_count; ++i)
+    {
+        add_visor_color(static_cast<e_player_color_index>(i), false, false);
+    }
+}
 
-//merged_84B3A568
-//{
-//    mangled_ppc("merged_84B3A568");
-//};
+void c_player_model_color_list_data_component::update_initial_indices(void)
+{
+    m_initial_primary_color_index = NONE;
+    m_initial_secondary_color_index = NONE;
+    m_initial_tertiary_color_index = NONE;
+    m_initial_visor_color_index = NONE;
 
-//public: virtual c_player_model_color_list_data_component::~c_player_model_color_list_data_component(void)
-//{
-//    mangled_ppc("??1c_player_model_color_list_data_component@@UAA@XZ");
-//};
+    for (long i = 0; i < m_color_count; ++i)
+    {
+        if (m_colors[i].color_index == m_player_configuration.client.appearance.change_color_index[0])
+        {
+            m_initial_primary_color_index = i;
+        }
+        if (m_colors[i].color_index == m_player_configuration.client.appearance.change_color_index[1])
+        {
+            m_initial_secondary_color_index = i;
+        }
+        if (m_colors[i].color_index == m_player_configuration.client.appearance.change_color_index[2])
+        {
+            m_initial_tertiary_color_index = i;
+        }
+    }
 
-//public: c_player_model_color_list_data_component::c_player_model_color_list_data_component(class c_player_model_color_list_data_component const &)
-//{
-//    mangled_ppc("??0c_player_model_color_list_data_component@@QAA@ABV0@@Z");
-//};
+    for (long j = 0; j < m_visor_color_count; ++j)
+    {
+        if (m_visor_colors[j].color_index == m_player_configuration.client.appearance.change_color_index[0])
+        {
+            m_initial_visor_color_index = j;
+        }
+    }
+}
 
-//public: void c_player_model_color_list_data_component::set_player_configuration(struct s_player_configuration const *)
-//{
-//    mangled_ppc("?set_player_configuration@c_player_model_color_list_data_component@@QAAXPBUs_player_configuration@@@Z");
-//};
+void c_player_model_color_list_data_component::add_color(e_player_color_index color_index)
+{
+    if (static_cast<unsigned long>(m_color_count) < k_max_colors)
+    {
+        m_colors[m_color_count].color_index = color_index;
+        m_colors[m_color_count].rgb = player_profile_get_argb_color(color_index);
+        ++m_color_count;
+    }
+}
 
-//private: void c_player_model_color_list_data_component::update_items(void)
-//{
-//    mangled_ppc("?update_items@c_player_model_color_list_data_component@@AAAXXZ");
-//};
-
-//private: void c_player_model_color_list_data_component::clear_items(void)
-//{
-//    mangled_ppc("?clear_items@c_player_model_color_list_data_component@@AAAXXZ");
-//};
-
-//private: void c_player_model_color_list_data_component::update_color(void)
-//{
-//    mangled_ppc("?update_color@c_player_model_color_list_data_component@@AAAXXZ");
-//};
-
-//private: void c_player_model_color_list_data_component::update_visor_color(void)
-//{
-//    mangled_ppc("?update_visor_color@c_player_model_color_list_data_component@@AAAXXZ");
-//};
-
-//private: void c_player_model_color_list_data_component::update_initial_indices(void)
-//{
-//    mangled_ppc("?update_initial_indices@c_player_model_color_list_data_component@@AAAXXZ");
-//};
-
-//private: void c_player_model_color_list_data_component::add_color(enum e_player_color_index)
-//{
-//    mangled_ppc("?add_color@c_player_model_color_list_data_component@@AAAXW4e_player_color_index@@@Z");
-//};
-
-//private: void c_player_model_color_list_data_component::add_visor_color(enum e_player_color_index, bool, bool)
-//{
-//    mangled_ppc("?add_visor_color@c_player_model_color_list_data_component@@AAAXW4e_player_color_index@@_N1@Z");
-//};
-
-//public: static class c_cui_object_property_table * c_cui_class_property_table<class c_player_model_color_list_data_component>::get_instance(void)
-//{
-//    mangled_ppc("?get_instance@?$c_cui_class_property_table@Vc_player_model_color_list_data_component@@@@SAPAVc_cui_object_property_table@@XZ");
-//};
-
-//class c_cui_component * cui_component_create<class c_player_model_color_list_data_component>(void)
-//{
-//    mangled_ppc("??$cui_component_create@Vc_player_model_color_list_data_component@@@@YAPAVc_cui_component@@XZ");
-//};
-
-//class c_cui_component * cui_component_clone<class c_player_model_color_list_data_component>(class c_cui_component const *)
-//{
-//    mangled_ppc("??$cui_component_clone@Vc_player_model_color_list_data_component@@@@YAPAVc_cui_component@@PBV0@@Z");
-//};
-
-//??$cui_get_scalar_property_by_return_value@Vc_player_model_color_list_data_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?get_driving_controller_index@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_player_model_color_list_data_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?get_driving_controller_index@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver> c_player_model_color_list_data_component::get_driving_controller_index(void) const
-//{
-//    mangled_ppc("?get_driving_controller_index@c_player_model_color_list_data_component@@QBA?AV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@XZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_player_model_color_list_data_component, class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>, void & (c_player_model_color_list_data_component::set_driving_controller_index::*)(class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_player_model_color_list_data_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?set_driving_controller_index@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_player_model_color_list_data_component::set_driving_controller_index(class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>)
-//{
-//    mangled_ppc("?set_driving_controller_index@c_player_model_color_list_data_component@@QAAXV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_player_model_color_list_data_component, struct s_player_configuration const *, struct s_player_configuration const *& (c_player_model_color_list_data_component::get_player_configuration::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_player_model_color_list_data_component@@PBUs_player_configuration@@$1?get_player_configuration@1@QBAPBU2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: struct s_player_configuration const * c_player_model_color_list_data_component::get_player_configuration(void) const
-//{
-//    mangled_ppc("?get_player_configuration@c_player_model_color_list_data_component@@QBAPBUs_player_configuration@@XZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_player_model_color_list_data_component, struct s_player_configuration const *, void & (c_player_model_color_list_data_component::set_player_configuration::*)(struct s_player_configuration const *)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_player_model_color_list_data_component@@PBUs_player_configuration@@$1?set_player_configuration@1@QAAXPBU2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_player_model_color_list_data_component, long, long & (c_player_model_color_list_data_component::get_color_count::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_player_model_color_list_data_component@@J$1?get_color_count@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: long c_player_model_color_list_data_component::get_color_count(void) const
-//{
-//    mangled_ppc("?get_color_count@c_player_model_color_list_data_component@@QBAJXZ");
-//};
-
-//long cui_object_component_get_property_element_count<class c_player_model_color_list_data_component, long & (c_player_model_color_list_data_component::get_color_count::*)(void)>(void const *)
-//{
-//    mangled_ppc("??$cui_object_component_get_property_element_count@Vc_player_model_color_list_data_component@@$1?get_color_count@1@QBAJXZ@@YAJPBX@Z");
-//};
-
-//??$cui_get_array_property_element_by_return_value@Vc_player_model_color_list_data_component@@V?$c_enum_no_init@W4e_player_color_index@@D$0?0$0CA@Us_default_enum_string_resolver@@@@$1?get_color_count@1@QBAJXZ$1?get_color_index@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_array_property_element_by_return_value@Vc_player_model_color_list_data_component@@V?$c_enum_no_init@W4e_player_color_index@@D$0?0$0CA@Us_default_enum_string_resolver@@@@$1?get_color_count@1@QBAJXZ$1?get_color_index@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_enum_no_init<enum e_player_color_index, char, -1, 32, struct s_default_enum_string_resolver> c_player_model_color_list_data_component::get_color_index(long) const
-//{
-//    mangled_ppc("?get_color_index@c_player_model_color_list_data_component@@QBA?AV?$c_enum_no_init@W4e_player_color_index@@D$0?0$0CA@Us_default_enum_string_resolver@@@@J@Z");
-//};
-
-//bool cui_get_array_property_element_by_out_pointer<class c_player_model_color_list_data_component, union argb_color, long & (c_player_model_color_list_data_component::get_color_count::*)(void), void & (c_player_model_color_list_data_component::get_color_rgb::*)(long, union argb_color *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_array_property_element_by_out_pointer@Vc_player_model_color_list_data_component@@Targb_color@@$1?get_color_count@1@QBAJXZ$1?get_color_rgb@1@QBAXJPAT2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: void c_player_model_color_list_data_component::get_color_rgb(long, union argb_color *) const
-//{
-//    mangled_ppc("?get_color_rgb@c_player_model_color_list_data_component@@QBAXJPATargb_color@@@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_player_model_color_list_data_component, long, long & (c_player_model_color_list_data_component::get_visor_color_count::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_player_model_color_list_data_component@@J$1?get_visor_color_count@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: long c_player_model_color_list_data_component::get_visor_color_count(void) const
-//{
-//    mangled_ppc("?get_visor_color_count@c_player_model_color_list_data_component@@QBAJXZ");
-//};
-
-//long cui_object_component_get_property_element_count<class c_player_model_color_list_data_component, long & (c_player_model_color_list_data_component::get_visor_color_count::*)(void)>(void const *)
-//{
-//    mangled_ppc("??$cui_object_component_get_property_element_count@Vc_player_model_color_list_data_component@@$1?get_visor_color_count@1@QBAJXZ@@YAJPBX@Z");
-//};
-
-//??$cui_get_array_property_element_by_return_value@Vc_player_model_color_list_data_component@@V?$c_enum_no_init@W4e_player_color_index@@D$0?0$0CA@Us_default_enum_string_resolver@@@@$1?get_visor_color_count@1@QBAJXZ$1?get_visor_color_index@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_array_property_element_by_return_value@Vc_player_model_color_list_data_component@@V?$c_enum_no_init@W4e_player_color_index@@D$0?0$0CA@Us_default_enum_string_resolver@@@@$1?get_visor_color_count@1@QBAJXZ$1?get_visor_color_index@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_enum_no_init<enum e_player_color_index, char, -1, 32, struct s_default_enum_string_resolver> c_player_model_color_list_data_component::get_visor_color_index(long) const
-//{
-//    mangled_ppc("?get_visor_color_index@c_player_model_color_list_data_component@@QBA?AV?$c_enum_no_init@W4e_player_color_index@@D$0?0$0CA@Us_default_enum_string_resolver@@@@J@Z");
-//};
-
-//bool cui_get_array_property_element_by_out_pointer<class c_player_model_color_list_data_component, union argb_color, long & (c_player_model_color_list_data_component::get_visor_color_count::*)(void), void & (c_player_model_color_list_data_component::get_visor_color_rgb::*)(long, union argb_color *)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_array_property_element_by_out_pointer@Vc_player_model_color_list_data_component@@Targb_color@@$1?get_visor_color_count@1@QBAJXZ$1?get_visor_color_rgb@1@QBAXJPAT2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: void c_player_model_color_list_data_component::get_visor_color_rgb(long, union argb_color *) const
-//{
-//    mangled_ppc("?get_visor_color_rgb@c_player_model_color_list_data_component@@QBAXJPATargb_color@@@Z");
-//};
-
-//bool cui_get_array_property_element_by_return_value<class c_player_model_color_list_data_component, bool, long & (c_player_model_color_list_data_component::get_visor_color_count::*)(void), bool & (c_player_model_color_list_data_component::get_visor_color_locked::*)(long)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_array_property_element_by_return_value@Vc_player_model_color_list_data_component@@_N$1?get_visor_color_count@1@QBAJXZ$1?get_visor_color_locked@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_player_model_color_list_data_component::get_visor_color_locked(long) const
-//{
-//    mangled_ppc("?get_visor_color_locked@c_player_model_color_list_data_component@@QBA_NJ@Z");
-//};
-
-//bool cui_get_array_property_element_by_return_value<class c_player_model_color_list_data_component, bool, long & (c_player_model_color_list_data_component::get_visor_color_count::*)(void), bool & (c_player_model_color_list_data_component::get_visor_color_new::*)(long)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_array_property_element_by_return_value@Vc_player_model_color_list_data_component@@_N$1?get_visor_color_count@1@QBAJXZ$1?get_visor_color_new@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_player_model_color_list_data_component::get_visor_color_new(long) const
-//{
-//    mangled_ppc("?get_visor_color_new@c_player_model_color_list_data_component@@QBA_NJ@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_player_model_color_list_data_component, long, long & (c_player_model_color_list_data_component::get_initial_primary_color_index::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_player_model_color_list_data_component@@J$1?get_initial_primary_color_index@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: long c_player_model_color_list_data_component::get_initial_primary_color_index(void) const
-//{
-//    mangled_ppc("?get_initial_primary_color_index@c_player_model_color_list_data_component@@QBAJXZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_player_model_color_list_data_component, long, long & (c_player_model_color_list_data_component::get_initial_secondary_color_index::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_player_model_color_list_data_component@@J$1?get_initial_secondary_color_index@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: long c_player_model_color_list_data_component::get_initial_secondary_color_index(void) const
-//{
-//    mangled_ppc("?get_initial_secondary_color_index@c_player_model_color_list_data_component@@QBAJXZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_player_model_color_list_data_component, long, long & (c_player_model_color_list_data_component::get_initial_tertiary_color_index::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_player_model_color_list_data_component@@J$1?get_initial_tertiary_color_index@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: long c_player_model_color_list_data_component::get_initial_tertiary_color_index(void) const
-//{
-//    mangled_ppc("?get_initial_tertiary_color_index@c_player_model_color_list_data_component@@QBAJXZ");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_player_model_color_list_data_component, long, long & (c_player_model_color_list_data_component::get_initial_visor_color_index::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_player_model_color_list_data_component@@J$1?get_initial_visor_color_index@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: long c_player_model_color_list_data_component::get_initial_visor_color_index(void) const
-//{
-//    mangled_ppc("?get_initial_visor_color_index@c_player_model_color_list_data_component@@QBAJXZ");
-//};
-
+void c_player_model_color_list_data_component::add_visor_color(e_player_color_index color_index, bool locked, bool is_new)
+{
+    if (static_cast<unsigned long>(m_visor_color_count) < k_max_colors)
+    {
+        m_visor_colors[m_visor_color_count].color_index = color_index;
+        m_visor_colors[m_visor_color_count].rgb = player_visor_get_argb_color(color_index);
+        m_visor_colors[m_visor_color_count].locked = locked;
+        m_visor_colors[m_visor_color_count].is_new = is_new;
+        ++m_visor_color_count;
+    }
+}

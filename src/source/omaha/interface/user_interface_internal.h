@@ -116,6 +116,8 @@ public:
     static void draw_fullscreen_quad(int width, int height);
     static void draw_fullscreen_quad(void);
     static void draw_fullscreen_quad_msaa(int width, int height);
+    static void draw_screen_quad_with_texture_transform(int width, int height, union real_rectangle2d const * dest_rect, union real_rectangle2d const * src_rect);
+    static void draw_fullscreen_quad_with_texture_xform(int width, int height, union real_rectangle2d const * src_rect);
     static void draw_worldspace_polygon(real_point3d const * vertices, long vertex_count);
     static void draw_textured_screen_quad(float x0, float y0, float x1, float y1);
 };

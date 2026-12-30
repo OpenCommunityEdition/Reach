@@ -49,6 +49,7 @@ template<typename t_type>
 bool operator!=(t_type const & lhs, e_none_sentinel const & rhs);
 
 void * dynamic_array_elements_get(struct dynamic_array * array);
+void const * dynamic_array_elements_get(struct dynamic_array const * array);
 void * dynamic_array_inplace_memory_get(struct dynamic_array * array);
 void * dynamic_array_get_element(struct dynamic_array const * array, long index, long element_size);
 
@@ -105,6 +106,9 @@ public:
     }
 
     t_type & element(long index);
+    t_type const & element(long index) const;
+    void delete_element(long index);
+    void copy_from(array_template<t_type> const * source);
 
     void fill(t_type value);
     void resize(long new_count);
@@ -150,6 +154,12 @@ t_type & array_template<t_type>::operator[](long index)
 }
 
 template<typename t_type>
+t_type const & array_template<t_type>::operator[](long index) const
+{
+    return element(index);
+}
+
+template<typename t_type>
 t_type * array_template<t_type>::begin(void)
 {
     return size() ? get_element(0) : NULL;
@@ -177,6 +187,35 @@ template<typename t_type>
 t_type & array_template<t_type>::element(long index)
 {
     return *static_cast<t_type *>(dynamic_array_get_element(this, index, sizeof(t_type)));
+}
+
+template<typename t_type>
+t_type const & array_template<t_type>::element(long index) const
+{
+    return *static_cast<t_type const *>(dynamic_array_get_element(this, index, sizeof(t_type)));
+}
+
+template<typename t_type>
+void array_template<t_type>::delete_element(long index)
+{
+    if (__is_class(t_type))
+    {
+        static_cast<t_type *>(dynamic_array_get_element(this, index, sizeof(t_type)))->~t_type();
+    }
+    dynamic_array_delete_element(this, index);
+}
+
+template<typename t_type>
+void array_template<t_type>::copy_from(array_template<t_type> const * source)
+{
+    assert_tag_debug_untracked_jul_11_2011(480, source);
+    resize(source->count);
+    if (source->count > 0)
+    {
+        assert_tag_debug_untracked_jul_11_2011(484, source->count>=count);
+        assert_tag_debug_untracked_jul_11_2011(485, source->element_size==element_size);
+        memcpy(dynamic_array_elements_get(this), dynamic_array_elements_get(source), count * element_size);
+    }
 }
 
 template<typename t_type>

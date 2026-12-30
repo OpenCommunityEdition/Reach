@@ -108,6 +108,14 @@ public:
     void restore_to_display_surface(void);
     static s_scenario_instance_bit_vector scenario_instance_bit_vector;
 
+    struct s_postprocess_view_access
+    {
+        unsigned char m_reserved_000[0x3A0];
+        long m_override_surface;
+        unsigned char m_reserved_3A4[0x4];
+        unsigned char m_blur_state[0x9C];
+    };
+
     union
     {
     unsigned char pad0[0xA24];
@@ -149,6 +157,10 @@ public:
         };
     };
 
+protected:
+    static c_player_view * x_current_player_view;
+
+public:
     static c_player_view x_global_player_views[4];
 };
 

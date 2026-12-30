@@ -1,0 +1,419 @@
+{
+  "cluster": "player_model_color_list_data_component",
+  "description": "source/interfacelib/player_model_color_list_data_component.cpp (58 functions, 5,568B .text)",
+  "tus": [
+    "src/source/interfacelib/player_model_color_list_data_component.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/player_model_color_list_data_component.h",
+    "src/source/omaha/interface/c_player_profile.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_player_model_color_list_data_component",
+      "symbol": "??0c_player_model_color_list_data_component@@QAA@XZ",
+      "rva": "0x84B3A468",
+      "size_bytes": 256,
+      "tu_file": "src/source/interfacelib/player_model_color_list_data_component.cpp"
+    },
+    {
+      "name": "merged_84B3A568",
+      "symbol": "merged_84B3A568",
+      "rva": "0x84B3A568",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/player_model_color_list_data_component.cpp"
+    },
+    {
+      "name": "1c_player_model_color_list_data_component",
+      "symbol": "??1c_player_model_color_list_data_component@@UAA@XZ",
+      "rva": "0x84B3A5B0",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/player_model_color_list_data_component.cpp"
+    },
+    {
+      "name": "0c_player_model_color_list_data_component",
+      "symbol": "??0c_player_model_color_list_data_component@@QAA@ABV0@@Z",
+      "rva": "0x84B3A5D8",
+      "size_bytes": 264,
+      "tu_file": "src/source/interfacelib/player_model_color_list_data_component.cpp"
+    },
+    {
+      "name": "set_player_configuration@c_player_model_color_list_data_component",
+      "symbol": "?set_player_configuration@c_player_model_color_list_data_component@@QAAXPBUs_player_configuration@@@Z",
+      "rva": "0x84B3A6E0",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/player_model_color_list_data_component.cpp"
+    },
+    {
+      "name": "update_items@c_player_model_color_list_data_component",
+      "symbol": "?update_items@c_player_model_color_list_data_component@@AAAXXZ",
+      "rva": "0x84B3A730",
+      "size_bytes": 240,
+      "tu_file": "src/source/interfacelib/player_model_color_list_data_component.cpp"
+    },
+    {
+      "name": "clear_items@c_player_model_color_list_data_component",
+      "symbol": "?clear_items@c_player_model_color_list_data_component@@AAAXXZ",
+      "rva": "0x84B3A820",
+      "size_bytes": 32,
+      "tu_file": "src/source/interfacelib/player_model_color_list_data_component.cpp"
+    },
+    {
+      "name": "update_color@c_player_model_color_list_data_component",
+      "symbol": "?update_color@c_player_model_color_list_data_component@@AAAXXZ",
+      "rva": "0x84B3A840",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/player_model_color_list_data_component.cpp"
+    },
+    {
+      "name": "update_visor_color@c_player_model_color_list_data_component",
+      "symbol": "?update_visor_color@c_player_model_color_list_data_component@@AAAXXZ",
+      "rva": "0x84B3A8A0",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/player_model_color_list_data_component.cpp"
+    },
+    {
+      "name": "update_initial_indices@c_player_model_color_list_data_component",
+      "symbol": "?update_initial_indices@c_player_model_color_list_data_component@@AAAXXZ",
+      "rva": "0x84B3A908",
+      "size_bytes": 432,
+      "tu_file": "src/source/interfacelib/player_model_color_list_data_component.cpp"
+    },
+    {
+      "name": "add_color@c_player_model_color_list_data_component",
+      "symbol": "?add_color@c_player_model_color_list_data_component@@AAAXW4e_player_color_index@@@Z",
+      "rva": "0x84B3AAB8",
+      "size_bytes": 296,
+      "tu_file": "src/source/interfacelib/player_model_color_list_data_component.cpp"
+    },
+    {
+      "name": "add_visor_color@c_player_model_color_list_data_component",
+      "symbol": "?add_visor_color@c_player_model_color_list_data_component@@AAAXW4e_player_color_index@@_N1@Z",
+      "rva": "0x84B3ABE0",
+      "size_bytes": 368,
+      "tu_file": "src/source/interfacelib/player_model_color_list_data_component.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_player_model_color_list_data_component",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_player_model_color_list_data_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84B3AD50",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/player_model_color_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_player_model_color_list_data_component",
+      "symbol": "??$cui_component_create@Vc_player_model_color_list_data_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84B3AD60",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/player_model_color_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_component_clone@Vc_player_model_color_list_data_component",
+      "symbol": "??$cui_component_clone@Vc_player_model_color_list_data_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84B3ADC0",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/player_model_color_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_player_model_color_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_player_model_color_list_data_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?get_driving_controller_index@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B3AE28",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/player_model_color_list_data_component.cpp"
+    },
+    {
+      "name": "get_driving_controller_index@c_player_model_color_list_data_component",
+      "symbol": "?get_driving_controller_index@c_player_model_color_list_data_component@@QBA?AV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84B3AE78",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/player_model_color_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_player_model_color_list_data_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_player_model_color_list_data_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?set_driving_controller_index@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B3AEB0",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/player_model_color_list_data_component.cpp"
+    },
+    {
+      "name": "set_driving_controller_index@c_player_model_color_list_data_component",
+      "symbol": "?set_driving_controller_index@c_player_model_color_list_data_component@@QAAXV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84B3AF20",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/player_model_color_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_player_model_color_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_player_model_color_list_data_component@@PBUs_player_configuration@@$1?get_player_configuration@1@QBAPBU2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B3AF58",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/player_model_color_list_data_component.cpp"
+    },
+    {
+      "name": "get_player_configuration@c_player_model_color_list_data_component",
+      "symbol": "?get_player_configuration@c_player_model_color_list_data_component@@QBAPBUs_player_configuration@@XZ",
+      "rva": "0x84B3AFA0",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/player_model_color_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_player_model_color_list_data_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_player_model_color_list_data_component@@PBUs_player_configuration@@$1?set_player_configuration@1@QAAXPBU2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84B3AFB0",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/player_model_color_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_player_model_color_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_player_model_color_list_data_component@@J$1?get_color_count@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B3B018",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/player_model_color_list_data_component.cpp"
+    },
+    {
+      "name": "get_color_count@c_player_model_color_list_data_component",
+      "symbol": "?get_color_count@c_player_model_color_list_data_component@@QBAJXZ",
+      "rva": "0x84B3B060",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/player_model_color_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_object_component_get_property_element_count@Vc_player_model_color_list_data_component",
+      "symbol": "??$cui_object_component_get_property_element_count@Vc_player_model_color_list_data_component@@$1?get_color_count@1@QBAJXZ@@YAJPBX@Z",
+      "rva": "0x84B3B070",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/player_model_color_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_player_model_color_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_player_model_color_list_data_component@@V?$c_enum_no_init@W4e_player_color_index@@D$0?0$0CA@Us_default_enum_string_resolver@@@@$1?get_color_count@1@QBAJXZ$1?get_color_index@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B3B0A0",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/player_model_color_list_data_component.cpp"
+    },
+    {
+      "name": "get_color_index@c_player_model_color_list_data_component",
+      "symbol": "?get_color_index@c_player_model_color_list_data_component@@QBA?AV?$c_enum_no_init@W4e_player_color_index@@D$0?0$0CA@Us_default_enum_string_resolver@@@@J@Z",
+      "rva": "0x84B3B128",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/player_model_color_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_out_pointer@Vc_player_model_color_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_out_pointer@Vc_player_model_color_list_data_component@@Targb_color@@$1?get_color_count@1@QBAJXZ$1?get_color_rgb@1@QBAXJPAT2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B3B158",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/player_model_color_list_data_component.cpp"
+    },
+    {
+      "name": "get_color_rgb@c_player_model_color_list_data_component",
+      "symbol": "?get_color_rgb@c_player_model_color_list_data_component@@QBAXJPATargb_color@@@Z",
+      "rva": "0x84B3B1E0",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/player_model_color_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_player_model_color_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_player_model_color_list_data_component@@J$1?get_visor_color_count@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B3B230",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/player_model_color_list_data_component.cpp"
+    },
+    {
+      "name": "get_visor_color_count@c_player_model_color_list_data_component",
+      "symbol": "?get_visor_color_count@c_player_model_color_list_data_component@@QBAJXZ",
+      "rva": "0x84B3B278",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/player_model_color_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_object_component_get_property_element_count@Vc_player_model_color_list_data_component",
+      "symbol": "??$cui_object_component_get_property_element_count@Vc_player_model_color_list_data_component@@$1?get_visor_color_count@1@QBAJXZ@@YAJPBX@Z",
+      "rva": "0x84B3B288",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/player_model_color_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_player_model_color_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_player_model_color_list_data_component@@V?$c_enum_no_init@W4e_player_color_index@@D$0?0$0CA@Us_default_enum_string_resolver@@@@$1?get_visor_color_count@1@QBAJXZ$1?get_visor_color_index@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B3B2B8",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/player_model_color_list_data_component.cpp"
+    },
+    {
+      "name": "get_visor_color_index@c_player_model_color_list_data_component",
+      "symbol": "?get_visor_color_index@c_player_model_color_list_data_component@@QBA?AV?$c_enum_no_init@W4e_player_color_index@@D$0?0$0CA@Us_default_enum_string_resolver@@@@J@Z",
+      "rva": "0x84B3B340",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/player_model_color_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_out_pointer@Vc_player_model_color_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_out_pointer@Vc_player_model_color_list_data_component@@Targb_color@@$1?get_visor_color_count@1@QBAJXZ$1?get_visor_color_rgb@1@QBAXJPAT2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B3B370",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/player_model_color_list_data_component.cpp"
+    },
+    {
+      "name": "get_visor_color_rgb@c_player_model_color_list_data_component",
+      "symbol": "?get_visor_color_rgb@c_player_model_color_list_data_component@@QBAXJPATargb_color@@@Z",
+      "rva": "0x84B3B3F8",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/player_model_color_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_player_model_color_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_player_model_color_list_data_component@@_N$1?get_visor_color_count@1@QBAJXZ$1?get_visor_color_locked@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B3B448",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/player_model_color_list_data_component.cpp"
+    },
+    {
+      "name": "get_visor_color_locked@c_player_model_color_list_data_component",
+      "symbol": "?get_visor_color_locked@c_player_model_color_list_data_component@@QBA_NJ@Z",
+      "rva": "0x84B3B4D0",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/player_model_color_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_player_model_color_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_player_model_color_list_data_component@@_N$1?get_visor_color_count@1@QBAJXZ$1?get_visor_color_new@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B3B4F8",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/player_model_color_list_data_component.cpp"
+    },
+    {
+      "name": "get_visor_color_new@c_player_model_color_list_data_component",
+      "symbol": "?get_visor_color_new@c_player_model_color_list_data_component@@QBA_NJ@Z",
+      "rva": "0x84B3B580",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/player_model_color_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_player_model_color_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_player_model_color_list_data_component@@J$1?get_initial_primary_color_index@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B3B5A8",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/player_model_color_list_data_component.cpp"
+    },
+    {
+      "name": "get_initial_primary_color_index@c_player_model_color_list_data_component",
+      "symbol": "?get_initial_primary_color_index@c_player_model_color_list_data_component@@QBAJXZ",
+      "rva": "0x84B3B5F0",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/player_model_color_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_player_model_color_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_player_model_color_list_data_component@@J$1?get_initial_secondary_color_index@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B3B600",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/player_model_color_list_data_component.cpp"
+    },
+    {
+      "name": "get_initial_secondary_color_index@c_player_model_color_list_data_component",
+      "symbol": "?get_initial_secondary_color_index@c_player_model_color_list_data_component@@QBAJXZ",
+      "rva": "0x84B3B648",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/player_model_color_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_player_model_color_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_player_model_color_list_data_component@@J$1?get_initial_tertiary_color_index@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B3B658",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/player_model_color_list_data_component.cpp"
+    },
+    {
+      "name": "get_initial_tertiary_color_index@c_player_model_color_list_data_component",
+      "symbol": "?get_initial_tertiary_color_index@c_player_model_color_list_data_component@@QBAJXZ",
+      "rva": "0x84B3B6A0",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/player_model_color_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_player_model_color_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_player_model_color_list_data_component@@J$1?get_initial_visor_color_index@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84B3B6B0",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/player_model_color_list_data_component.cpp"
+    },
+    {
+      "name": "get_initial_visor_color_index@c_player_model_color_list_data_component",
+      "symbol": "?get_initial_visor_color_index@c_player_model_color_list_data_component@@QBAJXZ",
+      "rva": "0x84B3B6F8",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/player_model_color_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x850BE728",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/player_model_color_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x850BE758",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/player_model_color_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x850BE788",
+      "size_bytes": 360,
+      "tu_file": "src/source/interfacelib/player_model_color_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x850BE8F0",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/player_model_color_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x850BE920",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/player_model_color_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x850BE950",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/player_model_color_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x850BE980",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/player_model_color_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x850BE9B0",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/player_model_color_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x850BE9E0",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/player_model_color_list_data_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_player_model_color_list_data_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_player_model_color_list_data_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x850BEA10",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/player_model_color_list_data_component.cpp"
+    }
+  ]
+}

@@ -15,6 +15,8 @@ class c_particle_location
 public:
     float get_lod_amount() const;
     float get_random_seed() const;
+    static c_particle_location * get(long datum_index);
+    long get_parent_system_index(void) const;
 
 private:
     short m_identifier; // 0x00

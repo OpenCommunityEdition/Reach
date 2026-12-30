@@ -1,8 +1,23 @@
 /* ---------- headers */
 
+#include "omaha\cseries\cseries.h"
+#include "omaha\networking\session\network_session_parameter_types.h"
+#include "interfacelib\cui_global_enum_tables.h"
 #include "interfacelib\player_rewards_update_auto_buy_component.h"
+#include "core\corelib\cseries\cseries_events.h"
+#include "omaha\game\player_rewards\player_cookie_purchases.h"
+#include "omaha\interface\c_controller.h"
+#include "omaha\interface\c_player_profile.h"
+#include "omaha\interface\cui\cui_component_description.h"
 
 /* ---------- constants */
+
+enum
+{
+    k_player_rewards_update_auto_buy_component_type_name = 0x00100103,
+    k_player_rewards_update_auto_buy_component_category = 9,
+    k_player_rewards_update_auto_buy_property_driving_controller_index = 0x000E01F0
+};
 
 /* ---------- definitions */
 
@@ -10,85 +25,87 @@
 
 /* ---------- globals */
 
+static s_cui_object_property_table_entry g_player_rewards_update_auto_buy_component_properties[] =
+{
+    {
+        { k_player_rewards_update_auto_buy_property_driving_controller_index, _cui_property_type_long, 3, &g_controller_index_enum_table },
+        NULL,
+        cui_get_scalar_property_by_return_value<
+            c_player_rewards_update_auto_buy_component,
+            c_player_rewards_update_auto_buy_component::t_controller_index_enum,
+            &c_player_rewards_update_auto_buy_component::get_driving_controller_index>,
+        cui_set_scalar_property_by_value<
+            c_player_rewards_update_auto_buy_component,
+            c_player_rewards_update_auto_buy_component::t_controller_index_enum,
+            &c_player_rewards_update_auto_buy_component::set_driving_controller_index>
+    }
+};
+
+s_cui_component_description const c_cui_class_component_description<c_player_rewards_update_auto_buy_component>::g_instance =
+{
+    NULL,
+    k_player_rewards_update_auto_buy_component_type_name,
+    k_player_rewards_update_auto_buy_component_category,
+    cui_component_create<c_player_rewards_update_auto_buy_component>,
+    cui_component_clone<c_player_rewards_update_auto_buy_component>,
+    cui_component_destroy
+};
+
+c_cui_object_property_table c_cui_class_property_table<c_player_rewards_update_auto_buy_component>::g_instance(
+    g_player_rewards_update_auto_buy_component_properties,
+    sizeof(g_player_rewards_update_auto_buy_component_properties) / sizeof(g_player_rewards_update_auto_buy_component_properties[0]));
+
 /* ---------- public code */
+
+c_player_rewards_update_auto_buy_component::c_player_rewards_update_auto_buy_component(void) :
+    c_cui_object_component(
+        c_cui_class_component_description<c_player_rewards_update_auto_buy_component>::get(),
+        c_cui_class_property_table<c_player_rewards_update_auto_buy_component>::get_instance()),
+    m_driving_controller_index(k_any_controller)
+{
+}
+
+c_player_rewards_update_auto_buy_component::c_player_rewards_update_auto_buy_component(
+    c_player_rewards_update_auto_buy_component const & other) :
+    c_cui_object_component(other),
+    m_driving_controller_index(other.m_driving_controller_index)
+{
+}
 
 /* ---------- private code */
 
-/* ---------- reverse engineering */
+void c_player_rewards_update_auto_buy_component::do_update(c_cui_update_context * update_context)
+{
+    c_cui_component::do_update(update_context);
 
-// private: static struct s_cui_component_description const c_cui_class_component_description<class c_player_rewards_update_auto_buy_component>::g_instance; // "?g_instance@?$c_cui_class_component_description@Vc_player_rewards_update_auto_buy_component@@@@0Us_cui_component_description@@B"
-// private: static class c_cui_object_property_table c_cui_class_property_table<class c_player_rewards_update_auto_buy_component>::g_instance; // "?g_instance@?$c_cui_class_property_table@Vc_player_rewards_update_auto_buy_component@@@@0Vc_cui_object_property_table@@A"
+    if (get_mode() == _cui_component_mode_running)
+    {
+        if (!VALID_CONTROLLER(m_driving_controller_index))
+        {
+            static long s_no_controller_warning_count = 0;
+            if (s_no_controller_warning_count++ < 1)
+            {
+                generate_event(_event_warning, "UI:c_player_rewards_update_auto_buy_component: no driving controller bound, your options will be borked");
+            }
+        }
 
-// public: c_player_rewards_update_auto_buy_component::c_player_rewards_update_auto_buy_component(void);
-// merged_84B46CC8;
-// public: virtual c_player_rewards_update_auto_buy_component::~c_player_rewards_update_auto_buy_component(void);
-// public: c_player_rewards_update_auto_buy_component::c_player_rewards_update_auto_buy_component(class c_player_rewards_update_auto_buy_component const &);
-// protected: virtual void c_player_rewards_update_auto_buy_component::do_update(class c_cui_update_context *);
-// public: static class c_cui_object_property_table * c_cui_class_property_table<class c_player_rewards_update_auto_buy_component>::get_instance(void);
-// class c_cui_component * cui_component_create<class c_player_rewards_update_auto_buy_component>(void);
-// class c_cui_component * cui_component_clone<class c_player_rewards_update_auto_buy_component>(class c_cui_component const *);
-// ??$cui_get_scalar_property_by_return_value@Vc_player_rewards_update_auto_buy_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?get_driving_controller_index@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// public: class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver> c_player_rewards_update_auto_buy_component::get_driving_controller_index(void) const;
-// bool cui_set_scalar_property_by_value<class c_player_rewards_update_auto_buy_component, class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>, void & (c_player_rewards_update_auto_buy_component::set_driving_controller_index::*)(class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>)>(void *, long, struct s_cui_property_value const *);
-// public: void c_player_rewards_update_auto_buy_component::set_driving_controller_index(class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>);
-
-//public: c_player_rewards_update_auto_buy_component::c_player_rewards_update_auto_buy_component(void)
-//{
-//    mangled_ppc("??0c_player_rewards_update_auto_buy_component@@QAA@XZ");
-//};
-
-//merged_84B46CC8
-//{
-//    mangled_ppc("merged_84B46CC8");
-//};
-
-//public: virtual c_player_rewards_update_auto_buy_component::~c_player_rewards_update_auto_buy_component(void)
-//{
-//    mangled_ppc("??1c_player_rewards_update_auto_buy_component@@UAA@XZ");
-//};
-
-//public: c_player_rewards_update_auto_buy_component::c_player_rewards_update_auto_buy_component(class c_player_rewards_update_auto_buy_component const &)
-//{
-//    mangled_ppc("??0c_player_rewards_update_auto_buy_component@@QAA@ABV0@@Z");
-//};
-
-//protected: virtual void c_player_rewards_update_auto_buy_component::do_update(class c_cui_update_context *)
-//{
-//    mangled_ppc("?do_update@c_player_rewards_update_auto_buy_component@@MAAXPAVc_cui_update_context@@@Z");
-//};
-
-//public: static class c_cui_object_property_table * c_cui_class_property_table<class c_player_rewards_update_auto_buy_component>::get_instance(void)
-//{
-//    mangled_ppc("?get_instance@?$c_cui_class_property_table@Vc_player_rewards_update_auto_buy_component@@@@SAPAVc_cui_object_property_table@@XZ");
-//};
-
-//class c_cui_component * cui_component_create<class c_player_rewards_update_auto_buy_component>(void)
-//{
-//    mangled_ppc("??$cui_component_create@Vc_player_rewards_update_auto_buy_component@@@@YAPAVc_cui_component@@XZ");
-//};
-
-//class c_cui_component * cui_component_clone<class c_player_rewards_update_auto_buy_component>(class c_cui_component const *)
-//{
-//    mangled_ppc("??$cui_component_clone@Vc_player_rewards_update_auto_buy_component@@@@YAPAVc_cui_component@@PBV0@@Z");
-//};
-
-//??$cui_get_scalar_property_by_return_value@Vc_player_rewards_update_auto_buy_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?get_driving_controller_index@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_player_rewards_update_auto_buy_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?get_driving_controller_index@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver> c_player_rewards_update_auto_buy_component::get_driving_controller_index(void) const
-//{
-//    mangled_ppc("?get_driving_controller_index@c_player_rewards_update_auto_buy_component@@QBA?AV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@XZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_player_rewards_update_auto_buy_component, class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>, void & (c_player_rewards_update_auto_buy_component::set_driving_controller_index::*)(class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_player_rewards_update_auto_buy_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?set_driving_controller_index@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_player_rewards_update_auto_buy_component::set_driving_controller_index(class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>)
-//{
-//    mangled_ppc("?set_driving_controller_index@c_player_rewards_update_auto_buy_component@@QAAXV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@@Z");
-//};
-
+        if (VALID_CONTROLLER(m_driving_controller_index) && cookie_purchase_item_do_auto_buy(m_driving_controller_index))
+        {
+            c_controller_interface * controller = controller_get(m_driving_controller_index);
+            if (controller->in_use())
+            {
+                c_player_profile_interface * player_profile = controller->get_player_profile_interface_writable();
+                if (player_profile != NULL)
+                {
+                    c_big_flags<256> new_notified_flags;
+                    c_big_flags<256> already_notified_flags = player_profile->get_notified_purchase_flags();
+                    if (cookie_purchase_item_test_new_items(m_driving_controller_index, already_notified_flags, true, true, false, true, &new_notified_flags))
+                    {
+                        new_notified_flags |= already_notified_flags;
+                        player_profile->set_notified_purchase_flags(new_notified_flags, true);
+                    }
+                }
+            }
+        }
+    }
+}

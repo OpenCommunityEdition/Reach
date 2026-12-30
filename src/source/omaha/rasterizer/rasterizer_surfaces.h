@@ -117,6 +117,7 @@ public:
     static long get_surface_width(e_surface surface);
     static void set(long target_index, e_surface surface);
     static long get_surface_height(e_surface surface);
+    static long get_surface_format(e_surface surface);
     static void resolve(e_surface surface, long index);
     static void resolve(e_surface surface, long index, short_rectangle2d const * source_rect, long a4, long a5);
     static void resolve(c_rasterizer_texture_ref texture_ref, long index);

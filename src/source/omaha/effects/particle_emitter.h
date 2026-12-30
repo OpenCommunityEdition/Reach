@@ -46,6 +46,7 @@ public:
     };
 
     static c_particle_emitter * get(long datum_index);
+    long get_parent_location_index(void) const;
     long get_definition_block_index(void);
     s_property_values const * get_property_values(void) const
     {

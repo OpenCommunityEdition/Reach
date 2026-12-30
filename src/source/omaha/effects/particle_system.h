@@ -26,6 +26,9 @@ public:
     float get_random_seed(unsigned long index) const;
     float get_exported_function(unsigned long index) const;
     c_particle_system_definition const * get_particle_system_definition() const;
+    static c_particle_system * get(long datum_index);
+    struct s_location const * get_location() const;
+    static __declspec(thread) struct s_data_array * x_data_array;
 
 private:
     short m_identifier; // 0x00

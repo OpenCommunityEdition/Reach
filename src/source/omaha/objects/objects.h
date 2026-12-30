@@ -762,4 +762,15 @@ extern bool object_start_interpolation(long object_index, float interpolation_ti
 extern bool should_render_debug_object(long object_index);
 extern float object_get_function_value_simple(long object_index, long input_variable, long range_variable);
 
+enum e_object_change_color_index
+{
+    _object_change_color_primary = 0,
+    _object_change_color_secondary = 1,
+    _object_change_color_tertiary = 2,
+    _object_change_color_quaternary = 3,
+    k_object_change_color_count = 4,
+};
+
+extern bool object_set_base_change_color_by_index(long object_index, e_object_change_color_index color_index, rgb_color const * color);
+
 #endif // __OBJECTS_H__

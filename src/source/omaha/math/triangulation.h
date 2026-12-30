@@ -28,3 +28,46 @@ protected:
 
 #endif // __TRIANGULATION_H__
 
+
+#ifdef __TRIANGULATION_H__
+#ifndef __TRIANGULATION_256_SPECIALIZATION_INCLUDED__
+#define __TRIANGULATION_256_SPECIALIZATION_INCLUDED__
+
+#include "core\corelib\cseries\cseries_asserts.h"
+
+#pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+#undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\math\\triangulation.h"
+
+template <>
+class c_triangulation<256>
+{
+public:
+    c_triangulation(void)
+    {
+    }
+
+    ~c_triangulation(void)
+    {
+    }
+
+    bool calculate(real_point2d const * point_list, long point_count)
+    {
+        bool result = false;
+
+        vassert_tag_debug_untracked_jul_11_2011(114, point_list, "point_list");
+        vassert_tag_debug_untracked_jul_11_2011(115, point_count>2, "point_count>2");
+        vassert_tag_debug_untracked_jul_11_2011(116, static_cast<unsigned long>(point_count)<=256, "point_count<=t_max_points");
+        result = internal_calculate(point_list, point_count);
+
+        return result;
+    }
+
+protected:
+    virtual bool internal_calculate(real_point2d const * point_list, long point_count) = 0;
+};
+
+#pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+
+#endif // __TRIANGULATION_256_SPECIALIZATION_INCLUDED__
+#endif

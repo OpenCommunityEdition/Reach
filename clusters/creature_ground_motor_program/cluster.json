@@ -1,0 +1,160 @@
+{
+  "cluster": "creature_ground_motor_program",
+  "description": "source/omaha/motor/creature_ground_motor_program.cpp (20 functions, 5,440B .text)",
+  "tus": [
+    "src/source/omaha/motor/creature_ground_motor_program.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/animations/animation_manager.h",
+    "src/source/omaha/creatures/creatures.h",
+    "src/source/omaha/motor/action_system.h",
+    "src/source/omaha/motor/creature_ground_motor_program.h",
+    "src/source/omaha/motor/motor_animation.h",
+    "src/source/omaha/motor/motor_programs.h",
+    "src/source/omaha/motor/motor_request.h",
+    "src/source/omaha/physics/character_physics.h",
+    "src/source/omaha/units/biped_definitions.h"
+  ],
+  "functions": [
+    {
+      "name": "infect_task_submit",
+      "symbol": "?infect_task_submit@@YA?AW4e_motor_result@@JPBVc_motor_request_base@@@Z",
+      "rva": "0x82CFB6E8",
+      "size_bytes": 424,
+      "tu_file": "src/source/omaha/motor/creature_ground_motor_program.cpp"
+    },
+    {
+      "name": "infect_task_update",
+      "symbol": "?infect_task_update@@YA_NJPAVc_motor_task@@@Z",
+      "rva": "0x82CFB890",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/motor/creature_ground_motor_program.cpp"
+    },
+    {
+      "name": "infect_task_finished",
+      "symbol": "?infect_task_finished@@YA_NJPAVc_motor_task@@@Z",
+      "rva": "0x82CFB8A8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/motor/creature_ground_motor_program.cpp"
+    },
+    {
+      "name": "infect_task_interrupted",
+      "symbol": "?infect_task_interrupted@@YA_NJPAVc_motor_task@@@Z",
+      "rva": "0x82CFB8B8",
+      "size_bytes": 368,
+      "tu_file": "src/source/omaha/motor/creature_ground_motor_program.cpp"
+    },
+    {
+      "name": "creature_ground_activate",
+      "symbol": "?creature_ground_activate@@YA_NJ@Z",
+      "rva": "0x82CFBA28",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/motor/creature_ground_motor_program.cpp"
+    },
+    {
+      "name": "creature_ground_delete_program",
+      "symbol": "?creature_ground_delete_program@@YAXJ@Z",
+      "rva": "0x82CFBB10",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/motor/creature_ground_motor_program.cpp"
+    },
+    {
+      "name": "creature_ground_update",
+      "symbol": "?creature_ground_update@@YA_NJ@Z",
+      "rva": "0x82CFBB18",
+      "size_bytes": 504,
+      "tu_file": "src/source/omaha/motor/creature_ground_motor_program.cpp"
+    },
+    {
+      "name": "creature_update_animation_desires",
+      "symbol": "?creature_update_animation_desires@@YA_NJPAUs_animation_control_data@@@Z",
+      "rva": "0x82CFBD10",
+      "size_bytes": 440,
+      "tu_file": "src/source/omaha/motor/creature_ground_motor_program.cpp"
+    },
+    {
+      "name": "creature_update_turning",
+      "symbol": "?creature_update_turning@@YAXJ@Z",
+      "rva": "0x82CFBEC8",
+      "size_bytes": 1224,
+      "tu_file": "src/source/omaha/motor/creature_ground_motor_program.cpp"
+    },
+    {
+      "name": "creature_update_movement_desires",
+      "symbol": "?creature_update_movement_desires@@YAXJPAUs_animation_control_data@@W4e_physics_animation_state@@@Z",
+      "rva": "0x82CFC390",
+      "size_bytes": 400,
+      "tu_file": "src/source/omaha/motor/creature_ground_motor_program.cpp"
+    },
+    {
+      "name": "creature_ground_move",
+      "symbol": "?creature_ground_move@@YA?AW4e_motor_program@@J@Z",
+      "rva": "0x82CFC520",
+      "size_bytes": 760,
+      "tu_file": "src/source/omaha/motor/creature_ground_motor_program.cpp"
+    },
+    {
+      "name": "creature_move_update_jumping",
+      "symbol": "?creature_move_update_jumping@@YA_NJ@Z",
+      "rva": "0x82CFC818",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/motor/creature_ground_motor_program.cpp"
+    },
+    {
+      "name": "creature_ground_in_airborne_state",
+      "symbol": "?creature_ground_in_airborne_state@@YA_NJ@Z",
+      "rva": "0x82CFC8D8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/motor/creature_ground_motor_program.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84F3BB10",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/motor/creature_ground_motor_program.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84F3BB40",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/motor/creature_ground_motor_program.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84F3BB70",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/motor/creature_ground_motor_program.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_cutoff",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_cutoff@@YAXXZ",
+      "rva": "0x84F3BCD8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/motor/creature_ground_motor_program.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_max",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_max@@YAXXZ",
+      "rva": "0x84F3BD08",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/motor/creature_ground_motor_program.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_min",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_min@@YAXXZ",
+      "rva": "0x84F3BD38",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/motor/creature_ground_motor_program.cpp"
+    },
+    {
+      "name": "__Ecreature_ground_program_definition",
+      "symbol": "??__Ecreature_ground_program_definition@@YAXXZ",
+      "rva": "0x84F3BD68",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/motor/creature_ground_motor_program.cpp"
+    }
+  ]
+}

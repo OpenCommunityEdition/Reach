@@ -78,6 +78,7 @@ extern void game_sound_restore(long game_state_proc_flags);
 extern void game_sound_handle_tag_reloads(void);
 extern void unspatialized_untracked_impulse_sound_new(long sound_definition_index, float scale);
 extern long unspatialized_impulse_sound_new(long sound_definition_index, float scale);
+extern long unattached_impulse_sound_new(long sound_definition_index, struct s_sound_location const * sound_location, float scale);
 extern long unattached_looping_sound_start(long looping_sound_definition_index, long source_object_index, float scale);
 extern void unattached_looping_sound_stop(long looping_sound_index);
 

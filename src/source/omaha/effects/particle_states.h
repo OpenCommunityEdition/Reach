@@ -68,6 +68,9 @@ public:
     };
 
     void update_states(unsigned long states);
+    c_particle_state_list();
+    void set_particle(c_particle const * particle);
+    float get_state_value(long state_input) const;
     unsigned long get_particle_system_used_states() const;
     void set_particle_system(c_particle_system const * system);
     void set_particle_location(c_particle_location const * location);

@@ -55,6 +55,7 @@ public:
     bool post_toast(long toast_name);
     bool post_toast_with_custom_message(long toast_name, wchar_t const * title, wchar_t const * message);
     bool post_controller_toast(long alert_name, e_controller_index controller_index);
+    bool post_controller_toast_with_custom_message(long toast_name, e_controller_index controller_index, wchar_t const * custom_message, wchar_t const * custom_title);
     c_gui_queued_error const * get_error(e_controller_index controller_index, long alert_name, wchar_t const * custom_message) const;
     void clear_error(long alert_name, e_controller_index controller_index);
     bool post_error(long error_name, e_controller_index controller_index, bool a3);

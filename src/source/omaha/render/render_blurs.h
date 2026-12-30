@@ -28,6 +28,20 @@ union real64_vector3d
     };
 };
 
+struct s_blur_this_frame
+{
+    bool antialias_save_frame;
+    bool antialias_unused;
+    bool antialias_offset;
+    bool antialias_blur;
+};
+
+struct s_screen_blur_state
+{
+    unsigned char m_reserved_00[0x98];
+    s_blur_this_frame m_this_frame;
+};
+
 class c_screenspace_antialias_scale_hack
 {
 public:

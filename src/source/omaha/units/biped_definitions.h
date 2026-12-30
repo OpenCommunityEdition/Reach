@@ -72,6 +72,10 @@ struct _biped_definition
             unsigned char pad_1D4_to_234[0x234 - 0x1D4];
             float leap_arc_value; // 0x234 (0x74C)
         } leaping_data;
+        struct
+        {
+            s_tag_reference reanimation_character;
+        };
     };
 };
 

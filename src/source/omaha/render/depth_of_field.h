@@ -22,6 +22,7 @@ struct s_depth_of_field
     static s_depth_of_field * get(void);
     static bool get_enabled(void);
     static float get_depth_of_field_blur_sigma(s_observer_depth_of_field const * dof);
+    bool get_current_depth_of_field_parameters(s_observer_depth_of_field const * observer_dof, float * near_blur, float * far_blur, float * focal_dist, float * blur_amount);
 };
 
 /* ---------- prototypes */

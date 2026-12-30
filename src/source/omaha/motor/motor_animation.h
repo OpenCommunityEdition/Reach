@@ -36,6 +36,7 @@ struct s_animation_control_data
 
     void set_defaults(void);
     void set_state_desired(long state);
+    void set_state_desired(long state, e_physics_animation_state physics_state);
     void set_physics_animation_defaults(void);
     void set_physics_state_desired(e_physics_animation_state state);
     e_physics_animation_state get_physics_state_desired(void) const;

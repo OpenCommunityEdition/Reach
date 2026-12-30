@@ -15,6 +15,10 @@ class c_particle_collision_event
 {
 public:
     void initialize(real_point3d const * position, vector3d const * direction, vector3d const * normal, c_global_material_type material_type);
+    real_point3d const * get_collision_point() const;
+    vector3d const * get_collision_forward() const;
+    vector3d const * get_collision_normal() const;
+    c_global_material_type get_material_type() const;
 
 private:
     real_point3d m_position;

@@ -130,6 +130,7 @@ extern void effect_refresh_location(long effect_index, s_cluster_reference const
 extern void effect_handle_deleted_atmosphere(long effect_index);
 extern bool effect_ping(long effect_index, long effect_definition_index, float scale_a, float scale_b, bool loop);
 extern void effect_delete(long effect_index);
+extern void effect_new_attached_from_particle(c_tag_index effect_definition_index, long object_index, unsigned char primary_scale_input, unsigned char secondary_scale_input, real_point3d const * position, vector3d const * forward, vector3d const * normal, float scale_a, float scale_b, s_location const * location);
 
 #endif // __EFFECTS_H__
 

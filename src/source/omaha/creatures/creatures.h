@@ -11,6 +11,7 @@
 
 enum e_creature_flags
 {
+    _creature_use_animation_state_bit = 1,
     _creature_moving_bit = 4,
     _creature_airborne_bit = 5,
     _creature_effected_by_phantom_this_tick_bit = 6,

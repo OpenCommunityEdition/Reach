@@ -1,0 +1,244 @@
+{
+  "cluster": "particle",
+  "description": "source/omaha/effects/particle.cpp (32 functions, 4,576B .text)",
+  "tus": [
+    "src/source/omaha/effects/particle.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/effects/effects.h",
+    "src/source/omaha/effects/particle.h",
+    "src/source/omaha/effects/particle_definitions.h",
+    "src/source/omaha/effects/particle_emitter.h",
+    "src/source/omaha/effects/particle_event_definitions.h",
+    "src/source/omaha/effects/particle_location.h",
+    "src/source/omaha/effects/particle_states.h",
+    "src/source/omaha/effects/particle_system.h",
+    "src/source/omaha/sound/game_sound.h"
+  ],
+  "functions": [
+    {
+      "name": "__tls_set_g_memory_pool_allocator",
+      "symbol": "?__tls_set_g_memory_pool_allocator@@YAXPAX@Z",
+      "rva": "0x83423008",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/effects/particle.cpp"
+    },
+    {
+      "name": "initialize_for_game@c_particle",
+      "symbol": "?initialize_for_game@c_particle@@SAXXZ",
+      "rva": "0x83423040",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/effects/particle.cpp"
+    },
+    {
+      "name": "initialize_for_map@c_particle",
+      "symbol": "?initialize_for_map@c_particle@@SAXXZ",
+      "rva": "0x83423140",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/effects/particle.cpp"
+    },
+    {
+      "name": "dispose_from_map@c_particle",
+      "symbol": "?dispose_from_map@c_particle@@SAXXZ",
+      "rva": "0x83423170",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/effects/particle.cpp"
+    },
+    {
+      "name": "dispose_from_game@c_particle",
+      "symbol": "?dispose_from_game@c_particle@@SAXXZ",
+      "rva": "0x834231A0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/effects/particle.cpp"
+    },
+    {
+      "name": "create@c_particle",
+      "symbol": "?create@c_particle@@SAJE@Z",
+      "rva": "0x834231B8",
+      "size_bytes": 480,
+      "tu_file": "src/source/omaha/effects/particle.cpp"
+    },
+    {
+      "name": "destroy@c_particle",
+      "symbol": "?destroy@c_particle@@SAXJ@Z",
+      "rva": "0x83423398",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/effects/particle.cpp"
+    },
+    {
+      "name": "play_attachments@c_particle",
+      "symbol": "?play_attachments@c_particle@@QBAXW4e_particle_attachment_type@@JPBVc_particle_collision_event@@PBVc_particle_state_list@@@Z",
+      "rva": "0x834233D0",
+      "size_bytes": 536,
+      "tu_file": "src/source/omaha/effects/particle.cpp"
+    },
+    {
+      "name": "get_tag_index@s_particle_attachment",
+      "symbol": "?get_tag_index@s_particle_attachment@@QBAJXZ",
+      "rva": "0x834235E8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/effects/particle.cpp"
+    },
+    {
+      "name": "get_particle_has_sweetener@c_particle_definition",
+      "symbol": "?get_particle_has_sweetener@c_particle_definition@@QBA_NXZ",
+      "rva": "0x834235F8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/effects/particle.cpp"
+    },
+    {
+      "name": "set_scales@c_particle",
+      "symbol": "?set_scales@c_particle@@QBAXKEEPAM0@Z",
+      "rva": "0x83423620",
+      "size_bytes": 288,
+      "tu_file": "src/source/omaha/effects/particle.cpp"
+    },
+    {
+      "name": "calculate_effect_scale@c_particle",
+      "symbol": "?calculate_effect_scale@c_particle@@ABAMXZ",
+      "rva": "0x83423740",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/effects/particle.cpp"
+    },
+    {
+      "name": "spawn_effect@c_particle",
+      "symbol": "?spawn_effect@c_particle@@ABAXJPBUs_particle_attachment@@PBVc_particle_collision_event@@PBVc_particle_state_list@@PBUs_location@@@Z",
+      "rva": "0x83423820",
+      "size_bytes": 920,
+      "tu_file": "src/source/omaha/effects/particle.cpp"
+    },
+    {
+      "name": "get_primary_scale@s_particle_attachment",
+      "symbol": "?get_primary_scale@s_particle_attachment@@QBA?AW4e_particle_state_input@c_particle_state_list@@XZ",
+      "rva": "0x83423BB8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/effects/particle.cpp"
+    },
+    {
+      "name": "get_secondary_scale@s_particle_attachment",
+      "symbol": "?get_secondary_scale@s_particle_attachment@@QBA?AW4e_particle_state_input@c_particle_state_list@@XZ",
+      "rva": "0x83423BC8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/effects/particle.cpp"
+    },
+    {
+      "name": "get_collision_point@c_particle_collision_event",
+      "symbol": "?get_collision_point@c_particle_collision_event@@QBAPBTreal_point3d@@XZ",
+      "rva": "0x83423BD8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/effects/particle.cpp"
+    },
+    {
+      "name": "get_collision_forward@c_particle_collision_event",
+      "symbol": "?get_collision_forward@c_particle_collision_event@@QBAPBTvector3d@@XZ",
+      "rva": "0x83423BE8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/effects/particle.cpp"
+    },
+    {
+      "name": "get_collision_normal@c_particle_collision_event",
+      "symbol": "?get_collision_normal@c_particle_collision_event@@QBAPBTvector3d@@XZ",
+      "rva": "0x83423BF8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/effects/particle.cpp"
+    },
+    {
+      "name": "spawn_sound@c_particle",
+      "symbol": "?spawn_sound@c_particle@@ABAXPBUs_particle_attachment@@PBVc_particle_collision_event@@@Z",
+      "rva": "0x83423C08",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/effects/particle.cpp"
+    },
+    {
+      "name": "spawn_material_effect@c_particle",
+      "symbol": "?spawn_material_effect@c_particle@@ABAXPBUs_particle_attachment@@PBVc_particle_collision_event@@W4e_sweetener_size@@@Z",
+      "rva": "0x83423CB8",
+      "size_bytes": 264,
+      "tu_file": "src/source/omaha/effects/particle.cpp"
+    },
+    {
+      "name": "get_material_type@c_particle_collision_event",
+      "symbol": "?get_material_type@c_particle_collision_event@@QBA?AVc_global_material_type@@XZ",
+      "rva": "0x83423DC0",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/effects/particle.cpp"
+    },
+    {
+      "name": "0?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_memory_pool_allocator",
+      "symbol": "??0?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_memory_pool_allocator@@YAXPAX@Z@@QAA@XZ",
+      "rva": "0x83423DE0",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/effects/particle.cpp"
+    },
+    {
+      "name": "allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_memory_pool_allocator",
+      "symbol": "?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_memory_pool_allocator@@YAXPAX@Z@@UAAPAXIPBDJ000@Z",
+      "rva": "0x83423E38",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/effects/particle.cpp"
+    },
+    {
+      "name": "deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_memory_pool_allocator",
+      "symbol": "?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_memory_pool_allocator@@YAXPAX@Z@@UAAXPAXPBDJ@Z",
+      "rva": "0x83423E88",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/effects/particle.cpp"
+    },
+    {
+      "name": "reserve_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_memory_pool_allocator",
+      "symbol": "?reserve_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_memory_pool_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z",
+      "rva": "0x83423EC0",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/effects/particle.cpp"
+    },
+    {
+      "name": "free_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_memory_pool_allocator",
+      "symbol": "?free_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_memory_pool_allocator@@YAXPAX@Z@@QAAXXZ",
+      "rva": "0x83423F90",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/effects/particle.cpp"
+    },
+    {
+      "name": "valid@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_memory_pool_allocator",
+      "symbol": "?valid@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_memory_pool_allocator@@YAXPAX@Z@@QBA_NXZ",
+      "rva": "0x83424078",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/effects/particle.cpp"
+    },
+    {
+      "name": "1?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_memory_pool_allocator",
+      "symbol": "??1?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_memory_pool_allocator@@YAXPAX@Z@@QAA@XZ",
+      "rva": "0x83424100",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/effects/particle.cpp"
+    },
+    {
+      "name": "__Ek_longer_than_instant_event_duration",
+      "symbol": "??__Ek_longer_than_instant_event_duration@@YAXXZ",
+      "rva": "0x84FC96A8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/effects/particle.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84FC96D8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/effects/particle.cpp"
+    },
+    {
+      "name": "__Eg_memory_pool_allocator",
+      "symbol": "??__Eg_memory_pool_allocator@@YAXXZ",
+      "rva": "0x84FC9718",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/effects/particle.cpp"
+    },
+    {
+      "name": "__Fg_memory_pool_allocator",
+      "symbol": "??__Fg_memory_pool_allocator@@YAXXZ",
+      "rva": "0x851805D8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/effects/particle.cpp"
+    }
+  ]
+}

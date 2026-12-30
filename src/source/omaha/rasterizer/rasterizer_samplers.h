@@ -35,6 +35,9 @@ public:
     static void clear_sampler_textures(unsigned long mask);
     static void set_sampler_texture_direct(long sampler_index, struct D3DTexture * texture);
     static void force_clear_sampler_textures(unsigned long mask);
+    static void set_vertex_sampler_address_mode(long sampler_index, e_sampler_address_mode mode);
+    static void set_vertex_sampler_filter_mode(long sampler_index, e_sampler_filter_mode mode);
+    static void set_vertex_sampler_texture(long sampler_index, c_rasterizer_texture_ref texture);
 
     static int g_alpha_test_reference;
     static long x_last_sampler_textures[26];

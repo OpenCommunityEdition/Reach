@@ -20,6 +20,14 @@ struct s_rain_definition;
 #undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
 #define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "c:\\sd\\reach\\publishing\\main\\shared\\engine\\source\\omaha\\weather\\weather_control.h"
 
+struct s_rain_ripple_setting
+{
+    s_tag_reference rain_ripple_texture; // 0x00
+    real group_period_time; // 0x10
+    real texture_tile_size; // 0x14
+    real reflection_intensify; // 0x18
+};
+
 struct s_weather_globals
 {
     enum e_texture

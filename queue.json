@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T07:46:09Z",
+  "updated_at": "2026-12-30T08:11:59Z",
   "sprint": "mega_batch_sprint",
   "blockers": [
     {
@@ -4049,13 +4049,6 @@
       "reason": "Both bodies are 624 B. Retail loads double zero between fcmpu and mfcr at all four __fsel sites. The XDK 9328 /Od probe emits mfcr at +0x98/+0xE4/+0x130/+0x17C (retail +0xA0/+0xEC/+0x138/+0x184), then loads zero after lfsx at +0xB8/+0x104/+0x150/+0x19C. At +0xBC retail fsel f10,f11,f12,f3 becomes fsel f10,f12,f11,f3. The frozen oracle reports eight REFHI/REFLO mismatches. Locals also differ starting at +0x1C. The 268 B position_valid_slow control matched. The path_state_find +0xB4 BSS flag is spurious: +0xB0 overwrites r10 with the sign-extended ai_profile counter before addi. Both real local statics (0x86C3D6EC and 0x86C3D6F0) lie inside the 0x86C3AED8..0x86C3D784 data split."
     },
     {
-      "tu_file": "src/source/blamlib/minidump_helper.cpp",
-      "category": "frozen_oracle_limitation",
-      "blocked_function": "?bytes_swap@@YA_K_K@Z",
-      "rva": "0x833330C0",
-      "reason": "Reproduced resolve_reference_extent failure 'Cannot establish exact leaf extent' for all three bytes_swap overloads with the frozen PE and symbols. Each symbol has size 0 and no .pdata entry. At +0x08 each contains 0x7D405C2C (lwbrx, primary opcode 31, XO 534), which bounded_leaf_extent rejects before reaching blr. A second lwbrx occurs at +0x10. No exact sizes established. The other two overloads are ?bytes_swap@@YA_J_J@Z at 0x83333168 and ?bytes_swap@@YANN@Z at 0x83333238."
-    },
-    {
       "tu_file": "src/source/omaha/rasterizer/rasterizer_stipple.cpp",
       "category": "frozen_oracle_limitation",
       "blocked_function": "D3DTag_SubsetMask",
@@ -4623,13 +4616,6 @@
       "reason": "The verifier rejects the REFHI/REFLO pair at +0x14/+0x18 for the local k_unit_control_motion_mask. The retail target 0x86C391D0 lies outside both .data ranges for squad_patrol.cpp, 0x18 bytes before its .bss starts at 0x86C391E8."
     },
     {
-      "tu_file": "src/source/graphicslib/screenspace_antialias_hack.cpp",
-      "category": "frozen_oracle_limitation",
-      "blocked_function": "?XMVector3Transform@@YA?AU__vector4@@U1@U_XMMATRIX@@@Z",
-      "rva": "0x8279F060",
-      "reason": "XMVector3Transform has no recorded symbol size or .pdata entry. The frozen oracle rejects primary opcode 4 at 0x8279F064 and cannot establish the exact function extent."
-    },
-    {
       "tu_file": "src/source/graphicslib/camera_space_cubemaps.cpp",
       "category": "frozen_oracle_limitation",
       "blocked_function": "D3DTag_SubsetMask",
@@ -4894,13 +4880,6 @@
       "blocked_function": "D3DTag_SubsetMask",
       "rva": "0x826AB720",
       "reason": "The retail symbol has no recorded size, and resolve_reference_extent cannot establish its exact leaf extent. The next symbol at 0x826AB780 provides only an upper bound."
-    },
-    {
-      "tu_file": "src/source/omaha/rasterizer/dx9/rasterizer_dx9_dynamic_geometry.cpp",
-      "category": "frozen_oracle_limitation",
-      "blocked_function": "D3DTag_SubsetMask",
-      "rva": "0x82684C70",
-      "reason": "symbols.txt gives no size for D3DTag_SubsetMask at 0x82684C70, and the frozen verifier cannot establish its exact leaf extent."
     },
     {
       "tu_file": "src/source/omaha/render/views/hud_camera_view.cpp",
@@ -6868,13 +6847,6 @@
       "blocked_function": "merged_82B95560",
       "rva": "0x82B95560",
       "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x82B95560 as ??_GhkBaseObject@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_82B95560 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name. The full XDK 9328 /Od /Z7 probe had no COFF definition for merged_82B95560."
-    },
-    {
-      "tu_file": "src/source/omaha/geometry/triangle_strip_utilities.cpp",
-      "category": "frozen_oracle_limitation",
-      "blocked_function": "?find_next_valid_strip_triangle@@YAJPBGJJ@Z",
-      "rva": "0x833E9120",
-      "reason": "XDK 9328 /Od /Z7 verified 1 of 4 functions. The frozen COFF extractor cannot establish the aligned extent of ?find_next_valid_strip_triangle@@YAJPBGJJ@Z. The target size is 252 bytes. The candidate has no usable COFF function size or matching .pdata extent, and bounded leaf analysis fails."
     },
     {
       "tu_file": "src/source/interfacelib/pgcr_pipe_base_component.cpp",
@@ -15315,6 +15287,46 @@
       "text_bytes": 39296,
       "commit": "aa392d6e",
       "batch": "wave48a2"
+    },
+    {
+      "cluster": "triangle_strip_utilities",
+      "tu_file": "src/source/omaha/geometry/triangle_strip_utilities.cpp",
+      "matched_functions": 4,
+      "total_functions": 4,
+      "unique_bodies": 4,
+      "text_bytes": 1524,
+      "commit": "6e71e21e",
+      "batch": "wave49a"
+    },
+    {
+      "cluster": "minidump_helper",
+      "tu_file": "src/source/blamlib/minidump_helper.cpp",
+      "matched_functions": 18,
+      "total_functions": 18,
+      "unique_bodies": 15,
+      "text_bytes": 1128,
+      "commit": "6e71e21e",
+      "batch": "wave49a"
+    },
+    {
+      "cluster": "screenspace_antialias_hack",
+      "tu_file": "src/source/graphicslib/screenspace_antialias_hack.cpp",
+      "matched_functions": 4,
+      "total_functions": 4,
+      "unique_bodies": 4,
+      "text_bytes": 1772,
+      "commit": "6e71e21e",
+      "batch": "wave49a"
+    },
+    {
+      "cluster": "rasterizer_dx9_dynamic_geometry",
+      "tu_file": "src/source/omaha/rasterizer/dx9/rasterizer_dx9_dynamic_geometry.cpp",
+      "matched_functions": 53,
+      "total_functions": 53,
+      "unique_bodies": 53,
+      "text_bytes": 15612,
+      "commit": "6e71e21e",
+      "batch": "wave49a"
     }
   ],
   "purviews": {

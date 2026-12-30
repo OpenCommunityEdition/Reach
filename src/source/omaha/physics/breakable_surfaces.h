@@ -41,6 +41,9 @@ extern void breakable_surfaces_load_from_game_state(long game_state_proc_flags);
 extern void breakable_surfaces_save_to_game_state(long game_state_proc_flags);
 extern void breakable_surfaces_handle_tag_reload(void);
 
+struct s_breakable_surface_set;
+extern s_breakable_surface_set * breakable_surface_get_first_set(long structure_bsp_index, long surface_index);
+extern long breakable_surface_get_surface_set_count(long structure_bsp_index, long surface_index);
 extern long breakable_surface_get_group_count(long structure_bsp_index);
 extern long breakable_surface_group_get_simulation_object_glue_index(long structure_bsp_index, long group_index);
 extern void breakable_surface_group_set_simulation_object_glue_index(long structure_bsp_index, long group_index, long simulation_object_glue_index);

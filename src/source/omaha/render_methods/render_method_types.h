@@ -71,6 +71,17 @@ struct s_render_method_postprocess_definition
     };
     long flags;
     unsigned char runtime_extra[0xAC - 0x70];
+    enum e_runtime_queryable_property
+    {
+        _query_blend_map = 0,
+        _query_mux_scale = 25,
+        _query_mux_bias = 26,
+        _query_mux_count = 27,
+        k_runtime_queryable_properties_count = 28,
+    };
+    bool sample_texture(e_runtime_queryable_property property, real_point2d uv, long filter, argb_color * color) const;
+    bool query_real_constant(e_runtime_queryable_property property, vector4d * value) const;
+    bool query_property_exists(e_runtime_queryable_property property) const;
 };
 
 struct s_render_method_option_parameter

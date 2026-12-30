@@ -17,6 +17,7 @@ enum e_network_memory_block
     _network_memory_block_simulation_entity_creation = 14,
     _network_memory_block_simulation_entity_state = 15,
     _network_memory_block_simulation_event = 16,
+    _network_memory_block_simulation_queue_element = 17,
 };
 
 /* ---------- definitions */

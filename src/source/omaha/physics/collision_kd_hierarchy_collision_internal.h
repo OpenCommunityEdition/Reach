@@ -39,6 +39,18 @@ struct s_collision_hierarchy_test_arguements
     c_object_collision_cull_flags object_cull_flags;
     c_instance_collision_cull_flags instance_cull_flags;
     unsigned long bsp_flags;
+    s_object_marking_data * marking_data;
+    s_collision_hierarchy_test_arguements(
+        real_point3d const * _point,
+        vector3d const * _vector,
+        long _first_ignore_object_index,
+        long _second_ignore_object_index,
+        long _third_ignore_object_index,
+        collision_result * _collision,
+        c_object_collision_cull_flags _object_cull_flags,
+        c_instance_collision_cull_flags _instance_cull_flags,
+        unsigned long _bsp_flags,
+        s_object_marking_data * _marking_data);
 };
 
 struct s_structure_instance_reference

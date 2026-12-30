@@ -15,6 +15,9 @@
 class c_cluster_globals
 {
 public:
+    void begin(bool mark_portals);
+    void end(void);
+    bool mark(long packed_cluster_reference);
     bool unmarked(long packed_cluster_reference);
 
 private:
@@ -37,6 +40,7 @@ t_type other_index(t_type const * indices, t_type index)
 struct cluster_portal;
 struct s_game_cluster_bit_vectors;
 
+extern c_cluster_globals * get_cluster_globals(void);
 extern c_cluster_globals * get_cluster_globals_unsafe(void);
 extern bool structure_cluster_mark(s_cluster_reference cluster_reference);
 extern bool structure_cluster_mark(long packed_cluster_reference);

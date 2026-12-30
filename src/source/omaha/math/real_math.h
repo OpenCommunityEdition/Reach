@@ -653,4 +653,7 @@ extern vector3d * project_vector_onto_plane3d(vector3d const * vector, plane3d c
 extern void update_spring_system3d(vector3d * position, vector3d * velocity, vector3d const * target_position, float spring_constant, float damping_constant, float delta_time);
 extern vector3d * subtract_vector3d(vector3d const * a, vector3d const * b, vector3d * result);
 
+extern bool point_in_rectangle3d(real_point3d const * point, real_rectangle3d const * rectangle);
+extern float vector_intersects_rectangle3d(real_point3d const * point, vector3d const * vector, real_rectangle3d const * rectangle);
+
 #endif // __REAL_MATH_H__

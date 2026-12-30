@@ -39,6 +39,17 @@ struct collision_feature_list;
 struct collision_plane;
 struct s_collision_materials_extant_flags;
 
+struct s_collision_materials_extant_flags
+{
+    unsigned long flags[16];
+};
+
+struct s_structure_bounds_collision_result
+{
+    float t;
+    long structure_bsp_index;
+};
+
 struct structure_instanced_geometry_instance;
 struct structure_instanced_geometry_definition;
 
@@ -80,6 +91,7 @@ struct s_collision_test_point_result
     long type;
     long structure_bsp_index;
     long instanced_geometry_instance_index;
+    void initialize(void);
     long object_index;
 };
 
@@ -96,12 +108,25 @@ public:
         short next_reference_index;
         short super_node_index;
         short node_index;
+        short result_parent_index;
+        short unknown_08;
+        unsigned char terminal;
     };
 
     unsigned char unknown_000[0x1C];
     s_static_array<short, k_maximum_super_node_references> leaf_cluster_indices;
     unsigned char unknown_21C[0xA28 - 0x21C];
     s_static_array<s_super_node_reference, k_maximum_super_node_references> super_node_references;
+    long get_first_leaf_index(void) const;
+    long get_last_leaf_index(void) const;
+};
+
+class c_collision_bsp_test_vector_full_attached_result
+{
+public:
+    c_collision_bsp_test_vector_full_attached_result(long attached_object_index);
+    unsigned char unknown_0000[0x1628];
+    long attached_object_index;
 };
 
 /* ---------- prototypes */
@@ -132,6 +157,41 @@ extern bool collision_test_line(
     long first_ignore_object_index,
     long second_ignore_object_index,
     collision_result * collision);
+
+class c_collision_bsp_test_vector_result;
+extern void build_collision_result_from_bsp_result(collision_result * collision, c_collision_bsp_test_vector_result const * result, real_matrix4x3 const * transform);
+extern c_object_collision_cull_flags collision_compute_object_cull_flags(long object_index);
+extern c_object_collision_cull_flags collision_compute_object_cull_flags(s_collision_test_flags flags);
+extern c_instance_collision_cull_flags collision_compute_instance_cull_flags(c_collision_test_flags flags);
+extern bool object_is_boarding(long object_index);
+extern bool object_should_test_children(long object_index);
+extern bool test_object(long object_index, struct object_header_datum const * object_header, struct object_datum const * object, s_collision_test_flags flags, long first_ignore_object_index, long second_ignore_object_index, long third_ignore_object_index);
+extern long collision_test_line_attached_find_first_attachment_header(long object_index, real_point3d const * start_point, real_point3d const * end_point);
+extern void collision_fix_pill_nudge_collision(s_collision_test_flags flags, real_point3d const * point, vector3d const * vector, long first_ignore_object_index, long second_ignore_object_index, collision_plane * collision);
+extern bool collision_find_good_projectile_point(real_point3d const * known_good_point, real_point3d const * desired_point, real_point3d * good_point, long first_ignore_object_index, long second_ignore_object_index);
+extern bool collision_get_features_in_sphere(s_collision_test_flags flags, real_point3d const * center, float radius, float height, float width, long first_ignore_object_index, long second_ignore_object_index, collision_feature_list * features);
+extern short collision_move_point(real_point3d const * old_position, vector3d const * old_velocity, collision_feature_list const * features, real_point3d * new_position, vector3d * new_velocity, short maximum_plane_count, collision_plane * planes);
+extern c_global_material_type collision_calculate_structure_global_material_type(long structure_bsp_index, real_point3d const * position, long surface_index, long instanced_geometry_index, bool use_render_method);
+extern c_global_material_type collision_calculate_structure_global_material_type(long structure_bsp_index, c_collision_bsp_reference bsp, real_point3d const * position, long surface_index, long instanced_geometry_index, bool use_render_method);
+extern bool collision_test_pill(s_collision_test_flags flags, real_point3d const * point, vector3d const * vector, float radius, long first_ignore_object_index, long second_ignore_object_index, collision_result * collision);
+extern bool collision_materials_extant_flags_test(s_collision_materials_extant_flags const * flags, long material_index);
+extern bool instanced_geometry_test_point(long structure_bsp_index, long instanced_geometry_instance_index, c_collision_test_flags flags, real_point3d const * point);
+extern bool object_test_point(long object_index, s_collision_test_flags flags, real_point3d const * point, long first_ignore_object_index, long second_ignore_object_index);
+extern bool collision_test_point(s_collision_test_flags flags, real_point3d const * point, long first_ignore_object_index, long second_ignore_object_index, s_collision_test_point_result * result);
+extern bool collision_test_point_against_cluster(s_collision_test_flags flags, c_object_collision_cull_flags object_cull_flags, c_instance_collision_cull_flags instance_cull_flags, real_point3d const * point, long first_ignore_object_index, long second_ignore_object_index, s_cluster_reference cluster_reference, s_collision_test_point_result * result, struct s_object_marking_data * marking_data);
+extern bool collision_test_sphere(long structure_bsp_index, s_collision_test_flags flags, real_point3d const * point, float radius, long first_ignore_object_index, long second_ignore_object_index);
+extern void initialize_collision_result(collision_result * collision);
+extern unsigned long build_bsp_flags_from_collision_flags(c_collision_test_flags flags);
+extern bool collision_test_vector(s_collision_test_flags flags, bool allow_attached, real_point3d const * point, vector3d const * vector, long first_ignore_object_index, long second_ignore_object_index, long third_ignore_object_index, collision_result * collision);
+extern bool collision_test_vector_attached(long object_index, s_collision_test_flags flags, real_point3d const * point, vector3d const * vector, long first_ignore_object_index, long second_ignore_object_index, collision_result * collision);
+extern bool collision_test_vector_attached(long object_index, s_collision_test_flags flags, bool allow_attached, real_point3d const * point, vector3d const * vector, long first_ignore_object_index, long second_ignore_object_index, long third_ignore_object_index, collision_result * collision);
+extern bool collision_test_line(s_collision_test_flags flags, bool allow_attached, real_point3d const * start_point, real_point3d const * end_point, long first_ignore_object_index, long second_ignore_object_index, long third_ignore_object_index, collision_result * collision);
+extern bool collision_test_line_attached(long object_index, s_collision_test_flags flags, real_point3d const * start_point, real_point3d const * end_point, long first_ignore_object_index, long second_ignore_object_index, collision_result * collision);
+extern bool collision_test_line_attached(long object_index, s_collision_test_flags flags, bool allow_attached, real_point3d const * start_point, real_point3d const * end_point, long first_ignore_object_index, long second_ignore_object_index, long third_ignore_object_index, collision_result * collision);
+extern bool collision_test_line_exit(collision_result const * entry_collision, s_collision_test_flags flags, real_point3d const * start_point, real_point3d const * end_point, collision_result * exit_collision);
+extern bool collision_test_rectangle3d(real_rectangle3d const * bounds, real_point3d const * point, vector3d const * vector, float maximum_t, float * t_min, float * t_max);
+extern short collision_move_pill(s_collision_test_flags flags, real_point3d const * origin, vector3d const * vector, float height, float radius, long first_ignore_object_index, long second_ignore_object_index, real_point3d * new_origin, vector3d * new_vector, short maximum_plane_count, collision_plane * planes);
+extern void describe_collision_test_point_result(s_collision_test_point_result const * result, char * buffer, long buffer_size);
 
 #endif // __COLLISIONS_H__
 

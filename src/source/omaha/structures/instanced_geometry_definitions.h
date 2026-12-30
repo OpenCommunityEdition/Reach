@@ -22,6 +22,18 @@ enum e_structure_instanced_geometry_instance_flags
     _structure_instanced_geometry_instance_render_only_bit,
 };
 
+
+enum e_instanced_geometry_definition_flag
+{
+    _instanced_geometry_definition_bit_0 = 0,
+    _instanced_geometry_definition_bit_1,
+    _instanced_geometry_definition_bit_2,
+    _instanced_geometry_definition_bit_3,
+    _instanced_geometry_definition_bit_4,
+    k_instanced_geometry_definition_flag_count,
+};
+typedef c_flags_no_init<e_instanced_geometry_definition_flag, unsigned long, k_instanced_geometry_definition_flag_count> c_instanced_geometry_definition_flags;
+
 /* ---------- definitions */
 
 struct structure_instanced_geometry_instance

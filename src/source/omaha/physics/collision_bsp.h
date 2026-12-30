@@ -13,11 +13,27 @@ class c_collision_bsp_test_vector_result
 {
 public:
     float t;
+    plane3d const * plane;
+    long leaf_index;
+    long surface_index;
+    long plane_designator;
+    unsigned char flags;
+    unsigned char breakable_surface_index;
+    unsigned char breakable_surface_set_index;
+    unsigned char unknown_17;
+    short material_index;
 };
 
 struct collision_bsp_test_pill_result
 {
     float t;
+    plane3d plane;
+    long surface_index;
+    short unknown_18;
+    short material_index;
+    long leaf_count;
+    long leaf_indices[512];
+    long unknown_820[2];
 };
 
 struct s_small_bsp_types

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T06:37:19Z",
+  "updated_at": "2026-12-30T07:46:09Z",
   "sprint": "mega_batch_sprint",
   "blockers": [
     {
@@ -355,13 +355,6 @@
       "rva": "0x82A80990",
       "size_bytes": 26168,
       "reason": "52/53 BYTE_MATCH (21,604/26,028 B, headers +N -0); remaining 1: idle_host_handoff (4,408/4,424B, 146/146 bl 1:1, -16B SET_FLAG temp-spill A,T,B vs A,B,T)."
-    },
-    {
-      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp",
-      "category": "frozen_oracle_limitation",
-      "matched_without_blocker": "Pre-screened in Batch K scouting (220 funcs, 39760B)",
-      "size_bytes": 39760,
-      "reason": "Frozen 9804af2 oracle limitation encountered during Batch K scouting; parked cleanly without dispatching."
     },
     {
       "tu_file": "src/source/omaha/simulation/simulation_encoding.cpp",
@@ -3013,13 +3006,6 @@
       "reason": "Only merged_8497C7C0 names the 72-byte deleting destructor at 0x8497C7C0. XDK 9328 /Od emits ??_Gc_cui_arena_message_pipe@@UAAPAXI@Z and a weak ??_E alias. The frozen oracle finds zero COFF definitions for the merged name and rejects the 80-byte pipe constructor at 0x8497C738 +0x1C because vtable 0x824AEB4C slot 0 relocates to ??_Ec_cui_arena_message_pipe@@UAAPAXI@Z with PE pointer 0x8497C7C0. The ordinary 40-byte destructor at 0x8497C808 matches."
     },
     {
-      "tu_file": "src/source/omaha/interface/cui/cui_dialog.cpp",
-      "category": "frozen_oracle_limitation",
-      "blocked_function": "merged_849CA988",
-      "rva": "0x849CA988",
-      "reason": "XDK 9328 /Od /Z7 emits the 72-byte deleting destructor ??_Gc_cui_dialog_pipe@@UAAPAXI@Z in section 9. The frozen oracle reports Could not determine aligned byte extent for this symbol. VA 0x849CA988 has only merged_849CA988 (zero COFF definitions). The 92-byte constructor at 0x849CA8F0 fails REFHI/REFLO +0x1C on vtable ??_7c_cui_dialog_pipe@@6B@ at 0x824D4AA4. Its first PE word is 0x849CA988. COFF references weak ??_Ec_cui_dialog_pipe@@UAAPAXI@Z (index 28, fallback 27 for ??_G), neither name anchored there. The ordinary 40-byte destructor at 0x849CA9D0 matches."
-    },
-    {
       "tu_file": "src/source/omaha/interface/cui/cui_party_details.cpp",
       "category": "frozen_oracle_limitation",
       "blocked_function": "merged_8495FA78",
@@ -5125,13 +5111,6 @@
       "blocked_function": "?reserve_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_local_game_engine_globals_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z",
       "rva": "0x82F2DBC0",
       "reason": "The frozen oracle rejects the REFHI/REFLO pair at +0x7C in each 208-byte reserve_memory specialization at 0x82F2DBC0, 0x82F2DC90 and 0x82F2DD60. During local .text verification it rejects relocation type 0xF at +0x08 in the referenced TLS setter. All three 24-byte setters pass BYTE_MATCH individually at 0x82F1DD00, 0x82F1DD18 and 0x82F1DD30."
-    },
-    {
-      "tu_file": "src/source/omaha/networking/tools/network_webstats.cpp",
-      "category": "header_review",
-      "blocked_function": "??0c_game_results@@QAA@XZ",
-      "rva": "0x8294CB08",
-      "reason": "63 of 64 functions match (15,332 of 15,376 bytes). The 44-byte retail c_game_results constructor calls s_game_results at +0x14 and begins its epilogue at +0x18. With the overlapping anonymous structs in game_results.h, the 92-byte constructor diverges at +0x18 and repeats initialization of matchmaking_options at +0x20 and the 16-player array at +0x44. The matching 176-byte s_game_results constructor already initializes both."
     },
     {
       "tu_file": "src/source/omaha/game/players.cpp",
@@ -15306,6 +15285,36 @@
       "text_bytes": 38000,
       "commit": "9d4daa83",
       "batch": "wave46l"
+    },
+    {
+      "cluster": "cui_dialog",
+      "tu_file": "src/source/omaha/interface/cui/cui_dialog.cpp",
+      "matched_functions": 22,
+      "total_functions": 22,
+      "unique_bodies": 21,
+      "text_bytes": 3456,
+      "commit": "aa392d6e",
+      "batch": "wave48a2"
+    },
+    {
+      "cluster": "network_webstats",
+      "tu_file": "src/source/omaha/networking/tools/network_webstats.cpp",
+      "matched_functions": 64,
+      "total_functions": 64,
+      "unique_bodies": 58,
+      "text_bytes": 15376,
+      "commit": "aa392d6e",
+      "batch": "wave48a2"
+    },
+    {
+      "cluster": "network_lsp_leaderboard",
+      "tu_file": "src/source/omaha/networking/logic/network_lsp_leaderboard.cpp",
+      "matched_functions": 220,
+      "total_functions": 220,
+      "unique_bodies": 135,
+      "text_bytes": 39296,
+      "commit": "aa392d6e",
+      "batch": "wave48a2"
     }
   ],
   "purviews": {

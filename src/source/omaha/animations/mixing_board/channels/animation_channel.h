@@ -36,6 +36,8 @@ public:
     long get_function_overlay_index(void) const;
     float get_frame_position(void) const;
     float get_playback_ratio(void) const;
+    float get_playback_duration(void) const;
+    bool get_primary_key_authored_time(float * out_time) const;
     bool update_to_playback_ratio(float ratio, c_animation_manager const * manager, void (*callback)(s_animation_event_data const *, long), long user_data);
     void set_playback_speed(float speed);
 

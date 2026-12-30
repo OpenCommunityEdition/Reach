@@ -324,7 +324,15 @@ struct s_weapon_definition_fields
     unsigned char pad_000[0x234];
     c_flags_no_init<e_weapon_definition_flags, unsigned long, k_weapon_definition_flag_count, s_default_enum_string_resolver> flags;
     c_flags_no_init<e_weapon_definition_secondary_flags, unsigned long, k_weapon_definition_secondary_flag_count, s_default_enum_string_resolver> secondary_flags;
+    union
+    {
     unsigned char pad_23C[660 - 572];
+        struct
+        {
+            unsigned char pad_23C_to_270[0x270 - 0x23C];
+            float overcharge_age_threshold; // 0x270
+        };
+    };
     float heat_warning_threshold;
     unsigned char pad_298[766 - 664];
     short magnification_levels;

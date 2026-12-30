@@ -7,6 +7,7 @@
 #include "omaha\cseries\language.h"
 #include "omaha\game\materials.h"
 #include "omaha\math\color_math.h"
+#include "omaha\math\function_definitions.h"
 #include "omaha\tag_files\tag_groups.h"
 #include "omaha\text\text_group.h"
 
@@ -40,6 +41,13 @@ struct s_string_list_definition;
 struct s_game_globals_havok_cleanup_resources
 {
     s_tag_reference object_cleanup_effect;
+};
+
+struct s_game_globals_player_information
+{
+    unsigned char pad_00[0x28];
+    vector3d grenade_origin; // 0x28
+    c_function_definition grenade_aim_function; // 0x34
 };
 
 struct s_game_globals_grenade

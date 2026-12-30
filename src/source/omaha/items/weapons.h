@@ -23,6 +23,13 @@ enum e_weapon_purchase_slot
     _weapon_purchase_slot_primary = 0,
 };
 
+enum e_weapon_flags
+{
+    _weapon_overheated_bit = 1,
+    _weapon_overheated_exit_bit = 2,
+    k_weapon_flag_count = 6,
+};
+
 enum e_weapon_set
 {
     _weapon_set_primary,
@@ -60,6 +67,16 @@ struct s_weapon_magazine_state
     unsigned char pad08[0x1A - 0x08];
 };
 
+struct s_weapon_datum_state_layout
+{
+    unsigned char pad0[0x1C4];
+    c_flags_no_init<e_weapon_flags, unsigned short, k_weapon_flag_count> flags; // 0x1C4
+    unsigned char pad_1C6[0x1DC - 0x1C6];
+    float age; // 0x1DC
+    unsigned char pad_1E0[0x300 - 0x1E0];
+    short vent_state; // 0x300
+};
+
 struct s_weapon_datum_magazine_layout
 {
     unsigned char pad0[0x2C0];
@@ -75,6 +92,7 @@ struct weapon_datum
         s_item_datum_layout item;
         s_weapon_datum_target_tracking_layout weapon;
         s_weapon_datum_magazine_layout magazine_state;
+        s_weapon_datum_state_layout state;
     };
 };
 

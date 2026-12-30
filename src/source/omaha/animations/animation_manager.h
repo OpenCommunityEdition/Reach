@@ -98,6 +98,9 @@ public:
     c_mixing_board_slider * get_mixing_board_slider(long slider_index) const;
     bool set_goal(long graph_index, long mode_name, long weapon_class, long weapon_type, e_physics_animation_state state, c_animation_state_change_flags state_change_flags, c_animation_playback_flags playback_flags);
     void locate_auxilary_animations(void * settings, long object_index);
+    long get_mode_name(void) const;
+    long get_weapon_class_name(void) const;
+    long get_weapon_type_name(void) const;
     long get_state_name(void) const;
     e_physics_animation_state get_physics_animation_state(void) const;
 

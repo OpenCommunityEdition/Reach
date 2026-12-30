@@ -54,11 +54,19 @@ enum e_equipment_spawn_type
 struct s_equipment_type_spawner
 {
     s_tag_reference spawned_object;
+    union
+    {
     unsigned char pad10[0x20 - 0x10];
+        s_tag_reference spawned_effect;
+    };
     float spawn_radius;
     float spawn_offset;
     float spawn_height;
+    union
+    {
     unsigned char pad2C[0x30 - 0x2C];
+        float spawn_velocity;
+    };
     short spawn_type;
 };
 
@@ -285,7 +293,15 @@ struct s_equipment_full_definition
     char noise_volume_adjustment;
     unsigned char pad_27C[0x2B0 - 0x27C];
     s_tag_block unit_camera_overrides;
+    union
+    {
     unsigned char pad_2BC[0x3F0 - 0x2BC];
+        struct
+        {
+            unsigned char pad_2BC_to_2C8[0x2C8 - 0x2BC];
+            s_tag_block spawner; // 0x2C8
+        };
+    };
     long pickup_sound_tag_index;
     unsigned char pad_3F4[0x400 - 0x3F4];
     long disabled_sound_tag_index;

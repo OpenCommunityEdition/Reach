@@ -124,6 +124,19 @@ struct _unit_definition
         };
         struct
         {
+            unsigned char pad_to_grenade_anchor[0x378];
+            long grenade_anchor_name; // 0x378
+        };
+        struct
+        {
+            unsigned char pad_to_grenade_params[0x450];
+            float grenade_pitch_offset; // 0x450
+            float grenade_aim_min; // 0x454
+            float grenade_aim_max; // 0x458
+            float grenade_velocity; // 0x45C
+        };
+        struct
+        {
             unsigned char pad_to_camera_field_of_view[0x1E4];
             float camera_field_of_view; // 0x1E4
         };

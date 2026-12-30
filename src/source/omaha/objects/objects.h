@@ -25,6 +25,7 @@ struct s_multiplayer_object_properties;
 enum e_object_data_flags
 {
     _object_created_above_ground_bit = 0,
+    _object_deleted_when_deactivated_bit = 16,
     _object_in_limbo_bit = 6,
     _object_connected_to_map_bit = 7,
     _object_item_bit = 11,
@@ -87,6 +88,7 @@ enum e_object_simulation_flags
 {
     _object_simulation_requires_interpolation_bit = 0,
     _object_simulation_is_respawned_object_bit = 1,
+    _object_simulation_has_used_death_grenade_bit = 2,
     k_object_simulation_flag_count = 5,
 };
 
@@ -556,6 +558,7 @@ enum e_object_placement_flags
     _object_placement_flag_unknown3_bit = 3,
     _object_placement_flag_unknown6_bit = 6,
     _object_placement_flag_play_creation_effect_bit = 9,
+    _object_placement_flag_unknown10_bit = 10,
     _object_placement_flag_unknown11_bit = 11,
     k_object_placement_flag_count = 12,
 };

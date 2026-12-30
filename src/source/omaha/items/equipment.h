@@ -84,7 +84,11 @@ struct equipment_datum
             c_flags_no_init<e_item_datum_flags, unsigned char, k_item_datum_flag_count> item_flags;
             unsigned char runtime_pad_1A9[0x1B4 - 0x1A9];
             long inventory_unit_index;
+            union
+            {
             unsigned char runtime_pad_1B8[0x1C4 - 0x1B8];
+                long previous_inventory_unit_index; // 0x1B8
+            };
             c_flags_no_init<e_equipment_datum_flag, unsigned short, k_equipment_datum_flag_count> runtime_flags;
             unsigned char charges_used;
             unsigned char runtime_trigger_ticks;

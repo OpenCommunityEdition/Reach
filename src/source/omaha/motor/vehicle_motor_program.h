@@ -26,7 +26,6 @@ enum e_vehicle_motor_program_task_types
     _motor_task_vehicle_flip = 26,
     _motor_task_vehicle_animated_trick = 27,
     _motor_task_unit_enter = 28,
-    _motor_task_weapon_animation = 29,
     _motor_task_unit_exit = 34,
     _motor_task_ping = 35,
     _motor_task_vehicle_animation = 37,
@@ -61,11 +60,6 @@ enum e_vehicle_flip_direction
     _vehicle_flip_direction_left = 2,
     _vehicle_flip_direction_forward = 3,
     _vehicle_flip_direction_backward = 4,
-};
-
-enum e_unit_weapon_config
-{
-    _unit_weapon_config_default = 0,
 };
 
 typedef c_flags<e_animation_state_change_flags, unsigned short, k_number_of_animation_state_change_flags, s_default_enum_string_resolver> t_animation_state_change_flags;

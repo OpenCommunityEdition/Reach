@@ -276,7 +276,15 @@ struct s_unit_data
     s_unit_weapon_set current_weapon_set; // 0x342
         };
     };
+    union
+    {
     unsigned char pad_344[0x348 - 0x344];
+        struct
+        {
+            unsigned char pad_344_to_346[2];
+            s_unit_weapon_set desired_weapon_set; // 0x346
+        };
+    };
     long weapon_object_indices[4]; // 0x348
     unsigned char pad_358[0x36C - 0x358];
     long equipment_object_index; // 0x36C
@@ -314,6 +322,21 @@ struct unit_datum
             unsigned char pad_254_to_3B8[0x3B8 - 0x254];
             vector3d seat_acceleration; // 0x3B8
         };
+        struct
+        {
+            unsigned char pad_000_to_346[0x346];
+            s_unit_weapon_set desired_weapon_set; // 0x346
+            unsigned char pad_348_to_358[0x358 - 0x348];
+            long weapon_last_used_at_game_time[4]; // 0x358
+            long secondary_weapon_last_used_at_game_time; // 0x368
+            unsigned char pad_36C_to_376[0x376 - 0x36C];
+            signed char current_grenade_index; // 0x376
+            unsigned char pad_377; // 0x377
+            signed char grenade_counts[4]; // 0x378
+        };
+#ifdef __OBJECTS_H__
+        s_mover_datum_layout mover;
+#endif
         struct
         {
             union

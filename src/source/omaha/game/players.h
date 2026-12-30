@@ -156,7 +156,15 @@ struct player_datum
     unsigned char pad_24[0x04];
     long unit_index;
     long dead_unit_index; // 0x2C
+    union
+    {
     unsigned char pad_30[0x98 - 0x30];
+        struct
+        {
+            unsigned char pad_30_to_88[0x88 - 0x30];
+            signed char grenade_suppression_timer; // 0x88
+        };
+    };
     vector3d soft_ceiling_normal; // 0x98
     c_game_engine_timer soft_kill_timer; // 0xA4
     unsigned char pad_A8[0xAC - 0xA8];

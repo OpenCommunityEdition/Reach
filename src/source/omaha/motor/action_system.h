@@ -19,10 +19,37 @@ enum e_action
     _action_get_infected = 5,
     _action_ping = 8,
     _action_vehicle_exit = 12,
+    _action_equipment = 18,
     _action_vehicle_exit_immediate = 21,
     _action_smash = 41,
+    _action_ai_impulse = 44,
     _action_melee = 45,
+    _action_weapon_pickup = 46,
+    _action_primary_weapon_drop = 48,
+    _action_secondary_weapon_drop = 49,
+    _action_weapon_stow_cmd = 52,
+    _action_primary_weapon_switch = 56,
+    _action_secondary_weapon_switch = 57,
+    _action_grenade = 58,
     _action_player_melee = 62,
+    _action_primary_weapon_reload_1 = 63,
+    _action_primary_weapon_reload_2 = 64,
+    _action_secondary_weapon_reload_1 = 65,
+    _action_secondary_weapon_reload_2 = 66,
+    _action_primary_weapon_vent = 67,
+    _action_secondary_weapon_vent = 68,
+    _action_primary_weapon_primary_recoil = 71,
+    _action_primary_weapon_secondary_recoil = 72,
+    _action_primary_weapon_primary_chamber = 73,
+    _action_primary_weapon_secondary_chamber = 74,
+    _action_primary_weapon_primary_charged = 75,
+    _action_primary_weapon_secondary_charged = 76,
+    _action_secondary_weapon_primary_recoil = 77,
+    _action_secondary_weapon_secondary_recoil = 78,
+    _action_secondary_weapon_primary_chamber = 79,
+    _action_secondary_weapon_secondary_chamber = 80,
+    _action_secondary_weapon_primary_charged = 81,
+    _action_secondary_weapon_secondary_charged = 82,
     _action_primary_weapon_overheat_enter = 83,
     _action_primary_weapon_overheat_loop = 84,
     _action_primary_weapon_overheat_exit = 85,
@@ -102,6 +129,13 @@ struct action_request
     union
     {
         s_custom_animation_action_request custom_animation;
+        struct { bool force_immediate_switch; bool force_immediate_interrupt; bool switch_silently; } weapon_switch;
+        struct { bool immediate; } weapon_draw;
+        struct { bool network_predicted; bool network_throw_immediate; bool network_death_grenade; real_point3d network_aiming_origin; vector3d network_aiming_vector; } grenade;
+        struct { long equipment_definition_index; bool network_predicted; bool network_throw_immediate; bool network_death_equipment; real_point3d network_aiming_origin; vector3d network_aiming_vector; } equipment;
+        struct { bool dont_ready_next_weapon; bool suppress_network_event; } weapon_drop;
+        struct { long weapon_index; long add_weapon_mode; } weapon_pickup;
+        struct { long player_index; } weapon_trade;
         struct
         {
     union
@@ -148,6 +182,18 @@ struct s_action_state
             long throw_type_index;
             unsigned char m_data_18[0x1C - 0x18];
             long smash_object_index;
+        };
+        struct
+        {
+            unsigned long flags;
+            unsigned char m_data_04[2];
+            signed char m_throw_state_06;
+            bool throw_predicted;
+            signed char throw_ticks;
+            signed char throw_full_power_ticks;
+            signed char throw_completion_ticks;
+            char throw_release_ticks;
+            signed char throw_key_ticks;
         };
     };
     long assassination_object_index; // 0x98

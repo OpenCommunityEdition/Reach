@@ -1,0 +1,495 @@
+{
+  "cluster": "weapon_actions",
+  "description": "source/omaha/motor/weapon_actions.cpp (67 functions, 33,056B .text)",
+  "tus": [
+    "src/source/omaha/motor/weapon_actions.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/animations/animation_manager.h",
+    "src/source/omaha/animations/mixing_board/channels/animation_channel.h",
+    "src/source/omaha/game/game_globals.h",
+    "src/source/omaha/game/players.h",
+    "src/source/omaha/items/equipment.h",
+    "src/source/omaha/items/equipment_definitions.h",
+    "src/source/omaha/items/projectiles.h",
+    "src/source/omaha/items/weapon_definitions.h",
+    "src/source/omaha/items/weapons.h",
+    "src/source/omaha/motor/action_system.h",
+    "src/source/omaha/motor/motor_programs.h",
+    "src/source/omaha/motor/motor_request.h",
+    "src/source/omaha/objects/objects.h",
+    "src/source/omaha/units/unit_definitions.h",
+    "src/source/omaha/units/units.h"
+  ],
+  "functions": [
+    {
+      "name": "unit_weapon_in_overheated_loop",
+      "symbol": "?unit_weapon_in_overheated_loop@@YA_NJJ@Z",
+      "rva": "0x82CC9DE0",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/motor/weapon_actions.cpp"
+    },
+    {
+      "name": "unit_weapon_in_venting_loop",
+      "symbol": "?unit_weapon_in_venting_loop@@YA_NJJ@Z",
+      "rva": "0x82CC9EC0",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/motor/weapon_actions.cpp"
+    },
+    {
+      "name": "unit_weapon_get_resource_mask",
+      "symbol": "?unit_weapon_get_resource_mask@@YAFJ_N@Z",
+      "rva": "0x82CC9F88",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/motor/weapon_actions.cpp"
+    },
+    {
+      "name": "unit_action_weapon_put_away",
+      "symbol": "?unit_action_weapon_put_away@@YA_NJW4e_action@@_N1111@Z",
+      "rva": "0x82CCA010",
+      "size_bytes": 660,
+      "tu_file": "src/source/omaha/motor/weapon_actions.cpp"
+    },
+    {
+      "name": "setup@c_motor_request_weapon_animation",
+      "symbol": "?setup@c_motor_request_weapon_animation@@QAAXW4e_action@@JW4e_unit_weapon_config@@M@Z",
+      "rva": "0x82CCA2A8",
+      "size_bytes": 100,
+      "tu_file": "src/source/omaha/motor/weapon_actions.cpp"
+    },
+    {
+      "name": "c_motor_request_weapon_animation_ctor",
+      "symbol": "??0c_motor_request_weapon_animation@@QAA@XZ",
+      "rva": "0x82CCA310",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/motor/weapon_actions.cpp"
+    },
+    {
+      "name": "cast_to@c_motor_request_weapon_animation",
+      "symbol": "?cast_to@c_motor_request_weapon_animation@@UBAPBXW4e_motor_task@@@Z",
+      "rva": "0x82CCA350",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/motor/weapon_actions.cpp"
+    },
+    {
+      "name": "unit_action_weapon_put_away_end",
+      "symbol": "?unit_action_weapon_put_away_end@@YAXJ_N0@Z",
+      "rva": "0x82CCA378",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/motor/weapon_actions.cpp"
+    },
+    {
+      "name": "unit_action_weapon_stow_immediate",
+      "symbol": "?unit_action_weapon_stow_immediate@@YA_NJ_N@Z",
+      "rva": "0x82CCA4A8",
+      "size_bytes": 244,
+      "tu_file": "src/source/omaha/motor/weapon_actions.cpp"
+    },
+    {
+      "name": "unit_get_desired_ready_weapon_index",
+      "symbol": "?unit_get_desired_ready_weapon_index@@YAJJJ@Z",
+      "rva": "0x82CCA5A0",
+      "size_bytes": 324,
+      "tu_file": "src/source/omaha/motor/weapon_actions.cpp"
+    },
+    {
+      "name": "unit_action_weapon_ready",
+      "symbol": "?unit_action_weapon_ready@@YAXJJ_N00@Z",
+      "rva": "0x82CCA6E8",
+      "size_bytes": 3000,
+      "tu_file": "src/source/omaha/motor/weapon_actions.cpp"
+    },
+    {
+      "name": "unit_action_weapon_set_unarmed_animation",
+      "symbol": "?unit_action_weapon_set_unarmed_animation@@YAXJ_N@Z",
+      "rva": "0x82CCB2A0",
+      "size_bytes": 700,
+      "tu_file": "src/source/omaha/motor/weapon_actions.cpp"
+    },
+    {
+      "name": "unit_action_weapon_switch_submit",
+      "symbol": "?unit_action_weapon_switch_submit@@YA_NJPBUaction_request@@@Z",
+      "rva": "0x82CCB560",
+      "size_bytes": 788,
+      "tu_file": "src/source/omaha/motor/weapon_actions.cpp"
+    },
+    {
+      "name": "unit_action_weapon_switch_finished",
+      "symbol": "?unit_action_weapon_switch_finished@@YAXJW4e_action@@@Z",
+      "rva": "0x82CCB878",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/motor/weapon_actions.cpp"
+    },
+    {
+      "name": "unit_action_weapon_reaction_submit_helper",
+      "symbol": "?unit_action_weapon_reaction_submit_helper@@YA_NJPBUaction_request@@@Z",
+      "rva": "0x82CCB8F8",
+      "size_bytes": 828,
+      "tu_file": "src/source/omaha/motor/weapon_actions.cpp"
+    },
+    {
+      "name": "unit_action_weapon_reaction_finished",
+      "symbol": "?unit_action_weapon_reaction_finished@@YAXJW4e_action@@@Z",
+      "rva": "0x82CCBC38",
+      "size_bytes": 328,
+      "tu_file": "src/source/omaha/motor/weapon_actions.cpp"
+    },
+    {
+      "name": "unit_action_weapon_vent_submit",
+      "symbol": "?unit_action_weapon_vent_submit@@YA_NJPBUaction_request@@@Z",
+      "rva": "0x82CCBD80",
+      "size_bytes": 844,
+      "tu_file": "src/source/omaha/motor/weapon_actions.cpp"
+    },
+    {
+      "name": "unit_action_weapon_vent_update",
+      "symbol": "?unit_action_weapon_vent_update@@YA_NJW4e_action@@@Z",
+      "rva": "0x82CCC0D0",
+      "size_bytes": 596,
+      "tu_file": "src/source/omaha/motor/weapon_actions.cpp"
+    },
+    {
+      "name": "unit_action_weapon_vent_finished",
+      "symbol": "?unit_action_weapon_vent_finished@@YAXJW4e_action@@@Z",
+      "rva": "0x82CCC328",
+      "size_bytes": 752,
+      "tu_file": "src/source/omaha/motor/weapon_actions.cpp"
+    },
+    {
+      "name": "unit_action_weapon_vent_interrupt",
+      "symbol": "?unit_action_weapon_vent_interrupt@@YAXJW4e_action@@@Z",
+      "rva": "0x82CCC618",
+      "size_bytes": 368,
+      "tu_file": "src/source/omaha/motor/weapon_actions.cpp"
+    },
+    {
+      "name": "unit_action_weapon_reload_submit_helper",
+      "symbol": "?unit_action_weapon_reload_submit_helper@@YA_NJPBUaction_request@@@Z",
+      "rva": "0x82CCC788",
+      "size_bytes": 364,
+      "tu_file": "src/source/omaha/motor/weapon_actions.cpp"
+    },
+    {
+      "name": "unit_action_weapon_reload_submit",
+      "symbol": "?unit_action_weapon_reload_submit@@YA_NJW4e_action@@JJ@Z",
+      "rva": "0x82CCC8F8",
+      "size_bytes": 952,
+      "tu_file": "src/source/omaha/motor/weapon_actions.cpp"
+    },
+    {
+      "name": "unit_action_weapon_reload_update_helper",
+      "symbol": "?unit_action_weapon_reload_update_helper@@YA_NJW4e_action@@@Z",
+      "rva": "0x82CCCCB0",
+      "size_bytes": 452,
+      "tu_file": "src/source/omaha/motor/weapon_actions.cpp"
+    },
+    {
+      "name": "unit_action_weapon_reload_interrupt_helper",
+      "symbol": "?unit_action_weapon_reload_interrupt_helper@@YAXJW4e_action@@@Z",
+      "rva": "0x82CCCE78",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/motor/weapon_actions.cpp"
+    },
+    {
+      "name": "weapon_reload_interrupt_with_networking",
+      "symbol": "?weapon_reload_interrupt_with_networking@@YAXJ_N0@Z",
+      "rva": "0x82CCCF88",
+      "size_bytes": 404,
+      "tu_file": "src/source/omaha/motor/weapon_actions.cpp"
+    },
+    {
+      "name": "weapon_reload_interrupt_per_weapon",
+      "symbol": "?weapon_reload_interrupt_per_weapon@@YA_NJ@Z",
+      "rva": "0x82CCD120",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/motor/weapon_actions.cpp"
+    },
+    {
+      "name": "throw_grenade_submit",
+      "symbol": "?throw_grenade_submit@@YA_NJPBUaction_request@@@Z",
+      "rva": "0x82CCD1B0",
+      "size_bytes": 3176,
+      "tu_file": "src/source/omaha/motor/weapon_actions.cpp"
+    },
+    {
+      "name": "grenade_throw_move_to_hand",
+      "symbol": "?grenade_throw_move_to_hand@@YAXJ_N@Z",
+      "rva": "0x82CCDE18",
+      "size_bytes": 904,
+      "tu_file": "src/source/omaha/motor/weapon_actions.cpp"
+    },
+    {
+      "name": "throw_move_to_hand",
+      "symbol": "?throw_move_to_hand@@YA_NJJPAJ@Z",
+      "rva": "0x82CCE1A0",
+      "size_bytes": 852,
+      "tu_file": "src/source/omaha/motor/weapon_actions.cpp"
+    },
+    {
+      "name": "grenade_throw_release",
+      "symbol": "?grenade_throw_release@@YAXJ_NPBTreal_point3d@@PBTvector3d@@0@Z",
+      "rva": "0x82CCE4F8",
+      "size_bytes": 3952,
+      "tu_file": "src/source/omaha/motor/weapon_actions.cpp"
+    },
+    {
+      "name": "throw_release",
+      "symbol": "?throw_release@@YAJJPBTreal_point3d@@PBTvector3d@@011PAT2@_N3@Z",
+      "rva": "0x82CCF468",
+      "size_bytes": 972,
+      "tu_file": "src/source/omaha/motor/weapon_actions.cpp"
+    },
+    {
+      "name": "unit_get_inherited_velocity",
+      "symbol": "?unit_get_inherited_velocity@@YA_NJ_NPBTreal_point3d@@PBTvector3d@@PAT2@@Z",
+      "rva": "0x82CCF838",
+      "size_bytes": 408,
+      "tu_file": "src/source/omaha/motor/weapon_actions.cpp"
+    },
+    {
+      "name": "throw_grenade_update",
+      "symbol": "?throw_grenade_update@@YA_NJW4e_action@@@Z",
+      "rva": "0x82CCF9D0",
+      "size_bytes": 400,
+      "tu_file": "src/source/omaha/motor/weapon_actions.cpp"
+    },
+    {
+      "name": "throw_grenade_finished",
+      "symbol": "?throw_grenade_finished@@YAXJW4e_action@@@Z",
+      "rva": "0x82CCFB60",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/motor/weapon_actions.cpp"
+    },
+    {
+      "name": "throw_grenade_interrupt",
+      "symbol": "?throw_grenade_interrupt@@YAXJW4e_action@@@Z",
+      "rva": "0x82CCFC08",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/motor/weapon_actions.cpp"
+    },
+    {
+      "name": "throw_equipment_submit",
+      "symbol": "?throw_equipment_submit@@YA_NJPBUaction_request@@@Z",
+      "rva": "0x82CCFC78",
+      "size_bytes": 1548,
+      "tu_file": "src/source/omaha/motor/weapon_actions.cpp"
+    },
+    {
+      "name": "equipment_throw_move_to_hand",
+      "symbol": "?equipment_throw_move_to_hand@@YAXJ_N@Z",
+      "rva": "0x82CD0288",
+      "size_bytes": 872,
+      "tu_file": "src/source/omaha/motor/weapon_actions.cpp"
+    },
+    {
+      "name": "equipment_throw_release",
+      "symbol": "?equipment_throw_release@@YAXJ_NPBTreal_point3d@@PBTvector3d@@@Z",
+      "rva": "0x82CD05F0",
+      "size_bytes": 1448,
+      "tu_file": "src/source/omaha/motor/weapon_actions.cpp"
+    },
+    {
+      "name": "throw_equipment_update",
+      "symbol": "?throw_equipment_update@@YA_NJW4e_action@@@Z",
+      "rva": "0x82CD0B98",
+      "size_bytes": 320,
+      "tu_file": "src/source/omaha/motor/weapon_actions.cpp"
+    },
+    {
+      "name": "throw_equipment_interrupt",
+      "symbol": "?throw_equipment_interrupt@@YAXJW4e_action@@@Z",
+      "rva": "0x82CD0CD8",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/motor/weapon_actions.cpp"
+    },
+    {
+      "name": "unit_action_kamikaze_submit",
+      "symbol": "?unit_action_kamikaze_submit@@YA_NJPBUaction_request@@@Z",
+      "rva": "0x82CD0D60",
+      "size_bytes": 248,
+      "tu_file": "src/source/omaha/motor/weapon_actions.cpp"
+    },
+    {
+      "name": "unit_action_kamikaze_event",
+      "symbol": "?unit_action_kamikaze_event@@YAXJW4e_action@@V?$c_flags@W4e_animation_frame_event_types@@K$0BH@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x82CD0E58",
+      "size_bytes": 388,
+      "tu_file": "src/source/omaha/motor/weapon_actions.cpp"
+    },
+    {
+      "name": "unit_action_weapon_drop_submit",
+      "symbol": "?unit_action_weapon_drop_submit@@YA_NJPBUaction_request@@@Z",
+      "rva": "0x82CD0FE0",
+      "size_bytes": 924,
+      "tu_file": "src/source/omaha/motor/weapon_actions.cpp"
+    },
+    {
+      "name": "unit_action_weapon_pickup_submit",
+      "symbol": "?unit_action_weapon_pickup_submit@@YA_NJPBUaction_request@@@Z",
+      "rva": "0x82CD1380",
+      "size_bytes": 384,
+      "tu_file": "src/source/omaha/motor/weapon_actions.cpp"
+    },
+    {
+      "name": "unit_action_weapon_trade_submit",
+      "symbol": "?unit_action_weapon_trade_submit@@YA_NJPBUaction_request@@@Z",
+      "rva": "0x82CD1500",
+      "size_bytes": 1152,
+      "tu_file": "src/source/omaha/motor/weapon_actions.cpp"
+    },
+    {
+      "name": "action_stow_submit",
+      "symbol": "?action_stow_submit@@YA_NJPBUaction_request@@@Z",
+      "rva": "0x82CD1980",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/motor/weapon_actions.cpp"
+    },
+    {
+      "name": "action_draw_submit",
+      "symbol": "?action_draw_submit@@YA_NJPBUaction_request@@@Z",
+      "rva": "0x82CD19D8",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/motor/weapon_actions.cpp"
+    },
+    {
+      "name": "setup@c_motor_request_weapon_draw",
+      "symbol": "?setup@c_motor_request_weapon_draw@@QAAXW4e_action@@_N1@Z",
+      "rva": "0x82CD1A70",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/motor/weapon_actions.cpp"
+    },
+    {
+      "name": "c_motor_request_weapon_draw_ctor",
+      "symbol": "??0c_motor_request_weapon_draw@@QAA@XZ",
+      "rva": "0x82CD1AC8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/motor/weapon_actions.cpp"
+    },
+    {
+      "name": "cast_to@c_motor_request_weapon_draw",
+      "symbol": "?cast_to@c_motor_request_weapon_draw@@UBAPBXW4e_motor_task@@@Z",
+      "rva": "0x82CD1B08",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/motor/weapon_actions.cpp"
+    },
+    {
+      "name": "??$?9M@@YA_NABMABW4e_none_sentinel@@@Z",
+      "symbol": "??$?9M@@YA_NABMABW4e_none_sentinel@@@Z",
+      "rva": "0x82CD1B30",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/motor/weapon_actions.cpp"
+    },
+    {
+      "name": "??$?8M@@YA_NABMABW4e_none_sentinel@@@Z",
+      "symbol": "??$?8M@@YA_NABMABW4e_none_sentinel@@@Z",
+      "rva": "0x82CD1B70",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/motor/weapon_actions.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84F380B0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/motor/weapon_actions.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84F380E0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/motor/weapon_actions.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84F38110",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/motor/weapon_actions.cpp"
+    },
+    {
+      "name": "__Ek_player_action_primary_mask",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x84F38278",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/motor/weapon_actions.cpp"
+    },
+    {
+      "name": "__Ek_player_action_secondary_mask",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x84F382A8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/motor/weapon_actions.cpp"
+    },
+    {
+      "name": "__Ek_player_action_tertiary_mask",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x84F382D8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/motor/weapon_actions.cpp"
+    },
+    {
+      "name": "__Ek_player_action_quaternary_mask",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x84F38308",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/motor/weapon_actions.cpp"
+    },
+    {
+      "name": "__Ek_player_action_meta_mask",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x84F38338",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/motor/weapon_actions.cpp"
+    },
+    {
+      "name": "__Ek_player_action_latch_mask",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x84F38368",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/motor/weapon_actions.cpp"
+    },
+    {
+      "name": "__Ek_player_grade_bits",
+      "symbol": "??__Ek_player_grade_bits@@YAXXZ",
+      "rva": "0x84F38398",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/motor/weapon_actions.cpp"
+    },
+    {
+      "name": "__Ek_longer_than_instant_event_duration",
+      "symbol": "??__Ek_longer_than_instant_event_duration@@YAXXZ",
+      "rva": "0x84F383C8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/motor/weapon_actions.cpp"
+    },
+    {
+      "name": "__Ek_indentity_azimuth_image",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84F383F8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/motor/weapon_actions.cpp"
+    },
+    {
+      "name": "__Ek_hint_broadly_facing_dot",
+      "symbol": "??__Ek_hint_broadly_facing_dot@@YAXXZ",
+      "rva": "0x84F38438",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/motor/weapon_actions.cpp"
+    },
+    {
+      "name": "__Ek_leader_ideal_fraction",
+      "symbol": "??__Ek_leader_ideal_fraction@@YAXXZ",
+      "rva": "0x84F38450",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/motor/weapon_actions.cpp"
+    },
+    {
+      "name": "__Ek_leader_combat_range_scale",
+      "symbol": "??__Ek_leader_combat_range_scale@@YAXXZ",
+      "rva": "0x84F38468",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/motor/weapon_actions.cpp"
+    }
+  ]
+}

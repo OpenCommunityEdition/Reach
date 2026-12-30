@@ -382,7 +382,7 @@ e_motor_result vehicle_animation_task_submit(long mover_index, c_motor_request_b
             animation_request->m_action,
             animation_request->state_name,
             animation_request->animation_name,
-            _unit_weapon_config_default,
+            k_unit_animation_current_weapon_config,
             animation_request->playback_time,
             animation_request->force()) != NULL)
     {

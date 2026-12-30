@@ -42,6 +42,10 @@ enum e_motor_task
     _motor_task_none = -1,
     _motor_task_default = 0,
     _motor_task_infect = 22,
+    _motor_task_weapon_animation = 29,
+    _motor_task_weapon_stow = 30,
+    _motor_task_weapon_draw = 31,
+    _motor_task_animation = 37,
     _motor_task_leap = 44,
 };
 

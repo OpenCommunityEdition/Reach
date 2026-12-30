@@ -13,6 +13,7 @@
 enum e_projectile_flags
 {
     _projectile_attached_bit = 3,
+    _projectile_ran_first_translate_bit = 18,
     _projectile_created_by_simulation_action_bit = 23,
     k_projectile_flag_count = 27
 };

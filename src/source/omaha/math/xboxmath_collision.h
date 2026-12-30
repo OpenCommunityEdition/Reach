@@ -25,12 +25,15 @@ struct AxisAlignedBox
     XMFLOAT3 Extents;
 };
 
+#ifndef __ORIENTEDBOX_DEFINED__
+#define __ORIENTEDBOX_DEFINED__
 struct OrientedBox
 {
     XMFLOAT3 Center;
     XMFLOAT3 Extents;
     XMFLOAT4 Orientation;
 };
+#endif
 
 struct Frustum
 {

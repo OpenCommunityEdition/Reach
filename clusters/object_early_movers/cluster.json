@@ -1,0 +1,371 @@
+{
+  "cluster": "object_early_movers",
+  "description": "source/omaha/objects/object_early_movers.cpp (50 functions, 19,128B .text)",
+  "tus": [
+    "src/source/omaha/objects/object_early_movers.cpp"
+  ],
+  "headers": [
+    "src/source/foundation/baselib/datatypes/data_array.h",
+    "src/source/omaha/items/projectiles.h",
+    "src/source/omaha/math/real_math.h",
+    "src/source/omaha/objects/object_definitions.h",
+    "src/source/omaha/objects/object_early_movers.h",
+    "src/source/omaha/objects/objects.h",
+    "src/source/omaha/physics/havok_component.h",
+    "src/source/omaha/physics/havok_contact_points.h",
+    "src/source/omaha/physics/physics_model_definitions.h",
+    "src/source/omaha/units/bipeds.h"
+  ],
+  "functions": [
+    {
+      "name": "__tls_set_g_object_early_movers_globals_allocator",
+      "symbol": "?__tls_set_g_object_early_movers_globals_allocator@@YAXPAX@Z",
+      "rva": "0x82B7E038",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/objects/object_early_movers.cpp"
+    },
+    {
+      "name": "object_early_movers_initialize",
+      "symbol": "?object_early_movers_initialize@@YAXXZ",
+      "rva": "0x82B7E050",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/objects/object_early_movers.cpp"
+    },
+    {
+      "name": "object_early_movers_dispose",
+      "symbol": "?object_early_movers_dispose@@YAXXZ",
+      "rva": "0x82B7E108",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/objects/object_early_movers.cpp"
+    },
+    {
+      "name": "object_early_movers_initialize_for_new_map",
+      "symbol": "?object_early_movers_initialize_for_new_map@@YAXXZ",
+      "rva": "0x82B7E188",
+      "size_bytes": 248,
+      "tu_file": "src/source/omaha/objects/object_early_movers.cpp"
+    },
+    {
+      "name": "object_early_movers_dispose_from_old_map",
+      "symbol": "?object_early_movers_dispose_from_old_map@@YAXXZ",
+      "rva": "0x82B7E280",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/objects/object_early_movers.cpp"
+    },
+    {
+      "name": "object_early_mover_new",
+      "symbol": "?object_early_mover_new@@YAXJ@Z",
+      "rva": "0x82B7E360",
+      "size_bytes": 632,
+      "tu_file": "src/source/omaha/objects/object_early_movers.cpp"
+    },
+    {
+      "name": "object_early_mover_delete",
+      "symbol": "?object_early_mover_delete@@YAXJ@Z",
+      "rva": "0x82B7E5D8",
+      "size_bytes": 1120,
+      "tu_file": "src/source/omaha/objects/object_early_movers.cpp"
+    },
+    {
+      "name": "object_get_early_movers",
+      "symbol": "?object_get_early_movers@@YAXPAPBJPAJ@Z",
+      "rva": "0x82B7EA38",
+      "size_bytes": 520,
+      "tu_file": "src/source/omaha/objects/object_early_movers.cpp"
+    },
+    {
+      "name": "object_early_mover_notify_local_objects",
+      "symbol": "?object_early_mover_notify_local_objects@@YAXJ@Z",
+      "rva": "0x82B7EC40",
+      "size_bytes": 1064,
+      "tu_file": "src/source/omaha/objects/object_early_movers.cpp"
+    },
+    {
+      "name": "object_early_mover_update",
+      "symbol": "?object_early_mover_update@@YAXJJ@Z",
+      "rva": "0x82B7F068",
+      "size_bytes": 944,
+      "tu_file": "src/source/omaha/objects/object_early_movers.cpp"
+    },
+    {
+      "name": "object_early_mover_move",
+      "symbol": "?object_early_mover_move@@YAXJJ@Z",
+      "rva": "0x82B7F418",
+      "size_bytes": 1224,
+      "tu_file": "src/source/omaha/objects/object_early_movers.cpp"
+    },
+    {
+      "name": "object_early_mover_local_space_index",
+      "symbol": "?object_early_mover_local_space_index@@YAJJ@Z",
+      "rva": "0x82B7F8E0",
+      "size_bytes": 536,
+      "tu_file": "src/source/omaha/objects/object_early_movers.cpp"
+    },
+    {
+      "name": "object_move_in_early_mover_local_space",
+      "symbol": "?object_move_in_early_mover_local_space@@YA_NJPATvector3d@@0_N@Z",
+      "rva": "0x82B7FAF8",
+      "size_bytes": 1800,
+      "tu_file": "src/source/omaha/objects/object_early_movers.cpp"
+    },
+    {
+      "name": "object_get_early_mover_local_space_velocity",
+      "symbol": "?object_get_early_mover_local_space_velocity@@YA_NJPATvector3d@@0_N1@Z",
+      "rva": "0x82B80200",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/objects/object_early_movers.cpp"
+    },
+    {
+      "name": "object_get_early_mover_local_space_velocity",
+      "symbol": "?object_get_early_mover_local_space_velocity@@YA_NJPBTreal_point3d@@PATvector3d@@1_N2@Z",
+      "rva": "0x82B80258",
+      "size_bytes": 1072,
+      "tu_file": "src/source/omaha/objects/object_early_movers.cpp"
+    },
+    {
+      "name": "object_get_early_mover_local_space_acceleration",
+      "symbol": "?object_get_early_mover_local_space_acceleration@@YA_NJPBTreal_point3d@@PATvector3d@@1_N2@Z",
+      "rva": "0x82B80688",
+      "size_bytes": 648,
+      "tu_file": "src/source/omaha/objects/object_early_movers.cpp"
+    },
+    {
+      "name": "object_is_valid_early_mover",
+      "symbol": "?object_is_valid_early_mover@@YA_NJ_N@Z",
+      "rva": "0x82B80910",
+      "size_bytes": 552,
+      "tu_file": "src/source/omaha/objects/object_early_movers.cpp"
+    },
+    {
+      "name": "object_in_early_mover_join",
+      "symbol": "?object_in_early_mover_join@@YAXJJ_N@Z",
+      "rva": "0x82B80B38",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/objects/object_early_movers.cpp"
+    },
+    {
+      "name": "object_early_mover_delete_early_mover_childern",
+      "symbol": "?object_early_mover_delete_early_mover_childern@@YAXJ@Z",
+      "rva": "0x82B80BE8",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/objects/object_early_movers.cpp"
+    },
+    {
+      "name": "object_in_early_mover_join",
+      "symbol": "?object_in_early_mover_join@@YAXJJ@Z",
+      "rva": "0x82B80CC0",
+      "size_bytes": 464,
+      "tu_file": "src/source/omaha/objects/object_early_movers.cpp"
+    },
+    {
+      "name": "object_in_early_mover_physics_update",
+      "symbol": "?object_in_early_mover_physics_update@@YAXJ@Z",
+      "rva": "0x82B80E90",
+      "size_bytes": 712,
+      "tu_file": "src/source/omaha/objects/object_early_movers.cpp"
+    },
+    {
+      "name": "object_in_early_mover_physics_move",
+      "symbol": "?object_in_early_mover_physics_move@@YAXJ_N0P6AXJ@Z@Z",
+      "rva": "0x82B81158",
+      "size_bytes": 1648,
+      "tu_file": "src/source/omaha/objects/object_early_movers.cpp"
+    },
+    {
+      "name": "object_in_early_mover_localize",
+      "symbol": "?object_in_early_mover_localize@@YA_NJ@Z",
+      "rva": "0x82B817C8",
+      "size_bytes": 336,
+      "tu_file": "src/source/omaha/objects/object_early_movers.cpp"
+    },
+    {
+      "name": "object_in_early_mover_detach",
+      "symbol": "?object_in_early_mover_detach@@YAXJ@Z",
+      "rva": "0x82B81918",
+      "size_bytes": 648,
+      "tu_file": "src/source/omaha/objects/object_early_movers.cpp"
+    },
+    {
+      "name": "object_in_early_mover_transform_get",
+      "symbol": "?object_in_early_mover_transform_get@@YA_NJPAUreal_matrix4x3@@@Z",
+      "rva": "0x82B81BA0",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/objects/object_early_movers.cpp"
+    },
+    {
+      "name": "object_early_mover_render_debug",
+      "symbol": "?object_early_mover_render_debug@@YAXXZ",
+      "rva": "0x82B81CA0",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/objects/object_early_movers.cpp"
+    },
+    {
+      "name": "object_early_mover_get_obb",
+      "symbol": "?object_early_mover_get_obb@@YA_NJPAUs_object_early_mover_obb@@@Z",
+      "rva": "0x82B81D48",
+      "size_bytes": 584,
+      "tu_file": "src/source/omaha/objects/object_early_movers.cpp"
+    },
+    {
+      "name": "object_early_mover_obb_test_point",
+      "symbol": "?object_early_mover_obb_test_point@@YA_NPBUs_object_early_mover_obb@@PBTreal_point3d@@@Z",
+      "rva": "0x82B81F90",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/objects/object_early_movers.cpp"
+    },
+    {
+      "name": "object_early_mover_get_node_and_rigid_body_index",
+      "symbol": "?object_early_mover_get_node_and_rigid_body_index@@YA_NJPAJ0@Z",
+      "rva": "0x82B81FD8",
+      "size_bytes": 912,
+      "tu_file": "src/source/omaha/objects/object_early_movers.cpp"
+    },
+    {
+      "name": "get_count@?$s_static_array@K$07",
+      "symbol": "?get_count@?$s_static_array@K$07@@SAJXZ",
+      "rva": "0x82B82368",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/objects/object_early_movers.cpp"
+    },
+    {
+      "name": "reserve_memory@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_object_early_movers_globals_allocator",
+      "symbol": "?reserve_memory@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_object_early_movers_globals_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z",
+      "rva": "0x82B82370",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/objects/object_early_movers.cpp"
+    },
+    {
+      "name": "valid@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_object_early_movers_globals_allocator",
+      "symbol": "?valid@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_object_early_movers_globals_allocator@@YAXPAX@Z@@QBA_NXZ",
+      "rva": "0x82B82440",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/objects/object_early_movers.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@K$07",
+      "symbol": "??$?AJ@?$s_static_array@K$07@@QAAAAKJ@Z",
+      "rva": "0x82B824C8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/objects/object_early_movers.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@K$07",
+      "symbol": "??$?AJ@?$s_static_array@K$07@@QBAABKJ@Z",
+      "rva": "0x82B82550",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/objects/object_early_movers.cpp"
+    },
+    {
+      "name": "$valid@J@?$s_static_array@K$07",
+      "symbol": "??$valid@J@?$s_static_array@K$07@@SA_NJ@Z",
+      "rva": "0x82B825D8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/objects/object_early_movers.cpp"
+    },
+    {
+      "name": "0?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_object_early_movers_globals_allocator",
+      "symbol": "??0?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_object_early_movers_globals_allocator@@YAXPAX@Z@@QAA@XZ",
+      "rva": "0x82B82618",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/objects/object_early_movers.cpp"
+    },
+    {
+      "name": "allocate@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_object_early_movers_globals_allocator",
+      "symbol": "?allocate@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_object_early_movers_globals_allocator@@YAXPAX@Z@@UAAPAXIPBDJ000@Z",
+      "rva": "0x82B82670",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/objects/object_early_movers.cpp"
+    },
+    {
+      "name": "deallocate@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_object_early_movers_globals_allocator",
+      "symbol": "?deallocate@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_object_early_movers_globals_allocator@@YAXPAX@Z@@UAAXPAXPBDJ@Z",
+      "rva": "0x82B826C0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/objects/object_early_movers.cpp"
+    },
+    {
+      "name": "free_memory@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_object_early_movers_globals_allocator",
+      "symbol": "?free_memory@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_object_early_movers_globals_allocator@@YAXPAX@Z@@QAAXXZ",
+      "rva": "0x82B826F8",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/objects/object_early_movers.cpp"
+    },
+    {
+      "name": "1?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_object_early_movers_globals_allocator",
+      "symbol": "??1?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_object_early_movers_globals_allocator@@YAXPAX@Z@@QAA@XZ",
+      "rva": "0x82B827E0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/objects/object_early_movers.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_cutoff",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_cutoff@@YAXXZ",
+      "rva": "0x84F241F0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/objects/object_early_movers.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_max",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_max@@YAXXZ",
+      "rva": "0x84F24220",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/objects/object_early_movers.cpp"
+    },
+    {
+      "name": "__Ek_log_complex_geometry_edge_length_min",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_min@@YAXXZ",
+      "rva": "0x84F24250",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/objects/object_early_movers.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84F24280",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/objects/object_early_movers.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84F242B0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/objects/object_early_movers.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84F242E0",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/objects/object_early_movers.cpp"
+    },
+    {
+      "name": "__Ek_angular_velocity_deactivation_limit",
+      "symbol": "??__Ek_angular_velocity_deactivation_limit@@YAXXZ",
+      "rva": "0x84F24448",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/objects/object_early_movers.cpp"
+    },
+    {
+      "name": "__Ek_angular_velocity_reactivation_limit",
+      "symbol": "??__Ek_angular_velocity_reactivation_limit@@YAXXZ",
+      "rva": "0x84F24468",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/objects/object_early_movers.cpp"
+    },
+    {
+      "name": "__Eg_object_early_movers_globals_allocator",
+      "symbol": "??__Eg_object_early_movers_globals_allocator@@YAXXZ",
+      "rva": "0x84F24488",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/objects/object_early_movers.cpp"
+    },
+    {
+      "name": "__Fg_object_early_movers_globals_allocator",
+      "symbol": "??__Fg_object_early_movers_globals_allocator@@YAXXZ",
+      "rva": "0x8517E240",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/objects/object_early_movers.cpp"
+    }
+  ]
+}

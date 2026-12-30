@@ -79,20 +79,19 @@ struct structure_leaf
     unsigned char cluster;
 };
 
+#ifndef __ORIENTEDBOX_DEFINED__
+#define __ORIENTEDBOX_DEFINED__
 struct OrientedBox
 {
     real_point3d Center;
     vector3d Extents;
     float Orientation[4];
 };
+#endif
 
 struct cluster_portal
 {
-    union
-    {
-        OrientedBox bounds;
-    unsigned char unknown_00[0x28];
-    };
+    OrientedBox bounds;
     s_static_array<short, 2> cluster_indices;
     long plane_index;
     real_point3d centroid;

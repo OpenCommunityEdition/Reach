@@ -23,7 +23,15 @@ struct s_projectile_datum_layout
 {
     unsigned char pad0[0x1A8];
     c_flags_no_init<e_projectile_flags, unsigned long, k_projectile_flag_count> flags; // 0x1A8
+    union
+    {
     unsigned char pad_1AC[0x1C4 - 0x1AC];
+        struct
+        {
+            unsigned char pad_1AC_to_1B8[0x1B8 - 0x1AC];
+            vector3d hit_normal; // 0x1B8
+        };
+    };
     long ignore_object_index; // 0x1C4
 };
 

@@ -108,6 +108,25 @@ inline void const * datum_try_and_get_const(s_data_array const * data, long datu
 {
     return datum_try_and_get(const_cast<s_data_array *>(data), datum_index);
 }
+template<typename t_datum>
+class c_data_iterator_with_word_flags
+{
+public:
+    void begin(s_data_array * data, long flag_offset, unsigned short flag_mask, unsigned short flag_value);
+    bool next(void);
+    t_datum * get_datum(void) const;
+    long get_index(void) const;
+    long get_absolute_index(void) const;
+
+    t_datum * m_datum;
+    long m_flag_offset;
+    unsigned short m_flag_mask;
+    unsigned short m_flag_value;
+    s_data_iterator m_iterator;
+};
+
+extern void * data_iterator_next_with_word_flags(s_data_iterator * iterator, long flag_offset, unsigned short flag_mask, unsigned short flag_value);
+
 extern void data_iterator_begin(s_data_iterator * iterator, s_data_array const * data);
 extern void const * data_iterator_next(s_data_iterator * iterator);
 extern long data_previous_index(s_data_array const * data, long datum_index);
@@ -180,6 +199,40 @@ long c_data_iterator_const<t_datum>::get_index(void) const
 
 template<typename t_datum>
 long c_data_iterator_const<t_datum>::get_absolute_index(void) const
+{
+    return DATUM_INDEX_TO_ABSOLUTE_INDEX(m_iterator.index);
+}
+
+template<typename t_datum>
+void c_data_iterator_with_word_flags<t_datum>::begin(s_data_array * data, long flag_offset, unsigned short flag_mask, unsigned short flag_value)
+{
+    m_flag_offset = flag_offset;
+    m_flag_mask = flag_mask;
+    m_flag_value = flag_value;
+    data_iterator_begin(&m_iterator, data);
+}
+
+template<typename t_datum>
+bool c_data_iterator_with_word_flags<t_datum>::next(void)
+{
+    m_datum = static_cast<t_datum *>(data_iterator_next_with_word_flags(&m_iterator, m_flag_offset, m_flag_mask, m_flag_value));
+    return m_datum != NULL;
+}
+
+template<typename t_datum>
+t_datum * c_data_iterator_with_word_flags<t_datum>::get_datum(void) const
+{
+    return m_datum;
+}
+
+template<typename t_datum>
+long c_data_iterator_with_word_flags<t_datum>::get_index(void) const
+{
+    return m_iterator.index;
+}
+
+template<typename t_datum>
+long c_data_iterator_with_word_flags<t_datum>::get_absolute_index(void) const
 {
     return DATUM_INDEX_TO_ABSOLUTE_INDEX(m_iterator.index);
 }

@@ -98,6 +98,15 @@ struct s_physics_model_node_edge
     long node_b_material;               // 0x18
 };
 
+struct s_physics_model_node
+{
+    long name;
+    short flags;
+    short parent_id;
+    short sibling_id;
+    short first_child_id;
+};
+
 struct s_physics_model_rigid_body
 {
     union
@@ -105,7 +114,11 @@ struct s_physics_model_rigid_body
     unsigned char m_pad_00[0x44];
         struct
         {
+            union
+            {
             unsigned char m_pad_00_to_size[0x1E];
+                short node_index; // 0x00
+            };
             unsigned short rigid_body_size; // 0x1E
         };
     };
@@ -123,6 +136,8 @@ struct s_physics_model_definition
     s_tag_block powered_chains;         // 0x44
     s_tag_block node_edges;             // 0x50
     s_tag_block rigid_bodies;
+    unsigned char m_pad_68[0x13C - 0x68];
+    s_tag_block nodes; // 0x13C
 };
 
 struct s_physics_model_powered_chain

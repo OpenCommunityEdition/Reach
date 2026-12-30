@@ -2879,7 +2879,7 @@ source/omaha/objects/lights.cpp:
 	.text       start:0x84F23A98 end:0x84F23ED8 rename:.text$yc
 	.text       start:0x8517E1F0 end:0x8517E240 rename:.text$yd
 	.data       start:0x8523F828 end:0x8523F948
-	.data       start:0x8594D1B8 end:0x8594D358 rename:.bss
+	.data       start:0x8594D1B8 end:0x8594D354 rename:.bss
 	.tls        start:0x86DC509C end:0x86DC50A4 rename:.tls$
 
 source/omaha/objects/emblems.cpp:
@@ -2897,7 +2897,7 @@ source/omaha/objects/object_early_movers.cpp:
 	.text       start:0x82B7E038 end:0x82B827F8
 	.text       start:0x84F241F0 end:0x84F244C0 rename:.text$yc
 	.text       start:0x8517E240 end:0x8517E268 rename:.text$yd
-	.data       start:0x8594D358 end:0x8594D3A0 rename:.bss
+	.data       start:0x8594D354 end:0x8594D3A0 rename:.bss
 	.tls        start:0x86DC50A4 end:0x86DC50A8 rename:.tls$
 
 source/omaha/items/airstrike.cpp:
@@ -4935,7 +4935,7 @@ source/omaha/physics/havok.cpp:
 	.text       start:0x84F627E8 end:0x84F62D28 rename:.text$yc
 	.text       start:0x8517F888 end:0x8517F938 rename:.text$yd
 	.data       start:0x852822C0 end:0x85282464
-	.data       start:0x860793B0 end:0x8607B8ED rename:.bss
+	.data       start:0x860793B0 end:0x8607B8E0 rename:.bss
 	.tls        start:0x86DC523C end:0x86DC5240 rename:.tls$
 
 source/omaha/physics/collision_debug.cpp:
@@ -4945,7 +4945,7 @@ source/omaha/physics/collision_debug.cpp:
 	.text       start:0x82FC0618 end:0x82FC7240
 	.text       start:0x84F62D28 end:0x84F63228 rename:.text$yc
 	.data       start:0x85282464 end:0x852824E4
-	.data       start:0x8607B8ED end:0x86080350 rename:.bss
+	.data       start:0x8607B8E0 end:0x86080350 rename:.bss
 
 source/omaha/cutscene/recorded_animations.cpp:
 	.rdata      start:0x821B4C8C end:0x821B51F8
@@ -18929,7 +18929,7 @@ source/interfacelib/active_challenge_details_list_data_component.cpp:
 	.pdata      start:0x826251F8 end:0x82625238
 	.text       start:0x84A2ADC0 end:0x84A2C0C0
 	.text       start:0x85054DF8 end:0x850556F8 rename:.text$yc
-	.data       start:0x86D0F74C end:0x86D0F7AC rename:.bss
+	.data       start:0x86D0F74C end:0x86D0F7A8 rename:.bss
 
 source/interfacelib/active_challenges_list_data_component.cpp:
 	.rdata      start:0x824DBB3C end:0x824DBBE4
@@ -18937,7 +18937,7 @@ source/interfacelib/active_challenges_list_data_component.cpp:
 	.pdata      start:0x82625238 end:0x82625278
 	.text       start:0x84A2C0C0 end:0x84A2F278
 	.text       start:0x850556F8 end:0x85055FF8 rename:.text$yc
-	.data       start:0x86D0F7AC end:0x86D0F808 rename:.bss
+	.data       start:0x86D0F7A8 end:0x86D0F808 rename:.bss
 
 source/omaha/interface/components/active_roster_list_data_component.cpp:
 	.rdata      start:0x824DBBE4 end:0x824DC6E4

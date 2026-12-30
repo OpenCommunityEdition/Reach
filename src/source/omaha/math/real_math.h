@@ -280,6 +280,8 @@ extern float max_vmx_error;
 
 extern float clamp_to_unit_space(float value);
 extern void matrix4x3_rotation_from_angles(real_matrix4x3 * matrix, float yaw, float pitch, float roll);
+extern void matrix4x3_rotation_from_quaternion(real_matrix4x3 * matrix, real32_quaternion const * quaternion);
+extern real_point3d * matrix4x3_inverse_transform_point(real_matrix4x3 const * matrix, real_point3d const * point, real_point3d * result);
 
 /* ---------- public code */
 
@@ -537,6 +539,7 @@ extern vector3d * set_real_vector3d(vector3d * v, real i, real j, real k);
 extern real_point3d * set_real_point3d(real_point3d * p, real x, real y, real z);
 extern void scalars_interpolate(real a, real b, real fraction, real * result);
 extern void quaternion_from_euler_angles(real32_quaternion * q, euler_angles3d const * angles);
+extern void quaternion_from_euler_angles_OLD_AND_INCORRECT(real32_quaternion * q, euler_angles3d const * angles);
 extern void quaternion_to_euler_angles(real32_quaternion const * q, euler_angles3d * angles);
 extern void quaternions_slerp_interpolate_and_normalize(real32_quaternion const * a, real32_quaternion const * b, real fraction, real32_quaternion * result);
 extern void quaternion_normalize(real32_quaternion * q);

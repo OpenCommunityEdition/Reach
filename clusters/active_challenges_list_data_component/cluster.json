@@ -1,0 +1,901 @@
+{
+  "cluster": "active_challenges_list_data_component",
+  "description": "source/interfacelib/active_challenges_list_data_component.cpp (127 functions, 15,032B .text)",
+  "tus": [
+    "src/source/interfacelib/active_challenges_list_data_component.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/active_challenges_list_data_component.h"
+  ],
+  "functions": [
+    {
+      "name": "0c_active_challenges_list_data_component",
+      "symbol": "??0c_active_challenges_list_data_component@@QAA@XZ",
+      "rva": "0x84A2C0C0",
+      "size_bytes": 144,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "merged_84A2C150",
+      "symbol": "merged_84A2C150",
+      "rva": "0x84A2C150",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "0?$s_static_array@Us_active_challenge",
+      "symbol": "??0?$s_static_array@Us_active_challenge@@$0BE@@@QAA@XZ",
+      "rva": "0x84A2C198",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "1c_active_challenges_list_data_component",
+      "symbol": "??1c_active_challenges_list_data_component@@UAA@XZ",
+      "rva": "0x84A2C1D8",
+      "size_bytes": 40,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "do_update@c_active_challenges_list_data_component",
+      "symbol": "?do_update@c_active_challenges_list_data_component@@MAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x84A2C200",
+      "size_bytes": 360,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "get_challenge_name@c_active_challenges_list_data_component",
+      "symbol": "?get_challenge_name@c_active_challenges_list_data_component@@QBA?AVc_cui_string_id@@J@Z",
+      "rva": "0x84A2C368",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "get_challenge_display_string@c_active_challenges_list_data_component",
+      "symbol": "?get_challenge_display_string@c_active_challenges_list_data_component@@QBA?AVc_cui_string_id@@J@Z",
+      "rva": "0x84A2C3F0",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "get_challenge_display_name@c_active_challenges_list_data_component",
+      "symbol": "?get_challenge_display_name@c_active_challenges_list_data_component@@QBA?AVc_cui_string_id@@J@Z",
+      "rva": "0x84A2C478",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "get_challenge_display_description@c_active_challenges_list_data_component",
+      "symbol": "?get_challenge_display_description@c_active_challenges_list_data_component@@QBA?AVc_cui_string_id@@J@Z",
+      "rva": "0x84A2C500",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "get_challenge_category@c_active_challenges_list_data_component",
+      "symbol": "?get_challenge_category@c_active_challenges_list_data_component@@QBA?AV?$c_enum@W4e_challenge_category@@D$0A@$04Us_default_enum_string_resolver@@@@J@Z",
+      "rva": "0x84A2C588",
+      "size_bytes": 160,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "get_required_progress@c_active_challenges_list_data_component",
+      "symbol": "?get_required_progress@c_active_challenges_list_data_component@@QBAJJ@Z",
+      "rva": "0x84A2C628",
+      "size_bytes": 120,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "get_current_progress@c_active_challenges_list_data_component",
+      "symbol": "?get_current_progress@c_active_challenges_list_data_component@@QBAJJ@Z",
+      "rva": "0x84A2C6A0",
+      "size_bytes": 168,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "get_cookie_reward@c_active_challenges_list_data_component",
+      "symbol": "?get_cookie_reward@c_active_challenges_list_data_component@@QBAJJ@Z",
+      "rva": "0x84A2C748",
+      "size_bytes": 120,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "get_completion_percent@c_active_challenges_list_data_component",
+      "symbol": "?get_completion_percent@c_active_challenges_list_data_component@@QBAMJ@Z",
+      "rva": "0x84A2C7C0",
+      "size_bytes": 200,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "get_is_challenge_completed@c_active_challenges_list_data_component",
+      "symbol": "?get_is_challenge_completed@c_active_challenges_list_data_component@@QBA_NJ@Z",
+      "rva": "0x84A2C888",
+      "size_bytes": 168,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "get_is_challenge_active@c_active_challenges_list_data_component",
+      "symbol": "?get_is_challenge_active@c_active_challenges_list_data_component@@QBA_NJ@Z",
+      "rva": "0x84A2C930",
+      "size_bytes": 176,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "get_level_name@c_active_challenges_list_data_component",
+      "symbol": "?get_level_name@c_active_challenges_list_data_component@@QBA?AVc_cui_string_id@@J@Z",
+      "rva": "0x84A2C9E0",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "get_minimum_score@c_active_challenges_list_data_component",
+      "symbol": "?get_minimum_score@c_active_challenges_list_data_component@@QBAJJ@Z",
+      "rva": "0x84A2CA68",
+      "size_bytes": 120,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "get_maximum_level_completion_seconds@c_active_challenges_list_data_component",
+      "symbol": "?get_maximum_level_completion_seconds@c_active_challenges_list_data_component@@QBAJJ@Z",
+      "rva": "0x84A2CAE0",
+      "size_bytes": 120,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "get_maximum_player_death_count@c_active_challenges_list_data_component",
+      "symbol": "?get_maximum_player_death_count@c_active_challenges_list_data_component@@QBAJJ@Z",
+      "rva": "0x84A2CB58",
+      "size_bytes": 120,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "get_challenge_info@c_active_challenges_list_data_component",
+      "symbol": "?get_challenge_info@c_active_challenges_list_data_component@@QAAPAUs_active_challenge@@J@Z",
+      "rva": "0x84A2CBD0",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "test_challenge_set@c_active_challenges_list_data_component",
+      "symbol": "?test_challenge_set@c_active_challenges_list_data_component@@ABA_NJW4e_challenge_set@@@Z",
+      "rva": "0x84A2CC38",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "test_game_type@c_active_challenges_list_data_component",
+      "symbol": "?test_game_type@c_active_challenges_list_data_component@@ABA_NJW4e_game_type@@@Z",
+      "rva": "0x84A2CCC0",
+      "size_bytes": 144,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "test_game_activity_type@c_active_challenges_list_data_component",
+      "symbol": "?test_game_activity_type@c_active_challenges_list_data_component@@ABA_NJW4e_game_activity_type@@@Z",
+      "rva": "0x84A2CD50",
+      "size_bytes": 144,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "test_game_player_count@c_active_challenges_list_data_component",
+      "symbol": "?test_game_player_count@c_active_challenges_list_data_component@@ABA_NJW4e_game_type_player_count@@@Z",
+      "rva": "0x84A2CDE0",
+      "size_bytes": 160,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "test_difficulty@c_active_challenges_list_data_component",
+      "symbol": "?test_difficulty@c_active_challenges_list_data_component@@ABA_NJW4e_campaign_difficulty_level@@@Z",
+      "rva": "0x84A2CE80",
+      "size_bytes": 144,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "test_skull@c_active_challenges_list_data_component",
+      "symbol": "?test_skull@c_active_challenges_list_data_component@@ABA_NJW4e_game_skulls@@@Z",
+      "rva": "0x84A2CF10",
+      "size_bytes": 144,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "0?$c_enum@W4e_challenge_category",
+      "symbol": "??0?$c_enum@W4e_challenge_category@@D$0A@$04Us_default_enum_string_resolver@@@@QAA@W4e_challenge_category@@@Z",
+      "rva": "0x84A2CFA0",
+      "size_bytes": 32,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "B?$c_enum_no_init@W4e_challenge_category",
+      "symbol": "??B?$c_enum_no_init@W4e_challenge_category@@D$0A@$04Us_default_enum_string_resolver@@@@QBA?AW4e_challenge_category@@XZ",
+      "rva": "0x84A2CFC0",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "get_instance@?$c_cui_class_property_table@Vc_active_challenges_list_data_component",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_active_challenges_list_data_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84A2CFD8",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_component_create@Vc_active_challenges_list_data_component",
+      "symbol": "??$cui_component_create@Vc_active_challenges_list_data_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84A2CFE8",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_component_clone@Vc_active_challenges_list_data_component",
+      "symbol": "??$cui_component_clone@Vc_active_challenges_list_data_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84A2D048",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_active_challenges_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_active_challenges_list_data_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?get_driving_controller_index@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A2D0B0",
+      "size_bytes": 80,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "get_driving_controller_index@c_active_challenges_list_data_component",
+      "symbol": "?get_driving_controller_index@c_active_challenges_list_data_component@@QBA?AV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84A2D100",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_set_scalar_property_by_value@Vc_active_challenges_list_data_component",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_active_challenges_list_data_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?set_driving_controller_index@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84A2D138",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "set_driving_controller_index@c_active_challenges_list_data_component",
+      "symbol": "?set_driving_controller_index@c_active_challenges_list_data_component@@QAAXV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84A2D1A8",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_scalar_property_by_return_value@Vc_active_challenges_list_data_component",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_active_challenges_list_data_component@@J$1?get_item_count@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A2D1E0",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "get_item_count@c_active_challenges_list_data_component",
+      "symbol": "?get_item_count@c_active_challenges_list_data_component@@QBAJXZ",
+      "rva": "0x84A2D228",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_object_component_get_property_element_count@Vc_active_challenges_list_data_component",
+      "symbol": "??$cui_object_component_get_property_element_count@Vc_active_challenges_list_data_component@@$1?get_item_count@1@QBAJXZ@@YAJPBX@Z",
+      "rva": "0x84A2D238",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component@@Vc_cui_string_id@@$1?get_item_count@1@QBAJXZ$1?get_challenge_name@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A2D268",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component@@Vc_cui_string_id@@$1?get_item_count@1@QBAJXZ$1?get_challenge_display_string@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A2D2F0",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component@@Vc_cui_string_id@@$1?get_item_count@1@QBAJXZ$1?get_challenge_display_name@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A2D378",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component@@Vc_cui_string_id@@$1?get_item_count@1@QBAJXZ$1?get_challenge_display_description@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A2D400",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component@@_N$1?get_item_count@1@QBAJXZ$1?get_is_challenge_active@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A2D488",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component@@V?$c_enum@W4e_challenge_category@@D$0A@$04Us_default_enum_string_resolver@@@@$1?get_item_count@1@QBAJXZ$1?get_challenge_category@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A2D510",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component@@J$1?get_item_count@1@QBAJXZ$1?get_required_progress@1@QBAJJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A2D598",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component@@J$1?get_item_count@1@QBAJXZ$1?get_current_progress@1@QBAJJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A2D620",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component@@J$1?get_item_count@1@QBAJXZ$1?get_cookie_reward@1@QBAJJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A2D6A8",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component@@M$1?get_item_count@1@QBAJXZ$1?get_completion_percent@1@QBAMJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A2D730",
+      "size_bytes": 128,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component@@_N$1?get_item_count@1@QBAJXZ$1?get_is_challenge_completed@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A2D7B0",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component@@Vc_cui_string_id@@$1?get_item_count@1@QBAJXZ$1?get_level_name@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A2D838",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component@@J$1?get_item_count@1@QBAJXZ$1?get_minimum_score@1@QBAJJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A2D8C0",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component@@J$1?get_item_count@1@QBAJXZ$1?get_maximum_level_completion_seconds@1@QBAJJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A2D948",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component@@J$1?get_item_count@1@QBAJXZ$1?get_maximum_player_death_count@1@QBAJJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A2D9D0",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component@@_N$1?get_item_count@1@QBAJXZ$1?get_is_daily_challenge@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A2DA58",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "get_is_daily_challenge@c_active_challenges_list_data_component",
+      "symbol": "?get_is_daily_challenge@c_active_challenges_list_data_component@@QBA_NJ@Z",
+      "rva": "0x84A2DAE0",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component@@_N$1?get_item_count@1@QBAJXZ$1?get_is_weekly_challenge@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A2DB18",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "get_is_weekly_challenge@c_active_challenges_list_data_component",
+      "symbol": "?get_is_weekly_challenge@c_active_challenges_list_data_component@@QBA_NJ@Z",
+      "rva": "0x84A2DBA0",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component@@_N$1?get_item_count@1@QBAJXZ$1?get_is_game_type_campaign@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A2DBD8",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "get_is_game_type_campaign@c_active_challenges_list_data_component",
+      "symbol": "?get_is_game_type_campaign@c_active_challenges_list_data_component@@QBA_NJ@Z",
+      "rva": "0x84A2DC60",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component@@_N$1?get_item_count@1@QBAJXZ$1?get_is_game_type_firefight@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A2DC98",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "get_is_game_type_firefight@c_active_challenges_list_data_component",
+      "symbol": "?get_is_game_type_firefight@c_active_challenges_list_data_component@@QBA_NJ@Z",
+      "rva": "0x84A2DD20",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component@@_N$1?get_item_count@1@QBAJXZ$1?get_is_game_type_multiplayer@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A2DD58",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "get_is_game_type_multiplayer@c_active_challenges_list_data_component",
+      "symbol": "?get_is_game_type_multiplayer@c_active_challenges_list_data_component@@QBA_NJ@Z",
+      "rva": "0x84A2DDE0",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component@@_N$1?get_item_count@1@QBAJXZ$1?get_is_game_activity_type_matchmaking@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A2DE18",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "get_is_game_activity_type_matchmaking@c_active_challenges_list_data_component",
+      "symbol": "?get_is_game_activity_type_matchmaking@c_active_challenges_list_data_component@@QBA_NJ@Z",
+      "rva": "0x84A2DEA0",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component@@_N$1?get_item_count@1@QBAJXZ$1?get_is_game_activity_type_custom@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A2DED8",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "get_is_game_activity_type_custom@c_active_challenges_list_data_component",
+      "symbol": "?get_is_game_activity_type_custom@c_active_challenges_list_data_component@@QBA_NJ@Z",
+      "rva": "0x84A2DF60",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component@@_N$1?get_item_count@1@QBAJXZ$1?get_is_game_player_count_any@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A2DF98",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "get_is_game_player_count_any@c_active_challenges_list_data_component",
+      "symbol": "?get_is_game_player_count_any@c_active_challenges_list_data_component@@QBA_NJ@Z",
+      "rva": "0x84A2E020",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component@@_N$1?get_item_count@1@QBAJXZ$1?get_is_game_player_count_1@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A2E058",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "get_is_game_player_count_1@c_active_challenges_list_data_component",
+      "symbol": "?get_is_game_player_count_1@c_active_challenges_list_data_component@@QBA_NJ@Z",
+      "rva": "0x84A2E0E0",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component@@_N$1?get_item_count@1@QBAJXZ$1?get_is_game_player_count_4@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A2E118",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "get_is_game_player_count_4@c_active_challenges_list_data_component",
+      "symbol": "?get_is_game_player_count_4@c_active_challenges_list_data_component@@QBA_NJ@Z",
+      "rva": "0x84A2E1A0",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component@@_N$1?get_item_count@1@QBAJXZ$1?get_is_game_player_count_greater_than_1@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A2E1D8",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "get_is_game_player_count_greater_than_1@c_active_challenges_list_data_component",
+      "symbol": "?get_is_game_player_count_greater_than_1@c_active_challenges_list_data_component@@QBA_NJ@Z",
+      "rva": "0x84A2E260",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component@@_N$1?get_item_count@1@QBAJXZ$1?get_is_difficulty_easy@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A2E298",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "get_is_difficulty_easy@c_active_challenges_list_data_component",
+      "symbol": "?get_is_difficulty_easy@c_active_challenges_list_data_component@@QBA_NJ@Z",
+      "rva": "0x84A2E320",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component@@_N$1?get_item_count@1@QBAJXZ$1?get_is_difficulty_normal@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A2E358",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "get_is_difficulty_normal@c_active_challenges_list_data_component",
+      "symbol": "?get_is_difficulty_normal@c_active_challenges_list_data_component@@QBA_NJ@Z",
+      "rva": "0x84A2E3E0",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component@@_N$1?get_item_count@1@QBAJXZ$1?get_is_difficulty_heroic@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A2E418",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "get_is_difficulty_heroic@c_active_challenges_list_data_component",
+      "symbol": "?get_is_difficulty_heroic@c_active_challenges_list_data_component@@QBA_NJ@Z",
+      "rva": "0x84A2E4A0",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component@@_N$1?get_item_count@1@QBAJXZ$1?get_is_difficulty_legendary@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A2E4D8",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "get_is_difficulty_legendary@c_active_challenges_list_data_component",
+      "symbol": "?get_is_difficulty_legendary@c_active_challenges_list_data_component@@QBA_NJ@Z",
+      "rva": "0x84A2E560",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component@@_N$1?get_item_count@1@QBAJXZ$1?get_is_skull_iron@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A2E598",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "get_is_skull_iron@c_active_challenges_list_data_component",
+      "symbol": "?get_is_skull_iron@c_active_challenges_list_data_component@@QBA_NJ@Z",
+      "rva": "0x84A2E620",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component@@_N$1?get_item_count@1@QBAJXZ$1?get_is_skull_black_eye@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A2E658",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "get_is_skull_black_eye@c_active_challenges_list_data_component",
+      "symbol": "?get_is_skull_black_eye@c_active_challenges_list_data_component@@QBA_NJ@Z",
+      "rva": "0x84A2E6E0",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component@@_N$1?get_item_count@1@QBAJXZ$1?get_is_skull_tough_luck@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A2E718",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "get_is_skull_tough_luck@c_active_challenges_list_data_component",
+      "symbol": "?get_is_skull_tough_luck@c_active_challenges_list_data_component@@QBA_NJ@Z",
+      "rva": "0x84A2E7A0",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component@@_N$1?get_item_count@1@QBAJXZ$1?get_is_skull_catch@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A2E7D8",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "get_is_skull_catch@c_active_challenges_list_data_component",
+      "symbol": "?get_is_skull_catch@c_active_challenges_list_data_component@@QBA_NJ@Z",
+      "rva": "0x84A2E860",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component@@_N$1?get_item_count@1@QBAJXZ$1?get_is_skull_fog@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A2E898",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "get_is_skull_fog@c_active_challenges_list_data_component",
+      "symbol": "?get_is_skull_fog@c_active_challenges_list_data_component@@QBA_NJ@Z",
+      "rva": "0x84A2E920",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component@@_N$1?get_item_count@1@QBAJXZ$1?get_is_skull_famine@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A2E958",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "get_is_skull_famine@c_active_challenges_list_data_component",
+      "symbol": "?get_is_skull_famine@c_active_challenges_list_data_component@@QBA_NJ@Z",
+      "rva": "0x84A2E9E0",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component@@_N$1?get_item_count@1@QBAJXZ$1?get_is_skull_thunderstorm@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A2EA18",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "get_is_skull_thunderstorm@c_active_challenges_list_data_component",
+      "symbol": "?get_is_skull_thunderstorm@c_active_challenges_list_data_component@@QBA_NJ@Z",
+      "rva": "0x84A2EAA0",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component@@_N$1?get_item_count@1@QBAJXZ$1?get_is_skull_tilt@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A2EAD8",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "get_is_skull_tilt@c_active_challenges_list_data_component",
+      "symbol": "?get_is_skull_tilt@c_active_challenges_list_data_component@@QBA_NJ@Z",
+      "rva": "0x84A2EB60",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component@@_N$1?get_item_count@1@QBAJXZ$1?get_is_skull_mythic@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A2EB98",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "get_is_skull_mythic@c_active_challenges_list_data_component",
+      "symbol": "?get_is_skull_mythic@c_active_challenges_list_data_component@@QBA_NJ@Z",
+      "rva": "0x84A2EC20",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component@@_N$1?get_item_count@1@QBAJXZ$1?get_is_skull_assasin@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A2EC58",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "get_is_skull_assasin@c_active_challenges_list_data_component",
+      "symbol": "?get_is_skull_assasin@c_active_challenges_list_data_component@@QBA_NJ@Z",
+      "rva": "0x84A2ECE0",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component@@_N$1?get_item_count@1@QBAJXZ$1?get_is_skull_blind@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A2ED18",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "get_is_skull_blind@c_active_challenges_list_data_component",
+      "symbol": "?get_is_skull_blind@c_active_challenges_list_data_component@@QBA_NJ@Z",
+      "rva": "0x84A2EDA0",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component@@_N$1?get_item_count@1@QBAJXZ$1?get_is_skull_superman@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A2EDD8",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "get_is_skull_superman@c_active_challenges_list_data_component",
+      "symbol": "?get_is_skull_superman@c_active_challenges_list_data_component@@QBA_NJ@Z",
+      "rva": "0x84A2EE60",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component@@_N$1?get_item_count@1@QBAJXZ$1?get_is_skull_grunt_birthday_party@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A2EE98",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "get_is_skull_grunt_birthday_party@c_active_challenges_list_data_component",
+      "symbol": "?get_is_skull_grunt_birthday_party@c_active_challenges_list_data_component@@QBA_NJ@Z",
+      "rva": "0x84A2EF20",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_active_challenges_list_data_component@@_N$1?get_item_count@1@QBAJXZ$1?get_is_skull_daddy@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84A2EF58",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "get_is_skull_daddy@c_active_challenges_list_data_component",
+      "symbol": "?get_is_skull_daddy@c_active_challenges_list_data_component@@QBA_NJ@Z",
+      "rva": "0x84A2EFE0",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@Us_active_challenge",
+      "symbol": "??$?AJ@?$s_static_array@Us_active_challenge@@$0BE@@@QAAAAUs_active_challenge@@J@Z",
+      "rva": "0x84A2F018",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "$?AJ@?$s_static_array@Us_active_challenge",
+      "symbol": "??$?AJ@?$s_static_array@Us_active_challenge@@$0BE@@@QBAABUs_active_challenge@@J@Z",
+      "rva": "0x84A2F0A0",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "0c_active_challenges_list_data_component",
+      "symbol": "??0c_active_challenges_list_data_component@@QAA@ABV0@@Z",
+      "rva": "0x84A2F128",
+      "size_bytes": 128,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "$cui_property_value_set@W4e_challenge_category",
+      "symbol": "??$cui_property_value_set@W4e_challenge_category@@D$0A@$04Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_challenge_category@@D$0A@$04Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84A2F1A8",
+      "size_bytes": 144,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "$valid@J@?$s_static_array@Us_active_challenge",
+      "symbol": "??$valid@J@?$s_static_array@Us_active_challenge@@$0BE@@@SA_NJ@Z",
+      "rva": "0x84A2F238",
+      "size_bytes": 64,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x850556F8",
+      "size_bytes": 160,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x85055798",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x850557C8",
+      "size_bytes": 480,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x850559A8",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x850559C0",
+      "size_bytes": 896,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x85055D40",
+      "size_bytes": 304,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x85055E70",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x85055E88",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x85055EF8",
+      "size_bytes": 200,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    },
+    {
+      "name": "__E?g_instance@?$c_cui_class_property_table@Vc_active_challenges_list_data_component",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_active_challenges_list_data_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x85055FC0",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/active_challenges_list_data_component.cpp"
+    }
+  ]
+}

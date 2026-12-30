@@ -13,6 +13,7 @@ class c_havok_contact_point
 public:
     void set_impact_datum_index(long index);
     long get_rigid_body_index_a(void) const;
+    long get_contact_point_object_index(void) const;
     vector3d const * get_normal(void) const;
     bool get_life_cycle_flag_is_deleted(void) const;
     bool matches_contact_description(unsigned short contact_point_id, long structure_bsp_index, long havok_component_index_b, long rigid_body_index_a, long rigid_body_index_b) const;

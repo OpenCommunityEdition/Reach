@@ -51,7 +51,11 @@ enum e_object_damage_flags
 
 enum e_object_physics_flags
 {
+    _object_is_early_mover_bit = 0,
+    _object_was_in_local_physics_bit = 1,
+    _object_in_local_physics_bit = 2,
     _object_accepted_local_physics_bit = 3,
+    _object_is_early_mover_child_bit = 4,
     _object_physics_frozen_bit = 6,
     _object_physics_culled_bit = 6,
     _object_physics_predicted_culled_bit = 7,
@@ -63,7 +67,14 @@ enum e_object_physics_flags
     _object_physics_in_water_bit = 11,
     _object_physics_has_havok_shape_phantoms_bit = 14,
     _object_has_proxy_bit = 15,
+    _object_physics_has_early_mover_local_space_bit = 27,
     k_object_physics_flag_count = 28,
+};
+
+enum e_object_serial_motion_task
+{
+    _object_serial_motion_task_early_mover = 7,
+    k_object_serial_motion_task_count = 9,
 };
 
 enum e_object_ai_flags
@@ -83,6 +94,7 @@ enum e_object_header_flags
 {
     _object_header_active_bit = 0,
     _object_header_connected_to_map_bit = 1,
+    _object_header_post_update_bit = 4,
     _object_header_being_deleted_bit = 5,
 };
 
@@ -197,9 +209,14 @@ struct s_object_data
             unsigned char pad_D4[0xD8 - 0xD4];
             long last_motion_time; // 0xD8
         };
+        long local_physics_space_object_index; // 0xD4
     };
     c_flags_no_init<e_object_physics_flags, unsigned long, k_object_physics_flag_count> physics_flags;
+    union
+    {
     unsigned char padE0[0xE4 - 0xE0];
+        unsigned char high_frequency_physics_deactivation_count; // 0xE0
+    };
     union
     {
         struct
@@ -591,6 +608,9 @@ extern bool debug_objects_vehicle_engines;
 extern bool debug_objects_vehicle_physics;
 
 extern long debug_object_index;
+extern bool debug_objects_early_movers;
+extern void object_notify_in_local_physics_object(long object_index, long local_physics_object_index);
+extern void object_set_serial_motion_task(long object_index, e_object_serial_motion_task task);
 extern long debug_objects_type_mask;
 
 enum e_object_garbage_type

@@ -297304,7 +297304,6 @@ merged_82FE9E90 = .text:0x82FE9E90; // type:function size:0x48 scope:global
 ?XMVectorPermute@@YA?AU__vector4@@U1@00@Z = .text:0x83008218; // type:function size:0xE8 scope:global
 ?XMVectorMultiplyAdd@@YA?AU__vector4@@U1@00@Z = .text:0x83008300; // type:function scope:global
 ?XMVectorReciprocal@@YA?AU__vector4@@U1@@Z = .text:0x83008348; // type:function scope:global
-lbl_83008408 = .text:0x83008408; // type:label
 ?XMVector4GreaterR@@YAIU__vector4@@0@Z = .text:0x83008538; // type:function scope:global
 ?XMVector4GreaterOrEqualR@@YAIU__vector4@@0@Z = .text:0x83008580; // type:function scope:global
 ?plane3d_distance_to_point_safe@@YAMU__vector4@@0@Z = .text:0x830085C8; // type:function size:0x70 scope:global

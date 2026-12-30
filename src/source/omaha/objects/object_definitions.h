@@ -4,6 +4,7 @@
 
 /* ---------- headers */
 
+#include "omaha\math\real_math.h"
 #include "omaha\memory\static_arrays.h"
 #include "omaha\tag_files\tag_groups.h"
 
@@ -22,6 +23,13 @@ enum e_multiplayer_object_type
     k_multiplayer_object_type_count = 28
 };
 #endif
+
+enum e_object_definition_flags
+{
+    _object_early_mover_bit = 6,
+    _object_early_mover_localized_physics_bit = 7,
+    k_object_definition_flag_count = 19,
+};
 
 enum e_water_density_type
 {
@@ -48,8 +56,20 @@ struct s_multiplayer_object_properties
 };
 #endif
 
+struct s_object_early_mover_obb_definition
+{
+    long node_name;
+    long runtime_node_index;
+    real_rectangle3d bounds;
+    euler_angles3d angles;
+};
+
 struct s_object_definition_fields
 {
+    union
+    {
+        struct
+        {
     short type;
     unsigned char m_pad_02[0x26 - 0x02];
     unsigned char sweetener_size;
@@ -57,6 +77,15 @@ struct s_object_definition_fields
     unsigned char m_pad_28[0x64 - 0x28];
     s_tag_reference model;
     unsigned char m_pad_74[0xC0 - 0x74];
+        };
+        struct
+        {
+            unsigned char m_pad_00_to_04[0x04];
+            c_flags_no_init<e_object_definition_flags, unsigned long, k_object_definition_flag_count> flags; // 0x04
+            unsigned char m_pad_08_to_A4[0xA4 - 0x08];
+            s_tag_block early_mover_obb_definition_block; // 0xA4
+        };
+    };
     s_tag_reference material_effects;
     unsigned char m_pad_D0[0x114 - 0xD0];
     s_tag_block water_physics_hull_surfaces;

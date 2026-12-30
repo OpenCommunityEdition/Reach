@@ -160,6 +160,7 @@ public:
     bool get_rigid_body_is_fixed(long rigid_body_index) const;
     bool get_rigid_body_is_keyframed(long rigid_body_index) const;
     bool get_rigid_body_is_dynamic(long rigid_body_index) const;
+    bool get_rigid_body_is_in_simulation_island_with_active_rigid_bodies_of_other_objects(long rigid_body_index, long other_object_index) const;
     float rigid_body_calculate_radius(long rigid_body_index) const;
     bool is_active(void) const;
     void scale_constraint_motor_power(long constraint_index, float scale);

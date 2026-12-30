@@ -92,4 +92,8 @@ extern bool global_preferences_set_game_variant(c_game_variant const * game_vari
 
 extern bool global_preferences_get_game_variant_owned_content_item(e_game_engine_type game_engine_type, struct s_owned_content_item * out_owned_content_item);
 
+enum e_content_item_type;
+extern long global_preferences_get_content_item_unique_name_number_seed(e_content_item_type content_type);
+extern void global_preferences_set_content_item_unique_name_number_seed(e_content_item_type content_type, long seed);
+
 #endif // __GAME_PREFERENCES_H__

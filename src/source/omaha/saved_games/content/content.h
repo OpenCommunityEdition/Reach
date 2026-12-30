@@ -39,6 +39,7 @@ struct s_content_enumerate_cross_title_items_private_data;
 struct s_content_open_items_private_data;
 struct s_content_open_cross_title_items_private_data;
 struct s_content_close_items_private_data;
+struct s_content_flush_items_private_data;
 struct s_content_create_item_private_data;
 struct s_content_delete_item_private_data;
 struct _XCONTENT_DATA;
@@ -195,6 +196,17 @@ public:
     void initialize(s_content_item_platform_handle const * const platform_handles, long platform_handle_count);
 
     c_typed_opaque_data<s_content_close_items_private_data, 648, 4> m_close_items_data;
+};
+
+class c_content_flush_items_task :
+    public c_content_task
+{
+public:
+    c_content_flush_items_task(void);
+    virtual ~c_content_flush_items_task(void);
+    void initialize(s_content_item_platform_handle const * platform_handles, long platform_handle_count);
+
+    c_typed_opaque_data<s_content_flush_items_private_data, 648, 4> m_flush_items_data;
 };
 
 class c_content_create_item_task :

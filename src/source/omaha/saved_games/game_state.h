@@ -34,6 +34,8 @@ struct s_game_state_header
 /* ---------- prototypes */
 
 extern bool game_state_read_header_from_persistent_storage_blocking(enum e_controller_index controller_index, s_game_state_header * out_header);
+extern bool game_state_header_valid_for_saving(s_game_state_header const * header);
+extern bool player_identifier_exists_in_game_header(struct s_player_identifier const * player_identifier, s_game_state_header const * header);
 
 extern void game_state_reset_mapping(long game_state_proc_flags);
 extern void game_state_handle_saved_game(long game_state_proc_flags);

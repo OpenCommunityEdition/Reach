@@ -256,6 +256,7 @@ public:
     bool is_button_remapping_failure_reason_action_outside_remappable_button_range(void) const;
     c_enum<e_button_action, char, 0, 10> get_custom_action(c_enum<e_remappable_button, char, _remappable_button_0, k_number_of_remappable_buttons> button) const;
     c_enum<e_button_action, char, 0, 36> get_first_actual_action(c_enum<e_gamepad_button, unsigned char, 0, 25> button) const;
+    void set_last_campaign_played_time(e_campaign_game_mode mode, unsigned __int64 time, bool dirty);
 
 
 private:

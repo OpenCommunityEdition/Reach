@@ -1,0 +1,766 @@
+{
+  "cluster": "xboxmath_collision",
+  "description": "source/omaha/math/xboxmath_collision.cpp (108 functions, 94,544B .text)",
+  "tus": [
+    "src/source/omaha/math/xboxmath_collision.cpp"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "ComputeBoundingSphereFromPoints",
+      "symbol": "?ComputeBoundingSphereFromPoints@@YAXPAUSphere@@IPBU_XMFLOAT3@@I@Z",
+      "rva": "0x8347D5A8",
+      "size_bytes": 1896,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "ComputeBoundingAxisAlignedBoxFromPoints",
+      "symbol": "?ComputeBoundingAxisAlignedBoxFromPoints@@YAXPAUAxisAlignedBox@@IPBU_XMFLOAT3@@I@Z",
+      "rva": "0x8347DD10",
+      "size_bytes": 528,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "ComputeBoundingOrientedBoxFromPoints",
+      "symbol": "?ComputeBoundingOrientedBoxFromPoints@@YAXPAUOrientedBox@@IPBU_XMFLOAT3@@I@Z",
+      "rva": "0x8347DF20",
+      "size_bytes": 2088,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "CalculateEigenVectorsFromCovarianceMatrix",
+      "symbol": "?CalculateEigenVectorsFromCovarianceMatrix@@YAHMMMMMMPAU__vector4@@00@Z",
+      "rva": "0x8347E748",
+      "size_bytes": 632,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "SolveCubic",
+      "symbol": "?SolveCubic@@YAHMMMPAM00@Z",
+      "rva": "0x8347E9C0",
+      "size_bytes": 784,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "CalculateEigenVectors",
+      "symbol": "?CalculateEigenVectors@@YAHMMMMMMMMMPAU__vector4@@00@Z",
+      "rva": "0x8347ECD0",
+      "size_bytes": 2128,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "CalculateEigenVector",
+      "symbol": "?CalculateEigenVector@@YA?AU__vector4@@MMMMMMM@Z",
+      "rva": "0x8347F520",
+      "size_bytes": 1152,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "ComputeFrustumFromProjection",
+      "symbol": "?ComputeFrustumFromProjection@@YAXPAUFrustum@@PAU_XMMATRIX@@@Z",
+      "rva": "0x8347F9A0",
+      "size_bytes": 1024,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "ComputePlanesFromFrustum",
+      "symbol": "?ComputePlanesFromFrustum@@YAXPBUFrustum@@PAU__vector4@@11111@Z",
+      "rva": "0x8347FDA0",
+      "size_bytes": 1280,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "TransformPlane",
+      "symbol": "?TransformPlane@@YA?AU__vector4@@U1@00@Z",
+      "rva": "0x834802A0",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "TransformSphere",
+      "symbol": "?TransformSphere@@YAXPAUSphere@@PBU1@MU__vector4@@2@Z",
+      "rva": "0x83480380",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "XMQuaternionIsUnit",
+      "symbol": "?XMQuaternionIsUnit@@YAHU__vector4@@@Z",
+      "rva": "0x834804E8",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "TransformAxisAlignedBox",
+      "symbol": "?TransformAxisAlignedBox@@YAXPAUAxisAlignedBox@@PBU1@MU__vector4@@2@Z",
+      "rva": "0x83480588",
+      "size_bytes": 944,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "TransformOrientedBox",
+      "symbol": "?TransformOrientedBox@@YAXPAUOrientedBox@@PBU1@MU__vector4@@2@Z",
+      "rva": "0x83480938",
+      "size_bytes": 600,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "TransformFrustum",
+      "symbol": "?TransformFrustum@@YAXPAUFrustum@@PBU1@MU__vector4@@2@Z",
+      "rva": "0x83480B90",
+      "size_bytes": 592,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "IntersectPointSphere",
+      "symbol": "?IntersectPointSphere@@YAHU__vector4@@PBUSphere@@@Z",
+      "rva": "0x83480DE0",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "IntersectPointAxisAlignedBox",
+      "symbol": "?IntersectPointAxisAlignedBox@@YAHU__vector4@@PBUAxisAlignedBox@@@Z",
+      "rva": "0x83480EF0",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "IntersectPointOrientedBox",
+      "symbol": "?IntersectPointOrientedBox@@YAHU__vector4@@PBUOrientedBox@@@Z",
+      "rva": "0x83480FB0",
+      "size_bytes": 320,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "IntersectPointFrustum",
+      "symbol": "?IntersectPointFrustum@@YAHU__vector4@@PBUFrustum@@@Z",
+      "rva": "0x834810F0",
+      "size_bytes": 1288,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "IntersectRayTriangle",
+      "symbol": "?IntersectRayTriangle@@YAHU__vector4@@0000PAM@Z",
+      "rva": "0x834815F8",
+      "size_bytes": 1784,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "XMVector3IsUnit",
+      "symbol": "?XMVector3IsUnit@@YAHU__vector4@@@Z",
+      "rva": "0x83481CF0",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "IntersectRaySphere",
+      "symbol": "?IntersectRaySphere@@YAHU__vector4@@0PBUSphere@@PAM@Z",
+      "rva": "0x83481D90",
+      "size_bytes": 984,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "IntersectRayAxisAlignedBox",
+      "symbol": "?IntersectRayAxisAlignedBox@@YAHU__vector4@@0PBUAxisAlignedBox@@PAM@Z",
+      "rva": "0x83482168",
+      "size_bytes": 1336,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "XMVector3AnyTrue",
+      "symbol": "?XMVector3AnyTrue@@YAHU__vector4@@@Z",
+      "rva": "0x834826A0",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "IntersectRayOrientedBox",
+      "symbol": "?IntersectRayOrientedBox@@YAHU__vector4@@0PBUOrientedBox@@PAM@Z",
+      "rva": "0x83482720",
+      "size_bytes": 1856,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "IntersectTriangleTriangle",
+      "symbol": "?IntersectTriangleTriangle@@YAHU__vector4@@00000@Z",
+      "rva": "0x83482E60",
+      "size_bytes": 6808,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "XMVector3AllTrue",
+      "symbol": "?XMVector3AllTrue@@YAHU__vector4@@@Z",
+      "rva": "0x834848F8",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "IntersectTriangleSphere",
+      "symbol": "?IntersectTriangleSphere@@YAHU__vector4@@00PBUSphere@@@Z",
+      "rva": "0x83484970",
+      "size_bytes": 1304,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "PointOnLineSegmentNearestPoint",
+      "symbol": "?PointOnLineSegmentNearestPoint@@YA?AU__vector4@@U1@00@Z",
+      "rva": "0x83484E88",
+      "size_bytes": 592,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "PointOnPlaneInsideTriangle",
+      "symbol": "?PointOnPlaneInsideTriangle@@YA?AU__vector4@@U1@000@Z",
+      "rva": "0x834850D8",
+      "size_bytes": 768,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "IntersectTriangleAxisAlignedBox",
+      "symbol": "?IntersectTriangleAxisAlignedBox@@YAHU__vector4@@00PBUAxisAlignedBox@@@Z",
+      "rva": "0x834853D8",
+      "size_bytes": 5920,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "IntersectTriangleOrientedBox",
+      "symbol": "?IntersectTriangleOrientedBox@@YAHU__vector4@@00PBUOrientedBox@@@Z",
+      "rva": "0x83486AF8",
+      "size_bytes": 520,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "IntersectSphereSphere",
+      "symbol": "?IntersectSphereSphere@@YAHPBUSphere@@0@Z",
+      "rva": "0x83486D00",
+      "size_bytes": 432,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "IntersectSphereAxisAlignedBox",
+      "symbol": "?IntersectSphereAxisAlignedBox@@YAHPBUSphere@@PBUAxisAlignedBox@@@Z",
+      "rva": "0x83486EB0",
+      "size_bytes": 736,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "IntersectSphereOrientedBox",
+      "symbol": "?IntersectSphereOrientedBox@@YAHPBUSphere@@PBUOrientedBox@@@Z",
+      "rva": "0x83487190",
+      "size_bytes": 816,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "IntersectAxisAlignedBoxAxisAlignedBox",
+      "symbol": "?IntersectAxisAlignedBoxAxisAlignedBox@@YAHPBUAxisAlignedBox@@0@Z",
+      "rva": "0x834874C0",
+      "size_bytes": 544,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "IntersectAxisAlignedBoxOrientedBox",
+      "symbol": "?IntersectAxisAlignedBoxOrientedBox@@YAHPBUAxisAlignedBox@@PBUOrientedBox@@@Z",
+      "rva": "0x834876E0",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "0OrientedBox",
+      "symbol": "??0OrientedBox@@QAA@XZ",
+      "rva": "0x834877B0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "IntersectOrientedBoxOrientedBox",
+      "symbol": "?IntersectOrientedBoxOrientedBox@@YAHPBUOrientedBox@@0@Z",
+      "rva": "0x834877F8",
+      "size_bytes": 6112,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "IntersectTriangleFrustum",
+      "symbol": "?IntersectTriangleFrustum@@YAHU__vector4@@00PBUFrustum@@@Z",
+      "rva": "0x83488FD8",
+      "size_bytes": 3872,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "IntersectSphereFrustum",
+      "symbol": "?IntersectSphereFrustum@@YAHPBUSphere@@PBUFrustum@@@Z",
+      "rva": "0x83489EF8",
+      "size_bytes": 3208,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "IntersectAxisAlignedBoxFrustum",
+      "symbol": "?IntersectAxisAlignedBoxFrustum@@YAHPBUAxisAlignedBox@@PBUFrustum@@@Z",
+      "rva": "0x8348AB80",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "IntersectOrientedBoxFrustum",
+      "symbol": "?IntersectOrientedBoxFrustum@@YAHPBUOrientedBox@@PBUFrustum@@@Z",
+      "rva": "0x8348AC50",
+      "size_bytes": 4672,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "IntersectFrustumFrustum",
+      "symbol": "?IntersectFrustumFrustum@@YAHPBUFrustum@@0@Z",
+      "rva": "0x8348BE90",
+      "size_bytes": 5712,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "IntersectTriangle6Planes",
+      "symbol": "?IntersectTriangle6Planes@@YAHU__vector4@@00000000@Z",
+      "rva": "0x8348D4E0",
+      "size_bytes": 1096,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "FastIntersectTrianglePlane",
+      "symbol": "?FastIntersectTrianglePlane@@YAXU__vector4@@000AAU1@1@Z",
+      "rva": "0x8348D928",
+      "size_bytes": 496,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "IntersectSphere6Planes",
+      "symbol": "?IntersectSphere6Planes@@YAHPBUSphere@@U__vector4@@11111@Z",
+      "rva": "0x8348DB18",
+      "size_bytes": 1032,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "FastIntersectSpherePlane",
+      "symbol": "?FastIntersectSpherePlane@@YAXU__vector4@@00AAU1@1@Z",
+      "rva": "0x8348DF20",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "IntersectAxisAlignedBox6Planes",
+      "symbol": "?IntersectAxisAlignedBox6Planes@@YAHPBUAxisAlignedBox@@U__vector4@@11111@Z",
+      "rva": "0x8348DFF8",
+      "size_bytes": 1032,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "FastIntersectAxisAlignedBoxPlane",
+      "symbol": "?FastIntersectAxisAlignedBoxPlane@@YAXU__vector4@@00AAU1@1@Z",
+      "rva": "0x8348E400",
+      "size_bytes": 280,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "IntersectOrientedBox6Planes",
+      "symbol": "?IntersectOrientedBox6Planes@@YAHPBUOrientedBox@@U__vector4@@11111@Z",
+      "rva": "0x8348E518",
+      "size_bytes": 1272,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "FastIntersectOrientedBoxPlane",
+      "symbol": "?FastIntersectOrientedBoxPlane@@YAXU__vector4@@00000AAU1@1@Z",
+      "rva": "0x8348EA10",
+      "size_bytes": 488,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "IntersectFrustum6Planes",
+      "symbol": "?IntersectFrustum6Planes@@YAHPBUFrustum@@U__vector4@@11111@Z",
+      "rva": "0x8348EBF8",
+      "size_bytes": 2472,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "FastIntersectFrustumPlane",
+      "symbol": "?FastIntersectFrustumPlane@@YAXU__vector4@@00000000AAU1@1@Z",
+      "rva": "0x8348F5A0",
+      "size_bytes": 1240,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "IntersectTrianglePlane",
+      "symbol": "?IntersectTrianglePlane@@YAHU__vector4@@000@Z",
+      "rva": "0x8348FA78",
+      "size_bytes": 408,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "XMPlaneIsUnit",
+      "symbol": "?XMPlaneIsUnit@@YAHU__vector4@@@Z",
+      "rva": "0x8348FC10",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "IntersectSpherePlane",
+      "symbol": "?IntersectSpherePlane@@YAHPBUSphere@@U__vector4@@@Z",
+      "rva": "0x8348FCB0",
+      "size_bytes": 384,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "IntersectAxisAlignedBoxPlane",
+      "symbol": "?IntersectAxisAlignedBoxPlane@@YAHPBUAxisAlignedBox@@U__vector4@@@Z",
+      "rva": "0x8348FE30",
+      "size_bytes": 384,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "IntersectOrientedBoxPlane",
+      "symbol": "?IntersectOrientedBoxPlane@@YAHPBUOrientedBox@@U__vector4@@@Z",
+      "rva": "0x8348FFB0",
+      "size_bytes": 504,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "IntersectFrustumPlane",
+      "symbol": "?IntersectFrustumPlane@@YAHPBUFrustum@@U__vector4@@@Z",
+      "rva": "0x834901A8",
+      "size_bytes": 1584,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "BXMVECTORF32",
+      "symbol": "??BXMVECTORF32@@QBA?AU__vector4@@XZ",
+      "rva": "0x834907D8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "BXMVECTORI32",
+      "symbol": "??BXMVECTORI32@@QBA?AU__vector4@@XZ",
+      "rva": "0x834907F8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "BXMVECTORU32",
+      "symbol": "??BXMVECTORU32@@QBA?AU__vector4@@XZ",
+      "rva": "0x83490818",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "XMLoadFloat",
+      "symbol": "?XMLoadFloat@@YA?AU__vector4@@PBM@Z",
+      "rva": "0x83490838",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "XMStoreFloat",
+      "symbol": "?XMStoreFloat@@YAXPAMU__vector4@@@Z",
+      "rva": "0x834908C0",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "XMStoreFloat3",
+      "symbol": "?XMStoreFloat3@@YAXPAU_XMFLOAT3@@U__vector4@@@Z",
+      "rva": "0x83490968",
+      "size_bytes": 280,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "XMStoreFloat4",
+      "symbol": "?XMStoreFloat4@@YAXPAU_XMFLOAT4@@U__vector4@@@Z",
+      "rva": "0x83490A80",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "XMVectorReplicatePtr",
+      "symbol": "?XMVectorReplicatePtr@@YA?AU__vector4@@PBM@Z",
+      "rva": "0x83490AF0",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "XMVectorSplatX",
+      "symbol": "?XMVectorSplatX@@YA?AU__vector4@@U1@@Z",
+      "rva": "0x83490B48",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "XMVectorSplatY",
+      "symbol": "?XMVectorSplatY@@YA?AU__vector4@@U1@@Z",
+      "rva": "0x83490B70",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "XMVectorSplatZ",
+      "symbol": "?XMVectorSplatZ@@YA?AU__vector4@@U1@@Z",
+      "rva": "0x83490B98",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "XMVectorSetX",
+      "symbol": "?XMVectorSetX@@YA?AU__vector4@@U1@M@Z",
+      "rva": "0x83490BC0",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "XMVectorSetY",
+      "symbol": "?XMVectorSetY@@YA?AU__vector4@@U1@M@Z",
+      "rva": "0x83490C18",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "XMVectorSetZ",
+      "symbol": "?XMVectorSetZ@@YA?AU__vector4@@U1@M@Z",
+      "rva": "0x83490C70",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "XMVectorSelect",
+      "symbol": "?XMVectorSelect@@YA?AU__vector4@@U1@00@Z",
+      "rva": "0x83490CC8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "XMVectorGreaterR",
+      "symbol": "?XMVectorGreaterR@@YA?AU__vector4@@PAIU1@1@Z",
+      "rva": "0x83490D10",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "XMVectorGreaterOrEqual",
+      "symbol": "?XMVectorGreaterOrEqual@@YA?AU__vector4@@U1@0@Z",
+      "rva": "0x83490D98",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "XMVectorInBounds",
+      "symbol": "?XMVectorInBounds@@YA?AU__vector4@@U1@0@Z",
+      "rva": "0x83490DD0",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "XMVectorMin",
+      "symbol": "?XMVectorMin@@YA?AU__vector4@@U1@0@Z",
+      "rva": "0x83490E60",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "XMVectorMax",
+      "symbol": "?XMVectorMax@@YA?AU__vector4@@U1@0@Z",
+      "rva": "0x83490E98",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "XMVectorAndCInt",
+      "symbol": "?XMVectorAndCInt@@YA?AU__vector4@@U1@0@Z",
+      "rva": "0x83490ED0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "XMVectorSqrt",
+      "symbol": "?XMVectorSqrt@@YA?AU__vector4@@U1@@Z",
+      "rva": "0x83490F08",
+      "size_bytes": 544,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "XMVectorAbs",
+      "symbol": "?XMVectorAbs@@YA?AU__vector4@@U1@@Z",
+      "rva": "0x83491128",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "XMVector3Greater",
+      "symbol": "?XMVector3Greater@@YAHU__vector4@@0@Z",
+      "rva": "0x834911B0",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "XMVector3GreaterR",
+      "symbol": "?XMVector3GreaterR@@YAIU__vector4@@0@Z",
+      "rva": "0x83491200",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "XMVector3LessOrEqual",
+      "symbol": "?XMVector3LessOrEqual@@YAHU__vector4@@0@Z",
+      "rva": "0x83491290",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "XMVector3InBounds",
+      "symbol": "?XMVector3InBounds@@YAHU__vector4@@0@Z",
+      "rva": "0x834912E0",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "XMVector3InBoundsR",
+      "symbol": "?XMVector3InBoundsR@@YAIU__vector4@@0@Z",
+      "rva": "0x83491330",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "XMVector3Cross",
+      "symbol": "?XMVector3Cross@@YA?AU__vector4@@U1@0@Z",
+      "rva": "0x834913C0",
+      "size_bytes": 272,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "XMVector3LengthSq",
+      "symbol": "?XMVector3LengthSq@@YA?AU__vector4@@U1@@Z",
+      "rva": "0x834914D0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "XMVector3Length",
+      "symbol": "?XMVector3Length@@YA?AU__vector4@@U1@@Z",
+      "rva": "0x83491518",
+      "size_bytes": 528,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "XMVector3Rotate",
+      "symbol": "?XMVector3Rotate@@YA?AU__vector4@@U1@0@Z",
+      "rva": "0x83491728",
+      "size_bytes": 1808,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "XMVector3InverseRotate",
+      "symbol": "?XMVector3InverseRotate@@YA?AU__vector4@@U1@0@Z",
+      "rva": "0x83491E38",
+      "size_bytes": 1808,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "XMVector3TransformNormal",
+      "symbol": "?XMVector3TransformNormal@@YA?AU__vector4@@U1@U_XMMATRIX@@@Z",
+      "rva": "0x83492548",
+      "size_bytes": 312,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "XMVector4NotEqualInt",
+      "symbol": "?XMVector4NotEqualInt@@YAHU__vector4@@0@Z",
+      "rva": "0x83492680",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "XMVector4Greater",
+      "symbol": "?XMVector4Greater@@YAHU__vector4@@0@Z",
+      "rva": "0x834926D8",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "XMVector4GreaterOrEqual",
+      "symbol": "?XMVector4GreaterOrEqual@@YAHU__vector4@@0@Z",
+      "rva": "0x83492728",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "XMVector4Less",
+      "symbol": "?XMVector4Less@@YAHU__vector4@@0@Z",
+      "rva": "0x83492778",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "XMVector4LessOrEqual",
+      "symbol": "?XMVector4LessOrEqual@@YAHU__vector4@@0@Z",
+      "rva": "0x834927C8",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "XMVector4Length",
+      "symbol": "?XMVector4Length@@YA?AU__vector4@@U1@@Z",
+      "rva": "0x83492818",
+      "size_bytes": 528,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "X@YAAAU__vector4",
+      "symbol": "??X@YAAAU__vector4@@AAU0@U0@@Z",
+      "rva": "0x83492A28",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "XMMatrixRotationQuaternion",
+      "symbol": "?XMMatrixRotationQuaternion@@YA?AU_XMMATRIX@@U__vector4@@@Z",
+      "rva": "0x83492A80",
+      "size_bytes": 1216,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "XMQuaternionMultiply",
+      "symbol": "?XMQuaternionMultiply@@YA?AU__vector4@@U1@0@Z",
+      "rva": "0x83492F40",
+      "size_bytes": 872,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "XMQuaternionNormalize",
+      "symbol": "?XMQuaternionNormalize@@YA?AU__vector4@@U1@@Z",
+      "rva": "0x834932A8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "XMVector4Normalize",
+      "symbol": "?XMVector4Normalize@@YA?AU__vector4@@U1@@Z",
+      "rva": "0x834932E8",
+      "size_bytes": 528,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "XMQuaternionConjugate",
+      "symbol": "?XMQuaternionConjugate@@YA?AU__vector4@@U1@@Z",
+      "rva": "0x834934F8",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "XMQuaternionRotationMatrix",
+      "symbol": "?XMQuaternionRotationMatrix@@YA?AU__vector4@@U_XMMATRIX@@@Z",
+      "rva": "0x834935B0",
+      "size_bytes": 3896,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    },
+    {
+      "name": "XMPlaneNormalize",
+      "symbol": "?XMPlaneNormalize@@YA?AU__vector4@@U1@@Z",
+      "rva": "0x834944E8",
+      "size_bytes": 528,
+      "tu_file": "src/source/omaha/math/xboxmath_collision.cpp"
+    }
+  ]
+}

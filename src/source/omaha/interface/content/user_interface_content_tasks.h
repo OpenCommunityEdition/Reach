@@ -83,6 +83,7 @@ class c_ui_content_open_item_task :
 {
 public:
     c_ui_content_open_item_task(s_content_item_platform_handle const * platform_handle, s_static_string<256> const * container_path);
+    void get_opened_item(s_opened_content_item * out_opened_content_item) const;
 
 private:
     c_content_open_items_task::s_input m_input;
@@ -107,6 +108,7 @@ public:
         s_content_item_mini_metadata const * mini_metadata,
         c_static_wchar_string<128> const * display_name,
         unsigned int maximum_size);
+    void get_opened_item(s_opened_content_item * out_opened_content_item) const;
 
 private:
     unsigned char m_create_task_data[0xF98 - sizeof(c_content_create_item_task)];

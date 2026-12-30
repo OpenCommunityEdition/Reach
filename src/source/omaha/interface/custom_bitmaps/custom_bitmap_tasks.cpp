@@ -17,6 +17,8 @@
 #include "core\corelib\cseries\cseries_macros.h"
 #include "omaha\networking\session\network_session_parameter_types.h"
 
+#include "omaha\interface\custom_bitmaps\custom_bitmap_tasks.h"
+
 #undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
 #define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface\\custom_bitmaps\\custom_bitmap_tasks.cpp"
 
@@ -33,142 +35,6 @@ enum
 /* ---------- definitions */
 
 c_custom_bitmap_key fit_bitmap_key(c_jpeg_decompressor & decompressor, c_custom_bitmap_key const & requested_key);
-
-class __declspec(align(16)) c_load_jpeg_from_buffer_async
-{
-public:
-    typedef e_async_pending_bool t_async_result;
-
-    static bool submit(
-        c_load_jpeg_from_buffer_async * other,
-        c_synchronized_int32 * cancel_flag,
-        c_async_task<e_async_pending_bool> * out_task);
-
-    c_load_jpeg_from_buffer_async(
-        void const * buffer,
-        unsigned int buffer_size,
-        c_custom_bitmap_key const & key);
-    ~c_load_jpeg_from_buffer_async(void);
-
-    e_async_pending_bool operator()(c_synchronized_int32 * cancel_flag);
-    c_custom_bitmap_ptr const & get_bitmap(void) const;
-
-private:
-    enum e_state
-    {
-        _state_start = 0,
-        _state_acquire_allocate = 1,
-        _state_run = 2,
-        k_state_count = 3,
-    };
-
-    e_async_pending_bool start(void);
-    void switch_state(e_state state);
-    e_async_pending_bool update_acquire_allocate(void);
-    e_async_pending_bool run(void);
-
-    c_jpeg_buffer_decompression_source m_source;
-    c_user_interface_jpeg_allocator m_allocator;
-    c_jpeg_source_decompressor m_decompressor;
-    c_custom_bitmap_key m_requested_key;
-    c_custom_bitmap_key m_actual_key;
-    e_state m_state;
-    c_jpeg_argb_image m_image;
-    c_custom_bitmap_ptr m_bitmap;
-    long m_allocation_attempts;
-};
-
-class c_load_jpeg_from_blf_chunk_async
-{
-public:
-    class c_decompress_state
-    {
-    public:
-        c_decompress_state(s_file_reference * file_reference);
-        ~c_decompress_state(void);
-
-        e_async_pending_bool update(
-            c_custom_bitmap_key const & requested_key,
-            c_custom_bitmap_ptr * out_bitmap,
-            c_synchronized_int32 * cancel_flag);
-
-    private:
-        enum e_substate
-        {
-            _substate_start = 0,
-            _substate_acquire_allocate = 1,
-            _substate_run = 2,
-            k_substate_count = 3,
-        };
-
-        e_async_pending_bool start(c_custom_bitmap_key const & requested_key);
-        void switch_substate(e_substate substate);
-        e_async_pending_bool update_acquire_allocate(
-            c_custom_bitmap_key const & requested_key,
-            c_custom_bitmap_ptr * out_bitmap);
-        e_async_pending_bool run(c_custom_bitmap_ptr * out_bitmap);
-
-        c_user_interface_jpeg_allocator m_allocator;
-        c_jpeg_file_reference_decompression_source m_source;
-        c_jpeg_source_decompressor m_decompressor;
-        c_custom_bitmap_key m_actual_key;
-        e_substate m_substate;
-        c_jpeg_argb_image m_image;
-        long m_allocation_attempts;
-    };
-
-    static bool submit(
-        c_load_jpeg_from_blf_chunk_async * other,
-        s_file_reference * file_reference,
-        c_synchronized_int32 * cancel_flag,
-        c_async_task<e_async_pending_bool> * out_task);
-
-    e_async_pending_bool operator()(
-        s_file_reference * file_reference,
-        c_synchronized_int32 * cancel_flag);
-
-private:
-    enum e_state
-    {
-        _state_invalid = -1,
-        _state_open = 0,
-        _state_seek = 1,
-        _state_decompress = 2,
-        _state_close_failure = 3,
-        _state_close_success = 4,
-        k_state_count = 5,
-    };
-
-    e_async_pending_bool open(s_file_reference * file_reference);
-    void switch_state(e_state state);
-    void seek(s_file_reference * file_reference, c_synchronized_int32 * cancel_flag);
-    void decompress(c_synchronized_int32 * cancel_flag);
-    e_async_pending_bool close(s_file_reference * file_reference);
-
-    c_saved_game_file_seek_blf_chunk_async::s_parameters m_seek_parameters;
-    unsigned int m_skip_bytes;
-    c_custom_bitmap_key m_requested_key;
-    e_state m_state;
-    e_state m_target_state;
-    c_custom_bitmap_ptr m_bitmap;
-    __declspec(align(16)) union
-    {
-        c_opaque_data<c_saved_game_file_seek_blf_chunk_async, 4, 4> m_seek_state;
-        c_opaque_data<c_decompress_state, 6464, 16> m_decompress_state;
-    };
-};
-
-class c_load_jpeg_from_content_item_blf_chunk_async
-    : public c_load_jpeg_from_blf_chunk_async
-{
-public:
-    c_load_jpeg_from_content_item_blf_chunk_async * initialize(
-        s_content_item_mini_metadata const * mini_metadata,
-        s_opened_content_item * opened_content_item);
-
-private:
-    s_file_reference m_file_reference;
-};
 
 /* ---------- public code */
 

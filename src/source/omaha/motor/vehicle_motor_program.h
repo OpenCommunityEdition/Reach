@@ -13,6 +13,7 @@
 #include "omaha\objects\damage.h"
 #include "omaha\objects\objects.h"
 #include "omaha\physics\havok_utilities.h"
+#include "omaha\physics\havok_vehicle_physics.h"
 #include "omaha\tag_files\tag_groups.h"
 #include "omaha\units\units.h"
 #include "omaha\units\vehicles.h"
@@ -114,29 +115,7 @@ struct s_vehicle_game_globals_layout
     s_tag_block player_information; // 0x1B4
 };
 
-struct s_vehicle_motor_physics_anti_gravity_point_layout
-{
-    unsigned char pad00[0x40];
-    bool is_in_contact;            // 0x40
-    unsigned char pad41[0x64 - 0x41];
-    float antigrav_height_fraction; // 0x64
-};
-
-struct s_friction_vehicle_physics_point_datum
-{
-    unsigned char pad00[0xD4];
-    c_global_material_type material_type; // 0xD4
-    unsigned char padD6[0xD8 - 0xD6];
-    bool on_ground;                       // 0xD8
-    unsigned char padD9[0xDC - 0xD9];
-};
-
-struct s_havok_vehicle_physics_instance
-{
-    unsigned char pad000[0x0C4];
-    s_vehicle_motor_physics_anti_gravity_point_layout anti_gravity_points[16]; // 0x0C4
-    s_friction_vehicle_physics_point_datum friction_points[16];                // 0x744
-};
+typedef s_anti_gravity_vehicle_physics_point_datum s_vehicle_motor_physics_anti_gravity_point_layout;
 
 struct s_vehicle_motor_physics_definition_layout
 {

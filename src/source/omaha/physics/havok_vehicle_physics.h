@@ -4,6 +4,7 @@
 
 /* ---------- headers */
 
+#include "omaha\game\materials.h"
 #include "omaha\math\real_math.h"
 
 /* ---------- constants */
@@ -14,7 +15,15 @@ struct s_havok_vehicle_physics_definition;
 
 struct s_anti_gravity_vehicle_physics_point_datum
 {
+    union
+    {
     unsigned char pad0[0x5C];
+        struct
+        {
+            unsigned char pad00[0x40];
+            bool is_in_contact; // 0x40
+        };
+    };
     float antigrav_fraction;
     float antigrav_error;
     float antigrav_height_fraction;
@@ -22,7 +31,15 @@ struct s_anti_gravity_vehicle_physics_point_datum
 
 struct s_friction_vehicle_physics_point_datum
 {
+    union
+    {
     unsigned char pad0[0xD8];
+        struct
+        {
+            unsigned char pad00[0xD4];
+            c_global_material_type material_type; // 0xD4
+        };
+    };
     bool on_ground;
     unsigned char padD9[3];
 };

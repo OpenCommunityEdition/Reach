@@ -14,7 +14,6 @@
 enum
 {
     MAXIMUM_VERTICES_PER_LEAF_CONNECTION = 512,
-    MAXIMUM_BSP3D_DEPTH = 128,
     k_vertices_per_quadrilateral_count = 4,
 };
 

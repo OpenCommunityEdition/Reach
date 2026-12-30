@@ -68,13 +68,17 @@ def load_verified_context(main_root: Path) -> dict[str, Any]:
     }
 
 
+ALLOWED_TU_EXTRA_FLAGS = frozenset({"/EHsc", "/EHs", "/EHa"})
+
+
 def compile_tu(
     worktree_root: Path,
     ctx: dict[str, Any],
     tu_rel: str,
     obj_out: Path,
+    extra_flags: list[str] | None = None,
 ) -> tuple[bool, list[str], str]:
-    """Compile one TU under locked flags with read-only XDK include from main_root."""
+    """Compile one TU under locked flags (plus strictly whitelisted per-TU EH flags) with read-only XDK include."""
     cfg = ctx["cfg"]
     cl_exe: Path = ctx["cl_exe"]
     xdk_include: Path = ctx["xdk_include"]
@@ -84,6 +88,11 @@ def compile_tu(
         obj_out.unlink()
 
     locked_flags = list(cfg["locked_compile_flags"])
+    if extra_flags:
+        bad = [f for f in extra_flags if f not in ALLOWED_TU_EXTRA_FLAGS]
+        if bad:
+            raise ValueError(f"Disallowed per-TU compile flag(s) for {tu_rel}: {bad}")
+        locked_flags.extend(extra_flags)
     flags_with_xdk = [*locked_flags, f"/I{xdk_include}"]
     tu_win = str(Path(tu_rel))
     cmd = [str(cl_exe), *flags_with_xdk, f"/Fo{obj_out}", tu_win]
@@ -162,6 +171,7 @@ def verify_workspace(
             c_bodies: set[str] = set()
             c_compile_errors: list[str] = []
 
+            tu_extra_flags_map = manifest.get("tu_compile_flags", {})
             for fn in manifest.get("functions", []):
                 tu_rel = Path(fn["tu_file"]).as_posix()
                 unit_key = tu_rel[4:] if tu_rel.startswith("src/") else tu_rel
@@ -172,7 +182,10 @@ def verify_workspace(
                 if tu_rel not in compiled_objs:
                     obj_name = tu_rel.replace("/", "__").replace(".cpp", ".obj").replace(".c", ".obj")
                     obj_out = obj_cache_dir / obj_name
-                    ok, flags_used, diag = compile_tu(worktree_root, ctx, tu_rel, obj_out)
+                    ok, flags_used, diag = compile_tu(
+                        worktree_root, ctx, tu_rel, obj_out,
+                        extra_flags=tu_extra_flags_map.get(tu_rel),
+                    )
                     compiled_objs[tu_rel] = (ok, flags_used, diag, obj_out)
 
                 ok, flags_used, diag, obj_out = compiled_objs[tu_rel]

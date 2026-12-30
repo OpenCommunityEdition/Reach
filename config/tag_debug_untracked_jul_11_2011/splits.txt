@@ -2879,7 +2879,7 @@ source/omaha/objects/lights.cpp:
 	.text       start:0x84F23A98 end:0x84F23ED8 rename:.text$yc
 	.text       start:0x8517E1F0 end:0x8517E240 rename:.text$yd
 	.data       start:0x8523F828 end:0x8523F948
-	.data       start:0x8594D1B8 end:0x8594D394 rename:.bss
+	.data       start:0x8594D1B8 end:0x8594D358 rename:.bss
 	.tls        start:0x86DC509C end:0x86DC50A4 rename:.tls$
 
 source/omaha/objects/emblems.cpp:
@@ -2897,7 +2897,7 @@ source/omaha/objects/object_early_movers.cpp:
 	.text       start:0x82B7E038 end:0x82B827F8
 	.text       start:0x84F241F0 end:0x84F244C0 rename:.text$yc
 	.text       start:0x8517E240 end:0x8517E268 rename:.text$yd
-	.data       start:0x8594D394 end:0x8594D3A0 rename:.bss
+	.data       start:0x8594D358 end:0x8594D3A0 rename:.bss
 	.tls        start:0x86DC50A4 end:0x86DC50A8 rename:.tls$
 
 source/omaha/items/airstrike.cpp:
@@ -22386,7 +22386,7 @@ source/omaha/render/render_water_definitions.cpp:
 	.pdata      start:0x8262B1B0 end:0x8262B1C0
 	.text       start:0x85106F10 end:0x85106F88 rename:.text$yc
 	.data       start:0x85397BC0 end:0x85397E08
-	.data       start:0x86DA056C end:0x86DA05B0 rename:.bss
+	.data       start:0x86DA056C end:0x86DA05AC rename:.bss
 
 source/omaha/render/views/hud_camera_view.cpp:
 	.rdata      start:0x824FDC70 end:0x824FDD8C
@@ -22396,7 +22396,7 @@ source/omaha/render/views/hud_camera_view.cpp:
 	.text       start:0x84C0A590 end:0x84C0EE90
 	.text       start:0x85106F88 end:0x85106FC0 rename:.text$yc
 	.text       start:0x851835B8 end:0x851835E0 rename:.text$yd
-	.data       start:0x86DA05B0 end:0x86DA064C rename:.bss
+	.data       start:0x86DA05AC end:0x86DA064C rename:.bss
 	.tls        start:0x86DC5620 end:0x86DC5624 rename:.tls$
 
 source/omaha/simulation/game_interface/simulation_game_interpolation_definitions.cpp:

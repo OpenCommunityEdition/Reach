@@ -216,13 +216,39 @@ def read_coff_weak_aliases(data: bytes) -> dict[int, int]:
     return weak_aliases
 
 
+_XDK_SYS_INCLUDE_RE = re.compile(
+    r"^[a-z]:\\(?:[^\\]+\\)*?(?:xdk\\(?:\d+\\)?|vc\\)include\\([a-z0-9_.\-\\]+)$",
+    re.IGNORECASE,
+)
+
+
+def _xdk_system_include_rel(raw: bytes) -> str | None:
+    """Return canonical lowercase relative path iff raw is a NUL-terminated XDK/VC system header path."""
+    nul = raw.find(b"\x00")
+    if nul <= 0:
+        return None
+    try:
+        text = raw[:nul].decode("ascii")
+    except UnicodeDecodeError:
+        return None
+    if not text.endswith((".h", ".hpp", ".inl", ".inc")):
+        return None
+    m = _XDK_SYS_INCLUDE_RE.match(text)
+    if not m:
+        return None
+    rel = m.group(1).lower()
+    if ".." in rel.split("\\"):
+        return None
+    return rel
+
+
 def _validate_dead_interior_branches(
     buf: bytes,
     start: int,
     seen: set[int],
     reloc_kinds_by_off: dict[int, set[int]],
 ) -> bool:
-    """Allow strictly interior unrelocated unconditional `b` words emitted by /Od after an unconditional `b`."""
+    """Allow strictly interior unreachable unrelocated /Od dead blocks right after an unconditional `b`."""
     max_seen = max(seen)
     missing = {off for off in range(start, max_seen + 4, 4) if off not in seen}
     if not missing:
@@ -236,28 +262,84 @@ def _validate_dead_interior_branches(
             return False, 0
         return True, off + signed(w & 0x03FFFFFC, 26)
 
-    for off in sorted(missing):
-        if not (start < off < max_seen):
+    def _is_dead_leaf_safe_word(off: int) -> bool:
+        if reloc_kinds_by_off.get(off):
             return False
-        prev_off = off - 4
-        if prev_off not in seen and prev_off not in missing:
+        w = struct.unpack_from(">I", buf, off)[0]
+        if w == 0 or w == 0x60000000 or w == 0x4E800020 or w == 0x4E800420 or w == 0x4E800421:
+            return False
+        op = w >> 26
+        if op in (16, 18):
+            return False
+        if op == 31:
+            xop = (w >> 1) & 0x3FF
+            return xop in (
+                444, 28, 60, 124, 316, 412, 476,
+                26, 24, 27, 536, 539, 792, 794, 824, 826, 827, 922, 954, 986,
+                266, 40, 104, 10, 8, 136, 138, 200, 202, 235, 75, 491, 459, 457,
+                0, 32, 371, 339, 467, 19, 144,
+                23, 87, 151, 215, 279, 343, 407, 534, 535, 599, 662, 663, 727, 790, 918,
+                21, 149,
+            )
+        if op == 19:
+            xop = (w >> 1) & 0x3FF
+            return xop in (33, 129, 150, 193, 225, 257, 289, 417, 449)
+        return op in LEAF_SAFE_PRIMARY
+
+    # Group contiguous missing runs and verify each run starts right after an unconditional `b`
+    # and contains either (a) pure unrelocated `b` chain back into `seen`, or
+    # (b) constant-folded /Od dead ALU/load/store words falling directly into `seen` (max 16 words).
+    sorted_missing = sorted(missing)
+    i = 0
+    while i < len(sorted_missing):
+        run_start = sorted_missing[i]
+        run_end = run_start
+        while i + 1 < len(sorted_missing) and sorted_missing[i + 1] == run_end + 4:
+            i += 1
+            run_end = sorted_missing[i]
+        i += 1
+
+        if not (start < run_start and run_end < max_seen):
+            return False
+        prev_off = run_start - 4
+        if prev_off not in seen:
             return False
         prev_is_b, _ = _is_unreloc_rel_b(prev_off)
         if not prev_is_b:
             return False
-        is_b, target = _is_unreloc_rel_b(off)
-        if not is_b:
+
+        run_offs = list(range(run_start, run_end + 4, 4))
+        all_valid_b = True
+        for off in run_offs:
+            is_b, target = _is_unreloc_rel_b(off)
+            if not is_b:
+                all_valid_b = False
+                break
+            cur = target
+            visited_dead: set[int] = {off}
+            while cur not in seen:
+                if cur not in missing or cur in visited_dead:
+                    all_valid_b = False
+                    break
+                visited_dead.add(cur)
+                cur_is_b, cur_target = _is_unreloc_rel_b(cur)
+                if not cur_is_b:
+                    all_valid_b = False
+                    break
+                cur = cur_target
+            if not all_valid_b:
+                break
+        if all_valid_b:
+            continue
+
+        # Fallback: constant-folded /Od dead interior straight-line block (2..16 pure leaf-safe words, >=1 store).
+        if not (2 <= len(run_offs) <= 16) or (run_end + 4) not in seen:
             return False
-        cur = target
-        visited_dead: set[int] = {off}
-        while cur not in seen:
-            if cur not in missing or cur in visited_dead:
-                return False
-            visited_dead.add(cur)
-            cur_is_b, cur_target = _is_unreloc_rel_b(cur)
-            if not cur_is_b:
-                return False
-            cur = cur_target
+        if not all(_is_dead_leaf_safe_word(off) for off in run_offs):
+            return False
+        ops_in_run = {(struct.unpack_from(">I", buf, off)[0] >> 26) for off in run_offs}
+        if not (ops_in_run & {36, 38, 44}):  # stw / stb / sth
+            return False
     return True
 
 
@@ -363,6 +445,83 @@ def _try_extract_inline_switch_table(
     return tbl_off, entry_count, case_offs
 
 
+def _try_extract_coff_inline_switch_table(
+    buf: bytes,
+    start: int,
+    stop: int,
+    bctr_off: int,
+    sec_idx: int,
+    reloc_refs_by_off: dict[int, list[tuple[int, str, int, int]]],
+) -> tuple[int, int, list[int]] | None:
+    """Match an inline COFF /Od leaf `cmplwi; bgt; lis(REFHI $LN*); addi(REFLO $LN*); lwzx; mtctr; bctr` table."""
+    if bctr_off - start < 24:
+        return None
+    mtctr_w = struct.unpack_from(">I", buf, bctr_off - 4)[0]
+    if (mtctr_w & 0xFC1FFFFF) != 0x7C0903A6:
+        return None
+    r_ctr = (mtctr_w >> 21) & 0x1F
+    lwzx_w = struct.unpack_from(">I", buf, bctr_off - 8)[0]
+    if (lwzx_w >> 26) != 31 or ((lwzx_w >> 1) & 0x3FF) != 23:
+        return None
+    if ((lwzx_w >> 21) & 0x1F) != r_ctr:
+        return None
+    r_tbl = (lwzx_w >> 16) & 0x1F
+
+    win_lo = max(start, bctr_off - 32)
+    hi_sym: tuple[str, int] | None = None
+    lo_sym: tuple[str, int] | None = None
+    for probe in range(bctr_off - 12, win_lo - 4, -4):
+        w = struct.unpack_from(">I", buf, probe)[0]
+        op = w >> 26
+        rd = (w >> 21) & 0x1F
+        ra = (w >> 16) & 0x1F
+        refs = reloc_refs_by_off.get(probe, [])
+        if lo_sym is None and op == 14 and rd == r_tbl and ra == r_tbl:
+            for rk, rnm, rval, rsec in refs:
+                if rk == REL_REFLO and rsec == sec_idx and rnm.startswith("$LN"):
+                    lo_sym = (rnm, rval)
+                    break
+        elif hi_sym is None and op == 15 and rd == r_tbl and ra == 0:
+            for rk, rnm, rval, rsec in refs:
+                if rk == REL_REFHI and rsec == sec_idx and rnm.startswith("$LN"):
+                    hi_sym = (rnm, rval)
+                    break
+    if hi_sym is None or lo_sym is None or hi_sym != lo_sym:
+        return None
+
+    entry_count = None
+    for probe in range(bctr_off - 16, max(start, bctr_off - 40) - 4, -4):
+        w = struct.unpack_from(">I", buf, probe)[0]
+        if (w >> 26) == 10 and probe + 4 < bctr_off:
+            w_br = struct.unpack_from(">I", buf, probe + 4)[0]
+            if (w_br >> 26) == 16 and (w_br & 3) == 0:
+                entry_count = (w & 0xFFFF) + 1
+                break
+    if entry_count is None or entry_count <= 0 or entry_count > 512:
+        return None
+
+    tbl_off = hi_sym[1]
+    tbl_end = tbl_off + entry_count * 4
+    if not (bctr_off + 4 <= tbl_off and tbl_end <= stop and tbl_off % 4 == 0):
+        return None
+
+    case_offs: list[int] = []
+    for i in range(entry_count):
+        eoff = tbl_off + i * 4
+        addend = struct.unpack_from(">I", buf, eoff)[0]
+        a32 = [x for x in reloc_refs_by_off.get(eoff, []) if x[0] == REL_ADDR32]
+        if len(a32) != 1:
+            return None
+        _, rnm, rval, rsec = a32[0]
+        if rsec != sec_idx or not rnm.startswith("$LN"):
+            return None
+        target_off = (rval + signed(addend, 32)) & MASK_ADDRESS
+        if not (tbl_end <= target_off <= stop - 4 and target_off % 4 == 0):
+            return None
+        case_offs.append(target_off)
+    return tbl_off, entry_count, case_offs
+
+
 def bounded_leaf_extent(
     buf: bytes,
     start: int,
@@ -370,6 +529,8 @@ def bounded_leaf_extent(
     reloc_kinds_by_off: dict[int, set[int]] | None = None,
     *,
     base_va: int | None = None,
+    sec_idx: int | None = None,
+    reloc_refs_by_off: dict[int, list[tuple[int, str, int, int]]] | None = None,
 ) -> int | None:
     """Compute exact byte extent of a PPC leaf function (up to blr, excluding padding)."""
     if start % 4 != 0 or stop <= start:
@@ -395,8 +556,14 @@ def bounded_leaf_extent(
         if word == 0x4E800020 or word == 0x4E800420:  # blr or bctr (vcall tail thunk / validated switch; rejects bctrl=0x4E800421)
             if kinds:
                 return None
-            if word == 0x4E800420 and base_va is not None and not reloc_kinds_by_off:
-                sw = _try_extract_inline_switch_table(buf, start, stop, off, base_va)
+            if word == 0x4E800420:
+                sw = None
+                if base_va is not None and not reloc_kinds_by_off:
+                    sw = _try_extract_inline_switch_table(buf, start, stop, off, base_va)
+                elif base_va is None and sec_idx is not None and reloc_refs_by_off:
+                    sw = _try_extract_coff_inline_switch_table(
+                        buf, start, stop, off, sec_idx, reloc_refs_by_off
+                    )
                 if sw is not None:
                     tbl_off, entry_count, case_offs = sw
                     for i in range(entry_count):
@@ -499,10 +666,16 @@ def extract_coff_function(coff_bytes: bytes, symbol: str) -> COFFFunction:
             default=len(sec.data),
         )
         rel_kinds: dict[int, set[int]] = defaultdict(set)
-        for roff, _, rkind in sec.relocations:
+        rel_refs: dict[int, list[tuple[int, str, int, int]]] = defaultdict(list)
+        for roff, rsym, rkind in sec.relocations:
             if start <= roff < stop:
                 rel_kinds[roff].add(rkind)
-        extent = bounded_leaf_extent(sec.data, start, stop, rel_kinds)
+                if rkind in (REL_REFHI, REL_REFLO, REL_ADDR32) and rsym in symbols:
+                    rnm, rval, rsec, _ = symbols[rsym]
+                    rel_refs[roff].append((rkind, rnm, rval, rsec))
+        extent = bounded_leaf_extent(
+            sec.data, start, stop, rel_kinds, sec_idx=sec_idx, reloc_refs_by_off=rel_refs
+        )
         evidence = "COFF bounded leaf CFG"
         if not extent and _is_mi_adjustor_thunk(sec.data, start, stop, rel_kinds):
             extent = 8
@@ -901,6 +1074,15 @@ def _verify_local_coff_payload(
     if not slice_relocs:
         if pe_payload == rem[:check_len]:
             return True, f"local {lsec.name} payload verified ({check_len}B @ {pe_eff:#x})"
+        # Narrow XDK/VC system-header __FILE__ path normalization (never loosens game .cpp/.h paths).
+        if lsec.name == ".rdata" or lsec.name.startswith(".rdata$"):
+            cand_rel = _xdk_system_include_rel(rem)
+            if cand_rel is not None and pe.find_section_for_va(pe_eff) == ".rdata":
+                rd_base, rd_vsize, _, _ = pe.sections[".rdata"]
+                rd_end = min(rd_base + rd_vsize, pe_eff + 512)
+                pe_tail, pe_zf = pe.read_span(".rdata", pe_eff, rd_end)
+                if not pe_zf and _xdk_system_include_rel(pe_tail) == cand_rel:
+                    return True, f"local XDK system header __FILE__ verified ({cand_rel} @ {pe_eff:#x})"
         return False, f"local {lsec.name} payload MISMATCH @ {pe_eff:#x} (cand={rem[:min(check_len,16)].hex()} pe={pe_payload[:min(check_len,16)].hex()})"
 
     # Verify relocated words and byte-exact non-relocated bytes inside .data/.rdata object
@@ -1375,7 +1557,7 @@ def verify_function(
                 reloc_issues.append(f"+{off:#x}: SECRELLO '{target_name}' opcode/register mismatch {cw:#010x} vs {pw:#010x}")
                 handled.add(off)
                 continue
-            tls_base, tls_vsize, _, _ = pe.sections[".tls"]
+            tls_base, tls_vsize, tls_raw_size, _ = pe.sections[".tls"]
             cand_tls_addend = signed(cw & MASK_IMMEDIATE, 16)
             pe_tls_off = signed(pw & MASK_IMMEDIATE, 16)
             tls_ok = any(
@@ -1383,6 +1565,18 @@ def verify_function(
                 and ((tv - tls_base + cand_tls_addend) & MASK_ADDRESS) == pe_tls_off
                 for tv in tmap
             )
+            if not tls_ok and not tmap and sym_def is not None and sym_def[1] > 0:
+                sval, ssec, _ = sym_def
+                tsec = cand.sections[ssec - 1]
+                if (tsec.name == ".tls" or tsec.name.startswith(".tls$")) and 0 <= pe_tls_off < tls_vsize:
+                    toff = sval + cand_tls_addend
+                    if 0 <= toff <= len(tsec.data):
+                        t_bytes = tsec.data[toff : toff + 4]
+                        if pe_tls_off + len(t_bytes) <= tls_raw_size:
+                            pe_tbytes, pe_tzf = pe.read_span(".tls", tls_base + pe_tls_off, tls_base + pe_tls_off + len(t_bytes))
+                            tls_ok = (not pe_tzf) and (pe_tbytes == t_bytes)
+                        else:
+                            tls_ok = all(b == 0 for b in t_bytes)
             if tls_ok:
                 resolved_cand[wi] = pw
                 masks[wi] = MASK_IMMEDIATE

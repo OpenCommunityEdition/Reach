@@ -713,6 +713,7 @@ private:
     c_flags<e_content_open_close_async_configuration_flag, unsigned char, k_content_open_close_async_configuration_flag_count> m_flags;
 public:
     t_inner_task & get_inner_function(void) { return m_inner_task; }
+    t_inner_task const & get_inner_function(void) const { return m_inner_task; }
 protected:
     t_inner_task m_inner_task;
     e_state m_state;
@@ -1927,5 +1928,17 @@ protected:
         c_opaque_data<c_async_task<void>, 12, 4> m_find_files_end_task;
     };
 };
+
+inline c_saved_game_file_seek_blf_chunk_async::s_parameters::s_parameters(
+    long in_chunk_type,
+    short in_major_version,
+    short in_minor_version,
+    e_target in_target) :
+    chunk_type(in_chunk_type),
+    major_version(in_major_version),
+    minor_version(in_minor_version),
+    chunk_handling(in_target)
+{
+}
 
 #endif // __SAVED_GAME_FILE_TASKS_H__

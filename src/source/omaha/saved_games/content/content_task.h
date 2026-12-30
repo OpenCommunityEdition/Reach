@@ -12,6 +12,14 @@
 
 enum e_content_task_type
 {
+    _content_task_enumerate = 0,
+    _content_task_enumerate_cross_title = 1,
+    _content_task_open = 2,
+    _content_task_open_cross_title = 3,
+    _content_task_flush = 4,
+    _content_task_close = 5,
+    _content_task_create = 6,
+    _content_task_delete = 7,
     _content_task_rename = 8,
 };
 

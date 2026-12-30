@@ -28,6 +28,9 @@ enum e_object_definition_flags
 {
     _object_early_mover_bit = 6,
     _object_early_mover_localized_physics_bit = 7,
+    _object_definition_flag_bit_1 = 1,
+    _object_definition_flag_bit_12 = 12,
+    _object_definition_flag_bit_13 = 13,
     k_object_definition_flag_count = 19,
 };
 

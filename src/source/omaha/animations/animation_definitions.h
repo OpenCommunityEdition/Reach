@@ -44,15 +44,36 @@ struct s_animation_node_mask
 struct s_animation_inheritance
 {
     s_tag_reference inherited_graph;
+    union
+    {
     s_tag_block node_map;
+        s_tag_block node_remap;
+    };
+    union
+    {
     s_tag_block node_map_flags;
+        s_tag_block node_remap_flags;
+    };
     long inheritance_flags;
+};
+
+enum e_object_space_node_flags
+{
+    _object_space_node_flag_0 = 0,
+    _object_space_node_flag_1,
+    _object_space_node_flag_2,
+    _object_space_node_flag_3,
+    k_object_space_node_flag_count,
 };
 
 struct s_object_space_node_data
 {
     short node_index;
+    union
+    {
     unsigned short component_flags;
+        c_flags_no_init<e_object_space_node_flags, unsigned short, 4> flags;
+    };
     c_quantized_orientation orientation;
 };
 

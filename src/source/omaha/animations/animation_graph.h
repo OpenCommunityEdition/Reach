@@ -122,7 +122,10 @@ public:
     s_animation_graph_node * get_node(long node_index) const;
     s_additional_node_data const * get_additional_node_data(long node_index) const;
     bool get_animation_data(c_animation_id animation_id, c_animation_data * animation_data) const;
+    c_model_animation const * get_animation(c_animation_id animation_id) const;
     bool animation_contains_data(c_animation_id animation_id, e_internal_data_type data_type) const;
+    s_animation_inheritance const * get_node_remap_data_for_animation(long graph_index, c_animation_id animation_id) const;
+    bool uses_data_driven_mixing_board(void) const;
     animation_aiming_screen_bounds const * get_blend_screen_bounds(c_animation_id animation_id) const;
     s_animation_inheritance const * get_node_remap_data_for_graph(long graph_index) const;
     s_tag_block const & get_node_masks(void) const

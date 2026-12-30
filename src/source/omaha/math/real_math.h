@@ -622,6 +622,10 @@ extern bool valid_real_vector2d(vector2d const * v);
 extern bool valid_real_euler_angles3d(euler_angles3d const * angles);
 
 extern plane3d * plane3d_negate(plane3d const * plane, plane3d * result);
+extern plane3d * plane3d_from_points(plane3d * plane, real_point3d const * a, real_point3d const * b, real_point3d const * c);
+extern void barycentric_coordinates2d(real_point2d const * point, real_point2d const * a, real_point2d const * b, real_point2d const * c, real * out_u, real * out_v, real * out_w);
+extern void barycentric_coordinates3d(real_point3d const * point, real_point3d const * a, real_point3d const * b, real_point3d const * c, real * out_u, real * out_v, real * out_w);
+extern void closest_point_on_line3d(real_point3d const * point, real_point3d const * line_point, vector3d const * line_vector, real_point3d * closest_point, real * out_t);
 extern bool valid_real_vector3d_right_handed_axes3(vector3d const * forward, vector3d const * left, vector3d const * up);
 extern real_rectangle3d * real_rectangle3d_enclose_points(real_rectangle3d * bounds, long count, real_point3d const * const points);
 extern bool real_rectangle2d_compute_intersection(real_rectangle2d const * a, real_rectangle2d const * b, real_rectangle2d * result);

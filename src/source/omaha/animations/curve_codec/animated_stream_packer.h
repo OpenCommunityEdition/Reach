@@ -22,6 +22,7 @@ class t_packed_animation_stream_header
 {
 public:
     static bool byte_swap(unsigned char * data, bool swapping_to_native_endian_format);
+    static bool interpolate_sample(unsigned char const * data, long frame_index, t_type * out_value);
 };
 
 typedef t_packed_animation_stream_header<real32_quaternion, s_packed_quaternion, s_packed_quaternion_range, 4, 'R'> t_packed_rotation_stream_header;

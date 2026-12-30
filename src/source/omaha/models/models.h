@@ -39,6 +39,11 @@ struct s_model_definition
             unsigned char pad15C[0x04];
             long default_dialogue_sound_effect_id;   // 0x160
         };
+        struct
+        {
+            unsigned char pad138_to_15C[0x15C - 0x138];
+            unsigned long flags;                     // 0x15C
+        };
     };
     c_big_flags_typed_no_init<long, 256> active_nodes; // 0x164 (356)
     unsigned char pad184[0x1C8 - 0x184];

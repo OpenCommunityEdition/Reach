@@ -40,7 +40,15 @@ struct s_data_array;
 
 struct object_render_state
 {
+    union
+    {
     unsigned char pad0[0x118];
+        struct
+        {
+            unsigned char unknown_00[5];
+            unsigned char suppress_probe_sampling;
+        };
+    };
     s_shader_extern_info render_info;   // 0x118 (280)
 };
 

@@ -47,8 +47,10 @@ struct _XCONTENT_DATA;
 struct s_content_item_platform_handle
 {
     bool operator==(s_content_item_platform_handle const & other) const;
+    bool operator!=(s_content_item_platform_handle const & other) const { return !(*this == other); }
     s_content_item_platform_handle(void);
     bool is_valid(void) const;
+    void get_title(c_static_wchar_string<128> * const out_title) const;
 
     __declspec(align(4)) c_opaque_data<_XCONTENT_DATA, 308, 4> content_data;
 };
@@ -242,6 +244,14 @@ public:
 };
 
 /* ---------- prototypes */
+
+extern void content_initialize(void);
+extern void content_dispose(void);
+extern void content_update(void);
+extern bool content_item_is_still_valid(s_content_item_platform_handle const * platform_handle);
+extern long content_get_open_item_count(void);
+extern void content_log_open_items(void);
+extern void content_build_directory_reference(s_opened_content_item const * const opened_content_item, s_file_reference * out_file_reference);
 
 extern void content_build_filename(
     s_content_item_platform_handle const * platform_handle,

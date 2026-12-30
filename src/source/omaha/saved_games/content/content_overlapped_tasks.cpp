@@ -198,7 +198,7 @@ void c_content_single_item_overlapped_task::complete(void)
 void c_content_single_item_overlapped_task::post_complete(e_overlapped_task_state task_state)
 {
     c_overlapped_task::post_complete(task_state);
-    m_callback->on_content_overlapped_task_complete(m_succeeded, m_callback_user_data);
+    m_callback->complete(m_succeeded, m_callback_user_data);
 }
 
 unsigned long c_content_single_item_overlapped_task::start_content_create(void * platform_handle)
@@ -684,7 +684,7 @@ void c_content_enumerate_overlapped_task::complete(void)
 void c_content_enumerate_overlapped_task::post_complete(e_overlapped_task_state task_state)
 {
     c_overlapped_task::post_complete(task_state);
-    m_callback->on_content_overlapped_task_complete(m_succeeded, m_callback_user_data);
+    m_callback->complete(m_succeeded, m_callback_user_data);
 }
 
 bool c_content_enumerate_overlapped_task::is_result_successful(
@@ -940,7 +940,7 @@ void c_content_enumerate_cross_title_overlapped_task::complete(void)
 void c_content_enumerate_cross_title_overlapped_task::post_complete(e_overlapped_task_state task_state)
 {
     c_overlapped_task::post_complete(task_state);
-    m_callback->on_content_overlapped_task_complete(m_succeeded, m_callback_user_data);
+    m_callback->complete(m_succeeded, m_callback_user_data);
 }
 
 bool c_content_enumerate_cross_title_overlapped_task::is_result_successful(

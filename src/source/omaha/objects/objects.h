@@ -271,7 +271,16 @@ struct s_object_data
     object_header_block_reference animation;
     object_header_block_reference multiplayer; // 0x194
     object_header_block_reference simulation_interpolation;
+    union
+    {
     unsigned char pad19C[0x10];
+        struct
+        {
+            unsigned char unknown_19C[4];
+            long air_probe_index;
+            long stock_probe_index;
+        };
+    };
 };
 
 struct s_mover_datum_layout

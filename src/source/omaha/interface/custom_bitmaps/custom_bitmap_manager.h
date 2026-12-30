@@ -179,6 +179,7 @@ public:
     ~c_custom_bitmap_ptr(void);
     c_custom_bitmap_ptr & operator=(c_custom_bitmap_ptr const & other);
     c_custom_bitmap * get(void) const;
+    bool is_valid(void) const;
     void reset(void);
     void swap(c_custom_bitmap_ptr & other);
     c_custom_bitmap * operator->(void) const;
@@ -265,6 +266,58 @@ inline bool c_custom_bitmap::is_ready(void) const
 inline void c_custom_bitmap::set_ready(bool ready)
 {
     m_ready.set(ready ? 1 : 0);
+}
+
+
+inline c_custom_bitmap_size const & c_custom_bitmap_key::get_size(void) const
+{
+    return m_size;
+}
+
+inline c_custom_bitmap_ptr::c_custom_bitmap_ptr(void) :
+    m_custom_bitmap(0)
+{
+}
+
+inline c_custom_bitmap_ptr::c_custom_bitmap_ptr(c_custom_bitmap_ptr const & other) :
+    m_custom_bitmap(other.m_custom_bitmap)
+{
+    acquire();
+}
+
+inline c_custom_bitmap_ptr::c_custom_bitmap_ptr(c_custom_bitmap * custom_bitmap) :
+    m_custom_bitmap(custom_bitmap)
+{
+}
+
+inline c_custom_bitmap_ptr::~c_custom_bitmap_ptr(void)
+{
+    release();
+}
+
+inline c_custom_bitmap * c_custom_bitmap_ptr::get(void) const
+{
+    return m_custom_bitmap;
+}
+
+inline bool c_custom_bitmap_ptr::is_valid(void) const
+{
+    return m_custom_bitmap != 0;
+}
+
+inline c_custom_bitmap * c_custom_bitmap_ptr::operator->(void) const
+{
+    return get();
+}
+
+inline c_custom_bitmap_ptr::operator t_unspecified_bool(void) const
+{
+    return is_valid() ? &c_custom_bitmap_ptr::m_custom_bitmap : 0;
+}
+
+inline c_custom_bitmap * custom_bitmap_acquire(c_custom_bitmap_key const & key)
+{
+    return custom_bitmap_acquire(key, key.get_size());
 }
 
 #endif // __CUSTOM_BITMAP_MANAGER_H__

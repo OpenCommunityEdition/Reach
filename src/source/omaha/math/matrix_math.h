@@ -56,6 +56,7 @@ extern void quaternions_interpolate_long_and_normalize(
     real32_quaternion const * q2,
     float alpha,
     real32_quaternion * output);
+extern void orientations_interpolate(real_orientation const * a, real_orientation const * b, real t, real_orientation * result);
 extern void orientation_inverse(
     real_orientation const * input,
     real_orientation * output);

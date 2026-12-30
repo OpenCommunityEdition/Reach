@@ -24,6 +24,11 @@ class c_content_item_file_details_pipe :
 public:
     c_content_item_file_details_pipe(void);
 
+    s_content_item_platform_handle const & get_platform_handle(void) const
+    {
+        return m_platform_handle;
+    }
+
     void set_platform_handle(s_content_item_platform_handle const & platform_handle)
     {
         m_platform_handle = platform_handle;
@@ -132,6 +137,26 @@ public:
 /* ---------- globals */
 
 /* ---------- public code */
+
+inline bool cui_property_value_get(
+    s_cui_property_value const * property_value,
+    c_content_item_file_details_pipe_component ** out_content_item_file_details_pipe_component)
+{
+    assert_tag_debug_untracked_jul_11_2011(145, property_value);
+    assert_tag_debug_untracked_jul_11_2011(146, property_value->type == _cui_property_type_component_ptr);
+    assert_tag_debug_untracked_jul_11_2011(147, out_content_item_file_details_pipe_component);
+    *out_content_item_file_details_pipe_component = cui_dynamic_cast<c_content_item_file_details_pipe_component *>(property_value->component_ptr_value);
+    return true;
+}
+
+inline void cui_property_value_set(
+    s_cui_property_value * property_value,
+    c_content_item_file_details_pipe_component * value)
+{
+    assert_tag_debug_untracked_jul_11_2011(158, property_value);
+    property_value->type = _cui_property_type_component_ptr;
+    property_value->component_ptr_value = value;
+}
 
 #pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
 

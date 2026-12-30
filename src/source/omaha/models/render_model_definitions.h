@@ -144,6 +144,11 @@ struct render_model_definition
             vector3d sun_direction;
             real_linear_rgb_color sun_color;
         };
+        struct
+        {
+            unsigned char unknown_100_to_224[0x224 - 0x100];
+            rgb_color sun_color_rgb;
+        };
     };
     s_tag_block default_node_orientations;
 };

@@ -198,6 +198,9 @@ public:
     c_animation_frame_info_type get_frame_info_type(void) const;
     char get_blend_screen_index(void) const;
     short get_frame_count(void) const;
+    short get_loop_frame_index(void) const;
+    unsigned char get_node_count(void) const;
+    c_animation_compression_setting get_current_compression_setting(void) const;
     real get_total_angular_offset(void) const;
     void set_desired_compression_setting(c_animation_compression_setting compression_setting);
     real get_frame_position_from_blend_marker_and_fraction(long marker_index, real fraction) const;

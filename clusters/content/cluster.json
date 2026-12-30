@@ -1,0 +1,1675 @@
+{
+  "cluster": "content",
+  "description": "source/omaha/saved_games/content/content.cpp (237 functions, 35,380B .text)",
+  "tus": [
+    "src/source/omaha/saved_games/content/content.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/saved_games/content/content.h",
+    "src/source/omaha/saved_games/content/content_callbacks.h",
+    "src/source/omaha/saved_games/content/content_internal.h",
+    "src/source/omaha/saved_games/content/content_overlapped_tasks.h",
+    "src/source/omaha/saved_games/content/content_task.h"
+  ],
+  "functions": [
+    {
+      "name": "content_initialize",
+      "symbol": "?content_initialize@@YAXXZ",
+      "rva": "0x83194000",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "content_dispose",
+      "symbol": "?content_dispose@@YAXXZ",
+      "rva": "0x831940A0",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "content_update",
+      "symbol": "?content_update@@YAXXZ",
+      "rva": "0x831940F8",
+      "size_bytes": 1960,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "content_get_controller_state",
+      "symbol": "?content_get_controller_state@@YA?AW4e_content_controller_state@@W4e_controller_index@@@Z",
+      "rva": "0x831948A0",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "content_submit_task",
+      "symbol": "?content_submit_task@@YA_NW4e_controller_index@@QAVc_content_task@@@Z",
+      "rva": "0x83194930",
+      "size_bytes": 1368,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "content_continue_enumerating_items",
+      "symbol": "?content_continue_enumerating_items@@YA_NW4e_controller_index@@QAVc_content_enumerate_items_task@@@Z",
+      "rva": "0x83194E88",
+      "size_bytes": 336,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "content_continue_enumerating_items",
+      "symbol": "?content_continue_enumerating_items@@YA_NW4e_controller_index@@QAVc_content_enumerate_cross_title_items_task@@@Z",
+      "rva": "0x83194FD8",
+      "size_bytes": 236,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "content_close_item",
+      "symbol": "?content_close_item@@YA_NQBUs_content_item_platform_handle@@@Z",
+      "rva": "0x831950C8",
+      "size_bytes": 472,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "content_item_is_open",
+      "symbol": "?content_item_is_open@@YA_NPBUs_content_item_platform_handle@@@Z",
+      "rva": "0x831952A0",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "content_item_is_still_valid",
+      "symbol": "?content_item_is_still_valid@@YA_NPBUs_content_item_platform_handle@@@Z",
+      "rva": "0x831952E0",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "content_get_open_item_count",
+      "symbol": "?content_get_open_item_count@@YAJXZ",
+      "rva": "0x83195378",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "content_log_open_items",
+      "symbol": "?content_log_open_items@@YAXXZ",
+      "rva": "0x831953C0",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "content_build_directory_reference",
+      "symbol": "?content_build_directory_reference@@YAXQBUs_opened_content_item@@PAUs_file_reference@@@Z",
+      "rva": "0x831954A8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "content_build_filename",
+      "symbol": "?content_build_filename@@YAXPBUs_content_item_platform_handle@@QBV?$s_static_string@$0BAA@@@PAV2@@Z",
+      "rva": "0x831954F0",
+      "size_bytes": 312,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "content_build_file_reference",
+      "symbol": "?content_build_file_reference@@YAXQBUs_opened_content_item@@QBV?$s_static_string@$0BAA@@@PAUs_file_reference@@@Z",
+      "rva": "0x83195628",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "s_content_item_platform_handle_ctor",
+      "symbol": "??0s_content_item_platform_handle@@QAA@XZ",
+      "rva": "0x831956D8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "is_valid@s_content_item_platform_handle",
+      "symbol": "?is_valid@s_content_item_platform_handle@@QBA_NXZ",
+      "rva": "0x83195710",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "get_title@s_content_item_platform_handle",
+      "symbol": "?get_title@s_content_item_platform_handle@@QBAXQAV?$c_static_wchar_string@$0IA@@@@Z",
+      "rva": "0x831957D0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "8s_content_item_platform_handle",
+      "symbol": "??8s_content_item_platform_handle@@QBA_NABU0@@Z",
+      "rva": "0x83195808",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "content_item_platform_handle_to_string",
+      "symbol": "?content_item_platform_handle_to_string@@YA?AV?$c_static_string@$0BAA@@@ABUs_content_item_platform_handle@@@Z",
+      "rva": "0x831958B0",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "in_progress@c_content_task",
+      "symbol": "?in_progress@c_content_task@@QBA_NXZ",
+      "rva": "0x83195978",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "is_complete@c_content_task",
+      "symbol": "?is_complete@c_content_task@@QBA_NXZ",
+      "rva": "0x831959A0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "is_complete_and_succeeded@c_content_task",
+      "symbol": "?is_complete_and_succeeded@c_content_task@@QBA_NXZ",
+      "rva": "0x831959C8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "is_complete_and_failed@c_content_task",
+      "symbol": "?is_complete_and_failed@c_content_task@@QBA_NXZ",
+      "rva": "0x831959F0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "block_until_complete@c_content_task",
+      "symbol": "?block_until_complete@c_content_task@@QAAXXZ",
+      "rva": "0x83195A18",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "get_controller_index@c_content_task",
+      "symbol": "?get_controller_index@c_content_task@@QBA?AW4e_controller_index@@XZ",
+      "rva": "0x83195A40",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "c_content_enumerate_items_task_ctor",
+      "symbol": "??0c_content_enumerate_items_task@@QAA@XZ",
+      "rva": "0x83195A68",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "merged_83195AE0",
+      "symbol": "merged_83195AE0",
+      "rva": "0x83195AE0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "c_content_enumerate_items_task_dtor",
+      "symbol": "??1c_content_enumerate_items_task@@UAA@XZ",
+      "rva": "0x83195B28",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "initialize@c_content_enumerate_items_task",
+      "symbol": "?initialize@c_content_enumerate_items_task@@QAAXV?$c_flags@W4e_content_origin@@E$02Us_default_enum_string_resolver@@@@V?$c_flags@W4e_content_item_type@@G$07Us_default_enum_string_resolver@@@@QAEJ@Z",
+      "rva": "0x83195B90",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "dispose@c_content_enumerate_items_task",
+      "symbol": "?dispose@c_content_enumerate_items_task@@QAAXXZ",
+      "rva": "0x83195C60",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "get_results@c_content_enumerate_items_task",
+      "symbol": "?get_results@c_content_enumerate_items_task@@QBAPBUs_results@1@XZ",
+      "rva": "0x83195CD8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "complete@c_enumeration_callback",
+      "symbol": "?complete@c_enumeration_callback@@UAAX_NQAX@Z",
+      "rva": "0x83195D08",
+      "size_bytes": 204,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "c_content_enumerate_cross_title_items_task_ctor",
+      "symbol": "??0c_content_enumerate_cross_title_items_task@@QAA@XZ",
+      "rva": "0x83195DD8",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "merged_83195E50",
+      "symbol": "merged_83195E50",
+      "rva": "0x83195E50",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "c_content_enumerate_cross_title_items_task_dtor",
+      "symbol": "??1c_content_enumerate_cross_title_items_task@@UAA@XZ",
+      "rva": "0x83195E98",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "initialize@c_content_enumerate_cross_title_items_task",
+      "symbol": "?initialize@c_content_enumerate_cross_title_items_task@@QAAXV?$c_flags@W4e_content_origin@@E$02Us_default_enum_string_resolver@@@@QAEJ@Z",
+      "rva": "0x83195F00",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "dispose@c_content_enumerate_cross_title_items_task",
+      "symbol": "?dispose@c_content_enumerate_cross_title_items_task@@QAAXXZ",
+      "rva": "0x83195FB0",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "get_results@c_content_enumerate_cross_title_items_task",
+      "symbol": "?get_results@c_content_enumerate_cross_title_items_task@@QBAPBUs_results@1@XZ",
+      "rva": "0x83196028",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "complete@c_cross_title_enumeration_callback",
+      "symbol": "?complete@c_cross_title_enumeration_callback@@UAAX_NQAX@Z",
+      "rva": "0x83196058",
+      "size_bytes": 204,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "c_content_open_items_task_ctor",
+      "symbol": "??0c_content_open_items_task@@QAA@XZ",
+      "rva": "0x83196128",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "merged_831961A0",
+      "symbol": "merged_831961A0",
+      "rva": "0x831961A0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "c_content_open_items_task_dtor",
+      "symbol": "??1c_content_open_items_task@@UAA@XZ",
+      "rva": "0x831961E8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "initialize@c_content_open_items_task",
+      "symbol": "?initialize@c_content_open_items_task@@QAAXPBUs_input@1@JQAEJ@Z",
+      "rva": "0x83196250",
+      "size_bytes": 248,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "get_results@c_content_open_items_task",
+      "symbol": "?get_results@c_content_open_items_task@@QBAPBUs_results@1@XZ",
+      "rva": "0x83196348",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "complete@c_open_callback",
+      "symbol": "?complete@c_open_callback@@UAAX_NQAX@Z",
+      "rva": "0x83196378",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "c_content_open_cross_title_items_task_ctor",
+      "symbol": "??0c_content_open_cross_title_items_task@@QAA@XZ",
+      "rva": "0x83196418",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "merged_83196490",
+      "symbol": "merged_83196490",
+      "rva": "0x83196490",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "c_content_open_cross_title_items_task_dtor",
+      "symbol": "??1c_content_open_cross_title_items_task@@UAA@XZ",
+      "rva": "0x831964D8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "initialize@c_content_open_cross_title_items_task",
+      "symbol": "?initialize@c_content_open_cross_title_items_task@@QAAXPBUs_content_cross_title_enumeration_result@@JQAEJ@Z",
+      "rva": "0x83196540",
+      "size_bytes": 228,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "get_results@c_content_open_cross_title_items_task",
+      "symbol": "?get_results@c_content_open_cross_title_items_task@@QBAPBUs_results@1@XZ",
+      "rva": "0x83196628",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "complete@c_open_cross_title_callback",
+      "symbol": "?complete@c_open_cross_title_callback@@UAAX_NQAX@Z",
+      "rva": "0x83196658",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "c_content_flush_items_task_ctor",
+      "symbol": "??0c_content_flush_items_task@@QAA@XZ",
+      "rva": "0x831966F8",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "merged_83196770",
+      "symbol": "merged_83196770",
+      "rva": "0x83196770",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "c_content_flush_items_task_dtor",
+      "symbol": "??1c_content_flush_items_task@@UAA@XZ",
+      "rva": "0x831967B8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "initialize@c_content_flush_items_task",
+      "symbol": "?initialize@c_content_flush_items_task@@QAAXPBUs_content_item_platform_handle@@J@Z",
+      "rva": "0x83196820",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "complete@c_flush_callback",
+      "symbol": "?complete@c_flush_callback@@UAAX_NQAX@Z",
+      "rva": "0x831968B0",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "c_content_close_items_task_ctor",
+      "symbol": "??0c_content_close_items_task@@QAA@XZ",
+      "rva": "0x83196950",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "merged_831969C8",
+      "symbol": "merged_831969C8",
+      "rva": "0x831969C8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "c_content_close_items_task_dtor",
+      "symbol": "??1c_content_close_items_task@@UAA@XZ",
+      "rva": "0x83196A10",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "initialize@c_content_close_items_task",
+      "symbol": "?initialize@c_content_close_items_task@@QAAXQBUs_content_item_platform_handle@@J@Z",
+      "rva": "0x83196A78",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "complete@c_close_callback",
+      "symbol": "?complete@c_close_callback@@UAAX_NQAX@Z",
+      "rva": "0x83196B08",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "c_content_create_item_task_ctor",
+      "symbol": "??0c_content_create_item_task@@QAA@XZ",
+      "rva": "0x83196BA8",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "merged_83196C20",
+      "symbol": "merged_83196C20",
+      "rva": "0x83196C20",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "c_content_create_item_task_dtor",
+      "symbol": "??1c_content_create_item_task@@UAA@XZ",
+      "rva": "0x83196C68",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "initialize@c_content_create_item_task",
+      "symbol": "?initialize@c_content_create_item_task@@QAAXPBUs_content_item_mini_metadata_input@@PBV?$c_static_wchar_string@$0IA@@@J@Z",
+      "rva": "0x83196CD0",
+      "size_bytes": 284,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "get_result@c_content_create_item_task",
+      "symbol": "?get_result@c_content_create_item_task@@QBAPBUs_result@1@XZ",
+      "rva": "0x83196DF0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "c_content_delete_item_task_ctor",
+      "symbol": "??0c_content_delete_item_task@@QAA@XZ",
+      "rva": "0x83196E20",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "merged_83196E98",
+      "symbol": "merged_83196E98",
+      "rva": "0x83196E98",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "c_content_delete_item_task_dtor",
+      "symbol": "??1c_content_delete_item_task@@UAA@XZ",
+      "rva": "0x83196EE0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "initialize@c_content_delete_item_task",
+      "symbol": "?initialize@c_content_delete_item_task@@QAAXPBUs_content_item_platform_handle@@@Z",
+      "rva": "0x83196F48",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "complete@c_deletion_callback",
+      "symbol": "?complete@c_deletion_callback@@UAAX_NQAX@Z",
+      "rva": "0x83196FC8",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "c_content_globals_accessor_ctor",
+      "symbol": "??0c_content_globals_accessor@@QAA@XZ",
+      "rva": "0x83197058",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "c_content_globals_accessor_dtor",
+      "symbol": "??1c_content_globals_accessor@@QAA@XZ",
+      "rva": "0x831970A0",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "Cc_content_globals_accessor",
+      "symbol": "??Cc_content_globals_accessor@@QBAPBUs_content_globals@@XZ",
+      "rva": "0x831970E8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "Cc_content_globals_accessor",
+      "symbol": "??Cc_content_globals_accessor@@QAAPAUs_content_globals@@XZ",
+      "rva": "0x831970F8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "content_tracker_delete_item",
+      "symbol": "?content_tracker_delete_item@@YAXJ@Z",
+      "rva": "0x83197108",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "content_tracker_find_open_item",
+      "symbol": "?content_tracker_find_open_item@@YAJQBUs_content_item_platform_handle@@@Z",
+      "rva": "0x83197180",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "content_open_items_task_async_work_callback",
+      "symbol": "?content_open_items_task_async_work_callback@@YA?AW4e_async_completion@@PAX@Z",
+      "rva": "0x83197228",
+      "size_bytes": 1844,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "content_tracker_consider_open_attempt",
+      "symbol": "?content_tracker_consider_open_attempt@@YA?AW4e_open_item_tracker_result@@W4e_controller_index@@PBUs_content_item_platform_handle@@PAUs_opened_content_item@@@Z",
+      "rva": "0x83197960",
+      "size_bytes": 824,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "content_tracker_handle_open_completion",
+      "symbol": "?content_tracker_handle_open_completion@@YAXW4e_controller_index@@PBUs_content_item_platform_handle@@PBUs_opened_content_item@@@Z",
+      "rva": "0x83197C98",
+      "size_bytes": 460,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "content_open_cross_title_items_task_async_work_callback",
+      "symbol": "?content_open_cross_title_items_task_async_work_callback@@YA?AW4e_async_completion@@PAX@Z",
+      "rva": "0x83197E68",
+      "size_bytes": 1444,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "content_flush_items_task_async_work_callback",
+      "symbol": "?content_flush_items_task_async_work_callback@@YA?AW4e_async_completion@@PAX@Z",
+      "rva": "0x83198410",
+      "size_bytes": 1104,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "content_close_items_task_async_work_callback",
+      "symbol": "?content_close_items_task_async_work_callback@@YA?AW4e_async_completion@@PAX@Z",
+      "rva": "0x83198860",
+      "size_bytes": 1672,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "content_tracker_consider_close_attempt",
+      "symbol": "?content_tracker_consider_close_attempt@@YA?AW4e_open_item_tracker_result@@PBUs_content_item_platform_handle@@@Z",
+      "rva": "0x83198EE8",
+      "size_bytes": 640,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "content_tracker_handle_close_completion",
+      "symbol": "?content_tracker_handle_close_completion@@YAXQBUs_content_item_platform_handle@@@Z",
+      "rva": "0x83199168",
+      "size_bytes": 204,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "content_tracker_handle_close_completion_by_index",
+      "symbol": "?content_tracker_handle_close_completion_by_index@@YAXJ@Z",
+      "rva": "0x83199238",
+      "size_bytes": 296,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "content_create_item_task_async_work_callback",
+      "symbol": "?content_create_item_task_async_work_callback@@YA?AW4e_async_completion@@PAX@Z",
+      "rva": "0x83199360",
+      "size_bytes": 1116,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "content_build_container_full_path_from_xcontent",
+      "symbol": "?content_build_container_full_path_from_xcontent@@YAXQAV?$s_static_string@$0BAA@@@QBU_XCONTENT_DATA@@_N@Z",
+      "rva": "0x831997C0",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "content_build_directory",
+      "symbol": "?content_build_directory@@YAXQBUs_opened_content_item@@PAV?$s_static_string@$0BAA@@@@Z",
+      "rva": "0x83199858",
+      "size_bytes": 352,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "content_async_task_support_set_overlapped_complete",
+      "symbol": "?content_async_task_support_set_overlapped_complete@@YAXPAUs_async_task_support@@_N@Z",
+      "rva": "0x831999B8",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "content_initialize_mini_metadata_for_creation",
+      "symbol": "?content_initialize_mini_metadata_for_creation@@YAXQAUs_content_item_mini_metadata@@@Z",
+      "rva": "0x831999F8",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "c_typed_opaque_data_ctor",
+      "symbol": "??0?$c_typed_opaque_data@Us_content_enumerate_items_private_data@@$0GM@$03@@QAA@XZ",
+      "rva": "0x83199A88",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "c_typed_opaque_data_dtor",
+      "symbol": "??1?$c_typed_opaque_data@Us_content_enumerate_items_private_data@@$0GM@$03@@QAA@XZ",
+      "rva": "0x83199AA0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "construct@c_typed_opaque_data",
+      "symbol": "?construct@?$c_typed_opaque_data@Us_content_enumerate_items_private_data@@$0GM@$03@@QAAPAUs_content_enumerate_items_private_data@@XZ",
+      "rva": "0x83199AD8",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "destruct@c_typed_opaque_data",
+      "symbol": "?destruct@?$c_typed_opaque_data@Us_content_enumerate_items_private_data@@$0GM@$03@@QAAXXZ",
+      "rva": "0x83199B98",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "get@c_typed_opaque_data",
+      "symbol": "?get@?$c_typed_opaque_data@Us_content_enumerate_items_private_data@@$0GM@$03@@QAAPAUs_content_enumerate_items_private_data@@XZ",
+      "rva": "0x83199C28",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "get_const@c_typed_opaque_data",
+      "symbol": "?get_const@?$c_typed_opaque_data@Us_content_enumerate_items_private_data@@$0GM@$03@@QBAPBUs_content_enumerate_items_private_data@@XZ",
+      "rva": "0x83199CA0",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "alive@c_typed_opaque_data",
+      "symbol": "?alive@?$c_typed_opaque_data@Us_content_enumerate_items_private_data@@$0GM@$03@@QBA_NXZ",
+      "rva": "0x83199D18",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "c_typed_opaque_data_ctor",
+      "symbol": "??0?$c_typed_opaque_data@Us_content_enumerate_cross_title_items_private_data@@$0GM@$03@@QAA@XZ",
+      "rva": "0x83199D38",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "c_typed_opaque_data_dtor",
+      "symbol": "??1?$c_typed_opaque_data@Us_content_enumerate_cross_title_items_private_data@@$0GM@$03@@QAA@XZ",
+      "rva": "0x83199D50",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "construct@c_typed_opaque_data",
+      "symbol": "?construct@?$c_typed_opaque_data@Us_content_enumerate_cross_title_items_private_data@@$0GM@$03@@QAAPAUs_content_enumerate_cross_title_items_private_data@@XZ",
+      "rva": "0x83199D88",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "destruct@c_typed_opaque_data",
+      "symbol": "?destruct@?$c_typed_opaque_data@Us_content_enumerate_cross_title_items_private_data@@$0GM@$03@@QAAXXZ",
+      "rva": "0x83199E48",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "get@c_typed_opaque_data",
+      "symbol": "?get@?$c_typed_opaque_data@Us_content_enumerate_cross_title_items_private_data@@$0GM@$03@@QAAPAUs_content_enumerate_cross_title_items_private_data@@XZ",
+      "rva": "0x83199ED8",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "get_const@c_typed_opaque_data",
+      "symbol": "?get_const@?$c_typed_opaque_data@Us_content_enumerate_cross_title_items_private_data@@$0GM@$03@@QBAPBUs_content_enumerate_cross_title_items_private_data@@XZ",
+      "rva": "0x83199F50",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "alive@c_typed_opaque_data",
+      "symbol": "?alive@?$c_typed_opaque_data@Us_content_enumerate_cross_title_items_private_data@@$0GM@$03@@QBA_NXZ",
+      "rva": "0x83199FC8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "c_typed_opaque_data_ctor",
+      "symbol": "??0?$c_typed_opaque_data@Us_content_open_items_private_data@@$0CJM@$03@@QAA@XZ",
+      "rva": "0x83199FE8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "c_typed_opaque_data_dtor",
+      "symbol": "??1?$c_typed_opaque_data@Us_content_open_items_private_data@@$0CJM@$03@@QAA@XZ",
+      "rva": "0x8319A000",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "construct@c_typed_opaque_data",
+      "symbol": "?construct@?$c_typed_opaque_data@Us_content_open_items_private_data@@$0CJM@$03@@QAAPAUs_content_open_items_private_data@@XZ",
+      "rva": "0x8319A038",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "destruct@c_typed_opaque_data",
+      "symbol": "?destruct@?$c_typed_opaque_data@Us_content_open_items_private_data@@$0CJM@$03@@QAAXXZ",
+      "rva": "0x8319A0F8",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "get@c_typed_opaque_data",
+      "symbol": "?get@?$c_typed_opaque_data@Us_content_open_items_private_data@@$0CJM@$03@@QAAPAUs_content_open_items_private_data@@XZ",
+      "rva": "0x8319A188",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "get_const@c_typed_opaque_data",
+      "symbol": "?get_const@?$c_typed_opaque_data@Us_content_open_items_private_data@@$0CJM@$03@@QBAPBUs_content_open_items_private_data@@XZ",
+      "rva": "0x8319A200",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "alive@c_typed_opaque_data",
+      "symbol": "?alive@?$c_typed_opaque_data@Us_content_open_items_private_data@@$0CJM@$03@@QBA_NXZ",
+      "rva": "0x8319A278",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "c_typed_opaque_data_ctor",
+      "symbol": "??0?$c_typed_opaque_data@Us_content_open_cross_title_items_private_data@@$0CJI@$03@@QAA@XZ",
+      "rva": "0x8319A298",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "c_typed_opaque_data_dtor",
+      "symbol": "??1?$c_typed_opaque_data@Us_content_open_cross_title_items_private_data@@$0CJI@$03@@QAA@XZ",
+      "rva": "0x8319A2B0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "construct@c_typed_opaque_data",
+      "symbol": "?construct@?$c_typed_opaque_data@Us_content_open_cross_title_items_private_data@@$0CJI@$03@@QAAPAUs_content_open_cross_title_items_private_data@@XZ",
+      "rva": "0x8319A2E8",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "destruct@c_typed_opaque_data",
+      "symbol": "?destruct@?$c_typed_opaque_data@Us_content_open_cross_title_items_private_data@@$0CJI@$03@@QAAXXZ",
+      "rva": "0x8319A3A8",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "get@c_typed_opaque_data",
+      "symbol": "?get@?$c_typed_opaque_data@Us_content_open_cross_title_items_private_data@@$0CJI@$03@@QAAPAUs_content_open_cross_title_items_private_data@@XZ",
+      "rva": "0x8319A438",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "get_const@c_typed_opaque_data",
+      "symbol": "?get_const@?$c_typed_opaque_data@Us_content_open_cross_title_items_private_data@@$0CJI@$03@@QBAPBUs_content_open_cross_title_items_private_data@@XZ",
+      "rva": "0x8319A4B0",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "alive@c_typed_opaque_data",
+      "symbol": "?alive@?$c_typed_opaque_data@Us_content_open_cross_title_items_private_data@@$0CJI@$03@@QBA_NXZ",
+      "rva": "0x8319A528",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "c_typed_opaque_data_ctor",
+      "symbol": "??0?$c_typed_opaque_data@Us_content_flush_items_private_data@@$0CII@$03@@QAA@XZ",
+      "rva": "0x8319A548",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "c_typed_opaque_data_dtor",
+      "symbol": "??1?$c_typed_opaque_data@Us_content_flush_items_private_data@@$0CII@$03@@QAA@XZ",
+      "rva": "0x8319A560",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "construct@c_typed_opaque_data",
+      "symbol": "?construct@?$c_typed_opaque_data@Us_content_flush_items_private_data@@$0CII@$03@@QAAPAUs_content_flush_items_private_data@@XZ",
+      "rva": "0x8319A598",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "destruct@c_typed_opaque_data",
+      "symbol": "?destruct@?$c_typed_opaque_data@Us_content_flush_items_private_data@@$0CII@$03@@QAAXXZ",
+      "rva": "0x8319A658",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "get@c_typed_opaque_data",
+      "symbol": "?get@?$c_typed_opaque_data@Us_content_flush_items_private_data@@$0CII@$03@@QAAPAUs_content_flush_items_private_data@@XZ",
+      "rva": "0x8319A6E8",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "alive@c_typed_opaque_data",
+      "symbol": "?alive@?$c_typed_opaque_data@Us_content_flush_items_private_data@@$0CII@$03@@QBA_NXZ",
+      "rva": "0x8319A760",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "c_typed_opaque_data_ctor",
+      "symbol": "??0?$c_typed_opaque_data@Us_content_close_items_private_data@@$0CII@$03@@QAA@XZ",
+      "rva": "0x8319A780",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "c_typed_opaque_data_dtor",
+      "symbol": "??1?$c_typed_opaque_data@Us_content_close_items_private_data@@$0CII@$03@@QAA@XZ",
+      "rva": "0x8319A798",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "construct@c_typed_opaque_data",
+      "symbol": "?construct@?$c_typed_opaque_data@Us_content_close_items_private_data@@$0CII@$03@@QAAPAUs_content_close_items_private_data@@XZ",
+      "rva": "0x8319A7D0",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "destruct@c_typed_opaque_data",
+      "symbol": "?destruct@?$c_typed_opaque_data@Us_content_close_items_private_data@@$0CII@$03@@QAAXXZ",
+      "rva": "0x8319A890",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "get@c_typed_opaque_data",
+      "symbol": "?get@?$c_typed_opaque_data@Us_content_close_items_private_data@@$0CII@$03@@QAAPAUs_content_close_items_private_data@@XZ",
+      "rva": "0x8319A920",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "alive@c_typed_opaque_data",
+      "symbol": "?alive@?$c_typed_opaque_data@Us_content_close_items_private_data@@$0CII@$03@@QBA_NXZ",
+      "rva": "0x8319A998",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "c_typed_opaque_data_ctor",
+      "symbol": "??0?$c_typed_opaque_data@Us_content_create_item_private_data@@$0PGA@$07@@QAA@XZ",
+      "rva": "0x8319A9B8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "c_typed_opaque_data_dtor",
+      "symbol": "??1?$c_typed_opaque_data@Us_content_create_item_private_data@@$0PGA@$07@@QAA@XZ",
+      "rva": "0x8319A9D0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "construct@c_typed_opaque_data",
+      "symbol": "?construct@?$c_typed_opaque_data@Us_content_create_item_private_data@@$0PGA@$07@@QAAPAUs_content_create_item_private_data@@XZ",
+      "rva": "0x8319AA08",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "destruct@c_typed_opaque_data",
+      "symbol": "?destruct@?$c_typed_opaque_data@Us_content_create_item_private_data@@$0PGA@$07@@QAAXXZ",
+      "rva": "0x8319AAC8",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "get@c_typed_opaque_data",
+      "symbol": "?get@?$c_typed_opaque_data@Us_content_create_item_private_data@@$0PGA@$07@@QAAPAUs_content_create_item_private_data@@XZ",
+      "rva": "0x8319AB58",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "get_const@c_typed_opaque_data",
+      "symbol": "?get_const@?$c_typed_opaque_data@Us_content_create_item_private_data@@$0PGA@$07@@QBAPBUs_content_create_item_private_data@@XZ",
+      "rva": "0x8319ABD0",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "alive@c_typed_opaque_data",
+      "symbol": "?alive@?$c_typed_opaque_data@Us_content_create_item_private_data@@$0PGA@$07@@QBA_NXZ",
+      "rva": "0x8319AC48",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "c_typed_opaque_data_ctor",
+      "symbol": "??0?$c_typed_opaque_data@Us_content_delete_item_private_data@@$0DKE@$03@@QAA@XZ",
+      "rva": "0x8319AC68",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "c_typed_opaque_data_dtor",
+      "symbol": "??1?$c_typed_opaque_data@Us_content_delete_item_private_data@@$0DKE@$03@@QAA@XZ",
+      "rva": "0x8319AC80",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "construct@c_typed_opaque_data",
+      "symbol": "?construct@?$c_typed_opaque_data@Us_content_delete_item_private_data@@$0DKE@$03@@QAAPAUs_content_delete_item_private_data@@XZ",
+      "rva": "0x8319ACB8",
+      "size_bytes": 192,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "destruct@c_typed_opaque_data",
+      "symbol": "?destruct@?$c_typed_opaque_data@Us_content_delete_item_private_data@@$0DKE@$03@@QAAXXZ",
+      "rva": "0x8319AD78",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "get@c_typed_opaque_data",
+      "symbol": "?get@?$c_typed_opaque_data@Us_content_delete_item_private_data@@$0DKE@$03@@QAAPAUs_content_delete_item_private_data@@XZ",
+      "rva": "0x8319AE08",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "alive@c_typed_opaque_data",
+      "symbol": "?alive@?$c_typed_opaque_data@Us_content_delete_item_private_data@@$0DKE@$03@@QBA_NXZ",
+      "rva": "0x8319AE80",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "begin@c_data_iterator",
+      "symbol": "?begin@?$c_data_iterator@Us_tracked_open_content_item@@@@QAAXPAUs_data_array@@@Z",
+      "rva": "0x8319AEA0",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "next@c_data_iterator",
+      "symbol": "?next@?$c_data_iterator@Us_tracked_open_content_item@@@@QAA_NXZ",
+      "rva": "0x8319AED8",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "get_datum@c_data_iterator",
+      "symbol": "?get_datum@?$c_data_iterator@Us_tracked_open_content_item@@@@QBAPAUs_tracked_open_content_item@@XZ",
+      "rva": "0x8319AF28",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "get_index@c_data_iterator",
+      "symbol": "?get_index@?$c_data_iterator@Us_tracked_open_content_item@@@@QBAJXZ",
+      "rva": "0x8319AF38",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "s_content_enumerate_items_private_data_ctor",
+      "symbol": "??0s_content_enumerate_items_private_data@@QAA@XZ",
+      "rva": "0x8319AF48",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "_Gs_content_enumerate_items_private_data",
+      "symbol": "??_Gs_content_enumerate_items_private_data@@QAAPAXI@Z",
+      "rva": "0x8319AF90",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "s_content_enumerate_cross_title_items_private_data_ctor",
+      "symbol": "??0s_content_enumerate_cross_title_items_private_data@@QAA@XZ",
+      "rva": "0x8319AFD8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "_Gs_content_enumerate_cross_title_items_private_data",
+      "symbol": "??_Gs_content_enumerate_cross_title_items_private_data@@QAAPAXI@Z",
+      "rva": "0x8319B010",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "s_content_open_items_private_data_ctor",
+      "symbol": "??0s_content_open_items_private_data@@QAA@XZ",
+      "rva": "0x8319B058",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "_Gs_content_open_items_private_data",
+      "symbol": "??_Gs_content_open_items_private_data@@QAAPAXI@Z",
+      "rva": "0x8319B098",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "s_content_open_cross_title_items_private_data_ctor",
+      "symbol": "??0s_content_open_cross_title_items_private_data@@QAA@XZ",
+      "rva": "0x8319B0E0",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "_Gs_content_open_cross_title_items_private_data",
+      "symbol": "??_Gs_content_open_cross_title_items_private_data@@QAAPAXI@Z",
+      "rva": "0x8319B120",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "s_content_flush_items_private_data_ctor",
+      "symbol": "??0s_content_flush_items_private_data@@QAA@XZ",
+      "rva": "0x8319B168",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "_Gs_content_flush_items_private_data",
+      "symbol": "??_Gs_content_flush_items_private_data@@QAAPAXI@Z",
+      "rva": "0x8319B1A8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "s_content_close_items_private_data_ctor",
+      "symbol": "??0s_content_close_items_private_data@@QAA@XZ",
+      "rva": "0x8319B1F0",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "_Gs_content_close_items_private_data",
+      "symbol": "??_Gs_content_close_items_private_data@@QAAPAXI@Z",
+      "rva": "0x8319B230",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "s_content_create_item_private_data_ctor",
+      "symbol": "??0s_content_create_item_private_data@@QAA@XZ",
+      "rva": "0x8319B278",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "_Gs_content_create_item_private_data",
+      "symbol": "??_Gs_content_create_item_private_data@@QAAPAXI@Z",
+      "rva": "0x8319B2E0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "s_content_delete_item_private_data_ctor",
+      "symbol": "??0s_content_delete_item_private_data@@QAA@XZ",
+      "rva": "0x8319B328",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "_Gs_content_delete_item_private_data",
+      "symbol": "??_Gs_content_delete_item_private_data@@QAAPAXI@Z",
+      "rva": "0x8319B360",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "c_content_enumerate_overlapped_task_ctor",
+      "symbol": "??0c_content_enumerate_overlapped_task@@QAA@XZ",
+      "rva": "0x8319B3A8",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "get_context_string@c_content_enumerate_overlapped_task",
+      "symbol": "?get_context_string@c_content_enumerate_overlapped_task@@UBAPBDXZ",
+      "rva": "0x8319B400",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "s_content_enumerate_items_private_data_dtor",
+      "symbol": "??1s_content_enumerate_items_private_data@@QAA@XZ",
+      "rva": "0x8319B410",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "c_content_enumerate_overlapped_task_dtor",
+      "symbol": "??1c_content_enumerate_overlapped_task@@UAA@XZ",
+      "rva": "0x8319B440",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "c_content_enumerate_cross_title_overlapped_task_ctor",
+      "symbol": "??0c_content_enumerate_cross_title_overlapped_task@@QAA@XZ",
+      "rva": "0x8319B468",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "get_context_string@c_content_enumerate_cross_title_overlapped_task",
+      "symbol": "?get_context_string@c_content_enumerate_cross_title_overlapped_task@@UBAPBDXZ",
+      "rva": "0x8319B4B0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "s_content_enumerate_cross_title_items_private_data_dtor",
+      "symbol": "??1s_content_enumerate_cross_title_items_private_data@@QAA@XZ",
+      "rva": "0x8319B4C0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "c_content_enumerate_cross_title_overlapped_task_dtor",
+      "symbol": "??1c_content_enumerate_cross_title_overlapped_task@@UAA@XZ",
+      "rva": "0x8319B4F0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "c_content_single_item_overlapped_task_ctor",
+      "symbol": "??0c_content_single_item_overlapped_task@@QAA@XZ",
+      "rva": "0x8319B518",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "s_async_task_support_ctor",
+      "symbol": "??0s_async_task_support@@QAA@XZ",
+      "rva": "0x8319B558",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "s_content_open_items_private_data_dtor",
+      "symbol": "??1s_content_open_items_private_data@@QAA@XZ",
+      "rva": "0x8319B588",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "c_content_single_item_overlapped_task_dtor",
+      "symbol": "??1c_content_single_item_overlapped_task@@UAA@XZ",
+      "rva": "0x8319B5C0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "s_async_task_support_dtor",
+      "symbol": "??1s_async_task_support@@QAA@XZ",
+      "rva": "0x8319B5E8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "s_content_open_cross_title_items_private_data_dtor",
+      "symbol": "??1s_content_open_cross_title_items_private_data@@QAA@XZ",
+      "rva": "0x8319B618",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "s_content_flush_items_private_data_dtor",
+      "symbol": "??1s_content_flush_items_private_data@@QAA@XZ",
+      "rva": "0x8319B650",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "s_content_close_items_private_data_dtor",
+      "symbol": "??1s_content_close_items_private_data@@QAA@XZ",
+      "rva": "0x8319B688",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "s_result_ctor",
+      "symbol": "??0s_result@c_content_create_item_task@@QAA@XZ",
+      "rva": "0x8319B6C0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "s_content_create_item_private_data_dtor",
+      "symbol": "??1s_content_create_item_private_data@@QAA@XZ",
+      "rva": "0x8319B6F8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "s_content_delete_item_private_data_dtor",
+      "symbol": "??1s_content_delete_item_private_data@@QAA@XZ",
+      "rva": "0x8319B730",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "merged_8319B760",
+      "symbol": "merged_8319B760",
+      "rva": "0x8319B760",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "c_content_overlapped_task_dtor",
+      "symbol": "??1c_content_overlapped_task@@UAA@XZ",
+      "rva": "0x8319B7A8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "merged_8319B7D0",
+      "symbol": "merged_8319B7D0",
+      "rva": "0x8319B7D0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "merged_8319B818",
+      "symbol": "merged_8319B818",
+      "rva": "0x8319B818",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "set@c_flags_no_init",
+      "symbol": "?set@?$c_flags_no_init@W4e_opened_content_item_flag@s_opened_content_item@@E$02Us_default_enum_string_resolver@@@@QAAXW4e_opened_content_item_flag@s_opened_content_item@@_N@Z",
+      "rva": "0x8319B860",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "get@c_opaque_data",
+      "symbol": "?get@?$c_opaque_data@Us_content_enumerate_items_private_data@@$0GM@$03@@QAAPAUs_content_enumerate_items_private_data@@XZ",
+      "rva": "0x8319B938",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "get@c_opaque_data",
+      "symbol": "?get@?$c_opaque_data@Us_content_enumerate_cross_title_items_private_data@@$0GM@$03@@QAAPAUs_content_enumerate_cross_title_items_private_data@@XZ",
+      "rva": "0x8319B958",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "get@c_opaque_data",
+      "symbol": "?get@?$c_opaque_data@Us_content_open_items_private_data@@$0CJM@$03@@QAAPAUs_content_open_items_private_data@@XZ",
+      "rva": "0x8319B978",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "get@c_opaque_data",
+      "symbol": "?get@?$c_opaque_data@Us_content_open_cross_title_items_private_data@@$0CJI@$03@@QAAPAUs_content_open_cross_title_items_private_data@@XZ",
+      "rva": "0x8319B998",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "get@c_opaque_data",
+      "symbol": "?get@?$c_opaque_data@Us_content_flush_items_private_data@@$0CII@$03@@QAAPAUs_content_flush_items_private_data@@XZ",
+      "rva": "0x8319B9B8",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "get@c_opaque_data",
+      "symbol": "?get@?$c_opaque_data@Us_content_close_items_private_data@@$0CII@$03@@QAAPAUs_content_close_items_private_data@@XZ",
+      "rva": "0x8319B9D8",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "get@c_opaque_data",
+      "symbol": "?get@?$c_opaque_data@Us_content_create_item_private_data@@$0PGA@$07@@QAAPAUs_content_create_item_private_data@@XZ",
+      "rva": "0x8319B9F8",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "get@c_opaque_data",
+      "symbol": "?get@?$c_opaque_data@Us_content_delete_item_private_data@@$0DKE@$03@@QAAPAUs_content_delete_item_private_data@@XZ",
+      "rva": "0x8319BA18",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "set@c_flags_no_init",
+      "symbol": "?set@?$c_flags_no_init@W4e_content_creation_flag@@E$04Us_default_enum_string_resolver@@@@QAAXW4e_content_creation_flag@@_N@Z",
+      "rva": "0x8319BA38",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "clear@c_flags_no_init",
+      "symbol": "?clear@?$c_flags_no_init@W4e_tracked_open_content_item_flag@@E$00Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x8319BB10",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "test@c_flags_no_init",
+      "symbol": "?test@?$c_flags_no_init@W4e_tracked_open_content_item_flag@@E$00Us_default_enum_string_resolver@@@@QBA_NW4e_tracked_open_content_item_flag@@@Z",
+      "rva": "0x8319BB28",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "set@c_flags_no_init",
+      "symbol": "?set@?$c_flags_no_init@W4e_tracked_open_content_item_flag@@E$00Us_default_enum_string_resolver@@@@QAAXW4e_tracked_open_content_item_flag@@_N@Z",
+      "rva": "0x8319BBE0",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "c_flags_ctor",
+      "symbol": "??0?$c_flags@W4e_content_creation_flag@@E$04Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x8319BCB8",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "??B?$s_static_string@$0CL@@@QBAPBDXZ",
+      "symbol": "??B?$s_static_string@$0CL@@@QBAPBDXZ",
+      "rva": "0x8319BD38",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "clear@c_flags_no_init",
+      "symbol": "?clear@?$c_flags_no_init@W4e_content_creation_flag@@E$04Us_default_enum_string_resolver@@@@QAAXXZ",
+      "rva": "0x8319BD48",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "is_clear@c_flags_no_init",
+      "symbol": "?is_clear@?$c_flags_no_init@W4e_content_creation_flag@@E$04Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x8319BD60",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "valid_bit@c_flags_no_init",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_content_creation_flag@@E$04Us_default_enum_string_resolver@@@@SA_NW4e_content_creation_flag@@@Z",
+      "rva": "0x8319BDB0",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "flag_size_type@c_flags_no_init",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_content_creation_flag@@E$04Us_default_enum_string_resolver@@@@CAEW4e_content_creation_flag@@@Z",
+      "rva": "0x8319BDF8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "valid_bit@c_flags_no_init",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_tracked_open_content_item_flag@@E$00Us_default_enum_string_resolver@@@@SA_NW4e_tracked_open_content_item_flag@@@Z",
+      "rva": "0x8319BE18",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "flag_size_type@c_flags_no_init",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_tracked_open_content_item_flag@@E$00Us_default_enum_string_resolver@@@@CAEW4e_tracked_open_content_item_flag@@@Z",
+      "rva": "0x8319BE60",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "make_mask_with_all_valid_bits_on_size_type@c_flags_no_init",
+      "symbol": "?make_mask_with_all_valid_bits_on_size_type@?$c_flags_no_init@W4e_content_creation_flag@@E$04Us_default_enum_string_resolver@@@@CAEXZ",
+      "rva": "0x8319BE80",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "make_N_bit_mask_size_type@c_flags_no_init",
+      "symbol": "?make_N_bit_mask_size_type@?$c_flags_no_init@W4e_content_creation_flag@@E$04Us_default_enum_string_resolver@@@@CAEW4e_content_creation_flag@@@Z",
+      "rva": "0x8319BEB0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "c_content_globals_container_ctor",
+      "symbol": "??0c_content_globals_container@@QAA@XZ",
+      "rva": "0x8319BEE0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "s_content_globals_ctor",
+      "symbol": "??0s_content_globals@@QAA@XZ",
+      "rva": "0x8319BF10",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "s_content_globals_non_threadsafe_ctor",
+      "symbol": "??0s_content_globals_non_threadsafe@@QAA@XZ",
+      "rva": "0x8319BF40",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "c_enumeration_callback_ctor",
+      "symbol": "??0c_enumeration_callback@@QAA@XZ",
+      "rva": "0x8319BFB8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "c_cross_title_enumeration_callback_ctor",
+      "symbol": "??0c_cross_title_enumeration_callback@@QAA@XZ",
+      "rva": "0x8319BFF8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "c_open_callback_ctor",
+      "symbol": "??0c_open_callback@@QAA@XZ",
+      "rva": "0x8319C038",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "c_open_cross_title_callback_ctor",
+      "symbol": "??0c_open_cross_title_callback@@QAA@XZ",
+      "rva": "0x8319C078",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "c_flush_callback_ctor",
+      "symbol": "??0c_flush_callback@@QAA@XZ",
+      "rva": "0x8319C0B8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "c_close_callback_ctor",
+      "symbol": "??0c_close_callback@@QAA@XZ",
+      "rva": "0x8319C0F8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "c_deletion_callback_ctor",
+      "symbol": "??0c_deletion_callback@@QAA@XZ",
+      "rva": "0x8319C138",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "c_content_overlapped_task_callback_interface_ctor",
+      "symbol": "??0c_content_overlapped_task_callback_interface@@QAA@XZ",
+      "rva": "0x8319C178",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "c_content_globals_container_dtor",
+      "symbol": "??1c_content_globals_container@@QAA@XZ",
+      "rva": "0x8319C198",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "s_content_globals_dtor",
+      "symbol": "??1s_content_globals@@QAA@XZ",
+      "rva": "0x8319C1C0",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x84F926A0",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x84F92740",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x84F92770",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x84F92950",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x84F92968",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x84F92CE8",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x84F92E18",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x84F92E30",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x84F92EA0",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "__Econtent_globals",
+      "symbol": "??__Econtent_globals@@YAXXZ",
+      "rva": "0x84F92F68",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "__Econtent_globals_non_threadsafe",
+      "symbol": "??__Econtent_globals_non_threadsafe@@YAXXZ",
+      "rva": "0x84F92FA0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "__Fcontent_globals",
+      "symbol": "??__Fcontent_globals@@YAXXZ",
+      "rva": "0x8517FE38",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    },
+    {
+      "name": "__Fsession_salt",
+      "symbol": "??__Fsession_salt@?1??content_initialize_mini_metadata_for_creation@@YAXQAUs_content_item_mini_metadata@@@Z@YAXXZ",
+      "rva": "0x8517FE60",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/saved_games/content/content.cpp"
+    }
+  ]
+}

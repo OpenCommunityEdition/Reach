@@ -171,6 +171,11 @@ struct scenario
     union
     {
     unsigned char pad_000[0x10];
+        struct
+        {
+            unsigned char pad_000_flags[2];
+            unsigned short flags;
+        };
         c_enum_no_init<e_scenario_type, short, _scenario_type_solo, k_scenario_type_count> type;
     };
     long map_name;

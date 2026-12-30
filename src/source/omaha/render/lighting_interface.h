@@ -42,6 +42,9 @@ public:
     static bool setup_object_lighting_for_pass(render_lighting const * lighting, float alpha, e_pass pass);
     static bool set_simple_directional_light(vector3d const * light_direction, rgb_color const * light_color);
     static void setup_default_lighting(void);
+    static long sky_index_at_point(struct s_location * location);
+    static void get_lightmap_analytical_light(s_analytical_light * light, long analytical_light_index);
+    static bool get_default_sky_lightprobe(s_lightmap_sample * sample);
 };
 
 /* ---------- prototypes */

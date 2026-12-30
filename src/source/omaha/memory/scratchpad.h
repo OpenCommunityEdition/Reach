@@ -9,6 +9,9 @@ template<typename t_type, long k_slot_count>
 class c_scratchpad
 {
 public:
+    c_scratchpad(void) : m_in_use() {}
+    ~c_scratchpad(void) {}
+
     t_type * get_scratchpad(void)
     {
         long id_to_use = m_in_use.increment() - 1;

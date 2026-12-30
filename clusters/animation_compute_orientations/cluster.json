@@ -1,0 +1,708 @@
+{
+  "cluster": "animation_compute_orientations",
+  "description": "source/omaha/animations/animation_compute_orientations.cpp (98 functions, 111,548B .text)",
+  "tus": [
+    "src/source/omaha/animations/animation_compute_orientations.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/animations/animation.h",
+    "src/source/omaha/animations/animation_bit_counts.h",
+    "src/source/omaha/animations/animation_compute_orientations_interface.h",
+    "src/source/omaha/animations/animation_data.h",
+    "src/source/omaha/animations/animation_definitions.h",
+    "src/source/omaha/animations/animation_graph.h",
+    "src/source/omaha/animations/curve_codec/animated_stream_packer.h",
+    "src/source/omaha/math/matrix_math.h",
+    "src/source/omaha/math/real_math.h",
+    "src/source/omaha/memory/scratchpad.h",
+    "src/source/omaha/memory/static_arrays.h"
+  ],
+  "functions": [
+    {
+      "name": "get_anim_workspace",
+      "symbol": "?get_anim_workspace@@YAPAUs_animation_solver_workspace@@XZ",
+      "rva": "0x832C4B58",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "get_base_workspace",
+      "symbol": "?get_base_workspace@@YAPAUs_base_orientation_workspace@@XZ",
+      "rva": "0x832C4B68",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "get_animation_solver_workspace_workspace_for_current_thread",
+      "symbol": "?get_animation_solver_workspace_workspace_for_current_thread@@YAPAUs_animation_solver_workspace@@XZ",
+      "rva": "0x832C4BC0",
+      "size_bytes": 316,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "clear_base_node_orientations",
+      "symbol": "?clear_base_node_orientations@@YAXXZ",
+      "rva": "0x832C4D00",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "store_base_node_orientations",
+      "symbol": "?store_base_node_orientations@@YAXKPAUreal_orientation@@@Z",
+      "rva": "0x832C4D70",
+      "size_bytes": 172,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "internal_compute_node_orientations_new",
+      "symbol": "?internal_compute_node_orientations_new@@YAXJPBUs_animation_inheritance@@Vc_animation_id@@JMMPBV?$c_big_flags_typed_no_init@J$0BAA@@@PAUreal_orientation@@V?$c_flags@W4e_animation_computation_flags@@K$02Us_default_enum_string_resolver@@@@JPAM5@Z",
+      "rva": "0x832C4E20",
+      "size_bytes": 6924,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "c_node_component_flags_ctor",
+      "symbol": "??0c_node_component_flags@@QAA@XZ",
+      "rva": "0x832C6930",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "c_node_component_flags_ctor",
+      "symbol": "??0c_node_component_flags@@QAA@PBV0@@Z",
+      "rva": "0x832C6960",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "c_node_component_flags_dtor",
+      "symbol": "??1c_node_component_flags@@QAA@XZ",
+      "rva": "0x832C6998",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "clear@c_node_component_flags",
+      "symbol": "?clear@c_node_component_flags@@QAAXXZ",
+      "rva": "0x832C69A0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "copy@c_node_component_flags",
+      "symbol": "?copy@c_node_component_flags@@QAAXPBV1@@Z",
+      "rva": "0x832C69D0",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "or@c_node_component_flags",
+      "symbol": "?or@c_node_component_flags@@QAAXPBV1@@Z",
+      "rva": "0x832C6A08",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "and@c_node_component_flags",
+      "symbol": "?and@c_node_component_flags@@QAAXPBV?$c_big_flags_typed_no_init@J$0BAA@@@@Z",
+      "rva": "0x832C6A60",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "s_payload_node_codec_pairs_array_ctor",
+      "symbol": "??0s_payload_node_codec_pairs_array@@QAA@XZ",
+      "rva": "0x832C6AB0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "base_address@c_animation_data",
+      "symbol": "?base_address@c_animation_data@@QBAPBEXZ",
+      "rva": "0x832C6AC8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "get_static_rotation_flags@c_animation_data",
+      "symbol": "?get_static_rotation_flags@c_animation_data@@QBAPBKXZ",
+      "rva": "0x832C6AD8",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "get_static_translation_flags@c_animation_data",
+      "symbol": "?get_static_translation_flags@c_animation_data@@QBAPBKXZ",
+      "rva": "0x832C6B38",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "get_static_scale_flags@c_animation_data",
+      "symbol": "?get_static_scale_flags@c_animation_data@@QBAPBKXZ",
+      "rva": "0x832C6B98",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "c_scoped_animation_workspace_ctor",
+      "symbol": "??0c_scoped_animation_workspace@@QAA@XZ",
+      "rva": "0x832C6BF8",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "c_scoped_animation_workspace_dtor",
+      "symbol": "??1c_scoped_animation_workspace@@QAA@XZ",
+      "rva": "0x832C6C80",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "convert_node_flags_to_array",
+      "symbol": "?convert_node_flags_to_array@@YA_NJJPIBV?$c_big_flags_typed_no_init@J$0BAA@@@0PIAUs_payload_node_codec_pairs_array@@@Z",
+      "rva": "0x832C6C98",
+      "size_bytes": 968,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "internal_compute_node_orientations_from_data",
+      "symbol": "?internal_compute_node_orientations_from_data@@YAXPIBUs_animation_codec_header@@JJJMM_N1PAUs_payload_node_codec_pairs_array@@22PIAUreal_orientation@@@Z",
+      "rva": "0x832C7060",
+      "size_bytes": 488,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "local_apply_fik_correction",
+      "symbol": "?local_apply_fik_correction@@YAXPBVc_model_animation_graph@@Vc_animation_id@@JPBV?$c_big_flags_typed_no_init@J$0BAA@@@JJMM_NPAUreal_orientation@@@Z",
+      "rva": "0x832C7248",
+      "size_bytes": 1204,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "local_apply_fik_correction_for_one_chain",
+      "symbol": "?local_apply_fik_correction_for_one_chain@@YAXJPBUreal_orientation@@PBVc_model_animation_graph@@PBVc_model_animation@@PAU1@PAV?$c_big_flags_typed_no_init@J$0BAA@@@@Z",
+      "rva": "0x832C7700",
+      "size_bytes": 2748,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "decodec_fik_nodes",
+      "symbol": "?decodec_fik_nodes@@YAXPBEJJJPAUreal_orientation@@@Z",
+      "rva": "0x832C81C0",
+      "size_bytes": 292,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "test_node_flags_with_default",
+      "symbol": "?test_node_flags_with_default@@YA_NPBV?$c_big_flags_typed_no_init@J$0BAA@@@J@Z",
+      "rva": "0x832C82E8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "combine_node_flag_masks",
+      "symbol": "?combine_node_flag_masks@@YA_NPIBV?$c_big_flags_typed_no_init@J$0BAA@@@0PIAV1@@Z",
+      "rva": "0x832C8330",
+      "size_bytes": 484,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "compute_node_orientations",
+      "symbol": "?compute_node_orientations@@YAXJVc_animation_id@@JMMPBV?$c_big_flags_typed_no_init@J$0BAA@@@PAUreal_orientation@@V?$c_flags@W4e_animation_computation_flags@@K$02Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x832C8518",
+      "size_bytes": 404,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "compute_weights_from_raw_triangulation",
+      "symbol": "?compute_weights_from_raw_triangulation@@YA_NMMPBTreal_point2d@@JPBUs_blend_screen_delaunay_triangle@@JV?$c_enum@W4e_triangulation_blend_weight_type@@D$0A@$01Us_default_enum_string_resolver@@@@JPAMPAJ@Z",
+      "rva": "0x832C86B0",
+      "size_bytes": 1648,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "barycentric_coordinates_to_interpolation_weights",
+      "symbol": "?barycentric_coordinates_to_interpolation_weights@@YAXMMMPAM00@Z",
+      "rva": "0x832C8D20",
+      "size_bytes": 168,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "compute_frame_weights_from_blend_screen_data",
+      "symbol": "?compute_frame_weights_from_blend_screen_data@@YA_NMMPBUs_blend_screen_data@@JPAMPAJ2@Z",
+      "rva": "0x832C8DC8",
+      "size_bytes": 448,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "compute_frame_weights_from_sample_sphere_triangulation",
+      "symbol": "?compute_frame_weights_from_sample_sphere_triangulation@@YA_NMMPBUs_blend_screen_data@@JPAMPAJ2@Z",
+      "rva": "0x832C8F88",
+      "size_bytes": 2868,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "compute_frame_weights_from_triangulation",
+      "symbol": "?compute_frame_weights_from_triangulation@@YA_NMMPBUs_blend_screen_data@@JPAMPAJ@Z",
+      "rva": "0x832C9AC0",
+      "size_bytes": 592,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "compute_frame_weights_from_linear_segments",
+      "symbol": "?compute_frame_weights_from_linear_segments@@YA_NMMPBUs_blend_screen_data@@JPAMPAJ@Z",
+      "rva": "0x832C9D10",
+      "size_bytes": 1100,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "convert_local_space_offsets_to_mixed_space",
+      "symbol": "?convert_local_space_offsets_to_mixed_space@@YAXPBVc_model_animation_graph@@Vc_animation_id@@JPBV?$c_big_flags_typed_no_init@J$0BAA@@@PAVc_node_component_flags@@3PAUreal_orientation@@@Z",
+      "rva": "0x832CA160",
+      "size_bytes": 896,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "compute_node_orientations_from_blend_screen",
+      "symbol": "?compute_node_orientations_from_blend_screen@@YAXJVc_animation_id@@JMMQBUanimation_aiming_screen_bounds@@MPBV?$c_big_flags_typed_no_init@J$0BAA@@@PAUreal_orientation@@@Z",
+      "rva": "0x832CA4E0",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "compute_node_orientations_from_blend_screen_with_object_space_override",
+      "symbol": "?compute_node_orientations_from_blend_screen_with_object_space_override@@YAXJJPBUs_animation_inheritance@@Vc_animation_id@@JPBUreal_orientation@@JMMQBUanimation_aiming_screen_bounds@@M_NPBV?$c_big_flags_typed_no_init@J$0BAA@@@PAU3@@Z",
+      "rva": "0x832CA570",
+      "size_bytes": 4112,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "convert_local_space_orientations_to_mixed_space",
+      "symbol": "?convert_local_space_orientations_to_mixed_space@@YAXPBVc_model_animation_graph@@Vc_animation_id@@PBV?$c_big_flags_typed_no_init@J$0BAA@@@JPBUreal_orientation@@JPAU4@PAV3@@Z",
+      "rva": "0x832CB580",
+      "size_bytes": 1084,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "recover_local_space_orientations_from_mixed_space",
+      "symbol": "?recover_local_space_orientations_from_mixed_space@@YAXPBVc_model_animation_graph@@Vc_animation_id@@PBV?$c_big_flags_typed_no_init@J$0BAA@@@2JPBUreal_orientation@@JPAU4@@Z",
+      "rva": "0x832CB9C0",
+      "size_bytes": 1112,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "compute_node_orientations_at_playback_ratio",
+      "symbol": "?compute_node_orientations_at_playback_ratio@@YAXJVc_animation_id@@JMMPBV?$c_big_flags_typed_no_init@J$0BAA@@@PAUreal_orientation@@@Z",
+      "rva": "0x832CBE18",
+      "size_bytes": 468,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "compute_base_node_orientations_from_buffer",
+      "symbol": "?compute_base_node_orientations_from_buffer@@YAXPBVc_model_animation@@PBVc_animation_data@@PBUs_animation_codec_header@@KKPAUreal_orientation@@@Z",
+      "rva": "0x832CBFF0",
+      "size_bytes": 756,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "compute_default_node_orientations_from_buffer",
+      "symbol": "?compute_default_node_orientations_from_buffer@@YAXPBVc_model_animation@@PBVc_animation_data@@PBUs_animation_codec_header@@KKPAUreal_orientation@@@Z",
+      "rva": "0x832CC2E8",
+      "size_bytes": 756,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "build_replacement_correction_data",
+      "symbol": "?build_replacement_correction_data@@YA_NPIBVc_model_animation_graph@@PIBVc_model_animation@@JPIBV?$s_static_array@Ureal_orientation@@$0PP@@@PIBUreal_orientation@@3PIAVc_node_component_flags@@PIAV3@@Z",
+      "rva": "0x832CC5E0",
+      "size_bytes": 2396,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "__stvx",
+      "symbol": "__stvx",
+      "rva": "0x832CCF40",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "orientations_difference",
+      "symbol": "?orientations_difference@@YAXPBUreal_orientation@@0_N11PAU1@@Z",
+      "rva": "0x832CCF68",
+      "size_bytes": 596,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "get_elements@s_static_array",
+      "symbol": "?get_elements@?$s_static_array@Ureal_orientation@@$0PP@@@QAAPAUreal_orientation@@XZ",
+      "rva": "0x832CD1C0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "get_count@s_static_array",
+      "symbol": "?get_count@?$s_static_array@Ureal_orientation@@$0PP@@@SAJXZ",
+      "rva": "0x832CD1D0",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "get_scratchpad@c_scratchpad",
+      "symbol": "?get_scratchpad@?$c_scratchpad@Us_base_orientation_workspace@@$05@@QAAPAUs_base_orientation_workspace@@XZ",
+      "rva": "0x832CD1D8",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "??B?$c_enum_no_init@W4e_triangulation_blend_weight_type@@D$0A@$01Us_default_enum_string_resolver@@@@QBA?AW4e_triangulation_blend_weight_type@@XZ",
+      "symbol": "??B?$c_enum_no_init@W4e_triangulation_blend_weight_type@@D$0A@$01Us_default_enum_string_resolver@@@@QBA?AW4e_triangulation_blend_weight_type@@XZ",
+      "rva": "0x832CD270",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "test@c_flags_no_init",
+      "symbol": "?test@?$c_flags_no_init@W4e_object_space_node_flags@@G$03Us_default_enum_string_resolver@@@@QBA_NW4e_object_space_node_flags@@@Z",
+      "rva": "0x832CD288",
+      "size_bytes": 180,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "prefetch@Us_payload_node_codec_pairs_array",
+      "symbol": "??$prefetch@Us_payload_node_codec_pairs_array@@@@YAXPBUs_payload_node_codec_pairs_array@@@Z",
+      "rva": "0x832CD340",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "prefetch@V",
+      "symbol": "??$prefetch@V?$c_big_flags_typed_no_init@J$0BAA@@@@@YAXPBV?$c_big_flags_typed_no_init@J$0BAA@@@@Z",
+      "rva": "0x832CD370",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "test@c_flags_no_init",
+      "symbol": "?test@?$c_flags_no_init@W4e_animation_computation_flags@@K$02Us_default_enum_string_resolver@@@@QBA_NW4e_animation_computation_flags@@@Z",
+      "rva": "0x832CD3A0",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "remap_and_blend_unpacked_data_to_target",
+      "symbol": "??$remap_and_blend_unpacked_data_to_target@$00$0A@@@YAXJPBUs_animation_inheritance@@PIBVc_node_component_flags@@PIBV?$s_static_array@Ureal_orientation@@$0PP@@@12JPIAUreal_orientation@@MM@Z",
+      "rva": "0x832CD448",
+      "size_bytes": 3884,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "count_consecutive_low_bits_set",
+      "symbol": "?count_consecutive_low_bits_set@@YAJJ@Z",
+      "rva": "0x832CE378",
+      "size_bytes": 396,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "count_consecutive_low_bits_clear",
+      "symbol": "?count_consecutive_low_bits_clear@@YAJJ@Z",
+      "rva": "0x832CE508",
+      "size_bytes": 384,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "__lvx",
+      "symbol": "__lvx",
+      "rva": "0x832CE688",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "remap_and_blend_unpacked_data_to_target",
+      "symbol": "??$remap_and_blend_unpacked_data_to_target@$0A@$0A@@@YAXJPBUs_animation_inheritance@@PIBVc_node_component_flags@@PIBV?$s_static_array@Ureal_orientation@@$0PP@@@12JPIAUreal_orientation@@MM@Z",
+      "rva": "0x832CE6A0",
+      "size_bytes": 3928,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "remap_and_blend_unpacked_data_to_target",
+      "symbol": "??$remap_and_blend_unpacked_data_to_target@$01$0A@@@YAXJPBUs_animation_inheritance@@PIBVc_node_component_flags@@PIBV?$s_static_array@Ureal_orientation@@$0PP@@@12JPIAUreal_orientation@@MM@Z",
+      "rva": "0x832CF5F8",
+      "size_bytes": 3884,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "remap_and_blend_unpacked_data_to_target",
+      "symbol": "??$remap_and_blend_unpacked_data_to_target@$02$0A@@@YAXJPBUs_animation_inheritance@@PIBVc_node_component_flags@@PIBV?$s_static_array@Ureal_orientation@@$0PP@@@12JPIAUreal_orientation@@MM@Z",
+      "rva": "0x832D0528",
+      "size_bytes": 3884,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "remap_and_blend_unpacked_data_to_target",
+      "symbol": "??$remap_and_blend_unpacked_data_to_target@$03$0A@@@YAXJPBUs_animation_inheritance@@PIBVc_node_component_flags@@PIBV?$s_static_array@Ureal_orientation@@$0PP@@@12JPIAUreal_orientation@@MM@Z",
+      "rva": "0x832D1458",
+      "size_bytes": 3876,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "remap_and_blend_unpacked_data_to_target",
+      "symbol": "??$remap_and_blend_unpacked_data_to_target@$04$0A@@@YAXJPBUs_animation_inheritance@@PIBVc_node_component_flags@@PIBV?$s_static_array@Ureal_orientation@@$0PP@@@12JPIAUreal_orientation@@MM@Z",
+      "rva": "0x832D2380",
+      "size_bytes": 3876,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "remap_and_blend_unpacked_data_to_target",
+      "symbol": "??$remap_and_blend_unpacked_data_to_target@$0A@$00@@YAXJPBUs_animation_inheritance@@PIBVc_node_component_flags@@PIBV?$s_static_array@Ureal_orientation@@$0PP@@@12JPIAUreal_orientation@@MM@Z",
+      "rva": "0x832D32A8",
+      "size_bytes": 4124,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "remap_and_blend_unpacked_data_to_target",
+      "symbol": "??$remap_and_blend_unpacked_data_to_target@$00$00@@YAXJPBUs_animation_inheritance@@PIBVc_node_component_flags@@PIBV?$s_static_array@Ureal_orientation@@$0PP@@@12JPIAUreal_orientation@@MM@Z",
+      "rva": "0x832D42C8",
+      "size_bytes": 4112,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "remap_and_blend_unpacked_data_to_target",
+      "symbol": "??$remap_and_blend_unpacked_data_to_target@$01$00@@YAXJPBUs_animation_inheritance@@PIBVc_node_component_flags@@PIBV?$s_static_array@Ureal_orientation@@$0PP@@@12JPIAUreal_orientation@@MM@Z",
+      "rva": "0x832D52D8",
+      "size_bytes": 4112,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "remap_and_blend_unpacked_data_to_target",
+      "symbol": "??$remap_and_blend_unpacked_data_to_target@$02$00@@YAXJPBUs_animation_inheritance@@PIBVc_node_component_flags@@PIBV?$s_static_array@Ureal_orientation@@$0PP@@@12JPIAUreal_orientation@@MM@Z",
+      "rva": "0x832D62E8",
+      "size_bytes": 4112,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "remap_and_blend_unpacked_data_to_target",
+      "symbol": "??$remap_and_blend_unpacked_data_to_target@$03$00@@YAXJPBUs_animation_inheritance@@PIBVc_node_component_flags@@PIBV?$s_static_array@Ureal_orientation@@$0PP@@@12JPIAUreal_orientation@@MM@Z",
+      "rva": "0x832D72F8",
+      "size_bytes": 4104,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "remap_and_blend_unpacked_data_to_target",
+      "symbol": "??$remap_and_blend_unpacked_data_to_target@$04$00@@YAXJPBUs_animation_inheritance@@PIBVc_node_component_flags@@PIBV?$s_static_array@Ureal_orientation@@$0PP@@@12JPIAUreal_orientation@@MM@Z",
+      "rva": "0x832D8300",
+      "size_bytes": 4104,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "element@J",
+      "symbol": "??$element@J@?$s_static_array@Ureal_orientation@@$0PP@@@QBAABUreal_orientation@@J@Z",
+      "rva": "0x832D9308",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "element@J",
+      "symbol": "??$element@J@?$s_static_array@Ureal_orientation@@$0PP@@@QAAAAUreal_orientation@@J@Z",
+      "rva": "0x832D9390",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "valid_bit@c_flags_no_init",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_object_space_node_flags@@G$03Us_default_enum_string_resolver@@@@SA_NW4e_object_space_node_flags@@@Z",
+      "rva": "0x832D9418",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "flag_size_type@c_flags_no_init",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_object_space_node_flags@@G$03Us_default_enum_string_resolver@@@@CAGW4e_object_space_node_flags@@@Z",
+      "rva": "0x832D9460",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "rotation_blender",
+      "symbol": "??$rotation_blender@$00@@YAXPIBUreal_orientation@@JPIBV?$c_big_flags_typed_no_init@J$0BAA@@@0PIAU0@MM@Z",
+      "rva": "0x832D9480",
+      "size_bytes": 1812,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "fast_quaternion_interpolate_and_normalize",
+      "symbol": "?fast_quaternion_interpolate_and_normalize@@YAXPIBUreal32_quaternion@@0MPIAU1@@Z",
+      "rva": "0x832D9B98",
+      "size_bytes": 780,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "fast_quaternion_multiply",
+      "symbol": "?fast_quaternion_multiply@@YAXPIBUreal32_quaternion@@0PIAU1@@Z",
+      "rva": "0x832D9EA8",
+      "size_bytes": 944,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "translation_blender",
+      "symbol": "??$translation_blender@$00@@YAXPIBUreal_orientation@@JPIBV?$c_big_flags_typed_no_init@J$0BAA@@@0PIAU0@MM@Z",
+      "rva": "0x832DA258",
+      "size_bytes": 1400,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "scale_blender",
+      "symbol": "??$scale_blender@$00@@YAXPIBUreal_orientation@@JPIBV?$c_big_flags_typed_no_init@J$0BAA@@@0PIAU0@MM@Z",
+      "rva": "0x832DA7D0",
+      "size_bytes": 1000,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "rotation_blender",
+      "symbol": "??$rotation_blender@$0A@@@YAXPIBUreal_orientation@@JPIBV?$c_big_flags_typed_no_init@J$0BAA@@@0PIAU0@MM@Z",
+      "rva": "0x832DABB8",
+      "size_bytes": 1816,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "translation_blender",
+      "symbol": "??$translation_blender@$0A@@@YAXPIBUreal_orientation@@JPIBV?$c_big_flags_typed_no_init@J$0BAA@@@0PIAU0@MM@Z",
+      "rva": "0x832DB2D0",
+      "size_bytes": 1404,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "scale_blender",
+      "symbol": "??$scale_blender@$0A@@@YAXPIBUreal_orientation@@JPIBV?$c_big_flags_typed_no_init@J$0BAA@@@0PIAU0@MM@Z",
+      "rva": "0x832DB850",
+      "size_bytes": 1004,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "rotation_blender",
+      "symbol": "??$rotation_blender@$01@@YAXPIBUreal_orientation@@JPIBV?$c_big_flags_typed_no_init@J$0BAA@@@0PIAU0@MM@Z",
+      "rva": "0x832DBC40",
+      "size_bytes": 1812,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "translation_blender",
+      "symbol": "??$translation_blender@$01@@YAXPIBUreal_orientation@@JPIBV?$c_big_flags_typed_no_init@J$0BAA@@@0PIAU0@MM@Z",
+      "rva": "0x832DC358",
+      "size_bytes": 1400,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "scale_blender",
+      "symbol": "??$scale_blender@$01@@YAXPIBUreal_orientation@@JPIBV?$c_big_flags_typed_no_init@J$0BAA@@@0PIAU0@MM@Z",
+      "rva": "0x832DC8D0",
+      "size_bytes": 1000,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "rotation_blender",
+      "symbol": "??$rotation_blender@$02@@YAXPIBUreal_orientation@@JPIBV?$c_big_flags_typed_no_init@J$0BAA@@@0PIAU0@MM@Z",
+      "rva": "0x832DCCB8",
+      "size_bytes": 1812,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "translation_blender",
+      "symbol": "??$translation_blender@$02@@YAXPIBUreal_orientation@@JPIBV?$c_big_flags_typed_no_init@J$0BAA@@@0PIAU0@MM@Z",
+      "rva": "0x832DD3D0",
+      "size_bytes": 1400,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "scale_blender",
+      "symbol": "??$scale_blender@$02@@YAXPIBUreal_orientation@@JPIBV?$c_big_flags_typed_no_init@J$0BAA@@@0PIAU0@MM@Z",
+      "rva": "0x832DD948",
+      "size_bytes": 1000,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "rotation_blender",
+      "symbol": "??$rotation_blender@$03@@YAXPIBUreal_orientation@@JPIBV?$c_big_flags_typed_no_init@J$0BAA@@@0PIAU0@MM@Z",
+      "rva": "0x832DDD30",
+      "size_bytes": 1812,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "translation_blender",
+      "symbol": "??$translation_blender@$03@@YAXPIBUreal_orientation@@JPIBV?$c_big_flags_typed_no_init@J$0BAA@@@0PIAU0@MM@Z",
+      "rva": "0x832DE448",
+      "size_bytes": 1400,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "scale_blender",
+      "symbol": "??$scale_blender@$03@@YAXPIBUreal_orientation@@JPIBV?$c_big_flags_typed_no_init@J$0BAA@@@0PIAU0@MM@Z",
+      "rva": "0x832DE9C0",
+      "size_bytes": 1000,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "rotation_blender",
+      "symbol": "??$rotation_blender@$04@@YAXPIBUreal_orientation@@JPIBV?$c_big_flags_typed_no_init@J$0BAA@@@0PIAU0@MM@Z",
+      "rva": "0x832DEDA8",
+      "size_bytes": 1812,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "translation_blender",
+      "symbol": "??$translation_blender@$04@@YAXPIBUreal_orientation@@JPIBV?$c_big_flags_typed_no_init@J$0BAA@@@0PIAU0@MM@Z",
+      "rva": "0x832DF4C0",
+      "size_bytes": 1400,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "scale_blender",
+      "symbol": "??$scale_blender@$04@@YAXPIBUreal_orientation@@JPIBV?$c_big_flags_typed_no_init@J$0BAA@@@0PIAU0@MM@Z",
+      "rva": "0x832DFA38",
+      "size_bytes": 1000,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@Ureal_orientation@@$0PP@@@SA_NJ@Z",
+      "rva": "0x832DFE20",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "valid_real_vector4d",
+      "symbol": "?valid_real_vector4d@@YA_NPBTvector4d@@@Z",
+      "rva": "0x832DFE60",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "c_scratchpad_ctor",
+      "symbol": "??0?$c_scratchpad@Us_base_orientation_workspace@@$05@@QAA@XZ",
+      "rva": "0x832DFEF8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "c_scratchpad_dtor",
+      "symbol": "??1?$c_scratchpad@Us_base_orientation_workspace@@$05@@QAA@XZ",
+      "rva": "0x832DFF30",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "__Ebase_workspace_pad",
+      "symbol": "??__Ebase_workspace_pad@@YAXXZ",
+      "rva": "0x84FA55E8",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    },
+    {
+      "name": "__Fbase_workspace_pad",
+      "symbol": "??__Fbase_workspace_pad@@YAXXZ",
+      "rva": "0x851803A8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/animations/animation_compute_orientations.cpp"
+    }
+  ]
+}

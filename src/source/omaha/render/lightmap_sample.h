@@ -23,6 +23,7 @@ struct s_vmf_light
 struct s_dual_vmf_basis
 {
     void clear(void);
+    bool has_analytical_light_contribution(void);
 
     s_vmf_light lights[2];
 };

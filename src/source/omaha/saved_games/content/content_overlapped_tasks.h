@@ -54,7 +54,7 @@ struct s_content_cross_title_enumeration_result
 class c_content_overlapped_task_callback_interface
 {
 public:
-    virtual void on_content_overlapped_task_complete(bool succeeded, void * user_data) = 0;
+    virtual void complete(bool succeeded, void * user_data) = 0;
 };
 
 class c_content_overlapped_task :
@@ -63,7 +63,6 @@ class c_content_overlapped_task :
 public:
     c_content_overlapped_task(void);
     c_content_overlapped_task(char const * file, long line);
-    virtual ~c_content_overlapped_task(void);
 
     virtual void initialize(
         e_controller_index controller_index,
@@ -116,6 +115,9 @@ public:
     virtual void success(unsigned long return_result);
     virtual void failure(unsigned long calling_result, unsigned long overlapped_error, unsigned long overlapped_extended_error);
     virtual void complete(void);
+    friend e_async_completion content_open_items_task_async_work_callback(void * context);
+    friend e_async_completion content_open_cross_title_items_task_async_work_callback(void * context);
+
     virtual void post_complete(e_overlapped_task_state task_state);
 
 private:
@@ -180,6 +182,11 @@ public:
     virtual void failure(unsigned long calling_result, unsigned long overlapped_error, unsigned long overlapped_extended_error);
     virtual void complete(void);
     virtual void post_complete(e_overlapped_task_state task_state);
+    virtual char const * get_context_string(void) const { return "XContentCreateEnumerator"; }
+    friend class c_content_enumerate_items_task;
+    friend class c_enumeration_callback;
+    friend bool content_continue_enumerating_items(e_controller_index controller_index, c_content_enumerate_items_task * const task);
+
     virtual bool is_result_successful(unsigned long calling_result, unsigned long overlapped_error, unsigned long overlapped_extended_error);
 
 private:
@@ -217,6 +224,11 @@ public:
     virtual void failure(unsigned long calling_result, unsigned long overlapped_error, unsigned long overlapped_extended_error);
     virtual void complete(void);
     virtual void post_complete(e_overlapped_task_state task_state);
+    virtual char const * get_context_string(void) const { return "XContentCreateCrossTitleEnumerator"; }
+    friend class c_content_enumerate_cross_title_items_task;
+    friend class c_cross_title_enumeration_callback;
+    friend bool content_continue_enumerating_items(e_controller_index controller_index, c_content_enumerate_cross_title_items_task * const task);
+
     virtual bool is_result_successful(unsigned long calling_result, unsigned long overlapped_error, unsigned long overlapped_extended_error);
 
 private:

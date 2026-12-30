@@ -34,7 +34,6 @@ class c_custom_bitmap_widget :
 {
 public:
     c_custom_bitmap_widget(c_custom_bitmap_widget const & other);
-    virtual ~c_custom_bitmap_widget(void);
 
     void set_bitmap(c_custom_bitmap_ptr const & bitmap);
     c_custom_bitmap_ptr const & get_bitmap(void) const;

@@ -631,6 +631,7 @@ public:
     c_big_flags_typed_no_init & operator|=(c_big_flags_typed_no_init const & rhs);
     void and_not(c_big_flags_typed_no_init const * rsa);
     void and_not_range(c_big_flags_typed_no_init const * rsa, long first_bit, long last_bit);
+    long get_highest_bit_set(void) const;
     unsigned long const * get_bits_direct(void) const
     {
         return m_storage;

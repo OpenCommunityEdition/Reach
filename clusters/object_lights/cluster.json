@@ -1,0 +1,121 @@
+{
+  "cluster": "object_lights",
+  "description": "source/omaha/objects/object_lights.cpp (14 functions, 9,252B .text)",
+  "tus": [
+    "src/source/omaha/objects/object_lights.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/cseries/global_colors.h",
+    "src/source/omaha/geometry/geometry_sampling.h",
+    "src/source/omaha/models/models.h",
+    "src/source/omaha/models/render_model_definitions.h",
+    "src/source/omaha/objects/object_definitions.h",
+    "src/source/omaha/objects/object_lights.h",
+    "src/source/omaha/objects/objects.h",
+    "src/source/omaha/render/lighting_interface.h",
+    "src/source/omaha/render/lightmap_sample.h",
+    "src/source/omaha/render/render_objects.h",
+    "src/source/omaha/scenario/scenario.h",
+    "src/source/omaha/units/bipeds.h"
+  ],
+  "functions": [
+    {
+      "name": "lights_prepare_for_object_static_new",
+      "symbol": "?lights_prepare_for_object_static_new@@YA_NJ_NPAUs_geometry_sample@@0PAJ@Z",
+      "rva": "0x82BD0740",
+      "size_bytes": 3988,
+      "tu_file": "src/source/omaha/objects/object_lights.cpp"
+    },
+    {
+      "name": "s_object_lighting_source_info_ctor",
+      "symbol": "??0s_object_lighting_source_info@@QAA@XZ",
+      "rva": "0x82BD16D8",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/objects/object_lights.cpp"
+    },
+    {
+      "name": "has_analytical_light_contribution@s_dual_vmf_basis",
+      "symbol": "?has_analytical_light_contribution@s_dual_vmf_basis@@QAA_NXZ",
+      "rva": "0x82BD1720",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/objects/object_lights.cpp"
+    },
+    {
+      "name": "lights_distant_lighting_at_point_new",
+      "symbol": "?lights_distant_lighting_at_point_new@@YAJJJJ_NPBTreal_point3d@@PAUs_geometry_sample@@PBTvector3d@@00PAM@Z",
+      "rva": "0x82BD1760",
+      "size_bytes": 2876,
+      "tu_file": "src/source/omaha/objects/object_lights.cpp"
+    },
+    {
+      "name": "lights_airprobe_lighting_at_point_new",
+      "symbol": "?lights_airprobe_lighting_at_point_new@@YAJJJPBTreal_point3d@@PAUs_geometry_sample@@M@Z",
+      "rva": "0x82BD22A0",
+      "size_bytes": 308,
+      "tu_file": "src/source/omaha/objects/object_lights.cpp"
+    },
+    {
+      "name": "lights_sky_lighting_at_point_new",
+      "symbol": "?lights_sky_lighting_at_point_new@@YAJPBTreal_point3d@@PAUs_geometry_sample@@PAUs_object_lighting_source_info@@@Z",
+      "rva": "0x82BD23D8",
+      "size_bytes": 984,
+      "tu_file": "src/source/omaha/objects/object_lights.cpp"
+    },
+    {
+      "name": "test@c_flags_no_init",
+      "symbol": "?test@?$c_flags_no_init@W4e_flag@s_character_physics_definition@@K$08Us_default_enum_string_resolver@@@@QBA_NW4e_flag@s_character_physics_definition@@@Z",
+      "rva": "0x82BD27B0",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/objects/object_lights.cpp"
+    },
+    {
+      "name": "valid_bit@c_flags_no_init",
+      "symbol": "?valid_bit@?$c_flags_no_init@W4e_flag@s_character_physics_definition@@K$08Us_default_enum_string_resolver@@@@SA_NW4e_flag@s_character_physics_definition@@@Z",
+      "rva": "0x82BD2858",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/objects/object_lights.cpp"
+    },
+    {
+      "name": "flag_size_type@c_flags_no_init",
+      "symbol": "?flag_size_type@?$c_flags_no_init@W4e_flag@s_character_physics_definition@@K$08Us_default_enum_string_resolver@@@@CAKW4e_flag@s_character_physics_definition@@@Z",
+      "rva": "0x82BD28A0",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/objects/object_lights.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_motion_mask",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x84F271D0",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/objects/object_lights.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_weapon_mask",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x84F27200",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/objects/object_lights.cpp"
+    },
+    {
+      "name": "__Ek_unit_control_latch_mask",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x84F27230",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/objects/object_lights.cpp"
+    },
+    {
+      "name": "__Ek_vehicle_suspension_inverse_ray_test_overcast_factor",
+      "symbol": "??__Ek_vehicle_suspension_inverse_ray_test_overcast_factor@@YAXXZ",
+      "rva": "0x84F27398",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/objects/object_lights.cpp"
+    },
+    {
+      "name": "__E_object_lighting_source_colors",
+      "symbol": "??__E_object_lighting_source_colors@@YAXXZ",
+      "rva": "0x84F273B8",
+      "size_bytes": 220,
+      "tu_file": "src/source/omaha/objects/object_lights.cpp"
+    }
+  ]
+}

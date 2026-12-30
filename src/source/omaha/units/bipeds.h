@@ -6,6 +6,7 @@
 
 #include "omaha\units\units.h"
 #include "omaha\game\player_appearance.h"
+#include "omaha\physics\character_physics.h"
 
 /* ---------- constants */
 
@@ -75,6 +76,7 @@ extern bool biped_is_animation_controlled_by_equipment(long biped_index);
 extern bool biped_is_dead_or_dying(long biped_index);
 extern bool biped_fell_to_death(long biped_index);
 extern bool biped_in_airborne_state(long biped_index);
+extern c_character_physics_component::e_mode biped_get_movement_type(long biped_index);
 extern void unit_get_looking_vector(long unit_index, union vector3d * looking_vector);
 extern void biped_reset_pathfinding_location(long biped_index);
 extern bool biped_is_standing_on_biped(long biped_index);

@@ -157,6 +157,8 @@ class c_animation_data_sizes
 {
 public:
     long get_data_size(e_internal_data_type data_type) const;
+    long get_data_offset(e_internal_data_type data_type) const;
+    long total_size(void) const;
     bool contains_data(e_internal_data_type data_type) const;
 
 private:
@@ -171,6 +173,13 @@ public:
     void setup(unsigned char const * data_address, long node_count, long movement_data_type, long frame_count, c_animation_data_sizes const * data_sizes);
     bool valid(void) const;
     unsigned char const * get_data(e_internal_data_type data_type) const;
+    unsigned char const * base_address(void) const;
+    unsigned char const * get_flag_data(long offset, long size, long component) const;
+    unsigned long const * get_static_rotation_flags(void) const;
+    unsigned long const * get_static_translation_flags(void) const;
+    unsigned long const * get_static_scale_flags(void) const;
+    unsigned long const * get_animated_translation_flags(void) const;
+    unsigned long const * get_animated_scale_flags(void) const;
     c_animation_data_sizes const * get_data_sizes(void) const;
     bool node_contains_animated_rotation_data(short node_index) const;
     bool node_contains_animated_translation_data(short node_index) const;

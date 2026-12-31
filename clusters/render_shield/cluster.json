@@ -1,0 +1,222 @@
+{
+  "cluster": "render_shield",
+  "description": "source/omaha/render/render_shield.cpp (29 functions, 6,872B .text)",
+  "tus": [
+    "src/source/omaha/render/render_shield.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/effects/shield_impact_definitions.h",
+    "src/source/omaha/math/function_definitions.h",
+    "src/source/omaha/render/render_objects.h",
+    "src/source/omaha/render/render_shield.h",
+    "src/source/omaha/render/render_shield_parts.h",
+    "src/source/omaha/render/render_transparents.h",
+    "src/source/omaha/visibility/visibility_collection_items.h",
+    "src/source/omaha/visibility/visibility_iterators.h"
+  ],
+  "functions": [
+    {
+      "name": "add_object_to_transparency_list@c_render_shield",
+      "symbol": "?add_object_to_transparency_list@c_render_shield@@SAXPBUs_visible_object_render_visibility@@J@Z",
+      "rva": "0x82790848",
+      "size_bytes": 124,
+      "tu_file": "src/source/omaha/render/render_shield.cpp"
+    },
+    {
+      "name": "add_first_person_effect_object_to_transparency_list@c_render_shield",
+      "symbol": "?add_first_person_effect_object_to_transparency_list@c_render_shield@@SAXJJMPATreal_point3d@@@Z",
+      "rva": "0x827908C8",
+      "size_bytes": 328,
+      "tu_file": "src/source/omaha/render/render_shield.cpp"
+    },
+    {
+      "name": "get@s_shield_parameters",
+      "symbol": "?get@s_shield_parameters@@SAPBU1@J@Z",
+      "rva": "0x82790A10",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/render/render_shield.cpp"
+    },
+    {
+      "name": "add_effect_object_to_transparency_list@c_render_shield",
+      "symbol": "?add_effect_object_to_transparency_list@c_render_shield@@SAXJJMPATreal_point3d@@@Z",
+      "rva": "0x82790A40",
+      "size_bytes": 392,
+      "tu_file": "src/source/omaha/render/render_shield.cpp"
+    },
+    {
+      "name": "render_object_callback@c_render_shield",
+      "symbol": "?render_object_callback@c_render_shield@@CAXPBXJFF@Z",
+      "rva": "0x82790BC8",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/render/render_shield.cpp"
+    },
+    {
+      "name": "decompress_shield_damage",
+      "symbol": "?decompress_shield_damage@@YAME@Z",
+      "rva": "0x82790C98",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/render/render_shield.cpp"
+    },
+    {
+      "name": "render_effect_object_callback@c_render_shield",
+      "symbol": "?render_effect_object_callback@c_render_shield@@CAXPBXJFF@Z",
+      "rva": "0x82790CC8",
+      "size_bytes": 360,
+      "tu_file": "src/source/omaha/render/render_shield.cpp"
+    },
+    {
+      "name": "render_object_internal@c_render_shield",
+      "symbol": "?render_object_internal@c_render_shield@@CAXPBUs_visible_object_render_visibility@@JPBUs_shield_parameters@@MMMMPAUs_cached_object@1@@Z",
+      "rva": "0x82790E30",
+      "size_bytes": 1932,
+      "tu_file": "src/source/omaha/render/render_shield.cpp"
+    },
+    {
+      "name": "D3DDevice_SetPixelShaderConstantF",
+      "symbol": "D3DDevice_SetPixelShaderConstantF",
+      "rva": "0x827915C0",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/render/render_shield.cpp"
+    },
+    {
+      "name": "D3DTag_ShaderConstantMask",
+      "symbol": "D3DTag_ShaderConstantMask",
+      "rva": "0x82791660",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/render/render_shield.cpp"
+    },
+    {
+      "name": "D3DTag_SubsetMask",
+      "symbol": "D3DTag_SubsetMask",
+      "rva": "0x827916B0",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/render/render_shield.cpp"
+    },
+    {
+      "name": "D3DDevice_SetPixelShaderConstantF1",
+      "symbol": "D3DDevice_SetPixelShaderConstantF1",
+      "rva": "0x82791710",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/render/render_shield.cpp"
+    },
+    {
+      "name": "D3DVECTOR4_SetX",
+      "symbol": "D3DVECTOR4_SetX",
+      "rva": "0x82791800",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/render/render_shield.cpp"
+    },
+    {
+      "name": "D3DVECTOR4_SetY",
+      "symbol": "D3DVECTOR4_SetY",
+      "rva": "0x82791818",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/render/render_shield.cpp"
+    },
+    {
+      "name": "D3DVECTOR4_SetZ",
+      "symbol": "D3DVECTOR4_SetZ",
+      "rva": "0x82791830",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/render/render_shield.cpp"
+    },
+    {
+      "name": "D3DVECTOR4_SetW",
+      "symbol": "D3DVECTOR4_SetW",
+      "rva": "0x82791848",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/render/render_shield.cpp"
+    },
+    {
+      "name": "D3DTag_Index",
+      "symbol": "D3DTag_Index",
+      "rva": "0x82791860",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/render/render_shield.cpp"
+    },
+    {
+      "name": "D3DTagCollection_Set",
+      "symbol": "D3DTagCollection_Set",
+      "rva": "0x82791870",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/render/render_shield.cpp"
+    },
+    {
+      "name": "setup@s_render_shield_parts",
+      "symbol": "?setup@s_render_shield_parts@@QAAXW4e_pass@@W4e_specialized_render@@PBUs_shield_parameters@@@Z",
+      "rva": "0x827918A8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/render/render_shield.cpp"
+    },
+    {
+      "name": "eval_scalar_function",
+      "symbol": "?eval_scalar_function@@YAMPBUs_shield_function@@PBUs_shield_function_state@@M@Z",
+      "rva": "0x827918E0",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/render/render_shield.cpp"
+    },
+    {
+      "name": "eval_string_id",
+      "symbol": "?eval_string_id@@YAMJPBUs_shield_function_state@@M@Z",
+      "rva": "0x82791970",
+      "size_bytes": 292,
+      "tu_file": "src/source/omaha/render/render_shield.cpp"
+    },
+    {
+      "name": "eval_color_function",
+      "symbol": "?eval_color_function@@YAXPBUs_shield_function@@0PBUs_shield_function_state@@MPATrgb_color@@@Z",
+      "rva": "0x82791A98",
+      "size_bytes": 704,
+      "tu_file": "src/source/omaha/render/render_shield.cpp"
+    },
+    {
+      "name": "get_data@c_function_definition",
+      "symbol": "?get_data@c_function_definition@@QBAPBUs_tag_data@@XZ",
+      "rva": "0x82791D58",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/render/render_shield.cpp"
+    },
+    {
+      "name": "setup_texture",
+      "symbol": "?setup_texture@@YAXJJW4e_sampler_address_mode@@W4e_sampler_filter_mode@@@Z",
+      "rva": "0x82791D68",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/render/render_shield.cpp"
+    },
+    {
+      "name": "iterate_all_parts@s_visible_object_part_iterator",
+      "symbol": "?iterate_all_parts@?$s_visible_object_part_iterator@U?$s_visible_object_instance_iterator@Us_render_shield_parts@@@@@@QAAXPBUs_visible_object_render_visibility@@K@Z",
+      "rva": "0x82791DC0",
+      "size_bytes": 732,
+      "tu_file": "src/source/omaha/render/render_shield.cpp"
+    },
+    {
+      "name": "handle_object_mesh@s_render_shield_parts",
+      "symbol": "?handle_object_mesh@s_render_shield_parts@@QBA_NPBUs_mesh@@@Z",
+      "rva": "0x827920A0",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/render/render_shield.cpp"
+    },
+    {
+      "name": "handle_object_part@s_render_shield_parts",
+      "symbol": "?handle_object_part@s_render_shield_parts@@QBAXPBUs_part@@@Z",
+      "rva": "0x82792118",
+      "size_bytes": 364,
+      "tu_file": "src/source/omaha/render/render_shield.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@F$0IAA@@@QAAAAFJ@Z",
+      "symbol": "??$?AJ@?$s_static_array@F$0IAA@@@QAAAAFJ@Z",
+      "rva": "0x82792288",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/render/render_shield.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@F$0IAA@@@SA_NJ@Z",
+      "rva": "0x82792310",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/render/render_shield.cpp"
+    }
+  ]
+}

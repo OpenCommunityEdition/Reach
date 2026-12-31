@@ -89,6 +89,11 @@ public:
     static void render_transparents(void);
 
 protected:
+    friend class c_render_shield;
+    friend struct s_render_shield_parts;
+
+    static void setup_conditional_render(long render_index);
+    static void end_conditional_render(long render_index);
     static void setup_shared_state_for_mesh_part(
         s_visible_object_render_visibility const * visibility_object,
         s_render_geometry const * render_geometry,

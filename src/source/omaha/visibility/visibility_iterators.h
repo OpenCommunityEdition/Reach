@@ -67,6 +67,11 @@ struct s_visible_object_part_iterator
     long m_reserved_28;                                             // 0x28
 };
 
+template<typename t_handler>
+struct s_visible_object_instance_iterator : t_handler
+{
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

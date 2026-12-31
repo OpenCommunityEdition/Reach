@@ -41,6 +41,7 @@ public:
     float get_exponent() const;
     void set_exponent(float value);
     float evaluate_scalar(float input, float range) const;
+    s_tag_data const * get_data() const { return &m_data; }
 
 private:
     s_tag_data m_data;

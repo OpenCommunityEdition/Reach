@@ -64,6 +64,7 @@ struct s_shield_parameters
     real_vector4d plasma_scales;
     real_vector4d depth_fade_params;
 
+    static s_shield_parameters const * get(long index);
     static bool on_new(void * data);
     static bool postprocess(long tag_index, void * data, bool for_editor);
 };

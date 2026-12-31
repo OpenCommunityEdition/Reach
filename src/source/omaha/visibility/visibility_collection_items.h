@@ -8,6 +8,7 @@
 #include "foundation\baselib\datatypes\static_array.h"
 #include "omaha\cseries\cseries.h"
 #include "omaha\memory\static_arrays.h"
+#include "omaha\math\real_math.h"
 
 #pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
 #undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
@@ -62,13 +63,35 @@ struct s_cluster_reference
 };
 #endif
 
+struct s_shield_parameters;
+
 struct s_visibility_object_values
 {
     s_visibility_object_values(void);
 
+    union
+    {
+        struct
+        {
     unsigned char pad0[0x04];
     c_flags<e_visibility_object_values_flags, unsigned short, k_visibility_object_values_flag_count, s_default_enum_string_resolver> flags;
     unsigned char pad6[0x30 - 0x06];
+        };
+        struct
+        {
+            unsigned char unknown_00[9];
+            unsigned char recent_shield_damage;
+            unsigned char current_shield_damage;
+            unsigned char unknown_0B;
+            union
+            {
+                real_point3d center;
+                vector4d bounding_sphere;
+            };
+            unsigned char unknown_1C[0x10];
+            s_shield_parameters const * shield_parameters;
+        };
+    };
 };
 
 struct s_lod_alphas

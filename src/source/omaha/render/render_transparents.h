@@ -11,6 +11,10 @@
 
 /* ---------- definitions */
 enum e_transparent_sort_layer;
+enum e_transparent_sort_layer
+{
+    _transparent_sort_layer_shield = 2,
+};
 
 union real_point3d;
 struct plane3d;

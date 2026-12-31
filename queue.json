@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T20:59:02Z",
+  "updated_at": "2026-12-31T01:53:43Z",
   "sprint": "mega_batch_sprint",
   "blockers": [
     {
@@ -4558,13 +4558,6 @@
       "blocked_function": "D3DTag_SubsetMask",
       "rva": "0x8302AA18",
       "reason": "The symbol has no recorded size and .pdata supplies no size. The bounded leaf scan rejects srad at +0x3C (0x7D285E34, XO 794), so resolve_reference_extent cannot establish the exact function length."
-    },
-    {
-      "tu_file": "src/source/omaha/render/render_rasterizer_utilities.cpp",
-      "category": "frozen_oracle_limitation",
-      "blocked_function": "D3DTag_SubsetMask",
-      "rva": "0x8273E168",
-      "reason": "The reference lists no size for D3DTag_SubsetMask. The frozen verifier cannot establish an exact leaf extent. The next symbol at 0x8273E1C8 gives only a 96-byte upper bound."
     },
     {
       "tu_file": "src/source/omaha/render/imposters/imposter_snapshot_structure.cpp",
@@ -15378,6 +15371,16 @@
       "text_bytes": 36188,
       "commit": "577777fe",
       "batch": "wave51a"
+    },
+    {
+      "cluster": "render_rasterizer_utilities",
+      "tu_file": "src/source/omaha/render/render_rasterizer_utilities.cpp",
+      "matched_functions": 17,
+      "total_functions": 17,
+      "unique_bodies": 17,
+      "text_bytes": 4596,
+      "commit": "49a2ba9f",
+      "batch": "wave51b"
     }
   ],
   "purviews": {

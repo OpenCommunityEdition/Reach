@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T02:33:23Z",
+  "updated_at": "2026-12-31T03:35:17Z",
   "sprint": "mega_batch_sprint",
   "blockers": [
     {
@@ -688,11 +688,6 @@
       "tu_file": "src/source/omaha/math/random_math.cpp",
       "category": "frozen_oracle_limitation",
       "reason": "23/37 (2492/5664B); 36/37 instruction-exact; splits.txt .bss/.rdata + TLS 0xf + k_half_pi"
-    },
-    {
-      "tu_file": "src/source/omaha/interface/user_interface_objectives.cpp",
-      "category": "frozen_oracle_limitation",
-      "reason": "44/45 (5996/6204B); 45/45 instruction-exact; TLS reloc 0xf local .text"
     },
     {
       "tu_file": "src/source/omaha/game/multiplayer_definitions.cpp",
@@ -4369,13 +4364,6 @@
       "blocked_function": "??0c_jpeg_compression_target@@QAA@PAEI@Z",
       "rva": "0x84BE1FA0",
       "reason": "The 256-byte constructor verifies 13 relocations. The REFHI/REFLO pair at +0x18 for ??_7c_jpeg_compression_target@@6B@ fails because its first vtable entry, ??_Ec_jpeg_compression_target@@UAAPAXI@Z, cannot be resolved to the retail target 0x84BE0B10."
-    },
-    {
-      "tu_file": "src/source/omaha/render/render_game_state.cpp",
-      "category": "frozen_oracle_limitation",
-      "blocked_function": "?reserve_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_render_game_globals_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z",
-      "rva": "0x82782E00",
-      "reason": "In the 208-byte reserve_memory, the verifier cannot resolve the REFHI/REFLO pair at +0x7C for __tls_set_g_render_game_globals_allocator (0x82782A68). The 24-byte callback matches independently, but verification of its address rejects relocation type 0xF at callback offset +0x08. The first differing word is 0x3CC00000 versus retail 0x3CC08278."
     },
     {
       "tu_file": "src/source/omaha/interface/gui_screens/start_menu/gui_screen_start_menu.cpp",
@@ -15387,6 +15375,26 @@
       "text_bytes": 13996,
       "commit": "402c8278",
       "batch": "wave51d"
+    },
+    {
+      "cluster": "render_game_state",
+      "tu_file": "src/source/omaha/render/render_game_state.cpp",
+      "matched_functions": 16,
+      "total_functions": 16,
+      "unique_bodies": 15,
+      "text_bytes": 1800,
+      "commit": "0acefaa7",
+      "batch": "wave52a_r2"
+    },
+    {
+      "cluster": "user_interface_objectives",
+      "tu_file": "src/source/omaha/interface/user_interface_objectives.cpp",
+      "matched_functions": 45,
+      "total_functions": 45,
+      "unique_bodies": 39,
+      "text_bytes": 6204,
+      "commit": "0acefaa7",
+      "batch": "wave52a_r2"
     }
   ],
   "purviews": {

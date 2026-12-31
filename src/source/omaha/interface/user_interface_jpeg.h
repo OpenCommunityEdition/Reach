@@ -30,7 +30,6 @@ class c_user_interface_jpeg_allocator : public c_jpeg_allocator
 {
 public:
     c_user_interface_jpeg_allocator(void) : m_available_memory(0x8000) {}
-    virtual ~c_user_interface_jpeg_allocator(void);
     virtual unsigned int initialize(void);
     virtual void shutdown(void);
     virtual void * allocate_small(unsigned int size);

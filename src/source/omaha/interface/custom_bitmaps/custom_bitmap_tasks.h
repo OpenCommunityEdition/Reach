@@ -202,6 +202,8 @@ public:
     {
     }
 
+    void set_file_reference(s_file_reference const & file_reference);
+
     c_load_jpeg_from_content_item_blf_chunk_async * initialize(
         s_content_item_mini_metadata const * mini_metadata,
         s_opened_content_item * opened_content_item);

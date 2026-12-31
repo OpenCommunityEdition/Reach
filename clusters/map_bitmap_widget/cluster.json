@@ -1,0 +1,651 @@
+{
+  "cluster": "map_bitmap_widget",
+  "description": "source/omaha/interface/components/map_bitmap_widget.cpp (91 functions, 13,996B .text)",
+  "tus": [
+    "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/components/map_bitmap_widget.h",
+    "src/source/omaha/interface/custom_bitmaps/custom_bitmap_tasks.h",
+    "src/source/omaha/interface/user_interface_jpeg.h"
+  ],
+  "functions": [
+    {
+      "name": "s_load_file_state_dtor",
+      "symbol": "??1s_load_file_state@c_map_bitmap_widget@@QAA@XZ",
+      "rva": "0x84ADE4E8",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "s_load_content_item_state_dtor",
+      "symbol": "??1s_load_content_item_state@c_map_bitmap_widget@@QAA@XZ",
+      "rva": "0x84ADE558",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "s_download_state_dtor",
+      "symbol": "??1s_download_state@c_map_bitmap_widget@@QAA@XZ",
+      "rva": "0x84ADE5C8",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "c_map_bitmap_widget_ctor",
+      "symbol": "??0c_map_bitmap_widget@@QAA@XZ",
+      "rva": "0x84ADE658",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "merged_84ADE700",
+      "symbol": "merged_84ADE700",
+      "rva": "0x84ADE700",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "c_map_bitmap_widget_dtor",
+      "symbol": "??1c_map_bitmap_widget@@UAA@XZ",
+      "rva": "0x84ADE748",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "c_map_bitmap_widget_ctor",
+      "symbol": "??0c_map_bitmap_widget@@QAA@ABV0@@Z",
+      "rva": "0x84ADE788",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "set_map_id@c_map_bitmap_widget",
+      "symbol": "?set_map_id@c_map_bitmap_widget@@QAAXJ@Z",
+      "rva": "0x84ADE820",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "set_image_type@c_map_bitmap_widget",
+      "symbol": "?set_image_type@c_map_bitmap_widget@@QAAXV?$c_enum@W4e_type@c_map_bitmap_widget@@J$0A@$01Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84ADE898",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "do_update@c_map_bitmap_widget",
+      "symbol": "?do_update@c_map_bitmap_widget@@MAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x84ADE920",
+      "size_bytes": 160,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "exit_current_state@c_map_bitmap_widget",
+      "symbol": "?exit_current_state@c_map_bitmap_widget@@AAAXXZ",
+      "rva": "0x84ADE9C0",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "_Gs_load_file_state@c_map_bitmap_widget",
+      "symbol": "??_Gs_load_file_state@c_map_bitmap_widget@@QAAPAXI@Z",
+      "rva": "0x84ADEA58",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "_Gs_load_content_item_state@c_map_bitmap_widget",
+      "symbol": "??_Gs_load_content_item_state@c_map_bitmap_widget@@QAAPAXI@Z",
+      "rva": "0x84ADEAA0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "_Gs_download_state@c_map_bitmap_widget",
+      "symbol": "??_Gs_download_state@c_map_bitmap_widget@@QAAPAXI@Z",
+      "rva": "0x84ADEAE8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "enter_state@c_map_bitmap_widget",
+      "symbol": "?enter_state@c_map_bitmap_widget@@AAAXW4e_state@1@@Z",
+      "rva": "0x84ADEB30",
+      "size_bytes": 284,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "s_load_file_state_ctor",
+      "symbol": "??0s_load_file_state@c_map_bitmap_widget@@QAA@XZ",
+      "rva": "0x84ADEC50",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "s_load_content_item_state_ctor",
+      "symbol": "??0s_load_content_item_state@c_map_bitmap_widget@@QAA@XZ",
+      "rva": "0x84ADEC98",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "s_download_state_ctor",
+      "symbol": "??0s_download_state@c_map_bitmap_widget@@QAA@XZ",
+      "rva": "0x84ADECE0",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "switch_state@c_map_bitmap_widget",
+      "symbol": "?switch_state@c_map_bitmap_widget@@AAAXW4e_state@1@@Z",
+      "rva": "0x84ADED40",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "cancel@c_map_bitmap_widget",
+      "symbol": "?cancel@c_map_bitmap_widget@@AAAXXZ",
+      "rva": "0x84ADED88",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "cancel@s_load_file_state",
+      "symbol": "?cancel@s_load_file_state@c_map_bitmap_widget@@QAAXXZ",
+      "rva": "0x84ADEE18",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "cancel@s_load_content_item_state",
+      "symbol": "?cancel@s_load_content_item_state@c_map_bitmap_widget@@QAAXXZ",
+      "rva": "0x84ADEE48",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "cancel@s_download_state",
+      "symbol": "?cancel@s_download_state@c_map_bitmap_widget@@QAAXXZ",
+      "rva": "0x84ADEE78",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "update_idle@c_map_bitmap_widget",
+      "symbol": "?update_idle@c_map_bitmap_widget@@AAAXXZ",
+      "rva": "0x84ADEEA8",
+      "size_bytes": 600,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "update_load_file@c_map_bitmap_widget",
+      "symbol": "?update_load_file@c_map_bitmap_widget@@AAAXXZ",
+      "rva": "0x84ADF100",
+      "size_bytes": 1280,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "update_load_content_item@c_map_bitmap_widget",
+      "symbol": "?update_load_content_item@c_map_bitmap_widget@@AAAXXZ",
+      "rva": "0x84ADF600",
+      "size_bytes": 1296,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "set_file_reference@c_load_jpeg_from_content_item_blf_chunk_async",
+      "symbol": "?set_file_reference@c_load_jpeg_from_content_item_blf_chunk_async@@QAAXABUs_file_reference@@@Z",
+      "rva": "0x84ADFB10",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "update_download@c_map_bitmap_widget",
+      "symbol": "?update_download@c_map_bitmap_widget@@AAAXXZ",
+      "rva": "0x84ADFB48",
+      "size_bytes": 1876,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "get_bitmap@c_load_jpeg_from_buffer_async",
+      "symbol": "?get_bitmap@c_load_jpeg_from_buffer_async@@QBAABVc_custom_bitmap_ptr@@XZ",
+      "rva": "0x84AE02A0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "get_level_data_and_image_file_reference",
+      "symbol": "?get_level_data_and_image_file_reference@@YA_NW4e_type@c_map_bitmap_widget@@W4e_map_id@@PAUs_level_datum@@PAUs_file_reference@@@Z",
+      "rva": "0x84AE02B0",
+      "size_bytes": 260,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "get_file_reference_filename",
+      "symbol": "?get_file_reference_filename@@YA?AV?$c_static_string@$0BAA@@@ABUs_file_reference@@@Z",
+      "rva": "0x84AE03B8",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "c_typed_opaque_data_ctor",
+      "symbol": "??0?$c_typed_opaque_data@Vc_load_jpeg_from_blf_chunk_async@@$0BKLA@$0BA@@@QAA@XZ",
+      "rva": "0x84AE0410",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "c_typed_opaque_data_dtor",
+      "symbol": "??1?$c_typed_opaque_data@Vc_load_jpeg_from_blf_chunk_async@@$0BKLA@$0BA@@@QAA@XZ",
+      "rva": "0x84AE0428",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "destruct@c_typed_opaque_data",
+      "symbol": "?destruct@?$c_typed_opaque_data@Vc_load_jpeg_from_blf_chunk_async@@$0BKLA@$0BA@@@QAAXXZ",
+      "rva": "0x84AE0460",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "get@c_typed_opaque_data",
+      "symbol": "?get@?$c_typed_opaque_data@Vc_load_jpeg_from_blf_chunk_async@@$0BKLA@$0BA@@@QAAPAVc_load_jpeg_from_blf_chunk_async@@XZ",
+      "rva": "0x84AE04F0",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "get_const@c_typed_opaque_data",
+      "symbol": "?get_const@?$c_typed_opaque_data@Vc_load_jpeg_from_blf_chunk_async@@$0BKLA@$0BA@@@QBAPBVc_load_jpeg_from_blf_chunk_async@@XZ",
+      "rva": "0x84AE0568",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "c_cui_unique_ptr_ctor",
+      "symbol": "??0?$c_cui_unique_ptr@E@@QAA@XZ",
+      "rva": "0x84AE05E0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "c_cui_unique_ptr_dtor",
+      "symbol": "??1?$c_cui_unique_ptr@E@@QAA@XZ",
+      "rva": "0x84AE05F8",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "get@c_cui_unique_ptr",
+      "symbol": "?get@?$c_cui_unique_ptr@E@@QBAPAEXZ",
+      "rva": "0x84AE0638",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "??B?$c_cui_unique_ptr@E@@QBAPQ0@PAEXZ",
+      "symbol": "??B?$c_cui_unique_ptr@E@@QBAPQ0@PAEXZ",
+      "rva": "0x84AE0648",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "c_typed_opaque_data_ctor",
+      "symbol": "??0?$c_typed_opaque_data@Vc_load_jpeg_from_buffer_async@@$0KJA@$0BA@@@QAA@XZ",
+      "rva": "0x84AE0668",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "c_typed_opaque_data_dtor",
+      "symbol": "??1?$c_typed_opaque_data@Vc_load_jpeg_from_buffer_async@@$0KJA@$0BA@@@QAA@XZ",
+      "rva": "0x84AE0680",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "destruct@c_typed_opaque_data",
+      "symbol": "?destruct@?$c_typed_opaque_data@Vc_load_jpeg_from_buffer_async@@$0KJA@$0BA@@@QAAXXZ",
+      "rva": "0x84AE06B8",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "get@c_typed_opaque_data",
+      "symbol": "?get@?$c_typed_opaque_data@Vc_load_jpeg_from_buffer_async@@$0KJA@$0BA@@@QAAPAVc_load_jpeg_from_buffer_async@@XZ",
+      "rva": "0x84AE0748",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "get_const@c_typed_opaque_data",
+      "symbol": "?get_const@?$c_typed_opaque_data@Vc_load_jpeg_from_buffer_async@@$0KJA@$0BA@@@QBAPBVc_load_jpeg_from_buffer_async@@XZ",
+      "rva": "0x84AE07C0",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "??B?$c_enum_no_init@W4e_type@c_map_bitmap_widget@@J$0A@$01Us_default_enum_string_resolver@@@@QBA?AW4e_type@c_map_bitmap_widget@@XZ",
+      "symbol": "??B?$c_enum_no_init@W4e_type@c_map_bitmap_widget@@J$0A@$01Us_default_enum_string_resolver@@@@QBA?AW4e_type@c_map_bitmap_widget@@XZ",
+      "rva": "0x84AE0838",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "get_instance@c_cui_class_property_table",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_map_bitmap_widget@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84AE0848",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "_Gc_load_jpeg_from_blf_chunk_async",
+      "symbol": "??_Gc_load_jpeg_from_blf_chunk_async@@QAAPAXI@Z",
+      "rva": "0x84AE0858",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "_Gc_load_jpeg_from_buffer_async",
+      "symbol": "??_Gc_load_jpeg_from_buffer_async@@QAAPAXI@Z",
+      "rva": "0x84AE08A0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "c_load_jpeg_from_buffer_async_dtor",
+      "symbol": "??1c_load_jpeg_from_buffer_async@@QAA@XZ",
+      "rva": "0x84AE08E8",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "c_user_interface_jpeg_allocator_dtor",
+      "symbol": "??1c_user_interface_jpeg_allocator@@UAA@XZ",
+      "rva": "0x84AE0930",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "c_jpeg_allocator_dtor",
+      "symbol": "??1c_jpeg_allocator@@UAA@XZ",
+      "rva": "0x84AE0958",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "merged_84AE0970",
+      "symbol": "merged_84AE0970",
+      "rva": "0x84AE0970",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "c_jpeg_source_decompressor_dtor",
+      "symbol": "??1c_jpeg_source_decompressor@@QAA@XZ",
+      "rva": "0x84AE09B8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "reset@c_cui_unique_ptr",
+      "symbol": "?reset@?$c_cui_unique_ptr@E@@QAAXPAE@Z",
+      "rva": "0x84AE09E0",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "get@c_opaque_data",
+      "symbol": "?get@?$c_opaque_data@Us_load_file_state@c_map_bitmap_widget@@$0BKOA@$0BA@@@QAAPAUs_load_file_state@c_map_bitmap_widget@@XZ",
+      "rva": "0x84AE0A40",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "get@c_opaque_data",
+      "symbol": "?get@?$c_opaque_data@Us_load_content_item_state@c_map_bitmap_widget@@$0CIPA@$0BA@@@QAAPAUs_load_content_item_state@c_map_bitmap_widget@@XZ",
+      "rva": "0x84AE0A60",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "get@c_opaque_data",
+      "symbol": "?get@?$c_opaque_data@Us_download_state@c_map_bitmap_widget@@$0BBFA@$0BA@@@QAAPAUs_download_state@c_map_bitmap_widget@@XZ",
+      "rva": "0x84AE0A80",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "cui_get_scalar_property_by_return_value@Vc_map_bitmap_widget",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_map_bitmap_widget@@J$1?get_map_id@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AE0AA0",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "get_map_id@c_map_bitmap_widget",
+      "symbol": "?get_map_id@c_map_bitmap_widget@@QBAJXZ",
+      "rva": "0x84AE0AE8",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "cui_set_scalar_property_by_value@Vc_map_bitmap_widget",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_map_bitmap_widget@@J$1?set_map_id@1@QAAXJ@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84AE0AF8",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "cui_get_scalar_property_by_return_value@Vc_map_bitmap_widget",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_map_bitmap_widget@@V?$c_enum@W4e_type@c_map_bitmap_widget@@J$0A@$01Us_default_enum_string_resolver@@@@$1?get_image_type@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84AE0B60",
+      "size_bytes": 76,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "get_image_type@c_map_bitmap_widget",
+      "symbol": "?get_image_type@c_map_bitmap_widget@@QBA?AV?$c_enum@W4e_type@c_map_bitmap_widget@@J$0A@$01Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84AE0BB0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "c_enum_ctor",
+      "symbol": "??0?$c_enum@W4e_type@c_map_bitmap_widget@@J$0A@$01Us_default_enum_string_resolver@@@@QAA@W4e_type@c_map_bitmap_widget@@@Z",
+      "rva": "0x84AE0BE8",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "cui_set_scalar_property_by_value@Vc_map_bitmap_widget",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_map_bitmap_widget@@V?$c_enum@W4e_type@c_map_bitmap_widget@@J$0A@$01Us_default_enum_string_resolver@@@@$1?set_image_type@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84AE0C08",
+      "size_bytes": 112,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "construct@Us_parameters",
+      "symbol": "??$construct@Us_parameters@c_saved_game_file_seek_blf_chunk_async@@IVc_custom_bitmap_key@@@?$c_typed_opaque_data@Vc_load_jpeg_from_blf_chunk_async@@$0BKLA@$0BA@@@QAAPAVc_load_jpeg_from_blf_chunk_async@@Us_parameters@c_saved_game_file_seek_blf_chunk_async@@IVc_custom_bitmap_key@@@Z",
+      "rva": "0x84AE0C78",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "construct@PBDJVc_custom_bitmap_key",
+      "symbol": "??$construct@PBDJVc_custom_bitmap_key@@@?$c_typed_opaque_data@Vc_load_jpeg_from_buffer_async@@$0KJA@$0BA@@@QAAPAVc_load_jpeg_from_buffer_async@@PBDJVc_custom_bitmap_key@@@Z",
+      "rva": "0x84AE0D60",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "ui_track_delete@E",
+      "symbol": "??$ui_track_delete@E@@YAXPAE@Z",
+      "rva": "0x84AE0E48",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "c_cui_unique_ptr_ctor",
+      "symbol": "??0?$c_cui_unique_ptr@E@@QAA@PAE@Z",
+      "rva": "0x84AE0EC0",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "c_enum_ctor",
+      "symbol": "??0?$c_enum@W4e_type@c_map_bitmap_widget@@J$0A@$01Us_default_enum_string_resolver@@@@QAA@XZ",
+      "rva": "0x84AE0EE0",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "swap@c_cui_unique_ptr",
+      "symbol": "?swap@?$c_cui_unique_ptr@E@@QAAXAAV1@@Z",
+      "rva": "0x84AE0EF0",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "cui_property_value_set@W4e_type",
+      "symbol": "??$cui_property_value_set@W4e_type@c_map_bitmap_widget@@J$0A@$01Us_default_enum_string_resolver@@@@YAXPAUs_cui_property_value@@ABV?$c_enum@W4e_type@c_map_bitmap_widget@@J$0A@$01Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84AE0F28",
+      "size_bytes": 140,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "cui_property_value_get@W4e_type",
+      "symbol": "??$cui_property_value_get@W4e_type@c_map_bitmap_widget@@J$0A@$01Us_default_enum_string_resolver@@@@YA_NPBUs_cui_property_value@@PAV?$c_enum@W4e_type@c_map_bitmap_widget@@J$0A@$01Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84AE0FB8",
+      "size_bytes": 304,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "get@c_opaque_data",
+      "symbol": "?get@?$c_opaque_data@Vc_load_jpeg_from_blf_chunk_async@@$0BKLA@$0BA@@@QAAPAVc_load_jpeg_from_blf_chunk_async@@XZ",
+      "rva": "0x84AE10E8",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "get@c_opaque_data",
+      "symbol": "?get@?$c_opaque_data@Vc_load_jpeg_from_buffer_async@@$0KJA@$0BA@@@QAAPAVc_load_jpeg_from_buffer_async@@XZ",
+      "rva": "0x84AE1108",
+      "size_bytes": 28,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "in_range@c_enum_no_init",
+      "symbol": "?in_range@?$c_enum_no_init@W4e_type@c_map_bitmap_widget@@J$0A@$01Us_default_enum_string_resolver@@@@QBA_NXZ",
+      "rva": "0x84AE1128",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "cui_component_create@Vc_map_bitmap_widget",
+      "symbol": "??$cui_component_create@Vc_map_bitmap_widget@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84AE1170",
+      "size_bytes": 96,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "cui_component_clone@Vc_map_bitmap_widget",
+      "symbol": "??$cui_component_clone@Vc_map_bitmap_widget@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84AE11D0",
+      "size_bytes": 104,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameter_high_priority_mask",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x8509D448",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_activities_mask",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x8509D4E8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_campaign_mask",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x8509D518",
+      "size_bytes": 476,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_survival_mask",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x8509D6F8",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_matchmaking_mask",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x8509D710",
+      "size_bytes": 892,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_multiplayer_mask",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x8509DA90",
+      "size_bytes": 300,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_map_editor_mask",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x8509DBC0",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_theatre_mask",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x8509DBD8",
+      "size_bytes": 108,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "__Ek_network_session_parameters_game_settings_mask",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x8509DC48",
+      "size_bytes": 200,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "??__E?g_instance@?$c_cui_class_component_description@Vc_map_bitmap_widget@@@@0Us_cui_component_description@@B@@YAXXZ",
+      "symbol": "??__E?g_instance@?$c_cui_class_component_description@Vc_map_bitmap_widget@@@@0Us_cui_component_description@@B@@YAXXZ",
+      "rva": "0x8509DD10",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "__Eg_type_enum_table",
+      "symbol": "??__Eg_type_enum_table@@YAXXZ",
+      "rva": "0x8509DD98",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "??__E?g_instance@?$c_cui_class_property_table@Vc_map_bitmap_widget@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_map_bitmap_widget@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x8509DDD8",
+      "size_bytes": 72,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    },
+    {
+      "name": "__Fg_type_enum_table",
+      "symbol": "??__Fg_type_enum_table@@YAXXZ",
+      "rva": "0x85181E48",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp"
+    }
+  ]
+}

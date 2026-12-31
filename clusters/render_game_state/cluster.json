@@ -1,0 +1,125 @@
+{
+  "cluster": "render_game_state",
+  "description": "source/omaha/render/render_game_state.cpp (16 functions, 1,800B .text)",
+  "tus": [
+    "src/source/omaha/render/render_game_state.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/render/camera_fx_settings.h",
+    "src/source/omaha/render/render_game_state.h"
+  ],
+  "functions": [
+    {
+      "name": "__tls_set_g_render_game_globals_allocator",
+      "symbol": "?__tls_set_g_render_game_globals_allocator@@YAXPAX@Z",
+      "rva": "0x82782A68",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/render/render_game_state.cpp"
+    },
+    {
+      "name": "initialize@s_render_game_state",
+      "symbol": "?initialize@s_render_game_state@@SAXXZ",
+      "rva": "0x82782A80",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/render/render_game_state.cpp"
+    },
+    {
+      "name": "initialize_for_new_map@s_render_game_state",
+      "symbol": "?initialize_for_new_map@s_render_game_state@@SAXXZ",
+      "rva": "0x82782B20",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/render/render_game_state.cpp"
+    },
+    {
+      "name": "set@c_camera_fx_values",
+      "symbol": "?set@c_camera_fx_values@@QAAXPBVc_camera_fx_settings@@@Z",
+      "rva": "0x82782BC0",
+      "size_bytes": 324,
+      "tu_file": "src/source/omaha/render/render_game_state.cpp"
+    },
+    {
+      "name": "dispose_from_old_map@s_render_game_state",
+      "symbol": "?dispose_from_old_map@s_render_game_state@@SAXXZ",
+      "rva": "0x82782D08",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/render/render_game_state.cpp"
+    },
+    {
+      "name": "dispose@s_render_game_state",
+      "symbol": "?dispose@s_render_game_state@@SAXXZ",
+      "rva": "0x82782D10",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/render/render_game_state.cpp"
+    },
+    {
+      "name": "get_render_player_window_game_state",
+      "symbol": "?get_render_player_window_game_state@@YAPAUs_player_window@s_render_game_state@@J@Z",
+      "rva": "0x82782D18",
+      "size_bytes": 228,
+      "tu_file": "src/source/omaha/render/render_game_state.cpp"
+    },
+    {
+      "name": "reserve_memory@t_restricted_allocation_manager",
+      "symbol": "?reserve_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_render_game_globals_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z",
+      "rva": "0x82782E00",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/render/render_game_state.cpp"
+    },
+    {
+      "name": "valid@t_restricted_allocation_manager",
+      "symbol": "?valid@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_render_game_globals_allocator@@YAXPAX@Z@@QBA_NXZ",
+      "rva": "0x82782ED0",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/render/render_game_state.cpp"
+    },
+    {
+      "name": "t_restricted_allocation_manager_ctor",
+      "symbol": "??0?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_render_game_globals_allocator@@YAXPAX@Z@@QAA@XZ",
+      "rva": "0x82782F58",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/render/render_game_state.cpp"
+    },
+    {
+      "name": "allocate@t_restricted_allocation_manager",
+      "symbol": "?allocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_render_game_globals_allocator@@YAXPAX@Z@@UAAPAXIPBDJ000@Z",
+      "rva": "0x82782FB0",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/render/render_game_state.cpp"
+    },
+    {
+      "name": "deallocate@t_restricted_allocation_manager",
+      "symbol": "?deallocate@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_render_game_globals_allocator@@YAXPAX@Z@@UAAXPAXPBDJ@Z",
+      "rva": "0x82783000",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/render/render_game_state.cpp"
+    },
+    {
+      "name": "free_memory@t_restricted_allocation_manager",
+      "symbol": "?free_memory@?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_render_game_globals_allocator@@YAXPAX@Z@@QAAXXZ",
+      "rva": "0x82783038",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/render/render_game_state.cpp"
+    },
+    {
+      "name": "t_restricted_allocation_manager_dtor",
+      "symbol": "??1?$t_restricted_allocation_manager@$02$0A@$0A@$1?__tls_set_g_render_game_globals_allocator@@YAXPAX@Z@@QAA@XZ",
+      "rva": "0x82783120",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/render/render_game_state.cpp"
+    },
+    {
+      "name": "__Eg_render_game_globals_allocator",
+      "symbol": "??__Eg_render_game_globals_allocator@@YAXXZ",
+      "rva": "0x84E92118",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/render/render_game_state.cpp"
+    },
+    {
+      "name": "__Fg_render_game_globals_allocator",
+      "symbol": "??__Fg_render_game_globals_allocator@@YAXXZ",
+      "rva": "0x8517D890",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/render/render_game_state.cpp"
+    }
+  ]
+}

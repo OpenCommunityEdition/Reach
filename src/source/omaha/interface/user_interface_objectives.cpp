@@ -2,288 +2,398 @@
 
 #include "omaha\interface\user_interface_objectives.h"
 
+#include "core\corelib\cseries\cseries_asserts.h"
+#include "core\corelib\cseries\cseries_events.h"
+#include "core\corelib\cseries\cseries_macros.h"
+#include "omaha\cache\restricted_memory_regions.h"
+#include "omaha\cseries\cseries.h"
+#include "omaha\scenario\scenario.h"
+#include "omaha\text\unicode.h"
+
+#pragma push_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")
+#undef __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface\\user_interface_objectives.cpp"
+
 /* ---------- constants */
+
+enum { k_maximum_number_of_objectives = k_maximum_objectives };
+
+enum
+{
+    _unicode_character_ballot_box = 0x2610,
+    _unicode_character_ballot_box_with_check = 0x2611,
+    _unicode_character_ballot_x = 0x2717,
+};
 
 /* ---------- definitions */
 
 /* ---------- prototypes */
 
+static e_objective_state user_interface_primary_objectives_get_state(long objective_index);
+static e_objective_state user_interface_secondary_objectives_get_state(long objective_index);
+static long primary_objectives_string_id_from_index(long index);
+static long secondary_objectives_string_id_from_index(long index);
+static long primary_objectives_index_from_string_id(long string_id);
+static long secondary_objectives_index_from_string_id(long string_id);
+
 /* ---------- globals */
+
+t_restricted_allocation_manager<1, NULL, NULL, &__tls_set_g_objectives_allocator> g_objectives_allocator;
+__declspec(thread) s_current_objective_state * g_objectives;
 
 /* ---------- public code */
 
+void __tls_set_g_objectives_allocator(void * new_address)
+{
+    g_objectives = static_cast<s_current_objective_state *>(new_address);
+}
+
+void user_interface_objectives_initialize(void)
+{
+    g_objectives = static_cast<s_current_objective_state *>(
+        g_objectives_allocator.reserve_memory("campaign objectives", NULL, sizeof(s_current_objective_state), 0));
+#line 42
+    assert_tag_debug_untracked_jul_11_2011(42, g_objectives!=NULL);
+}
+
+void user_interface_objectives_initialize_for_new_map(void)
+{
+    user_interface_objectives_clear();
+}
+
+void user_interface_objectives_dispose_from_old_map(void)
+{
+}
+
+void user_interface_objectives_dispose(void)
+{
+}
+
+void user_interface_objectives_clear(void)
+{
+    long objective_index;
+    for (objective_index = 0; objective_index < g_objectives->primary_objective_states.get_count(); objective_index++)
+    {
+        g_objectives->primary_objective_states[objective_index].string_id = 0;
+        g_objectives->primary_objective_states[objective_index].state = _objective_state_unavailable;
+    }
+
+    for (objective_index = 0; objective_index < g_objectives->secondary_objective_states.get_count(); objective_index++)
+    {
+        g_objectives->secondary_objective_states[objective_index].string_id = 0;
+        g_objectives->secondary_objective_states[objective_index].state = _objective_state_unavailable;
+    }
+}
+
+void user_interface_primary_objectives_show_up_to(long objective_index)
+{
+    if (VALID_INDEX(objective_index, g_objectives->primary_objective_states.get_count()))
+    {
+        for (long i = 0; i <= objective_index; i++)
+        {
+            if (g_objectives->primary_objective_states[i].state == _objective_state_unavailable)
+            {
+                g_objectives->primary_objective_states[i].state = _objective_state_complete;
+            }
+        }
+    }
+    else
+    {
+        generate_event(_event_warning, "ui: user_interface_primary_objectives_show_up_to(): index out of range.");
+    }
+}
+
+void user_interface_primary_objectives_finish_up_to(long objective_index)
+{
+    if (VALID_INDEX(objective_index, g_objectives->primary_objective_states.get_count()))
+    {
+        for (long i = 0; i <= objective_index; i++)
+        {
+            g_objectives->primary_objective_states[i].state = _objective_state_failed;
+        }
+    }
+    else
+    {
+        generate_event(_event_warning, "ui: user_interface_primary_objectives_finish_up_to(): index out of range.");
+    }
+}
+
+void user_interface_primary_objective_show(long objective_index)
+{
+    if (VALID_INDEX(objective_index, g_objectives->primary_objective_states.get_count()))
+    {
+        g_objectives->primary_objective_states[objective_index].state = _objective_state_complete;
+    }
+    else
+    {
+        generate_event(_event_warning, "ui: user_interface_primary_objective_show(): index out of range.");
+    }
+}
+
+void user_interface_primary_objective_finish(long objective_index)
+{
+    if (VALID_INDEX(objective_index, g_objectives->primary_objective_states.get_count()))
+    {
+        g_objectives->primary_objective_states[objective_index].state = _objective_state_failed;
+    }
+    else
+    {
+        generate_event(_event_warning, "ui: user_interface_primary_objective_finish(): index out of range.");
+    }
+}
+
+void user_interface_primary_objective_make_unavailable(long objective_index)
+{
+    if (VALID_INDEX(objective_index, g_objectives->primary_objective_states.get_count()))
+    {
+        g_objectives->primary_objective_states[objective_index].state = _objective_state_available;
+    }
+    else
+    {
+        generate_event(_event_warning, "ui: user_interface_primary_objective_make_unavailable(): index out of range.");
+    }
+}
+
+void user_interface_secondary_objective_show(long objective_index)
+{
+    if (VALID_INDEX(objective_index, g_objectives->secondary_objective_states.get_count()))
+    {
+        g_objectives->secondary_objective_states[objective_index].state = _objective_state_complete;
+    }
+    else
+    {
+        generate_event(_event_warning, "ui: user_interface_secondary_objective_show(): index out of range.");
+    }
+}
+
+void user_interface_secondary_objective_finish(long objective_index)
+{
+    if (VALID_INDEX(objective_index, g_objectives->secondary_objective_states.get_count()))
+    {
+        g_objectives->secondary_objective_states[objective_index].state = _objective_state_failed;
+    }
+    else
+    {
+        generate_event(_event_warning, "ui: user_interface_secondary_objective_finish(): index out of range.");
+    }
+}
+
+void user_interface_secondary_objective_make_unavailable(long objective_index)
+{
+    if (VALID_INDEX(objective_index, g_objectives->secondary_objective_states.get_count()))
+    {
+        g_objectives->secondary_objective_states[objective_index].state = _objective_state_available;
+    }
+    else
+    {
+        generate_event(_event_warning, "ui: user_interface_secondary_objective_make_unavailable(): index out of range.");
+    }
+}
+
+void user_interface_primary_objective_set_string(long objective_index, long string_id)
+{
+    if (VALID_INDEX(objective_index, k_maximum_objectives))
+    {
+        g_objectives->primary_objective_states[objective_index].string_id = string_id;
+    }
+}
+
+void user_interface_secondary_objective_set_string(long objective_index, long string_id)
+{
+    if (VALID_INDEX(objective_index, k_maximum_objectives))
+    {
+        g_objectives->secondary_objective_states[objective_index].string_id = string_id;
+    }
+}
+
+void user_interface_primary_objective_show_string(long string_id)
+{
+    user_interface_primary_objective_show(primary_objectives_index_from_string_id(string_id));
+}
+
+void user_interface_primary_objective_finish_string(long string_id)
+{
+    user_interface_primary_objective_finish(primary_objectives_index_from_string_id(string_id));
+}
+
+void user_interface_primary_objective_make_unavailable_string(long string_id)
+{
+    user_interface_primary_objective_make_unavailable(primary_objectives_index_from_string_id(string_id));
+}
+
+void user_interface_secondary_objective_show_string(long string_id)
+{
+    user_interface_secondary_objective_show(secondary_objectives_index_from_string_id(string_id));
+}
+
+void user_interface_secondary_objective_finish_string(long string_id)
+{
+    user_interface_secondary_objective_finish(secondary_objectives_index_from_string_id(string_id));
+}
+
+void user_interface_secondary_objective_make_unavailable_string(long string_id)
+{
+    user_interface_secondary_objective_make_unavailable(secondary_objectives_index_from_string_id(string_id));
+}
+
+void user_interface_build_primary_objectives_text(c_static_wchar_string<1024> * objective_text)
+{
+    long string_list_index = global_scenario_get()->objectives_reference.index;
+
+#line 297
+    assert_tag_debug_untracked_jul_11_2011(297, objective_text!=NULL);
+    objective_text->clear();
+
+    if (string_list_index != NONE)
+    {
+        for (long objective_index = 0; objective_index < g_objectives->primary_objective_states.get_count(); objective_index++)
+        {
+            e_objective_state objective_state = user_interface_primary_objectives_get_state(objective_index);
+            if (objective_state != _objective_state_unavailable)
+            {
+                c_static_wchar_string<256> objective;
+
+                if (objective_state == _objective_state_complete)
+                {
+                    wchar_t const temp[3] = { _unicode_character_ballot_box, ' ', '\0' };
+                    objective_text->append(temp);
+                }
+                else if (objective_state == _objective_state_available)
+                {
+                    wchar_t const temp[3] = { _unicode_character_ballot_x, ' ', '\0' };
+                    objective_text->append(temp);
+                }
+                else
+                {
+                    wchar_t const temp[3] = { _unicode_character_ballot_box_with_check, ' ', '\0' };
+                    objective_text->append(temp);
+                }
+
+                string_list_get_normal_string(string_list_index, primary_objectives_string_id_from_index(objective_index), &objective);
+                objective_text->append(objective);
+                objective_text->append(L"\r\n");
+            }
+        }
+    }
+    else
+    {
+        generate_event(_event_warning, "ui: failed to locate campaign objectives string list");
+    }
+}
+
+void user_interface_build_secondary_objectives_text(c_static_wchar_string<1024> * objective_text)
+{
+    long string_list_index = global_scenario_get()->objectives_reference.index;
+
+#line 347
+    assert_tag_debug_untracked_jul_11_2011(347, objective_text!=NULL);
+    objective_text->clear();
+
+    if (string_list_index != NONE)
+    {
+        for (long objective_index = 0; objective_index < g_objectives->secondary_objective_states.get_count(); objective_index++)
+        {
+            e_objective_state objective_state = user_interface_secondary_objectives_get_state(objective_index);
+            if (objective_state != _objective_state_unavailable)
+            {
+                c_static_wchar_string<256> objective;
+
+                if (objective_state == _objective_state_complete)
+                {
+                    wchar_t const temp[3] = { _unicode_character_ballot_box, ' ', '\0' };
+                    objective_text->append(temp);
+                }
+                else if (objective_state == _objective_state_available)
+                {
+                    wchar_t const temp[3] = { _unicode_character_ballot_x, ' ', '\0' };
+                    objective_text->append(temp);
+                }
+                else
+                {
+                    wchar_t const temp[3] = { _unicode_character_ballot_box_with_check, ' ', '\0' };
+                    objective_text->append(temp);
+                }
+
+                string_list_get_normal_string(string_list_index, secondary_objectives_string_id_from_index(objective_index), &objective);
+                objective_text->append(objective);
+                objective_text->append(L"\r\n");
+            }
+        }
+    }
+    else
+    {
+        generate_event(_event_warning, "ui: failed to locate campaign objectives string list");
+    }
+}
+
 /* ---------- private code */
 
-/* ---------- reverse engineering */
+static e_objective_state user_interface_primary_objectives_get_state(long objective_index)
+{
+    e_objective_state state = _objective_state_unavailable;
+    if (VALID_INDEX(objective_index, g_objectives->primary_objective_states.get_count()))
+    {
+        state = g_objectives->primary_objective_states[objective_index].state;
+    }
+    else
+    {
+        generate_event(_event_warning, "ui: user_interface_primary_objectives_get_state(): index out of range.");
+    }
+    return state;
+}
 
-// public: static int const c_enum_no_init<enum e_objective_state, char, 0, 4, struct s_default_enum_string_resolver>::k_minimum_value; // "?k_minimum_value@?$c_enum_no_init@W4e_objective_state@@D$0A@$03Us_default_enum_string_resolver@@@@2HB"
-// public: static enum e_objective_state const c_enum_no_init<enum e_objective_state, char, 0, 4, struct s_default_enum_string_resolver>::k_maximum_value_plus_one; // "?k_maximum_value_plus_one@?$c_enum_no_init@W4e_objective_state@@D$0A@$03Us_default_enum_string_resolver@@@@2W4e_objective_state@@B"
-// public: static long const s_static_array<struct s_objective_state, 10>::k_element_count; // "?k_element_count@?$s_static_array@Us_objective_state@@$09@@2JB"
-// class t_restricted_allocation_manager<1, 0, 0, void (__cdecl __tls_set_g_objectives_allocator::*)(void *)> g_objectives_allocator; // "?g_objectives_allocator@@3V?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_objectives_allocator@@YAXPAX@Z@@A"
-// struct s_current_objective_state *g_objectives; // "?g_objectives@@3PAUs_current_objective_state@@A"
+static e_objective_state user_interface_secondary_objectives_get_state(long objective_index)
+{
+    e_objective_state state = _objective_state_unavailable;
+    if (VALID_INDEX(objective_index, g_objectives->secondary_objective_states.get_count()))
+    {
+        state = g_objectives->secondary_objective_states[objective_index].state;
+    }
+    else
+    {
+        generate_event(_event_warning, "ui: user_interface_secondary_objectives_get_state(): index out of range.");
+    }
+    return state;
+}
 
-// void __tls_set_g_objectives_allocator(void *);
-// void user_interface_objectives_initialize(void);
-// void user_interface_objectives_initialize_for_new_map(void);
-// void user_interface_objectives_dispose_from_old_map(void);
-// void user_interface_objectives_dispose(void);
-// void user_interface_objectives_clear(void);
-// void user_interface_primary_objectives_show_up_to(long);
-// void user_interface_primary_objectives_finish_up_to(long);
-// void user_interface_primary_objective_show(long);
-// void user_interface_primary_objective_finish(long);
-// void user_interface_primary_objective_make_unavailable(long);
-// void user_interface_secondary_objective_show(long);
-// void user_interface_secondary_objective_finish(long);
-// void user_interface_secondary_objective_make_unavailable(long);
-// void user_interface_primary_objective_set_string(long, long);
-// void user_interface_secondary_objective_set_string(long, long);
-// void user_interface_primary_objective_show_string(long);
-// void user_interface_primary_objective_finish_string(long);
-// void user_interface_primary_objective_make_unavailable_string(long);
-// void user_interface_secondary_objective_show_string(long);
-// void user_interface_secondary_objective_finish_string(long);
-// void user_interface_secondary_objective_make_unavailable_string(long);
-// void user_interface_build_primary_objectives_text(class c_static_wchar_string<1024> *);
-// void user_interface_build_secondary_objectives_text(class c_static_wchar_string<1024> *);
-// enum e_objective_state user_interface_primary_objectives_get_state(long);
-// enum e_objective_state user_interface_secondary_objectives_get_state(long);
-// long primary_objectives_string_id_from_index(long);
-// long secondary_objectives_string_id_from_index(long);
-// long primary_objectives_index_from_string_id(long);
-// long secondary_objectives_index_from_string_id(long);
-// public: c_enum<enum e_objective_state, char, 0, 4, struct s_default_enum_string_resolver>::c_enum<enum e_objective_state, char, 0, 4, struct s_default_enum_string_resolver>(enum e_objective_state);
-// public: enum e_objective_state c_enum_no_init<enum e_objective_state, char, 0, 4, struct s_default_enum_string_resolver>::operator enum e_objective_state(void) const;
-// public: bool c_enum_no_init<enum e_objective_state, char, 0, 4, struct s_default_enum_string_resolver>::operator==(enum e_objective_state) const;
-// public: static long s_static_array<struct s_objective_state, 10>::get_count(void);
-// public: void * t_restricted_allocation_manager<1, 0, 0, void (__tls_set_g_objectives_allocator::*)(void *)>::reserve_memory(char const *, char const *, unsigned int, long);
-// public: bool t_restricted_allocation_manager<1, 0, 0, void (__tls_set_g_objectives_allocator::*)(void *)>::valid(void) const;
-// public: struct s_objective_state & s_static_array<struct s_objective_state, 10>::operator[]<long>(long);
-// public: static bool s_static_array<struct s_objective_state, 10>::valid<long>(long);
-// public: t_restricted_allocation_manager<1, 0, 0, void (__tls_set_g_objectives_allocator::*)(void *)>::t_restricted_allocation_manager<1, 0, 0, void (__tls_set_g_objectives_allocator::*)(void *)>(void);
-// public: virtual void * t_restricted_allocation_manager<1, 0, 0, void (__tls_set_g_objectives_allocator::*)(void *)>::allocate(unsigned int, char const *, long, char const *, char const *, char const *);
-// public: virtual void t_restricted_allocation_manager<1, 0, 0, void (__tls_set_g_objectives_allocator::*)(void *)>::deallocate(void *, char const *, long);
-// public: void t_restricted_allocation_manager<1, 0, 0, void (__tls_set_g_objectives_allocator::*)(void *)>::free_memory(void);
-// public: t_restricted_allocation_manager<1, 0, 0, void (__tls_set_g_objectives_allocator::*)(void *)>::~t_restricted_allocation_manager<1, 0, 0, void (__tls_set_g_objectives_allocator::*)(void *)>(void);
-// void g_objectives_allocator::`dynamic atexit destructor'(void);
+static long primary_objectives_string_id_from_index(long index)
+{
+#line 431
+    assert_tag_debug_untracked_jul_11_2011(431, VALID_INDEX(index, k_maximum_number_of_objectives));
+    return g_objectives->primary_objective_states[index].string_id;
+}
 
-//void __tls_set_g_objectives_allocator(void *)
-//{
-//    mangled_ppc("?__tls_set_g_objectives_allocator@@YAXPAX@Z");
-//};
+static long secondary_objectives_string_id_from_index(long index)
+{
+#line 439
+    assert_tag_debug_untracked_jul_11_2011(439, VALID_INDEX(index, k_maximum_number_of_objectives));
+    return g_objectives->secondary_objective_states[index].string_id;
+}
 
-//void user_interface_objectives_initialize(void)
-//{
-//    mangled_ppc("?user_interface_objectives_initialize@@YAXXZ");
-//};
+static long primary_objectives_index_from_string_id(long string_id)
+{
+    long result = NONE;
+    for (long index = 0; index < k_maximum_objectives; index++)
+    {
+        if (g_objectives->primary_objective_states[index].string_id == string_id)
+        {
+            result = index;
+        }
+    }
+    return result;
+}
 
-//void user_interface_objectives_initialize_for_new_map(void)
-//{
-//    mangled_ppc("?user_interface_objectives_initialize_for_new_map@@YAXXZ");
-//};
+static long secondary_objectives_index_from_string_id(long string_id)
+{
+    long result = NONE;
+    for (long index = 0; index < k_maximum_objectives; index++)
+    {
+        if (g_objectives->secondary_objective_states[index].string_id == string_id)
+        {
+            result = index;
+        }
+    }
+    return result;
+}
 
-//void user_interface_objectives_dispose_from_old_map(void)
-//{
-//    mangled_ppc("?user_interface_objectives_dispose_from_old_map@@YAXXZ");
-//};
-
-//void user_interface_objectives_dispose(void)
-//{
-//    mangled_ppc("?user_interface_objectives_dispose@@YAXXZ");
-//};
-
-//void user_interface_objectives_clear(void)
-//{
-//    mangled_ppc("?user_interface_objectives_clear@@YAXXZ");
-//};
-
-//void user_interface_primary_objectives_show_up_to(long)
-//{
-//    mangled_ppc("?user_interface_primary_objectives_show_up_to@@YAXJ@Z");
-//};
-
-//void user_interface_primary_objectives_finish_up_to(long)
-//{
-//    mangled_ppc("?user_interface_primary_objectives_finish_up_to@@YAXJ@Z");
-//};
-
-//void user_interface_primary_objective_show(long)
-//{
-//    mangled_ppc("?user_interface_primary_objective_show@@YAXJ@Z");
-//};
-
-//void user_interface_primary_objective_finish(long)
-//{
-//    mangled_ppc("?user_interface_primary_objective_finish@@YAXJ@Z");
-//};
-
-//void user_interface_primary_objective_make_unavailable(long)
-//{
-//    mangled_ppc("?user_interface_primary_objective_make_unavailable@@YAXJ@Z");
-//};
-
-//void user_interface_secondary_objective_show(long)
-//{
-//    mangled_ppc("?user_interface_secondary_objective_show@@YAXJ@Z");
-//};
-
-//void user_interface_secondary_objective_finish(long)
-//{
-//    mangled_ppc("?user_interface_secondary_objective_finish@@YAXJ@Z");
-//};
-
-//void user_interface_secondary_objective_make_unavailable(long)
-//{
-//    mangled_ppc("?user_interface_secondary_objective_make_unavailable@@YAXJ@Z");
-//};
-
-//void user_interface_primary_objective_set_string(long, long)
-//{
-//    mangled_ppc("?user_interface_primary_objective_set_string@@YAXJJ@Z");
-//};
-
-//void user_interface_secondary_objective_set_string(long, long)
-//{
-//    mangled_ppc("?user_interface_secondary_objective_set_string@@YAXJJ@Z");
-//};
-
-//void user_interface_primary_objective_show_string(long)
-//{
-//    mangled_ppc("?user_interface_primary_objective_show_string@@YAXJ@Z");
-//};
-
-//void user_interface_primary_objective_finish_string(long)
-//{
-//    mangled_ppc("?user_interface_primary_objective_finish_string@@YAXJ@Z");
-//};
-
-//void user_interface_primary_objective_make_unavailable_string(long)
-//{
-//    mangled_ppc("?user_interface_primary_objective_make_unavailable_string@@YAXJ@Z");
-//};
-
-//void user_interface_secondary_objective_show_string(long)
-//{
-//    mangled_ppc("?user_interface_secondary_objective_show_string@@YAXJ@Z");
-//};
-
-//void user_interface_secondary_objective_finish_string(long)
-//{
-//    mangled_ppc("?user_interface_secondary_objective_finish_string@@YAXJ@Z");
-//};
-
-//void user_interface_secondary_objective_make_unavailable_string(long)
-//{
-//    mangled_ppc("?user_interface_secondary_objective_make_unavailable_string@@YAXJ@Z");
-//};
-
-//void user_interface_build_primary_objectives_text(class c_static_wchar_string<1024> *)
-//{
-//    mangled_ppc("?user_interface_build_primary_objectives_text@@YAXPAV?$c_static_wchar_string@$0EAA@@@@Z");
-//};
-
-//void user_interface_build_secondary_objectives_text(class c_static_wchar_string<1024> *)
-//{
-//    mangled_ppc("?user_interface_build_secondary_objectives_text@@YAXPAV?$c_static_wchar_string@$0EAA@@@@Z");
-//};
-
-//enum e_objective_state user_interface_primary_objectives_get_state(long)
-//{
-//    mangled_ppc("?user_interface_primary_objectives_get_state@@YA?AW4e_objective_state@@J@Z");
-//};
-
-//enum e_objective_state user_interface_secondary_objectives_get_state(long)
-//{
-//    mangled_ppc("?user_interface_secondary_objectives_get_state@@YA?AW4e_objective_state@@J@Z");
-//};
-
-//long primary_objectives_string_id_from_index(long)
-//{
-//    mangled_ppc("?primary_objectives_string_id_from_index@@YAJJ@Z");
-//};
-
-//long secondary_objectives_string_id_from_index(long)
-//{
-//    mangled_ppc("?secondary_objectives_string_id_from_index@@YAJJ@Z");
-//};
-
-//long primary_objectives_index_from_string_id(long)
-//{
-//    mangled_ppc("?primary_objectives_index_from_string_id@@YAJJ@Z");
-//};
-
-//long secondary_objectives_index_from_string_id(long)
-//{
-//    mangled_ppc("?secondary_objectives_index_from_string_id@@YAJJ@Z");
-//};
-
-//public: c_enum<enum e_objective_state, char, 0, 4, struct s_default_enum_string_resolver>::c_enum<enum e_objective_state, char, 0, 4, struct s_default_enum_string_resolver>(enum e_objective_state)
-//{
-//    mangled_ppc("??0?$c_enum@W4e_objective_state@@D$0A@$03Us_default_enum_string_resolver@@@@QAA@W4e_objective_state@@@Z");
-//};
-
-//public: enum e_objective_state c_enum_no_init<enum e_objective_state, char, 0, 4, struct s_default_enum_string_resolver>::operator enum e_objective_state(void) const
-//{
-//    mangled_ppc("??B?$c_enum_no_init@W4e_objective_state@@D$0A@$03Us_default_enum_string_resolver@@@@QBA?AW4e_objective_state@@XZ");
-//};
-
-//public: bool c_enum_no_init<enum e_objective_state, char, 0, 4, struct s_default_enum_string_resolver>::operator==(enum e_objective_state) const
-//{
-//    mangled_ppc("??8?$c_enum_no_init@W4e_objective_state@@D$0A@$03Us_default_enum_string_resolver@@@@QBA_NW4e_objective_state@@@Z");
-//};
-
-//public: static long s_static_array<struct s_objective_state, 10>::get_count(void)
-//{
-//    mangled_ppc("?get_count@?$s_static_array@Us_objective_state@@$09@@SAJXZ");
-//};
-
-//public: void * t_restricted_allocation_manager<1, 0, 0, void (__tls_set_g_objectives_allocator::*)(void *)>::reserve_memory(char const *, char const *, unsigned int, long)
-//{
-//    mangled_ppc("?reserve_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_objectives_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z");
-//};
-
-//public: bool t_restricted_allocation_manager<1, 0, 0, void (__tls_set_g_objectives_allocator::*)(void *)>::valid(void) const
-//{
-//    mangled_ppc("?valid@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_objectives_allocator@@YAXPAX@Z@@QBA_NXZ");
-//};
-
-//public: struct s_objective_state & s_static_array<struct s_objective_state, 10>::operator[]<long>(long)
-//{
-//    mangled_ppc("??$?AJ@?$s_static_array@Us_objective_state@@$09@@QAAAAUs_objective_state@@J@Z");
-//};
-
-//public: static bool s_static_array<struct s_objective_state, 10>::valid<long>(long)
-//{
-//    mangled_ppc("??$valid@J@?$s_static_array@Us_objective_state@@$09@@SA_NJ@Z");
-//};
-
-//public: t_restricted_allocation_manager<1, 0, 0, void (__tls_set_g_objectives_allocator::*)(void *)>::t_restricted_allocation_manager<1, 0, 0, void (__tls_set_g_objectives_allocator::*)(void *)>(void)
-//{
-//    mangled_ppc("??0?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_objectives_allocator@@YAXPAX@Z@@QAA@XZ");
-//};
-
-//public: virtual void * t_restricted_allocation_manager<1, 0, 0, void (__tls_set_g_objectives_allocator::*)(void *)>::allocate(unsigned int, char const *, long, char const *, char const *, char const *)
-//{
-//    mangled_ppc("?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_objectives_allocator@@YAXPAX@Z@@UAAPAXIPBDJ000@Z");
-//};
-
-//public: virtual void t_restricted_allocation_manager<1, 0, 0, void (__tls_set_g_objectives_allocator::*)(void *)>::deallocate(void *, char const *, long)
-//{
-//    mangled_ppc("?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_objectives_allocator@@YAXPAX@Z@@UAAXPAXPBDJ@Z");
-//};
-
-//public: void t_restricted_allocation_manager<1, 0, 0, void (__tls_set_g_objectives_allocator::*)(void *)>::free_memory(void)
-//{
-//    mangled_ppc("?free_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_objectives_allocator@@YAXPAX@Z@@QAAXXZ");
-//};
-
-//public: t_restricted_allocation_manager<1, 0, 0, void (__tls_set_g_objectives_allocator::*)(void *)>::~t_restricted_allocation_manager<1, 0, 0, void (__tls_set_g_objectives_allocator::*)(void *)>(void)
-//{
-//    mangled_ppc("??1?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_objectives_allocator@@YAXPAX@Z@@QAA@XZ");
-//};
-
-//void g_objectives_allocator::`dynamic atexit destructor'(void)
-//{
-//    mangled_ppc("??__Fg_objectives_allocator@@YAXXZ");
-//};
-
+#pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")

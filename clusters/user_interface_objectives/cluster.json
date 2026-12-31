@@ -1,0 +1,327 @@
+{
+  "cluster": "user_interface_objectives",
+  "description": "source/omaha/interface/user_interface_objectives.cpp (45 functions, 6,204B .text)",
+  "tus": [
+    "src/source/omaha/interface/user_interface_objectives.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/interface/user_interface_objectives.h"
+  ],
+  "functions": [
+    {
+      "name": "__tls_set_g_objectives_allocator",
+      "symbol": "?__tls_set_g_objectives_allocator@@YAXPAX@Z",
+      "rva": "0x849F7288",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/user_interface_objectives.cpp"
+    },
+    {
+      "name": "user_interface_objectives_initialize",
+      "symbol": "?user_interface_objectives_initialize@@YAXXZ",
+      "rva": "0x849F72A0",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/interface/user_interface_objectives.cpp"
+    },
+    {
+      "name": "user_interface_objectives_initialize_for_new_map",
+      "symbol": "?user_interface_objectives_initialize_for_new_map@@YAXXZ",
+      "rva": "0x849F7340",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/user_interface_objectives.cpp"
+    },
+    {
+      "name": "user_interface_objectives_dispose_from_old_map",
+      "symbol": "?user_interface_objectives_dispose_from_old_map@@YAXXZ",
+      "rva": "0x849F7360",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/interface/user_interface_objectives.cpp"
+    },
+    {
+      "name": "user_interface_objectives_dispose",
+      "symbol": "?user_interface_objectives_dispose@@YAXXZ",
+      "rva": "0x849F7368",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/interface/user_interface_objectives.cpp"
+    },
+    {
+      "name": "user_interface_objectives_clear",
+      "symbol": "?user_interface_objectives_clear@@YAXXZ",
+      "rva": "0x849F7370",
+      "size_bytes": 284,
+      "tu_file": "src/source/omaha/interface/user_interface_objectives.cpp"
+    },
+    {
+      "name": "user_interface_primary_objectives_show_up_to",
+      "symbol": "?user_interface_primary_objectives_show_up_to@@YAXJ@Z",
+      "rva": "0x849F7490",
+      "size_bytes": 312,
+      "tu_file": "src/source/omaha/interface/user_interface_objectives.cpp"
+    },
+    {
+      "name": "user_interface_primary_objectives_finish_up_to",
+      "symbol": "?user_interface_primary_objectives_finish_up_to@@YAXJ@Z",
+      "rva": "0x849F75C8",
+      "size_bytes": 268,
+      "tu_file": "src/source/omaha/interface/user_interface_objectives.cpp"
+    },
+    {
+      "name": "user_interface_primary_objective_show",
+      "symbol": "?user_interface_primary_objective_show@@YAXJ@Z",
+      "rva": "0x849F76D8",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/interface/user_interface_objectives.cpp"
+    },
+    {
+      "name": "user_interface_primary_objective_finish",
+      "symbol": "?user_interface_primary_objective_finish@@YAXJ@Z",
+      "rva": "0x849F77B8",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/interface/user_interface_objectives.cpp"
+    },
+    {
+      "name": "user_interface_primary_objective_make_unavailable",
+      "symbol": "?user_interface_primary_objective_make_unavailable@@YAXJ@Z",
+      "rva": "0x849F7898",
+      "size_bytes": 224,
+      "tu_file": "src/source/omaha/interface/user_interface_objectives.cpp"
+    },
+    {
+      "name": "user_interface_secondary_objective_show",
+      "symbol": "?user_interface_secondary_objective_show@@YAXJ@Z",
+      "rva": "0x849F7978",
+      "size_bytes": 228,
+      "tu_file": "src/source/omaha/interface/user_interface_objectives.cpp"
+    },
+    {
+      "name": "user_interface_secondary_objective_finish",
+      "symbol": "?user_interface_secondary_objective_finish@@YAXJ@Z",
+      "rva": "0x849F7A60",
+      "size_bytes": 228,
+      "tu_file": "src/source/omaha/interface/user_interface_objectives.cpp"
+    },
+    {
+      "name": "user_interface_secondary_objective_make_unavailable",
+      "symbol": "?user_interface_secondary_objective_make_unavailable@@YAXJ@Z",
+      "rva": "0x849F7B48",
+      "size_bytes": 228,
+      "tu_file": "src/source/omaha/interface/user_interface_objectives.cpp"
+    },
+    {
+      "name": "user_interface_primary_objective_set_string",
+      "symbol": "?user_interface_primary_objective_set_string@@YAXJJ@Z",
+      "rva": "0x849F7C30",
+      "size_bytes": 88,
+      "tu_file": "src/source/omaha/interface/user_interface_objectives.cpp"
+    },
+    {
+      "name": "user_interface_secondary_objective_set_string",
+      "symbol": "?user_interface_secondary_objective_set_string@@YAXJJ@Z",
+      "rva": "0x849F7C88",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/interface/user_interface_objectives.cpp"
+    },
+    {
+      "name": "user_interface_primary_objective_show_string",
+      "symbol": "?user_interface_primary_objective_show_string@@YAXJ@Z",
+      "rva": "0x849F7CE8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/user_interface_objectives.cpp"
+    },
+    {
+      "name": "user_interface_primary_objective_finish_string",
+      "symbol": "?user_interface_primary_objective_finish_string@@YAXJ@Z",
+      "rva": "0x849F7D18",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/user_interface_objectives.cpp"
+    },
+    {
+      "name": "user_interface_primary_objective_make_unavailable_string",
+      "symbol": "?user_interface_primary_objective_make_unavailable_string@@YAXJ@Z",
+      "rva": "0x849F7D48",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/user_interface_objectives.cpp"
+    },
+    {
+      "name": "user_interface_secondary_objective_show_string",
+      "symbol": "?user_interface_secondary_objective_show_string@@YAXJ@Z",
+      "rva": "0x849F7D78",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/user_interface_objectives.cpp"
+    },
+    {
+      "name": "user_interface_secondary_objective_finish_string",
+      "symbol": "?user_interface_secondary_objective_finish_string@@YAXJ@Z",
+      "rva": "0x849F7DA8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/user_interface_objectives.cpp"
+    },
+    {
+      "name": "user_interface_secondary_objective_make_unavailable_string",
+      "symbol": "?user_interface_secondary_objective_make_unavailable_string@@YAXJ@Z",
+      "rva": "0x849F7DD8",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/user_interface_objectives.cpp"
+    },
+    {
+      "name": "user_interface_build_primary_objectives_text",
+      "symbol": "?user_interface_build_primary_objectives_text@@YAXPAV?$c_static_wchar_string@$0EAA@@@@Z",
+      "rva": "0x849F7E08",
+      "size_bytes": 564,
+      "tu_file": "src/source/omaha/interface/user_interface_objectives.cpp"
+    },
+    {
+      "name": "user_interface_build_secondary_objectives_text",
+      "symbol": "?user_interface_build_secondary_objectives_text@@YAXPAV?$c_static_wchar_string@$0EAA@@@@Z",
+      "rva": "0x849F8040",
+      "size_bytes": 564,
+      "tu_file": "src/source/omaha/interface/user_interface_objectives.cpp"
+    },
+    {
+      "name": "user_interface_primary_objectives_get_state",
+      "symbol": "?user_interface_primary_objectives_get_state@@YA?AW4e_objective_state@@J@Z",
+      "rva": "0x849F8278",
+      "size_bytes": 216,
+      "tu_file": "src/source/omaha/interface/user_interface_objectives.cpp"
+    },
+    {
+      "name": "user_interface_secondary_objectives_get_state",
+      "symbol": "?user_interface_secondary_objectives_get_state@@YA?AW4e_objective_state@@J@Z",
+      "rva": "0x849F8350",
+      "size_bytes": 220,
+      "tu_file": "src/source/omaha/interface/user_interface_objectives.cpp"
+    },
+    {
+      "name": "primary_objectives_string_id_from_index",
+      "symbol": "?primary_objectives_string_id_from_index@@YAJJ@Z",
+      "rva": "0x849F8430",
+      "size_bytes": 144,
+      "tu_file": "src/source/omaha/interface/user_interface_objectives.cpp"
+    },
+    {
+      "name": "secondary_objectives_string_id_from_index",
+      "symbol": "?secondary_objectives_string_id_from_index@@YAJJ@Z",
+      "rva": "0x849F84C0",
+      "size_bytes": 148,
+      "tu_file": "src/source/omaha/interface/user_interface_objectives.cpp"
+    },
+    {
+      "name": "primary_objectives_index_from_string_id",
+      "symbol": "?primary_objectives_index_from_string_id@@YAJJ@Z",
+      "rva": "0x849F8558",
+      "size_bytes": 128,
+      "tu_file": "src/source/omaha/interface/user_interface_objectives.cpp"
+    },
+    {
+      "name": "secondary_objectives_index_from_string_id",
+      "symbol": "?secondary_objectives_index_from_string_id@@YAJJ@Z",
+      "rva": "0x849F85D8",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/interface/user_interface_objectives.cpp"
+    },
+    {
+      "name": "c_enum_ctor",
+      "symbol": "??0?$c_enum@W4e_objective_state@@D$0A@$03Us_default_enum_string_resolver@@@@QAA@W4e_objective_state@@@Z",
+      "rva": "0x849F8660",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/interface/user_interface_objectives.cpp"
+    },
+    {
+      "name": "??B?$c_enum_no_init@W4e_objective_state@@D$0A@$03Us_default_enum_string_resolver@@@@QBA?AW4e_objective_state@@XZ",
+      "symbol": "??B?$c_enum_no_init@W4e_objective_state@@D$0A@$03Us_default_enum_string_resolver@@@@QBA?AW4e_objective_state@@XZ",
+      "rva": "0x849F8680",
+      "size_bytes": 20,
+      "tu_file": "src/source/omaha/interface/user_interface_objectives.cpp"
+    },
+    {
+      "name": "??8?$c_enum_no_init@W4e_objective_state@@D$0A@$03Us_default_enum_string_resolver@@@@QBA_NW4e_objective_state@@@Z",
+      "symbol": "??8?$c_enum_no_init@W4e_objective_state@@D$0A@$03Us_default_enum_string_resolver@@@@QBA_NW4e_objective_state@@@Z",
+      "rva": "0x849F8698",
+      "size_bytes": 44,
+      "tu_file": "src/source/omaha/interface/user_interface_objectives.cpp"
+    },
+    {
+      "name": "get_count@s_static_array",
+      "symbol": "?get_count@?$s_static_array@Us_objective_state@@$09@@SAJXZ",
+      "rva": "0x849F86C8",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/interface/user_interface_objectives.cpp"
+    },
+    {
+      "name": "reserve_memory@t_restricted_allocation_manager",
+      "symbol": "?reserve_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_objectives_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z",
+      "rva": "0x849F86D0",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/interface/user_interface_objectives.cpp"
+    },
+    {
+      "name": "valid@t_restricted_allocation_manager",
+      "symbol": "?valid@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_objectives_allocator@@YAXPAX@Z@@QBA_NXZ",
+      "rva": "0x849F87A0",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/interface/user_interface_objectives.cpp"
+    },
+    {
+      "name": "??$?AJ@?$s_static_array@Us_objective_state@@$09@@QAAAAUs_objective_state@@J@Z",
+      "symbol": "??$?AJ@?$s_static_array@Us_objective_state@@$09@@QAAAAUs_objective_state@@J@Z",
+      "rva": "0x849F8828",
+      "size_bytes": 136,
+      "tu_file": "src/source/omaha/interface/user_interface_objectives.cpp"
+    },
+    {
+      "name": "valid@J",
+      "symbol": "??$valid@J@?$s_static_array@Us_objective_state@@$09@@SA_NJ@Z",
+      "rva": "0x849F88B0",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/interface/user_interface_objectives.cpp"
+    },
+    {
+      "name": "t_restricted_allocation_manager_ctor",
+      "symbol": "??0?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_objectives_allocator@@YAXPAX@Z@@QAA@XZ",
+      "rva": "0x849F88F0",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/interface/user_interface_objectives.cpp"
+    },
+    {
+      "name": "allocate@t_restricted_allocation_manager",
+      "symbol": "?allocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_objectives_allocator@@YAXPAX@Z@@UAAPAXIPBDJ000@Z",
+      "rva": "0x849F8948",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/interface/user_interface_objectives.cpp"
+    },
+    {
+      "name": "deallocate@t_restricted_allocation_manager",
+      "symbol": "?deallocate@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_objectives_allocator@@YAXPAX@Z@@UAAXPAXPBDJ@Z",
+      "rva": "0x849F8998",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/interface/user_interface_objectives.cpp"
+    },
+    {
+      "name": "free_memory@t_restricted_allocation_manager",
+      "symbol": "?free_memory@?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_objectives_allocator@@YAXPAX@Z@@QAAXXZ",
+      "rva": "0x849F89D0",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/interface/user_interface_objectives.cpp"
+    },
+    {
+      "name": "t_restricted_allocation_manager_dtor",
+      "symbol": "??1?$t_restricted_allocation_manager@$00$0A@$0A@$1?__tls_set_g_objectives_allocator@@YAXPAX@Z@@QAA@XZ",
+      "rva": "0x849F8AB8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/interface/user_interface_objectives.cpp"
+    },
+    {
+      "name": "__Eg_objectives_allocator",
+      "symbol": "??__Eg_objectives_allocator@@YAXXZ",
+      "rva": "0x8504CA28",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/interface/user_interface_objectives.cpp"
+    },
+    {
+      "name": "__Fg_objectives_allocator",
+      "symbol": "??__Fg_objectives_allocator@@YAXXZ",
+      "rva": "0x85181808",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/interface/user_interface_objectives.cpp"
+    }
+  ]
+}

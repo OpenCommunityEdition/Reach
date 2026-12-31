@@ -1,0 +1,131 @@
+{
+  "cluster": "render_rasterizer_utilities",
+  "description": "source/omaha/render/render_rasterizer_utilities.cpp (17 functions, 4,596B .text)",
+  "tus": [
+    "src/source/omaha/render/render_rasterizer_utilities.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/render/render_rasterizer_utilities.h"
+  ],
+  "functions": [
+    {
+      "name": "render_set_projection_into_global_shader_constants",
+      "symbol": "?render_set_projection_into_global_shader_constants@@YAXPAUs_rasterizer_projection@@_N@Z",
+      "rva": "0x8273D158",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/render/render_rasterizer_utilities.cpp"
+    },
+    {
+      "name": "render_set_camera_into_vertex_constants",
+      "symbol": "?render_set_camera_into_vertex_constants@@YAXPBUrender_camera@@PBUrender_projection@@@Z",
+      "rva": "0x8273D210",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/render/render_rasterizer_utilities.cpp"
+    },
+    {
+      "name": "render_set_view_projection_into_vertex_constants",
+      "symbol": "?render_set_view_projection_into_vertex_constants@@YAXPBUreal_matrix4x3@@QAY03$$CBM@Z",
+      "rva": "0x8273D2A8",
+      "size_bytes": 68,
+      "tu_file": "src/source/omaha/render/render_rasterizer_utilities.cpp"
+    },
+    {
+      "name": "render_set_global_debug_booleans_into_constants",
+      "symbol": "?render_set_global_debug_booleans_into_constants@@YAXXZ",
+      "rva": "0x8273D2F0",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/render/render_rasterizer_utilities.cpp"
+    },
+    {
+      "name": "render_set_camera_matrix_into_vertex_constants",
+      "symbol": "?render_set_camera_matrix_into_vertex_constants@@YAXPBUrender_camera@@@Z",
+      "rva": "0x8273D2F8",
+      "size_bytes": 652,
+      "tu_file": "src/source/omaha/render/render_rasterizer_utilities.cpp"
+    },
+    {
+      "name": "render_setup_tiling_constants",
+      "symbol": "?render_setup_tiling_constants@@YAXJMM@Z",
+      "rva": "0x8273D588",
+      "size_bytes": 2208,
+      "tu_file": "src/source/omaha/render/render_rasterizer_utilities.cpp"
+    },
+    {
+      "name": "combine_projection_and_view_matrix",
+      "symbol": "?combine_projection_and_view_matrix@@YAXPBUreal_matrix4x3@@QAY03$$CBMQAM@Z",
+      "rva": "0x8273DE28",
+      "size_bytes": 592,
+      "tu_file": "src/source/omaha/render/render_rasterizer_utilities.cpp"
+    },
+    {
+      "name": "D3DDevice_SetPixelShaderConstantF",
+      "symbol": "D3DDevice_SetPixelShaderConstantF",
+      "rva": "0x8273E078",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/render/render_rasterizer_utilities.cpp"
+    },
+    {
+      "name": "D3DTag_ShaderConstantMask",
+      "symbol": "D3DTag_ShaderConstantMask",
+      "rva": "0x8273E118",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/render/render_rasterizer_utilities.cpp"
+    },
+    {
+      "name": "D3DTag_SubsetMask",
+      "symbol": "D3DTag_SubsetMask",
+      "rva": "0x8273E168",
+      "size_bytes": 92,
+      "tu_file": "src/source/omaha/render/render_rasterizer_utilities.cpp"
+    },
+    {
+      "name": "D3DDevice_SetPixelShaderConstantF1",
+      "symbol": "D3DDevice_SetPixelShaderConstantF1",
+      "rva": "0x8273E1C8",
+      "size_bytes": 240,
+      "tu_file": "src/source/omaha/render/render_rasterizer_utilities.cpp"
+    },
+    {
+      "name": "D3DVECTOR4_SetX",
+      "symbol": "D3DVECTOR4_SetX",
+      "rva": "0x8273E2B8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/render/render_rasterizer_utilities.cpp"
+    },
+    {
+      "name": "D3DVECTOR4_SetY",
+      "symbol": "D3DVECTOR4_SetY",
+      "rva": "0x8273E2D0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/render/render_rasterizer_utilities.cpp"
+    },
+    {
+      "name": "D3DVECTOR4_SetZ",
+      "symbol": "D3DVECTOR4_SetZ",
+      "rva": "0x8273E2E8",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/render/render_rasterizer_utilities.cpp"
+    },
+    {
+      "name": "D3DVECTOR4_SetW",
+      "symbol": "D3DVECTOR4_SetW",
+      "rva": "0x8273E300",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/render/render_rasterizer_utilities.cpp"
+    },
+    {
+      "name": "D3DTag_Index",
+      "symbol": "D3DTag_Index",
+      "rva": "0x8273E318",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/render/render_rasterizer_utilities.cpp"
+    },
+    {
+      "name": "D3DTagCollection_Set",
+      "symbol": "D3DTagCollection_Set",
+      "rva": "0x8273E328",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/render/render_rasterizer_utilities.cpp"
+    }
+  ]
+}

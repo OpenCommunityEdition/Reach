@@ -4,11 +4,28 @@
 
 /* ---------- headers */
 
+#include "omaha\networking\transport\transport_security.h"
+
 /* ---------- constants */
+
+enum e_transport_qos_type
+{
+    _transport_qos_type_none = 0,
+    _transport_qos_type_normal = 1,
+    _transport_qos_type_broadcast = 2,
+    k_transport_qos_type_count,
+};
 
 /* ---------- definitions */
 
 struct s_transport_secure_identifier;
+
+struct s_transport_qos_target
+{
+    s_transport_secure_identifier id; // 0x00
+    s_transport_secure_key key; // 0x08
+    s_transport_secure_address address; // 0x18
+}; // 0x3C
 
 struct s_transport_qos_result
 {
@@ -25,6 +42,7 @@ struct s_transport_qos_result
 /* ---------- prototypes */
 
 extern long transport_qos_service_new(void);
+extern long transport_qos_target_new(e_transport_qos_type type, long target_count, s_transport_qos_target const * targets, long qos_flags);
 extern void transport_qos_delete(long qos_index);
 extern bool transport_qos_is_complete(long qos_index);
 extern bool transport_qos_get_result(long qos_index, long target_index, s_transport_qos_result * result_out);

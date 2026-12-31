@@ -58,6 +58,7 @@ struct s_transport_session_description
 
 extern char const * transport_address_get_string(transport_address const * address);
 extern bool transport_secure_address_get(s_transport_secure_address * out_address);
+extern bool transport_secure_address_get_insecure(transport_address * out_address);
 extern bool transport_secure_identifier_compare(s_transport_secure_identifier const * a, s_transport_secure_identifier const * b);
 extern void transport_secure_address_build_from_identifier(s_transport_unique_identifier const * identifier, s_transport_secure_address * out_address);
 extern s_transport_unique_identifier const * transport_unique_identifier_get(void);

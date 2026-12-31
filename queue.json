@@ -1615,13 +1615,6 @@
       "reason": "The frozen oracle cannot establish leaf extents for pack_service_tag_character at VA 0x827E4BF8 and ?unpack_service_tag_character@@YA_WK@Z at VA 0x827E4D68 (RVA 0x007E4D68). Neither has a symbol size or .pdata extent. The retail branches 0x827E4C84 -> 0x827E4CB4 and 0x827E4E00 -> 0x827E4E1C leave unreachable branch words at 0x827E4C88 and 0x827E4E04 respectively. These internal gaps fail the contiguous reachable word requirement. Confirmed bounded_leaf_extent returns None for both PE spans bounded by the next symbols at 0x827E4CC0 and 0x827E4E28."
     },
     {
-      "tu_file": "src/source/omaha/networking/delivery/network_channel_manager.cpp",
-      "category": "frozen_oracle_limitation",
-      "blocked_function": "?flag_size_type@?$c_flags_no_init@J_K$0DB@Us_default_enum_string_resolver@@@@CA_KJ@Z",
-      "rva": "0x8287DD00",
-      "reason": "Frozen resolve_reference_extent fails for both 64-bit flag helpers. Both symbols have size 0 and no PE .pdata size. The bounded_leaf_extent opcode-31 list omits sld (XO 27, 0x7D285036 at 0x8287DD10) in flag_size_type and srd (XO 539, 0x7CE64436 at 0x8287DFEC) in ?make_N_bit_mask_size_type@?$c_flags_no_init@J_K$0DB@Us_default_enum_string_resolver@@@@CA_KJ@Z at 0x8287DFD0. Neither reference extent is measurable."
-    },
-    {
       "tu_file": "src/source/omaha/game/player_control.cpp",
       "category": "set_flag_temp_spill",
       "blocked_function": "?player_control_update_player@@YAXJW4e_input_user_index@@W4e_controller_index@@MM@Z",

@@ -79,6 +79,8 @@ class c_network_window_statistics
 public:
     static long const k_network_statistics_maximum_window_size = 32;
 
+    c_network_window_statistics(void);
+    ~c_network_window_statistics(void);
     void initialize(long window_size);
     void reset(void);
     void add_event(long value);

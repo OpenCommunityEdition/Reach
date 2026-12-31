@@ -39,6 +39,12 @@ struct s_network_globals
     {
     unsigned char m_pad_014[0x02D - 0x014];
         long m_channel_idle_timeout_seconds;
+        struct
+        {
+            unsigned char m_pad_014_inner[0x02C - 0x014];
+            bool m_streams_disable; // 0x02C
+        };
+
     };
 #pragma pack(pop)
     bool m_skip_countdown; // 0x02D
@@ -48,7 +54,15 @@ struct s_network_globals
         bool ignore_version_checking;
     };
     bool m_matchmaking_force_no_joining; // 0x03A
+    union
+    {
     unsigned char m_pad_03B[0x03E - 0x03B];
+        struct
+        {
+            unsigned char m_pad_03B_inner[0x03D - 0x03B];
+            bool m_channel_manager_tear_down_secure_connection_early; // 0x03D
+        };
+    };
     bool m_matchmaking_allow_early_start; // 0x03E
     bool m_matchmaking_force_disband; // 0x03F
     unsigned char m_pad_040[0x044 - 0x040];

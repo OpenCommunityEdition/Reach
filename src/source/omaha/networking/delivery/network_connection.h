@@ -4,7 +4,9 @@
 
 /* ---------- headers */
 
-#include "omaha\networking\delivery\network_channel.h"
+#include "omaha\networking\delivery\network_channel_client.h"
+
+#include "omaha\memory\sliding_window.h"
 
 /* ---------- constants */
 
@@ -14,6 +16,17 @@ class c_network_connection :
     public c_network_channel_client
 {
 public:
+    c_network_connection(void);
+    ~c_network_connection(void);
+    virtual bool has_data_to_transmit(bool * a1) const;
+    virtual long space_required_bits(long a1, long a2);
+    virtual bool write_to_packet(long packet_sequence_number, c_bitstream * packet, long reserved_space_bits, long must_leave_space_bits);
+    virtual e_network_read_result read_from_packet(s_received_packet_info * packet_info, c_bitstream * packet);
+    virtual void notify_packet_acknowledged(long packet_sequence_number, bool a2);
+    virtual void notify_packet_retired(long packet_sequence_number, bool delivered, bool unknown);
+    virtual char const * get_client_name(void) const;
+    virtual bool connection_lost(e_network_channel_closure_reason * reason) const;
+    void set_packet_timeout(long timeout);
     char const * get_name(void) const;
     bool allocated(void) const
     {
@@ -55,9 +68,34 @@ private:
     {
     unsigned char m_pad_04[0x08 - 0x04];
         bool m_allocated;
+        struct
+        {
+            unsigned char m_connection_state;
+            bool m_overflow;
+        };
     };
     char const * m_name;
-    unsigned char m_connection_tail[0x8F8 - 0x0C];
+    enum e_incoming_packet_state
+    {
+        _incoming_packet_state_none,
+        _incoming_packet_state_received,
+        _incoming_packet_state_lost,
+        k_incoming_packet_state_count
+    };
+
+    struct s_connection_incoming_packet
+    {
+        c_enum<e_incoming_packet_state, char, 0, k_incoming_packet_state_count> state;
+    };
+
+    c_sliding_window m_incoming_window; // 0x0C
+    c_sliding_window m_outgoing_window; // 0x28
+    unsigned char m_packet_header[0x4C - 0x44];
+    s_connection_incoming_packet m_incoming_packets[128]; // 0x4C
+    unsigned char m_outgoing_packet_storage[0x8E0 - 0xCC];
+    long m_packet_timeout; // 0x8E0
+    unsigned char m_packet_statistics[0x8F8 - 0x8E4];
+
 };
 
 /* ---------- prototypes */

@@ -7,7 +7,7 @@
 #include "foundation\baselib\datatypes\static_array.h"
 #include "omaha\memory\sliding_window.h"
 #include "omaha\memory\static_arrays.h"
-#include "omaha\networking\delivery\network_channel.h"
+#include "omaha\networking\delivery\network_channel_client.h"
 #include "omaha\networking\messages\network_message_gateway.h"
 
 /* ---------- constants */

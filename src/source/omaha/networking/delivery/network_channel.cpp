@@ -66,11 +66,11 @@ static unsigned char g_receive_message_buffer[k_network_message_maximum_size];
 
 /* ---------- helper macros */
 
-#define CHANNEL_CONNECTION (*reinterpret_cast<c_network_connection *>(m_connection_storage))
-#define CHANNEL_CONNECTION_CONST (*reinterpret_cast<c_network_connection const *>(m_connection_storage))
-#define CHANNEL_MESSAGE_QUEUES (*reinterpret_cast<s_static_array<c_network_message_queue, k_network_channel_message_queue_count> *>(m_message_queues_storage))
-#define CHANNEL_MESSAGE_QUEUES_CONST (*reinterpret_cast<s_static_array<c_network_message_queue, k_network_channel_message_queue_count> const *>(m_message_queues_storage))
-#define CHANNEL_GATEKEEPER (*reinterpret_cast<c_network_channel_simulation_gatekeeper *>(m_simulation_gatekeeper_storage))
+#define CHANNEL_CONNECTION m_connection
+#define CHANNEL_CONNECTION_CONST m_connection
+#define CHANNEL_MESSAGE_QUEUES m_message_queues
+#define CHANNEL_MESSAGE_QUEUES_CONST m_message_queues
+#define CHANNEL_GATEKEEPER m_simulation_gatekeeper
 #define CHANNEL_MESSAGE_SEND_COUNTS (*reinterpret_cast<s_static_array<long, k_network_message_type_count> *>(m_message_send_counts_storage))
 #define CHANNEL_MESSAGE_SEND_BYTES (*reinterpret_cast<s_static_array<long, k_network_message_type_count> *>(m_message_send_bytes_storage))
 

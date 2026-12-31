@@ -1767,12 +1767,12 @@ bool c_network_channel::get_remote_address_list(c_transport_address_list * addre
 
 c_network_connection const * c_network_channel::network_connection_get(void) const
 {
-    return reinterpret_cast<c_network_connection const *>(m_connection_storage);
+    return &m_connection;
 }
 
 c_network_message_queue const * c_network_channel::network_message_queue_get(e_network_channel_message_queue queue_type) const
 {
-    return &(*reinterpret_cast<s_static_array<c_network_message_queue, 2> const *>(m_message_queues_storage))[queue_type];
+    return &m_message_queues[queue_type];
 }
 
 #pragma pop_macro("__FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__")

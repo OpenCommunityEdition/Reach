@@ -49,6 +49,7 @@ public:
     bool iterator_next(c_transport_address_list_iterator * iterator, transport_address * address) const;
     void clear(void);
     void add(transport_address const * address);
+    long max_count(void) const;
     long count(void) const;
     bool get_first(transport_address * address) const;
 

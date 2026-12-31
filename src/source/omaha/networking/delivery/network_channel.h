@@ -8,6 +8,8 @@
 #include "omaha\networking\transport\transport_address.h"
 #include "omaha\networking\network_statistics.h"
 
+#include "omaha\networking\delivery\network_channel_client.h"
+
 /* ---------- constants */
 
 enum e_network_channel_state
@@ -21,45 +23,11 @@ enum e_network_channel_state
     k_network_channel_state_count
 };
 
-enum e_network_channel_closure_reason
-{
-    _network_channel_closure_reason_none = 0,
-    _network_channel_closure_reason_link_destroyed = 1,
-    _network_channel_closure_reason_link_refused_listen = 2,
-    _network_channel_closure_reason_channel_deleted = 3,
-    _network_channel_closure_reason_connect_timeout = 4,
-    _network_channel_closure_reason_5 = 5,
-    _network_channel_closure_reason_6 = 6,
-    _network_channel_closure_reason_establish_timeout = 7,
-    _network_channel_closure_reason_address_change = 8,
-    _network_channel_closure_reason_destination_unreachable = 9,
-    _network_channel_closure_reason_10 = 10,
-    _network_channel_closure_reason_connection_overflow = 11,
-    _network_channel_closure_reason_message_overflow = 12,
-    _network_channel_closure_reason_security_lost = 13,
-    _network_channel_closure_reason_channel_manager_released = 14,
-    _network_channel_closure_reason_channel_manager_refused = 15,
-    _network_channel_closure_reason_channel_manager_timeout = 16,
-    _network_channel_closure_reason_channel_manager_reset = 17,
-    _network_channel_closure_reason_channel_manager_reset_security = 18,
-    _network_channel_closure_reason_test = 19,
-    k_network_channel_closure_reason_count
-};
-
 enum e_network_channel_message_queue
 {
     _network_channel_message_queue_reliable = 0,
     _network_channel_message_queue_low_priority = 1,
     k_network_channel_message_queue_count
-};
-
-enum e_network_read_result
-{
-    _network_read_result_ok = 0,
-    _network_read_result_premature_end = 1,
-    _network_read_result_discarded = 2,
-    _network_read_result_error = 2,
-    _network_read_result_corrupt = 3,
 };
 
 enum e_network_channel_client_flags
@@ -91,20 +59,6 @@ enum e_network_channel_flags
     _network_channel_flag_2_bit = 2,
     _network_channel_flag_simulation_bit = 3,
     k_network_channel_flags_count = 4
-};
-
-enum e_network_packet_event
-{
-    _network_packet_event_none = 0,
-    _network_packet_event_1 = 1,
-    _network_packet_event_2 = 2,
-    _network_packet_event_3 = 3,
-    _network_packet_event_4 = 4,
-    _network_packet_event_5 = 5,
-    _network_packet_event_6 = 6,
-    _network_packet_event_7 = 7,
-    _network_packet_event_8 = 8,
-    k_network_packet_event_count
 };
 
 enum
@@ -149,19 +103,6 @@ struct s_received_packet_info
     unsigned char m_pad_09[3];
 };
 
-class c_network_channel_client
-{
-public:
-    virtual char const * get_client_name(void) const = 0;
-    virtual bool connection_lost(e_network_channel_closure_reason * reason) const = 0;
-    virtual bool has_data_to_transmit(bool * a1) const = 0;
-    virtual long space_required_bits(long a1, long a2) = 0;
-    virtual bool write_to_packet(long packet_sequence_number, c_bitstream * packet, long reserved_space_bits, long must_leave_space_bits) = 0;
-    virtual e_network_read_result read_from_packet(s_received_packet_info * packet_info, c_bitstream * packet) = 0;
-    virtual void notify_packet_acknowledged(long packet_sequence_number, bool a2) = 0;
-    virtual void notify_packet_retired(long packet_sequence_number, bool delivered, bool unknown) = 0;
-};
-
 struct s_network_channel_client_info
 {
     unsigned long flags; // 0x0
@@ -195,6 +136,8 @@ private:
 class c_network_channel_simulation_gatekeeper : public c_network_channel_client
 {
 public:
+    c_network_channel_simulation_gatekeeper(void);
+    ~c_network_channel_simulation_gatekeeper(void);
     void set_read_simulation_data_expected(bool expected);
     void set_write_simulation_data_available(bool available);
     virtual char const * get_client_name(void) const;
@@ -212,9 +155,14 @@ private:
     unsigned char m_gatekeeper_pad[2];
 };
 
+#include "omaha\networking\delivery\network_connection.h"
+#include "omaha\networking\messages\network_message_queue.h"
+
 class c_network_channel
 {
 public:
+    c_network_channel(void);
+    ~c_network_channel(void);
     struct s_client_iterator
     {
         unsigned long required_client_flags; // 0x00
@@ -260,6 +208,17 @@ public:
     void update_activity(e_network_channel_activity activity);
     bool is_remote_address_valid_for_channel(transport_address const * address) const;
 
+    void * operator new(unsigned int size, void * address);
+    e_network_channel_closure_reason closure_reason(void) const;
+    void set_connection_packet_timeout(long timeout);
+    bool is_transmit_only(void) const;
+    bool is_receive_only(void) const;
+    bool is_voice_only(void) const;
+    bool simulation_can_be_established(void) const;
+    bool is_empty(void) const;
+    bool simulation_attached(void) const;
+    bool simulation_is_authority(void) const;
+
     void generate_outgoing_message_summary(void) const;
     void reset_message_queues(void);
     void set_message_queue_fragment_send_count(long send_count);
@@ -303,14 +262,14 @@ private:
             c_network_message_type_collection const * m_message_types; // 0x14
         };
     };
-    unsigned char m_connection_storage[0x910 - 0x18]; // c_network_connection, 0x18
-    unsigned char m_message_queues_storage[2 * 0x518]; // s_static_array<c_network_message_queue, 2>, 0x910
+    c_network_connection m_connection; // 0x18
+    s_static_array<c_network_message_queue, k_network_channel_message_queue_count> m_message_queues; // 0x910
+    c_network_channel_simulation_gatekeeper m_simulation_gatekeeper; // 0x1340
     union
     {
-    unsigned char m_pad_1340[0x1374 - 0x1340];
+    unsigned char m_pad_1348[0x1374 - 0x1348];
         struct
         {
-            unsigned char m_simulation_gatekeeper_storage[0x08]; // 0x1340
             long m_client_count; // 0x1348
             s_network_channel_client_info m_clients[k_network_channel_maximum_base_clients]; // 0x134C
             c_network_channel_simulation_interface * m_simulation_interface; // 0x136C

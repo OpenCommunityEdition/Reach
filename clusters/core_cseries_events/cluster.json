@@ -1,0 +1,62 @@
+{
+  "cluster": "core_cseries_events",
+  "description": "source/core/corelib/cseries/cseries_events.cpp (7 functions, 740 bytes of .text)",
+  "tus": [
+    "src/source/core/corelib/cseries/cseries_events.cpp"
+  ],
+  "headers": [
+    "src/source/core/corelib/cseries/cseries_events.h",
+    "src/source/core/corelib/cseries/events/event_handler.h"
+  ],
+  "functions": [
+    {
+      "name": "?event_level_query@@YA_NW4e_event_level@@@Z",
+      "symbol": "?event_level_query@@YA_NW4e_event_level@@@Z",
+      "rva": "0x827A0D08",
+      "size_bytes": 100,
+      "tu_file": "src/source/core/corelib/cseries/cseries_events.cpp"
+    },
+    {
+      "name": "?event_query@@YA_NPBUs_event_properties@@@Z",
+      "symbol": "?event_query@@YA_NPBUs_event_properties@@@Z",
+      "rva": "0x827A0D70",
+      "size_bytes": 100,
+      "tu_file": "src/source/core/corelib/cseries/cseries_events.cpp"
+    },
+    {
+      "name": "?event_process@@YAJPBUs_event_properties@@PBDZZ",
+      "symbol": "?event_process@@YAJPBUs_event_properties@@PBDZZ",
+      "rva": "0x827A0DD8",
+      "size_bytes": 156,
+      "tu_file": "src/source/core/corelib/cseries/cseries_events.cpp"
+    },
+    {
+      "name": "?event_process_va@@YAJPBUs_event_properties@@PBDPAD@Z",
+      "symbol": "?event_process_va@@YAJPBUs_event_properties@@PBDPAD@Z",
+      "rva": "0x827A0E78",
+      "size_bytes": 116,
+      "tu_file": "src/source/core/corelib/cseries/cseries_events.cpp"
+    },
+    {
+      "name": "?event_store_category@@YAXJPCJ@Z",
+      "symbol": "?event_store_category@@YAXJPCJ@Z",
+      "rva": "0x827A0EF0",
+      "size_bytes": 92,
+      "tu_file": "src/source/core/corelib/cseries/cseries_events.cpp"
+    },
+    {
+      "name": "?event_context_push@@YAXPBDK0@Z",
+      "symbol": "?event_context_push@@YAXPBDK0@Z",
+      "rva": "0x827A0F50",
+      "size_bytes": 100,
+      "tu_file": "src/source/core/corelib/cseries/cseries_events.cpp"
+    },
+    {
+      "name": "?event_context_pop@@YAXXZ",
+      "symbol": "?event_context_pop@@YAXXZ",
+      "rva": "0x827A0FB8",
+      "size_bytes": 76,
+      "tu_file": "src/source/core/corelib/cseries/cseries_events.cpp"
+    }
+  ]
+}

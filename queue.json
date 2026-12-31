@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T01:59:55Z",
+  "updated_at": "2026-12-31T02:33:23Z",
   "sprint": "mega_batch_sprint",
   "blockers": [
     {
@@ -4096,13 +4096,6 @@
       "blocked_function": "??_9c_firefight_game_variant_data_component@@$BFA@AA",
       "rva": "0x84AB2A40",
       "reason": "Frozen resolve_reference_extent reproduced \"Cannot establish exact leaf extent\" for this virtual dispatch thunk and for ??_P_9c_firefight_game_variant_data_component@@$BEM@AA at 0x84ab2a50 and ??_9c_firefight_game_variant_data_component@@$BFE@AA at 0x84ab2a60. Each symbol has size 0 and no PE .pdata entry. Each 16-byte interval up to the next symbol ends in bctr (0x4e800420) at +0xc. bounded_leaf_extent rejects this indirect branch (opcode 19, XO 528) and requires a blr. Exact sizes remain unknown."
-    },
-    {
-      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp",
-      "category": "frozen_oracle_limitation",
-      "blocked_function": "??B?$c_cui_unique_ptr@E@@QBAPQ0@PAEXZ",
-      "rva": "0x84AE0648",
-      "reason": "At VA 0x84AE0648 (image RVA 0x02AE0648, image base 0x82000000), the symbol size is 0 and PE .pdata has no entry. The frozen bounded_leaf_extent rejects neg r3,r8 at VA 0x84AE065C (+0x14, word 0x7C6800D0, opcode 31, XO 104) before blr at 0x84AE0660. resolve_reference_extent raised 'Cannot establish exact leaf extent' for this symbol. Exact size unknown."
     },
     {
       "tu_file": "src/source/omaha/rasterizer/xenon/rasterizer_xenon_main.cpp",
@@ -15384,6 +15377,16 @@
       "text_bytes": 6872,
       "commit": "898ade27",
       "batch": "wave51c"
+    },
+    {
+      "cluster": "map_bitmap_widget",
+      "tu_file": "src/source/omaha/interface/components/map_bitmap_widget.cpp",
+      "matched_functions": 91,
+      "total_functions": 91,
+      "unique_bodies": 76,
+      "text_bytes": 13996,
+      "commit": "402c8278",
+      "batch": "wave51d"
     }
   ],
   "purviews": {

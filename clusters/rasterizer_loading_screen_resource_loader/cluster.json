@@ -1,0 +1,82 @@
+{
+  "cluster": "rasterizer_loading_screen_resource_loader",
+  "description": "Matched rasterizer_loading_screen_resource_loader.cpp (10/10 BYTE_MATCH, 2,148 B) via _stricmp symbol alias at 0x839BEC80.",
+  "tus": [
+    "src/source/graphicslib/rasterizer_loading_screen_resource_loader.cpp"
+  ],
+  "headers": [
+    "src/source/graphicslib/rasterizer_loading_screen_resource_loader.h"
+  ],
+  "functions": [
+    {
+      "name": "??0PackedResource@@QAA@XZ",
+      "symbol": "??0PackedResource@@QAA@XZ",
+      "rva": "0x82706918",
+      "size_bytes": 96,
+      "tu_file": "src/source/graphicslib/rasterizer_loading_screen_resource_loader.cpp"
+    },
+    {
+      "name": "??1PackedResource@@QAA@XZ",
+      "symbol": "??1PackedResource@@QAA@XZ",
+      "rva": "0x82706978",
+      "size_bytes": 40,
+      "tu_file": "src/source/graphicslib/rasterizer_loading_screen_resource_loader.cpp"
+    },
+    {
+      "name": "?GetData@PackedResource@@QBAPAXPBDPAK@Z",
+      "symbol": "?GetData@PackedResource@@QBAPAXPBDPAK@Z",
+      "rva": "0x827069A0",
+      "size_bytes": 252,
+      "tu_file": "src/source/graphicslib/rasterizer_loading_screen_resource_loader.cpp"
+    },
+    {
+      "name": "?AllocateContiguousMemory@@YAPAXKKK@Z",
+      "symbol": "?AllocateContiguousMemory@@YAPAXKKK@Z",
+      "rva": "0x82706AA0",
+      "size_bytes": 76,
+      "tu_file": "src/source/graphicslib/rasterizer_loading_screen_resource_loader.cpp"
+    },
+    {
+      "name": "?Create@PackedResource@@QAAJPAE@Z",
+      "symbol": "?Create@PackedResource@@QAAJPAE@Z",
+      "rva": "0x82706AF0",
+      "size_bytes": 592,
+      "tu_file": "src/source/graphicslib/rasterizer_loading_screen_resource_loader.cpp"
+    },
+    {
+      "name": "?Create@PackedResource@@QAAJPBD@Z",
+      "symbol": "?Create@PackedResource@@QAAJPBD@Z",
+      "rva": "0x82706D40",
+      "size_bytes": 796,
+      "tu_file": "src/source/graphicslib/rasterizer_loading_screen_resource_loader.cpp"
+    },
+    {
+      "name": "?GetResourceTags@PackedResource@@QBAXPAKPAPAURESOURCE@@@Z",
+      "symbol": "?GetResourceTags@PackedResource@@QBAXPAKPAPAURESOURCE@@@Z",
+      "rva": "0x82707060",
+      "size_bytes": 72,
+      "tu_file": "src/source/graphicslib/rasterizer_loading_screen_resource_loader.cpp"
+    },
+    {
+      "name": "?Destroy@PackedResource@@QAAXXZ",
+      "symbol": "?Destroy@PackedResource@@QAAXXZ",
+      "rva": "0x827070A8",
+      "size_bytes": 164,
+      "tu_file": "src/source/graphicslib/rasterizer_loading_screen_resource_loader.cpp"
+    },
+    {
+      "name": "?FreeContiguousMemory@@YAXPAX@Z",
+      "symbol": "?FreeContiguousMemory@@YAXPAX@Z",
+      "rva": "0x82707150",
+      "size_bytes": 44,
+      "tu_file": "src/source/graphicslib/rasterizer_loading_screen_resource_loader.cpp"
+    },
+    {
+      "name": "?Initialized@PackedResource@@QBAHXZ",
+      "symbol": "?Initialized@PackedResource@@QBAHXZ",
+      "rva": "0x82707180",
+      "size_bytes": 16,
+      "tu_file": "src/source/graphicslib/rasterizer_loading_screen_resource_loader.cpp"
+    }
+  ]
+}

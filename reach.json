@@ -6,7 +6,7 @@
   "target_map": "orig/tag_debug_untracked_jul_11_2011/halo3_tag_debug.map",
   "target_map_sha256": "4dd6faf6c1bde14cc0c72a6f123313b734dcab3b1ea25443b2fb57593f11cc34",
   "symbols_txt": "config/tag_debug_untracked_jul_11_2011/symbols.txt",
-  "symbols_txt_sha256": "fc940e99675c74d9ebbe4ea43c913a1ca9f01ba6f6dbacc5e9ec5a5efd616ab9",
+  "symbols_txt_sha256": "468903e0e9c16d7dfae49a3e802d3096e6820a4118dd7e8eba1f4af606c84375",
   "splits_txt": "config/tag_debug_untracked_jul_11_2011/splits.txt",
   "splits_txt_sha256": "e388c6c608893354539ca9f73c1fdff91c0a874eef879f9f7b67f70876d3e885",
   "toolchain": {

@@ -12,6 +12,11 @@
 #endif
 #endif
 
+#ifndef __HAVOK_BASE_H__
+#include "havok/hkbase/hkError.h"
+#include "havok/hkbase/hkMemoryRouter.h"
+#endif
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -23,7 +28,30 @@ class hkAabb
 public:
     static hkClass const & staticClass();
 
+#ifndef __HAVOK_BASE_H__
+    static inline void * operator new(unsigned int nbytes)
+    {
+        if (nbytes != sizeof(hkAabb) && hkSingleton<hkError>::getInstance().message(
+                hkError::MESSAGE_ASSERT, 0x6c787b7f, "nbytes == sizeof(hkAabb)",
+                "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Common/Base/Types/Geometry/Aabb/hkAabb.h", 19))
+        {
+            __debugbreak();
+        }
+        void * p = hkMemoryRouter::getInstance().heap().blockAlloc(nbytes);
+        return p;
+    }
+
+    static inline void operator delete(void * p)
+    {
+        if (p)
+        {
+            hkMemoryRouter::getInstance().heap().blockFree(p, sizeof(hkAabb));
+        }
+    }
+#endif
+
     hkAabb();
+    hkAabb(hkVector4 const & min, hkVector4 const & max);
     hkAabb & operator=(hkAabb const & other);
     class hkBool isEmpty() const;
     void setEmpty();

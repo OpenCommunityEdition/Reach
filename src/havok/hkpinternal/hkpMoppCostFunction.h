@@ -4,6 +4,8 @@
 
 /* ---------- headers */
 
+#include "havok/hkbase/hkMemoryRouter.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -38,6 +40,16 @@ public:
 protected:
     hkpMoppSplitCostParams m_params;
 };
+
+inline hkpMoppCostFunction::~hkpMoppCostFunction()
+{
+}
+
+inline void hkpMoppCostFunction::operator delete(void * p)
+{
+    hkReferencedObject * b = static_cast<hkReferencedObject *>(p);
+    hkMemoryRouter::getInstance().heap().blockFree(p, b->m_memSizeAndFlags);
+}
 
 /* ---------- prototypes */
 

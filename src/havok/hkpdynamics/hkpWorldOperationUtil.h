@@ -18,6 +18,7 @@ class hkpWorldOperationUtil
 {
 public:
     static void splitSimulationIslands(hkpWorld * world);
+    static void updateEntityBP(hkpWorld * world, hkpEntity * entity);
     static void addPhantomBP(hkpWorld * world, class hkpPhantom * phantom);
     static void removePhantomBP(hkpWorld * world, hkpPhantom * phantom);
     static void mergeIslandsIfNeeded(class hkpEntity * a, class hkpEntity * b);

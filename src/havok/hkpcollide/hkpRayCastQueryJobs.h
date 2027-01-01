@@ -45,10 +45,22 @@ struct hkpShapeRayCastCommand
 
 struct hkpWorldRayCastCommand
 {
+    hkpWorldRayCastCommand();
     hkpWorldRayCastInput m_rayInput;
     hkpWorldRayCastOutput * m_results;
     int m_resultsCapacity;
     int m_numResultsOut;
+    hkBool m_useCollector;
+    hkBool m_stopAfterFirstHit;
+};
+
+struct hkpWorldRayCastBundleCommand
+{
+    hkpWorldRayCastInput m_rayInput[4];
+    int m_numRays;
+    hkBool m_stopAfterFirstHit;
+    hkpWorldRayCastOutput * m_results[4];
+    __declspec(align(16)) int m_numResultsOut[4];
     hkBool m_useCollector;
 };
 

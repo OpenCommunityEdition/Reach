@@ -13,13 +13,18 @@
 class hkTransform;
 class hkpCollidable;
 class hkpRigidBodyCinfo;
+enum hkpEntityActivation;
+enum hkpUpdateCollisionFilterOnEntityMode;
 
 class hkpRigidBody : public hkpEntity
 {
 public:
     void setPosition(hkVector4 const & position);
+    void setPositionAndRotation(hkVector4 const & position, hkQuaternion const & rotation);
     void getInertiaInvLocal(class hkMatrix3 & inertia) const;
     hkpMotion::MotionType getMotionType() const;
+    void setMotionType(hkpMotion::MotionType newState, hkpEntityActivation initialActivationState, hkpUpdateCollisionFilterOnEntityMode collisionFilterUpdateMode);
+    static void updateBroadphaseAndResetCollisionInformationOfWarpedBody(hkpEntity * entity);
     hkVector4 const & getAngularVelocity() const;
     void getInertiaLocal(class hkMatrix3 & inertia) const;
     void applyTorque(float deltaTime, hkVector4 const & torque);

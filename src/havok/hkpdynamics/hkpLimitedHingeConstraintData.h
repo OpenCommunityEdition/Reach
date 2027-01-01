@@ -19,6 +19,8 @@ public:
     void setMotor(hkpConstraintMotor * motor);
     void setMotorActive(hkpConstraintInstance * instance, hkBool active);
     hkpConstraintMotor * getMotor() const;
+    float getMaxAngularLimit() const;
+    float getMinAngularLimit() const;
     virtual hkBool isValid() const;
     virtual int getType() const;
     virtual void getRuntimeInfo(hkBool wantRuntime, RuntimeInfo & info) const;

@@ -19,11 +19,11 @@ namespace hkAlgorithm
     void quickSortRecursive(T * array, int lo, int hi, Less lessThan)
     {
         int right;
-    restart:
         {
+            T pivot;
+        restart:
             right = hi;
             int left = lo;
-            T pivot;
             pivot = array[(lo + hi) >> 1];
 
             do
@@ -40,9 +40,9 @@ namespace hkAlgorithm
                 {
                     if (right != left)
                     {
+                        T temp;
                         T & a = array[right];
                         T & b = array[left];
-                        T temp;
                         temp = a;
                         a = b;
                         b = temp;

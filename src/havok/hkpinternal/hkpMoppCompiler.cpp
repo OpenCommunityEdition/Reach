@@ -1,8 +1,22 @@
 /* ---------- headers */
 
-#include "havok\hkpinternal\hkpMoppCompiler.h"
+#define HK_LIBRARY_BUILD
+#define HK_DISABLE_MATH_CONSTRUCTORS
+#define HK_SOURCE_ROOT "r:\\depot\\Other\\DevRel\\Clients\\Bungie\\Reach\\700\\700_Release\\Source\\"
+#include "havok/hkbase/hkArrayInline.h"
+#include "havok/hkbase/hkError.h"
+#include "havok/hkbase/hkString.h"
+
+#include "havok/hkpinternal/hkpMoppCodeGenerator.h"
+#include "havok/hkpinternal/hkpMoppCompiler.h"
+#include "havok/hkpinternal/hkpMoppDefaultSplitter.h"
+#include "havok/hkpinternal/hkpMoppShapeMediator.h"
 
 /* ---------- constants */
+
+#define __FILE_HAVOK__ ".\\Collide\\Mopp\\Builder\\Compiler\\hkpMoppCompiler.cpp"
+static const int HK_MEMORY_CLASS_MOPP = 41;
+static const int HK_MOPP_JUMP_CHUNK32 = 0x70;
 
 /* ---------- definitions */
 
@@ -12,146 +26,189 @@
 
 /* ---------- public code */
 
-/* ---------- private code */
+hkpMoppCompiler::hkpMoppCompiler(hkpMoppMeshType meshType)
+    : m_splitParams(meshType)
+    , m_costParams(meshType)
+    , m_assemblerParams()
+{
+    m_chunkInfo = HK_NULL;
+}
 
-/* ---------- reverse engineering */
+hkpMoppCompiler::~hkpMoppCompiler()
+{
+}
 
-// const hkpMoppCostFunction::`RTTI Complete Object Locator'; // "??_R4hkpMoppCostFunction@@6B@"
-// hkpMoppCostFunction::`RTTI Class Hierarchy Descriptor'; // "??_R3hkpMoppCostFunction@@8"
-// hkpMoppCostFunction::`RTTI Base Class Array'; // "??_R2hkpMoppCostFunction@@8"
-// hkpMoppCostFunction::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkpMoppCostFunction@@8"
-// class hkpMoppCostFunction::`RTTI Type Descriptor'; // "??_R0?AVhkpMoppCostFunction@@@8"
+void hkpMoppCompiler::setSplitParams(hkpMoppSplitter::hkpMoppSplitParams const & params)
+{
+    m_splitParams = params;
+}
 
-// public: hkpMoppCompiler::hkpMoppCompiler(enum hkpMoppMeshType);
-// public: hkpMoppCompiler::~hkpMoppCompiler(void);
-// public: void hkpMoppCompiler::setSplitParams(struct hkpMoppSplitter::hkpMoppSplitParams const &);
-// public: void hkpMoppCompiler::setCostParams(struct hkpMoppCostFunction::hkpMoppSplitCostParams const &);
-// public: void hkpMoppCompiler::setAssemblerParams(struct hkpMoppAssembler::hkpMoppAssemblerParams const &);
-// public: void hkpMoppCompiler::enableInterleavedBuilding(bool);
-// public: int hkpMoppCompiler::calculateRequiredBufferSize(class hkpMoppMediator *);
-// public: class hkpMoppCode * hkpMoppCompiler::compile(class hkpMoppMediator *, char *, int);
-// int readChunkIdFromCode(unsigned char const *);
-// void writeChunkOffsetIntoCode(unsigned char *, unsigned int);
-// public: struct hkpMoppAssembler::hkpMoppAssemblerParams & hkpMoppAssembler::hkpMoppAssemblerParams::operator=(struct hkpMoppAssembler::hkpMoppAssemblerParams const &);
-// public: static void * hkpMoppCode::operator new(unsigned int);
-// public: hkpMoppCode::hkpMoppCode(void);
-// public: virtual hkpMoppCostFunction::~hkpMoppCostFunction(void);
-// merged_847EB158;
-// public: static void hkpMoppCostFunction::operator delete(void *);
-// public: int hkpMoppCodeGenerator::getPos(void) const;
-// public: int hkpMoppCodeGenerator::getSize(void) const;
-// public: struct hkpMoppCompilerChunkInfo::Chunk & hkArrayBase<struct hkpMoppCompilerChunkInfo::Chunk>::operator[](int);
-// public: int hkArrayBase<struct hkpMoppCompilerChunkInfo::Chunk>::getSize(void) const;
-// public: struct hkpMoppCodeGenerator::JumpCommandInfo & hkArrayBase<struct hkpMoppCodeGenerator::JumpCommandInfo>::operator[](int);
-// public: int hkArrayBase<struct hkpMoppCodeGenerator::JumpCommandInfo>::getSize(void) const;
+void hkpMoppCompiler::setCostParams(hkpMoppCostFunction::hkpMoppSplitCostParams const & params)
+{
+    m_costParams = params;
+}
 
-//public: hkpMoppCompiler::hkpMoppCompiler(enum hkpMoppMeshType)
-//{
-//    mangled_ppc("??0hkpMoppCompiler@@QAA@W4hkpMoppMeshType@@@Z");
-//};
+void hkpMoppCompiler::setAssemblerParams(hkpMoppAssembler::hkpMoppAssemblerParams const & params)
+{
+    m_assemblerParams = params;
+}
 
-//public: hkpMoppCompiler::~hkpMoppCompiler(void)
-//{
-//    mangled_ppc("??1hkpMoppCompiler@@QAA@XZ");
-//};
+void hkpMoppCompiler::enableInterleavedBuilding(bool enable)
+{
+    m_splitParams.m_interleavedBuilding = enable;
+    m_assemblerParams.m_interleavedBuilding = enable;
+}
 
-//public: void hkpMoppCompiler::setSplitParams(struct hkpMoppSplitter::hkpMoppSplitParams const &)
-//{
-//    mangled_ppc("?setSplitParams@hkpMoppCompiler@@QAAXABUhkpMoppSplitParams@hkpMoppSplitter@@@Z");
-//};
+int readChunkIdFromCode(hkUint8 const * PC)
+{
+#line 86
+    HK_ASSERT(0x4b3d01b7, PC[0] == HK_MOPP_JUMP_CHUNK32);
+    int id = (PC[1] << 24) + (PC[2] << 16) + (PC[3] << 8) + PC[4];
+    return id;
+}
 
-//public: void hkpMoppCompiler::setCostParams(struct hkpMoppCostFunction::hkpMoppSplitCostParams const &)
-//{
-//    mangled_ppc("?setCostParams@hkpMoppCompiler@@QAAXABUhkpMoppSplitCostParams@hkpMoppCostFunction@@@Z");
-//};
+void writeChunkOffsetIntoCode(hkUint8 * PC, unsigned int offset)
+{
+#line 93
+    HK_ASSERT(0x37fc1fb1, PC[0] == HK_MOPP_JUMP_CHUNK32);
+    PC[1] = static_cast<hkUint8>((offset & 0xff000000u) >> 24);
+    PC[2] = static_cast<hkUint8>((offset & 0x00ff0000u) >> 16);
+    PC[3] = static_cast<hkUint8>((offset & 0x0000ff00u) >> 8);
+    PC[4] = static_cast<hkUint8>(offset & 0x000000ffu);
+}
 
-//public: void hkpMoppCompiler::setAssemblerParams(struct hkpMoppAssembler::hkpMoppAssemblerParams const &)
-//{
-//    mangled_ppc("?setAssemblerParams@hkpMoppCompiler@@QAAXABUhkpMoppAssemblerParams@hkpMoppAssembler@@@Z");
-//};
+int hkpMoppCompiler::calculateRequiredBufferSize(hkpMoppMediator * mediator)
+{
+    int primitiveCount = m_splitParams.m_extraPrimitives + mediator->getNumPrimitives();
+    const int primMemSize = sizeof(hkpMoppCompilerPrimitive);
+    const int nodeMemSize = 124 + 100;
+    int nodeCount;
+    if (m_splitParams.m_interleavedBuilding)
+    {
+        nodeCount = 4096;
+    }
+    else
+    {
+        nodeCount = primitiveCount;
+    }
+    return primitiveCount * primMemSize + nodeCount * nodeMemSize;
+}
 
-//public: void hkpMoppCompiler::enableInterleavedBuilding(bool)
-//{
-//    mangled_ppc("?enableInterleavedBuilding@hkpMoppCompiler@@QAAX_N@Z");
-//};
+hkpMoppCode * hkpMoppCompiler::compile(hkpMoppMediator * mediator, char * buffer, int bufferSize)
+{
+    int maxPrimitives = m_splitParams.m_extraPrimitives + mediator->getNumPrimitives();
+    const int primSize = 12;
+    int codeSize = maxPrimitives * primSize;
 
-//public: int hkpMoppCompiler::calculateRequiredBufferSize(class hkpMoppMediator *)
-//{
-//    mangled_ppc("?calculateRequiredBufferSize@hkpMoppCompiler@@QAAHPAVhkpMoppMediator@@@Z");
-//};
+    hkpMoppCodeGenerator theCodeGen(codeSize);
+    hkpMoppCostFunction costFunction(m_costParams);
+    hkpMoppDefaultAssembler assemblerImpl(m_assemblerParams, &theCodeGen, mediator);
+    hkpMoppAssembler * assembler = &assemblerImpl;
+    assemblerImpl.m_chunkInfo = m_chunkInfo;
 
-//public: class hkpMoppCode * hkpMoppCompiler::compile(class hkpMoppMediator *, char *, int)
-//{
-//    mangled_ppc("?compile@hkpMoppCompiler@@QAAPAVhkpMoppCode@@PAVhkpMoppMediator@@PADH@Z");
-//};
+    mediator->setSplittingPlaneDirections(
+        assembler->getSplittingPlaneDirections(),
+        assembler->getNumSplittingPlaneDirections());
 
-//int readChunkIdFromCode(unsigned char const *)
-//{
-//    mangled_ppc("?readChunkIdFromCode@@YAHPBE@Z");
-//};
+    int memSize = calculateRequiredBufferSize(mediator);
+    char * memory;
+    if (buffer != HK_NULL && bufferSize >= memSize)
+    {
+        memory = buffer;
+    }
+    else
+    {
+        memory = hkAllocate<char>(memSize, HK_MEMORY_CLASS_MOPP);
+    }
 
-//void writeChunkOffsetIntoCode(unsigned char *, unsigned int)
-//{
-//    mangled_ppc("?writeChunkOffsetIntoCode@@YAXPAEI@Z");
-//};
+    int numMaxNodes;
+    hkpMoppSplitter::hkpMoppScratchArea scratchSpace;
+    scratchSpace.m_primitives = reinterpret_cast<hkpMoppCompilerPrimitive *>(memory);
+    scratchSpace.m_internalNodes = reinterpret_cast<hkpMoppTreeInternalNode *>(scratchSpace.m_primitives + maxPrimitives);
+    if (m_splitParams.m_interleavedBuilding)
+    {
+        numMaxNodes = 4096;
+    }
+    else
+    {
+        numMaxNodes = maxPrimitives;
+    }
+    scratchSpace.m_terminals = reinterpret_cast<hkpMoppTreeTerminal *>(
+        reinterpret_cast<char *>(scratchSpace.m_internalNodes) + numMaxNodes * 124);
 
-//public: struct hkpMoppAssembler::hkpMoppAssemblerParams & hkpMoppAssembler::hkpMoppAssemblerParams::operator=(struct hkpMoppAssembler::hkpMoppAssemblerParams const &)
-//{
-//    mangled_ppc("??4hkpMoppAssemblerParams@hkpMoppAssembler@@QAAAAU01@ABU01@@Z");
-//};
+    mediator->getPrimitives(scratchSpace.m_primitives);
 
-//public: static void * hkpMoppCode::operator new(unsigned int)
-//{
-//    mangled_ppc("??2hkpMoppCode@@SAPAXI@Z");
-//};
+    hkpMoppTreeNode * rootNode;
+    {
+        hkpMoppDefaultSplitter splitter;
+        rootNode = splitter.buildTree(mediator, &costFunction, assembler, m_splitParams, scratchSpace);
+    }
 
-//public: hkpMoppCode::hkpMoppCode(void)
-//{
-//    mangled_ppc("??0hkpMoppCode@@QAA@XZ");
-//};
+    if (memory != buffer)
+    {
+        hkDeallocate(memory);
+    }
 
-//public: virtual hkpMoppCostFunction::~hkpMoppCostFunction(void)
-//{
-//    mangled_ppc("??1hkpMoppCostFunction@@UAA@XZ");
-//};
+    m_root = rootNode;
+    hkpMoppCode * outCode = HK_NULL;
+    if (m_chunkInfo == HK_NULL)
+    {
+        outCode = theCodeGen.compileCode();
+    }
+    else
+    {
+        hkArray<int> chunkOffsets;
+        chunkOffsets.setSize(m_chunkInfo->m_chunks.getSize() + 1);
+        chunkOffsets[0] = 0;
 
-//merged_847EB158
-//{
-//    mangled_ppc("merged_847EB158");
-//};
+        for (int i = 0; i < m_chunkInfo->m_chunks.getSize(); i++)
+        {
+            int codeSize = m_chunkInfo->m_chunks[i].m_codeGenerator->getPos();
+            int chunkStride = m_chunkInfo->m_interleaved ? m_chunkInfo->m_maxChunkSize : ((codeSize + 15) & ~15);
+            chunkOffsets[i + 1] = chunkOffsets[i] + chunkStride;
+        }
 
-//public: static void hkpMoppCostFunction::operator delete(void *)
-//{
-//    mangled_ppc("??3hkpMoppCostFunction@@SAXPAX@Z");
-//};
+        for (int i = 0; i < m_chunkInfo->m_chunks.getSize(); i++)
+        {
+            hkpMoppCompilerChunkInfo::Chunk & curChunk = m_chunkInfo->m_chunks[i];
+            hkArray<hkpMoppCodeGenerator::JumpCommandInfo> & jumpArray = m_chunkInfo->m_chunks[i].m_codeGenerator->m_jumpCommands;
+            for (int jumpId = 0; jumpId < jumpArray.getSize(); jumpId++)
+            {
+                hkUint8 * jumpCommand = curChunk.m_codeGenerator->m_code + curChunk.m_codeGenerator->getSize() - jumpArray[jumpId].m_position;
+                int chunkIdToJump = readChunkIdFromCode(jumpCommand);
+#line 202
+                if (!(chunkIdToJump == jumpArray[jumpId].m_target))
+                {
+                    char buf[512];
+                    hkErrStream ostr(buf, sizeof(buf));
+                    ostr << "chunkIdToJump == jumps[jumpId].m_chunkId" << "\n";
+                    ostr << "Mismatched chunk indices!";
+                    if (hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ASSERT, 0x795fdb22, buf, __FILE_HAVOK__, 202))
+                    {
+                        __debugbreak();
+                    }
+                }
+                writeChunkOffsetIntoCode(jumpCommand, static_cast<unsigned int>(chunkOffsets[chunkIdToJump]));
+            }
+        }
 
-//public: int hkpMoppCodeGenerator::getPos(void) const
-//{
-//    mangled_ppc("?getPos@hkpMoppCodeGenerator@@QBAHXZ");
-//};
+        int finalSize = chunkOffsets[chunkOffsets.getSize() - 1];
+        outCode = new hkpMoppCode();
+        outCode->m_data.reserveExactly(finalSize);
+        outCode->m_data.setSize(finalSize, 0xcd);
 
-//public: int hkpMoppCodeGenerator::getSize(void) const
-//{
-//    mangled_ppc("?getSize@hkpMoppCodeGenerator@@QBAHXZ");
-//};
+        for (int i = 0; i < m_chunkInfo->m_chunks.getSize(); i++)
+        {
+            hkUint8 * dest = outCode->m_data.begin() + chunkOffsets[i];
+            hkpMoppCode * compiledChunkCode = m_chunkInfo->m_chunks[i].m_codeGenerator->compileCode();
+#line 222
+            HK_ASSERT2(0x54e345e4, compiledChunkCode->getCodeSize() <= m_chunkInfo->m_maxChunkSize, "Chunk exceeds max chunk size");
+            hkString::memCpy(dest, compiledChunkCode->m_data.begin(), compiledChunkCode->getCodeSize());
+            delete compiledChunkCode;
+            m_chunkInfo->m_chunks[i].m_codeGenerator->removeReference();
+        }
+    }
 
-//public: struct hkpMoppCompilerChunkInfo::Chunk & hkArrayBase<struct hkpMoppCompilerChunkInfo::Chunk>::operator[](int)
-//{
-//    mangled_ppc("??A?$hkArrayBase@UChunk@hkpMoppCompilerChunkInfo@@@@QAAAAUChunk@hkpMoppCompilerChunkInfo@@H@Z");
-//};
-
-//public: int hkArrayBase<struct hkpMoppCompilerChunkInfo::Chunk>::getSize(void) const
-//{
-//    mangled_ppc("?getSize@?$hkArrayBase@UChunk@hkpMoppCompilerChunkInfo@@@@QBAHXZ");
-//};
-
-//public: struct hkpMoppCodeGenerator::JumpCommandInfo & hkArrayBase<struct hkpMoppCodeGenerator::JumpCommandInfo>::operator[](int)
-//{
-//    mangled_ppc("??A?$hkArrayBase@UJumpCommandInfo@hkpMoppCodeGenerator@@@@QAAAAUJumpCommandInfo@hkpMoppCodeGenerator@@H@Z");
-//};
-
-//public: int hkArrayBase<struct hkpMoppCodeGenerator::JumpCommandInfo>::getSize(void) const
-//{
-//    mangled_ppc("?getSize@?$hkArrayBase@UJumpCommandInfo@hkpMoppCodeGenerator@@@@QBAHXZ");
-//};
-
+    assembler->getScaleInfo(rootNode, &outCode->m_info);
+    return outCode;
+}

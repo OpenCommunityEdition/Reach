@@ -21,6 +21,7 @@ public:
     void setMaxFrictionTorque(float torque);
     void setAsymmetricConeAngle(float minAngle, float maxAngle);
     void setConeAngularLimit(float angle);
+    float getConeAngularLimit() const;
     void getConstraintFrameA(hkMatrix3 & frame) const;
     void getConstraintFrameB(hkMatrix3 & frame) const;
     void setTarget(hkMatrix3 const & target);

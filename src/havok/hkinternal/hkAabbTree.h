@@ -161,6 +161,14 @@ namespace hkAabbTreeData
             }
         }
     };
+
+    struct Ray
+    {
+        void setRay(hkVector4 const & from, hkVector4 const & to);
+
+        hkVector4 m_origin;
+        hkVector4 m_invDirection;
+    };
 }
 #pragma pop_macro("__FILE_HAVOK__")
 

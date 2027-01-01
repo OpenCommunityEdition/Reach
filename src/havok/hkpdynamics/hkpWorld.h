@@ -40,6 +40,8 @@ class hkpCollisionFilter;
 class hkpCollisionDispatcher;
 class hkpConvexListFilter;
 class hkpWorldOperationQueue;
+struct hkpDebugInfoOnPendingOperationQueues;
+class hkAabb;
 
 #include "havok/hkpdynamics/hkpWorldCinfo.h"
 
@@ -76,6 +78,12 @@ enum hkpUpdateCollisionFilterOnWorldMode
     HK_UPDATE_FILTER_ON_WORLD_DISABLE_ENTITY_ENTITY_COLLISIONS_ONLY = 1
 };
 
+enum hkpUpdateCollisionFilterOnEntityMode
+{
+    HK_UPDATE_FILTER_ON_ENTITY_FULL_CHECK = 0,
+    HK_UPDATE_FILTER_ON_ENTITY_DISABLE_ENTITY_ENTITY_COLLISIONS_ONLY = 1
+};
+
 enum hkpUpdateCollectionFilterMode
 {
     HK_UPDATE_COLLECTION_FILTER_IGNORE_SHAPE_COLLECTIONS = 0,
@@ -95,15 +103,23 @@ public:
     void getWorldAsSystems(hkArray<hkpPhysicsSystem *> & systems) const;
     void addPhysicsSystem(hkpPhysicsSystem const * system);
     void updateCollisionFilterOnWorld(hkpUpdateCollisionFilterOnWorldMode mode, hkpUpdateCollectionFilterMode collectionMode);
+    void updateCollisionFilterOnEntity(hkpEntity * entity, hkpUpdateCollisionFilterOnEntityMode updateMode, hkpUpdateCollectionFilterMode updateShapeCollectionFilter);
+    void updateCollisionFilterOnPhantom(hkpPhantom * phantom, hkpUpdateCollectionFilterMode updateShapeCollectionFilter);
     hkpCollisionDispatcher * getCollisionDispatcher() const;
     hkpProcessCollisionInput const * getCollisionInput() const;
     hkMultiThreadCheck & getMultiThreadCheck() const;
 
     hkpPhantom * addPhantom(hkpPhantom * phantom);
+    void addPhantomBatch(hkpPhantom * const * phantomBatch, int numPhantoms);
     void removePhantom(hkpPhantom * phantom);
+    void removePhantomBatch(hkpPhantom * const * phantomBatch, int numPhantoms);
     hkpEntity * addEntity(hkpEntity * entity, hkpEntityActivation activation = HK_ENTITY_ACTIVATION_ACTIVATE);
+    void addEntityBatch(hkpEntity * const * entityBatch, int numEntities, hkpEntityActivation initialActivationState = HK_ENTITY_ACTIVATION_ACTIVATE);
     hkBool removeEntity(hkpEntity * entity);
+    void removeEntityBatch(hkpEntity * const * entityBatch, int numEntities);
+    hkpConstraintInstance * addConstraint(hkpConstraintInstance * constraint);
     hkBool removeConstraint(hkpConstraintInstance * constraint);
+    void activateRegion(hkAabb const & aabb);
     void markForRead() const;
     void unmarkForRead() const;
     hkVector4 const & getGravity() const;
@@ -196,7 +212,7 @@ public:
     int m_criticalOperationsLockCountForPhantoms;
     hkBool m_blockExecutingPendingOperations;
     hkBool m_criticalOperationsAllowed;
-    hkpWorldOperationQueue ** m_pendingOperationQueues;
+    hkpDebugInfoOnPendingOperationQueues * m_pendingOperationQueues;
     int m_pendingOperationQueueCount;
     hkMultiThreadCheck m_multiThreadCheck;
     hkBool m_processActionsInSingleThread;

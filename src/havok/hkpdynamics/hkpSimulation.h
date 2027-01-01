@@ -61,6 +61,7 @@ public:
     virtual void assertThereIsNoCollisionInformationForAgent(hkpAgentNnEntry *) {}
 
 protected:
+    friend class hkpWorldOperationQueue;
     virtual void reintegrateAndRecollideEntities(hkpEntity ** entities, int count, hkpWorld * world, int flags);
     virtual void collideInternal(hkStepInfo const & stepInfo);
 

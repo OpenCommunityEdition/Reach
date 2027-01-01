@@ -64,4 +64,19 @@ public:
     hkEnum<BuildType, hkInt8> m_buildType;
 };
 
+#ifdef HK_LIBRARY_BUILD
+inline void * hkpMoppCode::operator new(unsigned int size)
+{
+    HK_ASSERT_OBJECT_SIZE_OK_FUNC(size);
+    hkReferencedObject * b = static_cast<hkReferencedObject *>(hkMemoryRouter::getInstance().heap().blockAlloc(static_cast<int>(size)));
+    b->m_memSizeAndFlags = static_cast<hkUint16>(size);
+    return b;
+}
+
+inline hkpMoppCode::hkpMoppCode()
+{
+    m_info.m_offset.setZero4();
+}
+#endif
+
 #endif // __HKPMOPPCODE_H__

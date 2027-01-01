@@ -1,0 +1,28 @@
+{
+  "cluster": "hkpRagdollDrawer",
+  "description": "havok/hkputilities/hkpRagdollDrawer.cpp (2 functions, 1368 bytes of .text)",
+  "tus": [
+    "src/havok/hkputilities/hkpRagdollDrawer.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpdynamics/hkpRagdollConstraintData.h",
+    "src/havok/hkvisualize/hkDisplayCone.h",
+    "src/havok/hkvisualize/hkDisplayPlane.h"
+  ],
+  "functions": [
+    {
+      "name": "?drawConstraint@hkpRagdollDrawer@@QAAXPAVhkpConstraintInstance@@PAVhkDebugDisplayHandler@@HH@Z",
+      "symbol": "?drawConstraint@hkpRagdollDrawer@@QAAXPAVhkpConstraintInstance@@PAVhkDebugDisplayHandler@@HH@Z",
+      "rva": "0x83f63ff0",
+      "size_bytes": 1352,
+      "tu_file": "src/havok/hkputilities/hkpRagdollDrawer.cpp"
+    },
+    {
+      "name": "?getConeAngularLimit@hkpRagdollConstraintData@@QBAMXZ",
+      "symbol": "?getConeAngularLimit@hkpRagdollConstraintData@@QBAMXZ",
+      "rva": "0x83f64538",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpRagdollDrawer.cpp"
+    }
+  ]
+}

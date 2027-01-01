@@ -50,6 +50,7 @@ class hkpRayHitCollector
     friend class hkpPlaneShape;
     friend class hkpWorldRayCaster;
     friend class hkpAabbTreeCollidableRaycaster;
+    friend class hkCpuWorldRayCastCollector;
 public:
     hkpRayHitCollector();
     void reset();

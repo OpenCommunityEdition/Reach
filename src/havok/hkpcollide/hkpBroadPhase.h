@@ -61,6 +61,8 @@ public:
     void lock();
     void unlock();
     void enableMultiThreading(int spinCount);
+    void markForRead() const;
+    void unmarkForRead() const;
     void markForWrite() { m_multiThreadCheck.markForWrite(); }
     void unmarkForWrite() { m_multiThreadCheck.unmarkForWrite(); }
 

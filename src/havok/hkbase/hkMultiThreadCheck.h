@@ -39,6 +39,8 @@ public:
     void enableChecks();
     bool isCheckingEnabled() const;
 
+    friend class hkpWorldOperationQueue;
+
 protected:
     enum Mark { UNMARKED = -15, MARKED_RO = -31, DISABLED = -47, MARKED_RO_SELF_ONLY = -63 };
     void markForReadImpl(ReadMode mode);

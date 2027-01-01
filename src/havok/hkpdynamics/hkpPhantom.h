@@ -25,6 +25,7 @@ class hkpPhantom : public hkpWorldObject
 {
 public:
     static void * operator new(unsigned int size);
+    hkReferencedObject const * iMustBeDerivedFromReferencedObject() const { return this; }
     static void * operator new(unsigned int, void * storage)
     {
         return storage;

@@ -59,6 +59,15 @@ public:
     static hkCriticalSection * getLockCriticalSection();
     static void addReferences(hkReferencedObject const * const * objects, int count, int stride);
     static void removeReferences(hkReferencedObject const * const * objects, int count, int stride);
+    template<typename T>
+    static inline void removeReferences(T const * const * objects, int numObjects, int pointerStriding = sizeof(T *))
+    {
+        removeReferences(reinterpret_cast<hkReferencedObject const * const *>(objects), numObjects, pointerStriding);
+        if (numObjects > 0)
+        {
+            objects[0]->iMustBeDerivedFromReferencedObject();
+        }
+    }
 
     int getReferenceCount() const;
     int getAllocatedSize() const { return m_memSizeAndFlags & 0x7fff; }

@@ -95,6 +95,7 @@ public:
 
 struct hkpShapeRayCastInput
 {
+    hkpShapeRayCastInput();
     hkVector4 m_from;
     hkVector4 m_to;
     unsigned int m_filterInfo;

@@ -1505,13 +1505,6 @@
       "reason": "Process (1064 B) selects the sample sign twice. Retail loads -1.0f and +1.0f between fcmpu and mfcr at +0x1F8/+0x350, then executes fsel at +0x214/+0x36C. Locked XDK 9328 /Od emits mfcr immediately after fcmpu at +0x1E8/+0x340 and loads the constants after lfsx. The 1064 B probe fails six REFHI/REFLO pairs. Reversing the comparison and operands also emits early mfcr. The scalar deleting destructor matches all 72 B."
     },
     {
-      "tu_file": "src/source/foundation/baselib/multithreading/threads/thread_wrappers.cpp",
-      "category": "frozen_oracle_limitation",
-      "blocked_function": "merged_84C3A3E8",
-      "rva": "0x84C3A3E8",
-      "reason": "44/44 verifiable TU symbols (5,064B) BYTE_MATCH + 0 header edits; preserved unstaged in SCRATCH\\w16\\thread_wrappers\\ because except_data_84C3AAC0 (8B) and lbl_84C3AB34 (68B) are SEH funclets with no standalone COFF definition."
-    },
-    {
       "tu_file": "src/source/omaha/networking/transport/transport_endpoint_pollster.cpp",
       "category": "split_boundary",
       "blocked_function": "?transport_endpoint_pollster_read_from@@YAJJPAEJPAUtransport_address@@PAK@Z",
@@ -3697,16 +3690,6 @@
       "matched_bytes": 2128,
       "total_bytes": 2712,
       "reason": "submit_wetness_constants_and_textures @ 0x8275B648 (584B, 97.26% NEAR_MATCH, 51/51 relocs OK): XDK 9328 15.00.8153 /Od Bucket-A temp slot swap 0x80 (1.0f) <-> 0x84 (NONE)."
-    },
-    {
-      "tu_file": "source/baselib/platform_tracking_xenon.cpp",
-      "slug": "platform_tracking_xenon",
-      "category": "frozen_oracle_limitation",
-      "matched": 1,
-      "total": 7,
-      "matched_bytes": 56,
-      "total_bytes": 1488,
-      "reason": "7/7 exact logic (0 non-reloc diffs, 0 bad relocs) under frozen b19bdb2e: (1) file-local static __declspec(thread) struct at .tls+0x4A4 (0x86DC54A4) absent from symbols.txt; (2) COFF-side leaf switch jump table in xenon_allocator_type (468B)."
     }
   ],
   "sprint_clusters": [

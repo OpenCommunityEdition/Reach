@@ -33,6 +33,9 @@ namespace hkMath
     float floor(float x);
     void prefetch128(void const * address);
 
+    template<int N>
+    void forcePrefetch(void const * address);
+
     template<typename T>
     inline T min2(T a, T b)
     {

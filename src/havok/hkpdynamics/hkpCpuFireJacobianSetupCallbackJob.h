@@ -10,6 +10,7 @@
 #include "havok/hkpdynamics/hkpConstraintInstance.h"
 #include "havok/hkbase/hkMemoryRouter.h"
 #include "havok/hkpdynamics/hkpDynamicsJobs.h"
+#include "havok/hkpcollide/hkpCollisionDispatcher.h"
 
 /* ---------- constants */
 
@@ -30,7 +31,7 @@ struct hkpMtThreadStructure
     int m_reserved2;
     int m_reserved3;
     hkpConstraintQueryIn m_constraintQueryIn;
-    unsigned char m_reservedQueryIn[240 - 16 - sizeof(hkpConstraintQueryIn)];
+    hkpProcessCollisionInput m_collisionInput;
     hkPadSpu<class hkpMultiThreadedSimulation *> m_simulation;
 };
 

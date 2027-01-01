@@ -25,6 +25,7 @@ public:
 
     hkMultiThreadCheck();
     bool isMarkedForReadRecursive();
+    void markForRead(ReadMode mode = RECURSIVE);
     void markForWrite();
     void unmarkForRead();
     void unmarkForWrite();

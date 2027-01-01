@@ -58,7 +58,19 @@ public:
     void calcPivot(hkTransform const & transform, hkVector4 & pivotOut) const;
     void setInWorldSpace(hkTransform const & bodyATransform, hkTransform const & bodyBTransform, hkVector4 const & pivotW, hkpParametricCurve * path, hkTransform const & os_T_Rks);
     void setInBodySpace(hkVector4 const & pivotA, hkVector4 const & pivotB, hkpParametricCurve * path);
-    hkTransform const & getConstraintToLocalTransform(int i) const { return m_transform_OS_KS[i]; }
+    hkTransform const & getConstraintToLocalTransform(int i) const
+    {
+        if (!((i >= 0) && (i <= 2)) && hkSingleton<hkError>::getInstance().message(
+                hkError::MESSAGE_ASSERT,
+                0x6deb57fe,
+                "(i >=0) && ( i <= 2)",
+                "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/Dynamics/Constraint/Bilateral/PointToPath/hkpPointToPathConstraintData.inl",
+                31))
+        {
+            __debugbreak();
+        }
+        return m_transform_OS_KS[i];
+    }
 
     hkpBridgeAtoms m_atoms;
     hkpParametricCurve * m_path;

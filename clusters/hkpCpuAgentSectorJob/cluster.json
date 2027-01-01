@@ -1,0 +1,196 @@
+{
+  "cluster": "hkpCpuAgentSectorJob",
+  "description": "havok/hkpdynamics/hkpCpuAgentSectorJob.cpp (25 functions, 5284 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpCpuAgentSectorJob.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkMath.h",
+    "src/havok/hkbase/hkMultiThreadCheck.h",
+    "src/havok/hkpcollide/hkpAgentNnMachine.h",
+    "src/havok/hkpcollide/hkpSymmetricAgentLinearCast.h",
+    "src/havok/hkpdynamics/hkpCpuAgentSectorJob.h",
+    "src/havok/hkpdynamics/hkpCpuFireJacobianSetupCallbackJob.h",
+    "src/havok/hkpdynamics/hkpDynamicsJobs.h",
+    "src/havok/hkpdynamics/hkpPhysicsCommandMachine.h",
+    "src/havok/hkpdynamics/hkpSimulationIsland.h",
+    "src/havok/hkpdynamics/hkpWorld.h"
+  ],
+  "functions": [
+    {
+      "name": "?hkCpuAgentSectorJob@@YA?AW4JobStatus@hkJobQueue@@AAUhkpMtThreadStructure@@AAV2@AAUJobQueueEntry@2@@Z",
+      "symbol": "?hkCpuAgentSectorJob@@YA?AW4JobStatus@hkJobQueue@@AAUhkpMtThreadStructure@@AAV2@AAUJobQueueEntry@2@@Z",
+      "rva": "0x846b7670",
+      "size_bytes": 3488,
+      "tu_file": "src/havok/hkpdynamics/hkpCpuAgentSectorJob.cpp"
+    },
+    {
+      "name": "??0hkpDeferredConstraintOwner@@QAA@XZ",
+      "symbol": "??0hkpDeferredConstraintOwner@@QAA@XZ",
+      "rva": "0x846b8410",
+      "size_bytes": 152,
+      "tu_file": "src/havok/hkpdynamics/hkpCpuAgentSectorJob.cpp"
+    },
+    {
+      "name": "?addConstraintToCriticalLockedIsland@hkpDeferredConstraintOwner@@UAAXPAVhkpConstraintInstance@@@Z",
+      "symbol": "?addConstraintToCriticalLockedIsland@hkpDeferredConstraintOwner@@UAAXPAVhkpConstraintInstance@@@Z",
+      "rva": "0x846b84a8",
+      "size_bytes": 80,
+      "tu_file": "src/havok/hkpdynamics/hkpCpuAgentSectorJob.cpp"
+    },
+    {
+      "name": "?removeConstraintFromCriticalLockedIsland@hkpDeferredConstraintOwner@@UAAXPAVhkpConstraintInstance@@@Z",
+      "symbol": "?removeConstraintFromCriticalLockedIsland@hkpDeferredConstraintOwner@@UAAXPAVhkpConstraintInstance@@@Z",
+      "rva": "0x846b84f8",
+      "size_bytes": 80,
+      "tu_file": "src/havok/hkpdynamics/hkpCpuAgentSectorJob.cpp"
+    },
+    {
+      "name": "?addCallbackRequest@hkpDeferredConstraintOwner@@UAAXPAVhkpConstraintInstance@@H@Z",
+      "symbol": "?addCallbackRequest@hkpDeferredConstraintOwner@@UAAXPAVhkpConstraintInstance@@H@Z",
+      "rva": "0x846b8548",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpdynamics/hkpCpuAgentSectorJob.cpp"
+    },
+    {
+      "name": "merged_846B85C8",
+      "symbol": "merged_846B85C8",
+      "rva": "0x846b85c8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpCpuAgentSectorJob.cpp"
+    },
+    {
+      "name": "??1hkpDeferredConstraintOwner@@UAA@XZ",
+      "symbol": "??1hkpDeferredConstraintOwner@@UAA@XZ",
+      "rva": "0x846b8610",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkpdynamics/hkpCpuAgentSectorJob.cpp"
+    },
+    {
+      "name": "??C?$hkPadSpu@PAVhkpMultiThreadedSimulation@@@@QBAPAVhkpMultiThreadedSimulation@@XZ",
+      "symbol": "??C?$hkPadSpu@PAVhkpMultiThreadedSimulation@@@@QBAPAVhkpMultiThreadedSimulation@@XZ",
+      "rva": "0x846b8648",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpCpuAgentSectorJob.cpp"
+    },
+    {
+      "name": "??B?$hkPadSpu@PAVhkpMultiThreadedSimulation@@@@QBAPAVhkpMultiThreadedSimulation@@XZ",
+      "symbol": "??B?$hkPadSpu@PAVhkpMultiThreadedSimulation@@@@QBAPAVhkpMultiThreadedSimulation@@XZ",
+      "rva": "0x846b8658",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpdynamics/hkpCpuAgentSectorJob.cpp"
+    },
+    {
+      "name": "??1?$hkpFixedSizePhysicsCommandQueue@$0BAA@@@QAA@XZ",
+      "symbol": "??1?$hkpFixedSizePhysicsCommandQueue@$0BAA@@@QAA@XZ",
+      "rva": "0x846b8680",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpdynamics/hkpCpuAgentSectorJob.cpp"
+    },
+    {
+      "name": "??1hkpPhysicsCommandQueue@@QAA@XZ",
+      "symbol": "??1hkpPhysicsCommandQueue@@QAA@XZ",
+      "rva": "0x846b86a8",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpdynamics/hkpCpuAgentSectorJob.cpp"
+    },
+    {
+      "name": "??1?$hkpRelativePointer32@UhkpPhysicsCommand@@@@QAA@XZ",
+      "symbol": "??1?$hkpRelativePointer32@UhkpPhysicsCommand@@@@QAA@XZ",
+      "rva": "0x846b86d0",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkpdynamics/hkpCpuAgentSectorJob.cpp"
+    },
+    {
+      "name": "??0?$hkpDualObjectPhysicsCommand@$0A@PAVhkpConstraintInstance@@H@@QAA@PAVhkpConstraintInstance@@H@Z",
+      "symbol": "??0?$hkpDualObjectPhysicsCommand@$0A@PAVhkpConstraintInstance@@H@@QAA@PAVhkpConstraintInstance@@H@Z",
+      "rva": "0x846b86d8",
+      "size_bytes": 80,
+      "tu_file": "src/havok/hkpdynamics/hkpCpuAgentSectorJob.cpp"
+    },
+    {
+      "name": "??0hkpPhysicsCommand@@QAA@W4TYPE@0@@Z",
+      "symbol": "??0hkpPhysicsCommand@@QAA@W4TYPE@0@@Z",
+      "rva": "0x846b8728",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkpdynamics/hkpCpuAgentSectorJob.cpp"
+    },
+    {
+      "name": "??0?$hkEnum@W4TYPE@hkpPhysicsCommand@@E@@QAA@W4TYPE@hkpPhysicsCommand@@@Z",
+      "symbol": "??0?$hkEnum@W4TYPE@hkpPhysicsCommand@@E@@QAA@W4TYPE@hkpPhysicsCommand@@@Z",
+      "rva": "0x846b8760",
+      "size_bytes": 32,
+      "tu_file": "src/havok/hkpdynamics/hkpCpuAgentSectorJob.cpp"
+    },
+    {
+      "name": "??0?$hkpSingleObjectPhysicsCommand@$00PAVhkpConstraintInstance@@@@QAA@PAVhkpConstraintInstance@@@Z",
+      "symbol": "??0?$hkpSingleObjectPhysicsCommand@$00PAVhkpConstraintInstance@@@@QAA@PAVhkpConstraintInstance@@@Z",
+      "rva": "0x846b8780",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkpdynamics/hkpCpuAgentSectorJob.cpp"
+    },
+    {
+      "name": "?val@?$hkPadSpu@PAVhkpMultiThreadedSimulation@@@@QBAPAVhkpMultiThreadedSimulation@@XZ",
+      "symbol": "?val@?$hkPadSpu@PAVhkpMultiThreadedSimulation@@@@QBAPAVhkpMultiThreadedSimulation@@XZ",
+      "rva": "0x846b87c0",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpCpuAgentSectorJob.cpp"
+    },
+    {
+      "name": "??0?$hkpFixedSizePhysicsCommandQueue@$0BAA@@@QAA@XZ",
+      "symbol": "??0?$hkpFixedSizePhysicsCommandQueue@$0BAA@@@QAA@XZ",
+      "rva": "0x846b87d0",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkpdynamics/hkpCpuAgentSectorJob.cpp"
+    },
+    {
+      "name": "??0hkpPhysicsCommandQueue@@QAA@PAUhkpPhysicsCommand@@H@Z",
+      "symbol": "??0hkpPhysicsCommandQueue@@QAA@PAUhkpPhysicsCommand@@H@Z",
+      "rva": "0x846b8808",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpdynamics/hkpCpuAgentSectorJob.cpp"
+    },
+    {
+      "name": "??$addCommand@U?$hkpDualObjectPhysicsCommand@$0A@PAVhkpConstraintInstance@@H@@@hkpPhysicsCommandQueue@@QAAXU?$hkpDualObjectPhysicsCommand@$0A@PAVhkpConstraintInstance@@H@@@Z",
+      "symbol": "??$addCommand@U?$hkpDualObjectPhysicsCommand@$0A@PAVhkpConstraintInstance@@H@@@hkpPhysicsCommandQueue@@QAAXU?$hkpDualObjectPhysicsCommand@$0A@PAVhkpConstraintInstance@@H@@@Z",
+      "rva": "0x846b8850",
+      "size_bytes": 312,
+      "tu_file": "src/havok/hkpdynamics/hkpCpuAgentSectorJob.cpp"
+    },
+    {
+      "name": "??$addCommand@U?$hkpSingleObjectPhysicsCommand@$00PAVhkpConstraintInstance@@@@@hkpPhysicsCommandQueue@@QAAXU?$hkpSingleObjectPhysicsCommand@$00PAVhkpConstraintInstance@@@@@Z",
+      "symbol": "??$addCommand@U?$hkpSingleObjectPhysicsCommand@$00PAVhkpConstraintInstance@@@@@hkpPhysicsCommandQueue@@QAAXU?$hkpSingleObjectPhysicsCommand@$00PAVhkpConstraintInstance@@@@@Z",
+      "rva": "0x846b8988",
+      "size_bytes": 300,
+      "tu_file": "src/havok/hkpdynamics/hkpCpuAgentSectorJob.cpp"
+    },
+    {
+      "name": "??$hkAddByteOffsetConst@VhkpCollidable@@@@YAPBVhkpCollidable@@PBV0@J@Z",
+      "symbol": "??$hkAddByteOffsetConst@VhkpCollidable@@@@YAPBVhkpCollidable@@PBV0@J@Z",
+      "rva": "0x846b8ab8",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkpdynamics/hkpCpuAgentSectorJob.cpp"
+    },
+    {
+      "name": "??$checkMt@K@hkCheckDeterminismUtil@@SAXHABK@Z",
+      "symbol": "??$checkMt@K@hkCheckDeterminismUtil@@SAXHABK@Z",
+      "rva": "0x846b8ad0",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpCpuAgentSectorJob.cpp"
+    },
+    {
+      "name": "?val@?$hkpRelativePointer32@UhkpPhysicsCommand@@@@QBAPAUhkpPhysicsCommand@@XZ",
+      "symbol": "?val@?$hkpRelativePointer32@UhkpPhysicsCommand@@@@QBAPAUhkpPhysicsCommand@@XZ",
+      "rva": "0x846b8ae0",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpCpuAgentSectorJob.cpp"
+    },
+    {
+      "name": "??$hkAddByteOffset@UhkpPhysicsCommand@@@@YAPAUhkpPhysicsCommand@@PAU0@J@Z",
+      "symbol": "??$hkAddByteOffset@UhkpPhysicsCommand@@@@YAPAUhkpPhysicsCommand@@PAU0@J@Z",
+      "rva": "0x846b8b10",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkpdynamics/hkpCpuAgentSectorJob.cpp"
+    }
+  ]
+}

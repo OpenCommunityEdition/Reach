@@ -79,6 +79,7 @@ struct hkpProcessCollisionData
 {
     int getNumContactPoints() const;
     hkBool isEmpty() const;
+    hkBool hasToi() const;
     struct ToiInfo
     {
         void flip();

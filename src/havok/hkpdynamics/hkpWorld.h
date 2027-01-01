@@ -164,6 +164,8 @@ public:
     void unlock();
     void lockReadOnly();
     void unlockReadOnly();
+    void lockIslandForConstraintUpdate(hkpSimulationIsland * island);
+    void unlockIslandForConstraintUpdate(hkpSimulationIsland * island);
 
     hkpSimulation * m_simulation;
     hkVector4 m_gravity;

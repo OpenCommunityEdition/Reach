@@ -7,11 +7,16 @@
 #include "havok/hkbase/hkArrayInline.h"
 #include "havok/hkbase/hkError.h"
 #include "havok/hkbase/hkJobQueue.h"
+#include "havok/hkbase/hkMap.h"
 #include "havok/hkbase/hkMemoryRouter.h"
+#include "havok/hkbase/hkRadixSort.h"
 #include "havok/hkbase/hkStepInfo.h"
+#include "havok/hkbase/hkWin32CriticalSection.h"
+#include "havok/hkpcollide/hkpBroadPhaseListener.h"
 #include "havok/hkpconstraintsolver/hkpVelocityAccumulator.h"
 #include "havok/hkpdynamics/hkpConstraintConstructionKit.h"
 #include "havok/hkpdynamics/hkpConstraintSolverSetup.h"
+#include "havok/hkpdynamics/hkpSimulation.h"
 
 /* ---------- constants */
 
@@ -24,17 +29,66 @@
 class hkpWorld;
 class hkpEntity;
 class hkpBroadPhaseHandlePair;
-class hkpContinuousSimulation
+struct hkpToiEvent;
+class hkpToiResourceMgr;
+struct hkpProcessCollisionOutput;
+class hkpTypedBroadPhaseHandlePair;
+class hkJobThreadPool;
+class hkpContinuousSimulation : public hkpSimulation
 {
 public:
     void collideEntitiesBroadPhaseContinuousFindPairs(hkpEntity ** entities, int numEntities, hkpWorld * world, hkArray<hkpBroadPhaseHandlePair> & newPairs, hkArray<hkpBroadPhaseHandlePair> & deletedPairs);
     void waitForSolverExport(signed char * state);
     void removeAndAddPairs(hkpWorld * world, hkpEntity ** entities, hkArray<hkpBroadPhaseHandlePair> & deletedPairs, hkArray<hkpBroadPhaseHandlePair> & newPairs);
+    void addToiEvent(hkpProcessCollisionOutput const & output, hkpAgentNnEntry const & entry);
+
+    __declspec(align(16)) hkArray<hkpToiEvent> m_toiEvents;
+    hkPointerMap<unsigned int, hkpEntity *> m_toiEntities;
+    hkpToiResourceMgr * m_toiResourceMgr;
+    int m_numToisProcessed;
+    int m_numTois;
 };
 class hkpMultiThreadedSimulation : public hkpContinuousSimulation
 {
 public:
-    hkpWorld * m_world;
+    class MtEntityEntityBroadPhaseListener : public hkpBroadPhaseListener
+    {
+    public:
+        virtual void addCollisionPair(hkpTypedBroadPhaseHandlePair & pair);
+        virtual void removeCollisionPair(hkpTypedBroadPhaseHandlePair & pair);
+        hkpMultiThreadedSimulation * m_simulation;
+    };
+
+    class MtPhantomBroadPhaseListener : public hkpBroadPhaseListener
+    {
+    public:
+        virtual void addCollisionPair(hkpTypedBroadPhaseHandlePair & pair);
+        virtual void removeCollisionPair(hkpTypedBroadPhaseHandlePair & pair);
+        hkCriticalSection * m_criticalSection;
+    };
+
+    class MtBroadPhaseBorderListener : public hkpBroadPhaseListener
+    {
+    public:
+        virtual void addCollisionPair(hkpTypedBroadPhaseHandlePair & pair);
+        virtual void removeCollisionPair(hkpTypedBroadPhaseHandlePair & pair);
+        hkpMultiThreadedSimulation * m_simulation;
+    };
+
+    __declspec(align(32)) MtEntityEntityBroadPhaseListener m_entityEntityListener;
+    MtPhantomBroadPhaseListener m_phantomListener;
+    MtBroadPhaseBorderListener m_borderListener;
+    hkBool m_useBroadPhaseBorder;
+    hkArray<hkpTypedBroadPhaseHandlePair> m_newPairs;
+    hkCriticalSection m_newPairsCriticalSection;
+    hkArray<hkpTypedBroadPhaseHandlePair> m_deletedPairs;
+    hkCriticalSection m_deletedPairsCriticalSection;
+    int m_config;
+    hkJobQueue * m_jobQueue;
+    hkJobThreadPool * m_threadPool;
+    int m_numJobs;
+    __declspec(align(64)) hkCriticalSection m_toiEventsCriticalSection;
+    __declspec(align(64)) hkCriticalSection m_phantomBroadPhaseCriticalSection;
 };
 class hkpSimulationIsland;
 struct hkpMtThreadStructure;
@@ -71,10 +125,21 @@ class hkpRelativePointer32
 {
 public:
     hkpRelativePointer32() {}
+    ~hkpRelativePointer32() {}
 
     void set(T * ptr)
     {
         m_offset = hkGetByteOffsetInt(this, ptr);
+    }
+
+    T * val() const
+    {
+        return reinterpret_cast<T *>(const_cast<hkpRelativePointer32<T> *>(hkAddByteOffsetConst(this, m_offset)));
+    }
+
+    operator T *() const
+    {
+        return reinterpret_cast<T *>(const_cast<hkpRelativePointer32<T> *>(hkAddByteOffsetConst(this, m_offset)));
     }
 
 private:
@@ -84,6 +149,11 @@ private:
 struct hkpPhysicsCommandQueue
 {
     hkpPhysicsCommandQueue() {}
+    hkpPhysicsCommandQueue(hkpPhysicsCommand * buffer, int capacityInBytes)
+    {
+        init(buffer, capacityInBytes);
+    }
+    ~hkpPhysicsCommandQueue() {}
 
     void init(hkpPhysicsCommand * buffer, int capacityInBytes)
     {
@@ -92,9 +162,44 @@ struct hkpPhysicsCommandQueue
         m_capacity = capacityInBytes;
     }
 
+    template<typename T>
+    void addCommand(T command)
+    {
+        void * p = hkAddByteOffset(m_commands.val(), m_size);
+        T * cmd = static_cast<T *>(p);
+        *cmd = command;
+        int cmdSize = (sizeof(T) + 15) & ~15;
+        m_size += cmdSize;
+        if (!(m_size <= m_capacity))
+        {
+            char buf[512];
+            hkErrStream ostr(buf, sizeof(buf));
+            ostr << "m_size <= m_capacity" << "\n";
+            ostr << "Running out of command buffer";
+            if (hkSingleton<hkError>::getInstance().message(
+                hkError::MESSAGE_ASSERT, 0xf03234f5, buf,
+                "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/Dynamics/World/CommandQueue/hkpPhysicsCommandQueue.inl", 29))
+            {
+                __debugbreak();
+            }
+        }
+    }
+
     hkpRelativePointer32<hkpPhysicsCommand> m_commands;
-    int m_size;
-    int m_capacity;
+    unsigned int m_size;
+    unsigned int m_capacity;
+};
+
+template<int BUFFER_SIZE>
+struct hkpFixedSizePhysicsCommandQueue : public hkpPhysicsCommandQueue
+{
+    hkpFixedSizePhysicsCommandQueue()
+        : hkpPhysicsCommandQueue(reinterpret_cast<hkpPhysicsCommand *>(m_buffer), BUFFER_SIZE)
+    {
+    }
+    ~hkpFixedSizePhysicsCommandQueue() {}
+
+    __declspec(align(16)) unsigned char m_buffer[BUFFER_SIZE];
 };
 
 struct hkpBuildJacobianTask
@@ -150,7 +255,7 @@ public:
     __declspec(align(16)) hkUint16 m_islandIndex;
     hkpSimulationIsland * m_island;
     hkpBuildJacobianTaskHeader * m_taskHeader;
-    hkpMultiThreadedSimulation * m_simulation;
+    hkpMtThreadStructure * m_simulation;
 };
 
 class hkpSplitSimulationIslandJob : public hkpDynamicsJob
@@ -387,6 +492,7 @@ struct hkpAgentSectorHeader
     static int getAllocatedSize(int numSectors);
     static hkpAgentSectorHeader * allocate(int numSectors, int numCommands);
     void deallocate();
+    JobInfo * getJobInfo(int index);
 
     int m_numSectors;
     int m_numUnfinishedJobs;
@@ -571,3 +677,4 @@ inline hkpSolveIntegrateVelocitiesJob::hkpSolveIntegrateVelocitiesJob(hkpSolveCo
 /* ---------- public code */
 
 #endif // __HKPDYNAMICSJOBS_H__
+#include "havok/hkpdynamics/hkpCpuFireJacobianSetupCallbackJob.h"

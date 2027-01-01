@@ -138,6 +138,8 @@ extern "C" void hkAgentNnMachine_DestroyAgent(hkpAgentNnTrack & track, hkpAgentN
 extern "C" void hkAgentNnMachine_InvalidateTimInAgent(hkpAgentNnEntry * entry, struct hkpCollisionInput const & input);
 extern "C" void hkAgentNnMachine_WarpTimeInAgent(hkpAgentNnEntry * entry, float oldTime, float newTime,
     struct hkpCollisionInput const & input);
+extern "C" void hkAgentNnMachine_ProcessAgent(hkpAgentNnEntry * entry, hkpProcessCollisionInput const & input,
+    hkpProcessCollisionOutput & output, hkpContactMgr * mgr);
 
 /* ---------- globals */
 

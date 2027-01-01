@@ -1,8 +1,28 @@
+#define HK_LIBRARY_BUILD
 /* ---------- headers */
 
-#include "havok\hkpdynamics\hkpCpuAgentSectorJob.h"
+#include "havok/hkpdynamics/hkpCpuAgentSectorJob.h"
+#include "havok/hkpdynamics/hkpCpuFireJacobianSetupCallbackJob.h"
+#include "havok/hkpdynamics/hkpPhysicsCommandMachine.h"
+#include "havok/hkpdynamics/hkpConstraintInstance.h"
+#include "havok/hkpdynamics/hkpEntity.h"
+#include "havok/hkpdynamics/hkpRigidBody.h"
+#include "havok/hkpdynamics/hkpWorld.h"
+#include "havok/hkpcollide/hkpAgentNnMachine.h"
+#include "havok/hkpcollide/hkpCollisionDispatcher.h"
+#include "havok/hkpcollide/hkpSymmetricAgentLinearCast.h"
+#include "havok/hkbase/hkCheckDeterminismUtil.h"
+#include "havok/hkbase/hkError.h"
+#include "havok/hkbase/hkMath.h"
+#include "havok/hkbase/hkMonitorStream.h"
+#include "havok/hkbase/hkString.h"
+#include "havok/hkbase/hkWin32CriticalSection.h"
+#include "havok/hkpcollide/hkpAgent1nMachineProcess.h"
 
 /* ---------- constants */
+
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ ".\\World\\Simulation\\Multithreaded\\Cpu\\hkpCpuAgentSectorJob.cpp"
 
 /* ---------- definitions */
 
@@ -12,164 +32,293 @@
 
 /* ---------- public code */
 
-/* ---------- private code */
+template<typename T>
+void hkCheckDeterminismUtil::checkMt(int id, T const & value)
+{
+}
 
-/* ---------- reverse engineering */
+hkpDeferredConstraintOwner::hkpDeferredConstraintOwner()
+{
+    m_constraintInfo.clear();
+    m_numConstraintsChanged = 0;
+    m_callbackRequestForAddConstraint = 0;
+}
 
-// const hkpDeferredConstraintOwner::`RTTI Complete Object Locator'; // "??_R4hkpDeferredConstraintOwner@@6B@"
-// hkpDeferredConstraintOwner::`RTTI Class Hierarchy Descriptor'; // "??_R3hkpDeferredConstraintOwner@@8"
-// hkpDeferredConstraintOwner::`RTTI Base Class Array'; // "??_R2hkpDeferredConstraintOwner@@8"
-// hkpDeferredConstraintOwner::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkpDeferredConstraintOwner@@8"
-// class hkpDeferredConstraintOwner::`RTTI Type Descriptor'; // "??_R0?AVhkpDeferredConstraintOwner@@@8"
+void hkpDeferredConstraintOwner::addConstraintToCriticalLockedIsland(hkpConstraintInstance * constraint)
+{
+    m_lastConstraint = constraint;
+    m_numConstraintsChanged = m_numConstraintsChanged + 1;
+}
 
-// enum hkJobQueue::JobStatus hkCpuAgentSectorJob(struct hkpMtThreadStructure &, class hkJobQueue &, struct hkJobQueue::JobQueueEntry &);
-// public: hkpDeferredConstraintOwner::hkpDeferredConstraintOwner(void);
-// public: virtual void hkpDeferredConstraintOwner::addConstraintToCriticalLockedIsland(class hkpConstraintInstance *);
-// public: virtual void hkpDeferredConstraintOwner::removeConstraintFromCriticalLockedIsland(class hkpConstraintInstance *);
-// public: virtual void hkpDeferredConstraintOwner::addCallbackRequest(class hkpConstraintInstance *, int);
-// merged_846B85C8;
-// public: virtual hkpDeferredConstraintOwner::~hkpDeferredConstraintOwner(void);
-// public: class hkpMultiThreadedSimulation * hkPadSpu<class hkpMultiThreadedSimulation *>::operator->(void) const;
-// public: class hkpMultiThreadedSimulation * hkPadSpu<class hkpMultiThreadedSimulation *>::operator class hkpMultiThreadedSimulation *(void) const;
-// public: hkpFixedSizePhysicsCommandQueue<256>::~hkpFixedSizePhysicsCommandQueue<256>(void);
-// public: hkpPhysicsCommandQueue::~hkpPhysicsCommandQueue(void);
-// public: hkpRelativePointer32<struct hkpPhysicsCommand>::~hkpRelativePointer32<struct hkpPhysicsCommand>(void);
-// public: hkpDualObjectPhysicsCommand<0, class hkpConstraintInstance *, int>::hkpDualObjectPhysicsCommand<0, class hkpConstraintInstance *, int>(class hkpConstraintInstance *, int);
-// public: hkpPhysicsCommand::hkpPhysicsCommand(enum hkpPhysicsCommand::TYPE);
-// public: hkEnum<enum hkpPhysicsCommand::TYPE, unsigned char>::hkEnum<enum hkpPhysicsCommand::TYPE, unsigned char>(enum hkpPhysicsCommand::TYPE);
-// public: hkpSingleObjectPhysicsCommand<1, class hkpConstraintInstance *>::hkpSingleObjectPhysicsCommand<1, class hkpConstraintInstance *>(class hkpConstraintInstance *);
-// public: class hkpMultiThreadedSimulation * hkPadSpu<class hkpMultiThreadedSimulation *>::val(void) const;
-// public: hkpFixedSizePhysicsCommandQueue<256>::hkpFixedSizePhysicsCommandQueue<256>(void);
-// public: hkpPhysicsCommandQueue::hkpPhysicsCommandQueue(struct hkpPhysicsCommand *, int);
-// public: void hkpPhysicsCommandQueue::addCommand<struct hkpDualObjectPhysicsCommand<0, class hkpConstraintInstance *, int> >(struct hkpDualObjectPhysicsCommand<0, class hkpConstraintInstance *, int>);
-// public: void hkpPhysicsCommandQueue::addCommand<struct hkpSingleObjectPhysicsCommand<1, class hkpConstraintInstance *> >(struct hkpSingleObjectPhysicsCommand<1, class hkpConstraintInstance *>);
-// class hkpCollidable const * hkAddByteOffsetConst<class hkpCollidable>(class hkpCollidable const *, long);
-// public: static void hkCheckDeterminismUtil::checkMt<unsigned long>(int, unsigned long const &);
-// public: struct hkpPhysicsCommand * hkpRelativePointer32<struct hkpPhysicsCommand>::val(void) const;
-// struct hkpPhysicsCommand * hkAddByteOffset<struct hkpPhysicsCommand>(struct hkpPhysicsCommand *, long);
+void hkpDeferredConstraintOwner::removeConstraintFromCriticalLockedIsland(hkpConstraintInstance * constraint)
+{
+    m_lastConstraint = constraint;
+    m_numConstraintsChanged = m_numConstraintsChanged - 1;
+}
 
-//enum hkJobQueue::JobStatus hkCpuAgentSectorJob(struct hkpMtThreadStructure &, class hkJobQueue &, struct hkJobQueue::JobQueueEntry &)
-//{
-//    mangled_ppc("?hkCpuAgentSectorJob@@YA?AW4JobStatus@hkJobQueue@@AAUhkpMtThreadStructure@@AAV2@AAUJobQueueEntry@2@@Z");
-//};
+void hkpDeferredConstraintOwner::addCallbackRequest(hkpConstraintInstance * constraint, int request)
+{
+    if (constraint->m_internal)
+    {
+        constraint->m_internal->m_callbackRequest |= request;
+    }
+    else
+    {
+        m_callbackRequestForAddConstraint = m_callbackRequestForAddConstraint | request;
+    }
+}
 
-//public: hkpDeferredConstraintOwner::hkpDeferredConstraintOwner(void)
-//{
-//    mangled_ppc("??0hkpDeferredConstraintOwner@@QAA@XZ");
-//};
+hkJobQueue::JobStatus hkCpuAgentSectorJob(
+    hkpMtThreadStructure & tl,
+    hkJobQueue & jobQueue,
+    hkJobQueue::JobQueueEntry & jobQueueEntry)
+{
+    hkpAgentBaseJob & job = reinterpret_cast<hkpAgentBaseJob &>(jobQueueEntry);
+    hkpProcessCollisionInput inputCopy(tl.m_collisionInput);
+    inputCopy.m_stepInfo = job.m_stepInfo;
 
-//public: virtual void hkpDeferredConstraintOwner::addConstraintToCriticalLockedIsland(class hkpConstraintInstance *)
-//{
-//    mangled_ppc("?addConstraintToCriticalLockedIsland@hkpDeferredConstraintOwner@@UAAXPAVhkpConstraintInstance@@@Z");
-//};
+    hkpDeferredConstraintOwner constraintOwner;
+    hkpProcessCollisionOutput processOutput(&constraintOwner);
 
-//public: virtual void hkpDeferredConstraintOwner::removeConstraintFromCriticalLockedIsland(class hkpConstraintInstance *)
-//{
-//    mangled_ppc("?removeConstraintFromCriticalLockedIsland@hkpDeferredConstraintOwner@@UAAXPAVhkpConstraintInstance@@@Z");
-//};
+    hkCheckDeterminismUtil::checkMt(0xf0000060, job.m_numEntries);
 
-//public: virtual void hkpDeferredConstraintOwner::addCallbackRequest(class hkpConstraintInstance *, int)
-//{
-//    mangled_ppc("?addCallbackRequest@hkpDeferredConstraintOwner@@UAAXPAVhkpConstraintInstance@@H@Z");
-//};
+    if (job.m_jobSubType == hkpDynamicsJob::DYNAMICS_JOB_AGENT_SECTOR)
+    {
+        hkpAgentSectorJob & sectorJob = static_cast<hkpAgentSectorJob &>(job);
+        hkpSimulationIsland * island = job.m_island;
 
-//merged_846B85C8
-//{
-//    mangled_ppc("merged_846B85C8");
-//};
+        HK_MONITOR_TIMER("TtNarrowPhase");
 
-//public: virtual hkpDeferredConstraintOwner::~hkpDeferredConstraintOwner(void)
-//{
-//    mangled_ppc("??1hkpDeferredConstraintOwner@@UAA@XZ");
-//};
+        island->markAllEntitiesReadOnly();
+        island->getMultiThreadCheck().markForRead(hkMultiThreadCheck::RECURSIVE);
 
-//public: class hkpMultiThreadedSimulation * hkPadSpu<class hkpMultiThreadedSimulation *>::operator->(void) const
-//{
-//    mangled_ppc("??C?$hkPadSpu@PAVhkpMultiThreadedSimulation@@@@QBAPAVhkpMultiThreadedSimulation@@XZ");
-//};
+        {
+            hkpAgentNnTrack * track = &island->m_agentNnTrack;
+            int sectorIndex = sectorJob.m_numEntriesProcessed;
 
-//public: class hkpMultiThreadedSimulation * hkPadSpu<class hkpMultiThreadedSimulation *>::operator class hkpMultiThreadedSimulation *(void) const
-//{
-//    mangled_ppc("??B?$hkPadSpu@PAVhkpMultiThreadedSimulation@@@@QBAPAVhkpMultiThreadedSimulation@@XZ");
-//};
+            hkCheckDeterminismUtil::checkMt(0xf0000071, track->m_sectors.getSize());
+            hkCheckDeterminismUtil::checkMt(0xf0000072, sectorJob.m_numEntriesProcessed);
 
-//public: hkpFixedSizePhysicsCommandQueue<256>::~hkpFixedSizePhysicsCommandQueue<256>(void)
-//{
-//    mangled_ppc("??1?$hkpFixedSizePhysicsCommandQueue@$0BAA@@@QAA@XZ");
-//};
+            int numSectorsLeft = job.m_numEntries - 1;
+            hkpAgentNnEntry * entry = track->m_sectors[sectorIndex]->getBegin();
+            int sectorSize = track->getSectorSize(sectorIndex);
+            hkpAgentNnEntry * endEntry = hkAddByteOffset(entry, sectorSize);
+            hkpAgentNnEntry * nextEntry = hkAddByteOffset(entry, 128);
+            hkpAgentNnEntry * prefetchEntry = hkAddByteOffset(nextEntry, 128);
 
-//public: hkpPhysicsCommandQueue::~hkpPhysicsCommandQueue(void)
-//{
-//    mangled_ppc("??1hkpPhysicsCommandQueue@@QAA@XZ");
-//};
+            if (nextEntry >= endEntry)
+            {
+                nextEntry = HK_NULL;
+                prefetchEntry = HK_NULL;
+            }
+            else if (prefetchEntry >= endEntry)
+            {
+                prefetchEntry = HK_NULL;
+            }
 
-//public: hkpRelativePointer32<struct hkpPhysicsCommand>::~hkpRelativePointer32<struct hkpPhysicsCommand>(void)
-//{
-//    mangled_ppc("??1?$hkpRelativePointer32@UhkpPhysicsCommand@@@@QAA@XZ");
-//};
+            do
+            {
+                hkCheckDeterminismUtil::checkMt(0xad000405, hkGetRigidBody(entry->getCollidableA())->getUid());
+                hkCheckDeterminismUtil::checkMt(0xad000406, hkGetRigidBody(entry->getCollidableB())->getUid());
+                hkCheckDeterminismUtil::checkMt(0xad000407, hkGetRigidBody(entry->getCollidableA())->m_storageIndex);
+                hkCheckDeterminismUtil::checkMt(0xad000408, hkGetRigidBody(entry->getCollidableB())->m_storageIndex);
 
-//public: hkpDualObjectPhysicsCommand<0, class hkpConstraintInstance *, int>::hkpDualObjectPhysicsCommand<0, class hkpConstraintInstance *, int>(class hkpConstraintInstance *, int)
-//{
-//    mangled_ppc("??0?$hkpDualObjectPhysicsCommand@$0A@PAVhkpConstraintInstance@@H@@QAA@PAVhkpConstraintInstance@@H@Z");
-//};
+                hkCpuProcessAgentHelperFunc(entry, inputCopy, processOutput, tl.m_simulation);
 
-//public: hkpPhysicsCommand::hkpPhysicsCommand(enum hkpPhysicsCommand::TYPE)
-//{
-//    mangled_ppc("??0hkpPhysicsCommand@@QAA@W4TYPE@0@@Z");
-//};
+                if (constraintOwner.m_numConstraintsChanged == 0)
+                {
+                    constraintOwner.m_callbackRequestForAddConstraint = 0;
+                }
+                else if (constraintOwner.m_numConstraintsChanged > 0)
+                {
+                    constraintOwner.m_commandQueue.addCommand(
+                        hkpDualObjectPhysicsCommand<hkpPhysicsCommand::TYPE_ADD_CONSTRAINT, hkpConstraintInstance *, int>(
+                            constraintOwner.m_lastConstraint,
+                            constraintOwner.m_callbackRequestForAddConstraint));
+                    constraintOwner.m_callbackRequestForAddConstraint = 0;
+                }
+                else
+                {
+#line 97
+                    HK_ASSERT(0xf0235456, constraintOwner.m_callbackRequestForAddConstraint == 0);
+                    constraintOwner.m_commandQueue.addCommand(
+                        hkpSingleObjectPhysicsCommand<hkpPhysicsCommand::TYPE_REMOVE_CONSTRAINT, hkpConstraintInstance *>(
+                            constraintOwner.m_lastConstraint));
+                }
+                constraintOwner.m_numConstraintsChanged = 0;
 
-//public: hkEnum<enum hkpPhysicsCommand::TYPE, unsigned char>::hkEnum<enum hkpPhysicsCommand::TYPE, unsigned char>(enum hkpPhysicsCommand::TYPE)
-//{
-//    mangled_ppc("??0?$hkEnum@W4TYPE@hkpPhysicsCommand@@E@@QAA@W4TYPE@hkpPhysicsCommand@@@Z");
-//};
+                entry = nextEntry;
+                nextEntry = prefetchEntry;
 
-//public: hkpSingleObjectPhysicsCommand<1, class hkpConstraintInstance *>::hkpSingleObjectPhysicsCommand<1, class hkpConstraintInstance *>(class hkpConstraintInstance *)
-//{
-//    mangled_ppc("??0?$hkpSingleObjectPhysicsCommand@$00PAVhkpConstraintInstance@@@@QAA@PAVhkpConstraintInstance@@@Z");
-//};
+                if (hkMemoryStateIsOutOfMemory(4))
+                {
+                    break;
+                }
 
-//public: class hkpMultiThreadedSimulation * hkPadSpu<class hkpMultiThreadedSimulation *>::val(void) const
-//{
-//    mangled_ppc("?val@?$hkPadSpu@PAVhkpMultiThreadedSimulation@@@@QBAPAVhkpMultiThreadedSimulation@@XZ");
-//};
+                if (prefetchEntry != HK_NULL)
+                {
+                    prefetchEntry = hkAddByteOffset(prefetchEntry, 128);
+                    if (prefetchEntry >= endEntry)
+                    {
+                        sectorIndex++;
+                        numSectorsLeft--;
+                        if (numSectorsLeft >= 0)
+                        {
+                            hkpAgentNnSector * nextSector = track->m_sectors[sectorIndex];
+                            prefetchEntry = nextSector->getBegin();
+                            if (numSectorsLeft > 0)
+                            {
+                                hkMath::forcePrefetch<512>(track->m_sectors[sectorIndex + 1]);
+                            }
+                            sectorSize = track->getSectorSize(sectorIndex);
+                            endEntry = hkAddByteOffset(prefetchEntry, sectorSize);
+                        }
+                        else
+                        {
+                            prefetchEntry = HK_NULL;
+                            continue;
+                        }
+                    }
 
-//public: hkpFixedSizePhysicsCommandQueue<256>::hkpFixedSizePhysicsCommandQueue<256>(void)
-//{
-//    mangled_ppc("??0?$hkpFixedSizePhysicsCommandQueue@$0BAA@@@QAA@XZ");
-//};
+                    const int a = 16;
+                    const int c = 224;
+                    const int b = 208;
+                    hkMath::prefetch128(prefetchEntry->m_contactMgr);
+                    hkMath::prefetch128(prefetchEntry->getCollidableA());
+                    hkMath::prefetch128(hkAddByteOffsetConst(prefetchEntry->getCollidableA(), b));
+                    hkMath::prefetch128(prefetchEntry->getCollidableB());
+                    hkMath::prefetch128(hkAddByteOffsetConst(prefetchEntry->getCollidableB(), b));
+                }
+            }
+            while (entry != HK_NULL);
+        }
 
-//public: hkpPhysicsCommandQueue::hkpPhysicsCommandQueue(struct hkpPhysicsCommand *, int)
-//{
-//    mangled_ppc("??0hkpPhysicsCommandQueue@@QAA@PAUhkpPhysicsCommand@@H@Z");
-//};
+        if (job.m_sectorHeader == HK_NULL)
+        {
+            hkpConstraintInfo * ci = &constraintOwner.m_constraintInfo;
+            int isNonEmpty = ci->m_maxSizeOfSchema | ci->m_numSolverElemTemps | ci->m_numSolverResults | ci->m_sizeOfSchemas;
+            if (isNonEmpty != 0 || constraintOwner.m_commandQueue.m_size != 0)
+            {
+                island->m_allowIslandLocking = 1;
+                island->getMultiThreadCheck().unmarkForRead();
+                tl.m_world->lockIslandForConstraintUpdate(island);
+                island->m_constraintInfo.merge(*ci);
+                if (constraintOwner.m_commandQueue.m_size != 0)
+                {
+                    hkPhysicsCommandMachineProcess(tl.m_world, constraintOwner.m_commandQueue.m_commands, constraintOwner.m_commandQueue.m_size);
+                }
+                tl.m_world->unlockIslandForConstraintUpdate(island);
+                island->getMultiThreadCheck().markForRead(hkMultiThreadCheck::RECURSIVE);
+                island->m_allowIslandLocking = 0;
+            }
+        }
+        else
+        {
+            hkpAgentSectorHeader::JobInfo * info = job.m_sectorHeader->getJobInfo(job.m_sectorIndex);
+            info->m_constraintInfo = constraintOwner.m_constraintInfo;
+            int commandSize = constraintOwner.m_commandQueue.m_size;
+            if (commandSize != 0)
+            {
+                hkString::memCpy16(info->m_commandQueue.m_commands, constraintOwner.m_commandQueue.m_commands, commandSize >> 4);
+                info->m_commandQueue.m_size = commandSize;
+            }
+        }
 
-//public: void hkpPhysicsCommandQueue::addCommand<struct hkpDualObjectPhysicsCommand<0, class hkpConstraintInstance *, int> >(struct hkpDualObjectPhysicsCommand<0, class hkpConstraintInstance *, int>)
-//{
-//    mangled_ppc("??$addCommand@U?$hkpDualObjectPhysicsCommand@$0A@PAVhkpConstraintInstance@@H@@@hkpPhysicsCommandQueue@@QAAXU?$hkpDualObjectPhysicsCommand@$0A@PAVhkpConstraintInstance@@H@@@Z");
-//};
+        island->getMultiThreadCheck().unmarkForRead();
+        island->unmarkAllEntitiesReadOnly();
 
-//public: void hkpPhysicsCommandQueue::addCommand<struct hkpSingleObjectPhysicsCommand<1, class hkpConstraintInstance *> >(struct hkpSingleObjectPhysicsCommand<1, class hkpConstraintInstance *>)
-//{
-//    mangled_ppc("??$addCommand@U?$hkpSingleObjectPhysicsCommand@$00PAVhkpConstraintInstance@@@@@hkpPhysicsCommandQueue@@QAAXU?$hkpSingleObjectPhysicsCommand@$00PAVhkpConstraintInstance@@@@@Z");
-//};
+        HK_MONITOR_TIMER("EtNarrowPhase");
+    }
+    else
+    {
+        HK_MONITOR_TIMER("TtNarrowPhaseTOI");
 
-//class hkpCollidable const * hkAddByteOffsetConst<class hkpCollidable>(class hkpCollidable const *, long)
-//{
-//    mangled_ppc("??$hkAddByteOffsetConst@VhkpCollidable@@@@YAPBVhkpCollidable@@PBV0@J@Z");
-//};
+        hkpAgentNnEntryJob & nnJob = static_cast<hkpAgentNnEntryJob &>(job);
+        int firstEntryIndex = job.m_sectorIndex * job.m_maxEntriesPerJob;
 
-//public: static void hkCheckDeterminismUtil::checkMt<unsigned long>(int, unsigned long const &)
-//{
-//    mangled_ppc("??$checkMt@K@hkCheckDeterminismUtil@@SAXHABK@Z");
-//};
+        for (int i = 0; i < job.m_numEntries; ++i)
+        {
+            hkpAgentNnEntry * entry = const_cast<hkpAgentNnEntry *>(reinterpret_cast<hkpAgentNnEntry const *>(job.m_entries[firstEntryIndex + i]));
 
-//public: struct hkpPhysicsCommand * hkpRelativePointer32<struct hkpPhysicsCommand>::val(void) const
-//{
-//    mangled_ppc("?val@?$hkpRelativePointer32@UhkpPhysicsCommand@@@@QBAPAUhkpPhysicsCommand@@XZ");
-//};
+            hkCheckDeterminismUtil::checkMt(0xad000401, hkGetRigidBody(entry->getCollidableA())->getUid());
+            hkCheckDeterminismUtil::checkMt(0xad000402, hkGetRigidBody(entry->getCollidableB())->getUid());
+            hkCheckDeterminismUtil::checkMt(0xad000403, hkGetRigidBody(entry->getCollidableA())->m_storageIndex);
+            hkCheckDeterminismUtil::checkMt(0xad000404, hkGetRigidBody(entry->getCollidableB())->m_storageIndex);
 
-//struct hkpPhysicsCommand * hkAddByteOffset<struct hkpPhysicsCommand>(struct hkpPhysicsCommand *, long)
-//{
-//    mangled_ppc("??$hkAddByteOffset@UhkpPhysicsCommand@@@@YAPAUhkpPhysicsCommand@@PAU0@J@Z");
-//};
+            if (nnJob.m_isToi)
+            {
+                inputCopy.m_collisionQualityInfo = inputCopy.m_dispatcher->getCollisionQualityInfo(7);
+                inputCopy.m_createPredictiveAgents = inputCopy.m_dispatcher->getCollisionQualityInfo(entry->m_collisionQualityIndex)->m_useContinuousPhysics;
+            }
+            else
+            {
+                inputCopy.m_collisionQualityInfo = inputCopy.m_dispatcher->getCollisionQualityInfo(entry->m_collisionQualityIndex);
+                inputCopy.m_createPredictiveAgents = inputCopy.m_collisionQualityInfo->m_useContinuousPhysics;
+            }
 
+            processOutput.reset();
+            hkAgentNnMachine_ProcessAgent(entry, inputCopy, processOutput, entry->m_contactMgr);
+
+            if (!processOutput.isEmpty())
+            {
+                hkpCollidable * collA = entry->getCollidableA();
+                hkpCollidable * collB = entry->getCollidableB();
+                entry->m_contactMgr->processContact(*collA, *collB, inputCopy, processOutput);
+            }
+
+            if (processOutput.hasToi())
+            {
+#line 236
+                HK_ASSERT(0xf0324f54, inputCopy.m_stepInfo.m_startTime <= processOutput.m_toi.m_time);
+#line 237
+                HK_ASSERT2(0xad876fdd, processOutput.m_toi.m_time >= tl.m_simulation->getCurrentTime(), "Generating a TOI event before hkpWorld->m_currentTime.");
+                hkCriticalSectionLock lock(&tl.m_simulation->m_toiEventsCriticalSection);
+                tl.m_simulation->addToiEvent(processOutput, *entry);
+            }
+
+            if (constraintOwner.m_numConstraintsChanged == 0)
+            {
+                constraintOwner.m_callbackRequestForAddConstraint = 0;
+            }
+            else if (constraintOwner.m_numConstraintsChanged > 0)
+            {
+                constraintOwner.m_commandQueue.addCommand(
+                    hkpDualObjectPhysicsCommand<hkpPhysicsCommand::TYPE_ADD_CONSTRAINT, hkpConstraintInstance *, int>(
+                        constraintOwner.m_lastConstraint,
+                        constraintOwner.m_callbackRequestForAddConstraint));
+                constraintOwner.m_callbackRequestForAddConstraint = 0;
+            }
+            else
+            {
+#line 255
+                HK_ASSERT(0xf0235456, constraintOwner.m_callbackRequestForAddConstraint == 0);
+                constraintOwner.m_commandQueue.addCommand(
+                    hkpSingleObjectPhysicsCommand<hkpPhysicsCommand::TYPE_REMOVE_CONSTRAINT, hkpConstraintInstance *>(
+                        constraintOwner.m_lastConstraint));
+            }
+            constraintOwner.m_numConstraintsChanged = 0;
+
+            if (hkMemoryStateIsOutOfMemory(5))
+            {
+                break;
+            }
+        }
+
+        {
+            hkpAgentSectorHeader::JobInfo * info = job.m_sectorHeader->getJobInfo(job.m_sectorIndex);
+            info->m_constraintInfo = constraintOwner.m_constraintInfo;
+            int commandSize = constraintOwner.m_commandQueue.m_size;
+            if (commandSize != 0)
+            {
+                hkString::memCpy16(info->m_commandQueue.m_commands, constraintOwner.m_commandQueue.m_commands, commandSize >> 4);
+                info->m_commandQueue.m_size = commandSize;
+            }
+        }
+
+        HK_MONITOR_TIMER("EtNarrowPhaseTOI");
+    }
+
+    hkCheckDeterminismUtil::checkMt(0xf0000076, 0xbdbdbdbdUL);
+
+    return jobQueue.finishJobAndGetNextJob(reinterpret_cast<hkJobQueue::JobQueueEntry *>(&job), jobQueueEntry, hkJobQueue::WAIT_FOR_NEXT_JOB);
+}

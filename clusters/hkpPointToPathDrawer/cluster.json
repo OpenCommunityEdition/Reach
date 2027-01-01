@@ -1,0 +1,33 @@
+{
+  "cluster": "hkpPointToPathDrawer",
+  "description": "havok/hkputilities/hkpPointToPathDrawer.cpp (3 functions, 764 bytes of .text)",
+  "tus": [
+    "src/havok/hkputilities/hkpPointToPathDrawer.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpdynamics/hkpPointToPathConstraintData.h"
+  ],
+  "functions": [
+    {
+      "name": "?drawConstraint@hkpPointToPathDrawer@@QAAXPAVhkpConstraintInstance@@PAVhkDebugDisplayHandler@@HH@Z",
+      "symbol": "?drawConstraint@hkpPointToPathDrawer@@QAAXPAVhkpConstraintInstance@@PAVhkDebugDisplayHandler@@HH@Z",
+      "rva": "0x83f64a60",
+      "size_bytes": 592,
+      "tu_file": "src/havok/hkputilities/hkpPointToPathDrawer.cpp"
+    },
+    {
+      "name": "?getPath@hkpPointToPathConstraintData@@QBAPAVhkpParametricCurve@@XZ",
+      "symbol": "?getPath@hkpPointToPathConstraintData@@QBAPAVhkpParametricCurve@@XZ",
+      "rva": "0x83f64cb0",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpPointToPathDrawer.cpp"
+    },
+    {
+      "name": "?getConstraintToLocalTransform@hkpPointToPathConstraintData@@QBAABVhkTransform@@H@Z",
+      "symbol": "?getConstraintToLocalTransform@hkpPointToPathConstraintData@@QBAABVhkTransform@@H@Z",
+      "rva": "0x83f64cc0",
+      "size_bytes": 156,
+      "tu_file": "src/havok/hkputilities/hkpPointToPathDrawer.cpp"
+    }
+  ]
+}

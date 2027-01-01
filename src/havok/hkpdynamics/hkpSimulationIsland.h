@@ -83,6 +83,8 @@ public:
     void unmarkForWrite();
     hkMultiThreadCheck & getMultiThreadCheck() const;
     hkpWorld * getWorld();
+    void markAllEntitiesReadOnly() const;
+    void unmarkAllEntitiesReadOnly() const;
 
     hkpWorld * m_world;
     int m_numConstraints;

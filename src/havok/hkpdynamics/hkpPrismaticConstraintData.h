@@ -20,6 +20,8 @@ public:
     void setInBodySpace(hkVector4 const & pivotA, hkVector4 const & pivotB, hkVector4 const & axisA, hkVector4 const & axisB, hkVector4 const & perpA, hkVector4 const & perpB);
     void setMotor(hkpConstraintMotor * motor);
     void setMotorActive(hkpConstraintInstance * instance, hkBool active);
+    float getMaxLinearLimit() const;
+    float getMinLinearLimit() const;
 
     struct Runtime
     {

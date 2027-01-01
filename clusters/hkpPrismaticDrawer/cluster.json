@@ -1,0 +1,33 @@
+{
+  "cluster": "hkpPrismaticDrawer",
+  "description": "havok/hkputilities/hkpPrismaticDrawer.cpp (3 functions, 1356 bytes of .text)",
+  "tus": [
+    "src/havok/hkputilities/hkpPrismaticDrawer.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpdynamics/hkpPrismaticConstraintData.h"
+  ],
+  "functions": [
+    {
+      "name": "?drawConstraint@hkpPrismaticDrawer@@QAAXPAVhkpConstraintInstance@@PAVhkDebugDisplayHandler@@HH@Z",
+      "symbol": "?drawConstraint@hkpPrismaticDrawer@@QAAXPAVhkpConstraintInstance@@PAVhkDebugDisplayHandler@@HH@Z",
+      "rva": "0x83f65518",
+      "size_bytes": 1324,
+      "tu_file": "src/havok/hkputilities/hkpPrismaticDrawer.cpp"
+    },
+    {
+      "name": "?getMaxLinearLimit@hkpPrismaticConstraintData@@QBAMXZ",
+      "symbol": "?getMaxLinearLimit@hkpPrismaticConstraintData@@QBAMXZ",
+      "rva": "0x83f65a48",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpPrismaticDrawer.cpp"
+    },
+    {
+      "name": "?getMinLinearLimit@hkpPrismaticConstraintData@@QBAMXZ",
+      "symbol": "?getMinLinearLimit@hkpPrismaticConstraintData@@QBAMXZ",
+      "rva": "0x83f65a58",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpPrismaticDrawer.cpp"
+    }
+  ]
+}

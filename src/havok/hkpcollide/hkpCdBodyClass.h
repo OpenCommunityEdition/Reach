@@ -54,5 +54,12 @@ extern hkTypeInfo const hkpCdBodyTypeInfo;
 
 /* ---------- public code */
 
+
+inline hkpCdBody::hkpCdBody(hkpShape const * shape, hkTransform const * transform)
+    : m_shape(shape), m_motion(transform), m_parent(0)
+{
+    m_shapeKey = 0xffffffff;
+}
+
 #endif // __HKPCDBODYCLASS_H__
 

@@ -1,5 +1,7 @@
 /* ---------- headers */
 
+#define HK_DISABLE_MATH_CONSTRUCTORS
+
 #include "havok\hkpcollide\hkpAabbTreeWorldLinearCaster.h"
 
 /* ---------- constants */
@@ -12,129 +14,119 @@
 
 /* ---------- public code */
 
+#include "havok/hkbase/hkMathTypes.h"
+#include "havok/hkbase/hkAabb.h"
+#include "havok/hkbase/hkTransform.h"
+#include "havok/hkbase/hkError.h"
+#include "havok/hkpcollide/hkpCdPointCollector.h"
+#include "havok/hkpcollide/hkpShape.h"
+#include "havok/hkpcollide/hkpCollidable.h"
+#include "havok/hkpcollide/hkpCollisionFilter.h"
+#include "havok/hkpcollide/hkpKdTreeWorldLinearCaster.h"
+
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ ".\\Query\\Collector\\AabbTreeCollector\\hkpAabbTreeWorldLinearCaster.cpp"
+
+template<class Aabb>
+void hkpAabbTreeWorldLinearCaster<Aabb>::linearCast(hkAabbTree<Aabb, unsigned short> const * tree,
+    hkpCollidable const * collA, hkpLinearCastInput const & input,
+    hkpCollidableCollidableFilter const * filter, hkpCollisionInput const & collisionInput,
+    hkpCollisionAgentConfig * config, hkpCdPointCollector & castCollector,
+    hkpCdPointCollector * startCollector)
+{
+#line 29
+    HK_ASSERT2(0x4e6207e1, filter, "You need to specify a valid filter");
+    m_castCollector = &castCollector;
+    m_startCollector = startCollector;
+    m_input = &input;
+    m_collidable = collA;
+    m_filter = filter;
+    m_type = collA->getShape()->getType();
+    hkAabb aabb;
+    hkpCollisionInput & base = m_castInput;
+    base = collisionInput;
+    m_castInput.m_config = config;
+
+    hkAabbTreeData::CastVolumeInput cast;
+    {
+        hkVector4 path;
+        path.setSub4(input.m_to, collA->getTransform().getTranslation());
+        m_castInput.setPathAndTolerance(path, input.m_startPointTolerance);
+        collA->getShape()->getAabb(collA->getTransform(), input.m_startPointTolerance, aabb);
+
+        cast.m_from.setInterpolate4(aabb.m_min, aabb.m_max, 0.5f);
+        cast.m_to.setAdd4(cast.m_from, path);
+        cast.m_halfExtents.setSub4(aabb.m_max, aabb.m_min);
+        cast.m_halfExtents.mul4(0.5f);
+    }
+
+    m_castInput.m_maxExtraPenetration = input.m_maxExtraPenetration;
+    hkAabbTreeQueryUtils<Aabb, unsigned short>::castAabb(tree, aabb, cast, this, input.m_maxExtraPenetration, 0, 0);
+}
+
+template<class Aabb>
+float hkpAabbTreeWorldLinearCaster<Aabb>::addLeaf(typename hkAabbTree<hkAabbTreeData::hkAabbTreeAabb16, unsigned int>::Node const * leaf)
+{
+    hkpCollidable const * collidable = leaf->getLeafData<hkpCollidable const *>();
+    testCollidable(collidable);
+    return m_castCollector->getEarlyOutDistance();
+}
+
+template<class Aabb>
+float hkpAabbTreeWorldLinearCaster<Aabb>::addLeaf(typename hkAabbTree<hkAabbTreeData::hkAabbTreeAabb, unsigned int>::Node const * leaf)
+{
+    hkpCollidable const * collidable = leaf->getLeafData<hkpCollidable const *>();
+    testCollidable(collidable);
+    return m_castCollector->getEarlyOutDistance();
+}
+
+template<class Aabb>
+float hkpAabbTreeWorldLinearCaster<Aabb>::addLeaf(typename hkAabbTree<hkAabbTreeData::hkAabbTreeAabb16, unsigned short>::Node const * leaf)
+{
+    hkpCollidable const * collidable = leaf->getLeafData<hkpCollidable const *>();
+    testCollidable(collidable);
+    return m_castCollector->getEarlyOutDistance();
+}
+
+template<class Aabb>
+float hkpAabbTreeWorldLinearCaster<Aabb>::addLeaf(typename hkAabbTree<hkAabbTreeData::hkAabbTreeAabb, unsigned short>::Node const * leaf)
+{
+    hkpCollidable const * collidable = leaf->getLeafData<hkpCollidable const *>();
+    testCollidable(collidable);
+    return m_castCollector->getEarlyOutDistance();
+}
+
+template<class Aabb>
+void hkpAabbTreeWorldLinearCaster<Aabb>::testCollidable(hkpCollidable const * collidable)
+{
+    hkpShape const * shapeB = collidable->getShape();
+    if (!shapeB || m_collidable == collidable)
+    {
+        return;
+    }
+    if (m_filter->isCollisionEnabled(*m_collidable, *collidable))
+    {
+        hkpShapeType typeB = shapeB->getType();
+        hkpCollisionDispatcher::LinearCastFunc castFunc = m_castInput.m_dispatcher->getLinearCastFunc(m_type, typeB);
+        castFunc(*m_collidable, *collidable, m_castInput, *m_castCollector, m_startCollector);
+    }
+}
+
+template class hkpAabbTreeWorldLinearCaster<hkAabbTreeData::hkAabbTreeAabb>;
+template void hkpAabbTreeWorldLinearCaster<hkAabbTreeData::hkAabbTreeAabb16>::linearCast(
+    hkAabbTree<hkAabbTreeData::hkAabbTreeAabb16, unsigned short> const * tree, hkpCollidable const * collA,
+    hkpLinearCastInput const & input, hkpCollidableCollidableFilter const * filter,
+    hkpCollisionInput const & collisionInput, hkpCollisionAgentConfig * config,
+    hkpCdPointCollector & castCollector, hkpCdPointCollector * startCollector);
+template float hkpAabbTreeWorldLinearCaster<hkAabbTreeData::hkAabbTreeAabb16>::addLeaf(
+    hkAabbTree<hkAabbTreeData::hkAabbTreeAabb16, unsigned int>::Node const * leaf);
+template float hkpAabbTreeWorldLinearCaster<hkAabbTreeData::hkAabbTreeAabb16>::addLeaf(
+    hkAabbTree<hkAabbTreeData::hkAabbTreeAabb, unsigned int>::Node const * leaf);
+template float hkpAabbTreeWorldLinearCaster<hkAabbTreeData::hkAabbTreeAabb16>::addLeaf(
+    hkAabbTree<hkAabbTreeData::hkAabbTreeAabb16, unsigned short>::Node const * leaf);
+template float hkpAabbTreeWorldLinearCaster<hkAabbTreeData::hkAabbTreeAabb16>::addLeaf(
+    hkAabbTree<hkAabbTreeData::hkAabbTreeAabb, unsigned short>::Node const * leaf);
+template void hkpAabbTreeWorldLinearCaster<hkAabbTreeData::hkAabbTreeAabb16>::testCollidable(
+    hkpCollidable const * collidable);
+
 /* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// const hkpAabbTreeWorldLinearCaster<struct hkAabbTreeData::hkAabbTreeAabb>::`vftable'{for `hkAabbTreeQueryUtils<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int>::Collector'}; // "??_7?$hkpAabbTreeWorldLinearCaster@UhkAabbTreeAabb@hkAabbTreeData@@@@6BCollector@?$hkAabbTreeQueryUtils@UhkAabbTreeAabb16@hkAabbTreeData@@I@@@"
-// const hkpAabbTreeWorldLinearCaster<struct hkAabbTreeData::hkAabbTreeAabb>::`vftable'{for `hkAabbTreeQueryUtils<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int>::Collector'}; // "??_7?$hkpAabbTreeWorldLinearCaster@UhkAabbTreeAabb@hkAabbTreeData@@@@6BCollector@?$hkAabbTreeQueryUtils@UhkAabbTreeAabb@hkAabbTreeData@@I@@@"
-// const hkpAabbTreeWorldLinearCaster<struct hkAabbTreeData::hkAabbTreeAabb>::`vftable'{for `hkAabbTreeQueryUtils<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short>::Collector'}; // "??_7?$hkpAabbTreeWorldLinearCaster@UhkAabbTreeAabb@hkAabbTreeData@@@@6BCollector@?$hkAabbTreeQueryUtils@UhkAabbTreeAabb16@hkAabbTreeData@@G@@@"
-// const hkpAabbTreeWorldLinearCaster<struct hkAabbTreeData::hkAabbTreeAabb>::`vftable'{for `hkAabbTreeQueryUtils<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short>::Collector'}; // "??_7?$hkpAabbTreeWorldLinearCaster@UhkAabbTreeAabb@hkAabbTreeData@@@@6BCollector@?$hkAabbTreeQueryUtils@UhkAabbTreeAabb@hkAabbTreeData@@G@@@"
-// const hkpAabbTreeWorldLinearCaster<struct hkAabbTreeData::hkAabbTreeAabb>::`RTTI Complete Object Locator'{for `hkAabbTreeQueryUtils<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short>::Collector'}; // "??_R4?$hkpAabbTreeWorldLinearCaster@UhkAabbTreeAabb@hkAabbTreeData@@@@6BCollector@?$hkAabbTreeQueryUtils@UhkAabbTreeAabb@hkAabbTreeData@@G@@@"
-// hkpAabbTreeWorldLinearCaster<struct hkAabbTreeData::hkAabbTreeAabb>::`RTTI Class Hierarchy Descriptor'; // "??_R3?$hkpAabbTreeWorldLinearCaster@UhkAabbTreeAabb@hkAabbTreeData@@@@8"
-// hkpAabbTreeWorldLinearCaster<struct hkAabbTreeData::hkAabbTreeAabb>::`RTTI Base Class Array'; // "??_R2?$hkpAabbTreeWorldLinearCaster@UhkAabbTreeAabb@hkAabbTreeData@@@@8"
-// hkpAabbTreeWorldLinearCaster<struct hkAabbTreeData::hkAabbTreeAabb>::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@?$hkpAabbTreeWorldLinearCaster@UhkAabbTreeAabb@hkAabbTreeData@@@@8"
-// const hkpAabbTreeWorldLinearCaster<struct hkAabbTreeData::hkAabbTreeAabb>::`RTTI Complete Object Locator'{for `hkAabbTreeQueryUtils<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short>::Collector'}; // "??_R4?$hkpAabbTreeWorldLinearCaster@UhkAabbTreeAabb@hkAabbTreeData@@@@6BCollector@?$hkAabbTreeQueryUtils@UhkAabbTreeAabb16@hkAabbTreeData@@G@@@"
-// const hkpAabbTreeWorldLinearCaster<struct hkAabbTreeData::hkAabbTreeAabb>::`RTTI Complete Object Locator'{for `hkAabbTreeQueryUtils<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int>::Collector'}; // "??_R4?$hkpAabbTreeWorldLinearCaster@UhkAabbTreeAabb@hkAabbTreeData@@@@6BCollector@?$hkAabbTreeQueryUtils@UhkAabbTreeAabb@hkAabbTreeData@@I@@@"
-// const hkpAabbTreeWorldLinearCaster<struct hkAabbTreeData::hkAabbTreeAabb>::`RTTI Complete Object Locator'{for `hkAabbTreeQueryUtils<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int>::Collector'}; // "??_R4?$hkpAabbTreeWorldLinearCaster@UhkAabbTreeAabb@hkAabbTreeData@@@@6BCollector@?$hkAabbTreeQueryUtils@UhkAabbTreeAabb16@hkAabbTreeData@@I@@@"
-// class hkpAabbTreeWorldLinearCaster<struct hkAabbTreeData::hkAabbTreeAabb>::`RTTI Type Descriptor'; // "??_R0?AV?$hkpAabbTreeWorldLinearCaster@UhkAabbTreeAabb@hkAabbTreeData@@@@@8"
-
-// public: hkpAabbTreeWorldLinearCaster<struct hkAabbTreeData::hkAabbTreeAabb>::hkpAabbTreeWorldLinearCaster<struct hkAabbTreeData::hkAabbTreeAabb>(void);
-// public: virtual hkpAabbTreeWorldLinearCaster<struct hkAabbTreeData::hkAabbTreeAabb>::~hkpAabbTreeWorldLinearCaster<struct hkAabbTreeData::hkAabbTreeAabb>(void);
-// merged_84C9FB10;
-// public: void hkpAabbTreeWorldLinearCaster<struct hkAabbTreeData::hkAabbTreeAabb>::linearCast(class hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short> const *, class hkpCollidable const *, struct hkpLinearCastInput const &, class hkpCollidableCollidableFilter const *, struct hkpCollisionInput const &, struct hkpCollisionAgentConfig *, class hkpCdPointCollector &, class hkpCdPointCollector *);
-// protected: virtual float hkpAabbTreeWorldLinearCaster<struct hkAabbTreeData::hkAabbTreeAabb>::addLeaf(struct hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int>::Node const *);
-// protected: virtual float hkpAabbTreeWorldLinearCaster<struct hkAabbTreeData::hkAabbTreeAabb>::addLeaf(struct hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int>::Node const *);
-// protected: virtual float hkpAabbTreeWorldLinearCaster<struct hkAabbTreeData::hkAabbTreeAabb>::addLeaf(struct hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short>::Node const *);
-// protected: virtual float hkpAabbTreeWorldLinearCaster<struct hkAabbTreeData::hkAabbTreeAabb>::addLeaf(struct hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short>::Node const *);
-// protected: void hkpAabbTreeWorldLinearCaster<struct hkAabbTreeData::hkAabbTreeAabb>::testCollidable(class hkpCollidable const *);
-// public: void hkpAabbTreeWorldLinearCaster<struct hkAabbTreeData::hkAabbTreeAabb16>::linearCast(class hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short> const *, class hkpCollidable const *, struct hkpLinearCastInput const &, class hkpCollidableCollidableFilter const *, struct hkpCollisionInput const &, struct hkpCollisionAgentConfig *, class hkpCdPointCollector &, class hkpCdPointCollector *);
-// protected: virtual float hkpAabbTreeWorldLinearCaster<struct hkAabbTreeData::hkAabbTreeAabb16>::addLeaf(struct hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int>::Node const *);
-// protected: virtual float hkpAabbTreeWorldLinearCaster<struct hkAabbTreeData::hkAabbTreeAabb16>::addLeaf(struct hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int>::Node const *);
-// protected: virtual float hkpAabbTreeWorldLinearCaster<struct hkAabbTreeData::hkAabbTreeAabb16>::addLeaf(struct hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short>::Node const *);
-// protected: virtual float hkpAabbTreeWorldLinearCaster<struct hkAabbTreeData::hkAabbTreeAabb16>::addLeaf(struct hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short>::Node const *);
-// protected: void hkpAabbTreeWorldLinearCaster<struct hkAabbTreeData::hkAabbTreeAabb16>::testCollidable(class hkpCollidable const *);
-// [thunk]: public: virtual void * hkpAabbTreeWorldLinearCaster<struct hkAabbTreeData::hkAabbTreeAabb>::`vector deleting destructor'(unsigned int);
-// [thunk]: public: virtual void * hkpAabbTreeWorldLinearCaster<struct hkAabbTreeData::hkAabbTreeAabb>::`vector deleting destructor'(unsigned int);
-// [thunk]: public: virtual void * hkpAabbTreeWorldLinearCaster<struct hkAabbTreeData::hkAabbTreeAabb>::`vector deleting destructor'(unsigned int);
-
-//public: hkpAabbTreeWorldLinearCaster<struct hkAabbTreeData::hkAabbTreeAabb>::hkpAabbTreeWorldLinearCaster<struct hkAabbTreeData::hkAabbTreeAabb>(void)
-//{
-//    mangled_ppc("??0?$hkpAabbTreeWorldLinearCaster@UhkAabbTreeAabb@hkAabbTreeData@@@@QAA@XZ");
-//};
-
-//public: virtual hkpAabbTreeWorldLinearCaster<struct hkAabbTreeData::hkAabbTreeAabb>::~hkpAabbTreeWorldLinearCaster<struct hkAabbTreeData::hkAabbTreeAabb>(void)
-//{
-//    mangled_ppc("??1?$hkpAabbTreeWorldLinearCaster@UhkAabbTreeAabb@hkAabbTreeData@@@@UAA@XZ");
-//};
-
-//merged_84C9FB10
-//{
-//    mangled_ppc("merged_84C9FB10");
-//};
-
-//public: void hkpAabbTreeWorldLinearCaster<struct hkAabbTreeData::hkAabbTreeAabb>::linearCast(class hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short> const *, class hkpCollidable const *, struct hkpLinearCastInput const &, class hkpCollidableCollidableFilter const *, struct hkpCollisionInput const &, struct hkpCollisionAgentConfig *, class hkpCdPointCollector &, class hkpCdPointCollector *)
-//{
-//    mangled_ppc("?linearCast@?$hkpAabbTreeWorldLinearCaster@UhkAabbTreeAabb@hkAabbTreeData@@@@QAAXPBV?$hkAabbTree@UhkAabbTreeAabb@hkAabbTreeData@@G@@PBVhkpCollidable@@ABUhkpLinearCastInput@@PBVhkpCollidableCollidableFilter@@ABUhkpCollisionInput@@PAUhkpCollisionAgentConfig@@AAVhkpCdPointCollector@@PAV8@@Z");
-//};
-
-//protected: virtual float hkpAabbTreeWorldLinearCaster<struct hkAabbTreeData::hkAabbTreeAabb>::addLeaf(struct hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int>::Node const *)
-//{
-//    mangled_ppc("?addLeaf@?$hkpAabbTreeWorldLinearCaster@UhkAabbTreeAabb@hkAabbTreeData@@@@MAAMPBUNode@?$hkAabbTree@UhkAabbTreeAabb16@hkAabbTreeData@@I@@@Z");
-//};
-
-//protected: virtual float hkpAabbTreeWorldLinearCaster<struct hkAabbTreeData::hkAabbTreeAabb>::addLeaf(struct hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int>::Node const *)
-//{
-//    mangled_ppc("?addLeaf@?$hkpAabbTreeWorldLinearCaster@UhkAabbTreeAabb@hkAabbTreeData@@@@MAAMPBUNode@?$hkAabbTree@UhkAabbTreeAabb@hkAabbTreeData@@I@@@Z");
-//};
-
-//protected: virtual float hkpAabbTreeWorldLinearCaster<struct hkAabbTreeData::hkAabbTreeAabb>::addLeaf(struct hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short>::Node const *)
-//{
-//    mangled_ppc("?addLeaf@?$hkpAabbTreeWorldLinearCaster@UhkAabbTreeAabb@hkAabbTreeData@@@@MAAMPBUNode@?$hkAabbTree@UhkAabbTreeAabb16@hkAabbTreeData@@G@@@Z");
-//};
-
-//protected: virtual float hkpAabbTreeWorldLinearCaster<struct hkAabbTreeData::hkAabbTreeAabb>::addLeaf(struct hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short>::Node const *)
-//{
-//    mangled_ppc("?addLeaf@?$hkpAabbTreeWorldLinearCaster@UhkAabbTreeAabb@hkAabbTreeData@@@@MAAMPBUNode@?$hkAabbTree@UhkAabbTreeAabb@hkAabbTreeData@@G@@@Z");
-//};
-
-//protected: void hkpAabbTreeWorldLinearCaster<struct hkAabbTreeData::hkAabbTreeAabb>::testCollidable(class hkpCollidable const *)
-//{
-//    mangled_ppc("?testCollidable@?$hkpAabbTreeWorldLinearCaster@UhkAabbTreeAabb@hkAabbTreeData@@@@IAAXPBVhkpCollidable@@@Z");
-//};
-
-//public: void hkpAabbTreeWorldLinearCaster<struct hkAabbTreeData::hkAabbTreeAabb16>::linearCast(class hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short> const *, class hkpCollidable const *, struct hkpLinearCastInput const &, class hkpCollidableCollidableFilter const *, struct hkpCollisionInput const &, struct hkpCollisionAgentConfig *, class hkpCdPointCollector &, class hkpCdPointCollector *)
-//{
-//    mangled_ppc("?linearCast@?$hkpAabbTreeWorldLinearCaster@UhkAabbTreeAabb16@hkAabbTreeData@@@@QAAXPBV?$hkAabbTree@UhkAabbTreeAabb16@hkAabbTreeData@@G@@PBVhkpCollidable@@ABUhkpLinearCastInput@@PBVhkpCollidableCollidableFilter@@ABUhkpCollisionInput@@PAUhkpCollisionAgentConfig@@AAVhkpCdPointCollector@@PAV8@@Z");
-//};
-
-//protected: virtual float hkpAabbTreeWorldLinearCaster<struct hkAabbTreeData::hkAabbTreeAabb16>::addLeaf(struct hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int>::Node const *)
-//{
-//    mangled_ppc("?addLeaf@?$hkpAabbTreeWorldLinearCaster@UhkAabbTreeAabb16@hkAabbTreeData@@@@MAAMPBUNode@?$hkAabbTree@UhkAabbTreeAabb16@hkAabbTreeData@@I@@@Z");
-//};
-
-//protected: virtual float hkpAabbTreeWorldLinearCaster<struct hkAabbTreeData::hkAabbTreeAabb16>::addLeaf(struct hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int>::Node const *)
-//{
-//    mangled_ppc("?addLeaf@?$hkpAabbTreeWorldLinearCaster@UhkAabbTreeAabb16@hkAabbTreeData@@@@MAAMPBUNode@?$hkAabbTree@UhkAabbTreeAabb@hkAabbTreeData@@I@@@Z");
-//};
-
-//protected: virtual float hkpAabbTreeWorldLinearCaster<struct hkAabbTreeData::hkAabbTreeAabb16>::addLeaf(struct hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short>::Node const *)
-//{
-//    mangled_ppc("?addLeaf@?$hkpAabbTreeWorldLinearCaster@UhkAabbTreeAabb16@hkAabbTreeData@@@@MAAMPBUNode@?$hkAabbTree@UhkAabbTreeAabb16@hkAabbTreeData@@G@@@Z");
-//};
-
-//protected: virtual float hkpAabbTreeWorldLinearCaster<struct hkAabbTreeData::hkAabbTreeAabb16>::addLeaf(struct hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short>::Node const *)
-//{
-//    mangled_ppc("?addLeaf@?$hkpAabbTreeWorldLinearCaster@UhkAabbTreeAabb16@hkAabbTreeData@@@@MAAMPBUNode@?$hkAabbTree@UhkAabbTreeAabb@hkAabbTreeData@@G@@@Z");
-//};
-
-//protected: void hkpAabbTreeWorldLinearCaster<struct hkAabbTreeData::hkAabbTreeAabb16>::testCollidable(class hkpCollidable const *)
-//{
-//    mangled_ppc("?testCollidable@?$hkpAabbTreeWorldLinearCaster@UhkAabbTreeAabb16@hkAabbTreeData@@@@IAAXPBVhkpCollidable@@@Z");
-//};
-
-//[thunk]: public: virtual void * hkpAabbTreeWorldLinearCaster<struct hkAabbTreeData::hkAabbTreeAabb>::`vector deleting destructor'(unsigned int)
-//{
-//    mangled_ppc("??_E?$hkpAabbTreeWorldLinearCaster@UhkAabbTreeAabb@hkAabbTreeData@@@@W3AAPAXI@Z");
-//};
-
-//[thunk]: public: virtual void * hkpAabbTreeWorldLinearCaster<struct hkAabbTreeData::hkAabbTreeAabb>::`vector deleting destructor'(unsigned int)
-//{
-//    mangled_ppc("??_E?$hkpAabbTreeWorldLinearCaster@UhkAabbTreeAabb@hkAabbTreeData@@@@W7AAPAXI@Z");
-//};
-
-//[thunk]: public: virtual void * hkpAabbTreeWorldLinearCaster<struct hkAabbTreeData::hkAabbTreeAabb>::`vector deleting destructor'(unsigned int)
-//{
-//    mangled_ppc("??_E?$hkpAabbTreeWorldLinearCaster@UhkAabbTreeAabb@hkAabbTreeData@@@@WM@AAPAXI@Z");
-//};
-

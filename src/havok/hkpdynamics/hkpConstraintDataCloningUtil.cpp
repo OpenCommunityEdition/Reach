@@ -1,8 +1,28 @@
 /* ---------- headers */
 
+#include "havok/hkbase/hkString.h"
+#include "havok/hkpdynamics/hkpConstraintMotor.h"
+#include "havok/hkpdynamics/hkpParametricCurve.h"
+#include "havok/hkpdynamics/hkpBallAndSocketConstraintData.h"
+#include "havok/hkpdynamics/hkpHingeConstraintData.h"
+#include "havok/hkpdynamics/hkpLimitedHingeConstraintData.h"
+#include "havok/hkpdynamics/hkpPointToPathConstraintData.h"
+#include "havok/hkpdynamics/hkpPrismaticConstraintData.h"
+#include "havok/hkpdynamics/hkpRagdollConstraintData.h"
+#include "havok/hkpdynamics/hkpStiffSpringConstraintData.h"
+#include "havok/hkpdynamics/hkpWheelConstraintData.h"
+#include "havok/hkpdynamics/hkpPointToPlaneConstraintData.h"
+#include "havok/hkpdynamics/hkpPulleyConstraintData.h"
+#include "havok/hkpdynamics/hkpHingeLimitsData.h"
+#include "havok/hkpdynamics/hkpRagdollLimitsData.h"
+#include "havok/hkpdynamics/hkpBreakableConstraintData.h"
+#include "havok/hkpdynamics/hkpMalleableConstraintData.h"
+
 #include "havok\hkpdynamics\hkpConstraintDataCloningUtil.h"
 
 /* ---------- constants */
+
+#define __FILE_HAVOK__ ".\\Constraint\\Util\\hkpConstraintDataCloningUtil.cpp"
 
 /* ---------- definitions */
 
@@ -12,104 +32,148 @@
 
 /* ---------- public code */
 
+hkpConstraintData * hkpConstraintDataCloningUtil::cloneIfCanHaveMotors(hkpConstraintData const * constraintData)
+{
+    int type = constraintData->getType();
+    switch (type)
+    {
+    case hkpConstraintData::CONSTRAINT_TYPE_LIMITED_HINGE:
+    {
+        hkpLimitedHingeConstraintData const * oldData = static_cast<hkpLimitedHingeConstraintData const *>(constraintData);
+        hkpLimitedHingeConstraintData * newData = new hkpLimitedHingeConstraintData();
+        newData->m_atoms = oldData->m_atoms;
+        newData->m_userData = oldData->m_userData;
+        hkpConstraintMotor * & motor = newData->m_atoms.m_angMotor.m_motor;
+        if (motor)
+            motor = motor->clone();
+        return newData;
+    }
+    case hkpConstraintData::CONSTRAINT_TYPE_PRISMATIC:
+    {
+        hkpPrismaticConstraintData const * oldData = static_cast<hkpPrismaticConstraintData const *>(constraintData);
+        hkpPrismaticConstraintData * newData = new hkpPrismaticConstraintData();
+        newData->m_atoms = oldData->m_atoms;
+        newData->m_userData = oldData->m_userData;
+        hkpConstraintMotor * & motor = newData->m_atoms.m_motor.m_motor;
+        if (motor)
+            motor = motor->clone();
+        return newData;
+    }
+    case hkpConstraintData::CONSTRAINT_TYPE_RAGDOLL:
+    {
+        hkpRagdollConstraintData const * oldData = static_cast<hkpRagdollConstraintData const *>(constraintData);
+        hkpRagdollConstraintData * newData = new hkpRagdollConstraintData();
+        newData->m_atoms = oldData->m_atoms;
+        newData->m_userData = oldData->m_userData;
+        hkpConstraintMotor ** motors = newData->m_atoms.m_ragdollMotors.m_motors;
+        for (int i = 0; i < 3; ++i)
+        {
+            if (motors[i])
+                motors[i] = motors[i]->clone();
+        }
+        return newData;
+    }
+    default:
+        return HK_NULL;
+    }
+}
+
+template<typename T>
+T * copyConstraintAtoms(hkpConstraintData const * data)
+{
+    T * clonedData = new T();
+    int size = static_cast<T const *>(data)->m_atoms.getSizeOfAllAtoms();
+    hkpConstraintAtom const * atoms = static_cast<T const *>(data)->m_atoms.getAtoms();
+    hkpConstraintAtom const * dstAtoms = clonedData->m_atoms.getAtoms();
+    hkpConstraintAtom * newAtoms = const_cast<hkpConstraintAtom *>(dstAtoms);
+    hkString::memCpy(newAtoms, atoms, size);
+    return clonedData;
+}
+
+hkpConstraintData * hkpConstraintDataCloningUtil::deepClone(hkpConstraintData const * data)
+{
+#line 141
+    HK_ASSERT2(0x38dbcef2, data, "Constraint data is null");
+    switch (data->getType())
+    {
+    case hkpConstraintData::CONSTRAINT_TYPE_BALL_AND_SOCKET:
+        return copyConstraintAtoms<hkpBallAndSocketConstraintData>(data);
+    case hkpConstraintData::CONSTRAINT_TYPE_HINGE:
+        return copyConstraintAtoms<hkpHingeConstraintData>(data);
+    case hkpConstraintData::CONSTRAINT_TYPE_LIMITED_HINGE:
+        return copyConstraintAtoms<hkpLimitedHingeConstraintData>(data);
+    case hkpConstraintData::CONSTRAINT_TYPE_POINT_TO_PATH:
+    {
+        hkpPointToPathConstraintData * result = copyConstraintAtoms<hkpPointToPathConstraintData>(data);
+        hkpParametricCurve * path = static_cast<hkpPointToPathConstraintData const *>(data)->getPath();
+        hkpParametricCurve * clonedPath = path->clone();
+        result->setPath(path);
+        clonedPath->removeReference();
+        return result;
+    }
+    case hkpConstraintData::CONSTRAINT_TYPE_PRISMATIC:
+        return copyConstraintAtoms<hkpPrismaticConstraintData>(data);
+    case hkpConstraintData::CONSTRAINT_TYPE_RAGDOLL:
+        return copyConstraintAtoms<hkpRagdollConstraintData>(data);
+    case hkpConstraintData::CONSTRAINT_TYPE_STIFF_SPRING:
+        return copyConstraintAtoms<hkpStiffSpringConstraintData>(data);
+    case hkpConstraintData::CONSTRAINT_TYPE_WHEEL:
+        return copyConstraintAtoms<hkpWheelConstraintData>(data);
+    case hkpConstraintData::CONSTRAINT_TYPE_POINT_TO_PLANE:
+        return copyConstraintAtoms<hkpPointToPlaneConstraintData>(data);
+    case hkpConstraintData::CONSTRAINT_TYPE_PULLEY:
+        return copyConstraintAtoms<hkpPulleyConstraintData>(data);
+    case hkpConstraintData::CONSTRAINT_TYPE_HINGE_LIMITS:
+        return copyConstraintAtoms<hkpHingeLimitsData>(data);
+    case hkpConstraintData::CONSTRAINT_TYPE_RAGDOLL_LIMITS:
+        return copyConstraintAtoms<hkpRagdollLimitsData>(data);
+    case hkpConstraintData::CONSTRAINT_TYPE_BREAKABLE:
+    {
+        hkpBreakableConstraintData const * original = static_cast<hkpBreakableConstraintData const *>(data);
+        hkpConstraintData * newChild = deepClone(original->getWrappedConstraintData());
+#line 212
+        HK_ASSERT2(0xad76ba32, newChild, "Wrapped constraintData of a hkpBreakableConstraintData is not clonable.");
+        if (!newChild)
+            return HK_NULL;
+
+        hkpBreakableConstraintData * result = new hkpBreakableConstraintData(newChild);
+        newChild->removeReference();
+        result->m_solverResultLimit = original->m_solverResultLimit;
+        result->m_removeWhenBroken = original->m_removeWhenBroken;
+        result->m_revertBackVelocityOnBreak = original->m_revertBackVelocityOnBreak;
+        result->m_userData = original->m_userData;
+        return result;
+    }
+    case hkpConstraintData::CONSTRAINT_TYPE_MALLEABLE:
+    {
+        hkpMalleableConstraintData const * original = static_cast<hkpMalleableConstraintData const *>(data);
+        hkpConstraintData * newChild = deepClone(original->getWrappedConstraintData());
+#line 232
+        HK_ASSERT2(0xad76ba32, newChild, "Wrapped constraintData of a hkpMalleableConstraintData is not clonable.");
+        if (!newChild)
+            return HK_NULL;
+
+        hkpMalleableConstraintData * result = new hkpMalleableConstraintData(newChild);
+        newChild->removeReference();
+        result->m_strength = original->m_strength;
+        result->m_userData = original->m_userData;
+        return result;
+    }
+    default:
+#line 255
+        HK_ASSERT2(0xad8754dd, false, "Cloning of chain/generic/simplecontact costraints not supported.");
+        return HK_NULL;
+    }
+}
+
+hkpConstraintData const * hkpBreakableConstraintData::getWrappedConstraintData() const
+{
+    return m_constraintData;
+}
+
 /* ---------- private code */
 
 /* ---------- reverse engineering */
 
 // public: static class hkpConstraintData * hkpConstraintDataCloningUtil::cloneIfCanHaveMotors(class hkpConstraintData const *);
 // public: static class hkpConstraintData * hkpConstraintDataCloningUtil::deepClone(class hkpConstraintData const *);
-// class hkpBallAndSocketConstraintData * copyConstraintAtoms<class hkpBallAndSocketConstraintData>(class hkpConstraintData const *);
-// class hkpHingeConstraintData * copyConstraintAtoms<class hkpHingeConstraintData>(class hkpConstraintData const *);
-// class hkpLimitedHingeConstraintData * copyConstraintAtoms<class hkpLimitedHingeConstraintData>(class hkpConstraintData const *);
-// class hkpPointToPathConstraintData * copyConstraintAtoms<class hkpPointToPathConstraintData>(class hkpConstraintData const *);
-// class hkpPrismaticConstraintData * copyConstraintAtoms<class hkpPrismaticConstraintData>(class hkpConstraintData const *);
-// class hkpRagdollConstraintData * copyConstraintAtoms<class hkpRagdollConstraintData>(class hkpConstraintData const *);
-// class hkpStiffSpringConstraintData * copyConstraintAtoms<class hkpStiffSpringConstraintData>(class hkpConstraintData const *);
-// class hkpWheelConstraintData * copyConstraintAtoms<class hkpWheelConstraintData>(class hkpConstraintData const *);
-// class hkpPointToPlaneConstraintData * copyConstraintAtoms<class hkpPointToPlaneConstraintData>(class hkpConstraintData const *);
-// class hkpPulleyConstraintData * copyConstraintAtoms<class hkpPulleyConstraintData>(class hkpConstraintData const *);
-// class hkpHingeLimitsData * copyConstraintAtoms<class hkpHingeLimitsData>(class hkpConstraintData const *);
-// class hkpRagdollLimitsData * copyConstraintAtoms<class hkpRagdollLimitsData>(class hkpConstraintData const *);
-// public: struct hkpPrismaticConstraintData::Atoms & hkpPrismaticConstraintData::Atoms::operator=(struct hkpPrismaticConstraintData::Atoms const &);
-// public: class hkpConstraintData const * hkpBreakableConstraintData::getWrappedConstraintData(void) const;
-
-//public: static class hkpConstraintData * hkpConstraintDataCloningUtil::cloneIfCanHaveMotors(class hkpConstraintData const *)
-//{
-//    mangled_ppc("?cloneIfCanHaveMotors@hkpConstraintDataCloningUtil@@SAPAVhkpConstraintData@@PBV2@@Z");
-//};
-
-//public: static class hkpConstraintData * hkpConstraintDataCloningUtil::deepClone(class hkpConstraintData const *)
-//{
-//    mangled_ppc("?deepClone@hkpConstraintDataCloningUtil@@SAPAVhkpConstraintData@@PBV2@@Z");
-//};
-
-//class hkpBallAndSocketConstraintData * copyConstraintAtoms<class hkpBallAndSocketConstraintData>(class hkpConstraintData const *)
-//{
-//    mangled_ppc("??$copyConstraintAtoms@VhkpBallAndSocketConstraintData@@@@YAPAVhkpBallAndSocketConstraintData@@PBVhkpConstraintData@@@Z");
-//};
-
-//class hkpHingeConstraintData * copyConstraintAtoms<class hkpHingeConstraintData>(class hkpConstraintData const *)
-//{
-//    mangled_ppc("??$copyConstraintAtoms@VhkpHingeConstraintData@@@@YAPAVhkpHingeConstraintData@@PBVhkpConstraintData@@@Z");
-//};
-
-//class hkpLimitedHingeConstraintData * copyConstraintAtoms<class hkpLimitedHingeConstraintData>(class hkpConstraintData const *)
-//{
-//    mangled_ppc("??$copyConstraintAtoms@VhkpLimitedHingeConstraintData@@@@YAPAVhkpLimitedHingeConstraintData@@PBVhkpConstraintData@@@Z");
-//};
-
-//class hkpPointToPathConstraintData * copyConstraintAtoms<class hkpPointToPathConstraintData>(class hkpConstraintData const *)
-//{
-//    mangled_ppc("??$copyConstraintAtoms@VhkpPointToPathConstraintData@@@@YAPAVhkpPointToPathConstraintData@@PBVhkpConstraintData@@@Z");
-//};
-
-//class hkpPrismaticConstraintData * copyConstraintAtoms<class hkpPrismaticConstraintData>(class hkpConstraintData const *)
-//{
-//    mangled_ppc("??$copyConstraintAtoms@VhkpPrismaticConstraintData@@@@YAPAVhkpPrismaticConstraintData@@PBVhkpConstraintData@@@Z");
-//};
-
-//class hkpRagdollConstraintData * copyConstraintAtoms<class hkpRagdollConstraintData>(class hkpConstraintData const *)
-//{
-//    mangled_ppc("??$copyConstraintAtoms@VhkpRagdollConstraintData@@@@YAPAVhkpRagdollConstraintData@@PBVhkpConstraintData@@@Z");
-//};
-
-//class hkpStiffSpringConstraintData * copyConstraintAtoms<class hkpStiffSpringConstraintData>(class hkpConstraintData const *)
-//{
-//    mangled_ppc("??$copyConstraintAtoms@VhkpStiffSpringConstraintData@@@@YAPAVhkpStiffSpringConstraintData@@PBVhkpConstraintData@@@Z");
-//};
-
-//class hkpWheelConstraintData * copyConstraintAtoms<class hkpWheelConstraintData>(class hkpConstraintData const *)
-//{
-//    mangled_ppc("??$copyConstraintAtoms@VhkpWheelConstraintData@@@@YAPAVhkpWheelConstraintData@@PBVhkpConstraintData@@@Z");
-//};
-
-//class hkpPointToPlaneConstraintData * copyConstraintAtoms<class hkpPointToPlaneConstraintData>(class hkpConstraintData const *)
-//{
-//    mangled_ppc("??$copyConstraintAtoms@VhkpPointToPlaneConstraintData@@@@YAPAVhkpPointToPlaneConstraintData@@PBVhkpConstraintData@@@Z");
-//};
-
-//class hkpPulleyConstraintData * copyConstraintAtoms<class hkpPulleyConstraintData>(class hkpConstraintData const *)
-//{
-//    mangled_ppc("??$copyConstraintAtoms@VhkpPulleyConstraintData@@@@YAPAVhkpPulleyConstraintData@@PBVhkpConstraintData@@@Z");
-//};
-
-//class hkpHingeLimitsData * copyConstraintAtoms<class hkpHingeLimitsData>(class hkpConstraintData const *)
-//{
-//    mangled_ppc("??$copyConstraintAtoms@VhkpHingeLimitsData@@@@YAPAVhkpHingeLimitsData@@PBVhkpConstraintData@@@Z");
-//};
-
-//class hkpRagdollLimitsData * copyConstraintAtoms<class hkpRagdollLimitsData>(class hkpConstraintData const *)
-//{
-//    mangled_ppc("??$copyConstraintAtoms@VhkpRagdollLimitsData@@@@YAPAVhkpRagdollLimitsData@@PBVhkpConstraintData@@@Z");
-//};
-
-//public: struct hkpPrismaticConstraintData::Atoms & hkpPrismaticConstraintData::Atoms::operator=(struct hkpPrismaticConstraintData::Atoms const &)
-//{
-//    mangled_ppc("??4Atoms@hkpPrismaticConstraintData@@QAAAAU01@ABU01@@Z");
-//};
-
-//public: class hkpConstraintData const * hkpBreakableConstraintData::getWrappedConstraintData(void) const
-//{
-//    mangled_ppc("?getWrappedConstraintData@hkpBreakableConstraintData@@QBAPBVhkpConstraintData@@XZ");
-//};
-

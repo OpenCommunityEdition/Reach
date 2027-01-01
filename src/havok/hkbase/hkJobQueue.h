@@ -4,6 +4,8 @@
 
 /* ---------- headers */
 
+#include "havok/hkbase/hkBaseTypes.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -14,12 +16,22 @@ enum hkJobType
     HK_JOB_TYPE_ALL = 11
 };
 
+enum hkJobSpuType
+{
+    HK_JOB_SPU_TYPE_INVALID,
+    HK_JOB_SPU_TYPE_ENABLED,
+    HK_JOB_SPU_TYPE_DISABLED
+};
+
 struct hkJob
 {
+    hkJob(hkJobType type, unsigned char subType, unsigned short size, hkJobSpuType spuType = HK_JOB_SPU_TYPE_DISABLED);
+
     unsigned char m_jobSubType;
-    unsigned char m_jobType;
+    hkEnum<hkJobType, unsigned char> m_jobType;
+    hkEnum<hkJobSpuType, unsigned char> m_jobSpuType;
     unsigned short m_size;
-    unsigned int m_spuType;
+    short m_threadAffinity;
 };
 
 class hkJobQueue
@@ -33,14 +45,22 @@ public:
     };
 
     enum JobStatus;
+    enum JobPriority
+    {
+        PRIORITY_HIGH = 0,
+        PRIORITY_LOW = 1,
+        JOB_PRIORITY_HIGH = 0,
+        JOB_PRIORITY_LOW = 1
+    };
     enum WaitStatus
     {
         WAIT_FOR_NEXT_JOB,
         DO_NOT_WAIT_FOR_NEXT_JOB
     };
 
-    JobStatus finishJobAndGetNextJob(const JobQueueEntry * oldJob, JobQueueEntry & nextJob, WaitStatus wait);
     JobStatus processAllJobs();
+    void addJob(hkJob & job, JobPriority priority);
+    JobStatus finishJobAndGetNextJob(const JobQueueEntry * oldJob, JobQueueEntry & nextJob, WaitStatus wait);
     enum JobPopFuncResult { POP_QUEUE_ENTRY, DO_NOT_POP_QUEUE_ENTRY };
     enum JobCreationStatus { JOB_CREATED, NO_JOB_CREATED };
 
@@ -69,4 +89,3 @@ public:
 /* ---------- public code */
 
 #endif // __HKJOBQUEUE_H__
-

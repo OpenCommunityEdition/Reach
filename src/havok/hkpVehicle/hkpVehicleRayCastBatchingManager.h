@@ -6,9 +6,21 @@
 
 #include "havok/hkpVehicle/hkpVehicleCastBatchingManager.h"
 
+struct hkpShapeRayCastCommand;
+struct hkpWorldRayCastOutput;
+struct hkpCollisionQueryJobHeader;
+
 class hkpVehicleRayCastBatchingManager : public hkpVehicleCastBatchingManager
 {
 public:
+    struct RaycastBatch
+    {
+        hkpShapeRayCastCommand * m_commands;
+        hkpWorldRayCastOutput * m_results;
+        hkUint8 * m_numCommandsPerVehicle;
+        hkpCollisionQueryJobHeader * m_headers;
+    };
+
     static hkClass const & staticClass();
     static void * operator new(unsigned int, void * storage)
     {
@@ -30,6 +42,8 @@ public:
     virtual int buildAndAddCastJobs(hkpWorld const * world, int numJobs, int filterSize,
         hkJobQueue * jobQueue, hkSemaphore * semaphore, void * buffer);
     virtual void stepVehiclesUsingCastResults(hkStepInfo const & stepInfo, int numJobs, void * buffer);
+
+    void getRaycastBatchFromBuffer(void * buffer, int numJobs, RaycastBatch & batch);
 };
 
 /* ---------- constants */

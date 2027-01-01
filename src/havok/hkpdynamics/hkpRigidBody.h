@@ -29,6 +29,7 @@ public:
     void applyAngularImpulse(hkVector4 const & impulse);
     void setTransform(hkTransform const & transform);
     void approxTransformAt(float time, hkTransform & transform) const;
+    class hkpMotion * getStoredDynamicMotion();
     class hkpMotion * getRigidMotion() const;
     class hkVector4 const & getLinearVelocity() const;
     void applyPointImpulse(hkVector4 const & impulse, hkVector4 const & point);
@@ -61,6 +62,21 @@ hkpRigidBody * hkGetRigidBody(hkpCollidable const * collidable);
 /* ---------- globals */
 
 /* ---------- public code */
+
+
+inline void hkpRigidBody::applyPointImpulse(hkVector4 const & imp, hkVector4 const & p)
+{
+#pragma push_macro("__FILE_HAVOK__")
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/Dynamics/Entity/hkpRigidBody.inl"
+#line 166
+    HK_ASSERT2(0x69b4b47f, imp.isOk3(), "Impulse passed to hkpRigidBody::applyLinearImpulse is invalid.");
+#line 167
+    HK_ASSERT2(0x39557915, p.isOk3(), "Point passed to hkpRigidBody::applyPointImpulse is invalid.");
+#pragma pop_macro("__FILE_HAVOK__")
+    activate();
+    getRigidMotion()->applyPointImpulse(imp, p);
+}
 
 #endif // __HKPRIGIDBODY_H__
 

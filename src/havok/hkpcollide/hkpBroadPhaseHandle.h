@@ -22,6 +22,7 @@ public:
         return storage;
     }
 
+    hkpBroadPhaseHandle() : m_id(0) {}
     explicit hkpBroadPhaseHandle(hkFinishLoadedObjectFlag flag);
 
     unsigned int m_id;

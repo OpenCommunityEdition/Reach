@@ -54,6 +54,7 @@ public:
     static int const CONSTRAINT_TYPE_BALL_AND_SOCKET = 0;
     static int const CONSTRAINT_TYPE_HINGE = 1;
     static int const CONSTRAINT_TYPE_LIMITED_HINGE = 2;
+    static int const CONSTRAINT_TYPE_POINT_TO_PATH = 3;
     static int const CONSTRAINT_TYPE_PRISMATIC = 6;
     static int const CONSTRAINT_TYPE_RAGDOLL = 7;
     static int const CONSTRAINT_TYPE_STIFF_SPRING = 8;

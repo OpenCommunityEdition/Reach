@@ -56,5 +56,11 @@ extern hkTypeInfo const hkContactPointTypeInfo;
 
 /* ---------- public code */
 
+
+inline void hkContactPoint::setDistance(float distance)
+{
+    m_separatingNormal(3) = distance;
+}
+
 #endif // __HKCONTACTPOINTCLASS_H__
 

@@ -21,6 +21,7 @@ class hkpBroadPhaseBorder;
 class hkpCollisionCallbackUtil;
 class hkpAction;
 class hkpEntity;
+class hkpConstraintInstance;
 namespace hkWorldOperation { struct BaseOperation; }
 class hkpSimulation;
 class hkpSimulationIsland;
@@ -102,6 +103,9 @@ public:
     void removePhantom(hkpPhantom * phantom);
     hkpEntity * addEntity(hkpEntity * entity, hkpEntityActivation activation = HK_ENTITY_ACTIVATION_ACTIVATE);
     hkBool removeEntity(hkpEntity * entity);
+    hkBool removeConstraint(hkpConstraintInstance * constraint);
+    void markForRead() const;
+    void unmarkForRead() const;
     hkVector4 const & getGravity() const;
     void linearCast(class hkpCollidable const * collidable, struct hkpLinearCastInput const & input,
         class hkpCdPointCollector & collector, class hkpCdPointCollector * startCollector) const;

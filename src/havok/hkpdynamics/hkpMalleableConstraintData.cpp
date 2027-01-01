@@ -1,6 +1,7 @@
 /* ---------- headers */
 
-#include "havok\hkpdynamics\hkpMalleableConstraintData.h"
+#include "havok/hkpdynamics/hkpMalleableConstraintData.h"
+#include "havok/hkpconstraintsolver/hkp1dBilateralConstraintBuildJacobian.h"
 
 /* ---------- constants */
 
@@ -8,96 +9,82 @@
 
 /* ---------- prototypes */
 
+extern "C" void hkSolverBuildJacobianFromAtoms(hkpConstraintAtom const * atoms, int sizeOfAllAtoms, hkpConstraintQueryIn const & in, hkpConstraintQueryOut & out);
+
 /* ---------- globals */
 
 /* ---------- public code */
 
-/* ---------- private code */
+hkpMalleableConstraintData::hkpMalleableConstraintData(hkpConstraintData * constraintData)
+    : m_constraintData(constraintData),
+      m_strength(0.01f)
+{
+    m_constraintData->addReference();
+    m_atoms.m_bridgeAtom.init(this);
+}
 
-/* ---------- reverse engineering */
+hkpMalleableConstraintData::hkpMalleableConstraintData(hkFinishLoadedObjectFlag flag)
+    : hkpConstraintData(flag),
+      m_atoms(flag)
+{
+    if (flag.m_finishing)
+    {
+        m_atoms.m_bridgeAtom.init(this);
+    }
+}
 
-// const hkpMalleableConstraintData::`RTTI Complete Object Locator'; // "??_R4hkpMalleableConstraintData@@6B@"
-// hkpMalleableConstraintData::`RTTI Class Hierarchy Descriptor'; // "??_R3hkpMalleableConstraintData@@8"
-// hkpMalleableConstraintData::`RTTI Base Class Array'; // "??_R2hkpMalleableConstraintData@@8"
-// hkpMalleableConstraintData::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkpMalleableConstraintData@@8"
-// class hkpMalleableConstraintData::`RTTI Type Descriptor'; // "??_R0?AVhkpMalleableConstraintData@@@8"
+hkpMalleableConstraintData::~hkpMalleableConstraintData()
+{
+    m_constraintData->removeReference();
+}
 
-// public: hkpMalleableConstraintData::hkpMalleableConstraintData(class hkpConstraintData *);
-// public: hkpMalleableConstraintData::hkpMalleableConstraintData(class hkFinishLoadedObjectFlag);
-// public: virtual hkpMalleableConstraintData::~hkpMalleableConstraintData(void);
-// public: virtual void hkpMalleableConstraintData::getConstraintInfo(struct hkpConstraintData::ConstraintInfo &) const;
-// public: virtual void hkpMalleableConstraintData::getRuntimeInfo(class hkBool, struct hkpConstraintData::RuntimeInfo &) const;
-// public: virtual void hkpMalleableConstraintData::buildJacobian(class hkpConstraintQueryIn const &, class hkpConstraintQueryOut &);
-// public: void hkpMalleableConstraintData::setStrength(float);
-// public: float hkpMalleableConstraintData::getStrength(void) const;
-// public: virtual class hkBool hkpMalleableConstraintData::isValid(void) const;
-// public: virtual int hkpMalleableConstraintData::getType(void) const;
-// public: class hkpConstraintData * hkpMalleableConstraintData::getWrappedConstraintData(void);
-// public: class hkpConstraintData const * hkpMalleableConstraintData::getWrappedConstraintData(void) const;
-// merged_84661FE8;
+void hkpMalleableConstraintData::getConstraintInfo(hkpConstraintData::ConstraintInfo & info) const
+{
+    m_constraintData->getConstraintInfo(info);
+    info.m_atoms = m_atoms.getAtoms();
+    info.m_sizeOfAllAtoms = m_atoms.getSizeOfAllAtoms();
+}
 
-//public: hkpMalleableConstraintData::hkpMalleableConstraintData(class hkpConstraintData *)
-//{
-//    mangled_ppc("??0hkpMalleableConstraintData@@QAA@PAVhkpConstraintData@@@Z");
-//};
+void hkpMalleableConstraintData::getRuntimeInfo(hkBool wantRuntime, RuntimeInfo & info) const
+{
+    m_constraintData->getRuntimeInfo(wantRuntime, info);
+}
 
-//public: hkpMalleableConstraintData::hkpMalleableConstraintData(class hkFinishLoadedObjectFlag)
-//{
-//    mangled_ppc("??0hkpMalleableConstraintData@@QAA@VhkFinishLoadedObjectFlag@@@Z");
-//};
+void hkpMalleableConstraintData::buildJacobian(hkpConstraintQueryIn const & in, hkpConstraintQueryOut & out)
+{
+    hkpConstraintQueryIn inCopy = in;
+    inCopy.m_virtualMassFactor = inCopy.m_virtualMassFactor * m_strength;
+    ConstraintInfo info;
+    m_constraintData->getConstraintInfo(info);
+    hkSolverBuildJacobianFromAtoms(info.m_atoms, info.m_sizeOfAllAtoms, inCopy, out);
+}
 
-//public: virtual hkpMalleableConstraintData::~hkpMalleableConstraintData(void)
-//{
-//    mangled_ppc("??1hkpMalleableConstraintData@@UAA@XZ");
-//};
+void hkpMalleableConstraintData::setStrength(float strength)
+{
+    m_strength = strength;
+}
 
-//public: virtual void hkpMalleableConstraintData::getConstraintInfo(struct hkpConstraintData::ConstraintInfo &) const
-//{
-//    mangled_ppc("?getConstraintInfo@hkpMalleableConstraintData@@UBAXAAUConstraintInfo@hkpConstraintData@@@Z");
-//};
+float hkpMalleableConstraintData::getStrength() const
+{
+    return m_strength;
+}
 
-//public: virtual void hkpMalleableConstraintData::getRuntimeInfo(class hkBool, struct hkpConstraintData::RuntimeInfo &) const
-//{
-//    mangled_ppc("?getRuntimeInfo@hkpMalleableConstraintData@@UBAXVhkBool@@AAURuntimeInfo@hkpConstraintData@@@Z");
-//};
+hkBool hkpMalleableConstraintData::isValid() const
+{
+    return m_constraintData->isValid();
+}
 
-//public: virtual void hkpMalleableConstraintData::buildJacobian(class hkpConstraintQueryIn const &, class hkpConstraintQueryOut &)
-//{
-//    mangled_ppc("?buildJacobian@hkpMalleableConstraintData@@UAAXABVhkpConstraintQueryIn@@AAVhkpConstraintQueryOut@@@Z");
-//};
+int hkpMalleableConstraintData::getType() const
+{
+    return CONSTRAINT_TYPE_MALLEABLE;
+}
 
-//public: void hkpMalleableConstraintData::setStrength(float)
-//{
-//    mangled_ppc("?setStrength@hkpMalleableConstraintData@@QAAXM@Z");
-//};
+hkpConstraintData * hkpMalleableConstraintData::getWrappedConstraintData()
+{
+    return m_constraintData;
+}
 
-//public: float hkpMalleableConstraintData::getStrength(void) const
-//{
-//    mangled_ppc("?getStrength@hkpMalleableConstraintData@@QBAMXZ");
-//};
-
-//public: virtual class hkBool hkpMalleableConstraintData::isValid(void) const
-//{
-//    mangled_ppc("?isValid@hkpMalleableConstraintData@@UBA?AVhkBool@@XZ");
-//};
-
-//public: virtual int hkpMalleableConstraintData::getType(void) const
-//{
-//    mangled_ppc("?getType@hkpMalleableConstraintData@@UBAHXZ");
-//};
-
-//public: class hkpConstraintData * hkpMalleableConstraintData::getWrappedConstraintData(void)
-//{
-//    mangled_ppc("?getWrappedConstraintData@hkpMalleableConstraintData@@QAAPAVhkpConstraintData@@XZ");
-//};
-
-//public: class hkpConstraintData const * hkpMalleableConstraintData::getWrappedConstraintData(void) const
-//{
-//    mangled_ppc("?getWrappedConstraintData@hkpMalleableConstraintData@@QBAPBVhkpConstraintData@@XZ");
-//};
-
-//merged_84661FE8
-//{
-//    mangled_ppc("merged_84661FE8");
-//};
-
+hkpConstraintData const * hkpMalleableConstraintData::getWrappedConstraintData() const
+{
+    return m_constraintData;
+}

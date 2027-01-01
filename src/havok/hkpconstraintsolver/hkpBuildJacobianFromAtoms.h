@@ -8,7 +8,17 @@
 
 /* ---------- definitions */
 
+struct hkpConstraintAtom;
+class hkpConstraintQueryIn;
+class hkpConstraintQueryOut;
+
 /* ---------- prototypes */
+
+extern "C" void hkSolverBuildJacobianFromAtoms(
+    hkpConstraintAtom const * atoms,
+    int sizeOfAllAtoms,
+    hkpConstraintQueryIn const & in,
+    hkpConstraintQueryOut & out);
 
 /* ---------- globals */
 

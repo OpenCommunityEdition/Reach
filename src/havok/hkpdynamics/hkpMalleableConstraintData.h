@@ -14,6 +14,11 @@
 class hkpMalleableConstraintData : public hkpConstraintData
 {
 public:
+    explicit hkpMalleableConstraintData(hkpConstraintData * constraintData);
+
+    void setStrength(float strength);
+    float getStrength() const;
+
     hkpConstraintData * getWrappedConstraintData();
     hkpConstraintData const * getWrappedConstraintData() const;
 

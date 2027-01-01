@@ -24,10 +24,20 @@ class hkpEntity;
 class hkpWorld;
 class hkpConstraintInstance;
 struct hkpConstraintAtom;
+class hkpConstraintTrackerData;
 
 // The solver keeps its callback requests alongside the atom stream.
 struct hkConstraintInternal
 {
+    enum CallbackRequest
+    {
+        CALLBACK_REQUEST_NONE = 0,
+        CALLBACK_REQUEST_NEW_CONTACT_POINT = 1,
+        CALLBACK_REQUEST_SETUP_PPU_ONLY = 2,
+        CALLBACK_REQUEST_SETUP_CALLBACK = 4,
+        CALLBACK_REQUEST_CONTACT_POINT_CALLBACK = 8
+    };
+
     hkpConstraintInstance * m_constraint;
     hkpEntity * m_entities[2];
     hkpConstraintAtom const * m_atoms;
@@ -151,14 +161,46 @@ public:
 
 struct hkpConstraintBrokenEvent
 {
+    hkpConstraintBrokenEvent(
+        hkpWorld * world,
+        hkpConstraintInstance * constraintInstance,
+        hkClass const * eventSource,
+        hkpConstraintTrackerData * eventSourceDetails)
+        : m_world(world),
+          m_constraintInstance(constraintInstance),
+          m_eventSource(eventSource),
+          m_eventSourceDetails(eventSourceDetails),
+          m_actualImpulse(0.0f),
+          m_impulseLimit(0.0f)
+    {
+    }
+
     hkpWorld * m_world;
     hkpConstraintInstance * m_constraintInstance;
+    hkClass const * m_eventSource;
+    hkpConstraintTrackerData * m_eventSourceDetails;
+    float m_actualImpulse;
+    float m_impulseLimit;
 };
 
 struct hkpConstraintRepairedEvent
 {
+    hkpConstraintRepairedEvent(
+        hkpWorld * world,
+        hkpConstraintInstance * constraintInstance,
+        hkClass const * eventSource,
+        hkpConstraintTrackerData * eventSourceDetails)
+        : m_world(world),
+          m_constraintInstance(constraintInstance),
+          m_eventSource(eventSource),
+          m_eventSourceDetails(eventSourceDetails)
+    {
+    }
+
     hkpWorld * m_world;
     hkpConstraintInstance * m_constraintInstance;
+    hkClass const * m_eventSource;
+    hkpConstraintTrackerData * m_eventSourceDetails;
 };
 
 class hkpConstraintListener

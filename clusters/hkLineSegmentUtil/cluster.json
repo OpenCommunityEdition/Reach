@@ -1,0 +1,33 @@
+{
+  "cluster": "hkLineSegmentUtil",
+  "description": "havok/hkbase/hkLineSegmentUtil.cpp (3 functions, 1744 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkLineSegmentUtil.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkLineSegmentUtil.h"
+  ],
+  "functions": [
+    {
+      "name": "?closestLineSegLineSeg@hkLineSegmentUtil@@SAHABVhkVector4@@000AAUClosestLineSegLineSegResult@1@@Z",
+      "symbol": "?closestLineSegLineSeg@hkLineSegmentUtil@@SAHABVhkVector4@@000AAUClosestLineSegLineSegResult@1@@Z",
+      "rva": "0x84c8a2d8",
+      "size_bytes": 860,
+      "tu_file": "src/havok/hkbase/hkLineSegmentUtil.cpp"
+    },
+    {
+      "name": "?closestPointLineSeg@hkLineSegmentUtil@@SAHABVhkVector4@@00AAUClosestPointLineSegResult@1@@Z",
+      "symbol": "?closestPointLineSeg@hkLineSegmentUtil@@SAHABVhkVector4@@00AAUClosestPointLineSegResult@1@@Z",
+      "rva": "0x84c8a638",
+      "size_bytes": 276,
+      "tu_file": "src/havok/hkbase/hkLineSegmentUtil.cpp"
+    },
+    {
+      "name": "?closestPointInfLineInfLine@hkLineSegmentUtil@@SA?AW4hkResult@@ABVhkVector4@@000AAUClosestPointInfLineInfLineResult@1@@Z",
+      "symbol": "?closestPointInfLineInfLine@hkLineSegmentUtil@@SA?AW4hkResult@@ABVhkVector4@@000AAUClosestPointInfLineInfLineResult@1@@Z",
+      "rva": "0x84c8a750",
+      "size_bytes": 608,
+      "tu_file": "src/havok/hkbase/hkLineSegmentUtil.cpp"
+    }
+  ]
+}

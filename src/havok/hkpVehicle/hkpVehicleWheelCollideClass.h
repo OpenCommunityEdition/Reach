@@ -40,6 +40,7 @@ public:
     virtual void removeFromWorld() = 0;
     virtual void setCollisionFilterInfo(unsigned int filterInfo) = 0;
     virtual void wheelCollideCallback(hkpVehicleInstance const * vehicle, hkUint8 wheel, CollisionDetectionWheelOutput & output);
+    WheelCollideType getType() const { return m_type; }
 
     hkBool m_alreadyUsed;
     hkEnum<WheelCollideType, hkUint8> m_type;

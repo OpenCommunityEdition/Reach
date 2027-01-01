@@ -164,5 +164,22 @@ public:
 
 /* ---------- public code */
 
+
+inline hkpCollidable::hkpCollidable(hkpShape const * shape, hkTransform const * transform, int type)
+    : hkpCdBody(shape, transform)
+    , m_ownerOffset(0)
+    , m_broadPhaseHandle(type)
+    , m_allowedPenetrationDepth(-1.0f)
+{
+    m_broadPhaseHandle.setOwner(this);
+    m_forceCollideOntoPpu = 0;
+    m_shapeSizeOnSpu = 0;
+    checkPerformance();
+}
+
+inline hkpCollidable::~hkpCollidable()
+{
+}
+
 #endif // __HKPCOLLIDABLE_H__
 

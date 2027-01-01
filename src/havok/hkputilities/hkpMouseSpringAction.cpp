@@ -1,193 +1,193 @@
-/* ---------- headers */
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
 
-#include "havok\hkputilities\hkpMouseSpringAction.h"
+#include "havok/hkputilities/hkpMouseSpringAction.h"
+#include "havok/hkbase/hkArrayInline.h"
+#include "havok/hkbase/hkError.h"
+#include "havok/hkbase/hkMath.h"
+#include "havok/hkbase/hkMatrix3.h"
+#include "havok/hkbase/hkRotation.h"
+#include "havok/hkbase/hkTransform.h"
+#include "havok/hkpcollide/hkpClosestCdPointCollector.h"
+#include "havok/hkpcollide/hkpCollidable.h"
+#include "havok/hkpcollide/hkpCollisionDispatcher.h"
+#include "havok/hkpcollide/hkpSphereShapeClass.h"
+#include "havok/hkpdynamics/hkpMotion.h"
+#include "havok/hkpdynamics/hkpRigidBody.h"
+#include "havok/hkpdynamics/hkpWorld.h"
 
-/* ---------- constants */
+char hkpMouseSpringAction::s_name[] = "hkpMouseSpringAction";
 
-/* ---------- definitions */
+hkpMouseSpringAction::hkpMouseSpringAction(hkpRigidBody * rigidBody)
+    : hkpUnaryAction(rigidBody, 0)
+    , m_springDamping(0.5f)
+    , m_springElasticity(0.3f)
+    , m_maxRelativeForce(250.0f)
+    , m_objectDamping(0.95f)
+{
+    m_positionInRbLocal.setZero4();
+    m_mousePositionInWorld.setZero4();
+    m_shapeKey = 0xffffffff;
+    m_name = s_name;
+}
 
-/* ---------- prototypes */
+hkpMouseSpringAction::hkpMouseSpringAction(hkVector4 const & localPosition, hkVector4 const & mousePosition,
+    float springDamping, float springElasticity, float objectDamping, hkpRigidBody * body,
+    hkArray<ApplyCallback> const * callbacks)
+    : hkpUnaryAction(body, 0)
+    , m_positionInRbLocal(localPosition)
+    , m_mousePositionInWorld(mousePosition)
+    , m_springDamping(springDamping)
+    , m_springElasticity(springElasticity)
+    , m_objectDamping(objectDamping)
+{
+    m_maxRelativeForce = 250.0f;
+    if (callbacks)
+    {
+        m_applyCallbacks = *callbacks;
+    }
 
-/* ---------- globals */
+    hkpWorld * world = body->getWorld();
+    m_shapeKey = 0xffffffff;
+    if (world)
+    {
+        hkpSphereShape probeSphere(1.0f);
+        hkTransform t(static_cast<hkRotation const &>(hkMatrix3::getIdentity()), mousePosition);
+        hkpCollidable sphereCollidable(&probeSphere, &t, 0);
+        hkpShapeType typeA = probeSphere.getType();
+        hkpShapeType typeB = body->getCollidable()->getShape()->getType();
+        hkpCollisionDispatcher::GetClosestPointsFunc getClosestPointsFunc =
+            world->m_collisionDispatcher->getGetClosestPointsFunc(typeA, typeB);
+        hkpCollisionInput input(*world->m_collisionInput);
+        hkpClosestCdPointCollector collector;
+        getClosestPointsFunc(sphereCollidable, *body->getCollidable(), input, collector);
+        if (collector.hasHit())
+        {
+            m_shapeKey = collector.getHit().m_shapeKeyB;
+        }
+    }
 
-/* ---------- public code */
+    m_name = s_name;
+}
 
-/* ---------- private code */
+void hkpMouseSpringAction::setMousePosition(hkVector4 const & position)
+{
+    if (!position.equals3(m_mousePositionInWorld, 0.001f))
+    {
+        hkpRigidBody * rb = getRigidBody();
+        if (rb && rb->isAddedToWorld())
+        {
+            rb->activate();
+        }
+    }
+    m_mousePositionInWorld = position;
+}
 
-/* ---------- reverse engineering */
+void hkpMouseSpringAction::setMaxRelativeForce(float maxForce)
+{
+    m_maxRelativeForce = maxForce;
+}
 
-// const hkpClosestCdPointCollector::`RTTI Complete Object Locator'; // "??_R4hkpClosestCdPointCollector@@6B@"
-// hkpClosestCdPointCollector::`RTTI Class Hierarchy Descriptor'; // "??_R3hkpClosestCdPointCollector@@8"
-// hkpClosestCdPointCollector::`RTTI Base Class Array'; // "??_R2hkpClosestCdPointCollector@@8"
-// hkpClosestCdPointCollector::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkpClosestCdPointCollector@@8"
-// hkpCdPointCollector::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkpCdPointCollector@@8"
-// hkpCdPointCollector::`RTTI Class Hierarchy Descriptor'; // "??_R3hkpCdPointCollector@@8"
-// hkpCdPointCollector::`RTTI Base Class Array'; // "??_R2hkpCdPointCollector@@8"
-// const hkpCdPointCollector::`RTTI Complete Object Locator'; // "??_R4hkpCdPointCollector@@6B@"
-// public: static char *hkpMouseSpringAction::s_name; // "?s_name@hkpMouseSpringAction@@2PADA"
-// class hkpClosestCdPointCollector::`RTTI Type Descriptor'; // "??_R0?AVhkpClosestCdPointCollector@@@8"
-// class hkpCdPointCollector::`RTTI Type Descriptor'; // "??_R0?AVhkpCdPointCollector@@@8"
+void hkpMouseSpringAction::applyAction(hkStepInfo const & step)
+{
+    hkpRigidBody * rbPtr = getRigidBody();
+    hkVector4 const * pMouse = &m_mousePositionInWorld;
+    hkVector4 posInWorld;
+    posInWorld.setTransformedPos(rbPtr->getTransform(), m_positionInRbLocal);
+    hkVector4 springDiff;
+    springDiff.setSub4(posInWorld, *pMouse);
 
-// public: hkpMouseSpringAction::hkpMouseSpringAction(class hkpRigidBody *);
-// public: hkpMouseSpringAction::hkpMouseSpringAction(class hkVector4const &, class hkVector4const &, float, float, float, class hkpRigidBody *, class hkArray<void (*)(class hkpMouseSpringAction *, class hkStepInfo const &, class hkVector4const &), struct hkContainerHeapAllocator> const *);
-// public: void hkpMouseSpringAction::setMousePosition(class hkVector4const &);
-// public: void hkpMouseSpringAction::setMaxRelativeForce(float);
-// public: virtual void hkpMouseSpringAction::applyAction(class hkStepInfo const &);
-// public: virtual void hkpMouseSpringAction::entityRemovedCallback(class hkpEntity *);
-// public: virtual class hkpAction * hkpMouseSpringAction::clone(class hkArray<class hkpEntity *, struct hkContainerHeapAllocator> const &, class hkArray<class hkpPhantom *, struct hkContainerHeapAllocator> const &) const;
-// public: hkpCollidable::hkpCollidable(class hkpShape const *, class hkTransform const *, int);
-// public: hkpCdBody::hkpCdBody(class hkpShape const *, class hkTransform const *);
-// public: void hkpTypedBroadPhaseHandle::setOwner(void *);
-// public: hkpTypedBroadPhaseHandle::hkpTypedBroadPhaseHandle(int);
-// public: hkpBroadPhaseHandle::hkpBroadPhaseHandle(void);
-// public: hkpCollidable::~hkpCollidable(void);
-// public: hkpClosestCdPointCollector::hkpClosestCdPointCollector(void);
-// public: virtual void hkpClosestCdPointCollector::reset(void);
-// public: void hkContactPoint::setDistance(float);
-// merged_83F356B0;
-// public: static void hkpClosestCdPointCollector::operator delete(void *);
-// public: virtual hkpClosestCdPointCollector::~hkpClosestCdPointCollector(void);
-// public: class hkBool hkpClosestCdPointCollector::hasHit(void) const;
-// public: struct hkpRootCdPoint const & hkpClosestCdPointCollector::getHit(void) const;
-// public: void hkpRigidBody::applyPointImpulse(class hkVector4const &, class hkVector4const &);
-// public: void (*& hkArrayBase<void (*)(class hkpMouseSpringAction *, class hkStepInfo const &, class hkVector4const &)>::operator[](int))(class hkpMouseSpringAction *, class hkStepInfo const &, class hkVector4const &);
-// public: int hkArrayBase<void (*)(class hkpMouseSpringAction *, class hkStepInfo const &, class hkVector4const &)>::getSize(void) const;
-// public: class hkArray<void (*)(class hkpMouseSpringAction *, class hkStepInfo const &, class hkVector4const &), struct hkContainerHeapAllocator> & hkArray<void (*)(class hkpMouseSpringAction *, class hkStepInfo const &, class hkVector4const &), struct hkContainerHeapAllocator>::operator=(class hkArray<void (*)(class hkpMouseSpringAction *, class hkStepInfo const &, class hkVector4const &), struct hkContainerHeapAllocator> const &);
-// protected: class hkArrayBase<void (*)(class hkpMouseSpringAction *, class hkStepInfo const &, class hkVector4const &)> & hkArrayBase<void (*)(class hkpMouseSpringAction *, class hkStepInfo const &, class hkVector4const &)>::copyFromArray(class hkMemoryAllocator &, class hkArrayBase<void (*)(class hkpMouseSpringAction *, class hkStepInfo const &, class hkVector4const &)> const &, struct hkTraitBool<1>);
-// ?copy@?$hkArrayBase@P6AXPAVhkpMouseSpringAction@@ABVhkStepInfo@@ABVhkVector4@@@Z@@SAXPAP6AXPAVhkpMouseSpringAction@@ABVhkStepInfo@@ABVhkVector4@@@ZPBQ6AX012@ZH@Z;
+    hkpMotion * storedMotion = rbPtr->getStoredDynamicMotion() ? rbPtr->getStoredDynamicMotion() : rbPtr->getMotion();
+    hkMatrix3 K;
+    float oneOverMass = storedMotion->getMassInv();
+    hkVector4 r;
+    r.setSub4(posInWorld, rbPtr->getCenterOfMassInWorld());
+    hkMatrix3 skewSymMat;
+    skewSymMat.setCrossSkewSymmetric(r);
+    hkMatrix3 inertiaInv;
+    storedMotion->getInertiaInvWorld(inertiaInv);
+    K.setDiagonal(oneOverMass, oneOverMass, oneOverMass);
+    hkMatrix3 tmp1;
+    tmp1.setMul(skewSymMat, inertiaInv);
+    hkMatrix3 mat2;
+    mat2.setMul(tmp1, skewSymMat);
+    K.sub(mat2);
+    hkResult invertResult = K.invert(1e-7f);
+    if (invertResult != HK_SUCCESS)
+    {
+        return;
+    }
 
-//public: hkpMouseSpringAction::hkpMouseSpringAction(class hkpRigidBody *)
-//{
-//    mangled_ppc("??0hkpMouseSpringAction@@QAA@PAVhkpRigidBody@@@Z");
-//};
+    hkVector4 linearVelocity;
+    hkVector4 angV;
+    linearVelocity = rbPtr->getLinearVelocity();
+    linearVelocity.mul4(m_objectDamping);
+    rbPtr->setLinearVelocity(linearVelocity);
+    angV = rbPtr->getAngularVelocity();
+    angV.mul4(m_objectDamping);
+    rbPtr->setAngularVelocity(angV);
 
-//public: hkpMouseSpringAction::hkpMouseSpringAction(class hkVector4const &, class hkVector4const &, float, float, float, class hkpRigidBody *, class hkArray<void (*)(class hkpMouseSpringAction *, class hkStepInfo const &, class hkVector4const &), struct hkContainerHeapAllocator> const *)
-//{
-//    mangled_ppc("??0hkpMouseSpringAction@@QAA@ABVhkVector4@@0MMMPAVhkpRigidBody@@PBV?$hkArray@P6AXPAVhkpMouseSpringAction@@ABVhkStepInfo@@ABVhkVector4@@@ZUhkContainerHeapAllocator@@@@@Z");
-//};
+    hkVector4 totalVel;
+    hkVector4 rbPointVel;
+    rbPtr->getPointVelocity(posInWorld, rbPointVel);
+    totalVel.setMul4(m_springElasticity * step.m_invDeltaTime, springDiff);
+    totalVel.addMul4(m_springDamping, rbPointVel);
 
-//public: void hkpMouseSpringAction::setMousePosition(class hkVector4const &)
-//{
-//    mangled_ppc("?setMousePosition@hkpMouseSpringAction@@QAAXABVhkVector4@@@Z");
-//};
+    hkVector4 J;
+    J.setMul3(K, totalVel);
+    J.setNeg4(J);
 
-//public: void hkpMouseSpringAction::setMaxRelativeForce(float)
-//{
-//    mangled_ppc("?setMaxRelativeForce@hkpMouseSpringAction@@QAAXM@Z");
-//};
+    float len2 = J.lengthSquared3();
+    float impulseLimit;
+    float entityMass = storedMotion->getMass();
+    impulseLimit = entityMass * step.m_deltaTime * m_maxRelativeForce;
+    if (len2 > impulseLimit * impulseLimit)
+    {
+        float scale = impulseLimit * hkMath::sqrtInverse(len2);
+        J.mul4(scale);
+    }
 
-//public: virtual void hkpMouseSpringAction::applyAction(class hkStepInfo const &)
-//{
-//    mangled_ppc("?applyAction@hkpMouseSpringAction@@UAAXABVhkStepInfo@@@Z");
-//};
+    rbPtr->applyPointImpulse(J, posInWorld);
 
-//public: virtual void hkpMouseSpringAction::entityRemovedCallback(class hkpEntity *)
-//{
-//    mangled_ppc("?entityRemovedCallback@hkpMouseSpringAction@@UAAXPAVhkpEntity@@@Z");
-//};
+    for (int i = 0; i < m_applyCallbacks.getSize(); ++i)
+    {
+        m_applyCallbacks[i](this, step, J);
+    }
+}
 
-//public: virtual class hkpAction * hkpMouseSpringAction::clone(class hkArray<class hkpEntity *, struct hkContainerHeapAllocator> const &, class hkArray<class hkpPhantom *, struct hkContainerHeapAllocator> const &) const
-//{
-//    mangled_ppc("?clone@hkpMouseSpringAction@@UBAPAVhkpAction@@ABV?$hkArray@PAVhkpEntity@@UhkContainerHeapAllocator@@@@ABV?$hkArray@PAVhkpPhantom@@UhkContainerHeapAllocator@@@@@Z");
-//};
+void hkpMouseSpringAction::entityRemovedCallback(hkpEntity * entity)
+{
+    hkpUnaryAction::entityRemovedCallback(entity);
+    m_entity = HK_NULL;
+}
 
-//public: hkpCollidable::hkpCollidable(class hkpShape const *, class hkTransform const *, int)
-//{
-//    mangled_ppc("??0hkpCollidable@@QAA@PBVhkpShape@@PBVhkTransform@@H@Z");
-//};
+hkpAction * hkpMouseSpringAction::clone(hkArray<hkpEntity *> const & newEntities, hkArray<hkpPhantom *> const & newPhantoms) const
+{
+#pragma push_macro("__FILE_HAVOK__")
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ ".\\Actions\\MouseSpring\\hkpMouseSpringAction.cpp"
+#line 214
+    HK_ASSERT2(0xf578efca, newEntities.getSize() == 1, "Wrong clone parameters given to a mousespring action (needs 1 body).");
+    if (newEntities.getSize() != 1)
+    {
+        return HK_NULL;
+    }
+#line 218
+    HK_ASSERT2(0x5b74e112, newPhantoms.getSize() == 0, "Wrong clone parameters given to a mousespring action (needs 0 phantoms).");
+    if (newPhantoms.getSize() != 0)
+    {
+        return HK_NULL;
+    }
+#pragma pop_macro("__FILE_HAVOK__")
 
-//public: hkpCdBody::hkpCdBody(class hkpShape const *, class hkTransform const *)
-//{
-//    mangled_ppc("??0hkpCdBody@@QAA@PBVhkpShape@@PBVhkTransform@@@Z");
-//};
-
-//public: void hkpTypedBroadPhaseHandle::setOwner(void *)
-//{
-//    mangled_ppc("?setOwner@hkpTypedBroadPhaseHandle@@QAAXPAX@Z");
-//};
-
-//public: hkpTypedBroadPhaseHandle::hkpTypedBroadPhaseHandle(int)
-//{
-//    mangled_ppc("??0hkpTypedBroadPhaseHandle@@QAA@H@Z");
-//};
-
-//public: hkpBroadPhaseHandle::hkpBroadPhaseHandle(void)
-//{
-//    mangled_ppc("??0hkpBroadPhaseHandle@@QAA@XZ");
-//};
-
-//public: hkpCollidable::~hkpCollidable(void)
-//{
-//    mangled_ppc("??1hkpCollidable@@QAA@XZ");
-//};
-
-//public: hkpClosestCdPointCollector::hkpClosestCdPointCollector(void)
-//{
-//    mangled_ppc("??0hkpClosestCdPointCollector@@QAA@XZ");
-//};
-
-//public: virtual void hkpClosestCdPointCollector::reset(void)
-//{
-//    mangled_ppc("?reset@hkpClosestCdPointCollector@@UAAXXZ");
-//};
-
-//public: void hkContactPoint::setDistance(float)
-//{
-//    mangled_ppc("?setDistance@hkContactPoint@@QAAXM@Z");
-//};
-
-//merged_83F356B0
-//{
-//    mangled_ppc("merged_83F356B0");
-//};
-
-//public: static void hkpClosestCdPointCollector::operator delete(void *)
-//{
-//    mangled_ppc("??3hkpClosestCdPointCollector@@SAXPAX@Z");
-//};
-
-//public: virtual hkpClosestCdPointCollector::~hkpClosestCdPointCollector(void)
-//{
-//    mangled_ppc("??1hkpClosestCdPointCollector@@UAA@XZ");
-//};
-
-//public: class hkBool hkpClosestCdPointCollector::hasHit(void) const
-//{
-//    mangled_ppc("?hasHit@hkpClosestCdPointCollector@@QBA?AVhkBool@@XZ");
-//};
-
-//public: struct hkpRootCdPoint const & hkpClosestCdPointCollector::getHit(void) const
-//{
-//    mangled_ppc("?getHit@hkpClosestCdPointCollector@@QBAABUhkpRootCdPoint@@XZ");
-//};
-
-//public: void hkpRigidBody::applyPointImpulse(class hkVector4const &, class hkVector4const &)
-//{
-//    mangled_ppc("?applyPointImpulse@hkpRigidBody@@QAAXABVhkVector4@@0@Z");
-//};
-
-//public: void (*& hkArrayBase<void (*)(class hkpMouseSpringAction *, class hkStepInfo const &, class hkVector4const &)>::operator[](int))(class hkpMouseSpringAction *, class hkStepInfo const &, class hkVector4const &)
-//{
-//    mangled_ppc("??A?$hkArrayBase@P6AXPAVhkpMouseSpringAction@@ABVhkStepInfo@@ABVhkVector4@@@Z@@QAAAAP6AXPAVhkpMouseSpringAction@@ABVhkStepInfo@@ABVhkVector4@@@ZH@Z");
-//};
-
-//public: int hkArrayBase<void (*)(class hkpMouseSpringAction *, class hkStepInfo const &, class hkVector4const &)>::getSize(void) const
-//{
-//    mangled_ppc("?getSize@?$hkArrayBase@P6AXPAVhkpMouseSpringAction@@ABVhkStepInfo@@ABVhkVector4@@@Z@@QBAHXZ");
-//};
-
-//public: class hkArray<void (*)(class hkpMouseSpringAction *, class hkStepInfo const &, class hkVector4const &), struct hkContainerHeapAllocator> & hkArray<void (*)(class hkpMouseSpringAction *, class hkStepInfo const &, class hkVector4const &), struct hkContainerHeapAllocator>::operator=(class hkArray<void (*)(class hkpMouseSpringAction *, class hkStepInfo const &, class hkVector4const &), struct hkContainerHeapAllocator> const &)
-//{
-//    mangled_ppc("??4?$hkArray@P6AXPAVhkpMouseSpringAction@@ABVhkStepInfo@@ABVhkVector4@@@ZUhkContainerHeapAllocator@@@@QAAAAV0@ABV0@@Z");
-//};
-
-//protected: class hkArrayBase<void (*)(class hkpMouseSpringAction *, class hkStepInfo const &, class hkVector4const &)> & hkArrayBase<void (*)(class hkpMouseSpringAction *, class hkStepInfo const &, class hkVector4const &)>::copyFromArray(class hkMemoryAllocator &, class hkArrayBase<void (*)(class hkpMouseSpringAction *, class hkStepInfo const &, class hkVector4const &)> const &, struct hkTraitBool<1>)
-//{
-//    mangled_ppc("?copyFromArray@?$hkArrayBase@P6AXPAVhkpMouseSpringAction@@ABVhkStepInfo@@ABVhkVector4@@@Z@@IAAAAV1@AAVhkMemoryAllocator@@ABV1@U?$hkTraitBool@$00@@@Z");
-//};
-
-//?copy@?$hkArrayBase@P6AXPAVhkpMouseSpringAction@@ABVhkStepInfo@@ABVhkVector4@@@Z@@SAXPAP6AXPAVhkpMouseSpringAction@@ABVhkStepInfo@@ABVhkVector4@@@ZPBQ6AX012@ZH@Z
-//{
-//    mangled_ppc("?copy@?$hkArrayBase@P6AXPAVhkpMouseSpringAction@@ABVhkStepInfo@@ABVhkVector4@@@Z@@SAXPAP6AXPAVhkpMouseSpringAction@@ABVhkStepInfo@@ABVhkVector4@@@ZPBQ6AX012@ZH@Z");
-//};
-
+    hkpMouseSpringAction * action = new hkpMouseSpringAction(static_cast<hkpRigidBody *>(newEntities[0]));
+    action->m_positionInRbLocal = m_positionInRbLocal;
+    action->m_mousePositionInWorld = m_mousePositionInWorld;
+    action->m_springDamping = m_springDamping;
+    action->m_springElasticity = m_springElasticity;
+    action->m_maxRelativeForce = m_maxRelativeForce;
+    action->m_objectDamping = m_objectDamping;
+    action->m_userData = m_userData;
+    action->m_shapeKey = m_shapeKey;
+    action->m_applyCallbacks = m_applyCallbacks;
+    return action;
+}

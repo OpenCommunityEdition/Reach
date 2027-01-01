@@ -1,0 +1,31 @@
+{
+  "cluster": "hkpIterativeLinearCastAgent",
+  "description": "havok/hkpcollide/hkpIterativeLinearCastAgent.cpp (3 functions, 4072 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpIterativeLinearCastAgent.cpp"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "?linearCast@hkpIterativeLinearCastAgent@@UAAXABVhkpCdBody@@0ABUhkpLinearCastCollisionInput@@AAVhkpCdPointCollector@@PAV4@@Z",
+      "symbol": "?linearCast@hkpIterativeLinearCastAgent@@UAAXABVhkpCdBody@@0ABUhkpLinearCastCollisionInput@@AAVhkpCdPointCollector@@PAV4@@Z",
+      "rva": "0x84008010",
+      "size_bytes": 1912,
+      "tu_file": "src/havok/hkpcollide/hkpIterativeLinearCastAgent.cpp"
+    },
+    {
+      "name": "?staticLinearCast@hkpIterativeLinearCastAgent@@SAXABVhkpCdBody@@0ABUhkpLinearCastCollisionInput@@AAVhkpCdPointCollector@@PAV4@@Z",
+      "symbol": "?staticLinearCast@hkpIterativeLinearCastAgent@@SAXABVhkpCdBody@@0ABUhkpLinearCastCollisionInput@@AAVhkpCdPointCollector@@PAV4@@Z",
+      "rva": "0x84008788",
+      "size_bytes": 2144,
+      "tu_file": "src/havok/hkpcollide/hkpIterativeLinearCastAgent.cpp"
+    },
+    {
+      "name": "?getHitContact@hkpSimpleClosestContactCollector@@QBAABVhkContactPoint@@XZ",
+      "symbol": "?getHitContact@hkpSimpleClosestContactCollector@@QBAABVhkContactPoint@@XZ",
+      "rva": "0x84008fe8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpcollide/hkpIterativeLinearCastAgent.cpp"
+    }
+  ]
+}

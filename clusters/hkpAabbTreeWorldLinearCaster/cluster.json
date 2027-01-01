@@ -1,0 +1,139 @@
+{
+  "cluster": "hkpAabbTreeWorldLinearCaster",
+  "description": "havok/hkpcollide/hkpAabbTreeWorldLinearCaster.cpp (18 functions, 2812 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpAabbTreeWorldLinearCaster.cpp"
+  ],
+  "headers": [
+    "src/havok/hkinternal/hkAabbTreeQueryUtils.h",
+    "src/havok/hkpcollide/hkpAabbTreeWorldLinearCaster.h"
+  ],
+  "functions": [
+    {
+      "name": "??0?$hkpAabbTreeWorldLinearCaster@UhkAabbTreeAabb@hkAabbTreeData@@@@QAA@XZ",
+      "symbol": "??0?$hkpAabbTreeWorldLinearCaster@UhkAabbTreeAabb@hkAabbTreeData@@@@QAA@XZ",
+      "rva": "0x84c9f9e0",
+      "size_bytes": 156,
+      "tu_file": "src/havok/hkpcollide/hkpAabbTreeWorldLinearCaster.cpp"
+    },
+    {
+      "name": "??1?$hkpAabbTreeWorldLinearCaster@UhkAabbTreeAabb@hkAabbTreeData@@@@UAA@XZ",
+      "symbol": "??1?$hkpAabbTreeWorldLinearCaster@UhkAabbTreeAabb@hkAabbTreeData@@@@UAA@XZ",
+      "rva": "0x84c9fa80",
+      "size_bytes": 140,
+      "tu_file": "src/havok/hkpcollide/hkpAabbTreeWorldLinearCaster.cpp"
+    },
+    {
+      "name": "merged_84C9FB10",
+      "symbol": "merged_84C9FB10",
+      "rva": "0x84c9fb10",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpcollide/hkpAabbTreeWorldLinearCaster.cpp"
+    },
+    {
+      "name": "?linearCast@?$hkpAabbTreeWorldLinearCaster@UhkAabbTreeAabb@hkAabbTreeData@@@@QAAXPBV?$hkAabbTree@UhkAabbTreeAabb@hkAabbTreeData@@G@@PBVhkpCollidable@@ABUhkpLinearCastInput@@PBVhkpCollidableCollidableFilter@@ABUhkpCollisionInput@@PAUhkpCollisionAgentConfig@@AAVhkpCdPointCollector@@PAV8@@Z",
+      "symbol": "?linearCast@?$hkpAabbTreeWorldLinearCaster@UhkAabbTreeAabb@hkAabbTreeData@@@@QAAXPBV?$hkAabbTree@UhkAabbTreeAabb@hkAabbTreeData@@G@@PBVhkpCollidable@@ABUhkpLinearCastInput@@PBVhkpCollidableCollidableFilter@@ABUhkpCollisionInput@@PAUhkpCollisionAgentConfig@@AAVhkpCdPointCollector@@PAV8@@Z",
+      "rva": "0x84c9fb58",
+      "size_bytes": 628,
+      "tu_file": "src/havok/hkpcollide/hkpAabbTreeWorldLinearCaster.cpp"
+    },
+    {
+      "name": "?addLeaf@?$hkpAabbTreeWorldLinearCaster@UhkAabbTreeAabb@hkAabbTreeData@@@@MAAMPBUNode@?$hkAabbTree@UhkAabbTreeAabb16@hkAabbTreeData@@I@@@Z",
+      "symbol": "?addLeaf@?$hkpAabbTreeWorldLinearCaster@UhkAabbTreeAabb@hkAabbTreeData@@@@MAAMPBUNode@?$hkAabbTree@UhkAabbTreeAabb16@hkAabbTreeData@@I@@@Z",
+      "rva": "0x84c9fdd0",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkpcollide/hkpAabbTreeWorldLinearCaster.cpp"
+    },
+    {
+      "name": "?addLeaf@?$hkpAabbTreeWorldLinearCaster@UhkAabbTreeAabb@hkAabbTreeData@@@@MAAMPBUNode@?$hkAabbTree@UhkAabbTreeAabb@hkAabbTreeData@@I@@@Z",
+      "symbol": "?addLeaf@?$hkpAabbTreeWorldLinearCaster@UhkAabbTreeAabb@hkAabbTreeData@@@@MAAMPBUNode@?$hkAabbTree@UhkAabbTreeAabb@hkAabbTreeData@@I@@@Z",
+      "rva": "0x84c9fe20",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkpcollide/hkpAabbTreeWorldLinearCaster.cpp"
+    },
+    {
+      "name": "?addLeaf@?$hkpAabbTreeWorldLinearCaster@UhkAabbTreeAabb@hkAabbTreeData@@@@MAAMPBUNode@?$hkAabbTree@UhkAabbTreeAabb16@hkAabbTreeData@@G@@@Z",
+      "symbol": "?addLeaf@?$hkpAabbTreeWorldLinearCaster@UhkAabbTreeAabb@hkAabbTreeData@@@@MAAMPBUNode@?$hkAabbTree@UhkAabbTreeAabb16@hkAabbTreeData@@G@@@Z",
+      "rva": "0x84c9fe70",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkpcollide/hkpAabbTreeWorldLinearCaster.cpp"
+    },
+    {
+      "name": "?addLeaf@?$hkpAabbTreeWorldLinearCaster@UhkAabbTreeAabb@hkAabbTreeData@@@@MAAMPBUNode@?$hkAabbTree@UhkAabbTreeAabb@hkAabbTreeData@@G@@@Z",
+      "symbol": "?addLeaf@?$hkpAabbTreeWorldLinearCaster@UhkAabbTreeAabb@hkAabbTreeData@@@@MAAMPBUNode@?$hkAabbTree@UhkAabbTreeAabb@hkAabbTreeData@@G@@@Z",
+      "rva": "0x84c9fec0",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpcollide/hkpAabbTreeWorldLinearCaster.cpp"
+    },
+    {
+      "name": "?testCollidable@?$hkpAabbTreeWorldLinearCaster@UhkAabbTreeAabb@hkAabbTreeData@@@@IAAXPBVhkpCollidable@@@Z",
+      "symbol": "?testCollidable@?$hkpAabbTreeWorldLinearCaster@UhkAabbTreeAabb@hkAabbTreeData@@@@IAAXPBVhkpCollidable@@@Z",
+      "rva": "0x84c9ff08",
+      "size_bytes": 264,
+      "tu_file": "src/havok/hkpcollide/hkpAabbTreeWorldLinearCaster.cpp"
+    },
+    {
+      "name": "?linearCast@?$hkpAabbTreeWorldLinearCaster@UhkAabbTreeAabb16@hkAabbTreeData@@@@QAAXPBV?$hkAabbTree@UhkAabbTreeAabb16@hkAabbTreeData@@G@@PBVhkpCollidable@@ABUhkpLinearCastInput@@PBVhkpCollidableCollidableFilter@@ABUhkpCollisionInput@@PAUhkpCollisionAgentConfig@@AAVhkpCdPointCollector@@PAV8@@Z",
+      "symbol": "?linearCast@?$hkpAabbTreeWorldLinearCaster@UhkAabbTreeAabb16@hkAabbTreeData@@@@QAAXPBV?$hkAabbTree@UhkAabbTreeAabb16@hkAabbTreeData@@G@@PBVhkpCollidable@@ABUhkpLinearCastInput@@PBVhkpCollidableCollidableFilter@@ABUhkpCollisionInput@@PAUhkpCollisionAgentConfig@@AAVhkpCdPointCollector@@PAV8@@Z",
+      "rva": "0x84ca0010",
+      "size_bytes": 664,
+      "tu_file": "src/havok/hkpcollide/hkpAabbTreeWorldLinearCaster.cpp"
+    },
+    {
+      "name": "?addLeaf@?$hkpAabbTreeWorldLinearCaster@UhkAabbTreeAabb16@hkAabbTreeData@@@@MAAMPBUNode@?$hkAabbTree@UhkAabbTreeAabb16@hkAabbTreeData@@I@@@Z",
+      "symbol": "?addLeaf@?$hkpAabbTreeWorldLinearCaster@UhkAabbTreeAabb16@hkAabbTreeData@@@@MAAMPBUNode@?$hkAabbTree@UhkAabbTreeAabb16@hkAabbTreeData@@I@@@Z",
+      "rva": "0x84ca02a8",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkpcollide/hkpAabbTreeWorldLinearCaster.cpp"
+    },
+    {
+      "name": "?addLeaf@?$hkpAabbTreeWorldLinearCaster@UhkAabbTreeAabb16@hkAabbTreeData@@@@MAAMPBUNode@?$hkAabbTree@UhkAabbTreeAabb@hkAabbTreeData@@I@@@Z",
+      "symbol": "?addLeaf@?$hkpAabbTreeWorldLinearCaster@UhkAabbTreeAabb16@hkAabbTreeData@@@@MAAMPBUNode@?$hkAabbTree@UhkAabbTreeAabb@hkAabbTreeData@@I@@@Z",
+      "rva": "0x84ca02f8",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkpcollide/hkpAabbTreeWorldLinearCaster.cpp"
+    },
+    {
+      "name": "?addLeaf@?$hkpAabbTreeWorldLinearCaster@UhkAabbTreeAabb16@hkAabbTreeData@@@@MAAMPBUNode@?$hkAabbTree@UhkAabbTreeAabb16@hkAabbTreeData@@G@@@Z",
+      "symbol": "?addLeaf@?$hkpAabbTreeWorldLinearCaster@UhkAabbTreeAabb16@hkAabbTreeData@@@@MAAMPBUNode@?$hkAabbTree@UhkAabbTreeAabb16@hkAabbTreeData@@G@@@Z",
+      "rva": "0x84ca0348",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkpcollide/hkpAabbTreeWorldLinearCaster.cpp"
+    },
+    {
+      "name": "?addLeaf@?$hkpAabbTreeWorldLinearCaster@UhkAabbTreeAabb16@hkAabbTreeData@@@@MAAMPBUNode@?$hkAabbTree@UhkAabbTreeAabb@hkAabbTreeData@@G@@@Z",
+      "symbol": "?addLeaf@?$hkpAabbTreeWorldLinearCaster@UhkAabbTreeAabb16@hkAabbTreeData@@@@MAAMPBUNode@?$hkAabbTree@UhkAabbTreeAabb@hkAabbTreeData@@G@@@Z",
+      "rva": "0x84ca0398",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpcollide/hkpAabbTreeWorldLinearCaster.cpp"
+    },
+    {
+      "name": "?testCollidable@?$hkpAabbTreeWorldLinearCaster@UhkAabbTreeAabb16@hkAabbTreeData@@@@IAAXPBVhkpCollidable@@@Z",
+      "symbol": "?testCollidable@?$hkpAabbTreeWorldLinearCaster@UhkAabbTreeAabb16@hkAabbTreeData@@@@IAAXPBVhkpCollidable@@@Z",
+      "rva": "0x84ca03e0",
+      "size_bytes": 264,
+      "tu_file": "src/havok/hkpcollide/hkpAabbTreeWorldLinearCaster.cpp"
+    },
+    {
+      "name": "??_E?$hkpAabbTreeWorldLinearCaster@UhkAabbTreeAabb@hkAabbTreeData@@@@W3AAPAXI@Z",
+      "symbol": "??_E?$hkpAabbTreeWorldLinearCaster@UhkAabbTreeAabb@hkAabbTreeData@@@@W3AAPAXI@Z",
+      "rva": "0x84ca04e8",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkpcollide/hkpAabbTreeWorldLinearCaster.cpp"
+    },
+    {
+      "name": "??_E?$hkpAabbTreeWorldLinearCaster@UhkAabbTreeAabb@hkAabbTreeData@@@@W7AAPAXI@Z",
+      "symbol": "??_E?$hkpAabbTreeWorldLinearCaster@UhkAabbTreeAabb@hkAabbTreeData@@@@W7AAPAXI@Z",
+      "rva": "0x84ca04f0",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkpcollide/hkpAabbTreeWorldLinearCaster.cpp"
+    },
+    {
+      "name": "??_E?$hkpAabbTreeWorldLinearCaster@UhkAabbTreeAabb@hkAabbTreeData@@@@WM@AAPAXI@Z",
+      "symbol": "??_E?$hkpAabbTreeWorldLinearCaster@UhkAabbTreeAabb@hkAabbTreeData@@@@WM@AAPAXI@Z",
+      "rva": "0x84ca04f8",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkpcollide/hkpAabbTreeWorldLinearCaster.cpp"
+    }
+  ]
+}

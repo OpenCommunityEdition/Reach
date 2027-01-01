@@ -1,0 +1,57 @@
+{
+  "cluster": "hkpCpuWorldGetClosestPointsJob",
+  "description": "havok/hkpcollide/hkpCpuWorldGetClosestPointsJob.cpp (6 functions, 1632 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpCpuWorldGetClosestPointsJob.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkJobQueue.h",
+    "src/havok/hkpcollide/hkpCollisionQueryJobs.h",
+    "src/havok/hkpcollide/hkpCpuPairGetClosestPointsJob.h",
+    "src/havok/hkpcollide/hkpCpuWorldGetClosestPointsJob.h"
+  ],
+  "functions": [
+    {
+      "name": "?hkCpuWorldGetClosestPointsJob@@YA?AW4JobStatus@hkJobQueue@@AAV2@AAUJobQueueEntry@2@@Z",
+      "symbol": "?hkCpuWorldGetClosestPointsJob@@YA?AW4JobStatus@hkJobQueue@@AAV2@AAUJobQueueEntry@2@@Z",
+      "rva": "0x84ca4ef0",
+      "size_bytes": 1308,
+      "tu_file": "src/havok/hkpcollide/hkpCpuWorldGetClosestPointsJob.cpp"
+    },
+    {
+      "name": "??0hkpPairGetClosestPointsJob@@QAA@XZ",
+      "symbol": "??0hkpPairGetClosestPointsJob@@QAA@XZ",
+      "rva": "0x84ca5410",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkpcollide/hkpCpuWorldGetClosestPointsJob.cpp"
+    },
+    {
+      "name": "??1?$hkInplaceArrayAligned16@VhkpBroadPhaseHandlePair@@$0BAA@@@QAA@XZ",
+      "symbol": "??1?$hkInplaceArrayAligned16@VhkpBroadPhaseHandlePair@@$0BAA@@@QAA@XZ",
+      "rva": "0x84ca5448",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpcollide/hkpCpuWorldGetClosestPointsJob.cpp"
+    },
+    {
+      "name": "??0?$hkInplaceArrayAligned16@VhkpBroadPhaseHandlePair@@$0BAA@@@QAA@H@Z",
+      "symbol": "??0?$hkInplaceArrayAligned16@VhkpBroadPhaseHandlePair@@$0BAA@@@QAA@H@Z",
+      "rva": "0x84ca5470",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkpcollide/hkpCpuWorldGetClosestPointsJob.cpp"
+    },
+    {
+      "name": "??$hkAllocateChunk@UhkpPairGetClosestPointsCommand@@@@YAPAUhkpPairGetClosestPointsCommand@@HH@Z",
+      "symbol": "??$hkAllocateChunk@UhkpPairGetClosestPointsCommand@@@@YAPAUhkpPairGetClosestPointsCommand@@HH@Z",
+      "rva": "0x84ca54b0",
+      "size_bytes": 80,
+      "tu_file": "src/havok/hkpcollide/hkpCpuWorldGetClosestPointsJob.cpp"
+    },
+    {
+      "name": "??$hkDeallocateChunk@UhkpPairGetClosestPointsCommand@@@@YAXPAUhkpPairGetClosestPointsCommand@@HH@Z",
+      "symbol": "??$hkDeallocateChunk@UhkpPairGetClosestPointsCommand@@@@YAXPAUhkpPairGetClosestPointsCommand@@HH@Z",
+      "rva": "0x84ca5500",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpcollide/hkpCpuWorldGetClosestPointsJob.cpp"
+    }
+  ]
+}

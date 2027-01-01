@@ -67,6 +67,8 @@ class hkpJacobianHeaderSchema
 {
 public:
     void initHeader(hkpConstraintInstance * instance, int bodyA, int bodyB, hkpSolverResults * results, int stride);
+    hkpVelocityAccumulator const * getBodyA(hkpVelocityAccumulator const * base) const;
+    hkpVelocityAccumulator const * getBodyB(hkpVelocityAccumulator const * base) const;
 
     unsigned int m_typeAndStride;
     unsigned short m_bodyA;

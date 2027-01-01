@@ -8,7 +8,17 @@
 
 /* ---------- definitions */
 
+struct hkpPairGetClosestPointsJob;
+struct hkpProcessCollisionInput;
+struct hkpPairGetClosestPointsCommand;
+
 /* ---------- prototypes */
+
+void hkCpuPairGetClosestPointsImplementation(
+    hkpPairGetClosestPointsJob const & job,
+    hkpProcessCollisionInput const & input,
+    hkpPairGetClosestPointsCommand * commands,
+    int numCommands);
 
 /* ---------- globals */
 

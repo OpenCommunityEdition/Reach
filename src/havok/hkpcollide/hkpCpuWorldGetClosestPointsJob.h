@@ -4,11 +4,15 @@
 
 /* ---------- headers */
 
+#include "havok/hkbase/hkJobQueue.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
 
 /* ---------- prototypes */
+
+hkJobQueue::JobStatus hkCpuWorldGetClosestPointsJob(hkJobQueue & jobQueue, hkJobQueue::JobQueueEntry & nextJobOut);
 
 /* ---------- globals */
 

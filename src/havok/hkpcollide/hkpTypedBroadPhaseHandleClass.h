@@ -67,5 +67,26 @@ public:
 
 /* ---------- public code */
 
+
+inline hkpTypedBroadPhaseHandle::hkpTypedBroadPhaseHandle(int type)
+    : m_type(static_cast<signed char>(type))
+{
+    m_collisionFilterInfo = 0;
+    m_objectQualityType = -1;
+    m_ownerOffset = 127;
+}
+
+inline void hkpTypedBroadPhaseHandle::setOwner(void * owner)
+{
+    int offset = hkGetByteOffsetInt(this, owner);
+#pragma push_macro("__FILE_HAVOK__")
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/Collide/Dispatch/BroadPhase/hkpTypedBroadPhaseHandle.inl"
+#line 13
+    HK_ASSERT2(0xfe456f34, offset > -128 && offset < 127, "Can't store offset to typed broadphase handle owner (more than 128 bytes difference).");
+#pragma pop_macro("__FILE_HAVOK__")
+    m_ownerOffset = static_cast<signed char>(offset);
+}
+
 #endif // __HKPTYPEDBROADPHASEHANDLECLASS_H__
 

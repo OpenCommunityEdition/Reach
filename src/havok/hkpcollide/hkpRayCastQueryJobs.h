@@ -23,15 +23,14 @@ struct hkpProcessCollisionInput;
 struct hkpWorldRayCastBundleCommand;
 struct hkpWorldRayCastOutput;
 
-enum hkJobSpuType
-{
-    HK_JOB_SPU_TYPE_INVALID,
-    HK_JOB_SPU_TYPE_ENABLED,
-    HK_JOB_SPU_TYPE_DISABLED
-};
-
 struct hkpShapeRayCastCommand
 {
+    enum
+    {
+        MAXIMUM_NUM_COLLIDABLES = 64,
+        MAXIMUM_RESULTS_CAPACITY = 96
+    };
+
     hkpShapeRayCastInput m_rayInput;
     hkpCollisionFilter::hkpFilterType m_filterType;
     int m_filterSize;
@@ -52,7 +51,7 @@ struct hkpWorldRayCastCommand
     hkBool m_useCollector;
 };
 
-struct hkpRayCastQueryJob
+struct hkpRayCastQueryJob : public hkJob
 {
     enum JobSubType
     {
@@ -67,12 +66,10 @@ struct hkpRayCastQueryJob
         RAYCAST_QUERY_JOB_END
     };
 
-    unsigned char m_jobSubType;
-    unsigned char m_jobType;
-    hkEnum<hkJobSpuType, unsigned char> m_jobSpuType;
-    unsigned short m_size;
-    short m_threadAffinity;
+protected:
+    hkpRayCastQueryJob(JobSubType subType, hkUint16 size);
 
+public:
     __declspec(align(16)) hkSemaphore * m_semaphore;
     hkpCollisionQueryJobHeader * m_jobHeader;
     unsigned int * m_jobDoneFlag;
@@ -85,6 +82,15 @@ struct hkpShapeRayCastJob
     : public hkpRayCastQueryJob
 {
 public:
+    enum
+    {
+        MAXIMUM_NUMBER_OF_COMMANDS_PER_TASK = 90
+    };
+
+    hkpShapeRayCastJob(hkpProcessCollisionInput const * input, hkpCollisionQueryJobHeader * jobHeader,
+        hkpShapeRayCastCommand const * commandArray, int numCommands, hkSemaphore * semaphore,
+        int numCommandsPerTask = MAXIMUM_NUMBER_OF_COMMANDS_PER_TASK);
+
     void setRunsOnSpuOrPpu();
     hkJobQueue::JobPopFuncResult popJobTask(hkpShapeRayCastJob & out);
 
@@ -195,6 +201,62 @@ struct hkpAutoRayBundleJob : public hkpRayCastQueryJob
 /* ---------- globals */
 
 /* ---------- public code */
+
+#include "havok/hkpcollide/hkpCollisionQueryJobs.h"
+
+#pragma push_macro("__FILE_HAVOK__")
+#undef __FILE_HAVOK__
+#if defined(HK_SOURCE_ROOT)
+#define __FILE_HAVOK__ HK_SOURCE_ROOT "Physics/Collide/Query/Multithreaded/RayCastQuery/hkpRayCastQueryJobs.inl"
+#else
+#define __FILE_HAVOK__ "d:\\build\\20090926_024535\\Source\\Physics/Collide/Query/Multithreaded/RayCastQuery/hkpRayCastQueryJobs.inl"
+#endif
+
+inline hkpShapeRayCastJob::hkpShapeRayCastJob(hkpProcessCollisionInput const * input, hkpCollisionQueryJobHeader * jobHeader,
+    hkpShapeRayCastCommand const * commandArray, int numCommands, hkSemaphore * semaphore, int numCommandsPerTask)
+    : hkpRayCastQueryJob(RAYCAST_QUERY_SHAPE_RAYCAST, sizeof(hkpShapeRayCastJob))
+{
+#line 45
+    HK_ASSERT2(0xaf236153, jobHeader, "jobHeader has to be set.");
+    HK_ASSERT2(0xaf3647f2, numCommands > 0, "numCommands has to be > 0.");
+    HK_ASSERT2(0xaf3647e3, commandArray, "commandArray has to be set.");
+#line 49
+    HK_ASSERT2(0xaf236158, ((hkUlong)jobHeader & 0xf) == 0, "jobHeader has to be 16 byte aligned.");
+    HK_ASSERT2(0xaf3647e9, ((hkUlong)commandArray & 0xf) == 0, "commandArray has to be 16 byte aligned.");
+#line 52
+    HK_ASSERT2(0xaf3647ff, numCommandsPerTask > 0 && numCommandsPerTask <= MAXIMUM_NUMBER_OF_COMMANDS_PER_TASK, "numCommandsPerTask has to be > 0 and <= " << MAXIMUM_NUMBER_OF_COMMANDS_PER_TASK << ".");
+
+    for (int i = 0; i < numCommands; i++)
+    {
+        hkpShapeRayCastCommand const * command = &commandArray[i];
+#line 60
+        HK_ASSERT2(0xaf3647e4, command->m_collidables, "command[ " << i << " ]->m_collidables has to be set.");
+        HK_ASSERT2(0xaf3647e5, command->m_results, "command[ " << i << " ]->m_results has to be set.");
+#line 63
+        HK_ASSERT2(0xaf3647e6, ((hkUlong)command->m_collidables & 0xf) == 0, "command[ " << i << " ]->m_collidables (address 0x" << command->m_collidables << " has to be 16 byte aligned.");
+        HK_ASSERT2(0xaf3647e7, ((hkUlong)command->m_results & 0xf) == 0, "command[ " << i << " ]->m_results (address 0x" << command->m_results << " has to be 16 byte aligned.");
+#line 66
+        HK_ASSERT2(0xaf3648e0, command->m_numCollidables > 0 && command->m_numCollidables <= hkpShapeRayCastCommand::MAXIMUM_NUM_COLLIDABLES, "hkpShapeRayCastCommand::m_numCollidables has to be > 0 and <= " << hkpShapeRayCastCommand::MAXIMUM_NUM_COLLIDABLES << ".");
+        HK_ASSERT2(0xaf3648e2, command->m_resultsCapacity > 0 && command->m_resultsCapacity <= hkpShapeRayCastCommand::MAXIMUM_RESULTS_CAPACITY, "hkpShapeRayCastCommand::m_resultsCapacity has to be > 0 and <= " << hkpShapeRayCastCommand::MAXIMUM_RESULTS_CAPACITY << ".");
+    }
+
+    if (numCommands > 1)
+    {
+#line 76
+        HK_ASSERT2(0xaf253411, commandArray[0].m_results != commandArray[1].m_results, "You are not allowed to re-use the same results buffer for two different query commands.");
+    }
+
+    m_collisionInput = input;
+    m_jobHeader = jobHeader;
+    m_numCommandsPerTask = numCommandsPerTask;
+    m_semaphore = semaphore;
+    m_commandArray = commandArray;
+    m_numCommands = numCommands;
+
+    m_jobHeader->m_openJobs = ((numCommands - 1) / numCommandsPerTask) + 1;
+}
+
+#pragma pop_macro("__FILE_HAVOK__")
 
 #endif // __HKPRAYCASTQUERYJOBS_H__
 

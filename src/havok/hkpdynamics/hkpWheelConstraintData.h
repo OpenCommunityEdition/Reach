@@ -15,8 +15,13 @@
 class hkpWheelConstraintData : public hkpConstraintData
 {
 public:
+    hkpWheelConstraintData();
+
     struct Atoms
     {
+        hkpConstraintAtom const * getAtoms() const;
+        int getSizeOfAllAtoms() const;
+
         enum Axis
         {
             AXIS_SUSPENSION = 0,

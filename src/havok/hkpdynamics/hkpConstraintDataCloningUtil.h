@@ -8,6 +8,15 @@
 
 /* ---------- definitions */
 
+class hkpConstraintData;
+
+class hkpConstraintDataCloningUtil
+{
+public:
+    static hkpConstraintData * cloneIfCanHaveMotors(hkpConstraintData const * data);
+    static hkpConstraintData * deepClone(hkpConstraintData const * data);
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

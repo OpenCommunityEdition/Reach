@@ -1,0 +1,134 @@
+{
+  "cluster": "hkpBreakableConstraintData",
+  "description": "havok/hkpdynamics/hkpBreakableConstraintData.cpp (17 functions, 3712 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpBreakableConstraintData.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpconstraintsolver/hkpBuildJacobianFromAtoms.h",
+    "src/havok/hkpdynamics/hkpBreakableConstraintData.h",
+    "src/havok/hkpdynamics/hkpConstraintInstance.h",
+    "src/havok/hkpdynamics/hkpWorld.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkpBreakableConstraintData@@QAA@PAVhkpConstraintData@@@Z",
+      "symbol": "??0hkpBreakableConstraintData@@QAA@PAVhkpConstraintData@@@Z",
+      "rva": "0x8467ade0",
+      "size_bytes": 276,
+      "tu_file": "src/havok/hkpdynamics/hkpBreakableConstraintData.cpp"
+    },
+    {
+      "name": "??0hkpBreakableConstraintData@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkpBreakableConstraintData@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x8467aef8",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkpdynamics/hkpBreakableConstraintData.cpp"
+    },
+    {
+      "name": "??1hkpBreakableConstraintData@@UAA@XZ",
+      "symbol": "??1hkpBreakableConstraintData@@UAA@XZ",
+      "rva": "0x8467af80",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpdynamics/hkpBreakableConstraintData.cpp"
+    },
+    {
+      "name": "?buildJacobianCallback@hkpBreakableConstraintData@@UAAXABVhkpConstraintQueryIn@@@Z",
+      "symbol": "?buildJacobianCallback@hkpBreakableConstraintData@@UAAXABVhkpConstraintQueryIn@@@Z",
+      "rva": "0x8467afc8",
+      "size_bytes": 980,
+      "tu_file": "src/havok/hkpdynamics/hkpBreakableConstraintData.cpp"
+    },
+    {
+      "name": "?setBroken@hkpBreakableConstraintData@@QAAXPAVhkpConstraintInstance@@VhkBool@@M@Z",
+      "symbol": "?setBroken@hkpBreakableConstraintData@@QAAXPAVhkpConstraintInstance@@VhkBool@@M@Z",
+      "rva": "0x8467b3a0",
+      "size_bytes": 736,
+      "tu_file": "src/havok/hkpdynamics/hkpBreakableConstraintData.cpp"
+    },
+    {
+      "name": "?buildJacobian@hkpBreakableConstraintData@@UAAXABVhkpConstraintQueryIn@@AAVhkpConstraintQueryOut@@@Z",
+      "symbol": "?buildJacobian@hkpBreakableConstraintData@@UAAXABVhkpConstraintQueryIn@@AAVhkpConstraintQueryOut@@@Z",
+      "rva": "0x8467b680",
+      "size_bytes": 824,
+      "tu_file": "src/havok/hkpdynamics/hkpBreakableConstraintData.cpp"
+    },
+    {
+      "name": "?buildNopJacobian@hkpBreakableConstraintData@@QAAXABVhkpConstraintQueryIn@@AAVhkpConstraintQueryOut@@@Z",
+      "symbol": "?buildNopJacobian@hkpBreakableConstraintData@@QAAXABVhkpConstraintQueryIn@@AAVhkpConstraintQueryOut@@@Z",
+      "rva": "0x8467b9b8",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkpdynamics/hkpBreakableConstraintData.cpp"
+    },
+    {
+      "name": "?getConstraintInfo@hkpBreakableConstraintData@@UBAXAAUConstraintInfo@hkpConstraintData@@@Z",
+      "symbol": "?getConstraintInfo@hkpBreakableConstraintData@@UBAXAAUConstraintInfo@hkpConstraintData@@@Z",
+      "rva": "0x8467b9f8",
+      "size_bytes": 112,
+      "tu_file": "src/havok/hkpdynamics/hkpBreakableConstraintData.cpp"
+    },
+    {
+      "name": "?getRuntimeInfo@hkpBreakableConstraintData@@UBAXVhkBool@@AAURuntimeInfo@hkpConstraintData@@@Z",
+      "symbol": "?getRuntimeInfo@hkpBreakableConstraintData@@UBAXVhkBool@@AAURuntimeInfo@hkpConstraintData@@@Z",
+      "rva": "0x8467ba68",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkpdynamics/hkpBreakableConstraintData.cpp"
+    },
+    {
+      "name": "?isValid@hkpBreakableConstraintData@@UBA?AVhkBool@@XZ",
+      "symbol": "?isValid@hkpBreakableConstraintData@@UBA?AVhkBool@@XZ",
+      "rva": "0x8467baa0",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkpdynamics/hkpBreakableConstraintData.cpp"
+    },
+    {
+      "name": "?getType@hkpBreakableConstraintData@@UBAHXZ",
+      "symbol": "?getType@hkpBreakableConstraintData@@UBAHXZ",
+      "rva": "0x8467baf0",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpBreakableConstraintData.cpp"
+    },
+    {
+      "name": "?isBuildJacobianCallbackRequired@hkpBreakableConstraintData@@UBA?AVhkBool@@XZ",
+      "symbol": "?isBuildJacobianCallbackRequired@hkpBreakableConstraintData@@UBA?AVhkBool@@XZ",
+      "rva": "0x8467bb00",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkpdynamics/hkpBreakableConstraintData.cpp"
+    },
+    {
+      "name": "merged_8467BB38",
+      "symbol": "merged_8467BB38",
+      "rva": "0x8467bb38",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpBreakableConstraintData.cpp"
+    },
+    {
+      "name": "?getRuntime@hkpBreakableConstraintData@@QAAPAURuntime@1@PAX@Z",
+      "symbol": "?getRuntime@hkpBreakableConstraintData@@QAAPAURuntime@1@PAX@Z",
+      "rva": "0x8467bb80",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkpdynamics/hkpBreakableConstraintData.cpp"
+    },
+    {
+      "name": "??0hkpConstraintBrokenEvent@@QAA@PAVhkpWorld@@PAVhkpConstraintInstance@@PBVhkClass@@PAVhkpConstraintTrackerData@@@Z",
+      "symbol": "??0hkpConstraintBrokenEvent@@QAA@PAVhkpWorld@@PAVhkpConstraintInstance@@PBVhkClass@@PAVhkpConstraintTrackerData@@@Z",
+      "rva": "0x8467bbb8",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpdynamics/hkpBreakableConstraintData.cpp"
+    },
+    {
+      "name": "??0hkpConstraintRepairedEvent@@QAA@PAVhkpWorld@@PAVhkpConstraintInstance@@PBVhkClass@@PAVhkpConstraintTrackerData@@@Z",
+      "symbol": "??0hkpConstraintRepairedEvent@@QAA@PAVhkpWorld@@PAVhkpConstraintInstance@@PBVhkClass@@PAVhkpConstraintTrackerData@@@Z",
+      "rva": "0x8467bc28",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkpdynamics/hkpBreakableConstraintData.cpp"
+    },
+    {
+      "name": "?getSize@?$hkSmallArray@PAVhkpConstraintListener@@@@QBAHXZ",
+      "symbol": "?getSize@?$hkSmallArray@PAVhkpConstraintListener@@@@QBAHXZ",
+      "rva": "0x8467bc78",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpBreakableConstraintData.cpp"
+    }
+  ]
+}

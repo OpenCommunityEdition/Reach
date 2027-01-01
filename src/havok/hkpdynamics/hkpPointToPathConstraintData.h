@@ -17,6 +17,10 @@ class hkpParametricCurve;
 class hkpPointToPathConstraintData : public hkpConstraintData
 {
 public:
+    hkpPointToPathConstraintData();
+    hkpParametricCurve * getPath() const;
+    void setPath(hkpParametricCurve * path);
+
     virtual hkBool isValid() const;
     virtual int getType() const;
     virtual void getRuntimeInfo(hkBool wantRuntime, RuntimeInfo & info) const;

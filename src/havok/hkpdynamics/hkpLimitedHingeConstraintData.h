@@ -26,6 +26,9 @@ public:
 
     struct Atoms
     {
+        hkpConstraintAtom const * getAtoms() const;
+        int getSizeOfAllAtoms() const;
+
         enum Axis
         {
             AXIS_AXLE,

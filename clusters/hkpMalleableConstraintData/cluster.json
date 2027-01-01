@@ -1,0 +1,103 @@
+{
+  "cluster": "hkpMalleableConstraintData",
+  "description": "havok/hkpdynamics/hkpMalleableConstraintData.cpp (13 functions, 944 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpMalleableConstraintData.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpdynamics/hkpMalleableConstraintData.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkpMalleableConstraintData@@QAA@PAVhkpConstraintData@@@Z",
+      "symbol": "??0hkpMalleableConstraintData@@QAA@PAVhkpConstraintData@@@Z",
+      "rva": "0x84661c70",
+      "size_bytes": 132,
+      "tu_file": "src/havok/hkpdynamics/hkpMalleableConstraintData.cpp"
+    },
+    {
+      "name": "??0hkpMalleableConstraintData@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkpMalleableConstraintData@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x84661cf8",
+      "size_bytes": 112,
+      "tu_file": "src/havok/hkpdynamics/hkpMalleableConstraintData.cpp"
+    },
+    {
+      "name": "??1hkpMalleableConstraintData@@UAA@XZ",
+      "symbol": "??1hkpMalleableConstraintData@@UAA@XZ",
+      "rva": "0x84661d68",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpdynamics/hkpMalleableConstraintData.cpp"
+    },
+    {
+      "name": "?getConstraintInfo@hkpMalleableConstraintData@@UBAXAAUConstraintInfo@hkpConstraintData@@@Z",
+      "symbol": "?getConstraintInfo@hkpMalleableConstraintData@@UBAXAAUConstraintInfo@hkpConstraintData@@@Z",
+      "rva": "0x84661db0",
+      "size_bytes": 112,
+      "tu_file": "src/havok/hkpdynamics/hkpMalleableConstraintData.cpp"
+    },
+    {
+      "name": "?getRuntimeInfo@hkpMalleableConstraintData@@UBAXVhkBool@@AAURuntimeInfo@hkpConstraintData@@@Z",
+      "symbol": "?getRuntimeInfo@hkpMalleableConstraintData@@UBAXVhkBool@@AAURuntimeInfo@hkpConstraintData@@@Z",
+      "rva": "0x84661e20",
+      "size_bytes": 80,
+      "tu_file": "src/havok/hkpdynamics/hkpMalleableConstraintData.cpp"
+    },
+    {
+      "name": "?buildJacobian@hkpMalleableConstraintData@@UAAXABVhkpConstraintQueryIn@@AAVhkpConstraintQueryOut@@@Z",
+      "symbol": "?buildJacobian@hkpMalleableConstraintData@@UAAXABVhkpConstraintQueryIn@@AAVhkpConstraintQueryOut@@@Z",
+      "rva": "0x84661e70",
+      "size_bytes": 208,
+      "tu_file": "src/havok/hkpdynamics/hkpMalleableConstraintData.cpp"
+    },
+    {
+      "name": "?setStrength@hkpMalleableConstraintData@@QAAXM@Z",
+      "symbol": "?setStrength@hkpMalleableConstraintData@@QAAXM@Z",
+      "rva": "0x84661f40",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkpdynamics/hkpMalleableConstraintData.cpp"
+    },
+    {
+      "name": "?getStrength@hkpMalleableConstraintData@@QBAMXZ",
+      "symbol": "?getStrength@hkpMalleableConstraintData@@QBAMXZ",
+      "rva": "0x84661f58",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpMalleableConstraintData.cpp"
+    },
+    {
+      "name": "?isValid@hkpMalleableConstraintData@@UBA?AVhkBool@@XZ",
+      "symbol": "?isValid@hkpMalleableConstraintData@@UBA?AVhkBool@@XZ",
+      "rva": "0x84661f68",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkpdynamics/hkpMalleableConstraintData.cpp"
+    },
+    {
+      "name": "?getType@hkpMalleableConstraintData@@UBAHXZ",
+      "symbol": "?getType@hkpMalleableConstraintData@@UBAHXZ",
+      "rva": "0x84661fb8",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpMalleableConstraintData.cpp"
+    },
+    {
+      "name": "?getWrappedConstraintData@hkpMalleableConstraintData@@QAAPAVhkpConstraintData@@XZ",
+      "symbol": "?getWrappedConstraintData@hkpMalleableConstraintData@@QAAPAVhkpConstraintData@@XZ",
+      "rva": "0x84661fc8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpMalleableConstraintData.cpp"
+    },
+    {
+      "name": "?getWrappedConstraintData@hkpMalleableConstraintData@@QBAPBVhkpConstraintData@@XZ",
+      "symbol": "?getWrappedConstraintData@hkpMalleableConstraintData@@QBAPBVhkpConstraintData@@XZ",
+      "rva": "0x84661fd8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpMalleableConstraintData.cpp"
+    },
+    {
+      "name": "merged_84661FE8",
+      "symbol": "merged_84661FE8",
+      "rva": "0x84661fe8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpMalleableConstraintData.cpp"
+    }
+  ]
+}

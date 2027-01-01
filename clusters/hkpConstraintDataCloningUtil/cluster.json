@@ -1,0 +1,132 @@
+{
+  "cluster": "hkpConstraintDataCloningUtil",
+  "description": "havok/hkpdynamics/hkpConstraintDataCloningUtil.cpp (16 functions, 4292 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpConstraintDataCloningUtil.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpdynamics/hkpBreakableConstraintData.h",
+    "src/havok/hkpdynamics/hkpConstraintData.h",
+    "src/havok/hkpdynamics/hkpConstraintDataCloningUtil.h",
+    "src/havok/hkpdynamics/hkpLimitedHingeConstraintData.h",
+    "src/havok/hkpdynamics/hkpLinearParametricCurve.h",
+    "src/havok/hkpdynamics/hkpMalleableConstraintData.h",
+    "src/havok/hkpdynamics/hkpParametricCurve.h",
+    "src/havok/hkpdynamics/hkpPointToPathConstraintData.h",
+    "src/havok/hkpdynamics/hkpWheelConstraintData.h"
+  ],
+  "functions": [
+    {
+      "name": "?cloneIfCanHaveMotors@hkpConstraintDataCloningUtil@@SAPAVhkpConstraintData@@PBV2@@Z",
+      "symbol": "?cloneIfCanHaveMotors@hkpConstraintDataCloningUtil@@SAPAVhkpConstraintData@@PBV2@@Z",
+      "rva": "0x846ae400",
+      "size_bytes": 712,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintDataCloningUtil.cpp"
+    },
+    {
+      "name": "?deepClone@hkpConstraintDataCloningUtil@@SAPAVhkpConstraintData@@PBV2@@Z",
+      "symbol": "?deepClone@hkpConstraintDataCloningUtil@@SAPAVhkpConstraintData@@PBV2@@Z",
+      "rva": "0x846ae6c8",
+      "size_bytes": 1352,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintDataCloningUtil.cpp"
+    },
+    {
+      "name": "??$copyConstraintAtoms@VhkpBallAndSocketConstraintData@@@@YAPAVhkpBallAndSocketConstraintData@@PBVhkpConstraintData@@@Z",
+      "symbol": "??$copyConstraintAtoms@VhkpBallAndSocketConstraintData@@@@YAPAVhkpBallAndSocketConstraintData@@PBVhkpConstraintData@@@Z",
+      "rva": "0x846aec10",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintDataCloningUtil.cpp"
+    },
+    {
+      "name": "??$copyConstraintAtoms@VhkpHingeConstraintData@@@@YAPAVhkpHingeConstraintData@@PBVhkpConstraintData@@@Z",
+      "symbol": "??$copyConstraintAtoms@VhkpHingeConstraintData@@@@YAPAVhkpHingeConstraintData@@PBVhkpConstraintData@@@Z",
+      "rva": "0x846aecb8",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintDataCloningUtil.cpp"
+    },
+    {
+      "name": "??$copyConstraintAtoms@VhkpLimitedHingeConstraintData@@@@YAPAVhkpLimitedHingeConstraintData@@PBVhkpConstraintData@@@Z",
+      "symbol": "??$copyConstraintAtoms@VhkpLimitedHingeConstraintData@@@@YAPAVhkpLimitedHingeConstraintData@@PBVhkpConstraintData@@@Z",
+      "rva": "0x846aed60",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintDataCloningUtil.cpp"
+    },
+    {
+      "name": "??$copyConstraintAtoms@VhkpPointToPathConstraintData@@@@YAPAVhkpPointToPathConstraintData@@PBVhkpConstraintData@@@Z",
+      "symbol": "??$copyConstraintAtoms@VhkpPointToPathConstraintData@@@@YAPAVhkpPointToPathConstraintData@@PBVhkpConstraintData@@@Z",
+      "rva": "0x846aee08",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintDataCloningUtil.cpp"
+    },
+    {
+      "name": "??$copyConstraintAtoms@VhkpPrismaticConstraintData@@@@YAPAVhkpPrismaticConstraintData@@PBVhkpConstraintData@@@Z",
+      "symbol": "??$copyConstraintAtoms@VhkpPrismaticConstraintData@@@@YAPAVhkpPrismaticConstraintData@@PBVhkpConstraintData@@@Z",
+      "rva": "0x846aeeb0",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintDataCloningUtil.cpp"
+    },
+    {
+      "name": "??$copyConstraintAtoms@VhkpRagdollConstraintData@@@@YAPAVhkpRagdollConstraintData@@PBVhkpConstraintData@@@Z",
+      "symbol": "??$copyConstraintAtoms@VhkpRagdollConstraintData@@@@YAPAVhkpRagdollConstraintData@@PBVhkpConstraintData@@@Z",
+      "rva": "0x846aef58",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintDataCloningUtil.cpp"
+    },
+    {
+      "name": "??$copyConstraintAtoms@VhkpStiffSpringConstraintData@@@@YAPAVhkpStiffSpringConstraintData@@PBVhkpConstraintData@@@Z",
+      "symbol": "??$copyConstraintAtoms@VhkpStiffSpringConstraintData@@@@YAPAVhkpStiffSpringConstraintData@@PBVhkpConstraintData@@@Z",
+      "rva": "0x846af000",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintDataCloningUtil.cpp"
+    },
+    {
+      "name": "??$copyConstraintAtoms@VhkpWheelConstraintData@@@@YAPAVhkpWheelConstraintData@@PBVhkpConstraintData@@@Z",
+      "symbol": "??$copyConstraintAtoms@VhkpWheelConstraintData@@@@YAPAVhkpWheelConstraintData@@PBVhkpConstraintData@@@Z",
+      "rva": "0x846af0a8",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintDataCloningUtil.cpp"
+    },
+    {
+      "name": "??$copyConstraintAtoms@VhkpPointToPlaneConstraintData@@@@YAPAVhkpPointToPlaneConstraintData@@PBVhkpConstraintData@@@Z",
+      "symbol": "??$copyConstraintAtoms@VhkpPointToPlaneConstraintData@@@@YAPAVhkpPointToPlaneConstraintData@@PBVhkpConstraintData@@@Z",
+      "rva": "0x846af150",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintDataCloningUtil.cpp"
+    },
+    {
+      "name": "??$copyConstraintAtoms@VhkpPulleyConstraintData@@@@YAPAVhkpPulleyConstraintData@@PBVhkpConstraintData@@@Z",
+      "symbol": "??$copyConstraintAtoms@VhkpPulleyConstraintData@@@@YAPAVhkpPulleyConstraintData@@PBVhkpConstraintData@@@Z",
+      "rva": "0x846af1f8",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintDataCloningUtil.cpp"
+    },
+    {
+      "name": "??$copyConstraintAtoms@VhkpHingeLimitsData@@@@YAPAVhkpHingeLimitsData@@PBVhkpConstraintData@@@Z",
+      "symbol": "??$copyConstraintAtoms@VhkpHingeLimitsData@@@@YAPAVhkpHingeLimitsData@@PBVhkpConstraintData@@@Z",
+      "rva": "0x846af2a0",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintDataCloningUtil.cpp"
+    },
+    {
+      "name": "??$copyConstraintAtoms@VhkpRagdollLimitsData@@@@YAPAVhkpRagdollLimitsData@@PBVhkpConstraintData@@@Z",
+      "symbol": "??$copyConstraintAtoms@VhkpRagdollLimitsData@@@@YAPAVhkpRagdollLimitsData@@PBVhkpConstraintData@@@Z",
+      "rva": "0x846af348",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintDataCloningUtil.cpp"
+    },
+    {
+      "name": "??4Atoms@hkpPrismaticConstraintData@@QAAAAU01@ABU01@@Z",
+      "symbol": "??4Atoms@hkpPrismaticConstraintData@@QAAAAU01@ABU01@@Z",
+      "rva": "0x846af3f0",
+      "size_bytes": 244,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintDataCloningUtil.cpp"
+    },
+    {
+      "name": "?getWrappedConstraintData@hkpBreakableConstraintData@@QBAPBVhkpConstraintData@@XZ",
+      "symbol": "?getWrappedConstraintData@hkpBreakableConstraintData@@QBAPBVhkpConstraintData@@XZ",
+      "rva": "0x846af4e8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintDataCloningUtil.cpp"
+    }
+  ]
+}

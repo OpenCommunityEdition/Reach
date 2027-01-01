@@ -27,6 +27,9 @@ public:
 
     typedef void (*ApplyCallback)(hkpMouseSpringAction *, hkStepInfo const &, hkVector4 const &);
 
+    static char s_name[];
+
+    hkpMouseSpringAction(class hkpRigidBody * rigidBody);
     hkpMouseSpringAction(hkVector4 const & localPosition, hkVector4 const & mousePosition,
         float springDamping, float springElasticity, float objectDamping, class hkpRigidBody * body,
         hkArray<ApplyCallback> const * callbacks = 0);

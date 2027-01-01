@@ -14,6 +14,22 @@
 class hkpBreakableConstraintData : public hkpConstraintData
 {
 public:
+    struct Runtime
+    {
+        hkBool m_broken;
+        float m_linearVelocityA[3];
+        float m_linearVelocityB[3];
+        float m_angularVelocityA[3];
+        float m_angularVelocityB[3];
+    };
+
+    explicit hkpBreakableConstraintData(hkpConstraintData * child);
+    hkpConstraintData const * getWrappedConstraintData() const;
+
+    void setBroken(hkpConstraintInstance * instance, hkBool broken, float impulse);
+    void buildNopJacobian(hkpConstraintQueryIn const & input, hkpConstraintQueryOut & output);
+    Runtime * getRuntime(void * runtime);
+
     virtual hkBool isValid() const;
     virtual int getType() const;
     virtual void getRuntimeInfo(hkBool wantRuntime, RuntimeInfo & info) const;
@@ -32,8 +48,8 @@ public:
     unsigned short m_childRuntimeSize;
     unsigned short m_childNumSolverResults;
     float m_solverResultLimit;
-    bool m_removeWhenBroken;
-    bool m_revertBackVelocityOnBreak;
+    hkBool m_removeWhenBroken;
+    hkBool m_revertBackVelocityOnBreak;
 };
 
 

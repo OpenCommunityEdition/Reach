@@ -10,6 +10,10 @@ public:
     hkVector4 const & getCenterOfMassInWorld() const;
     hkVector4 & getCenterOfMassInWorld();
     hkRotation & getCoreFromWorldMatrix();
+    hkpVelocityAccumulator();
+    hkpVelocityAccumulator & operator=(hkpVelocityAccumulator const & other);
+    hkVector4 const & getSumAngularVel() const;
+    hkVector4 & getSumLinearVel();
 
     enum hkpAccumulatorType
     {

@@ -1,0 +1,29 @@
+{
+  "cluster": "hkpSolverGetToiVelocities",
+  "description": "havok/hkpconstraintsolver/hkpSolverGetToiVelocities.cpp (2 functions, 2572 bytes of .text)",
+  "tus": [
+    "src/havok/hkpconstraintsolver/hkpSolverGetToiVelocities.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpconstraintsolver/hkpChainBuildJacobian.h",
+    "src/havok/hkpconstraintsolver/hkpSimpleContactConstraintInfo.h",
+    "src/havok/hkpconstraintsolver/hkpSolverGetToiVelocities.h",
+    "src/havok/hkpconstraintsolver/hkpVelocityAccumulator.h"
+  ],
+  "functions": [
+    {
+      "name": "hkSolveGetToiViolatingConstraintVelocity",
+      "symbol": "hkSolveGetToiViolatingConstraintVelocity",
+      "rva": "0x846dc5f0",
+      "size_bytes": 2400,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpSolverGetToiVelocities.cpp"
+    },
+    {
+      "name": "?calcVelocity@hkSolver@@YAMABVhkpVelocityAccumulator@@0PBVhkp1Lin2AngJacobian@@@Z",
+      "symbol": "?calcVelocity@hkSolver@@YAMABVhkpVelocityAccumulator@@0PBVhkp1Lin2AngJacobian@@@Z",
+      "rva": "0x846dcf50",
+      "size_bytes": 172,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpSolverGetToiVelocities.cpp"
+    }
+  ]
+}

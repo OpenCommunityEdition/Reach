@@ -21,6 +21,8 @@ public:
     virtual void bufFree(void * p, int currentNumBytes, int elemSize);
 };
 
+// Only the library declaration supplies the nested statistics type.
+#ifndef __HAVOK_BASE_H__
 struct hkMemoryAllocator::MemoryStatistics
 {
     unsigned int m_allocated;
@@ -30,6 +32,7 @@ struct hkMemoryAllocator::MemoryStatistics
     unsigned int m_totalAvailable;
     unsigned int m_largestBlock;
 };
+#endif
 
 struct hkContainerHeapAllocator
 {

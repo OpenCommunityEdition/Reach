@@ -21,11 +21,17 @@ public:
     class hkpMotion * getRigidMotion() const;
     class hkVector4 const & getLinearVelocity() const;
     void applyPointImpulse(hkVector4 const & impulse, hkVector4 const & point);
+    explicit hkpRigidBody(hkFinishLoadedObjectFlag flag) : hkpEntity(flag) {}
+    static hkClass const & staticClass();
+    virtual hkWorldOperation::Result setShape(hkpShape const * shape);
+    virtual hkpRigidBody * clone() const;
     float getMass() const;
     class hkVector4 const & getCenterOfMassInWorld() const;
     class hkTransform const & getTransform() const;
     explicit hkpRigidBody(hkpRigidBodyCinfo const & info);
     virtual ~hkpRigidBody();
+
+protected:
     class hkMotionState * getMotionState();
 };
 

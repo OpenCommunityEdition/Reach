@@ -17,6 +17,7 @@ public:
     static int sprintf(char * buffer, char const * format, ...);
 
     static int strCmp(char const * left, char const * right);
+    static void memSet(void * destination, int value, int size);
     static void memCpy(void * destination, void const * source, int size);
     static void memMove(void * destination, void const * source, int size);
     static char * strDup(char const * src, hkMemoryAllocator & allocator);

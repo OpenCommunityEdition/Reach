@@ -4,6 +4,10 @@
 
 /* ---------- headers */
 
+#ifndef __HAVOK_BASE_H__
+#include "havok/hkbase/hkBaseTypes.h"
+#endif
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -12,6 +16,9 @@ namespace hkMath
 {
     float max2(float a, float b);
     float min2(float a, float b);
+#ifndef __HAVOK_BASE_H__
+    hkBool equal(float a, float b, float tolerance = 1e-5f);
+#endif
     int hkFloatToInt(float x);
 
     int hkToIntFast(float value);

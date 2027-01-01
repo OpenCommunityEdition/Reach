@@ -8,6 +8,26 @@
 
 /* ---------- definitions */
 
+#include "havok/hkpdynamics/hkpContactListener.h"
+
+class hkpEntityCallbackUtil
+{
+public:
+    static void fireEntityAdded(hkpEntity * entity);
+    static void fireEntityRemoved(hkpEntity * entity);
+    static void fireEntityShapeSet(hkpEntity * entity);
+    static void fireEntitySetMotionType(hkpEntity * entity);
+    static void fireEntityDeleted(hkpEntity * entity);
+    static void fireContactConstraintAddedCallback(hkpEntity * entity, hkpCollisionEvent & event);
+    static void fireContactConstraintRemovedCallback(hkpEntity * entity, hkpCollisionEvent & event);
+
+protected:
+    static void fireContactPointCallbackInternal(hkpEntity * entity, hkpContactPointEvent & event);
+    static void fireContactPointAddedInternal(hkpEntity * entity, hkpContactPointAddedEvent & event);
+    static void fireContactPointRemovedInternal(hkpEntity * entity, hkpContactPointRemovedEvent & event);
+    static void fireContactProcessInternal(hkpEntity * entity, hkpContactProcessEvent & event);
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

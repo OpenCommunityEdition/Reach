@@ -18,6 +18,8 @@ extern hkClass const hkSweptTransformClass;
 class hkMotionState
 {
 public:
+    hkMotionState();
+    hkTransform & getTransform();
     static hkClass const & staticClass();
     static hkInternalClassMember const Members[];
 

@@ -39,6 +39,11 @@ public:
     virtual void removeVehicle(hkpVehicleInstance * vehicle);
     virtual void stepVehicles(hkStepInfo const & stepInfo);
 
+    void addToWorld(hkpWorld * world);
+    void removeFromWorld();
+    hkpVehicleInstance & getVehicle(int index);
+    int getNumVehicles() const;
+
     hkArray<hkpVehicleInstance *> m_registeredVehicles;
 };
 

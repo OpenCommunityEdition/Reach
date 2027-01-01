@@ -1,0 +1,52 @@
+{
+  "cluster": "hkpDefaultWorldMemoryWatchDog",
+  "description": "havok/hkpdynamics/hkpDefaultWorldMemoryWatchDog.cpp (5 functions, 1036 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpDefaultWorldMemoryWatchDog.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkMemoryRouter.h",
+    "src/havok/hkbase/hkSmallArray.h",
+    "src/havok/hkpdynamics/hkpDefaultWorldMemoryWatchDog.h",
+    "src/havok/hkpdynamics/hkpEntity.h",
+    "src/havok/hkpdynamics/hkpSimulationIsland.h",
+    "src/havok/hkpdynamics/hkpWorld.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkpDefaultWorldMemoryWatchDog@@QAA@H@Z",
+      "symbol": "??0hkpDefaultWorldMemoryWatchDog@@QAA@H@Z",
+      "rva": "0x84677c08",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkpdynamics/hkpDefaultWorldMemoryWatchDog.cpp"
+    },
+    {
+      "name": "?getAmountOfFreeHeapMemoryRequested@hkpDefaultWorldMemoryWatchDog@@UAAHXZ",
+      "symbol": "?getAmountOfFreeHeapMemoryRequested@hkpDefaultWorldMemoryWatchDog@@UAAHXZ",
+      "rva": "0x84677c58",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpDefaultWorldMemoryWatchDog.cpp"
+    },
+    {
+      "name": "?freeHeapMemoryTillRequestedAmountIsAvailable@hkpDefaultWorldMemoryWatchDog@@UAAXPAVhkpWorld@@@Z",
+      "symbol": "?freeHeapMemoryTillRequestedAmountIsAvailable@hkpDefaultWorldMemoryWatchDog@@UAAXPAVhkpWorld@@@Z",
+      "rva": "0x84677c68",
+      "size_bytes": 612,
+      "tu_file": "src/havok/hkpdynamics/hkpDefaultWorldMemoryWatchDog.cpp"
+    },
+    {
+      "name": "?reduceConstraintsInIsland@hkpDefaultWorldMemoryWatchDog@@UAAXPAVhkpSimulationIsland@@H@Z",
+      "symbol": "?reduceConstraintsInIsland@hkpDefaultWorldMemoryWatchDog@@UAAXPAVhkpSimulationIsland@@H@Z",
+      "rva": "0x84677ed0",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkpdynamics/hkpDefaultWorldMemoryWatchDog.cpp"
+    },
+    {
+      "name": "?removeObjectsFromIsland@hkpDefaultWorldMemoryWatchDog@@KAXPAVhkpSimulationIsland@@HHAAH@Z",
+      "symbol": "?removeObjectsFromIsland@hkpDefaultWorldMemoryWatchDog@@KAXPAVhkpSimulationIsland@@HHAAH@Z",
+      "rva": "0x84677f38",
+      "size_bytes": 228,
+      "tu_file": "src/havok/hkpdynamics/hkpDefaultWorldMemoryWatchDog.cpp"
+    }
+  ]
+}

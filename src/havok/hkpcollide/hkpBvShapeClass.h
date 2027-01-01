@@ -19,7 +19,16 @@ public:
     static hkClass const & staticClass();
 
     explicit hkpBvShape(hkFinishLoadedObjectFlag flag);
+    hkpBvShape(hkpShape const * boundingVolumeShape, hkpShape const * childShape);
     virtual ~hkpBvShape();
+    virtual void calcContentStatistics(hkStatisticsCollector * collector, hkClass const * cls) const;
+    virtual void getAabbImpl(hkTransform const & transform, float tolerance, hkAabb & bounds) const;
+    virtual hkBool castRayImpl(hkpShapeRayCastInput const & input, hkpShapeRayCastOutput & output) const;
+    virtual void castRayWithCollectorImpl(hkpShapeRayCastInput const & input, hkpCdBody const & body, hkpRayHitCollector & collector) const;
+    virtual hkpShapeContainer const * getContainer() const;
+
+    hkpShape const * getBoundingVolumeShape() const;
+    hkpShape const * getChildShape() const;
 
     hkpShape const * m_boundingVolumeShape;
     hkpSingleShapeContainer m_childShape;

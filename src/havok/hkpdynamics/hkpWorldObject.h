@@ -24,6 +24,9 @@ namespace hkWorldOperation { enum Result; }
 class hkpWorldObject : public hkReferencedObject
 {
 public:
+    explicit hkpWorldObject(hkFinishLoadedObjectFlag flag);
+    virtual ~hkpWorldObject();
+
     enum BroadPhaseType
     {
         BROAD_PHASE_ENTITY = 1,
@@ -35,6 +38,9 @@ public:
     {
         return m_world;
     }
+    hkBool isAddedToWorld() const;
+    void checkReadOnly() const;
+
     hkpCollidable const * getCollidable() const;
     hkpLinkedCollidable * getLinkedCollidable();
     inline hkpLinkedCollidable const * getCollidableMtUnchecked() const

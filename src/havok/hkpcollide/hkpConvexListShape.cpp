@@ -1,6 +1,20 @@
 /* ---------- headers */
 
+#define HK_DISABLE_MATH_CONSTRUCTORS
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
 #include "havok\hkpcollide\hkpConvexListShape.h"
+
+#include "havok/hkbase/hkMath.h"
+#include "havok/hkbase/hkMathTypes.h"
+#include "havok/hkbase/hkTransform.h"
+#include "havok/hkbase/hkAabb.h"
+#include "havok/hkbase/hkAabbUtil.h"
+#include "havok/hkbase/hkSphereClass.h"
+#include "havok/hkbase/hkStatisticsCollector.h"
+#include "havok/hkbase/hkMonitorStream.h"
+#include "havok/hkpcollide/hkpCdVertex.h"
+#include "havok/hkpcollide/hkpRayHitCollector.h"
+#undef HK_SOURCE_ROOT
 
 /* ---------- constants */
 
@@ -11,6 +25,259 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+#define __FILE_HAVOK__ ".\\Shape\\Misc\\ConvexList\\hkpConvexListShape.cpp"
+
+hkpConvexListShape::hkpConvexListShape(hkpConvexShape const * const * shapeArray, int numShapes)
+    : hkpConvexShape(HK_SHAPE_CONVEX_LIST, 0.0f)
+{
+    m_minDistanceToUseConvexHullForGetClosestPoints = 1.0f;
+    float radius = shapeArray[0]->getRadius();
+    for (int i = 1; i < numShapes; ++i)
+    {
+#line 28
+        HK_ASSERT2(0xf032da3a, hkMath::equal( radius, shapeArray[i]->getRadius(), .1f ), "All child shapes of a hkpConvexListShape must have identical radius");
+        if (!hkMath::equal(radius, shapeArray[i]->getRadius(), .01f))
+        {
+            HK_WARN(0xf032da3a, "All child shapes of a hkpConvexListShape must have identical radius");
+        }
+    }
+    setShapesAndRadius(shapeArray, numShapes);
+    setUseCachedAabb(true);
+}
+
+hkpConvexListShape::~hkpConvexListShape()
+{
+    for (int i = 0; i < m_childShapes.getSize(); ++i)
+    {
+        m_childShapes[i]->removeReference();
+    }
+}
+
+void hkpConvexListShape::getSupportingVertexImpl(hkVector4 const & direction, hkpCdVertex & vertex) const
+{
+    float bestDot = -3.40282e+38f;
+    int childIndex = 0;
+    for (int i = 0; i < m_childShapes.getSize(); ++i)
+    {
+        float dot;
+        hkpCdVertex candidate;
+        {
+            hkpConvexShape const * shape = m_childShapes[i];
+            shape->getSupportingVertex(direction, candidate);
+            dot = candidate.dot3(direction);
+        }
+        if (dot > bestDot)
+        {
+            bestDot = dot;
+            vertex = candidate;
+            childIndex = i;
+        }
+    }
+
+    int id = vertex.getId();
+#line 71
+    HK_ASSERT2(0xf0ad12f4, id < 256, "The convex list shape can only use child shapes with vertex ids < 256");
+    id += childIndex << 8;
+    vertex.setInt24W(id);
+}
+
+void hkpConvexListShape::convertVertexIdsToVerticesImpl(unsigned short const * ids, int count, hkpCdVertex * vertices) const
+{
+    for (int i = 0; i < count; ++i)
+    {
+        unsigned short id = *ids;
+        int childIndex = id >> 8;
+        id &= 0xff;
+        hkpConvexShape const * child = m_childShapes[childIndex];
+        child->convertVertexIdsToVertices(&id, 1, vertices);
+        int vertexId = vertices->getId();
+        vertexId += childIndex << 8;
+        vertices->setInt24W(vertexId);
+        ++ids;
+        ++vertices;
+    }
+}
+
+void hkpConvexListShape::getFirstVertex(hkVector4 & vertex) const
+{
+    hkpConvexShape const * shape = m_childShapes[0];
+    shape->getFirstVertex(vertex);
+}
+
+int hkpConvexListShape::getNumCollisionSpheresImpl() const
+{
+    int count = 0;
+    for (int i = 0; i < m_childShapes.getSize(); ++i)
+    {
+        hkpConvexShape const * shape = m_childShapes[i];
+        count += shape->getNumCollisionSpheres();
+    }
+    return count;
+}
+
+hkSphere const * hkpConvexListShape::getCollisionSpheresImpl(hkSphere * buffer) const
+{
+    hkSphere * current = buffer;
+    for (int i = 0; i < m_childShapes.getSize(); ++i)
+    {
+        hkpConvexShape const * shape = m_childShapes[i];
+        shape->getCollisionSpheres(current);
+        int count = shape->getNumCollisionSpheres();
+        current += count;
+    }
+    return buffer;
+}
+
+void hkpConvexListShape::setShapesAndRadius(hkpConvexShape const * const * shapeArray, int numShapes)
+{
+#line 136
+    HK_ASSERT2(0x282822c7, m_childShapes.getSize()==0, "You can only call setShapes once during construction.");
+    HK_ASSERT2(0x221e5b17, numShapes, "You cannot create a hkpConvexListShape with no child shapes");
+    m_childShapes.setSize(numShapes);
+    m_radius = shapeArray[0]->getRadius();
+    for (int i = 0; i < numShapes; ++i)
+    {
+#line 144
+        HK_ASSERT2(0xfeaf9625, shapeArray[i] != HK_NULL, "You cannot create a hkpConvexListShape with a shapeArray containing NULL pointers");
+        HK_ASSERT2(0xa456bdbd, hkMath::equal(m_radius, shapeArray[i]->getRadius()), "You cannot create a hkpConvexListShape with child shapes of different radii");
+        m_childShapes[i] = shapeArray[i];
+        shapeArray[i]->addReference();
+    }
+}
+
+void hkpConvexListShape::setUseCachedAabb(bool useCachedAabb)
+{
+    m_useCachedAabb = useCachedAabb;
+    if (useCachedAabb)
+    {
+        hkAabb bounds;
+        bounds.m_min.setAll(3.40282e+38f);
+        bounds.m_max.setAll(-3.40282e+38f);
+        for (int i = 0; i < m_childShapes.getSize(); ++i)
+        {
+            hkAabb child;
+            m_childShapes[i]->getAabb(hkTransform::getIdentity(), 0.0f, child);
+            bounds.m_min.setMin4(bounds.m_min, child.m_min);
+            bounds.m_max.setMax4(bounds.m_max, child.m_max);
+        }
+        bounds.getCenter(m_aabbCenter);
+        bounds.getHalfExtents(m_aabbHalfExtents);
+    }
+}
+
+bool hkpConvexListShape::getUseCachedAabb()
+{
+    return m_useCachedAabb;
+}
+
+void hkpConvexListShape::getAabbImpl(hkTransform const & transform, float tolerance, hkAabb & bounds) const
+{
+    if (m_useCachedAabb)
+    {
+        hkAabbUtil::calcAabb(transform, m_aabbHalfExtents, m_aabbCenter, tolerance + m_radius, bounds);
+    }
+    else
+    {
+        m_childShapes[0]->getAabb(transform, tolerance, bounds);
+        hkAabb child;
+        for (int i = 1; i < m_childShapes.getSize(); ++i)
+        {
+            m_childShapes[i]->getAabb(transform, tolerance, child);
+            bounds.m_min.setMin4(bounds.m_min, child.m_min);
+            bounds.m_max.setMax4(bounds.m_max, child.m_max);
+        }
+    }
+}
+
+int hkpConvexListShape::getNumChildShapes() const
+{
+    return m_childShapes.getSize();
+}
+
+hkpShapeKey hkpConvexListShape::getFirstKey() const
+{
+    return 0;
+}
+
+hkpShapeKey hkpConvexListShape::getNextKey(hkpShapeKey oldKey) const
+{
+    if (static_cast<int>(oldKey + 1) < m_childShapes.getSize())
+    {
+        return oldKey + 1;
+    }
+    else
+    {
+        return HK_INVALID_SHAPE_KEY;
+    }
+}
+
+hkpShape const * hkpConvexListShape::getChildShape(hkpShapeKey key, hkpShapeBuffer & buffer) const
+{
+    hkpConvexListShape const * list = this;
+    return list->m_childShapes[key];
+}
+
+unsigned int hkpConvexListShape::getCollisionFilterInfo(hkpShapeKey key) const
+{
+#line 233
+    HK_WARN_ONCE(0xeaab8764, "Collision filtering does not work for hkConvexListShapes");
+    return 0;
+}
+
+void hkpConvexListShape::calcContentStatistics(hkStatisticsCollector * collector, hkClass const * cls) const
+{
+    collector->addArray("ChildPtrs", m_childShapes);
+    for (int i = 0; i < m_childShapes.getSize(); ++i)
+    {
+        collector->addReferencedObject(HK_NULL, m_childShapes[i], 0);
+    }
+    hkReferencedObject::calcContentStatistics(collector, &hkpConvexShapeClass);
+}
+
+hkBool hkpConvexListShape::castRayImpl(hkpShapeRayCastInput const & input, hkpShapeRayCastOutput & output) const
+{
+    HK_MONITOR_TIMER("TtrcCxList");
+    hkTimeFunctionHelper timer;
+    output.changeLevel(1);
+    hkpShapeKey hitKey = HK_INVALID_SHAPE_KEY;
+    __declspec(align(16)) hkpShapeBuffer buffer;
+    for (hkpShapeKey key = getFirstKey(); key != HK_INVALID_SHAPE_KEY; key = getNextKey(key))
+    {
+        hkpShape const * shape = getChildShape(key, buffer);
+        if (shape->castRay(input, output))
+        {
+            hitKey = key;
+        }
+    }
+    output.changeLevel(-1);
+    if (hitKey != HK_INVALID_SHAPE_KEY)
+    {
+        output.setKey(hitKey);
+    }
+    return hitKey != HK_INVALID_SHAPE_KEY;
+}
+
+void hkpConvexListShape::castRayWithCollectorImpl(hkpShapeRayCastInput const & input, hkpCdBody const & cdBody, hkpRayHitCollector & collector) const
+{
+    HK_MONITOR_TIMER("TtrcShpCollect");
+    hkTimeFunctionHelper functionTimer;
+#line 286
+    HK_ASSERT2(0x5c50f827, cdBody.getShape() == this, "inconsistent cdBody, shapePointer is wrong");
+    __declspec(align(16)) hkpShapeBuffer buffer;
+    for (hkpShapeKey key = getFirstKey(); key != HK_INVALID_SHAPE_KEY; key = getNextKey(key))
+    {
+        hkpShape const * shape = getChildShape(key, buffer);
+        __declspec(align(16)) hkpCdBody child(&cdBody);
+        child.setShape(shape, key);
+        shape->castRayWithCollector(input, child, collector);
+    }
+}
+
+hkpShapeContainer const * hkpConvexListShape::getContainer() const
+{
+    return this;
+}
 
 /* ---------- private code */
 

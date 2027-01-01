@@ -1,0 +1,61 @@
+{
+  "cluster": "hkpRejectChassisListenerClass",
+  "description": "havok/hkpVehicle/hkpRejectChassisListenerClass.cpp (7 functions, 492 bytes of .text)",
+  "tus": [
+    "src/havok/hkpVehicle/hkpRejectChassisListenerClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpVehicle/hkpRejectChassisListenerClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkpRejectChassisListener@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpRejectChassisListener@@SAABVhkClass@@XZ",
+      "rva": "0x84831f50",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpVehicle/hkpRejectChassisListenerClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpRejectChassisListener@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpRejectChassisListener@@YAXPAXH@Z",
+      "rva": "0x84831f60",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpVehicle/hkpRejectChassisListenerClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpRejectChassisListener@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpRejectChassisListener@@YAXPAX@Z",
+      "rva": "0x84831fd0",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpVehicle/hkpRejectChassisListenerClass.cpp"
+    },
+    {
+      "name": "?getVtablehkpRejectChassisListener@@YAPBXXZ",
+      "symbol": "?getVtablehkpRejectChassisListener@@YAPBXXZ",
+      "rva": "0x84832010",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpVehicle/hkpRejectChassisListenerClass.cpp"
+    },
+    {
+      "name": "??2hkpRejectChassisListener@@SAPAXIPAX@Z",
+      "symbol": "??2hkpRejectChassisListener@@SAPAXIPAX@Z",
+      "rva": "0x84832070",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpVehicle/hkpRejectChassisListenerClass.cpp"
+    },
+    {
+      "name": "??__EhkpRejectChassisListenerClass@@YAXXZ",
+      "symbol": "??__EhkpRejectChassisListenerClass@@YAXXZ",
+      "rva": "0x850293f0",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpVehicle/hkpRejectChassisListenerClass.cpp"
+    },
+    {
+      "name": "??__EhkpRejectChassisListenerTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpRejectChassisListenerTypeInfo@@YAXXZ",
+      "rva": "0x85029470",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpVehicle/hkpRejectChassisListenerClass.cpp"
+    }
+  ]
+}

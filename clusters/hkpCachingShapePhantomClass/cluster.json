@@ -1,0 +1,89 @@
+{
+  "cluster": "hkpCachingShapePhantomClass",
+  "description": "havok/hkpdynamics/hkpCachingShapePhantomClass.cpp (10 functions, 732 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpCachingShapePhantomClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkError.h",
+    "src/havok/hkpcollide/hkpCdBodyClass.h",
+    "src/havok/hkpcollide/hkpCollidable.h",
+    "src/havok/hkpdynamics/hkpCachingShapePhantom.h",
+    "src/havok/hkpdynamics/hkpCachingShapePhantomClass.h",
+    "src/havok/hkpdynamics/hkpPhantom.h",
+    "src/havok/hkpdynamics/hkpShapePhantom.h",
+    "src/havok/hkpdynamics/hkpWorldObject.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkpCachingShapePhantom@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpCachingShapePhantom@@SAABVhkClass@@XZ",
+      "rva": "0x84012c50",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpCachingShapePhantomClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpCachingShapePhantom@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpCachingShapePhantom@@YAXPAXH@Z",
+      "rva": "0x84012c60",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpdynamics/hkpCachingShapePhantomClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpCachingShapePhantom@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpCachingShapePhantom@@YAXPAX@Z",
+      "rva": "0x84012cd0",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpdynamics/hkpCachingShapePhantomClass.cpp"
+    },
+    {
+      "name": "?getVtablehkpCachingShapePhantom@@YAPBXXZ",
+      "symbol": "?getVtablehkpCachingShapePhantom@@YAPBXXZ",
+      "rva": "0x84012d10",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpdynamics/hkpCachingShapePhantomClass.cpp"
+    },
+    {
+      "name": "??0hkpCachingShapePhantom@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkpCachingShapePhantom@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x84012d70",
+      "size_bytes": 92,
+      "tu_file": "src/havok/hkpdynamics/hkpCachingShapePhantomClass.cpp"
+    },
+    {
+      "name": "merged_84012DD0",
+      "symbol": "merged_84012DD0",
+      "rva": "0x84012dd0",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpCachingShapePhantomClass.cpp"
+    },
+    {
+      "name": "??0?$hkArray@UhkpCollisionDetail@hkpCachingShapePhantom@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??0?$hkArray@UhkpCollisionDetail@hkpCachingShapePhantom@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x84012e18",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpdynamics/hkpCachingShapePhantomClass.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@UhkpCollisionDetail@hkpCachingShapePhantom@@@@QAA@XZ",
+      "symbol": "??0?$hkArrayBase@UhkpCollisionDetail@hkpCachingShapePhantom@@@@QAA@XZ",
+      "rva": "0x84012e48",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpCachingShapePhantomClass.cpp"
+    },
+    {
+      "name": "??__EhkpCachingShapePhantomClass@@YAXXZ",
+      "symbol": "??__EhkpCachingShapePhantomClass@@YAXXZ",
+      "rva": "0x850257a0",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpdynamics/hkpCachingShapePhantomClass.cpp"
+    },
+    {
+      "name": "??__EhkpCachingShapePhantomTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpCachingShapePhantomTypeInfo@@YAXXZ",
+      "rva": "0x85025820",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpCachingShapePhantomClass.cpp"
+    }
+  ]
+}

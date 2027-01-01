@@ -3,6 +3,8 @@
 #define __HKPCOLLIDABLE_H__
 
 /* ---------- headers */
+#include "havok/hkbase/hkMemoryRouter.h"
+
 
 /* ---------- constants */
 
@@ -19,8 +21,31 @@ class hkAabbUint32;
 class hkpCollidable : public hkpCdBody
 {
 public:
+    enum ForceCollideOntoPpuReasons
+    {
+        FORCE_PPU_USER_REQUEST = 1,
+        FORCE_PPU_SHAPE_REQUEST = 2,
+        FORCE_PPU_MODIFIER_REQUEST = 4
+    };
+
     struct BoundingVolumeData
     {
+        static hkClass const & staticClass();
+
+        static void * operator new(unsigned int n, void * storage)
+        {
+            if (n != sizeof(hkpCollidable::BoundingVolumeData))
+            {
+                if (hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ASSERT,
+                    0x77bb90a1, "n == sizeof(hkpCollidable::BoundingVolumeData)",
+                    "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/Collide/Agent/Collidable/hkpCollidable.h", 131))
+                {
+                    __debugbreak();
+                }
+            }
+            return storage;
+        }
+
         explicit BoundingVolumeData(hkFinishLoadedObjectFlag flag)
         {
             if (flag.m_finishing)
@@ -70,6 +95,31 @@ public:
     }
 
     ~hkpCollidable();
+    static hkClass const & staticClass();
+    static hkInternalClassMember const Members[];
+
+    static void * operator new(unsigned int n, void * storage)
+    {
+        if (n != sizeof(hkpCollidable))
+        {
+            if (hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ASSERT,
+                0x77bb90a1, "n == sizeof(hkpCollidable)",
+                "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/Collide/Agent/Collidable/hkpCollidable.h", 41))
+            {
+                __debugbreak();
+            }
+        }
+        return storage;
+    }
+
+    static void operator delete(void * p)
+    {
+        if (p)
+        {
+            hkMemoryRouter::getInstance().heap().blockFree(p, sizeof(hkpCollidable));
+        }
+    }
+
 
     unsigned int getCollisionFilterInfo() const;
     hkpShape const * getShape() const;

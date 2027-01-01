@@ -19,6 +19,12 @@ static hkpShapeKey const HK_INVALID_SHAPE_KEY = 0xffffffff;
 class hkpShapeContainer
 {
 public:
+    enum ReferencePolicy
+    {
+        REFERENCE_POLICY_IGNORE,
+        REFERENCE_POLICY_INCREMENT
+    };
+
     hkpShapeContainer();
     virtual ~hkpShapeContainer();
     virtual int getNumChildShapes() const;
@@ -37,12 +43,14 @@ public:
     static void * operator new(unsigned int size, void * storage);
 
     explicit hkpSingleShapeContainer(hkFinishLoadedObjectFlag flag);
+    hkpSingleShapeContainer(hkpShape const * child, ReferencePolicy policy);
     virtual ~hkpSingleShapeContainer();
     virtual int getNumChildShapes() const;
     virtual hkpShapeKey getFirstKey() const;
     virtual hkpShapeKey getNextKey(hkpShapeKey oldKey) const;
     virtual hkpShape const * getChildShape(hkpShapeKey key, hkpShapeBuffer & buffer) const;
 
+    hkpShape const * operator->() const;
     hkpShape const * getChild() const;
     hkpShape const * m_childShape;
 };

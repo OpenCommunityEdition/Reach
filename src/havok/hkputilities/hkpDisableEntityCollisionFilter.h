@@ -28,6 +28,10 @@ public:
     {
     }
 
+    hkpDisableEntityCollisionFilter();
+    hkBool addEntityToFilter(hkpEntity * entity);
+    hkBool removeEntityFromFilter(hkpEntity * entity);
+
     virtual ~hkpDisableEntityCollisionFilter();
     virtual hkBool isCollisionEnabled(hkpCollidable const & a, hkpCollidable const & b) const;
     virtual hkBool isCollisionEnabled(hkpCollisionInput const & input, hkpCdBody const & a, hkpCdBody const & b,

@@ -25,6 +25,9 @@ struct hkpShapeRayCastOutput : public hkpShapeRayCastCollectorOutput
 
     unsigned int m_shapeKeys[MAX_HIERARCHY_DEPTH];
     int m_shapeKeyIndex;
+
+    void changeLevel(int delta);
+    void setKey(unsigned int key);
 };
 
 struct hkpWorldRayCastOutput : public hkpShapeRayCastOutput

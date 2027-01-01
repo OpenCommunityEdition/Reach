@@ -16,8 +16,21 @@ __declspec(align(16)) class hkVector4
 {
 public:
 
+    hkSimdReal getSimdAt(int component) const;
+    void setNeg3(hkVector4 const & value);
+    void setNeg4(hkVector4 const & value);
+
     float & operator()(int index);
     void set(float x, float y, float z, float w);
+    void setInterpolate4(hkVector4 const & a, hkVector4 const & b, hkSimdReal const & t);
+    void setAdd4(hkVector4 const & a, hkVector4 const & b);
+    void setRotatedDir(class hkRotation const & rotation, hkVector4 const & v);
+    void zeroElement(int index);
+    void add3clobberW(hkVector4 const & v);
+    hkSimdReal lengthSquared4() const;
+    void normalize4();
+    void setInt24W(int value);
+    void setAll3(float value);
     void setAll(float value);
     void setMax4(hkVector4 const & a, hkVector4 const & b);
     void setMin4(hkVector4 const & a, hkVector4 const & b);

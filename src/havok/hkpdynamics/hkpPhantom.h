@@ -10,6 +10,10 @@
 
 #include "havok/hkpdynamics/hkpWorldObject.h"
 
+#include "havok/hkbase/hkMemoryRouter.h"
+
+class hkpPhantomListener;
+class hkpPhantomOverlapListener;
 class hkpCollidable;
 class hkAabb;
 enum hkpPhantomType;
@@ -17,11 +21,38 @@ enum hkpPhantomType;
 class hkpPhantom : public hkpWorldObject
 {
 public:
+    static void * operator new(unsigned int, void * storage)
+    {
+        return storage;
+    }
+
+    static void operator delete(void * p)
+    {
+        hkReferencedObject * object = static_cast<hkReferencedObject *>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, object->m_memSizeAndFlags);
+    }
+
+    explicit hkpPhantom(hkFinishLoadedObjectFlag flag)
+        : hkpWorldObject(flag)
+    {
+    }
+
+    virtual ~hkpPhantom();
+    virtual void calcContentStatistics(hkStatisticsCollector * collector, hkClass const * cls) const;
     virtual hkpPhantomType getType() const = 0;
     virtual void calcAabb(hkAabb & aabb) = 0;
     virtual void addOverlappingCollidable(hkpCollidable * collidable) = 0;
     virtual hkBool isOverlappingCollidableAdded(hkpCollidable const * collidable) = 0;
     virtual void removeOverlappingCollidable(hkpCollidable * collidable) = 0;
+    virtual void ensureDeterministicOrder() = 0;
+    virtual hkpPhantom * clone() const = 0;
+
+    // Only phantoms that cache collection filters need an update.
+    virtual void updateShapeCollectionFilter() {}
+    virtual void deallocateInternalArrays();
+
+    hkArray<hkpPhantomOverlapListener *> m_overlapListeners;
+    hkArray<hkpPhantomListener *> m_phantomListeners;
 };
 
 /* ---------- prototypes */

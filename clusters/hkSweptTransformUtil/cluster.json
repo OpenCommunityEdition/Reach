@@ -1,0 +1,123 @@
+{
+  "cluster": "hkSweptTransformUtil",
+  "description": "havok/hkbase/hkSweptTransformUtil.cpp (15 functions, 3712 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkSweptTransformUtil.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkMath.h",
+    "src/havok/hkbase/hkMotionState.h",
+    "src/havok/hkbase/hkQuaternion.h",
+    "src/havok/hkbase/hkSweptTransform.h",
+    "src/havok/hkbase/hkSweptTransformUtil.h",
+    "src/havok/hkbase/hkTransform.h",
+    "src/havok/hkbase/hkVector4.h"
+  ],
+  "functions": [
+    {
+      "name": "?lerp2@hkSweptTransformUtil@@YAXABVhkSweptTransform@@MAAVhkTransform@@@Z",
+      "symbol": "?lerp2@hkSweptTransformUtil@@YAXABVhkSweptTransform@@MAAVhkTransform@@@Z",
+      "rva": "0x84c8c558",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkbase/hkSweptTransformUtil.cpp"
+    },
+    {
+      "name": "?lerp2Ha@hkSweptTransformUtil@@YAXABVhkSweptTransform@@MMAAVhkTransform@@@Z",
+      "symbol": "?lerp2Ha@hkSweptTransformUtil@@YAXABVhkSweptTransform@@MMAAVhkTransform@@@Z",
+      "rva": "0x84c8c5a0",
+      "size_bytes": 80,
+      "tu_file": "src/havok/hkbase/hkSweptTransformUtil.cpp"
+    },
+    {
+      "name": "?lerp2Rel@hkSweptTransformUtil@@YAXABVhkSweptTransform@@MAAVhkTransform@@@Z",
+      "symbol": "?lerp2Rel@hkSweptTransformUtil@@YAXABVhkSweptTransform@@MAAVhkTransform@@@Z",
+      "rva": "0x84c8c5f0",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkbase/hkSweptTransformUtil.cpp"
+    },
+    {
+      "name": "?backStepMotionState@hkSweptTransformUtil@@YAXMAAVhkMotionState@@@Z",
+      "symbol": "?backStepMotionState@hkSweptTransformUtil@@YAXMAAVhkMotionState@@@Z",
+      "rva": "0x84c8c628",
+      "size_bytes": 240,
+      "tu_file": "src/havok/hkbase/hkSweptTransformUtil.cpp"
+    },
+    {
+      "name": "?freezeMotionState@hkSweptTransformUtil@@YAXMAAVhkMotionState@@@Z",
+      "symbol": "?freezeMotionState@hkSweptTransformUtil@@YAXMAAVhkMotionState@@@Z",
+      "rva": "0x84c8c718",
+      "size_bytes": 504,
+      "tu_file": "src/havok/hkbase/hkSweptTransformUtil.cpp"
+    },
+    {
+      "name": "?setTimeInformation@hkSweptTransformUtil@@YAXMMAAVhkMotionState@@@Z",
+      "symbol": "?setTimeInformation@hkSweptTransformUtil@@YAXMMAAVhkMotionState@@@Z",
+      "rva": "0x84c8c910",
+      "size_bytes": 92,
+      "tu_file": "src/havok/hkbase/hkSweptTransformUtil.cpp"
+    },
+    {
+      "name": "?warpTo@hkSweptTransformUtil@@YAXABVhkVector4@@ABVhkQuaternion@@AAVhkMotionState@@@Z",
+      "symbol": "?warpTo@hkSweptTransformUtil@@YAXABVhkVector4@@ABVhkQuaternion@@AAVhkMotionState@@@Z",
+      "rva": "0x84c8c970",
+      "size_bytes": 288,
+      "tu_file": "src/havok/hkbase/hkSweptTransformUtil.cpp"
+    },
+    {
+      "name": "?warpTo@hkSweptTransformUtil@@YAXABVhkTransform@@AAVhkMotionState@@@Z",
+      "symbol": "?warpTo@hkSweptTransformUtil@@YAXABVhkTransform@@AAVhkMotionState@@@Z",
+      "rva": "0x84c8ca90",
+      "size_bytes": 300,
+      "tu_file": "src/havok/hkbase/hkSweptTransformUtil.cpp"
+    },
+    {
+      "name": "?warpToPosition@hkSweptTransformUtil@@YAXABVhkVector4@@AAVhkMotionState@@@Z",
+      "symbol": "?warpToPosition@hkSweptTransformUtil@@YAXABVhkVector4@@AAVhkMotionState@@@Z",
+      "rva": "0x84c8cbc0",
+      "size_bytes": 252,
+      "tu_file": "src/havok/hkbase/hkSweptTransformUtil.cpp"
+    },
+    {
+      "name": "?warpToRotation@hkSweptTransformUtil@@YAXABVhkQuaternion@@AAVhkMotionState@@@Z",
+      "symbol": "?warpToRotation@hkSweptTransformUtil@@YAXABVhkQuaternion@@AAVhkMotionState@@@Z",
+      "rva": "0x84c8ccc0",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkbase/hkSweptTransformUtil.cpp"
+    },
+    {
+      "name": "?keyframeMotionState@hkSweptTransformUtil@@YAXABVhkStepInfo@@ABVhkVector4@@ABVhkQuaternion@@AAVhkMotionState@@@Z",
+      "symbol": "?keyframeMotionState@hkSweptTransformUtil@@YAXABVhkStepInfo@@ABVhkVector4@@ABVhkQuaternion@@AAVhkMotionState@@@Z",
+      "rva": "0x84c8cd18",
+      "size_bytes": 372,
+      "tu_file": "src/havok/hkbase/hkSweptTransformUtil.cpp"
+    },
+    {
+      "name": "?setCentreOfRotationLocal@hkSweptTransformUtil@@YAXABVhkVector4@@AAVhkMotionState@@@Z",
+      "symbol": "?setCentreOfRotationLocal@hkSweptTransformUtil@@YAXABVhkVector4@@AAVhkMotionState@@@Z",
+      "rva": "0x84c8ce90",
+      "size_bytes": 196,
+      "tu_file": "src/havok/hkbase/hkSweptTransformUtil.cpp"
+    },
+    {
+      "name": "?_lerp2@hkSweptTransformUtil@@YAXABVhkSweptTransform@@MAAVhkTransform@@@Z",
+      "symbol": "?_lerp2@hkSweptTransformUtil@@YAXABVhkSweptTransform@@MAAVhkTransform@@@Z",
+      "rva": "0x84c8cf58",
+      "size_bytes": 180,
+      "tu_file": "src/havok/hkbase/hkSweptTransformUtil.cpp"
+    },
+    {
+      "name": "?_lerp2@hkSweptTransformUtil@@YAXABVhkSweptTransform@@MAAVhkQuaternion@@@Z",
+      "symbol": "?_lerp2@hkSweptTransformUtil@@YAXABVhkSweptTransform@@MAAVhkQuaternion@@@Z",
+      "rva": "0x84c8d010",
+      "size_bytes": 368,
+      "tu_file": "src/havok/hkbase/hkSweptTransformUtil.cpp"
+    },
+    {
+      "name": "?getInterpolationValueHiAccuracy@hkSweptTransform@@QBAMMM@Z",
+      "symbol": "?getInterpolationValueHiAccuracy@hkSweptTransform@@QBAMMM@Z",
+      "rva": "0x84c8d180",
+      "size_bytes": 628,
+      "tu_file": "src/havok/hkbase/hkSweptTransformUtil.cpp"
+    }
+  ]
+}

@@ -27,6 +27,8 @@ public:
     static hkClass const & staticClass();
     static hkInternalClassMember const Members[];
 
+    hkpMultiRayShape(Ray const * rays, int numRays, float rayPenetrationDistance);
+
     explicit hkpMultiRayShape(hkFinishLoadedObjectFlag flag)
         : hkpShape(flag), m_rays(flag)
     {

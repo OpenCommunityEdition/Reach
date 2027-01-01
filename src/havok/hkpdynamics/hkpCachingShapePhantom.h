@@ -8,6 +8,50 @@
 
 /* ---------- definitions */
 
+#include "havok/hkpdynamics/hkpShapePhantom.h"
+
+class hkpCollisionAgent;
+
+class hkpCachingShapePhantom : public hkpShapePhantom
+{
+public:
+    struct hkpCollisionDetail
+    {
+        hkpCollisionAgent * m_agent;
+        hkpCollidable * m_collidable;
+    };
+
+    static hkClass const & staticClass();
+    static hkInternalClassMember const Members[];
+
+    explicit hkpCachingShapePhantom(hkFinishLoadedObjectFlag flag)
+        : hkpShapePhantom(flag)
+    {
+    }
+
+    virtual ~hkpCachingShapePhantom();
+    virtual void calcContentStatistics(hkStatisticsCollector * collector, hkClass const * cls) const;
+    virtual hkpPhantomType getType() const;
+    virtual void addOverlappingCollidable(hkpCollidable * collidable);
+    virtual hkBool isOverlappingCollidableAdded(hkpCollidable const * collidable);
+    virtual void removeOverlappingCollidable(hkpCollidable * collidable);
+    virtual void ensureDeterministicOrder();
+    virtual hkpPhantom * clone() const;
+    virtual void updateShapeCollectionFilter();
+    virtual void deallocateInternalArrays();
+
+    virtual void setPositionAndLinearCast(hkVector4 const & position, hkpLinearCastInput const & input,
+        hkpCdPointCollector & collector, hkpCdPointCollector * startCollector);
+    virtual void setTransformAndLinearCast(hkTransform const & transform, hkpLinearCastInput const & input,
+        hkpCdPointCollector & collector, hkpCdPointCollector * startCollector);
+    virtual void getClosestPoints(hkpCdPointCollector & collector, hkpCollisionInput const * input);
+    virtual void getPenetrations(hkpCdBodyPairCollector & collector, hkpCollisionInput const * input);
+
+
+    hkArray<hkpCollisionDetail> m_collisionDetails;
+    hkBool m_orderDirty;
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

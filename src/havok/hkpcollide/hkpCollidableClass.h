@@ -8,6 +8,18 @@
 
 /* ---------- definitions */
 
+#include "havok/hkpcollide/hkpCollidable.h"
+#include "havok/hkbase/hkClassEnum.h"
+
+extern hkClassEnum const * hkpCollidableForceCollideOntoPpuReasonsEnum;
+extern hkTypeInfo const hkpCollidableBoundingVolumeDataTypeInfo;
+
+extern hkClass const hkpTypedBroadPhaseHandleClass;
+extern hkClass const hkpCollidableBoundingVolumeDataClass;
+extern hkClass const hkpCollidableClass;
+extern hkTypeInfo const hkpCollidableTypeInfo;
+
+
 /* ---------- prototypes */
 
 /* ---------- globals */

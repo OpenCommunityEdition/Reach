@@ -32,6 +32,9 @@ public:
     hkpShapeType getType() const;
     static void * operator new(unsigned int size, void * storage);
 
+    void getAabb(hkTransform const & transform, float tolerance, hkAabb & bounds) const;
+    hkBool castRay(hkpShapeRayCastInput const & input, hkpShapeRayCastOutput & output) const;
+    void castRayWithCollector(hkpShapeRayCastInput const & input, hkpCdBody const & body, hkpRayHitCollector & collector) const;
     static void operator delete(void * p);
     struct CalcSizeForSpuInput;
 

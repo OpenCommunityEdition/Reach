@@ -17,10 +17,14 @@ class hkpShape;
 class hkpCdBody
 {
 public:
+
+    class hkTransform const & getTransform() const;
     static hkClass const & staticClass();
     static hkInternalClassMember const Members[];
 
     hkpCdBody() {}
+    explicit hkpCdBody(hkpCdBody const * parent);
+    void setShape(hkpShape const * shape, unsigned int key);
 
     hkpCdBody const * getParent() const;
     unsigned int getShapeKey() const;

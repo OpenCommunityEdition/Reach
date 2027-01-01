@@ -1,0 +1,132 @@
+{
+  "cluster": "hkpAabbPhantomClass",
+  "description": "havok/hkpdynamics/hkpAabbPhantomClass.cpp (16 functions, 1292 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpAabbPhantomClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkAabb.h",
+    "src/havok/hkbase/hkArrayUtil.h",
+    "src/havok/hkbase/hkError.h",
+    "src/havok/hkpcollide/hkpCdBodyClass.h",
+    "src/havok/hkpcollide/hkpCollidable.h",
+    "src/havok/hkpdynamics/hkpAabbPhantom.h",
+    "src/havok/hkpdynamics/hkpAabbPhantomClass.h",
+    "src/havok/hkpdynamics/hkpPhantom.h",
+    "src/havok/hkpdynamics/hkpWorldObject.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkpAabbPhantom@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpAabbPhantom@@SAABVhkClass@@XZ",
+      "rva": "0x840130b8",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpAabbPhantomClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpAabbPhantom@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpAabbPhantom@@YAXPAXH@Z",
+      "rva": "0x840130c8",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpdynamics/hkpAabbPhantomClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpAabbPhantom@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpAabbPhantom@@YAXPAX@Z",
+      "rva": "0x84013138",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpdynamics/hkpAabbPhantomClass.cpp"
+    },
+    {
+      "name": "?getVtablehkpAabbPhantom@@YAPBXXZ",
+      "symbol": "?getVtablehkpAabbPhantom@@YAPBXXZ",
+      "rva": "0x84013178",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpdynamics/hkpAabbPhantomClass.cpp"
+    },
+    {
+      "name": "??0hkpAabbPhantom@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkpAabbPhantom@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x840131d8",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkpdynamics/hkpAabbPhantomClass.cpp"
+    },
+    {
+      "name": "?getMotionState@hkpAabbPhantom@@MAAPAVhkMotionState@@XZ",
+      "symbol": "?getMotionState@hkpAabbPhantom@@MAAPAVhkMotionState@@XZ",
+      "rva": "0x84013258",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpAabbPhantomClass.cpp"
+    },
+    {
+      "name": "merged_84013268",
+      "symbol": "merged_84013268",
+      "rva": "0x84013268",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpAabbPhantomClass.cpp"
+    },
+    {
+      "name": "?ensureSpuAlignment@hkpAabbPhantom@@AAAXXZ",
+      "symbol": "?ensureSpuAlignment@hkpAabbPhantom@@AAAXXZ",
+      "rva": "0x840132b0",
+      "size_bytes": 304,
+      "tu_file": "src/havok/hkpdynamics/hkpAabbPhantomClass.cpp"
+    },
+    {
+      "name": "??0?$hkArray@PAVhkpCollidable@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??0?$hkArray@PAVhkpCollidable@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x840133e0",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpdynamics/hkpAabbPhantomClass.cpp"
+    },
+    {
+      "name": "?reserveExactly@?$hkArray@PAVhkpCollidable@@UhkContainerHeapAllocator@@@@QAAXH@Z",
+      "symbol": "?reserveExactly@?$hkArray@PAVhkpCollidable@@UhkContainerHeapAllocator@@@@QAAXH@Z",
+      "rva": "0x84013410",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpdynamics/hkpAabbPhantomClass.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@PAVhkpCollidable@@@@QAA@XZ",
+      "symbol": "??0?$hkArrayBase@PAVhkpCollidable@@@@QAA@XZ",
+      "rva": "0x84013470",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpAabbPhantomClass.cpp"
+    },
+    {
+      "name": "?getCapacity@?$hkArrayBase@PAVhkpCollidable@@@@QBAHXZ",
+      "symbol": "?getCapacity@?$hkArrayBase@PAVhkpCollidable@@@@QBAHXZ",
+      "rva": "0x840134a0",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkpdynamics/hkpAabbPhantomClass.cpp"
+    },
+    {
+      "name": "?_reserveExactly@?$hkArrayBase@PAVhkpCollidable@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "symbol": "?_reserveExactly@?$hkArrayBase@PAVhkpCollidable@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "rva": "0x840134b8",
+      "size_bytes": 80,
+      "tu_file": "src/havok/hkpdynamics/hkpAabbPhantomClass.cpp"
+    },
+    {
+      "name": "?begin@?$hkArrayBase@PAVhkpCollidable@@@@QAAPAPAVhkpCollidable@@XZ",
+      "symbol": "?begin@?$hkArrayBase@PAVhkpCollidable@@@@QAAPAPAVhkpCollidable@@XZ",
+      "rva": "0x84013508",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpAabbPhantomClass.cpp"
+    },
+    {
+      "name": "??__EhkpAabbPhantomClass@@YAXXZ",
+      "symbol": "??__EhkpAabbPhantomClass@@YAXXZ",
+      "rva": "0x850259f8",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpdynamics/hkpAabbPhantomClass.cpp"
+    },
+    {
+      "name": "??__EhkpAabbPhantomTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpAabbPhantomTypeInfo@@YAXXZ",
+      "rva": "0x85025a78",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpAabbPhantomClass.cpp"
+    }
+  ]
+}

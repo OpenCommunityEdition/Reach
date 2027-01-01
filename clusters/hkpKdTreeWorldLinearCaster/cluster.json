@@ -1,0 +1,67 @@
+{
+  "cluster": "hkpKdTreeWorldLinearCaster",
+  "description": "havok/hkpcollide/hkpKdTreeWorldLinearCaster.cpp (7 functions, 1336 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpKdTreeWorldLinearCaster.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkAabb.h",
+    "src/havok/hkbase/hkVector4.h",
+    "src/havok/hkinternal/hkKdTreeAabbCastUtils.h",
+    "src/havok/hkpcollide/hkpCdBodyClass.h",
+    "src/havok/hkpcollide/hkpCollisionDispatcher.h",
+    "src/havok/hkpcollide/hkpKdTreeWorldLinearCaster.h",
+    "src/havok/hkpcollide/hkpShape.h"
+  ],
+  "functions": [
+    {
+      "name": "?addMidPhaseHit@hkpKdTreeWorldLinearCaster@@MAA?AVhkBool@@K@Z",
+      "symbol": "?addMidPhaseHit@hkpKdTreeWorldLinearCaster@@MAA?AVhkBool@@K@Z",
+      "rva": "0x84ca0500",
+      "size_bytes": 336,
+      "tu_file": "src/havok/hkpcollide/hkpKdTreeWorldLinearCaster.cpp"
+    },
+    {
+      "name": "?hasHit@hkpKdTreeWorldLinearCaster@@MAA?AVhkBool@@XZ",
+      "symbol": "?hasHit@hkpKdTreeWorldLinearCaster@@MAA?AVhkBool@@XZ",
+      "rva": "0x84ca0650",
+      "size_bytes": 100,
+      "tu_file": "src/havok/hkpcollide/hkpKdTreeWorldLinearCaster.cpp"
+    },
+    {
+      "name": "?getHitFraction@hkpKdTreeWorldLinearCaster@@MAAMXZ",
+      "symbol": "?getHitFraction@hkpKdTreeWorldLinearCaster@@MAAMXZ",
+      "rva": "0x84ca06b8",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpcollide/hkpKdTreeWorldLinearCaster.cpp"
+    },
+    {
+      "name": "?linearCast@hkpKdTreeWorldLinearCaster@@QAAXPBVhkKdTree@@PBVhkpCollidable@@ABUhkpLinearCastInput@@PBVhkpCollidableCollidableFilter@@ABUhkpCollisionInput@@PAUhkpCollisionAgentConfig@@AAVhkpCdPointCollector@@PAV8@@Z",
+      "symbol": "?linearCast@hkpKdTreeWorldLinearCaster@@QAAXPBVhkKdTree@@PBVhkpCollidable@@ABUhkpLinearCastInput@@PBVhkpCollidableCollidableFilter@@ABUhkpCollisionInput@@PAUhkpCollisionAgentConfig@@AAVhkpCdPointCollector@@PAV8@@Z",
+      "rva": "0x84ca06e8",
+      "size_bytes": 804,
+      "tu_file": "src/havok/hkpcollide/hkpKdTreeWorldLinearCaster.cpp"
+    },
+    {
+      "name": "??0hkCastAabbInput@hkKdTreeAabbCastUtils@@QAA@XZ",
+      "symbol": "??0hkCastAabbInput@hkKdTreeAabbCastUtils@@QAA@XZ",
+      "rva": "0x84ca0a10",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpcollide/hkpKdTreeWorldLinearCaster.cpp"
+    },
+    {
+      "name": "??B?$hkEnum@W4hkpShapeType@@H@@QBA?AW4hkpShapeType@@XZ",
+      "symbol": "??B?$hkEnum@W4hkpShapeType@@H@@QBA?AW4hkpShapeType@@XZ",
+      "rva": "0x84ca0a20",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpcollide/hkpKdTreeWorldLinearCaster.cpp"
+    },
+    {
+      "name": "??4?$hkEnum@W4hkpShapeType@@H@@QAAXW4hkpShapeType@@@Z",
+      "symbol": "??4?$hkEnum@W4hkpShapeType@@H@@QAAXW4hkpShapeType@@@Z",
+      "rva": "0x84ca0a30",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkpcollide/hkpKdTreeWorldLinearCaster.cpp"
+    }
+  ]
+}

@@ -123,4 +123,28 @@ inline void hkArray<T, Allocator>::pushBack(T const & value)
     hkArrayBase<T>::_pushBack(Allocator().get(this), value);
 }
 
+template<typename T, int N>
+class hkInplaceArrayAligned16 : public hkArray<T>
+{
+public:
+    explicit hkInplaceArrayAligned16(int size = 0)
+        : hkArray<T>(m_storage, size, N)
+    {
+    }
+
+private:
+    __declspec(align(16)) T m_storage[N];
+};
+
+template<typename T>
+class __declspec(align(16)) hkLocalArray : public hkArray<T>
+{
+public:
+    explicit hkLocalArray(int numElements);
+    ~hkLocalArray();
+
+private:
+    T * m_localMemory;
+};
+
 #endif // __HKARRAYINLINE_H__

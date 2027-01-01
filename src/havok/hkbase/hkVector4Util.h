@@ -8,10 +8,12 @@
 
 /* ---------- definitions */
 
+class hkTransform;
 class hkVector4;
 
 namespace hkVector4Util
 {
+    void transformPoints(hkTransform const & transform, hkVector4 const * points, int count, hkVector4 * result);
     void calculatePerpendicularVector(hkVector4 const & direction, hkVector4 & perpendicular);
 }
 

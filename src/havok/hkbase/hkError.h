@@ -32,6 +32,14 @@
         } \
     } while (0)
 
+#define HK_WARN(id, msg) \
+    do { \
+        char buf[512]; \
+        hkErrStream ostr(buf, sizeof(buf)); \
+        ostr << msg; \
+        hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_WARNING, id, buf, __FILE_HAVOK__, __LINE__); \
+    } while (0)
+
 #define HK_WARN_ONCE(id, msg) \
     do { \
         if (hkSingleton<hkError>::getInstance().isEnabled(id)) \

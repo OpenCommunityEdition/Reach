@@ -8,6 +8,19 @@
 
 /* ---------- definitions */
 
+class hkStatisticsCollector;
+struct hkpAgent1nTrack;
+struct hkpAgentNnTrack;
+struct hkpCollisionInput;
+
+class hkpAgentMachineUtil
+{
+public:
+    static void calc1nStatistics(hkpAgent1nTrack const &, hkpCollisionInput const &, hkStatisticsCollector *);
+    static void calcNnStatistics(hkpAgentNnTrack const &, hkpCollisionInput const &, hkStatisticsCollector *);
+    static void calcNnStatisticsContactMgrsOnly(hkpAgentNnTrack const &, hkStatisticsCollector *);
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

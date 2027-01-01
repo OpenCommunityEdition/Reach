@@ -145,5 +145,11 @@ T * hkMemSolverBufAlloc(int & size);
 template<typename T>
 void hkMemSolverBufFree(T * buffer, int size);
 
+template<typename T>
+inline void hkDeallocateChunk(T * data, int count, int memoryClass)
+{
+    hkMemoryRouter::getInstance().heap().blockFree(data, count * sizeof(T));
+}
+
 #endif // __HKMEMORYROUTER_H__
 

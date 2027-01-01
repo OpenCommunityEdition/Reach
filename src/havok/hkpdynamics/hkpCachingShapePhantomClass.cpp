@@ -14,6 +14,50 @@
 
 /* ---------- private code */
 
+#include <stddef.h>
+
+hkInternalClassMember const hkpCachingShapePhantom::Members[] =
+{
+    { "collisionDetails", 0, 0, 22, 0, 0, 1024, offsetof(hkpCachingShapePhantom, m_collisionDetails), 0 },
+    { "orderDirty", 0, 0, 1, 0, 0, 1024, offsetof(hkpCachingShapePhantom, m_orderDirty), 0 }
+};
+
+hkClass const hkpCachingShapePhantomClass(
+    "hkpCachingShapePhantom", &hkpShapePhantomClass, sizeof(hkpCachingShapePhantom), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpCachingShapePhantom::Members), 2,
+    0, 0, 0, 0);
+
+hkClass const & hkpCachingShapePhantom::staticClass()
+{
+    return hkpCachingShapePhantomClass;
+}
+
+void finishLoadedObjecthkpCachingShapePhantom(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpCachingShapePhantom(flag);
+}
+
+void cleanupLoadedObjecthkpCachingShapePhantom(void * object)
+{
+    static_cast<hkpCachingShapePhantom *>(object)->~hkpCachingShapePhantom();
+}
+
+void const * getVtablehkpCachingShapePhantom()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpCachingShapePhantom)];
+    } storage;
+    new (storage.bytes) hkpCachingShapePhantom(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpCachingShapePhantomTypeInfo("hkpCachingShapePhantom", finishLoadedObjecthkpCachingShapePhantom, cleanupLoadedObjecthkpCachingShapePhantom, getVtablehkpCachingShapePhantom());
+
 /* ---------- reverse engineering */
 
 // public: static struct hkInternalClassMember const *const const hkpCachingShapePhantom::Members; // "?Members@hkpCachingShapePhantom@@2QBUhkInternalClassMember@@B"

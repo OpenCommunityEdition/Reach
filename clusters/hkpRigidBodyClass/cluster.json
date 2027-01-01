@@ -1,0 +1,77 @@
+{
+  "cluster": "hkpRigidBodyClass",
+  "description": "havok/hkpdynamics/hkpRigidBodyClass.cpp (9 functions, 700 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpRigidBodyClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpdynamics/hkpEntity.h",
+    "src/havok/hkpdynamics/hkpRigidBody.h",
+    "src/havok/hkpdynamics/hkpRigidBodyClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkpRigidBody@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpRigidBody@@SAABVhkClass@@XZ",
+      "rva": "0x84011058",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBodyClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpRigidBody@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpRigidBody@@YAXPAXH@Z",
+      "rva": "0x84011068",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBodyClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpRigidBody@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpRigidBody@@YAXPAX@Z",
+      "rva": "0x840110d8",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBodyClass.cpp"
+    },
+    {
+      "name": "?getVtablehkpRigidBody@@YAPBXXZ",
+      "symbol": "?getVtablehkpRigidBody@@YAPBXXZ",
+      "rva": "0x84011118",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBodyClass.cpp"
+    },
+    {
+      "name": "??0hkpRigidBody@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkpRigidBody@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x84011178",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBodyClass.cpp"
+    },
+    {
+      "name": "merged_840111C0",
+      "symbol": "merged_840111C0",
+      "rva": "0x840111c0",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBodyClass.cpp"
+    },
+    {
+      "name": "??3hkpEntity@@SAXPAX@Z",
+      "symbol": "??3hkpEntity@@SAXPAX@Z",
+      "rva": "0x84011208",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBodyClass.cpp"
+    },
+    {
+      "name": "??__EhkpRigidBodyClass@@YAXXZ",
+      "symbol": "??__EhkpRigidBodyClass@@YAXXZ",
+      "rva": "0x85024888",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBodyClass.cpp"
+    },
+    {
+      "name": "??__EhkpRigidBodyTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpRigidBodyTypeInfo@@YAXXZ",
+      "rva": "0x85024908",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBodyClass.cpp"
+    }
+  ]
+}

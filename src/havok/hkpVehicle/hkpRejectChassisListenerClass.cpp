@@ -14,6 +14,49 @@
 
 /* ---------- private code */
 
+#include <stddef.h>
+
+static hkInternalClassMember const hkpRejectChassisListenerClass_Members[] =
+{
+    { "chassis", 0, 0, 20, 0, 0, 1024, offsetof(hkpRejectChassisListener, m_chassis), 0 }
+};
+
+hkClass const hkpRejectChassisListenerClass(
+    "hkpRejectChassisListener", &hkReferencedObjectClass, sizeof(hkpRejectChassisListener), 0, 1, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpRejectChassisListenerClass_Members), 1,
+    0, 0, 0, 1);
+
+hkClass const & hkpRejectChassisListener::staticClass()
+{
+    return hkpRejectChassisListenerClass;
+}
+
+void finishLoadedObjecthkpRejectChassisListener(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpRejectChassisListener(flag);
+}
+
+void cleanupLoadedObjecthkpRejectChassisListener(void * object)
+{
+    static_cast<hkpRejectChassisListener *>(object)->~hkpRejectChassisListener();
+}
+
+void const * getVtablehkpRejectChassisListener()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpRejectChassisListener)];
+    } storage;
+    new (storage.bytes) hkpRejectChassisListener(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpRejectChassisListenerTypeInfo("hkpRejectChassisListener", finishLoadedObjecthkpRejectChassisListener, cleanupLoadedObjecthkpRejectChassisListener, getVtablehkpRejectChassisListener());
+
 /* ---------- reverse engineering */
 
 // class hkClass const hkpRejectChassisListenerClass; // "?hkpRejectChassisListenerClass@@3VhkClass@@B"

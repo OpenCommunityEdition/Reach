@@ -1,0 +1,28 @@
+{
+  "cluster": "hkpVehicleDefaultSuspension",
+  "description": "havok/hkpVehicle/hkpVehicleDefaultSuspension.cpp (2 functions, 608 bytes of .text)",
+  "tus": [
+    "src/havok/hkpVehicle/hkpVehicleDefaultSuspension.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkArrayUtil.h",
+    "src/havok/hkpdynamics/hkpRigidBody.h",
+    "src/havok/hkpVehicle/hkpVehicleInstance.h"
+  ],
+  "functions": [
+    {
+      "name": "?calcSuspension@hkpVehicleDefaultSuspension@@UAAXMPBVhkpVehicleInstance@@PBUCollisionDetectionWheelOutput@hkpVehicleWheelCollide@@PAM@Z",
+      "symbol": "?calcSuspension@hkpVehicleDefaultSuspension@@UAAXMPBVhkpVehicleInstance@@PBUCollisionDetectionWheelOutput@hkpVehicleWheelCollide@@PAM@Z",
+      "rva": "0x8483a030",
+      "size_bytes": 444,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultSuspension.cpp"
+    },
+    {
+      "name": "??A?$hkArrayBase@UWheelSpringSuspensionParameters@hkpVehicleDefaultSuspension@@@@QAAAAUWheelSpringSuspensionParameters@hkpVehicleDefaultSuspension@@H@Z",
+      "symbol": "??A?$hkArrayBase@UWheelSpringSuspensionParameters@hkpVehicleDefaultSuspension@@@@QAAAAUWheelSpringSuspensionParameters@hkpVehicleDefaultSuspension@@H@Z",
+      "rva": "0x8483a1f0",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultSuspension.cpp"
+    }
+  ]
+}

@@ -17,6 +17,11 @@
 class hkSweptTransform
 {
 public:
+
+    float getInterpolationValueHiAccuracy(float time, float tolerance) const;
+    float getInterpolationValue(float time) const;
+    float getInvDeltaTime() const;
+    float getBaseTime() const;
     static hkClass const & staticClass();
     void approxTransformAt(float time, class hkTransform & result) const;
     void _approxTransformAt(float time, class hkTransform & result) const;

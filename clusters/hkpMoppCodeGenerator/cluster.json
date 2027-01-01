@@ -1,0 +1,149 @@
+{
+  "cluster": "hkpMoppCodeGenerator",
+  "description": "havok/hkpinternal/hkpMoppCodeGenerator.cpp (19 functions, 2220 bytes of .text)",
+  "tus": [
+    "src/havok/hkpinternal/hkpMoppCodeGenerator.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkArrayUtil.h",
+    "src/havok/hkbase/hkMemoryRouter.h",
+    "src/havok/hkbase/hkString.h",
+    "src/havok/hkpinternal/hkpMoppCode.h",
+    "src/havok/hkpinternal/hkpMoppCodeGenerator.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkpMoppCodeGenerator@@QAA@H@Z",
+      "symbol": "??0hkpMoppCodeGenerator@@QAA@H@Z",
+      "rva": "0x84804d80",
+      "size_bytes": 120,
+      "tu_file": "src/havok/hkpinternal/hkpMoppCodeGenerator.cpp"
+    },
+    {
+      "name": "??1hkpMoppCodeGenerator@@UAA@XZ",
+      "symbol": "??1hkpMoppCodeGenerator@@UAA@XZ",
+      "rva": "0x84804df8",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpinternal/hkpMoppCodeGenerator.cpp"
+    },
+    {
+      "name": "?resize@hkpMoppCodeGenerator@@IAAXXZ",
+      "symbol": "?resize@hkpMoppCodeGenerator@@IAAXXZ",
+      "rva": "0x84804e58",
+      "size_bytes": 156,
+      "tu_file": "src/havok/hkpinternal/hkpMoppCodeGenerator.cpp"
+    },
+    {
+      "name": "?compileCode@hkpMoppCodeGenerator@@QAAPAVhkpMoppCode@@XZ",
+      "symbol": "?compileCode@hkpMoppCodeGenerator@@QAAPAVhkpMoppCode@@XZ",
+      "rva": "0x84804ef8",
+      "size_bytes": 272,
+      "tu_file": "src/havok/hkpinternal/hkpMoppCodeGenerator.cpp"
+    },
+    {
+      "name": "?validateJumpCommands@hkpMoppCodeGenerator@@QBAXXZ",
+      "symbol": "?validateJumpCommands@hkpMoppCodeGenerator@@QBAXXZ",
+      "rva": "0x84805008",
+      "size_bytes": 228,
+      "tu_file": "src/havok/hkpinternal/hkpMoppCodeGenerator.cpp"
+    },
+    {
+      "name": "merged_848050F0",
+      "symbol": "merged_848050F0",
+      "rva": "0x848050f0",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpinternal/hkpMoppCodeGenerator.cpp"
+    },
+    {
+      "name": "??3hkpMoppCodeGenerator@@SAXPAX@Z",
+      "symbol": "??3hkpMoppCodeGenerator@@SAXPAX@Z",
+      "rva": "0x84805138",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpinternal/hkpMoppCodeGenerator.cpp"
+    },
+    {
+      "name": "??0?$hkArray@UJumpCommandInfo@hkpMoppCodeGenerator@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??0?$hkArray@UJumpCommandInfo@hkpMoppCodeGenerator@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x84805190",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpinternal/hkpMoppCodeGenerator.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@UJumpCommandInfo@hkpMoppCodeGenerator@@@@QAA@XZ",
+      "symbol": "??0?$hkArrayBase@UJumpCommandInfo@hkpMoppCodeGenerator@@@@QAA@XZ",
+      "rva": "0x848051c0",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpinternal/hkpMoppCodeGenerator.cpp"
+    },
+    {
+      "name": "??A?$hkArrayBase@UJumpCommandInfo@hkpMoppCodeGenerator@@@@QBAABUJumpCommandInfo@hkpMoppCodeGenerator@@H@Z",
+      "symbol": "??A?$hkArrayBase@UJumpCommandInfo@hkpMoppCodeGenerator@@@@QBAABUJumpCommandInfo@hkpMoppCodeGenerator@@H@Z",
+      "rva": "0x848051f0",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkpinternal/hkpMoppCodeGenerator.cpp"
+    },
+    {
+      "name": "??1?$hkArray@UJumpCommandInfo@hkpMoppCodeGenerator@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@UJumpCommandInfo@hkpMoppCodeGenerator@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x84805298",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpinternal/hkpMoppCodeGenerator.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@UJumpCommandInfo@hkpMoppCodeGenerator@@@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@UJumpCommandInfo@hkpMoppCodeGenerator@@@@QAA@XZ",
+      "rva": "0x848052c8",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkpinternal/hkpMoppCodeGenerator.cpp"
+    },
+    {
+      "name": "??$hkAllocate@E@@YAPAEHH@Z",
+      "symbol": "??$hkAllocate@E@@YAPAEHH@Z",
+      "rva": "0x84805438",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpinternal/hkpMoppCodeGenerator.cpp"
+    },
+    {
+      "name": "??$hkDeallocate@E@@YAXPAE@Z",
+      "symbol": "??$hkDeallocate@E@@YAXPAE@Z",
+      "rva": "0x84805480",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpinternal/hkpMoppCodeGenerator.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@UJumpCommandInfo@hkpMoppCodeGenerator@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@UJumpCommandInfo@hkpMoppCodeGenerator@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x848054c8",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkpinternal/hkpMoppCodeGenerator.cpp"
+    },
+    {
+      "name": "?_clearAndDeallocate@?$hkArrayBase@UJumpCommandInfo@hkpMoppCodeGenerator@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@UJumpCommandInfo@hkpMoppCodeGenerator@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x84805518",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkpinternal/hkpMoppCodeGenerator.cpp"
+    },
+    {
+      "name": "?getCapacity@?$hkArrayBase@UJumpCommandInfo@hkpMoppCodeGenerator@@@@QBAHXZ",
+      "symbol": "?getCapacity@?$hkArrayBase@UJumpCommandInfo@hkpMoppCodeGenerator@@@@QBAHXZ",
+      "rva": "0x848055a0",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkpinternal/hkpMoppCodeGenerator.cpp"
+    },
+    {
+      "name": "?clear@?$hkArrayBase@UJumpCommandInfo@hkpMoppCodeGenerator@@@@QAAXXZ",
+      "symbol": "?clear@?$hkArrayBase@UJumpCommandInfo@hkpMoppCodeGenerator@@@@QAAXXZ",
+      "rva": "0x848055b8",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpinternal/hkpMoppCodeGenerator.cpp"
+    },
+    {
+      "name": "??$destruct@UJumpCommandInfo@hkpMoppCodeGenerator@@@hkArrayUtil@@SAXPAUJumpCommandInfo@hkpMoppCodeGenerator@@HU?$hkTraitBool@$0A@@@@Z",
+      "symbol": "??$destruct@UJumpCommandInfo@hkpMoppCodeGenerator@@@hkArrayUtil@@SAXPAUJumpCommandInfo@hkpMoppCodeGenerator@@HU?$hkTraitBool@$0A@@@@Z",
+      "rva": "0x84805610",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpinternal/hkpMoppCodeGenerator.cpp"
+    }
+  ]
+}

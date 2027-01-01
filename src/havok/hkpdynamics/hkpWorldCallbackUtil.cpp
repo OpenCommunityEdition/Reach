@@ -1,6 +1,13 @@
 /* ---------- headers */
 
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
 #include "havok\hkpdynamics\hkpWorldCallbackUtil.h"
+
+#include "havok/hkbase/hkMonitorStream.h"
+#include "havok/hkbase/hkArrayInline.h"
+#include "havok/hkpdynamics/hkpEntity.h"
+#include "havok/hkpdynamics/hkpSimulationIsland.h"
+#include "havok/hkputilities/hkpContactPointViewer.h"
 
 /* ---------- constants */
 
@@ -11,6 +18,567 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+void worldCallbackUtil_cleanupNullPointers(hkArray<void *> & array)
+{
+    for (int i = array.getSize() - 1; i >= 0; --i)
+    {
+        if (!array[i])
+        {
+            array.removeAtAndCopy(i);
+        }
+    }
+}
+
+void worldCallbackUtil_cleanupNullPointers(hkSmallArray<void *> & array)
+{
+    for (int i = array.getSize() - 1; i >= 0; --i)
+    {
+        if (!array[i])
+        {
+            array.removeAtAndCopy(i);
+        }
+    }
+}
+
+void hkpWorldCallbackUtil::fireActionAdded(hkpWorld * world, hkpAction * action)
+{
+    hkArray<hkpActionListener *> & array = world->m_actionListeners;
+    for (int i = array.getSize() - 1; i >= 0; --i)
+    {
+        if (array[i])
+        {
+            hkTimeFunctionHelper timer;
+            HK_MONITOR_TIMER("TtactAddCb");
+            array[i]->actionAddedCallback(action);
+        }
+    }
+    hkArray<void *> & listeners = reinterpret_cast<hkArray<void *> &>(array);
+    worldCallbackUtil_cleanupNullPointers(listeners);
+}
+
+void hkpWorldCallbackUtil::fireActionRemoved(hkpWorld * world, hkpAction * action)
+{
+    hkArray<hkpActionListener *> & array = world->m_actionListeners;
+    for (int i = array.getSize() - 1; i >= 0; --i)
+    {
+        if (array[i])
+        {
+            hkTimeFunctionHelper timer;
+            HK_MONITOR_TIMER("TtactRemCb");
+            array[i]->actionRemovedCallback(action);
+        }
+    }
+    hkArray<void *> & listeners = reinterpret_cast<hkArray<void *> &>(array);
+    worldCallbackUtil_cleanupNullPointers(listeners);
+}
+
+void hkpWorldCallbackUtil::fireEntityAdded(hkpWorld * world, hkpEntity * entity)
+{
+    hkArray<hkpEntityListener *> & array = world->m_entityListeners;
+    for (int i = array.getSize() - 1; i >= 0; --i)
+    {
+        if (array[i])
+        {
+            hkTimeFunctionHelper timer;
+            HK_MONITOR_TIMER("TtentAddCb");
+            array[i]->entityAddedCallback(entity);
+        }
+    }
+    hkArray<void *> & listeners = reinterpret_cast<hkArray<void *> &>(array);
+    worldCallbackUtil_cleanupNullPointers(listeners);
+}
+
+void hkpWorldCallbackUtil::fireEntityRemoved(hkpWorld * world, hkpEntity * entity)
+{
+    hkArray<hkpEntityListener *> & array = world->m_entityListeners;
+    for (int i = array.getSize() - 1; i >= 0; --i)
+    {
+        if (array[i])
+        {
+            hkTimeFunctionHelper timer;
+            HK_MONITOR_TIMER("TtentRemCb");
+            array[i]->entityRemovedCallback(entity);
+        }
+    }
+    hkArray<void *> & listeners = reinterpret_cast<hkArray<void *> &>(array);
+    worldCallbackUtil_cleanupNullPointers(listeners);
+}
+
+void hkpWorldCallbackUtil::fireEntityShapeSet(hkpWorld * world, hkpEntity * entity)
+{
+    hkArray<hkpEntityListener *> & array = world->m_entityListeners;
+    for (int i = array.getSize() - 1; i >= 0; --i)
+    {
+        if (array[i])
+        {
+            hkTimeFunctionHelper timer;
+            HK_MONITOR_TIMER("TtsetShapeCb");
+            array[i]->entityShapeSetCallback(entity);
+        }
+    }
+    hkArray<void *> & listeners = reinterpret_cast<hkArray<void *> &>(array);
+    worldCallbackUtil_cleanupNullPointers(listeners);
+}
+
+void hkpWorldCallbackUtil::fireEntitySetMotionType(hkpWorld * world, hkpEntity * entity)
+{
+    hkArray<hkpEntityListener *> & array = world->m_entityListeners;
+    for (int i = array.getSize() - 1; i >= 0; --i)
+    {
+        if (array[i])
+        {
+            hkTimeFunctionHelper timer;
+            HK_MONITOR_TIMER("TtsetMotionTypeCb");
+            array[i]->entitySetMotionTypeCallback(entity);
+        }
+    }
+    hkArray<void *> & listeners = reinterpret_cast<hkArray<void *> &>(array);
+    worldCallbackUtil_cleanupNullPointers(listeners);
+}
+
+void hkpWorldCallbackUtil::firePhantomAdded(hkpWorld * world, hkpPhantom * phantom)
+{
+    hkArray<hkpPhantomListener *> & array = world->m_phantomListeners;
+    for (int i = array.getSize() - 1; i >= 0; --i)
+    {
+        if (array[i])
+        {
+            hkTimeFunctionHelper timer;
+            HK_MONITOR_TIMER("TtphntAddCb");
+            array[i]->phantomAddedCallback(phantom);
+        }
+    }
+    hkArray<void *> & listeners = reinterpret_cast<hkArray<void *> &>(array);
+    worldCallbackUtil_cleanupNullPointers(listeners);
+}
+
+void hkpWorldCallbackUtil::firePhantomRemoved(hkpWorld * world, hkpPhantom * phantom)
+{
+    hkArray<hkpPhantomListener *> & array = world->m_phantomListeners;
+    for (int i = array.getSize() - 1; i >= 0; --i)
+    {
+        if (array[i])
+        {
+            hkTimeFunctionHelper timer;
+            HK_MONITOR_TIMER("TtphntRemCb");
+            array[i]->phantomRemovedCallback(phantom);
+        }
+    }
+    hkArray<void *> & listeners = reinterpret_cast<hkArray<void *> &>(array);
+    worldCallbackUtil_cleanupNullPointers(listeners);
+}
+
+void hkpWorldCallbackUtil::firePhantomShapeSet(hkpWorld * world, hkpPhantom * phantom)
+{
+    hkArray<hkpPhantomListener *> & array = world->m_phantomListeners;
+    for (int i = array.getSize() - 1; i >= 0; --i)
+    {
+        if (array[i])
+        {
+            hkTimeFunctionHelper timer;
+            HK_MONITOR_TIMER("TtsetShapeCb");
+            array[i]->phantomShapeSetCallback(phantom);
+        }
+    }
+    hkArray<void *> & listeners = reinterpret_cast<hkArray<void *> &>(array);
+    worldCallbackUtil_cleanupNullPointers(listeners);
+}
+
+void hkpWorldCallbackUtil::fireConstraintAdded(hkpWorld * world, hkpConstraintInstance * constraint)
+{
+    hkArray<hkpConstraintListener *> & array = world->m_constraintListeners;
+    for (int i = array.getSize() - 1; i >= 0; --i)
+    {
+        if (array[i])
+        {
+            hkTimeFunctionHelper timer;
+            HK_MONITOR_TIMER("TtconAddCb");
+            array[i]->constraintAddedCallback(constraint);
+        }
+    }
+    hkArray<void *> & listeners = reinterpret_cast<hkArray<void *> &>(array);
+    worldCallbackUtil_cleanupNullPointers(listeners);
+}
+
+void hkpWorldCallbackUtil::fireConstraintRemoved(hkpWorld * world, hkpConstraintInstance * constraint)
+{
+    hkArray<hkpConstraintListener *> & array = world->m_constraintListeners;
+    for (int i = array.getSize() - 1; i >= 0; --i)
+    {
+        if (array[i])
+        {
+            hkTimeFunctionHelper timer;
+            HK_MONITOR_TIMER("TtconRemCb");
+            array[i]->constraintRemovedCallback(constraint);
+        }
+    }
+    hkArray<void *> & listeners = reinterpret_cast<hkArray<void *> &>(array);
+    worldCallbackUtil_cleanupNullPointers(listeners);
+}
+
+void hkpWorldCallbackUtil::fireConstraintBroken(hkpWorld * world, hkpConstraintBrokenEvent const & event)
+{
+    hkArray<hkpConstraintListener *> & array = world->m_constraintListeners;
+    for (int i = array.getSize() - 1; i >= 0; --i)
+    {
+        hkpConstraintListener * listener = array[i];
+        if (listener)
+        {
+            hkTimeFunctionHelper timer;
+            HK_MONITOR_TIMER("TtconBrokenCb");
+            listener->constraintBreakingCallback(event);
+        }
+    }
+    hkArray<void *> & listeners = reinterpret_cast<hkArray<void *> &>(array);
+    worldCallbackUtil_cleanupNullPointers(listeners);
+}
+
+void hkpWorldCallbackUtil::fireConstraintRepaired(hkpWorld * world, hkpConstraintRepairedEvent const & event)
+{
+    hkArray<hkpConstraintListener *> & array = world->m_constraintListeners;
+    for (int i = array.getSize() - 1; i >= 0; --i)
+    {
+        hkpConstraintListener * listener = array[i];
+        if (listener)
+        {
+            hkTimeFunctionHelper timer;
+            HK_MONITOR_TIMER("TtconRepairedCb");
+            listener->constraintRepairedCallback(event);
+        }
+    }
+    hkArray<void *> & listeners = reinterpret_cast<hkArray<void *> &>(array);
+    worldCallbackUtil_cleanupNullPointers(listeners);
+}
+
+void hkpWorldCallbackUtil::fireContactPointCallback(hkpWorld * world, hkpContactPointEvent & event)
+{
+    hkArray<hkpContactListener *> & array = world->m_contactListeners;
+    for (int i = array.getSize() - 1; i >= 0; --i)
+    {
+        if (array[i])
+        {
+            hkTimeFunctionHelper timer;
+            HK_MONITOR_TIMER("TtcpCb");
+            array[i]->contactPointCallback(event);
+        }
+    }
+    hkArray<void *> & listeners = reinterpret_cast<hkArray<void *> &>(array);
+    worldCallbackUtil_cleanupNullPointers(listeners);
+}
+
+void hkpWorldCallbackUtil::fireContactConstraintAddedCallback(hkpWorld * world, hkpCollisionEvent & event)
+{
+    hkArray<hkpContactListener *> & array = world->m_contactListeners;
+    for (int i = array.getSize() - 1; i >= 0; --i)
+    {
+        if (array[i])
+        {
+            hkTimeFunctionHelper timer;
+            HK_MONITOR_TIMER("TtNewCollCb");
+            array[i]->collisionAddedCallback(event);
+        }
+    }
+    hkArray<void *> & listeners = reinterpret_cast<hkArray<void *> &>(array);
+    worldCallbackUtil_cleanupNullPointers(listeners);
+}
+
+void hkpWorldCallbackUtil::fireContactConstraintRemovedCallback(hkpWorld * world, hkpCollisionEvent & event)
+{
+    hkArray<hkpContactListener *> & array = world->m_contactListeners;
+    for (int i = array.getSize() - 1; i >= 0; --i)
+    {
+        if (array[i])
+        {
+            hkTimeFunctionHelper timer;
+            HK_MONITOR_TIMER("TtFinCollCb");
+            array[i]->collisionRemovedCallback(event);
+        }
+    }
+    hkArray<void *> & listeners = reinterpret_cast<hkArray<void *> &>(array);
+    worldCallbackUtil_cleanupNullPointers(listeners);
+}
+
+void hkpWorldCallbackUtil::fireWorldDeleted(hkpWorld * world)
+{
+    hkArray<hkpWorldDeletionListener *> & array = world->m_worldDeletionListeners;
+    for (int i = array.getSize() - 1; i >= 0; --i)
+    {
+        if (array[i])
+        {
+            hkTimeFunctionHelper timer;
+            HK_MONITOR_TIMER("TtworldDelCb");
+            array[i]->worldDeletedCallback(world);
+        }
+    }
+    hkArray<void *> & listeners = reinterpret_cast<hkArray<void *> &>(array);
+    worldCallbackUtil_cleanupNullPointers(listeners);
+}
+
+void hkpWorldCallbackUtil::fireWorldRemoveAll(hkpWorld * world)
+{
+    hkArray<hkpWorldDeletionListener *> & array = world->m_worldDeletionListeners;
+    for (int i = array.getSize() - 1; i >= 0; --i)
+    {
+        if (array[i])
+        {
+            hkTimeFunctionHelper timer;
+            HK_MONITOR_TIMER("TtworldDelCb");
+            array[i]->worldRemoveAllCallback(world);
+        }
+    }
+    hkArray<void *> & listeners = reinterpret_cast<hkArray<void *> &>(array);
+    worldCallbackUtil_cleanupNullPointers(listeners);
+}
+
+void hkpWorldCallbackUtil::fireIslandActivated(hkpWorld * world, hkpSimulationIsland * island)
+{
+    world->lockCriticalOperations();
+    {
+        hkArray<hkpIslandActivationListener *> & array = world->m_islandActivationListeners;
+        for (int i = array.getSize() - 1; i >= 0; --i)
+        {
+            if (array[i])
+            {
+                hkTimeFunctionHelper timer;
+                HK_MONITOR_TIMER("TtislActCb");
+                array[i]->islandActivatedCallback(island);
+            }
+        }
+        hkArray<void *> & listeners = reinterpret_cast<hkArray<void *> &>(array);
+        worldCallbackUtil_cleanupNullPointers(listeners);
+    }
+    for (int i = 0; i < island->getEntities().getSize(); ++i)
+    {
+        hkpEntity * entity = island->getEntities()[i];
+        if (entity->m_extendedListeners)
+        {
+            hkSmallArray<hkpEntityActivationListener *> & array = entity->m_extendedListeners->m_activationListeners;
+            for (int j = array.getSize() - 1; j >= 0; --j)
+            {
+                if (array[j])
+                {
+                    hkTimeFunctionHelper timer;
+                    HK_MONITOR_TIMER("TtentActCb");
+                    array[j]->entityActivatedCallback(island->getEntities()[i]);
+                }
+            }
+            hkSmallArray<void *> & listeners = reinterpret_cast<hkSmallArray<void *> &>(array);
+            worldCallbackUtil_cleanupNullPointers(listeners);
+        }
+    }
+    world->unlockAndAttemptToExecutePendingOperations();
+}
+
+void hkpWorldCallbackUtil::fireIslandDeactivated(hkpWorld * world, hkpSimulationIsland * island)
+{
+    world->lockCriticalOperations();
+    {
+        hkArray<hkpIslandActivationListener *> & array = world->m_islandActivationListeners;
+        for (int i = array.getSize() - 1; i >= 0; --i)
+        {
+            if (array[i])
+            {
+                hkTimeFunctionHelper timer;
+                HK_MONITOR_TIMER("TtislDeacCb");
+                array[i]->islandDeactivatedCallback(island);
+            }
+        }
+        hkArray<void *> & listeners = reinterpret_cast<hkArray<void *> &>(array);
+        worldCallbackUtil_cleanupNullPointers(listeners);
+    }
+    for (int i = 0; i < island->getEntities().getSize(); ++i)
+    {
+        hkpEntity * entity = island->getEntities()[i];
+        if (entity->m_extendedListeners)
+        {
+            hkSmallArray<hkpEntityActivationListener *> & array = entity->m_extendedListeners->m_activationListeners;
+            for (int j = array.getSize() - 1; j >= 0; --j)
+            {
+                if (array[j])
+                {
+                    hkTimeFunctionHelper timer;
+                    HK_MONITOR_TIMER("TtentDeacCb");
+                    array[j]->entityDeactivatedCallback(island->getEntities()[i]);
+                }
+            }
+            hkSmallArray<void *> & listeners = reinterpret_cast<hkSmallArray<void *> &>(array);
+            worldCallbackUtil_cleanupNullPointers(listeners);
+        }
+    }
+    world->unlockAndAttemptToExecutePendingOperations();
+}
+
+void hkpWorldCallbackUtil::firePostSimulationCallback(hkpWorld * world)
+{
+    hkArray<hkpWorldPostSimulationListener *> & array = world->m_worldPostSimulationListeners;
+    {
+        int previousSize = array.getSize();
+        for (int i = array.getSize() - 1; i >= 0; --i)
+        {
+            if (previousSize > array.getSize())
+            {
+                i -= previousSize - array.getSize();
+                previousSize = array.getSize();
+            }
+            if (array[i])
+            {
+                hkTimeFunctionHelper timer;
+                HK_MONITOR_TIMER("TtpostSimCb");
+                array[i]->postSimulationCallback(world);
+            }
+        }
+    }
+    hkArray<void *> & listeners = reinterpret_cast<hkArray<void *> &>(array);
+    worldCallbackUtil_cleanupNullPointers(listeners);
+}
+
+void hkpWorldCallbackUtil::firePostIntegrateCallback(hkpWorld * world, hkStepInfo const & step)
+{
+    hkArray<hkpWorldPostIntegrateListener *> & array = world->m_worldPostIntegrateListeners;
+    for (int i = array.getSize() - 1; i >= 0; --i)
+    {
+        if (array[i])
+        {
+            hkTimeFunctionHelper timer;
+            HK_MONITOR_TIMER("TtpostIntCb");
+            array[i]->postIntegrateCallback(world, step);
+        }
+    }
+    hkArray<void *> & listeners = reinterpret_cast<hkArray<void *> &>(array);
+    worldCallbackUtil_cleanupNullPointers(listeners);
+}
+
+void hkpWorldCallbackUtil::firePostCollideCallback(hkpWorld * world, hkStepInfo const & step)
+{
+    hkArray<hkpWorldPostCollideListener *> & array = world->m_worldPostCollideListeners;
+    for (int i = array.getSize() - 1; i >= 0; --i)
+    {
+        if (array[i])
+        {
+            hkTimeFunctionHelper timer;
+            HK_MONITOR_TIMER("TtpostCollCb");
+            array[i]->postCollideCallback(world, step);
+        }
+    }
+    hkArray<void *> & listeners = reinterpret_cast<hkArray<void *> &>(array);
+    worldCallbackUtil_cleanupNullPointers(listeners);
+}
+
+void hkpWorldCallbackUtil::fireIslandPostIntegrateCallback(hkpWorld * world, hkpSimulationIsland * island, hkStepInfo const & step)
+{
+    hkArray<hkpIslandPostIntegrateListener *> & array = world->m_islandPostIntegrateListeners;
+    for (int i = array.getSize() - 1; i >= 0; --i)
+    {
+        if (array[i])
+        {
+            hkTimeFunctionHelper timer;
+            HK_MONITOR_TIMER("TtpostIntCb");
+            array[i]->postIntegrateCallback(island, step);
+        }
+    }
+    hkArray<void *> & listeners = reinterpret_cast<hkArray<void *> &>(array);
+    worldCallbackUtil_cleanupNullPointers(listeners);
+}
+
+void hkpWorldCallbackUtil::fireIslandPostCollideCallback(hkpWorld * world, hkpSimulationIsland * island, hkStepInfo const & step)
+{
+    hkArray<hkpIslandPostCollideListener *> & array = world->m_islandPostCollideListeners;
+    for (int i = array.getSize() - 1; i >= 0; --i)
+    {
+        if (array[i])
+        {
+            hkTimeFunctionHelper timer;
+            HK_MONITOR_TIMER("TtpostCollCb");
+            array[i]->postCollideCallback(island, step);
+        }
+    }
+    hkArray<void *> & listeners = reinterpret_cast<hkArray<void *> &>(array);
+    worldCallbackUtil_cleanupNullPointers(listeners);
+}
+
+void hkpWorldCallbackUtil::fireContactImpulseLimitBreached(hkpWorld * world, hkpContactImpulseLimitBreachedListenerInfo const * info, int count)
+{
+    hkArray<hkpContactImpulseLimitBreachedListener *> & array = world->m_contactImpulseLimitBreachedListeners;
+    for (int i = array.getSize() - 1; i >= 0; --i)
+    {
+        if (array[i])
+        {
+            hkTimeFunctionHelper timer;
+            HK_MONITOR_TIMER("TtimpLimitCb");
+            array[i]->contactImpulseLimitBreachedCallback(info, count);
+        }
+    }
+    hkArray<void *> & listeners = reinterpret_cast<hkArray<void *> &>(array);
+    worldCallbackUtil_cleanupNullPointers(listeners);
+}
+
+void hkpWorldCallbackUtil::fireInactiveEntityMoved(hkpWorld * world, hkpEntity * entity)
+{
+    hkArray<hkpWorldPostSimulationListener *> & array = world->m_worldPostSimulationListeners;
+    for (int i = array.getSize() - 1; i >= 0; --i)
+    {
+        if (array[i])
+        {
+            hkTimeFunctionHelper timer;
+            HK_MONITOR_TIMER("TtentMvdCb");
+            array[i]->inactiveEntityMovedCallback(entity);
+        }
+    }
+    hkArray<void *> & listeners = reinterpret_cast<hkArray<void *> &>(array);
+    worldCallbackUtil_cleanupNullPointers(listeners);
+}
+
+void hkpWorldCallbackUtil::fireContactPointAdded(hkpWorld * world, hkpContactPointAddedEvent & event)
+{
+    hkArray<hkpContactListener *> & array = world->m_contactListeners;
+    event.m_callbackFiredFrom = HK_NULL;
+    for (int i = array.getSize() - 1; i >= 0; --i)
+    {
+        if (array[i])
+        {
+            hkTimeFunctionHelper timer;
+            HK_MONITOR_TIMER("TtcpAddCb");
+            array[i]->contactPointAddedCallback(event);
+        }
+    }
+    hkArray<void *> & listeners = reinterpret_cast<hkArray<void *> &>(array);
+    worldCallbackUtil_cleanupNullPointers(listeners);
+}
+
+void hkpWorldCallbackUtil::fireContactPointRemoved(hkpWorld * world, hkpContactPointRemovedEvent & event)
+{
+    hkArray<hkpContactListener *> & array = world->m_contactListeners;
+    event.m_callbackFiredFrom = HK_NULL;
+    for (int i = array.getSize() - 1; i >= 0; --i)
+    {
+        if (array[i])
+        {
+            hkTimeFunctionHelper timer;
+            HK_MONITOR_TIMER("TtcpRemCb");
+            array[i]->contactPointRemovedCallback(event);
+        }
+    }
+    hkArray<void *> & listeners = reinterpret_cast<hkArray<void *> &>(array);
+    worldCallbackUtil_cleanupNullPointers(listeners);
+}
+
+void hkpWorldCallbackUtil::fireContactProcess(hkpWorld * world, hkpContactProcessEvent & event)
+{
+    hkArray<hkpContactListener *> & array = world->m_contactListeners;
+    event.m_callbackFiredFrom = HK_NULL;
+    for (int i = array.getSize() - 1; i >= 0; --i)
+    {
+        if (array[i])
+        {
+            hkTimeFunctionHelper timer;
+            HK_MONITOR_TIMER("TtcpProcCb");
+            array[i]->contactProcessCallback(event);
+        }
+    }
+    hkArray<void *> & listeners = reinterpret_cast<hkArray<void *> &>(array);
+    worldCallbackUtil_cleanupNullPointers(listeners);
+}
 
 /* ---------- private code */
 

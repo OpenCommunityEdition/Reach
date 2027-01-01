@@ -14,6 +14,36 @@
 
 /* ---------- private code */
 
+#include "havok/hkbase/hkError.h"
+
+void hkpCollisionAgent::invalidateTim(hkpCollisionInput const &)
+{
+    // The base agent holds no cached time of impact.
+}
+
+void hkpCollisionAgent::warpTime(float, float, hkpCollisionInput const &)
+{
+    // Agents that track simulation time override this callback.
+}
+
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ ".\\Agent\\hkpCollisionAgent.cpp"
+#line 23
+void hkpCollisionAgent::removePoint(unsigned short)
+{
+    HK_ASSERT2(0xf021f734, 0, "Internal Warning: Not implemented");
+}
+
+void hkpCollisionAgent::commitPotential(unsigned short)
+{
+    HK_ASSERT2(0xf021f735, 0, "Internal Warning: Not implemented");
+}
+
+void hkpCollisionAgent::createZombie(unsigned short)
+{
+    HK_ASSERT2(0xf021f736, 0, "Internal Warning: Not implemented");
+}
+
 /* ---------- reverse engineering */
 
 // public: virtual void hkpCollisionAgent::invalidateTim(struct hkpCollisionInput const &);

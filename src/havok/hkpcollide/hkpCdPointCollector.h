@@ -6,6 +6,11 @@
 
 struct hkpCdPoint
 {
+    hkpCdPoint(hkpCdBody const & bodyA, hkpCdBody const & bodyB)
+        : m_cdBodyA(bodyA), m_cdBodyB(bodyB)
+    {
+    }
+
     hkContactPoint m_contact;
     hkpCdBody const & m_cdBodyA;
     hkpCdBody const & m_cdBodyB;
@@ -32,5 +37,21 @@ public:
     virtual void addCdPoint(hkpCdPoint const & point) = 0;
     virtual void reset();
 
+    float getEarlyOutDistance() const
+    {
+        return m_earlyOutDistance;
+    }
+
     float m_earlyOutDistance;
+};
+
+class hkpCdBodyPairCollector
+{
+public:
+    virtual ~hkpCdBodyPairCollector();
+    virtual void addCdBodyPair(hkpCdBody const & bodyA, hkpCdBody const & bodyB) = 0;
+    hkBool getEarlyOut() const;
+
+protected:
+    hkBool m_earlyOut;
 };

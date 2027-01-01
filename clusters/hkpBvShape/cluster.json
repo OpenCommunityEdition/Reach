@@ -1,0 +1,66 @@
+{
+  "cluster": "hkpBvShape",
+  "description": "havok/hkpcollide/hkpBvShape.cpp (7 functions, 1352 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpBvShape.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpcollide/hkpBvShape.h",
+    "src/havok/hkpcollide/hkpBvShapeClass.h",
+    "src/havok/hkpcollide/hkpCdBodyClass.h",
+    "src/havok/hkpcollide/hkpRayHitCollector.h",
+    "src/havok/hkpcollide/hkpShape.h",
+    "src/havok/hkpcollide/hkpShapeContainer.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkpBvShape@@QAA@PBVhkpShape@@0@Z",
+      "symbol": "??0hkpBvShape@@QAA@PBVhkpShape@@0@Z",
+      "rva": "0x83f9eb80",
+      "size_bytes": 436,
+      "tu_file": "src/havok/hkpcollide/hkpBvShape.cpp"
+    },
+    {
+      "name": "??1hkpBvShape@@UAA@XZ",
+      "symbol": "??1hkpBvShape@@UAA@XZ",
+      "rva": "0x83f9ed38",
+      "size_bytes": 80,
+      "tu_file": "src/havok/hkpcollide/hkpBvShape.cpp"
+    },
+    {
+      "name": "?getAabbImpl@hkpBvShape@@UBAXABVhkTransform@@MAAVhkAabb@@@Z",
+      "symbol": "?getAabbImpl@hkpBvShape@@UBAXABVhkTransform@@MAAVhkAabb@@@Z",
+      "rva": "0x83f9ed88",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkpcollide/hkpBvShape.cpp"
+    },
+    {
+      "name": "?castRayImpl@hkpBvShape@@UBA?AVhkBool@@ABUhkpShapeRayCastInput@@AAUhkpShapeRayCastOutput@@@Z",
+      "symbol": "?castRayImpl@hkpBvShape@@UBA?AVhkBool@@ABUhkpShapeRayCastInput@@AAUhkpShapeRayCastOutput@@@Z",
+      "rva": "0x83f9edf0",
+      "size_bytes": 328,
+      "tu_file": "src/havok/hkpcollide/hkpBvShape.cpp"
+    },
+    {
+      "name": "?castRayWithCollectorImpl@hkpBvShape@@UBAXABUhkpShapeRayCastInput@@ABVhkpCdBody@@AAVhkpRayHitCollector@@@Z",
+      "symbol": "?castRayWithCollectorImpl@hkpBvShape@@UBAXABUhkpShapeRayCastInput@@ABVhkpCdBody@@AAVhkpRayHitCollector@@@Z",
+      "rva": "0x83f9ef38",
+      "size_bytes": 280,
+      "tu_file": "src/havok/hkpcollide/hkpBvShape.cpp"
+    },
+    {
+      "name": "?calcContentStatistics@hkpBvShape@@UBAXPAVhkStatisticsCollector@@PBVhkClass@@@Z",
+      "symbol": "?calcContentStatistics@hkpBvShape@@UBAXPAVhkStatisticsCollector@@PBVhkClass@@@Z",
+      "rva": "0x83f9f050",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpcollide/hkpBvShape.cpp"
+    },
+    {
+      "name": "?getContainer@hkpBvShape@@UBAPBVhkpShapeContainer@@XZ",
+      "symbol": "?getContainer@hkpBvShape@@UBAPBVhkpShapeContainer@@XZ",
+      "rva": "0x83f9f0c0",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpcollide/hkpBvShape.cpp"
+    }
+  ]
+}

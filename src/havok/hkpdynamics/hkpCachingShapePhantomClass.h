@@ -8,6 +8,12 @@
 
 /* ---------- definitions */
 
+#include "havok/hkpdynamics/hkpCachingShapePhantom.h"
+
+extern hkClass const hkpShapePhantomClass;
+extern hkClass const hkpCachingShapePhantomClass;
+extern hkTypeInfo const hkpCachingShapePhantomTypeInfo;
+
 /* ---------- prototypes */
 
 /* ---------- globals */

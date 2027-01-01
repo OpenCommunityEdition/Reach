@@ -11,8 +11,26 @@
 
 /* ---------- definitions */
 
+class hkStepInfo;
+class hkMotionState;
+
 namespace hkSweptTransformUtil
 {
+    void lerp2(hkSweptTransform const & st, float time, hkTransform & result);
+    void lerp2Ha(hkSweptTransform const & st, float time, float offset, hkTransform & result);
+    void lerp2Rel(hkSweptTransform const & st, float t, hkTransform & result);
+    void backStepMotionState(float time, hkMotionState & state);
+    void freezeMotionState(float time, hkMotionState & state);
+    void setTimeInformation(float time, float invDeltaTime, hkMotionState & state);
+    void warpTo(hkVector4 const & position, hkQuaternion const & rotation, hkMotionState & state);
+    void warpTo(hkTransform const & transform, hkMotionState & state);
+    void warpToPosition(hkVector4 const & position, hkMotionState & state);
+    void warpToRotation(hkQuaternion const & rotation, hkMotionState & state);
+    void keyframeMotionState(hkStepInfo const & step, hkVector4 const & position, hkQuaternion const & rotation, hkMotionState & state);
+    void setCentreOfRotationLocal(hkVector4 const & center, hkMotionState & state);
+    void _lerp2(hkSweptTransform const & st, float t, hkTransform & result);
+    void _lerp2(hkSweptTransform const & st, float t, hkQuaternion & result);
+
     inline void calcTransAtT0(hkSweptTransform const & swept, hkTransform & transform)
     {
         hkQuaternion const & rotation = swept.m_rotation0;

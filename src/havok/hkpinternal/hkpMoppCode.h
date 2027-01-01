@@ -15,6 +15,8 @@
 class hkpMoppCode : public hkReferencedObject
 {
 public:
+    hkpMoppCode();
+    static void * operator new(unsigned int size);
     enum BuildType
     {
         BUILT_WITH_CHUNK_SUBDIVISION = 0,

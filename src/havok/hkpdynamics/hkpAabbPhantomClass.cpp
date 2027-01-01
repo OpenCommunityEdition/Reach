@@ -14,6 +14,51 @@
 
 /* ---------- private code */
 
+#include <stddef.h>
+
+hkInternalClassMember const hkpAabbPhantom::Members[] =
+{
+    { "aabb", &hkAabbClass, 0, 25, 0, 0, 0, offsetof(hkpAabbPhantom, m_aabb), 0 },
+    { "overlappingCollidables", 0, 0, 22, 20, 0, 1024, offsetof(hkpAabbPhantom, m_overlappingCollidables), 0 },
+    { "orderDirty", 0, 0, 1, 0, 0, 1024, offsetof(hkpAabbPhantom, m_orderDirty), 0 }
+};
+
+hkClass const hkpAabbPhantomClass(
+    "hkpAabbPhantom", &hkpPhantomClass, sizeof(hkpAabbPhantom), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpAabbPhantom::Members), 3,
+    0, 0, 0, 0);
+
+hkClass const & hkpAabbPhantom::staticClass()
+{
+    return hkpAabbPhantomClass;
+}
+
+void finishLoadedObjecthkpAabbPhantom(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpAabbPhantom(flag);
+}
+
+void cleanupLoadedObjecthkpAabbPhantom(void * object)
+{
+    static_cast<hkpAabbPhantom *>(object)->~hkpAabbPhantom();
+}
+
+void const * getVtablehkpAabbPhantom()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpAabbPhantom)];
+    } storage;
+    new (storage.bytes) hkpAabbPhantom(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpAabbPhantomTypeInfo("hkpAabbPhantom", finishLoadedObjecthkpAabbPhantom, cleanupLoadedObjecthkpAabbPhantom, getVtablehkpAabbPhantom());
+
 /* ---------- reverse engineering */
 
 // public: static struct hkInternalClassMember const *const const hkpAabbPhantom::Members; // "?Members@hkpAabbPhantom@@2QBUhkInternalClassMember@@B"

@@ -1,3 +1,5 @@
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
+
 /* ---------- headers */
 
 #include "havok\hkputilities\hkpDisableEntityCollisionFilter.h"
@@ -13,6 +15,120 @@
 /* ---------- public code */
 
 /* ---------- private code */
+
+hkpDisableEntityCollisionFilter::hkpDisableEntityCollisionFilter()
+{
+    char buffer[512];
+    hkErrStream stream(buffer, sizeof(buffer));
+    stream << "hkpDisableEntityCollisionFilter is deprecated, please do not use";
+    hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_WARNING, 0x1e56ab3c, buffer,
+        ".\\Deprecated\\DisableEntity\\hkpDisableEntityCollisionFilter.cpp", 15);
+}
+
+hkpDisableEntityCollisionFilter::~hkpDisableEntityCollisionFilter()
+{
+    for (int i = 0; i < m_disabledEntities.getSize(); ++i)
+    {
+        if (m_disabledEntities[i]->getEntityListeners().indexOf(this) >= 0)
+        {
+            m_disabledEntities[i]->removeEntityListener(this);
+        }
+    }
+}
+
+hkBool hkpDisableEntityCollisionFilter::isCollisionEnabled(hkpCollidable const & a, hkpCollidable const & b) const
+{
+    for (int i = 0; i < m_disabledEntities.getSize(); ++i)
+    {
+        hkpCollidable const * collidable = m_disabledEntities[i]->getCollidable();
+        if (collidable == &a || collidable == &b)
+        {
+            return false;
+        }
+    }
+    return true;
+}
+
+hkBool hkpDisableEntityCollisionFilter::isCollisionEnabled(hkpCollisionInput const & input, hkpCdBody const & a, hkpCdBody const & b,
+        hkpShapeContainer const & containerB, unsigned int keyB) const
+{
+    return true;
+}
+
+hkBool hkpDisableEntityCollisionFilter::isCollisionEnabled(hkpCollisionInput const & input, hkpCdBody const & a, hkpCdBody const & b,
+        hkpShapeContainer const & containerA, hkpShapeContainer const & containerB, unsigned int keyA, unsigned int keyB) const
+{
+    return true;
+}
+
+hkBool hkpDisableEntityCollisionFilter::isCollisionEnabled(hkpShapeRayCastInput const & input, hkpShape const & shape,
+        hkpShapeContainer const & container, unsigned int key) const
+{
+    return true;
+}
+
+hkBool hkpDisableEntityCollisionFilter::isCollisionEnabled(hkpWorldRayCastInput const & input, hkpCollidable const & collidable) const
+{
+    return true;
+}
+
+hkBool hkpDisableEntityCollisionFilter::addEntityToFilter(hkpEntity * entity)
+{
+    if (!entity)
+    {
+        return false;
+    }
+    for (int i = 0; i < m_disabledEntities.getSize(); ++i)
+    {
+        if (m_disabledEntities[i] == entity)
+        {
+            return false;
+        }
+    }
+    m_disabledEntities.pushBack(entity);
+    if (entity->getEntityListeners().indexOf(this) < 0)
+    {
+        entity->addEntityListener(this);
+    }
+    return true;
+}
+
+hkBool hkpDisableEntityCollisionFilter::removeEntityFromFilter(hkpEntity * entity)
+{
+    if (!entity)
+    {
+        return false;
+    }
+    int i = 0;
+    while (i < m_disabledEntities.getSize())
+    {
+        hkpEntity * disabled = m_disabledEntities[i];
+        if (disabled == entity)
+        {
+            m_disabledEntities.removeAt(i);
+            return true;
+        }
+        else
+        {
+            ++i;
+        }
+    }
+    return false;
+}
+
+void hkpDisableEntityCollisionFilter::entityRemovedCallback(hkpEntity * entity)
+{
+    if (entity)
+    {
+        removeEntityFromFilter(entity);
+        entity->removeEntityListener(this);
+    }
+}
+
+void hkpDisableEntityCollisionFilter::entityDeletedCallback(hkpEntity *)
+{
+    // The entity has already been removed from the filter when it left the world.
+}
 
 /* ---------- reverse engineering */
 

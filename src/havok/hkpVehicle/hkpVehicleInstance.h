@@ -21,6 +21,7 @@ class hkpVehicleTransmission;
 class hkpVehicleBrake;
 class hkpVehicleSuspension;
 class hkpVehicleAerodynamics;
+#include "havok/hkpVehicle/hkpVehicleWheelCollideClass.h"
 class hkpVehicleWheelCollide;
 class hkpTyremarksInfo;
 class hkpVehicleVelocityDamper;
@@ -66,6 +67,10 @@ public:
 
     explicit hkpVehicleInstance(hkpRigidBody * chassis);
     hkpRigidBody * getChassis() const;
+    hkUint8 getNumWheels() const;
+    void updateBeforeCollisionDetection();
+    void stepVehicleUsingWheelCollideOutput(hkStepInfo const & stepInfo,
+        hkpVehicleWheelCollide::CollisionDetectionWheelOutput const * output);
     explicit hkpVehicleInstance(hkFinishLoadedObjectFlag flag)
         : hkpUnaryAction(flag), m_wheelsInfo(flag), m_frictionStatus(flag),
           m_isFixed(flag), m_wheelsSteeringAngle(flag)

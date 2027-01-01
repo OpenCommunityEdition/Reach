@@ -18,6 +18,7 @@ class hkpWorld;
 class hkWorldMemoryAvailableWatchDog : public hkReferencedObject
 {
 public:
+    hkWorldMemoryAvailableWatchDog();
     explicit hkWorldMemoryAvailableWatchDog(hkFinishLoadedObjectFlag flag)
         : hkReferencedObject(flag)
     {
@@ -41,6 +42,7 @@ public:
     static hkClass const & staticClass();
     static hkInternalClassMember const Members[];
 
+    explicit hkpDefaultWorldMemoryWatchDog(int requested);
     explicit hkpDefaultWorldMemoryWatchDog(hkFinishLoadedObjectFlag flag)
         : hkWorldMemoryAvailableWatchDog(flag)
     {
@@ -51,9 +53,14 @@ public:
     virtual void reduceConstraintsInIsland(hkpSimulationIsland * island, int minimum);
 
     int m_freeHeapMemoryRequested;
+
+protected:
+    static void removeObjectsFromIsland(hkpSimulationIsland * island, int level, int requested, int & nextLevel);
 };
 
 /* ---------- prototypes */
+
+bool hkHasMemoryAvailable(int memoryClass, int size);
 
 /* ---------- globals */
 

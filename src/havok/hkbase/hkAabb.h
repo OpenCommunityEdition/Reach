@@ -19,6 +19,10 @@ class hkAabb
 public:
     static hkClass const & staticClass();
 
+    hkAabb();
+    void getCenter(hkVector4 & center) const;
+    void getHalfExtents(hkVector4 & halfExtents) const;
+
     hkVector4 m_min;
     hkVector4 m_max;
 };

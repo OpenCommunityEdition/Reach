@@ -4,6 +4,8 @@
 
 /* ---------- headers */
 
+#include "havok/hkpcollide/hkpCollisionAgent.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -13,6 +15,9 @@ class hkpCollisionDispatcher;
 class hkpBvTreeAgent
 {
 public:
+
+    static void staticGetPenetrations(const hkpCdBody &, const hkpCdBody &, const hkpCollisionInput &, hkpCdBodyPairCollector &);
+    static void staticGetClosestPoints(const hkpCdBody &, const hkpCdBody &, const hkpCollisionInput &, hkpCdPointCollector &);
     static void registerAgent(hkpCollisionDispatcher * dispatcher);
 };
 

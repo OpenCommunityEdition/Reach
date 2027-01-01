@@ -1,8 +1,16 @@
 /* ---------- headers */
 
+#define HK_SOURCE_ROOT "r:\\depot\\Other\\DevRel\\Clients\\Bungie\\Reach\\700\\700_Release\\Source\\"
+#include "havok/hkbase/hkArrayInline.h"
+#include "havok/hkbase/hkString.h"
+
 #include "havok\hkpinternal\hkpMoppCodeGenerator.h"
 
 /* ---------- constants */
+
+#define __FILE_HAVOK__ ".\\Collide\\Mopp\\Builder\\Assembler\\hkpMoppCodeGenerator.cpp"
+static const int HK_MEMORY_CLASS_MOPP = 41;
+static const int HK_MOPP_JUMP_CHUNK32 = 0x70;
 
 /* ---------- definitions */
 
@@ -11,6 +19,59 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+hkpMoppCodeGenerator::hkpMoppCodeGenerator(int size)
+{
+    m_code = hkAllocate<hkUint8>(size, HK_MEMORY_CLASS_MOPP);
+    m_capacity = size;
+    m_size = 0;
+}
+
+hkpMoppCodeGenerator::~hkpMoppCodeGenerator()
+{
+    if (m_code)
+        hkDeallocate(m_code);
+}
+
+void hkpMoppCodeGenerator::resize()
+{
+    // Commands are written backwards, so the old data stays at the end.
+    hkUint8 * newCode = hkAllocate<hkUint8>(m_capacity * 2, HK_MEMORY_CLASS_MOPP);
+    hkString::memSet(newCode, 0xcd, m_capacity);
+    hkString::memCpy(newCode + m_capacity, m_code, m_capacity);
+    m_capacity *= 2;
+    hkDeallocate(m_code);
+    m_code = newCode;
+}
+
+hkpMoppCode * hkpMoppCodeGenerator::compileCode()
+{
+    validateJumpCommands();
+    int size = m_size;
+    hkpMoppCode * code = new hkpMoppCode;
+    code->m_data.reserveExactly(size);
+    code->m_data.setSize(size);
+    hkString::memCpy(&code->m_data[0], m_code + (m_capacity - m_size), size);
+    hkDeallocate(m_code);
+    m_code = HK_NULL;
+    m_size = 0;
+    m_capacity = size;
+    return code;
+}
+
+void hkpMoppCodeGenerator::validateJumpCommands() const
+{
+    for (int i = 0; i < m_jumpCommands.getSize(); ++i)
+    {
+        JumpCommandInfo const & jc = m_jumpCommands[i];
+        if (m_code[getSize() - jc.m_position] != HK_MOPP_JUMP_CHUNK32)
+        {
+            if (hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ASSERT, 0x7584cd60,
+                "m_code[ getSize() - jc.m_position] == HK_MOPP_JUMP_CHUNK32", __FILE_HAVOK__, 84))
+                __debugbreak();
+        }
+    }
+}
 
 /* ---------- private code */
 

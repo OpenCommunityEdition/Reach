@@ -12,6 +12,43 @@
 
 /* ---------- public code */
 
+hkClass const hkpRigidBodyClass(
+    "hkpRigidBody", &hkpEntityClass, sizeof(hkpRigidBody), 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0);
+
+hkClass const & hkpRigidBody::staticClass()
+{
+    return hkpRigidBodyClass;
+}
+
+void finishLoadedObjecthkpRigidBody(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpRigidBody(flag);
+}
+
+void cleanupLoadedObjecthkpRigidBody(void * object)
+{
+    static_cast<hkpRigidBody *>(object)->~hkpRigidBody();
+}
+
+void const * getVtablehkpRigidBody()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpRigidBody)];
+    } storage;
+    new (storage.bytes) hkpRigidBody(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpRigidBodyTypeInfo(
+    "hkpRigidBody", finishLoadedObjecthkpRigidBody,
+    cleanupLoadedObjecthkpRigidBody, getVtablehkpRigidBody());
+
 /* ---------- private code */
 
 /* ---------- reverse engineering */

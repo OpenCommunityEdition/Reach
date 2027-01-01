@@ -8,6 +8,12 @@
 
 /* ---------- definitions */
 
+#include "havok/hkpdynamics/hkpRigidBody.h"
+
+extern hkClass const hkpEntityClass;
+extern hkClass const hkpRigidBodyClass;
+extern hkTypeInfo const hkpRigidBodyTypeInfo;
+
 /* ---------- prototypes */
 
 /* ---------- globals */

@@ -4,6 +4,10 @@
 
 /* ---------- headers */
 
+#include "havok/hkpcollide/hkpBvTreeStreamAgent.h"
+#include "havok/hkpcollide/hkpMoppAgent.h"
+#include "havok/hkpcollide/hkpSymmetricAgentLinearCast.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */

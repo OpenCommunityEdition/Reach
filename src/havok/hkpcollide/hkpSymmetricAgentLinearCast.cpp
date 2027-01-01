@@ -1,3 +1,5 @@
+#define HK_DISABLE_MATH_CONSTRUCTORS
+
 /* ---------- headers */
 
 #include "havok\hkpcollide\hkpSymmetricAgentLinearCast.h"
@@ -13,6 +15,29 @@
 /* ---------- public code */
 
 /* ---------- private code */
+
+void hkpSymmetricAgentFlipCollector::addCdPoint(hkpCdPoint const & point)
+{
+    hkpCdPoint flipped(point.m_cdBodyB, point.m_cdBodyA);
+    flipped.m_contact.setFlipped(point.m_contact);
+    m_collector.addCdPoint(flipped);
+    m_earlyOutDistance = m_collector.getEarlyOutDistance();
+}
+
+void hkpSymmetricAgentFlipCastCollector::addCdPoint(hkpCdPoint const & point)
+{
+    hkpCdPoint flipped(point.m_cdBodyB, point.m_cdBodyA);
+    flipped.m_contact.getPosition().setAddMul4(point.m_contact.getPosition(), m_path, point.m_contact.getDistanceSimdReal());
+    flipped.m_contact.getSeparatingNormal().setNeg3(point.m_contact.getSeparatingNormal());
+    m_collector.addCdPoint(flipped);
+    m_earlyOutDistance = m_collector.getEarlyOutDistance();
+}
+
+void hkpSymmetricAgentFlipBodyCollector::addCdBodyPair(hkpCdBody const & bodyA, hkpCdBody const & bodyB)
+{
+    m_collector.addCdBodyPair(bodyB, bodyA);
+    m_earlyOut = m_collector.getEarlyOut();
+}
 
 /* ---------- reverse engineering */
 

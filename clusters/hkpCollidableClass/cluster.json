@@ -1,0 +1,111 @@
+{
+  "cluster": "hkpCollidableClass",
+  "description": "havok/hkpcollide/hkpCollidableClass.cpp (14 functions, 1100 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpCollidableClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpcollide/hkpCollidable.h",
+    "src/havok/hkpcollide/hkpCollidableClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@BoundingVolumeData@hkpCollidable@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@BoundingVolumeData@hkpCollidable@@SAABVhkClass@@XZ",
+      "rva": "0x83f74af8",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpcollide/hkpCollidableClass.cpp"
+    },
+    {
+      "name": "?staticClass@hkpCollidable@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpCollidable@@SAABVhkClass@@XZ",
+      "rva": "0x83f74b08",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpcollide/hkpCollidableClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpCollidableBoundingVolumeData@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpCollidableBoundingVolumeData@@YAXPAXH@Z",
+      "rva": "0x83f74b18",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpcollide/hkpCollidableClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpCollidableBoundingVolumeData@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpCollidableBoundingVolumeData@@YAXPAX@Z",
+      "rva": "0x83f74b88",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkpcollide/hkpCollidableClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpCollidable@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpCollidable@@YAXPAXH@Z",
+      "rva": "0x83f74b90",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpcollide/hkpCollidableClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpCollidable@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpCollidable@@YAXPAX@Z",
+      "rva": "0x83f74c00",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpcollide/hkpCollidableClass.cpp"
+    },
+    {
+      "name": "??2BoundingVolumeData@hkpCollidable@@SAPAXIPAX@Z",
+      "symbol": "??2BoundingVolumeData@hkpCollidable@@SAPAXIPAX@Z",
+      "rva": "0x83f74c30",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpcollide/hkpCollidableClass.cpp"
+    },
+    {
+      "name": "??_GhkpCollidable@@QAAPAXI@Z",
+      "symbol": "??_GhkpCollidable@@QAAPAXI@Z",
+      "rva": "0x83f74cb0",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpcollide/hkpCollidableClass.cpp"
+    },
+    {
+      "name": "??3hkpCollidable@@SAXPAX@Z",
+      "symbol": "??3hkpCollidable@@SAXPAX@Z",
+      "rva": "0x83f74cf8",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpcollide/hkpCollidableClass.cpp"
+    },
+    {
+      "name": "??2hkpCollidable@@SAPAXIPAX@Z",
+      "symbol": "??2hkpCollidable@@SAPAXIPAX@Z",
+      "rva": "0x83f74d50",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpcollide/hkpCollidableClass.cpp"
+    },
+    {
+      "name": "??__EhkpCollidableBoundingVolumeDataClass@@YAXXZ",
+      "symbol": "??__EhkpCollidableBoundingVolumeDataClass@@YAXXZ",
+      "rva": "0x8501ae90",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkpcollide/hkpCollidableClass.cpp"
+    },
+    {
+      "name": "??__EhkpCollidableBoundingVolumeDataTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpCollidableBoundingVolumeDataTypeInfo@@YAXXZ",
+      "rva": "0x8501af10",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpcollide/hkpCollidableClass.cpp"
+    },
+    {
+      "name": "??__EhkpCollidableClass@@YAXXZ",
+      "symbol": "??__EhkpCollidableClass@@YAXXZ",
+      "rva": "0x8501af58",
+      "size_bytes": 132,
+      "tu_file": "src/havok/hkpcollide/hkpCollidableClass.cpp"
+    },
+    {
+      "name": "??__EhkpCollidableTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpCollidableTypeInfo@@YAXXZ",
+      "rva": "0x8501afe0",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpcollide/hkpCollidableClass.cpp"
+    }
+  ]
+}

@@ -3,11 +3,15 @@
 #include "havok/hkbase/hkFinishLoadedObjectFlag.h"
 #include "havok/hkbase/hkError.h"
 
+#include "havok/hkbase/hkArrayUtil.h"
 #include "havok/hkbase/hkMemoryRouter.h"
 
 struct hkpAgent1nSector
 {
     static hkClass const & staticClass();
+
+    void * getBegin();
+    void * getEnd();
 
     static void * operator new(unsigned int n, void * storage)
     {
@@ -40,4 +44,9 @@ struct hkpAgent1nSector
     unsigned int m_pad1;
     unsigned int m_pad2;
     unsigned char m_data[496];
+};
+
+struct hkpAgent1nTrack
+{
+    hkArray<hkpAgent1nSector *> m_sectors;
 };

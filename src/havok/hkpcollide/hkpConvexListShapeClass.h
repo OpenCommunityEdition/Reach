@@ -26,7 +26,10 @@ public:
         m_type = HK_SHAPE_CONVEX_LIST;
     }
 
+    hkpConvexListShape(hkpConvexShape const * const * shapeArray, int numShapes);
     virtual ~hkpConvexListShape();
+    void setUseCachedAabb(bool useCachedAabb);
+    bool getUseCachedAabb();
     virtual hkpShapeContainer const * getContainer() const;
     virtual int getNumChildShapes() const;
     virtual unsigned int getCollisionFilterInfo(hkpShapeKey key) const;
@@ -48,6 +51,9 @@ public:
     hkVector4 m_aabbCenter;
     bool m_useCachedAabb;
     hkArray<hkpConvexShape const *> m_childShapes;
+
+protected:
+    void setShapesAndRadius(hkpConvexShape const * const * shapeArray, int numShapes);
 };
 
 /* ---------- prototypes */

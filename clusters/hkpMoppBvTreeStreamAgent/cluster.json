@@ -1,0 +1,46 @@
+{
+  "cluster": "hkpMoppBvTreeStreamAgent",
+  "description": "havok/hkpcollide/hkpMoppBvTreeStreamAgent.cpp (4 functions, 768 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpMoppBvTreeStreamAgent.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkVector4.h",
+    "src/havok/hkpcollide/hkpBvTreeAgent.h",
+    "src/havok/hkpcollide/hkpBvTreeStreamAgent.h",
+    "src/havok/hkpcollide/hkpCollisionDispatcher.h",
+    "src/havok/hkpcollide/hkpMoppAgent.h",
+    "src/havok/hkpcollide/hkpMoppBvTreeStreamAgent.h",
+    "src/havok/hkpcollide/hkpSymmetricAgentLinearCast.h"
+  ],
+  "functions": [
+    {
+      "name": "?registerAgent@hkpMoppBvTreeStreamAgent@@SAXPAVhkpCollisionDispatcher@@@Z",
+      "symbol": "?registerAgent@hkpMoppBvTreeStreamAgent@@SAXPAVhkpCollisionDispatcher@@@Z",
+      "rva": "0x83fda518",
+      "size_bytes": 332,
+      "tu_file": "src/havok/hkpcollide/hkpMoppBvTreeStreamAgent.cpp"
+    },
+    {
+      "name": "?staticGetPenetrations@?$hkpSymmetricAgentLinearCast@VhkpMoppAgent@@@@SAXABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkpCdBodyPairCollector@@@Z",
+      "symbol": "?staticGetPenetrations@?$hkpSymmetricAgentLinearCast@VhkpMoppAgent@@@@SAXABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkpCdBodyPairCollector@@@Z",
+      "rva": "0x83fda668",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkpcollide/hkpMoppBvTreeStreamAgent.cpp"
+    },
+    {
+      "name": "?staticGetClosestPoints@?$hkpSymmetricAgentLinearCast@VhkpMoppAgent@@@@SAXABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkpCdPointCollector@@@Z",
+      "symbol": "?staticGetClosestPoints@?$hkpSymmetricAgentLinearCast@VhkpMoppAgent@@@@SAXABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkpCdPointCollector@@@Z",
+      "rva": "0x83fda6c0",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkpcollide/hkpMoppBvTreeStreamAgent.cpp"
+    },
+    {
+      "name": "?staticLinearCast@?$hkpSymmetricAgentLinearCast@VhkpMoppAgent@@@@SAXABVhkpCdBody@@0ABUhkpLinearCastCollisionInput@@AAVhkpCdPointCollector@@PAV4@@Z",
+      "symbol": "?staticLinearCast@?$hkpSymmetricAgentLinearCast@VhkpMoppAgent@@@@SAXABVhkpCdBody@@0ABUhkpLinearCastCollisionInput@@AAVhkpCdPointCollector@@PAV4@@Z",
+      "rva": "0x83fda718",
+      "size_bytes": 268,
+      "tu_file": "src/havok/hkpcollide/hkpMoppBvTreeStreamAgent.cpp"
+    }
+  ]
+}

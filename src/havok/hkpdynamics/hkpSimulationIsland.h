@@ -10,6 +10,10 @@
 
 #include "havok/hkbase/hkArrayUtil.h"
 
+#include "havok/hkbase/hkArrayInline.h"
+#include "havok/hkbase/hkMultiThreadCheck.h"
+
+class hkpAction;
 class hkpEntity;
 
 class hkpWorld;
@@ -35,6 +39,8 @@ class hkpSimulationIsland
 public:
     hkArray<hkpEntity *> const & getEntities() const;
 
+    hkpWorld * getWorld();
+
     hkpWorld * m_world;
     int m_numConstraints;
     hkUint16 m_storageIndex;
@@ -44,6 +50,16 @@ public:
     hkUint8 m_isSparse : 2;
     hkUint8 m_actionListCleanupNeeded : 2;
     hkUint8 m_allowIslandLocking : 2;
+    hkUint8 m_isInActiveIslandsArray : 2;
+    hkUint8 m_activeMark : 2;
+    hkUint8 m_inIntegrateJob : 2;
+    hkUint8 m_inPostCollideJob : 2;
+    hkMultiThreadCheck m_multiThreadCheck;
+    float m_timeSinceLastHighFrequencyCheck;
+    float m_timeSinceLastLowFrequencyCheck;
+    hkArray<hkpAction *> m_actions;
+    float m_timeOfDeactivation;
+    hkInplaceArray<hkpEntity *, 1> m_entities;
 };
 
 /* ---------- prototypes */

@@ -8,6 +8,13 @@
 
 /* ---------- definitions */
 
+#include "havok/hkbase/hkClass.h"
+#include "havok/hkpVehicle/hkpRejectChassisListener.h"
+
+extern hkClass const hkReferencedObjectClass;
+extern hkClass const hkpRejectChassisListenerClass;
+extern hkTypeInfo const hkpRejectChassisListenerTypeInfo;
+
 /* ---------- prototypes */
 
 /* ---------- globals */

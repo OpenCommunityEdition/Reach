@@ -1,0 +1,64 @@
+{
+  "cluster": "hkpSymmetricAgentLinearCast",
+  "description": "havok/hkpcollide/hkpSymmetricAgentLinearCast.cpp (7 functions, 568 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpSymmetricAgentLinearCast.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkContactPointClass.h",
+    "src/havok/hkbase/hkVector4.h",
+    "src/havok/hkpcollide/hkpCdPointCollector.h",
+    "src/havok/hkpcollide/hkpSymmetricAgentLinearCast.h"
+  ],
+  "functions": [
+    {
+      "name": "?addCdPoint@hkpSymmetricAgentFlipCollector@@UAAXABUhkpCdPoint@@@Z",
+      "symbol": "?addCdPoint@hkpSymmetricAgentFlipCollector@@UAAXABUhkpCdPoint@@@Z",
+      "rva": "0x83fd9948",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpcollide/hkpSymmetricAgentLinearCast.cpp"
+    },
+    {
+      "name": "?addCdPoint@hkpSymmetricAgentFlipCastCollector@@UAAXABUhkpCdPoint@@@Z",
+      "symbol": "?addCdPoint@hkpSymmetricAgentFlipCastCollector@@UAAXABUhkpCdPoint@@@Z",
+      "rva": "0x83fd99c8",
+      "size_bytes": 196,
+      "tu_file": "src/havok/hkpcollide/hkpSymmetricAgentLinearCast.cpp"
+    },
+    {
+      "name": "?addCdBodyPair@hkpSymmetricAgentFlipBodyCollector@@UAAXABVhkpCdBody@@0@Z",
+      "symbol": "?addCdBodyPair@hkpSymmetricAgentFlipBodyCollector@@UAAXABVhkpCdBody@@0@Z",
+      "rva": "0x83fd9a90",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpcollide/hkpSymmetricAgentLinearCast.cpp"
+    },
+    {
+      "name": "?getSeparatingNormal@hkContactPoint@@QBAABVhkVector4@@XZ",
+      "symbol": "?getSeparatingNormal@hkContactPoint@@QBAABVhkVector4@@XZ",
+      "rva": "0x83fd9b00",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpcollide/hkpSymmetricAgentLinearCast.cpp"
+    },
+    {
+      "name": "?getDistanceSimdReal@hkContactPoint@@QBA?AVhkSimdReal@@XZ",
+      "symbol": "?getDistanceSimdReal@hkContactPoint@@QBA?AVhkSimdReal@@XZ",
+      "rva": "0x83fd9b10",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpcollide/hkpSymmetricAgentLinearCast.cpp"
+    },
+    {
+      "name": "??0hkpCdPoint@@QAA@ABVhkpCdBody@@0@Z",
+      "symbol": "??0hkpCdPoint@@QAA@ABVhkpCdBody@@0@Z",
+      "rva": "0x83fd9b50",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpcollide/hkpSymmetricAgentLinearCast.cpp"
+    },
+    {
+      "name": "?getEarlyOutDistance@hkpCdPointCollector@@QBAMXZ",
+      "symbol": "?getEarlyOutDistance@hkpCdPointCollector@@QBAMXZ",
+      "rva": "0x83fd9b80",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpcollide/hkpSymmetricAgentLinearCast.cpp"
+    }
+  ]
+}

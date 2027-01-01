@@ -8,6 +8,37 @@
 
 /* ---------- definitions */
 
+#include "havok/hkpdynamics/hkpPhantom.h"
+#include "havok/hkbase/hkMotionState.h"
+
+struct hkpLinearCastInput;
+struct hkpCollisionInput;
+class hkpCdPointCollector;
+class hkpCdBodyPairCollector;
+
+class hkpShapePhantom : public hkpPhantom
+{
+public:
+    explicit hkpShapePhantom(hkFinishLoadedObjectFlag flag)
+        : hkpPhantom(flag)
+    {
+    }
+
+    virtual hkWorldOperation::Result setShape(hkpShape const * shape);
+    virtual hkMotionState * getMotionState();
+    virtual void calcAabb(hkAabb & aabb);
+    virtual void deallocateInternalArrays();
+
+    virtual void setPositionAndLinearCast(hkVector4 const & position, hkpLinearCastInput const & input,
+        hkpCdPointCollector & collector, hkpCdPointCollector * startCollector) = 0;
+    virtual void setTransformAndLinearCast(hkTransform const & transform, hkpLinearCastInput const & input,
+        hkpCdPointCollector & collector, hkpCdPointCollector * startCollector) = 0;
+    virtual void getClosestPoints(hkpCdPointCollector & collector, hkpCollisionInput const * input) = 0;
+    virtual void getPenetrations(hkpCdBodyPairCollector & collector, hkpCollisionInput const * input) = 0;
+
+    hkMotionState m_motionState;
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

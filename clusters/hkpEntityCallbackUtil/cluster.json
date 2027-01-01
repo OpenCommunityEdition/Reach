@@ -1,0 +1,100 @@
+{
+  "cluster": "hkpEntityCallbackUtil",
+  "description": "havok/hkpdynamics/hkpEntityCallbackUtil.cpp (12 functions, 4632 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpEntityCallbackUtil.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkMemoryRouter.h",
+    "src/havok/hkbase/hkSmallArray.h",
+    "src/havok/hkpdynamics/hkpContactListener.h",
+    "src/havok/hkpdynamics/hkpEntity.h",
+    "src/havok/hkpdynamics/hkpEntityCallbackUtil.h"
+  ],
+  "functions": [
+    {
+      "name": "?fireEntityAdded@hkpEntityCallbackUtil@@SAXPAVhkpEntity@@@Z",
+      "symbol": "?fireEntityAdded@hkpEntityCallbackUtil@@SAXPAVhkpEntity@@@Z",
+      "rva": "0x84667480",
+      "size_bytes": 608,
+      "tu_file": "src/havok/hkpdynamics/hkpEntityCallbackUtil.cpp"
+    },
+    {
+      "name": "?fireEntityRemoved@hkpEntityCallbackUtil@@SAXPAVhkpEntity@@@Z",
+      "symbol": "?fireEntityRemoved@hkpEntityCallbackUtil@@SAXPAVhkpEntity@@@Z",
+      "rva": "0x846676e0",
+      "size_bytes": 1352,
+      "tu_file": "src/havok/hkpdynamics/hkpEntityCallbackUtil.cpp"
+    },
+    {
+      "name": "?fireEntityShapeSet@hkpEntityCallbackUtil@@SAXPAVhkpEntity@@@Z",
+      "symbol": "?fireEntityShapeSet@hkpEntityCallbackUtil@@SAXPAVhkpEntity@@@Z",
+      "rva": "0x84667c28",
+      "size_bytes": 280,
+      "tu_file": "src/havok/hkpdynamics/hkpEntityCallbackUtil.cpp"
+    },
+    {
+      "name": "?fireEntitySetMotionType@hkpEntityCallbackUtil@@SAXPAVhkpEntity@@@Z",
+      "symbol": "?fireEntitySetMotionType@hkpEntityCallbackUtil@@SAXPAVhkpEntity@@@Z",
+      "rva": "0x84667d40",
+      "size_bytes": 280,
+      "tu_file": "src/havok/hkpdynamics/hkpEntityCallbackUtil.cpp"
+    },
+    {
+      "name": "?fireEntityDeleted@hkpEntityCallbackUtil@@SAXPAVhkpEntity@@@Z",
+      "symbol": "?fireEntityDeleted@hkpEntityCallbackUtil@@SAXPAVhkpEntity@@@Z",
+      "rva": "0x84667e58",
+      "size_bytes": 280,
+      "tu_file": "src/havok/hkpdynamics/hkpEntityCallbackUtil.cpp"
+    },
+    {
+      "name": "?fireContactPointCallbackInternal@hkpEntityCallbackUtil@@KAXPAVhkpEntity@@AAVhkpContactPointEvent@@@Z",
+      "symbol": "?fireContactPointCallbackInternal@hkpEntityCallbackUtil@@KAXPAVhkpEntity@@AAVhkpContactPointEvent@@@Z",
+      "rva": "0x84667f70",
+      "size_bytes": 280,
+      "tu_file": "src/havok/hkpdynamics/hkpEntityCallbackUtil.cpp"
+    },
+    {
+      "name": "?cleanupNullPointers@@YAXAAV?$hkSmallArray@PAX@@@Z",
+      "symbol": "?cleanupNullPointers@@YAXAAV?$hkSmallArray@PAX@@@Z",
+      "rva": "0x84668088",
+      "size_bytes": 116,
+      "tu_file": "src/havok/hkpdynamics/hkpEntityCallbackUtil.cpp"
+    },
+    {
+      "name": "?fireContactConstraintAddedCallback@hkpEntityCallbackUtil@@SAXPAVhkpEntity@@AAVhkpCollisionEvent@@@Z",
+      "symbol": "?fireContactConstraintAddedCallback@hkpEntityCallbackUtil@@SAXPAVhkpEntity@@AAVhkpCollisionEvent@@@Z",
+      "rva": "0x84668100",
+      "size_bytes": 280,
+      "tu_file": "src/havok/hkpdynamics/hkpEntityCallbackUtil.cpp"
+    },
+    {
+      "name": "?fireContactConstraintRemovedCallback@hkpEntityCallbackUtil@@SAXPAVhkpEntity@@AAVhkpCollisionEvent@@@Z",
+      "symbol": "?fireContactConstraintRemovedCallback@hkpEntityCallbackUtil@@SAXPAVhkpEntity@@AAVhkpCollisionEvent@@@Z",
+      "rva": "0x84668218",
+      "size_bytes": 280,
+      "tu_file": "src/havok/hkpdynamics/hkpEntityCallbackUtil.cpp"
+    },
+    {
+      "name": "?fireContactPointAddedInternal@hkpEntityCallbackUtil@@KAXPAVhkpEntity@@AAUhkpContactPointAddedEvent@@@Z",
+      "symbol": "?fireContactPointAddedInternal@hkpEntityCallbackUtil@@KAXPAVhkpEntity@@AAUhkpContactPointAddedEvent@@@Z",
+      "rva": "0x84668330",
+      "size_bytes": 292,
+      "tu_file": "src/havok/hkpdynamics/hkpEntityCallbackUtil.cpp"
+    },
+    {
+      "name": "?fireContactPointRemovedInternal@hkpEntityCallbackUtil@@KAXPAVhkpEntity@@AAUhkpContactPointRemovedEvent@@@Z",
+      "symbol": "?fireContactPointRemovedInternal@hkpEntityCallbackUtil@@KAXPAVhkpEntity@@AAUhkpContactPointRemovedEvent@@@Z",
+      "rva": "0x84668458",
+      "size_bytes": 292,
+      "tu_file": "src/havok/hkpdynamics/hkpEntityCallbackUtil.cpp"
+    },
+    {
+      "name": "?fireContactProcessInternal@hkpEntityCallbackUtil@@KAXPAVhkpEntity@@AAUhkpContactProcessEvent@@@Z",
+      "symbol": "?fireContactProcessInternal@hkpEntityCallbackUtil@@KAXPAVhkpEntity@@AAUhkpContactProcessEvent@@@Z",
+      "rva": "0x84668580",
+      "size_bytes": 292,
+      "tu_file": "src/havok/hkpdynamics/hkpEntityCallbackUtil.cpp"
+    }
+  ]
+}

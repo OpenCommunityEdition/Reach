@@ -34,9 +34,27 @@ class hkpCollisionDispatcher;
 class hkpConvexListFilter;
 class hkpWorldOperationQueue;
 
+#include "havok/hkpdynamics/hkpWorldCinfo.h"
+
+class hkpPhantom;
+class hkpActionListener;
+class hkpEntityListener;
+class hkpPhantomListener;
+class hkpConstraintListener;
+class hkpWorldDeletionListener;
+class hkpIslandActivationListener;
+class hkpWorldPostSimulationListener;
+class hkpWorldPostIntegrateListener;
+class hkpWorldPostCollideListener;
+class hkpIslandPostIntegrateListener;
+class hkpIslandPostCollideListener;
+class hkpContactListener;
+class hkpContactImpulseLimitBreachedListener;
+
 class hkpWorld : public hkReferencedObject
 {
 public:
+    hkBool removeEntity(hkpEntity * entity);
     float getCurrentTime() const;
     hkpBroadPhase * getBroadPhase();
     class hkpAction * addAction(class hkpAction * action);
@@ -106,6 +124,45 @@ public:
     hkMultiThreadCheck m_multiThreadCheck;
     hkBool m_processActionsInSingleThread;
     unsigned int m_minDesiredIslandSize;
+    hkCriticalSection * m_modifyConstraintCriticalSection;
+    int m_isLocked;
+    hkCriticalSection * m_islandDirtyListCriticalSection;
+    hkCriticalSection * m_propertyMasterLock;
+    hkBool m_wantSimulationIslands;
+    float m_snapCollisionToConvexEdgeThreshold;
+    float m_snapCollisionToConcaveEdgeThreshold;
+    hkBool m_enableToiWeldRejection;
+    hkBool m_wantDeactivation;
+    hkBool m_shouldActivateOnRigidBodyTransformChange;
+    float m_deactivationReferenceDistance;
+    float m_toiCollisionResponseRotateNormal;
+    int m_maxSectorsPerCollideTask;
+    hkBool m_processToisMultithreaded;
+    int m_maxEntriesPerToiCollideTask;
+    int m_maxNumToiCollisionPairsSinglethreaded;
+    hkEnum<hkpWorldCinfo::SimulationType, int> m_simulationType;
+    float m_numToisTillAllowedPenetrationSimplifiedToi;
+    float m_numToisTillAllowedPenetrationToi;
+    float m_numToisTillAllowedPenetrationToiHigher;
+    float m_numToisTillAllowedPenetrationToiForced;
+    hkBool m_compressedMeshShapeOnSpu;
+    unsigned int m_lastEntityUid;
+    unsigned int m_lastIslandUid;
+    unsigned int m_lastConstraintUid;
+    hkArray<hkpPhantom *> m_phantoms;
+    hkArray<hkpActionListener *> m_actionListeners;
+    hkArray<hkpEntityListener *> m_entityListeners;
+    hkArray<hkpPhantomListener *> m_phantomListeners;
+    hkArray<hkpConstraintListener *> m_constraintListeners;
+    hkArray<hkpWorldDeletionListener *> m_worldDeletionListeners;
+    hkArray<hkpIslandActivationListener *> m_islandActivationListeners;
+    hkArray<hkpWorldPostSimulationListener *> m_worldPostSimulationListeners;
+    hkArray<hkpWorldPostIntegrateListener *> m_worldPostIntegrateListeners;
+    hkArray<hkpWorldPostCollideListener *> m_worldPostCollideListeners;
+    hkArray<hkpIslandPostIntegrateListener *> m_islandPostIntegrateListeners;
+    hkArray<hkpIslandPostCollideListener *> m_islandPostCollideListeners;
+    hkArray<hkpContactListener *> m_contactListeners;
+    hkArray<hkpContactImpulseLimitBreachedListener *> m_contactImpulseLimitBreachedListeners;
 };
 
 /* ---------- prototypes */

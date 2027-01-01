@@ -8,6 +8,13 @@
 
 /* ---------- definitions */
 
+#include "havok/hkpdynamics/hkpAabbPhantom.h"
+
+extern hkClass const hkpPhantomClass;
+extern hkClass const hkAabbClass;
+extern hkClass const hkpAabbPhantomClass;
+extern hkTypeInfo const hkpAabbPhantomTypeInfo;
+
 /* ---------- prototypes */
 
 /* ---------- globals */

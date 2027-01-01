@@ -14,6 +14,8 @@ class hkTransform
 {
 public:
     class hkRotation const & getRotation() const;
+    static hkTransform const & getIdentity();
+    void setTranslation(hkVector4 const & v);
     hkTransform();
     void setIdentity();
     hkRotation & getRotation();

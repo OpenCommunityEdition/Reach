@@ -233,6 +233,14 @@ public:
         return m_capacityAndFlags;
     }
 
+    inline void _reserveExactly(hkMemoryAllocator & allocator, int capacity)
+    {
+        if (getCapacity() < capacity)
+        {
+            hkArrayUtil::_reserve(allocator, this, capacity, sizeof(T));
+        }
+    }
+
     inline int getCapacity() const
     {
         return (m_capacityAndFlags & CAPACITY_MASK);
@@ -348,6 +356,11 @@ public:
     inline ~hkArray()
     {
         clearAndDeallocate();
+    }
+
+    inline void reserveExactly(int capacity)
+    {
+        hkArrayBase<T>::_reserveExactly(Allocator().get(this), capacity);
     }
 
     inline void clearAndDeallocate()

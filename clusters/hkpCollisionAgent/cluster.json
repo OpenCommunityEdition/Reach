@@ -1,0 +1,47 @@
+{
+  "cluster": "hkpCollisionAgent",
+  "description": "havok/hkpcollide/hkpCollisionAgent.cpp (5 functions, 596 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpCollisionAgent.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpcollide/hkpCollisionDispatcher.h"
+  ],
+  "functions": [
+    {
+      "name": "?invalidateTim@hkpCollisionAgent@@UAAXABUhkpCollisionInput@@@Z",
+      "symbol": "?invalidateTim@hkpCollisionAgent@@UAAXABUhkpCollisionInput@@@Z",
+      "rva": "0x83fd9008",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpcollide/hkpCollisionAgent.cpp"
+    },
+    {
+      "name": "?warpTime@hkpCollisionAgent@@UAAXMMABUhkpCollisionInput@@@Z",
+      "symbol": "?warpTime@hkpCollisionAgent@@UAAXMMABUhkpCollisionInput@@@Z",
+      "rva": "0x83fd9018",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkpcollide/hkpCollisionAgent.cpp"
+    },
+    {
+      "name": "?removePoint@hkpCollisionAgent@@UAAXG@Z",
+      "symbol": "?removePoint@hkpCollisionAgent@@UAAXG@Z",
+      "rva": "0x83fd9030",
+      "size_bytes": 188,
+      "tu_file": "src/havok/hkpcollide/hkpCollisionAgent.cpp"
+    },
+    {
+      "name": "?commitPotential@hkpCollisionAgent@@UAAXG@Z",
+      "symbol": "?commitPotential@hkpCollisionAgent@@UAAXG@Z",
+      "rva": "0x83fd90f0",
+      "size_bytes": 188,
+      "tu_file": "src/havok/hkpcollide/hkpCollisionAgent.cpp"
+    },
+    {
+      "name": "?createZombie@hkpCollisionAgent@@UAAXG@Z",
+      "symbol": "?createZombie@hkpCollisionAgent@@UAAXG@Z",
+      "rva": "0x83fd91b0",
+      "size_bytes": 188,
+      "tu_file": "src/havok/hkpcollide/hkpCollisionAgent.cpp"
+    }
+  ]
+}

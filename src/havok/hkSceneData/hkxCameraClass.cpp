@@ -1,3 +1,5 @@
+#define HK_DISABLE_MATH_CONSTRUCTORS
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
 /* ---------- headers */
 
 #include "havok\hkSceneData\hkxCameraClass.h"
@@ -11,6 +13,56 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+#include <stddef.h>
+
+static hkInternalClassMember const hkxCameraClass_Members[] =
+{
+    { "from", 0, 0, 12, 0, 0, 0, offsetof(hkxCamera, m_from), 0 },
+    { "focus", 0, 0, 12, 0, 0, 0, offsetof(hkxCamera, m_focus), 0 },
+    { "up", 0, 0, 12, 0, 0, 0, offsetof(hkxCamera, m_up), 0 },
+    { "fov", 0, 0, 11, 0, 0, 0, offsetof(hkxCamera, m_fov), 0 },
+    { "far", 0, 0, 11, 0, 0, 0, offsetof(hkxCamera, m_far), 0 },
+    { "near", 0, 0, 11, 0, 0, 0, offsetof(hkxCamera, m_near), 0 },
+    { "leftHanded", 0, 0, 1, 0, 0, 0, offsetof(hkxCamera, m_leftHanded), 0 }
+};
+
+hkClass const hkxCameraClass(
+    "hkxCamera", &hkReferencedObjectClass, sizeof(hkxCamera), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkxCameraClass_Members), 7,
+    0, 0, 0, 1);
+
+hkClass const & hkxCamera::staticClass()
+{
+    return hkxCameraClass;
+}
+
+void finishLoadedObjecthkxCamera(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkxCamera(flag);
+}
+
+void cleanupLoadedObjecthkxCamera(void * object)
+{
+    static_cast<hkxCamera *>(object)->~hkxCamera();
+}
+
+void const * getVtablehkxCamera()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkxCamera)];
+    } storage;
+    new (storage.bytes) hkxCamera(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkxCameraTypeInfo("hkxCamera", finishLoadedObjecthkxCamera, cleanupLoadedObjecthkxCamera, getVtablehkxCamera());
+
 
 /* ---------- private code */
 

@@ -1,3 +1,4 @@
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
 /* ---------- headers */
 
 #include "havok\hkpcollide\hkpCompressedSampledHeightFieldShapeClass.h"
@@ -11,6 +12,53 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+#include <stddef.h>
+
+static hkInternalClassMember const hkpCompressedSampledHeightFieldShapeClass_Members[] =
+{
+    { "storage", 0, 0, 22, 6, 0, 0, offsetof(hkpCompressedSampledHeightFieldShape, m_storage), 0 },
+    { "triangleFlip", 0, 0, 1, 0, 0, 0, offsetof(hkpCompressedSampledHeightFieldShape, m_triangleFlip), 0 },
+    { "offset", 0, 0, 11, 0, 0, 0, offsetof(hkpCompressedSampledHeightFieldShape, m_offset), 0 },
+    { "scale", 0, 0, 11, 0, 0, 0, offsetof(hkpCompressedSampledHeightFieldShape, m_scale), 0 }
+};
+
+hkClass const hkpCompressedSampledHeightFieldShapeClass(
+    "hkpCompressedSampledHeightFieldShape", &hkpSampledHeightFieldShapeClass, sizeof(hkpCompressedSampledHeightFieldShape), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpCompressedSampledHeightFieldShapeClass_Members), 4,
+    0, 0, 0, 0);
+
+hkClass const & hkpCompressedSampledHeightFieldShape::staticClass()
+{
+    return hkpCompressedSampledHeightFieldShapeClass;
+}
+
+void finishLoadedObjecthkpCompressedSampledHeightFieldShape(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpCompressedSampledHeightFieldShape(flag);
+}
+
+void cleanupLoadedObjecthkpCompressedSampledHeightFieldShape(void * object)
+{
+    static_cast<hkpCompressedSampledHeightFieldShape *>(object)->~hkpCompressedSampledHeightFieldShape();
+}
+
+void const * getVtablehkpCompressedSampledHeightFieldShape()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpCompressedSampledHeightFieldShape)];
+    } storage;
+    new (storage.bytes) hkpCompressedSampledHeightFieldShape(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpCompressedSampledHeightFieldShapeTypeInfo("hkpCompressedSampledHeightFieldShape", finishLoadedObjecthkpCompressedSampledHeightFieldShape, cleanupLoadedObjecthkpCompressedSampledHeightFieldShape, getVtablehkpCompressedSampledHeightFieldShape());
+
 
 /* ---------- private code */
 

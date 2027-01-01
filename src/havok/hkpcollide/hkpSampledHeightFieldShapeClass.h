@@ -19,6 +19,15 @@ class hkpHeightFieldShape : public hkpShape
 public:
     explicit hkpHeightFieldShape(hkFinishLoadedObjectFlag flag);
     virtual ~hkpHeightFieldShape();
+
+    struct CollideSpheresInput;
+    struct hkpSphereCastInput;
+
+    virtual void getAabbImpl(hkTransform const & transform, float tolerance, hkAabb & bounds) const = 0;
+    virtual hkBool castRayImpl(hkpShapeRayCastInput const & input, hkpShapeRayCastOutput & output) const = 0;
+    virtual void castRayWithCollectorImpl(hkpShapeRayCastInput const & input, hkpCdBody const & body, hkpRayHitCollector & collector) const = 0;
+    virtual void collideSpheres(CollideSpheresInput const & input, hkVector4 * output) const = 0;
+    virtual void castSphere(hkpSphereCastInput const & input, hkpCdBody const & body, hkpRayHitCollector & collector) const = 0;
 };
 
 class hkpSampledHeightFieldShape : public hkpHeightFieldShape
@@ -34,6 +43,10 @@ public:
 
     explicit hkpSampledHeightFieldShape(hkFinishLoadedObjectFlag flag);
     virtual ~hkpSampledHeightFieldShape();
+    virtual void getAabbImpl(hkTransform const & transform, float tolerance, hkAabb & bounds) const;
+    virtual hkBool castRayImpl(hkpShapeRayCastInput const & input, hkpShapeRayCastOutput & output) const;
+    virtual void castRayWithCollectorImpl(hkpShapeRayCastInput const & input, hkpCdBody const & body, hkpRayHitCollector & collector) const;
+    virtual void castSphere(hkpSphereCastInput const & input, hkpCdBody const & body, hkpRayHitCollector & collector) const;
     virtual float getHeightAtImpl(int x, int z) const = 0;
     virtual hkBool getTriangleFlipImpl() const = 0;
 

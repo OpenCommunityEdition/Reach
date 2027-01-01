@@ -16,6 +16,18 @@ __declspec(align(16)) class hkVector4
 {
 public:
 
+    float & operator()(int index);
+    void set(float x, float y, float z, float w);
+    void setAll(float value);
+    void setMax4(hkVector4 const & a, hkVector4 const & b);
+    void setCross(hkVector4 const & a, hkVector4 const & b);
+    void setBroadcast3clobberW(hkVector4 const & value, int component);
+    void addMul4(hkVector4 const & a, hkVector4 const & b);
+    void setMul4(hkVector4 const & a, hkVector4 const & b);
+    void setMul4(hkSimdReal const & scale, hkVector4 const & value);
+    void _setRotatedDir(class hkRotation const & rotation, hkVector4 const & direction);
+    void _setRotatedInverseDir(hkRotation const & rotation, hkVector4 const & direction);
+    hkSimdReal dot3(hkVector4 const & value) const;
     float const & operator()(int index) const;
 #if !defined(HK_DISABLE_MATH_CONSTRUCTORS)
     hkVector4(hkVector4 const & other);

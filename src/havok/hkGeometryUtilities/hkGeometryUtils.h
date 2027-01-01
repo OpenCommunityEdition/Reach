@@ -8,6 +8,17 @@
 
 /* ---------- definitions */
 
+class hkVector4;
+class hkTransform;
+struct hkGeometry;
+
+class hkGeometryUtils
+{
+public:
+    static void createCapsuleGeometry(hkVector4 const & a, hkVector4 const & b, float radius, int sides, int heightSegments,
+                                      hkTransform const & transform, hkGeometry * & geometry);
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

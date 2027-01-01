@@ -15,6 +15,8 @@ class hkTransform
 public:
     class hkRotation const & getRotation() const;
     hkTransform();
+    void setIdentity();
+    hkVector4 const & getColumn(int column) const;
     hkTransform & operator=(hkTransform const & other);
     hkVector4 & getTranslation();
     hkVector4 const & getTranslation() const;

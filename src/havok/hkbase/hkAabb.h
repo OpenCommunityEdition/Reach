@@ -4,17 +4,36 @@
 
 /* ---------- headers */
 
+#ifndef __HKVECTOR4_H__
 #include "omaha\physics\havok_base.h"
+#endif
 
 /* ---------- constants */
 
 /* ---------- definitions */
 
+class hkClass;
+
 class hkAabb
 {
 public:
+    static hkClass const & staticClass();
+
     hkVector4 m_min;
     hkVector4 m_max;
+};
+
+class hkAabbUint32
+{
+public:
+    static hkClass const & staticClass();
+
+    __declspec(align(16)) unsigned int m_min[3];
+    unsigned char m_expansionMin[3];
+    unsigned char m_expansionShift;
+    unsigned int m_max[3];
+    unsigned char m_expansionMax[3];
+    unsigned char m_shapeKeyByte;
 };
 
 /* ---------- prototypes */

@@ -1,0 +1,94 @@
+{
+  "cluster": "hkpTriSampledHeightFieldBvTreeShapeClass",
+  "description": "havok/hkpcollide/hkpTriSampledHeightFieldBvTreeShapeClass.cpp (11 functions, 852 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpTriSampledHeightFieldBvTreeShapeClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpcollide/hkpBvTreeShape.h",
+    "src/havok/hkpcollide/hkpShape.h",
+    "src/havok/hkpcollide/hkpShapeContainer.h",
+    "src/havok/hkpcollide/hkpTriSampledHeightFieldBvTreeShape.h",
+    "src/havok/hkpcollide/hkpTriSampledHeightFieldBvTreeShapeClass.h",
+    "src/havok/hkpcollide/hkpTriSampledHeightFieldCollection.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkpTriSampledHeightFieldBvTreeShape@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpTriSampledHeightFieldBvTreeShape@@SAABVhkClass@@XZ",
+      "rva": "0x83f75328",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpcollide/hkpTriSampledHeightFieldBvTreeShapeClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpTriSampledHeightFieldBvTreeShape@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpTriSampledHeightFieldBvTreeShape@@YAXPAXH@Z",
+      "rva": "0x83f75338",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpcollide/hkpTriSampledHeightFieldBvTreeShapeClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpTriSampledHeightFieldBvTreeShape@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpTriSampledHeightFieldBvTreeShape@@YAXPAX@Z",
+      "rva": "0x83f753a8",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpcollide/hkpTriSampledHeightFieldBvTreeShapeClass.cpp"
+    },
+    {
+      "name": "?getVtablehkpTriSampledHeightFieldBvTreeShape@@YAPBXXZ",
+      "symbol": "?getVtablehkpTriSampledHeightFieldBvTreeShape@@YAPBXXZ",
+      "rva": "0x83f753e8",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpcollide/hkpTriSampledHeightFieldBvTreeShapeClass.cpp"
+    },
+    {
+      "name": "??0hkpTriSampledHeightFieldBvTreeShape@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkpTriSampledHeightFieldBvTreeShape@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x83f75448",
+      "size_bytes": 140,
+      "tu_file": "src/havok/hkpcollide/hkpTriSampledHeightFieldBvTreeShapeClass.cpp"
+    },
+    {
+      "name": "merged_83F754D8",
+      "symbol": "merged_83F754D8",
+      "rva": "0x83f754d8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpcollide/hkpTriSampledHeightFieldBvTreeShapeClass.cpp"
+    },
+    {
+      "name": "??1hkpTriSampledHeightFieldBvTreeShape@@UAA@XZ",
+      "symbol": "??1hkpTriSampledHeightFieldBvTreeShape@@UAA@XZ",
+      "rva": "0x83f75520",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkpcollide/hkpTriSampledHeightFieldBvTreeShapeClass.cpp"
+    },
+    {
+      "name": "?getContainer@hkpTriSampledHeightFieldBvTreeShape@@UBAPBVhkpShapeContainer@@XZ",
+      "symbol": "?getContainer@hkpTriSampledHeightFieldBvTreeShape@@UBAPBVhkpShapeContainer@@XZ",
+      "rva": "0x83f75558",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpcollide/hkpTriSampledHeightFieldBvTreeShapeClass.cpp"
+    },
+    {
+      "name": "?getShapeCollection@hkpTriSampledHeightFieldBvTreeShape@@QBAPBVhkpTriSampledHeightFieldCollection@@XZ",
+      "symbol": "?getShapeCollection@hkpTriSampledHeightFieldBvTreeShape@@QBAPBVhkpTriSampledHeightFieldCollection@@XZ",
+      "rva": "0x83f755a0",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpcollide/hkpTriSampledHeightFieldBvTreeShapeClass.cpp"
+    },
+    {
+      "name": "??__EhkpTriSampledHeightFieldBvTreeShapeClass@@YAXXZ",
+      "symbol": "??__EhkpTriSampledHeightFieldBvTreeShapeClass@@YAXXZ",
+      "rva": "0x8501b770",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpcollide/hkpTriSampledHeightFieldBvTreeShapeClass.cpp"
+    },
+    {
+      "name": "??__EhkpTriSampledHeightFieldBvTreeShapeTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpTriSampledHeightFieldBvTreeShapeTypeInfo@@YAXXZ",
+      "rva": "0x8501b7f0",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpcollide/hkpTriSampledHeightFieldBvTreeShapeClass.cpp"
+    }
+  ]
+}

@@ -1,6 +1,10 @@
 /* ---------- headers */
 
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
 #include "havok\hkpcollide\hkpSimpleMeshShapeClass.h"
+
+#undef HK_SOURCE_ROOT
+#include <stddef.h>
 
 /* ---------- constants */
 
@@ -11,6 +15,84 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+static hkpSimpleMeshShapeDefaults const hkpSimpleMeshShapeDefaultValues =
+{
+    { -1, -1, -1, -1, offsetof(hkpSimpleMeshShapeDefaults, weldingType) },
+    hkpWeldingUtility::WELDING_TYPE_NONE
+};
+
+static hkInternalClassMember const hkpSimpleMeshShapeTriangleClass_Members[] =
+{
+    { "a", 0, 0, 7, 0, 0, 0, offsetof(hkpSimpleMeshShape::Triangle, m_a), 0 },
+    { "b", 0, 0, 7, 0, 0, 0, offsetof(hkpSimpleMeshShape::Triangle, m_b), 0 },
+    { "c", 0, 0, 7, 0, 0, 0, offsetof(hkpSimpleMeshShape::Triangle, m_c), 0 },
+    { "weldingInfo", 0, 0, 6, 0, 0, 0, offsetof(hkpSimpleMeshShape::Triangle, m_weldingInfo), 0 },
+};
+
+hkClass const hkpSimpleMeshShapeTriangleClass(
+    "hkpSimpleMeshShapeTriangle", 0, sizeof(hkpSimpleMeshShape::Triangle), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpSimpleMeshShapeTriangleClass_Members), 4,
+    0, 0, 0, 0);
+
+hkClass const & hkpSimpleMeshShape::Triangle::staticClass()
+{
+    return hkpSimpleMeshShapeTriangleClass;
+}
+
+void cleanupLoadedObjecthkpSimpleMeshShapeTriangle(void * object)
+{
+    static_cast<hkpSimpleMeshShape::Triangle *>(object)->~Triangle();
+}
+
+hkTypeInfo const hkpSimpleMeshShapeTriangleTypeInfo(
+    "hkpSimpleMeshShapeTriangle", 0, cleanupLoadedObjecthkpSimpleMeshShapeTriangle, 0);
+
+static hkInternalClassMember hkpSimpleMeshShapeClass_Members[] =
+{
+    { "vertices", 0, 0, 22, 12, 0, 0, offsetof(hkpSimpleMeshShape, m_vertices), 0 },
+    { "triangles", &hkpSimpleMeshShapeTriangleClass, 0, 22, 25, 0, 0, offsetof(hkpSimpleMeshShape, m_triangles), 0 },
+    { "materialIndices", 0, 0, 22, 4, 0, 0, offsetof(hkpSimpleMeshShape, m_materialIndices), 0 },
+    { "radius", 0, 0, 11, 0, 0, 0, offsetof(hkpSimpleMeshShape, m_radius), 0 },
+    { "weldingType", 0, hkpWeldingUtilityWeldingTypeEnum, 24, 4, 0, 0, offsetof(hkpSimpleMeshShape, m_weldingType), 0 },
+};
+
+hkClass const hkpSimpleMeshShapeClass(
+    "hkpSimpleMeshShape", &hkpShapeCollectionClass, sizeof(hkpSimpleMeshShape), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpSimpleMeshShapeClass_Members), 5,
+    &hkpSimpleMeshShapeDefaultValues, 0, 0, 0);
+
+hkClass const & hkpSimpleMeshShape::staticClass()
+{
+    return hkpSimpleMeshShapeClass;
+}
+
+void finishLoadedObjecthkpSimpleMeshShape(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpSimpleMeshShape(flag);
+}
+
+void cleanupLoadedObjecthkpSimpleMeshShape(void * object)
+{
+    static_cast<hkpSimpleMeshShape *>(object)->~hkpSimpleMeshShape();
+}
+
+void const * getVtablehkpSimpleMeshShape()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpSimpleMeshShape)];
+    } storage;
+    new (storage.bytes) hkpSimpleMeshShape(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpSimpleMeshShapeTypeInfo(
+    "hkpSimpleMeshShape", finishLoadedObjecthkpSimpleMeshShape, cleanupLoadedObjecthkpSimpleMeshShape, getVtablehkpSimpleMeshShape());
 
 /* ---------- private code */
 

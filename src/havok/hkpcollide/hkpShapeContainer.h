@@ -19,6 +19,7 @@ static hkpShapeKey const HK_INVALID_SHAPE_KEY = 0xffffffff;
 class hkpShapeContainer
 {
 public:
+    hkpShapeContainer();
     virtual ~hkpShapeContainer();
     virtual int getNumChildShapes() const;
     virtual hkpShapeKey getFirstKey() const = 0;
@@ -42,6 +43,7 @@ public:
     virtual hkpShapeKey getNextKey(hkpShapeKey oldKey) const;
     virtual hkpShape const * getChildShape(hkpShapeKey key, hkpShapeBuffer & buffer) const;
 
+    hkpShape const * getChild() const;
     hkpShape const * m_childShape;
 };
 

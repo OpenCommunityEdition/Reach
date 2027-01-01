@@ -10,6 +10,8 @@
 
 namespace hkMath
 {
+    float max2(float a, float b);
+    float min2(float a, float b);
     int hkFloatToInt(float x);
 
     int hkToIntFast(float value);

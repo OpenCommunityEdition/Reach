@@ -8,6 +8,37 @@
 
 /* ---------- definitions */
 
+#include "havok/hkbase/hkBaseTypes.h"
+
+class hkpCdBody;
+
+class hkpFeatureContactPoint
+{
+public:
+    hkpFeatureContactPoint() : m_contactPointId(0) {}
+
+    unsigned char m_featureA;
+    unsigned char m_featureB;
+    unsigned short m_contactPointId;
+};
+
+class hkpBoxBoxManifold
+{
+public:
+    enum { MAX_POINTS = 8 };
+
+    hkpBoxBoxManifold();
+    int addPoint(hkpCdBody const & bodyA, hkpCdBody const & bodyB, hkpFeatureContactPoint & point);
+    void removePoint(int index);
+    hkBool findInManifold(hkpFeatureContactPoint const & point);
+
+    hkpFeatureContactPoint m_contactPoints[MAX_POINTS];
+    unsigned char m_numFaceVertexPoints;
+    unsigned char m_numPoints;
+    hkBool m_isComplete;
+    hkBool m_normalInitialized;
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

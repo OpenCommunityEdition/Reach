@@ -12,10 +12,15 @@
 
 /* ---------- definitions */
 
+class hkSphere;
+class hkpCdVertex;
+
 class hkpSphereRepShape : public hkpShape
 {
 public:
     virtual ~hkpSphereRepShape();
+    virtual int getNumCollisionSpheresImpl() const;
+    virtual hkSphere const * getCollisionSpheresImpl(hkSphere * buffer) const;
 };
 
 class hkpConvexShape : public hkpSphereRepShape
@@ -30,6 +35,20 @@ public:
 
     static hkInternalClassMember const Members[];
 
+    explicit hkpConvexShape(hkFinishLoadedObjectFlag flag);
+    virtual float getMaximumProjection(hkVector4 const & direction) const;
+    virtual bool isConvex() const;
+    virtual void getFirstVertex(hkVector4 & vertex) const;
+    virtual void getSupportingVertexImpl(hkVector4 const & direction, hkpCdVertex & vertex) const;
+    virtual void convertVertexIdsToVerticesImpl(unsigned short const * ids, int count, hkpCdVertex * vertices) const;
+
+protected:
+    virtual int weldContactPointImpl(unsigned short * ids, unsigned char & count, hkVector4 & point,
+        hkTransform const * transform, hkpConvexShape const * other, hkTransform const * otherTransform,
+        hkVector4 & normal) const;
+    virtual void getCentreImpl(hkVector4 & centre) const;
+
+public:
     float m_radius;
 };
 

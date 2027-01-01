@@ -1,0 +1,167 @@
+{
+  "cluster": "hkpMultiRayShapeClass",
+  "description": "havok/hkpcollide/hkpMultiRayShapeClass.cpp (22 functions, 1768 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpMultiRayShapeClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpcollide/hkpMultiRayShapeClass.h",
+    "src/havok/hkpcollide/hkpShape.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@Ray@hkpMultiRayShape@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@Ray@hkpMultiRayShape@@SAABVhkClass@@XZ",
+      "rva": "0x83f730f8",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpcollide/hkpMultiRayShapeClass.cpp"
+    },
+    {
+      "name": "?staticClass@hkpMultiRayShape@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpMultiRayShape@@SAABVhkClass@@XZ",
+      "rva": "0x83f73108",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpcollide/hkpMultiRayShapeClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpMultiRayShapeRay@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpMultiRayShapeRay@@YAXPAX@Z",
+      "rva": "0x83f73118",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkpcollide/hkpMultiRayShapeClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpMultiRayShape@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpMultiRayShape@@YAXPAXH@Z",
+      "rva": "0x83f73120",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpcollide/hkpMultiRayShapeClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpMultiRayShape@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpMultiRayShape@@YAXPAX@Z",
+      "rva": "0x83f73190",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpcollide/hkpMultiRayShapeClass.cpp"
+    },
+    {
+      "name": "?getVtablehkpMultiRayShape@@YAPBXXZ",
+      "symbol": "?getVtablehkpMultiRayShape@@YAPBXXZ",
+      "rva": "0x83f731d0",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpcollide/hkpMultiRayShapeClass.cpp"
+    },
+    {
+      "name": "??0hkpMultiRayShape@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkpMultiRayShape@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x83f73230",
+      "size_bytes": 100,
+      "tu_file": "src/havok/hkpcollide/hkpMultiRayShapeClass.cpp"
+    },
+    {
+      "name": "merged_83F73298",
+      "symbol": "merged_83F73298",
+      "rva": "0x83f73298",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpcollide/hkpMultiRayShapeClass.cpp"
+    },
+    {
+      "name": "??1hkpMultiRayShape@@UAA@XZ",
+      "symbol": "??1hkpMultiRayShape@@UAA@XZ",
+      "rva": "0x83f732e0",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkpcollide/hkpMultiRayShapeClass.cpp"
+    },
+    {
+      "name": "??0?$hkArray@URay@hkpMultiRayShape@@UhkContainerHeapAllocator@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0?$hkArray@URay@hkpMultiRayShape@@UhkContainerHeapAllocator@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x83f73318",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkpcollide/hkpMultiRayShapeClass.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@URay@hkpMultiRayShape@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0?$hkArrayBase@URay@hkpMultiRayShape@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x83f73350",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpcollide/hkpMultiRayShapeClass.cpp"
+    },
+    {
+      "name": "??1?$hkArray@URay@hkpMultiRayShape@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@URay@hkpMultiRayShape@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x83f73360",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpcollide/hkpMultiRayShapeClass.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@URay@hkpMultiRayShape@@@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@URay@hkpMultiRayShape@@@@QAA@XZ",
+      "rva": "0x83f73390",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkpcollide/hkpMultiRayShapeClass.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@URay@hkpMultiRayShape@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@URay@hkpMultiRayShape@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x83f73500",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkpcollide/hkpMultiRayShapeClass.cpp"
+    },
+    {
+      "name": "?_clearAndDeallocate@?$hkArrayBase@URay@hkpMultiRayShape@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@URay@hkpMultiRayShape@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x83f73550",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkpcollide/hkpMultiRayShapeClass.cpp"
+    },
+    {
+      "name": "?getCapacity@?$hkArrayBase@URay@hkpMultiRayShape@@@@QBAHXZ",
+      "symbol": "?getCapacity@?$hkArrayBase@URay@hkpMultiRayShape@@@@QBAHXZ",
+      "rva": "0x83f735d8",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkpcollide/hkpMultiRayShapeClass.cpp"
+    },
+    {
+      "name": "?clear@?$hkArrayBase@URay@hkpMultiRayShape@@@@QAAXXZ",
+      "symbol": "?clear@?$hkArrayBase@URay@hkpMultiRayShape@@@@QAAXXZ",
+      "rva": "0x83f735f0",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpcollide/hkpMultiRayShapeClass.cpp"
+    },
+    {
+      "name": "??$destruct@URay@hkpMultiRayShape@@@hkArrayUtil@@SAXPAURay@hkpMultiRayShape@@HU?$hkTraitBool@$0A@@@@Z",
+      "symbol": "??$destruct@URay@hkpMultiRayShape@@@hkArrayUtil@@SAXPAURay@hkpMultiRayShape@@HU?$hkTraitBool@$0A@@@@Z",
+      "rva": "0x83f73648",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpcollide/hkpMultiRayShapeClass.cpp"
+    },
+    {
+      "name": "??__EhkpMultiRayShapeRayClass@@YAXXZ",
+      "symbol": "??__EhkpMultiRayShapeRayClass@@YAXXZ",
+      "rva": "0x850185d8",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkpcollide/hkpMultiRayShapeClass.cpp"
+    },
+    {
+      "name": "??__EhkpMultiRayShapeRayTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpMultiRayShapeRayTypeInfo@@YAXXZ",
+      "rva": "0x85018658",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkpcollide/hkpMultiRayShapeClass.cpp"
+    },
+    {
+      "name": "??__EhkpMultiRayShapeClass@@YAXXZ",
+      "symbol": "??__EhkpMultiRayShapeClass@@YAXXZ",
+      "rva": "0x85018698",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpcollide/hkpMultiRayShapeClass.cpp"
+    },
+    {
+      "name": "??__EhkpMultiRayShapeTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpMultiRayShapeTypeInfo@@YAXXZ",
+      "rva": "0x85018718",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpcollide/hkpMultiRayShapeClass.cpp"
+    }
+  ]
+}

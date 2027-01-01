@@ -1,11 +1,20 @@
 #pragma once
 
 #include "havok/hkbase/hkClass.h"
+#include "havok/hkbase/hkArrayUtil.h"
+
 #include "havok/hkpcollide/hkpShape.h"
 
 class hkpBvTreeShape : public hkpShape
 {
 public:
+    explicit hkpBvTreeShape(hkFinishLoadedObjectFlag flag);
+    virtual ~hkpBvTreeShape();
+    virtual void queryObb(hkTransform const & transform, hkVector4 const & halfExtents, float tolerance, hkArray<unsigned int> & hits) const = 0;
+    virtual void queryAabb(hkAabb const & aabb, hkArray<unsigned int> & hits) const = 0;
+    virtual unsigned int queryAabbImpl(hkAabb const & aabb, unsigned int * hits, int maxHits) const = 0;
+
+
     enum BvTreeType
     {
         BVTREE_MOPP,

@@ -1,6 +1,9 @@
 /* ---------- headers */
 
+#define HK_DISABLE_MATH_CONSTRUCTORS
 #include "havok\hkvisualize\hkDisplayCapsule.h"
+
+#include "havok/hkGeometryUtilities/hkGeometryUtils.h"
 
 /* ---------- constants */
 
@@ -11,6 +14,24 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+hkDisplayCapsule::hkDisplayCapsule(hkVector4 const & a, hkVector4 const & b, float radius, int heightSegments, int sides)
+    : hkDisplayGeometry(HK_DISPLAY_CAPSULE), m_heightSegments(heightSegments), m_sides(sides)
+{
+    m_a = a;
+    m_b = b;
+    m_radius = radius;
+}
+
+void hkDisplayCapsule::buildGeometry()
+{
+    hkGeometryUtils::createCapsuleGeometry(m_a, m_b, m_radius, m_sides, m_heightSegments, m_transform, m_geometry);
+}
+
+void hkDisplayCapsule::getWireframeGeometry(hkArray<hkVector4> &)
+{
+    // Capsule display uses the generated triangle mesh only.
+}
 
 /* ---------- private code */
 

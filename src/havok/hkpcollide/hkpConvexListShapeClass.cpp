@@ -1,6 +1,9 @@
+#define HK_DISABLE_MATH_CONSTRUCTORS
 /* ---------- headers */
 
 #include "havok\hkpcollide\hkpConvexListShapeClass.h"
+
+#include <stddef.h>
 
 /* ---------- constants */
 
@@ -11,6 +14,52 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+hkInternalClassMember const hkpConvexListShape::Members[] =
+{
+    { "minDistanceToUseConvexHullForGetClosestPoints", 0, 0, 11, 0, 0, 0, offsetof(hkpConvexListShape, m_minDistanceToUseConvexHullForGetClosestPoints), 0 },
+    { "aabbHalfExtents", 0, 0, 12, 0, 0, 0, offsetof(hkpConvexListShape, m_aabbHalfExtents), 0 },
+    { "aabbCenter", 0, 0, 12, 0, 0, 0, offsetof(hkpConvexListShape, m_aabbCenter), 0 },
+    { "useCachedAabb", 0, 0, 1, 0, 0, 0, offsetof(hkpConvexListShape, m_useCachedAabb), 0 },
+    { "childShapes", &hkpConvexShapeClass, 0, 22, 20, 0, 0, offsetof(hkpConvexListShape, m_childShapes), 0 },
+};
+
+hkClass const hkpConvexListShapeClass(
+    "hkpConvexListShape", &hkpConvexShapeClass, sizeof(hkpConvexListShape), 0, 1, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpConvexListShape::Members), 5,
+    0, 0, 0, 0);
+
+hkClass const & hkpConvexListShape::staticClass()
+{
+    return hkpConvexListShapeClass;
+}
+
+void finishLoadedObjecthkpConvexListShape(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpConvexListShape(flag);
+}
+
+void cleanupLoadedObjecthkpConvexListShape(void * object)
+{
+    static_cast<hkpConvexListShape *>(object)->~hkpConvexListShape();
+}
+
+void const * getVtablehkpConvexListShape()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpConvexListShape)];
+    } storage;
+    new (storage.bytes) hkpConvexListShape(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpConvexListShapeTypeInfo(
+    "hkpConvexListShape", finishLoadedObjecthkpConvexListShape, cleanupLoadedObjecthkpConvexListShape, getVtablehkpConvexListShape());
 
 /* ---------- private code */
 

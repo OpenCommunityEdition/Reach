@@ -2,6 +2,8 @@
 
 #include "havok\hkvisualize\hkDisplayConvex.h"
 
+#include "havok/hkbase/hkGeometryClass.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -11,6 +13,38 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+hkDisplayConvex::hkDisplayConvex(hkGeometry * geometry)
+    : hkDisplayGeometry(HK_DISPLAY_CONVEX)
+{
+    m_geometry = geometry;
+}
+
+void hkDisplayConvex::buildGeometry()
+{
+    // The caller supplies the completed convex mesh.
+}
+
+void hkDisplayConvex::getWireframeGeometry(hkArray<hkVector4> & lines)
+{
+    if (m_geometry)
+    {
+        int a, b, c;
+        for (int i = m_geometry->m_triangles.getSize() - 1; i >= 0; --i)
+        {
+            a = m_geometry->m_triangles[i].m_a;
+            b = m_geometry->m_triangles[i].m_b;
+            c = m_geometry->m_triangles[i].m_c;
+
+            lines.pushBack(m_geometry->m_vertices[a]);
+            lines.pushBack(m_geometry->m_vertices[b]);
+            lines.pushBack(m_geometry->m_vertices[a]);
+            lines.pushBack(m_geometry->m_vertices[c]);
+            lines.pushBack(m_geometry->m_vertices[b]);
+            lines.pushBack(m_geometry->m_vertices[c]);
+        }
+    }
+}
 
 /* ---------- private code */
 

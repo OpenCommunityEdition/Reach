@@ -1,6 +1,9 @@
+#define HK_DISABLE_MATH_CONSTRUCTORS
 /* ---------- headers */
 
 #include "havok\hkpcollide\hkpTriSampledHeightFieldCollectionClass.h"
+
+#include <stddef.h>
 
 /* ---------- constants */
 
@@ -11,6 +14,52 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+hkInternalClassMember const hkpTriSampledHeightFieldCollection::Members[] =
+{
+    { "heightfield", &hkpSampledHeightFieldShapeClass, 0, 20, 25, 0, 0, offsetof(hkpTriSampledHeightFieldCollection, m_heightfield), 0 },
+    { "childSize", 0, 0, 7, 0, 0, 1024, offsetof(hkpTriSampledHeightFieldCollection, m_childSize), 0 },
+    { "radius", 0, 0, 11, 0, 0, 0, offsetof(hkpTriSampledHeightFieldCollection, m_radius), 0 },
+    { "weldingInfo", 0, 0, 22, 6, 0, 0, offsetof(hkpTriSampledHeightFieldCollection, m_weldingInfo), 0 },
+    { "triangleExtrusion", 0, 0, 12, 0, 0, 0, offsetof(hkpTriSampledHeightFieldCollection, m_triangleExtrusion), 0 },
+};
+
+hkClass const hkpTriSampledHeightFieldCollectionClass(
+    "hkpTriSampledHeightFieldCollection", &hkpShapeCollectionClass, sizeof(hkpTriSampledHeightFieldCollection), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpTriSampledHeightFieldCollection::Members), 5,
+    0, 0, 0, 0);
+
+hkClass const & hkpTriSampledHeightFieldCollection::staticClass()
+{
+    return hkpTriSampledHeightFieldCollectionClass;
+}
+
+void finishLoadedObjecthkpTriSampledHeightFieldCollection(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpTriSampledHeightFieldCollection(flag);
+}
+
+void cleanupLoadedObjecthkpTriSampledHeightFieldCollection(void * object)
+{
+    static_cast<hkpTriSampledHeightFieldCollection *>(object)->~hkpTriSampledHeightFieldCollection();
+}
+
+void const * getVtablehkpTriSampledHeightFieldCollection()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpTriSampledHeightFieldCollection)];
+    } storage;
+    new (storage.bytes) hkpTriSampledHeightFieldCollection(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpTriSampledHeightFieldCollectionTypeInfo(
+    "hkpTriSampledHeightFieldCollection", finishLoadedObjecthkpTriSampledHeightFieldCollection, cleanupLoadedObjecthkpTriSampledHeightFieldCollection, getVtablehkpTriSampledHeightFieldCollection());
 
 /* ---------- private code */
 

@@ -30,6 +30,8 @@ public:
     unsigned char m_maxLinearVelocity;
     unsigned char m_maxAngularVelocity;
     unsigned char m_deactivationClass;
+    hkSweptTransform & getSweptTransform();
+    hkTransform const & getTransform() const;
 };
 
 /* ---------- prototypes */

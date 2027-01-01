@@ -1,0 +1,99 @@
+{
+  "cluster": "hkpSphereMotion",
+  "description": "havok/hkpdynamics/hkpSphereMotion.cpp (12 functions, 1820 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpSphereMotion.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkMath.h",
+    "src/havok/hkbase/hkMathTypes.h",
+    "src/havok/hkbase/hkMatrix3.h",
+    "src/havok/hkbase/hkVector4.h"
+  ],
+  "functions": [
+    {
+      "name": "?getInertiaLocal@hkpSphereMotion@@UBAXAAVhkMatrix3@@@Z",
+      "symbol": "?getInertiaLocal@hkpSphereMotion@@UBAXAAVhkMatrix3@@@Z",
+      "rva": "0x8466f3f8",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkpdynamics/hkpSphereMotion.cpp"
+    },
+    {
+      "name": "?getInertiaWorld@hkpSphereMotion@@UBAXAAVhkMatrix3@@@Z",
+      "symbol": "?getInertiaWorld@hkpSphereMotion@@UBAXAAVhkMatrix3@@@Z",
+      "rva": "0x8466f460",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkpdynamics/hkpSphereMotion.cpp"
+    },
+    {
+      "name": "?setInertiaLocal@hkpSphereMotion@@UAAXABVhkMatrix3@@@Z",
+      "symbol": "?setInertiaLocal@hkpSphereMotion@@UAAXABVhkMatrix3@@@Z",
+      "rva": "0x8466f4c8",
+      "size_bytes": 412,
+      "tu_file": "src/havok/hkpdynamics/hkpSphereMotion.cpp"
+    },
+    {
+      "name": "?setInertiaInvLocal@hkpSphereMotion@@UAAXABVhkMatrix3@@@Z",
+      "symbol": "?setInertiaInvLocal@hkpSphereMotion@@UAAXABVhkMatrix3@@@Z",
+      "rva": "0x8466f668",
+      "size_bytes": 204,
+      "tu_file": "src/havok/hkpdynamics/hkpSphereMotion.cpp"
+    },
+    {
+      "name": "?getInertiaInvLocal@hkpSphereMotion@@UBAXAAVhkMatrix3@@@Z",
+      "symbol": "?getInertiaInvLocal@hkpSphereMotion@@UBAXAAVhkMatrix3@@@Z",
+      "rva": "0x8466f738",
+      "size_bytes": 80,
+      "tu_file": "src/havok/hkpdynamics/hkpSphereMotion.cpp"
+    },
+    {
+      "name": "?getInertiaInvWorld@hkpSphereMotion@@UBAXAAVhkMatrix3@@@Z",
+      "symbol": "?getInertiaInvWorld@hkpSphereMotion@@UBAXAAVhkMatrix3@@@Z",
+      "rva": "0x8466f788",
+      "size_bytes": 80,
+      "tu_file": "src/havok/hkpdynamics/hkpSphereMotion.cpp"
+    },
+    {
+      "name": "?applyPointImpulse@hkpSphereMotion@@UAAXABVhkVector4@@0@Z",
+      "symbol": "?applyPointImpulse@hkpSphereMotion@@UAAXABVhkVector4@@0@Z",
+      "rva": "0x8466f7d8",
+      "size_bytes": 148,
+      "tu_file": "src/havok/hkpdynamics/hkpSphereMotion.cpp"
+    },
+    {
+      "name": "?applyAngularImpulse@hkpSphereMotion@@UAAXABVhkVector4@@@Z",
+      "symbol": "?applyAngularImpulse@hkpSphereMotion@@UAAXABVhkVector4@@@Z",
+      "rva": "0x8466f870",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpdynamics/hkpSphereMotion.cpp"
+    },
+    {
+      "name": "?applyForce@hkpSphereMotion@@UAAXMABVhkVector4@@@Z",
+      "symbol": "?applyForce@hkpSphereMotion@@UAAXMABVhkVector4@@@Z",
+      "rva": "0x8466f8b0",
+      "size_bytes": 112,
+      "tu_file": "src/havok/hkpdynamics/hkpSphereMotion.cpp"
+    },
+    {
+      "name": "?applyForce@hkpSphereMotion@@UAAXMABVhkVector4@@0@Z",
+      "symbol": "?applyForce@hkpSphereMotion@@UAAXMABVhkVector4@@0@Z",
+      "rva": "0x8466f920",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkpdynamics/hkpSphereMotion.cpp"
+    },
+    {
+      "name": "?applyTorque@hkpSphereMotion@@UAAXMABVhkVector4@@@Z",
+      "symbol": "?applyTorque@hkpSphereMotion@@UAAXMABVhkVector4@@@Z",
+      "rva": "0x8466f988",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpdynamics/hkpSphereMotion.cpp"
+    },
+    {
+      "name": "?getProjectedPointVelocity@hkpSphereMotion@@UBAXABVhkVector4@@0AAM1@Z",
+      "symbol": "?getProjectedPointVelocity@hkpSphereMotion@@UBAXABVhkVector4@@0AAM1@Z",
+      "rva": "0x8466f9e8",
+      "size_bytes": 316,
+      "tu_file": "src/havok/hkpdynamics/hkpSphereMotion.cpp"
+    }
+  ]
+}

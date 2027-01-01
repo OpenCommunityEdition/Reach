@@ -1,0 +1,47 @@
+{
+  "cluster": "hkpBoxBoxManifold",
+  "description": "havok/hkpcollide/hkpBoxBoxManifold.cpp (5 functions, 804 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpBoxBoxManifold.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpcollide/hkpBoxBoxManifold.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkpBoxBoxManifold@@QAA@XZ",
+      "symbol": "??0hkpBoxBoxManifold@@QAA@XZ",
+      "rva": "0x84000fb0",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkpcollide/hkpBoxBoxManifold.cpp"
+    },
+    {
+      "name": "?addPoint@hkpBoxBoxManifold@@QAAHABVhkpCdBody@@0AAVhkpFeatureContactPoint@@@Z",
+      "symbol": "?addPoint@hkpBoxBoxManifold@@QAAHABVhkpCdBody@@0AAVhkpFeatureContactPoint@@@Z",
+      "rva": "0x84001030",
+      "size_bytes": 352,
+      "tu_file": "src/havok/hkpcollide/hkpBoxBoxManifold.cpp"
+    },
+    {
+      "name": "?removePoint@hkpBoxBoxManifold@@QAAXH@Z",
+      "symbol": "?removePoint@hkpBoxBoxManifold@@QAAXH@Z",
+      "rva": "0x84001190",
+      "size_bytes": 112,
+      "tu_file": "src/havok/hkpcollide/hkpBoxBoxManifold.cpp"
+    },
+    {
+      "name": "??0hkpFeatureContactPoint@@QAA@XZ",
+      "symbol": "??0hkpFeatureContactPoint@@QAA@XZ",
+      "rva": "0x84001200",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkpcollide/hkpBoxBoxManifold.cpp"
+    },
+    {
+      "name": "?findInManifold@hkpBoxBoxManifold@@QAA?AVhkBool@@ABVhkpFeatureContactPoint@@@Z",
+      "symbol": "?findInManifold@hkpBoxBoxManifold@@QAA?AVhkBool@@ABVhkpFeatureContactPoint@@@Z",
+      "rva": "0x84001218",
+      "size_bytes": 192,
+      "tu_file": "src/havok/hkpcollide/hkpBoxBoxManifold.cpp"
+    }
+  ]
+}

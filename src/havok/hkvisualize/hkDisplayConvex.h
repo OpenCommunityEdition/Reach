@@ -8,6 +8,16 @@
 
 /* ---------- definitions */
 
+#include "havok/hkvisualize/hkDisplayGeometry.h"
+
+class hkDisplayConvex : public hkDisplayGeometry
+{
+public:
+    explicit hkDisplayConvex(hkGeometry * geometry);
+    virtual void getWireframeGeometry(hkArray<hkVector4> & lines);
+    virtual void buildGeometry();
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

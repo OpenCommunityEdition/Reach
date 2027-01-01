@@ -17,6 +17,10 @@ public:
     hkMatrix3(hkMatrix3 const & other);
     static hkMatrix3 const & getIdentity();
     void operator=(hkMatrix3 const & other);
+    void setDiagonal(float x, float y, float z);
+    float const & operator()(int row, int column) const;
+    void setMulInverse(hkMatrix3 const & matrix, class hkRotation const & rotation);
+    void changeBasis(hkRotation const & rotation);
     void setZero();
     void _setTranspose(hkMatrix3 const & other);
     float & operator()(int row, int column);

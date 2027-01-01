@@ -1,0 +1,91 @@
+{
+  "cluster": "hkxCameraClass",
+  "description": "havok/hkSceneData/hkxCameraClass.cpp (11 functions, 772 bytes of .text)",
+  "tus": [
+    "src/havok/hkSceneData/hkxCameraClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkVector4.h",
+    "src/havok/hkSceneData/hkxCamera.h",
+    "src/havok/hkSceneData/hkxCameraClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkxCamera@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkxCamera@@SAABVhkClass@@XZ",
+      "rva": "0x8484b220",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkSceneData/hkxCameraClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkxCamera@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkxCamera@@YAXPAXH@Z",
+      "rva": "0x8484b230",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkSceneData/hkxCameraClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkxCamera@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkxCamera@@YAXPAX@Z",
+      "rva": "0x8484b2a0",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkSceneData/hkxCameraClass.cpp"
+    },
+    {
+      "name": "?getVtablehkxCamera@@YAPBXXZ",
+      "symbol": "?getVtablehkxCamera@@YAPBXXZ",
+      "rva": "0x8484b2e0",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkSceneData/hkxCameraClass.cpp"
+    },
+    {
+      "name": "??2hkxCamera@@SAPAXIPAX@Z",
+      "symbol": "??2hkxCamera@@SAPAXIPAX@Z",
+      "rva": "0x8484b340",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkSceneData/hkxCameraClass.cpp"
+    },
+    {
+      "name": "??0hkxCamera@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkxCamera@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x8484b350",
+      "size_bytes": 80,
+      "tu_file": "src/havok/hkSceneData/hkxCameraClass.cpp"
+    },
+    {
+      "name": "merged_8484B3A0",
+      "symbol": "merged_8484B3A0",
+      "rva": "0x8484b3a0",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkSceneData/hkxCameraClass.cpp"
+    },
+    {
+      "name": "??3hkxCamera@@SAXPAX@Z",
+      "symbol": "??3hkxCamera@@SAXPAX@Z",
+      "rva": "0x8484b3e8",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkSceneData/hkxCameraClass.cpp"
+    },
+    {
+      "name": "??1hkxCamera@@UAA@XZ",
+      "symbol": "??1hkxCamera@@UAA@XZ",
+      "rva": "0x8484b440",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkSceneData/hkxCameraClass.cpp"
+    },
+    {
+      "name": "??__EhkxCameraClass@@YAXXZ",
+      "symbol": "??__EhkxCameraClass@@YAXXZ",
+      "rva": "0x8502be68",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkSceneData/hkxCameraClass.cpp"
+    },
+    {
+      "name": "??__EhkxCameraTypeInfo@@YAXXZ",
+      "symbol": "??__EhkxCameraTypeInfo@@YAXXZ",
+      "rva": "0x8502bee8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkSceneData/hkxCameraClass.cpp"
+    }
+  ]
+}

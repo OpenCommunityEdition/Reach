@@ -12,6 +12,53 @@
 
 /* ---------- public code */
 
+#include <stddef.h>
+
+hkInternalClassMember const hkpTriSampledHeightFieldBvTreeShape::Members[] =
+{
+    { "childContainer", &hkpSingleShapeContainerClass, 0, 25, 0, 0, 0, offsetof(hkpTriSampledHeightFieldBvTreeShape, m_childContainer), 0 },
+    { "childSize", 0, 0, 7, 0, 0, 1024, offsetof(hkpTriSampledHeightFieldBvTreeShape, m_childSize), 0 },
+    { "wantAabbRejectionTest", 0, 0, 1, 0, 0, 0, offsetof(hkpTriSampledHeightFieldBvTreeShape, m_wantAabbRejectionTest), 0 },
+    { "padding", 0, 0, 4, 0, 12, 0, offsetof(hkpTriSampledHeightFieldBvTreeShape, m_padding), 0 }
+};
+
+hkClass const hkpTriSampledHeightFieldBvTreeShapeClass(
+    "hkpTriSampledHeightFieldBvTreeShape", &hkpBvTreeShapeClass, sizeof(hkpTriSampledHeightFieldBvTreeShape), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpTriSampledHeightFieldBvTreeShape::Members), 4,
+    0, 0, 0, 0);
+
+hkClass const & hkpTriSampledHeightFieldBvTreeShape::staticClass()
+{
+    return hkpTriSampledHeightFieldBvTreeShapeClass;
+}
+
+void finishLoadedObjecthkpTriSampledHeightFieldBvTreeShape(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpTriSampledHeightFieldBvTreeShape(flag);
+}
+
+void cleanupLoadedObjecthkpTriSampledHeightFieldBvTreeShape(void * object)
+{
+    static_cast<hkpTriSampledHeightFieldBvTreeShape *>(object)->~hkpTriSampledHeightFieldBvTreeShape();
+}
+
+void const * getVtablehkpTriSampledHeightFieldBvTreeShape()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpTriSampledHeightFieldBvTreeShape)];
+    } storage;
+    new (storage.bytes) hkpTriSampledHeightFieldBvTreeShape(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpTriSampledHeightFieldBvTreeShapeTypeInfo("hkpTriSampledHeightFieldBvTreeShape", finishLoadedObjecthkpTriSampledHeightFieldBvTreeShape, cleanupLoadedObjecthkpTriSampledHeightFieldBvTreeShape, getVtablehkpTriSampledHeightFieldBvTreeShape());
+
+
 /* ---------- private code */
 
 /* ---------- reverse engineering */

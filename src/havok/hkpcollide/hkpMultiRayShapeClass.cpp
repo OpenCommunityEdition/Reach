@@ -1,6 +1,10 @@
 /* ---------- headers */
 
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
 #include "havok\hkpcollide\hkpMultiRayShapeClass.h"
+
+#undef HK_SOURCE_ROOT
+#include <stddef.h>
 
 /* ---------- constants */
 
@@ -11,6 +15,73 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+static hkInternalClassMember const hkpMultiRayShapeRayClass_Members[] =
+{
+    { "start", 0, 0, 12, 0, 0, 0, offsetof(hkpMultiRayShape::Ray, m_start), 0 },
+    { "end", 0, 0, 12, 0, 0, 0, offsetof(hkpMultiRayShape::Ray, m_end), 0 },
+};
+
+hkClass const hkpMultiRayShapeRayClass(
+    "hkpMultiRayShapeRay", 0, sizeof(hkpMultiRayShape::Ray), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpMultiRayShapeRayClass_Members), 2,
+    0, 0, 0, 0);
+
+hkClass const & hkpMultiRayShape::Ray::staticClass()
+{
+    return hkpMultiRayShapeRayClass;
+}
+
+void cleanupLoadedObjecthkpMultiRayShapeRay(void * object)
+{
+    static_cast<hkpMultiRayShape::Ray *>(object)->~Ray();
+}
+
+hkTypeInfo const hkpMultiRayShapeRayTypeInfo(
+    "hkpMultiRayShapeRay", 0, cleanupLoadedObjecthkpMultiRayShapeRay, 0);
+
+hkInternalClassMember const hkpMultiRayShape::Members[] =
+{
+    { "rays", &hkpMultiRayShapeRayClass, 0, 22, 25, 0, 0, offsetof(hkpMultiRayShape, m_rays), 0 },
+    { "rayPenetrationDistance", 0, 0, 11, 0, 0, 0, offsetof(hkpMultiRayShape, m_rayPenetrationDistance), 0 },
+};
+
+hkClass const hkpMultiRayShapeClass(
+    "hkpMultiRayShape", &hkpShapeClass, sizeof(hkpMultiRayShape), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpMultiRayShape::Members), 2,
+    0, 0, 0, 0);
+
+hkClass const & hkpMultiRayShape::staticClass()
+{
+    return hkpMultiRayShapeClass;
+}
+
+void finishLoadedObjecthkpMultiRayShape(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpMultiRayShape(flag);
+}
+
+void cleanupLoadedObjecthkpMultiRayShape(void * object)
+{
+    static_cast<hkpMultiRayShape *>(object)->~hkpMultiRayShape();
+}
+
+void const * getVtablehkpMultiRayShape()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpMultiRayShape)];
+    } storage;
+    new (storage.bytes) hkpMultiRayShape(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpMultiRayShapeTypeInfo(
+    "hkpMultiRayShape", finishLoadedObjecthkpMultiRayShape, cleanupLoadedObjecthkpMultiRayShape, getVtablehkpMultiRayShape());
 
 /* ---------- private code */
 

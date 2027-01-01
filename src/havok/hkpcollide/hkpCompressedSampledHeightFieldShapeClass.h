@@ -8,6 +8,12 @@
 
 /* ---------- definitions */
 
+#include "havok/hkpcollide/hkpCompressedSampledHeightFieldShape.h"
+
+extern hkClass const hkpCompressedSampledHeightFieldShapeClass;
+extern hkTypeInfo const hkpCompressedSampledHeightFieldShapeTypeInfo;
+
+
 /* ---------- prototypes */
 
 /* ---------- globals */

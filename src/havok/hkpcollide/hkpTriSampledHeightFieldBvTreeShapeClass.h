@@ -8,6 +8,15 @@
 
 /* ---------- definitions */
 
+#include "havok/hkpcollide/hkpTriSampledHeightFieldBvTreeShape.h"
+#include "havok/hkbase/hkClass.h"
+
+extern hkClass const hkpBvTreeShapeClass;
+extern hkClass const hkpSingleShapeContainerClass;
+extern hkClass const hkpTriSampledHeightFieldBvTreeShapeClass;
+extern hkTypeInfo const hkpTriSampledHeightFieldBvTreeShapeTypeInfo;
+
+
 /* ---------- prototypes */
 
 /* ---------- globals */

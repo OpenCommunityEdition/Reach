@@ -2,6 +2,8 @@
 
 #include "havok\hkpcollide\hkpTransformShapeClass.h"
 
+#include <stddef.h>
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -11,6 +13,51 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+hkInternalClassMember const hkpTransformShape::Members[] =
+{
+    { "childShape", &hkpSingleShapeContainerClass, 0, 25, 0, 0, 0, offsetof(hkpTransformShape, m_childShape), 0 },
+    { "childShapeSize", 0, 0, 7, 0, 0, 1024, offsetof(hkpTransformShape, m_childShapeSize), 0 },
+    { "rotation", 0, 0, 13, 0, 0, 0, offsetof(hkpTransformShape, m_rotation), 0 },
+    { "transform", 0, 0, 18, 0, 0, 0, offsetof(hkpTransformShape, m_transform), 0 },
+};
+
+hkClass const hkpTransformShapeClass(
+    "hkpTransformShape", &hkpShapeClass, sizeof(hkpTransformShape), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpTransformShape::Members), 4,
+    0, 0, 0, 0);
+
+hkClass const & hkpTransformShape::staticClass()
+{
+    return hkpTransformShapeClass;
+}
+
+void finishLoadedObjecthkpTransformShape(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpTransformShape(flag);
+}
+
+void cleanupLoadedObjecthkpTransformShape(void * object)
+{
+    static_cast<hkpTransformShape *>(object)->~hkpTransformShape();
+}
+
+void const * getVtablehkpTransformShape()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpTransformShape)];
+    } storage;
+    new (storage.bytes) hkpTransformShape(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpTransformShapeTypeInfo(
+    "hkpTransformShape", finishLoadedObjecthkpTransformShape, cleanupLoadedObjecthkpTransformShape, getVtablehkpTransformShape());
 
 /* ---------- private code */
 

@@ -1,0 +1,70 @@
+{
+  "cluster": "hkAabbClass",
+  "description": "havok/hkbase/hkAabbClass.cpp (8 functions, 416 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkAabbClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkAabb.h",
+    "src/havok/hkbase/hkAabbClass.h",
+    "src/havok/hkbase/hkVector4.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkAabb@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkAabb@@SAABVhkClass@@XZ",
+      "rva": "0x83eb64b8",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkbase/hkAabbClass.cpp"
+    },
+    {
+      "name": "?staticClass@hkAabbUint32@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkAabbUint32@@SAABVhkClass@@XZ",
+      "rva": "0x83eb64c8",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkbase/hkAabbClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkAabb@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkAabb@@YAXPAX@Z",
+      "rva": "0x83eb64d8",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkbase/hkAabbClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkAabbUint32@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkAabbUint32@@YAXPAX@Z",
+      "rva": "0x83eb64e0",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkbase/hkAabbClass.cpp"
+    },
+    {
+      "name": "??__EhkAabbClass@@YAXXZ",
+      "symbol": "??__EhkAabbClass@@YAXXZ",
+      "rva": "0x85011d58",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkbase/hkAabbClass.cpp"
+    },
+    {
+      "name": "??__EhkAabbTypeInfo@@YAXXZ",
+      "symbol": "??__EhkAabbTypeInfo@@YAXXZ",
+      "rva": "0x85011dd8",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkbase/hkAabbClass.cpp"
+    },
+    {
+      "name": "??__EhkAabbUint32Class@@YAXXZ",
+      "symbol": "??__EhkAabbUint32Class@@YAXXZ",
+      "rva": "0x85011e18",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkbase/hkAabbClass.cpp"
+    },
+    {
+      "name": "??__EhkAabbUint32TypeInfo@@YAXXZ",
+      "symbol": "??__EhkAabbUint32TypeInfo@@YAXXZ",
+      "rva": "0x85011e98",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkbase/hkAabbClass.cpp"
+    }
+  ]
+}

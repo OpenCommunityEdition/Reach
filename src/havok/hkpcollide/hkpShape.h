@@ -10,6 +10,21 @@
 
 /* ---------- definitions */
 
+#include "havok/hkpcollide/hkpShapeType.h"
+#include "havok/hkbase/hkFinishLoadedObjectFlag.h"
+
+class hkVector4;
+class hkVector4Comparison;
+class hkTransform;
+class hkAabb;
+class hkpShapeContainer;
+class hkpRayHitCollector;
+class hkpCdBody;
+struct hkpShapeRayCastInput;
+struct hkpShapeRayCastOutput;
+struct hkpShapeRayBundleCastInput;
+struct hkpShapeRayBundleCastOutput;
+
 enum hkpShapeType;
 class hkpShape : public hkReferencedObject
 {
@@ -17,8 +32,28 @@ public:
     hkpShapeType getType() const;
     static void * operator new(unsigned int size, void * storage);
 
+    static void operator delete(void * p);
+    struct CalcSizeForSpuInput;
+
+    explicit hkpShape(hkFinishLoadedObjectFlag flag);
+    explicit hkpShape(hkpShapeType type);
+    virtual ~hkpShape();
+
+    virtual float getMaximumProjection(hkVector4 const & direction) const;
+    virtual hkpShapeContainer const * getContainer() const;
+    virtual bool isConvex() const;
+    virtual int calcSizeForSpu(CalcSizeForSpuInput const & input, int spuBufferSizeLeft) const;
+    virtual void getAabbImpl(hkTransform const & transform, float tolerance, hkAabb & bounds) const;
+    virtual hkBool castRayImpl(hkpShapeRayCastInput const & input, hkpShapeRayCastOutput & output) const;
+    virtual void castRayWithCollectorImpl(hkpShapeRayCastInput const & input, hkpCdBody const & body, hkpRayHitCollector & collector) const;
+
+protected:
+    virtual hkVector4Comparison castRayBundleImpl(hkpShapeRayBundleCastInput const & input,
+        hkpShapeRayBundleCastOutput & output, hkVector4Comparison const & mask) const;
+
+public:
     unsigned long m_userData;
-    hkpShapeType m_type;
+    hkEnum<hkpShapeType, unsigned int> m_type;
 };
 
 /* ---------- prototypes */

@@ -8,6 +8,44 @@
 
 /* ---------- definitions */
 
+#include "havok/hkbase/hkArrayUtil.h"
+#include "havok/hkbase/hkMemoryRouter.h"
+#include "havok/hkbase/hkReferencedObject.h"
+#include "havok/hkbase/hkTransform.h"
+
+struct hkGeometry;
+
+enum hkDisplayGeometryType
+{
+    HK_DISPLAY_CONVEX = 6,
+    HK_DISPLAY_CAPSULE = 8
+};
+
+class hkDisplayGeometry : public hkReferencedObject
+{
+public:
+    explicit hkDisplayGeometry(hkDisplayGeometryType type)
+        : m_geometry(HK_NULL), m_type(type)
+    {
+        m_transform.setIdentity();
+    }
+
+    virtual ~hkDisplayGeometry();
+    virtual void getWireframeGeometry(hkArray<hkVector4> & lines) = 0;
+    virtual void buildGeometry() = 0;
+
+    static void operator delete(void * p)
+    {
+        hkReferencedObject * object = static_cast<hkReferencedObject *>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, object->m_memSizeAndFlags);
+    }
+
+protected:
+    hkGeometry * m_geometry;
+    hkTransform m_transform;
+    hkDisplayGeometryType m_type;
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

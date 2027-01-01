@@ -1,0 +1,63 @@
+{
+  "cluster": "hkpTransformShapeClass",
+  "description": "havok/hkpcollide/hkpTransformShapeClass.cpp (7 functions, 600 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpTransformShapeClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkQuaternion.h",
+    "src/havok/hkpcollide/hkpShape.h",
+    "src/havok/hkpcollide/hkpTransformShapeClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkpTransformShape@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpTransformShape@@SAABVhkClass@@XZ",
+      "rva": "0x83f755d0",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpcollide/hkpTransformShapeClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpTransformShape@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpTransformShape@@YAXPAXH@Z",
+      "rva": "0x83f755e0",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpcollide/hkpTransformShapeClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpTransformShape@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpTransformShape@@YAXPAX@Z",
+      "rva": "0x83f75650",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpcollide/hkpTransformShapeClass.cpp"
+    },
+    {
+      "name": "?getVtablehkpTransformShape@@YAPBXXZ",
+      "symbol": "?getVtablehkpTransformShape@@YAPBXXZ",
+      "rva": "0x83f75690",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpcollide/hkpTransformShapeClass.cpp"
+    },
+    {
+      "name": "??0hkpTransformShape@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkpTransformShape@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x83f756f0",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkpcollide/hkpTransformShapeClass.cpp"
+    },
+    {
+      "name": "??__EhkpTransformShapeClass@@YAXXZ",
+      "symbol": "??__EhkpTransformShapeClass@@YAXXZ",
+      "rva": "0x8501b838",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpcollide/hkpTransformShapeClass.cpp"
+    },
+    {
+      "name": "??__EhkpTransformShapeTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpTransformShapeTypeInfo@@YAXXZ",
+      "rva": "0x8501b8b8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpcollide/hkpTransformShapeClass.cpp"
+    }
+  ]
+}

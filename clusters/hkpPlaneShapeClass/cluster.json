@@ -1,0 +1,77 @@
+{
+  "cluster": "hkpPlaneShapeClass",
+  "description": "havok/hkpcollide/hkpPlaneShapeClass.cpp (9 functions, 672 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpPlaneShapeClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpcollide/hkpPlaneShapeClass.h",
+    "src/havok/hkpcollide/hkpSampledHeightFieldShapeClass.h",
+    "src/havok/hkpcollide/hkpShape.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkpPlaneShape@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpPlaneShape@@SAABVhkClass@@XZ",
+      "rva": "0x83f76d98",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpcollide/hkpPlaneShapeClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpPlaneShape@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpPlaneShape@@YAXPAXH@Z",
+      "rva": "0x83f76da8",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpcollide/hkpPlaneShapeClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpPlaneShape@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpPlaneShape@@YAXPAX@Z",
+      "rva": "0x83f76e18",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpcollide/hkpPlaneShapeClass.cpp"
+    },
+    {
+      "name": "?getVtablehkpPlaneShape@@YAPBXXZ",
+      "symbol": "?getVtablehkpPlaneShape@@YAPBXXZ",
+      "rva": "0x83f76e58",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpcollide/hkpPlaneShapeClass.cpp"
+    },
+    {
+      "name": "??0hkpPlaneShape@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkpPlaneShape@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x83f76eb8",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkpcollide/hkpPlaneShapeClass.cpp"
+    },
+    {
+      "name": "merged_83F76F10",
+      "symbol": "merged_83F76F10",
+      "rva": "0x83f76f10",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpcollide/hkpPlaneShapeClass.cpp"
+    },
+    {
+      "name": "??1hkpPlaneShape@@UAA@XZ",
+      "symbol": "??1hkpPlaneShape@@UAA@XZ",
+      "rva": "0x83f76f58",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpcollide/hkpPlaneShapeClass.cpp"
+    },
+    {
+      "name": "??__EhkpPlaneShapeClass@@YAXXZ",
+      "symbol": "??__EhkpPlaneShapeClass@@YAXXZ",
+      "rva": "0x8501bdb0",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpcollide/hkpPlaneShapeClass.cpp"
+    },
+    {
+      "name": "??__EhkpPlaneShapeTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpPlaneShapeTypeInfo@@YAXXZ",
+      "rva": "0x8501be30",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpcollide/hkpPlaneShapeClass.cpp"
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "cluster": "hkpBoxMotion",
+  "description": "havok/hkpdynamics/hkpBoxMotion.cpp (14 functions, 2912 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpBoxMotion.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkError.h",
+    "src/havok/hkbase/hkMath.h",
+    "src/havok/hkbase/hkMathTypes.h",
+    "src/havok/hkbase/hkMatrix3.h",
+    "src/havok/hkbase/hkMotionState.h",
+    "src/havok/hkbase/hkTransform.h",
+    "src/havok/hkbase/hkVector4.h",
+    "src/havok/hkpdynamics/hkpBoxMotion.h",
+    "src/havok/hkpdynamics/hkpMotion.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkpBoxMotion@@QAA@ABVhkVector4@@ABVhkQuaternion@@@Z",
+      "symbol": "??0hkpBoxMotion@@QAA@ABVhkVector4@@ABVhkQuaternion@@@Z",
+      "rva": "0x8466e880",
+      "size_bytes": 140,
+      "tu_file": "src/havok/hkpdynamics/hkpBoxMotion.cpp"
+    },
+    {
+      "name": "?getInertiaLocal@hkpBoxMotion@@UBAXAAVhkMatrix3@@@Z",
+      "symbol": "?getInertiaLocal@hkpBoxMotion@@UBAXAAVhkMatrix3@@@Z",
+      "rva": "0x8466e910",
+      "size_bytes": 188,
+      "tu_file": "src/havok/hkpdynamics/hkpBoxMotion.cpp"
+    },
+    {
+      "name": "?setInertiaLocal@hkpBoxMotion@@UAAXABVhkMatrix3@@@Z",
+      "symbol": "?setInertiaLocal@hkpBoxMotion@@UAAXABVhkMatrix3@@@Z",
+      "rva": "0x8466e9d0",
+      "size_bytes": 524,
+      "tu_file": "src/havok/hkpdynamics/hkpBoxMotion.cpp"
+    },
+    {
+      "name": "?getInertiaInvLocal@hkpBoxMotion@@UBAXAAVhkMatrix3@@@Z",
+      "symbol": "?getInertiaInvLocal@hkpBoxMotion@@UBAXAAVhkMatrix3@@@Z",
+      "rva": "0x8466ebe0",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpdynamics/hkpBoxMotion.cpp"
+    },
+    {
+      "name": "?setInertiaInvLocal@hkpBoxMotion@@UAAXABVhkMatrix3@@@Z",
+      "symbol": "?setInertiaInvLocal@hkpBoxMotion@@UAAXABVhkMatrix3@@@Z",
+      "rva": "0x8466ec60",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkpdynamics/hkpBoxMotion.cpp"
+    },
+    {
+      "name": "?getInertiaInvWorld@hkpBoxMotion@@UBAXAAVhkMatrix3@@@Z",
+      "symbol": "?getInertiaInvWorld@hkpBoxMotion@@UBAXAAVhkMatrix3@@@Z",
+      "rva": "0x8466ed08",
+      "size_bytes": 292,
+      "tu_file": "src/havok/hkpdynamics/hkpBoxMotion.cpp"
+    },
+    {
+      "name": "?getInertiaWorld@hkpBoxMotion@@UBAXAAVhkMatrix3@@@Z",
+      "symbol": "?getInertiaWorld@hkpBoxMotion@@UBAXAAVhkMatrix3@@@Z",
+      "rva": "0x8466ee30",
+      "size_bytes": 200,
+      "tu_file": "src/havok/hkpdynamics/hkpBoxMotion.cpp"
+    },
+    {
+      "name": "?setMass@hkpBoxMotion@@UAAXM@Z",
+      "symbol": "?setMass@hkpBoxMotion@@UAAXM@Z",
+      "rva": "0x8466eef8",
+      "size_bytes": 256,
+      "tu_file": "src/havok/hkpdynamics/hkpBoxMotion.cpp"
+    },
+    {
+      "name": "?applyPointImpulse@hkpBoxMotion@@UAAXABVhkVector4@@0@Z",
+      "symbol": "?applyPointImpulse@hkpBoxMotion@@UAAXABVhkVector4@@0@Z",
+      "rva": "0x8466eff8",
+      "size_bytes": 228,
+      "tu_file": "src/havok/hkpdynamics/hkpBoxMotion.cpp"
+    },
+    {
+      "name": "?applyAngularImpulse@hkpBoxMotion@@UAAXABVhkVector4@@@Z",
+      "symbol": "?applyAngularImpulse@hkpBoxMotion@@UAAXABVhkVector4@@@Z",
+      "rva": "0x8466f0e0",
+      "size_bytes": 144,
+      "tu_file": "src/havok/hkpdynamics/hkpBoxMotion.cpp"
+    },
+    {
+      "name": "?applyForce@hkpBoxMotion@@UAAXMABVhkVector4@@@Z",
+      "symbol": "?applyForce@hkpBoxMotion@@UAAXMABVhkVector4@@@Z",
+      "rva": "0x8466f170",
+      "size_bytes": 112,
+      "tu_file": "src/havok/hkpdynamics/hkpBoxMotion.cpp"
+    },
+    {
+      "name": "?applyForce@hkpBoxMotion@@UAAXMABVhkVector4@@0@Z",
+      "symbol": "?applyForce@hkpBoxMotion@@UAAXMABVhkVector4@@0@Z",
+      "rva": "0x8466f1e0",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkpdynamics/hkpBoxMotion.cpp"
+    },
+    {
+      "name": "?applyTorque@hkpBoxMotion@@UAAXMABVhkVector4@@@Z",
+      "symbol": "?applyTorque@hkpBoxMotion@@UAAXMABVhkVector4@@@Z",
+      "rva": "0x8466f248",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpdynamics/hkpBoxMotion.cpp"
+    },
+    {
+      "name": "?getProjectedPointVelocity@hkpBoxMotion@@UBAXABVhkVector4@@0AAM1@Z",
+      "symbol": "?getProjectedPointVelocity@hkpBoxMotion@@UBAXABVhkVector4@@0AAM1@Z",
+      "rva": "0x8466f2a8",
+      "size_bytes": 336,
+      "tu_file": "src/havok/hkpdynamics/hkpBoxMotion.cpp"
+    }
+  ]
+}

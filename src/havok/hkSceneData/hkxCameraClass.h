@@ -8,6 +8,13 @@
 
 /* ---------- definitions */
 
+#include "havok/hkSceneData/hkxCamera.h"
+
+extern hkClass const hkReferencedObjectClass;
+extern hkClass const hkxCameraClass;
+extern hkTypeInfo const hkxCameraTypeInfo;
+
+
 /* ---------- prototypes */
 
 /* ---------- globals */

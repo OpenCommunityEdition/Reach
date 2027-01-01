@@ -1,6 +1,9 @@
+#define HK_DISABLE_MATH_CONSTRUCTORS
 /* ---------- headers */
 
 #include "havok\hkpcollide\hkpPlaneShapeClass.h"
+
+#include <stddef.h>
 
 /* ---------- constants */
 
@@ -11,6 +14,50 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+hkInternalClassMember const hkpPlaneShape::Members[] =
+{
+    { "plane", 0, 0, 12, 0, 0, 0, offsetof(hkpPlaneShape, m_plane), 0 },
+    { "aabbCenter", 0, 0, 12, 0, 0, 0, offsetof(hkpPlaneShape, m_aabbCenter), 0 },
+    { "aabbHalfExtents", 0, 0, 12, 0, 0, 0, offsetof(hkpPlaneShape, m_aabbHalfExtents), 0 },
+};
+
+hkClass const hkpPlaneShapeClass(
+    "hkpPlaneShape", &hkpHeightFieldShapeClass, sizeof(hkpPlaneShape), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpPlaneShape::Members), 3,
+    0, 0, 0, 0);
+
+hkClass const & hkpPlaneShape::staticClass()
+{
+    return hkpPlaneShapeClass;
+}
+
+void finishLoadedObjecthkpPlaneShape(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpPlaneShape(flag);
+}
+
+void cleanupLoadedObjecthkpPlaneShape(void * object)
+{
+    static_cast<hkpPlaneShape *>(object)->~hkpPlaneShape();
+}
+
+void const * getVtablehkpPlaneShape()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpPlaneShape)];
+    } storage;
+    new (storage.bytes) hkpPlaneShape(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpPlaneShapeTypeInfo(
+    "hkpPlaneShape", finishLoadedObjecthkpPlaneShape, cleanupLoadedObjecthkpPlaneShape, getVtablehkpPlaneShape());
 
 /* ---------- private code */
 

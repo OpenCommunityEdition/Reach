@@ -1,0 +1,70 @@
+{
+  "cluster": "hkDisplayConvex",
+  "description": "havok/hkvisualize/hkDisplayConvex.cpp (8 functions, 832 bytes of .text)",
+  "tus": [
+    "src/havok/hkvisualize/hkDisplayConvex.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkTransform.h",
+    "src/havok/hkvisualize/hkDisplayConvex.h",
+    "src/havok/hkvisualize/hkDisplayGeometry.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkDisplayConvex@@QAA@PAUhkGeometry@@@Z",
+      "symbol": "??0hkDisplayConvex@@QAA@PAUhkGeometry@@@Z",
+      "rva": "0x84818e80",
+      "size_bytes": 80,
+      "tu_file": "src/havok/hkvisualize/hkDisplayConvex.cpp"
+    },
+    {
+      "name": "?buildGeometry@hkDisplayConvex@@UAAXXZ",
+      "symbol": "?buildGeometry@hkDisplayConvex@@UAAXXZ",
+      "rva": "0x84818ed0",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkvisualize/hkDisplayConvex.cpp"
+    },
+    {
+      "name": "?getWireframeGeometry@hkDisplayConvex@@UAAXAAV?$hkArray@VhkVector4@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "?getWireframeGeometry@hkDisplayConvex@@UAAXAAV?$hkArray@VhkVector4@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x84818ed8",
+      "size_bytes": 360,
+      "tu_file": "src/havok/hkvisualize/hkDisplayConvex.cpp"
+    },
+    {
+      "name": "??0hkDisplayGeometry@@QAA@W4hkDisplayGeometryType@@@Z",
+      "symbol": "??0hkDisplayGeometry@@QAA@W4hkDisplayGeometryType@@@Z",
+      "rva": "0x84819040",
+      "size_bytes": 112,
+      "tu_file": "src/havok/hkvisualize/hkDisplayConvex.cpp"
+    },
+    {
+      "name": "merged_848190B0",
+      "symbol": "merged_848190B0",
+      "rva": "0x848190b0",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkvisualize/hkDisplayConvex.cpp"
+    },
+    {
+      "name": "??3hkDisplayGeometry@@SAXPAX@Z",
+      "symbol": "??3hkDisplayGeometry@@SAXPAX@Z",
+      "rva": "0x848190f8",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkvisualize/hkDisplayConvex.cpp"
+    },
+    {
+      "name": "merged_84819150",
+      "symbol": "merged_84819150",
+      "rva": "0x84819150",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkvisualize/hkDisplayConvex.cpp"
+    },
+    {
+      "name": "??1hkDisplayConvex@@UAA@XZ",
+      "symbol": "??1hkDisplayConvex@@UAA@XZ",
+      "rva": "0x84819198",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkvisualize/hkDisplayConvex.cpp"
+    }
+  ]
+}

@@ -4,6 +4,8 @@
 
 /* ---------- headers */
 
+#include "havok/hkpcollide/hkpWeldingUtility.h"
+
 #include "havok/hkpcollide/hkpShape.h"
 #include "havok/hkpcollide/hkpShapeContainer.h"
 
@@ -27,6 +29,17 @@ public:
         COLLECTION_COMPRESSED_MESH,
         COLLECTION_MAX
     };
+
+    explicit hkpShapeCollection(hkFinishLoadedObjectFlag flag);
+    virtual ~hkpShapeCollection();
+    virtual void calcContentStatistics(hkStatisticsCollector * collector, hkClass const * cls) const;
+    virtual float getMaximumProjection(hkVector4 const & direction) const;
+    virtual hkpShapeContainer const * getContainer() const;
+    virtual bool isWeldingEnabled() const;
+    virtual hkBool castRayImpl(hkpShapeRayCastInput const & input, hkpShapeRayCastOutput & output) const;
+    virtual void castRayWithCollectorImpl(hkpShapeRayCastInput const & input, hkpCdBody const & body, hkpRayHitCollector & collector) const;
+    virtual void initWeldingInfo(hkpWeldingUtility::WeldingType type);
+    virtual void setWeldingInfo(hkpShapeKey key, short info);
 
     bool m_disableWelding;
     hkEnum<CollectionType, unsigned char> m_collectionType;

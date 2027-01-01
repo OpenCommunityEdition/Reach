@@ -1,0 +1,50 @@
+{
+  "cluster": "hkDisplayCapsule",
+  "description": "havok/hkvisualize/hkDisplayCapsule.cpp (5 functions, 368 bytes of .text)",
+  "tus": [
+    "src/havok/hkvisualize/hkDisplayCapsule.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkTransform.h",
+    "src/havok/hkGeometryUtilities/hkGeometryUtils.h",
+    "src/havok/hkvisualize/hkDisplayCapsule.h",
+    "src/havok/hkvisualize/hkDisplayGeometry.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkDisplayCapsule@@QAA@ABVhkVector4@@0MHH@Z",
+      "symbol": "??0hkDisplayCapsule@@QAA@ABVhkVector4@@0MHH@Z",
+      "rva": "0x8481a340",
+      "size_bytes": 152,
+      "tu_file": "src/havok/hkvisualize/hkDisplayCapsule.cpp"
+    },
+    {
+      "name": "?buildGeometry@hkDisplayCapsule@@UAAXXZ",
+      "symbol": "?buildGeometry@hkDisplayCapsule@@UAAXXZ",
+      "rva": "0x8481a3d8",
+      "size_bytes": 92,
+      "tu_file": "src/havok/hkvisualize/hkDisplayCapsule.cpp"
+    },
+    {
+      "name": "?getWireframeGeometry@hkDisplayCapsule@@UAAXAAV?$hkArray@VhkVector4@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "?getWireframeGeometry@hkDisplayCapsule@@UAAXAAV?$hkArray@VhkVector4@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x8481a438",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkvisualize/hkDisplayCapsule.cpp"
+    },
+    {
+      "name": "merged_8481A448",
+      "symbol": "merged_8481A448",
+      "rva": "0x8481a448",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkvisualize/hkDisplayCapsule.cpp"
+    },
+    {
+      "name": "??1hkDisplayCapsule@@UAA@XZ",
+      "symbol": "??1hkDisplayCapsule@@UAA@XZ",
+      "rva": "0x8481a490",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkvisualize/hkDisplayCapsule.cpp"
+    }
+  ]
+}

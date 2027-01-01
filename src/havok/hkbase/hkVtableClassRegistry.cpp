@@ -12,6 +12,42 @@
 
 /* ---------- public code */
 
+void hkVtableClassRegistry::registerList(hkTypeInfo const * const * types, hkClass const * const * classes)
+{
+    hkTypeInfo const * const * typeInfo = types;
+    hkClass const * const * cls = classes;
+    while (*typeInfo && *cls)
+    {
+        void const * vtable = (*typeInfo)->getVtable();
+        if (vtable)
+        {
+            registerVtable(vtable, *cls);
+        }
+        ++typeInfo;
+        ++cls;
+    }
+}
+
+void hkVtableClassRegistry::merge(hkVtableClassRegistry const & other)
+{
+    ClassMap::Iterator it = other.m_map.getIterator();
+    while (other.m_map.isValid(it))
+    {
+        m_map.insert(other.m_map.getKey(it), other.m_map.getValue(it));
+        it = other.m_map.getNext(it);
+    }
+}
+
+hkReferencedObject * hkVtableClassRegistrycreate()
+{
+    return new hkVtableClassRegistry();
+}
+
+template<> hkVtableClassRegistry * hkSingleton<hkVtableClassRegistry>::s_instance = HK_NULL;
+
+static hkSingletonInitNode hkSingletonRegisterhkVtableClassRegistry(
+    "hkVtableClassRegistry", hkVtableClassRegistrycreate, reinterpret_cast<void **>(&hkSingleton<hkVtableClassRegistry>::s_instance));
+
 /* ---------- private code */
 
 /* ---------- reverse engineering */

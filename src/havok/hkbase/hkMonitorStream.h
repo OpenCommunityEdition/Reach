@@ -3,6 +3,8 @@
 #define __HKMONITORSTREAM_H__
 
 /* ---------- headers */
+#include "havok/hkbase/hkError.h"
+
 
 #include "havok/hkbase/hkBaseTypes.h"
 #include "havok/hkbase/hkMemoryRouter.h"
@@ -28,9 +30,39 @@ public:
     char * getEnd();
     void setEnd(char * end);
 
+    hkMonitorStream();
+
+    static void init();
+    void quit();
+    void resize(int size);
+    void setStaticBuffer(char * buffer, int size);
+    void reset();
+
+    static void * operator new(unsigned int n, void * memory)
+    {
+        if (n != sizeof(hkMonitorStream) && hkSingleton<hkError>::getInstance().message(
+            hkError::MESSAGE_ASSERT, 0x77bb90a1, "n == sizeof(hkMonitorStream)",
+            "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Common/Base/Monitor/hkMonitorStream.h", 49))
+        {
+            __debugbreak();
+        }
+        return memory;
+    }
+
+    inline char * getStart() { return m_start.val(); }
+    inline char * getCapacity() { return m_capacity.val(); }
+    inline hkBool isBufferAllocatedOnTheHeap() { return m_isHeapAllocated; }
+
+
 private:
+    enum { MONITOR_COMMAND_RESERVE = 32 };
+
     hkPadSpu<char *> m_start;
     hkPadSpu<char *> m_end;
+    hkPadSpu<char *> m_capacity;
+    hkPadSpu<char *> m_capacityMinusReserve;
+    hkBool m_isHeapAllocated;
+
 };
 
 #define HK_MONITOR_TIMER(label) \

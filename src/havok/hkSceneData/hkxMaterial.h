@@ -87,6 +87,8 @@ public:
     }
 
     virtual ~hkxMaterial();
+    void sortTextureStageOrder();
+
 
     hkStringPtr m_name;
     hkArray<TextureStage> m_stages;
@@ -97,6 +99,17 @@ public:
     hkArray<hkRefPtr<hkxMaterial> > m_subMaterials;
     hkRefVariant m_extraData;
 };
+
+class _texStageLessFn
+{
+public:
+    hkBool operator()(hkxMaterial::TextureStage const & a, hkxMaterial::TextureStage const & b)
+    {
+        return a.m_usageHint < b.m_usageHint ||
+            (a.m_usageHint == b.m_usageHint && a.m_tcoordChannel < b.m_tcoordChannel);
+    }
+};
+
 
 /* ---------- prototypes */
 

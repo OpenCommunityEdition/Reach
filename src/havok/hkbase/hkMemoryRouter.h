@@ -103,6 +103,37 @@ inline void hkDeallocate(T * p)
 /* ---------- public code */
 
 template<typename T>
+inline void hkMemHeapBlockFree(T * ptr, int numBytes)
+{
+    hkMemoryRouter::getInstance().heap().blockFree(ptr, numBytes);
+}
+
+template<typename T>
+inline T * hkMemDebugBlockAlloc(int count)
+{
+    return static_cast<T *>(hkMemoryRouter::getInstance().debug().blockAlloc(count * sizeof(T)));
+}
+
+template<typename T>
+inline void hkMemDebugBlockFree(T * memory, int count)
+{
+    hkMemoryRouter::getInstance().debug().blockFree(memory, count * sizeof(T));
+}
+
+template<typename T>
+inline T * hkMemDebugBufAlloc(int & count)
+{
+    return static_cast<T *>(hkMemoryRouter::getInstance().debug().bufAlloc(count, sizeof(T)));
+}
+
+template<typename T>
+inline void hkMemDebugBufFree(T * memory, int count)
+{
+    hkMemoryRouter::getInstance().debug().bufFree(memory, count, sizeof(T));
+}
+
+
+template<typename T>
 T * hkAllocateChunk(int count, int memoryClass);
 
 template<typename T>

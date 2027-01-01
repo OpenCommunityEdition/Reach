@@ -6,6 +6,8 @@
 #include "havok\hkbase\hkReferencedObject.h"
 
 
+#include "havok/hkbase/hkArrayUtil.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -37,6 +39,16 @@ public:
     virtual void addChunk(MemoryType type, char const * name, void const * ptr, int size, int allocated) = 0;
     virtual void pushDir(char const * name) = 0;
     virtual void popDir() = 0;
+
+    template<typename T>
+    void addArray(char const * name, hkArray<T> const & array)
+    {
+        if (!(array.m_capacityAndFlags & hkArrayBase<T>::DONT_DEALLOCATE_FLAG))
+        {
+            int allocated = getAllocatedSize(array.begin(), array.getCapacity() * sizeof(T));
+            addChunk(MEMORY_ARRAY, name, array.begin(), array.getSize() * sizeof(T), allocated);
+        }
+    }
 
     hkClass const * findClassType(hkReferencedObject const * object);
     static int getAllocatedSize(void const * ptr, int size);

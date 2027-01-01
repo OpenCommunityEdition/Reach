@@ -8,6 +8,61 @@
 
 /* ---------- definitions */
 
+#include "havok/hkbase/hkClass.h"
+#include "havok/hkbase/hkMap.h"
+#include "havok/hkbase/hkStringMap.h"
+#include "havok/hkbase/hkRefPtr.h"
+#include "havok/hkserialize/hkResource.h"
+
+enum HK_MEMORY_CLASS;
+class hkClassNameRegistry;
+class hkTypeInfo;
+
+class hkPackfileData : public hkResource
+{
+public:
+    struct Chunk
+    {
+        void * m_data;
+        int m_size;
+        HK_MEMORY_CLASS m_class;
+    };
+
+    hkPackfileData();
+    virtual ~hkPackfileData();
+    virtual void callDestructors();
+    void setName(char const * name);
+    void addExport(char const * name, void * data);
+    void removeExport(void * data);
+    void addImport(char const * name, void ** location);
+    void removeImport(void ** location);
+    int finishedObjects() const;
+    void setContentsWithName(void * topLevelObject, char const * typeName);
+    void setPackfileClassNameRegistry(hkClassNameRegistry const * registry);
+    void addAllocation(void * p);
+    void addChunk(void * p, int bytes, HK_MEMORY_CLASS memoryClass);
+    virtual char const * getName() const;
+    virtual void getImportsExports(hkArray<Import> & imports, hkArray<Export> & exports) const;
+    virtual void * getContentsPointer(char const * typeName, hkTypeInfoRegistry const * registry) const;
+    virtual char const * getContentsTypeName() const;
+    virtual void calcContentStatistics(hkStatisticsCollector * collector, hkClass const * cls) const;
+
+private:
+    friend class hkPackfileObjectUpdateTracker;
+    typedef hkPointerMap<void *, char const *> ObjectMap;
+
+    void * m_topLevelObject;
+    char const * m_topLevelClassName;
+    hkPointerMap<void *, char const *> m_trackedObjects;
+    mutable hkStringMap<hkTypeInfo const *> m_typeInfos;
+    hkRefPtr<hkClassNameRegistry const> m_packfileClassRegistry;
+    int m_destructorsEnabled;
+    hkArray<void *> m_memory;
+    hkArray<Chunk> m_chunks;
+    hkArray<Export> m_exports;
+    hkArray<Import> m_imports;
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

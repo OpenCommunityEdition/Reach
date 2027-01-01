@@ -1,0 +1,84 @@
+{
+  "cluster": "hkDebugMemorySnapshot",
+  "description": "havok/hkbase/hkDebugMemorySnapshot.cpp (10 functions, 1804 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkDebugMemorySnapshot.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkAlgorithm.h",
+    "src/havok/hkbase/hkDebugMemorySnapshot.h",
+    "src/havok/hkbase/hkMemoryRouter.h"
+  ],
+  "functions": [
+    {
+      "name": "?reset@hkDebugMemorySnapshot@@QAAXXZ",
+      "symbol": "?reset@hkDebugMemorySnapshot@@QAAXXZ",
+      "rva": "0x83f09b40",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkbase/hkDebugMemorySnapshot.cpp"
+    },
+    {
+      "name": "?ascendingOrder@hkDebugMemorySnapshot@@QAAXXZ",
+      "symbol": "?ascendingOrder@hkDebugMemorySnapshot@@QAAXXZ",
+      "rva": "0x83f09bc0",
+      "size_bytes": 452,
+      "tu_file": "src/havok/hkbase/hkDebugMemorySnapshot.cpp"
+    },
+    {
+      "name": "?subtract@hkDebugMemorySnapshot@@QAAXAAV1@@Z",
+      "symbol": "?subtract@hkDebugMemorySnapshot@@QAAXAAV1@@Z",
+      "rva": "0x83f09d88",
+      "size_bytes": 284,
+      "tu_file": "src/havok/hkbase/hkDebugMemorySnapshot.cpp"
+    },
+    {
+      "name": "?_comparePointers@hkDebugMemorySnapshot@@KA?AVhkBool@@PAPAX0@Z",
+      "symbol": "?_comparePointers@hkDebugMemorySnapshot@@KA?AVhkBool@@PAPAX0@Z",
+      "rva": "0x83f09ea8",
+      "size_bytes": 80,
+      "tu_file": "src/havok/hkbase/hkDebugMemorySnapshot.cpp"
+    },
+    {
+      "name": "??$hkMemDebugBlockFree@PAX@@YAXPAPAXH@Z",
+      "symbol": "??$hkMemDebugBlockFree@PAX@@YAXPAPAXH@Z",
+      "rva": "0x83f09ef8",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkbase/hkDebugMemorySnapshot.cpp"
+    },
+    {
+      "name": "??$hkMemDebugBlockFree@UPointerInfo@hkDebugMemorySnapshot@@@@YAXPAUPointerInfo@hkDebugMemorySnapshot@@H@Z",
+      "symbol": "??$hkMemDebugBlockFree@UPointerInfo@hkDebugMemorySnapshot@@@@YAXPAUPointerInfo@hkDebugMemorySnapshot@@H@Z",
+      "rva": "0x83f09f50",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkbase/hkDebugMemorySnapshot.cpp"
+    },
+    {
+      "name": "??$hkMemDebugBlockAlloc@PAPAX@@YAPAPAPAXH@Z",
+      "symbol": "??$hkMemDebugBlockAlloc@PAPAX@@YAPAPAPAXH@Z",
+      "rva": "0x83f09fa8",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkbase/hkDebugMemorySnapshot.cpp"
+    },
+    {
+      "name": "??$quickSort@PAPAXP6A?AVhkBool@@PAPAX0@Z@hkAlgorithm@@YAXPAPAPAXHP6A?AVhkBool@@PAPAX1@Z@Z",
+      "symbol": "??$quickSort@PAPAXP6A?AVhkBool@@PAPAX0@Z@hkAlgorithm@@YAXPAPAPAXHP6A?AVhkBool@@PAPAX1@Z@Z",
+      "rva": "0x83f09ff8",
+      "size_bytes": 92,
+      "tu_file": "src/havok/hkbase/hkDebugMemorySnapshot.cpp"
+    },
+    {
+      "name": "??$hkMemDebugBlockFree@PAPAX@@YAXPAPAPAXH@Z",
+      "symbol": "??$hkMemDebugBlockFree@PAPAX@@YAXPAPAPAXH@Z",
+      "rva": "0x83f0a058",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkbase/hkDebugMemorySnapshot.cpp"
+    },
+    {
+      "name": "??$quickSortRecursive@PAPAXP6A?AVhkBool@@PAPAX0@Z@hkAlgorithm@@YAXPAPAPAXHHP6A?AVhkBool@@PAPAX1@Z@Z",
+      "symbol": "??$quickSortRecursive@PAPAXP6A?AVhkBool@@PAPAX0@Z@hkAlgorithm@@YAXPAPAPAXHHP6A?AVhkBool@@PAPAX1@Z@Z",
+      "rva": "0x83f0a0b0",
+      "size_bytes": 444,
+      "tu_file": "src/havok/hkbase/hkDebugMemorySnapshot.cpp"
+    }
+  ]
+}

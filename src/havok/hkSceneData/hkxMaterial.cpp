@@ -1,3 +1,4 @@
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
 /* ---------- headers */
 
 #include "havok\hkSceneData\hkxMaterial.h"
@@ -11,6 +12,19 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+#include "havok/hkbase/hkAlgorithm.h"
+
+hkxMaterial::~hkxMaterial()
+{
+}
+
+void hkxMaterial::sortTextureStageOrder()
+{
+    _texStageLessFn less;
+    hkAlgorithm::heapSort(m_stages.begin(), m_stages.getSize(), less);
+}
+
 
 /* ---------- private code */
 

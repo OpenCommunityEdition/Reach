@@ -1,0 +1,110 @@
+{
+  "cluster": "hkSystemMemoryBlockServer",
+  "description": "havok/hkbase/hkSystemMemoryBlockServer.cpp (14 functions, 1240 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkSystemMemoryBlockServer.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkSystemMemoryBlockServer.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkSystemMemoryBlockServer@@QAA@PAVhkMemoryAllocator@@I@Z",
+      "symbol": "??0hkSystemMemoryBlockServer@@QAA@PAVhkMemoryAllocator@@I@Z",
+      "rva": "0x83ec68e8",
+      "size_bytes": 144,
+      "tu_file": "src/havok/hkbase/hkSystemMemoryBlockServer.cpp"
+    },
+    {
+      "name": "?recommendSize@hkSystemMemoryBlockServer@@UAAII@Z",
+      "symbol": "?recommendSize@hkSystemMemoryBlockServer@@UAAII@Z",
+      "rva": "0x83ec6978",
+      "size_bytes": 216,
+      "tu_file": "src/havok/hkbase/hkSystemMemoryBlockServer.cpp"
+    },
+    {
+      "name": "?allocate@hkSystemMemoryBlockServer@@UAAPAXIAAI@Z",
+      "symbol": "?allocate@hkSystemMemoryBlockServer@@UAAPAXIAAI@Z",
+      "rva": "0x83ec6a50",
+      "size_bytes": 172,
+      "tu_file": "src/havok/hkbase/hkSystemMemoryBlockServer.cpp"
+    },
+    {
+      "name": "?free@hkSystemMemoryBlockServer@@UAAXPAXI@Z",
+      "symbol": "?free@hkSystemMemoryBlockServer@@UAAXPAXI@Z",
+      "rva": "0x83ec6b00",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkbase/hkSystemMemoryBlockServer.cpp"
+    },
+    {
+      "name": "?getTotalAvailableMemory@hkSystemMemoryBlockServer@@UAAIXZ",
+      "symbol": "?getTotalAvailableMemory@hkSystemMemoryBlockServer@@UAAIXZ",
+      "rva": "0x83ec6b70",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkbase/hkSystemMemoryBlockServer.cpp"
+    },
+    {
+      "name": "?getMemoryLimit@hkSystemMemoryBlockServer@@UAAIXZ",
+      "symbol": "?getMemoryLimit@hkSystemMemoryBlockServer@@UAAIXZ",
+      "rva": "0x83ec6ba8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkbase/hkSystemMemoryBlockServer.cpp"
+    },
+    {
+      "name": "?setMemoryLimit@hkSystemMemoryBlockServer@@UAA?AVhkBool@@I@Z",
+      "symbol": "?setMemoryLimit@hkSystemMemoryBlockServer@@UAA?AVhkBool@@I@Z",
+      "rva": "0x83ec6bb8",
+      "size_bytes": 152,
+      "tu_file": "src/havok/hkbase/hkSystemMemoryBlockServer.cpp"
+    },
+    {
+      "name": "?criticalAlloc@hkSystemMemoryBlockServer@@UAAPAXI@Z",
+      "symbol": "?criticalAlloc@hkSystemMemoryBlockServer@@UAAPAXI@Z",
+      "rva": "0x83ec6c50",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkbase/hkSystemMemoryBlockServer.cpp"
+    },
+    {
+      "name": "?criticalFree@hkSystemMemoryBlockServer@@UAAXPAXI@Z",
+      "symbol": "?criticalFree@hkSystemMemoryBlockServer@@UAAXPAXI@Z",
+      "rva": "0x83ec6c98",
+      "size_bytes": 80,
+      "tu_file": "src/havok/hkbase/hkSystemMemoryBlockServer.cpp"
+    },
+    {
+      "name": "?isSingleBlockServer@hkSystemMemoryBlockServer@@UAA?AVhkBool@@XZ",
+      "symbol": "?isSingleBlockServer@hkSystemMemoryBlockServer@@UAA?AVhkBool@@XZ",
+      "rva": "0x83ec6ce8",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkbase/hkSystemMemoryBlockServer.cpp"
+    },
+    {
+      "name": "?resize@hkSystemMemoryBlockServer@@UAA?AVhkBool@@PAXIIAAI@Z",
+      "symbol": "?resize@hkSystemMemoryBlockServer@@UAA?AVhkBool@@PAXIIAAI@Z",
+      "rva": "0x83ec6d20",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkbase/hkSystemMemoryBlockServer.cpp"
+    },
+    {
+      "name": "merged_83EC6D68",
+      "symbol": "merged_83EC6D68",
+      "rva": "0x83ec6d68",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkbase/hkSystemMemoryBlockServer.cpp"
+    },
+    {
+      "name": "??3hkSystemMemoryBlockServer@@SAXPAX@Z",
+      "symbol": "??3hkSystemMemoryBlockServer@@SAXPAX@Z",
+      "rva": "0x83ec6db0",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkbase/hkSystemMemoryBlockServer.cpp"
+    },
+    {
+      "name": "??0hkMemoryBlockServer@@QAA@XZ",
+      "symbol": "??0hkMemoryBlockServer@@QAA@XZ",
+      "rva": "0x83ec6db8",
+      "size_bytes": 28,
+      "tu_file": "src/havok/hkbase/hkSystemMemoryBlockServer.cpp"
+    }
+  ]
+}

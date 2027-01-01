@@ -31,10 +31,13 @@ class hkSingleton
 {
 public:
     static T & getInstance();
+    static void replaceInstance(T * instance);
     static T * s_instance;
 
 protected:
     hkSingleton();
+    hkSingleton & operator=(hkSingleton const & other);
+
 };
 
 /* ---------- prototypes */

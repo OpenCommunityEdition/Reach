@@ -1,0 +1,121 @@
+{
+  "cluster": "hkNativeFileSystem",
+  "description": "havok/hkbase/hkNativeFileSystem.cpp (15 functions, 2512 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkNativeFileSystem.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkArrayInline.h",
+    "src/havok/hkbase/hkArrayUtil.h",
+    "src/havok/hkbase/hkMemUtil.h",
+    "src/havok/hkbase/hkNativeFileSystem.h",
+    "src/havok/hkbase/hkStringBuf.h"
+  ],
+  "functions": [
+    {
+      "name": "?nativeHavokToPlatformConvertPath@hkNativeFileSystem@@SAPBDPBDAAVhkStringBuf@@@Z",
+      "symbol": "?nativeHavokToPlatformConvertPath@hkNativeFileSystem@@SAPBDPBDAAVhkStringBuf@@@Z",
+      "rva": "0x83ee06d8",
+      "size_bytes": 1016,
+      "tu_file": "src/havok/hkbase/hkNativeFileSystem.cpp"
+    },
+    {
+      "name": "?nativePlatformToHavokConvertPath@hkNativeFileSystem@@SAPBDPBDAAVhkStringBuf@@@Z",
+      "symbol": "?nativePlatformToHavokConvertPath@hkNativeFileSystem@@SAPBDPBDAAVhkStringBuf@@@Z",
+      "rva": "0x83ee0ad0",
+      "size_bytes": 140,
+      "tu_file": "src/havok/hkbase/hkNativeFileSystem.cpp"
+    },
+    {
+      "name": "??0?$hkArray@PBDUhkContainerTempAllocator@@@@QAA@XZ",
+      "symbol": "??0?$hkArray@PBDUhkContainerTempAllocator@@@@QAA@XZ",
+      "rva": "0x83ee0b60",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkbase/hkNativeFileSystem.cpp"
+    },
+    {
+      "name": "??1?$hkArray@PBDUhkContainerTempAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@PBDUhkContainerTempAllocator@@@@QAA@XZ",
+      "rva": "0x83ee0b90",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkbase/hkNativeFileSystem.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@PBD@@QAA@XZ",
+      "symbol": "??0?$hkArrayBase@PBD@@QAA@XZ",
+      "rva": "0x83ee0bc0",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkbase/hkNativeFileSystem.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@PBD@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@PBD@@QAA@XZ",
+      "rva": "0x83ee0bf0",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkbase/hkNativeFileSystem.cpp"
+    },
+    {
+      "name": "??A?$hkArrayBase@PBD@@QAAAAPBDH@Z",
+      "symbol": "??A?$hkArrayBase@PBD@@QAAAAPBDH@Z",
+      "rva": "0x83ee0d60",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkbase/hkNativeFileSystem.cpp"
+    },
+    {
+      "name": "?getSize@?$hkArrayBase@PBD@@QBAHXZ",
+      "symbol": "?getSize@?$hkArrayBase@PBD@@QBAHXZ",
+      "rva": "0x83ee0e08",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkbase/hkNativeFileSystem.cpp"
+    },
+    {
+      "name": "?removeAtAndCopy@?$hkArrayBase@PBD@@QAAXH@Z",
+      "symbol": "?removeAtAndCopy@?$hkArrayBase@PBD@@QAAXH@Z",
+      "rva": "0x83ee0e18",
+      "size_bytes": 284,
+      "tu_file": "src/havok/hkbase/hkNativeFileSystem.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@PBDUhkContainerTempAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@PBDUhkContainerTempAllocator@@@@QAAXXZ",
+      "rva": "0x83ee0f38",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkbase/hkNativeFileSystem.cpp"
+    },
+    {
+      "name": "?_clearAndDeallocate@?$hkArrayBase@PBD@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@PBD@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x83ee0f88",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkbase/hkNativeFileSystem.cpp"
+    },
+    {
+      "name": "??$destruct@PBD@hkArrayUtil@@SAXPAPBDHU?$hkTraitBool@$00@@@Z",
+      "symbol": "??$destruct@PBD@hkArrayUtil@@SAXPAPBDHU?$hkTraitBool@$00@@@Z",
+      "rva": "0x83ee1010",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkbase/hkNativeFileSystem.cpp"
+    },
+    {
+      "name": "?getCapacity@?$hkArrayBase@PBD@@QBAHXZ",
+      "symbol": "?getCapacity@?$hkArrayBase@PBD@@QBAHXZ",
+      "rva": "0x83ee1020",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkbase/hkNativeFileSystem.cpp"
+    },
+    {
+      "name": "?clear@?$hkArrayBase@PBD@@QAAXXZ",
+      "symbol": "?clear@?$hkArrayBase@PBD@@QAAXXZ",
+      "rva": "0x83ee1038",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkbase/hkNativeFileSystem.cpp"
+    },
+    {
+      "name": "??AhkStringBuf@@QBADH@Z",
+      "symbol": "??AhkStringBuf@@QBADH@Z",
+      "rva": "0x83ee1090",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkbase/hkNativeFileSystem.cpp"
+    }
+  ]
+}

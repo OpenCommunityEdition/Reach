@@ -12,6 +12,7 @@
 
 class hkClass;
 class hkStatisticsCollector;
+class hkCriticalSection;
 
 class hkBaseObject
 {
@@ -43,7 +44,25 @@ public:
     static void * operator new(unsigned int size, void * storage);
     static void operator delete(void * p);
 
+    enum LockMode
+    {
+        LOCK_MODE_NONE,
+        LOCK_MODE_AUTO,
+        LOCK_MODE_MANUAL
+    };
+
+    static void setLockMode(LockMode mode);
+    static void lockInit(LockMode mode);
+    static LockMode getLockMode();
+    static void lockAll();
+    static void unlockAll();
+    static hkCriticalSection * getLockCriticalSection();
+    static void addReferences(hkReferencedObject const * const * objects, int count, int stride);
+    static void removeReferences(hkReferencedObject const * const * objects, int count, int stride);
+
     int getReferenceCount() const;
+
+
     void addReference() const;
     void removeReference() const;
     void addReferenceLockUnchecked() const;
@@ -58,9 +77,18 @@ public:
 
 /* ---------- prototypes */
 
+void hkReferenceCountError(hkReferencedObject const * object, char const * operation);
+
 /* ---------- globals */
 
 /* ---------- public code */
+#ifndef __HAVOK_BASE_H__
+inline void * hkReferencedObject::operator new(unsigned int, void * storage)
+{
+    return storage;
+}
+#endif
+
 
 #endif // __HKREFERENCEDOBJECT_H__
 

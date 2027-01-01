@@ -27,6 +27,9 @@ public:
     }
 
     hkRefVariant();
+    hkRefVariant(hkRefVariant const & other);
+    void operator=(hkRefVariant const & other);
+
     explicit hkRefVariant(hkFinishLoadedObjectFlag flag);
     ~hkRefVariant();
     void set(void * object, hkClass const * klass);

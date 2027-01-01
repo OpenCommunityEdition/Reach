@@ -1,0 +1,58 @@
+{
+  "cluster": "hkCommandRouter",
+  "description": "havok/hkvisualize/hkCommandRouter.cpp (6 functions, 1080 bytes of .text)",
+  "tus": [
+    "src/havok/hkvisualize/hkCommandRouter.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkIArchive.h",
+    "src/havok/hkbase/hkMap.h",
+    "src/havok/hkbase/hkPointerMap.h",
+    "src/havok/hkbase/hkStringBuf.h",
+    "src/havok/hkvisualize/hkCommandRouter.h"
+  ],
+  "functions": [
+    {
+      "name": "?registerProcess@hkCommandRouter@@QAAXPAVhkProcess@@@Z",
+      "symbol": "?registerProcess@hkCommandRouter@@QAAXPAVhkProcess@@@Z",
+      "rva": "0x848271c8",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkvisualize/hkCommandRouter.cpp"
+    },
+    {
+      "name": "?unregisterProcess@hkCommandRouter@@QAAXPAVhkProcess@@@Z",
+      "symbol": "?unregisterProcess@hkCommandRouter@@QAAXPAVhkProcess@@@Z",
+      "rva": "0x84827270",
+      "size_bytes": 160,
+      "tu_file": "src/havok/hkvisualize/hkCommandRouter.cpp"
+    },
+    {
+      "name": "?consumeCommands@hkCommandRouter@@QAA?AVhkBool@@PAVhkDisplaySerializeIStream@@@Z",
+      "symbol": "?consumeCommands@hkCommandRouter@@QAA?AVhkBool@@PAVhkDisplaySerializeIStream@@@Z",
+      "rva": "0x84827310",
+      "size_bytes": 564,
+      "tu_file": "src/havok/hkvisualize/hkCommandRouter.cpp"
+    },
+    {
+      "name": "?insert@?$hkPointerMap@EPAVhkProcess@@UhkContainerHeapAllocator@@@@QAAHEPAVhkProcess@@@Z",
+      "symbol": "?insert@?$hkPointerMap@EPAVhkProcess@@UhkContainerHeapAllocator@@@@QAAHEPAVhkProcess@@@Z",
+      "rva": "0x84827548",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkvisualize/hkCommandRouter.cpp"
+    },
+    {
+      "name": "?get@?$hkPointerMap@EPAVhkProcess@@UhkContainerHeapAllocator@@@@QBA?AW4hkResult@@EPAPAVhkProcess@@@Z",
+      "symbol": "?get@?$hkPointerMap@EPAVhkProcess@@UhkContainerHeapAllocator@@@@QBA?AW4hkResult@@EPAPAVhkProcess@@@Z",
+      "rva": "0x84827580",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkvisualize/hkCommandRouter.cpp"
+    },
+    {
+      "name": "?remove@?$hkPointerMap@EPAVhkProcess@@UhkContainerHeapAllocator@@@@QAA?AW4hkResult@@E@Z",
+      "symbol": "?remove@?$hkPointerMap@EPAVhkProcess@@UhkContainerHeapAllocator@@@@QAA?AW4hkResult@@E@Z",
+      "rva": "0x848275d8",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkvisualize/hkCommandRouter.cpp"
+    }
+  ]
+}

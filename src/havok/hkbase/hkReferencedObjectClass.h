@@ -15,6 +15,7 @@
 extern hkClass const hkReferencedObjectClass;
 extern hkTypeInfo const hkReferencedObjectTypeInfo;
 extern hkClass const hkBaseObjectClass;
+extern hkTypeInfo const hkBaseObjectTypeInfo;
 
 /* ---------- prototypes */
 

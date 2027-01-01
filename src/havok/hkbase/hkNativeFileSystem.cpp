@@ -1,8 +1,15 @@
 /* ---------- headers */
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
+#include "havok/hkbase/hkArrayInline.h"
+#include "havok\hkbase\hkStringBuf.h"
+#undef HK_SOURCE_ROOT
+
 
 #include "havok\hkbase\hkNativeFileSystem.h"
 
 /* ---------- constants */
+#define __FILE_HAVOK__ ".\\System\\Io\\FileSystem\\hkNativeFileSystem.cpp"
+
 
 /* ---------- definitions */
 
@@ -11,6 +18,90 @@
 /* ---------- globals */
 
 /* ---------- public code */
+char const * hkNativeFileSystem::nativeHavokToPlatformConvertPath(char const * path, hkStringBuf & result)
+{
+    hkStringBuf components(path);
+    hkArray<char const *, hkContainerTempAllocator> tmp;
+    components.split('/', tmp);
+    int i = 0;
+    const char dot = '.';
+    while (i < tmp.getSize())
+    {
+        if (tmp[i][0] == dot)
+        {
+            if (tmp[i][1] == 0)
+            {
+                tmp.removeAtAndCopy(i);
+                --i;
+            }
+            else if (tmp[i][1] == dot)
+            {
+                {
+                    char buf[512];
+                    hkErrStream ostr(buf, sizeof(buf));
+                    ostr << "Can't open file below root directory";
+                    hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_WARNING, i <= 0, buf, __FILE_HAVOK__, 35);
+                }
+                {
+                    char buf[512];
+                    hkErrStream ostr(buf, sizeof(buf));
+                    ostr << "Invalid filename";
+                    hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_WARNING,
+                        !(tmp[i][1] == dot && tmp[i][2] == 0), buf, __FILE_HAVOK__, 36);
+                }
+                tmp.removeAtAndCopy(i);
+                --i;
+                if (i >= 0)
+                {
+                    tmp.removeAtAndCopy(i);
+                    --i;
+                }
+            }
+        }
+        ++i;
+    }
+    result.clear();
+    for (i = 0; i < tmp.getSize(); ++i)
+    {
+        result += tmp[i];
+        if (i != tmp.getSize() - 1)
+        {
+            result += "/";
+        }
+    }
+
+    {
+        char const * root = HK_NULL;
+        hkBool absolute = true;
+        root = "d:/";
+        absolute = result.startsWith(root) || result.indexOf(':') != -1;
+        if (absolute == false)
+        {
+            int start = 0;
+            while (result[start] == dot || result[start] == '/')
+            {
+                ++start;
+            }
+            result.chompStart(start);
+            result.prepend(root);
+        }
+    }
+    result.replace('/', '\\', hkStringBuf::REPLACE_ALL);
+    return result.cString();
+}
+
+char const * hkNativeFileSystem::nativePlatformToHavokConvertPath(char const * path, hkStringBuf & result)
+{
+    result = path;
+    result.replace('\\', '/', hkStringBuf::REPLACE_ALL);
+    result.replace("/./", "/", hkStringBuf::REPLACE_ALL);
+    if (result.startsWith("./"))
+    {
+        result.chompStart(2);
+    }
+    return result.cString();
+}
+
 
 /* ---------- private code */
 

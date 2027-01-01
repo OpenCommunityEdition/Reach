@@ -4,6 +4,20 @@
 
 #include "havok/hkbase/hkArrayUtil.h"
 
+template<typename T>
+inline hkArrayBase<T> & hkArrayBase<T>::copyFromArray(hkMemoryAllocator & alloc, hkArrayBase<T> const & other, hkTraitBool<false>)
+{
+    int count = m_size;
+    int copySize = other.getSize();
+    int size = copySize > count ? count : copySize;
+    _reserve(alloc, copySize);
+    hkArrayUtil::destruct(m_data + copySize, count - copySize, typename hkIsPodType<T>::type());
+    copy(m_data, other.m_data, size);
+    hkArrayUtil::constructWithArray(m_data + size, copySize - size, other.m_data + size, typename hkIsPodType<T>::type());
+    m_size = copySize;
+    return *this;
+}
+
 #include "havok/hkbase/hkMemUtil.h"
 
 template<typename T>
@@ -58,6 +72,16 @@ inline T const & hkArrayBase<T>::operator[](int i) const
 #line 21
     HK_ASSERT(0x264718f3, i >= 0 && i < m_size);
     return m_data[i];
+}
+
+template<typename T>
+inline void hkArrayBase<T>::removeAtAndCopy(int index)
+{
+#line 232
+    HK_ASSERT(0x453a6437, index >= 0 && index < m_size);
+    hkArrayUtil::destruct(&m_data[index], 1, typename hkIsPodType<T>::type());
+    --m_size;
+    hkMemUtil::memCpy<sizeof(T)>(&m_data[index], &m_data[index] + 1, (m_size - index) * sizeof(T));
 }
 
 #pragma pop_macro("__FILE_HAVOK__")

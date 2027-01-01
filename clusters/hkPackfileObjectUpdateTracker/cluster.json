@@ -1,0 +1,121 @@
+{
+  "cluster": "hkPackfileObjectUpdateTracker",
+  "description": "havok/hkserialize/hkPackfileObjectUpdateTracker.cpp (15 functions, 3360 bytes of .text)",
+  "tus": [
+    "src/havok/hkserialize/hkPackfileObjectUpdateTracker.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkClass.h",
+    "src/havok/hkbase/hkMap.h",
+    "src/havok/hkbase/hkOStream.h",
+    "src/havok/hkserialize/hkPackfileData.h",
+    "src/havok/hkserialize/hkPackfileObjectUpdateTracker.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkPackfileObjectUpdateTracker@@QAA@PAVhkPackfileData@@@Z",
+      "symbol": "??0hkPackfileObjectUpdateTracker@@QAA@PAVhkPackfileData@@@Z",
+      "rva": "0x8475b1c0",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkserialize/hkPackfileObjectUpdateTracker.cpp"
+    },
+    {
+      "name": "??1hkPackfileObjectUpdateTracker@@UAA@XZ",
+      "symbol": "??1hkPackfileObjectUpdateTracker@@UAA@XZ",
+      "rva": "0x8475b240",
+      "size_bytes": 92,
+      "tu_file": "src/havok/hkserialize/hkPackfileObjectUpdateTracker.cpp"
+    },
+    {
+      "name": "?setTopLevelObject@hkPackfileObjectUpdateTracker@@QAAXPAXPBD@Z",
+      "symbol": "?setTopLevelObject@hkPackfileObjectUpdateTracker@@QAAXPAXPBD@Z",
+      "rva": "0x8475b2a0",
+      "size_bytes": 380,
+      "tu_file": "src/havok/hkserialize/hkPackfileObjectUpdateTracker.cpp"
+    },
+    {
+      "name": "?getTopLevelClassName@hkPackfileObjectUpdateTracker@@QAAPBDXZ",
+      "symbol": "?getTopLevelClassName@hkPackfileObjectUpdateTracker@@QAAPBDXZ",
+      "rva": "0x8475b420",
+      "size_bytes": 148,
+      "tu_file": "src/havok/hkserialize/hkPackfileObjectUpdateTracker.cpp"
+    },
+    {
+      "name": "?addAllocation@hkPackfileObjectUpdateTracker@@UAAXPAX@Z",
+      "symbol": "?addAllocation@hkPackfileObjectUpdateTracker@@UAAXPAX@Z",
+      "rva": "0x8475b4b8",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkserialize/hkPackfileObjectUpdateTracker.cpp"
+    },
+    {
+      "name": "?addChunk@hkPackfileObjectUpdateTracker@@UAAXPAXHW4HK_MEMORY_CLASS@@@Z",
+      "symbol": "?addChunk@hkPackfileObjectUpdateTracker@@UAAXPAXHW4HK_MEMORY_CLASS@@@Z",
+      "rva": "0x8475b4f0",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkserialize/hkPackfileObjectUpdateTracker.cpp"
+    },
+    {
+      "name": "?objectPointedBy@hkPackfileObjectUpdateTracker@@UAAXPAX0@Z",
+      "symbol": "?objectPointedBy@hkPackfileObjectUpdateTracker@@UAAXPAX0@Z",
+      "rva": "0x8475b538",
+      "size_bytes": 288,
+      "tu_file": "src/havok/hkserialize/hkPackfileObjectUpdateTracker.cpp"
+    },
+    {
+      "name": "?replaceObject@hkPackfileObjectUpdateTracker@@UAAXPAX0PBVhkClass@@@Z",
+      "symbol": "?replaceObject@hkPackfileObjectUpdateTracker@@UAAXPAX0PBVhkClass@@@Z",
+      "rva": "0x8475b658",
+      "size_bytes": 1092,
+      "tu_file": "src/havok/hkserialize/hkPackfileObjectUpdateTracker.cpp"
+    },
+    {
+      "name": "?addFinish@hkPackfileObjectUpdateTracker@@UAAXPAXPBD@Z",
+      "symbol": "?addFinish@hkPackfileObjectUpdateTracker@@UAAXPAXPBD@Z",
+      "rva": "0x8475baa0",
+      "size_bytes": 200,
+      "tu_file": "src/havok/hkserialize/hkPackfileObjectUpdateTracker.cpp"
+    },
+    {
+      "name": "?removeFinish@hkPackfileObjectUpdateTracker@@UAAXPAX@Z",
+      "symbol": "?removeFinish@hkPackfileObjectUpdateTracker@@UAAXPAX@Z",
+      "rva": "0x8475bb68",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkserialize/hkPackfileObjectUpdateTracker.cpp"
+    },
+    {
+      "name": "merged_8475BBA0",
+      "symbol": "merged_8475BBA0",
+      "rva": "0x8475bba0",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkserialize/hkPackfileObjectUpdateTracker.cpp"
+    },
+    {
+      "name": "?hasKey@?$hkPointerMap@PAXPBDUhkContainerHeapAllocator@@@@QBA?AVhkBool@@PAX@Z",
+      "symbol": "?hasKey@?$hkPointerMap@PAXPBDUhkContainerHeapAllocator@@@@QBA?AVhkBool@@PAX@Z",
+      "rva": "0x8475bbe8",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkserialize/hkPackfileObjectUpdateTracker.cpp"
+    },
+    {
+      "name": "?remove@?$hkPointerMap@PAXPBDUhkContainerHeapAllocator@@@@QAA?AW4hkResult@@PAX@Z",
+      "symbol": "?remove@?$hkPointerMap@PAXPBDUhkContainerHeapAllocator@@@@QAA?AW4hkResult@@PAX@Z",
+      "rva": "0x8475bc28",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkserialize/hkPackfileObjectUpdateTracker.cpp"
+    },
+    {
+      "name": "?removeKey@?$hkSerializeMultiMap@PAXPAX@@QAAXPAX@Z",
+      "symbol": "?removeKey@?$hkSerializeMultiMap@PAXPAX@@QAAXPAX@Z",
+      "rva": "0x8475bc58",
+      "size_bytes": 316,
+      "tu_file": "src/havok/hkserialize/hkPackfileObjectUpdateTracker.cpp"
+    },
+    {
+      "name": "?changeKey@?$hkSerializeMultiMap@PAXPAX@@QAAXPAX0@Z",
+      "symbol": "?changeKey@?$hkSerializeMultiMap@PAXPAX@@QAAXPAX0@Z",
+      "rva": "0x8475bd98",
+      "size_bytes": 368,
+      "tu_file": "src/havok/hkserialize/hkPackfileObjectUpdateTracker.cpp"
+    }
+  ]
+}

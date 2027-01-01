@@ -1,16 +1,93 @@
 /* ---------- headers */
+#include "havok/hkbase/hkPadSpuInline.h"
+
+#include "havok\hkbase\hkMemoryRouter.h"
+
 
 #include "havok\hkbase\hkMonitorStream.h"
 
 /* ---------- constants */
 
 /* ---------- definitions */
+template<typename T>
+inline void hkPadSpu<T>::operator=(T value)
+{
+    m_value = value;
+}
+
 
 /* ---------- prototypes */
 
 /* ---------- globals */
+__declspec(thread) hkMonitorStream * hkMonitorStream__m_instance;
+
 
 /* ---------- public code */
+void hkMonitorStream::init()
+{
+    hkMonitorStream * stream = hkMemDebugBlockAlloc<hkMonitorStream>(1);
+    new (stream) hkMonitorStream;
+    hkMonitorStream__m_instance = stream;
+    stream->m_isHeapAllocated = false;
+    stream->m_start = HK_NULL;
+    stream->m_capacity = HK_NULL;
+    stream->m_end = HK_NULL;
+    stream->m_capacityMinusReserve = HK_NULL;
+}
+
+void hkMonitorStream::quit()
+{
+    hkMonitorStream * stream = hkMonitorStream__m_instance;
+    if (getStart() && isBufferAllocatedOnTheHeap())
+    {
+        hkMemDebugBufFree(getStart(), getCapacity() - getStart());
+    }
+    hkMemDebugBlockFree(stream, 1);
+    hkMonitorStream__m_instance = HK_NULL;
+}
+
+void hkMonitorStream::resize(int size)
+{
+    if (size == getCapacity() - getStart())
+    {
+        return;
+    }
+    if (size > 0)
+    {
+        if (getStart() && isBufferAllocatedOnTheHeap())
+        {
+            hkMemDebugBufFree(getStart(), getCapacity() - getStart());
+        }
+        m_isHeapAllocated = true;
+        m_start = hkMemDebugBufAlloc<char>(size);
+        m_end = m_start;
+        m_capacity = m_start + size;
+        m_capacityMinusReserve = m_capacity - MONITOR_COMMAND_RESERVE;
+    }
+    else
+    {
+        quit();
+    }
+}
+
+void hkMonitorStream::setStaticBuffer(char * buffer, int size)
+{
+    if (isBufferAllocatedOnTheHeap())
+    {
+        resize(0);
+    }
+    m_isHeapAllocated = false;
+    m_start = buffer;
+    m_end = buffer;
+    m_capacity = m_start + size;
+    m_capacityMinusReserve = m_capacity - MONITOR_COMMAND_RESERVE;
+}
+
+void hkMonitorStream::reset()
+{
+    m_end = m_start;
+}
+
 
 /* ---------- private code */
 

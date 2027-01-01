@@ -1,0 +1,204 @@
+{
+  "cluster": "hkxMaterial",
+  "description": "havok/hkSceneData/hkxMaterial.cpp (27 functions, 3116 bytes of .text)",
+  "tus": [
+    "src/havok/hkSceneData/hkxMaterial.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkAlgorithm.h",
+    "src/havok/hkbase/hkBaseTypes.h",
+    "src/havok/hkbase/hkRefVariant.h",
+    "src/havok/hkSceneData/hkxMaterial.h"
+  ],
+  "functions": [
+    {
+      "name": "??1hkxMaterial@@UAA@XZ",
+      "symbol": "??1hkxMaterial@@UAA@XZ",
+      "rva": "0x8484f668",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkSceneData/hkxMaterial.cpp"
+    },
+    {
+      "name": "?sortTextureStageOrder@hkxMaterial@@QAAXXZ",
+      "symbol": "?sortTextureStageOrder@hkxMaterial@@QAAXXZ",
+      "rva": "0x8484f6d0",
+      "size_bytes": 92,
+      "tu_file": "src/havok/hkSceneData/hkxMaterial.cpp"
+    },
+    {
+      "name": "?getSize@?$hkArrayBase@UTextureStage@hkxMaterial@@@@QBAHXZ",
+      "symbol": "?getSize@?$hkArrayBase@UTextureStage@hkxMaterial@@@@QBAHXZ",
+      "rva": "0x8484f730",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkSceneData/hkxMaterial.cpp"
+    },
+    {
+      "name": "?begin@?$hkArrayBase@UTextureStage@hkxMaterial@@@@QAAPAUTextureStage@hkxMaterial@@XZ",
+      "symbol": "?begin@?$hkArrayBase@UTextureStage@hkxMaterial@@@@QAAPAUTextureStage@hkxMaterial@@XZ",
+      "rva": "0x8484f740",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkSceneData/hkxMaterial.cpp"
+    },
+    {
+      "name": "??1?$hkArray@UTextureStage@hkxMaterial@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@UTextureStage@hkxMaterial@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x8484f750",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkSceneData/hkxMaterial.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@UTextureStage@hkxMaterial@@@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@UTextureStage@hkxMaterial@@@@QAA@XZ",
+      "rva": "0x8484f780",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkSceneData/hkxMaterial.cpp"
+    },
+    {
+      "name": "??1?$hkArray@V?$hkRefPtr@VhkxMaterial@@@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@V?$hkRefPtr@VhkxMaterial@@@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x8484f8f0",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkSceneData/hkxMaterial.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@V?$hkRefPtr@VhkxMaterial@@@@@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@V?$hkRefPtr@VhkxMaterial@@@@@@QAA@XZ",
+      "rva": "0x8484f920",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkSceneData/hkxMaterial.cpp"
+    },
+    {
+      "name": "??$heapSort@UTextureStage@hkxMaterial@@V_texStageLessFn@@@hkAlgorithm@@YAXPAUTextureStage@hkxMaterial@@HV_texStageLessFn@@@Z",
+      "symbol": "??$heapSort@UTextureStage@hkxMaterial@@V_texStageLessFn@@@hkAlgorithm@@YAXPAUTextureStage@hkxMaterial@@HV_texStageLessFn@@@Z",
+      "rva": "0x8484fa90",
+      "size_bytes": 240,
+      "tu_file": "src/havok/hkSceneData/hkxMaterial.cpp"
+    },
+    {
+      "name": "??0TextureStage@hkxMaterial@@QAA@ABU01@@Z",
+      "symbol": "??0TextureStage@hkxMaterial@@QAA@ABU01@@Z",
+      "rva": "0x8484fb80",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkSceneData/hkxMaterial.cpp"
+    },
+    {
+      "name": "??4TextureStage@hkxMaterial@@QAAAAU01@ABU01@@Z",
+      "symbol": "??4TextureStage@hkxMaterial@@QAAAAU01@ABU01@@Z",
+      "rva": "0x8484fbd8",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkSceneData/hkxMaterial.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@UTextureStage@hkxMaterial@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@UTextureStage@hkxMaterial@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x8484fc30",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkSceneData/hkxMaterial.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@V?$hkRefPtr@VhkxMaterial@@@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@V?$hkRefPtr@VhkxMaterial@@@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x8484fc80",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkSceneData/hkxMaterial.cpp"
+    },
+    {
+      "name": "?_clearAndDeallocate@?$hkArrayBase@UTextureStage@hkxMaterial@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@UTextureStage@hkxMaterial@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x8484fcd0",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkSceneData/hkxMaterial.cpp"
+    },
+    {
+      "name": "?_clearAndDeallocate@?$hkArrayBase@V?$hkRefPtr@VhkxMaterial@@@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@V?$hkRefPtr@VhkxMaterial@@@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x8484fd58",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkSceneData/hkxMaterial.cpp"
+    },
+    {
+      "name": "??$downHeap@UTextureStage@hkxMaterial@@V_texStageLessFn@@@hkAlgorithm@@YAXPAUTextureStage@hkxMaterial@@HHV_texStageLessFn@@@Z",
+      "symbol": "??$downHeap@UTextureStage@hkxMaterial@@V_texStageLessFn@@@hkAlgorithm@@YAXPAUTextureStage@hkxMaterial@@HHV_texStageLessFn@@@Z",
+      "rva": "0x8484fde0",
+      "size_bytes": 352,
+      "tu_file": "src/havok/hkSceneData/hkxMaterial.cpp"
+    },
+    {
+      "name": "??R_texStageLessFn@@QAA?AVhkBool@@ABUTextureStage@hkxMaterial@@0@Z",
+      "symbol": "??R_texStageLessFn@@QAA?AVhkBool@@ABUTextureStage@hkxMaterial@@0@Z",
+      "rva": "0x8484ff40",
+      "size_bytes": 196,
+      "tu_file": "src/havok/hkSceneData/hkxMaterial.cpp"
+    },
+    {
+      "name": "??B?$hkEnum@W4TextureType@hkxMaterial@@H@@QBA?AW4TextureType@hkxMaterial@@XZ",
+      "symbol": "??B?$hkEnum@W4TextureType@hkxMaterial@@H@@QBA?AW4TextureType@hkxMaterial@@XZ",
+      "rva": "0x84850008",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkSceneData/hkxMaterial.cpp"
+    },
+    {
+      "name": "??8?$hkEnum@W4TextureType@hkxMaterial@@H@@QBA?AVhkBool@@W4TextureType@hkxMaterial@@@Z",
+      "symbol": "??8?$hkEnum@W4TextureType@hkxMaterial@@H@@QBA?AVhkBool@@W4TextureType@hkxMaterial@@@Z",
+      "rva": "0x84850018",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkSceneData/hkxMaterial.cpp"
+    },
+    {
+      "name": "?getCapacity@?$hkArrayBase@UTextureStage@hkxMaterial@@@@QBAHXZ",
+      "symbol": "?getCapacity@?$hkArrayBase@UTextureStage@hkxMaterial@@@@QBAHXZ",
+      "rva": "0x84850068",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkSceneData/hkxMaterial.cpp"
+    },
+    {
+      "name": "?clear@?$hkArrayBase@UTextureStage@hkxMaterial@@@@QAAXXZ",
+      "symbol": "?clear@?$hkArrayBase@UTextureStage@hkxMaterial@@@@QAAXXZ",
+      "rva": "0x84850080",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkSceneData/hkxMaterial.cpp"
+    },
+    {
+      "name": "?getCapacity@?$hkArrayBase@V?$hkRefPtr@VhkxMaterial@@@@@@QBAHXZ",
+      "symbol": "?getCapacity@?$hkArrayBase@V?$hkRefPtr@VhkxMaterial@@@@@@QBAHXZ",
+      "rva": "0x848500d8",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkSceneData/hkxMaterial.cpp"
+    },
+    {
+      "name": "?clear@?$hkArrayBase@V?$hkRefPtr@VhkxMaterial@@@@@@QAAXXZ",
+      "symbol": "?clear@?$hkArrayBase@V?$hkRefPtr@VhkxMaterial@@@@@@QAAXXZ",
+      "rva": "0x848500f0",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkSceneData/hkxMaterial.cpp"
+    },
+    {
+      "name": "??$destruct@UTextureStage@hkxMaterial@@@hkArrayUtil@@SAXPAUTextureStage@hkxMaterial@@HU?$hkTraitBool@$0A@@@@Z",
+      "symbol": "??$destruct@UTextureStage@hkxMaterial@@@hkArrayUtil@@SAXPAUTextureStage@hkxMaterial@@HU?$hkTraitBool@$0A@@@@Z",
+      "rva": "0x84850148",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkSceneData/hkxMaterial.cpp"
+    },
+    {
+      "name": "??$destruct@V?$hkRefPtr@VhkxMaterial@@@@@hkArrayUtil@@SAXPAV?$hkRefPtr@VhkxMaterial@@@@HU?$hkTraitBool@$0A@@@@Z",
+      "symbol": "??$destruct@V?$hkRefPtr@VhkxMaterial@@@@@hkArrayUtil@@SAXPAV?$hkRefPtr@VhkxMaterial@@@@HU?$hkTraitBool@$0A@@@@Z",
+      "rva": "0x848501b8",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkSceneData/hkxMaterial.cpp"
+    },
+    {
+      "name": "??_G?$hkRefPtr@VhkxMaterial@@@@QAAPAXI@Z",
+      "symbol": "??_G?$hkRefPtr@VhkxMaterial@@@@QAAPAXI@Z",
+      "rva": "0x84850228",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkSceneData/hkxMaterial.cpp"
+    },
+    {
+      "name": "??3?$hkRefPtr@VhkxMaterial@@@@SAXPAX@Z",
+      "symbol": "??3?$hkRefPtr@VhkxMaterial@@@@SAXPAX@Z",
+      "rva": "0x84850270",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkSceneData/hkxMaterial.cpp"
+    }
+  ]
+}

@@ -8,6 +8,10 @@
 
 /* ---------- definitions */
 
+#ifndef __HAVOK_BASE_H__
+class hkBool;
+#endif
+
 class hkClass;
 class hkClassEnum;
 class hkClassMember;
@@ -51,6 +55,7 @@ public:
     static hkClass const & staticClass();
     static hkInternalClassMember const Members[];
     char const * getName() const;
+    hkBool isSuperClass(hkClass const & cls) const;
     int getObjectSize() const;
 
     hkClass(char const * name, hkClass const * parent, int size, hkClass const ** interfaces,
@@ -76,8 +81,11 @@ private:
 class hkTypeInfo
 {
 public:
+    void const * getVtable() const;
+
     typedef void (*FinishFunction)(void *, int);
     typedef void (*CleanupFunction)(void *);
+    CleanupFunction getCleanupFunction() const;
 
     hkTypeInfo(char const * name, FinishFunction finish, CleanupFunction cleanup, void const * vtable);
 

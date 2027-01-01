@@ -1,6 +1,10 @@
 /* ---------- headers */
 
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
 #include "havok\hkbase\hkTraceStreamClass.h"
+
+#undef HK_SOURCE_ROOT
+#include <stddef.h>
 
 /* ---------- constants */
 
@@ -11,6 +15,73 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+static hkInternalClassMember const hkTraceStreamTitleClass_Members[] =
+{
+    { "value", 0, 0, 2, 0, 32, 0, offsetof(hkTraceStream::Title, m_value), 0 },
+};
+
+hkClass const hkTraceStreamTitleClass(
+    "hkTraceStreamTitle", 0, sizeof(hkTraceStream::Title), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkTraceStreamTitleClass_Members), 1,
+    0, 0, 1, 0);
+
+hkClass const & hkTraceStream::Title::staticClass()
+{
+    return hkTraceStreamTitleClass;
+}
+
+void cleanupLoadedObjecthkTraceStreamTitle(void * object)
+{
+    static_cast<hkTraceStream::Title *>(object)->~Title();
+}
+
+hkTypeInfo const hkTraceStreamTitleTypeInfo(
+    "hkTraceStreamTitle", 0, cleanupLoadedObjecthkTraceStreamTitle, 0);
+
+static hkInternalClassMember const hkTraceStreamClass_Members[] =
+{
+    { "stream", &hkOstreamClass, 0, 20, 25, 0, 0, offsetof(hkTraceStream, m_stream), 0 },
+    { "counter", 0, 0, 7, 0, 0, 0, offsetof(hkTraceStream, m_counter), 0 },
+    { "titles", &hkTraceStreamTitleClass, 0, 22, 25, 0, 0, offsetof(hkTraceStream, m_titles), 0 },
+};
+
+hkClass const hkTraceStreamClass(
+    "hkTraceStream", &hkReferencedObjectClass, sizeof(hkTraceStream), 0, 1, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkTraceStreamClass_Members), 3,
+    0, 0, 1, 0);
+
+hkClass const & hkTraceStream::staticClass()
+{
+    return hkTraceStreamClass;
+}
+
+void finishLoadedObjecthkTraceStream(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkTraceStream(flag);
+}
+
+void cleanupLoadedObjecthkTraceStream(void * object)
+{
+    static_cast<hkTraceStream *>(object)->~hkTraceStream();
+}
+
+void const * getVtablehkTraceStream()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkTraceStream)];
+    } storage;
+    new (storage.bytes) hkTraceStream(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkTraceStreamTypeInfo(
+    "hkTraceStream", finishLoadedObjecthkTraceStream, cleanupLoadedObjecthkTraceStream, getVtablehkTraceStream());
 
 /* ---------- private code */
 

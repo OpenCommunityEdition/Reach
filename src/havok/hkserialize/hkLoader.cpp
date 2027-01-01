@@ -1,6 +1,13 @@
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
 /* ---------- headers */
 
 #include "havok\hkserialize\hkLoader.h"
+
+#include "havok/hkserialize/hkBuiltinTypeRegistry.h"
+#include "havok/hkserialize/hkPackfileData.h"
+#include "havok/hkserialize/hkSerializeUtil.h"
+#include "havok/hkbase/hkIStream.h"
+#include "havok/hkbase/hkStatisticsCollector.h"
 
 /* ---------- constants */
 
@@ -11,6 +18,105 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+hkLoader::~hkLoader()
+{
+    // Run destructors while the other packfiles are still available.
+    for (int i = 0; i < m_loadedData.getSize(); ++i)
+    {
+        if (m_loadedData[i]->getReferenceCount() == 1)
+        {
+            m_loadedData[i]->callDestructors();
+        }
+    }
+    for (int i = 0; i < m_loadedData.getSize(); ++i)
+    {
+        m_loadedData[i]->removeReference();
+    }
+    m_loadedData.setSize(0);
+}
+
+hkRootLevelContainer * hkLoader::load(char const * filename)
+{
+    return load(filename, hkSingleton<hkBuiltinTypeRegistry>::getInstance().getLoadedObjectRegistry());
+}
+
+hkRootLevelContainer * hkLoader::load(hkStreamReader * reader)
+{
+    return load(reader, hkSingleton<hkBuiltinTypeRegistry>::getInstance().getLoadedObjectRegistry());
+}
+
+hkRootLevelContainer * hkLoader::load(char const * filename, hkTypeInfoRegistry * registry)
+{
+    return static_cast<hkRootLevelContainer *>(load(filename, hkRootLevelContainerClass, registry));
+}
+
+hkRootLevelContainer * hkLoader::load(hkStreamReader * reader, hkTypeInfoRegistry * registry)
+{
+    return static_cast<hkRootLevelContainer *>(load(reader, hkRootLevelContainerClass, registry));
+}
+
+void * hkLoader::load(char const * filename, hkClass const & expectedClass)
+{
+    return load(filename, expectedClass, hkSingleton<hkBuiltinTypeRegistry>::getInstance().getLoadedObjectRegistry());
+}
+
+void * hkLoader::load(hkStreamReader * reader, hkClass const & expectedClass)
+{
+    return load(reader, expectedClass, hkSingleton<hkBuiltinTypeRegistry>::getInstance().getLoadedObjectRegistry());
+}
+
+void * hkLoader::load(char const * filename, hkClass const & expectedClass, hkTypeInfoRegistry * registry)
+{
+    hkIstream stream(filename);
+    if (stream.isOk())
+    {
+        return load(stream.getStreamReader(), expectedClass, registry);
+    }
+    {
+        char buf[512];
+        hkErrStream ostr(buf, sizeof(buf));
+        ostr << "Unable to open file " << filename;
+        hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_WARNING, 0x5e543234, buf, ".\\Util\\hkLoader.cpp", 85);
+    }
+    return HK_NULL;
+}
+
+void * hkLoader::load(hkStreamReader * reader, hkClass const & expectedClass, hkTypeInfoRegistry * registry)
+{
+    hkResource * resource;
+    {
+        hkSerializeUtil::ErrorDetails details;
+        resource = hkSerializeUtil::loadWithDetails(reader, details,
+            hkSingleton<hkBuiltinTypeRegistry>::getInstance().getClassNameRegistry());
+        if (!resource)
+        {
+            {
+                char buf[512];
+                hkErrStream ostr(buf, sizeof(buf));
+                ostr << details.m_defaultMessage.cString();
+                hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_WARNING, 0x3bf82a57, buf, ".\\Util\\hkLoader.cpp", 96);
+            }
+            return HK_NULL;
+        }
+
+        void * contents = resource->getContentsPointer(expectedClass.getName(), registry);
+        if (contents)
+        {
+            m_loadedData.pushBack(static_cast<hkPackfileData *>(resource));
+        }
+        return contents;
+    }
+}
+
+void hkLoader::calcContentStatistics(hkStatisticsCollector * collector, hkClass const *) const
+{
+    collector->addArray("loadedDataArr", m_loadedData);
+    for (int i = 0; i < m_loadedData.getSize(); ++i)
+    {
+        collector->addChunk(hkStatisticsCollector::MEMORY_NORMAL, "loadedData", m_loadedData[i], sizeof(hkPackfileData), 0);
+    }
+}
 
 /* ---------- private code */
 

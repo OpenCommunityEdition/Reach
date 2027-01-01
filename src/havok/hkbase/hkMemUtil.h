@@ -18,6 +18,8 @@ template<> struct hkMemCopyWord<8> { typedef unsigned __int64 Type; };
 
 namespace hkMemUtil
 {
+    template<unsigned N> void memCpy(void * dst, void const * src, int nbytes);
+
     template<int Size, int Alignment> void memCpyOneAligned(void * dst, void const * src);
     void memCpy(void * dst, void const * src, int nbytes);
     void memSet(void * dst, int value, int nbytes);

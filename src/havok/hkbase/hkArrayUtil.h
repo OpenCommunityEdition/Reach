@@ -55,6 +55,15 @@ void * operator new(unsigned int size, hkPlacementNewArg * address);
 struct hkArrayUtil
 {
     template<typename T>
+    static inline void constructWithArray(T * p, int count, T const * src, hkTraitBool<false>)
+    {
+        for (int i = 0; i < count; ++i)
+        {
+            ::new (reinterpret_cast<hkPlacementNewArg *>(p + i)) T(src[i]);
+        }
+    }
+
+    template<typename T>
     static inline void constructWithCopy(T * p, int numElem, T const & value, hkTraitBool<true>)
     {
         for (int i = 0; i < numElem; ++i)
@@ -211,6 +220,8 @@ public:
 
     int indexOf(T const & value, int start = 0, int end = -1) const;
     void removeAt(int index);
+    void removeAtAndCopy(int index);
+
 
     inline int getSize() const
     {

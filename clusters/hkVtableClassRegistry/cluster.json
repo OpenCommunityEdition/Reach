@@ -1,0 +1,49 @@
+{
+  "cluster": "hkVtableClassRegistry",
+  "description": "havok/hkbase/hkVtableClassRegistry.cpp (5 functions, 548 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkVtableClassRegistry.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkClass.h",
+    "src/havok/hkbase/hkMap.h",
+    "src/havok/hkbase/hkVtableClassRegistry.h"
+  ],
+  "functions": [
+    {
+      "name": "?registerList@hkVtableClassRegistry@@QAAXPBQBVhkTypeInfo@@PBQBVhkClass@@@Z",
+      "symbol": "?registerList@hkVtableClassRegistry@@QAAXPBQBVhkTypeInfo@@PBQBVhkClass@@@Z",
+      "rva": "0x84c96078",
+      "size_bytes": 180,
+      "tu_file": "src/havok/hkbase/hkVtableClassRegistry.cpp"
+    },
+    {
+      "name": "?merge@hkVtableClassRegistry@@QAAXABV1@@Z",
+      "symbol": "?merge@hkVtableClassRegistry@@QAAXABV1@@Z",
+      "rva": "0x84c96130",
+      "size_bytes": 176,
+      "tu_file": "src/havok/hkbase/hkVtableClassRegistry.cpp"
+    },
+    {
+      "name": "?hkVtableClassRegistrycreate@@YAPAVhkReferencedObject@@XZ",
+      "symbol": "?hkVtableClassRegistrycreate@@YAPAVhkReferencedObject@@XZ",
+      "rva": "0x84c961e0",
+      "size_bytes": 80,
+      "tu_file": "src/havok/hkbase/hkVtableClassRegistry.cpp"
+    },
+    {
+      "name": "?getKey@?$hkPointerMap@PBXPBVhkClass@@UhkContainerHeapAllocator@@@@QBAPBXPAVDummy@@@Z",
+      "symbol": "?getKey@?$hkPointerMap@PBXPBVhkClass@@UhkContainerHeapAllocator@@@@QBAPBXPAVDummy@@@Z",
+      "rva": "0x84c96230",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkbase/hkVtableClassRegistry.cpp"
+    },
+    {
+      "name": "??__EhkSingletonRegisterhkVtableClassRegistry@@YAXXZ",
+      "symbol": "??__EhkSingletonRegisterhkVtableClassRegistry@@YAXXZ",
+      "rva": "0x85116ba0",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkbase/hkVtableClassRegistry.cpp"
+    }
+  ]
+}

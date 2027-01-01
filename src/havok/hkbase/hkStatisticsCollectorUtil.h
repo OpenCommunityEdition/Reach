@@ -4,9 +4,18 @@
 
 /* ---------- headers */
 
+#include "havok/hkbase/hkReferencedObject.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
+
+class hkStatisticsCollectorUtil
+{
+public:
+    static hkBool hasContents(hkClass const & cls);
+    static void addClassContentsAll(void const * object, hkClass const & cls, hkStatisticsCollector * collector);
+};
 
 /* ---------- prototypes */
 

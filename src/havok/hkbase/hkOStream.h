@@ -27,12 +27,16 @@ public:
     static hkInternalClassMember const Members[];
 
     virtual ~hkOstream();
+    int write(char const * buffer, int length);
+
     virtual hkClass const * getClassType() const;
     virtual void calcContentStatistics(hkStatisticsCollector * collector, hkClass const * cls) const;
 
     void printf(char const * format, ...);
     hkOstream & operator<<(char const * s);
     hkOstream & operator<<(int value);
+    hkOstream & operator<<(void const * p);
+
 
 protected:
     hkStreamWriter * m_writer;

@@ -1,0 +1,119 @@
+{
+  "cluster": "hkMonitorStream",
+  "description": "havok/hkbase/hkMonitorStream.cpp (15 functions, 1484 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkMonitorStream.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkBaseTypes.h",
+    "src/havok/hkbase/hkMemoryRouter.h",
+    "src/havok/hkbase/hkMonitorStream.h"
+  ],
+  "functions": [
+    {
+      "name": "?init@hkMonitorStream@@SAXXZ",
+      "symbol": "?init@hkMonitorStream@@SAXXZ",
+      "rva": "0x83ebdd60",
+      "size_bytes": 184,
+      "tu_file": "src/havok/hkbase/hkMonitorStream.cpp"
+    },
+    {
+      "name": "?quit@hkMonitorStream@@QAAXXZ",
+      "symbol": "?quit@hkMonitorStream@@QAAXXZ",
+      "rva": "0x83ebde18",
+      "size_bytes": 168,
+      "tu_file": "src/havok/hkbase/hkMonitorStream.cpp"
+    },
+    {
+      "name": "?resize@hkMonitorStream@@QAAXH@Z",
+      "symbol": "?resize@hkMonitorStream@@QAAXH@Z",
+      "rva": "0x83ebdec0",
+      "size_bytes": 300,
+      "tu_file": "src/havok/hkbase/hkMonitorStream.cpp"
+    },
+    {
+      "name": "?setStaticBuffer@hkMonitorStream@@QAAXPADH@Z",
+      "symbol": "?setStaticBuffer@hkMonitorStream@@QAAXPADH@Z",
+      "rva": "0x83ebdff0",
+      "size_bytes": 180,
+      "tu_file": "src/havok/hkbase/hkMonitorStream.cpp"
+    },
+    {
+      "name": "?reset@hkMonitorStream@@QAAXXZ",
+      "symbol": "?reset@hkMonitorStream@@QAAXXZ",
+      "rva": "0x83ebe0a8",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkbase/hkMonitorStream.cpp"
+    },
+    {
+      "name": "??2hkMonitorStream@@SAPAXIPAX@Z",
+      "symbol": "??2hkMonitorStream@@SAPAXIPAX@Z",
+      "rva": "0x83ebe0c0",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkbase/hkMonitorStream.cpp"
+    },
+    {
+      "name": "?getStart@hkMonitorStream@@QAAPADXZ",
+      "symbol": "?getStart@hkMonitorStream@@QAAPADXZ",
+      "rva": "0x83ebe140",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkbase/hkMonitorStream.cpp"
+    },
+    {
+      "name": "?getCapacity@hkMonitorStream@@QAAPADXZ",
+      "symbol": "?getCapacity@hkMonitorStream@@QAAPADXZ",
+      "rva": "0x83ebe168",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkbase/hkMonitorStream.cpp"
+    },
+    {
+      "name": "?isBufferAllocatedOnTheHeap@hkMonitorStream@@QAA?AVhkBool@@XZ",
+      "symbol": "?isBufferAllocatedOnTheHeap@hkMonitorStream@@QAA?AVhkBool@@XZ",
+      "rva": "0x83ebe198",
+      "size_bytes": 32,
+      "tu_file": "src/havok/hkbase/hkMonitorStream.cpp"
+    },
+    {
+      "name": "??4?$hkPadSpu@PAD@@QAAXPAD@Z",
+      "symbol": "??4?$hkPadSpu@PAD@@QAAXPAD@Z",
+      "rva": "0x83ebe1b8",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkbase/hkMonitorStream.cpp"
+    },
+    {
+      "name": "??B?$hkPadSpu@PAD@@QBAPADXZ",
+      "symbol": "??B?$hkPadSpu@PAD@@QBAPADXZ",
+      "rva": "0x83ebe1d0",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkbase/hkMonitorStream.cpp"
+    },
+    {
+      "name": "??$hkMemDebugBlockAlloc@VhkMonitorStream@@@@YAPAVhkMonitorStream@@H@Z",
+      "symbol": "??$hkMemDebugBlockAlloc@VhkMonitorStream@@@@YAPAVhkMonitorStream@@H@Z",
+      "rva": "0x83ebe1f8",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkbase/hkMonitorStream.cpp"
+    },
+    {
+      "name": "??$hkMemDebugBufFree@D@@YAXPADH@Z",
+      "symbol": "??$hkMemDebugBufFree@D@@YAXPADH@Z",
+      "rva": "0x83ebe248",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkbase/hkMonitorStream.cpp"
+    },
+    {
+      "name": "??$hkMemDebugBlockFree@VhkMonitorStream@@@@YAXPAVhkMonitorStream@@H@Z",
+      "symbol": "??$hkMemDebugBlockFree@VhkMonitorStream@@@@YAXPAVhkMonitorStream@@H@Z",
+      "rva": "0x83ebe2a0",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkbase/hkMonitorStream.cpp"
+    },
+    {
+      "name": "??$hkMemDebugBufAlloc@D@@YAPADAAH@Z",
+      "symbol": "??$hkMemDebugBufAlloc@D@@YAPADAAH@Z",
+      "rva": "0x83ebe2f8",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkbase/hkMonitorStream.cpp"
+    }
+  ]
+}

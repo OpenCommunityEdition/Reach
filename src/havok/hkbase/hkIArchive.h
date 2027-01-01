@@ -13,6 +13,7 @@
 class hkIArchive : public hkReferencedObject
 {
 public:
+    unsigned char read8u();
     hkBool isOk() const;
     void readArrayGeneric(void * buffer, int elementSize, int count);
 

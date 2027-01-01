@@ -1,6 +1,18 @@
 /* ---------- headers */
+#include "havok/hkbase/hkSingletonInline.h"
+
 
 #include "havok\hkbase\hkReferencedObject.h"
+
+#include "havok/hkbase/hkError.h"
+#include "havok/hkbase/hkMemoryRouter.h"
+#include "havok/hkbase/hkReferencedObjectLock.h"
+#include "havok/hkbase/hkRadixSort.h"
+#include "havok/hkbase/hkReferencedObjectClass.h"
+#include "havok/hkbase/hkStatisticsCollectorUtil.h"
+
+#define __FILE_HAVOK__ ".\\Object\\hkReferencedObject.cpp"
+#define HK_THREAD_LOCAL_GET(variable) (variable)
 
 /* ---------- constants */
 
@@ -10,7 +22,319 @@
 
 /* ---------- globals */
 
+static unsigned int const LOCK_MAGIC = 0x23df4554;
+__declspec(thread) unsigned int hkReferencedObjectLock__s_lockedAll;
+
 /* ---------- public code */
+
+template<typename T>
+inline T & hkSingleton<T>::getInstance()
+{
+    return *s_instance;
+}
+
+template<typename T>
+inline void hkSingleton<T>::replaceInstance(T * instance)
+{
+    if (s_instance)
+    {
+        s_instance->removeReferenceLockUnchecked();
+    }
+    s_instance = instance;
+}
+
+hkMultiThreadCheck::hkMultiThreadCheck()
+    : m_threadId(UNMARKED), m_markCount(0)
+{
+}
+
+void hkMultiThreadCheck::markForWrite()
+{
+    markForWriteImpl();
+}
+
+void hkMultiThreadCheck::unmarkForWrite()
+{
+    unmarkForWriteImpl();
+}
+
+hkReferencedObjectLock::hkReferencedObjectLock()
+    : m_criticalSection(4000)
+{
+    m_lockMode = LOCK_MODE_AUTO;
+    m_multiThreadCheck.enableChecks();
+    m_lockCount = 0;
+}
+
+void * hkReferencedObjectLock::operator new(unsigned int size)
+{
+    HK_ASSERT_OBJECT_SIZE_OK_FUNC(size);
+    hkReferencedObjectLock * object = static_cast<hkReferencedObjectLock *>(hkMemoryRouter::getInstance().heap().blockAlloc(size));
+    object->m_memSizeAndFlags = static_cast<hkUint16>(size);
+    return object;
+}
+
+void hkReferencedObjectLock::operator delete(void * p)
+{
+    hkReferencedObjectLock * object = static_cast<hkReferencedObjectLock *>(p);
+    hkMemoryRouter::getInstance().heap().blockFree(p, object->m_memSizeAndFlags);
+}
+
+void hkReferencedObjectLock::lock()
+{
+    if (HK_THREAD_LOCAL_GET(hkReferencedObjectLock__s_lockedAll) == LOCK_MAGIC)
+    {
+        ++m_lockCount;
+        return;
+    }
+    m_criticalSection.enter();
+    m_lockCount = 1;
+    hkReferencedObjectLock__s_lockedAll = LOCK_MAGIC;
+    m_multiThreadCheck.markForWrite();
+}
+
+void hkReferencedObjectLock::unlock()
+{
+#line 103
+    HK_ASSERT2(0xf0342123, HK_THREAD_LOCAL_GET( hkReferencedObjectLock__s_lockedAll) == LOCK_MAGIC, "Unmatched unlock");
+    if (--m_lockCount > 0)
+    {
+        return;
+    }
+    m_multiThreadCheck.unmarkForWrite();
+    hkReferencedObjectLock__s_lockedAll = 0;
+    m_criticalSection.leave();
+}
+
+hkClass const * hkReferencedObject::getClassType() const
+{
+    return HK_NULL;
+}
+
+void hkReferencedObject::calcContentStatistics(hkStatisticsCollector * collector, hkClass const * cls) const
+{
+    if (!cls || cls == &hkReferencedObjectClass)
+    {
+        return;
+    }
+    if (!hkStatisticsCollectorUtil::hasContents(*cls))
+    {
+#line 56
+        HK_ASSERT(0x03242342, "Class contains no members, is it reflected? Either reflect the class or if its empty, implement calcContentStatistics as an empty method");
+        return;
+    }
+    hkStatisticsCollectorUtil::addClassContentsAll(this, *cls, collector);
+}
+
+void hkReferencedObject::setLockMode(LockMode mode)
+{
+    hkReferencedObjectLock & lock = hkReferencedObjectLock::getInstance();
+    lock.m_lockMode = mode;
+}
+
+void hkReferencedObject::lockInit(LockMode mode)
+{
+    hkReferencedObjectLock * lock = &hkReferencedObjectLock::getInstance();
+    if (!lock)
+    {
+        lock = new hkReferencedObjectLock;
+        lock->m_lockMode = mode;
+        hkReferencedObjectLock::replaceInstance(lock);
+    }
+    else
+    {
+        lock->m_lockMode = mode;
+    }
+}
+
+hkReferencedObject::LockMode hkReferencedObject::getLockMode()
+{
+    hkReferencedObjectLock & lock = hkReferencedObjectLock::getInstance();
+    return lock.m_lockMode;
+}
+
+void hkReferencedObject::lockAll()
+{
+    hkReferencedObjectLock & lock = hkReferencedObjectLock::getInstance();
+    lock.lock();
+}
+
+void hkReferencedObject::unlockAll()
+{
+    hkReferencedObjectLock & lock = hkReferencedObjectLock::getInstance();
+    lock.unlock();
+}
+
+hkCriticalSection * hkReferencedObject::getLockCriticalSection()
+{
+    hkReferencedObjectLock & lock = hkReferencedObjectLock::getInstance();
+    return &lock.m_criticalSection;
+}
+
+void hkReferencedObject::addReference() const
+{
+    if (m_memSizeAndFlags)
+    {
+        hkReferencedObjectLock & lock = hkReferencedObjectLock::getInstance();
+        if (lock.m_lockMode == LOCK_MODE_MANUAL && &hkReferencedObjectLock::getInstance())
+        {
+            hkReferencedObjectLock::getInstance().m_multiThreadCheck.accessCheck(hkMultiThreadCheck::HK_ACCESS_RW);
+        }
+        if (m_referenceCount <= 0)
+        {
+            hkReferenceCountError(this, "addReference");
+        }
+        if (lock.m_lockMode == LOCK_MODE_AUTO && HK_THREAD_LOCAL_GET(hkReferencedObjectLock__s_lockedAll) != LOCK_MAGIC)
+        {
+            lock.lock();
+            ++m_referenceCount;
+            lock.unlock();
+        }
+        else
+        {
+            ++m_referenceCount;
+        }
+    }
+}
+
+void hkReferencedObject::removeReference() const
+{
+    if (m_memSizeAndFlags)
+    {
+        if (m_referenceCount <= 0)
+        {
+            hkReferenceCountError(this, "removeReference");
+        }
+        if (m_referenceCount == 1)
+        {
+            m_referenceCount = 0;
+            delete this;
+            return;
+        }
+        hkReferencedObjectLock & lock = hkReferencedObjectLock::getInstance();
+        if (lock.m_lockMode == LOCK_MODE_MANUAL && &hkReferencedObjectLock::getInstance())
+        {
+            hkReferencedObjectLock::getInstance().m_multiThreadCheck.accessCheck(hkMultiThreadCheck::HK_ACCESS_RW);
+        }
+        if (lock.m_lockMode == LOCK_MODE_AUTO && HK_THREAD_LOCAL_GET(hkReferencedObjectLock__s_lockedAll) != LOCK_MAGIC)
+        {
+            lock.lock();
+            --m_referenceCount;
+            lock.unlock();
+        }
+        else
+        {
+            --m_referenceCount;
+        }
+    }
+}
+
+void hkReferencedObject::addReferenceLockUnchecked() const
+{
+    if (m_memSizeAndFlags)
+    {
+        if (m_referenceCount <= 0)
+        {
+            hkReferenceCountError(this, "addReference");
+        }
+        ++m_referenceCount;
+    }
+}
+
+void hkReferencedObject::removeReferenceLockUnchecked() const
+{
+    if (m_memSizeAndFlags)
+    {
+        if (m_referenceCount <= 0)
+        {
+            hkReferenceCountError(this, "removeReference");
+        }
+        if (--m_referenceCount == 0)
+        {
+            delete this;
+        }
+    }
+}
+
+void hkReferencedObject::addReferences(hkReferencedObject const * const * objects, int count, int stride)
+{
+    hkReferencedObjectLock & lock = hkReferencedObjectLock::getInstance();
+    if (lock.m_lockMode != LOCK_MODE_NONE && HK_THREAD_LOCAL_GET(hkReferencedObjectLock__s_lockedAll) != LOCK_MAGIC)
+    {
+        lock.lock();
+        for (int i = 0; i < count; ++i)
+        {
+            (*objects)->addReferenceLockUnchecked();
+            objects = hkAddByteOffsetConst(objects, stride);
+        }
+        lock.unlock();
+    }
+    else
+    {
+        for (int i = 0; i < count; ++i)
+        {
+            (*objects)->addReferenceLockUnchecked();
+            objects = hkAddByteOffsetConst(objects, stride);
+        }
+    }
+}
+
+void hkReferencedObject::removeReferences(hkReferencedObject const * const * objects, int count, int stride)
+{
+    hkReferencedObjectLock & lock = hkReferencedObjectLock::getInstance();
+    if (lock.m_lockMode != LOCK_MODE_NONE && HK_THREAD_LOCAL_GET(hkReferencedObjectLock__s_lockedAll) != LOCK_MAGIC)
+    {
+        lock.lock();
+        for (int i = 0; i < count; ++i)
+        {
+            (*objects)->removeReferenceLockUnchecked();
+            objects = hkAddByteOffsetConst(objects, stride);
+        }
+        lock.unlock();
+    }
+    else
+    {
+        for (int i = 0; i < count; ++i)
+        {
+            (*objects)->removeReferenceLockUnchecked();
+            objects = hkAddByteOffsetConst(objects, stride);
+        }
+    }
+}
+
+hkTypeInfo::hkTypeInfo(char const * name, FinishFunction finish, CleanupFunction cleanup, void const * vtable)
+    : m_name(name), m_finish(finish), m_cleanup(cleanup), m_vtable(vtable)
+{
+}
+
+// hkBaseObject has no serialized data to finish or release.
+void finishLoadedObjecthkBaseObject(void *, int)
+{
+}
+
+void cleanupLoadedObjecthkBaseObject(void *)
+{
+}
+
+void const * getVtablehkBaseObject()
+{
+    hkBaseObject object;
+    return *reinterpret_cast<void const **>(&object);
+}
+
+hkTypeInfo const hkBaseObjectTypeInfo("hkBaseObject", finishLoadedObjecthkBaseObject,
+    cleanupLoadedObjecthkBaseObject, getVtablehkBaseObject());
+
+hkReferencedObject * hkReferencedObjectLockcreate()
+{
+    return new hkReferencedObjectLock;
+}
+
+template<>
+hkReferencedObjectLock * hkSingleton<hkReferencedObjectLock>::s_instance = HK_NULL;
+
+static hkSingletonInitNode hkSingletonRegisterhkReferencedObjectLock("hkReferencedObjectLock",
+    hkReferencedObjectLockcreate, reinterpret_cast<void **>(&hkReferencedObjectLock::s_instance));
 
 /* ---------- private code */
 

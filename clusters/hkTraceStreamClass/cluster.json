@@ -1,0 +1,183 @@
+{
+  "cluster": "hkTraceStreamClass",
+  "description": "havok/hkbase/hkTraceStreamClass.cpp (24 functions, 1788 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkTraceStreamClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkArrayUtil.h",
+    "src/havok/hkbase/hkReferencedObject.h",
+    "src/havok/hkbase/hkSingleton.h",
+    "src/havok/hkbase/hkTraceStreamClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@Title@hkTraceStream@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@Title@hkTraceStream@@SAABVhkClass@@XZ",
+      "rva": "0x83eb42f8",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkbase/hkTraceStreamClass.cpp"
+    },
+    {
+      "name": "?staticClass@hkTraceStream@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkTraceStream@@SAABVhkClass@@XZ",
+      "rva": "0x83eb4308",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkbase/hkTraceStreamClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkTraceStreamTitle@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkTraceStreamTitle@@YAXPAX@Z",
+      "rva": "0x83eb4318",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkbase/hkTraceStreamClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkTraceStream@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkTraceStream@@YAXPAXH@Z",
+      "rva": "0x83eb4320",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkbase/hkTraceStreamClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkTraceStream@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkTraceStream@@YAXPAX@Z",
+      "rva": "0x83eb4390",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkbase/hkTraceStreamClass.cpp"
+    },
+    {
+      "name": "?getVtablehkTraceStream@@YAPBXXZ",
+      "symbol": "?getVtablehkTraceStream@@YAPBXXZ",
+      "rva": "0x83eb43d0",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkbase/hkTraceStreamClass.cpp"
+    },
+    {
+      "name": "??0hkTraceStream@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkTraceStream@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x83eb4430",
+      "size_bytes": 92,
+      "tu_file": "src/havok/hkbase/hkTraceStreamClass.cpp"
+    },
+    {
+      "name": "merged_83EB4490",
+      "symbol": "merged_83EB4490",
+      "rva": "0x83eb4490",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkbase/hkTraceStreamClass.cpp"
+    },
+    {
+      "name": "??1hkTraceStream@@UAA@XZ",
+      "symbol": "??1hkTraceStream@@UAA@XZ",
+      "rva": "0x83eb44d8",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkbase/hkTraceStreamClass.cpp"
+    },
+    {
+      "name": "??0?$hkSingleton@VhkTraceStream@@@@IAA@XZ",
+      "symbol": "??0?$hkSingleton@VhkTraceStream@@@@IAA@XZ",
+      "rva": "0x83eb4510",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkbase/hkTraceStreamClass.cpp"
+    },
+    {
+      "name": "??0?$hkArray@UTitle@hkTraceStream@@UhkContainerHeapAllocator@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0?$hkArray@UTitle@hkTraceStream@@UhkContainerHeapAllocator@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x83eb4520",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkbase/hkTraceStreamClass.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@UTitle@hkTraceStream@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0?$hkArrayBase@UTitle@hkTraceStream@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x83eb4558",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkbase/hkTraceStreamClass.cpp"
+    },
+    {
+      "name": "??2hkReferencedObject@@SAPAXIPAX@Z",
+      "symbol": "??2hkReferencedObject@@SAPAXIPAX@Z",
+      "rva": "0x83eb4568",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkbase/hkTraceStreamClass.cpp"
+    },
+    {
+      "name": "??1?$hkArray@UTitle@hkTraceStream@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@UTitle@hkTraceStream@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x83eb4578",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkbase/hkTraceStreamClass.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@UTitle@hkTraceStream@@@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@UTitle@hkTraceStream@@@@QAA@XZ",
+      "rva": "0x83eb45a8",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkbase/hkTraceStreamClass.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@UTitle@hkTraceStream@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@UTitle@hkTraceStream@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x83eb4718",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkbase/hkTraceStreamClass.cpp"
+    },
+    {
+      "name": "?_clearAndDeallocate@?$hkArrayBase@UTitle@hkTraceStream@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@UTitle@hkTraceStream@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x83eb4768",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkbase/hkTraceStreamClass.cpp"
+    },
+    {
+      "name": "?getCapacity@?$hkArrayBase@UTitle@hkTraceStream@@@@QBAHXZ",
+      "symbol": "?getCapacity@?$hkArrayBase@UTitle@hkTraceStream@@@@QBAHXZ",
+      "rva": "0x83eb47f0",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkbase/hkTraceStreamClass.cpp"
+    },
+    {
+      "name": "?clear@?$hkArrayBase@UTitle@hkTraceStream@@@@QAAXXZ",
+      "symbol": "?clear@?$hkArrayBase@UTitle@hkTraceStream@@@@QAAXXZ",
+      "rva": "0x83eb4808",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkbase/hkTraceStreamClass.cpp"
+    },
+    {
+      "name": "??$destruct@UTitle@hkTraceStream@@@hkArrayUtil@@SAXPAUTitle@hkTraceStream@@HU?$hkTraitBool@$0A@@@@Z",
+      "symbol": "??$destruct@UTitle@hkTraceStream@@@hkArrayUtil@@SAXPAUTitle@hkTraceStream@@HU?$hkTraitBool@$0A@@@@Z",
+      "rva": "0x83eb4860",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkbase/hkTraceStreamClass.cpp"
+    },
+    {
+      "name": "??__EhkTraceStreamTitleClass@@YAXXZ",
+      "symbol": "??__EhkTraceStreamTitleClass@@YAXXZ",
+      "rva": "0x85010318",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkbase/hkTraceStreamClass.cpp"
+    },
+    {
+      "name": "??__EhkTraceStreamTitleTypeInfo@@YAXXZ",
+      "symbol": "??__EhkTraceStreamTitleTypeInfo@@YAXXZ",
+      "rva": "0x85010398",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkbase/hkTraceStreamClass.cpp"
+    },
+    {
+      "name": "??__EhkTraceStreamClass@@YAXXZ",
+      "symbol": "??__EhkTraceStreamClass@@YAXXZ",
+      "rva": "0x850103d8",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkbase/hkTraceStreamClass.cpp"
+    },
+    {
+      "name": "??__EhkTraceStreamTypeInfo@@YAXXZ",
+      "symbol": "??__EhkTraceStreamTypeInfo@@YAXXZ",
+      "rva": "0x85010458",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkbase/hkTraceStreamClass.cpp"
+    }
+  ]
+}

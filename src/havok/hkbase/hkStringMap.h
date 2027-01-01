@@ -27,6 +27,7 @@ class hkCachedHashMap
 public:
     hkCachedHashMap(Operations operations);
     ~hkCachedHashMap();
+    int getSize() const;
     void insert(unsigned long key, unsigned long value);
     unsigned long getWithDefault(unsigned long key, unsigned long fallback) const;
 
@@ -53,6 +54,7 @@ class hkStringMap
 public:
     hkStringMap();
     ~hkStringMap();
+    int getSize() const { return m_map.getSize(); }
 
     typedef Dummy * Iterator;
 

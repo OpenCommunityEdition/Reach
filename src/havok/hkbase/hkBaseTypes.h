@@ -82,6 +82,12 @@ public:
         return static_cast<ENUM>(m_storage);
     }
 
+    inline hkBool operator==(ENUM value) const
+    {
+        return m_storage == static_cast<STORAGE>(value);
+    }
+
+
     inline hkBool operator!=(ENUM value) const
     {
         return m_storage != static_cast<STORAGE>(value);

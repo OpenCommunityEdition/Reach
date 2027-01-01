@@ -12,6 +12,123 @@
 
 /* ---------- public code */
 
+hkMemoryBlockServer::hkMemoryBlockServer()
+{
+}
+
+hkSystemMemoryBlockServer::hkSystemMemoryBlockServer(hkMemoryAllocator * allocator, unsigned int blockSize)
+    : m_allocated(0), m_memoryLimit(0), m_allocator(allocator)
+{
+    if (!blockSize)
+    {
+        m_blockSize = 128 * 1024;
+    }
+    else
+    {
+        m_blockSize = blockSize;
+    }
+}
+
+unsigned int hkSystemMemoryBlockServer::recommendSize(unsigned int size)
+{
+    if (m_memoryLimit)
+    {
+        unsigned int available = m_memoryLimit - m_allocated;
+        if (available < size)
+        {
+            return size;
+        }
+        return available;
+    }
+    if (size < m_blockSize)
+    {
+        return m_blockSize;
+    }
+    if (m_memoryLimit)
+    {
+        unsigned int remaining = m_memoryLimit - m_allocated;
+        if (size < remaining)
+        {
+            return remaining;
+        }
+    }
+
+    unsigned int const alignment = 32 * 1024;
+    return (size + alignment - 1) & ~(alignment - 1);
+}
+
+void * hkSystemMemoryBlockServer::allocate(unsigned int size, unsigned int & allocatedSize)
+{
+    if (m_memoryLimit && m_allocated + size > m_memoryLimit)
+    {
+        return HK_NULL;
+    }
+    allocatedSize = size;
+    m_allocated += size;
+    return m_allocator->blockAlloc(size);
+}
+
+void hkSystemMemoryBlockServer::free(void * block, unsigned int size)
+{
+    m_allocated -= size;
+    m_allocator->blockFree(block, size);
+}
+
+unsigned int hkSystemMemoryBlockServer::getTotalAvailableMemory()
+{
+    if (!m_memoryLimit)
+    {
+        return ~0u;
+    }
+    return m_memoryLimit - m_allocated;
+}
+
+unsigned int hkSystemMemoryBlockServer::getMemoryLimit()
+{
+    return m_memoryLimit;
+}
+
+hkBool hkSystemMemoryBlockServer::setMemoryLimit(unsigned int limit)
+{
+    if (!limit)
+    {
+        m_memoryLimit = limit;
+        return true;
+    }
+    if (m_allocated > limit)
+    {
+        return false;
+    }
+    m_memoryLimit = limit;
+    return true;
+}
+
+void * hkSystemMemoryBlockServer::criticalAlloc(unsigned int size)
+{
+    return m_allocator->blockAlloc(size);
+}
+
+void hkSystemMemoryBlockServer::criticalFree(void * block, unsigned int size)
+{
+    m_allocator->blockFree(block, size);
+}
+
+hkBool hkSystemMemoryBlockServer::isSingleBlockServer()
+{
+    return false;
+}
+
+hkBool hkSystemMemoryBlockServer::resize(void *, unsigned int, unsigned int, unsigned int &)
+{
+    // System blocks cannot be resized in place.
+    return false;
+}
+
+void hkSystemMemoryBlockServer::operator delete(void *)
+{
+    // The owning memory system supplies storage for the server.
+}
+
 /* ---------- private code */
 
 /* ---------- reverse engineering */

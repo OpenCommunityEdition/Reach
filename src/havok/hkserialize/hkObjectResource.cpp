@@ -12,6 +12,87 @@
 
 /* ---------- public code */
 
+#define __FILE_HAVOK__ ".\\Resource\\hkObjectResource.cpp"
+
+static bool baseOrSameClass(char const * typeName, char const * topLevelClassName, hkClassNameRegistry const * classReg)
+{
+#line 15
+    HK_ASSERT(0x53ad1bc5, typeName && topLevelClassName);
+    HK_ASSERT(0x58b56f4e, classReg);
+    hkClass const * topLevelClass = classReg->getClassByName(topLevelClassName);
+    HK_ASSERT2(0x720938bc, topLevelClass, "The class " << topLevelClassName << " is not registered.");
+    hkClass const * baseClass = classReg->getClassByName(typeName);
+    HK_ASSERT(0x11efc014, baseClass);
+    return baseClass->isSuperClass(*topLevelClass);
+}
+
+hkObjectResource::hkObjectResource(hkVariant const & v)
+    : m_contents(v)
+    , m_classRegistry(hkSingleton<hkBuiltinTypeRegistry>::getInstance().getClassNameRegistry())
+    , m_typeRegistry(hkSingleton<hkBuiltinTypeRegistry>::getInstance().getLoadedObjectRegistry())
+{
+#line 29
+    HK_ASSERT(0x36e7deb0, v.m_class && v.m_object);
+}
+
+hkObjectResource::~hkObjectResource()
+{
+    if (hkReferencedObjectClass.isSuperClass(*m_contents.m_class))
+    {
+        static_cast<hkReferencedObject *>(m_contents.m_object)->removeReference();
+    }
+    else
+    {
+        if (m_typeRegistry)
+        {
+            m_typeRegistry->cleanupLoadedObject(m_contents.m_object, m_contents.m_class->getName());
+        }
+        hkMemHeapBlockFree(m_contents.m_object, m_contents.m_class->getObjectSize());
+    }
+}
+
+void hkObjectResource::setClassNameRegistry(hkClassNameRegistry const * registry)
+{
+    m_classRegistry = registry;
+}
+
+void hkObjectResource::setTypeInfoRegistry(hkTypeInfoRegistry const * registry)
+{
+    m_typeRegistry = registry;
+}
+
+char const * hkObjectResource::getName() const
+{
+    // A standalone object has no packfile name.
+    return HK_NULL;
+}
+
+void hkObjectResource::getImportsExports(hkArray<Import> &, hkArray<Export> &) const
+{
+    // The standalone object contributes no external links to either list.
+}
+
+void * hkObjectResource::getContentsPointer(char const * typeName, hkTypeInfoRegistry const *) const
+{
+    if (!typeName || baseOrSameClass(typeName, m_contents.m_class->getName(), m_classRegistry))
+    {
+        return m_contents.m_object;
+    }
+    else
+    {
+        char buf[512];
+        hkErrStream ostr(buf, sizeof(buf));
+        ostr << "Requested '" << typeName << "', but packfile data contains '" << m_contents.m_class->getName() << "'.";
+        hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_WARNING, 0x599a0b9c, buf, __FILE_HAVOK__, 77);
+    }
+    return HK_NULL;
+}
+
+char const * hkObjectResource::getContentsTypeName() const
+{
+    return m_contents.m_class->getName();
+}
+
 /* ---------- private code */
 
 /* ---------- reverse engineering */

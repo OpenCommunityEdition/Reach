@@ -4,9 +4,33 @@
 
 /* ---------- headers */
 
+#include "havok/hkbase/hkBaseTypes.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
+
+class hkDebugMemorySnapshot
+{
+public:
+    struct PointerInfo
+    {
+        int m_size;
+        unsigned long m_stackTrace[16];
+        int m_numStackTrace;
+    };
+
+    void reset();
+    void ascendingOrder();
+    void subtract(hkDebugMemorySnapshot & other);
+
+    void ** m_pointers;
+    PointerInfo * m_infos;
+    int m_numPointers;
+
+protected:
+    static hkBool _comparePointers(void ** a, void ** b);
+};
 
 /* ---------- prototypes */
 

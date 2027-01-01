@@ -19,6 +19,30 @@ public:
     {
     }
 
+    hkRefPtr(T * ptr)
+    {
+        if (ptr)
+        {
+            ptr->addReference();
+        }
+        m_pntr = ptr;
+    }
+
+    void operator=(T * ptr)
+    {
+        if (ptr)
+        {
+            ptr->addReference();
+        }
+        if (m_pntr)
+        {
+            m_pntr->removeReference();
+        }
+        m_pntr = ptr;
+    }
+
+    T * val() const { return m_pntr; }
+
     ~hkRefPtr()
     {
         if (m_pntr)
@@ -40,3 +64,15 @@ public:
 private:
     T * m_pntr;
 };
+
+template<typename T>
+inline T * hkRefPtr<T>::operator->() const
+{
+    return m_pntr;
+}
+
+template<typename T>
+inline hkRefPtr<T>::operator T *() const
+{
+    return val();
+}

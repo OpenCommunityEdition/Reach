@@ -77,4 +77,48 @@ namespace hkAlgorithm
     {
         quickSort(array, size, less<T>());
     }
+
+    // Heap indices are one-based, array indices are zero-based.
+    template<typename T, typename Compare>
+    inline void downHeap(T * data, int k, int n, Compare less)
+    {
+        T value = data[k - 1];
+        while (k <= n / 2)
+        {
+            int child = k * 2;
+            if (child < n && less(data[child - 1], data[child]))
+            {
+                ++child;
+            }
+            if (less(value, data[child - 1]))
+            {
+                data[k - 1] = data[child - 1];
+                k = child;
+            }
+            else
+            {
+                break;
+            }
+        }
+        data[k - 1] = value;
+    }
+
+    template<typename T, typename Compare>
+    inline void heapSort(T * data, int count, Compare less)
+    {
+        int n = count;
+        for (int k = n / 2; k > 0; --k)
+        {
+            downHeap(data, k, n, less);
+        }
+
+        while (n >= 1)
+        {
+            T temp = data[0];
+            data[0] = data[n - 1];
+            data[n - 1] = temp;
+            --n;
+            downHeap(data, 1, n, less);
+        }
+    }
 }

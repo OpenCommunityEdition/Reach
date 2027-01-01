@@ -1,16 +1,248 @@
 /* ---------- headers */
 
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
+#include "havok/hkbase/hkArrayInline.h"
+#undef HK_SOURCE_ROOT
+#include "havok/hkbase/hkPointerMap.h"
+
 #include "havok\hkserialize\hkPackfileData.h"
 
+#include "havok/hkbase/hkClass.h"
+#include "havok/hkbase/hkStatisticsCollector.h"
+#include "havok/hkserialize/hkBuiltinTypeRegistry.h"
+
 /* ---------- constants */
+
+#define __FILE_HAVOK__ ".\\Packfile\\hkPackfileData.cpp"
 
 /* ---------- definitions */
 
 /* ---------- prototypes */
 
+bool baseOrSameClass(char const * typeName, char const * topLevelClassName, hkClassNameRegistry const * classReg);
+
 /* ---------- globals */
 
 /* ---------- public code */
+
+hkResource::hkResource()
+{
+}
+
+hkResource::~hkResource()
+{
+}
+
+void hkResource::callDestructors()
+{
+}
+
+hkPackfileData::hkPackfileData()
+    : m_topLevelObject(HK_NULL), m_topLevelClassName(HK_NULL), m_destructorsEnabled(1)
+{
+    m_packfileClassRegistry = hkSingleton<hkBuiltinTypeRegistry>::getInstance().getClassNameRegistry();
+}
+
+void hkPackfileData::callDestructors()
+{
+    if (m_destructorsEnabled && m_typeInfos.getSize() > 0)
+    {
+        for (ObjectMap::Iterator it = m_trackedObjects.getIterator(); m_trackedObjects.isValid(it); it = m_trackedObjects.getNext(it))
+        {
+            hkTypeInfo const * info = m_typeInfos.getWithDefault(m_trackedObjects.getValue(it), HK_NULL);
+            if (info)
+            {
+                hkTypeInfo::CleanupFunction cleanup = info->getCleanupFunction();
+                if (cleanup)
+                {
+                    cleanup(m_trackedObjects.getKey(it));
+                }
+            }
+            else
+            {
+#line 50
+                HK_ASSERT2(0x4a4de329, false, "Can not call destructor for unregistered type '" << m_trackedObjects.getValue(it) << "'.");
+            }
+        }
+    }
+    m_topLevelObject = HK_NULL;
+    m_trackedObjects.clear();
+    m_typeInfos.clear();
+}
+
+hkPackfileData::~hkPackfileData()
+{
+    callDestructors();
+    int i;
+    for (i = 0; i < m_memory.getSize(); ++i)
+    {
+        hkDeallocate(m_memory[i]);
+    }
+    for (i = 0; i < m_chunks.getSize(); ++i)
+    {
+        hkDeallocateChunk(static_cast<char *>(m_chunks[i].m_data), m_chunks[i].m_size, m_chunks[i].m_class);
+    }
+    hkDeallocate(const_cast<char *>(m_topLevelClassName));
+}
+
+void hkPackfileData::setName(char const * name)
+{
+    hkDeallocate(const_cast<char *>(m_topLevelClassName));
+    m_topLevelClassName = hkString::strDup(name);
+}
+
+void hkPackfileData::getImportsExports(hkArray<Import> & imports, hkArray<Export> & exports) const
+{
+    imports = m_imports;
+    exports = m_exports;
+}
+
+void hkPackfileData::addExport(char const * name, void * data)
+{
+    Export & entry = m_exports.expandOne();
+    entry.m_name = name;
+    entry.m_data = data;
+}
+
+void hkPackfileData::removeExport(void * data)
+{
+    for (int i = m_exports.getSize() - 1; i >= 0; --i)
+    {
+        if (m_exports[i].m_data == data)
+        {
+            m_exports.removeAt(i);
+        }
+    }
+}
+
+void hkPackfileData::addImport(char const * name, void ** location)
+{
+    for (int i = 0; i < m_imports.getSize(); ++i)
+    {
+#line 111
+        HK_ASSERT2(0x80fd563f, m_imports[i].location != location, "Duplicate import location found");
+    }
+    Import & entry = m_imports.expandOne();
+    entry.m_name = name;
+    entry.location = location;
+}
+
+void hkPackfileData::removeImport(void ** location)
+{
+    for (int i = m_imports.getSize() - 1; i >= 0; --i)
+    {
+        if (m_imports[i].location == location)
+        {
+            m_imports.removeAt(i);
+            break;
+        }
+    }
+}
+
+int hkPackfileData::finishedObjects() const
+{
+    return m_typeInfos.getSize() != 0;
+}
+
+void * hkPackfileData::getContentsPointer(char const * typeName, hkTypeInfoRegistry const * registry) const
+{
+    if (m_topLevelObject)
+    {
+        char const * topLevelClassName = m_trackedObjects.getWithDefault(m_topLevelObject, HK_NULL);
+#line 154
+        HK_ASSERT(0x4a45f945, topLevelClassName);
+        if (!typeName || baseOrSameClass(typeName, topLevelClassName, m_packfileClassRegistry))
+        {
+            if (!finishedObjects() && registry)
+            {
+                hkBool failed = false;
+                for (ObjectMap::Iterator it = m_trackedObjects.getIterator(); m_trackedObjects.isValid(it); it = m_trackedObjects.getNext(it))
+                {
+                    void * obj = m_trackedObjects.getKey(it);
+                    char const * className = m_trackedObjects.getValue(it);
+                    if (hkTypeInfo const * typeInfo = registry->finishLoadedObject(obj, className))
+                    {
+                        m_typeInfos.insert(className, typeInfo);
+                    }
+                    else
+                    {
+#line 171
+                        HK_ASSERT2(0x4a45f946, false, "Found unregistered type '" << className << "'.");
+                        failed = true;
+                    }
+                }
+                if (failed)
+                {
+                    return HK_NULL;
+                }
+            }
+            return m_topLevelObject;
+        }
+        else
+        {
+            char buf[512];
+            hkErrStream stream(buf, sizeof(buf));
+            stream << "Requested '" << typeName << "', but packfile data contains '" << topLevelClassName << "'.";
+            hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_WARNING, 0x599a0b9c, buf, __FILE_HAVOK__, 184);
+        }
+    }
+    else
+    {
+        char buf[512];
+        hkErrStream stream(buf, sizeof(buf));
+        stream << "The packfile data object does not have any content. May be packfile content was not versioned before access it?";
+        hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_WARNING, 0x599a0a9e, buf, __FILE_HAVOK__, 189);
+    }
+    return HK_NULL;
+}
+
+bool baseOrSameClass(char const * typeName, char const * topLevelClassName, hkClassNameRegistry const * classReg)
+{
+#line 140
+    HK_ASSERT(0x53ad1bc5, typeName && topLevelClassName);
+    HK_ASSERT(0x58b56f4e, classReg);
+    hkClass const * topLevelClass = classReg->getClassByName(topLevelClassName);
+    HK_ASSERT2(0x720938bc, topLevelClass, "The class " << topLevelClassName << " is not registered.");
+    hkClass const * baseClass = classReg->getClassByName(typeName);
+    HK_ASSERT(0x11efc014, baseClass);
+    return baseClass->isSuperClass(*topLevelClass);
+}
+
+void hkPackfileData::setContentsWithName(void * topLevelObject, char const * typeName)
+{
+#line 196
+    HK_ASSERT(0x045d23e1, topLevelObject != HK_NULL && typeName != HK_NULL);
+    char const * topLevelClassName = m_trackedObjects.getWithDefault(topLevelObject, HK_NULL);
+    HK_ASSERT2(0x045d23e2, topLevelClassName != HK_NULL, "Can not set the top level object. The provided pointer is not owned by the packfile data object.");
+    HK_ASSERT2(0x045d23e3, baseOrSameClass(typeName, topLevelClassName, m_packfileClassRegistry), "Can not set the top level object. The provided type '" << typeName << "' is not a base type for '" << topLevelClassName << "'");
+    m_topLevelObject = topLevelObject;
+}
+
+char const * hkPackfileData::getContentsTypeName() const
+{
+    if (m_topLevelObject)
+    {
+        char const * topLevelClassName = m_trackedObjects.getWithDefault(m_topLevelObject, HK_NULL);
+#line 208
+        HK_ASSERT(0x4a45f945, topLevelClassName);
+        return topLevelClassName;
+    }
+    return HK_NULL;
+}
+
+void hkPackfileData::setPackfileClassNameRegistry(hkClassNameRegistry const * registry)
+{
+    m_packfileClassRegistry = registry;
+}
+
+void hkPackfileData::calcContentStatistics(hkStatisticsCollector * collector, hkClass const * cls) const
+{
+    collector->addArray("memory", m_memory);
+    collector->addArray("chunks", m_chunks);
+    collector->addArray("exports", m_exports);
+    collector->addArray("imports", m_imports);
+}
+
 
 /* ---------- private code */
 

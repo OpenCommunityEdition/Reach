@@ -2,6 +2,9 @@
 
 #include "havok\hkbase\hkDebugMemorySnapshot.h"
 
+#include "havok/hkbase/hkMemoryRouter.h"
+#include "havok/hkbase/hkAlgorithm.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -11,6 +14,82 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+void hkDebugMemorySnapshot::reset()
+{
+    if (m_pointers)
+    {
+        hkMemDebugBlockFree(m_pointers, m_numPointers);
+        hkMemDebugBlockFree(m_infos, m_numPointers);
+    }
+    m_pointers = HK_NULL;
+    m_infos = HK_NULL;
+    m_numPointers = 0;
+}
+
+void hkDebugMemorySnapshot::ascendingOrder()
+{
+    if (m_numPointers <= 1)
+    {
+        return;
+    }
+    void *** indices = hkMemDebugBlockAlloc<void **>(m_numPointers);
+    for (int i = 0; i < m_numPointers; ++i)
+    {
+        indices[i] = m_pointers + i;
+    }
+    hkAlgorithm::quickSort(indices, m_numPointers, _comparePointers);
+
+    void ** sortedPointers = hkMemDebugBlockAlloc<void *>(m_numPointers);
+    PointerInfo * infos = hkMemDebugBlockAlloc<PointerInfo>(m_numPointers);
+    for (int i = 0; i < m_numPointers; ++i)
+    {
+        sortedPointers[i] = *indices[i];
+        int index = indices[i] - m_pointers;
+        infos[i] = m_infos[index];
+    }
+
+    hkMemDebugBlockFree(indices, m_numPointers);
+    hkMemDebugBlockFree(m_pointers, m_numPointers);
+    hkMemDebugBlockFree(m_infos, m_numPointers);
+    m_pointers = sortedPointers;
+    m_infos = infos;
+}
+
+void hkDebugMemorySnapshot::subtract(hkDebugMemorySnapshot & other)
+{
+    ascendingOrder();
+    other.ascendingOrder();
+    void ** cur = m_pointers;
+    void ** end = cur + m_numPointers;
+    void ** otherPointer = other.m_pointers;
+    void ** endOther = otherPointer + other.m_numPointers;
+    while (cur < end && otherPointer < endOther)
+    {
+        void * a = *cur;
+        void * b = *otherPointer;
+        if (a == b)
+        {
+            *cur = HK_NULL;
+            ++cur;
+            ++otherPointer;
+            continue;
+        }
+        if (a < b)
+        {
+            ++cur;
+        }
+        else
+        {
+            ++otherPointer;
+        }
+    }
+}
+
+hkBool hkDebugMemorySnapshot::_comparePointers(void ** a, void ** b)
+{
+    return *a < *b;
+}
 
 /* ---------- private code */
 

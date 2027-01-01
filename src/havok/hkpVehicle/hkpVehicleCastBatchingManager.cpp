@@ -1,8 +1,18 @@
 /* ---------- headers */
 
 #include "havok\hkpVehicle\hkpVehicleCastBatchingManager.h"
+#include "havok\hkpVehicle\hkpVehicleInstance.h"
+#include "havok\hkpcollide\hkpCollisionFilter.h"
+#include "havok\hkpdynamics\hkpWorld.h"
+#include "havok\hkbase\hkError.h"
+#include "havok\hkbase\hkJobQueue.h"
+#include "havok\hkbase\hkJobThreadPool.h"
+#include "havok\hkbase\hkMonitorStream.h"
+#include "havok\hkbase\hkWin32Semaphore.h"
 
 /* ---------- constants */
+
+#define __FILE_HAVOK__ ".\\Manager\\hkpVehicleCastBatchingManager.cpp"
 
 /* ---------- definitions */
 
@@ -12,62 +22,72 @@
 
 /* ---------- public code */
 
+void hkpVehicleCastBatchingManager::addVehicle(hkpVehicleInstance * vehicle)
+{
+    hkpVehicleManager::addVehicle(vehicle);
+    m_totalNumWheels = static_cast<hkUint16>(m_totalNumWheels + vehicle->getNumWheels());
+}
+
+void hkpVehicleCastBatchingManager::removeVehicle(hkpVehicleInstance * vehicle)
+{
+    hkpVehicleManager::removeVehicle(vehicle);
+#line 30
+    HK_ASSERT2(0xa299bca0, m_totalNumWheels >= vehicle->getNumWheels(), "Removing a vehicle would result in a negative wheel total.");
+    m_totalNumWheels = static_cast<hkUint16>(m_totalNumWheels - vehicle->getNumWheels());
+}
+
+void hkpVehicleCastBatchingManager::updateBeforeCollisionDetection()
+{
+    int numVehicles = m_registeredVehicles.getSize();
+    for (int i = 0; i < numVehicles; ++i)
+    {
+        m_registeredVehicles[i]->updateBeforeCollisionDetection();
+    }
+}
+
+void hkpVehicleCastBatchingManager::stepVehiclesSynchronously(hkpWorld * world, hkJobThreadPool * threadPool,
+    hkJobQueue * jobQueue, int numJobs)
+{
+    HK_MONITOR_TIMER("TtDoVehiclesSynchronously");
+    {
+        updateBeforeCollisionDetection();
+
+        int memSize = getBufferSize(numJobs);
+        char * castBuffer = hkAllocateStack<char>(memSize, "Wheel casts");
+
+        hkSemaphore * jobSemaphore = hkAlignedAllocate<hkSemaphore>(128, 1, 11);
+        new (jobSemaphore) hkSemaphore(0, 1000);
+
+        buildAndAddCastJobs(world, getStandardFilterSize(world), numJobs, jobQueue, jobSemaphore, castBuffer);
+
+        world->lockReadOnly();
+        threadPool->processAllJobs(jobQueue, HK_JOB_TYPE_ALL);
+        jobQueue->processAllJobs();
+        threadPool->waitForCompletion();
+        jobSemaphore->acquire();
+        world->unlockReadOnly();
+
+        jobSemaphore->~hkSemaphore();
+        hkAlignedDeallocate<hkSemaphore>(jobSemaphore);
+
+        stepVehiclesUsingCastResults(world->m_dynamicsStepInfo.m_stepInfo, numJobs, castBuffer);
+        hkDeallocateStack<char>(castBuffer);
+    }
+    HK_MONITOR_TIMER("Et");
+}
+
+int hkpVehicleCastBatchingManager::getStandardFilterSize(hkpWorld const * world)
+{
+#line 84
+    HK_ASSERT2(0x87ba3f1f, world->getCollisionFilter(), "World has no collision filter.");
+    if (world->getCollisionFilter()->m_type == hkpCollisionFilter::HK_FILTER_GROUP)
+    {
+        return 256;
+    }
+    else
+    {
+        return 0;
+    }
+}
+
 /* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// public: virtual void hkpVehicleCastBatchingManager::addVehicle(class hkpVehicleInstance *);
-// public: virtual void hkpVehicleCastBatchingManager::removeVehicle(class hkpVehicleInstance *);
-// public: virtual void hkpVehicleCastBatchingManager::updateBeforeCollisionDetection(void);
-// public: virtual void hkpVehicleCastBatchingManager::stepVehiclesSynchronously(class hkpWorld *, class hkJobThreadPool *, class hkJobQueue *, int);
-// public: static int hkpVehicleCastBatchingManager::getStandardFilterSize(class hkpWorld const *);
-// public: static void * hkSemaphore::operator new(unsigned int, void *);
-// public: class hkBool hkEnum<enum hkpCollisionFilter::hkpFilterType, unsigned int>::operator==(enum hkpCollisionFilter::hkpFilterType) const;
-// class hkSemaphore * hkAlignedAllocate<class hkSemaphore>(int, int, int);
-// void hkAlignedDeallocate<class hkSemaphore>(class hkSemaphore *);
-
-//public: virtual void hkpVehicleCastBatchingManager::addVehicle(class hkpVehicleInstance *)
-//{
-//    mangled_ppc("?addVehicle@hkpVehicleCastBatchingManager@@UAAXPAVhkpVehicleInstance@@@Z");
-//};
-
-//public: virtual void hkpVehicleCastBatchingManager::removeVehicle(class hkpVehicleInstance *)
-//{
-//    mangled_ppc("?removeVehicle@hkpVehicleCastBatchingManager@@UAAXPAVhkpVehicleInstance@@@Z");
-//};
-
-//public: virtual void hkpVehicleCastBatchingManager::updateBeforeCollisionDetection(void)
-//{
-//    mangled_ppc("?updateBeforeCollisionDetection@hkpVehicleCastBatchingManager@@UAAXXZ");
-//};
-
-//public: virtual void hkpVehicleCastBatchingManager::stepVehiclesSynchronously(class hkpWorld *, class hkJobThreadPool *, class hkJobQueue *, int)
-//{
-//    mangled_ppc("?stepVehiclesSynchronously@hkpVehicleCastBatchingManager@@UAAXPAVhkpWorld@@PAVhkJobThreadPool@@PAVhkJobQueue@@H@Z");
-//};
-
-//public: static int hkpVehicleCastBatchingManager::getStandardFilterSize(class hkpWorld const *)
-//{
-//    mangled_ppc("?getStandardFilterSize@hkpVehicleCastBatchingManager@@SAHPBVhkpWorld@@@Z");
-//};
-
-//public: static void * hkSemaphore::operator new(unsigned int, void *)
-//{
-//    mangled_ppc("??2hkSemaphore@@SAPAXIPAX@Z");
-//};
-
-//public: class hkBool hkEnum<enum hkpCollisionFilter::hkpFilterType, unsigned int>::operator==(enum hkpCollisionFilter::hkpFilterType) const
-//{
-//    mangled_ppc("??8?$hkEnum@W4hkpFilterType@hkpCollisionFilter@@I@@QBA?AVhkBool@@W4hkpFilterType@hkpCollisionFilter@@@Z");
-//};
-
-//class hkSemaphore * hkAlignedAllocate<class hkSemaphore>(int, int, int)
-//{
-//    mangled_ppc("??$hkAlignedAllocate@VhkSemaphore@@@@YAPAVhkSemaphore@@HHH@Z");
-//};
-
-//void hkAlignedDeallocate<class hkSemaphore>(class hkSemaphore *)
-//{
-//    mangled_ppc("??$hkAlignedDeallocate@VhkSemaphore@@@@YAXPAVhkSemaphore@@@Z");
-//};
-

@@ -20,6 +20,9 @@ public:
     static hkpCollisionAgent * createBvBvAgent(const hkpCdBody &, const hkpCdBody &, const hkpCollisionInput &, hkpContactMgr *);
     static void staticLinearCast(const hkpCdBody &, const hkpCdBody &, const hkpLinearCastCollisionInput &, hkpCdPointCollector &, hkpCdPointCollector *);
     static void registerAgent(hkpCollisionDispatcher * dispatcher);
+
+protected:
+    explicit hkpMoppAgent(hkpContactMgr * manager);
 };
 
 /* ---------- prototypes */

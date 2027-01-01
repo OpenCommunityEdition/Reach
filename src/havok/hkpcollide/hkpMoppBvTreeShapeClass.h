@@ -39,6 +39,7 @@ public:
     virtual ~hkpMoppBvTreeShape();
 
     class hkpShapeCollection const * getShapeCollection() const;
+    hkpMoppCode const * getMoppCode() const;
     hkpSingleShapeContainer m_child;
     int m_childSize;
 };

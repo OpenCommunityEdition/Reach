@@ -75,6 +75,8 @@ public:
 
     float getNonDiagOptimized(hkpVelocityAccumulator const & a, hkpVelocityAccumulator const & b, hkp1Lin2AngJacobian const & other) const;
     float getUserValue() const;
+    float getInvJacDiag() const;
+    float getNonDiagDifferentObjects(hkpVelocityAccumulator const & a, hkp1Lin2AngJacobian const & other) const;
     void setUserValue(float value);
     float & getRHS();
     void setRHS(float value);

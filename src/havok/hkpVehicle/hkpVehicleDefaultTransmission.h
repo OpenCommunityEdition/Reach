@@ -25,6 +25,8 @@ public:
     virtual void updateCurrentGear(float deltaTime, hkpVehicleInstance const * vehicle, TransmissionOutput & output);
     virtual float getCurrentRatio(hkpVehicleInstance const * vehicle, TransmissionOutput & output) const;
 
+    static float calculatePrimaryTransmissionRatio(float vehicleTopSpeed, float wheelRadius, float maxEngineRpm, float topGearRatio);
+
     float m_downshiftRPM;
     float m_upshiftRPM;
     float m_primaryTransmissionRatio;
@@ -32,6 +34,9 @@ public:
     float m_reverseGearRatio;
     hkArray<float> m_gearsRatio;
     hkArray<float> m_wheelsTorqueRatio;
+
+protected:
+    void checkTotalWheelTorqueRatio(hkpVehicleInstance const * vehicle) const;
 };
 
 /* ---------- constants */
@@ -45,4 +50,5 @@ public:
 /* ---------- public code */
 
 #endif // __HKPVEHICLEDEFAULTTRANSMISSION_H__
+
 

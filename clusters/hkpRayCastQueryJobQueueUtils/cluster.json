@@ -1,0 +1,97 @@
+{
+  "cluster": "hkpRayCastQueryJobQueueUtils",
+  "description": "havok/hkpcollide/hkpRayCastQueryJobQueueUtils.cpp (12 functions, 2204 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpRayCastQueryJobQueueUtils.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpcollide/hkpRayCastQueryJobQueueUtils.h",
+    "src/havok/hkpcollide/hkpRayCastQueryJobs.h"
+  ],
+  "functions": [
+    {
+      "name": "?addKdTreeJob@hkpRayCastQueryJobQueueUtils@@SAXAAVhkJobQueue@@PAUDynamicData@2@ABUJobQueueEntry@2@@Z",
+      "symbol": "?addKdTreeJob@hkpRayCastQueryJobQueueUtils@@SAXAAVhkJobQueue@@PAUDynamicData@2@ABUJobQueueEntry@2@@Z",
+      "rva": "0x84c9b258",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpcollide/hkpRayCastQueryJobQueueUtils.cpp"
+    },
+    {
+      "name": "?popRayCastQueryJob@hkpRayCastQueryJobQueueUtils@@SA?AW4JobPopFuncResult@hkJobQueue@@AAV3@PAUDynamicData@3@AAUJobQueueEntry@3@2@Z",
+      "symbol": "?popRayCastQueryJob@hkpRayCastQueryJobQueueUtils@@SA?AW4JobPopFuncResult@hkJobQueue@@AAV3@PAUDynamicData@3@AAUJobQueueEntry@3@2@Z",
+      "rva": "0x84c9b268",
+      "size_bytes": 184,
+      "tu_file": "src/havok/hkpcollide/hkpRayCastQueryJobQueueUtils.cpp"
+    },
+    {
+      "name": "?finishRayCastQueryJob@hkpRayCastQueryJobQueueUtils@@SA?AW4JobCreationStatus@hkJobQueue@@AAV3@PAUDynamicData@3@ABUJobQueueEntry@3@AAUJobQueueEntryInput@3@@Z",
+      "symbol": "?finishRayCastQueryJob@hkpRayCastQueryJobQueueUtils@@SA?AW4JobCreationStatus@hkJobQueue@@AAV3@PAUDynamicData@3@ABUJobQueueEntry@3@AAUJobQueueEntryInput@3@@Z",
+      "rva": "0x84c9b320",
+      "size_bytes": 836,
+      "tu_file": "src/havok/hkpcollide/hkpRayCastQueryJobQueueUtils.cpp"
+    },
+    {
+      "name": "?registerWithJobQueue@hkpRayCastQueryJobQueueUtils@@SAXPAVhkJobQueue@@@Z",
+      "symbol": "?registerWithJobQueue@hkpRayCastQueryJobQueueUtils@@SAXPAVhkJobQueue@@@Z",
+      "rva": "0x84c9b668",
+      "size_bytes": 256,
+      "tu_file": "src/havok/hkpcollide/hkpRayCastQueryJobQueueUtils.cpp"
+    },
+    {
+      "name": "?popJobTask@hkpShapeRayCastJob@@QAA?AW4JobPopFuncResult@hkJobQueue@@AAU1@@Z",
+      "symbol": "?popJobTask@hkpShapeRayCastJob@@QAA?AW4JobPopFuncResult@hkJobQueue@@AAU1@@Z",
+      "rva": "0x84c9b768",
+      "size_bytes": 148,
+      "tu_file": "src/havok/hkpcollide/hkpRayCastQueryJobQueueUtils.cpp"
+    },
+    {
+      "name": "?popJobTask@hkpWorldRayCastJob@@IAA?AW4JobPopFuncResult@hkJobQueue@@AAU1@@Z",
+      "symbol": "?popJobTask@hkpWorldRayCastJob@@IAA?AW4JobPopFuncResult@hkJobQueue@@AAU1@@Z",
+      "rva": "0x84c9b800",
+      "size_bytes": 160,
+      "tu_file": "src/havok/hkpcollide/hkpRayCastQueryJobQueueUtils.cpp"
+    },
+    {
+      "name": "??2hkpWorldRayCastJob@@SAPAXIPAX@Z",
+      "symbol": "??2hkpWorldRayCastJob@@SAPAXIPAX@Z",
+      "rva": "0x84c9b8a0",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpcollide/hkpRayCastQueryJobQueueUtils.cpp"
+    },
+    {
+      "name": "??2hkpKdTreeBuildDistributedJob@@SAPAXIPAX@Z",
+      "symbol": "??2hkpKdTreeBuildDistributedJob@@SAPAXIPAX@Z",
+      "rva": "0x84c9b920",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpcollide/hkpRayCastQueryJobQueueUtils.cpp"
+    },
+    {
+      "name": "?hkInitKdTreeBuildJob@@YAXABUhkpKdTreeBuildDistributedJob@@AAU1@@Z",
+      "symbol": "?hkInitKdTreeBuildJob@@YAXABUhkpKdTreeBuildDistributedJob@@AAU1@@Z",
+      "rva": "0x84c9b9a0",
+      "size_bytes": 204,
+      "tu_file": "src/havok/hkpcollide/hkpRayCastQueryJobQueueUtils.cpp"
+    },
+    {
+      "name": "?atomicIncrementAndReleaseSemaphore@hkpRayCastQueryJob@@QBAXXZ",
+      "symbol": "?atomicIncrementAndReleaseSemaphore@hkpRayCastQueryJob@@QBAXXZ",
+      "rva": "0x84c9ba70",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpcollide/hkpRayCastQueryJobQueueUtils.cpp"
+    },
+    {
+      "name": "??$hkAddByteOffsetConst@UhkpShapeRayCastCommand@@@@YAPBUhkpShapeRayCastCommand@@PBU0@J@Z",
+      "symbol": "??$hkAddByteOffsetConst@UhkpShapeRayCastCommand@@@@YAPBUhkpShapeRayCastCommand@@PBU0@J@Z",
+      "rva": "0x84c9bad0",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkpcollide/hkpRayCastQueryJobQueueUtils.cpp"
+    },
+    {
+      "name": "??$hkAddByteOffsetConst@UhkpWorldRayCastCommand@@@@YAPBUhkpWorldRayCastCommand@@PBU0@J@Z",
+      "symbol": "??$hkAddByteOffsetConst@UhkpWorldRayCastCommand@@@@YAPBUhkpWorldRayCastCommand@@PBU0@J@Z",
+      "rva": "0x84c9bae8",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkpcollide/hkpRayCastQueryJobQueueUtils.cpp"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "cluster": "hkpVehicleFrictionSolver",
+  "description": "havok/hkpconstraintsolver/hkpVehicleFrictionSolver.cpp (9 functions, 7420 bytes of .text)",
+  "tus": [
+    "src/havok/hkpconstraintsolver/hkpVehicleFrictionSolver.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpconstraintsolver/hkpChainBuildJacobian.h",
+    "src/havok/hkpconstraintsolver/hkpSolver.h",
+    "src/havok/hkpconstraintsolver/hkpVehicleFrictionSolver.h",
+    "src/havok/hkpconstraintsolver/hkpVelocityAccumulator.h"
+  ],
+  "functions": [
+    {
+      "name": "hkVehicleFrictionDescriptionInitValues",
+      "symbol": "hkVehicleFrictionDescriptionInitValues",
+      "rva": "0x84cb1570",
+      "size_bytes": 1352,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpVehicleFrictionSolver.cpp"
+    },
+    {
+      "name": "hkVehicleFrictionApplyVehicleFriction",
+      "symbol": "hkVehicleFrictionApplyVehicleFriction",
+      "rva": "0x84cb1ab8",
+      "size_bytes": 4096,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpVehicleFrictionSolver.cpp"
+    },
+    {
+      "name": "?hkVehicleFrictionSolverCalcRelativeForces@@YAXABVhkpVehicleFrictionAxisTmp@@AAUAxisStatus@hkpVehicleFrictionStatus@@@Z",
+      "symbol": "?hkVehicleFrictionSolverCalcRelativeForces@@YAXABVhkpVehicleFrictionAxisTmp@@AAUAxisStatus@hkpVehicleFrictionStatus@@@Z",
+      "rva": "0x84cb2ab8",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpVehicleFrictionSolver.cpp"
+    },
+    {
+      "name": "?hkVehicleFrictionSolverClipImpulse@@YAXABUhkpVehicleFrictionSolverAxleParams@@AAVhkpVehicleFrictionAxisTmp@@ABUAxisDescription@hkpVehicleFrictionDescription@@AAUAxisStatus@hkpVehicleFrictionStatus@@@Z",
+      "symbol": "?hkVehicleFrictionSolverClipImpulse@@YAXABUhkpVehicleFrictionSolverAxleParams@@AAVhkpVehicleFrictionAxisTmp@@ABUAxisDescription@hkpVehicleFrictionDescription@@AAUAxisStatus@hkpVehicleFrictionStatus@@@Z",
+      "rva": "0x84cb2b00",
+      "size_bytes": 1036,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpVehicleFrictionSolver.cpp"
+    },
+    {
+      "name": "?getNonDiagSameObjects@hkJacobianBuilder@@YAMPBVhkpVelocityAccumulator@@0AAVhkp1Lin2AngJacobian@@1@Z",
+      "symbol": "?getNonDiagSameObjects@hkJacobianBuilder@@YAMPBVhkpVelocityAccumulator@@0AAVhkp1Lin2AngJacobian@@1@Z",
+      "rva": "0x84cb2f10",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpVehicleFrictionSolver.cpp"
+    },
+    {
+      "name": "?getNonDiagDifferentObjects@hkJacobianBuilder@@YAMPBVhkpVelocityAccumulator@@AAVhkp1Lin2AngJacobian@@1@Z",
+      "symbol": "?getNonDiagDifferentObjects@hkJacobianBuilder@@YAMPBVhkpVelocityAccumulator@@AAVhkp1Lin2AngJacobian@@1@Z",
+      "rva": "0x84cb2f50",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpVehicleFrictionSolver.cpp"
+    },
+    {
+      "name": "?getNonDiagDifferentObjects@hkp1Lin2AngJacobian@@QBAMABVhkpVelocityAccumulator@@ABV1@@Z",
+      "symbol": "?getNonDiagDifferentObjects@hkp1Lin2AngJacobian@@QBAMABVhkpVelocityAccumulator@@ABV1@@Z",
+      "rva": "0x84cb2f88",
+      "size_bytes": 176,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpVehicleFrictionSolver.cpp"
+    },
+    {
+      "name": "?getVelocity@hkSolver@@YA?AVhkSimdReal@@ABVhkp1Lin2AngJacobian@@ABVhkpVelocityAccumulator@@1@Z",
+      "symbol": "?getVelocity@hkSolver@@YA?AVhkSimdReal@@ABVhkp1Lin2AngJacobian@@ABVhkpVelocityAccumulator@@1@Z",
+      "rva": "0x84cb3038",
+      "size_bytes": 216,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpVehicleFrictionSolver.cpp"
+    },
+    {
+      "name": "?invert2x2Matrix@hkMathUtil@@YA?AVhkBool@@PBMPAMM@Z",
+      "symbol": "?invert2x2Matrix@hkMathUtil@@YA?AVhkBool@@PBMPAMM@Z",
+      "rva": "0x84cb3110",
+      "size_bytes": 356,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpVehicleFrictionSolver.cpp"
+    }
+  ]
+}

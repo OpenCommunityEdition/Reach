@@ -180,6 +180,11 @@ template<typename Agent>
 class hkpSymmetricAgent : public hkpSymmetricAgentLinearCast<Agent>
 {
 public:
+    explicit hkpSymmetricAgent(hkpContactMgr * manager)
+        : hkpSymmetricAgentLinearCast<Agent>(manager)
+    {
+    }
+
     hkpSymmetricAgent(hkpCdBody const & bodyA, hkpCdBody const & bodyB, hkpCollisionInput const & input, hkpContactMgr * mgr)
         : hkpSymmetricAgentLinearCast<Agent>(bodyA, bodyB, input, mgr)
     {

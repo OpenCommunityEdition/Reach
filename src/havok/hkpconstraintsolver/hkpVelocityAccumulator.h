@@ -19,10 +19,11 @@ public:
     };
 
     hkEnum<hkpAccumulatorType, unsigned char> m_type;
-    hkUint8 m_context;
-    hkUint16 m_deactivationClass;
+    int m_deactivationClass;
     float m_gravityFactor;
     hkVector4 m_linearVel;
     hkVector4 m_angularVel;
     hkVector4 m_invMasses;
+    hkVector4 m_scratch0;
+    hkRotation m_coreFromWorldMatrix;
 };

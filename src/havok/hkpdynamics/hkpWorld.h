@@ -155,6 +155,8 @@ public:
     void getMemUsageForIntegration(MemUsageInfo & memInfo);
     void lock();
     void unlock();
+    void lockReadOnly();
+    void unlockReadOnly();
 
     hkpSimulation * m_simulation;
     hkVector4 m_gravity;

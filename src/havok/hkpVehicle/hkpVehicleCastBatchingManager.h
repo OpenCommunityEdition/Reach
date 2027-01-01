@@ -30,11 +30,13 @@ public:
         hkJobQueue * jobQueue, int numJobs);
     virtual void updateBeforeCollisionDetection();
     virtual int getBufferSize(int numJobs) = 0;
-    virtual int buildAndAddCastJobs(hkpWorld const * world, int numJobs, int filterSize,
+    virtual int buildAndAddCastJobs(hkpWorld const * world, int filterSize, int numJobs,
         hkJobQueue * jobQueue, hkSemaphore * semaphore, void * buffer) = 0;
     virtual void stepVehiclesUsingCastResults(hkStepInfo const & stepInfo, int numJobs, void * buffer) = 0;
 
-    int m_totalNumWheels;
+    static int getStandardFilterSize(hkpWorld const * world);
+
+    hkUint16 m_totalNumWheels;
 };
 
 /* ---------- constants */

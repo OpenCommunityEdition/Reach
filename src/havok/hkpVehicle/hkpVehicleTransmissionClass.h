@@ -30,7 +30,6 @@ public:
         hkMemoryRouter::getInstance().heap().blockFree(p, object->m_memSizeAndFlags);
     }
 
-    hkpVehicleTransmission();
     explicit hkpVehicleTransmission(hkFinishLoadedObjectFlag flag)
         : hkReferencedObject(flag)
     {
@@ -41,13 +40,17 @@ public:
         float m_transmissionRPM;
         float m_mainTransmittedTorque;
         float * m_wheelsTransmittedTorque;
-        hkUint8 m_isDelayed;
-        hkUint8 m_reversing;
+        hkInt8 m_numWheels;
+        hkBool m_reversing;
         hkInt8 m_currentGear;
+        hkBool m_isDelayed;
         float m_clutchDelayCountdown;
     };
 
     virtual void calcTransmission(float deltaTime, hkpVehicleInstance const * vehicle, TransmissionOutput & output) = 0;
+
+protected:
+    hkpVehicleTransmission();
 };
 
 /* ---------- prototypes */

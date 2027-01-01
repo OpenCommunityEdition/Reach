@@ -1,0 +1,79 @@
+{
+  "cluster": "hkpVehicleCastBatchingManager",
+  "description": "havok/hkpVehicle/hkpVehicleCastBatchingManager.cpp (9 functions, 1712 bytes of .text)",
+  "tus": [
+    "src/havok/hkpVehicle/hkpVehicleCastBatchingManager.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkJobQueue.h",
+    "src/havok/hkbase/hkJobThreadPool.h",
+    "src/havok/hkbase/hkWin32Semaphore.h",
+    "src/havok/hkpVehicle/hkpVehicleCastBatchingManager.h",
+    "src/havok/hkpdynamics/hkpWorld.h"
+  ],
+  "functions": [
+    {
+      "name": "?addVehicle@hkpVehicleCastBatchingManager@@UAAXPAVhkpVehicleInstance@@@Z",
+      "symbol": "?addVehicle@hkpVehicleCastBatchingManager@@UAAXPAVhkpVehicleInstance@@@Z",
+      "rva": "0x8483e068",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleCastBatchingManager.cpp"
+    },
+    {
+      "name": "?removeVehicle@hkpVehicleCastBatchingManager@@UAAXPAVhkpVehicleInstance@@@Z",
+      "symbol": "?removeVehicle@hkpVehicleCastBatchingManager@@UAAXPAVhkpVehicleInstance@@@Z",
+      "rva": "0x8483e0c8",
+      "size_bytes": 272,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleCastBatchingManager.cpp"
+    },
+    {
+      "name": "?updateBeforeCollisionDetection@hkpVehicleCastBatchingManager@@UAAXXZ",
+      "symbol": "?updateBeforeCollisionDetection@hkpVehicleCastBatchingManager@@UAAXXZ",
+      "rva": "0x8483e1d8",
+      "size_bytes": 116,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleCastBatchingManager.cpp"
+    },
+    {
+      "name": "?stepVehiclesSynchronously@hkpVehicleCastBatchingManager@@UAAXPAVhkpWorld@@PAVhkJobThreadPool@@PAVhkJobQueue@@H@Z",
+      "symbol": "?stepVehiclesSynchronously@hkpVehicleCastBatchingManager@@UAAXPAVhkpWorld@@PAVhkJobThreadPool@@PAVhkJobQueue@@H@Z",
+      "rva": "0x8483e250",
+      "size_bytes": 600,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleCastBatchingManager.cpp"
+    },
+    {
+      "name": "?getStandardFilterSize@hkpVehicleCastBatchingManager@@SAHPBVhkpWorld@@@Z",
+      "symbol": "?getStandardFilterSize@hkpVehicleCastBatchingManager@@SAHPBVhkpWorld@@@Z",
+      "rva": "0x8483e4a8",
+      "size_bytes": 260,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleCastBatchingManager.cpp"
+    },
+    {
+      "name": "??2hkSemaphore@@SAPAXIPAX@Z",
+      "symbol": "??2hkSemaphore@@SAPAXIPAX@Z",
+      "rva": "0x8483e5b0",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleCastBatchingManager.cpp"
+    },
+    {
+      "name": "??8?$hkEnum@W4hkpFilterType@hkpCollisionFilter@@I@@QBA?AVhkBool@@W4hkpFilterType@hkpCollisionFilter@@@Z",
+      "symbol": "??8?$hkEnum@W4hkpFilterType@hkpCollisionFilter@@I@@QBA?AVhkBool@@W4hkpFilterType@hkpCollisionFilter@@@Z",
+      "rva": "0x8483e630",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleCastBatchingManager.cpp"
+    },
+    {
+      "name": "??$hkAlignedAllocate@VhkSemaphore@@@@YAPAVhkSemaphore@@HHH@Z",
+      "symbol": "??$hkAlignedAllocate@VhkSemaphore@@@@YAPAVhkSemaphore@@HHH@Z",
+      "rva": "0x8483e680",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleCastBatchingManager.cpp"
+    },
+    {
+      "name": "??$hkAlignedDeallocate@VhkSemaphore@@@@YAXPAVhkSemaphore@@@Z",
+      "symbol": "??$hkAlignedDeallocate@VhkSemaphore@@@@YAXPAVhkSemaphore@@@Z",
+      "rva": "0x8483e6e0",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleCastBatchingManager.cpp"
+    }
+  ]
+}

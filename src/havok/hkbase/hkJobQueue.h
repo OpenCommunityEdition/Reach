@@ -10,7 +10,8 @@
 
 enum hkJobType
 {
-    HK_JOB_TYPE_COLLISION_QUERY = 2
+    HK_JOB_TYPE_COLLISION_QUERY = 2,
+    HK_JOB_TYPE_ALL = 11
 };
 
 struct hkJob
@@ -39,6 +40,7 @@ public:
     };
 
     JobStatus finishJobAndGetNextJob(const JobQueueEntry * oldJob, JobQueueEntry & nextJob, WaitStatus wait);
+    JobStatus processAllJobs();
     enum JobPopFuncResult { POP_QUEUE_ENTRY, DO_NOT_POP_QUEUE_ENTRY };
     enum JobCreationStatus { JOB_CREATED, NO_JOB_CREATED };
 

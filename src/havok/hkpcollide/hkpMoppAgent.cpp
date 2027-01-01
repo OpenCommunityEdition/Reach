@@ -1,149 +1,115 @@
+#define HK_DISABLE_MATH_CONSTRUCTORS
+
 /* ---------- headers */
 
-#include "havok\hkpcollide\hkpMoppAgent.h"
+#include "havok/hkbase/hkVector4.h"
+#include "havok/hkpcollide/hkpMoppAgent.h"
+#include "havok/hkpcollide/hkpSymmetricAgentLinearCast.h"
+#include "havok/hkpcollide/hkpMoppBvTreeShape.h"
+#include "havok/hkpcollide/hkpCdBodyClass.h"
+#include "havok/hkpinternal/hkpMoppAabbCastVirtualMachine.h"
+#include "havok/hkpinternal/hkpMoppCode.h"
+#include "havok/hkbase/hkMonitorStream.h"
+#include "havok/hkbase/hkTransform.h"
+#include "havok/hkbase/hkAabb.h"
+#include "havok/hkbase/hkMathTypes.h"
+#include "havok/hkbase/hkError.h"
 
-/* ---------- constants */
-
-/* ---------- definitions */
-
-/* ---------- prototypes */
-
-/* ---------- globals */
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ ".\\Agent\\CompoundAgent\\BvTree\\hkpMoppAgent.cpp"
 
 /* ---------- public code */
 
-/* ---------- private code */
+hkpMoppAgent::hkpMoppAgent(hkpContactMgr * manager)
+    : hkpBvTreeAgent(manager)
+{
+}
 
-/* ---------- reverse engineering */
+void hkpMoppAgent::registerAgent(hkpCollisionDispatcher * dispatcher)
+{
+    typedef hkpSymmetricAgentLinearCast<hkpMoppAgent> FlippedAgent;
+    {
+        hkpCollisionDispatcher::AgentFuncs f;
+        f.m_createFunc = createBvTreeShapeAgent;
+        f.m_getPenetrationsFunc = FlippedAgent::staticGetPenetrations;
+        f.m_getClosestPointFunc = FlippedAgent::staticGetClosestPoints;
+        f.m_linearCastFunc = FlippedAgent::staticLinearCast;
+        f.m_isFlipped = true;
+        f.m_isPredictive = false;
+        dispatcher->registerCollisionAgent(f, HK_SHAPE_MOPP, HK_SHAPE_ALL);
+    }
+    {
+        hkpCollisionDispatcher::AgentFuncs f;
+        f.m_createFunc = createShapeBvAgent;
+        f.m_getPenetrationsFunc = hkpBvTreeAgent::staticGetPenetrations;
+        f.m_getClosestPointFunc = hkpBvTreeAgent::staticGetClosestPoints;
+        f.m_linearCastFunc = hkpMoppAgent::staticLinearCast;
+        f.m_isFlipped = false;
+        f.m_isPredictive = false;
+        dispatcher->registerCollisionAgent(f, HK_SHAPE_ALL, HK_SHAPE_MOPP);
+    }
+    {
+        hkpCollisionDispatcher::AgentFuncs f;
+        f.m_createFunc = hkpMoppAgent::createBvBvAgent;
+        f.m_getPenetrationsFunc = hkpBvTreeAgent::staticGetPenetrations;
+        f.m_getClosestPointFunc = hkpBvTreeAgent::staticGetClosestPoints;
+        f.m_linearCastFunc = hkpMoppAgent::staticLinearCast;
+        f.m_isFlipped = false;
+        f.m_isPredictive = true;
+        dispatcher->registerCollisionAgent(f, HK_SHAPE_MOPP, HK_SHAPE_MOPP);
+    }
+}
 
-// const hkpMoppAgent::`RTTI Complete Object Locator'; // "??_R4hkpMoppAgent@@6B@"
-// hkpMoppAgent::`RTTI Class Hierarchy Descriptor'; // "??_R3hkpMoppAgent@@8"
-// hkpMoppAgent::`RTTI Base Class Array'; // "??_R2hkpMoppAgent@@8"
-// hkpMoppAgent::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkpMoppAgent@@8"
-// const hkpSymmetricAgent<class hkpMoppAgent>::`RTTI Complete Object Locator'; // "??_R4?$hkpSymmetricAgent@VhkpMoppAgent@@@@6B@"
-// hkpSymmetricAgent<class hkpMoppAgent>::`RTTI Class Hierarchy Descriptor'; // "??_R3?$hkpSymmetricAgent@VhkpMoppAgent@@@@8"
-// hkpSymmetricAgent<class hkpMoppAgent>::`RTTI Base Class Array'; // "??_R2?$hkpSymmetricAgent@VhkpMoppAgent@@@@8"
-// hkpSymmetricAgent<class hkpMoppAgent>::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@?$hkpSymmetricAgent@VhkpMoppAgent@@@@8"
-// hkpSymmetricAgentLinearCast<class hkpMoppAgent>::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@?$hkpSymmetricAgentLinearCast@VhkpMoppAgent@@@@8"
-// hkpSymmetricAgentLinearCast<class hkpMoppAgent>::`RTTI Class Hierarchy Descriptor'; // "??_R3?$hkpSymmetricAgentLinearCast@VhkpMoppAgent@@@@8"
-// hkpSymmetricAgentLinearCast<class hkpMoppAgent>::`RTTI Base Class Array'; // "??_R2?$hkpSymmetricAgentLinearCast@VhkpMoppAgent@@@@8"
-// const hkpSymmetricAgentLinearCast<class hkpMoppAgent>::`RTTI Complete Object Locator'; // "??_R4?$hkpSymmetricAgentLinearCast@VhkpMoppAgent@@@@6B@"
-// class hkpMoppAgent::`RTTI Type Descriptor'; // "??_R0?AVhkpMoppAgent@@@8"
-// class hkpSymmetricAgent<class hkpMoppAgent>::`RTTI Type Descriptor'; // "??_R0?AV?$hkpSymmetricAgent@VhkpMoppAgent@@@@@8"
-// class hkpSymmetricAgentLinearCast<class hkpMoppAgent>::`RTTI Type Descriptor'; // "??_R0?AV?$hkpSymmetricAgentLinearCast@VhkpMoppAgent@@@@@8"
+hkpCollisionAgent * hkpMoppAgent::createBvBvAgent(const hkpCdBody & bodyA, const hkpCdBody & bodyB, const hkpCollisionInput & input, hkpContactMgr * mgr)
+{
+    const hkpMoppBvTreeShape * bvA = static_cast<const hkpMoppBvTreeShape *>(bodyA.getShape());
+    const hkpMoppBvTreeShape * bvB = static_cast<const hkpMoppBvTreeShape *>(bodyB.getShape());
+#line 80
+    HK_ASSERT2(0xec6c2e4d, bvA->getMoppCode() && bvB->getMoppCode(), "No Mopp Code in a MoppBvTreeShape.");
+    int sizeA = bvA->getMoppCode()->m_data.getSize();
+    int sizeB = bvB->getMoppCode()->m_data.getSize();
+    if (sizeA < sizeB)
+    {
+        hkpMoppAgent * agent = new hkpMoppAgent(mgr);
+        return agent;
+    }
+    else
+    {
+        hkpSymmetricAgent<hkpMoppAgent> * agent = new hkpSymmetricAgent<hkpMoppAgent>(mgr);
+        return agent;
+    }
+}
 
-// protected: hkpMoppAgent::hkpMoppAgent(class hkpContactMgr *);
-// public: static void hkpMoppAgent::registerAgent(class hkpCollisionDispatcher *);
-// public: static class hkpCollisionAgent * hkpMoppAgent::createBvBvAgent(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpContactMgr *);
-// public: static void hkpMoppAgent::staticLinearCast(class hkpCdBody const &, class hkpCdBody const &, struct hkpLinearCastCollisionInput const &, class hkpCdPointCollector &, class hkpCdPointCollector *);
-// merged_83FDCCE0;
-// public: virtual hkpMoppAgent::~hkpMoppAgent(void);
-// public: hkpMoppAabbCastVirtualMachine::hkpMoppAabbCastVirtualMachine(void);
-// public: hkpMoppAabbCastVirtualMachine::~hkpMoppAabbCastVirtualMachine(void);
-// public: hkpSymmetricAgent<class hkpMoppAgent>::hkpSymmetricAgent<class hkpMoppAgent>(class hkpContactMgr *);
-// merged_83FDCDF0;
-// public: virtual hkpSymmetricAgent<class hkpMoppAgent>::~hkpSymmetricAgent<class hkpMoppAgent>(void);
-// public: virtual hkpSymmetricAgentLinearCast<class hkpMoppAgent>::~hkpSymmetricAgentLinearCast<class hkpMoppAgent>(void);
-// public: hkpSymmetricAgentLinearCast<class hkpMoppAgent>::hkpSymmetricAgentLinearCast<class hkpMoppAgent>(class hkpContactMgr *);
-// merged_83FDCED0;
-// public: virtual void hkpSymmetricAgentLinearCast<class hkpMoppAgent>::getPenetrations(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpCdBodyPairCollector &);
-// public: virtual void hkpSymmetricAgentLinearCast<class hkpMoppAgent>::getClosestPoints(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpCdPointCollector &);
-// public: virtual void hkpSymmetricAgentLinearCast<class hkpMoppAgent>::processCollision(class hkpCdBody const &, class hkpCdBody const &, struct hkpProcessCollisionInput const &, struct hkpProcessCollisionOutput &);
-// public: virtual void hkpSymmetricAgentLinearCast<class hkpMoppAgent>::updateShapeCollectionFilter(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpConstraintOwner &);
-// public: virtual void hkpSymmetricAgent<class hkpMoppAgent>::linearCast(class hkpCdBody const &, class hkpCdBody const &, struct hkpLinearCastCollisionInput const &, class hkpCdPointCollector &, class hkpCdPointCollector *);
+void hkpMoppAgent::staticLinearCast(const hkpCdBody & bodyA, const hkpCdBody & bodyB, const hkpLinearCastCollisionInput & input, hkpCdPointCollector & collector, hkpCdPointCollector * startCollector)
+{
+    HK_MONITOR_TIMER("TtMopp");
 
-//protected: hkpMoppAgent::hkpMoppAgent(class hkpContactMgr *)
-//{
-//    mangled_ppc("??0hkpMoppAgent@@IAA@PAVhkpContactMgr@@@Z");
-//};
+    hkAabb aabb;
+    {
+        hkTransform bTa;
+        const hkTransform & bTw = bodyB.getTransform();
+        const hkTransform & aTw = bodyA.getTransform();
+        bTa.setMulInverseMul(bTw, aTw);
+        bodyA.getShape()->getAabb(bTa, input.m_tolerance, aabb);
+    }
 
-//public: static void hkpMoppAgent::registerAgent(class hkpCollisionDispatcher *)
-//{
-//    mangled_ppc("?registerAgent@hkpMoppAgent@@SAXPAVhkpCollisionDispatcher@@@Z");
-//};
+    hkVector4 pathB;
+    pathB.setRotatedInverseDir(bodyB.getTransform().getRotation(), input.m_path);
 
-//public: static class hkpCollisionAgent * hkpMoppAgent::createBvBvAgent(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpContactMgr *)
-//{
-//    mangled_ppc("?createBvBvAgent@hkpMoppAgent@@SAPAVhkpCollisionAgent@@ABVhkpCdBody@@0ABUhkpCollisionInput@@PAVhkpContactMgr@@@Z");
-//};
+    hkpMoppAabbCastVirtualMachine::hkpAabbCastInput castInput;
+    castInput.m_bodyA = &bodyA;
+    castInput.m_bodyB = &bodyB;
+    castInput.m_from.setInterpolate4(aabb.m_min, aabb.m_max, 0.5f);
+    castInput.m_to.setAdd4(castInput.m_from, pathB);
+    castInput.m_halfExtents.setSub4(aabb.m_max, aabb.m_min);
+    castInput.m_halfExtents.mul4(0.5f);
+    hkVector4 tolerance;
+    tolerance.setAll3(input.getTolerance());
+    castInput.m_halfExtents.add4(tolerance);
+    castInput.m_collisionInput = &input;
 
-//public: static void hkpMoppAgent::staticLinearCast(class hkpCdBody const &, class hkpCdBody const &, struct hkpLinearCastCollisionInput const &, class hkpCdPointCollector &, class hkpCdPointCollector *)
-//{
-//    mangled_ppc("?staticLinearCast@hkpMoppAgent@@SAXABVhkpCdBody@@0ABUhkpLinearCastCollisionInput@@AAVhkpCdPointCollector@@PAV4@@Z");
-//};
+    hkpMoppAabbCastVirtualMachine machine;
+    machine.aabbCast(castInput, collector, startCollector);
 
-//merged_83FDCCE0
-//{
-//    mangled_ppc("merged_83FDCCE0");
-//};
-
-//public: virtual hkpMoppAgent::~hkpMoppAgent(void)
-//{
-//    mangled_ppc("??1hkpMoppAgent@@UAA@XZ");
-//};
-
-//public: hkpMoppAabbCastVirtualMachine::hkpMoppAabbCastVirtualMachine(void)
-//{
-//    mangled_ppc("??0hkpMoppAabbCastVirtualMachine@@QAA@XZ");
-//};
-
-//public: hkpMoppAabbCastVirtualMachine::~hkpMoppAabbCastVirtualMachine(void)
-//{
-//    mangled_ppc("??1hkpMoppAabbCastVirtualMachine@@QAA@XZ");
-//};
-
-//public: hkpSymmetricAgent<class hkpMoppAgent>::hkpSymmetricAgent<class hkpMoppAgent>(class hkpContactMgr *)
-//{
-//    mangled_ppc("??0?$hkpSymmetricAgent@VhkpMoppAgent@@@@QAA@PAVhkpContactMgr@@@Z");
-//};
-
-//merged_83FDCDF0
-//{
-//    mangled_ppc("merged_83FDCDF0");
-//};
-
-//public: virtual hkpSymmetricAgent<class hkpMoppAgent>::~hkpSymmetricAgent<class hkpMoppAgent>(void)
-//{
-//    mangled_ppc("??1?$hkpSymmetricAgent@VhkpMoppAgent@@@@UAA@XZ");
-//};
-
-//public: virtual hkpSymmetricAgentLinearCast<class hkpMoppAgent>::~hkpSymmetricAgentLinearCast<class hkpMoppAgent>(void)
-//{
-//    mangled_ppc("??1?$hkpSymmetricAgentLinearCast@VhkpMoppAgent@@@@UAA@XZ");
-//};
-
-//public: hkpSymmetricAgentLinearCast<class hkpMoppAgent>::hkpSymmetricAgentLinearCast<class hkpMoppAgent>(class hkpContactMgr *)
-//{
-//    mangled_ppc("??0?$hkpSymmetricAgentLinearCast@VhkpMoppAgent@@@@QAA@PAVhkpContactMgr@@@Z");
-//};
-
-//merged_83FDCED0
-//{
-//    mangled_ppc("merged_83FDCED0");
-//};
-
-//public: virtual void hkpSymmetricAgentLinearCast<class hkpMoppAgent>::getPenetrations(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpCdBodyPairCollector &)
-//{
-//    mangled_ppc("?getPenetrations@?$hkpSymmetricAgentLinearCast@VhkpMoppAgent@@@@UAAXABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkpCdBodyPairCollector@@@Z");
-//};
-
-//public: virtual void hkpSymmetricAgentLinearCast<class hkpMoppAgent>::getClosestPoints(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpCdPointCollector &)
-//{
-//    mangled_ppc("?getClosestPoints@?$hkpSymmetricAgentLinearCast@VhkpMoppAgent@@@@UAAXABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkpCdPointCollector@@@Z");
-//};
-
-//public: virtual void hkpSymmetricAgentLinearCast<class hkpMoppAgent>::processCollision(class hkpCdBody const &, class hkpCdBody const &, struct hkpProcessCollisionInput const &, struct hkpProcessCollisionOutput &)
-//{
-//    mangled_ppc("?processCollision@?$hkpSymmetricAgentLinearCast@VhkpMoppAgent@@@@UAAXABVhkpCdBody@@0ABUhkpProcessCollisionInput@@AAUhkpProcessCollisionOutput@@@Z");
-//};
-
-//public: virtual void hkpSymmetricAgentLinearCast<class hkpMoppAgent>::updateShapeCollectionFilter(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpConstraintOwner &)
-//{
-//    mangled_ppc("?updateShapeCollectionFilter@?$hkpSymmetricAgentLinearCast@VhkpMoppAgent@@@@UAAXABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkpConstraintOwner@@@Z");
-//};
-
-//public: virtual void hkpSymmetricAgent<class hkpMoppAgent>::linearCast(class hkpCdBody const &, class hkpCdBody const &, struct hkpLinearCastCollisionInput const &, class hkpCdPointCollector &, class hkpCdPointCollector *)
-//{
-//    mangled_ppc("?linearCast@?$hkpSymmetricAgent@VhkpMoppAgent@@@@UAAXABVhkpCdBody@@0ABUhkpLinearCastCollisionInput@@AAVhkpCdPointCollector@@PAV4@@Z");
-//};
-
+    HK_MONITOR_TIMER("Et");
+}

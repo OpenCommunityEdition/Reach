@@ -1,0 +1,83 @@
+{
+  "cluster": "hkpVehicleDefaultTransmission",
+  "description": "havok/hkpVehicle/hkpVehicleDefaultTransmission.cpp (10 functions, 2760 bytes of .text)",
+  "tus": [
+    "src/havok/hkpVehicle/hkpVehicleDefaultTransmission.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpVehicle/hkpVehicleDefaultTransmission.h",
+    "src/havok/hkpVehicle/hkpVehicleTransmissionClass.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkpVehicleDefaultTransmission@@QAA@XZ",
+      "symbol": "??0hkpVehicleDefaultTransmission@@QAA@XZ",
+      "rva": "0x84842668",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultTransmission.cpp"
+    },
+    {
+      "name": "?getCurrentRatio@hkpVehicleDefaultTransmission@@UBAMPBVhkpVehicleInstance@@AAUTransmissionOutput@hkpVehicleTransmission@@@Z",
+      "symbol": "?getCurrentRatio@hkpVehicleDefaultTransmission@@UBAMPBVhkpVehicleInstance@@AAUTransmissionOutput@hkpVehicleTransmission@@@Z",
+      "rva": "0x84842710",
+      "size_bytes": 148,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultTransmission.cpp"
+    },
+    {
+      "name": "?calculatePrimaryTransmissionRatio@hkpVehicleDefaultTransmission@@SAMMMMM@Z",
+      "symbol": "?calculatePrimaryTransmissionRatio@hkpVehicleDefaultTransmission@@SAMMMMM@Z",
+      "rva": "0x848427a8",
+      "size_bytes": 808,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultTransmission.cpp"
+    },
+    {
+      "name": "?calcTransmission@hkpVehicleDefaultTransmission@@UAAXMPBVhkpVehicleInstance@@AAUTransmissionOutput@hkpVehicleTransmission@@@Z",
+      "symbol": "?calcTransmission@hkpVehicleDefaultTransmission@@UAAXMPBVhkpVehicleInstance@@AAUTransmissionOutput@hkpVehicleTransmission@@@Z",
+      "rva": "0x84842ad0",
+      "size_bytes": 332,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultTransmission.cpp"
+    },
+    {
+      "name": "?calcMainTransmittedTorque@hkpVehicleDefaultTransmission@@UBAMPBVhkpVehicleInstance@@AAUTransmissionOutput@hkpVehicleTransmission@@@Z",
+      "symbol": "?calcMainTransmittedTorque@hkpVehicleDefaultTransmission@@UBAMPBVhkpVehicleInstance@@AAUTransmissionOutput@hkpVehicleTransmission@@@Z",
+      "rva": "0x84842c20",
+      "size_bytes": 144,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultTransmission.cpp"
+    },
+    {
+      "name": "?calcTransmissionRPM@hkpVehicleDefaultTransmission@@UBAMPBVhkpVehicleInstance@@AAUTransmissionOutput@hkpVehicleTransmission@@@Z",
+      "symbol": "?calcTransmissionRPM@hkpVehicleDefaultTransmission@@UBAMPBVhkpVehicleInstance@@AAUTransmissionOutput@hkpVehicleTransmission@@@Z",
+      "rva": "0x84842cb0",
+      "size_bytes": 300,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultTransmission.cpp"
+    },
+    {
+      "name": "?updateCurrentGear@hkpVehicleDefaultTransmission@@UAAXMPBVhkpVehicleInstance@@AAUTransmissionOutput@hkpVehicleTransmission@@@Z",
+      "symbol": "?updateCurrentGear@hkpVehicleDefaultTransmission@@UAAXMPBVhkpVehicleInstance@@AAUTransmissionOutput@hkpVehicleTransmission@@@Z",
+      "rva": "0x84842de0",
+      "size_bytes": 376,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultTransmission.cpp"
+    },
+    {
+      "name": "?calcIsReversing@hkpVehicleDefaultTransmission@@UBA?AVhkBool@@PBVhkpVehicleInstance@@AAUTransmissionOutput@hkpVehicleTransmission@@@Z",
+      "symbol": "?calcIsReversing@hkpVehicleDefaultTransmission@@UBA?AVhkBool@@PBVhkpVehicleInstance@@AAUTransmissionOutput@hkpVehicleTransmission@@@Z",
+      "rva": "0x84842f58",
+      "size_bytes": 144,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultTransmission.cpp"
+    },
+    {
+      "name": "?checkTotalWheelTorqueRatio@hkpVehicleDefaultTransmission@@IBAXPBVhkpVehicleInstance@@@Z",
+      "symbol": "?checkTotalWheelTorqueRatio@hkpVehicleDefaultTransmission@@IBAXPBVhkpVehicleInstance@@@Z",
+      "rva": "0x84842fe8",
+      "size_bytes": 284,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultTransmission.cpp"
+    },
+    {
+      "name": "??0hkpVehicleTransmission@@IAA@XZ",
+      "symbol": "??0hkpVehicleTransmission@@IAA@XZ",
+      "rva": "0x84843108",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultTransmission.cpp"
+    }
+  ]
+}

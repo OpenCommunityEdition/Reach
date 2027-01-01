@@ -94,7 +94,7 @@ public:
     void setRunsOnSpuOrPpu();
 
     float m_tolerance;
-    hkpShapeCollectionFilter const * m_shapeCollectionFilter;
+    float m_maxExtraPenetration;
     float m_iterativeLinearCastEarlyOutDistance;
     int m_iterativeLinearCastMaxIterations;
     int m_numCommandsPerTask;
@@ -120,6 +120,16 @@ public:
 protected:
     friend class hkpCollisionQueryJobQueueUtils;
     hkJobQueue::JobPopFuncResult popJobTask(hkpWorldLinearCastJob & task);
+};
+
+__declspec(align(16)) struct hkpPairGetClosestPointsCommand
+{
+    hkpCollidable const * m_collidableA;
+    hkpCollidable const * m_collidableB;
+    hkpRootCdPoint * m_results;
+    int m_resultsCapacity;
+    int m_numResultsOut;
+    unsigned int * m_indexIntoSharedResults;
 };
 
 struct hkpPairGetClosestPointsJob
@@ -161,4 +171,5 @@ public:
 /* ---------- public code */
 
 #endif // __HKPCOLLISIONQUERYJOBS_H__
+
 

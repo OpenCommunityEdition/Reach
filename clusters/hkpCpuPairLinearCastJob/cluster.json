@@ -1,0 +1,27 @@
+{
+  "cluster": "hkpCpuPairLinearCastJob",
+  "description": "havok/hkpcollide/hkpCpuPairLinearCastJob.cpp (2 functions, 1040 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpCpuPairLinearCastJob.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpcollide/hkpCollisionQueryJobs.h",
+    "src/havok/hkpcollide/hkpFixedBufferCdPointCollector.h"
+  ],
+  "functions": [
+    {
+      "name": "?hkCpuPairLinearCastImplementation@@YAXABUhkpPairLinearCastJob@@ABUhkpProcessCollisionInput@@PAUhkpPairLinearCastCommand@@H@Z",
+      "symbol": "?hkCpuPairLinearCastImplementation@@YAXABUhkpPairLinearCastJob@@ABUhkpProcessCollisionInput@@PAUhkpPairLinearCastCommand@@H@Z",
+      "rva": "0x84ca6c58",
+      "size_bytes": 768,
+      "tu_file": "src/havok/hkpcollide/hkpCpuPairLinearCastJob.cpp"
+    },
+    {
+      "name": "?hkCpuPairLinearCastJob@@YA?AW4JobStatus@hkJobQueue@@AAV2@AAUJobQueueEntry@2@@Z",
+      "symbol": "?hkCpuPairLinearCastJob@@YA?AW4JobStatus@hkJobQueue@@AAV2@AAUJobQueueEntry@2@@Z",
+      "rva": "0x84ca6f58",
+      "size_bytes": 272,
+      "tu_file": "src/havok/hkpcollide/hkpCpuPairLinearCastJob.cpp"
+    }
+  ]
+}

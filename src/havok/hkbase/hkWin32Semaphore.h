@@ -4,6 +4,8 @@
 
 /* ---------- headers */
 
+#include "havok/hkbase/hkError.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -11,6 +13,17 @@
 class hkSemaphore
 {
 public:
+    static void * operator new(unsigned int n, void * memory)
+    {
+        if (n != sizeof(hkSemaphore) && hkSingleton<hkError>::getInstance().message(
+            hkError::MESSAGE_ASSERT, 0x77bb90a1, "n == sizeof(hkSemaphore)",
+            "d:\\build\\20090926_024535\\Source\\Common/Base/Thread/Semaphore/hkSemaphore.h", 39))
+        {
+            __debugbreak();
+        }
+        return memory;
+    }
+
     hkSemaphore(int initialCount, int maxCount);
     ~hkSemaphore();
 

@@ -1,0 +1,90 @@
+{
+  "cluster": "hkpCpuPairGetClosestPointsJob",
+  "description": "havok/hkpcollide/hkpCpuPairGetClosestPointsJob.cpp (11 functions, 1916 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpCpuPairGetClosestPointsJob.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpcollide/hkpCollisionQueryJobs.h",
+    "src/havok/hkpcollide/hkpFixedBufferCdPointCollector.h"
+  ],
+  "functions": [
+    {
+      "name": "?hkCpuPairGetClosestPointsImplementation@@YAXABUhkpPairGetClosestPointsJob@@ABUhkpProcessCollisionInput@@PAUhkpPairGetClosestPointsCommand@@H@Z",
+      "symbol": "?hkCpuPairGetClosestPointsImplementation@@YAXABUhkpPairGetClosestPointsJob@@ABUhkpProcessCollisionInput@@PAUhkpPairGetClosestPointsCommand@@H@Z",
+      "rva": "0x84ca5558",
+      "size_bytes": 828,
+      "tu_file": "src/havok/hkpcollide/hkpCpuPairGetClosestPointsJob.cpp"
+    },
+    {
+      "name": "?hkCpuPairGetClosestPointsJob@@YA?AW4JobStatus@hkJobQueue@@AAV2@AAUJobQueueEntry@2@@Z",
+      "symbol": "?hkCpuPairGetClosestPointsJob@@YA?AW4JobStatus@hkJobQueue@@AAV2@AAUJobQueueEntry@2@@Z",
+      "rva": "0x84ca5898",
+      "size_bytes": 272,
+      "tu_file": "src/havok/hkpcollide/hkpCpuPairGetClosestPointsJob.cpp"
+    },
+    {
+      "name": "??2hkpFixedBufferCdPointCollector@@SAPAXIPAX@Z",
+      "symbol": "??2hkpFixedBufferCdPointCollector@@SAPAXIPAX@Z",
+      "rva": "0x84ca59a8",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpcollide/hkpCpuPairGetClosestPointsJob.cpp"
+    },
+    {
+      "name": "??0hkpFixedBufferCdPointCollector@@QAA@PAUhkpRootCdPoint@@H@Z",
+      "symbol": "??0hkpFixedBufferCdPointCollector@@QAA@PAUhkpRootCdPoint@@H@Z",
+      "rva": "0x84ca5a28",
+      "size_bytes": 180,
+      "tu_file": "src/havok/hkpcollide/hkpCpuPairGetClosestPointsJob.cpp"
+    },
+    {
+      "name": "merged_84CA5AE0",
+      "symbol": "merged_84CA5AE0",
+      "rva": "0x84ca5ae0",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpcollide/hkpCpuPairGetClosestPointsJob.cpp"
+    },
+    {
+      "name": "??3hkpFixedBufferCdPointCollector@@SAXPAX@Z",
+      "symbol": "??3hkpFixedBufferCdPointCollector@@SAXPAX@Z",
+      "rva": "0x84ca5b28",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpcollide/hkpCpuPairGetClosestPointsJob.cpp"
+    },
+    {
+      "name": "??1hkpFixedBufferCdPointCollector@@UAA@XZ",
+      "symbol": "??1hkpFixedBufferCdPointCollector@@UAA@XZ",
+      "rva": "0x84ca5b80",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpcollide/hkpCpuPairGetClosestPointsJob.cpp"
+    },
+    {
+      "name": "?getNumHits@hkpFixedBufferCdPointCollector@@QAAHXZ",
+      "symbol": "?getNumHits@hkpFixedBufferCdPointCollector@@QAAHXZ",
+      "rva": "0x84ca5ba8",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpcollide/hkpCpuPairGetClosestPointsJob.cpp"
+    },
+    {
+      "name": "?addCdPoint@hkpFixedBufferCdPointCollector@@MAAXABUhkpCdPoint@@@Z",
+      "symbol": "?addCdPoint@hkpFixedBufferCdPointCollector@@MAAXABUhkpCdPoint@@@Z",
+      "rva": "0x84ca5bd8",
+      "size_bytes": 228,
+      "tu_file": "src/havok/hkpcollide/hkpCpuPairGetClosestPointsJob.cpp"
+    },
+    {
+      "name": "??0?$hkPadSpu@PAUhkpRootCdPoint@@@@QAA@XZ",
+      "symbol": "??0?$hkPadSpu@PAUhkpRootCdPoint@@@@QAA@XZ",
+      "rva": "0x84ca5cc0",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpcollide/hkpCpuPairGetClosestPointsJob.cpp"
+    },
+    {
+      "name": "??4?$hkPadSpu@PAUhkpRootCdPoint@@@@QAAXPAUhkpRootCdPoint@@@Z",
+      "symbol": "??4?$hkPadSpu@PAUhkpRootCdPoint@@@@QAAXPAUhkpRootCdPoint@@@Z",
+      "rva": "0x84ca5cd0",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkpcollide/hkpCpuPairGetClosestPointsJob.cpp"
+    }
+  ]
+}

@@ -12,32 +12,30 @@
 
 /* ---------- public code */
 
-/* ---------- private code */
+hkCppTypeInfoHash::hkCppTypeInfoHash(type_info const & info)
+{
+    char const * name = hkCppRttiInfoUtil::getRawName(info);
+    unsigned int hash = 0;
+    for (; *name; ++name)
+    {
+        hash = hash * 31 + *name;
+    }
+    m_hash = hash;
+    m_typeInfo = &info;
+}
 
-/* ---------- reverse engineering */
+char const * hkCppRttiInfoUtil::getName(type_info const & info)
+{
+    return info.name();
+}
 
-// public: hkCppTypeInfoHash::hkCppTypeInfoHash(class type_info const &);
-// public: static char const * hkCppRttiInfoUtil::getName(class type_info const &);
-// public: static char const * hkCppRttiInfoUtil::getRawName(class type_info const &);
-// public: static class type_info const * hkCppRttiInfoUtil::getVirtualClassType(void *);
+char const * hkCppRttiInfoUtil::getRawName(type_info const & info)
+{
+    return info.raw_name();
+}
 
-//public: hkCppTypeInfoHash::hkCppTypeInfoHash(class type_info const &)
-//{
-//    mangled_ppc("??0hkCppTypeInfoHash@@QAA@ABVtype_info@@@Z");
-//};
-
-//public: static char const * hkCppRttiInfoUtil::getName(class type_info const &)
-//{
-//    mangled_ppc("?getName@hkCppRttiInfoUtil@@SAPBDABVtype_info@@@Z");
-//};
-
-//public: static char const * hkCppRttiInfoUtil::getRawName(class type_info const &)
-//{
-//    mangled_ppc("?getRawName@hkCppRttiInfoUtil@@SAPBDABVtype_info@@@Z");
-//};
-
-//public: static class type_info const * hkCppRttiInfoUtil::getVirtualClassType(void *)
-//{
-//    mangled_ppc("?getVirtualClassType@hkCppRttiInfoUtil@@SAPBVtype_info@@PAX@Z");
-//};
-
+type_info const * hkCppRttiInfoUtil::getVirtualClassType(void * object)
+{
+    hkBaseObject * base = static_cast<hkBaseObject *>(object);
+    return &typeid(*base);
+}

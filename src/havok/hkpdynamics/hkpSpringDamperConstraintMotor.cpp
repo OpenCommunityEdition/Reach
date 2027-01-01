@@ -12,32 +12,24 @@
 
 /* ---------- public code */
 
-/* ---------- private code */
+hkpSpringDamperConstraintMotor::hkpSpringDamperConstraintMotor()
+{
+    m_type = TYPE_SPRING_DAMPER;
+    setMaxForce(1000000.0f);
+    m_springConstant = 0.0f;
+    m_springDamping = 0.0f;
+}
 
-/* ---------- reverse engineering */
+hkpSpringDamperConstraintMotor::hkpSpringDamperConstraintMotor(float springConstant, float springDamping, float maxForce)
+{
+    m_type = TYPE_SPRING_DAMPER;
+    setMaxForce(maxForce);
+    m_springConstant = springConstant;
+    m_springDamping = springDamping;
+}
 
-// public: hkpSpringDamperConstraintMotor::hkpSpringDamperConstraintMotor(void);
-// public: hkpSpringDamperConstraintMotor::hkpSpringDamperConstraintMotor(float, float, float);
-// public: virtual class hkpConstraintMotor * hkpSpringDamperConstraintMotor::clone(void) const;
-// public: hkpSpringDamperConstraintMotor::hkpSpringDamperConstraintMotor(class hkpSpringDamperConstraintMotor const &);
-
-//public: hkpSpringDamperConstraintMotor::hkpSpringDamperConstraintMotor(void)
-//{
-//    mangled_ppc("??0hkpSpringDamperConstraintMotor@@QAA@XZ");
-//};
-
-//public: hkpSpringDamperConstraintMotor::hkpSpringDamperConstraintMotor(float, float, float)
-//{
-//    mangled_ppc("??0hkpSpringDamperConstraintMotor@@QAA@MMM@Z");
-//};
-
-//public: virtual class hkpConstraintMotor * hkpSpringDamperConstraintMotor::clone(void) const
-//{
-//    mangled_ppc("?clone@hkpSpringDamperConstraintMotor@@UBAPAVhkpConstraintMotor@@XZ");
-//};
-
-//public: hkpSpringDamperConstraintMotor::hkpSpringDamperConstraintMotor(class hkpSpringDamperConstraintMotor const &)
-//{
-//    mangled_ppc("??0hkpSpringDamperConstraintMotor@@QAA@ABV0@@Z");
-//};
-
+hkpConstraintMotor * hkpSpringDamperConstraintMotor::clone() const
+{
+    hkpSpringDamperConstraintMotor * result = new hkpSpringDamperConstraintMotor(*this);
+    return result;
+}

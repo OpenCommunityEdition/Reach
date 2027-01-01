@@ -1,0 +1,43 @@
+{
+  "cluster": "hkpCallbackConstraintMotor",
+  "description": "havok/hkpdynamics/hkpCallbackConstraintMotor.cpp (4 functions, 400 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpCallbackConstraintMotor.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkBaseTypes.h",
+    "src/havok/hkbase/hkReferencedObject.h",
+    "src/havok/hkpdynamics/hkpCallbackConstraintMotor.h",
+    "src/havok/hkpdynamics/hkpConstraintMotor.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkpCallbackConstraintMotor@@QAA@W4CallbackType@0@P6AXABV0@PBVhkpConstraintMotorInput@@PAVhkpConstraintMotorOutput@@@Z@Z",
+      "symbol": "??0hkpCallbackConstraintMotor@@QAA@W4CallbackType@0@P6AXABV0@PBVhkpConstraintMotorInput@@PAVhkpConstraintMotorOutput@@@Z@Z",
+      "rva": "0x84678c00",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpdynamics/hkpCallbackConstraintMotor.cpp"
+    },
+    {
+      "name": "?clone@hkpCallbackConstraintMotor@@UBAPAVhkpConstraintMotor@@XZ",
+      "symbol": "?clone@hkpCallbackConstraintMotor@@UBAPAVhkpConstraintMotor@@XZ",
+      "rva": "0x84678c80",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpdynamics/hkpCallbackConstraintMotor.cpp"
+    },
+    {
+      "name": "??0hkpCallbackConstraintMotor@@QAA@ABV0@@Z",
+      "symbol": "??0hkpCallbackConstraintMotor@@QAA@ABV0@@Z",
+      "rva": "0x84678ce0",
+      "size_bytes": 148,
+      "tu_file": "src/havok/hkpdynamics/hkpCallbackConstraintMotor.cpp"
+    },
+    {
+      "name": "??0?$hkEnum@W4CallbackType@hkpCallbackConstraintMotor@@I@@QAA@W4CallbackType@hkpCallbackConstraintMotor@@@Z",
+      "symbol": "??0?$hkEnum@W4CallbackType@hkpCallbackConstraintMotor@@I@@QAA@W4CallbackType@hkpCallbackConstraintMotor@@@Z",
+      "rva": "0x84678d78",
+      "size_bytes": 28,
+      "tu_file": "src/havok/hkpdynamics/hkpCallbackConstraintMotor.cpp"
+    }
+  ]
+}

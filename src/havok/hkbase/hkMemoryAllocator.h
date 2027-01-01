@@ -21,6 +21,16 @@ public:
     virtual void bufFree(void * p, int currentNumBytes, int elemSize);
 };
 
+struct hkMemoryAllocator::MemoryStatistics
+{
+    unsigned int m_allocated;
+    unsigned int m_inUse;
+    unsigned int m_peakInUse;
+    unsigned int m_available;
+    unsigned int m_totalAvailable;
+    unsigned int m_largestBlock;
+};
+
 struct hkContainerHeapAllocator
 {
     hkMemoryAllocator & get(void * p);

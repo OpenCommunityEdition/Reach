@@ -28,6 +28,11 @@ public:
         m_referenceCount = 1;
     }
 
+    inline hkReferencedObject(hkReferencedObject const &)
+    {
+        m_referenceCount = 1;
+    }
+
     virtual ~hkReferencedObject();
 
     static void * operator new(unsigned int size);

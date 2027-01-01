@@ -1,0 +1,40 @@
+{
+  "cluster": "hkCppRttiInfoUtil",
+  "description": "havok/hkbase/hkCppRttiInfoUtil.cpp (4 functions, 284 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkCppRttiInfoUtil.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkCppRttiInfoUtil.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkCppTypeInfoHash@@QAA@ABVtype_info@@@Z",
+      "symbol": "??0hkCppTypeInfoHash@@QAA@ABVtype_info@@@Z",
+      "rva": "0x83f0f600",
+      "size_bytes": 148,
+      "tu_file": "src/havok/hkbase/hkCppRttiInfoUtil.cpp"
+    },
+    {
+      "name": "?getName@hkCppRttiInfoUtil@@SAPBDABVtype_info@@@Z",
+      "symbol": "?getName@hkCppRttiInfoUtil@@SAPBDABVtype_info@@@Z",
+      "rva": "0x83f0f698",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkbase/hkCppRttiInfoUtil.cpp"
+    },
+    {
+      "name": "?getRawName@hkCppRttiInfoUtil@@SAPBDABVtype_info@@@Z",
+      "symbol": "?getRawName@hkCppRttiInfoUtil@@SAPBDABVtype_info@@@Z",
+      "rva": "0x83f0f6c8",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkbase/hkCppRttiInfoUtil.cpp"
+    },
+    {
+      "name": "?getVirtualClassType@hkCppRttiInfoUtil@@SAPBVtype_info@@PAX@Z",
+      "symbol": "?getVirtualClassType@hkCppRttiInfoUtil@@SAPBVtype_info@@PAX@Z",
+      "rva": "0x83f0f6f0",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkbase/hkCppRttiInfoUtil.cpp"
+    }
+  ]
+}

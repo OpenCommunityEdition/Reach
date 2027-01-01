@@ -1,0 +1,33 @@
+{
+  "cluster": "hkpMoppCostFunction",
+  "description": "havok/hkpinternal/hkpMoppCostFunction.cpp (3 functions, 304 bytes of .text)",
+  "tus": [
+    "src/havok/hkpinternal/hkpMoppCostFunction.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpinternal/hkpMoppCostFunction.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkpMoppSplitCostParams@hkpMoppCostFunction@@QAA@W4hkpMoppMeshType@@@Z",
+      "symbol": "??0hkpMoppSplitCostParams@hkpMoppCostFunction@@QAA@W4hkpMoppMeshType@@@Z",
+      "rva": "0x847eb468",
+      "size_bytes": 112,
+      "tu_file": "src/havok/hkpinternal/hkpMoppCostFunction.cpp"
+    },
+    {
+      "name": "?updateParams@hkpMoppCostFunction@@QAAXABUhkpMoppSplitCostParams@1@@Z",
+      "symbol": "?updateParams@hkpMoppCostFunction@@QAAXABUhkpMoppSplitCostParams@1@@Z",
+      "rva": "0x847eb4d8",
+      "size_bytes": 100,
+      "tu_file": "src/havok/hkpinternal/hkpMoppCostFunction.cpp"
+    },
+    {
+      "name": "??0hkpMoppCostFunction@@QAA@ABUhkpMoppSplitCostParams@0@@Z",
+      "symbol": "??0hkpMoppCostFunction@@QAA@ABUhkpMoppSplitCostParams@0@@Z",
+      "rva": "0x847eb540",
+      "size_bytes": 92,
+      "tu_file": "src/havok/hkpinternal/hkpMoppCostFunction.cpp"
+    }
+  ]
+}

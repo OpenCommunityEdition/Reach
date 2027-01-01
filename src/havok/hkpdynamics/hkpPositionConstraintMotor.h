@@ -4,9 +4,24 @@
 
 /* ---------- headers */
 
+#include "havok\hkpdynamics\hkpConstraintMotor.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
+
+class hkpPositionConstraintMotor : public hkpLimitedForceConstraintMotor
+{
+public:
+    explicit hkpPositionConstraintMotor(float position);
+    virtual ~hkpPositionConstraintMotor();
+    virtual hkpConstraintMotor * clone() const;
+
+    float m_tau;
+    float m_damping;
+    float m_proportionalRecoveryVelocity;
+    float m_constantRecoveryVelocity;
+};
 
 /* ---------- prototypes */
 

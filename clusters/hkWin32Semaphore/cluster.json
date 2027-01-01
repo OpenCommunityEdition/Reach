@@ -1,0 +1,54 @@
+{
+  "cluster": "hkWin32Semaphore",
+  "description": "havok/hkbase/hkWin32Semaphore.cpp (6 functions, 400 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkWin32Semaphore.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkWin32Semaphore.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkSemaphore@@QAA@HH@Z",
+      "symbol": "??0hkSemaphore@@QAA@HH@Z",
+      "rva": "0x84c947f0",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkbase/hkWin32Semaphore.cpp"
+    },
+    {
+      "name": "??1hkSemaphore@@QAA@XZ",
+      "symbol": "??1hkSemaphore@@QAA@XZ",
+      "rva": "0x84c94838",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkbase/hkWin32Semaphore.cpp"
+    },
+    {
+      "name": "?acquire@hkSemaphore@@QAAXXZ",
+      "symbol": "?acquire@hkSemaphore@@QAAXXZ",
+      "rva": "0x84c94868",
+      "size_bytes": 140,
+      "tu_file": "src/havok/hkbase/hkWin32Semaphore.cpp"
+    },
+    {
+      "name": "?release@hkSemaphore@@QAAXH@Z",
+      "symbol": "?release@hkSemaphore@@QAAXH@Z",
+      "rva": "0x84c948f8",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkbase/hkWin32Semaphore.cpp"
+    },
+    {
+      "name": "?acquire@hkSemaphore@@SAXPAV1@@Z",
+      "symbol": "?acquire@hkSemaphore@@SAXPAV1@@Z",
+      "rva": "0x84c94930",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkbase/hkWin32Semaphore.cpp"
+    },
+    {
+      "name": "?release@hkSemaphore@@SAXPAV1@H@Z",
+      "symbol": "?release@hkSemaphore@@SAXPAV1@H@Z",
+      "rva": "0x84c94958",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkbase/hkWin32Semaphore.cpp"
+    }
+  ]
+}

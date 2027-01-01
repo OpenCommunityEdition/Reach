@@ -1,0 +1,43 @@
+{
+  "cluster": "hkpSpringDamperConstraintMotor",
+  "description": "havok/hkpdynamics/hkpSpringDamperConstraintMotor.cpp (4 functions, 444 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpSpringDamperConstraintMotor.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkBaseTypes.h",
+    "src/havok/hkbase/hkReferencedObject.h",
+    "src/havok/hkpdynamics/hkpConstraintMotor.h",
+    "src/havok/hkpdynamics/hkpSpringDamperConstraintMotor.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkpSpringDamperConstraintMotor@@QAA@XZ",
+      "symbol": "??0hkpSpringDamperConstraintMotor@@QAA@XZ",
+      "rva": "0x84653a68",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkpdynamics/hkpSpringDamperConstraintMotor.cpp"
+    },
+    {
+      "name": "??0hkpSpringDamperConstraintMotor@@QAA@MMM@Z",
+      "symbol": "??0hkpSpringDamperConstraintMotor@@QAA@MMM@Z",
+      "rva": "0x84653ae8",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkpdynamics/hkpSpringDamperConstraintMotor.cpp"
+    },
+    {
+      "name": "?clone@hkpSpringDamperConstraintMotor@@UBAPAVhkpConstraintMotor@@XZ",
+      "symbol": "?clone@hkpSpringDamperConstraintMotor@@UBAPAVhkpConstraintMotor@@XZ",
+      "rva": "0x84653b68",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpdynamics/hkpSpringDamperConstraintMotor.cpp"
+    },
+    {
+      "name": "??0hkpSpringDamperConstraintMotor@@QAA@ABV0@@Z",
+      "symbol": "??0hkpSpringDamperConstraintMotor@@QAA@ABV0@@Z",
+      "rva": "0x84653bc8",
+      "size_bytes": 100,
+      "tu_file": "src/havok/hkpdynamics/hkpSpringDamperConstraintMotor.cpp"
+    }
+  ]
+}

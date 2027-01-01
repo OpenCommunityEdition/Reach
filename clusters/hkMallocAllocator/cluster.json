@@ -1,0 +1,48 @@
+{
+  "cluster": "hkMallocAllocator",
+  "description": "havok/hkbase/hkMallocAllocator.cpp (5 functions, 304 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkMallocAllocator.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkMallocAllocator.h",
+    "src/havok/hkbase/hkMemoryAllocator.h"
+  ],
+  "functions": [
+    {
+      "name": "?blockAlloc@hkMallocAllocator@@UAAPAXH@Z",
+      "symbol": "?blockAlloc@hkMallocAllocator@@UAAPAXH@Z",
+      "rva": "0x83ec0880",
+      "size_bytes": 116,
+      "tu_file": "src/havok/hkbase/hkMallocAllocator.cpp"
+    },
+    {
+      "name": "?blockFree@hkMallocAllocator@@UAAXPAXH@Z",
+      "symbol": "?blockFree@hkMallocAllocator@@UAAXPAXH@Z",
+      "rva": "0x83ec08f8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkbase/hkMallocAllocator.cpp"
+    },
+    {
+      "name": "?getMemoryStatistics@hkMallocAllocator@@UAAXAAUMemoryStatistics@hkMemoryAllocator@@@Z",
+      "symbol": "?getMemoryStatistics@hkMallocAllocator@@UAAXAAUMemoryStatistics@hkMemoryAllocator@@@Z",
+      "rva": "0x83ec0940",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkbase/hkMallocAllocator.cpp"
+    },
+    {
+      "name": "?resetPeakMemoryStatistics@hkMallocAllocator@@UAAXXZ",
+      "symbol": "?resetPeakMemoryStatistics@hkMallocAllocator@@UAAXXZ",
+      "rva": "0x83ec0988",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkbase/hkMallocAllocator.cpp"
+    },
+    {
+      "name": "?getAllocatedSize@hkMallocAllocator@@UAAHPBXH@Z",
+      "symbol": "?getAllocatedSize@hkMallocAllocator@@UAAHPBXH@Z",
+      "rva": "0x83ec09a0",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkbase/hkMallocAllocator.cpp"
+    }
+  ]
+}

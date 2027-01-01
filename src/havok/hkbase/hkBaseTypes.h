@@ -40,6 +40,15 @@ public:
     {
     }
 
+    inline hkEnum(ENUM value) : m_storage(static_cast<STORAGE>(value))
+    {
+    }
+
+    inline void operator=(ENUM value)
+    {
+        m_storage = static_cast<STORAGE>(value);
+    }
+
 private:
     STORAGE m_storage;
 };

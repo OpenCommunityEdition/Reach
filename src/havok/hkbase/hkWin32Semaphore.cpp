@@ -2,6 +2,9 @@
 
 #include "havok\hkbase\hkWin32Semaphore.h"
 
+#include "havok\hkbase\hkError.h"
+#include <xtl.h>
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -12,44 +15,40 @@
 
 /* ---------- public code */
 
-/* ---------- private code */
+hkSemaphore::hkSemaphore(int initialCount, int maxCount)
+{
+    m_semaphore = CreateSemaphore(NULL, initialCount, maxCount, NULL);
+}
 
-/* ---------- reverse engineering */
+hkSemaphore::~hkSemaphore()
+{
+    CloseHandle(m_semaphore);
+}
 
-// public: hkSemaphore::hkSemaphore(int, int);
-// public: hkSemaphore::~hkSemaphore(void);
-// public: void hkSemaphore::acquire(void);
-// public: void hkSemaphore::release(int);
-// public: static void hkSemaphore::acquire(class hkSemaphore *);
-// public: static void hkSemaphore::release(class hkSemaphore *, int);
+void hkSemaphore::acquire()
+{
+    DWORD dwWaitResult = WaitForSingleObject(m_semaphore, INFINITE);
+    if (dwWaitResult != WAIT_OBJECT_0)
+    {
+        if (hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ASSERT, 0xf0324354,
+            "dwWaitResult == WAIT_OBJECT_0", ".\\Thread\\Semaphore\\Win32\\hkWin32Semaphore.cpp", 100))
+        {
+            __debugbreak();
+        }
+    }
+}
 
-//public: hkSemaphore::hkSemaphore(int, int)
-//{
-//    mangled_ppc("??0hkSemaphore@@QAA@HH@Z");
-//};
+void hkSemaphore::release(int count)
+{
+    ReleaseSemaphore(m_semaphore, count, NULL);
+}
 
-//public: hkSemaphore::~hkSemaphore(void)
-//{
-//    mangled_ppc("??1hkSemaphore@@QAA@XZ");
-//};
+void hkSemaphore::acquire(hkSemaphore * semaphore)
+{
+    semaphore->acquire();
+}
 
-//public: void hkSemaphore::acquire(void)
-//{
-//    mangled_ppc("?acquire@hkSemaphore@@QAAXXZ");
-//};
-
-//public: void hkSemaphore::release(int)
-//{
-//    mangled_ppc("?release@hkSemaphore@@QAAXH@Z");
-//};
-
-//public: static void hkSemaphore::acquire(class hkSemaphore *)
-//{
-//    mangled_ppc("?acquire@hkSemaphore@@SAXPAV1@@Z");
-//};
-
-//public: static void hkSemaphore::release(class hkSemaphore *, int)
-//{
-//    mangled_ppc("?release@hkSemaphore@@SAXPAV1@H@Z");
-//};
-
+void hkSemaphore::release(hkSemaphore * semaphore, int count)
+{
+    semaphore->release(count);
+}

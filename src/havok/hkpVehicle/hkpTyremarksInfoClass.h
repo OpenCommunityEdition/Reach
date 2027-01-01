@@ -4,7 +4,12 @@
 
 /* ---------- headers */
 
+#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+#ifndef HK_DISABLE_MATH_CONSTRUCTORS
+#define HK_DISABLE_MATH_CONSTRUCTORS
+#endif
 #include "havok/hkpVehicle/hkpTyremarksInfo.h"
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 extern hkClass const hkReferencedObjectClass;
 extern hkClass const hkpTyremarkPointClass;

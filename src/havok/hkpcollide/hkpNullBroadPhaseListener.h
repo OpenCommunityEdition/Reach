@@ -14,8 +14,8 @@
 class hkpNullBroadPhaseListener : public hkReferencedObject, public hkpBroadPhaseListener
 {
 public:
+    static void operator delete(void * object);
     hkpNullBroadPhaseListener();
-    virtual ~hkpNullBroadPhaseListener();
     virtual void addCollisionPair(hkpTypedBroadPhaseHandlePair & pair);
     virtual void removeCollisionPair(hkpTypedBroadPhaseHandlePair & pair);
 };

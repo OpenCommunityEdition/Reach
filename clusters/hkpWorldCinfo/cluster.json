@@ -1,0 +1,103 @@
+{
+  "cluster": "hkpWorldCinfo",
+  "description": "havok/hkpdynamics/hkpWorldCinfo.cpp (13 functions, 2636 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpWorldCinfo.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpdynamics/hkpWorldCinfo.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkpWorldCinfo@@QAA@XZ",
+      "symbol": "??0hkpWorldCinfo@@QAA@XZ",
+      "rva": "0x840346b8",
+      "size_bytes": 1188,
+      "tu_file": "src/havok/hkpdynamics/hkpWorldCinfo.cpp"
+    },
+    {
+      "name": "?setBroadPhaseWorldSize@hkpWorldCinfo@@QAAXM@Z",
+      "symbol": "?setBroadPhaseWorldSize@hkpWorldCinfo@@QAAXM@Z",
+      "rva": "0x84034b60",
+      "size_bytes": 92,
+      "tu_file": "src/havok/hkpdynamics/hkpWorldCinfo.cpp"
+    },
+    {
+      "name": "?setupSolverInfo@hkpWorldCinfo@@QAAXW4SolverType@1@@Z",
+      "symbol": "?setupSolverInfo@hkpWorldCinfo@@QAAXW4SolverType@1@@Z",
+      "rva": "0x84034bc0",
+      "size_bytes": 700,
+      "tu_file": "src/havok/hkpdynamics/hkpWorldCinfo.cpp"
+    },
+    {
+      "name": "??0hkpWorldCinfo@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkpWorldCinfo@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x84034e80",
+      "size_bytes": 496,
+      "tu_file": "src/havok/hkpdynamics/hkpWorldCinfo.cpp"
+    },
+    {
+      "name": "??0?$hkEnum@W4BroadPhaseBorderBehaviour@hkpWorldCinfo@@C@@QAA@XZ",
+      "symbol": "??0?$hkEnum@W4BroadPhaseBorderBehaviour@hkpWorldCinfo@@C@@QAA@XZ",
+      "rva": "0x84035070",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpWorldCinfo.cpp"
+    },
+    {
+      "name": "??0?$hkEnum@W4TreeUpdateType@hkpWorldCinfo@@C@@QAA@XZ",
+      "symbol": "??0?$hkEnum@W4TreeUpdateType@hkpWorldCinfo@@C@@QAA@XZ",
+      "rva": "0x84035080",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpWorldCinfo.cpp"
+    },
+    {
+      "name": "??4?$hkEnum@W4TreeUpdateType@hkpWorldCinfo@@C@@QAAXW4TreeUpdateType@hkpWorldCinfo@@@Z",
+      "symbol": "??4?$hkEnum@W4TreeUpdateType@hkpWorldCinfo@@C@@QAAXW4TreeUpdateType@hkpWorldCinfo@@@Z",
+      "rva": "0x84035090",
+      "size_bytes": 28,
+      "tu_file": "src/havok/hkpdynamics/hkpWorldCinfo.cpp"
+    },
+    {
+      "name": "??0?$hkEnum@W4SimulationType@hkpWorldCinfo@@C@@QAA@XZ",
+      "symbol": "??0?$hkEnum@W4SimulationType@hkpWorldCinfo@@C@@QAA@XZ",
+      "rva": "0x840350b0",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpWorldCinfo.cpp"
+    },
+    {
+      "name": "??0?$hkRefPtr@VhkpCollisionFilter@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0?$hkRefPtr@VhkpCollisionFilter@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x840350c0",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpWorldCinfo.cpp"
+    },
+    {
+      "name": "??0?$hkRefPtr@VhkpCollisionFilter@@@@QAA@XZ",
+      "symbol": "??0?$hkRefPtr@VhkpCollisionFilter@@@@QAA@XZ",
+      "rva": "0x840350d0",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkpdynamics/hkpWorldCinfo.cpp"
+    },
+    {
+      "name": "??0?$hkRefPtr@VhkpConvexListFilter@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0?$hkRefPtr@VhkpConvexListFilter@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x840350e8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpWorldCinfo.cpp"
+    },
+    {
+      "name": "??0?$hkRefPtr@VhkpConvexListFilter@@@@QAA@XZ",
+      "symbol": "??0?$hkRefPtr@VhkpConvexListFilter@@@@QAA@XZ",
+      "rva": "0x840350f8",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkpdynamics/hkpWorldCinfo.cpp"
+    },
+    {
+      "name": "??0?$hkRefPtr@VhkWorldMemoryAvailableWatchDog@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0?$hkRefPtr@VhkWorldMemoryAvailableWatchDog@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x84035110",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpWorldCinfo.cpp"
+    }
+  ]
+}

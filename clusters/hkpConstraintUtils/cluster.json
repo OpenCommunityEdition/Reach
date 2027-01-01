@@ -1,0 +1,135 @@
+{
+  "cluster": "hkpConstraintUtils",
+  "description": "havok/hkputilities/hkpConstraintUtils.cpp (17 functions, 6192 bytes of .text)",
+  "tus": [
+    "src/havok/hkputilities/hkpConstraintUtils.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpdynamics/hkpConstraintData.h",
+    "src/havok/hkpdynamics/hkpConstraintInstance.h",
+    "src/havok/hkpdynamics/hkpLimitedHingeConstraintData.h",
+    "src/havok/hkpdynamics/hkpRigidBody.h",
+    "src/havok/hkputilities/hkpConstraintUtils.h"
+  ],
+  "functions": [
+    {
+      "name": "?convertToPowered@hkpConstraintUtils@@SAPAVhkpConstraintInstance@@PBV2@PAVhkpConstraintMotor@@VhkBool@@@Z",
+      "symbol": "?convertToPowered@hkpConstraintUtils@@SAPAVhkpConstraintInstance@@PBV2@PAVhkpConstraintMotor@@VhkBool@@@Z",
+      "rva": "0x83f51400",
+      "size_bytes": 876,
+      "tu_file": "src/havok/hkputilities/hkpConstraintUtils.cpp"
+    },
+    {
+      "name": "?_copyAtoms@@YAXABUAtoms@hkpRagdollConstraintData@@AAU12@@Z",
+      "symbol": "?_copyAtoms@@YAXABUAtoms@hkpRagdollConstraintData@@AAU12@@Z",
+      "rva": "0x83f51770",
+      "size_bytes": 140,
+      "tu_file": "src/havok/hkputilities/hkpConstraintUtils.cpp"
+    },
+    {
+      "name": "?_copyAtoms@@YAXABUAtoms@hkpLimitedHingeConstraintData@@AAU12@@Z",
+      "symbol": "?_copyAtoms@@YAXABUAtoms@hkpLimitedHingeConstraintData@@AAU12@@Z",
+      "rva": "0x83f51800",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkputilities/hkpConstraintUtils.cpp"
+    },
+    {
+      "name": "?convertToLimits@hkpConstraintUtils@@SAPAVhkpConstraintInstance@@PAV2@@Z",
+      "symbol": "?convertToLimits@hkpConstraintUtils@@SAPAVhkpConstraintInstance@@PAV2@@Z",
+      "rva": "0x83f51850",
+      "size_bytes": 1216,
+      "tu_file": "src/havok/hkputilities/hkpConstraintUtils.cpp"
+    },
+    {
+      "name": "?getConstraintPivots@hkpConstraintUtils@@SA?AW4hkResult@@PBVhkpConstraintInstance@@AAVhkVector4@@1@Z",
+      "symbol": "?getConstraintPivots@hkpConstraintUtils@@SA?AW4hkResult@@PBVhkpConstraintInstance@@AAVhkVector4@@1@Z",
+      "rva": "0x83f51d10",
+      "size_bytes": 472,
+      "tu_file": "src/havok/hkputilities/hkpConstraintUtils.cpp"
+    },
+    {
+      "name": "?getConstraintMotors@hkpConstraintUtils@@SA?AW4hkResult@@PBVhkpConstraintData@@AAPAVhkpConstraintMotor@@11@Z",
+      "symbol": "?getConstraintMotors@hkpConstraintUtils@@SA?AW4hkResult@@PBVhkpConstraintData@@AAPAVhkpConstraintMotor@@11@Z",
+      "rva": "0x83f51ee8",
+      "size_bytes": 360,
+      "tu_file": "src/havok/hkputilities/hkpConstraintUtils.cpp"
+    },
+    {
+      "name": "?checkAndFixConstraint@hkpConstraintUtils@@SA?AVhkBool@@PBVhkpConstraintInstance@@MM@Z",
+      "symbol": "?checkAndFixConstraint@hkpConstraintUtils@@SA?AVhkBool@@PBVhkpConstraintInstance@@MM@Z",
+      "rva": "0x83f52050",
+      "size_bytes": 544,
+      "tu_file": "src/havok/hkputilities/hkpConstraintUtils.cpp"
+    },
+    {
+      "name": "?setHingePivotToOptimalPosition@hkpConstraintUtils@@SAXPAVhkpConstraintInstance@@@Z",
+      "symbol": "?setHingePivotToOptimalPosition@hkpConstraintUtils@@SAXPAVhkpConstraintInstance@@@Z",
+      "rva": "0x83f52270",
+      "size_bytes": 1272,
+      "tu_file": "src/havok/hkputilities/hkpConstraintUtils.cpp"
+    },
+    {
+      "name": "?getName@hkpConstraintInstance@@QBAPBDXZ",
+      "symbol": "?getName@hkpConstraintInstance@@QBAPBDXZ",
+      "rva": "0x83f52768",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkputilities/hkpConstraintUtils.cpp"
+    },
+    {
+      "name": "?setName@hkpConstraintInstance@@QAAXPBD@Z",
+      "symbol": "?setName@hkpConstraintInstance@@QAAXPBD@Z",
+      "rva": "0x83f52798",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkputilities/hkpConstraintUtils.cpp"
+    },
+    {
+      "name": "?getPriority@hkpConstraintInstance@@QBA?AW4ConstraintPriority@1@XZ",
+      "symbol": "?getPriority@hkpConstraintInstance@@QBA?AW4ConstraintPriority@1@XZ",
+      "rva": "0x83f527d0",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkputilities/hkpConstraintUtils.cpp"
+    },
+    {
+      "name": "??4Atoms@hkpRagdollConstraintData@@QAAAAU01@ABU01@@Z",
+      "symbol": "??4Atoms@hkpRagdollConstraintData@@QAAAAU01@ABU01@@Z",
+      "rva": "0x83f52800",
+      "size_bytes": 404,
+      "tu_file": "src/havok/hkputilities/hkpConstraintUtils.cpp"
+    },
+    {
+      "name": "??4hkpSetLocalTransformsConstraintAtom@@QAAAAU0@ABU0@@Z",
+      "symbol": "??4hkpSetLocalTransformsConstraintAtom@@QAAAAU0@ABU0@@Z",
+      "rva": "0x83f52998",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkputilities/hkpConstraintUtils.cpp"
+    },
+    {
+      "name": "??4hkpRagdollMotorConstraintAtom@@QAAAAU0@ABU0@@Z",
+      "symbol": "??4hkpRagdollMotorConstraintAtom@@QAAAAU0@ABU0@@Z",
+      "rva": "0x83f529f8",
+      "size_bytes": 204,
+      "tu_file": "src/havok/hkputilities/hkpConstraintUtils.cpp"
+    },
+    {
+      "name": "??4Atoms@hkpLimitedHingeConstraintData@@QAAAAU01@ABU01@@Z",
+      "symbol": "??4Atoms@hkpLimitedHingeConstraintData@@QAAAAU01@ABU01@@Z",
+      "rva": "0x83f52ac8",
+      "size_bytes": 304,
+      "tu_file": "src/havok/hkputilities/hkpConstraintUtils.cpp"
+    },
+    {
+      "name": "?getConeLimitStabilization@hkpRagdollConstraintData@@QBA?AVhkBool@@XZ",
+      "symbol": "?getConeLimitStabilization@hkpRagdollConstraintData@@QBA?AVhkBool@@XZ",
+      "rva": "0x83f52bf8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpConstraintUtils.cpp"
+    },
+    {
+      "name": "??B?$hkEnum@W4ConstraintPriority@hkpConstraintInstance@@E@@QBA?AW4ConstraintPriority@hkpConstraintInstance@@XZ",
+      "symbol": "??B?$hkEnum@W4ConstraintPriority@hkpConstraintInstance@@E@@QBA?AW4ConstraintPriority@hkpConstraintInstance@@XZ",
+      "rva": "0x83f52c40",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpConstraintUtils.cpp"
+    }
+  ]
+}

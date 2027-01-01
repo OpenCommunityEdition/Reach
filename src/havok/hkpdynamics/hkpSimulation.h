@@ -67,6 +67,13 @@ protected:
 public:
     virtual void warpTime(float) {}
 
+    float getCurrentTime();
+    float getCurrentPsiTime();
+    void setCurrentTime(float time) { m_currentTime = time; }
+    void setCurrentPsiTime(float time) { m_currentPsiTime = time; }
+    float getSimulateUntilTime() { return m_simulateUntilTime; }
+    void setSimulateUntilTime(float time) { m_simulateUntilTime = time; }
+
     unsigned int m_determinismCheckFrameCounter;
     hkpWorld * m_world;
     hkEnum<LastProcessingStep, unsigned char> m_lastProcessingStep;

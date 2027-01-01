@@ -54,7 +54,7 @@ public:
 
     virtual void init(hkArray<hkpVehicleSuspension::SuspensionWheelParameters> const & suspension, hkpRigidBody * chassis);
 
-    __declspec(align(16)) float m_gravity[4];
+    hkVector4 m_gravity;
     hkInt8 m_numWheels;
     hkRotation m_chassisOrientation;
     float m_torqueRollFactor;
@@ -71,7 +71,7 @@ public:
     hkArray<WheelComponentParams> m_wheelParams;
     hkArray<hkInt8> m_numWheelsPerAxle;
     hkpVehicleFrictionDescription m_frictionDescription;
-    __declspec(align(16)) float m_chassisFrictionInertiaInvDiag[4];
+    hkVector4 m_chassisFrictionInertiaInvDiag;
     hkBool m_alreadyInitialised;
 };
 

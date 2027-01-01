@@ -1,0 +1,286 @@
+{
+  "cluster": "hkpTyremarksInfo",
+  "description": "havok/hkpVehicle/hkpTyremarksInfo.cpp (39 functions, 5816 bytes of .text)",
+  "tus": [
+    "src/havok/hkpVehicle/hkpTyremarksInfo.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpVehicle/hkpTyremarksInfo.h",
+    "src/havok/hkpVehicle/hkpTyremarksInfoClass.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkpTyremarksWheel@@QAA@XZ",
+      "symbol": "??0hkpTyremarksWheel@@QAA@XZ",
+      "rva": "0x8483b4b8",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpVehicle/hkpTyremarksInfo.cpp"
+    },
+    {
+      "name": "?setNumPoints@hkpTyremarksWheel@@QAAXH@Z",
+      "symbol": "?setNumPoints@hkpTyremarksWheel@@QAAXH@Z",
+      "rva": "0x8483b528",
+      "size_bytes": 220,
+      "tu_file": "src/havok/hkpVehicle/hkpTyremarksInfo.cpp"
+    },
+    {
+      "name": "??0hkpTyremarkPoint@@QAA@XZ",
+      "symbol": "??0hkpTyremarkPoint@@QAA@XZ",
+      "rva": "0x8483b608",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkpVehicle/hkpTyremarksInfo.cpp"
+    },
+    {
+      "name": "?calcContentStatistics@hkpTyremarksInfo@@UBAXPAVhkStatisticsCollector@@PBVhkClass@@@Z",
+      "symbol": "?calcContentStatistics@hkpTyremarksInfo@@UBAXPAVhkStatisticsCollector@@PBVhkClass@@@Z",
+      "rva": "0x8483b640",
+      "size_bytes": 140,
+      "tu_file": "src/havok/hkpVehicle/hkpTyremarksInfo.cpp"
+    },
+    {
+      "name": "?getTyremarkPoint@hkpTyremarksWheel@@QBAABUhkpTyremarkPoint@@H@Z",
+      "symbol": "?getTyremarkPoint@hkpTyremarksWheel@@QBAABUhkpTyremarkPoint@@H@Z",
+      "rva": "0x8483b6d0",
+      "size_bytes": 112,
+      "tu_file": "src/havok/hkpVehicle/hkpTyremarksInfo.cpp"
+    },
+    {
+      "name": "?getTyremarkStrength@hkpTyremarkPoint@@QBAMXZ",
+      "symbol": "?getTyremarkStrength@hkpTyremarkPoint@@QBAMXZ",
+      "rva": "0x8483b740",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkpVehicle/hkpTyremarksInfo.cpp"
+    },
+    {
+      "name": "?addTyremarkPoint@hkpTyremarksWheel@@QAAXAAUhkpTyremarkPoint@@@Z",
+      "symbol": "?addTyremarkPoint@hkpTyremarksWheel@@QAAXAAUhkpTyremarkPoint@@@Z",
+      "rva": "0x8483b778",
+      "size_bytes": 276,
+      "tu_file": "src/havok/hkpVehicle/hkpTyremarksInfo.cpp"
+    },
+    {
+      "name": "??0hkpTyremarksInfo@@QAA@ABVhkpVehicleData@@H@Z",
+      "symbol": "??0hkpTyremarksInfo@@QAA@ABVhkpVehicleData@@H@Z",
+      "rva": "0x8483b890",
+      "size_bytes": 280,
+      "tu_file": "src/havok/hkpVehicle/hkpTyremarksInfo.cpp"
+    },
+    {
+      "name": "??1hkpTyremarksInfo@@UAA@XZ",
+      "symbol": "??1hkpTyremarksInfo@@UAA@XZ",
+      "rva": "0x8483b9a8",
+      "size_bytes": 144,
+      "tu_file": "src/havok/hkpVehicle/hkpTyremarksInfo.cpp"
+    },
+    {
+      "name": "?updateTyremarksInfo@hkpTyremarksInfo@@UAAXMPBVhkpVehicleInstance@@@Z",
+      "symbol": "?updateTyremarksInfo@hkpTyremarksInfo@@UAAXMPBVhkpVehicleInstance@@@Z",
+      "rva": "0x8483ba38",
+      "size_bytes": 1088,
+      "tu_file": "src/havok/hkpVehicle/hkpTyremarksInfo.cpp"
+    },
+    {
+      "name": "?getWheelTyremarksStrips@hkpTyremarksInfo@@UBAXPBVhkpVehicleInstance@@HPAVhkVector4@@@Z",
+      "symbol": "?getWheelTyremarksStrips@hkpTyremarksInfo@@UBAXPBVhkpVehicleInstance@@HPAVhkVector4@@@Z",
+      "rva": "0x8483be78",
+      "size_bytes": 204,
+      "tu_file": "src/havok/hkpVehicle/hkpTyremarksInfo.cpp"
+    },
+    {
+      "name": "??4hkpTyremarkPoint@@QAAAAU0@ABU0@@Z",
+      "symbol": "??4hkpTyremarkPoint@@QAAAAU0@ABU0@@Z",
+      "rva": "0x8483bf48",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpVehicle/hkpTyremarksInfo.cpp"
+    },
+    {
+      "name": "??0?$hkArray@UhkpTyremarkPoint@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??0?$hkArray@UhkpTyremarkPoint@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x8483bf90",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpVehicle/hkpTyremarksInfo.cpp"
+    },
+    {
+      "name": "?pushBack@?$hkArray@UhkpTyremarkPoint@@UhkContainerHeapAllocator@@@@QAAXABUhkpTyremarkPoint@@@Z",
+      "symbol": "?pushBack@?$hkArray@UhkpTyremarkPoint@@UhkContainerHeapAllocator@@@@QAAXABUhkpTyremarkPoint@@@Z",
+      "rva": "0x8483bfc0",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpVehicle/hkpTyremarksInfo.cpp"
+    },
+    {
+      "name": "??0?$hkArray@PAVhkpTyremarksWheel@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??0?$hkArray@PAVhkpTyremarksWheel@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x8483c020",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpVehicle/hkpTyremarksInfo.cpp"
+    },
+    {
+      "name": "?setSize@?$hkArray@PAVhkpTyremarksWheel@@UhkContainerHeapAllocator@@@@QAAXH@Z",
+      "symbol": "?setSize@?$hkArray@PAVhkpTyremarksWheel@@UhkContainerHeapAllocator@@@@QAAXH@Z",
+      "rva": "0x8483c050",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpVehicle/hkpTyremarksInfo.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@UhkpTyremarkPoint@@@@QAA@XZ",
+      "symbol": "??0?$hkArrayBase@UhkpTyremarkPoint@@@@QAA@XZ",
+      "rva": "0x8483c0b0",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpVehicle/hkpTyremarksInfo.cpp"
+    },
+    {
+      "name": "??A?$hkArrayBase@UhkpTyremarkPoint@@@@QBAABUhkpTyremarkPoint@@H@Z",
+      "symbol": "??A?$hkArrayBase@UhkpTyremarkPoint@@@@QBAABUhkpTyremarkPoint@@H@Z",
+      "rva": "0x8483c0e0",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkpVehicle/hkpTyremarksInfo.cpp"
+    },
+    {
+      "name": "??A?$hkArrayBase@UhkpTyremarkPoint@@@@QAAAAUhkpTyremarkPoint@@H@Z",
+      "symbol": "??A?$hkArrayBase@UhkpTyremarkPoint@@@@QAAAAUhkpTyremarkPoint@@H@Z",
+      "rva": "0x8483c188",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkpVehicle/hkpTyremarksInfo.cpp"
+    },
+    {
+      "name": "?_pushBack@?$hkArrayBase@UhkpTyremarkPoint@@@@QAAXAAVhkMemoryAllocator@@ABUhkpTyremarkPoint@@@Z",
+      "symbol": "?_pushBack@?$hkArrayBase@UhkpTyremarkPoint@@@@QAAXAAVhkMemoryAllocator@@ABUhkpTyremarkPoint@@@Z",
+      "rva": "0x8483c230",
+      "size_bytes": 368,
+      "tu_file": "src/havok/hkpVehicle/hkpTyremarksInfo.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@PAVhkpTyremarksWheel@@@@QAA@XZ",
+      "symbol": "??0?$hkArrayBase@PAVhkpTyremarksWheel@@@@QAA@XZ",
+      "rva": "0x8483c3a0",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpVehicle/hkpTyremarksInfo.cpp"
+    },
+    {
+      "name": "??A?$hkArrayBase@PAVhkpTyremarksWheel@@@@QBAABQAVhkpTyremarksWheel@@H@Z",
+      "symbol": "??A?$hkArrayBase@PAVhkpTyremarksWheel@@@@QBAABQAVhkpTyremarksWheel@@H@Z",
+      "rva": "0x8483c3d0",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkpVehicle/hkpTyremarksInfo.cpp"
+    },
+    {
+      "name": "??A?$hkArrayBase@PAVhkpTyremarksWheel@@@@QAAAAPAVhkpTyremarksWheel@@H@Z",
+      "symbol": "??A?$hkArrayBase@PAVhkpTyremarksWheel@@@@QAAAAPAVhkpTyremarksWheel@@H@Z",
+      "rva": "0x8483c478",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkpVehicle/hkpTyremarksInfo.cpp"
+    },
+    {
+      "name": "?getSize@?$hkArrayBase@PAVhkpTyremarksWheel@@@@QBAHXZ",
+      "symbol": "?getSize@?$hkArrayBase@PAVhkpTyremarksWheel@@@@QBAHXZ",
+      "rva": "0x8483c520",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpVehicle/hkpTyremarksInfo.cpp"
+    },
+    {
+      "name": "?_setSize@?$hkArrayBase@PAVhkpTyremarksWheel@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "symbol": "?_setSize@?$hkArrayBase@PAVhkpTyremarksWheel@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "rva": "0x8483c530",
+      "size_bytes": 200,
+      "tu_file": "src/havok/hkpVehicle/hkpTyremarksInfo.cpp"
+    },
+    {
+      "name": "??$addArray@UhkpTyremarkPoint@@@hkStatisticsCollector@@QAAXPBDABV?$hkArray@UhkpTyremarkPoint@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "??$addArray@UhkpTyremarkPoint@@@hkStatisticsCollector@@QAAXPBDABV?$hkArray@UhkpTyremarkPoint@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x8483c5f8",
+      "size_bytes": 176,
+      "tu_file": "src/havok/hkpVehicle/hkpTyremarksInfo.cpp"
+    },
+    {
+      "name": "?getSize@?$hkArrayBase@UhkpTyremarkPoint@@@@QBAHXZ",
+      "symbol": "?getSize@?$hkArrayBase@UhkpTyremarkPoint@@@@QBAHXZ",
+      "rva": "0x8483c6a8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpVehicle/hkpTyremarksInfo.cpp"
+    },
+    {
+      "name": "?begin@?$hkArrayBase@UhkpTyremarkPoint@@@@QBAPBUhkpTyremarkPoint@@XZ",
+      "symbol": "?begin@?$hkArrayBase@UhkpTyremarkPoint@@@@QBAPBUhkpTyremarkPoint@@XZ",
+      "rva": "0x8483c6b8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpVehicle/hkpTyremarksInfo.cpp"
+    },
+    {
+      "name": "??$constructWithCopy@UhkpTyremarkPoint@@@hkArrayUtil@@SAXPAUhkpTyremarkPoint@@HABU1@U?$hkTraitBool@$0A@@@@Z",
+      "symbol": "??$constructWithCopy@UhkpTyremarkPoint@@@hkArrayUtil@@SAXPAUhkpTyremarkPoint@@HABU1@U?$hkTraitBool@$0A@@@@Z",
+      "rva": "0x8483c6c8",
+      "size_bytes": 228,
+      "tu_file": "src/havok/hkpVehicle/hkpTyremarksInfo.cpp"
+    },
+    {
+      "name": "?_reserve@?$hkArrayBase@PAVhkpTyremarksWheel@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "symbol": "?_reserve@?$hkArrayBase@PAVhkpTyremarksWheel@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "rva": "0x8483c7b0",
+      "size_bytes": 144,
+      "tu_file": "src/havok/hkpVehicle/hkpTyremarksInfo.cpp"
+    },
+    {
+      "name": "??$construct@PAVhkpTyremarksWheel@@@hkArrayUtil@@SAXPAPAVhkpTyremarksWheel@@HU?$hkTraitBool@$00@@@Z",
+      "symbol": "??$construct@PAVhkpTyremarksWheel@@@hkArrayUtil@@SAXPAPAVhkpTyremarksWheel@@HU?$hkTraitBool@$00@@@Z",
+      "rva": "0x8483c840",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpVehicle/hkpTyremarksInfo.cpp"
+    },
+    {
+      "name": "??2hkpTyremarksWheel@@SAPAXI@Z",
+      "symbol": "??2hkpTyremarksWheel@@SAPAXI@Z",
+      "rva": "0x8483c850",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkpVehicle/hkpTyremarksInfo.cpp"
+    },
+    {
+      "name": "??1?$hkArray@PAVhkpTyremarksWheel@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@PAVhkpTyremarksWheel@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x8483c8b8",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpVehicle/hkpTyremarksInfo.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@PAVhkpTyremarksWheel@@@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@PAVhkpTyremarksWheel@@@@QAA@XZ",
+      "rva": "0x8483c8e8",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkpVehicle/hkpTyremarksInfo.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@PAVhkpTyremarksWheel@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@PAVhkpTyremarksWheel@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x8483ca58",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkpVehicle/hkpTyremarksInfo.cpp"
+    },
+    {
+      "name": "?_clearAndDeallocate@?$hkArrayBase@PAVhkpTyremarksWheel@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@PAVhkpTyremarksWheel@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x8483caa8",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkpVehicle/hkpTyremarksInfo.cpp"
+    },
+    {
+      "name": "?getCapacity@?$hkArrayBase@PAVhkpTyremarksWheel@@@@QBAHXZ",
+      "symbol": "?getCapacity@?$hkArrayBase@PAVhkpTyremarksWheel@@@@QBAHXZ",
+      "rva": "0x8483cb30",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkpVehicle/hkpTyremarksInfo.cpp"
+    },
+    {
+      "name": "?clear@?$hkArrayBase@PAVhkpTyremarksWheel@@@@QAAXXZ",
+      "symbol": "?clear@?$hkArrayBase@PAVhkpTyremarksWheel@@@@QAAXXZ",
+      "rva": "0x8483cb48",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpVehicle/hkpTyremarksInfo.cpp"
+    },
+    {
+      "name": "??$destruct@PAVhkpTyremarksWheel@@@hkArrayUtil@@SAXPAPAVhkpTyremarksWheel@@HU?$hkTraitBool@$00@@@Z",
+      "symbol": "??$destruct@PAVhkpTyremarksWheel@@@hkArrayUtil@@SAXPAPAVhkpTyremarksWheel@@HU?$hkTraitBool@$00@@@Z",
+      "rva": "0x8483cba0",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpVehicle/hkpTyremarksInfo.cpp"
+    }
+  ]
+}

@@ -14,6 +14,7 @@ class hkpConstraintInstance;
 class hkpWorldOperationUtil
 {
 public:
+    static void splitSimulationIslands(hkpWorld * world);
     static void addPhantomBP(hkpWorld * world, class hkpPhantom * phantom);
     static void removePhantomBP(hkpWorld * world, hkpPhantom * phantom);
     static void splitSimulationIsland(hkpWorld * world, class hkpSimulationIsland * island);

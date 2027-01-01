@@ -1,0 +1,290 @@
+{
+  "cluster": "hkpGravityGun",
+  "description": "havok/hkputilities/hkpGravityGun.cpp (39 functions, 6280 bytes of .text)",
+  "tus": [
+    "src/havok/hkputilities/hkpGravityGun.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpcollide/hkpClosestRayHitCollector.h",
+    "src/havok/hkpcollide/hkpCollisionFilter.h",
+    "src/havok/hkpcollide/hkpRayHitCollector.h",
+    "src/havok/hkpdynamics/hkpRigidBody.h",
+    "src/havok/hkpdynamics/hkpWorld.h",
+    "src/havok/hkputilities/hkpGravityGun.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkpGravityGun@@QAA@XZ",
+      "symbol": "??0hkpGravityGun@@QAA@XZ",
+      "rva": "0x83f37dc8",
+      "size_bytes": 296,
+      "tu_file": "src/havok/hkputilities/hkpGravityGun.cpp"
+    },
+    {
+      "name": "??0hkpGravityGun@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkpGravityGun@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x83f37ef0",
+      "size_bytes": 132,
+      "tu_file": "src/havok/hkputilities/hkpGravityGun.cpp"
+    },
+    {
+      "name": "?pickBody@hkpGravityGun@@ABAPAVhkpRigidBody@@ABVhkTransform@@PBV2@PBVhkpWorld@@@Z",
+      "symbol": "?pickBody@hkpGravityGun@@ABAPAVhkpRigidBody@@ABVhkTransform@@PBV2@PBVhkpWorld@@@Z",
+      "rva": "0x83f37f78",
+      "size_bytes": 828,
+      "tu_file": "src/havok/hkputilities/hkpGravityGun.cpp"
+    },
+    {
+      "name": "?takeObject@hkpGravityGun@@AAAXPAVhkpRigidBody@@@Z",
+      "symbol": "?takeObject@hkpGravityGun@@AAAXPAVhkpRigidBody@@@Z",
+      "rva": "0x83f382b8",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkputilities/hkpGravityGun.cpp"
+    },
+    {
+      "name": "?dropObject@hkpGravityGun@@AAAPAVhkpRigidBody@@H@Z",
+      "symbol": "?dropObject@hkpGravityGun@@AAAPAVhkpRigidBody@@H@Z",
+      "rva": "0x83f38310",
+      "size_bytes": 116,
+      "tu_file": "src/havok/hkputilities/hkpGravityGun.cpp"
+    },
+    {
+      "name": "?gravityGunPull@hkpGravityGun@@AAAXABVhkTransform@@PBVhkpRigidBody@@PBVhkpWorld@@@Z",
+      "symbol": "?gravityGunPull@hkpGravityGun@@AAAXABVhkTransform@@PBVhkpRigidBody@@PBVhkpWorld@@@Z",
+      "rva": "0x83f38388",
+      "size_bytes": 236,
+      "tu_file": "src/havok/hkputilities/hkpGravityGun.cpp"
+    },
+    {
+      "name": "?gravityGunPush@hkpGravityGun@@AAAXABVhkTransform@@PBVhkpRigidBody@@PBVhkpWorld@@@Z",
+      "symbol": "?gravityGunPush@hkpGravityGun@@AAAXABVhkTransform@@PBVhkpRigidBody@@PBVhkpWorld@@@Z",
+      "rva": "0x83f38478",
+      "size_bytes": 324,
+      "tu_file": "src/havok/hkputilities/hkpGravityGun.cpp"
+    },
+    {
+      "name": "?gravityGunPutDown@hkpGravityGun@@AAAXABVhkTransform@@PBVhkpRigidBody@@PBVhkpWorld@@@Z",
+      "symbol": "?gravityGunPutDown@hkpGravityGun@@AAAXABVhkTransform@@PBVhkpRigidBody@@PBVhkpWorld@@@Z",
+      "rva": "0x83f385c0",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkputilities/hkpGravityGun.cpp"
+    },
+    {
+      "name": "?gravityGunStep@hkpGravityGun@@AAAXMABVhkTransform@@PBVhkpRigidBody@@@Z",
+      "symbol": "?gravityGunStep@hkpGravityGun@@AAAXMABVhkTransform@@PBVhkpRigidBody@@@Z",
+      "rva": "0x83f38610",
+      "size_bytes": 536,
+      "tu_file": "src/havok/hkputilities/hkpGravityGun.cpp"
+    },
+    {
+      "name": "?stepGun@hkpGravityGun@@UAAXMPAVhkpWorld@@PBVhkpRigidBody@@ABVhkTransform@@_N3@Z",
+      "symbol": "?stepGun@hkpGravityGun@@UAAXMPAVhkpWorld@@PBVhkpRigidBody@@ABVhkTransform@@_N3@Z",
+      "rva": "0x83f38828",
+      "size_bytes": 600,
+      "tu_file": "src/havok/hkputilities/hkpGravityGun.cpp"
+    },
+    {
+      "name": "?reset@hkpGravityGun@@UAAXPAVhkpWorld@@@Z",
+      "symbol": "?reset@hkpGravityGun@@UAAXPAVhkpWorld@@@Z",
+      "rva": "0x83f38a80",
+      "size_bytes": 132,
+      "tu_file": "src/havok/hkputilities/hkpGravityGun.cpp"
+    },
+    {
+      "name": "?fireGun@hkpFirstPersonGun@@UAAXPAVhkpWorld@@ABVhkTransform@@@Z",
+      "symbol": "?fireGun@hkpFirstPersonGun@@UAAXPAVhkpWorld@@ABVhkTransform@@@Z",
+      "rva": "0x83f38b08",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpGravityGun.cpp"
+    },
+    {
+      "name": "merged_83F38B18",
+      "symbol": "merged_83F38B18",
+      "rva": "0x83f38b18",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpGravityGun.cpp"
+    },
+    {
+      "name": "??3hkpGravityGun@@SAXPAX@Z",
+      "symbol": "??3hkpGravityGun@@SAXPAX@Z",
+      "rva": "0x83f38b60",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkputilities/hkpGravityGun.cpp"
+    },
+    {
+      "name": "??1hkpGravityGun@@UAA@XZ",
+      "symbol": "??1hkpGravityGun@@UAA@XZ",
+      "rva": "0x83f38bb8",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkputilities/hkpGravityGun.cpp"
+    },
+    {
+      "name": "??0hkpClosestRayHitCollector@@QAA@XZ",
+      "symbol": "??0hkpClosestRayHitCollector@@QAA@XZ",
+      "rva": "0x83f38bf0",
+      "size_bytes": 80,
+      "tu_file": "src/havok/hkputilities/hkpGravityGun.cpp"
+    },
+    {
+      "name": "?reset@hkpClosestRayHitCollector@@QAAXXZ",
+      "symbol": "?reset@hkpClosestRayHitCollector@@QAAXXZ",
+      "rva": "0x83f38c40",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkputilities/hkpGravityGun.cpp"
+    },
+    {
+      "name": "?reset@hkpWorldRayCastOutput@@QAAXXZ",
+      "symbol": "?reset@hkpWorldRayCastOutput@@QAAXXZ",
+      "rva": "0x83f38c78",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkputilities/hkpGravityGun.cpp"
+    },
+    {
+      "name": "?reset@hkpShapeRayCastOutput@@QAAXXZ",
+      "symbol": "?reset@hkpShapeRayCastOutput@@QAAXXZ",
+      "rva": "0x83f38cb0",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkputilities/hkpGravityGun.cpp"
+    },
+    {
+      "name": "merged_83F38CE0",
+      "symbol": "merged_83F38CE0",
+      "rva": "0x83f38ce0",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpGravityGun.cpp"
+    },
+    {
+      "name": "??1hkpClosestRayHitCollector@@UAA@XZ",
+      "symbol": "??1hkpClosestRayHitCollector@@UAA@XZ",
+      "rva": "0x83f38d28",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkputilities/hkpGravityGun.cpp"
+    },
+    {
+      "name": "?hasHit@hkpClosestRayHitCollector@@QBA?AVhkBool@@XZ",
+      "symbol": "?hasHit@hkpClosestRayHitCollector@@QBA?AVhkBool@@XZ",
+      "rva": "0x83f38d60",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkputilities/hkpGravityGun.cpp"
+    },
+    {
+      "name": "?getHit@hkpClosestRayHitCollector@@QBAABUhkpWorldRayCastOutput@@XZ",
+      "symbol": "?getHit@hkpClosestRayHitCollector@@QBAABUhkpWorldRayCastOutput@@XZ",
+      "rva": "0x83f38da8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpGravityGun.cpp"
+    },
+    {
+      "name": "?applyLinearImpulse@hkpRigidBody@@QAAXABVhkVector4@@@Z",
+      "symbol": "?applyLinearImpulse@hkpRigidBody@@QAAXABVhkVector4@@@Z",
+      "rva": "0x83f38db8",
+      "size_bytes": 264,
+      "tu_file": "src/havok/hkputilities/hkpGravityGun.cpp"
+    },
+    {
+      "name": "?setQualityType@hkpRigidBody@@QAAXW4hkpCollidableQualityType@@@Z",
+      "symbol": "?setQualityType@hkpRigidBody@@QAAXW4hkpCollidableQualityType@@@Z",
+      "rva": "0x83f38ec0",
+      "size_bytes": 140,
+      "tu_file": "src/havok/hkputilities/hkpGravityGun.cpp"
+    },
+    {
+      "name": "??0?$hkArray@PAVhkpRigidBody@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??0?$hkArray@PAVhkpRigidBody@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x83f38f50",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkputilities/hkpGravityGun.cpp"
+    },
+    {
+      "name": "?pushBack@?$hkArray@PAVhkpRigidBody@@UhkContainerHeapAllocator@@@@QAAXABQAVhkpRigidBody@@@Z",
+      "symbol": "?pushBack@?$hkArray@PAVhkpRigidBody@@UhkContainerHeapAllocator@@@@QAAXABQAVhkpRigidBody@@@Z",
+      "rva": "0x83f38f80",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkputilities/hkpGravityGun.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@PAVhkpRigidBody@@@@QAA@XZ",
+      "symbol": "??0?$hkArrayBase@PAVhkpRigidBody@@@@QAA@XZ",
+      "rva": "0x83f38fe0",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkputilities/hkpGravityGun.cpp"
+    },
+    {
+      "name": "??A?$hkArrayBase@PAVhkpRigidBody@@@@QAAAAPAVhkpRigidBody@@H@Z",
+      "symbol": "??A?$hkArrayBase@PAVhkpRigidBody@@@@QAAAAPAVhkpRigidBody@@H@Z",
+      "rva": "0x83f39010",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkputilities/hkpGravityGun.cpp"
+    },
+    {
+      "name": "?clear@?$hkArrayBase@PAVhkpRigidBody@@@@QAAXXZ",
+      "symbol": "?clear@?$hkArrayBase@PAVhkpRigidBody@@@@QAAXXZ",
+      "rva": "0x83f390b8",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkputilities/hkpGravityGun.cpp"
+    },
+    {
+      "name": "?removeAtAndCopy@?$hkArrayBase@PAVhkpRigidBody@@@@QAAXH@Z",
+      "symbol": "?removeAtAndCopy@?$hkArrayBase@PAVhkpRigidBody@@@@QAAXH@Z",
+      "rva": "0x83f39110",
+      "size_bytes": 284,
+      "tu_file": "src/havok/hkputilities/hkpGravityGun.cpp"
+    },
+    {
+      "name": "?_pushBack@?$hkArrayBase@PAVhkpRigidBody@@@@QAAXAAVhkMemoryAllocator@@ABQAVhkpRigidBody@@@Z",
+      "symbol": "?_pushBack@?$hkArrayBase@PAVhkpRigidBody@@@@QAAXAAVhkMemoryAllocator@@ABQAVhkpRigidBody@@@Z",
+      "rva": "0x83f39230",
+      "size_bytes": 368,
+      "tu_file": "src/havok/hkputilities/hkpGravityGun.cpp"
+    },
+    {
+      "name": "??1?$hkArray@PAVhkpRigidBody@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@PAVhkpRigidBody@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x83f393a0",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkputilities/hkpGravityGun.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@PAVhkpRigidBody@@@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@PAVhkpRigidBody@@@@QAA@XZ",
+      "rva": "0x83f393d0",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkputilities/hkpGravityGun.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@PAVhkpRigidBody@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@PAVhkpRigidBody@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x83f39540",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkputilities/hkpGravityGun.cpp"
+    },
+    {
+      "name": "?getCapacity@?$hkArrayBase@PAVhkpRigidBody@@@@QBAHXZ",
+      "symbol": "?getCapacity@?$hkArrayBase@PAVhkpRigidBody@@@@QBAHXZ",
+      "rva": "0x83f39590",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkputilities/hkpGravityGun.cpp"
+    },
+    {
+      "name": "?_clearAndDeallocate@?$hkArrayBase@PAVhkpRigidBody@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@PAVhkpRigidBody@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x83f395a8",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkputilities/hkpGravityGun.cpp"
+    },
+    {
+      "name": "??$destruct@PAVhkpRigidBody@@@hkArrayUtil@@SAXPAPAVhkpRigidBody@@HU?$hkTraitBool@$00@@@Z",
+      "symbol": "??$destruct@PAVhkpRigidBody@@@hkArrayUtil@@SAXPAPAVhkpRigidBody@@HU?$hkTraitBool@$00@@@Z",
+      "rva": "0x83f39630",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpGravityGun.cpp"
+    },
+    {
+      "name": "??$constructWithCopy@PAVhkpRigidBody@@@hkArrayUtil@@SAXPAPAVhkpRigidBody@@HABQAV1@U?$hkTraitBool@$00@@@Z",
+      "symbol": "??$constructWithCopy@PAVhkpRigidBody@@@hkArrayUtil@@SAXPAPAVhkpRigidBody@@HABQAV1@U?$hkTraitBool@$00@@@Z",
+      "rva": "0x83f39640",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkputilities/hkpGravityGun.cpp"
+    }
+  ]
+}

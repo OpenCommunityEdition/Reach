@@ -105,7 +105,8 @@ struct hkpWorldRayCastInput
 {
     hkVector4 m_from;
     hkVector4 m_to;
-    bool m_enableShapeCollectionFilter;
+    hkpWorldRayCastInput();
+    hkBool m_enableShapeCollectionFilter;
     unsigned int m_filterInfo;
 };
 

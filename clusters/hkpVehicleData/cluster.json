@@ -1,0 +1,99 @@
+{
+  "cluster": "hkpVehicleData",
+  "description": "havok/hkpVehicle/hkpVehicleData.cpp (12 functions, 3284 bytes of .text)",
+  "tus": [
+    "src/havok/hkpVehicle/hkpVehicleData.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpdynamics/hkpRigidBody.h",
+    "src/havok/hkpVehicle/hkpVehicleData.h",
+    "src/havok/hkpVehicle/hkpVehicleDataClass.h",
+    "src/havok/hkpVehicle/hkpVehicleFrictionClass.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkpVehicleData@@QAA@XZ",
+      "symbol": "??0hkpVehicleData@@QAA@XZ",
+      "rva": "0x8483a7d8",
+      "size_bytes": 348,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleData.cpp"
+    },
+    {
+      "name": "?init@hkpVehicleData@@UAAXABV?$hkArray@USuspensionWheelParameters@hkpVehicleSuspension@@UhkContainerHeapAllocator@@@@PAVhkpRigidBody@@@Z",
+      "symbol": "?init@hkpVehicleData@@UAAXABV?$hkArray@USuspensionWheelParameters@hkpVehicleSuspension@@UhkContainerHeapAllocator@@@@PAVhkpRigidBody@@@Z",
+      "rva": "0x8483a938",
+      "size_bytes": 2240,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleData.cpp"
+    },
+    {
+      "name": "??0Cinfo@hkpVehicleFrictionDescription@@QAA@XZ",
+      "symbol": "??0Cinfo@hkpVehicleFrictionDescription@@QAA@XZ",
+      "rva": "0x8483b1f8",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleData.cpp"
+    },
+    {
+      "name": "??0?$hkArray@UWheelComponentParams@hkpVehicleData@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??0?$hkArray@UWheelComponentParams@hkpVehicleData@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x8483b228",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleData.cpp"
+    },
+    {
+      "name": "??0?$hkArray@CUhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??0?$hkArray@CUhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x8483b258",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleData.cpp"
+    },
+    {
+      "name": "?setSize@?$hkArray@CUhkContainerHeapAllocator@@@@QAAXH@Z",
+      "symbol": "?setSize@?$hkArray@CUhkContainerHeapAllocator@@@@QAAXH@Z",
+      "rva": "0x8483b288",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleData.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@UWheelComponentParams@hkpVehicleData@@@@QAA@XZ",
+      "symbol": "??0?$hkArrayBase@UWheelComponentParams@hkpVehicleData@@@@QAA@XZ",
+      "rva": "0x8483b2e8",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleData.cpp"
+    },
+    {
+      "name": "?getSize@?$hkArrayBase@UWheelComponentParams@hkpVehicleData@@@@QBAHXZ",
+      "symbol": "?getSize@?$hkArrayBase@UWheelComponentParams@hkpVehicleData@@@@QBAHXZ",
+      "rva": "0x8483b318",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleData.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@C@@QAA@XZ",
+      "symbol": "??0?$hkArrayBase@C@@QAA@XZ",
+      "rva": "0x8483b328",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleData.cpp"
+    },
+    {
+      "name": "?_setSize@?$hkArrayBase@C@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "symbol": "?_setSize@?$hkArrayBase@C@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "rva": "0x8483b358",
+      "size_bytes": 192,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleData.cpp"
+    },
+    {
+      "name": "?_reserve@?$hkArrayBase@C@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "symbol": "?_reserve@?$hkArrayBase@C@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "rva": "0x8483b418",
+      "size_bytes": 144,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleData.cpp"
+    },
+    {
+      "name": "??$construct@C@hkArrayUtil@@SAXPACHU?$hkTraitBool@$00@@@Z",
+      "symbol": "??$construct@C@hkArrayUtil@@SAXPACHU?$hkTraitBool@$00@@@Z",
+      "rva": "0x8483b4a8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleData.cpp"
+    }
+  ]
+}

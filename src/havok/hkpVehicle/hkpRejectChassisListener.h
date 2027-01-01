@@ -8,6 +8,7 @@
 #include "havok/hkbase/hkFinishLoadedObjectFlag.h"
 
 class hkpRigidBody;
+class hkpCollidable;
 struct hkpCollidableAddedEvent;
 struct hkpCollidableRemovedEvent;
 
@@ -29,12 +30,13 @@ public:
         return storage;
     }
 
+    hkpRejectChassisListener();
     explicit hkpRejectChassisListener(hkFinishLoadedObjectFlag flag);
     virtual ~hkpRejectChassisListener();
     virtual void collidableAddedCallback(hkpCollidableAddedEvent const & event);
     virtual void collidableRemovedCallback(hkpCollidableRemovedEvent const & event);
 
-    hkpRigidBody const * m_chassis;
+    hkpCollidable const * m_chassis;
 };
 
 /* ---------- constants */

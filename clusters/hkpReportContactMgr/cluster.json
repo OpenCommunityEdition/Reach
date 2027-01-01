@@ -1,0 +1,140 @@
+{
+  "cluster": "hkpReportContactMgr",
+  "description": "havok/hkpdynamics/hkpReportContactMgr.cpp (17 functions, 2284 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpReportContactMgr.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkContactPointMaterialClass.h",
+    "src/havok/hkpcollide/hkpAgentNnMachine.h",
+    "src/havok/hkpcollide/hkpSymmetricAgentLinearCast.h",
+    "src/havok/hkpdynamics/hkpCollisionListener.h",
+    "src/havok/hkpdynamics/hkpContactListener.h",
+    "src/havok/hkpdynamics/hkpContinuousSimulation.h",
+    "src/havok/hkpdynamics/hkpDynamicsContactMgr.h",
+    "src/havok/hkpdynamics/hkpEntity.h",
+    "src/havok/hkpdynamics/hkpEntityCallbackUtil.h",
+    "src/havok/hkpdynamics/hkpReportContactMgr.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkpReportContactMgr@@QAA@PAVhkpWorld@@PAVhkpRigidBody@@1@Z",
+      "symbol": "??0hkpReportContactMgr@@QAA@PAVhkpWorld@@PAVhkpRigidBody@@1@Z",
+      "rva": "0x846a8fe0",
+      "size_bytes": 156,
+      "tu_file": "src/havok/hkpdynamics/hkpReportContactMgr.cpp"
+    },
+    {
+      "name": "??1hkpReportContactMgr@@UAA@XZ",
+      "symbol": "??1hkpReportContactMgr@@UAA@XZ",
+      "rva": "0x846a9080",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkpdynamics/hkpReportContactMgr.cpp"
+    },
+    {
+      "name": "?addContactPointImpl@hkpReportContactMgr@@UAAGABVhkpCdBody@@0ABUhkpProcessCollisionInput@@AAUhkpProcessCollisionOutput@@PBVhkpGskCache@@AAVhkContactPoint@@@Z",
+      "symbol": "?addContactPointImpl@hkpReportContactMgr@@UAAGABVhkpCdBody@@0ABUhkpProcessCollisionInput@@AAUhkpProcessCollisionOutput@@PBVhkpGskCache@@AAVhkContactPoint@@@Z",
+      "rva": "0x846a90b8",
+      "size_bytes": 368,
+      "tu_file": "src/havok/hkpdynamics/hkpReportContactMgr.cpp"
+    },
+    {
+      "name": "?addToiImpl@hkpReportContactMgr@@UAA?AW4ToiAccept@hkpContactMgr@@ABVhkpCdBody@@0ABUhkpProcessCollisionInput@@AAUhkpProcessCollisionOutput@@MAAVhkContactPoint@@PBVhkpGskCache@@AAMAAVhkpContactPointProperties@@@Z",
+      "symbol": "?addToiImpl@hkpReportContactMgr@@UAA?AW4ToiAccept@hkpContactMgr@@ABVhkpCdBody@@0ABUhkpProcessCollisionInput@@AAUhkpProcessCollisionOutput@@MAAVhkContactPoint@@PBVhkpGskCache@@AAMAAVhkpContactPointProperties@@@Z",
+      "rva": "0x846a9228",
+      "size_bytes": 248,
+      "tu_file": "src/havok/hkpdynamics/hkpReportContactMgr.cpp"
+    },
+    {
+      "name": "?removeToiImpl@hkpReportContactMgr@@UAAXAAVhkpConstraintOwner@@AAVhkpContactPointProperties@@@Z",
+      "symbol": "?removeToiImpl@hkpReportContactMgr@@UAAXAAVhkpConstraintOwner@@AAVhkpContactPointProperties@@@Z",
+      "rva": "0x846a9320",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkpdynamics/hkpReportContactMgr.cpp"
+    },
+    {
+      "name": "?removeContactPointImpl@hkpReportContactMgr@@UAAXGAAVhkpConstraintOwner@@@Z",
+      "symbol": "?removeContactPointImpl@hkpReportContactMgr@@UAAXGAAVhkpConstraintOwner@@@Z",
+      "rva": "0x846a93a0",
+      "size_bytes": 112,
+      "tu_file": "src/havok/hkpdynamics/hkpReportContactMgr.cpp"
+    },
+    {
+      "name": "?processContactImpl@hkpReportContactMgr@@UAAXABVhkpCollidable@@0ABUhkpProcessCollisionInput@@AAUhkpProcessCollisionData@@@Z",
+      "symbol": "?processContactImpl@hkpReportContactMgr@@UAAXABVhkpCollidable@@0ABUhkpProcessCollisionInput@@AAUhkpProcessCollisionData@@@Z",
+      "rva": "0x846a9410",
+      "size_bytes": 272,
+      "tu_file": "src/havok/hkpdynamics/hkpReportContactMgr.cpp"
+    },
+    {
+      "name": "?confirmToi@hkpReportContactMgr@@UAAXAAUhkpToiEvent@@MAAV?$hkArray@PAVhkpEntity@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "?confirmToi@hkpReportContactMgr@@UAAXAAUhkpToiEvent@@MAAV?$hkArray@PAVhkpEntity@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x846a9520",
+      "size_bytes": 356,
+      "tu_file": "src/havok/hkpdynamics/hkpReportContactMgr.cpp"
+    },
+    {
+      "name": "??0Factory@hkpReportContactMgr@@QAA@PAVhkpWorld@@@Z",
+      "symbol": "??0Factory@hkpReportContactMgr@@QAA@PAVhkpWorld@@@Z",
+      "rva": "0x846a9688",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkpdynamics/hkpReportContactMgr.cpp"
+    },
+    {
+      "name": "?createContactMgr@Factory@hkpReportContactMgr@@UAAPAVhkpContactMgr@@ABVhkpCollidable@@0ABUhkpCollisionInput@@@Z",
+      "symbol": "?createContactMgr@Factory@hkpReportContactMgr@@UAAPAVhkpContactMgr@@ABVhkpCollidable@@0ABUhkpCollisionInput@@@Z",
+      "rva": "0x846a96d8",
+      "size_bytes": 144,
+      "tu_file": "src/havok/hkpdynamics/hkpReportContactMgr.cpp"
+    },
+    {
+      "name": "?reserveContactPointsImpl@hkpReportContactMgr@@UAA?AW4hkResult@@H@Z",
+      "symbol": "?reserveContactPointsImpl@hkpReportContactMgr@@UAA?AW4hkResult@@H@Z",
+      "rva": "0x846a9768",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpReportContactMgr.cpp"
+    },
+    {
+      "name": "?cleanup@hkpReportContactMgr@@UAAXXZ",
+      "symbol": "?cleanup@hkpReportContactMgr@@UAAXXZ",
+      "rva": "0x846a9778",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkpdynamics/hkpReportContactMgr.cpp"
+    },
+    {
+      "name": "?getType@hkpReportContactMgr@@UBA?AW4Type@hkpContactMgr@@XZ",
+      "symbol": "?getType@hkpReportContactMgr@@UBA?AW4Type@hkpContactMgr@@XZ",
+      "rva": "0x846a97e0",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpReportContactMgr.cpp"
+    },
+    {
+      "name": "merged_846A97F0",
+      "symbol": "merged_846A97F0",
+      "rva": "0x846a97f0",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpReportContactMgr.cpp"
+    },
+    {
+      "name": "?reset@hkContactPointMaterial@@QAAXXZ",
+      "symbol": "?reset@hkContactPointMaterial@@QAAXXZ",
+      "rva": "0x846a9838",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkpdynamics/hkpReportContactMgr.cpp"
+    },
+    {
+      "name": "merged_846A9870",
+      "symbol": "merged_846A9870",
+      "rva": "0x846a9870",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpReportContactMgr.cpp"
+    },
+    {
+      "name": "??1Factory@hkpReportContactMgr@@UAA@XZ",
+      "symbol": "??1Factory@hkpReportContactMgr@@UAA@XZ",
+      "rva": "0x846a98b8",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpdynamics/hkpReportContactMgr.cpp"
+    }
+  ]
+}

@@ -10,6 +10,7 @@ struct hkpSimpleConstraintInfoInitInput;
 class hkpDynamicsContactMgr : public hkpContactMgr
 {
 public:
+    explicit hkpDynamicsContactMgr(Type type);
     virtual ~hkpDynamicsContactMgr();
     virtual hkpContactPointProperties * getContactPointProperties(unsigned short id);
     virtual hkContactPoint * getContactPoint(unsigned short id);

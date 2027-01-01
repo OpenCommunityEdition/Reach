@@ -8,6 +8,21 @@
 
 /* ---------- definitions */
 
+#include "havok/hkpdynamics/hkpCollisionListener.h"
+#include "havok/hkbase/hkContactPointClass.h"
+
+struct hkpToiEvent
+{
+    float m_time;
+    float m_separatingVelocity;
+    hkBool m_useSimpleToiHandling;
+    hkpRigidBody * m_entities[2];
+    hkpDynamicsContactMgr * m_contactMgr;
+    hkpContactPointProperties m_properties;
+    unsigned int m_extendedUserData[7];
+    hkContactPoint m_contactPoint;
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

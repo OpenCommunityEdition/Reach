@@ -12,6 +12,14 @@
 
 class hkpClosestRayHitCollector : public hkpRayHitCollector
 {
+public:
+    hkpClosestRayHitCollector();
+    virtual ~hkpClosestRayHitCollector();
+    void reset();
+    hkBool hasHit() const;
+    hkpWorldRayCastOutput const & getHit() const;
+
+
 protected:
     virtual void addRayHit(hkpCdBody const & cdBody, hkpShapeRayCastCollectorOutput const & hitInfo);
 

@@ -3,8 +3,9 @@
 #include "havok/hkbase/hkFinishLoadedObjectFlag.h"
 #include "havok/hkbase/hkError.h"
 
-struct hkpBroadPhaseHandle
+class hkpBroadPhaseHandle
 {
+public:
     static hkClass const & staticClass();
 
     static void * operator new(unsigned int n, void * storage)

@@ -28,6 +28,8 @@ public:
     static hkClass const & staticClass();
     static hkInternalClassMember const Members[];
 
+    void reset();
+
     unsigned int m_userData;
     unsigned char m_friction;
     unsigned char m_restitution;

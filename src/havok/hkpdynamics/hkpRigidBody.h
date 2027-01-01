@@ -17,6 +17,8 @@ class hkpRigidBodyCinfo;
 class hkpRigidBody : public hkpEntity
 {
 public:
+    void setPosition(hkVector4 const & position);
+    void getInertiaInvLocal(class hkMatrix3 & inertia) const;
     hkVector4 const & getAngularVelocity() const;
     void getInertiaLocal(class hkMatrix3 & inertia) const;
     void applyTorque(float deltaTime, hkVector4 const & torque);
@@ -33,7 +35,14 @@ public:
     static hkClass const & staticClass();
     virtual hkWorldOperation::Result setShape(hkpShape const * shape);
     virtual hkpRigidBody * clone() const;
+    void setMassInv(float massInv);
+    hkVector4 const & getPosition() const;
+    void applyLinearImpulse(hkVector4 const & imp);
+    void setLinearVelocity(hkVector4 const & velocity);
+    void setAngularVelocity(hkVector4 const & velocity);
+    void setQualityType(enum hkpCollidableQualityType quality);
     float getMass() const;
+    float getMassInv() const;
     class hkVector4 const & getCenterOfMassLocal() const;
     class hkVector4 const & getCenterOfMassInWorld() const;
     class hkTransform const & getTransform() const;

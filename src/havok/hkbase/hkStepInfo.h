@@ -2,6 +2,7 @@
 
 #include "havok/hkbase/hkMemoryRouter.h"
 
+__declspec(align(16))
 class hkStepInfo
 {
 public:

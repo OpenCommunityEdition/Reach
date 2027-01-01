@@ -70,13 +70,14 @@ class __declspec(align(16)) hkContactPointPropertiesWithExtendedUserData16 : pub
 {
 public:
     void set(hkContactPointPropertiesWithExtendedUserData16 const & other);
-    unsigned int m_extendedUserData[8];
+    unsigned int m_extendedUserData[7];
 };
 
 #endif
 
 struct hkpProcessCollisionData
 {
+    int getNumContactPoints() const;
     hkBool isEmpty() const;
     struct ToiInfo
     {

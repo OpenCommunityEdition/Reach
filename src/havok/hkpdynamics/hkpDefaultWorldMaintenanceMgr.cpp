@@ -1,114 +1,92 @@
 /* ---------- headers */
 
-#include "havok\hkpdynamics\hkpDefaultWorldMaintenanceMgr.h"
+#include "havok/hkpdynamics/hkpDefaultWorldMaintenanceMgr.h"
 
-/* ---------- constants */
+#include "havok/hkbase/hkMonitorStream.h"
+#include "havok/hkpcollide/hkpCollisionDispatcher.h"
+#include "havok/hkpdynamics/hkpSimulation.h"
+#include "havok/hkpdynamics/hkpSimulationIsland.h"
+#include "havok/hkpdynamics/hkpRigidBody.h"
+#include "havok/hkpdynamics/hkpWorld.h"
+#include "havok/hkpdynamics/hkpWorldAgentUtil.h"
+#include "havok/hkpdynamics/hkpWorldOperationUtil.h"
 
-/* ---------- definitions */
-
-/* ---------- prototypes */
-
-/* ---------- globals */
+#define __FILE_HAVOK__ ".\\World\\Maintenance\\Default\\hkpDefaultWorldMaintenanceMgr.cpp"
 
 /* ---------- public code */
 
+hkpDefaultWorldMaintenanceMgr::hkpDefaultWorldMaintenanceMgr()
+{
+    m_minAllowedTime = 33.0f;
+    m_maxAllowedTime = 63.0f;
+}
+
+void hkpDefaultWorldMaintenanceMgr::init(hkpWorld * world)
+{
+    world->m_simulation->setCurrentTime(m_minAllowedTime);
+    world->m_simulation->setCurrentPsiTime(m_minAllowedTime);
+}
+
+void hkpDefaultWorldMaintenanceMgr::performMaintenance(hkpWorld * world, hkStepInfo & stepInfo)
+{
+    if (world) world->m_multiThreadCheck.accessCheck(hkMultiThreadCheck::HK_ACCESS_RW);
+    HK_MONITOR_TIMER_LIST("LtMaintenance", "StSplit");
+    hkpWorldOperationUtil::splitSimulationIslands(world);
+    if (stepInfo.m_startTime >= m_maxAllowedTime)
+    {
+        HK_MONITOR_TIMER("StResetTime");
+        resetWorldTime(world, stepInfo);
+    }
+    HK_MONITOR_TIMER("lt");
+}
+
+void hkpDefaultWorldMaintenanceMgr::performMaintenanceNoSplit(hkpWorld * world, hkStepInfo & stepInfo)
+{
+    if (world) world->m_multiThreadCheck.accessCheck(hkMultiThreadCheck::HK_ACCESS_RW);
+    HK_MONITOR_TIMER_LIST("LtMaintenance", "StResetTime");
+    if (stepInfo.m_startTime >= m_maxAllowedTime)
+    {
+        resetWorldTime(world, stepInfo);
+    }
+    HK_MONITOR_TIMER("lt");
+}
+
 /* ---------- private code */
 
-/* ---------- reverse engineering */
+void hkpDefaultWorldMaintenanceMgr::resetWorldTime(hkpWorld * world, hkStepInfo & stepInfo)
+{
+    if (world) world->m_multiThreadCheck.accessCheck(hkMultiThreadCheck::HK_ACCESS_RW);
 
-// const hkpDefaultWorldMaintenanceMgr::`RTTI Complete Object Locator'; // "??_R4hkpDefaultWorldMaintenanceMgr@@6B@"
-// hkpDefaultWorldMaintenanceMgr::`RTTI Class Hierarchy Descriptor'; // "??_R3hkpDefaultWorldMaintenanceMgr@@8"
-// hkpDefaultWorldMaintenanceMgr::`RTTI Base Class Array'; // "??_R2hkpDefaultWorldMaintenanceMgr@@8"
-// hkpDefaultWorldMaintenanceMgr::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkpDefaultWorldMaintenanceMgr@@8"
-// hkpWorldMaintenanceMgr::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkpWorldMaintenanceMgr@@8"
-// hkpWorldMaintenanceMgr::`RTTI Class Hierarchy Descriptor'; // "??_R3hkpWorldMaintenanceMgr@@8"
-// hkpWorldMaintenanceMgr::`RTTI Base Class Array'; // "??_R2hkpWorldMaintenanceMgr@@8"
-// const hkpWorldMaintenanceMgr::`RTTI Complete Object Locator'; // "??_R4hkpWorldMaintenanceMgr@@6B@"
-// class hkpDefaultWorldMaintenanceMgr::`RTTI Type Descriptor'; // "??_R0?AVhkpDefaultWorldMaintenanceMgr@@@8"
-// class hkpWorldMaintenanceMgr::`RTTI Type Descriptor'; // "??_R0?AVhkpWorldMaintenanceMgr@@@8"
+    float stepDuration = stepInfo.m_endTime - stepInfo.m_startTime;
+    hkStepInfo & newStepInfo = world->m_dynamicsStepInfo.m_stepInfo;
+#line 57
+    HK_ASSERT(0x0caa5e0d, newStepInfo.m_startTime == world->m_simulation->getCurrentPsiTime());
+    newStepInfo.m_startTime = m_minAllowedTime;
+    newStepInfo.m_endTime = m_minAllowedTime + stepDuration;
+    newStepInfo.m_deltaTime = stepDuration;
+    newStepInfo.m_invDeltaTime = 1.0f / stepDuration;
 
-// public: hkpDefaultWorldMaintenanceMgr::hkpDefaultWorldMaintenanceMgr(void);
-// public: virtual void hkpDefaultWorldMaintenanceMgr::init(class hkpWorld *);
-// public: virtual void hkpDefaultWorldMaintenanceMgr::performMaintenance(class hkpWorld *, class hkStepInfo &);
-// public: virtual void hkpDefaultWorldMaintenanceMgr::performMaintenanceNoSplit(class hkpWorld *, class hkStepInfo &);
-// merged_84698508;
-// public: hkpWorldMaintenanceMgr::hkpWorldMaintenanceMgr(void);
-// public: virtual hkpDefaultWorldMaintenanceMgr::~hkpDefaultWorldMaintenanceMgr(void);
-// public: virtual hkpWorldMaintenanceMgr::~hkpWorldMaintenanceMgr(void);
-// merged_846985E0;
-// public: void hkpSimulation::setCurrentTime(float);
-// public: void hkpSimulation::setCurrentPsiTime(float);
-// private: void hkpDefaultWorldMaintenanceMgr::resetWorldTime(class hkpWorld *, class hkStepInfo &);
-// public: float hkpSimulation::getSimulateUntilTime(void);
-// public: void hkpSimulation::setSimulateUntilTime(float);
+    float timeOffset = newStepInfo.m_startTime - stepInfo.m_startTime;
+    world->m_simulation->setCurrentTime(world->m_simulation->getCurrentTime() + timeOffset);
+    world->m_simulation->setCurrentPsiTime(newStepInfo.m_startTime);
+    if (world->m_simulation->getSimulateUntilTime() != -1.0f)
+    {
+        world->m_simulation->setSimulateUntilTime(world->m_simulation->getSimulateUntilTime() + timeOffset);
+    }
 
-//public: hkpDefaultWorldMaintenanceMgr::hkpDefaultWorldMaintenanceMgr(void)
-//{
-//    mangled_ppc("??0hkpDefaultWorldMaintenanceMgr@@QAA@XZ");
-//};
-
-//public: virtual void hkpDefaultWorldMaintenanceMgr::init(class hkpWorld *)
-//{
-//    mangled_ppc("?init@hkpDefaultWorldMaintenanceMgr@@UAAXPAVhkpWorld@@@Z");
-//};
-
-//public: virtual void hkpDefaultWorldMaintenanceMgr::performMaintenance(class hkpWorld *, class hkStepInfo &)
-//{
-//    mangled_ppc("?performMaintenance@hkpDefaultWorldMaintenanceMgr@@UAAXPAVhkpWorld@@AAVhkStepInfo@@@Z");
-//};
-
-//public: virtual void hkpDefaultWorldMaintenanceMgr::performMaintenanceNoSplit(class hkpWorld *, class hkStepInfo &)
-//{
-//    mangled_ppc("?performMaintenanceNoSplit@hkpDefaultWorldMaintenanceMgr@@UAAXPAVhkpWorld@@AAVhkStepInfo@@@Z");
-//};
-
-//merged_84698508
-//{
-//    mangled_ppc("merged_84698508");
-//};
-
-//public: hkpWorldMaintenanceMgr::hkpWorldMaintenanceMgr(void)
-//{
-//    mangled_ppc("??0hkpWorldMaintenanceMgr@@QAA@XZ");
-//};
-
-//public: virtual hkpDefaultWorldMaintenanceMgr::~hkpDefaultWorldMaintenanceMgr(void)
-//{
-//    mangled_ppc("??1hkpDefaultWorldMaintenanceMgr@@UAA@XZ");
-//};
-
-//public: virtual hkpWorldMaintenanceMgr::~hkpWorldMaintenanceMgr(void)
-//{
-//    mangled_ppc("??1hkpWorldMaintenanceMgr@@UAA@XZ");
-//};
-
-//merged_846985E0
-//{
-//    mangled_ppc("merged_846985E0");
-//};
-
-//public: void hkpSimulation::setCurrentTime(float)
-//{
-//    mangled_ppc("?setCurrentTime@hkpSimulation@@QAAXM@Z");
-//};
-
-//public: void hkpSimulation::setCurrentPsiTime(float)
-//{
-//    mangled_ppc("?setCurrentPsiTime@hkpSimulation@@QAAXM@Z");
-//};
-
-//private: void hkpDefaultWorldMaintenanceMgr::resetWorldTime(class hkpWorld *, class hkStepInfo &)
-//{
-//    mangled_ppc("?resetWorldTime@hkpDefaultWorldMaintenanceMgr@@AAAXPAVhkpWorld@@AAVhkStepInfo@@@Z");
-//};
-
-//public: float hkpSimulation::getSimulateUntilTime(void)
-//{
-//    mangled_ppc("?getSimulateUntilTime@hkpSimulation@@QAAMXZ");
-//};
-
-//public: void hkpSimulation::setSimulateUntilTime(float)
-//{
-//    mangled_ppc("?setSimulateUntilTime@hkpSimulation@@QAAXM@Z");
-//};
-
+    hkArray<hkpSimulationIsland *> const & islands = world->getActiveSimulationIslands();
+    for (int i = 0; i < islands.getSize(); ++i)
+    {
+        hkpSimulationIsland * island = islands[i];
+        for (int j = 0; j < island->m_entities.getSize(); ++j)
+        {
+            hkpRigidBody * body = static_cast<hkpRigidBody *>(island->m_entities[j]);
+            hkMotionState * motionState = body->getRigidMotion()->getMotionState();
+            motionState->getSweptTransform().m_centerOfMass0(3) += timeOffset;
+        }
+        hkpWorldAgentUtil::warpTime(island, stepInfo.m_endTime, newStepInfo.m_endTime, *world->m_collisionInput);
+    }
+    world->m_simulation->warpTime(timeOffset);
+    stepInfo = newStepInfo;
+    world->m_collisionInput->m_stepInfo = newStepInfo;
+}

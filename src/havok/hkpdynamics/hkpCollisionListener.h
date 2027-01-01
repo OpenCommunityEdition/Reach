@@ -7,6 +7,8 @@
 #ifdef HK_LIBRARY_BUILD
 #include "havok/hkpdynamics/hkpContactListener.h"
 #include "havok/hkbase/hkVector4.h"
+#include "havok/hkbase/hkContactPointMaterialClass.h"
+#include "havok/hkpconstraintsolver/hkp1dBilateralConstraintBuildJacobian.h"
 class hkpRigidBody;
 class hkpSimpleContactConstraintData;
 class hkpSimpleConstraintContactMgr;
@@ -34,6 +36,13 @@ public:
 
 #endif
 
+#ifdef HK_LIBRARY_BUILD
+class hkpContactPointProperties : public hkpSolverResults, public hkContactPointMaterial
+{
+public:
+    float m_internalData;
+};
+#else
 class hkpContactPointProperties
 {
 public:
@@ -50,6 +59,47 @@ public:
     unsigned char m_flags;
 };
 
+#endif
+
+#ifdef HK_LIBRARY_BUILD
+class hkpCollisionEvent
+{
+public:
+    enum CallbackSource { SOURCE_A, SOURCE_B, SOURCE_WORLD };
+    hkpCollisionEvent(CallbackSource source, hkpRigidBody * a, hkpRigidBody * b, hkpSimpleConstraintContactMgr * mgr);
+    CallbackSource m_source;
+    hkpRigidBody * m_bodies[2];
+    hkpSimpleConstraintContactMgr * m_contactMgr;
+};
+
+class hkpContactPointEvent : public hkpCollisionEvent
+{
+public:
+    enum Type { TYPE_TOI, TYPE_MANIFOLD, TYPE_EXPAND_MANIFOLD, TYPE_MANIFOLD_AT_END_OF_STEP };
+
+    hkpContactPointEvent(CallbackSource source, hkpRigidBody * a, hkpRigidBody * b, hkpSimpleConstraintContactMgr * mgr,
+        Type type, hkContactPoint * point, hkpContactPointProperties * props, float * velocity, float * rotateNormal,
+        hkBool fullManifold, hkBool first, hkBool last, unsigned int * keys,
+        hkpVelocityAccumulator * accumulatorA, hkpVelocityAccumulator * accumulatorB);
+
+    hkBool isToi(void) const;
+    float getSeparatingVelocity(void) const;
+    void setSeparatingVelocity(float velocity) const;
+    float getRotateNormal(void) const;
+    void setRotateNormal(float normal) const;
+
+    Type m_type;
+    hkContactPoint * m_contactPoint;
+    hkpContactPointProperties * m_contactPointProperties;
+    hkBool m_firingCallbacksForFullManifold;
+    hkBool m_firstCallbackForFullManifold;
+    hkBool m_lastCallbackForFullManifold;
+    float * m_separatingVelocity;
+    float * m_rotateNormal;
+    unsigned int * m_shapeKeyStorage;
+    hkpVelocityAccumulator * m_accumulators[2];
+};
+#else
 class hkpContactPointEvent
 {
 public:
@@ -83,6 +133,8 @@ public:
     float * m_separatingVelocity;
     float * m_rotateNormal;
 };
+
+#endif
 
 class hkpSimpleContactConstraintUtil
 {

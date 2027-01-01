@@ -15,6 +15,10 @@
 class hkpLimitedHingeConstraintData : public hkpConstraintData
 {
 public:
+    hkpLimitedHingeConstraintData();
+    void setMotor(hkpConstraintMotor * motor);
+    void setMotorActive(hkpConstraintInstance * instance, hkBool active);
+    hkpConstraintMotor * getMotor() const;
     virtual hkBool isValid() const;
     virtual int getType() const;
     virtual void getRuntimeInfo(hkBool wantRuntime, RuntimeInfo & info) const;

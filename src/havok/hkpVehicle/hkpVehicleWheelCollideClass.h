@@ -15,6 +15,9 @@ class hkpWorld;
 
 class hkpVehicleWheelCollide : public hkReferencedObject
 {
+protected:
+    hkpVehicleWheelCollide();
+
 public:
     struct CollisionDetectionWheelOutput;
 
@@ -38,7 +41,7 @@ public:
     virtual void setCollisionFilterInfo(unsigned int filterInfo) = 0;
     virtual void wheelCollideCallback(hkpVehicleInstance const * vehicle, hkUint8 wheel, CollisionDetectionWheelOutput & output);
 
-    bool m_alreadyUsed;
+    hkBool m_alreadyUsed;
     hkEnum<WheelCollideType, hkUint8> m_type;
 };
 

@@ -16,7 +16,7 @@ class hkAabb;
 struct hkAabbUint32;
 class hkVector4;
 class hkpBroadPhaseCastCollector;
-struct hkpBroadPhaseHandle;
+class hkpBroadPhaseHandle;
 class hkpBroadPhaseHandlePair;
 class hkpCollidable;
 
@@ -58,6 +58,8 @@ public:
     virtual void castAabb(hkpCastAabbInput const &, hkpBroadPhaseCastCollector &) const = 0;
     virtual void set32BitOffsetAndScale(hkVector4 const &, hkVector4 const &, hkVector4 const &) = 0;
 
+    void lock();
+    void unlock();
     void enableMultiThreading(int spinCount);
     void markForWrite() { m_multiThreadCheck.markForWrite(); }
     void unmarkForWrite() { m_multiThreadCheck.unmarkForWrite(); }

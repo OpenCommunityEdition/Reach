@@ -20,6 +20,7 @@ struct hkpContactPointAddedEvent
 {
     enum Type;
     enum EventStatus;
+    enum EventStatus { STATUS_ACCEPT, STATUS_REJECT };
 
     hkpCdBody const * m_bodyA;
     hkpCdBody const * m_bodyB;
@@ -35,8 +36,28 @@ struct hkpContactPointAddedEvent
     hkpProcessCollisionOutput * m_collisionOutput;
 };
 
+struct hkpManifoldPointAddedEvent : hkpContactPointAddedEvent
+{
+    hkpManifoldPointAddedEvent(hkUint16 id, hkpDynamicsContactMgr * mgr, hkpProcessCollisionInput const * input,
+        hkpProcessCollisionOutput * output, hkpCdBody const * a, hkpCdBody const * b, hkContactPoint * point,
+        hkpGskCache const * cache, hkpContactPointProperties * props, float velocity);
+    hkUint16 m_contactPointId;
+    hkUint16 m_nextProcessCallbackDelay;
+};
+
+struct hkpToiPointAddedEvent : hkpContactPointAddedEvent
+{
+    hkpToiPointAddedEvent(hkpDynamicsContactMgr * mgr, hkpProcessCollisionInput const * input,
+        hkpProcessCollisionOutput * output, hkpCdBody const * a, hkpCdBody const * b, hkContactPoint * point,
+        hkpGskCache const * cache, hkpContactPointProperties * props, float time, float velocity);
+    float m_time;
+};
+
 struct hkpContactPointRemovedEvent
 {
+    hkpContactPointRemovedEvent(hkUint16 id, hkpDynamicsContactMgr * mgr, hkpConstraintOwner * owner,
+        hkpContactPointProperties * props, hkpEntity * a, hkpEntity * b);
+
     hkUint16 m_contactPointId;
     hkpContactPointProperties * m_contactPointProperties;
     hkpEntity * m_entityA;
@@ -48,6 +69,9 @@ struct hkpContactPointRemovedEvent
 
 struct hkpContactProcessEvent
 {
+    hkpContactProcessEvent(hkpDynamicsContactMgr * mgr, hkpCollidable const * a, hkpCollidable const * b,
+        hkpProcessCollisionData * data);
+
     hkpCollidable const * m_collidableA;
     hkpCollidable const * m_collidableB;
     hkpEntity * m_callbackFiredFrom;

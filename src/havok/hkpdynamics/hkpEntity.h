@@ -29,6 +29,7 @@ class hkpEntity : public hkpWorldObject
 {
 public:
     static void * operator new(unsigned int size);
+    hkpMaterial & getMaterial();
     hkBool isFixedOrKeyframed() const;
     static hkClass const & staticClass();
     static hkInternalClassMember const Members[];
@@ -132,6 +133,7 @@ public:
         return m_extendedListeners->m_entityListeners;
     }
 
+    hkUint16 getContactPointCallbackDelay() const;
     hkBool isFixed() const;
     void activate();
     class hkpSimulationIsland * getSimulationIsland() const;

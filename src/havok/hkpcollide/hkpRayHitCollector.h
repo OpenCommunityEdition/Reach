@@ -13,6 +13,7 @@
 
 struct hkpShapeRayCastCollectorOutput
 {
+    void reset();
     hkVector4 m_normal;
     float m_hitFraction;
     int m_extraInfo;
@@ -26,13 +27,20 @@ struct hkpShapeRayCastOutput : public hkpShapeRayCastCollectorOutput
     unsigned int m_shapeKeys[MAX_HIERARCHY_DEPTH];
     int m_shapeKeyIndex;
 
+    void reset();
     void changeLevel(int delta);
     hkpShapeRayCastOutput();
     void setKey(unsigned int key);
+
+private:
+    void _reset();
 };
 
 struct hkpWorldRayCastOutput : public hkpShapeRayCastOutput
 {
+    hkBool hasHit() const;
+    hkpWorldRayCastOutput();
+    void reset();
     hkpCollidable const * m_rootCollidable;
 };
 
@@ -40,6 +48,8 @@ class hkpRayHitCollector
 {
     friend class hkpConvexShape;
 public:
+    hkpRayHitCollector();
+    void reset();
     virtual void addRayHit(hkpCdBody const & cdBody, hkpShapeRayCastCollectorOutput const & hitInfo) = 0;
     virtual ~hkpRayHitCollector();
 

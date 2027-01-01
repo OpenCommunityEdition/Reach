@@ -76,11 +76,14 @@ public:
     hkpProcessCollisionInput const * getCollisionInput() const;
     hkMultiThreadCheck & getMultiThreadCheck() const;
 
+    hkpPhantom * addPhantom(hkpPhantom * phantom);
+    void removePhantom(hkpPhantom * phantom);
     hkpEntity * addEntity(hkpEntity * entity, hkpEntityActivation activation = HK_ENTITY_ACTIVATION_ACTIVATE);
     hkBool removeEntity(hkpEntity * entity);
     hkVector4 const & getGravity() const;
     void linearCast(class hkpCollidable const * collidable, struct hkpLinearCastInput const & input,
         class hkpCdPointCollector & collector, class hkpCdPointCollector * startCollector) const;
+    void castRay(struct hkpWorldRayCastInput const & input, class hkpRayHitCollector & collector) const;
     float getCurrentTime() const;
     hkpBroadPhase * getBroadPhase();
     class hkpAction * addAction(class hkpAction * action);
@@ -91,6 +94,8 @@ public:
     void addWorldDeletionListener(hkpWorldDeletionListener * listener);
     void removeWorldDeletionListener(hkpWorldDeletionListener * listener);
     hkArray<hkpPhantom *> const & getPhantoms() const;
+    int areCriticalOperationsLockedForPhantoms() const;
+    hkpCollisionFilter const * getCollisionFilter() const;
     void addPhantomListener(hkpPhantomListener * listener);
     void removePhantomListener(hkpPhantomListener * listener);
     void addConstraintListener(hkpConstraintListener * listener);

@@ -1,124 +1,195 @@
-/* ---------- headers */
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
+#include "havok/hkpcollide/hkpTypedBroadPhaseDispatcher.h"
+#include "havok/hkpcollide/hkpCollisionFilter.h"
+#include "havok/hkbase/hkAlgorithm.h"
+#include "havok/hkbase/hkArrayInline.h"
+#include "havok/hkbase/hkMap.h"
+#include "havok/hkbase/hkTraceStream.h"
+#include "havok/hkbase/hkMath.h"
 
-#include "havok\hkpcollide\hkpTypedBroadPhaseDispatcher.h"
+#define __FILE_HAVOK__ ".\\Dispatch\\BroadPhase\\hkpTypedBroadPhaseDispatcher.cpp"
 
-/* ---------- constants */
+hkpNullBroadPhaseListener::hkpNullBroadPhaseListener()
+{
+}
 
-/* ---------- definitions */
+void hkpNullBroadPhaseListener::operator delete(void * object)
+{
+    hkpNullBroadPhaseListener * listener = static_cast<hkpNullBroadPhaseListener *>(object);
+    hkMemoryRouter::getInstance().heap().blockFree(object, listener->m_memSizeAndFlags);
+}
 
-/* ---------- prototypes */
+hkpTypedBroadPhaseDispatcher::hkpTypedBroadPhaseDispatcher()
+{
+    for (int i = 0; i < HK_MAX_BROADPHASE_TYPE; ++i)
+    {
+        for (int j = 0; j < HK_MAX_BROADPHASE_TYPE; ++j)
+        {
+            m_listeners[i][j] = &m_nullListener;
+        }
+    }
+}
 
-/* ---------- globals */
+hkpTypedBroadPhaseDispatcher::~hkpTypedBroadPhaseDispatcher()
+{
+}
 
-/* ---------- public code */
+void hkpTypedBroadPhaseDispatcher::addPairs(hkpTypedBroadPhaseHandlePair * pairs, int count, hkpCollidableCollidableFilter const * filter) const
+{
+    while (--count >= 0)
+    {
+        hkpCollidable * a = static_cast<hkpCollidable *>(pairs->m_a->getOwner());
+        hkpCollidable * b = static_cast<hkpCollidable *>(pairs->m_b->getOwner());
+        if (filter->isCollisionEnabled(*a, *b))
+        {
+            int typeA = pairs->getElementA()->getType();
+            int typeB = pairs->getElementB()->getType();
+#line 48
+            HK_ASSERT(0xf0ff0010, 0 <= typeA && typeA < HK_MAX_BROADPHASE_TYPE);
+            HK_ASSERT(0xf0ff0011, 0 <= typeB && typeB < HK_MAX_BROADPHASE_TYPE);
+            m_listeners[typeA][typeB]->addCollisionPair(*pairs);
+        }
+        ++pairs;
+    }
+}
 
-/* ---------- private code */
+void hkpTypedBroadPhaseDispatcher::removePairs(hkpTypedBroadPhaseHandlePair * pairs, int count) const
+{
+    while (--count >= 0)
+    {
+        int typeA = pairs->getElementA()->getType();
+        int typeB = pairs->getElementB()->getType();
+#line 62
+        HK_ASSERT(0xf0ff0012, 0 <= typeA && typeA < HK_MAX_BROADPHASE_TYPE);
+        HK_ASSERT(0xf0ff0013, 0 <= typeB && typeB < HK_MAX_BROADPHASE_TYPE);
+        m_listeners[typeA][typeB]->removeCollisionPair(*pairs);
+        ++pairs;
+    }
+}
 
-/* ---------- reverse engineering */
+unsigned __int64 keyFromPair(hkpBroadPhaseHandlePair const & pair)
+{
+    return *reinterpret_cast<unsigned __int64 const *>(&pair);
+}
 
-// const hkpNullBroadPhaseListener::`vftable'{for `hkpBroadPhaseListener'}; // "??_7hkpNullBroadPhaseListener@@6BhkpBroadPhaseListener@@@"
-// const hkpNullBroadPhaseListener::`vftable'{for `hkReferencedObject'}; // "??_7hkpNullBroadPhaseListener@@6BhkReferencedObject@@@"
-// const hkpNullBroadPhaseListener::`RTTI Complete Object Locator'{for `hkReferencedObject'}; // "??_R4hkpNullBroadPhaseListener@@6BhkReferencedObject@@@"
-// hkpNullBroadPhaseListener::`RTTI Class Hierarchy Descriptor'; // "??_R3hkpNullBroadPhaseListener@@8"
-// hkpNullBroadPhaseListener::`RTTI Base Class Array'; // "??_R2hkpNullBroadPhaseListener@@8"
-// hkpNullBroadPhaseListener::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkpNullBroadPhaseListener@@8"
-// const hkpNullBroadPhaseListener::`RTTI Complete Object Locator'{for `hkpBroadPhaseListener'}; // "??_R4hkpNullBroadPhaseListener@@6BhkpBroadPhaseListener@@@"
-// class hkpNullBroadPhaseListener::`RTTI Type Descriptor'; // "??_R0?AVhkpNullBroadPhaseListener@@@8"
+#define COUNT_FROM_VALUE(value) (static_cast<int>(value) & 0xff)
 
-// public: hkpTypedBroadPhaseDispatcher::hkpTypedBroadPhaseDispatcher(void);
-// public: hkpTypedBroadPhaseDispatcher::~hkpTypedBroadPhaseDispatcher(void);
-// public: void hkpTypedBroadPhaseDispatcher::addPairs(class hkpTypedBroadPhaseHandlePair *, int, class hkpCollidableCollidableFilter const *) const;
-// public: void hkpTypedBroadPhaseDispatcher::removePairs(class hkpTypedBroadPhaseHandlePair *, int) const;
-// public: static void hkpTypedBroadPhaseDispatcher::removeDuplicates(class hkArray<class hkpBroadPhaseHandlePair, struct hkContainerHeapAllocator> &, class hkArray<class hkpBroadPhaseHandlePair, struct hkContainerHeapAllocator> &);
-// unsigned __int64 keyFromPair(class hkpBroadPhaseHandlePair const &);
-// public: hkpNullBroadPhaseListener::hkpNullBroadPhaseListener(void);
-// merged_84C9ADA0;
-// public: static void hkpNullBroadPhaseListener::operator delete(void *);
-// public: virtual hkpNullBroadPhaseListener::~hkpNullBroadPhaseListener(void);
-// public: void hkArray<class hkpBroadPhaseHandlePair, struct hkContainerHeapAllocator>::setSize(int);
-// public: void hkArrayBase<class hkpBroadPhaseHandlePair>::removeAtAndCopy(int);
-// public: void hkArrayBase<class hkpBroadPhaseHandlePair>::_setSize(class hkMemoryAllocator &, int);
-// public: hkArray<char, struct hkContainerTempAllocator>::hkArray<char, struct hkContainerTempAllocator>(int);
-// public: void hkArrayBase<class hkpBroadPhaseHandlePair>::_reserve(class hkMemoryAllocator &, int);
-// [thunk]: public: virtual void * hkpNullBroadPhaseListener::`vector deleting destructor'(unsigned int);
+void hkpTypedBroadPhaseDispatcher::removeDuplicates(hkArray<hkpBroadPhaseHandlePair> & newPairs, hkArray<hkpBroadPhaseHandlePair> & deletedPairs)
+{
+    enum { HK_TRACE_ENABLED = 0 };
+    if (HK_TRACE_ENABLED)
+    {
+        hkTraceStream::getInstance().dontPrintf("rem.dupl", "# removing duplicates: %dn %dd\n", newPairs.getSize(), deletedPairs.getSize());
+    }
+    int minSize = hkMath::min2(newPairs.getSize(), deletedPairs.getSize());
+    if (minSize < 32)
+    {
+        int numDeleted = 0;
+        for (int i = 0; i < deletedPairs.getSize(); ++i)
+        {
+            int j;
+            for (j = 0; j < newPairs.getSize(); ++j)
+            {
+                if ((newPairs[j].m_a == deletedPairs[i].m_a && newPairs[j].m_b == deletedPairs[i].m_b) ||
+                    (newPairs[j].m_b == deletedPairs[i].m_a && newPairs[j].m_a == deletedPairs[i].m_b))
+                {
+                    break;
+                }
+            }
+            if (j == newPairs.getSize())
+            {
+                if (numDeleted != i)
+                {
+                    deletedPairs[numDeleted] = deletedPairs[i];
+                }
+                ++numDeleted;
+            }
+            else
+            {
+                newPairs.removeAtAndCopy(j);
+            }
+        }
+        deletedPairs.setSize(numDeleted);
+    }
+    else
+    {
+        typedef hkMap<unsigned __int64, unsigned __int64> PairMap;
+        int numBytes = PairMap::getSizeInBytesFor(newPairs.getSize());
+        hkArray<char, hkContainerTempAllocator> buffer(numBytes);
+        PairMap map(buffer.begin(), numBytes);
 
-//public: hkpTypedBroadPhaseDispatcher::hkpTypedBroadPhaseDispatcher(void)
-//{
-//    mangled_ppc("??0hkpTypedBroadPhaseDispatcher@@QAA@XZ");
-//};
+        {
+            for (int i = 0; i < newPairs.getSize(); ++i)
+            {
+                hkpBroadPhaseHandlePair pair = newPairs[i];
+                if (pair.m_a > pair.m_b)
+                {
+                    hkAlgorithm::swap(pair.m_a, pair.m_b);
+                }
+                unsigned __int64 key = keyFromPair(pair);
+                PairMap::Iterator it = map.findKey(key);
+                if (map.isValid(it))
+                {
+                    __int64 value = map.getValue(it);
+                    ++value;
+#line 159
+                    HK_ASSERT2(0xad000730, COUNT_FROM_VALUE(value) != 0, "Count overflow");
+                    map.setValue(it, value);
+                    newPairs[i].m_a = HK_NULL;
+                }
+                else
+                {
+                    unsigned __int64 value = (i << 8) | 1;
+                    map.insert(key, value);
+                }
+            }
+        }
+        {
+            int numDeleted = 0;
+            for (int i = 0; i < deletedPairs.getSize(); ++i)
+            {
+                hkpBroadPhaseHandlePair pair = deletedPairs[i];
+                if (pair.m_a > pair.m_b)
+                {
+                    hkAlgorithm::swap(pair.m_a, pair.m_b);
+                }
+                PairMap::Iterator it = map.findKey(keyFromPair(pair));
+                if (map.isValid(it))
+                {
+                    unsigned __int64 value = map.getValue(it);
+                    int count = COUNT_FROM_VALUE(value);
+                    if (count > 1)
+                    {
+                        --value;
+                        map.setValue(it, value);
+                    }
+                    else
+                    {
+                        map.remove(it);
+                        int index = static_cast<unsigned int>(value) >> 8;
+                        newPairs[index].m_a = HK_NULL;
+                    }
+                }
+                else
+                {
+                    deletedPairs[numDeleted] = deletedPairs[i];
+                    ++numDeleted;
+                }
+            }
+            deletedPairs.setSize(numDeleted);
+        }
+        {
+            int numNew = 0;
+            for (int i = 0; i < newPairs.getSize(); ++i)
+            {
+                if (newPairs[i].m_a)
+                {
+                    newPairs[numNew++] = newPairs[i];
+                }
+            }
+            newPairs.setSize(numNew);
+        }
+    }
+}
 
-//public: hkpTypedBroadPhaseDispatcher::~hkpTypedBroadPhaseDispatcher(void)
-//{
-//    mangled_ppc("??1hkpTypedBroadPhaseDispatcher@@QAA@XZ");
-//};
-
-//public: void hkpTypedBroadPhaseDispatcher::addPairs(class hkpTypedBroadPhaseHandlePair *, int, class hkpCollidableCollidableFilter const *) const
-//{
-//    mangled_ppc("?addPairs@hkpTypedBroadPhaseDispatcher@@QBAXPAVhkpTypedBroadPhaseHandlePair@@HPBVhkpCollidableCollidableFilter@@@Z");
-//};
-
-//public: void hkpTypedBroadPhaseDispatcher::removePairs(class hkpTypedBroadPhaseHandlePair *, int) const
-//{
-//    mangled_ppc("?removePairs@hkpTypedBroadPhaseDispatcher@@QBAXPAVhkpTypedBroadPhaseHandlePair@@H@Z");
-//};
-
-//public: static void hkpTypedBroadPhaseDispatcher::removeDuplicates(class hkArray<class hkpBroadPhaseHandlePair, struct hkContainerHeapAllocator> &, class hkArray<class hkpBroadPhaseHandlePair, struct hkContainerHeapAllocator> &)
-//{
-//    mangled_ppc("?removeDuplicates@hkpTypedBroadPhaseDispatcher@@SAXAAV?$hkArray@VhkpBroadPhaseHandlePair@@UhkContainerHeapAllocator@@@@0@Z");
-//};
-
-//unsigned __int64 keyFromPair(class hkpBroadPhaseHandlePair const &)
-//{
-//    mangled_ppc("?keyFromPair@@YA_KABVhkpBroadPhaseHandlePair@@@Z");
-//};
-
-//public: hkpNullBroadPhaseListener::hkpNullBroadPhaseListener(void)
-//{
-//    mangled_ppc("??0hkpNullBroadPhaseListener@@QAA@XZ");
-//};
-
-//merged_84C9ADA0
-//{
-//    mangled_ppc("merged_84C9ADA0");
-//};
-
-//public: static void hkpNullBroadPhaseListener::operator delete(void *)
-//{
-//    mangled_ppc("??3hkpNullBroadPhaseListener@@SAXPAX@Z");
-//};
-
-//public: virtual hkpNullBroadPhaseListener::~hkpNullBroadPhaseListener(void)
-//{
-//    mangled_ppc("??1hkpNullBroadPhaseListener@@UAA@XZ");
-//};
-
-//public: void hkArray<class hkpBroadPhaseHandlePair, struct hkContainerHeapAllocator>::setSize(int)
-//{
-//    mangled_ppc("?setSize@?$hkArray@VhkpBroadPhaseHandlePair@@UhkContainerHeapAllocator@@@@QAAXH@Z");
-//};
-
-//public: void hkArrayBase<class hkpBroadPhaseHandlePair>::removeAtAndCopy(int)
-//{
-//    mangled_ppc("?removeAtAndCopy@?$hkArrayBase@VhkpBroadPhaseHandlePair@@@@QAAXH@Z");
-//};
-
-//public: void hkArrayBase<class hkpBroadPhaseHandlePair>::_setSize(class hkMemoryAllocator &, int)
-//{
-//    mangled_ppc("?_setSize@?$hkArrayBase@VhkpBroadPhaseHandlePair@@@@QAAXAAVhkMemoryAllocator@@H@Z");
-//};
-
-//public: hkArray<char, struct hkContainerTempAllocator>::hkArray<char, struct hkContainerTempAllocator>(int)
-//{
-//    mangled_ppc("??0?$hkArray@DUhkContainerTempAllocator@@@@QAA@H@Z");
-//};
-
-//public: void hkArrayBase<class hkpBroadPhaseHandlePair>::_reserve(class hkMemoryAllocator &, int)
-//{
-//    mangled_ppc("?_reserve@?$hkArrayBase@VhkpBroadPhaseHandlePair@@@@QAAXAAVhkMemoryAllocator@@H@Z");
-//};
-
-//[thunk]: public: virtual void * hkpNullBroadPhaseListener::`vector deleting destructor'(unsigned int)
-//{
-//    mangled_ppc("??_EhkpNullBroadPhaseListener@@W7AAPAXI@Z");
-//};
-
+#undef COUNT_FROM_VALUE

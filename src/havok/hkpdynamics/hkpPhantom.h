@@ -55,10 +55,20 @@ public:
     virtual void updateShapeCollectionFilter() {}
     virtual void deallocateInternalArrays();
 
+    void addPhantomOverlapListener(hkpPhantomOverlapListener * listener);
+    void removePhantomOverlapListener(hkpPhantomOverlapListener * listener);
     void updateBroadPhase(hkAabb const & aabb);
     void firePhantomShapeSet();
+    void firePhantomAdded();
+    void firePhantomRemoved();
+    void setBoundingVolumeData(hkAabb const & aabb);
+    void addPhantomListener(hkpPhantomListener * el);
+    void removePhantomListener(hkpPhantomListener * el);
 
 protected:
+    void firePhantomDeleted();
+    void removeNullOverlapListeners();
+    void removeNullPhantomListeners();
     hkpCollidableAccept fireCollidableAdded(hkpCollidable const * collidable);
     void fireCollidableRemoved(hkpCollidable const * collidable, hkBool wasAdded);
 

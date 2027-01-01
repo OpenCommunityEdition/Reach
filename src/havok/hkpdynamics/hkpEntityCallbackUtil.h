@@ -13,6 +13,7 @@
 class hkpEntityCallbackUtil
 {
 public:
+    static void fireContactPointCallback(hkpEntity * entity, hkpContactPointEvent & event);
     static void fireEntityAdded(hkpEntity * entity);
     static void fireEntityRemoved(hkpEntity * entity);
     static void fireEntityShapeSet(hkpEntity * entity);

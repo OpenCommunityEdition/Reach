@@ -6,8 +6,24 @@
 
 #include "havok/hkbase/hkClass.h"
 
+#include "havok/hkbase/hkMatrix3.h"
+
 struct hkpVehicleFrictionDescription
 {
+    struct Cinfo
+    {
+        hkVector4 m_wheelPosition[2];
+        hkVector4 m_chassisCenterOfMass;
+        hkVector4 m_chassisRight;
+        hkVector4 m_chassisForward;
+        hkVector4 m_chassisUp;
+        hkMatrix3 m_chassisInertiaInv;
+        float m_chassisMassInv;
+        float m_wheelAxleAngularInertia[2];
+        float m_wheelRadius[2];
+        float m_frictionEqualizer;
+    };
+
     struct AxisDescription
     {
         static hkClass const & staticClass();
@@ -77,6 +93,9 @@ struct hkpVehicleFrictionStatus
 };
 
 /* ---------- prototypes */
+
+extern "C" void hkVehicleFrictionDescriptionInitValues(hkpVehicleFrictionDescription::Cinfo const & in,
+    hkpVehicleFrictionDescription & out);
 
 /* ---------- globals */
 

@@ -1,0 +1,286 @@
+{
+  "cluster": "hkpCollisionDispatcher",
+  "description": "havok/hkpcollide/hkpCollisionDispatcher.cpp (39 functions, 17336 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpCollisionDispatcher.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpcollide/hkpCollisionDispatcher.h",
+    "src/havok/hkpcollide/hkpContactMgrFactory.h"
+  ],
+  "functions": [
+    {
+      "name": "?create@hkNullAgent3@@YAPAXABUhkpAgent3Input@@PAUhkpAgentEntry@@PAX@Z",
+      "symbol": "?create@hkNullAgent3@@YAPAXABUhkpAgent3Input@@PAUhkpAgentEntry@@PAX@Z",
+      "rva": "0x83f93690",
+      "size_bytes": 368,
+      "tu_file": "src/havok/hkpcollide/hkpCollisionDispatcher.cpp"
+    },
+    {
+      "name": "?destroy@hkNullAgent3@@YAXPAUhkpAgentEntry@@PAXPAVhkpContactMgr@@AAVhkpConstraintOwner@@PAVhkpCollisionDispatcher@@@Z",
+      "symbol": "?destroy@hkNullAgent3@@YAXPAUhkpAgentEntry@@PAXPAVhkpContactMgr@@AAVhkpConstraintOwner@@PAVhkpCollisionDispatcher@@@Z",
+      "rva": "0x83f93800",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkpcollide/hkpCollisionDispatcher.cpp"
+    },
+    {
+      "name": "?process@hkNullAgent3@@YAPAXABUhkpAgent3ProcessInput@@PAUhkpAgentEntry@@PAXPAVhkVector4@@AAUhkpProcessCollisionOutput@@@Z",
+      "symbol": "?process@hkNullAgent3@@YAPAXABUhkpAgent3ProcessInput@@PAUhkpAgentEntry@@PAXPAVhkVector4@@AAUhkpProcessCollisionOutput@@@Z",
+      "rva": "0x83f93818",
+      "size_bytes": 28,
+      "tu_file": "src/havok/hkpcollide/hkpCollisionDispatcher.cpp"
+    },
+    {
+      "name": "?resetCreationFunctions@hkpCollisionDispatcher@@IAAXXZ",
+      "symbol": "?resetCreationFunctions@hkpCollisionDispatcher@@IAAXXZ",
+      "rva": "0x83f93838",
+      "size_bytes": 1020,
+      "tu_file": "src/havok/hkpcollide/hkpCollisionDispatcher.cpp"
+    },
+    {
+      "name": "??0hkpCollisionDispatcher@@QAA@P6APAVhkpCollisionAgent@@ABVhkpCdBody@@0ABUhkpCollisionInput@@PAVhkpContactMgr@@@ZPAVhkpContactMgrFactory@@@Z",
+      "symbol": "??0hkpCollisionDispatcher@@QAA@P6APAVhkpCollisionAgent@@ABVhkpCdBody@@0ABUhkpCollisionInput@@PAVhkpContactMgr@@@ZPAVhkpContactMgrFactory@@@Z",
+      "rva": "0x83f93c38",
+      "size_bytes": 580,
+      "tu_file": "src/havok/hkpcollide/hkpCollisionDispatcher.cpp"
+    },
+    {
+      "name": "?setEnableChecks@hkpCollisionDispatcher@@QAAXVhkBool@@@Z",
+      "symbol": "?setEnableChecks@hkpCollisionDispatcher@@QAAXVhkBool@@@Z",
+      "rva": "0x83f93e80",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkpcollide/hkpCollisionDispatcher.cpp"
+    },
+    {
+      "name": "?disableDebugging@hkpCollisionDispatcher@@QAAXXZ",
+      "symbol": "?disableDebugging@hkpCollisionDispatcher@@QAAXXZ",
+      "rva": "0x83f93e98",
+      "size_bytes": 160,
+      "tu_file": "src/havok/hkpcollide/hkpCollisionDispatcher.cpp"
+    },
+    {
+      "name": "??1hkpCollisionDispatcher@@UAA@XZ",
+      "symbol": "??1hkpCollisionDispatcher@@UAA@XZ",
+      "rva": "0x83f93f38",
+      "size_bytes": 232,
+      "tu_file": "src/havok/hkpcollide/hkpCollisionDispatcher.cpp"
+    },
+    {
+      "name": "?registerCollisionAgent@hkpCollisionDispatcher@@QAAXAAUAgentFuncs@1@W4hkpShapeType@@1@Z",
+      "symbol": "?registerCollisionAgent@hkpCollisionDispatcher@@QAAXAAUAgentFuncs@1@W4hkpShapeType@@1@Z",
+      "rva": "0x83f94020",
+      "size_bytes": 576,
+      "tu_file": "src/havok/hkpcollide/hkpCollisionDispatcher.cpp"
+    },
+    {
+      "name": "?registerCollisionAgent2@hkpCollisionDispatcher@@QAAXAAUAgentFuncs@1@W4hkpShapeType@@1@Z",
+      "symbol": "?registerCollisionAgent2@hkpCollisionDispatcher@@QAAXAAUAgentFuncs@1@W4hkpShapeType@@1@Z",
+      "rva": "0x83f94260",
+      "size_bytes": 472,
+      "tu_file": "src/havok/hkpcollide/hkpCollisionDispatcher.cpp"
+    },
+    {
+      "name": "?registerAgent3@hkpCollisionDispatcher@@QAAHAAUAgent3Funcs@1@W4hkpShapeType@@1@Z",
+      "symbol": "?registerAgent3@hkpCollisionDispatcher@@QAAHAAUAgent3Funcs@1@W4hkpShapeType@@1@Z",
+      "rva": "0x83f94438",
+      "size_bytes": 1480,
+      "tu_file": "src/havok/hkpcollide/hkpCollisionDispatcher.cpp"
+    },
+    {
+      "name": "?internalRegisterCollisionAgent@hkpCollisionDispatcher@@IAAXQAY0CA@EHW4hkpShapeType@@111PAY1CA@CA@UDebugEntry@1@H@Z",
+      "symbol": "?internalRegisterCollisionAgent@hkpCollisionDispatcher@@IAAXQAY0CA@EHW4hkpShapeType@@111PAY1CA@CA@UDebugEntry@1@H@Z",
+      "rva": "0x83f94a00",
+      "size_bytes": 1648,
+      "tu_file": "src/havok/hkpcollide/hkpCollisionDispatcher.cpp"
+    },
+    {
+      "name": "?updateHasAlternateType@hkpCollisionDispatcher@@IAAXW4hkpShapeType@@0H@Z",
+      "symbol": "?updateHasAlternateType@hkpCollisionDispatcher@@IAAXW4hkpShapeType@@0H@Z",
+      "rva": "0x83f95070",
+      "size_bytes": 396,
+      "tu_file": "src/havok/hkpcollide/hkpCollisionDispatcher.cpp"
+    },
+    {
+      "name": "?registerAlternateShapeType@hkpCollisionDispatcher@@QAAXW4hkpShapeType@@0@Z",
+      "symbol": "?registerAlternateShapeType@hkpCollisionDispatcher@@QAAXW4hkpShapeType@@0@Z",
+      "rva": "0x83f95200",
+      "size_bytes": 1072,
+      "tu_file": "src/havok/hkpcollide/hkpCollisionDispatcher.cpp"
+    },
+    {
+      "name": "?registerContactMgrFactory@hkpCollisionDispatcher@@QAAXPAVhkpContactMgrFactory@@HH@Z",
+      "symbol": "?registerContactMgrFactory@hkpCollisionDispatcher@@QAAXPAVhkpContactMgrFactory@@HH@Z",
+      "rva": "0x83f95630",
+      "size_bytes": 596,
+      "tu_file": "src/havok/hkpcollide/hkpCollisionDispatcher.cpp"
+    },
+    {
+      "name": "?registerContactMgrFactoryWithAll@hkpCollisionDispatcher@@QAAXPAVhkpContactMgrFactory@@H@Z",
+      "symbol": "?registerContactMgrFactoryWithAll@hkpCollisionDispatcher@@QAAXPAVhkpContactMgrFactory@@H@Z",
+      "rva": "0x83f95888",
+      "size_bytes": 428,
+      "tu_file": "src/havok/hkpcollide/hkpCollisionDispatcher.cpp"
+    },
+    {
+      "name": "?debugPrintTable@hkpCollisionDispatcher@@QAAXXZ",
+      "symbol": "?debugPrintTable@hkpCollisionDispatcher@@QAAXXZ",
+      "rva": "0x83f95a38",
+      "size_bytes": 1192,
+      "tu_file": "src/havok/hkpcollide/hkpCollisionDispatcher.cpp"
+    },
+    {
+      "name": "?calcContentStatistics@hkpCollisionDispatcher@@UBAXPAVhkStatisticsCollector@@PBVhkClass@@@Z",
+      "symbol": "?calcContentStatistics@hkpCollisionDispatcher@@UBAXPAVhkStatisticsCollector@@PBVhkClass@@@Z",
+      "rva": "0x83f95ee0",
+      "size_bytes": 212,
+      "tu_file": "src/havok/hkpcollide/hkpCollisionDispatcher.cpp"
+    },
+    {
+      "name": "?initCollisionQualityInfo@hkpCollisionDispatcher@@QAAXAAUInitCollisionQualityInfo@1@@Z",
+      "symbol": "?initCollisionQualityInfo@hkpCollisionDispatcher@@QAAXAAUInitCollisionQualityInfo@1@@Z",
+      "rva": "0x83f95fb8",
+      "size_bytes": 4692,
+      "tu_file": "src/havok/hkpcollide/hkpCollisionDispatcher.cpp"
+    },
+    {
+      "name": "merged_83F97210",
+      "symbol": "merged_83F97210",
+      "rva": "0x83f97210",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpcollide/hkpCollisionDispatcher.cpp"
+    },
+    {
+      "name": "??0Agent3FuncsIntern@hkpCollisionDispatcher@@QAA@XZ",
+      "symbol": "??0Agent3FuncsIntern@hkpCollisionDispatcher@@QAA@XZ",
+      "rva": "0x83f97258",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpcollide/hkpCollisionDispatcher.cpp"
+    },
+    {
+      "name": "??0hkpCollisionQualityInfo@@QAA@XZ",
+      "symbol": "??0hkpCollisionQualityInfo@@QAA@XZ",
+      "rva": "0x83f97288",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpcollide/hkpCollisionDispatcher.cpp"
+    },
+    {
+      "name": "??C?$hkPadSpu@PBVhkpCdBody@@@@QBAPBVhkpCdBody@@XZ",
+      "symbol": "??C?$hkPadSpu@PBVhkpCdBody@@@@QBAPBVhkpCdBody@@XZ",
+      "rva": "0x83f972d0",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpcollide/hkpCollisionDispatcher.cpp"
+    },
+    {
+      "name": "??0?$hkArray@UShapeInheritance@hkpCollisionDispatcher@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??0?$hkArray@UShapeInheritance@hkpCollisionDispatcher@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x83f972e0",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpcollide/hkpCollisionDispatcher.cpp"
+    },
+    {
+      "name": "?expandOne@?$hkArray@UShapeInheritance@hkpCollisionDispatcher@@UhkContainerHeapAllocator@@@@QAAAAUShapeInheritance@hkpCollisionDispatcher@@XZ",
+      "symbol": "?expandOne@?$hkArray@UShapeInheritance@hkpCollisionDispatcher@@UhkContainerHeapAllocator@@@@QAAAAUShapeInheritance@hkpCollisionDispatcher@@XZ",
+      "rva": "0x83f97310",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkpcollide/hkpCollisionDispatcher.cpp"
+    },
+    {
+      "name": "??1?$hkArray@UShapeInheritance@hkpCollisionDispatcher@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@UShapeInheritance@hkpCollisionDispatcher@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x83f97360",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpcollide/hkpCollisionDispatcher.cpp"
+    },
+    {
+      "name": "??$hkMemDebugBlockAlloc@$$BY1CA@CA@UDebugEntry@hkpCollisionDispatcher@@@@YAPAY1CA@CA@UDebugEntry@hkpCollisionDispatcher@@H@Z",
+      "symbol": "??$hkMemDebugBlockAlloc@$$BY1CA@CA@UDebugEntry@hkpCollisionDispatcher@@@@YAPAY1CA@CA@UDebugEntry@hkpCollisionDispatcher@@H@Z",
+      "rva": "0x83f97390",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkpcollide/hkpCollisionDispatcher.cpp"
+    },
+    {
+      "name": "??$hkMemDebugBlockFree@$$BY1CA@CA@UDebugEntry@hkpCollisionDispatcher@@@@YAXPAY1CA@CA@UDebugEntry@hkpCollisionDispatcher@@H@Z",
+      "symbol": "??$hkMemDebugBlockFree@$$BY1CA@CA@UDebugEntry@hkpCollisionDispatcher@@@@YAXPAY1CA@CA@UDebugEntry@hkpCollisionDispatcher@@H@Z",
+      "rva": "0x83f973e0",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkpcollide/hkpCollisionDispatcher.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@UShapeInheritance@hkpCollisionDispatcher@@@@QAA@XZ",
+      "symbol": "??0?$hkArrayBase@UShapeInheritance@hkpCollisionDispatcher@@@@QAA@XZ",
+      "rva": "0x83f97438",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpcollide/hkpCollisionDispatcher.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@UShapeInheritance@hkpCollisionDispatcher@@@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@UShapeInheritance@hkpCollisionDispatcher@@@@QAA@XZ",
+      "rva": "0x83f97468",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkpcollide/hkpCollisionDispatcher.cpp"
+    },
+    {
+      "name": "??A?$hkArrayBase@UShapeInheritance@hkpCollisionDispatcher@@@@QAAAAUShapeInheritance@hkpCollisionDispatcher@@H@Z",
+      "symbol": "??A?$hkArrayBase@UShapeInheritance@hkpCollisionDispatcher@@@@QAAAAUShapeInheritance@hkpCollisionDispatcher@@H@Z",
+      "rva": "0x83f975d8",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkpcollide/hkpCollisionDispatcher.cpp"
+    },
+    {
+      "name": "?getSize@?$hkArrayBase@UShapeInheritance@hkpCollisionDispatcher@@@@QBAHXZ",
+      "symbol": "?getSize@?$hkArrayBase@UShapeInheritance@hkpCollisionDispatcher@@@@QBAHXZ",
+      "rva": "0x83f97680",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpcollide/hkpCollisionDispatcher.cpp"
+    },
+    {
+      "name": "?removeAtAndCopy@?$hkArrayBase@UShapeInheritance@hkpCollisionDispatcher@@@@QAAXH@Z",
+      "symbol": "?removeAtAndCopy@?$hkArrayBase@UShapeInheritance@hkpCollisionDispatcher@@@@QAAXH@Z",
+      "rva": "0x83f97690",
+      "size_bytes": 284,
+      "tu_file": "src/havok/hkpcollide/hkpCollisionDispatcher.cpp"
+    },
+    {
+      "name": "?_expandOne@?$hkArrayBase@UShapeInheritance@hkpCollisionDispatcher@@@@QAAAAUShapeInheritance@hkpCollisionDispatcher@@AAVhkMemoryAllocator@@@Z",
+      "symbol": "?_expandOne@?$hkArrayBase@UShapeInheritance@hkpCollisionDispatcher@@@@QAAAAUShapeInheritance@hkpCollisionDispatcher@@AAVhkMemoryAllocator@@@Z",
+      "rva": "0x83f977b0",
+      "size_bytes": 192,
+      "tu_file": "src/havok/hkpcollide/hkpCollisionDispatcher.cpp"
+    },
+    {
+      "name": "??$addArray@UShapeInheritance@hkpCollisionDispatcher@@@hkStatisticsCollector@@QAAXPBDABV?$hkArray@UShapeInheritance@hkpCollisionDispatcher@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "??$addArray@UShapeInheritance@hkpCollisionDispatcher@@@hkStatisticsCollector@@QAAXPBDABV?$hkArray@UShapeInheritance@hkpCollisionDispatcher@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x83f97870",
+      "size_bytes": 176,
+      "tu_file": "src/havok/hkpcollide/hkpCollisionDispatcher.cpp"
+    },
+    {
+      "name": "?begin@?$hkArrayBase@UShapeInheritance@hkpCollisionDispatcher@@@@QBAPBUShapeInheritance@hkpCollisionDispatcher@@XZ",
+      "symbol": "?begin@?$hkArrayBase@UShapeInheritance@hkpCollisionDispatcher@@@@QBAPBUShapeInheritance@hkpCollisionDispatcher@@XZ",
+      "rva": "0x83f97920",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpcollide/hkpCollisionDispatcher.cpp"
+    },
+    {
+      "name": "??$construct@UShapeInheritance@hkpCollisionDispatcher@@@hkArrayUtil@@SAXPAUShapeInheritance@hkpCollisionDispatcher@@HU?$hkTraitBool@$0A@@@@Z",
+      "symbol": "??$construct@UShapeInheritance@hkpCollisionDispatcher@@@hkArrayUtil@@SAXPAUShapeInheritance@hkpCollisionDispatcher@@HU?$hkTraitBool@$0A@@@@Z",
+      "rva": "0x83f97930",
+      "size_bytes": 112,
+      "tu_file": "src/havok/hkpcollide/hkpCollisionDispatcher.cpp"
+    },
+    {
+      "name": "??3hkpCollisionDispatcher@@SAXPAX@Z",
+      "symbol": "??3hkpCollisionDispatcher@@SAXPAX@Z",
+      "rva": "0x83f979a0",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpcollide/hkpCollisionDispatcher.cpp"
+    },
+    {
+      "name": "??0Agent3Funcs@hkpCollisionDispatcher@@QAA@XZ",
+      "symbol": "??0Agent3Funcs@hkpCollisionDispatcher@@QAA@XZ",
+      "rva": "0x83f979f8",
+      "size_bytes": 144,
+      "tu_file": "src/havok/hkpcollide/hkpCollisionDispatcher.cpp"
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "cluster": "hkpDefaultWorldMaintenanceMgr",
+  "description": "havok/hkpdynamics/hkpDefaultWorldMaintenanceMgr.cpp (14 functions, 2108 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpDefaultWorldMaintenanceMgr.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkStepInfo.h",
+    "src/havok/hkpdynamics/hkpDefaultWorldMaintenanceMgr.h",
+    "src/havok/hkpdynamics/hkpSimulation.h",
+    "src/havok/hkpdynamics/hkpWorld.h",
+    "src/havok/hkpdynamics/hkpWorldAgentUtil.h",
+    "src/havok/hkpdynamics/hkpWorldOperationUtil.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkpDefaultWorldMaintenanceMgr@@QAA@XZ",
+      "symbol": "??0hkpDefaultWorldMaintenanceMgr@@QAA@XZ",
+      "rva": "0x84698198",
+      "size_bytes": 92,
+      "tu_file": "src/havok/hkpdynamics/hkpDefaultWorldMaintenanceMgr.cpp"
+    },
+    {
+      "name": "?init@hkpDefaultWorldMaintenanceMgr@@UAAXPAVhkpWorld@@@Z",
+      "symbol": "?init@hkpDefaultWorldMaintenanceMgr@@UAAXPAVhkpWorld@@@Z",
+      "rva": "0x846981f8",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkpdynamics/hkpDefaultWorldMaintenanceMgr.cpp"
+    },
+    {
+      "name": "?performMaintenance@hkpDefaultWorldMaintenanceMgr@@UAAXPAVhkpWorld@@AAVhkStepInfo@@@Z",
+      "symbol": "?performMaintenance@hkpDefaultWorldMaintenanceMgr@@UAAXPAVhkpWorld@@AAVhkStepInfo@@@Z",
+      "rva": "0x84698248",
+      "size_bytes": 396,
+      "tu_file": "src/havok/hkpdynamics/hkpDefaultWorldMaintenanceMgr.cpp"
+    },
+    {
+      "name": "?performMaintenanceNoSplit@hkpDefaultWorldMaintenanceMgr@@UAAXPAVhkpWorld@@AAVhkStepInfo@@@Z",
+      "symbol": "?performMaintenanceNoSplit@hkpDefaultWorldMaintenanceMgr@@UAAXPAVhkpWorld@@AAVhkStepInfo@@@Z",
+      "rva": "0x846983d8",
+      "size_bytes": 300,
+      "tu_file": "src/havok/hkpdynamics/hkpDefaultWorldMaintenanceMgr.cpp"
+    },
+    {
+      "name": "merged_84698508",
+      "symbol": "merged_84698508",
+      "rva": "0x84698508",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpDefaultWorldMaintenanceMgr.cpp"
+    },
+    {
+      "name": "??0hkpWorldMaintenanceMgr@@QAA@XZ",
+      "symbol": "??0hkpWorldMaintenanceMgr@@QAA@XZ",
+      "rva": "0x84698550",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpdynamics/hkpDefaultWorldMaintenanceMgr.cpp"
+    },
+    {
+      "name": "??1hkpDefaultWorldMaintenanceMgr@@UAA@XZ",
+      "symbol": "??1hkpDefaultWorldMaintenanceMgr@@UAA@XZ",
+      "rva": "0x84698590",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpdynamics/hkpDefaultWorldMaintenanceMgr.cpp"
+    },
+    {
+      "name": "??1hkpWorldMaintenanceMgr@@UAA@XZ",
+      "symbol": "??1hkpWorldMaintenanceMgr@@UAA@XZ",
+      "rva": "0x846985b8",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpdynamics/hkpDefaultWorldMaintenanceMgr.cpp"
+    },
+    {
+      "name": "merged_846985E0",
+      "symbol": "merged_846985E0",
+      "rva": "0x846985e0",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpDefaultWorldMaintenanceMgr.cpp"
+    },
+    {
+      "name": "?setCurrentTime@hkpSimulation@@QAAXM@Z",
+      "symbol": "?setCurrentTime@hkpSimulation@@QAAXM@Z",
+      "rva": "0x84698628",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkpdynamics/hkpDefaultWorldMaintenanceMgr.cpp"
+    },
+    {
+      "name": "?setCurrentPsiTime@hkpSimulation@@QAAXM@Z",
+      "symbol": "?setCurrentPsiTime@hkpSimulation@@QAAXM@Z",
+      "rva": "0x84698640",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkpdynamics/hkpDefaultWorldMaintenanceMgr.cpp"
+    },
+    {
+      "name": "?resetWorldTime@hkpDefaultWorldMaintenanceMgr@@AAAXPAVhkpWorld@@AAVhkStepInfo@@@Z",
+      "symbol": "?resetWorldTime@hkpDefaultWorldMaintenanceMgr@@AAAXPAVhkpWorld@@AAVhkStepInfo@@@Z",
+      "rva": "0x84698658",
+      "size_bytes": 872,
+      "tu_file": "src/havok/hkpdynamics/hkpDefaultWorldMaintenanceMgr.cpp"
+    },
+    {
+      "name": "?getSimulateUntilTime@hkpSimulation@@QAAMXZ",
+      "symbol": "?getSimulateUntilTime@hkpSimulation@@QAAMXZ",
+      "rva": "0x846989c0",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpDefaultWorldMaintenanceMgr.cpp"
+    },
+    {
+      "name": "?setSimulateUntilTime@hkpSimulation@@QAAXM@Z",
+      "symbol": "?setSimulateUntilTime@hkpSimulation@@QAAXM@Z",
+      "rva": "0x846989d0",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkpdynamics/hkpDefaultWorldMaintenanceMgr.cpp"
+    }
+  ]
+}

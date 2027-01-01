@@ -12,6 +12,8 @@
 #include "havok/hkbase/hkFinishLoadedObjectFlag.h"
 #include "havok/hkbase/hkReferencedObject.h"
 #include "havok/hkbase/hkVector4.h"
+#include "havok/hkbase/hkRefPtr.h"
+#include "havok/hkbase/hkAabb.h"
 
 class hkpCollisionFilter;
 class hkpConvexListFilter;
@@ -69,58 +71,61 @@ public:
         REBUILD_ALL = 1,
     };
 
+    void setBroadPhaseWorldSize(float size);
+    void setupSolverInfo(SolverType type);
+
     hkVector4 m_gravity;
     int m_broadPhaseQuerySize;
     float m_contactRestingVelocity;
-    unsigned char m_broadPhaseBorderBehaviour;
-    bool m_mtPostponeAndSortBroadPhaseBorderCallbacks;
-    hkVector4 m_broadPhaseWorldAabb[2];
-    bool m_useKdTree;
-    bool m_useMultipleTree;
-    unsigned char m_treeUpdateType;
-    bool m_autoUpdateKdTree;
+    hkEnum<BroadPhaseBorderBehaviour, signed char> m_broadPhaseBorderBehaviour;
+    hkBool m_mtPostponeAndSortBroadPhaseBorderCallbacks;
+    hkAabb m_broadPhaseWorldAabb;
+    hkBool m_useKdTree;
+    hkBool m_useMultipleTree;
+    hkEnum<TreeUpdateType, signed char> m_treeUpdateType;
+    hkBool m_autoUpdateKdTree;
     float m_collisionTolerance;
-    hkpCollisionFilter * m_collisionFilter;
-    hkpConvexListFilter * m_convexListFilter;
+    hkRefPtr<hkpCollisionFilter> m_collisionFilter;
+    hkRefPtr<hkpConvexListFilter> m_convexListFilter;
     float m_expectedMaxLinearVelocity;
     int m_sizeOfToiEventQueue;
     float m_expectedMinPsiDeltaTime;
-    hkWorldMemoryAvailableWatchDog * m_memoryWatchDog;
+    hkRefPtr<hkWorldMemoryAvailableWatchDog> m_memoryWatchDog;
     int m_broadPhaseNumMarkers;
-    unsigned char m_contactPointGeneration;
-    bool m_allowToSkipConfirmedCallbacks;
+    hkEnum<ContactPointGeneration, signed char> m_contactPointGeneration;
+    hkBool m_allowToSkipConfirmedCallbacks;
     float m_solverTau;
     float m_solverDamp;
     int m_solverIterations;
     int m_solverMicrosteps;
-    bool m_forceCoherentConstraintOrderingInSolver;
+    hkBool m_forceCoherentConstraintOrderingInSolver;
     float m_snapCollisionToConvexEdgeThreshold;
     float m_snapCollisionToConcaveEdgeThreshold;
-    bool m_enableToiWeldRejection;
-    bool m_enableDeprecatedWelding;
+    hkBool m_enableToiWeldRejection;
+    hkBool m_enableDeprecatedWelding;
     float m_iterativeLinearCastEarlyOutDistance;
     int m_iterativeLinearCastMaxIterations;
     unsigned char m_deactivationNumInactiveFramesSelectFlag0;
     unsigned char m_deactivationNumInactiveFramesSelectFlag1;
     unsigned char m_deactivationIntegrateCounter;
-    bool m_shouldActivateOnRigidBodyTransformChange;
+    hkBool m_shouldActivateOnRigidBodyTransformChange;
     float m_deactivationReferenceDistance;
     float m_toiCollisionResponseRotateNormal;
     int m_maxSectorsPerCollideTask;
-    bool m_processToisMultithreaded;
+    hkBool m_processToisMultithreaded;
     int m_maxEntriesPerToiCollideTask;
     int m_maxNumToiCollisionPairsSinglethreaded;
     float m_numToisTillAllowedPenetrationSimplifiedToi;
     float m_numToisTillAllowedPenetrationToi;
     float m_numToisTillAllowedPenetrationToiHigher;
     float m_numToisTillAllowedPenetrationToiForced;
-    bool m_enableDeactivation;
-    unsigned char m_simulationType;
-    bool m_enableSimulationIslands;
+    hkBool m_enableDeactivation;
+    hkEnum<SimulationType, signed char> m_simulationType;
+    hkBool m_enableSimulationIslands;
     unsigned int m_minDesiredIslandSize;
-    bool m_processActionsInSingleThread;
+    hkBool m_processActionsInSingleThread;
     float m_frameMarkerPsiSnap;
-    bool m_fireCollisionCallbacks;
+    hkBool m_fireCollisionCallbacks;
 };
 
 /* ---------- prototypes */

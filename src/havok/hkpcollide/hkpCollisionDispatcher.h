@@ -56,6 +56,7 @@ namespace hkAgent3
 #include "havok/hkbase/hkMemoryRouter.h"
 #include "havok/hkbase/hkVector4.h"
 
+__declspec(align(16))
 struct hkpCollisionQualityInfo
 {
     float m_keepContact;
@@ -76,6 +77,8 @@ struct hkpCollisionQualityInfo
     unsigned short m_constraintPriority;
     hkBool m_enableToiWeld;
 };
+
+#include "havok/hkbase/hkArrayUtil.h"
 
 class hkpCollisionDispatcher : public hkReferencedObject
 {
@@ -156,16 +159,70 @@ public:
     hkpCollisionAgent * getNewCollisionAgent(hkpCdBody const & a, hkpCdBody const & b,
         hkpCollisionInput const & input, hkpContactMgr * manager) const;
 
+    typedef hkpCollisionAgent * (*CreateAgentFunc)(hkpCdBody const &, hkpCdBody const &, hkpCollisionInput const &, hkpContactMgr *);
+    enum { HK_FIRST_SHAPE_TYPE = 1, HK_MAX_SHAPE_TYPE = 32, HK_MAX_AGENT2_TYPES = 64, HK_MAX_AGENT3_TYPES = 16,
+        HK_MAX_RESPONSE_TYPE = 8, HK_AGENT_TYPE_BRIDGE = 1 };
+
+    struct InitCollisionQualityInfo
+    {
+        float m_gravityLength;
+        float m_collisionTolerance;
+        float m_minDeltaTime;
+        float m_maxLinearVelocity;
+        float m_numToisTillAllowedPenetrationSimplifiedToi;
+        float m_numToisTillAllowedPenetrationToi;
+        float m_numToisTillAllowedPenetrationToiHigher;
+        float m_numToisTillAllowedPenetrationToiForced;
+        unsigned short m_defaultConstraintPriority;
+        unsigned short m_toiConstraintPriority;
+        unsigned short m_toiHigherConstraintPriority;
+        unsigned short m_toiForcedConstraintPriority;
+        hkBool m_enableContinuousPhysics;
+        hkBool m_enableNegativeManifoldTimDistance;
+        hkBool m_enableNegativeCreateContact;
+        hkBool m_enableToiWeld;
+    };
+
+    struct ShapeInheritance
+    {
+        hkpShapeType m_primaryType;
+        hkpShapeType m_alternateType;
+    };
+
+    struct DebugEntry
+    {
+        signed char m_typeA;
+        signed char m_typeB;
+        signed char m_priority;
+    };
+    typedef DebugEntry DebugTable[HK_MAX_SHAPE_TYPE][HK_MAX_SHAPE_TYPE];
+
+    hkpCollisionDispatcher(CreateAgentFunc createNullAgent, hkpContactMgrFactory * factory);
+    virtual ~hkpCollisionDispatcher();
+    static void operator delete(void * object);
+    virtual void calcContentStatistics(hkStatisticsCollector * collector, hkClass const * cls) const;
+    void initCollisionQualityInfo(InitCollisionQualityInfo & info);
+    void disableDebugging();
+    void debugPrintTable();
+    void registerContactMgrFactory(hkpContactMgrFactory * factory, int responseA, int responseB);
+    void registerContactMgrFactoryWithAll(hkpContactMgrFactory * factory, int responseA);
+
     void setEnableChecks(hkBool enable);
 
     void registerAlternateShapeType(hkpShapeType type, hkpShapeType alternate);
     int hasAlternateType(hkpShapeType type, hkpShapeType alternateType);
 
+protected:
+    void resetCreationFunctions();
+    void updateHasAlternateType(hkpShapeType type, hkpShapeType alternate, int depth);
+    void internalRegisterCollisionAgent(unsigned char table[][HK_MAX_SHAPE_TYPE], int agentType,
+        hkpShapeType typeA, hkpShapeType typeB, hkpShapeType origA, hkpShapeType origB, DebugTable * debug, int depth = 0);
+
 private:
     hkpCollisionAgent * (*m_createNullAgent)(hkpCdBody const &, hkpCdBody const &, hkpCollisionInput const &, hkpContactMgr *);
     hkpContactMgrFactory * m_contactMgrFactories[8][8];
     __declspec(align(16)) unsigned int m_hasAlternateType[32];
-    int m_numAgentTypes;
+    int m_numAgent2Types;
     __declspec(align(16)) unsigned char m_agent2Types[32][32];
     unsigned char m_agent2TypesPredictive[32][32];
     AgentFuncs m_agentFuncs[64];
@@ -175,6 +232,22 @@ private:
     Agent3FuncsIntern m_agent3Funcs[16];
     signed char m_collisionQualityTable[10][10];
     __declspec(align(16)) hkpCollisionQualityInfo m_collisionQualityInfo[8];
+    hkBool m_collisionAgentsRegistered;
+    hkBool m_agent3Registered;
+    hkBool m_agent2Registered;
+    hkBool m_enableChecks;
+    hkArray<ShapeInheritance> m_shapeInheritance;
+    DebugTable * m_debugAgent2;
+    DebugTable * m_debugAgent2Predictive;
+    DebugTable * m_debugAgent3;
+    DebugTable * m_debugAgent3Predictive;
+    float m_maxLinearVelocity;
+    float m_minDeltaTime;
+};
+
+template<>
+struct hkIsPodType<hkpCollisionDispatcher::ShapeInheritance> : public hkTraitBool<false>
+{
 };
 
 #include "havok/hkpcollide/hkpConvexListFilterClass.h"

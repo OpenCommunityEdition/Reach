@@ -1,0 +1,249 @@
+{
+  "cluster": "hkpPhantom",
+  "description": "havok/hkpdynamics/hkpPhantom.cpp (33 functions, 7184 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpPhantom.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpcollide/hkpBroadPhase.h",
+    "src/havok/hkpcollide/hkpTypedBroadPhaseDispatcher.h",
+    "src/havok/hkpdynamics/hkpKdTreeWorldManager.h",
+    "src/havok/hkpdynamics/hkpPhantom.h",
+    "src/havok/hkpdynamics/hkpWorld.h",
+    "src/havok/hkpdynamics/hkpWorldObject.h",
+    "src/havok/hkpdynamics/hkpWorldOperationQueue.h"
+  ],
+  "functions": [
+    {
+      "name": "?removeNullOverlapListeners@hkpPhantom@@IAAXXZ",
+      "symbol": "?removeNullOverlapListeners@hkpPhantom@@IAAXXZ",
+      "rva": "0x8466bd48",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpdynamics/hkpPhantom.cpp"
+    },
+    {
+      "name": "?removeNullPhantomListeners@hkpPhantom@@IAAXXZ",
+      "symbol": "?removeNullPhantomListeners@hkpPhantom@@IAAXXZ",
+      "rva": "0x8466bdc8",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpdynamics/hkpPhantom.cpp"
+    },
+    {
+      "name": "?firePhantomDeleted@hkpPhantom@@IAAXXZ",
+      "symbol": "?firePhantomDeleted@hkpPhantom@@IAAXXZ",
+      "rva": "0x8466be48",
+      "size_bytes": 236,
+      "tu_file": "src/havok/hkpdynamics/hkpPhantom.cpp"
+    },
+    {
+      "name": "?firePhantomRemoved@hkpPhantom@@QAAXXZ",
+      "symbol": "?firePhantomRemoved@hkpPhantom@@QAAXXZ",
+      "rva": "0x8466bf38",
+      "size_bytes": 244,
+      "tu_file": "src/havok/hkpdynamics/hkpPhantom.cpp"
+    },
+    {
+      "name": "?firePhantomAdded@hkpPhantom@@QAAXXZ",
+      "symbol": "?firePhantomAdded@hkpPhantom@@QAAXXZ",
+      "rva": "0x8466c030",
+      "size_bytes": 244,
+      "tu_file": "src/havok/hkpdynamics/hkpPhantom.cpp"
+    },
+    {
+      "name": "?firePhantomShapeSet@hkpPhantom@@QAAXXZ",
+      "symbol": "?firePhantomShapeSet@hkpPhantom@@QAAXXZ",
+      "rva": "0x8466c128",
+      "size_bytes": 244,
+      "tu_file": "src/havok/hkpdynamics/hkpPhantom.cpp"
+    },
+    {
+      "name": "?updateBroadPhase@hkpPhantom@@QAAXABVhkAabb@@@Z",
+      "symbol": "?updateBroadPhase@hkpPhantom@@QAAXABVhkAabb@@@Z",
+      "rva": "0x8466c220",
+      "size_bytes": 632,
+      "tu_file": "src/havok/hkpdynamics/hkpPhantom.cpp"
+    },
+    {
+      "name": "?setBoundingVolumeData@hkpPhantom@@QAAXABVhkAabb@@@Z",
+      "symbol": "?setBoundingVolumeData@hkpPhantom@@QAAXABVhkAabb@@@Z",
+      "rva": "0x8466c498",
+      "size_bytes": 292,
+      "tu_file": "src/havok/hkpdynamics/hkpPhantom.cpp"
+    },
+    {
+      "name": "?addPhantomListener@hkpPhantom@@QAAXPAVhkpPhantomListener@@@Z",
+      "symbol": "?addPhantomListener@hkpPhantom@@QAAXPAVhkpPhantomListener@@@Z",
+      "rva": "0x8466c5c0",
+      "size_bytes": 308,
+      "tu_file": "src/havok/hkpdynamics/hkpPhantom.cpp"
+    },
+    {
+      "name": "?removePhantomListener@hkpPhantom@@QAAXPAVhkpPhantomListener@@@Z",
+      "symbol": "?removePhantomListener@hkpPhantom@@QAAXPAVhkpPhantomListener@@@Z",
+      "rva": "0x8466c6f8",
+      "size_bytes": 316,
+      "tu_file": "src/havok/hkpdynamics/hkpPhantom.cpp"
+    },
+    {
+      "name": "?addPhantomOverlapListener@hkpPhantom@@QAAXPAVhkpPhantomOverlapListener@@@Z",
+      "symbol": "?addPhantomOverlapListener@hkpPhantom@@QAAXPAVhkpPhantomOverlapListener@@@Z",
+      "rva": "0x8466c838",
+      "size_bytes": 308,
+      "tu_file": "src/havok/hkpdynamics/hkpPhantom.cpp"
+    },
+    {
+      "name": "?removePhantomOverlapListener@hkpPhantom@@QAAXPAVhkpPhantomOverlapListener@@@Z",
+      "symbol": "?removePhantomOverlapListener@hkpPhantom@@QAAXPAVhkpPhantomOverlapListener@@@Z",
+      "rva": "0x8466c970",
+      "size_bytes": 316,
+      "tu_file": "src/havok/hkpdynamics/hkpPhantom.cpp"
+    },
+    {
+      "name": "??1hkpPhantom@@UAA@XZ",
+      "symbol": "??1hkpPhantom@@UAA@XZ",
+      "rva": "0x8466cab0",
+      "size_bytes": 160,
+      "tu_file": "src/havok/hkpdynamics/hkpPhantom.cpp"
+    },
+    {
+      "name": "?calcContentStatistics@hkpPhantom@@UBAXPAVhkStatisticsCollector@@PBVhkClass@@@Z",
+      "symbol": "?calcContentStatistics@hkpPhantom@@UBAXPAVhkStatisticsCollector@@PBVhkClass@@@Z",
+      "rva": "0x8466cb50",
+      "size_bytes": 180,
+      "tu_file": "src/havok/hkpdynamics/hkpPhantom.cpp"
+    },
+    {
+      "name": "?deallocateInternalArrays@hkpPhantom@@UAAXXZ",
+      "symbol": "?deallocateInternalArrays@hkpPhantom@@UAAXXZ",
+      "rva": "0x8466cc08",
+      "size_bytes": 448,
+      "tu_file": "src/havok/hkpdynamics/hkpPhantom.cpp"
+    },
+    {
+      "name": "?lock@hkpBroadPhase@@QAAXXZ",
+      "symbol": "?lock@hkpBroadPhase@@QAAXXZ",
+      "rva": "0x8466cdc8",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpdynamics/hkpPhantom.cpp"
+    },
+    {
+      "name": "?unlock@hkpBroadPhase@@QAAXXZ",
+      "symbol": "?unlock@hkpBroadPhase@@QAAXXZ",
+      "rva": "0x8466ce10",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpdynamics/hkpPhantom.cpp"
+    },
+    {
+      "name": "??0UpdatePhantomBP@hkWorldOperation@@QAA@XZ",
+      "symbol": "??0UpdatePhantomBP@hkWorldOperation@@QAA@XZ",
+      "rva": "0x8466ce58",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpPhantom.cpp"
+    },
+    {
+      "name": "?compressExpandedAabbUint32@hkVector4Util@@YAXABUhkAabbUint32@@AAU2@@Z",
+      "symbol": "?compressExpandedAabbUint32@hkVector4Util@@YAXABUhkAabbUint32@@AAU2@@Z",
+      "rva": "0x8466ce88",
+      "size_bytes": 640,
+      "tu_file": "src/havok/hkpdynamics/hkpPhantom.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@PAVhkpPhantomOverlapListener@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@PAVhkpPhantomOverlapListener@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x8466d108",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkpdynamics/hkpPhantom.cpp"
+    },
+    {
+      "name": "?pushBack@?$hkArray@PAVhkpPhantomOverlapListener@@UhkContainerHeapAllocator@@@@QAAXABQAVhkpPhantomOverlapListener@@@Z",
+      "symbol": "?pushBack@?$hkArray@PAVhkpPhantomOverlapListener@@UhkContainerHeapAllocator@@@@QAAXABQAVhkpPhantomOverlapListener@@@Z",
+      "rva": "0x8466d158",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpdynamics/hkpPhantom.cpp"
+    },
+    {
+      "name": "?_clearAndDeallocate@?$hkArrayBase@PAVhkpPhantomOverlapListener@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@PAVhkpPhantomOverlapListener@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x8466d1b8",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkpdynamics/hkpPhantom.cpp"
+    },
+    {
+      "name": "?removeAtAndCopy@?$hkArrayBase@PAVhkpPhantomOverlapListener@@@@QAAXH@Z",
+      "symbol": "?removeAtAndCopy@?$hkArrayBase@PAVhkpPhantomOverlapListener@@@@QAAXH@Z",
+      "rva": "0x8466d240",
+      "size_bytes": 284,
+      "tu_file": "src/havok/hkpdynamics/hkpPhantom.cpp"
+    },
+    {
+      "name": "?indexOf@?$hkArrayBase@PAVhkpPhantomOverlapListener@@@@QBAHABQAVhkpPhantomOverlapListener@@HH@Z",
+      "symbol": "?indexOf@?$hkArrayBase@PAVhkpPhantomOverlapListener@@@@QBAHABQAVhkpPhantomOverlapListener@@HH@Z",
+      "rva": "0x8466d360",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkpdynamics/hkpPhantom.cpp"
+    },
+    {
+      "name": "?_pushBack@?$hkArrayBase@PAVhkpPhantomOverlapListener@@@@QAAXAAVhkMemoryAllocator@@ABQAVhkpPhantomOverlapListener@@@Z",
+      "symbol": "?_pushBack@?$hkArrayBase@PAVhkpPhantomOverlapListener@@@@QAAXAAVhkMemoryAllocator@@ABQAVhkpPhantomOverlapListener@@@Z",
+      "rva": "0x8466d3e8",
+      "size_bytes": 368,
+      "tu_file": "src/havok/hkpdynamics/hkpPhantom.cpp"
+    },
+    {
+      "name": "??1?$hkArray@PAVhkpPhantomOverlapListener@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@PAVhkpPhantomOverlapListener@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x8466d558",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpPhantom.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@PAVhkpPhantomOverlapListener@@@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@PAVhkpPhantomOverlapListener@@@@QAA@XZ",
+      "rva": "0x8466d588",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkpdynamics/hkpPhantom.cpp"
+    },
+    {
+      "name": "?removeAtAndCopy@?$hkArrayBase@PAVhkpPhantomListener@@@@QAAXH@Z",
+      "symbol": "?removeAtAndCopy@?$hkArrayBase@PAVhkpPhantomListener@@@@QAAXH@Z",
+      "rva": "0x8466d6f8",
+      "size_bytes": 284,
+      "tu_file": "src/havok/hkpdynamics/hkpPhantom.cpp"
+    },
+    {
+      "name": "??$addArray@PAVhkpPhantomOverlapListener@@@hkStatisticsCollector@@QAAXPBDABV?$hkArray@PAVhkpPhantomOverlapListener@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "??$addArray@PAVhkpPhantomOverlapListener@@@hkStatisticsCollector@@QAAXPBDABV?$hkArray@PAVhkpPhantomOverlapListener@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x8466d818",
+      "size_bytes": 176,
+      "tu_file": "src/havok/hkpdynamics/hkpPhantom.cpp"
+    },
+    {
+      "name": "?clear@?$hkArrayBase@PAVhkpPhantomOverlapListener@@@@QAAXXZ",
+      "symbol": "?clear@?$hkArrayBase@PAVhkpPhantomOverlapListener@@@@QAAXXZ",
+      "rva": "0x8466d8c8",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpPhantom.cpp"
+    },
+    {
+      "name": "?begin@?$hkArrayBase@PAVhkpPhantomOverlapListener@@@@QBAPBQAVhkpPhantomOverlapListener@@XZ",
+      "symbol": "?begin@?$hkArrayBase@PAVhkpPhantomOverlapListener@@@@QBAPBQAVhkpPhantomOverlapListener@@XZ",
+      "rva": "0x8466d920",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpPhantom.cpp"
+    },
+    {
+      "name": "??$destruct@PAVhkpPhantomOverlapListener@@@hkArrayUtil@@SAXPAPAVhkpPhantomOverlapListener@@HU?$hkTraitBool@$00@@@Z",
+      "symbol": "??$destruct@PAVhkpPhantomOverlapListener@@@hkArrayUtil@@SAXPAPAVhkpPhantomOverlapListener@@HU?$hkTraitBool@$00@@@Z",
+      "rva": "0x8466d930",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpPhantom.cpp"
+    },
+    {
+      "name": "??$constructWithCopy@PAVhkpPhantomOverlapListener@@@hkArrayUtil@@SAXPAPAVhkpPhantomOverlapListener@@HABQAV1@U?$hkTraitBool@$00@@@Z",
+      "symbol": "??$constructWithCopy@PAVhkpPhantomOverlapListener@@@hkArrayUtil@@SAXPAPAVhkpPhantomOverlapListener@@HABQAV1@U?$hkTraitBool@$00@@@Z",
+      "rva": "0x8466d940",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpPhantom.cpp"
+    }
+  ]
+}

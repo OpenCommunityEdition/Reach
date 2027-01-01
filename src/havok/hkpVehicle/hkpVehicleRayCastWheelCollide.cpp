@@ -1,121 +1,259 @@
-/* ---------- headers */
+#define HK_LIBRARY_BUILD
+#define HK_DISABLE_MATH_CONSTRUCTORS
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
+#include "havok/hkpVehicle/hkpVehicleRayCastWheelCollide.h"
+#include "havok/hkpVehicle/hkpVehicleData.h"
+#include "havok/hkpdynamics/hkpWorld.h"
+#include "havok/hkpdynamics/hkpAabbPhantom.h"
+#include "havok/hkpcollide/hkpRayHitCollector.h"
+#include "havok/hkpcollide/hkpRayCastQueryJobs.h"
 
-#include "havok\hkpVehicle\hkpVehicleRayCastWheelCollide.h"
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ ".\\WheelCollide\\RayCast\\hkpVehicleRayCastWheelCollide.cpp"
 
-/* ---------- constants */
+hkpVehicleRayCastWheelCollide::hkpVehicleRayCastWheelCollide()
+    : m_wheelCollisionFilterInfo(0), m_phantom(HK_NULL)
+{
+    m_alreadyUsed = false;
+    m_type = RAY_CAST_WHEEL_COLLIDE;
+}
 
-/* ---------- definitions */
+void hkpVehicleRayCastWheelCollide::init(hkpVehicleInstance const * vehicle)
+{
+#line 31
+    HK_ASSERT2(0x70660634, m_phantom == HK_NULL, "init() will create a new phantom. The phantom must be HK_NULL when init is called");
+    hkAabb aabb;
+    calcWheelsAABB(vehicle, aabb);
+    m_phantom = new hkpAabbPhantom(aabb, m_wheelCollisionFilterInfo);
+    m_rejectRayChassisListener.m_chassis = vehicle->getChassis()->getCollidable();
+    m_phantom->addPhantomOverlapListener(&m_rejectRayChassisListener);
+}
 
-/* ---------- prototypes */
+void hkpVehicleRayCastWheelCollide::getPhantoms(hkArray<hkpPhantom *> & phantoms)
+{
+    phantoms.pushBack(m_phantom);
+}
 
-/* ---------- globals */
+hkpVehicleWheelCollide * hkpVehicleRayCastWheelCollide::clone(hkpRigidBody const & chassis, hkArray<hkpPhantom *> const & newPhantoms) const
+{
+    hkpVehicleRayCastWheelCollide * copy = new hkpVehicleRayCastWheelCollide();
+#line 55
+    HK_ASSERT2(0x1ffe7ea3, newPhantoms[0]->getType() == HK_PHANTOM_AABB, "Phantom of wrong phantom type provided to clone.");
+    copy->m_phantom = static_cast<hkpAabbPhantom *>(newPhantoms[0]);
+    copy->m_phantom->addReference();
+    copy->m_phantom->removePhantomOverlapListener(const_cast<hkpRejectChassisListener *>(&m_rejectRayChassisListener));
+    copy->m_phantom->addPhantomOverlapListener(&copy->m_rejectRayChassisListener);
+    copy->m_rejectRayChassisListener.m_chassis = chassis.getCollidable();
+    copy->m_wheelCollisionFilterInfo = m_wheelCollisionFilterInfo;
+    return copy;
+}
 
-/* ---------- public code */
+hkpVehicleRayCastWheelCollide::~hkpVehicleRayCastWheelCollide()
+{
+    if (m_phantom)
+    {
+        if (m_memSizeAndFlags && m_phantom->m_memSizeAndFlags)
+        {
+            m_phantom->removePhantomOverlapListener(&m_rejectRayChassisListener);
+        }
+        m_phantom->removeReference();
+    }
+}
 
-/* ---------- private code */
+void hkpVehicleRayCastWheelCollide::calcWheelsAABB(hkpVehicleInstance const * vehicle, hkAabb & aabb) const
+{
+    aabb.m_min.setMin4(vehicle->m_wheelsInfo[0].m_hardPointWs, vehicle->m_wheelsInfo[0].m_rayEndPointWs);
+    aabb.m_max.setMax4(vehicle->m_wheelsInfo[0].m_hardPointWs, vehicle->m_wheelsInfo[0].m_rayEndPointWs);
+    for (int i = 1; i < vehicle->m_data->m_numWheels; ++i)
+    {
+        hkpVehicleInstance::WheelInfo const & wheelInfo = vehicle->m_wheelsInfo[i];
+        aabb.m_min.setMin4(aabb.m_min, wheelInfo.m_rayEndPointWs);
+        aabb.m_min.setMin4(aabb.m_min, wheelInfo.m_hardPointWs);
+        aabb.m_max.setMax4(aabb.m_max, wheelInfo.m_rayEndPointWs);
+        aabb.m_max.setMax4(aabb.m_max, wheelInfo.m_hardPointWs);
+    }
+}
 
-/* ---------- reverse engineering */
+void hkpVehicleRayCastWheelCollide::updateBeforeCollisionDetection(hkpVehicleInstance const * vehicle)
+{
+    hkAabb aabb;
+    calcWheelsAABB(vehicle, aabb);
+    m_phantom->markForWrite();
+    m_phantom->setAabb(aabb);
+    m_phantom->unmarkForWrite();
+}
 
-// public: hkpVehicleRayCastWheelCollide::hkpVehicleRayCastWheelCollide(void);
-// public: virtual void hkpVehicleRayCastWheelCollide::init(class hkpVehicleInstance const *);
-// public: virtual void hkpVehicleRayCastWheelCollide::getPhantoms(class hkArray<class hkpPhantom *, struct hkContainerHeapAllocator> &);
-// public: virtual class hkpVehicleWheelCollide * hkpVehicleRayCastWheelCollide::clone(class hkpRigidBody const &, class hkArray<class hkpPhantom *, struct hkContainerHeapAllocator> const &) const;
-// public: virtual hkpVehicleRayCastWheelCollide::~hkpVehicleRayCastWheelCollide(void);
-// public: virtual void hkpVehicleRayCastWheelCollide::calcWheelsAABB(class hkpVehicleInstance const *, class hkAabb &) const;
-// public: virtual void hkpVehicleRayCastWheelCollide::updateBeforeCollisionDetection(class hkpVehicleInstance const *);
-// public: virtual void hkpVehicleRayCastWheelCollide::castSingleWheel(struct hkpVehicleInstance::WheelInfo const &, struct hkpWorldRayCastOutput &) const;
-// public: virtual void hkpVehicleRayCastWheelCollide::collideWheels(float, class hkpVehicleInstance const *, struct hkpVehicleWheelCollide::CollisionDetectionWheelOutput *);
-// public: virtual void hkpVehicleRayCastWheelCollide::getCollisionOutputFromCastResult(class hkpVehicleInstance const *, unsigned char, struct hkpWorldRayCastOutput const &, struct hkpVehicleWheelCollide::CollisionDetectionWheelOutput &) const;
-// public: virtual void hkpVehicleRayCastWheelCollide::getCollisionOutputWithoutHit(class hkpVehicleInstance const *, unsigned char, struct hkpVehicleWheelCollide::CollisionDetectionWheelOutput &) const;
-// public: virtual int hkpVehicleRayCastWheelCollide::buildRayCastCommands(class hkpVehicleInstance const *, class hkpCollisionFilter const *, int, struct hkpShapeRayCastCommand *, struct hkpWorldRayCastOutput *) const;
-// public: virtual void hkpVehicleRayCastWheelCollide::addToWorld(class hkpWorld *);
-// public: virtual void hkpVehicleRayCastWheelCollide::removeFromWorld(void);
-// public: virtual void hkpVehicleRayCastWheelCollide::setCollisionFilterInfo(unsigned int);
-// public: static void * hkpVehicleRayCastWheelCollide::operator new(unsigned int);
-// public: enum hkpCollisionFilter::hkpFilterType hkEnum<enum hkpCollisionFilter::hkpFilterType, unsigned int>::operator enum hkpCollisionFilter::hkpFilterType(void) const;
+void hkpVehicleRayCastWheelCollide::castSingleWheel(hkpVehicleInstance::WheelInfo const & wheel, hkpWorldRayCastOutput & output) const
+{
+    hkpWorldRayCastInput input;
+    input.m_from = wheel.m_hardPointWs;
+    input.m_to = wheel.m_rayEndPointWs;
+    input.m_enableShapeCollectionFilter = true;
+    input.m_filterInfo = m_wheelCollisionFilterInfo;
+    m_phantom->castRay(input, output);
+}
 
-//public: hkpVehicleRayCastWheelCollide::hkpVehicleRayCastWheelCollide(void)
-//{
-//    mangled_ppc("??0hkpVehicleRayCastWheelCollide@@QAA@XZ");
-//};
+void hkpVehicleRayCastWheelCollide::collideWheels(float deltaTime, hkpVehicleInstance const * vehicle, CollisionDetectionWheelOutput * output)
+{
+#line 127
+    HK_ASSERT2(0x676876e3, m_phantom->getWorld() != HK_NULL, "The phantom for the wheelCollide component must be added to the world before using a hkpVehicleInstance.");
+    hkUint8 numWheels = vehicle->m_data->m_numWheels;
+    for (hkUint8 i = 0; i < numWheels; ++i)
+    {
+        CollisionDetectionWheelOutput & collisionOutput = output[i];
+        hkpVehicleInstance::WheelInfo const & wheelData = vehicle->m_wheelsInfo[i];
+        hkpWorldRayCastOutput rayCastOutput;
+        castSingleWheel(wheelData, rayCastOutput);
+        if (rayCastOutput.hasHit())
+        {
+            getCollisionOutputFromCastResult(vehicle, i, rayCastOutput, collisionOutput);
+        }
+        else
+        {
+            // The original no-hit call uses a fixed wheel index.
+            getCollisionOutputWithoutHit(vehicle, 1, collisionOutput);
+        }
+        wheelCollideCallback(vehicle, i, collisionOutput);
+    }
+}
 
-//public: virtual void hkpVehicleRayCastWheelCollide::init(class hkpVehicleInstance const *)
-//{
-//    mangled_ppc("?init@hkpVehicleRayCastWheelCollide@@UAAXPBVhkpVehicleInstance@@@Z");
-//};
+void hkpVehicleRayCastWheelCollide::getCollisionOutputFromCastResult(hkpVehicleInstance const * vehicle, hkUint8 wheel,
+    hkpWorldRayCastOutput const & rayCastOutput, CollisionDetectionWheelOutput & output) const
+{
+#line 153
+    HK_ASSERT2(0x1ee3f67b, rayCastOutput.hasHit(), "Cannot convert to collision output when there is no hit.");
+    float suspensionLength = vehicle->m_suspension->m_wheelParams[wheel].m_length;
+    hkpVehicleInstance::WheelInfo const & wheelData = vehicle->m_wheelsInfo[wheel];
+    output.m_contactPoint.setNormal(rayCastOutput.m_normal);
+    int numKeys = hkMath::min2(int(hkpShapeRayCastOutput::MAX_HIERARCHY_DEPTH),
+        int(sizeof(output.m_contactShapeKey) / sizeof(output.m_contactShapeKey[0])));
+    for (int i = 0; i < numKeys; ++i)
+    {
+        output.m_contactShapeKey[i] = rayCastOutput.m_shapeKeys[i];
+    }
 
-//public: virtual void hkpVehicleRayCastWheelCollide::getPhantoms(class hkArray<class hkpPhantom *, struct hkContainerHeapAllocator> &)
-//{
-//    mangled_ppc("?getPhantoms@hkpVehicleRayCastWheelCollide@@UAAXAAV?$hkArray@PAVhkpPhantom@@UhkContainerHeapAllocator@@@@@Z");
-//};
+    hkpRigidBody * groundRigidBody = hkGetRigidBody(rayCastOutput.m_rootCollidable);
+#line 168
+    HK_ASSERT2(0x1f3b75d4, groundRigidBody, "Your car raycast hit a phantom object. If you don't want this to happen, disable collisions between the wheel raycast phantom and phantoms.\t\t\nTo do this, change hkpVehicleRayCastWheelCollide::m_wheelCollisionFilterInfo or hkpCollisionFilter::isCollisionEnabled( const hkpCollidable& a, const hkpCollidable& b )");
+    output.m_contactBody = groundRigidBody;
+    float wheelRadius = vehicle->m_data->m_wheelParams[wheel].m_radius;
+    float hitDistance = rayCastOutput.m_hitFraction * (suspensionLength + wheelRadius);
+    output.m_currentSuspensionLength = hitDistance - wheelRadius;
+    hkVector4 hitPosition;
+    hitPosition.setAddMul4(wheelData.m_hardPointWs, wheelData.m_suspensionDirectionWs, hitDistance);
+    output.m_contactPoint.setPosition(hitPosition);
+    output.m_contactPoint.setDistance(output.m_currentSuspensionLength);
+    output.m_contactFriction = output.m_contactBody->getMaterial().getFriction();
 
-//public: virtual class hkpVehicleWheelCollide * hkpVehicleRayCastWheelCollide::clone(class hkpRigidBody const &, class hkArray<class hkpPhantom *, struct hkContainerHeapAllocator> const &) const
-//{
-//    mangled_ppc("?clone@hkpVehicleRayCastWheelCollide@@UBAPAVhkpVehicleWheelCollide@@ABVhkpRigidBody@@ABV?$hkArray@PAVhkpPhantom@@UhkContainerHeapAllocator@@@@@Z");
-//};
+    float cosTheta = output.m_contactPoint.getNormal().dot3(wheelData.m_suspensionDirectionWs);
+#line 183
+    HK_ASSERT(0x66b55978, cosTheta < 0.f);
+    if (cosTheta < -vehicle->m_data->m_normalClippingAngleCos)
+    {
+        hkVector4 chassisVelocityWs, groundVelocity, relVel;
+        vehicle->getChassis()->getPointVelocity(output.m_contactPoint.getPosition(), chassisVelocityWs);
+        groundRigidBody->getPointVelocity(output.m_contactPoint.getPosition(), groundVelocity);
+        relVel.setSub4(chassisVelocityWs, groundVelocity);
+        float normalVelocity = output.m_contactPoint.getNormal().dot3(relVel);
+        float invCosTheta = -1.f / cosTheta;
+        output.m_suspensionClosingSpeed = normalVelocity * invCosTheta;
+        output.m_suspensionScalingFactor = invCosTheta;
+    }
+    else
+    {
+        output.m_suspensionClosingSpeed = 0.f;
+        output.m_suspensionScalingFactor = 1.f / vehicle->m_data->m_normalClippingAngleCos;
+    }
+}
 
-//public: virtual hkpVehicleRayCastWheelCollide::~hkpVehicleRayCastWheelCollide(void)
-//{
-//    mangled_ppc("??1hkpVehicleRayCastWheelCollide@@UAA@XZ");
-//};
+void hkpVehicleRayCastWheelCollide::getCollisionOutputWithoutHit(hkpVehicleInstance const * vehicle, hkUint8 wheel,
+    CollisionDetectionWheelOutput & output) const
+{
+    hkVector4 normal;
+    float fullExtension = vehicle->m_suspension->m_wheelParams[wheel].m_length;
+    hkpVehicleInstance::WheelInfo const & wheelData = vehicle->m_wheelsInfo[wheel];
+    output.m_contactBody = HK_NULL;
+    output.m_currentSuspensionLength = fullExtension;
+    output.m_suspensionClosingSpeed = 0.f;
+    output.m_contactPoint.setPosition(wheelData.m_rayEndPointWs);
+    normal.setNeg4(wheelData.m_suspensionDirectionWs);
+    output.m_contactPoint.setNormal(normal);
+    output.m_contactFriction = 0.f;
+    output.m_suspensionScalingFactor = 1.f;
+    output.m_contactPoint.setDistance(fullExtension);
+}
 
-//public: virtual void hkpVehicleRayCastWheelCollide::calcWheelsAABB(class hkpVehicleInstance const *, class hkAabb &) const
-//{
-//    mangled_ppc("?calcWheelsAABB@hkpVehicleRayCastWheelCollide@@UBAXPBVhkpVehicleInstance@@AAVhkAabb@@@Z");
-//};
+int hkpVehicleRayCastWheelCollide::buildRayCastCommands(hkpVehicleInstance const * vehicle, hkpCollisionFilter const * filter,
+    int filterSize, hkpShapeRayCastCommand * commands, hkpWorldRayCastOutput * results) const
+{
+    m_phantom->ensureDeterministicOrder();
+    int numCollidables = m_phantom->getOverlappingCollidables().getSize();
+    if (numCollidables > 0)
+    {
+        hkInt8 numWheels = vehicle->m_data->m_numWheels;
+        for (hkInt8 i = 0; i < numWheels; ++i, ++commands, ++results)
+        {
+            hkpVehicleInstance::WheelInfo const & wheelInfo = vehicle->m_wheelsInfo[i];
+            hkVector4 const & hardPointWs = wheelInfo.m_hardPointWs;
+            hkVector4 const & rayEntPointWs = wheelInfo.m_rayEndPointWs;
+#line 246
+            HK_ASSERT2(0x16656fd2, hardPointWs.isOk3(), "Input 'from' vector is invalid.");
+            HK_ASSERT2(0x1d9b6f86, rayEntPointWs.isOk3(), "Input 'to' vector is invalid.");
+            {
+                hkAabb rayAabb;
+                rayAabb.m_min.setMin4(hardPointWs, rayEntPointWs);
+                rayAabb.m_max.setMax4(hardPointWs, rayEntPointWs);
+#line 257
+                HK_ASSERT2(0x26c49b67, m_phantom->getAabb().contains( rayAabb ), "The aabb of the hkpAabbPhantom does not include the ray. Did you forget to call setAabb");
+            }
 
-//public: virtual void hkpVehicleRayCastWheelCollide::updateBeforeCollisionDetection(class hkpVehicleInstance const *)
-//{
-//    mangled_ppc("?updateBeforeCollisionDetection@hkpVehicleRayCastWheelCollide@@UAAXPBVhkpVehicleInstance@@@Z");
-//};
+            commands->m_rayInput.m_from = hardPointWs;
+            commands->m_rayInput.m_to = rayEntPointWs;
+            commands->m_rayInput.m_filterInfo = m_wheelCollisionFilterInfo;
+            commands->m_rayInput.m_rayShapeCollectionFilter = filter;
+            commands->m_filterType = filter->m_type;
+            commands->m_filterSize = filterSize;
+            commands->m_useCollector = false;
+            commands->m_collidables = m_phantom->getOverlappingCollidables().begin();
+            commands->m_numCollidables = numCollidables;
+            commands->m_resultsCapacity = 1;
+            commands->m_numResultsOut = 0;
+            commands->m_results = results;
+        }
+        return numWheels;
+    }
+    else
+    {
+        return 0;
+    }
+}
 
-//public: virtual void hkpVehicleRayCastWheelCollide::castSingleWheel(struct hkpVehicleInstance::WheelInfo const &, struct hkpWorldRayCastOutput &) const
-//{
-//    mangled_ppc("?castSingleWheel@hkpVehicleRayCastWheelCollide@@UBAXABUWheelInfo@hkpVehicleInstance@@AAUhkpWorldRayCastOutput@@@Z");
-//};
+void hkpVehicleRayCastWheelCollide::addToWorld(hkpWorld * world)
+{
+    world->addPhantom(m_phantom);
+}
 
-//public: virtual void hkpVehicleRayCastWheelCollide::collideWheels(float, class hkpVehicleInstance const *, struct hkpVehicleWheelCollide::CollisionDetectionWheelOutput *)
-//{
-//    mangled_ppc("?collideWheels@hkpVehicleRayCastWheelCollide@@UAAXMPBVhkpVehicleInstance@@PAUCollisionDetectionWheelOutput@hkpVehicleWheelCollide@@@Z");
-//};
+void hkpVehicleRayCastWheelCollide::removeFromWorld()
+{
+#line 295
+    HK_ASSERT2(0xe441bc9e, m_phantom->isAddedToWorld(), "Phantom not added to world.");
+    hkpWorld * world = m_phantom->getWorld();
+    world->removePhantom(m_phantom);
+}
 
-//public: virtual void hkpVehicleRayCastWheelCollide::getCollisionOutputFromCastResult(class hkpVehicleInstance const *, unsigned char, struct hkpWorldRayCastOutput const &, struct hkpVehicleWheelCollide::CollisionDetectionWheelOutput &) const
-//{
-//    mangled_ppc("?getCollisionOutputFromCastResult@hkpVehicleRayCastWheelCollide@@UBAXPBVhkpVehicleInstance@@EABUhkpWorldRayCastOutput@@AAUCollisionDetectionWheelOutput@hkpVehicleWheelCollide@@@Z");
-//};
+void hkpVehicleRayCastWheelCollide::setCollisionFilterInfo(unsigned int filterInfo)
+{
+    m_wheelCollisionFilterInfo = filterInfo;
+    if (m_phantom)
+    {
+        m_phantom->getCollidableRw()->setCollisionFilterInfo(filterInfo);
+    }
+}
 
-//public: virtual void hkpVehicleRayCastWheelCollide::getCollisionOutputWithoutHit(class hkpVehicleInstance const *, unsigned char, struct hkpVehicleWheelCollide::CollisionDetectionWheelOutput &) const
-//{
-//    mangled_ppc("?getCollisionOutputWithoutHit@hkpVehicleRayCastWheelCollide@@UBAXPBVhkpVehicleInstance@@EAAUCollisionDetectionWheelOutput@hkpVehicleWheelCollide@@@Z");
-//};
-
-//public: virtual int hkpVehicleRayCastWheelCollide::buildRayCastCommands(class hkpVehicleInstance const *, class hkpCollisionFilter const *, int, struct hkpShapeRayCastCommand *, struct hkpWorldRayCastOutput *) const
-//{
-//    mangled_ppc("?buildRayCastCommands@hkpVehicleRayCastWheelCollide@@UBAHPBVhkpVehicleInstance@@PBVhkpCollisionFilter@@HPAUhkpShapeRayCastCommand@@PAUhkpWorldRayCastOutput@@@Z");
-//};
-
-//public: virtual void hkpVehicleRayCastWheelCollide::addToWorld(class hkpWorld *)
-//{
-//    mangled_ppc("?addToWorld@hkpVehicleRayCastWheelCollide@@UAAXPAVhkpWorld@@@Z");
-//};
-
-//public: virtual void hkpVehicleRayCastWheelCollide::removeFromWorld(void)
-//{
-//    mangled_ppc("?removeFromWorld@hkpVehicleRayCastWheelCollide@@UAAXXZ");
-//};
-
-//public: virtual void hkpVehicleRayCastWheelCollide::setCollisionFilterInfo(unsigned int)
-//{
-//    mangled_ppc("?setCollisionFilterInfo@hkpVehicleRayCastWheelCollide@@UAAXI@Z");
-//};
-
-//public: static void * hkpVehicleRayCastWheelCollide::operator new(unsigned int)
-//{
-//    mangled_ppc("??2hkpVehicleRayCastWheelCollide@@SAPAXI@Z");
-//};
-
-//public: enum hkpCollisionFilter::hkpFilterType hkEnum<enum hkpCollisionFilter::hkpFilterType, unsigned int>::operator enum hkpCollisionFilter::hkpFilterType(void) const
-//{
-//    mangled_ppc("??B?$hkEnum@W4hkpFilterType@hkpCollisionFilter@@I@@QBA?AW4hkpFilterType@hkpCollisionFilter@@XZ");
-//};
-
+void * hkpVehicleRayCastWheelCollide::operator new(unsigned int size)
+{
+    HK_ASSERT_OBJECT_SIZE_OK_FUNC(size);
+    hkReferencedObject * object = static_cast<hkReferencedObject *>(hkMemoryRouter::getInstance().heap().blockAlloc(size));
+    object->m_memSizeAndFlags = static_cast<hkUint16>(size);
+    return object;
+}

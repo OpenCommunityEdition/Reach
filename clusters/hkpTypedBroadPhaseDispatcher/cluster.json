@@ -1,0 +1,127 @@
+{
+  "cluster": "hkpTypedBroadPhaseDispatcher",
+  "description": "havok/hkpcollide/hkpTypedBroadPhaseDispatcher.cpp (16 functions, 3948 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpTypedBroadPhaseDispatcher.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpcollide/hkpBroadPhase.h",
+    "src/havok/hkpcollide/hkpBroadPhaseHandle.h",
+    "src/havok/hkpcollide/hkpNullBroadPhaseListener.h",
+    "src/havok/hkpcollide/hkpTypedBroadPhaseDispatcher.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkpTypedBroadPhaseDispatcher@@QAA@XZ",
+      "symbol": "??0hkpTypedBroadPhaseDispatcher@@QAA@XZ",
+      "rva": "0x84c9a2d0",
+      "size_bytes": 196,
+      "tu_file": "src/havok/hkpcollide/hkpTypedBroadPhaseDispatcher.cpp"
+    },
+    {
+      "name": "??1hkpTypedBroadPhaseDispatcher@@QAA@XZ",
+      "symbol": "??1hkpTypedBroadPhaseDispatcher@@QAA@XZ",
+      "rva": "0x84c9a398",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpcollide/hkpTypedBroadPhaseDispatcher.cpp"
+    },
+    {
+      "name": "?addPairs@hkpTypedBroadPhaseDispatcher@@QBAXPAVhkpTypedBroadPhaseHandlePair@@HPBVhkpCollidableCollidableFilter@@@Z",
+      "symbol": "?addPairs@hkpTypedBroadPhaseDispatcher@@QBAXPAVhkpTypedBroadPhaseHandlePair@@HPBVhkpCollidableCollidableFilter@@@Z",
+      "rva": "0x84c9a3c8",
+      "size_bytes": 476,
+      "tu_file": "src/havok/hkpcollide/hkpTypedBroadPhaseDispatcher.cpp"
+    },
+    {
+      "name": "?removePairs@hkpTypedBroadPhaseDispatcher@@QBAXPAVhkpTypedBroadPhaseHandlePair@@H@Z",
+      "symbol": "?removePairs@hkpTypedBroadPhaseDispatcher@@QBAXPAVhkpTypedBroadPhaseHandlePair@@H@Z",
+      "rva": "0x84c9a5a8",
+      "size_bytes": 388,
+      "tu_file": "src/havok/hkpcollide/hkpTypedBroadPhaseDispatcher.cpp"
+    },
+    {
+      "name": "?removeDuplicates@hkpTypedBroadPhaseDispatcher@@SAXAAV?$hkArray@VhkpBroadPhaseHandlePair@@UhkContainerHeapAllocator@@@@0@Z",
+      "symbol": "?removeDuplicates@hkpTypedBroadPhaseDispatcher@@SAXAAV?$hkArray@VhkpBroadPhaseHandlePair@@UhkContainerHeapAllocator@@@@0@Z",
+      "rva": "0x84c9a730",
+      "size_bytes": 1544,
+      "tu_file": "src/havok/hkpcollide/hkpTypedBroadPhaseDispatcher.cpp"
+    },
+    {
+      "name": "?keyFromPair@@YA_KABVhkpBroadPhaseHandlePair@@@Z",
+      "symbol": "?keyFromPair@@YA_KABVhkpBroadPhaseHandlePair@@@Z",
+      "rva": "0x84c9ad38",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpcollide/hkpTypedBroadPhaseDispatcher.cpp"
+    },
+    {
+      "name": "??0hkpNullBroadPhaseListener@@QAA@XZ",
+      "symbol": "??0hkpNullBroadPhaseListener@@QAA@XZ",
+      "rva": "0x84c9ad48",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpcollide/hkpTypedBroadPhaseDispatcher.cpp"
+    },
+    {
+      "name": "merged_84C9ADA0",
+      "symbol": "merged_84C9ADA0",
+      "rva": "0x84c9ada0",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpcollide/hkpTypedBroadPhaseDispatcher.cpp"
+    },
+    {
+      "name": "??3hkpNullBroadPhaseListener@@SAXPAX@Z",
+      "symbol": "??3hkpNullBroadPhaseListener@@SAXPAX@Z",
+      "rva": "0x84c9ade8",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpcollide/hkpTypedBroadPhaseDispatcher.cpp"
+    },
+    {
+      "name": "??1hkpNullBroadPhaseListener@@UAA@XZ",
+      "symbol": "??1hkpNullBroadPhaseListener@@UAA@XZ",
+      "rva": "0x84c9ae40",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkpcollide/hkpTypedBroadPhaseDispatcher.cpp"
+    },
+    {
+      "name": "?setSize@?$hkArray@VhkpBroadPhaseHandlePair@@UhkContainerHeapAllocator@@@@QAAXH@Z",
+      "symbol": "?setSize@?$hkArray@VhkpBroadPhaseHandlePair@@UhkContainerHeapAllocator@@@@QAAXH@Z",
+      "rva": "0x84c9ae78",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpcollide/hkpTypedBroadPhaseDispatcher.cpp"
+    },
+    {
+      "name": "?removeAtAndCopy@?$hkArrayBase@VhkpBroadPhaseHandlePair@@@@QAAXH@Z",
+      "symbol": "?removeAtAndCopy@?$hkArrayBase@VhkpBroadPhaseHandlePair@@@@QAAXH@Z",
+      "rva": "0x84c9aed8",
+      "size_bytes": 284,
+      "tu_file": "src/havok/hkpcollide/hkpTypedBroadPhaseDispatcher.cpp"
+    },
+    {
+      "name": "?_setSize@?$hkArrayBase@VhkpBroadPhaseHandlePair@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "symbol": "?_setSize@?$hkArrayBase@VhkpBroadPhaseHandlePair@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "rva": "0x84c9aff8",
+      "size_bytes": 200,
+      "tu_file": "src/havok/hkpcollide/hkpTypedBroadPhaseDispatcher.cpp"
+    },
+    {
+      "name": "??0?$hkArray@DUhkContainerTempAllocator@@@@QAA@H@Z",
+      "symbol": "??0?$hkArray@DUhkContainerTempAllocator@@@@QAA@H@Z",
+      "rva": "0x84c9b0c0",
+      "size_bytes": 252,
+      "tu_file": "src/havok/hkpcollide/hkpTypedBroadPhaseDispatcher.cpp"
+    },
+    {
+      "name": "?_reserve@?$hkArrayBase@VhkpBroadPhaseHandlePair@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "symbol": "?_reserve@?$hkArrayBase@VhkpBroadPhaseHandlePair@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "rva": "0x84c9b1c0",
+      "size_bytes": 144,
+      "tu_file": "src/havok/hkpcollide/hkpTypedBroadPhaseDispatcher.cpp"
+    },
+    {
+      "name": "??_EhkpNullBroadPhaseListener@@W7AAPAXI@Z",
+      "symbol": "??_EhkpNullBroadPhaseListener@@W7AAPAXI@Z",
+      "rva": "0x84c9b250",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkpcollide/hkpTypedBroadPhaseDispatcher.cpp"
+    }
+  ]
+}

@@ -26,7 +26,11 @@ class hkpWorldObject : public hkReferencedObject
 {
 public:
     explicit hkpWorldObject(hkFinishLoadedObjectFlag flag);
+
+protected:
     virtual ~hkpWorldObject();
+
+public:
 
     enum BroadPhaseType
     {
@@ -55,6 +59,8 @@ public:
     void setTreeData(void * data);
     hkpPropertyValue removeProperty(unsigned int key);
 
+    void markForWrite();
+    void unmarkForWrite();
     hkBool isAddedToWorld() const;
     void checkReadOnly() const;
 

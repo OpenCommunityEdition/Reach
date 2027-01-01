@@ -35,6 +35,8 @@ class hkpContactMgr : public hkReferencedObject
 {
 public:
     enum Type;
+    static void * operator new(unsigned int size);
+    static void operator delete(void * p);
     explicit hkpContactMgr(Type type);
     Type m_type;
     virtual ~hkpContactMgr();

@@ -108,6 +108,14 @@ protected:
 
 public:
     void * getRuntime() const;
+    class hkpRigidBody * getRigidBodyA() const;
+    class hkpRigidBody * getRigidBodyB() const;
+    hkpConstraintData * getDataRw() const;
+    static void * operator new(unsigned int size);
+    hkpConstraintInstance(hkpEntity * a, hkpEntity * b, hkpConstraintData * data, ConstraintPriority priority);
+    ConstraintPriority getPriority() const;
+    char const * getName() const;
+    void setName(char const * name);
     hkpConstraintOwner * getOwner() const;
     virtual ~hkpConstraintInstance();
     virtual void entityAddedCallback(hkpEntity * entity);

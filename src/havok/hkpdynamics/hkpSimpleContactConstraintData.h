@@ -18,6 +18,7 @@ class hkpSimpleContactConstraintData : public hkpConstraintData
 {
 public:
     virtual ~hkpSimpleContactConstraintData();
+    class hkpSimpleConstraintContactMgr * getSimpleConstraintContactMgr() const;
     virtual int getType() const;
     virtual hkBool isValid() const;
     virtual void getRuntimeInfo(hkBool wantRuntime, RuntimeInfo & info) const;

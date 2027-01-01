@@ -1,132 +1,142 @@
-/* ---------- headers */
+#define HK_DISABLE_MATH_CONSTRUCTORS
+#define HK_LIBRARY_BUILD
 
-#include "havok\hkpdynamics\hkpReportContactMgr.h"
+#include "havok/hkpdynamics/hkpReportContactMgr.h"
+#include "havok/hkpdynamics/hkpRigidBody.h"
+#include "havok/hkpcollide/hkpSymmetricAgentLinearCast.h"
+#include "havok/hkpdynamics/hkpWorldCallbackUtil.h"
+#include "havok/hkpdynamics/hkpEntityCallbackUtil.h"
+#include "havok/hkbase/hkMath.h"
 
-/* ---------- constants */
+hkpReportContactMgr::hkpReportContactMgr(hkpWorld * world, hkpRigidBody * entityA, hkpRigidBody * entityB)
+    : hkpDynamicsContactMgr(TYPE_REPORT_CONTACT_MGR)
+{
+    m_contactPointCallbackDelay = hkMath::min2(entityA->getContactPointCallbackDelay(), entityB->getContactPointCallbackDelay());
+    m_world = world;
+    m_bodyA = entityA;
+    m_bodyB = entityB;
+}
 
-/* ---------- definitions */
+hkpReportContactMgr::~hkpReportContactMgr()
+{
+}
 
-/* ---------- prototypes */
+unsigned short hkpReportContactMgr::addContactPointImpl(hkpCdBody const & a, hkpCdBody const & b,
+    hkpProcessCollisionInput const & input, hkpProcessCollisionOutput & output, hkpGskCache const * cache, hkContactPoint & point)
+{
+    unsigned short id = 0;
+    hkpRigidBody * rigidBodyA = m_bodyA;
+    hkpRigidBody * bodyB = m_bodyB;
+    hkVector4 aVelocity, linearVelocityB, relativeVel;
+    rigidBodyA->getPointVelocity(point.getPosition(), aVelocity);
+    bodyB->getPointVelocity(point.getPosition(), linearVelocityB);
+    relativeVel.setSub4(linearVelocityB, aVelocity);
+    float projectedVelocity = relativeVel.dot3(point.getNormal());
 
-/* ---------- globals */
+    hkpManifoldPointAddedEvent ev(id, this, &input, &output, &a, &b, &point, cache, HK_NULL, projectedVelocity);
+    hkFireContactPointAddedCallback(m_world, rigidBodyA, bodyB, ev);
+    if (ev.m_status == hkpContactPointAddedEvent::STATUS_REJECT)
+    {
+        removeContactPointImpl(id, *output.m_constraintOwner.val());
+        return 0xffff;
+    }
+    else
+    {
+        m_contactPointCallbackDelay = ev.m_nextProcessCallbackDelay;
+        return id;
+    }
+}
 
-/* ---------- public code */
+hkpContactMgr::ToiAccept hkpReportContactMgr::addToiImpl(hkpCdBody const & a, hkpCdBody const & b,
+    hkpProcessCollisionInput const & input, hkpProcessCollisionOutput & output, float time, hkContactPoint & point,
+    hkpGskCache const * cache, float & velocity, hkpContactPointProperties & properties)
+{
+    properties.reset();
+    hkpToiPointAddedEvent ev(this, &input, &output, &a, &b, &point, cache, &properties, time, velocity);
+    hkFireContactPointAddedCallback(m_world, m_bodyA, m_bodyB, ev);
+    if (ev.m_status == hkpContactPointAddedEvent::STATUS_REJECT)
+        removeToiImpl(*output.m_constraintOwner.val(), properties);
+    else
+        velocity = ev.m_projectedVelocity;
+    return static_cast<ToiAccept>(ev.m_status);
+}
 
-/* ---------- private code */
+void hkpReportContactMgr::removeToiImpl(hkpConstraintOwner & owner, hkpContactPointProperties & properties)
+{
+    hkpWorld * world = m_bodyA->getWorld();
+    hkpContactPointRemovedEvent ev(0xffff, this, &owner, &properties, m_bodyA, m_bodyB);
+    hkFireContactPointRemovedCallback(world, m_bodyA, m_bodyB, ev);
+}
 
-/* ---------- reverse engineering */
+void hkpReportContactMgr::removeContactPointImpl(unsigned short id, hkpConstraintOwner & owner)
+{
+    hkpContactPointRemovedEvent ev(id, this, &owner, HK_NULL, m_bodyA, m_bodyB);
+    hkFireContactPointRemovedCallback(m_world, m_bodyA, m_bodyB, ev);
+}
 
-// const hkpReportContactMgr::`RTTI Complete Object Locator'; // "??_R4hkpReportContactMgr@@6B@"
-// hkpReportContactMgr::`RTTI Class Hierarchy Descriptor'; // "??_R3hkpReportContactMgr@@8"
-// hkpReportContactMgr::`RTTI Base Class Array'; // "??_R2hkpReportContactMgr@@8"
-// hkpReportContactMgr::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkpReportContactMgr@@8"
-// const hkpReportContactMgr::Factory::`RTTI Complete Object Locator'; // "??_R4Factory@hkpReportContactMgr@@6B@"
-// hkpReportContactMgr::Factory::`RTTI Class Hierarchy Descriptor'; // "??_R3Factory@hkpReportContactMgr@@8"
-// hkpReportContactMgr::Factory::`RTTI Base Class Array'; // "??_R2Factory@hkpReportContactMgr@@8"
-// hkpReportContactMgr::Factory::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@Factory@hkpReportContactMgr@@8"
-// class hkpReportContactMgr::`RTTI Type Descriptor'; // "??_R0?AVhkpReportContactMgr@@@8"
-// class hkpReportContactMgr::Factory::`RTTI Type Descriptor'; // "??_R0?AVFactory@hkpReportContactMgr@@@8"
+void hkpReportContactMgr::processContactImpl(hkpCollidable const & a, hkpCollidable const & b,
+    hkpProcessCollisionInput const & input, hkpProcessCollisionData & data)
+{
+    if (m_contactPointCallbackDelay-- != 0u)
+        return;
 
-// public: hkpReportContactMgr::hkpReportContactMgr(class hkpWorld *, class hkpRigidBody *, class hkpRigidBody *);
-// public: virtual hkpReportContactMgr::~hkpReportContactMgr(void);
-// public: virtual unsigned short hkpReportContactMgr::addContactPointImpl(class hkpCdBody const &, class hkpCdBody const &, struct hkpProcessCollisionInput const &, struct hkpProcessCollisionOutput &, class hkpGskCache const *, class hkContactPoint &);
-// public: virtual enum hkpContactMgr::ToiAccept hkpReportContactMgr::addToiImpl(class hkpCdBody const &, class hkpCdBody const &, struct hkpProcessCollisionInput const &, struct hkpProcessCollisionOutput &, float, class hkContactPoint &, class hkpGskCache const *, float &, class hkpContactPointProperties &);
-// public: virtual void hkpReportContactMgr::removeToiImpl(class hkpConstraintOwner &, class hkpContactPointProperties &);
-// public: virtual void hkpReportContactMgr::removeContactPointImpl(unsigned short, class hkpConstraintOwner &);
-// public: virtual void hkpReportContactMgr::processContactImpl(class hkpCollidable const &, class hkpCollidable const &, struct hkpProcessCollisionInput const &, struct hkpProcessCollisionData &);
-// public: virtual void hkpReportContactMgr::confirmToi(struct hkpToiEvent &, float, class hkArray<class hkpEntity *, struct hkContainerHeapAllocator> &);
-// public: hkpReportContactMgr::Factory::Factory(class hkpWorld *);
-// public: virtual class hkpContactMgr * hkpReportContactMgr::Factory::createContactMgr(class hkpCollidable const &, class hkpCollidable const &, struct hkpCollisionInput const &);
-// public: virtual enum hkResult hkpReportContactMgr::reserveContactPointsImpl(int);
-// public: virtual void hkpReportContactMgr::cleanup(void);
-// public: virtual enum hkpContactMgr::Type hkpReportContactMgr::getType(void) const;
-// merged_846A97F0;
-// public: void hkContactPointMaterial::reset(void);
-// merged_846A9870;
-// public: virtual hkpReportContactMgr::Factory::~Factory(void);
+    hkpEntity * rigidBodyA = static_cast<hkpEntity *>(a.getOwner());
+    hkpEntity * bodyB = static_cast<hkpEntity *>(b.getOwner());
+    m_contactPointCallbackDelay = hkMath::min2(rigidBodyA->getContactPointCallbackDelay(), bodyB->getContactPointCallbackDelay());
 
-//public: hkpReportContactMgr::hkpReportContactMgr(class hkpWorld *, class hkpRigidBody *, class hkpRigidBody *)
-//{
-//    mangled_ppc("??0hkpReportContactMgr@@QAA@PAVhkpWorld@@PAVhkpRigidBody@@1@Z");
-//};
+    hkpContactProcessEvent event(this, &a, &b, &data);
+    for (int i = data.getNumContactPoints() - 1; i >= 0; --i)
+        event.m_contactPointProperties[i] = HK_NULL;
+    hkFireContactProcessCallback(m_world, rigidBodyA, bodyB, event);
+}
 
-//public: virtual hkpReportContactMgr::~hkpReportContactMgr(void)
-//{
-//    mangled_ppc("??1hkpReportContactMgr@@UAA@XZ");
-//};
+void hkpReportContactMgr::confirmToi(hkpToiEvent & toi, float rotateNormal, hkArray<hkpEntity *> & toBeActivated)
+{
+    hkpSimpleConstraintContactMgr * mgr = reinterpret_cast<hkpSimpleConstraintContactMgr *>(toi.m_contactMgr);
+    hkpContactPointEvent ev(hkpCollisionEvent::SOURCE_WORLD, toi.m_entities[0], toi.m_entities[1], mgr,
+        hkpContactPointEvent::TYPE_TOI, &toi.m_contactPoint, &toi.m_properties, &toi.m_separatingVelocity, &rotateNormal,
+        false, false, false, toi.m_extendedUserData, HK_NULL, HK_NULL);
 
-//public: virtual unsigned short hkpReportContactMgr::addContactPointImpl(class hkpCdBody const &, class hkpCdBody const &, struct hkpProcessCollisionInput const &, struct hkpProcessCollisionOutput &, class hkpGskCache const *, class hkContactPoint &)
-//{
-//    mangled_ppc("?addContactPointImpl@hkpReportContactMgr@@UAAGABVhkpCdBody@@0ABUhkpProcessCollisionInput@@AAUhkpProcessCollisionOutput@@PBVhkpGskCache@@AAVhkContactPoint@@@Z");
-//};
+    hkpWorld * world = toi.m_entities[0]->getWorld();
+    hkpWorldCallbackUtil::fireContactPointCallback(world, ev);
+    ev.m_source = hkpCollisionEvent::SOURCE_A;
+    hkpEntityCallbackUtil::fireContactPointCallback(toi.m_entities[0], ev);
+    ev.m_source = hkpCollisionEvent::SOURCE_B;
+    hkpEntityCallbackUtil::fireContactPointCallback(toi.m_entities[1], ev);
+}
 
-//public: virtual enum hkpContactMgr::ToiAccept hkpReportContactMgr::addToiImpl(class hkpCdBody const &, class hkpCdBody const &, struct hkpProcessCollisionInput const &, struct hkpProcessCollisionOutput &, float, class hkContactPoint &, class hkpGskCache const *, float &, class hkpContactPointProperties &)
-//{
-//    mangled_ppc("?addToiImpl@hkpReportContactMgr@@UAA?AW4ToiAccept@hkpContactMgr@@ABVhkpCdBody@@0ABUhkpProcessCollisionInput@@AAUhkpProcessCollisionOutput@@MAAVhkContactPoint@@PBVhkpGskCache@@AAMAAVhkpContactPointProperties@@@Z");
-//};
+hkpReportContactMgr::Factory::Factory(hkpWorld * world) : m_world(world)
+{
+}
 
-//public: virtual void hkpReportContactMgr::removeToiImpl(class hkpConstraintOwner &, class hkpContactPointProperties &)
-//{
-//    mangled_ppc("?removeToiImpl@hkpReportContactMgr@@UAAXAAVhkpConstraintOwner@@AAVhkpContactPointProperties@@@Z");
-//};
+hkpContactMgr * hkpReportContactMgr::Factory::createContactMgr(hkpCollidable const & a, hkpCollidable const & b,
+    hkpCollisionInput const & input)
+{
+    hkpRigidBody * bodyA = static_cast<hkpRigidBody *>(a.getOwner());
+    hkpRigidBody * bodyB = static_cast<hkpRigidBody *>(b.getOwner());
+    hkpReportContactMgr * mgr = new hkpReportContactMgr(m_world, bodyA, bodyB);
+    return mgr;
+}
 
-//public: virtual void hkpReportContactMgr::removeContactPointImpl(unsigned short, class hkpConstraintOwner &)
-//{
-//    mangled_ppc("?removeContactPointImpl@hkpReportContactMgr@@UAAXGAAVhkpConstraintOwner@@@Z");
-//};
+hkResult hkpReportContactMgr::reserveContactPointsImpl(int count)
+{
+    return HK_SUCCESS;
+}
 
-//public: virtual void hkpReportContactMgr::processContactImpl(class hkpCollidable const &, class hkpCollidable const &, struct hkpProcessCollisionInput const &, struct hkpProcessCollisionData &)
-//{
-//    mangled_ppc("?processContactImpl@hkpReportContactMgr@@UAAXABVhkpCollidable@@0ABUhkpProcessCollisionInput@@AAUhkpProcessCollisionData@@@Z");
-//};
+void hkpReportContactMgr::cleanup()
+{
+    delete this;
+}
 
-//public: virtual void hkpReportContactMgr::confirmToi(struct hkpToiEvent &, float, class hkArray<class hkpEntity *, struct hkContainerHeapAllocator> &)
-//{
-//    mangled_ppc("?confirmToi@hkpReportContactMgr@@UAAXAAUhkpToiEvent@@MAAV?$hkArray@PAVhkpEntity@@UhkContainerHeapAllocator@@@@@Z");
-//};
+hkpContactMgr::Type hkpReportContactMgr::getType() const
+{
+    return TYPE_REPORT_CONTACT_MGR;
+}
 
-//public: hkpReportContactMgr::Factory::Factory(class hkpWorld *)
-//{
-//    mangled_ppc("??0Factory@hkpReportContactMgr@@QAA@PAVhkpWorld@@@Z");
-//};
-
-//public: virtual class hkpContactMgr * hkpReportContactMgr::Factory::createContactMgr(class hkpCollidable const &, class hkpCollidable const &, struct hkpCollisionInput const &)
-//{
-//    mangled_ppc("?createContactMgr@Factory@hkpReportContactMgr@@UAAPAVhkpContactMgr@@ABVhkpCollidable@@0ABUhkpCollisionInput@@@Z");
-//};
-
-//public: virtual enum hkResult hkpReportContactMgr::reserveContactPointsImpl(int)
-//{
-//    mangled_ppc("?reserveContactPointsImpl@hkpReportContactMgr@@UAA?AW4hkResult@@H@Z");
-//};
-
-//public: virtual void hkpReportContactMgr::cleanup(void)
-//{
-//    mangled_ppc("?cleanup@hkpReportContactMgr@@UAAXXZ");
-//};
-
-//public: virtual enum hkpContactMgr::Type hkpReportContactMgr::getType(void) const
-//{
-//    mangled_ppc("?getType@hkpReportContactMgr@@UBA?AW4Type@hkpContactMgr@@XZ");
-//};
-
-//merged_846A97F0
-//{
-//    mangled_ppc("merged_846A97F0");
-//};
-
-//public: void hkContactPointMaterial::reset(void)
-//{
-//    mangled_ppc("?reset@hkContactPointMaterial@@QAAXXZ");
-//};
-
-//merged_846A9870
-//{
-//    mangled_ppc("merged_846A9870");
-//};
-
-//public: virtual hkpReportContactMgr::Factory::~Factory(void)
-//{
-//    mangled_ppc("??1Factory@hkpReportContactMgr@@UAA@XZ");
-//};
-
+void hkContactPointMaterial::reset()
+{
+    m_friction = 0;
+    m_maxImpulse = 0;
+    m_restitution = 0;
+    m_flags = CONTACT_IS_NEW;
+}

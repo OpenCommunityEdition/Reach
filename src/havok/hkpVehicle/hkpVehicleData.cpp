@@ -1,91 +1,122 @@
 /* ---------- headers */
 
-#include "havok\hkpVehicle\hkpVehicleData.h"
+#define HK_DISABLE_MATH_CONSTRUCTORS
+#define HK_SOURCE_ROOT "d:\\build\\20090926_024535\\Source\\"
+#include <float.h>
+#include "havok/hkpVehicle/hkpVehicleData.h"
+#include "havok/hkpdynamics/hkpRigidBody.h"
+#include "havok/hkbase/hkMath.h"
+#include "havok/hkbase/hkMathTypes.h"
+#include "havok/hkbase/hkTransform.h"
 
-/* ---------- constants */
-
-/* ---------- definitions */
-
-/* ---------- prototypes */
-
-/* ---------- globals */
+#define HK_REAL_EPSILON FLT_EPSILON
+#define __FILE_HAVOK__ ".\\hkpVehicleData.cpp"
 
 /* ---------- public code */
 
-/* ---------- private code */
+hkpVehicleData::hkpVehicleData()
+{
+    m_numWheels = 0;
+    m_chassisOrientation.setZero();
+    m_torqueRollFactor = 0.0f;
+    m_torquePitchFactor = 0.0f;
+    m_torqueYawFactor = 1.0f;
+    m_extraTorqueFactor = 0.0f;
+    m_maxVelocityForPositionalFriction = 10.0f;
+    m_chassisUnitInertiaYaw = 1.0f;
+    m_chassisUnitInertiaRoll = 1.0f;
+    m_chassisUnitInertiaPitch = 1.0f;
+    m_frictionEqualizer = 0.0f;
+    m_normalClippingAngleCos = 0.1f;
+    m_chassisFrictionInertiaInvDiag.setZero4();
+    m_gravity.setZero4();
+    m_alreadyInitialised = false;
+    m_maxFrictionSolverMassRatio = 30.0f;
+}
 
-/* ---------- reverse engineering */
+void hkpVehicleData::init(hkArray<hkpVehicleSuspension::SuspensionWheelParameters> const & suspension, hkpRigidBody * chassis)
+{
+#line 41
+    HK_ASSERT(0x3f55ea27, !m_alreadyInitialised);
+    m_alreadyInitialised = true;
 
-// public: hkpVehicleData::hkpVehicleData(void);
-// public: virtual void hkpVehicleData::init(class hkArray<struct hkpVehicleSuspension::SuspensionWheelParameters, struct hkContainerHeapAllocator> const &, class hkpRigidBody *);
-// public: hkpVehicleFrictionDescription::Cinfo::Cinfo(void);
-// public: hkArray<struct hkpVehicleData::WheelComponentParams, struct hkContainerHeapAllocator>::hkArray<struct hkpVehicleData::WheelComponentParams, struct hkContainerHeapAllocator>(void);
-// public: hkArray<signed char, struct hkContainerHeapAllocator>::hkArray<signed char, struct hkContainerHeapAllocator>(void);
-// public: void hkArray<signed char, struct hkContainerHeapAllocator>::setSize(int);
-// public: hkArrayBase<struct hkpVehicleData::WheelComponentParams>::hkArrayBase<struct hkpVehicleData::WheelComponentParams>(void);
-// public: int hkArrayBase<struct hkpVehicleData::WheelComponentParams>::getSize(void) const;
-// public: hkArrayBase<signed char>::hkArrayBase<signed char>(void);
-// public: void hkArrayBase<signed char>::_setSize(class hkMemoryAllocator &, int);
-// public: void hkArrayBase<signed char>::_reserve(class hkMemoryAllocator &, int);
-// public: static void hkArrayUtil::construct<signed char>(signed char *, int, struct hkTraitBool<1>);
+#line 48
+    HK_ASSERT(0x37c79b1e, m_numWheels > 0);
+    HK_ASSERT(0x70620a0b, m_wheelParams.getSize() == m_numWheels);
 
-//public: hkpVehicleData::hkpVehicleData(void)
-//{
-//    mangled_ppc("??0hkpVehicleData@@QAA@XZ");
-//};
+    float determinant;
+    {
+        hkVector4 cross;
+        cross.setCross(m_chassisOrientation.getColumn(1), m_chassisOrientation.getColumn(2));
+        determinant = m_chassisOrientation.getColumn(0).dot3(cross);
+    }
+#line 59
+    HK_ASSERT2(0x65456786, hkMath::fabs(determinant) > HK_REAL_EPSILON * 100, " Please specify a non-zero rotation for the chassis orientation system.");
 
-//public: virtual void hkpVehicleData::init(class hkArray<struct hkpVehicleSuspension::SuspensionWheelParameters, struct hkContainerHeapAllocator> const &, class hkpRigidBody *)
-//{
-//    mangled_ppc("?init@hkpVehicleData@@UAAXABV?$hkArray@USuspensionWheelParameters@hkpVehicleSuspension@@UhkContainerHeapAllocator@@@@PAVhkpRigidBody@@@Z");
-//};
+    int numAxles = 0;
+    int i;
+    for (i = 0; i < m_numWheels; ++i)
+    {
+        int axle = m_wheelParams[i].m_axle;
+        if (axle + 1 > numAxles)
+            numAxles = axle + 1;
+    }
+    if (numAxles > m_numWheelsPerAxle.getSize())
+        m_numWheelsPerAxle.setSize(numAxles);
+    for (int a = 0; a < m_numWheelsPerAxle.getSize(); ++a)
+        m_numWheelsPerAxle[a] = 0;
+    for (i = 0; i < m_numWheels; ++i)
+    {
+        int axle = m_wheelParams[i].m_axle;
+        ++m_numWheelsPerAxle[axle];
+    }
 
-//public: hkpVehicleFrictionDescription::Cinfo::Cinfo(void)
-//{
-//    mangled_ppc("??0Cinfo@hkpVehicleFrictionDescription@@QAA@XZ");
-//};
+    {
+        // Retail init calls hkMatrix3() and setIdentity() at +0x3cc and +0x3d4.
+        hkMatrix3 identity;
+        identity.setIdentity();
+        hkVector4 vertical, absForward, rightAxis;
+        vertical.setAbs4(m_chassisOrientation.getColumn(0));
+        absForward.setAbs4(m_chassisOrientation.getColumn(1));
+        rightAxis.setAbs4(m_chassisOrientation.getColumn(2));
+#line 113
+        HK_ASSERT2(0x5adbef9e, m_torqueYawFactor != 0.0f, "m_torqueYawFactor cannot be zero! Leave at default or change value.");
 
-//public: hkArray<struct hkpVehicleData::WheelComponentParams, struct hkContainerHeapAllocator>::hkArray<struct hkpVehicleData::WheelComponentParams, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??0?$hkArray@UWheelComponentParams@hkpVehicleData@@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
+        hkVector4 invInertia;
+        invInertia.setMul4(m_torqueYawFactor / m_chassisUnitInertiaYaw, vertical);
+        invInertia.addMul4(m_torqueRollFactor / m_chassisUnitInertiaRoll, absForward);
+        invInertia.addMul4(m_torquePitchFactor / m_chassisUnitInertiaPitch, rightAxis);
+        invInertia(3) = 1.0f;
+        m_chassisFrictionInertiaInvDiag.setMul4(1.0f / chassis->getMass(), invInertia);
+    }
 
-//public: hkArray<signed char, struct hkContainerHeapAllocator>::hkArray<signed char, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??0?$hkArray@CUhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: void hkArray<signed char, struct hkContainerHeapAllocator>::setSize(int)
-//{
-//    mangled_ppc("?setSize@?$hkArray@CUhkContainerHeapAllocator@@@@QAAXH@Z");
-//};
-
-//public: hkArrayBase<struct hkpVehicleData::WheelComponentParams>::hkArrayBase<struct hkpVehicleData::WheelComponentParams>(void)
-//{
-//    mangled_ppc("??0?$hkArrayBase@UWheelComponentParams@hkpVehicleData@@@@QAA@XZ");
-//};
-
-//public: int hkArrayBase<struct hkpVehicleData::WheelComponentParams>::getSize(void) const
-//{
-//    mangled_ppc("?getSize@?$hkArrayBase@UWheelComponentParams@hkpVehicleData@@@@QBAHXZ");
-//};
-
-//public: hkArrayBase<signed char>::hkArrayBase<signed char>(void)
-//{
-//    mangled_ppc("??0?$hkArrayBase@C@@QAA@XZ");
-//};
-
-//public: void hkArrayBase<signed char>::_setSize(class hkMemoryAllocator &, int)
-//{
-//    mangled_ppc("?_setSize@?$hkArrayBase@C@@QAAXAAVhkMemoryAllocator@@H@Z");
-//};
-
-//public: void hkArrayBase<signed char>::_reserve(class hkMemoryAllocator &, int)
-//{
-//    mangled_ppc("?_reserve@?$hkArrayBase@C@@QAAXAAVhkMemoryAllocator@@H@Z");
-//};
-
-//public: static void hkArrayUtil::construct<signed char>(signed char *, int, struct hkTraitBool<1>)
-//{
-//    mangled_ppc("??$construct@C@hkArrayUtil@@SAXPACHU?$hkTraitBool@$00@@@Z");
-//};
-
+    {
+        hkpVehicleFrictionDescription::Cinfo info;
+        info.m_chassisCenterOfMass = chassis->getCenterOfMassLocal();
+        {
+            hkRotation const & chassisBasis = chassis->getTransform().getRotation();
+            hkVector4 const & diag = m_chassisFrictionInertiaInvDiag;
+            hkMatrix3 scaled;
+            scaled.getColumn(0).setMul4(diag(0), chassisBasis.getColumn(0));
+            scaled.getColumn(1).setMul4(diag(1), chassisBasis.getColumn(1));
+            scaled.getColumn(2).setMul4(diag(2), chassisBasis.getColumn(2));
+            info.m_chassisInertiaInv.setMulInverse(scaled, chassisBasis);
+        }
+        info.m_chassisMassInv = chassis->getMassInv();
+        info.m_chassisUp.setAbs4(m_chassisOrientation.getColumn(0));
+        info.m_chassisForward.setAbs4(m_chassisOrientation.getColumn(1));
+        info.m_chassisRight.setAbs4(m_chassisOrientation.getColumn(2));
+        info.m_frictionEqualizer = m_frictionEqualizer;
+        for (int axle = 0; axle < 2; ++axle)
+            info.m_wheelAxleAngularInertia[axle] = 0.0f;
+        for (int wheel = 0; wheel < m_numWheels; ++wheel)
+        {
+            int axle = m_wheelParams[wheel].m_axle;
+            info.m_wheelRadius[axle] = m_wheelParams[wheel].m_radius;
+            info.m_wheelPosition[axle].setAddMul4(suspension[wheel].m_hardpointChassisSpace,
+                suspension[wheel].m_directionChassisSpace, suspension[wheel].m_length);
+            info.m_wheelAxleAngularInertia[axle] += m_wheelParams[wheel].m_radius * m_wheelParams[wheel].m_mass;
+        }
+        hkVehicleFrictionDescriptionInitValues(info, m_frictionDescription);
+    }
+}

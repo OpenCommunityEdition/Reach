@@ -14,6 +14,8 @@ class hkpConstraintCollisionFilter;
 class hkpConstraintInstance;
 class hkpWorldObject;
 class hkpShape;
+class hkpPhantom;
+class hkAabb;
 
 namespace hkWorldOperation
 {
@@ -26,6 +28,13 @@ namespace hkWorldOperation
     };
 
     enum Result { POSTPONED, DONE };
+
+    struct UpdatePhantomBP : public BaseOperation
+    {
+        UpdatePhantomBP();
+        hkpPhantom * m_phantom;
+        hkAabb const * m_aabb;
+    };
 
     struct SetWorldObjectShape : public BaseOperation
     {

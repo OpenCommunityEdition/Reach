@@ -1,5 +1,8 @@
 /* ---------- headers */
 
+#define HK_LIBRARY_BUILD
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
+
 #include "havok\hkpdynamics\hkpPhantom.h"
 
 /* ---------- constants */
@@ -11,6 +14,293 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+#include "havok/hkbase/hkArrayInline.h"
+#include "havok/hkbase/hkAabb.h"
+#include "havok/hkbase/hkStatisticsCollector.h"
+#include "havok/hkbase/hkVector4Util.h"
+#include "havok/hkpcollide/hkpBroadPhase.h"
+#include "havok/hkpcollide/hkpCollisionDispatcher.h"
+#include "havok/hkpcollide/hkpCollisionFilter.h"
+#include "havok/hkpcollide/hkpTypedBroadPhaseDispatcher.h"
+#include "havok/hkpdynamics/hkpEntityClass.h"
+#include "havok/hkpdynamics/hkpKdTreeWorldManager.h"
+#include "havok/hkpdynamics/hkpWorld.h"
+#include "havok/hkpdynamics/hkpWorldOperationQueue.h"
+
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ ".\\Phantom\\hkpPhantom.cpp"
+
+void hkpPhantom::removeNullOverlapListeners()
+{
+    for (int i = m_overlapListeners.getSize() - 1; i >= 0; --i)
+    {
+        if (!m_overlapListeners[i])
+        {
+            m_overlapListeners.removeAtAndCopy(i);
+        }
+    }
+}
+
+void hkpPhantom::removeNullPhantomListeners()
+{
+    for (int i = m_phantomListeners.getSize() - 1; i >= 0; --i)
+    {
+        if (!m_phantomListeners[i])
+        {
+            m_phantomListeners.removeAtAndCopy(i);
+        }
+    }
+}
+
+void hkpPhantom::firePhantomDeleted()
+{
+    hkMultiThreadCheck::accessCheckWithParent(m_world ? &m_world->getMultiThreadCheck() : HK_NULL,
+        hkMultiThreadCheck::HK_ACCESS_RO, getMultiThreadCheck(), hkMultiThreadCheck::HK_ACCESS_RO);
+    for (int i = m_phantomListeners.getSize() - 1; i >= 0; --i)
+    {
+        if (m_phantomListeners[i])
+        {
+            m_phantomListeners[i]->phantomDeletedCallback(this);
+        }
+    }
+}
+
+void hkpPhantom::firePhantomRemoved()
+{
+    hkMultiThreadCheck::accessCheckWithParent(m_world ? &m_world->getMultiThreadCheck() : HK_NULL,
+        hkMultiThreadCheck::HK_ACCESS_RO, getMultiThreadCheck(), hkMultiThreadCheck::HK_ACCESS_RO);
+    for (int i = m_phantomListeners.getSize() - 1; i >= 0; --i)
+    {
+        if (m_phantomListeners[i])
+        {
+            m_phantomListeners[i]->phantomRemovedCallback(this);
+        }
+    }
+    removeNullPhantomListeners();
+}
+
+void hkpPhantom::firePhantomAdded()
+{
+    hkMultiThreadCheck::accessCheckWithParent(m_world ? &m_world->getMultiThreadCheck() : HK_NULL,
+        hkMultiThreadCheck::HK_ACCESS_RO, getMultiThreadCheck(), hkMultiThreadCheck::HK_ACCESS_RO);
+    for (int i = m_phantomListeners.getSize() - 1; i >= 0; --i)
+    {
+        if (m_phantomListeners[i])
+        {
+            m_phantomListeners[i]->phantomAddedCallback(this);
+        }
+    }
+    removeNullPhantomListeners();
+}
+
+void hkpPhantom::firePhantomShapeSet()
+{
+    hkMultiThreadCheck::accessCheckWithParent(m_world ? &m_world->getMultiThreadCheck() : HK_NULL,
+        hkMultiThreadCheck::HK_ACCESS_RO, getMultiThreadCheck(), hkMultiThreadCheck::HK_ACCESS_RO);
+    for (int i = m_phantomListeners.getSize() - 1; i >= 0; --i)
+    {
+        if (m_phantomListeners[i])
+        {
+            m_phantomListeners[i]->phantomShapeSetCallback(this);
+        }
+    }
+    removeNullPhantomListeners();
+}
+
+void hkpBroadPhase::lock()
+{
+    if (m_criticalSection)
+    {
+        lockImplementation();
+    }
+    else
+    {
+        markForWrite();
+    }
+}
+
+void hkpBroadPhase::unlock()
+{
+    if (m_criticalSection)
+    {
+        unlockImplementation();
+    }
+    else
+    {
+        unmarkForWrite();
+    }
+}
+
+hkWorldOperation::UpdatePhantomBP::UpdatePhantomBP()
+    : BaseOperation(static_cast<Type>(17))
+{
+}
+
+void hkpPhantom::updateBroadPhase(hkAabb const & aabb)
+{
+    if (m_world)
+    {
+        if (m_world->areCriticalOperationsLockedForPhantoms())
+        {
+            hkWorldOperation::UpdatePhantomBP operation;
+            operation.m_phantom = this;
+            operation.m_aabb = &aabb;
+            m_world->queueOperation(operation);
+            return;
+        }
+        if (m_world)
+        {
+            m_world->m_multiThreadCheck.accessCheck(hkMultiThreadCheck::HK_ACCESS_RW);
+        }
+        m_world->lockCriticalOperations();
+        hkLocalArray<hkpBroadPhaseHandlePair> newPairs(m_world->m_broadPhaseUpdateSize);
+        hkLocalArray<hkpBroadPhaseHandlePair> deletedPairs(m_world->m_broadPhaseUpdateSize);
+        hkpBroadPhaseHandle * handle = m_collidable.getBroadPhaseHandle();
+        m_world->getBroadPhase()->lock();
+        m_world->getBroadPhase()->updateAabbs(&handle, &aabb, 1, newPairs, deletedPairs);
+        if (newPairs.getSize() || deletedPairs.getSize())
+        {
+            hkpTypedBroadPhaseDispatcher::removeDuplicates(newPairs, deletedPairs);
+            m_world->m_broadPhaseDispatcher->removePairs(reinterpret_cast<hkpTypedBroadPhaseHandlePair *>(deletedPairs.begin()), deletedPairs.getSize());
+            m_world->m_broadPhaseDispatcher->addPairs(reinterpret_cast<hkpTypedBroadPhaseHandlePair *>(newPairs.begin()), newPairs.getSize(), m_world->getCollisionFilter());
+            removeNullOverlapListeners();
+        }
+        m_world->getBroadPhase()->unlock();
+        setBoundingVolumeData(aabb);
+        if (m_world->m_kdTreeManager)
+        {
+            m_world->m_kdTreeManager->setUpToDate(false);
+        }
+        m_world->unlockAndAttemptToExecutePendingOperations();
+    }
+}
+
+void hkpPhantom::setBoundingVolumeData(hkAabb const & aabb)
+{
+#line 173
+    HK_ASSERT2(0x7f7a2b8a, (((hkUlong)&getCollidableRw()->m_boundingVolumeData) & 0xF) == 0, "Unaligned bounding volume data!");
+    hkAabbUint32 * aabbOut = reinterpret_cast<hkAabbUint32 *>(&getCollidableRw()->m_boundingVolumeData);
+    hkpCollisionInput const * input = m_world->getCollisionInput();
+    hkVector4Util::convertAabbToUint32(aabb, input->m_aabb32Info.m_bitOffsetLow,
+        input->m_aabb32Info.m_bitOffsetHigh, input->m_aabb32Info.m_bitScale, *aabbOut);
+    hkVector4Util::compressExpandedAabbUint32(*aabbOut, *aabbOut);
+}
+
+void hkpPhantom::addPhantomListener(hkpPhantomListener * el)
+{
+    hkMultiThreadCheck::accessCheckWithParent(m_world ? &m_world->getMultiThreadCheck() : HK_NULL,
+        hkMultiThreadCheck::HK_ACCESS_IGNORE, getMultiThreadCheck(), hkMultiThreadCheck::HK_ACCESS_RW);
+#line 185
+    HK_ASSERT2(0x782c270a, m_phantomListeners.indexOf( el ) < 0, "You cannot add a listener twice to a phantom");
+    m_phantomListeners.pushBack(el);
+}
+
+void hkpPhantom::removePhantomListener(hkpPhantomListener * el)
+{
+    hkMultiThreadCheck::accessCheckWithParent(m_world ? &m_world->getMultiThreadCheck() : HK_NULL,
+        hkMultiThreadCheck::HK_ACCESS_IGNORE, getMultiThreadCheck(), hkMultiThreadCheck::HK_ACCESS_RW);
+    int i = m_phantomListeners.indexOf(el);
+#line 193
+    HK_ASSERT2(0x5b2f9aa5, i>=0, "Tried to remove a listener which was never added");
+    m_phantomListeners.removeAtAndCopy(i);
+}
+
+void hkpPhantom::addPhantomOverlapListener(hkpPhantomOverlapListener * el)
+{
+    hkMultiThreadCheck::accessCheckWithParent(m_world ? &m_world->getMultiThreadCheck() : HK_NULL,
+        hkMultiThreadCheck::HK_ACCESS_IGNORE, getMultiThreadCheck(), hkMultiThreadCheck::HK_ACCESS_RW);
+#line 201
+    HK_ASSERT2(0x5d027d23, m_overlapListeners.indexOf( el ) < 0, "You cannot add a listener twice to a phantom");
+    m_overlapListeners.pushBack(el);
+}
+
+void hkpPhantom::removePhantomOverlapListener(hkpPhantomOverlapListener * el)
+{
+    hkMultiThreadCheck::accessCheckWithParent(m_world ? &m_world->getMultiThreadCheck() : HK_NULL,
+        hkMultiThreadCheck::HK_ACCESS_IGNORE, getMultiThreadCheck(), hkMultiThreadCheck::HK_ACCESS_RW);
+    int i = m_overlapListeners.indexOf(el);
+#line 209
+    HK_ASSERT2(0x5478016a, i>=0, "Tried to remove a listener which was never added");
+    m_overlapListeners.removeAtAndCopy(i);
+}
+
+hkpPhantom::~hkpPhantom()
+{
+    hkMultiThreadCheck::accessCheckWithParent(m_world ? &m_world->getMultiThreadCheck() : HK_NULL,
+        hkMultiThreadCheck::HK_ACCESS_IGNORE, getMultiThreadCheck(), hkMultiThreadCheck::HK_ACCESS_RW);
+    firePhantomDeleted();
+}
+
+void hkpPhantom::calcContentStatistics(hkStatisticsCollector * collector, hkClass const *) const
+{
+    hkMultiThreadCheck::accessCheckWithParent(m_world ? &m_world->getMultiThreadCheck() : HK_NULL,
+        hkMultiThreadCheck::HK_ACCESS_IGNORE, getMultiThreadCheck(), hkMultiThreadCheck::HK_ACCESS_RO);
+    hkpWorldObject::calcContentStatistics(collector, &hkpWorldObjectClass);
+    collector->addArray("OvrlapLisPtr", m_overlapListeners);
+    collector->addArray("PhantmLisPtr", m_phantomListeners);
+}
+
+void hkpPhantom::deallocateInternalArrays()
+{
+    hkMultiThreadCheck::accessCheckWithParent(m_world ? &m_world->getMultiThreadCheck() : HK_NULL,
+        hkMultiThreadCheck::HK_ACCESS_IGNORE, getMultiThreadCheck(), hkMultiThreadCheck::HK_ACCESS_RW);
+    if (m_overlapListeners.getSize() == 0)
+    {
+        m_overlapListeners.clearAndDeallocate();
+    }
+    else
+    {
+#line 242
+        HK_WARN(0x234f224e, "Phantom at address " << this << " has non-zero m_overlapListeners array.\nPlease call in-place destructor to deallocate.\n");
+    }
+    if (m_phantomListeners.getSize() == 0)
+    {
+        m_phantomListeners.clearAndDeallocate();
+    }
+    else
+    {
+#line 252
+        HK_WARN(0x234f224f, "Phantom at address " << this << " has non-zero m_phantomListeners array.\nPlease call in-place destructor to deallocate.\n");
+    }
+}
+
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Common/Base/Math/Vector/hkVector4Util.inl"
+
+void hkVector4Util::compressExpandedAabbUint32(hkAabbUint32 const & expanded, hkAabbUint32 & result)
+{
+    int dxMin, dxMax;
+    {
+        dxMin = result.m_min[0] - expanded.m_min[0];
+        int dyMin = result.m_min[1] - expanded.m_min[1];
+        int dzMin = result.m_min[2] - expanded.m_min[2];
+        dxMax = expanded.m_max[0] - result.m_max[0];
+        int dyMax = expanded.m_max[1] - result.m_max[1];
+        int dzMax = expanded.m_max[2] - result.m_max[2];
+        int m = (dxMin | dyMin) | (dzMin | dxMax) | (dyMax | dzMax);
+#line 461
+        HK_ASSERT2(0xf0ed3454, m >= 0, "Your expanded Aabb is smaller than the unexpanded AABB");
+        int shift = 0;
+        while (m >= 2048)
+        {
+            shift += 4;
+            m = static_cast<unsigned int>(m) >> 4;
+        }
+        while (m >= 256)
+        {
+            ++shift;
+            m = static_cast<unsigned int>(m) >> 1;
+        }
+        result.m_expansionShift = static_cast<hkUint8>(shift);
+        result.m_expansionMin[0] = static_cast<hkUint8>(dxMin >> shift);
+        result.m_expansionMin[1] = static_cast<hkUint8>(dyMin >> shift);
+        result.m_expansionMin[2] = static_cast<hkUint8>(dzMin >> shift);
+        result.m_expansionMax[0] = static_cast<hkUint8>(dxMax >> shift);
+        result.m_expansionMax[1] = static_cast<hkUint8>(dyMax >> shift);
+        result.m_expansionMax[2] = static_cast<hkUint8>(dzMax >> shift);
+    }
+}
 
 /* ---------- private code */
 

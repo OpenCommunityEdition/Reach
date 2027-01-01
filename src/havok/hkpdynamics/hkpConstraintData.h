@@ -21,6 +21,7 @@ class hkpSolverResults;
 class hkpConstraintData : public hkReferencedObject
 {
 public:
+    static void * operator new(unsigned int size);
     explicit hkpConstraintData(hkFinishLoadedObjectFlag flag);
     virtual ~hkpConstraintData();
 

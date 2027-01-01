@@ -10,6 +10,8 @@
 #include "havok/hkbase/hkMemoryRouter.h"
 #include "havok/hkbase/hkArrayInline.h"
 
+#include "havok/hkbase/hkVector4.h"
+
 class hkpVehicleData;
 class hkpVehicleInstance;
 class hkVector4;
@@ -36,8 +38,8 @@ struct hkpTyremarkPoint
 
     float getTyremarkStrength() const;
 
-    __declspec(align(16)) float m_pointLeft[4];
-    __declspec(align(16)) float m_pointRight[4];
+    hkVector4 m_pointLeft;
+    hkVector4 m_pointRight;
 };
 
 class hkpTyremarksWheel : public hkReferencedObject

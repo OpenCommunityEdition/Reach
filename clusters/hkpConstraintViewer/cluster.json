@@ -1,0 +1,310 @@
+{
+  "cluster": "hkpConstraintViewer",
+  "description": "havok/hkputilities/hkpConstraintViewer.cpp (40 functions, 4940 bytes of .text)",
+  "tus": [
+    "src/havok/hkputilities/hkpConstraintViewer.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkSmallArray.h",
+    "src/havok/hkpdynamics/hkpBreakableConstraintData.h",
+    "src/havok/hkpdynamics/hkpConstraintData.h",
+    "src/havok/hkpdynamics/hkpConstraintInstance.h",
+    "src/havok/hkpdynamics/hkpEntity.h",
+    "src/havok/hkputilities/hkpBallSocketDrawer.h",
+    "src/havok/hkputilities/hkpConstraintViewer.h",
+    "src/havok/hkputilities/hkpHingeDrawer.h",
+    "src/havok/hkputilities/hkpLimitedHingeDrawer.h",
+    "src/havok/hkputilities/hkpPointToPathDrawer.h",
+    "src/havok/hkputilities/hkpPointToPlaneDrawer.h",
+    "src/havok/hkputilities/hkpPrismaticDrawer.h",
+    "src/havok/hkputilities/hkpPulleyDrawer.h",
+    "src/havok/hkputilities/hkpRagdollDrawer.h",
+    "src/havok/hkputilities/hkpRagdollLimitsDrawer.h",
+    "src/havok/hkputilities/hkpWheelDrawer.h",
+    "src/havok/hkvisualize/hkDisplayCone.h",
+    "src/havok/hkvisualize/hkDisplayPlane.h",
+    "src/havok/hkvisualize/hkDisplaySemiCircle.h"
+  ],
+  "functions": [
+    {
+      "name": "?registerViewer@hkpConstraintViewer@@SAXXZ",
+      "symbol": "?registerViewer@hkpConstraintViewer@@SAXXZ",
+      "rva": "0x83f4d890",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkputilities/hkpConstraintViewer.cpp"
+    },
+    {
+      "name": "?create@hkpConstraintViewer@@SAPAVhkProcess@@ABV?$hkArray@PAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "?create@hkpConstraintViewer@@SAPAVhkProcess@@ABV?$hkArray@PAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x83f4d8e8",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkputilities/hkpConstraintViewer.cpp"
+    },
+    {
+      "name": "??0hkpConstraintViewer@@IAA@ABV?$hkArray@PAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "??0hkpConstraintViewer@@IAA@ABV?$hkArray@PAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x83f4d968",
+      "size_bytes": 292,
+      "tu_file": "src/havok/hkputilities/hkpConstraintViewer.cpp"
+    },
+    {
+      "name": "??1hkpConstraintViewer@@MAA@XZ",
+      "symbol": "??1hkpConstraintViewer@@MAA@XZ",
+      "rva": "0x83f4da90",
+      "size_bytes": 280,
+      "tu_file": "src/havok/hkputilities/hkpConstraintViewer.cpp"
+    },
+    {
+      "name": "?worldAddedCallback@hkpConstraintViewer@@MAAXPAVhkpWorld@@@Z",
+      "symbol": "?worldAddedCallback@hkpConstraintViewer@@MAAXPAVhkpWorld@@@Z",
+      "rva": "0x83f4dba8",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkputilities/hkpConstraintViewer.cpp"
+    },
+    {
+      "name": "?worldRemovedCallback@hkpConstraintViewer@@MAAXPAVhkpWorld@@@Z",
+      "symbol": "?worldRemovedCallback@hkpConstraintViewer@@MAAXPAVhkpWorld@@@Z",
+      "rva": "0x83f4dc10",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkputilities/hkpConstraintViewer.cpp"
+    },
+    {
+      "name": "?postSimulationCallback@hkpConstraintViewer@@MAAXPAVhkpWorld@@@Z",
+      "symbol": "?postSimulationCallback@hkpConstraintViewer@@MAAXPAVhkpWorld@@@Z",
+      "rva": "0x83f4dc78",
+      "size_bytes": 772,
+      "tu_file": "src/havok/hkputilities/hkpConstraintViewer.cpp"
+    },
+    {
+      "name": "?draw@hkpConstraintViewer@@IAAXPAVhkpConstraintInstance@@PBVhkpEntity@@PAVhkDebugDisplayHandler@@@Z",
+      "symbol": "?draw@hkpConstraintViewer@@IAAXPAVhkpConstraintInstance@@PBVhkpEntity@@PAVhkDebugDisplayHandler@@@Z",
+      "rva": "0x83f4df80",
+      "size_bytes": 1568,
+      "tu_file": "src/havok/hkputilities/hkpConstraintViewer.cpp"
+    },
+    {
+      "name": "?getName@hkpConstraintViewer@@SAPBDXZ",
+      "symbol": "?getName@hkpConstraintViewer@@SAPBDXZ",
+      "rva": "0x83f4e5a0",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkputilities/hkpConstraintViewer.cpp"
+    },
+    {
+      "name": "??2hkpConstraintViewer@@SAPAXI@Z",
+      "symbol": "??2hkpConstraintViewer@@SAPAXI@Z",
+      "rva": "0x83f4e5b0",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkputilities/hkpConstraintViewer.cpp"
+    },
+    {
+      "name": "?getProcessTag@hkpConstraintViewer@@UAAHXZ",
+      "symbol": "?getProcessTag@hkpConstraintViewer@@UAAHXZ",
+      "rva": "0x83f4e618",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpConstraintViewer.cpp"
+    },
+    {
+      "name": "merged_83F4E628",
+      "symbol": "merged_83F4E628",
+      "rva": "0x83f4e628",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpConstraintViewer.cpp"
+    },
+    {
+      "name": "??3hkpConstraintViewer@@SAXPAX@Z",
+      "symbol": "??3hkpConstraintViewer@@SAXPAX@Z",
+      "rva": "0x83f4e670",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkputilities/hkpConstraintViewer.cpp"
+    },
+    {
+      "name": "?getConstraintMasters@hkpEntity@@QBAABV?$hkSmallArray@UhkConstraintInternal@@@@XZ",
+      "symbol": "?getConstraintMasters@hkpEntity@@QBAABV?$hkSmallArray@UhkConstraintInternal@@@@XZ",
+      "rva": "0x83f4e6c8",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkputilities/hkpConstraintViewer.cpp"
+    },
+    {
+      "name": "?getWrappedConstraintData@hkpBreakableConstraintData@@QAAPAVhkpConstraintData@@XZ",
+      "symbol": "?getWrappedConstraintData@hkpBreakableConstraintData@@QAAPAVhkpConstraintData@@XZ",
+      "rva": "0x83f4e6f0",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpConstraintViewer.cpp"
+    },
+    {
+      "name": "??0hkpBallSocketDrawer@@QAA@XZ",
+      "symbol": "??0hkpBallSocketDrawer@@QAA@XZ",
+      "rva": "0x83f4e700",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkputilities/hkpConstraintViewer.cpp"
+    },
+    {
+      "name": "??0hkpHingeDrawer@@QAA@XZ",
+      "symbol": "??0hkpHingeDrawer@@QAA@XZ",
+      "rva": "0x83f4e730",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkputilities/hkpConstraintViewer.cpp"
+    },
+    {
+      "name": "??0hkpLimitedHingeDrawer@@QAA@XZ",
+      "symbol": "??0hkpLimitedHingeDrawer@@QAA@XZ",
+      "rva": "0x83f4e760",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkputilities/hkpConstraintViewer.cpp"
+    },
+    {
+      "name": "??1hkpLimitedHingeDrawer@@QAA@XZ",
+      "symbol": "??1hkpLimitedHingeDrawer@@QAA@XZ",
+      "rva": "0x83f4e798",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkputilities/hkpConstraintViewer.cpp"
+    },
+    {
+      "name": "??0hkpPrismaticDrawer@@QAA@XZ",
+      "symbol": "??0hkpPrismaticDrawer@@QAA@XZ",
+      "rva": "0x83f4e7c8",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkputilities/hkpConstraintViewer.cpp"
+    },
+    {
+      "name": "??0hkpStiffSpringDrawer@@QAA@XZ",
+      "symbol": "??0hkpStiffSpringDrawer@@QAA@XZ",
+      "rva": "0x83f4e7f8",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkputilities/hkpConstraintViewer.cpp"
+    },
+    {
+      "name": "??0hkpWheelDrawer@@QAA@XZ",
+      "symbol": "??0hkpWheelDrawer@@QAA@XZ",
+      "rva": "0x83f4e828",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkputilities/hkpConstraintViewer.cpp"
+    },
+    {
+      "name": "??0hkpPointToPathDrawer@@QAA@XZ",
+      "symbol": "??0hkpPointToPathDrawer@@QAA@XZ",
+      "rva": "0x83f4e858",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkputilities/hkpConstraintViewer.cpp"
+    },
+    {
+      "name": "??0hkpPointToPlaneDrawer@@QAA@XZ",
+      "symbol": "??0hkpPointToPlaneDrawer@@QAA@XZ",
+      "rva": "0x83f4e888",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkputilities/hkpConstraintViewer.cpp"
+    },
+    {
+      "name": "??0hkpRagdollDrawer@@QAA@XZ",
+      "symbol": "??0hkpRagdollDrawer@@QAA@XZ",
+      "rva": "0x83f4e8b8",
+      "size_bytes": 92,
+      "tu_file": "src/havok/hkputilities/hkpConstraintViewer.cpp"
+    },
+    {
+      "name": "??1hkpRagdollDrawer@@QAA@XZ",
+      "symbol": "??1hkpRagdollDrawer@@QAA@XZ",
+      "rva": "0x83f4e918",
+      "size_bytes": 80,
+      "tu_file": "src/havok/hkputilities/hkpConstraintViewer.cpp"
+    },
+    {
+      "name": "??0hkpPulleyDrawer@@QAA@XZ",
+      "symbol": "??0hkpPulleyDrawer@@QAA@XZ",
+      "rva": "0x83f4e968",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkputilities/hkpConstraintViewer.cpp"
+    },
+    {
+      "name": "??0hkpConstraintChainDrawer@@QAA@XZ",
+      "symbol": "??0hkpConstraintChainDrawer@@QAA@XZ",
+      "rva": "0x83f4e998",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkputilities/hkpConstraintViewer.cpp"
+    },
+    {
+      "name": "??0hkpHingeLimitsDrawer@@QAA@XZ",
+      "symbol": "??0hkpHingeLimitsDrawer@@QAA@XZ",
+      "rva": "0x83f4e9c8",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkputilities/hkpConstraintViewer.cpp"
+    },
+    {
+      "name": "??1hkpHingeLimitsDrawer@@QAA@XZ",
+      "symbol": "??1hkpHingeLimitsDrawer@@QAA@XZ",
+      "rva": "0x83f4ea00",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkputilities/hkpConstraintViewer.cpp"
+    },
+    {
+      "name": "??0hkpRagdollLimitsDrawer@@QAA@XZ",
+      "symbol": "??0hkpRagdollLimitsDrawer@@QAA@XZ",
+      "rva": "0x83f4ea30",
+      "size_bytes": 92,
+      "tu_file": "src/havok/hkputilities/hkpConstraintViewer.cpp"
+    },
+    {
+      "name": "??1hkpRagdollLimitsDrawer@@QAA@XZ",
+      "symbol": "??1hkpRagdollLimitsDrawer@@QAA@XZ",
+      "rva": "0x83f4ea90",
+      "size_bytes": 80,
+      "tu_file": "src/havok/hkputilities/hkpConstraintViewer.cpp"
+    },
+    {
+      "name": "??1hkDisplaySemiCircle@@UAA@XZ",
+      "symbol": "??1hkDisplaySemiCircle@@UAA@XZ",
+      "rva": "0x83f4eae0",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkputilities/hkpConstraintViewer.cpp"
+    },
+    {
+      "name": "??1hkDisplayCone@@UAA@XZ",
+      "symbol": "??1hkDisplayCone@@UAA@XZ",
+      "rva": "0x83f4eb08",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkputilities/hkpConstraintViewer.cpp"
+    },
+    {
+      "name": "??1hkDisplayPlane@@UAA@XZ",
+      "symbol": "??1hkDisplayPlane@@UAA@XZ",
+      "rva": "0x83f4eb30",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkputilities/hkpConstraintViewer.cpp"
+    },
+    {
+      "name": "?getSize@?$hkSmallArray@UhkConstraintInternal@@@@QBAHXZ",
+      "symbol": "?getSize@?$hkSmallArray@UhkConstraintInternal@@@@QBAHXZ",
+      "rva": "0x83f4eb58",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpConstraintViewer.cpp"
+    },
+    {
+      "name": "??A?$hkSmallArray@UhkConstraintInternal@@@@QBAABUhkConstraintInternal@@H@Z",
+      "symbol": "??A?$hkSmallArray@UhkConstraintInternal@@@@QBAABUhkConstraintInternal@@H@Z",
+      "rva": "0x83f4eb68",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkputilities/hkpConstraintViewer.cpp"
+    },
+    {
+      "name": "??_EhkpConstraintViewer@@OCA@AAPAXI@Z",
+      "symbol": "??_EhkpConstraintViewer@@OCA@AAPAXI@Z",
+      "rva": "0x83f4ec10",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkputilities/hkpConstraintViewer.cpp"
+    },
+    {
+      "name": "??_EhkpConstraintViewer@@O7AAPAXI@Z",
+      "symbol": "??_EhkpConstraintViewer@@O7AAPAXI@Z",
+      "rva": "0x83f4ec18",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkputilities/hkpConstraintViewer.cpp"
+    },
+    {
+      "name": "??_EhkpConstraintViewer@@OCI@AAPAXI@Z",
+      "symbol": "??_EhkpConstraintViewer@@OCI@AAPAXI@Z",
+      "rva": "0x83f4ec20",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkputilities/hkpConstraintViewer.cpp"
+    }
+  ]
+}

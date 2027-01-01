@@ -21,6 +21,7 @@ public:
     int anyIsSet(Mask mask) const;
     int allAreSet(Mask mask) const;
     void setAnd(hkVector4Comparison const & a, hkVector4Comparison const & b);
+    int getMask() const;
 
 private:
     __vector4 m_mask;

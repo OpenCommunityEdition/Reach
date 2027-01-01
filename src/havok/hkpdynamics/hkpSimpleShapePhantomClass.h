@@ -20,8 +20,16 @@ public:
         hkpCollidable * m_collidable;
     };
 
+    class OrderByUid
+    {
+    public:
+        hkBool operator()(CollisionDetail const & a, CollisionDetail const & b);
+    };
+
     static hkClass const & staticClass();
     static hkInternalClassMember const Members[];
+
+    hkpSimpleShapePhantom(hkpShape const * shape, hkTransform const & transform, unsigned int collisionFilterInfo);
 
     explicit hkpSimpleShapePhantom(hkFinishLoadedObjectFlag flag)
         : hkpShapePhantom(flag)

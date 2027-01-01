@@ -21,6 +21,7 @@ class hkpEntity;
 class hkpWorld;
 
 #include "havok/hkpdynamics/hkpConstraintConstructionKit.h"
+#include "havok/hkpcollide/hkpAgentNnMachine.h"
 
 class hkpConstraintOwner : public hkReferencedObject
 {
@@ -46,6 +47,9 @@ class hkpSimulationIsland
 public:
     hkArray<hkpEntity *> const & getEntities() const;
 
+    hkBool isFixed() const;
+    void markForWrite();
+    void unmarkForWrite();
     hkMultiThreadCheck & getMultiThreadCheck() const;
     hkpWorld * getWorld();
 
@@ -68,6 +72,7 @@ public:
     hkArray<hkpAction *> m_actions;
     float m_timeOfDeactivation;
     hkInplaceArray<hkpEntity *, 1> m_entities;
+    hkpAgentNnTrack m_agentNnTrack;
 };
 
 /* ---------- prototypes */

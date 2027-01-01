@@ -1,0 +1,45 @@
+{
+  "cluster": "hkpCpuSplitSimulationIslandJob",
+  "description": "havok/hkpdynamics/hkpCpuSplitSimulationIslandJob.cpp (4 functions, 884 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpCpuSplitSimulationIslandJob.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkArrayUtil.h",
+    "src/havok/hkpdynamics/hkpConstraintSolverSetup.h",
+    "src/havok/hkpdynamics/hkpCpuSplitSimulationIslandJob.h",
+    "src/havok/hkpdynamics/hkpDynamicsJobs.h",
+    "src/havok/hkpdynamics/hkpSimulationIsland.h",
+    "src/havok/hkpdynamics/hkpWorldOperationUtil.h"
+  ],
+  "functions": [
+    {
+      "name": "?hkCpuSplitSimulationIslandJobImpl@@YAXPAVhkpSimulationIsland@@AAV?$hkArray@PAVhkpSimulationIsland@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "?hkCpuSplitSimulationIslandJobImpl@@YAXPAVhkpSimulationIsland@@AAV?$hkArray@PAVhkpSimulationIsland@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x846b9dc0",
+      "size_bytes": 424,
+      "tu_file": "src/havok/hkpdynamics/hkpCpuSplitSimulationIslandJob.cpp"
+    },
+    {
+      "name": "?hkCpuSplitSimulationIslandJob@@YA?AW4JobStatus@hkJobQueue@@AAUhkpMtThreadStructure@@AAV2@AAUJobQueueEntry@2@@Z",
+      "symbol": "?hkCpuSplitSimulationIslandJob@@YA?AW4JobStatus@hkJobQueue@@AAUhkpMtThreadStructure@@AAV2@AAUJobQueueEntry@2@@Z",
+      "rva": "0x846b9f68",
+      "size_bytes": 268,
+      "tu_file": "src/havok/hkpdynamics/hkpCpuSplitSimulationIslandJob.cpp"
+    },
+    {
+      "name": "??2?$hkArrayBase@PAVhkpEntity@@@@SAPAXIPAX@Z",
+      "symbol": "??2?$hkArrayBase@PAVhkpEntity@@@@SAPAXIPAX@Z",
+      "rva": "0x846ba078",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpdynamics/hkpCpuSplitSimulationIslandJob.cpp"
+    },
+    {
+      "name": "?isEmpty@?$hkArrayBase@PAVhkpSimulationIsland@@@@QBA?AVhkBool@@XZ",
+      "symbol": "?isEmpty@?$hkArrayBase@PAVhkpSimulationIsland@@@@QBA?AVhkBool@@XZ",
+      "rva": "0x846ba0f8",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkpdynamics/hkpCpuSplitSimulationIslandJob.cpp"
+    }
+  ]
+}

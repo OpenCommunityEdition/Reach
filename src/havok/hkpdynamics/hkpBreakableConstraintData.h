@@ -25,6 +25,7 @@ public:
 
     explicit hkpBreakableConstraintData(hkpConstraintData * child);
     hkpConstraintData const * getWrappedConstraintData() const;
+    hkpConstraintData * getWrappedConstraintData() { return m_constraintData; }
 
     void setBroken(hkpConstraintInstance * instance, hkBool broken, float impulse);
     void buildNopJacobian(hkpConstraintQueryIn const & input, hkpConstraintQueryOut & output);

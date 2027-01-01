@@ -1,0 +1,191 @@
+{
+  "cluster": "hkpGskManifoldUtil",
+  "description": "havok/hkpinternal/hkpGskManifoldUtil.cpp (25 functions, 11220 bytes of .text)",
+  "tus": [
+    "src/havok/hkpinternal/hkpGskManifoldUtil.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkAlgorithm.h",
+    "src/havok/hkbase/hkMathTypes.h",
+    "src/havok/hkbase/hkVector4Comparison.h",
+    "src/havok/hkbase/hkVector4Util.h",
+    "src/havok/hkpinternal/hkpGskManifoldUtil.h"
+  ],
+  "functions": [
+    {
+      "name": "hkGskManifold_removePoint",
+      "symbol": "hkGskManifold_removePoint",
+      "rva": "0x847f1d58",
+      "size_bytes": 148,
+      "tu_file": "src/havok/hkpinternal/hkpGskManifoldUtil.cpp"
+    },
+    {
+      "name": "?hkGskManifold_verify@@YAXABUhkpGskManifold@@@Z",
+      "symbol": "?hkGskManifold_verify@@YAXABUhkpGskManifold@@@Z",
+      "rva": "0x847f1df0",
+      "size_bytes": 716,
+      "tu_file": "src/havok/hkpinternal/hkpGskManifoldUtil.cpp"
+    },
+    {
+      "name": "?hkGskManifold_garbageCollect@@YAXAAUhkpGskManifold@@@Z",
+      "symbol": "?hkGskManifold_garbageCollect@@YAXAAUhkpGskManifold@@@Z",
+      "rva": "0x847f20c0",
+      "size_bytes": 784,
+      "tu_file": "src/havok/hkpinternal/hkpGskManifoldUtil.cpp"
+    },
+    {
+      "name": "hkGskManifold_verifyAndGetPoints",
+      "symbol": "hkGskManifold_verifyAndGetPoints",
+      "rva": "0x847f23d0",
+      "size_bytes": 640,
+      "tu_file": "src/havok/hkpinternal/hkpGskManifoldUtil.cpp"
+    },
+    {
+      "name": "?hkGskManifold_convertFeature@@YAHABUhkpGskManifoldWork@@ABUContactPoint@hkpGskManifold@@AAUhkGskManifoldConvertOut@@@Z",
+      "symbol": "?hkGskManifold_convertFeature@@YAHABUhkpGskManifoldWork@@ABUContactPoint@hkpGskManifold@@AAUhkGskManifoldConvertOut@@@Z",
+      "rva": "0x847f2650",
+      "size_bytes": 296,
+      "tu_file": "src/havok/hkpinternal/hkpGskManifoldUtil.cpp"
+    },
+    {
+      "name": "?hkGskManifold_convertPointPoint@@YAHABUhkpGskManifoldWork@@ABUContactPoint@hkpGskManifold@@AAUhkGskManifoldConvertOut@@@Z",
+      "symbol": "?hkGskManifold_convertPointPoint@@YAHABUhkpGskManifoldWork@@ABUContactPoint@hkpGskManifold@@AAUhkGskManifoldConvertOut@@@Z",
+      "rva": "0x847f2778",
+      "size_bytes": 200,
+      "tu_file": "src/havok/hkpinternal/hkpGskManifoldUtil.cpp"
+    },
+    {
+      "name": "?hkGskManifold_convertPointEdge@@YAHABUhkpGskManifoldWork@@ABUContactPoint@hkpGskManifold@@AAUhkGskManifoldConvertOut@@@Z",
+      "symbol": "?hkGskManifold_convertPointEdge@@YAHABUhkpGskManifoldWork@@ABUContactPoint@hkpGskManifold@@AAUhkGskManifoldConvertOut@@@Z",
+      "rva": "0x847f2840",
+      "size_bytes": 576,
+      "tu_file": "src/havok/hkpinternal/hkpGskManifoldUtil.cpp"
+    },
+    {
+      "name": "?hkGskManifold_convertEdgePoint@@YAHABUhkpGskManifoldWork@@ABUContactPoint@hkpGskManifold@@AAUhkGskManifoldConvertOut@@@Z",
+      "symbol": "?hkGskManifold_convertEdgePoint@@YAHABUhkpGskManifoldWork@@ABUContactPoint@hkpGskManifold@@AAUhkGskManifoldConvertOut@@@Z",
+      "rva": "0x847f2a80",
+      "size_bytes": 564,
+      "tu_file": "src/havok/hkpinternal/hkpGskManifoldUtil.cpp"
+    },
+    {
+      "name": "?hkGskManifold_convertPointFace@@YAHABUhkpGskManifoldWork@@ABUContactPoint@hkpGskManifold@@AAUhkGskManifoldConvertOut@@@Z",
+      "symbol": "?hkGskManifold_convertPointFace@@YAHABUhkpGskManifoldWork@@ABUContactPoint@hkpGskManifold@@AAUhkGskManifoldConvertOut@@@Z",
+      "rva": "0x847f2cb8",
+      "size_bytes": 432,
+      "tu_file": "src/havok/hkpinternal/hkpGskManifoldUtil.cpp"
+    },
+    {
+      "name": "?hkGskManifold_convertFacePoint@@YAHABUhkpGskManifoldWork@@ABUContactPoint@hkpGskManifold@@AAUhkGskManifoldConvertOut@@@Z",
+      "symbol": "?hkGskManifold_convertFacePoint@@YAHABUhkpGskManifoldWork@@ABUContactPoint@hkpGskManifold@@AAUhkGskManifoldConvertOut@@@Z",
+      "rva": "0x847f2e68",
+      "size_bytes": 472,
+      "tu_file": "src/havok/hkpinternal/hkpGskManifoldUtil.cpp"
+    },
+    {
+      "name": "?hkGskManifold_convertEdgeEdge@@YAHABUhkpGskManifoldWork@@ABUContactPoint@hkpGskManifold@@AAUhkGskManifoldConvertOut@@@Z",
+      "symbol": "?hkGskManifold_convertEdgeEdge@@YAHABUhkpGskManifoldWork@@ABUContactPoint@hkpGskManifold@@AAUhkGskManifoldConvertOut@@@Z",
+      "rva": "0x847f3040",
+      "size_bytes": 552,
+      "tu_file": "src/havok/hkpinternal/hkpGskManifoldUtil.cpp"
+    },
+    {
+      "name": "hkGskManifold_doesPointExistAndResort",
+      "symbol": "hkGskManifold_doesPointExistAndResort",
+      "rva": "0x847f3268",
+      "size_bytes": 776,
+      "tu_file": "src/havok/hkpinternal/hkpGskManifoldUtil.cpp"
+    },
+    {
+      "name": "hkGskManifold_addPoint",
+      "symbol": "hkGskManifold_addPoint",
+      "rva": "0x847f3570",
+      "size_bytes": 1996,
+      "tu_file": "src/havok/hkpinternal/hkpGskManifoldUtil.cpp"
+    },
+    {
+      "name": "?hkGskManifold_findRedundant5thPoint@@YAHPAUhkpProcessCdPoint@@@Z",
+      "symbol": "?hkGskManifold_findRedundant5thPoint@@YAHPAUhkpProcessCdPoint@@@Z",
+      "rva": "0x847f3d40",
+      "size_bytes": 1752,
+      "tu_file": "src/havok/hkpinternal/hkpGskManifoldUtil.cpp"
+    },
+    {
+      "name": "hkGskManifold_cleanup",
+      "symbol": "hkGskManifold_cleanup",
+      "rva": "0x847f4418",
+      "size_bytes": 192,
+      "tu_file": "src/havok/hkpinternal/hkpGskManifoldUtil.cpp"
+    },
+    {
+      "name": "?hkGskManifold_downshiftVertices@@YAXAAUhkpGskManifold@@HH@Z",
+      "symbol": "?hkGskManifold_downshiftVertices@@YAXAAUhkpGskManifold@@HH@Z",
+      "rva": "0x847f44d8",
+      "size_bytes": 176,
+      "tu_file": "src/havok/hkpinternal/hkpGskManifoldUtil.cpp"
+    },
+    {
+      "name": "?getVertexA@hkpGskManifoldWork@@QBAABVhkVector4@@I@Z",
+      "symbol": "?getVertexA@hkpGskManifoldWork@@QBAABVhkVector4@@I@Z",
+      "rva": "0x847f4588",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpinternal/hkpGskManifoldUtil.cpp"
+    },
+    {
+      "name": "?getVertexB@hkpGskManifoldWork@@QBAABVhkVector4@@I@Z",
+      "symbol": "?getVertexB@hkpGskManifoldWork@@QBAABVhkVector4@@I@Z",
+      "rva": "0x847f45b8",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpinternal/hkpGskManifoldUtil.cpp"
+    },
+    {
+      "name": "?dot3_1vs4@hkVector4Util@@YAXABVhkVector4@@0000AAV2@@Z",
+      "symbol": "?dot3_1vs4@hkVector4Util@@YAXABVhkVector4@@0000AAV2@@Z",
+      "rva": "0x847f45e8",
+      "size_bytes": 220,
+      "tu_file": "src/havok/hkpinternal/hkpGskManifoldUtil.cpp"
+    },
+    {
+      "name": "?dot3_2vs2@hkVector4Util@@YAXABVhkVector4@@000AAV2@@Z",
+      "symbol": "?dot3_2vs2@hkVector4Util@@YAXABVhkVector4@@000AAV2@@Z",
+      "rva": "0x847f46c8",
+      "size_bytes": 216,
+      "tu_file": "src/havok/hkpinternal/hkpGskManifoldUtil.cpp"
+    },
+    {
+      "name": "?getVertexId@hkpGskManifold@@QBAGABUContactPoint@1@H@Z",
+      "symbol": "?getVertexId@hkpGskManifold@@QBAGABUContactPoint@1@H@Z",
+      "rva": "0x847f47a0",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpinternal/hkpGskManifoldUtil.cpp"
+    },
+    {
+      "name": "?zeroVerts@ContactPoint@hkpGskManifold@@QAAXXZ",
+      "symbol": "?zeroVerts@ContactPoint@hkpGskManifold@@QAAXXZ",
+      "rva": "0x847f4800",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkpinternal/hkpGskManifoldUtil.cpp"
+    },
+    {
+      "name": "?hkGskManifold_upShiftVertices@@YAXAAUhkpGskManifold@@HH@Z",
+      "symbol": "?hkGskManifold_upShiftVertices@@YAXAAUhkpGskManifold@@HH@Z",
+      "rva": "0x847f4818",
+      "size_bytes": 216,
+      "tu_file": "src/havok/hkpinternal/hkpGskManifoldUtil.cpp"
+    },
+    {
+      "name": "??$hkAddByteOffsetConst@VhkpCdVertex@@@@YAPBVhkpCdVertex@@PBV0@J@Z",
+      "symbol": "??$hkAddByteOffsetConst@VhkpCdVertex@@@@YAPBVhkpCdVertex@@PBV0@J@Z",
+      "rva": "0x847f48f0",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkpinternal/hkpGskManifoldUtil.cpp"
+    },
+    {
+      "name": "??$swap@UContactPoint@hkpGskManifold@@@hkAlgorithm@@YAXAAUContactPoint@hkpGskManifold@@0@Z",
+      "symbol": "??$swap@UContactPoint@hkpGskManifold@@@hkAlgorithm@@YAXAAUContactPoint@hkpGskManifold@@0@Z",
+      "rva": "0x847f4908",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpinternal/hkpGskManifoldUtil.cpp"
+    }
+  ]
+}

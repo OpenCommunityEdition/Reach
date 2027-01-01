@@ -15,6 +15,7 @@
 #include "havok/hkbase/hkTransform.h"
 #include "havok/hkbase/hkMatrix3.h"
 #include "havok/hkbase/hkRotation.h"
+#include "havok/hkbase/hkMemoryRouter.h"
 
 struct hkpConstraintInfo;
 
@@ -351,6 +352,20 @@ struct hkpLinSoftConstraintAtom : public hkpConstraintAtom
     unsigned char m_axisIndex;
     float m_tau;
     float m_damping;
+};
+
+struct hkpModifierConstraintAtom : public hkpConstraintAtom
+{
+protected:
+    hkpModifierConstraintAtom(AtomType type, int size);
+
+public:
+    explicit hkpModifierConstraintAtom(hkFinishLoadedObjectFlag flag);
+
+    __declspec(align(16)) hkUint16 m_modifierAtomSize;
+    hkUint16 m_childSize;
+    hkpConstraintAtom * m_child;
+    hkPadSpu<int> m_pad[2];
 };
 
 /* ---------- prototypes */

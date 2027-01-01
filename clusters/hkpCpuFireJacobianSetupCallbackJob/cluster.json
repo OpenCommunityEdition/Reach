@@ -1,0 +1,40 @@
+{
+  "cluster": "hkpCpuFireJacobianSetupCallbackJob",
+  "description": "havok/hkpdynamics/hkpCpuFireJacobianSetupCallbackJob.cpp (3 functions, 1344 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpCpuFireJacobianSetupCallbackJob.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkMultiThreadCheck.h",
+    "src/havok/hkpdynamics/hkpConstraintAtom.h",
+    "src/havok/hkpdynamics/hkpConstraintInstance.h",
+    "src/havok/hkpdynamics/hkpConstraintSolverSetup.h",
+    "src/havok/hkpdynamics/hkpCpuFireJacobianSetupCallbackJob.h",
+    "src/havok/hkpdynamics/hkpDynamicsJobs.h",
+    "src/havok/hkpdynamics/hkpSimpleContactConstraintData.h",
+    "src/havok/hkpdynamics/hkpWorldConstraintUtil.h"
+  ],
+  "functions": [
+    {
+      "name": "?cpuFireJacobianSetupCallbackJob@hkpSingleThreadedJobsOnIsland@@SA?AW4JobStatus@hkJobQueue@@AAUhkpMtThreadStructure@@AAV3@AAUJobQueueEntry@3@@Z",
+      "symbol": "?cpuFireJacobianSetupCallbackJob@hkpSingleThreadedJobsOnIsland@@SA?AW4JobStatus@hkJobQueue@@AAUhkpMtThreadStructure@@AAV3@AAUJobQueueEntry@3@@Z",
+      "rva": "0x846bb660",
+      "size_bytes": 1240,
+      "tu_file": "src/havok/hkpdynamics/hkpCpuFireJacobianSetupCallbackJob.cpp"
+    },
+    {
+      "name": "?getConstraintModifiers@hkpConstraintInstance@@QBAPAUhkpModifierConstraintAtom@@XZ",
+      "symbol": "?getConstraintModifiers@hkpConstraintInstance@@QBAPAUhkpModifierConstraintAtom@@XZ",
+      "rva": "0x846bbb38",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpCpuFireJacobianSetupCallbackJob.cpp"
+    },
+    {
+      "name": "??$hkDeallocateChunk@UCallbackPair@hkpBuildJacobianTaskCollection@@@@YAXPAUCallbackPair@hkpBuildJacobianTaskCollection@@HH@Z",
+      "symbol": "??$hkDeallocateChunk@UCallbackPair@hkpBuildJacobianTaskCollection@@@@YAXPAUCallbackPair@hkpBuildJacobianTaskCollection@@HH@Z",
+      "rva": "0x846bbb48",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpCpuFireJacobianSetupCallbackJob.cpp"
+    }
+  ]
+}

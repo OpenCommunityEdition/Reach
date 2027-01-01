@@ -143,6 +143,10 @@ public:
     int getNumActions() const;
     void sortConstraintsSlavesDeterministically();
     class hkpConstraintInstance * getConstraint(int index);
+    hkSmallArray<hkConstraintInternal> const & getConstraintMasters() const
+    {
+        return getConstraintMastersImpl();
+    }
     virtual void deallocateInternalArrays();
     virtual hkMotionState * getMotionState();
     hkpMotion * getMotion();
@@ -171,6 +175,7 @@ public:
 
 protected:
     explicit hkpEntity(hkpShape const * shape);
+    hkSmallArray<hkConstraintInternal> const & getConstraintMastersImpl() const;
 };
 
 class hkpEntityListener

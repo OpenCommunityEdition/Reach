@@ -17,22 +17,22 @@ class hkpLinearParametricCurve : public hkpParametricCurve
 public:
     static hkClass const & staticClass();
 
-    virtual void getPoint(float t, hkVector4 & point) const;
-    virtual float getNearestPoint(float t, hkVector4 const & query, hkVector4 & point) const;
+    explicit hkpLinearParametricCurve(hkFinishLoadedObjectFlag flag)
+        : hkpParametricCurve(flag), m_points(flag), m_distance(flag)
+    {
+    }
+
+    virtual void getPoint(float t, hkVector4 & pointOnCurve) const;
+    virtual float getNearestPoint(float t, hkVector4 const & nearPoint, hkVector4 & pointOnCurve) const;
     virtual void getTangent(float t, hkVector4 & tangent) const;
     virtual float getStart() const;
     virtual float getEnd() const;
     virtual float getLengthFromStart(float t) const;
     virtual void getBinormal(float t, hkVector4 & binormal) const;
     virtual hkBool isClosedLoop() const;
-    virtual void getPointsToDraw(hkArray<hkVector4, hkContainerHeapAllocator> & points) const;
-    virtual void transformPoints(hkTransform const & transform);
+    virtual void getPointsToDraw(hkArray<hkVector4> & pointsOnCurve) const;
+    virtual void transformPoints(hkTransform const & transformation);
     virtual hkpParametricCurve * clone();
-
-    explicit hkpLinearParametricCurve(hkFinishLoadedObjectFlag flag)
-        : hkpParametricCurve(flag), m_points(flag), m_distance(flag)
-    {
-    }
 
     float m_smoothingFactor;
     hkBool m_closedLoop;

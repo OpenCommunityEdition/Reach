@@ -8,6 +8,15 @@
 
 /* ---------- definitions */
 
+struct hkpConstraintAtom;
+struct hkConstraintInternal;
+
+class hkpWorldConstraintUtil
+{
+public:
+    static hkpConstraintAtom * getTerminalAtom(hkConstraintInternal const * ci);
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

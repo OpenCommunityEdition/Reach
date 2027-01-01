@@ -24,6 +24,7 @@ public:
 
     int getSize() const;
     T & operator[](int index);
+    T const & operator[](int index) const;
     void removeAtAndCopy(int index);
 
     int indexOf(T const & value) const
@@ -94,6 +95,14 @@ inline T & hkSmallArray<T>::operator[](int i)
 {
 #line 48
     HK_ASSERT(0x394e9c6c, i >= 0 && i < m_size);
+    return m_data[i];
+}
+
+template<typename T>
+inline T const & hkSmallArray<T>::operator[](int i) const
+{
+#line 56
+    HK_ASSERT(0x264718f3, i >= 0 && i < m_size);
     return m_data[i];
 }
 

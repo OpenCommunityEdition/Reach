@@ -158,6 +158,25 @@ template<typename T>
 class hkArrayBase
 {
 public:
+    typedef hkArrayBase<T> ThisType;
+
+    inline static void * operator new(unsigned int n, void * p)
+    {
+#pragma push_macro("__FILE_HAVOK__")
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Common/Base/Container/Array/hkArray.h"
+#line 58
+        HK_ASSERT(0x77bb90a1, n == sizeof(ThisType));
+#pragma pop_macro("__FILE_HAVOK__")
+#undef __FILE_HAVOK__
+#if defined(HK_SOURCE_ROOT)
+#define __FILE_HAVOK__ HK_SOURCE_ROOT "Common/Base/Container/Array/hkArray.inl"
+#else
+#define __FILE_HAVOK__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\libraries\\havok\\source\\Common/Base/Container/Array/hkArray.inl"
+#endif
+        return p;
+    }
+
     enum
     {
         CAPACITY_MASK = 0x3FFFFFFF,

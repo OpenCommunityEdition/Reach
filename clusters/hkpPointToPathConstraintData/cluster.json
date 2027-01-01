@@ -1,0 +1,170 @@
+{
+  "cluster": "hkpPointToPathConstraintData",
+  "description": "havok/hkpdynamics/hkpPointToPathConstraintData.cpp (22 functions, 3460 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpPointToPathConstraintData.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpconstraintsolver/hkp1dBilateralConstraintBuildJacobian.h",
+    "src/havok/hkpdynamics/hkpConstraintData.h",
+    "src/havok/hkpdynamics/hkpLinearParametricCurve.h",
+    "src/havok/hkpdynamics/hkpParametricCurve.h",
+    "src/havok/hkpdynamics/hkpPointToPathConstraintData.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkpPointToPathConstraintData@@QAA@XZ",
+      "symbol": "??0hkpPointToPathConstraintData@@QAA@XZ",
+      "rva": "0x846686a8",
+      "size_bytes": 184,
+      "tu_file": "src/havok/hkpdynamics/hkpPointToPathConstraintData.cpp"
+    },
+    {
+      "name": "??1hkpPointToPathConstraintData@@UAA@XZ",
+      "symbol": "??1hkpPointToPathConstraintData@@UAA@XZ",
+      "rva": "0x84668760",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkpdynamics/hkpPointToPathConstraintData.cpp"
+    },
+    {
+      "name": "?setPath@hkpPointToPathConstraintData@@QAAXPAVhkpParametricCurve@@@Z",
+      "symbol": "?setPath@hkpPointToPathConstraintData@@QAAXPAVhkpParametricCurve@@@Z",
+      "rva": "0x846687b8",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpdynamics/hkpPointToPathConstraintData.cpp"
+    },
+    {
+      "name": "?getConstraintInfo@hkpPointToPathConstraintData@@UBAXAAUConstraintInfo@hkpConstraintData@@@Z",
+      "symbol": "?getConstraintInfo@hkpPointToPathConstraintData@@UBAXAAUConstraintInfo@hkpConstraintData@@@Z",
+      "rva": "0x84668818",
+      "size_bytes": 232,
+      "tu_file": "src/havok/hkpdynamics/hkpPointToPathConstraintData.cpp"
+    },
+    {
+      "name": "?getRuntimeInfo@hkpPointToPathConstraintData@@UBAXVhkBool@@AAURuntimeInfo@hkpConstraintData@@@Z",
+      "symbol": "?getRuntimeInfo@hkpPointToPathConstraintData@@UBAXVhkBool@@AAURuntimeInfo@hkpConstraintData@@@Z",
+      "rva": "0x84668900",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpdynamics/hkpPointToPathConstraintData.cpp"
+    },
+    {
+      "name": "?calcPivot@hkpPointToPathConstraintData@@QBAXABVhkTransform@@AAVhkVector4@@@Z",
+      "symbol": "?calcPivot@hkpPointToPathConstraintData@@QBAXABVhkTransform@@AAVhkVector4@@@Z",
+      "rva": "0x84668928",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpdynamics/hkpPointToPathConstraintData.cpp"
+    },
+    {
+      "name": "?buildJacobian@hkpPointToPathConstraintData@@UAAXABVhkpConstraintQueryIn@@AAVhkpConstraintQueryOut@@@Z",
+      "symbol": "?buildJacobian@hkpPointToPathConstraintData@@UAAXABVhkpConstraintQueryIn@@AAVhkpConstraintQueryOut@@@Z",
+      "rva": "0x84668970",
+      "size_bytes": 1280,
+      "tu_file": "src/havok/hkpdynamics/hkpPointToPathConstraintData.cpp"
+    },
+    {
+      "name": "?isValid@hkpPointToPathConstraintData@@UBA?AVhkBool@@XZ",
+      "symbol": "?isValid@hkpPointToPathConstraintData@@UBA?AVhkBool@@XZ",
+      "rva": "0x84668e70",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkpdynamics/hkpPointToPathConstraintData.cpp"
+    },
+    {
+      "name": "?getType@hkpPointToPathConstraintData@@UBAHXZ",
+      "symbol": "?getType@hkpPointToPathConstraintData@@UBAHXZ",
+      "rva": "0x84668ef0",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpPointToPathConstraintData.cpp"
+    },
+    {
+      "name": "?setInWorldSpace@hkpPointToPathConstraintData@@QAAXABVhkTransform@@0ABVhkVector4@@PAVhkpParametricCurve@@0@Z",
+      "symbol": "?setInWorldSpace@hkpPointToPathConstraintData@@QAAXABVhkTransform@@0ABVhkVector4@@PAVhkpParametricCurve@@0@Z",
+      "rva": "0x84668f00",
+      "size_bytes": 596,
+      "tu_file": "src/havok/hkpdynamics/hkpPointToPathConstraintData.cpp"
+    },
+    {
+      "name": "?setInBodySpace@hkpPointToPathConstraintData@@QAAXABVhkVector4@@0PAVhkpParametricCurve@@@Z",
+      "symbol": "?setInBodySpace@hkpPointToPathConstraintData@@QAAXABVhkVector4@@0PAVhkpParametricCurve@@@Z",
+      "rva": "0x84669158",
+      "size_bytes": 312,
+      "tu_file": "src/havok/hkpdynamics/hkpPointToPathConstraintData.cpp"
+    },
+    {
+      "name": "??0hkp1dLinearBilateralConstraintInfo@@QAA@XZ",
+      "symbol": "??0hkp1dLinearBilateralConstraintInfo@@QAA@XZ",
+      "rva": "0x84669290",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpPointToPathConstraintData.cpp"
+    },
+    {
+      "name": "??0hkp1dAngularBilateralConstraintInfo@@QAA@XZ",
+      "symbol": "??0hkp1dAngularBilateralConstraintInfo@@QAA@XZ",
+      "rva": "0x846692a0",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpPointToPathConstraintData.cpp"
+    },
+    {
+      "name": "?getRuntime@hkpPointToPathConstraintData@@SAPAURuntime@1@PAX@Z",
+      "symbol": "?getRuntime@hkpPointToPathConstraintData@@SAPAURuntime@1@PAX@Z",
+      "rva": "0x846692b0",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpPointToPathConstraintData.cpp"
+    },
+    {
+      "name": "??0hkp1dLinearFrictionInfo@@QAA@XZ",
+      "symbol": "??0hkp1dLinearFrictionInfo@@QAA@XZ",
+      "rva": "0x846692c0",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpdynamics/hkpPointToPathConstraintData.cpp"
+    },
+    {
+      "name": "??0hkp1dLinearLimitInfo@@QAA@XZ",
+      "symbol": "??0hkp1dLinearLimitInfo@@QAA@XZ",
+      "rva": "0x84669300",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpdynamics/hkpPointToPathConstraintData.cpp"
+    },
+    {
+      "name": "??0?$hkPadSpu@PAVhkpSolverResults@@@@QAA@XZ",
+      "symbol": "??0?$hkPadSpu@PAVhkpSolverResults@@@@QAA@XZ",
+      "rva": "0x84669348",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpPointToPathConstraintData.cpp"
+    },
+    {
+      "name": "??4?$hkPadSpu@PAVhkpSolverResults@@@@QAAXPAVhkpSolverResults@@@Z",
+      "symbol": "??4?$hkPadSpu@PAVhkpSolverResults@@@@QAAXPAVhkpSolverResults@@@Z",
+      "rva": "0x84669358",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkpdynamics/hkpPointToPathConstraintData.cpp"
+    },
+    {
+      "name": "??0?$hkEnum@W4OrientationConstraintType@hkpPointToPathConstraintData@@C@@QAA@W4OrientationConstraintType@hkpPointToPathConstraintData@@@Z",
+      "symbol": "??0?$hkEnum@W4OrientationConstraintType@hkpPointToPathConstraintData@@C@@QAA@W4OrientationConstraintType@hkpPointToPathConstraintData@@@Z",
+      "rva": "0x84669370",
+      "size_bytes": 32,
+      "tu_file": "src/havok/hkpdynamics/hkpPointToPathConstraintData.cpp"
+    },
+    {
+      "name": "??B?$hkEnum@W4OrientationConstraintType@hkpPointToPathConstraintData@@C@@QBA?AW4OrientationConstraintType@hkpPointToPathConstraintData@@XZ",
+      "symbol": "??B?$hkEnum@W4OrientationConstraintType@hkpPointToPathConstraintData@@C@@QBA?AW4OrientationConstraintType@hkpPointToPathConstraintData@@XZ",
+      "rva": "0x84669390",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkpdynamics/hkpPointToPathConstraintData.cpp"
+    },
+    {
+      "name": "??8?$hkEnum@W4OrientationConstraintType@hkpPointToPathConstraintData@@C@@QBA?AVhkBool@@W4OrientationConstraintType@hkpPointToPathConstraintData@@@Z",
+      "symbol": "??8?$hkEnum@W4OrientationConstraintType@hkpPointToPathConstraintData@@C@@QBA?AVhkBool@@W4OrientationConstraintType@hkpPointToPathConstraintData@@@Z",
+      "rva": "0x846693a8",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpPointToPathConstraintData.cpp"
+    },
+    {
+      "name": "??9?$hkEnum@W4OrientationConstraintType@hkpPointToPathConstraintData@@C@@QBA?AVhkBool@@W4OrientationConstraintType@hkpPointToPathConstraintData@@@Z",
+      "symbol": "??9?$hkEnum@W4OrientationConstraintType@hkpPointToPathConstraintData@@C@@QBA?AVhkBool@@W4OrientationConstraintType@hkpPointToPathConstraintData@@@Z",
+      "rva": "0x84669400",
+      "size_bytes": 92,
+      "tu_file": "src/havok/hkpdynamics/hkpPointToPathConstraintData.cpp"
+    }
+  ]
+}

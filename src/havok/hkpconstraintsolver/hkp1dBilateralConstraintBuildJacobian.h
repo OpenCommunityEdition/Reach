@@ -87,9 +87,19 @@ public:
     hkPadSpu<float> m_max;
 };
 
+class hkp1dLinearLimitInfo : public hkp1dLinearBilateralConstraintInfo
+{
+public:
+    hkp1dLinearLimitInfo();
+
+    hkPadSpu<float> m_min;
+    hkPadSpu<float> m_max;
+};
+
 class hkp1dAngularBilateralConstraintInfo
 {
 public:
+    hkp1dAngularBilateralConstraintInfo();
     hkVector4 m_axisA;
     hkVector4 m_constrainedAxis;
     hkVector4 m_axisB;
@@ -107,11 +117,17 @@ public:
 class hkp1dLinearFrictionInfo
 {
 public:
+    hkp1dLinearFrictionInfo();
     hkVector4 m_pivot;
     hkVector4 m_direction;
     hkPadSpu<float> m_maxFrictionForce;
     hkPadSpu<hkpSolverResults *> m_results;
 };
+
+inline hkp1dLinearBilateralConstraintInfo::hkp1dLinearBilateralConstraintInfo() {}
+inline hkp1dAngularBilateralConstraintInfo::hkp1dAngularBilateralConstraintInfo() {}
+inline hkp1dLinearFrictionInfo::hkp1dLinearFrictionInfo() {}
+inline hkp1dLinearLimitInfo::hkp1dLinearLimitInfo() {}
 
 class hkpJacobian1dBilateralSchema
 {

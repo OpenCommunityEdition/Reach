@@ -8,6 +8,14 @@
 
 /* ---------- definitions */
 
+#include "havok/hkputilities/hkpConstraintDrawer.h"
+
+class hkpPointToPlaneDrawer : public hkpConstraintDrawer
+{
+public:
+    void drawConstraint(hkpConstraintInstance * constraint, hkDebugDisplayHandler * displayHandler, int id, int tag);
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

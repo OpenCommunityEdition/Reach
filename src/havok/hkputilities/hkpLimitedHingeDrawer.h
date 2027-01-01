@@ -8,6 +8,18 @@
 
 /* ---------- definitions */
 
+#include "havok/hkputilities/hkpConstraintDrawer.h"
+#include "havok/hkvisualize/hkDisplaySemiCircle.h"
+
+class hkpLimitedHingeDrawer : public hkpConstraintDrawer
+{
+public:
+    void drawConstraint(hkpConstraintInstance * constraint, hkDebugDisplayHandler * displayHandler, int id, int tag);
+
+protected:
+    hkDisplaySemiCircle m_arc;
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

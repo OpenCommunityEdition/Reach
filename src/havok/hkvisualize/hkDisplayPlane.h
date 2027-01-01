@@ -13,6 +13,7 @@
 class hkDisplayPlane : public hkDisplayGeometry
 {
 public:
+    hkDisplayPlane();
     hkDisplayPlane(hkVector4 const & normal, hkVector4 const & perpToNormal, hkVector4 const & center, hkVector4 const & extents);
     virtual void getWireframeGeometry(hkArray<hkVector4> & lines);
     virtual void buildGeometry();

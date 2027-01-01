@@ -24,27 +24,8 @@ class hkpEntity;
 class hkpWorld;
 class hkpConstraintInstance;
 struct hkpConstraintAtom;
+struct hkpModifierConstraintAtom;
 class hkpConstraintTrackerData;
-
-// The solver keeps its callback requests alongside the atom stream.
-struct hkConstraintInternal
-{
-    enum CallbackRequest
-    {
-        CALLBACK_REQUEST_NONE = 0,
-        CALLBACK_REQUEST_NEW_CONTACT_POINT = 1,
-        CALLBACK_REQUEST_SETUP_PPU_ONLY = 2,
-        CALLBACK_REQUEST_SETUP_CALLBACK = 4,
-        CALLBACK_REQUEST_CONTACT_POINT_CALLBACK = 8
-    };
-
-    hkpConstraintInstance * m_constraint;
-    hkpEntity * m_entities[2];
-    hkpConstraintAtom const * m_atoms;
-    hkUint16 m_atomsSize;
-    hkUint8 m_callbackRequest;
-    hkUint8 m_priority;
-};
 
 class hkpConstraintInstance : public hkReferencedObject
 {
@@ -127,6 +108,7 @@ public:
     char const * getName() const;
     void setName(char const * name);
     hkpConstraintOwner * getOwner() const;
+    void setOwner(hkpConstraintOwner * owner);
     virtual ~hkpConstraintInstance();
     virtual void entityAddedCallback(hkpEntity * entity);
     virtual void entityRemovedCallback(hkpEntity * entity);
@@ -147,6 +129,7 @@ public:
 
     hkpConstraintOwner * m_owner;
     hkpConstraintData * m_data;
+    hkpModifierConstraintAtom * getConstraintModifiers() const;
     hkpModifierConstraintAtom * m_constraintModifiers;
     hkpEntity * m_entities[2];
     hkEnum<ConstraintPriority, unsigned char> m_priority;
@@ -157,6 +140,43 @@ public:
     unsigned long m_userData;
     hkConstraintInternal * m_internal;
     unsigned int m_uid;
+};
+
+// The solver keeps its callback requests alongside the atom stream.
+struct __declspec(align(16)) hkConstraintInternal
+{
+    enum CallbackRequest
+    {
+        CALLBACK_REQUEST_NONE = 0,
+        CALLBACK_REQUEST_NEW_CONTACT_POINT = 1,
+        CALLBACK_REQUEST_SETUP_PPU_ONLY = 2,
+        CALLBACK_REQUEST_SETUP_CALLBACK = 4,
+        CALLBACK_REQUEST_CONTACT_POINT_CALLBACK = 8
+    };
+
+    hkConstraintInternal();
+    void clearConstraintInfo();
+    void getConstraintInfo(struct hkpConstraintInfo & info) const;
+    hkpEntity * getMasterEntity() const;
+    hkpEntity * getSlaveEntity() const;
+    hkpEntity * getOtherEntity(hkpEntity const * entity) const;
+    hkpConstraintAtom * getAtoms() const;
+    hkUint16 getAtomsSize() const;
+
+    hkpConstraintInstance * m_constraint;
+    hkpEntity * m_entities[2];
+    hkpConstraintAtom const * m_atoms;
+    hkUint16 m_atomsSize;
+    hkUint8 m_callbackRequest;
+    hkEnum<hkpConstraintInstance::ConstraintPriority, hkUint8> m_priority;
+    hkUint16 m_sizeOfSchemas;
+    hkUint16 m_numSolverResults;
+    hkUint16 m_numSolverElemTemps;
+    hkUint8 m_whoIsMaster;
+    hkBool m_isNormalType;
+    void * m_runtime;
+    hkUint16 m_runtimeSize;
+    hkUint16 m_slaveIndex;
 };
 
 struct hkpConstraintBrokenEvent

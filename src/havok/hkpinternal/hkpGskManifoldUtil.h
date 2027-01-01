@@ -18,7 +18,12 @@ struct hkpGskManifold
         unsigned char m_dimA;
         unsigned char m_dimB;
         unsigned short m_id;
-        unsigned char m_vert[4];
+        union
+        {
+            unsigned char m_vert[4];
+            unsigned int m_allVerts;
+        };
+        void zeroVerts();
     };
 
     hkpGskManifold();
@@ -26,6 +31,7 @@ struct hkpGskManifold
     int getTotalSizeInBytes() const;
     unsigned short * getVertexIds();
     unsigned short const * getVertexIds() const;
+    unsigned short getVertexId(ContactPoint const & point, int index) const;
 
     unsigned char m_numVertsA;
     unsigned char m_numVertsB;
@@ -54,12 +60,26 @@ struct hkpGskManifoldWork
     hkPadSpu<float> m_radiusB;
     hkPadSpu<float> m_tolerance;
     hkPadSpu<float> m_maxDistanceSquared;
+    hkVector4 const & getVertexA(unsigned int offset) const;
+    hkVector4 const & getVertexB(unsigned int offset) const;
 };
 
 extern "C" void hkGskManifold_init(hkpGskManifold const &, hkVector4 const &, hkpCdBody const &, hkpCdBody const &, float, hkpGskManifoldWork &);
 extern "C" void hkGskManifold_verifyAndGetPoints(hkpGskManifold &, hkpGskManifoldWork const &, int, hkpProcessCollisionOutput &, hkpContactMgr *);
 
 /* ---------- globals */
+
+struct hkGskManifoldConvertOut
+{
+    hkVector4 m_pointA;
+    hkVector4 m_difference;
+    hkVector4 m_normal;
+};
+
+void hkGskManifold_verify(hkpGskManifold const & manifold);
+void hkGskManifold_garbageCollect(hkpGskManifold & manifold);
+void hkGskManifold_downshiftVertices(hkpGskManifold & manifold, int oldCount, int newCount);
+void hkGskManifold_upShiftVertices(hkpGskManifold & manifold, int oldCount, int newCount);
 
 /* ---------- public code */
 

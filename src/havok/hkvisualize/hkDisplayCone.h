@@ -13,6 +13,7 @@
 class hkDisplayCone : public hkDisplayGeometry
 {
 public:
+    hkDisplayCone();
     hkDisplayCone(float angle, float height, int segments, hkVector4 const & axis, hkVector4 const & position);
     virtual void getWireframeGeometry(hkArray<hkVector4> & lines);
     virtual void buildGeometry();

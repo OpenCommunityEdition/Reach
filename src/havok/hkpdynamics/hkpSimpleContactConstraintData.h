@@ -31,6 +31,9 @@ public:
 
 #include "havok/hkpdynamics/hkpConstraintAtom.h"
 #include "havok/hkpconstraintsolver/hkpSimpleContactConstraintInfo.h"
+#ifdef HK_LIBRARY_BUILD
+#include "havok/hkpdynamics/hkpCollisionListener.h"
+#endif
 
 class hkpContactPointPropertiesStream;
 
@@ -52,6 +55,14 @@ struct hkpSimpleContactConstraintAtom : public hkpConstraintAtom
 };
 
 /* ---------- prototypes */
+
+#ifdef HK_LIBRARY_BUILD
+void hkSimpleContactConstraintData_fireCallbacks(
+    hkpSimpleContactConstraintData * data,
+    hkpConstraintQueryIn const * in,
+    hkpSimpleContactConstraintAtom * contactAtom,
+    hkpContactPointEvent::Type type);
+#endif
 
 /* ---------- globals */
 

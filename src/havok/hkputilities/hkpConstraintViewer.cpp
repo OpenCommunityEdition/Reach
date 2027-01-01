@@ -1,8 +1,32 @@
 /* ---------- headers */
 
-#include "havok\hkputilities\hkpConstraintViewer.h"
+#include "havok/hkputilities/hkpConstraintViewer.h"
+
+#include "havok/hkbase/hkMonitorStream.h"
+#include "havok/hkpdynamics/hkpBreakableConstraintData.h"
+#include "havok/hkpdynamics/hkpConstraintInstance.h"
+#include "havok/hkpdynamics/hkpEntity.h"
+#include "havok/hkpdynamics/hkpMalleableConstraintData.h"
+#include "havok/hkpdynamics/hkpSimulationIsland.h"
+#include "havok/hkpdynamics/hkpWorld.h"
+#include "havok/hkputilities/hkpBallSocketDrawer.h"
+#include "havok/hkputilities/hkpConstraintChainDrawer.h"
+#include "havok/hkputilities/hkpHingeDrawer.h"
+#include "havok/hkputilities/hkpHingeLimitsDrawer.h"
+#include "havok/hkputilities/hkpLimitedHingeDrawer.h"
+#include "havok/hkputilities/hkpPointToPathDrawer.h"
+#include "havok/hkputilities/hkpPointToPlaneDrawer.h"
+#include "havok/hkputilities/hkpPrismaticDrawer.h"
+#include "havok/hkputilities/hkpPulleyDrawer.h"
+#include "havok/hkputilities/hkpRagdollDrawer.h"
+#include "havok/hkputilities/hkpRagdollLimitsDrawer.h"
+#include "havok/hkputilities/hkpStiffSpringDrawer.h"
+#include "havok/hkputilities/hkpWheelDrawer.h"
 
 /* ---------- constants */
+
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ ".\\VisualDebugger\\Viewer\\Dynamics\\hkpConstraintViewer.cpp"
 
 /* ---------- definitions */
 
@@ -10,264 +34,241 @@
 
 /* ---------- globals */
 
+float hkpConstraintViewer::m_scale = 0.1f;
+int hkpConstraintViewer::m_tag = 0;
+
 /* ---------- public code */
+
+void hkpConstraintViewer::registerViewer()
+{
+    m_tag = hkSingleton<hkProcessFactory>::getInstance().registerProcess(getName(), create);
+}
+
+hkProcess * hkpConstraintViewer::create(hkArray<hkProcessContext *> const & contexts)
+{
+    return new hkpConstraintViewer(contexts);
+}
+
+char const * hkpConstraintViewer::getName()
+{
+    return "Constraints";
+}
+
+int hkpConstraintViewer::getProcessTag()
+{
+    return m_tag;
+}
 
 /* ---------- private code */
 
-/* ---------- reverse engineering */
+hkpConstraintViewer::hkpConstraintViewer(hkArray<hkProcessContext *> const & contexts)
+    : hkpWorldViewerBase(contexts)
+{
+    if (m_context)
+    {
+        for (int i = 0; i < m_context->getNumWorlds(); ++i)
+        {
+            hkpWorld * world = m_context->getWorld(i);
+            world->markForWrite();
+            world->addWorldPostSimulationListener(this);
+            world->unmarkForWrite();
+        }
+    }
+}
 
-// const hkpConstraintViewer::`vftable'{for `hkpPhysicsContextWorldListener'}; // "??_7hkpConstraintViewer@@6BhkpPhysicsContextWorldListener@@@"
-// const hkpConstraintViewer::`vftable'{for `hkProcess'}; // "??_7hkpConstraintViewer@@6BhkProcess@@@"
-// const hkpConstraintViewer::`vftable'{for `hkReferencedObject'}; // "??_7hkpConstraintViewer@@6BhkReferencedObject@@@"
-// const hkpConstraintViewer::`RTTI Complete Object Locator'{for `hkReferencedObject'}; // "??_R4hkpConstraintViewer@@6BhkReferencedObject@@@"
-// hkpConstraintViewer::`RTTI Class Hierarchy Descriptor'; // "??_R3hkpConstraintViewer@@8"
-// hkpConstraintViewer::`RTTI Base Class Array'; // "??_R2hkpConstraintViewer@@8"
-// hkpConstraintViewer::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkpConstraintViewer@@8"
-// const hkpConstraintViewer::`RTTI Complete Object Locator'{for `hkProcess'}; // "??_R4hkpConstraintViewer@@6BhkProcess@@@"
-// const hkpConstraintViewer::`RTTI Complete Object Locator'{for `hkpPhysicsContextWorldListener'}; // "??_R4hkpConstraintViewer@@6BhkpPhysicsContextWorldListener@@@"
-// const hkpConstraintViewer::`RTTI Complete Object Locator'; // "??_R4hkpConstraintViewer@@6B@"
-// public: static float hkpConstraintViewer::m_scale; // "?m_scale@hkpConstraintViewer@@2MA"
-// class hkpConstraintViewer::`RTTI Type Descriptor'; // "??_R0?AVhkpConstraintViewer@@@8"
-// protected: static int hkpConstraintViewer::m_tag; // "?m_tag@hkpConstraintViewer@@1HA"
+hkpConstraintViewer::~hkpConstraintViewer()
+{
+    if (m_context)
+    {
+        for (int i = 0; i < m_context->getNumWorlds(); ++i)
+        {
+            hkpWorld * world = m_context->getWorld(i);
+            world->markForWrite();
+            world->removeWorldPostSimulationListener(this);
+            world->unmarkForWrite();
+        }
+    }
+}
 
-// public: static void hkpConstraintViewer::registerViewer(void);
-// public: static class hkProcess * hkpConstraintViewer::create(class hkArray<class hkProcessContext *, struct hkContainerHeapAllocator> const &);
-// protected: hkpConstraintViewer::hkpConstraintViewer(class hkArray<class hkProcessContext *, struct hkContainerHeapAllocator> const &);
-// protected: virtual hkpConstraintViewer::~hkpConstraintViewer(void);
-// protected: virtual void hkpConstraintViewer::worldAddedCallback(class hkpWorld *);
-// protected: virtual void hkpConstraintViewer::worldRemovedCallback(class hkpWorld *);
-// protected: virtual void hkpConstraintViewer::postSimulationCallback(class hkpWorld *);
-// protected: void hkpConstraintViewer::draw(class hkpConstraintInstance *, class hkpEntity const *, class hkDebugDisplayHandler *);
-// public: static char const * hkpConstraintViewer::getName(void);
-// public: static void * hkpConstraintViewer::operator new(unsigned int);
-// public: virtual int hkpConstraintViewer::getProcessTag(void);
-// merged_83F4E628;
-// public: static void hkpConstraintViewer::operator delete(void *);
-// public: class hkSmallArray<struct hkConstraintInternal> const & hkpEntity::getConstraintMasters(void) const;
-// public: class hkpConstraintData * hkpBreakableConstraintData::getWrappedConstraintData(void);
-// public: hkpBallSocketDrawer::hkpBallSocketDrawer(void);
-// public: hkpHingeDrawer::hkpHingeDrawer(void);
-// public: hkpLimitedHingeDrawer::hkpLimitedHingeDrawer(void);
-// public: hkpLimitedHingeDrawer::~hkpLimitedHingeDrawer(void);
-// public: hkpPrismaticDrawer::hkpPrismaticDrawer(void);
-// public: hkpStiffSpringDrawer::hkpStiffSpringDrawer(void);
-// public: hkpWheelDrawer::hkpWheelDrawer(void);
-// public: hkpPointToPathDrawer::hkpPointToPathDrawer(void);
-// public: hkpPointToPlaneDrawer::hkpPointToPlaneDrawer(void);
-// public: hkpRagdollDrawer::hkpRagdollDrawer(void);
-// public: hkpRagdollDrawer::~hkpRagdollDrawer(void);
-// public: hkpPulleyDrawer::hkpPulleyDrawer(void);
-// public: hkpConstraintChainDrawer::hkpConstraintChainDrawer(void);
-// public: hkpHingeLimitsDrawer::hkpHingeLimitsDrawer(void);
-// public: hkpHingeLimitsDrawer::~hkpHingeLimitsDrawer(void);
-// public: hkpRagdollLimitsDrawer::hkpRagdollLimitsDrawer(void);
-// public: hkpRagdollLimitsDrawer::~hkpRagdollLimitsDrawer(void);
-// public: virtual hkDisplaySemiCircle::~hkDisplaySemiCircle(void);
-// public: virtual hkDisplayCone::~hkDisplayCone(void);
-// public: virtual hkDisplayPlane::~hkDisplayPlane(void);
-// public: int hkSmallArray<struct hkConstraintInternal>::getSize(void) const;
-// public: struct hkConstraintInternal const & hkSmallArray<struct hkConstraintInternal>::operator[](int) const;
-// [thunk]: protected: virtual void * hkpConstraintViewer::`vector deleting destructor'(unsigned int);
-// [thunk]: protected: virtual void * hkpConstraintViewer::`vector deleting destructor'(unsigned int);
-// [thunk]: protected: virtual void * hkpConstraintViewer::`vector deleting destructor'(unsigned int);
+void hkpConstraintViewer::worldAddedCallback(hkpWorld * world)
+{
+    world->markForWrite();
+    world->addWorldPostSimulationListener(this);
+    world->unmarkForWrite();
+}
 
-//public: static void hkpConstraintViewer::registerViewer(void)
-//{
-//    mangled_ppc("?registerViewer@hkpConstraintViewer@@SAXXZ");
-//};
+void hkpConstraintViewer::worldRemovedCallback(hkpWorld * world)
+{
+    world->markForWrite();
+    world->removeWorldPostSimulationListener(this);
+    world->unmarkForWrite();
+}
 
-//public: static class hkProcess * hkpConstraintViewer::create(class hkArray<class hkProcessContext *, struct hkContainerHeapAllocator> const &)
-//{
-//    mangled_ppc("?create@hkpConstraintViewer@@SAPAVhkProcess@@ABV?$hkArray@PAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z");
-//};
+void hkpConstraintViewer::postSimulationCallback(hkpWorld * world)
+{
+    HK_MONITOR_TIMER("TthkpConstraintViewer");
 
-//protected: hkpConstraintViewer::hkpConstraintViewer(class hkArray<class hkProcessContext *, struct hkContainerHeapAllocator> const &)
-//{
-//    mangled_ppc("??0hkpConstraintViewer@@IAA@ABV?$hkArray@PAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z");
-//};
+    {
+        hkArray<hkpSimulationIsland *> const & activeIslands = world->getActiveSimulationIslands();
+        for (int i = 0; i < activeIslands.getSize(); ++i)
+        {
+            for (int j = 0; j < activeIslands[i]->getEntities().getSize(); ++j)
+            {
+                hkpEntity * ent = activeIslands[i]->getEntities()[j];
+                hkSmallArray<hkConstraintInternal> const & cs = ent->getConstraintMasters();
+                for (int k = 0; k < cs.getSize(); ++k)
+                {
+                    draw(cs[k].m_constraint, ent, m_displayHandler);
+                }
+            }
+        }
+    }
 
-//protected: virtual hkpConstraintViewer::~hkpConstraintViewer(void)
-//{
-//    mangled_ppc("??1hkpConstraintViewer@@MAA@XZ");
-//};
+    {
+        hkArray<hkpSimulationIsland *> const & inactiveIslands = world->getInactiveSimulationIslands();
+        for (int i = 0; i < inactiveIslands.getSize(); ++i)
+        {
+            for (int j = 0; j < inactiveIslands[i]->getEntities().getSize(); ++j)
+            {
+                hkpEntity * ent = inactiveIslands[i]->getEntities()[j];
+                hkSmallArray<hkConstraintInternal> const & cs = ent->getConstraintMasters();
+                for (int k = 0; k < cs.getSize(); ++k)
+                {
+                    draw(cs[k].m_constraint, ent, m_displayHandler);
+                }
+            }
+        }
+    }
 
-//protected: virtual void hkpConstraintViewer::worldAddedCallback(class hkpWorld *)
-//{
-//    mangled_ppc("?worldAddedCallback@hkpConstraintViewer@@MAAXPAVhkpWorld@@@Z");
-//};
+    HK_MONITOR_TIMER("Et");
+}
 
-//protected: virtual void hkpConstraintViewer::worldRemovedCallback(class hkpWorld *)
-//{
-//    mangled_ppc("?worldRemovedCallback@hkpConstraintViewer@@MAAXPAVhkpWorld@@@Z");
-//};
+void hkpConstraintViewer::draw(hkpConstraintInstance * constraint, hkpEntity const * ent, hkDebugDisplayHandler * displayHandler)
+{
+    HK_MONITOR_TIMER("Ttdraw");
 
-//protected: virtual void hkpConstraintViewer::postSimulationCallback(class hkpWorld *)
-//{
-//    mangled_ppc("?postSimulationCallback@hkpConstraintViewer@@MAAXPAVhkpWorld@@@Z");
-//};
+    int type = constraint->getData()->getType();
+#line 148
+    HK_ASSERT2(0x21d74fd9, displayHandler, "displayHandler is NULL");
 
-//protected: void hkpConstraintViewer::draw(class hkpConstraintInstance *, class hkpEntity const *, class hkDebugDisplayHandler *)
-//{
-//    mangled_ppc("?draw@hkpConstraintViewer@@IAAXPAVhkpConstraintInstance@@PBVhkpEntity@@PAVhkDebugDisplayHandler@@@Z");
-//};
+    hkReferencedObject::lockAll();
 
-//public: static char const * hkpConstraintViewer::getName(void)
-//{
-//    mangled_ppc("?getName@hkpConstraintViewer@@SAPBDXZ");
-//};
+    int id = reinterpret_cast<int>(ent->getCollidable());
 
-//public: static void * hkpConstraintViewer::operator new(unsigned int)
-//{
-//    mangled_ppc("??2hkpConstraintViewer@@SAPAXI@Z");
-//};
+    switch (type)
+    {
+    case hkpConstraintData::CONSTRAINT_TYPE_BALL_AND_SOCKET:
+        {
+            hkpBallSocketDrawer drawer;
+            drawer.setScale(m_scale);
+            drawer.drawConstraint(constraint, displayHandler, id, m_tag);
+        }
+        break;
+    case hkpConstraintData::CONSTRAINT_TYPE_HINGE:
+        {
+            hkpHingeDrawer drawer;
+            drawer.setScale(m_scale);
+            drawer.drawConstraint(constraint, displayHandler, id, m_tag);
+        }
+        break;
+    case hkpConstraintData::CONSTRAINT_TYPE_LIMITED_HINGE:
+        {
+            hkpLimitedHingeDrawer drawer;
+            drawer.setScale(m_scale);
+            drawer.drawConstraint(constraint, displayHandler, id, m_tag);
+        }
+        break;
+    case hkpConstraintData::CONSTRAINT_TYPE_PRISMATIC:
+        {
+            hkpPrismaticDrawer drawer;
+            drawer.setScale(m_scale);
+            drawer.drawConstraint(constraint, displayHandler, id, m_tag);
+        }
+        break;
+    case hkpConstraintData::CONSTRAINT_TYPE_STIFF_SPRING:
+        {
+            hkpStiffSpringDrawer drawer;
+            drawer.setScale(m_scale);
+            drawer.drawConstraint(constraint, displayHandler, id, m_tag);
+        }
+        break;
+    case hkpConstraintData::CONSTRAINT_TYPE_WHEEL:
+        {
+            hkpWheelDrawer drawer;
+            drawer.setScale(m_scale);
+            drawer.drawConstraint(constraint, displayHandler, id, m_tag);
+        }
+        break;
+    case hkpConstraintData::CONSTRAINT_TYPE_POINT_TO_PATH:
+        {
+            hkpPointToPathDrawer drawer;
+            drawer.setScale(m_scale);
+            drawer.drawConstraint(constraint, displayHandler, id, m_tag);
+        }
+        break;
+    case hkpConstraintData::CONSTRAINT_TYPE_POINT_TO_PLANE:
+        {
+            hkpPointToPlaneDrawer drawer;
+            drawer.setScale(m_scale);
+            drawer.drawConstraint(constraint, displayHandler, id, m_tag);
+        }
+        break;
+    case hkpConstraintData::CONSTRAINT_TYPE_RAGDOLL:
+        {
+            hkpRagdollDrawer drawer;
+            drawer.setScale(m_scale);
+            drawer.drawConstraint(constraint, displayHandler, id, m_tag);
+        }
+        break;
+    case hkpConstraintData::CONSTRAINT_TYPE_BREAKABLE:
+        {
+            hkpBreakableConstraintData * breakableData = static_cast<hkpBreakableConstraintData *>(constraint->getDataRw());
+            hkpConstraintInstance ci(constraint->getEntityA(), constraint->getEntityB(), breakableData->getWrappedConstraintData(), hkpConstraintInstance::PRIORITY_PSI);
+            draw(&ci, ent, displayHandler);
+        }
+        break;
+    case hkpConstraintData::CONSTRAINT_TYPE_MALLEABLE:
+        {
+            hkpMalleableConstraintData * malleableData = static_cast<hkpMalleableConstraintData *>(constraint->getDataRw());
+            hkpConstraintInstance ci(constraint->getEntityA(), constraint->getEntityB(), malleableData->getWrappedConstraintData(), hkpConstraintInstance::PRIORITY_PSI);
+            draw(&ci, ent, displayHandler);
+        }
+        break;
+    case hkpConstraintData::CONSTRAINT_TYPE_PULLEY:
+        {
+            hkpPulleyDrawer drawer;
+            drawer.setScale(m_scale);
+            drawer.drawConstraint(constraint, displayHandler, id, m_tag);
+        }
+        break;
+    case hkpConstraintData::CONSTRAINT_TYPE_BALL_SOCKET_CHAIN:
+    case hkpConstraintData::CONSTRAINT_TYPE_STIFF_SPRING_CHAIN:
+    case hkpConstraintData::CONSTRAINT_TYPE_POWERED_CHAIN:
+        {
+            hkpConstraintChainDrawer drawer;
+            drawer.setScale(m_scale);
+            drawer.drawConstraint(constraint, displayHandler, id, m_tag);
+        }
+        break;
+    case hkpConstraintData::CONSTRAINT_TYPE_HINGE_LIMITS:
+        {
+            hkpHingeLimitsDrawer drawer;
+            drawer.setScale(m_scale);
+            drawer.drawConstraint(constraint, displayHandler, id, m_tag);
+        }
+        break;
+    case hkpConstraintData::CONSTRAINT_TYPE_RAGDOLL_LIMITS:
+        {
+            hkpRagdollLimitsDrawer drawer;
+            drawer.setScale(m_scale);
+            drawer.drawConstraint(constraint, displayHandler, id, m_tag);
+        }
+        break;
+    default:
+        break;
+    }
 
-//public: virtual int hkpConstraintViewer::getProcessTag(void)
-//{
-//    mangled_ppc("?getProcessTag@hkpConstraintViewer@@UAAHXZ");
-//};
+    hkReferencedObject::unlockAll();
 
-//merged_83F4E628
-//{
-//    mangled_ppc("merged_83F4E628");
-//};
-
-//public: static void hkpConstraintViewer::operator delete(void *)
-//{
-//    mangled_ppc("??3hkpConstraintViewer@@SAXPAX@Z");
-//};
-
-//public: class hkSmallArray<struct hkConstraintInternal> const & hkpEntity::getConstraintMasters(void) const
-//{
-//    mangled_ppc("?getConstraintMasters@hkpEntity@@QBAABV?$hkSmallArray@UhkConstraintInternal@@@@XZ");
-//};
-
-//public: class hkpConstraintData * hkpBreakableConstraintData::getWrappedConstraintData(void)
-//{
-//    mangled_ppc("?getWrappedConstraintData@hkpBreakableConstraintData@@QAAPAVhkpConstraintData@@XZ");
-//};
-
-//public: hkpBallSocketDrawer::hkpBallSocketDrawer(void)
-//{
-//    mangled_ppc("??0hkpBallSocketDrawer@@QAA@XZ");
-//};
-
-//public: hkpHingeDrawer::hkpHingeDrawer(void)
-//{
-//    mangled_ppc("??0hkpHingeDrawer@@QAA@XZ");
-//};
-
-//public: hkpLimitedHingeDrawer::hkpLimitedHingeDrawer(void)
-//{
-//    mangled_ppc("??0hkpLimitedHingeDrawer@@QAA@XZ");
-//};
-
-//public: hkpLimitedHingeDrawer::~hkpLimitedHingeDrawer(void)
-//{
-//    mangled_ppc("??1hkpLimitedHingeDrawer@@QAA@XZ");
-//};
-
-//public: hkpPrismaticDrawer::hkpPrismaticDrawer(void)
-//{
-//    mangled_ppc("??0hkpPrismaticDrawer@@QAA@XZ");
-//};
-
-//public: hkpStiffSpringDrawer::hkpStiffSpringDrawer(void)
-//{
-//    mangled_ppc("??0hkpStiffSpringDrawer@@QAA@XZ");
-//};
-
-//public: hkpWheelDrawer::hkpWheelDrawer(void)
-//{
-//    mangled_ppc("??0hkpWheelDrawer@@QAA@XZ");
-//};
-
-//public: hkpPointToPathDrawer::hkpPointToPathDrawer(void)
-//{
-//    mangled_ppc("??0hkpPointToPathDrawer@@QAA@XZ");
-//};
-
-//public: hkpPointToPlaneDrawer::hkpPointToPlaneDrawer(void)
-//{
-//    mangled_ppc("??0hkpPointToPlaneDrawer@@QAA@XZ");
-//};
-
-//public: hkpRagdollDrawer::hkpRagdollDrawer(void)
-//{
-//    mangled_ppc("??0hkpRagdollDrawer@@QAA@XZ");
-//};
-
-//public: hkpRagdollDrawer::~hkpRagdollDrawer(void)
-//{
-//    mangled_ppc("??1hkpRagdollDrawer@@QAA@XZ");
-//};
-
-//public: hkpPulleyDrawer::hkpPulleyDrawer(void)
-//{
-//    mangled_ppc("??0hkpPulleyDrawer@@QAA@XZ");
-//};
-
-//public: hkpConstraintChainDrawer::hkpConstraintChainDrawer(void)
-//{
-//    mangled_ppc("??0hkpConstraintChainDrawer@@QAA@XZ");
-//};
-
-//public: hkpHingeLimitsDrawer::hkpHingeLimitsDrawer(void)
-//{
-//    mangled_ppc("??0hkpHingeLimitsDrawer@@QAA@XZ");
-//};
-
-//public: hkpHingeLimitsDrawer::~hkpHingeLimitsDrawer(void)
-//{
-//    mangled_ppc("??1hkpHingeLimitsDrawer@@QAA@XZ");
-//};
-
-//public: hkpRagdollLimitsDrawer::hkpRagdollLimitsDrawer(void)
-//{
-//    mangled_ppc("??0hkpRagdollLimitsDrawer@@QAA@XZ");
-//};
-
-//public: hkpRagdollLimitsDrawer::~hkpRagdollLimitsDrawer(void)
-//{
-//    mangled_ppc("??1hkpRagdollLimitsDrawer@@QAA@XZ");
-//};
-
-//public: virtual hkDisplaySemiCircle::~hkDisplaySemiCircle(void)
-//{
-//    mangled_ppc("??1hkDisplaySemiCircle@@UAA@XZ");
-//};
-
-//public: virtual hkDisplayCone::~hkDisplayCone(void)
-//{
-//    mangled_ppc("??1hkDisplayCone@@UAA@XZ");
-//};
-
-//public: virtual hkDisplayPlane::~hkDisplayPlane(void)
-//{
-//    mangled_ppc("??1hkDisplayPlane@@UAA@XZ");
-//};
-
-//public: int hkSmallArray<struct hkConstraintInternal>::getSize(void) const
-//{
-//    mangled_ppc("?getSize@?$hkSmallArray@UhkConstraintInternal@@@@QBAHXZ");
-//};
-
-//public: struct hkConstraintInternal const & hkSmallArray<struct hkConstraintInternal>::operator[](int) const
-//{
-//    mangled_ppc("??A?$hkSmallArray@UhkConstraintInternal@@@@QBAABUhkConstraintInternal@@H@Z");
-//};
-
-//[thunk]: protected: virtual void * hkpConstraintViewer::`vector deleting destructor'(unsigned int)
-//{
-//    mangled_ppc("??_EhkpConstraintViewer@@OCA@AAPAXI@Z");
-//};
-
-//[thunk]: protected: virtual void * hkpConstraintViewer::`vector deleting destructor'(unsigned int)
-//{
-//    mangled_ppc("??_EhkpConstraintViewer@@O7AAPAXI@Z");
-//};
-
-//[thunk]: protected: virtual void * hkpConstraintViewer::`vector deleting destructor'(unsigned int)
-//{
-//    mangled_ppc("??_EhkpConstraintViewer@@OCI@AAPAXI@Z");
-//};
-
+    HK_MONITOR_TIMER("Et");
+}

@@ -26,6 +26,7 @@ public:
     hkMultiThreadCheck();
     bool isMarkedForReadRecursive();
     void markForWrite();
+    void unmarkForRead();
     void unmarkForWrite();
 
     static hkCriticalSection * m_criticalSection;

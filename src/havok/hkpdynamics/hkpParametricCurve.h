@@ -4,27 +4,13 @@
 #include "havok/hkbase/hkMemoryRouter.h"
 #include "havok/hkbase/hkFinishLoadedObjectFlag.h"
 
-class hkVector4;
-class hkTransform;
-struct hkContainerHeapAllocator;
 template<typename T, typename Allocator> class hkArray;
+struct hkContainerHeapAllocator;
 
 class hkpParametricCurve : public hkReferencedObject
 {
 public:
     static hkClass const & staticClass();
-
-    virtual void getPoint(float t, hkVector4 & point) const = 0;
-    virtual float getNearestPoint(float t, hkVector4 const & query, hkVector4 & point) const = 0;
-    virtual void getTangent(float t, hkVector4 & tangent) const = 0;
-    virtual float getStart() const = 0;
-    virtual float getEnd() const = 0;
-    virtual float getLengthFromStart(float t) const = 0;
-    virtual void getBinormal(float t, hkVector4 & binormal) const = 0;
-    virtual hkBool isClosedLoop() const = 0;
-    virtual void getPointsToDraw(hkArray<hkVector4, hkContainerHeapAllocator> & points) const = 0;
-    virtual void transformPoints(hkTransform const & transform) = 0;
-    virtual hkpParametricCurve * clone() = 0;
 
     static void * operator new(unsigned int, void * storage)
     {
@@ -41,4 +27,16 @@ public:
         : hkReferencedObject(flag)
     {
     }
+
+    virtual void getPoint(float t, class hkVector4 & pointOnCurve) const = 0;
+    virtual float getNearestPoint(float t, class hkVector4 const & nearPoint, class hkVector4 & pointOnCurve) const = 0;
+    virtual void getTangent(float t, class hkVector4 & tangent) const = 0;
+    virtual float getStart() const = 0;
+    virtual float getEnd() const = 0;
+    virtual float getLengthFromStart(float t) const = 0;
+    virtual void getBinormal(float t, class hkVector4 & binormal) const = 0;
+    virtual hkBool isClosedLoop() const = 0;
+    virtual void getPointsToDraw(class hkArray<class hkVector4, struct hkContainerHeapAllocator> & pointsOnCurve) const = 0;
+    virtual void transformPoints(class hkTransform const & transformation) = 0;
+    virtual hkpParametricCurve * clone() = 0;
 };

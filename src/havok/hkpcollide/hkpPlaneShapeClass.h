@@ -19,6 +19,9 @@ public:
     static hkClass const & staticClass();
     static hkInternalClassMember const Members[];
 
+    hkpPlaneShape(hkVector4 const & direction, hkAabb const & aabb);
+    hkpPlaneShape(hkVector4 const & direction, hkVector4 const & center, hkVector4 const & halfExtents);
+
     explicit hkpPlaneShape(hkFinishLoadedObjectFlag flag)
         : hkpHeightFieldShape(flag)
     {

@@ -1,0 +1,33 @@
+{
+  "cluster": "hkpWorldLinearCaster",
+  "description": "havok/hkpcollide/hkpWorldLinearCaster.cpp (3 functions, 1144 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpWorldLinearCaster.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpcollide/hkpWorldLinearCaster.h"
+  ],
+  "functions": [
+    {
+      "name": "?addBroadPhaseHandle@hkpWorldLinearCaster@@MAAMPBVhkpBroadPhaseHandle@@H@Z",
+      "symbol": "?addBroadPhaseHandle@hkpWorldLinearCaster@@MAAMPBVhkpBroadPhaseHandle@@H@Z",
+      "rva": "0x84c9dd20",
+      "size_bytes": 312,
+      "tu_file": "src/havok/hkpcollide/hkpWorldLinearCaster.cpp"
+    },
+    {
+      "name": "?linearCast@hkpWorldLinearCaster@@QAAXABVhkpBroadPhase@@PBVhkpCollidable@@ABUhkpLinearCastInput@@PBVhkpCollidableCollidableFilter@@ABUhkpCollisionInput@@PAUhkpCollisionAgentConfig@@PADAAVhkpCdPointCollector@@PAV8@@Z",
+      "symbol": "?linearCast@hkpWorldLinearCaster@@QAAXABVhkpBroadPhase@@PBVhkpCollidable@@ABUhkpLinearCastInput@@PBVhkpCollidableCollidableFilter@@ABUhkpCollisionInput@@PAUhkpCollisionAgentConfig@@PADAAVhkpCdPointCollector@@PAV8@@Z",
+      "rva": "0x84c9de58",
+      "size_bytes": 808,
+      "tu_file": "src/havok/hkpcollide/hkpWorldLinearCaster.cpp"
+    },
+    {
+      "name": "??0hkpCastAabbInput@hkpBroadPhase@@QAA@XZ",
+      "symbol": "??0hkpCastAabbInput@hkpBroadPhase@@QAA@XZ",
+      "rva": "0x84c9e180",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkpcollide/hkpWorldLinearCaster.cpp"
+    }
+  ]
+}

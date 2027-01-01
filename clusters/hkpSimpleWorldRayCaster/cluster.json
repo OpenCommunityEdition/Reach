@@ -1,0 +1,47 @@
+{
+  "cluster": "hkpSimpleWorldRayCaster",
+  "description": "havok/hkpcollide/hkpSimpleWorldRayCaster.cpp (5 functions, 3476 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpSimpleWorldRayCaster.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpcollide/hkpSimpleWorldRayCaster.h"
+  ],
+  "functions": [
+    {
+      "name": "?addBroadPhaseHandle@hkpSimpleWorldRayCaster@@MAAMPBVhkpBroadPhaseHandle@@H@Z",
+      "symbol": "?addBroadPhaseHandle@hkpSimpleWorldRayCaster@@MAAMPBVhkpBroadPhaseHandle@@H@Z",
+      "rva": "0x84c9cf80",
+      "size_bytes": 388,
+      "tu_file": "src/havok/hkpcollide/hkpSimpleWorldRayCaster.cpp"
+    },
+    {
+      "name": "?castRay@hkpSimpleWorldRayCaster@@QAAXABVhkpBroadPhase@@ABUhkpWorldRayCastInput@@PBVhkpCollisionFilter@@AAUhkpWorldRayCastOutput@@@Z",
+      "symbol": "?castRay@hkpSimpleWorldRayCaster@@QAAXABVhkpBroadPhase@@ABUhkpWorldRayCastInput@@PBVhkpCollisionFilter@@AAUhkpWorldRayCastOutput@@@Z",
+      "rva": "0x84c9d108",
+      "size_bytes": 808,
+      "tu_file": "src/havok/hkpcollide/hkpSimpleWorldRayCaster.cpp"
+    },
+    {
+      "name": "?castRay@hkpSimpleWorldRayCaster@@QAAXABVhkpBroadPhase@@ABUhkpWorldRayCastInput@@PBVhkpCollisionFilter@@PBDAAUhkpWorldRayCastOutput@@@Z",
+      "symbol": "?castRay@hkpSimpleWorldRayCaster@@QAAXABVhkpBroadPhase@@ABUhkpWorldRayCastInput@@PBVhkpCollisionFilter@@PBDAAUhkpWorldRayCastOutput@@@Z",
+      "rva": "0x84c9d430",
+      "size_bytes": 820,
+      "tu_file": "src/havok/hkpcollide/hkpSimpleWorldRayCaster.cpp"
+    },
+    {
+      "name": "?castRayGroup@hkpSimpleWorldRayCaster@@QAAXABVhkpBroadPhase@@PBUhkpWorldRayCastInput@@HPBVhkpCollisionFilter@@PAUhkpWorldRayCastOutput@@@Z",
+      "symbol": "?castRayGroup@hkpSimpleWorldRayCaster@@QAAXABVhkpBroadPhase@@PBUhkpWorldRayCastInput@@HPBVhkpCollisionFilter@@PAUhkpWorldRayCastOutput@@@Z",
+      "rva": "0x84c9d768",
+      "size_bytes": 620,
+      "tu_file": "src/havok/hkpcollide/hkpSimpleWorldRayCaster.cpp"
+    },
+    {
+      "name": "?castRaysFromSinglePoint@hkpSimpleWorldRayCaster@@QAAXABVhkpBroadPhase@@PBUhkpWorldRayCastInput@@HPBVhkpCollisionFilter@@PBDPAUhkpWorldRayCastOutput@@@Z",
+      "symbol": "?castRaysFromSinglePoint@hkpSimpleWorldRayCaster@@QAAXABVhkpBroadPhase@@PBUhkpWorldRayCastInput@@HPBVhkpCollisionFilter@@PBDPAUhkpWorldRayCastOutput@@@Z",
+      "rva": "0x84c9d9d8",
+      "size_bytes": 840,
+      "tu_file": "src/havok/hkpcollide/hkpSimpleWorldRayCaster.cpp"
+    }
+  ]
+}

@@ -1,173 +1,182 @@
 /* ---------- headers */
 
-#include "havok\hkpcollide\hkpCompressedMeshShapeClass.h"
-
-/* ---------- constants */
-
-/* ---------- definitions */
-
-/* ---------- prototypes */
+#define HK_DISABLE_MATH_CONSTRUCTORS
+#include <stddef.h>
+#include "havok/hkpcollide/hkpCompressedMeshShapeClass.h"
 
 /* ---------- globals */
 
-/* ---------- public code */
+static hkInternalClassEnumItem const hkpCompressedMeshShapeMaterialTypeItems[] =
+{
+    { hkpCompressedMeshShape::MATERIAL_NONE, "MATERIAL_NONE" },
+    { hkpCompressedMeshShape::MATERIAL_SINGLE_VALUE_PER_CHUNK, "MATERIAL_SINGLE_VALUE_PER_CHUNK" },
+    { hkpCompressedMeshShape::MATERIAL_ONE_BYTE_PER_TRIANGLE, "MATERIAL_ONE_BYTE_PER_TRIANGLE" },
+    { hkpCompressedMeshShape::MATERIAL_TWO_BYTES_PER_TRIANGLE, "MATERIAL_TWO_BYTES_PER_TRIANGLE" },
+    { hkpCompressedMeshShape::MATERIAL_FOUR_BYTES_PER_TRIANGLE, "MATERIAL_FOUR_BYTES_PER_TRIANGLE" },
+};
 
-/* ---------- private code */
+static hkInternalClassEnum const hkpCompressedMeshShapeEnums[] =
+{
+    { "MaterialType", hkpCompressedMeshShapeMaterialTypeItems, 5, 0, 0 },
+};
 
-/* ---------- reverse engineering */
+hkClassEnum const * const hkpCompressedMeshShapeMaterialTypeEnum = reinterpret_cast<hkClassEnum const *>(&hkpCompressedMeshShapeEnums[0]);
 
-// class hkClassEnum const *const hkpCompressedMeshShapeMaterialTypeEnum; // "?hkpCompressedMeshShapeMaterialTypeEnum@@3PBVhkClassEnum@@B"
-// class hkClass const hkpCompressedMeshShapeChunkClass; // "?hkpCompressedMeshShapeChunkClass@@3VhkClass@@B"
-// class hkTypeInfo const hkpCompressedMeshShapeChunkTypeInfo; // "?hkpCompressedMeshShapeChunkTypeInfo@@3VhkTypeInfo@@B"
-// class hkClass const hkpCompressedMeshShapeBigTriangleClass; // "?hkpCompressedMeshShapeBigTriangleClass@@3VhkClass@@B"
-// class hkTypeInfo const hkpCompressedMeshShapeBigTriangleTypeInfo; // "?hkpCompressedMeshShapeBigTriangleTypeInfo@@3VhkTypeInfo@@B"
-// class hkClass const hkpCompressedMeshShapeConvexPieceClass; // "?hkpCompressedMeshShapeConvexPieceClass@@3VhkClass@@B"
-// class hkTypeInfo const hkpCompressedMeshShapeConvexPieceTypeInfo; // "?hkpCompressedMeshShapeConvexPieceTypeInfo@@3VhkTypeInfo@@B"
-// class hkClass const hkpCompressedMeshShapeClass; // "?hkpCompressedMeshShapeClass@@3VhkClass@@B"
-// class hkTypeInfo const hkpCompressedMeshShapeTypeInfo; // "?hkpCompressedMeshShapeTypeInfo@@3VhkTypeInfo@@B"
+static hkInternalClassMember const hkpCompressedMeshShape_ChunkClass_Members[] =
+{
+    { "offset", 0, 0, 12, 0, 0, 0, offsetof(hkpCompressedMeshShape::Chunk, m_offset), 0 },
+    { "vertices", 0, 0, 22, 6, 0, 0, offsetof(hkpCompressedMeshShape::Chunk, m_vertices), 0 },
+    { "indices", 0, 0, 22, 6, 0, 0, offsetof(hkpCompressedMeshShape::Chunk, m_indices), 0 },
+    { "stripLengths", 0, 0, 22, 6, 0, 0, offsetof(hkpCompressedMeshShape::Chunk, m_stripLengths), 0 },
+    { "weldingInfo", 0, 0, 22, 6, 0, 0, offsetof(hkpCompressedMeshShape::Chunk, m_weldingInfo), 0 },
+    { "materialInfo", 0, 0, 8, 0, 0, 0, offsetof(hkpCompressedMeshShape::Chunk, m_materialInfo), 0 },
+    { "reference", 0, 0, 6, 0, 0, 0, offsetof(hkpCompressedMeshShape::Chunk, m_reference), 0 },
+    { "transformIndex", 0, 0, 6, 0, 0, 0, offsetof(hkpCompressedMeshShape::Chunk, m_transformIndex), 0 },
+};
 
-// public: static class hkClass const & hkpCompressedMeshShape::Chunk::staticClass(void);
-// public: static class hkClass const & hkpCompressedMeshShape::BigTriangle::staticClass(void);
-// public: static class hkClass const & hkpCompressedMeshShape::ConvexPiece::staticClass(void);
-// public: static class hkClass const & hkpCompressedMeshShape::staticClass(void);
-// void finishLoadedObjecthkpCompressedMeshShapeChunk(void *, int);
-// void cleanupLoadedObjecthkpCompressedMeshShapeChunk(void *);
-// void cleanupLoadedObjecthkpCompressedMeshShapeBigTriangle(void *);
-// void finishLoadedObjecthkpCompressedMeshShapeConvexPiece(void *, int);
-// void cleanupLoadedObjecthkpCompressedMeshShapeConvexPiece(void *);
-// void finishLoadedObjecthkpCompressedMeshShape(void *, int);
-// void cleanupLoadedObjecthkpCompressedMeshShape(void *);
-// void const * getVtablehkpCompressedMeshShape(void);
-// public: static void * hkpCompressedMeshShape::Chunk::operator new(unsigned int, void *);
-// public: hkpCompressedMeshShape::Chunk::Chunk(class hkFinishLoadedObjectFlag);
-// public: void * hkpCompressedMeshShape::Chunk::`scalar deleting destructor'(unsigned int);
-// public: static void hkpCompressedMeshShape::Chunk::operator delete(void *);
-// public: hkpCompressedMeshShape::Chunk::~Chunk(void);
-// public: hkArray<unsigned short, struct hkContainerHeapAllocator>::hkArray<unsigned short, struct hkContainerHeapAllocator>(class hkFinishLoadedObjectFlag);
-// public: hkArrayBase<unsigned short>::hkArrayBase<unsigned short>(class hkFinishLoadedObjectFlag);
-// public: static void * hkpCompressedMeshShape::ConvexPiece::operator new(unsigned int, void *);
-// public: hkpCompressedMeshShape::ConvexPiece::ConvexPiece(class hkFinishLoadedObjectFlag);
-// public: void * hkpCompressedMeshShape::ConvexPiece::`scalar deleting destructor'(unsigned int);
-// public: static void hkpCompressedMeshShape::ConvexPiece::operator delete(void *);
-// public: hkpCompressedMeshShape::ConvexPiece::~ConvexPiece(void);
+hkClass const hkpCompressedMeshShapeChunkClass(
+    "hkpCompressedMeshShapeChunk", 0, sizeof(hkpCompressedMeshShape::Chunk), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpCompressedMeshShape_ChunkClass_Members), 8, 0, 0, 0, 4);
 
-//public: static class hkClass const & hkpCompressedMeshShape::Chunk::staticClass(void)
-//{
-//    mangled_ppc("?staticClass@Chunk@hkpCompressedMeshShape@@SAABVhkClass@@XZ");
-//};
+hkClass const & hkpCompressedMeshShape::Chunk::staticClass()
+{
+    return hkpCompressedMeshShapeChunkClass;
+}
 
-//public: static class hkClass const & hkpCompressedMeshShape::BigTriangle::staticClass(void)
-//{
-//    mangled_ppc("?staticClass@BigTriangle@hkpCompressedMeshShape@@SAABVhkClass@@XZ");
-//};
+void finishLoadedObjecthkpCompressedMeshShapeChunk(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpCompressedMeshShape::Chunk(flag);
+}
 
-//public: static class hkClass const & hkpCompressedMeshShape::ConvexPiece::staticClass(void)
-//{
-//    mangled_ppc("?staticClass@ConvexPiece@hkpCompressedMeshShape@@SAABVhkClass@@XZ");
-//};
+void cleanupLoadedObjecthkpCompressedMeshShapeChunk(void * object)
+{
+    static_cast<hkpCompressedMeshShape::Chunk *>(object)->~Chunk();
+}
 
-//public: static class hkClass const & hkpCompressedMeshShape::staticClass(void)
-//{
-//    mangled_ppc("?staticClass@hkpCompressedMeshShape@@SAABVhkClass@@XZ");
-//};
+hkTypeInfo const hkpCompressedMeshShapeChunkTypeInfo("hkpCompressedMeshShapeChunk", finishLoadedObjecthkpCompressedMeshShapeChunk, cleanupLoadedObjecthkpCompressedMeshShapeChunk, 0);
 
-//void finishLoadedObjecthkpCompressedMeshShapeChunk(void *, int)
-//{
-//    mangled_ppc("?finishLoadedObjecthkpCompressedMeshShapeChunk@@YAXPAXH@Z");
-//};
+static hkInternalClassMember const hkpCompressedMeshShape_BigTriangleClass_Members[] =
+{
+    { "a", 0, 0, 6, 0, 0, 0, offsetof(hkpCompressedMeshShape::BigTriangle, m_a), 0 },
+    { "b", 0, 0, 6, 0, 0, 0, offsetof(hkpCompressedMeshShape::BigTriangle, m_b), 0 },
+    { "c", 0, 0, 6, 0, 0, 0, offsetof(hkpCompressedMeshShape::BigTriangle, m_c), 0 },
+    { "material", 0, 0, 8, 0, 0, 0, offsetof(hkpCompressedMeshShape::BigTriangle, m_material), 0 },
+    { "weldingInfo", 0, 0, 6, 0, 0, 0, offsetof(hkpCompressedMeshShape::BigTriangle, m_weldingInfo), 0 },
+};
 
-//void cleanupLoadedObjecthkpCompressedMeshShapeChunk(void *)
-//{
-//    mangled_ppc("?cleanupLoadedObjecthkpCompressedMeshShapeChunk@@YAXPAX@Z");
-//};
+hkClass const hkpCompressedMeshShapeBigTriangleClass(
+    "hkpCompressedMeshShapeBigTriangle", 0, sizeof(hkpCompressedMeshShape::BigTriangle), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpCompressedMeshShape_BigTriangleClass_Members), 5, 0, 0, 0, 1);
 
-//void cleanupLoadedObjecthkpCompressedMeshShapeBigTriangle(void *)
-//{
-//    mangled_ppc("?cleanupLoadedObjecthkpCompressedMeshShapeBigTriangle@@YAXPAX@Z");
-//};
+hkClass const & hkpCompressedMeshShape::BigTriangle::staticClass()
+{
+    return hkpCompressedMeshShapeBigTriangleClass;
+}
 
-//void finishLoadedObjecthkpCompressedMeshShapeConvexPiece(void *, int)
-//{
-//    mangled_ppc("?finishLoadedObjecthkpCompressedMeshShapeConvexPiece@@YAXPAXH@Z");
-//};
+void cleanupLoadedObjecthkpCompressedMeshShapeBigTriangle(void * object)
+{
+    static_cast<hkpCompressedMeshShape::BigTriangle *>(object)->~BigTriangle();
+}
 
-//void cleanupLoadedObjecthkpCompressedMeshShapeConvexPiece(void *)
-//{
-//    mangled_ppc("?cleanupLoadedObjecthkpCompressedMeshShapeConvexPiece@@YAXPAX@Z");
-//};
+hkTypeInfo const hkpCompressedMeshShapeBigTriangleTypeInfo("hkpCompressedMeshShapeBigTriangle", 0, cleanupLoadedObjecthkpCompressedMeshShapeBigTriangle, 0);
 
-//void finishLoadedObjecthkpCompressedMeshShape(void *, int)
-//{
-//    mangled_ppc("?finishLoadedObjecthkpCompressedMeshShape@@YAXPAXH@Z");
-//};
+static hkInternalClassMember const hkpCompressedMeshShape_ConvexPieceClass_Members[] =
+{
+    { "offset", 0, 0, 12, 0, 0, 0, offsetof(hkpCompressedMeshShape::ConvexPiece, m_offset), 0 },
+    { "vertices", 0, 0, 22, 6, 0, 0, offsetof(hkpCompressedMeshShape::ConvexPiece, m_vertices), 0 },
+    { "faceVertices", 0, 0, 22, 4, 0, 0, offsetof(hkpCompressedMeshShape::ConvexPiece, m_faceVertices), 0 },
+    { "faceOffsets", 0, 0, 22, 6, 0, 0, offsetof(hkpCompressedMeshShape::ConvexPiece, m_faceOffsets), 0 },
+    { "reference", 0, 0, 6, 0, 0, 0, offsetof(hkpCompressedMeshShape::ConvexPiece, m_reference), 0 },
+    { "transformIndex", 0, 0, 6, 0, 0, 0, offsetof(hkpCompressedMeshShape::ConvexPiece, m_transformIndex), 0 },
+};
 
-//void cleanupLoadedObjecthkpCompressedMeshShape(void *)
-//{
-//    mangled_ppc("?cleanupLoadedObjecthkpCompressedMeshShape@@YAXPAX@Z");
-//};
+hkClass const hkpCompressedMeshShapeConvexPieceClass(
+    "hkpCompressedMeshShapeConvexPiece", 0, sizeof(hkpCompressedMeshShape::ConvexPiece), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpCompressedMeshShape_ConvexPieceClass_Members), 6, 0, 0, 0, 3);
 
-//void const * getVtablehkpCompressedMeshShape(void)
-//{
-//    mangled_ppc("?getVtablehkpCompressedMeshShape@@YAPBXXZ");
-//};
+hkClass const & hkpCompressedMeshShape::ConvexPiece::staticClass()
+{
+    return hkpCompressedMeshShapeConvexPieceClass;
+}
 
-//public: static void * hkpCompressedMeshShape::Chunk::operator new(unsigned int, void *)
-//{
-//    mangled_ppc("??2Chunk@hkpCompressedMeshShape@@SAPAXIPAX@Z");
-//};
+void finishLoadedObjecthkpCompressedMeshShapeConvexPiece(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpCompressedMeshShape::ConvexPiece(flag);
+}
 
-//public: hkpCompressedMeshShape::Chunk::Chunk(class hkFinishLoadedObjectFlag)
-//{
-//    mangled_ppc("??0Chunk@hkpCompressedMeshShape@@QAA@VhkFinishLoadedObjectFlag@@@Z");
-//};
+void cleanupLoadedObjecthkpCompressedMeshShapeConvexPiece(void * object)
+{
+    static_cast<hkpCompressedMeshShape::ConvexPiece *>(object)->~ConvexPiece();
+}
 
-//public: void * hkpCompressedMeshShape::Chunk::`scalar deleting destructor'(unsigned int)
-//{
-//    mangled_ppc("??_GChunk@hkpCompressedMeshShape@@QAAPAXI@Z");
-//};
+hkTypeInfo const hkpCompressedMeshShapeConvexPieceTypeInfo("hkpCompressedMeshShapeConvexPiece", finishLoadedObjecthkpCompressedMeshShapeConvexPiece, cleanupLoadedObjecthkpCompressedMeshShapeConvexPiece, 0);
 
-//public: static void hkpCompressedMeshShape::Chunk::operator delete(void *)
-//{
-//    mangled_ppc("??3Chunk@hkpCompressedMeshShape@@SAXPAX@Z");
-//};
+static hkpCompressedMeshShapeDefaults const compressedMeshShapeDefaults =
+{
+    { -1, -1, -1, -1, -1, offsetof(hkpCompressedMeshShapeDefaults, weldingType), -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1 },
+    hkpWeldingUtility::WELDING_TYPE_NONE
+};
 
-//public: hkpCompressedMeshShape::Chunk::~Chunk(void)
-//{
-//    mangled_ppc("??1Chunk@hkpCompressedMeshShape@@QAA@XZ");
-//};
+static hkInternalClassMember const hkpCompressedMeshShapeClass_Members[] =
+{
+    { "bitsPerIndex", 0, 0, 7, 0, 0, 0, offsetof(hkpCompressedMeshShape, m_bitsPerIndex), 0 },
+    { "bitsPerWIndex", 0, 0, 7, 0, 0, 0, offsetof(hkpCompressedMeshShape, m_bitsPerWIndex), 0 },
+    { "wIndexMask", 0, 0, 7, 0, 0, 0, offsetof(hkpCompressedMeshShape, m_wIndexMask), 0 },
+    { "indexMask", 0, 0, 7, 0, 0, 0, offsetof(hkpCompressedMeshShape, m_indexMask), 0 },
+    { "radius", 0, 0, 11, 0, 0, 0, offsetof(hkpCompressedMeshShape, m_radius), 0 },
+    { "weldingType", 0, hkpWeldingUtilityWeldingTypeEnum, 24, 4, 0, 0, offsetof(hkpCompressedMeshShape, m_weldingType), 0 },
+    { "materialType", 0, hkpCompressedMeshShapeMaterialTypeEnum, 24, 4, 0, 0, offsetof(hkpCompressedMeshShape, m_materialType), 0 },
+    { "materials", 0, 0, 22, 8, 0, 0, offsetof(hkpCompressedMeshShape, m_materials), 0 },
+    { "materials16", 0, 0, 22, 6, 0, 0, offsetof(hkpCompressedMeshShape, m_materials16), 0 },
+    { "materials8", 0, 0, 22, 4, 0, 0, offsetof(hkpCompressedMeshShape, m_materials8), 0 },
+    { "transforms", 0, 0, 22, 18, 0, 0, offsetof(hkpCompressedMeshShape, m_transforms), 0 },
+    { "bigVertices", 0, 0, 22, 12, 0, 0, offsetof(hkpCompressedMeshShape, m_bigVertices), 0 },
+    { "bigTriangles", &hkpCompressedMeshShapeBigTriangleClass, 0, 22, 25, 0, 0, offsetof(hkpCompressedMeshShape, m_bigTriangles), 0 },
+    { "chunks", &hkpCompressedMeshShapeChunkClass, 0, 22, 25, 0, 0, offsetof(hkpCompressedMeshShape, m_chunks), 0 },
+    { "convexPieces", &hkpCompressedMeshShapeConvexPieceClass, 0, 22, 25, 0, 0, offsetof(hkpCompressedMeshShape, m_convexPieces), 0 },
+    { "error", 0, 0, 11, 0, 0, 0, offsetof(hkpCompressedMeshShape, m_error), 0 },
+    { "bounds", &hkAabbClass, 0, 25, 0, 0, 0, offsetof(hkpCompressedMeshShape, m_bounds), 0 },
+    { "meshMaterials", 0, 0, 20, 0, 0, 1024, offsetof(hkpCompressedMeshShape, m_meshMaterials), 0 },
+    { "materialStriding", 0, 0, 6, 0, 0, 0, offsetof(hkpCompressedMeshShape, m_materialStriding), 0 },
+    { "numMaterials", 0, 0, 6, 0, 0, 0, offsetof(hkpCompressedMeshShape, m_numMaterials), 0 },
+    { "namedMaterials", &hkpNamedMeshMaterialClass, 0, 22, 25, 0, 0, offsetof(hkpCompressedMeshShape, m_namedMaterials), 0 },
+};
 
-//public: hkArray<unsigned short, struct hkContainerHeapAllocator>::hkArray<unsigned short, struct hkContainerHeapAllocator>(class hkFinishLoadedObjectFlag)
-//{
-//    mangled_ppc("??0?$hkArray@GUhkContainerHeapAllocator@@@@QAA@VhkFinishLoadedObjectFlag@@@Z");
-//};
+hkClass const hkpCompressedMeshShapeClass(
+    "hkpCompressedMeshShape", &hkpShapeCollectionClass, sizeof(hkpCompressedMeshShape), 0, 0, reinterpret_cast<hkClassEnum const *>(hkpCompressedMeshShapeEnums), 1,
+    reinterpret_cast<hkClassMember const *>(hkpCompressedMeshShapeClass_Members), 21, &compressedMeshShapeDefaults, 0, 0, 8);
 
-//public: hkArrayBase<unsigned short>::hkArrayBase<unsigned short>(class hkFinishLoadedObjectFlag)
-//{
-//    mangled_ppc("??0?$hkArrayBase@G@@QAA@VhkFinishLoadedObjectFlag@@@Z");
-//};
+hkClass const & hkpCompressedMeshShape::staticClass()
+{
+    return hkpCompressedMeshShapeClass;
+}
 
-//public: static void * hkpCompressedMeshShape::ConvexPiece::operator new(unsigned int, void *)
-//{
-//    mangled_ppc("??2ConvexPiece@hkpCompressedMeshShape@@SAPAXIPAX@Z");
-//};
+void finishLoadedObjecthkpCompressedMeshShape(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpCompressedMeshShape(flag);
+}
 
-//public: hkpCompressedMeshShape::ConvexPiece::ConvexPiece(class hkFinishLoadedObjectFlag)
-//{
-//    mangled_ppc("??0ConvexPiece@hkpCompressedMeshShape@@QAA@VhkFinishLoadedObjectFlag@@@Z");
-//};
+void cleanupLoadedObjecthkpCompressedMeshShape(void * object)
+{
+    static_cast<hkpCompressedMeshShape *>(object)->~hkpCompressedMeshShape();
+}
 
-//public: void * hkpCompressedMeshShape::ConvexPiece::`scalar deleting destructor'(unsigned int)
-//{
-//    mangled_ppc("??_GConvexPiece@hkpCompressedMeshShape@@QAAPAXI@Z");
-//};
+void const * getVtablehkpCompressedMeshShape()
+{
+    hkFinishLoadedObjectFlag flag;
+    union
+    {
+        void const * vtable;
+        __declspec(align(16)) char bytes[sizeof(hkpCompressedMeshShape)];
+    } storage;
+    new (storage.bytes) hkpCompressedMeshShape(flag);
+    return storage.vtable;
+}
 
-//public: static void hkpCompressedMeshShape::ConvexPiece::operator delete(void *)
-//{
-//    mangled_ppc("??3ConvexPiece@hkpCompressedMeshShape@@SAXPAX@Z");
-//};
-
-//public: hkpCompressedMeshShape::ConvexPiece::~ConvexPiece(void)
-//{
-//    mangled_ppc("??1ConvexPiece@hkpCompressedMeshShape@@QAA@XZ");
-//};
-
+hkTypeInfo const hkpCompressedMeshShapeTypeInfo("hkpCompressedMeshShape", finishLoadedObjecthkpCompressedMeshShape, cleanupLoadedObjecthkpCompressedMeshShape, getVtablehkpCompressedMeshShape());

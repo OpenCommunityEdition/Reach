@@ -1,0 +1,71 @@
+{
+  "cluster": "hkpPlaneShape",
+  "description": "havok/hkpcollide/hkpPlaneShape.cpp (8 functions, 1888 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpPlaneShape.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpcollide/hkpPlaneShape.h",
+    "src/havok/hkpcollide/hkpPlaneShapeClass.h",
+    "src/havok/hkpcollide/hkpRayHitCollector.h",
+    "src/havok/hkpcollide/hkpSampledHeightFieldShapeClass.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkpPlaneShape@@QAA@ABVhkVector4@@ABVhkAabb@@@Z",
+      "symbol": "??0hkpPlaneShape@@QAA@ABVhkVector4@@ABVhkAabb@@@Z",
+      "rva": "0x83fd3188",
+      "size_bytes": 120,
+      "tu_file": "src/havok/hkpcollide/hkpPlaneShape.cpp"
+    },
+    {
+      "name": "??0hkpPlaneShape@@QAA@ABVhkVector4@@00@Z",
+      "symbol": "??0hkpPlaneShape@@QAA@ABVhkVector4@@00@Z",
+      "rva": "0x83fd3200",
+      "size_bytes": 176,
+      "tu_file": "src/havok/hkpcollide/hkpPlaneShape.cpp"
+    },
+    {
+      "name": "?getAabbImpl@hkpPlaneShape@@UBAXABVhkTransform@@MAAVhkAabb@@@Z",
+      "symbol": "?getAabbImpl@hkpPlaneShape@@UBAXABVhkTransform@@MAAVhkAabb@@@Z",
+      "rva": "0x83fd32b0",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkpcollide/hkpPlaneShape.cpp"
+    },
+    {
+      "name": "?castRayImpl@hkpPlaneShape@@UBA?AVhkBool@@ABUhkpShapeRayCastInput@@AAUhkpShapeRayCastOutput@@@Z",
+      "symbol": "?castRayImpl@hkpPlaneShape@@UBA?AVhkBool@@ABUhkpShapeRayCastInput@@AAUhkpShapeRayCastOutput@@@Z",
+      "rva": "0x83fd3300",
+      "size_bytes": 448,
+      "tu_file": "src/havok/hkpcollide/hkpPlaneShape.cpp"
+    },
+    {
+      "name": "?castRayWithCollectorImpl@hkpPlaneShape@@UBAXABUhkpShapeRayCastInput@@ABVhkpCdBody@@AAVhkpRayHitCollector@@@Z",
+      "symbol": "?castRayWithCollectorImpl@hkpPlaneShape@@UBAXABUhkpShapeRayCastInput@@ABVhkpCdBody@@AAVhkpRayHitCollector@@@Z",
+      "rva": "0x83fd34c0",
+      "size_bytes": 336,
+      "tu_file": "src/havok/hkpcollide/hkpPlaneShape.cpp"
+    },
+    {
+      "name": "?castSphere@hkpPlaneShape@@UBAXABUhkpSphereCastInput@hkpHeightFieldShape@@ABVhkpCdBody@@AAVhkpRayHitCollector@@@Z",
+      "symbol": "?castSphere@hkpPlaneShape@@UBAXABUhkpSphereCastInput@hkpHeightFieldShape@@ABVhkpCdBody@@AAVhkpRayHitCollector@@@Z",
+      "rva": "0x83fd3610",
+      "size_bytes": 448,
+      "tu_file": "src/havok/hkpcollide/hkpPlaneShape.cpp"
+    },
+    {
+      "name": "?collideSpheres@hkpPlaneShape@@UBAXABUCollideSpheresInput@hkpHeightFieldShape@@PAVhkVector4@@@Z",
+      "symbol": "?collideSpheres@hkpPlaneShape@@UBAXABUCollideSpheresInput@hkpHeightFieldShape@@PAVhkVector4@@@Z",
+      "rva": "0x83fd37d0",
+      "size_bytes": 224,
+      "tu_file": "src/havok/hkpcollide/hkpPlaneShape.cpp"
+    },
+    {
+      "name": "?calcContentStatistics@hkpPlaneShape@@UBAXPAVhkStatisticsCollector@@PBVhkClass@@@Z",
+      "symbol": "?calcContentStatistics@hkpPlaneShape@@UBAXPAVhkStatisticsCollector@@PBVhkClass@@@Z",
+      "rva": "0x83fd38b0",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpcollide/hkpPlaneShape.cpp"
+    }
+  ]
+}

@@ -47,6 +47,8 @@ struct hkpWorldRayCastOutput : public hkpShapeRayCastOutput
 class hkpRayHitCollector
 {
     friend class hkpConvexShape;
+    friend class hkpPlaneShape;
+    friend class hkpWorldRayCaster;
 public:
     hkpRayHitCollector();
     void reset();

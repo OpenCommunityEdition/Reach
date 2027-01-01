@@ -1,0 +1,55 @@
+{
+  "cluster": "hkpWorldRayCaster",
+  "description": "havok/hkpcollide/hkpWorldRayCaster.cpp (6 functions, 2496 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpWorldRayCaster.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpcollide/hkpRayHitCollector.h",
+    "src/havok/hkpcollide/hkpWorldRayCaster.h"
+  ],
+  "functions": [
+    {
+      "name": "?addBroadPhaseHandle@hkpWorldRayCaster@@MAAMPBVhkpBroadPhaseHandle@@H@Z",
+      "symbol": "?addBroadPhaseHandle@hkpWorldRayCaster@@MAAMPBVhkpBroadPhaseHandle@@H@Z",
+      "rva": "0x84c9c5b8",
+      "size_bytes": 300,
+      "tu_file": "src/havok/hkpcollide/hkpWorldRayCaster.cpp"
+    },
+    {
+      "name": "?castRay@hkpWorldRayCaster@@QAAXABVhkpBroadPhase@@ABUhkpWorldRayCastInput@@PBVhkpCollisionFilter@@PBDAAVhkpRayHitCollector@@@Z",
+      "symbol": "?castRay@hkpWorldRayCaster@@QAAXABVhkpBroadPhase@@ABUhkpWorldRayCastInput@@PBVhkpCollisionFilter@@PBDAAVhkpRayHitCollector@@@Z",
+      "rva": "0x84c9c6e8",
+      "size_bytes": 808,
+      "tu_file": "src/havok/hkpcollide/hkpWorldRayCaster.cpp"
+    },
+    {
+      "name": "?castRayGroup@hkpWorldRayCaster@@QAAXABVhkpBroadPhase@@PBUhkpWorldRayCastInput@@HPBVhkpCollisionFilter@@PAVhkpRayHitCollector@@H@Z",
+      "symbol": "?castRayGroup@hkpWorldRayCaster@@QAAXABVhkpBroadPhase@@PBUhkpWorldRayCastInput@@HPBVhkpCollisionFilter@@PAVhkpRayHitCollector@@H@Z",
+      "rva": "0x84c9ca10",
+      "size_bytes": 628,
+      "tu_file": "src/havok/hkpcollide/hkpWorldRayCaster.cpp"
+    },
+    {
+      "name": "?castRaysFromSinglePoint@hkpWorldRayCaster@@QAAXABVhkpBroadPhase@@PBUhkpWorldRayCastInput@@HPBVhkpCollisionFilter@@PBDPAVhkpRayHitCollector@@H@Z",
+      "symbol": "?castRaysFromSinglePoint@hkpWorldRayCaster@@QAAXABVhkpBroadPhase@@PBUhkpWorldRayCastInput@@HPBVhkpCollisionFilter@@PBDPAVhkpRayHitCollector@@H@Z",
+      "rva": "0x84c9cc88",
+      "size_bytes": 688,
+      "tu_file": "src/havok/hkpcollide/hkpWorldRayCaster.cpp"
+    },
+    {
+      "name": "??0hkpCastRayInput@hkpBroadPhase@@QAA@XZ",
+      "symbol": "??0hkpCastRayInput@hkpBroadPhase@@QAA@XZ",
+      "rva": "0x84c9cf38",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpcollide/hkpWorldRayCaster.cpp"
+    },
+    {
+      "name": "??$hkAddByteOffset@VhkpRayHitCollector@@@@YAPAVhkpRayHitCollector@@PAV0@J@Z",
+      "symbol": "??$hkAddByteOffset@VhkpRayHitCollector@@@@YAPAVhkpRayHitCollector@@PAV0@J@Z",
+      "rva": "0x84c9cf68",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkpcollide/hkpWorldRayCaster.cpp"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "cluster": "hkpWorldClass",
+  "description": "havok/hkpdynamics/hkpWorldClass.cpp (7 functions, 496 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpWorldClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpdynamics/hkpWorld.h",
+    "src/havok/hkpdynamics/hkpWorldClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkpWorld@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpWorld@@SAABVhkClass@@XZ",
+      "rva": "0x84010138",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpWorldClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpWorld@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpWorld@@YAXPAXH@Z",
+      "rva": "0x84010148",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpdynamics/hkpWorldClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpWorld@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpWorld@@YAXPAX@Z",
+      "rva": "0x840101b8",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpdynamics/hkpWorldClass.cpp"
+    },
+    {
+      "name": "?getVtablehkpWorld@@YAPBXXZ",
+      "symbol": "?getVtablehkpWorld@@YAPBXXZ",
+      "rva": "0x840101f8",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpdynamics/hkpWorldClass.cpp"
+    },
+    {
+      "name": "??2hkpWorld@@SAPAXIPAX@Z",
+      "symbol": "??2hkpWorld@@SAPAXIPAX@Z",
+      "rva": "0x84010258",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpWorldClass.cpp"
+    },
+    {
+      "name": "??__EhkpWorldClass@@YAXXZ",
+      "symbol": "??__EhkpWorldClass@@YAXXZ",
+      "rva": "0x85023fd8",
+      "size_bytes": 132,
+      "tu_file": "src/havok/hkpdynamics/hkpWorldClass.cpp"
+    },
+    {
+      "name": "??__EhkpWorldTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpWorldTypeInfo@@YAXXZ",
+      "rva": "0x85024060",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpWorldClass.cpp"
+    }
+  ]
+}

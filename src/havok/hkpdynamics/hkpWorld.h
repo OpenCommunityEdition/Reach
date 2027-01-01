@@ -87,7 +87,10 @@ class hkpWorld : public hkReferencedObject
 {
 public:
     explicit hkpWorld(hkpWorldCinfo const & info, unsigned int sdkVersion = 70000);
+    hkpWorld(hkFinishLoadedObjectFlag flag);
     static void * operator new(unsigned int size);
+    static void * operator new(unsigned int size, void * storage);
+    static hkClass const & staticClass();
     void getWorldAsSystems(hkArray<hkpPhysicsSystem *> & systems) const;
     void addPhysicsSystem(hkpPhysicsSystem const * system);
     void updateCollisionFilterOnWorld(hkpUpdateCollisionFilterOnWorldMode mode, hkpUpdateCollectionFilterMode collectionMode);

@@ -9,6 +9,7 @@
 #include "havok/hkbase/hkClassEnum.h"
 #include "havok/hkbase/hkVector4.h"
 #include "havok/hkpcollide/hkpShape.h"
+#include "havok/hkpcollide/hkpCollisionFilter.h"
 
 /* ---------- constants */
 
@@ -18,6 +19,7 @@ class hkpHeightFieldShape : public hkpShape
 {
 public:
     explicit hkpHeightFieldShape(hkFinishLoadedObjectFlag flag);
+    explicit hkpHeightFieldShape(hkpShapeType type);
 
     struct CollideSpheresInput;
     struct hkpSphereCastInput;
@@ -34,6 +36,12 @@ struct hkpHeightFieldShape::CollideSpheresInput
     class hkSphere const * m_spheres;
     int m_numSpheres;
     float m_tolerance;
+};
+
+struct hkpHeightFieldShape::hkpSphereCastInput : public hkpShapeRayCastInput
+{
+    float m_radius;
+    float m_maxExtraRadius;
 };
 
 class hkpSampledHeightFieldBaseCinfo;

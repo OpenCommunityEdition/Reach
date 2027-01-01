@@ -1,0 +1,289 @@
+{
+  "cluster": "hkpSimulationIsland",
+  "description": "havok/hkpdynamics/hkpSimulationIsland.cpp (38 functions, 13208 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpSimulationIsland.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkReferencedObject.h",
+    "src/havok/hkbase/hkSmallArray.h",
+    "src/havok/hkbase/hkStatisticsCollector.h",
+    "src/havok/hkbase/hkUnionFind.h",
+    "src/havok/hkpdynamics/hkpActionClass.h",
+    "src/havok/hkpdynamics/hkpConstraintAtom.h",
+    "src/havok/hkpdynamics/hkpConstraintConstructionKit.h",
+    "src/havok/hkpdynamics/hkpConstraintInstance.h",
+    "src/havok/hkpdynamics/hkpEntity.h",
+    "src/havok/hkpdynamics/hkpResponseModifier.h",
+    "src/havok/hkpdynamics/hkpSimulationIsland.h",
+    "src/havok/hkpdynamics/hkpWorldObject.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkpSimulationIsland@@IAA@PAVhkpWorld@@@Z",
+      "symbol": "??0hkpSimulationIsland@@IAA@PAVhkpWorld@@@Z",
+      "rva": "0x846829c0",
+      "size_bytes": 396,
+      "tu_file": "src/havok/hkpdynamics/hkpSimulationIsland.cpp"
+    },
+    {
+      "name": "??1hkpSimulationIsland@@MAA@XZ",
+      "symbol": "??1hkpSimulationIsland@@MAA@XZ",
+      "rva": "0x84682b50",
+      "size_bytes": 912,
+      "tu_file": "src/havok/hkpdynamics/hkpSimulationIsland.cpp"
+    },
+    {
+      "name": "?internalAddEntity@hkpSimulationIsland@@IAAXPAVhkpEntity@@@Z",
+      "symbol": "?internalAddEntity@hkpSimulationIsland@@IAAXPAVhkpEntity@@@Z",
+      "rva": "0x84682ee0",
+      "size_bytes": 348,
+      "tu_file": "src/havok/hkpdynamics/hkpSimulationIsland.cpp"
+    },
+    {
+      "name": "?internalRemoveEntity@hkpSimulationIsland@@IAAXPAVhkpEntity@@@Z",
+      "symbol": "?internalRemoveEntity@hkpSimulationIsland@@IAAXPAVhkpEntity@@@Z",
+      "rva": "0x84683040",
+      "size_bytes": 664,
+      "tu_file": "src/havok/hkpdynamics/hkpSimulationIsland.cpp"
+    },
+    {
+      "name": "?calcContentStatistics@hkpSimulationIsland@@UBAXPAVhkStatisticsCollector@@PBVhkClass@@@Z",
+      "symbol": "?calcContentStatistics@hkpSimulationIsland@@UBAXPAVhkStatisticsCollector@@PBVhkClass@@@Z",
+      "rva": "0x846832d8",
+      "size_bytes": 796,
+      "tu_file": "src/havok/hkpdynamics/hkpSimulationIsland.cpp"
+    },
+    {
+      "name": "?addAction@hkpSimulationIsland@@IAAXPAVhkpAction@@@Z",
+      "symbol": "?addAction@hkpSimulationIsland@@IAAXPAVhkpAction@@@Z",
+      "rva": "0x846835f8",
+      "size_bytes": 228,
+      "tu_file": "src/havok/hkpdynamics/hkpSimulationIsland.cpp"
+    },
+    {
+      "name": "?removeAction@hkpSimulationIsland@@IAAXPAVhkpAction@@@Z",
+      "symbol": "?removeAction@hkpSimulationIsland@@IAAXPAVhkpAction@@@Z",
+      "rva": "0x846836e0",
+      "size_bytes": 392,
+      "tu_file": "src/havok/hkpdynamics/hkpSimulationIsland.cpp"
+    },
+    {
+      "name": "?isFullyConnected@hkpSimulationIsland@@QAA_NXZ",
+      "symbol": "?isFullyConnected@hkpSimulationIsland@@QAA_NXZ",
+      "rva": "0x84683868",
+      "size_bytes": 140,
+      "tu_file": "src/havok/hkpdynamics/hkpSimulationIsland.cpp"
+    },
+    {
+      "name": "?isFullyConnected@hkpSimulationIsland@@IAA_NAAVhkUnionFind@@@Z",
+      "symbol": "?isFullyConnected@hkpSimulationIsland@@IAA_NAAVhkUnionFind@@@Z",
+      "rva": "0x846838f8",
+      "size_bytes": 1460,
+      "tu_file": "src/havok/hkpdynamics/hkpSimulationIsland.cpp"
+    },
+    {
+      "name": "?hkSimulationIsland_isSameIslandOrToBeMerged@@YA?AVhkBool@@PAVhkpWorld@@PAVhkpSimulationIsland@@1@Z",
+      "symbol": "?hkSimulationIsland_isSameIslandOrToBeMerged@@YA?AVhkBool@@PAVhkpWorld@@PAVhkpSimulationIsland@@1@Z",
+      "rva": "0x84683eb0",
+      "size_bytes": 344,
+      "tu_file": "src/havok/hkpdynamics/hkpSimulationIsland.cpp"
+    },
+    {
+      "name": "?isValid@hkpSimulationIsland@@QAAXXZ",
+      "symbol": "?isValid@hkpSimulationIsland@@QAAXXZ",
+      "rva": "0x84684008",
+      "size_bytes": 4780,
+      "tu_file": "src/havok/hkpdynamics/hkpSimulationIsland.cpp"
+    },
+    {
+      "name": "?addConstraintToCriticalLockedIsland@hkpSimulationIsland@@MAAXPAVhkpConstraintInstance@@@Z",
+      "symbol": "?addConstraintToCriticalLockedIsland@hkpSimulationIsland@@MAAXPAVhkpConstraintInstance@@@Z",
+      "rva": "0x846852b8",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpdynamics/hkpSimulationIsland.cpp"
+    },
+    {
+      "name": "?removeConstraintFromCriticalLockedIsland@hkpSimulationIsland@@MAAXPAVhkpConstraintInstance@@@Z",
+      "symbol": "?removeConstraintFromCriticalLockedIsland@hkpSimulationIsland@@MAAXPAVhkpConstraintInstance@@@Z",
+      "rva": "0x84685300",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpdynamics/hkpSimulationIsland.cpp"
+    },
+    {
+      "name": "?addCallbackRequest@hkpSimulationIsland@@MAAXPAVhkpConstraintInstance@@H@Z",
+      "symbol": "?addCallbackRequest@hkpSimulationIsland@@MAAXPAVhkpConstraintInstance@@H@Z",
+      "rva": "0x84685348",
+      "size_bytes": 120,
+      "tu_file": "src/havok/hkpdynamics/hkpSimulationIsland.cpp"
+    },
+    {
+      "name": "?mergeConstraintInfo@hkpSimulationIsland@@QAAXAAV1@@Z",
+      "symbol": "?mergeConstraintInfo@hkpSimulationIsland@@QAAXAAV1@@Z",
+      "rva": "0x846853c0",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkpdynamics/hkpSimulationIsland.cpp"
+    },
+    {
+      "name": "?markForWrite@hkpSimulationIsland@@QAAXXZ",
+      "symbol": "?markForWrite@hkpSimulationIsland@@QAAXXZ",
+      "rva": "0x846853f8",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpdynamics/hkpSimulationIsland.cpp"
+    },
+    {
+      "name": "?checkAccessRw@hkpSimulationIsland@@MAAXXZ",
+      "symbol": "?checkAccessRw@hkpSimulationIsland@@MAAXXZ",
+      "rva": "0x84685428",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkpdynamics/hkpSimulationIsland.cpp"
+    },
+    {
+      "name": "?getClassType@hkpSimulationIsland@@UBAPBVhkClass@@XZ",
+      "symbol": "?getClassType@hkpSimulationIsland@@UBAPBVhkClass@@XZ",
+      "rva": "0x84685490",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpSimulationIsland.cpp"
+    },
+    {
+      "name": "merged_846854A0",
+      "symbol": "merged_846854A0",
+      "rva": "0x846854a0",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpSimulationIsland.cpp"
+    },
+    {
+      "name": "??3hkpSimulationIsland@@SAXPAX@Z",
+      "symbol": "??3hkpSimulationIsland@@SAXPAX@Z",
+      "rva": "0x846854e8",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpSimulationIsland.cpp"
+    },
+    {
+      "name": "?getAllocatedSize@hkReferencedObject@@QBAHXZ",
+      "symbol": "?getAllocatedSize@hkReferencedObject@@QBAHXZ",
+      "rva": "0x84685540",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkpdynamics/hkpSimulationIsland.cpp"
+    },
+    {
+      "name": "?isOneGroup@hkUnionFind@@QAA?AVhkBool@@XZ",
+      "symbol": "?isOneGroup@hkUnionFind@@QAA?AVhkBool@@XZ",
+      "rva": "0x84685558",
+      "size_bytes": 92,
+      "tu_file": "src/havok/hkpdynamics/hkpSimulationIsland.cpp"
+    },
+    {
+      "name": "?getSlaveEntity@hkConstraintInternal@@QBAPAVhkpEntity@@XZ",
+      "symbol": "?getSlaveEntity@hkConstraintInternal@@QBAPAVhkpEntity@@XZ",
+      "rva": "0x846855b8",
+      "size_bytes": 36,
+      "tu_file": "src/havok/hkpdynamics/hkpSimulationIsland.cpp"
+    },
+    {
+      "name": "?getAdditionalSchemaSize@hkpResponseModifier@@SAGE@Z",
+      "symbol": "?getAdditionalSchemaSize@hkpResponseModifier@@SAGE@Z",
+      "rva": "0x846855e0",
+      "size_bytes": 384,
+      "tu_file": "src/havok/hkpdynamics/hkpSimulationIsland.cpp"
+    },
+    {
+      "name": "?merge@hkpConstraintInfo@@QAAXABU1@@Z",
+      "symbol": "?merge@hkpConstraintInfo@@QAAXABU1@@Z",
+      "rva": "0x84685760",
+      "size_bytes": 148,
+      "tu_file": "src/havok/hkpdynamics/hkpSimulationIsland.cpp"
+    },
+    {
+      "name": "??8?$hkEnum@W4ConstraintPriority@hkpConstraintInstance@@E@@QBA?AVhkBool@@W4ConstraintPriority@hkpConstraintInstance@@@Z",
+      "symbol": "??8?$hkEnum@W4ConstraintPriority@hkpConstraintInstance@@E@@QBA?AVhkBool@@W4ConstraintPriority@hkpConstraintInstance@@@Z",
+      "rva": "0x846857f8",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkpdynamics/hkpSimulationIsland.cpp"
+    },
+    {
+      "name": "??1?$hkInplaceArray@PAVhkpEntity@@$00UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkInplaceArray@PAVhkpEntity@@$00UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x84685850",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpdynamics/hkpSimulationIsland.cpp"
+    },
+    {
+      "name": "??1?$hkInplaceArray@PAVhkpEntity@@$09UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkInplaceArray@PAVhkpEntity@@$09UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x84685878",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpdynamics/hkpSimulationIsland.cpp"
+    },
+    {
+      "name": "?indexOf@?$hkArrayBase@PAVhkpSimulationIsland@@@@QBAHABQAVhkpSimulationIsland@@HH@Z",
+      "symbol": "?indexOf@?$hkArrayBase@PAVhkpSimulationIsland@@@@QBAHABQAVhkpSimulationIsland@@HH@Z",
+      "rva": "0x846858a0",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkpdynamics/hkpSimulationIsland.cpp"
+    },
+    {
+      "name": "?indexOf@?$hkArrayBase@PAVhkpAction@@@@QBAHABQAVhkpAction@@HH@Z",
+      "symbol": "?indexOf@?$hkArrayBase@PAVhkpAction@@@@QBAHABQAVhkpAction@@HH@Z",
+      "rva": "0x84685928",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkpdynamics/hkpSimulationIsland.cpp"
+    },
+    {
+      "name": "?popBack@?$hkArrayBase@PAVhkpEntity@@@@QAAXH@Z",
+      "symbol": "?popBack@?$hkArrayBase@PAVhkpEntity@@@@QAAXH@Z",
+      "rva": "0x846859b0",
+      "size_bytes": 224,
+      "tu_file": "src/havok/hkpdynamics/hkpSimulationIsland.cpp"
+    },
+    {
+      "name": "??0?$hkInplaceArray@PAVhkpEntity@@$00UhkContainerHeapAllocator@@@@QAA@H@Z",
+      "symbol": "??0?$hkInplaceArray@PAVhkpEntity@@$00UhkContainerHeapAllocator@@@@QAA@H@Z",
+      "rva": "0x84685a90",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkpdynamics/hkpSimulationIsland.cpp"
+    },
+    {
+      "name": "??$addArray@PAVhkpEntity@@@hkStatisticsCollector@@QAAXPBDABV?$hkArray@PAVhkpEntity@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "??$addArray@PAVhkpEntity@@@hkStatisticsCollector@@QAAXPBDABV?$hkArray@PAVhkpEntity@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x84685ad0",
+      "size_bytes": 176,
+      "tu_file": "src/havok/hkpdynamics/hkpSimulationIsland.cpp"
+    },
+    {
+      "name": "??$addSmallArray@UhkConstraintInternal@@@hkStatisticsCollector@@QAAXPBDABV?$hkSmallArray@UhkConstraintInternal@@@@@Z",
+      "symbol": "??$addSmallArray@UhkConstraintInternal@@@hkStatisticsCollector@@QAAXPBDABV?$hkSmallArray@UhkConstraintInternal@@@@@Z",
+      "rva": "0x84685b80",
+      "size_bytes": 152,
+      "tu_file": "src/havok/hkpdynamics/hkpSimulationIsland.cpp"
+    },
+    {
+      "name": "??$addArray@PAVhkpAction@@@hkStatisticsCollector@@QAAXPBDABV?$hkArray@PAVhkpAction@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "??$addArray@PAVhkpAction@@@hkStatisticsCollector@@QAAXPBDABV?$hkArray@PAVhkpAction@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x84685c18",
+      "size_bytes": 176,
+      "tu_file": "src/havok/hkpdynamics/hkpSimulationIsland.cpp"
+    },
+    {
+      "name": "??0?$hkInplaceArray@PAVhkpEntity@@$09UhkContainerHeapAllocator@@@@QAA@H@Z",
+      "symbol": "??0?$hkInplaceArray@PAVhkpEntity@@$09UhkContainerHeapAllocator@@@@QAA@H@Z",
+      "rva": "0x84685cc8",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkpdynamics/hkpSimulationIsland.cpp"
+    },
+    {
+      "name": "?begin@?$hkArrayBase@PAVhkpAction@@@@QBAPBQAVhkpAction@@XZ",
+      "symbol": "?begin@?$hkArrayBase@PAVhkpAction@@@@QBAPBQAVhkpAction@@XZ",
+      "rva": "0x84685d08",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpSimulationIsland.cpp"
+    },
+    {
+      "name": "??__EhkpSimulationIslandClass@@YAXXZ",
+      "symbol": "??__EhkpSimulationIslandClass@@YAXXZ",
+      "rva": "0x85025b20",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkpdynamics/hkpSimulationIsland.cpp"
+    }
+  ]
+}

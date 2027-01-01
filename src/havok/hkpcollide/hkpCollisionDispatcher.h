@@ -10,6 +10,7 @@
 
 #include "havok/hkpcollide/hkpShapeType.h"
 #include "havok/hkbase/hkReferencedObject.h"
+#include "havok/hkbase/hkError.h"
 
 enum hkpCollidableQualityType;
 class hkpCollisionAgent;
@@ -204,6 +205,38 @@ public:
     void initCollisionQualityInfo(InitCollisionQualityInfo & info);
     void disableDebugging();
     void debugPrintTable();
+    hkpContactMgrFactory * getContactMgrFactory(int responseA, int responseB) const
+    {
+        do
+        {
+            if (!(unsigned(responseA) < HK_MAX_RESPONSE_TYPE))
+            {
+                char buf[512];
+                hkErrStream ostr(buf, sizeof(buf));
+                ostr << "unsigned(responseA) < HK_MAX_RESPONSE_TYPE" << "\n";
+                ostr << "Response Type A is outside [ 0 .. " << HK_MAX_RESPONSE_TYPE - 1 << "]";
+                if (hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ASSERT, 0x34f4a8bd, buf, "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/Collide/Dispatch/hkpCollisionDispatcher.inl", 13))
+                {
+                    __debugbreak();
+                }
+            }
+        } while (0);
+        do
+        {
+            if (!(unsigned(responseB) < HK_MAX_RESPONSE_TYPE))
+            {
+                char buf[512];
+                hkErrStream ostr(buf, sizeof(buf));
+                ostr << "unsigned(responseB) < HK_MAX_RESPONSE_TYPE" << "\n";
+                ostr << "Response Type B is outside [ 0 .. " << HK_MAX_RESPONSE_TYPE - 1 << "]";
+                if (hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ASSERT, 0x28956f94, buf, "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/Collide/Dispatch/hkpCollisionDispatcher.inl", 14))
+                {
+                    __debugbreak();
+                }
+            }
+        } while (0);
+        return m_contactMgrFactories[responseA][responseB];
+    }
     void registerContactMgrFactory(hkpContactMgrFactory * factory, int responseA, int responseB);
     void registerContactMgrFactoryWithAll(hkpContactMgrFactory * factory, int responseA);
 

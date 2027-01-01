@@ -67,6 +67,7 @@ public:
 
     hkpCollidable const * getCollidable() const;
     hkpLinkedCollidable * getLinkedCollidable();
+    hkpLinkedCollidable const * getLinkedCollidable() const;
     inline hkpLinkedCollidable const * getCollidableMtUnchecked() const
     {
         return &m_collidable;
@@ -79,6 +80,8 @@ public:
     hkpCollidable * getCollidableRw();
     hkMultiThreadCheck & getMultiThreadCheck();
 
+
+    friend class hkpSimulationIsland;
 
 protected:
     hkpWorldObject(hkpShape const * shape, BroadPhaseType type);

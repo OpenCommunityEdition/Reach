@@ -44,6 +44,7 @@ public:
     virtual void getRuntimeInfo(hkBool wantRuntime, RuntimeInfo & info) const = 0;
     virtual hkpSolverResults * getSolverResults(void * runtime);
     virtual void addInstance(hkpConstraintInstance * instance, void * runtime, int size) const;
+    void removeInstance(hkpConstraintInstance * instance, void * runtime, int size) const;
     virtual void buildJacobian(hkpConstraintQueryIn const & input, hkpConstraintQueryOut & output);
     virtual hkBool isBuildJacobianCallbackRequired() const;
     virtual void buildJacobianCallback(hkpConstraintQueryIn const & input);

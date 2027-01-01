@@ -1,0 +1,95 @@
+{
+  "cluster": "hkpWorldAgentUtil",
+  "description": "havok/hkpdynamics/hkpWorldAgentUtil.cpp (11 functions, 3532 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpWorldAgentUtil.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkAlgorithm.h",
+    "src/havok/hkpcollide/hkpAgentNnMachine.h",
+    "src/havok/hkpcollide/hkpCollisionDispatcher.h",
+    "src/havok/hkpdynamics/hkpMaterial.h",
+    "src/havok/hkpdynamics/hkpSimulationIsland.h",
+    "src/havok/hkpdynamics/hkpWorldAgentUtil.h",
+    "src/havok/hkpdynamics/hkpWorldOperationUtil.h"
+  ],
+  "functions": [
+    {
+      "name": "?addAgent@hkpWorldAgentUtil@@SAPAUhkpAgentNnEntry@@PAVhkpLinkedCollidable@@0ABUhkpProcessCollisionInput@@@Z",
+      "symbol": "?addAgent@hkpWorldAgentUtil@@SAPAUhkpAgentNnEntry@@PAVhkpLinkedCollidable@@0ABUhkpProcessCollisionInput@@@Z",
+      "rva": "0x84660e90",
+      "size_bytes": 792,
+      "tu_file": "src/havok/hkpdynamics/hkpWorldAgentUtil.cpp"
+    },
+    {
+      "name": "?getAnyNonFixedIsland@@YAPAVhkpSimulationIsland@@PAV1@0@Z",
+      "symbol": "?getAnyNonFixedIsland@@YAPAVhkpSimulationIsland@@PAV1@0@Z",
+      "rva": "0x846611a8",
+      "size_bytes": 280,
+      "tu_file": "src/havok/hkpdynamics/hkpWorldAgentUtil.cpp"
+    },
+    {
+      "name": "?removeAgent@hkpWorldAgentUtil@@SAXPAUhkpAgentNnEntry@@@Z",
+      "symbol": "?removeAgent@hkpWorldAgentUtil@@SAXPAUhkpAgentNnEntry@@@Z",
+      "rva": "0x846612c0",
+      "size_bytes": 532,
+      "tu_file": "src/havok/hkpdynamics/hkpWorldAgentUtil.cpp"
+    },
+    {
+      "name": "?removeAgentAndItsToiEvents@hkpWorldAgentUtil@@SAXPAUhkpAgentNnEntry@@@Z",
+      "symbol": "?removeAgentAndItsToiEvents@hkpWorldAgentUtil@@SAXPAUhkpAgentNnEntry@@@Z",
+      "rva": "0x846614d8",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpdynamics/hkpWorldAgentUtil.cpp"
+    },
+    {
+      "name": "?getIslandFromAgentEntry@hkpWorldAgentUtil@@SAPAVhkpSimulationIsland@@PAUhkpAgentNnEntry@@PAV2@1@Z",
+      "symbol": "?getIslandFromAgentEntry@hkpWorldAgentUtil@@SAPAVhkpSimulationIsland@@PAUhkpAgentNnEntry@@PAV2@1@Z",
+      "rva": "0x84661538",
+      "size_bytes": 372,
+      "tu_file": "src/havok/hkpdynamics/hkpWorldAgentUtil.cpp"
+    },
+    {
+      "name": "?updateEntityShapeCollectionFilter@hkpWorldAgentUtil@@SAXPAVhkpEntity@@AAUhkpCollisionInput@@@Z",
+      "symbol": "?updateEntityShapeCollectionFilter@hkpWorldAgentUtil@@SAXPAVhkpEntity@@AAUhkpCollisionInput@@@Z",
+      "rva": "0x846616b0",
+      "size_bytes": 408,
+      "tu_file": "src/havok/hkpdynamics/hkpWorldAgentUtil.cpp"
+    },
+    {
+      "name": "?getAgentData@@YAPAXPAUhkpAgentNnEntry@@@Z",
+      "symbol": "?getAgentData@@YAPAXPAUhkpAgentNnEntry@@@Z",
+      "rva": "0x84661848",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpWorldAgentUtil.cpp"
+    },
+    {
+      "name": "?invalidateTim@hkpWorldAgentUtil@@SAXPAVhkpEntity@@ABUhkpCollisionInput@@@Z",
+      "symbol": "?invalidateTim@hkpWorldAgentUtil@@SAXPAVhkpEntity@@ABUhkpCollisionInput@@@Z",
+      "rva": "0x846618a0",
+      "size_bytes": 140,
+      "tu_file": "src/havok/hkpdynamics/hkpWorldAgentUtil.cpp"
+    },
+    {
+      "name": "?warpTime@hkpWorldAgentUtil@@SAXPAVhkpSimulationIsland@@MMABUhkpCollisionInput@@@Z",
+      "symbol": "?warpTime@hkpWorldAgentUtil@@SAXPAVhkpSimulationIsland@@MMABUhkpCollisionInput@@@Z",
+      "rva": "0x84661930",
+      "size_bytes": 332,
+      "tu_file": "src/havok/hkpdynamics/hkpWorldAgentUtil.cpp"
+    },
+    {
+      "name": "?getContactMgrFactory@hkpCollisionDispatcher@@QBAPAVhkpContactMgrFactory@@HH@Z",
+      "symbol": "?getContactMgrFactory@hkpCollisionDispatcher@@QBAPAVhkpContactMgrFactory@@HH@Z",
+      "rva": "0x84661a80",
+      "size_bytes": 440,
+      "tu_file": "src/havok/hkpdynamics/hkpWorldAgentUtil.cpp"
+    },
+    {
+      "name": "??$swap@PBVhkpCdBody@@@hkAlgorithm@@YAXAAPBVhkpCdBody@@0@Z",
+      "symbol": "??$swap@PBVhkpCdBody@@@hkAlgorithm@@YAXAAPBVhkpCdBody@@0@Z",
+      "rva": "0x84661c38",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkpdynamics/hkpWorldAgentUtil.cpp"
+    }
+  ]
+}

@@ -16,7 +16,6 @@ class hkStaticClassNameRegistry : public hkClassNameRegistry
 public:
     hkStaticClassNameRegistry(hkClass * const * classes, int classVersion, char const * name);
     hkStaticClassNameRegistry(hkClass const * const * classes, int classVersion, char const * name);
-    virtual ~hkStaticClassNameRegistry();
     virtual char const * getName() const;
     virtual void getClasses(hkArray<hkClass const *> & classes) const;
     virtual hkClass const * getClassByName(char const * name) const;

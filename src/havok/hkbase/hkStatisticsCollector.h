@@ -57,6 +57,15 @@ public:
         }
     }
 
+    template<typename T>
+    void addSmallArray(char const * name, hkSmallArray<T> const & array)
+    {
+        if (!(array.m_capacityAndFlags & hkSmallArray<T>::DONT_DEALLOCATE_FLAG))
+        {
+            addChunk(MEMORY_ARRAY, name, array.begin(), array.getSize() * sizeof(T), array.getCapacity() * sizeof(T));
+        }
+    }
+
     hkClass const * findClassType(hkReferencedObject const * object);
     static int getAllocatedSize(void const * ptr, int size);
     void addNormalChunk(char const * name, void const * ptr, int size, int allocated);

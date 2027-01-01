@@ -15,6 +15,7 @@ public:
         RESPONSE_MAX_ID = 4
     };
 
+    ResponseType getResponseType() const;
     float getFriction() const;
     static hkClass const & staticClass();
     static struct hkInternalClassMember const Members[];

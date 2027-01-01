@@ -58,6 +58,9 @@ protected:
 
 public:
 
+    AtomType getType() const { return m_type; }
+    int isModifierType() const;
+
     hkEnum<AtomType, unsigned short> m_type;
 };
 
@@ -361,6 +364,8 @@ protected:
 
 public:
     explicit hkpModifierConstraintAtom(hkFinishLoadedObjectFlag flag);
+    int addModifierDataToConstraintInfo(hkpConstraintInfo & info, hkUint8 & usedFlags) const;
+    static int addAllModifierDataToConstraintInfo(hkpModifierConstraintAtom * modifier, hkpConstraintInfo & info, unsigned char & usedFlags);
 
     __declspec(align(16)) hkUint16 m_modifierAtomSize;
     hkUint16 m_childSize;

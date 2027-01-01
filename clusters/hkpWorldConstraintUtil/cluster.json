@@ -1,0 +1,175 @@
+{
+  "cluster": "hkpWorldConstraintUtil",
+  "description": "havok/hkpdynamics/hkpWorldConstraintUtil.cpp (22 functions, 9052 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpWorldConstraintUtil.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkArrayUtil.h",
+    "src/havok/hkbase/hkMemoryRouter.h",
+    "src/havok/hkbase/hkSmallArray.h",
+    "src/havok/hkpdynamics/hkpConstraintAtom.h",
+    "src/havok/hkpdynamics/hkpConstraintData.h",
+    "src/havok/hkpdynamics/hkpConstraintInstance.h",
+    "src/havok/hkpdynamics/hkpEntity.h",
+    "src/havok/hkpdynamics/hkpResponseModifier.h",
+    "src/havok/hkpdynamics/hkpSimulationIsland.h",
+    "src/havok/hkpdynamics/hkpWorldConstraintUtil.h"
+  ],
+  "functions": [
+    {
+      "name": "?addConstraint@hkpWorldConstraintUtil@@SAXPAVhkpWorld@@PAVhkpConstraintInstance@@@Z",
+      "symbol": "?addConstraint@hkpWorldConstraintUtil@@SAXPAVhkpWorld@@PAVhkpConstraintInstance@@@Z",
+      "rva": "0x846a98e0",
+      "size_bytes": 2856,
+      "tu_file": "src/havok/hkpdynamics/hkpWorldConstraintUtil.cpp"
+    },
+    {
+      "name": "?removeConstraint@hkpWorldConstraintUtil@@SAXPAVhkpConstraintInstance@@@Z",
+      "symbol": "?removeConstraint@hkpWorldConstraintUtil@@SAXPAVhkpConstraintInstance@@@Z",
+      "rva": "0x846aa408",
+      "size_bytes": 1224,
+      "tu_file": "src/havok/hkpdynamics/hkpWorldConstraintUtil.cpp"
+    },
+    {
+      "name": "?getConstraint@hkpWorldConstraintUtil@@SAPAVhkpConstraintInstance@@PBVhkpEntity@@0@Z",
+      "symbol": "?getConstraint@hkpWorldConstraintUtil@@SAPAVhkpConstraintInstance@@PBVhkpEntity@@0@Z",
+      "rva": "0x846aa8d0",
+      "size_bytes": 412,
+      "tu_file": "src/havok/hkpdynamics/hkpWorldConstraintUtil.cpp"
+    },
+    {
+      "name": "?addModifier@hkpWorldConstraintUtil@@SAXPAVhkpConstraintInstance@@AAVhkpConstraintOwner@@PAUhkpModifierConstraintAtom@@@Z",
+      "symbol": "?addModifier@hkpWorldConstraintUtil@@SAXPAVhkpConstraintInstance@@AAVhkpConstraintOwner@@PAUhkpModifierConstraintAtom@@@Z",
+      "rva": "0x846aaa70",
+      "size_bytes": 876,
+      "tu_file": "src/havok/hkpdynamics/hkpWorldConstraintUtil.cpp"
+    },
+    {
+      "name": "?removeAndDeleteModifier@hkpWorldConstraintUtil@@SAXPAVhkpConstraintInstance@@AAVhkpConstraintOwner@@W4AtomType@hkpConstraintAtom@@@Z",
+      "symbol": "?removeAndDeleteModifier@hkpWorldConstraintUtil@@SAXPAVhkpConstraintInstance@@AAVhkpConstraintOwner@@W4AtomType@hkpConstraintAtom@@@Z",
+      "rva": "0x846aade0",
+      "size_bytes": 672,
+      "tu_file": "src/havok/hkpdynamics/hkpWorldConstraintUtil.cpp"
+    },
+    {
+      "name": "?findModifier@hkpWorldConstraintUtil@@SAPAUhkpModifierConstraintAtom@@PAVhkpConstraintInstance@@W4AtomType@hkpConstraintAtom@@@Z",
+      "symbol": "?findModifier@hkpWorldConstraintUtil@@SAPAUhkpModifierConstraintAtom@@PAVhkpConstraintInstance@@W4AtomType@hkpConstraintAtom@@@Z",
+      "rva": "0x846ab080",
+      "size_bytes": 232,
+      "tu_file": "src/havok/hkpdynamics/hkpWorldConstraintUtil.cpp"
+    },
+    {
+      "name": "?findLastModifier@hkpWorldConstraintUtil@@SAPAUhkpModifierConstraintAtom@@PAVhkpConstraintInstance@@@Z",
+      "symbol": "?findLastModifier@hkpWorldConstraintUtil@@SAPAUhkpModifierConstraintAtom@@PAVhkpConstraintInstance@@@Z",
+      "rva": "0x846ab168",
+      "size_bytes": 196,
+      "tu_file": "src/havok/hkpdynamics/hkpWorldConstraintUtil.cpp"
+    },
+    {
+      "name": "?updateFatherOfMovedAtom@hkpWorldConstraintUtil@@SAXPAVhkpConstraintInstance@@PBUhkpConstraintAtom@@1H@Z",
+      "symbol": "?updateFatherOfMovedAtom@hkpWorldConstraintUtil@@SAXPAVhkpConstraintInstance@@PBUhkpConstraintAtom@@1H@Z",
+      "rva": "0x846ab230",
+      "size_bytes": 716,
+      "tu_file": "src/havok/hkpdynamics/hkpWorldConstraintUtil.cpp"
+    },
+    {
+      "name": "??0hkConstraintInternal@@QAA@XZ",
+      "symbol": "??0hkConstraintInternal@@QAA@XZ",
+      "rva": "0x846ab500",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpdynamics/hkpWorldConstraintUtil.cpp"
+    },
+    {
+      "name": "?reserveExactly@?$hkArray@EUhkContainerHeapAllocator@@@@QAAXH@Z",
+      "symbol": "?reserveExactly@?$hkArray@EUhkContainerHeapAllocator@@@@QAAXH@Z",
+      "rva": "0x846ab540",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpdynamics/hkpWorldConstraintUtil.cpp"
+    },
+    {
+      "name": "?popBack@?$hkArrayBase@E@@QAAXH@Z",
+      "symbol": "?popBack@?$hkArrayBase@E@@QAAXH@Z",
+      "rva": "0x846ab5a0",
+      "size_bytes": 216,
+      "tu_file": "src/havok/hkpdynamics/hkpWorldConstraintUtil.cpp"
+    },
+    {
+      "name": "?_reserveExactly@?$hkArrayBase@E@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "symbol": "?_reserveExactly@?$hkArrayBase@E@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "rva": "0x846ab678",
+      "size_bytes": 80,
+      "tu_file": "src/havok/hkpdynamics/hkpWorldConstraintUtil.cpp"
+    },
+    {
+      "name": "?setSizeUnchecked@?$hkArrayBase@E@@QAAXH@Z",
+      "symbol": "?setSizeUnchecked@?$hkArrayBase@E@@QAAXH@Z",
+      "rva": "0x846ab6c8",
+      "size_bytes": 268,
+      "tu_file": "src/havok/hkpdynamics/hkpWorldConstraintUtil.cpp"
+    },
+    {
+      "name": "?end@?$hkArrayBase@E@@QAAPAEXZ",
+      "symbol": "?end@?$hkArrayBase@E@@QAAPAEXZ",
+      "rva": "0x846ab7d8",
+      "size_bytes": 28,
+      "tu_file": "src/havok/hkpdynamics/hkpWorldConstraintUtil.cpp"
+    },
+    {
+      "name": "?insertAt@?$hkSmallArray@UhkConstraintInternal@@@@QAAXHABUhkConstraintInternal@@@Z",
+      "symbol": "?insertAt@?$hkSmallArray@UhkConstraintInternal@@@@QAAXHABUhkConstraintInternal@@@Z",
+      "rva": "0x846ab7f8",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpdynamics/hkpWorldConstraintUtil.cpp"
+    },
+    {
+      "name": "?popBack@?$hkSmallArray@UhkConstraintInternal@@@@QAAXH@Z",
+      "symbol": "?popBack@?$hkSmallArray@UhkConstraintInternal@@@@QAAXH@Z",
+      "rva": "0x846ab838",
+      "size_bytes": 168,
+      "tu_file": "src/havok/hkpdynamics/hkpWorldConstraintUtil.cpp"
+    },
+    {
+      "name": "?back@?$hkSmallArray@UhkConstraintInternal@@@@QAAAAUhkConstraintInternal@@XZ",
+      "symbol": "?back@?$hkSmallArray@UhkConstraintInternal@@@@QAAAAUhkConstraintInternal@@XZ",
+      "rva": "0x846ab8e0",
+      "size_bytes": 152,
+      "tu_file": "src/havok/hkpdynamics/hkpWorldConstraintUtil.cpp"
+    },
+    {
+      "name": "?insertAt@?$hkSmallArray@UhkConstraintInternal@@@@QAAXHPBUhkConstraintInternal@@H@Z",
+      "symbol": "?insertAt@?$hkSmallArray@UhkConstraintInternal@@@@QAAXHPBUhkConstraintInternal@@H@Z",
+      "rva": "0x846ab978",
+      "size_bytes": 340,
+      "tu_file": "src/havok/hkpdynamics/hkpWorldConstraintUtil.cpp"
+    },
+    {
+      "name": "?reserve@?$hkSmallArray@UhkConstraintInternal@@@@QAAXH@Z",
+      "symbol": "?reserve@?$hkSmallArray@UhkConstraintInternal@@@@QAAXH@Z",
+      "rva": "0x846abad0",
+      "size_bytes": 264,
+      "tu_file": "src/havok/hkpdynamics/hkpWorldConstraintUtil.cpp"
+    },
+    {
+      "name": "?isLocked@?$hkSmallArray@UhkConstraintInternal@@@@QAA?AVhkBool@@XZ",
+      "symbol": "?isLocked@?$hkSmallArray@UhkConstraintInternal@@@@QAA?AVhkBool@@XZ",
+      "rva": "0x846abbd8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpWorldConstraintUtil.cpp"
+    },
+    {
+      "name": "?removeInstance@hkpConstraintData@@QBAXPAVhkpConstraintInstance@@PAXH@Z",
+      "symbol": "?removeInstance@hkpConstraintData@@QBAXPAVhkpConstraintInstance@@PAXH@Z",
+      "rva": "0x846abc20",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkpdynamics/hkpWorldConstraintUtil.cpp"
+    },
+    {
+      "name": "?clearConstraintInfo@hkConstraintInternal@@QAAXXZ",
+      "symbol": "?clearConstraintInfo@hkConstraintInternal@@QAAXXZ",
+      "rva": "0x846abc38",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpdynamics/hkpWorldConstraintUtil.cpp"
+    }
+  ]
+}

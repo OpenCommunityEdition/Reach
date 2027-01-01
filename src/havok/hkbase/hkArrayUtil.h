@@ -322,6 +322,11 @@ public:
         return m_data;
     }
 
+    inline T * end()
+    {
+        return m_data + m_size;
+    }
+
     inline T const * end() const
     {
         return m_data + m_size;

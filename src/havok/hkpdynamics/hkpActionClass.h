@@ -25,6 +25,8 @@ public:
 
     static void * operator new(unsigned int size);
     hkpWorld * getWorld() { return m_world; }
+    hkpSimulationIsland * getSimulationIsland() { return m_island; }
+    void setSimulationIsland(hkpSimulationIsland * island) { m_island = island; }
 
     explicit hkpAction(unsigned long userData);
     explicit hkpAction(hkFinishLoadedObjectFlag flag);
@@ -45,6 +47,12 @@ public:
     hkStringPtr m_name;
 };
 
+class hkpNullAction : public hkpAction
+{
+public:
+    static hkpNullAction * getNullAction();
+};
+
 extern hkClass const hkpActionClass;
 
 /* ---------- prototypes */
@@ -54,4 +62,5 @@ extern hkClass const hkpActionClass;
 /* ---------- public code */
 
 #endif // __HKPACTIONCLASS_H__
+
 

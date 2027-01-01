@@ -109,6 +109,7 @@ public:
     void setName(char const * name);
     hkpConstraintOwner * getOwner() const;
     void setOwner(hkpConstraintOwner * owner);
+    class hkpSimulationIsland * getSimulationIsland();
     virtual ~hkpConstraintInstance();
     virtual void entityAddedCallback(hkpEntity * entity);
     virtual void entityRemovedCallback(hkpEntity * entity);
@@ -126,6 +127,7 @@ public:
     hkpEntity * getOtherEntity(hkpEntity const * entity) const;
     hkpEntity * getEntityA() const;
     hkpEntity * getEntityB() const;
+    hkConstraintInternal * getInternal() { return m_internal; }
 
     hkpConstraintOwner * m_owner;
     hkpConstraintData * m_data;
@@ -154,8 +156,13 @@ struct __declspec(align(16)) hkConstraintInternal
         CALLBACK_REQUEST_CONTACT_POINT_CALLBACK = 8
     };
 
-    hkConstraintInternal();
-    void clearConstraintInfo();
+    hkConstraintInternal() {}
+    void clearConstraintInfo()
+    {
+        m_numSolverResults = 0;
+        m_numSolverElemTemps = 0;
+        m_sizeOfSchemas = 0;
+    }
     void getConstraintInfo(struct hkpConstraintInfo & info) const;
     hkpEntity * getMasterEntity() const;
     hkpEntity * getSlaveEntity() const;

@@ -28,6 +28,8 @@ struct hkpConstraintInfo
     void add(int schemaSize, int numSolverResults, int numSolverElemTemps);
     void clear();
     void addHeader();
+    void add(hkpConstraintInfo const & other);
+    void merge(hkpConstraintInfo const & other);
 };
 
 class hkpConstraintConstructionKit

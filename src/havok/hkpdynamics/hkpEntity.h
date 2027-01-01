@@ -141,6 +141,8 @@ public:
     int getNumConstraints() const;
     class hkpConstraintInstance const * getConstraint(int index) const;
     int getNumActions() const;
+    hkpAction * getAction(int i);
+    unsigned int getUid() const;
     void sortConstraintsSlavesDeterministically();
     class hkpConstraintInstance * getConstraint(int index);
     hkSmallArray<hkConstraintInternal> const & getConstraintMasters() const

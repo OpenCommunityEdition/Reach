@@ -61,6 +61,7 @@ public:
     static void removeReferences(hkReferencedObject const * const * objects, int count, int stride);
 
     int getReferenceCount() const;
+    int getAllocatedSize() const { return m_memSizeAndFlags & 0x7fff; }
 
 
     void addReference() const;

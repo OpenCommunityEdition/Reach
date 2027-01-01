@@ -46,9 +46,11 @@ class hkUnionFind
 {
 public:
     hkUnionFind(hkFixedArray<int> & parents, int numNodes);
+    ~hkUnionFind() {}
     int findRootOfNode(int node);
     void unionRoots(int r1, int r2);
     void addEdge(int a, int b);
+    hkBool isOneGroup();
     void assignGroups(hkArray<int> & elementsPerGroup);
     int moveBiggestGroupToIndexZero(hkArray<int> & elementsPerGroup);
     void reindex(hkFixedArray<int> const & rindex, int numGroups, hkArray<int> & elementsPerGroup);

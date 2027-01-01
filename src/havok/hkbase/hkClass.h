@@ -135,10 +135,12 @@ private:
 class hkTypeInfo
 {
 public:
+    char const * getTypeName() const;
     void const * getVtable() const;
 
     typedef void (*FinishFunction)(void *, int);
     typedef void (*CleanupFunction)(void *);
+    FinishFunction getFinishFunction() const;
     CleanupFunction getCleanupFunction() const;
 
     hkTypeInfo(char const * name, FinishFunction finish, CleanupFunction cleanup, void const * vtable);
@@ -149,6 +151,26 @@ private:
     CleanupFunction m_cleanup;
     void const * m_vtable;
 };
+
+inline char const * hkTypeInfo::getTypeName() const
+{
+    return m_name;
+}
+
+inline hkTypeInfo::FinishFunction hkTypeInfo::getFinishFunction() const
+{
+    return m_finish;
+}
+
+inline void const * hkTypeInfo::getVtable() const
+{
+    return m_vtable;
+}
+
+inline hkTypeInfo::CleanupFunction hkTypeInfo::getCleanupFunction() const
+{
+    return m_cleanup;
+}
 
 /* ---------- prototypes */
 

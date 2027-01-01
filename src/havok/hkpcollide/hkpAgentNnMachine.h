@@ -126,6 +126,19 @@ struct hkAgentNnMachineBodyTemp
 
 /* ---------- prototypes */
 
+extern "C" hkpCdBody const * hkAgentMachine_processTransformedShapes(hkpCdBody const * body,
+    hkpCdBody * bodies, class hkMotionState * motions, int capacity, hkPadSpu<hkUint8> & command);
+extern "C" void hkAgentNnMachine_GetAgentType(hkpCdBody const & a, hkpCdBody const & b,
+    struct hkpCollisionInput const & input, int & agentType, int & flip);
+extern "C" hkpAgentNnEntry * hkAgentNnMachine_CreateAgent(hkpAgentNnTrack & track, hkpLinkedCollidable * a,
+    hkpCdBody const * bodyA, hkpLinkedCollidable * b, hkpCdBody const * bodyB, hkUint8 command, int agentType,
+    hkpProcessCollisionInput & input, hkpContactMgr * mgr);
+extern "C" void hkAgentNnMachine_DestroyAgent(hkpAgentNnTrack & track, hkpAgentNnEntry * entry,
+    class hkpCollisionDispatcher * dispatcher, class hkpConstraintOwner & owner);
+extern "C" void hkAgentNnMachine_InvalidateTimInAgent(hkpAgentNnEntry * entry, struct hkpCollisionInput const & input);
+extern "C" void hkAgentNnMachine_WarpTimeInAgent(hkpAgentNnEntry * entry, float oldTime, float newTime,
+    struct hkpCollisionInput const & input);
+
 /* ---------- globals */
 
 /* ---------- public code */

@@ -38,6 +38,9 @@ public:
     virtual void addCallbackRequest(hkpConstraintInstance *, int) {}
     virtual void checkAccessRw() {}
 
+    void addConstraintInfo(class hkpConstraintInstance * constraint, hkpConstraintInfo & info);
+    void subConstraintInfo(class hkpConstraintInstance * constraint, hkpConstraintInfo & info);
+
     hkpConstraintInfo m_constraintInfo;
 };
 
@@ -45,7 +48,35 @@ class hkpSimulationIsland
     : public hkpConstraintOwner
 {
 public:
+    static void operator delete(void * p)
+    {
+        hkpSimulationIsland * island = static_cast<hkpSimulationIsland *>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, island->m_memSizeAndFlags);
+    }
+
+    static hkClass const & staticClass();
+    virtual hkClass const * getClassType() const;
+
     hkArray<hkpEntity *> const & getEntities() const;
+    bool isFullyConnected();
+    void isValid();
+    void mergeConstraintInfo(hkpSimulationIsland & other);
+    virtual void calcContentStatistics(hkStatisticsCollector * collector, hkClass const * cls) const;
+
+protected:
+    hkpSimulationIsland(hkpWorld * world);
+    virtual ~hkpSimulationIsland();
+    void internalAddEntity(hkpEntity * entity);
+    void internalRemoveEntity(hkpEntity * entity);
+    void addAction(hkpAction * action);
+    void removeAction(hkpAction * action);
+    bool isFullyConnected(class hkUnionFind & unionFind);
+    virtual void addConstraintToCriticalLockedIsland(class hkpConstraintInstance * constraint);
+    virtual void removeConstraintFromCriticalLockedIsland(class hkpConstraintInstance * constraint);
+    virtual void addCallbackRequest(hkpConstraintInstance * constraint, int request);
+    virtual void checkAccessRw();
+
+public:
 
     hkBool isFixed() const;
     void markForWrite();
@@ -74,6 +105,9 @@ public:
     hkInplaceArray<hkpEntity *, 1> m_entities;
     hkpAgentNnTrack m_agentNnTrack;
 };
+
+extern hkClass const hkpSimulationIslandClass;
+hkBool hkSimulationIsland_isSameIslandOrToBeMerged(hkpWorld * world, hkpSimulationIsland * islandA, hkpSimulationIsland * islandB);
 
 /* ---------- prototypes */
 

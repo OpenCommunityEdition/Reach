@@ -46,6 +46,8 @@ public:
     static void setupClosestPointTriangleCache(hkVector4 const * vertices, ClosestPointTriangleCache & cache);
     static ClosestPointTriangleStatus closestPointTriangle(hkVector4 const & point, hkVector4 const * vertices,
         ClosestPointTriangleCache const & cache, ClosestPointTriangleResult & result, hkpFeatureOutput * feature);
+    static void calcBarycentricCoordinates(hkVector4 const & p, hkVector4 const & t0, hkVector4 const & t1,
+        hkVector4 const & t2, hkPadSpu<float> result[3]);
 };
 
 /* ---------- prototypes */

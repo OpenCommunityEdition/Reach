@@ -8,7 +8,20 @@
 
 /* ---------- definitions */
 
+class hkpConvexShape;
+class hkTransform;
+class hkpCdVertex;
+struct hkpGskOut;
+
 /* ---------- prototypes */
+
+extern "C" void hkCvxCvxDistByHeuristicSampling(
+    hkpConvexShape const * shapeA,
+    hkpConvexShape const * shapeB,
+    hkTransform const & aTb,
+    hkpCdVertex * simplexA,
+    hkpCdVertex * simplexB,
+    hkpGskOut & out);
 
 /* ---------- globals */
 

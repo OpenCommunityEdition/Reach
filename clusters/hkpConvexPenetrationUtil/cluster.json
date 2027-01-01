@@ -1,0 +1,359 @@
+{
+  "cluster": "hkpConvexPenetrationUtil",
+  "description": "havok/hkpinternal/hkpConvexPenetrationUtil.cpp (49 functions, 10012 bytes of .text)",
+  "tus": [
+    "src/havok/hkpinternal/hkpConvexPenetrationUtil.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkUnionFind.h",
+    "src/havok/hkpcollide/hkpCollideTriangleUtil.h",
+    "src/havok/hkpinternal/hkpConvexPenetrationUtil.h",
+    "src/havok/hkpinternal/hkpCvxCvxDistByHeuristicSampling.h",
+    "src/havok/hkpinternal/hkpWingedEdge.h"
+  ],
+  "functions": [
+    {
+      "name": "?findBestProjection@hkpConvexPenetrationUtil@@QAAXABVhkVector4@@0AAUVertex@hkpWingedEdge@@AAM@Z",
+      "symbol": "?findBestProjection@hkpConvexPenetrationUtil@@QAAXABVhkVector4@@0AAUVertex@hkpWingedEdge@@AAM@Z",
+      "rva": "0x847fa090",
+      "size_bytes": 244,
+      "tu_file": "src/havok/hkpinternal/hkpConvexPenetrationUtil.cpp"
+    },
+    {
+      "name": "?codeBegin@hkpConvexPenetrationUtil@@SAXXZ",
+      "symbol": "?codeBegin@hkpConvexPenetrationUtil@@SAXXZ",
+      "rva": "0x847fa188",
+      "size_bytes": 4,
+      "tu_file": "src/havok/hkpinternal/hkpConvexPenetrationUtil.cpp"
+    },
+    {
+      "name": "?getPointForSimplex@hkpConvexPenetrationUtil@@QAAXABVhkVector4@@AAUVertex@hkpWingedEdge@@@Z",
+      "symbol": "?getPointForSimplex@hkpConvexPenetrationUtil@@QAAXABVhkVector4@@AAUVertex@hkpWingedEdge@@@Z",
+      "rva": "0x847fa190",
+      "size_bytes": 208,
+      "tu_file": "src/havok/hkpinternal/hkpConvexPenetrationUtil.cpp"
+    },
+    {
+      "name": "?addPointToSimplex@hkpConvexPenetrationUtil@@QAAXABUVertex@hkpWingedEdge@@@Z",
+      "symbol": "?addPointToSimplex@hkpConvexPenetrationUtil@@QAAXABUVertex@hkpWingedEdge@@@Z",
+      "rva": "0x847fa260",
+      "size_bytes": 284,
+      "tu_file": "src/havok/hkpinternal/hkpConvexPenetrationUtil.cpp"
+    },
+    {
+      "name": "?tryToExpandPolytope@hkpConvexPenetrationUtil@@QAA?AW4hkResult@@AAVhkpWingedEdge@@PAUTriangle@3@PAUVertex@3@AAW4hkpGskStatus@@@Z",
+      "symbol": "?tryToExpandPolytope@hkpConvexPenetrationUtil@@QAA?AW4hkResult@@AAVhkpWingedEdge@@PAUTriangle@3@PAUVertex@3@AAW4hkpGskStatus@@@Z",
+      "rva": "0x847fa380",
+      "size_bytes": 464,
+      "tu_file": "src/havok/hkpinternal/hkpConvexPenetrationUtil.cpp"
+    },
+    {
+      "name": "?convertResultToFeature@hkpConvexPenetrationUtil@@QAAXAAVhkpWingedEdge@@PAUTriangle@2@AAUhkpGskOut@@@Z",
+      "symbol": "?convertResultToFeature@hkpConvexPenetrationUtil@@QAAXAAVhkpWingedEdge@@PAUTriangle@2@AAUhkpGskOut@@@Z",
+      "rva": "0x847fa550",
+      "size_bytes": 820,
+      "tu_file": "src/havok/hkpinternal/hkpConvexPenetrationUtil.cpp"
+    },
+    {
+      "name": "?builtTetrahedron@hkpConvexPenetrationUtil@@QAA?AW4hkResult@@AAUhkpGskOut@@AAW4hkpGskStatus@@@Z",
+      "symbol": "?builtTetrahedron@hkpConvexPenetrationUtil@@QAA?AW4hkResult@@AAUhkpGskOut@@AAW4hkpGskStatus@@@Z",
+      "rva": "0x847fa888",
+      "size_bytes": 1764,
+      "tu_file": "src/havok/hkpinternal/hkpConvexPenetrationUtil.cpp"
+    },
+    {
+      "name": "?calculatePenetrationDepth@hkpConvexPenetrationUtil@@QAA?AW4hkpGskStatus@@AAUhkpGskOut@@@Z",
+      "symbol": "?calculatePenetrationDepth@hkpConvexPenetrationUtil@@QAA?AW4hkpGskStatus@@AAUhkpGskOut@@@Z",
+      "rva": "0x847faf70",
+      "size_bytes": 592,
+      "tu_file": "src/havok/hkpinternal/hkpConvexPenetrationUtil.cpp"
+    },
+    {
+      "name": "?randomVector@@YAXHMMAAVhkVector4@@@Z",
+      "symbol": "?randomVector@@YAXHMMAAVhkVector4@@@Z",
+      "rva": "0x847fb1c0",
+      "size_bytes": 196,
+      "tu_file": "src/havok/hkpinternal/hkpConvexPenetrationUtil.cpp"
+    },
+    {
+      "name": "?rand01@@YAMH@Z",
+      "symbol": "?rand01@@YAMH@Z",
+      "rva": "0x847fb288",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkpinternal/hkpConvexPenetrationUtil.cpp"
+    },
+    {
+      "name": "?codeEnd@hkpConvexPenetrationUtil@@SAXXZ",
+      "symbol": "?codeEnd@hkpConvexPenetrationUtil@@SAXXZ",
+      "rva": "0x847fb2f0",
+      "size_bytes": 4,
+      "tu_file": "src/havok/hkpinternal/hkpConvexPenetrationUtil.cpp"
+    },
+    {
+      "name": "?hkCalculatePenetrationDepth@@YA?AW4hkpGskStatus@@PBVhkpConvexShape@@0ABVhkTransform@@MPAVhkpCdVertex@@2PAVhkVector4@@HAAUhkpGskOut@@@Z",
+      "symbol": "?hkCalculatePenetrationDepth@@YA?AW4hkpGskStatus@@PBVhkpConvexShape@@0ABVhkTransform@@MPAVhkpCdVertex@@2PAVhkVector4@@HAAUhkpGskOut@@@Z",
+      "rva": "0x847fb2f8",
+      "size_bytes": 284,
+      "tu_file": "src/havok/hkpinternal/hkpConvexPenetrationUtil.cpp"
+    },
+    {
+      "name": "?hkCalcMultiPenetrationDepth@@YA?AW4hkResult@@ABVhkTransform@@PBVhkpConvexShape@@PAPBV3@H0PAPAVhkContactPoint@@@Z",
+      "symbol": "?hkCalcMultiPenetrationDepth@@YA?AW4hkResult@@ABVhkTransform@@PBVhkpConvexShape@@PAPBV3@H0PAPAVhkContactPoint@@@Z",
+      "rva": "0x847fb418",
+      "size_bytes": 1104,
+      "tu_file": "src/havok/hkpinternal/hkpConvexPenetrationUtil.cpp"
+    },
+    {
+      "name": "??0Vertex@hkpWingedEdge@@QAA@XZ",
+      "symbol": "??0Vertex@hkpWingedEdge@@QAA@XZ",
+      "rva": "0x847fb868",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpinternal/hkpConvexPenetrationUtil.cpp"
+    },
+    {
+      "name": "??4Vertex@hkpWingedEdge@@QAAAAU01@ABU01@@Z",
+      "symbol": "??4Vertex@hkpWingedEdge@@QAAAAU01@ABU01@@Z",
+      "rva": "0x847fb898",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpinternal/hkpConvexPenetrationUtil.cpp"
+    },
+    {
+      "name": "?findVisibilityBoundaryEdges@hkpWingedEdge@@QAA?AW4WingedEdgeStatus@1@PAUTriangle@1@ABVhkVector4@@AAV?$hkPadSpu@H@@AAV?$hkPadSpu@PAUEdge@hkpWingedEdge@@@@@Z",
+      "symbol": "?findVisibilityBoundaryEdges@hkpWingedEdge@@QAA?AW4WingedEdgeStatus@1@PAUTriangle@1@ABVhkVector4@@AAV?$hkPadSpu@H@@AAV?$hkPadSpu@PAUEdge@hkpWingedEdge@@@@@Z",
+      "rva": "0x847fb908",
+      "size_bytes": 272,
+      "tu_file": "src/havok/hkpinternal/hkpConvexPenetrationUtil.cpp"
+    },
+    {
+      "name": "?calcStateAndUpdateTolerance@Triangle@hkpWingedEdge@@QBA?AW4TriangleState@12@ABVhkVector4@@AAV?$hkPadSpu@M@@1@Z",
+      "symbol": "?calcStateAndUpdateTolerance@Triangle@hkpWingedEdge@@QBA?AW4TriangleState@12@ABVhkVector4@@AAV?$hkPadSpu@M@@1@Z",
+      "rva": "0x847fba18",
+      "size_bytes": 236,
+      "tu_file": "src/havok/hkpinternal/hkpConvexPenetrationUtil.cpp"
+    },
+    {
+      "name": "?calculateDistanceToTriangle@Triangle@hkpWingedEdge@@QBAMABVhkVector4@@@Z",
+      "symbol": "?calculateDistanceToTriangle@Triangle@hkpWingedEdge@@QBAMABVhkVector4@@@Z",
+      "rva": "0x847fbb08",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkpinternal/hkpConvexPenetrationUtil.cpp"
+    },
+    {
+      "name": "?initialiseVibisilityTolerance@hkpWingedEdge@@QAAXXZ",
+      "symbol": "?initialiseVibisilityTolerance@hkpWingedEdge@@QAAXXZ",
+      "rva": "0x847fbb58",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpinternal/hkpConvexPenetrationUtil.cpp"
+    },
+    {
+      "name": "?numFreeTriangles@hkpWingedEdge@@QAAHXZ",
+      "symbol": "?numFreeTriangles@hkpWingedEdge@@QAAHXZ",
+      "rva": "0x847fbba0",
+      "size_bytes": 80,
+      "tu_file": "src/havok/hkpinternal/hkpConvexPenetrationUtil.cpp"
+    },
+    {
+      "name": "?case0To1@hkpConvexPenetrationUtil@@IAA?AVhkBool@@AAUhkpGskOut@@@Z",
+      "symbol": "?case0To1@hkpConvexPenetrationUtil@@IAA?AVhkBool@@AAUhkpGskOut@@@Z",
+      "rva": "0x847fbbf0",
+      "size_bytes": 360,
+      "tu_file": "src/havok/hkpinternal/hkpConvexPenetrationUtil.cpp"
+    },
+    {
+      "name": "?case1To2@hkpConvexPenetrationUtil@@IAAXXZ",
+      "symbol": "?case1To2@hkpConvexPenetrationUtil@@IAAXXZ",
+      "rva": "0x847fbd58",
+      "size_bytes": 248,
+      "tu_file": "src/havok/hkpinternal/hkpConvexPenetrationUtil.cpp"
+    },
+    {
+      "name": "?case2To3@hkpConvexPenetrationUtil@@IAAXXZ",
+      "symbol": "?case2To3@hkpConvexPenetrationUtil@@IAAXXZ",
+      "rva": "0x847fbe50",
+      "size_bytes": 284,
+      "tu_file": "src/havok/hkpinternal/hkpConvexPenetrationUtil.cpp"
+    },
+    {
+      "name": "?case3To4@hkpConvexPenetrationUtil@@IAA?AW4hkResult@@ABVhkVector4@@@Z",
+      "symbol": "?case3To4@hkpConvexPenetrationUtil@@IAA?AW4hkResult@@ABVhkVector4@@@Z",
+      "rva": "0x847fbf70",
+      "size_bytes": 160,
+      "tu_file": "src/havok/hkpinternal/hkpConvexPenetrationUtil.cpp"
+    },
+    {
+      "name": "?findTriangleOnNearestPlane@hkpWingedEdge@@QAAPAUTriangle@1@XZ",
+      "symbol": "?findTriangleOnNearestPlane@hkpWingedEdge@@QAAPAUTriangle@1@XZ",
+      "rva": "0x847fc010",
+      "size_bytes": 176,
+      "tu_file": "src/havok/hkpinternal/hkpConvexPenetrationUtil.cpp"
+    },
+    {
+      "name": "?hasFreeVertex@hkpWingedEdge@@QAA?AVhkBool@@XZ",
+      "symbol": "?hasFreeVertex@hkpWingedEdge@@QAA?AVhkBool@@XZ",
+      "rva": "0x847fc0c0",
+      "size_bytes": 92,
+      "tu_file": "src/havok/hkpinternal/hkpConvexPenetrationUtil.cpp"
+    },
+    {
+      "name": "?init@hkpWingedEdge@@QAAXPBVhkpCdVertex@@0PBVhkVector4@@@Z",
+      "symbol": "?init@hkpWingedEdge@@QAAXPBVhkpCdVertex@@0PBVhkVector4@@@Z",
+      "rva": "0x847fc120",
+      "size_bytes": 268,
+      "tu_file": "src/havok/hkpinternal/hkpConvexPenetrationUtil.cpp"
+    },
+    {
+      "name": "?allocateVertex@hkpWingedEdge@@QAAPAUVertex@1@XZ",
+      "symbol": "?allocateVertex@hkpWingedEdge@@QAAPAUVertex@1@XZ",
+      "rva": "0x847fc230",
+      "size_bytes": 216,
+      "tu_file": "src/havok/hkpinternal/hkpConvexPenetrationUtil.cpp"
+    },
+    {
+      "name": "??0hkpWingedEdge@@QAA@XZ",
+      "symbol": "??0hkpWingedEdge@@QAA@XZ",
+      "rva": "0x847fc308",
+      "size_bytes": 120,
+      "tu_file": "src/havok/hkpinternal/hkpConvexPenetrationUtil.cpp"
+    },
+    {
+      "name": "?init@hkpConvexPenetrationUtil@@QAAXPBVhkpConvexShape@@0ABVhkTransform@@MPAVhkpCdVertex@@2PAVhkVector4@@H@Z",
+      "symbol": "?init@hkpConvexPenetrationUtil@@QAAXPBVhkpConvexShape@@0ABVhkTransform@@MPAVhkpCdVertex@@2PAVhkVector4@@H@Z",
+      "rva": "0x847fc380",
+      "size_bytes": 224,
+      "tu_file": "src/havok/hkpinternal/hkpConvexPenetrationUtil.cpp"
+    },
+    {
+      "name": "??0hkpConvexPenetrationUtil@@QAA@XZ",
+      "symbol": "??0hkpConvexPenetrationUtil@@QAA@XZ",
+      "rva": "0x847fc460",
+      "size_bytes": 140,
+      "tu_file": "src/havok/hkpinternal/hkpConvexPenetrationUtil.cpp"
+    },
+    {
+      "name": "??0?$hkPadSpu@PAUEdge@hkpWingedEdge@@@@QAA@XZ",
+      "symbol": "??0?$hkPadSpu@PAUEdge@hkpWingedEdge@@@@QAA@XZ",
+      "rva": "0x847fc4f0",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpinternal/hkpConvexPenetrationUtil.cpp"
+    },
+    {
+      "name": "??4?$hkPadSpu@PAUEdge@hkpWingedEdge@@@@QAAXPAUEdge@hkpWingedEdge@@@Z",
+      "symbol": "??4?$hkPadSpu@PAUEdge@hkpWingedEdge@@@@QAAXPAUEdge@hkpWingedEdge@@@Z",
+      "rva": "0x847fc500",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkpinternal/hkpConvexPenetrationUtil.cpp"
+    },
+    {
+      "name": "??B?$hkPadSpu@PAUEdge@hkpWingedEdge@@@@QBAPAUEdge@hkpWingedEdge@@XZ",
+      "symbol": "??B?$hkPadSpu@PAUEdge@hkpWingedEdge@@@@QBAPAUEdge@hkpWingedEdge@@XZ",
+      "rva": "0x847fc518",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpinternal/hkpConvexPenetrationUtil.cpp"
+    },
+    {
+      "name": "??0?$hkPadSpu@PAVhkpCdVertex@@@@QAA@XZ",
+      "symbol": "??0?$hkPadSpu@PAVhkpCdVertex@@@@QAA@XZ",
+      "rva": "0x847fc540",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpinternal/hkpConvexPenetrationUtil.cpp"
+    },
+    {
+      "name": "??4?$hkPadSpu@PAVhkpCdVertex@@@@QAAXPAVhkpCdVertex@@@Z",
+      "symbol": "??4?$hkPadSpu@PAVhkpCdVertex@@@@QAAXPAVhkpCdVertex@@@Z",
+      "rva": "0x847fc550",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkpinternal/hkpConvexPenetrationUtil.cpp"
+    },
+    {
+      "name": "??B?$hkPadSpu@PAVhkpCdVertex@@@@QBAPAVhkpCdVertex@@XZ",
+      "symbol": "??B?$hkPadSpu@PAVhkpCdVertex@@@@QBAPAVhkpCdVertex@@XZ",
+      "rva": "0x847fc568",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpinternal/hkpConvexPenetrationUtil.cpp"
+    },
+    {
+      "name": "?val@?$hkPadSpu@PAUEdge@hkpWingedEdge@@@@QBAPAUEdge@hkpWingedEdge@@XZ",
+      "symbol": "?val@?$hkPadSpu@PAUEdge@hkpWingedEdge@@@@QBAPAUEdge@hkpWingedEdge@@XZ",
+      "rva": "0x847fc590",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpinternal/hkpConvexPenetrationUtil.cpp"
+    },
+    {
+      "name": "?val@?$hkPadSpu@PAVhkpCdVertex@@@@QBAPAVhkpCdVertex@@XZ",
+      "symbol": "?val@?$hkPadSpu@PAVhkpCdVertex@@@@QBAPAVhkpCdVertex@@XZ",
+      "rva": "0x847fc5a0",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpinternal/hkpConvexPenetrationUtil.cpp"
+    },
+    {
+      "name": "??A?$hkFixedArray@UhkCalcMultiPenetrationDepthWork@@@@QAAAAUhkCalcMultiPenetrationDepthWork@@H@Z",
+      "symbol": "??A?$hkFixedArray@UhkCalcMultiPenetrationDepthWork@@@@QAAAAUhkCalcMultiPenetrationDepthWork@@H@Z",
+      "rva": "0x847fc5b0",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkpinternal/hkpConvexPenetrationUtil.cpp"
+    },
+    {
+      "name": "??0?$hkLocalBuffer@UhkCalcMultiPenetrationDepthWork@@@@QAA@HPBD@Z",
+      "symbol": "??0?$hkLocalBuffer@UhkCalcMultiPenetrationDepthWork@@@@QAA@HPBD@Z",
+      "rva": "0x847fc658",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpinternal/hkpConvexPenetrationUtil.cpp"
+    },
+    {
+      "name": "??1?$hkLocalBuffer@UhkCalcMultiPenetrationDepthWork@@@@QAA@XZ",
+      "symbol": "??1?$hkLocalBuffer@UhkCalcMultiPenetrationDepthWork@@@@QAA@XZ",
+      "rva": "0x847fc6b0",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpinternal/hkpConvexPenetrationUtil.cpp"
+    },
+    {
+      "name": "??0?$hkFixedArray@UhkCalcMultiPenetrationDepthWork@@@@IAA@XZ",
+      "symbol": "??0?$hkFixedArray@UhkCalcMultiPenetrationDepthWork@@@@IAA@XZ",
+      "rva": "0x847fc6e0",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpinternal/hkpConvexPenetrationUtil.cpp"
+    },
+    {
+      "name": "??4?$hkPadSpu@PAUhkCalcMultiPenetrationDepthWork@@@@QAAXPAUhkCalcMultiPenetrationDepthWork@@@Z",
+      "symbol": "??4?$hkPadSpu@PAUhkCalcMultiPenetrationDepthWork@@@@QAAXPAUhkCalcMultiPenetrationDepthWork@@@Z",
+      "rva": "0x847fc710",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkpinternal/hkpConvexPenetrationUtil.cpp"
+    },
+    {
+      "name": "?val@?$hkPadSpu@PAUhkCalcMultiPenetrationDepthWork@@@@QBAPAUhkCalcMultiPenetrationDepthWork@@XZ",
+      "symbol": "?val@?$hkPadSpu@PAUhkCalcMultiPenetrationDepthWork@@@@QBAPAUhkCalcMultiPenetrationDepthWork@@XZ",
+      "rva": "0x847fc728",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpinternal/hkpConvexPenetrationUtil.cpp"
+    },
+    {
+      "name": "??B?$hkPadSpu@PAUhkCalcMultiPenetrationDepthWork@@@@QBAPAUhkCalcMultiPenetrationDepthWork@@XZ",
+      "symbol": "??B?$hkPadSpu@PAUhkCalcMultiPenetrationDepthWork@@@@QBAPAUhkCalcMultiPenetrationDepthWork@@XZ",
+      "rva": "0x847fc738",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpinternal/hkpConvexPenetrationUtil.cpp"
+    },
+    {
+      "name": "??0?$hkPadSpu@PAUhkCalcMultiPenetrationDepthWork@@@@QAA@XZ",
+      "symbol": "??0?$hkPadSpu@PAUhkCalcMultiPenetrationDepthWork@@@@QAA@XZ",
+      "rva": "0x847fc760",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpinternal/hkpConvexPenetrationUtil.cpp"
+    },
+    {
+      "name": "??$hkAllocateStack@UhkCalcMultiPenetrationDepthWork@@@@YAPAUhkCalcMultiPenetrationDepthWork@@HPBD@Z",
+      "symbol": "??$hkAllocateStack@UhkCalcMultiPenetrationDepthWork@@@@YAPAUhkCalcMultiPenetrationDepthWork@@HPBD@Z",
+      "rva": "0x847fc770",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpinternal/hkpConvexPenetrationUtil.cpp"
+    },
+    {
+      "name": "??$hkDeallocateStack@UhkCalcMultiPenetrationDepthWork@@@@YAXPAUhkCalcMultiPenetrationDepthWork@@@Z",
+      "symbol": "??$hkDeallocateStack@UhkCalcMultiPenetrationDepthWork@@@@YAXPAUhkCalcMultiPenetrationDepthWork@@@Z",
+      "rva": "0x847fc7c8",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpinternal/hkpConvexPenetrationUtil.cpp"
+    }
+  ]
+}

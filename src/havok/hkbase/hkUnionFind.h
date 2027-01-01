@@ -82,7 +82,11 @@ inline T & hkFixedArray<T>::operator[](int i)
 {
 #pragma push_macro("__FILE_HAVOK__")
 #undef __FILE_HAVOK__
+#ifdef HK_LIBRARY_BUILD
+#define __FILE_HAVOK__ "r:\\depot\\Other\\DevRel\\Clients\\Bungie\\Reach\\700\\700_Release\\Source\\Common/Base/Container/LocalArray/hkLocalBuffer.h"
+#else
 #define __FILE_HAVOK__ "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Common/Base/Container/LocalArray/hkLocalBuffer.h"
+#endif
 #line 82
     HK_ASSERT(0x394e9c6c, i >= 0 && i < m_debugSize);
 #pragma pop_macro("__FILE_HAVOK__")

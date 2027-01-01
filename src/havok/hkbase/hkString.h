@@ -17,6 +17,7 @@ class hkMemoryAllocator;
 class hkString
 {
 public:
+    static void memCpy16(void * destination, void const * source, int numQuads);
     enum ReplaceType
     {
         REPLACE_FIRST,

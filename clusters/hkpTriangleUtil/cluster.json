@@ -1,0 +1,27 @@
+{
+  "cluster": "hkpTriangleUtil",
+  "description": "havok/hkpcollide/hkpTriangleUtil.cpp (2 functions, 1040 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpTriangleUtil.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkVector4.h",
+    "src/havok/hkpcollide/hkpTriangleUtil.h"
+  ],
+  "functions": [
+    {
+      "name": "?rayIntersect@hkpTriangleUtil@@SA?AVhkBool@@AAM00ABVhkVector4@@1111V2@@Z",
+      "symbol": "?rayIntersect@hkpTriangleUtil@@SA?AVhkBool@@AAM00ABVhkVector4@@1111V2@@Z",
+      "rva": "0x83fc03f8",
+      "size_bytes": 620,
+      "tu_file": "src/havok/hkpcollide/hkpTriangleUtil.cpp"
+    },
+    {
+      "name": "?isDegenerate@hkpTriangleUtil@@SA?AVhkBool@@ABVhkVector4@@00M@Z",
+      "symbol": "?isDegenerate@hkpTriangleUtil@@SA?AVhkBool@@ABVhkVector4@@00M@Z",
+      "rva": "0x83fc0668",
+      "size_bytes": 420,
+      "tu_file": "src/havok/hkpcollide/hkpTriangleUtil.cpp"
+    }
+  ]
+}

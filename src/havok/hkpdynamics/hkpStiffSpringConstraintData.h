@@ -15,6 +15,7 @@
 class hkpStiffSpringConstraintData : public hkpConstraintData
 {
 public:
+    float getSpringLength() const;
     hkpStiffSpringConstraintData();
 
     virtual hkBool isValid() const;

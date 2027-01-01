@@ -119,6 +119,9 @@ public:
     }
 
     hkpConstraintData const * getData() const;
+    hkBool isConstrainedToWorld() const;
+    hkpConstraintInstance * clone(hkpEntity * bodyA, hkpEntity * bodyB, CloningMode mode = CLONE_INSTANCES_ONLY) const;
+    void transform(class hkTransform const & transform);
     hkpEntity * getEntityA() const;
     hkpEntity * getEntityB() const;
 

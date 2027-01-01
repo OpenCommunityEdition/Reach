@@ -15,12 +15,17 @@ class hkQuaternion
 {
 public:
     void normalize();
+    void setIdentity();
+    void setMul(hkQuaternion const & a, hkQuaternion const & b);
+    void setInverse(hkQuaternion const & rotation);
+    hkVector4 const & getImag() const;
 
     void set(class hkRotation const & rotation);
     void setMulInverse(hkQuaternion const & a, hkQuaternion const & b);
     float getAngle() const;
     hkBool hasValidAxis() const;
     void getAxis(hkVector4 & axis) const;
+    hkQuaternion(hkVector4 const & axis, float angle);
     hkQuaternion();
     explicit hkQuaternion(class hkRotation const & rotation);
     static hkQuaternion const & getIdentity();

@@ -1,0 +1,120 @@
+{
+  "cluster": "hkpMoppKDopGeometriesVirtualMachine",
+  "description": "havok/hkpinternal/hkpMoppKDopGeometriesVirtualMachine.cpp (15 functions, 9872 bytes of .text)",
+  "tus": [
+    "src/havok/hkpinternal/hkpMoppKDopGeometriesVirtualMachine.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkMath.h",
+    "src/havok/hkpinternal/hkp26Dop.h",
+    "src/havok/hkpinternal/hkpMoppKDopGeometriesVirtualMachine.h",
+    "src/havok/hkpinternal/hkpMoppMachine.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkpMoppKDopGeometriesVirtualMachine@@QAA@XZ",
+      "symbol": "??0hkpMoppKDopGeometriesVirtualMachine@@QAA@XZ",
+      "rva": "0x848026c0",
+      "size_bytes": 92,
+      "tu_file": "src/havok/hkpinternal/hkpMoppKDopGeometriesVirtualMachine.cpp"
+    },
+    {
+      "name": "??1hkpMoppKDopGeometriesVirtualMachine@@QAA@XZ",
+      "symbol": "??1hkpMoppKDopGeometriesVirtualMachine@@QAA@XZ",
+      "rva": "0x84802720",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkpinternal/hkpMoppKDopGeometriesVirtualMachine.cpp"
+    },
+    {
+      "name": "?queryMopp@hkpMoppKDopGeometriesVirtualMachine@@QAAXPBVhkpMoppCode@@ABUhkpMoppKDopQuery@@PAUhkpMoppInfo@@@Z",
+      "symbol": "?queryMopp@hkpMoppKDopGeometriesVirtualMachine@@QAAXPBVhkpMoppCode@@ABUhkpMoppKDopQuery@@PAUhkpMoppInfo@@@Z",
+      "rva": "0x84802758",
+      "size_bytes": 740,
+      "tu_file": "src/havok/hkpinternal/hkpMoppKDopGeometriesVirtualMachine.cpp"
+    },
+    {
+      "name": "?addHit@hkpMoppKDopGeometriesVirtualMachine@@IAAXIQBI@Z",
+      "symbol": "?addHit@hkpMoppKDopGeometriesVirtualMachine@@IAAXIQBI@Z",
+      "rva": "0x84802a40",
+      "size_bytes": 372,
+      "tu_file": "src/havok/hkpinternal/hkpMoppKDopGeometriesVirtualMachine.cpp"
+    },
+    {
+      "name": "?pushKDop@hkpMoppKDopGeometriesVirtualMachine@@IAAXVhkBool@@I@Z",
+      "symbol": "?pushKDop@hkpMoppKDopGeometriesVirtualMachine@@IAAXVhkBool@@I@Z",
+      "rva": "0x84802bb8",
+      "size_bytes": 160,
+      "tu_file": "src/havok/hkpinternal/hkpMoppKDopGeometriesVirtualMachine.cpp"
+    },
+    {
+      "name": "?queryMoppKDopGeometriesRecurse@hkpMoppKDopGeometriesVirtualMachine@@IAAXPBUhkpMoppKDopGeometriesVirtualMachineQuery@1@PBE@Z",
+      "symbol": "?queryMoppKDopGeometriesRecurse@hkpMoppKDopGeometriesVirtualMachine@@IAAXPBUhkpMoppKDopGeometriesVirtualMachineQuery@1@PBE@Z",
+      "rva": "0x84802c58",
+      "size_bytes": 7892,
+      "tu_file": "src/havok/hkpinternal/hkpMoppKDopGeometriesVirtualMachine.cpp"
+    },
+    {
+      "name": "?doubleCut@@YAXAAVhkp26Dop@@W4DOP_AXIS@1@MMAAM2@Z",
+      "symbol": "?doubleCut@@YAXAAVhkp26Dop@@W4DOP_AXIS@1@MMAAM2@Z",
+      "rva": "0x84804b30",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkpinternal/hkpMoppKDopGeometriesVirtualMachine.cpp"
+    },
+    {
+      "name": "?shiftDopLow@@YAMAAVhkp26Dop@@W4DOP_AXIS@1@M@Z",
+      "symbol": "?shiftDopLow@@YAMAAVhkp26Dop@@W4DOP_AXIS@1@M@Z",
+      "rva": "0x84804bb0",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkpinternal/hkpMoppKDopGeometriesVirtualMachine.cpp"
+    },
+    {
+      "name": "?shiftDopHigh@@YAMAAVhkp26Dop@@W4DOP_AXIS@1@M@Z",
+      "symbol": "?shiftDopHigh@@YAMAAVhkp26Dop@@W4DOP_AXIS@1@M@Z",
+      "rva": "0x84804c00",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkpinternal/hkpMoppKDopGeometriesVirtualMachine.cpp"
+    },
+    {
+      "name": "??0hkpMoppKDopQuery@@QAA@XZ",
+      "symbol": "??0hkpMoppKDopQuery@@QAA@XZ",
+      "rva": "0x84804c50",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpinternal/hkpMoppKDopGeometriesVirtualMachine.cpp"
+    },
+    {
+      "name": "?setLow@hkp26Dop@@QAAXHM@Z",
+      "symbol": "?setLow@hkp26Dop@@QAAXHM@Z",
+      "rva": "0x84804cc0",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpinternal/hkpMoppKDopGeometriesVirtualMachine.cpp"
+    },
+    {
+      "name": "?setHigh@hkp26Dop@@QAAXHM@Z",
+      "symbol": "?setHigh@hkp26Dop@@QAAXHM@Z",
+      "rva": "0x84804ce8",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpinternal/hkpMoppKDopGeometriesVirtualMachine.cpp"
+    },
+    {
+      "name": "?getLow@hkp26Dop@@QBAMH@Z",
+      "symbol": "?getLow@hkp26Dop@@QBAMH@Z",
+      "rva": "0x84804d18",
+      "size_bytes": 32,
+      "tu_file": "src/havok/hkpinternal/hkpMoppKDopGeometriesVirtualMachine.cpp"
+    },
+    {
+      "name": "?getHigh@hkp26Dop@@QBAMH@Z",
+      "symbol": "?getHigh@hkp26Dop@@QBAMH@Z",
+      "rva": "0x84804d38",
+      "size_bytes": 36,
+      "tu_file": "src/havok/hkpinternal/hkpMoppKDopGeometriesVirtualMachine.cpp"
+    },
+    {
+      "name": "?popKDop@hkpMoppKDopGeometriesVirtualMachine@@IAAXXZ",
+      "symbol": "?popKDop@hkpMoppKDopGeometriesVirtualMachine@@IAAXXZ",
+      "rva": "0x84804d60",
+      "size_bytes": 28,
+      "tu_file": "src/havok/hkpinternal/hkpMoppKDopGeometriesVirtualMachine.cpp"
+    }
+  ]
+}

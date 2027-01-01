@@ -1,0 +1,50 @@
+{
+  "cluster": "hkpMotorAction",
+  "description": "havok/hkputilities/hkpMotorAction.cpp (5 functions, 1396 bytes of .text)",
+  "tus": [
+    "src/havok/hkputilities/hkpMotorAction.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkVector4.h",
+    "src/havok/hkpdynamics/hkpRigidBody.h",
+    "src/havok/hkpdynamics/hkpUnaryAction.h",
+    "src/havok/hkputilities/hkpMotorAction.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkpMotorAction@@QAA@PAVhkpRigidBody@@ABVhkVector4@@MM@Z",
+      "symbol": "??0hkpMotorAction@@QAA@PAVhkpRigidBody@@ABVhkVector4@@MM@Z",
+      "rva": "0x83f36a40",
+      "size_bytes": 152,
+      "tu_file": "src/havok/hkputilities/hkpMotorAction.cpp"
+    },
+    {
+      "name": "?applyAction@hkpMotorAction@@UAAXABVhkStepInfo@@@Z",
+      "symbol": "?applyAction@hkpMotorAction@@UAAXABVhkStepInfo@@@Z",
+      "rva": "0x83f36ad8",
+      "size_bytes": 340,
+      "tu_file": "src/havok/hkputilities/hkpMotorAction.cpp"
+    },
+    {
+      "name": "?clone@hkpMotorAction@@UBAPAVhkpAction@@ABV?$hkArray@PAVhkpEntity@@UhkContainerHeapAllocator@@@@ABV?$hkArray@PAVhkpPhantom@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "?clone@hkpMotorAction@@UBAPAVhkpAction@@ABV?$hkArray@PAVhkpEntity@@UhkContainerHeapAllocator@@@@ABV?$hkArray@PAVhkpPhantom@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x83f36c30",
+      "size_bytes": 576,
+      "tu_file": "src/havok/hkputilities/hkpMotorAction.cpp"
+    },
+    {
+      "name": "?setRotatedInverseDir@hkVector4@@QAAXABVhkRotation@@ABV1@@Z",
+      "symbol": "?setRotatedInverseDir@hkVector4@@QAAXABVhkRotation@@ABV1@@Z",
+      "rva": "0x83f36e70",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkputilities/hkpMotorAction.cpp"
+    },
+    {
+      "name": "?applyTorque@hkpRigidBody@@QAAXMABVhkVector4@@@Z",
+      "symbol": "?applyTorque@hkpRigidBody@@QAAXMABVhkVector4@@@Z",
+      "rva": "0x83f36ea8",
+      "size_bytes": 272,
+      "tu_file": "src/havok/hkputilities/hkpMotorAction.cpp"
+    }
+  ]
+}

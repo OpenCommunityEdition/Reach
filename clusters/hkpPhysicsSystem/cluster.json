@@ -1,0 +1,305 @@
+{
+  "cluster": "hkpPhysicsSystem",
+  "description": "havok/hkpdynamics/hkpPhysicsSystem.cpp (41 functions, 9744 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpPhysicsSystem.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkRotation.h",
+    "src/havok/hkbase/hkTransform.h",
+    "src/havok/hkpdynamics/hkpAabbPhantom.h",
+    "src/havok/hkpdynamics/hkpConstraintInstance.h",
+    "src/havok/hkpdynamics/hkpPhysicsSystem.h",
+    "src/havok/hkpdynamics/hkpRigidBody.h",
+    "src/havok/hkpdynamics/hkpShapePhantom.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkpPhysicsSystem@@QAA@XZ",
+      "symbol": "??0hkpPhysicsSystem@@QAA@XZ",
+      "rva": "0x8465e838",
+      "size_bytes": 152,
+      "tu_file": "src/havok/hkpdynamics/hkpPhysicsSystem.cpp"
+    },
+    {
+      "name": "?removeAll@hkpPhysicsSystem@@QAAXXZ",
+      "symbol": "?removeAll@hkpPhysicsSystem@@QAAXXZ",
+      "rva": "0x8465e8d0",
+      "size_bytes": 528,
+      "tu_file": "src/havok/hkpdynamics/hkpPhysicsSystem.cpp"
+    },
+    {
+      "name": "??1hkpPhysicsSystem@@UAA@XZ",
+      "symbol": "??1hkpPhysicsSystem@@UAA@XZ",
+      "rva": "0x8465eae0",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkpdynamics/hkpPhysicsSystem.cpp"
+    },
+    {
+      "name": "?copy@hkpPhysicsSystem@@QAAXABV1@@Z",
+      "symbol": "?copy@hkpPhysicsSystem@@QAAXABV1@@Z",
+      "rva": "0x8465eb60",
+      "size_bytes": 168,
+      "tu_file": "src/havok/hkpdynamics/hkpPhysicsSystem.cpp"
+    },
+    {
+      "name": "?clone@hkpPhysicsSystem@@UBAPAV1@XZ",
+      "symbol": "?clone@hkpPhysicsSystem@@UBAPAV1@XZ",
+      "rva": "0x8465ec08",
+      "size_bytes": 2536,
+      "tu_file": "src/havok/hkpdynamics/hkpPhysicsSystem.cpp"
+    },
+    {
+      "name": "?addRigidBody@hkpPhysicsSystem@@QAAXPAVhkpRigidBody@@@Z",
+      "symbol": "?addRigidBody@hkpPhysicsSystem@@QAAXPAVhkpRigidBody@@@Z",
+      "rva": "0x8465f5f0",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpPhysicsSystem.cpp"
+    },
+    {
+      "name": "?addPhantom@hkpPhysicsSystem@@QAAXPAVhkpPhantom@@@Z",
+      "symbol": "?addPhantom@hkpPhysicsSystem@@QAAXPAVhkpPhantom@@@Z",
+      "rva": "0x8465f638",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpPhysicsSystem.cpp"
+    },
+    {
+      "name": "?addConstraint@hkpPhysicsSystem@@QAAXPAVhkpConstraintInstance@@@Z",
+      "symbol": "?addConstraint@hkpPhysicsSystem@@QAAXPAVhkpConstraintInstance@@@Z",
+      "rva": "0x8465f680",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpPhysicsSystem.cpp"
+    },
+    {
+      "name": "?addAction@hkpPhysicsSystem@@QAAXPAVhkpAction@@@Z",
+      "symbol": "?addAction@hkpPhysicsSystem@@QAAXPAVhkpAction@@@Z",
+      "rva": "0x8465f6c8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpPhysicsSystem.cpp"
+    },
+    {
+      "name": "?removeRigidBody@hkpPhysicsSystem@@QAAXH@Z",
+      "symbol": "?removeRigidBody@hkpPhysicsSystem@@QAAXH@Z",
+      "rva": "0x8465f710",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkpdynamics/hkpPhysicsSystem.cpp"
+    },
+    {
+      "name": "?removePhantom@hkpPhysicsSystem@@QAAXH@Z",
+      "symbol": "?removePhantom@hkpPhysicsSystem@@QAAXH@Z",
+      "rva": "0x8465f760",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkpdynamics/hkpPhysicsSystem.cpp"
+    },
+    {
+      "name": "?removeConstraint@hkpPhysicsSystem@@QAAXH@Z",
+      "symbol": "?removeConstraint@hkpPhysicsSystem@@QAAXH@Z",
+      "rva": "0x8465f7b0",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkpdynamics/hkpPhysicsSystem.cpp"
+    },
+    {
+      "name": "?removeAction@hkpPhysicsSystem@@QAAXH@Z",
+      "symbol": "?removeAction@hkpPhysicsSystem@@QAAXH@Z",
+      "rva": "0x8465f800",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkpdynamics/hkpPhysicsSystem.cpp"
+    },
+    {
+      "name": "?removeNullPhantoms@hkpPhysicsSystem@@QAAXXZ",
+      "symbol": "?removeNullPhantoms@hkpPhysicsSystem@@QAAXXZ",
+      "rva": "0x8465f850",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpdynamics/hkpPhysicsSystem.cpp"
+    },
+    {
+      "name": "?transform@hkpPhysicsSystem@@QAAXABVhkTransform@@@Z",
+      "symbol": "?transform@hkpPhysicsSystem@@QAAXABVhkTransform@@@Z",
+      "rva": "0x8465f8d0",
+      "size_bytes": 516,
+      "tu_file": "src/havok/hkpdynamics/hkpPhysicsSystem.cpp"
+    },
+    {
+      "name": "?tranformPhantom@@YAXPAVhkpPhantom@@ABVhkTransform@@@Z",
+      "symbol": "?tranformPhantom@@YAXPAVhkpPhantom@@ABVhkTransform@@@Z",
+      "rva": "0x8465fad8",
+      "size_bytes": 616,
+      "tu_file": "src/havok/hkpdynamics/hkpPhysicsSystem.cpp"
+    },
+    {
+      "name": "?setSize@?$hkArray@PAVhkpRigidBody@@UhkContainerHeapAllocator@@@@QAAXH@Z",
+      "symbol": "?setSize@?$hkArray@PAVhkpRigidBody@@UhkContainerHeapAllocator@@@@QAAXH@Z",
+      "rva": "0x8465fd40",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpdynamics/hkpPhysicsSystem.cpp"
+    },
+    {
+      "name": "??0?$hkArray@PAVhkpAction@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??0?$hkArray@PAVhkpAction@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x8465fda0",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpdynamics/hkpPhysicsSystem.cpp"
+    },
+    {
+      "name": "?setSize@?$hkArray@PAVhkpPhantom@@UhkContainerHeapAllocator@@@@QAAXH@Z",
+      "symbol": "?setSize@?$hkArray@PAVhkpPhantom@@UhkContainerHeapAllocator@@@@QAAXH@Z",
+      "rva": "0x8465fdd0",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpdynamics/hkpPhysicsSystem.cpp"
+    },
+    {
+      "name": "?_setSize@?$hkArrayBase@PAVhkpRigidBody@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "symbol": "?_setSize@?$hkArrayBase@PAVhkpRigidBody@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "rva": "0x8465fe30",
+      "size_bytes": 200,
+      "tu_file": "src/havok/hkpdynamics/hkpPhysicsSystem.cpp"
+    },
+    {
+      "name": "??4?$hkArray@PAVhkpRigidBody@@UhkContainerHeapAllocator@@@@QAAAAV0@ABV0@@Z",
+      "symbol": "??4?$hkArray@PAVhkpRigidBody@@UhkContainerHeapAllocator@@@@QAAAAV0@ABV0@@Z",
+      "rva": "0x8465fef8",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkpdynamics/hkpPhysicsSystem.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@PAVhkpAction@@@@QAA@XZ",
+      "symbol": "??0?$hkArrayBase@PAVhkpAction@@@@QAA@XZ",
+      "rva": "0x8465ff80",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpPhysicsSystem.cpp"
+    },
+    {
+      "name": "?removeAt@?$hkArrayBase@PAVhkpAction@@@@QAAXH@Z",
+      "symbol": "?removeAt@?$hkArrayBase@PAVhkpAction@@@@QAAXH@Z",
+      "rva": "0x8465ffb0",
+      "size_bytes": 284,
+      "tu_file": "src/havok/hkpdynamics/hkpPhysicsSystem.cpp"
+    },
+    {
+      "name": "??4?$hkArray@PAVhkpAction@@UhkContainerHeapAllocator@@@@QAAAAV0@ABV0@@Z",
+      "symbol": "??4?$hkArray@PAVhkpAction@@UhkContainerHeapAllocator@@@@QAAAAV0@ABV0@@Z",
+      "rva": "0x846600d0",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkpdynamics/hkpPhysicsSystem.cpp"
+    },
+    {
+      "name": "?removeAtAndCopy@?$hkArrayBase@PAVhkpPhantom@@@@QAAXH@Z",
+      "symbol": "?removeAtAndCopy@?$hkArrayBase@PAVhkpPhantom@@@@QAAXH@Z",
+      "rva": "0x84660158",
+      "size_bytes": 284,
+      "tu_file": "src/havok/hkpdynamics/hkpPhysicsSystem.cpp"
+    },
+    {
+      "name": "?_setSize@?$hkArrayBase@PAVhkpPhantom@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "symbol": "?_setSize@?$hkArrayBase@PAVhkpPhantom@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "rva": "0x84660278",
+      "size_bytes": 200,
+      "tu_file": "src/havok/hkpdynamics/hkpPhysicsSystem.cpp"
+    },
+    {
+      "name": "??4?$hkArray@PAVhkpPhantom@@UhkContainerHeapAllocator@@@@QAAAAV0@ABV0@@Z",
+      "symbol": "??4?$hkArray@PAVhkpPhantom@@UhkContainerHeapAllocator@@@@QAAAAV0@ABV0@@Z",
+      "rva": "0x84660340",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkpdynamics/hkpPhysicsSystem.cpp"
+    },
+    {
+      "name": "??4?$hkArray@PAVhkpConstraintInstance@@UhkContainerHeapAllocator@@@@QAAAAV0@ABV0@@Z",
+      "symbol": "??4?$hkArray@PAVhkpConstraintInstance@@UhkContainerHeapAllocator@@@@QAAAAV0@ABV0@@Z",
+      "rva": "0x846603c8",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkpdynamics/hkpPhysicsSystem.cpp"
+    },
+    {
+      "name": "?removeAt@?$hkArrayBase@PAVhkpConstraintInstance@@@@QAAXH@Z",
+      "symbol": "?removeAt@?$hkArrayBase@PAVhkpConstraintInstance@@@@QAAXH@Z",
+      "rva": "0x84660450",
+      "size_bytes": 284,
+      "tu_file": "src/havok/hkpdynamics/hkpPhysicsSystem.cpp"
+    },
+    {
+      "name": "?_reserve@?$hkArrayBase@PAVhkpRigidBody@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "symbol": "?_reserve@?$hkArrayBase@PAVhkpRigidBody@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "rva": "0x84660570",
+      "size_bytes": 144,
+      "tu_file": "src/havok/hkpdynamics/hkpPhysicsSystem.cpp"
+    },
+    {
+      "name": "?copyFromArray@?$hkArrayBase@PAVhkpRigidBody@@@@IAAAAV1@AAVhkMemoryAllocator@@ABV1@U?$hkTraitBool@$00@@@Z",
+      "symbol": "?copyFromArray@?$hkArrayBase@PAVhkpRigidBody@@@@IAAAAV1@AAVhkMemoryAllocator@@ABV1@U?$hkTraitBool@$00@@@Z",
+      "rva": "0x84660600",
+      "size_bytes": 260,
+      "tu_file": "src/havok/hkpdynamics/hkpPhysicsSystem.cpp"
+    },
+    {
+      "name": "??$construct@PAVhkpRigidBody@@@hkArrayUtil@@SAXPAPAVhkpRigidBody@@HU?$hkTraitBool@$00@@@Z",
+      "symbol": "??$construct@PAVhkpRigidBody@@@hkArrayUtil@@SAXPAPAVhkpRigidBody@@HU?$hkTraitBool@$00@@@Z",
+      "rva": "0x84660708",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpPhysicsSystem.cpp"
+    },
+    {
+      "name": "?copyFromArray@?$hkArrayBase@PAVhkpAction@@@@IAAAAV1@AAVhkMemoryAllocator@@ABV1@U?$hkTraitBool@$00@@@Z",
+      "symbol": "?copyFromArray@?$hkArrayBase@PAVhkpAction@@@@IAAAAV1@AAVhkMemoryAllocator@@ABV1@U?$hkTraitBool@$00@@@Z",
+      "rva": "0x84660718",
+      "size_bytes": 260,
+      "tu_file": "src/havok/hkpdynamics/hkpPhysicsSystem.cpp"
+    },
+    {
+      "name": "?_reserve@?$hkArrayBase@PAVhkpPhantom@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "symbol": "?_reserve@?$hkArrayBase@PAVhkpPhantom@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "rva": "0x84660820",
+      "size_bytes": 144,
+      "tu_file": "src/havok/hkpdynamics/hkpPhysicsSystem.cpp"
+    },
+    {
+      "name": "?copyFromArray@?$hkArrayBase@PAVhkpPhantom@@@@IAAAAV1@AAVhkMemoryAllocator@@ABV1@U?$hkTraitBool@$00@@@Z",
+      "symbol": "?copyFromArray@?$hkArrayBase@PAVhkpPhantom@@@@IAAAAV1@AAVhkMemoryAllocator@@ABV1@U?$hkTraitBool@$00@@@Z",
+      "rva": "0x846608b0",
+      "size_bytes": 260,
+      "tu_file": "src/havok/hkpdynamics/hkpPhysicsSystem.cpp"
+    },
+    {
+      "name": "??$construct@PAVhkpPhantom@@@hkArrayUtil@@SAXPAPAVhkpPhantom@@HU?$hkTraitBool@$00@@@Z",
+      "symbol": "??$construct@PAVhkpPhantom@@@hkArrayUtil@@SAXPAPAVhkpPhantom@@HU?$hkTraitBool@$00@@@Z",
+      "rva": "0x846609b8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpPhysicsSystem.cpp"
+    },
+    {
+      "name": "?copyFromArray@?$hkArrayBase@PAVhkpConstraintInstance@@@@IAAAAV1@AAVhkMemoryAllocator@@ABV1@U?$hkTraitBool@$00@@@Z",
+      "symbol": "?copyFromArray@?$hkArrayBase@PAVhkpConstraintInstance@@@@IAAAAV1@AAVhkMemoryAllocator@@ABV1@U?$hkTraitBool@$00@@@Z",
+      "rva": "0x846609c8",
+      "size_bytes": 260,
+      "tu_file": "src/havok/hkpdynamics/hkpPhysicsSystem.cpp"
+    },
+    {
+      "name": "?copy@?$hkArrayBase@PAVhkpRigidBody@@@@SAXPAPAVhkpRigidBody@@PBQAV2@H@Z",
+      "symbol": "?copy@?$hkArrayBase@PAVhkpRigidBody@@@@SAXPAPAVhkpRigidBody@@PBQAV2@H@Z",
+      "rva": "0x84660ad0",
+      "size_bytes": 236,
+      "tu_file": "src/havok/hkpdynamics/hkpPhysicsSystem.cpp"
+    },
+    {
+      "name": "?copy@?$hkArrayBase@PAVhkpAction@@@@SAXPAPAVhkpAction@@PBQAV2@H@Z",
+      "symbol": "?copy@?$hkArrayBase@PAVhkpAction@@@@SAXPAPAVhkpAction@@PBQAV2@H@Z",
+      "rva": "0x84660bc0",
+      "size_bytes": 236,
+      "tu_file": "src/havok/hkpdynamics/hkpPhysicsSystem.cpp"
+    },
+    {
+      "name": "?copy@?$hkArrayBase@PAVhkpPhantom@@@@SAXPAPAVhkpPhantom@@PBQAV2@H@Z",
+      "symbol": "?copy@?$hkArrayBase@PAVhkpPhantom@@@@SAXPAPAVhkpPhantom@@PBQAV2@H@Z",
+      "rva": "0x84660cb0",
+      "size_bytes": 236,
+      "tu_file": "src/havok/hkpdynamics/hkpPhysicsSystem.cpp"
+    },
+    {
+      "name": "?copy@?$hkArrayBase@PAVhkpConstraintInstance@@@@SAXPAPAVhkpConstraintInstance@@PBQAV2@H@Z",
+      "symbol": "?copy@?$hkArrayBase@PAVhkpConstraintInstance@@@@SAXPAPAVhkpConstraintInstance@@PBQAV2@H@Z",
+      "rva": "0x84660da0",
+      "size_bytes": 236,
+      "tu_file": "src/havok/hkpdynamics/hkpPhysicsSystem.cpp"
+    }
+  ]
+}

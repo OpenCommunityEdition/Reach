@@ -1,0 +1,232 @@
+{
+  "cluster": "hkMatrix4",
+  "description": "havok/hkbase/hkMatrix4.cpp (31 functions, 9404 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkMatrix4.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkMath.h",
+    "src/havok/hkbase/hkMatrix4.h",
+    "src/havok/hkbase/hkTransform.h",
+    "src/havok/hkbase/hkVector4.h"
+  ],
+  "functions": [
+    {
+      "name": "?isOk@hkMatrix4@@QBA?AVhkBool@@XZ",
+      "symbol": "?isOk@hkMatrix4@@QBA?AVhkBool@@XZ",
+      "rva": "0x83f0faa8",
+      "size_bytes": 188,
+      "tu_file": "src/havok/hkbase/hkMatrix4.cpp"
+    },
+    {
+      "name": "?transpose@hkMatrix4@@QAAXXZ",
+      "symbol": "?transpose@hkMatrix4@@QAAXXZ",
+      "rva": "0x83f0fb68",
+      "size_bytes": 312,
+      "tu_file": "src/havok/hkbase/hkMatrix4.cpp"
+    },
+    {
+      "name": "?setTranspose@hkMatrix4@@QAAXABV1@@Z",
+      "symbol": "?setTranspose@hkMatrix4@@QAAXABV1@@Z",
+      "rva": "0x83f0fca0",
+      "size_bytes": 756,
+      "tu_file": "src/havok/hkbase/hkMatrix4.cpp"
+    },
+    {
+      "name": "?setMul@hkMatrix4@@QAAXABVhkSimdReal@@ABV1@@Z",
+      "symbol": "?setMul@hkMatrix4@@QAAXABVhkSimdReal@@ABV1@@Z",
+      "rva": "0x83f0ff98",
+      "size_bytes": 324,
+      "tu_file": "src/havok/hkbase/hkMatrix4.cpp"
+    },
+    {
+      "name": "?setMulInverseAffine@hkMatrix4@@QAAXABV1@0@Z",
+      "symbol": "?setMulInverseAffine@hkMatrix4@@QAAXABV1@0@Z",
+      "rva": "0x83f100e0",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkbase/hkMatrix4.cpp"
+    },
+    {
+      "name": "?setMulInverse@hkMatrix4@@QAAXABV1@0@Z",
+      "symbol": "?setMulInverse@hkMatrix4@@QAAXABV1@0@Z",
+      "rva": "0x83f10138",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkbase/hkMatrix4.cpp"
+    },
+    {
+      "name": "?isApproximatelyEqual@hkMatrix4@@QBA?AVhkBool@@ABV1@M@Z",
+      "symbol": "?isApproximatelyEqual@hkMatrix4@@QBA?AVhkBool@@ABV1@M@Z",
+      "rva": "0x83f10190",
+      "size_bytes": 260,
+      "tu_file": "src/havok/hkbase/hkMatrix4.cpp"
+    },
+    {
+      "name": "?invert@hkMatrix4@@QAA?AW4hkResult@@M@Z",
+      "symbol": "?invert@hkMatrix4@@QAA?AW4hkResult@@M@Z",
+      "rva": "0x83f10298",
+      "size_bytes": 3316,
+      "tu_file": "src/havok/hkbase/hkMatrix4.cpp"
+    },
+    {
+      "name": "?setInverse@hkMatrix4@@QAA?AW4hkResult@@ABV1@M@Z",
+      "symbol": "?setInverse@hkMatrix4@@QAA?AW4hkResult@@ABV1@M@Z",
+      "rva": "0x83f10f90",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkbase/hkMatrix4.cpp"
+    },
+    {
+      "name": "?add@hkMatrix4@@QAAXABV1@@Z",
+      "symbol": "?add@hkMatrix4@@QAAXABV1@@Z",
+      "rva": "0x83f10fd0",
+      "size_bytes": 188,
+      "tu_file": "src/havok/hkbase/hkMatrix4.cpp"
+    },
+    {
+      "name": "?sub@hkMatrix4@@QAAXABV1@@Z",
+      "symbol": "?sub@hkMatrix4@@QAAXABV1@@Z",
+      "rva": "0x83f11090",
+      "size_bytes": 188,
+      "tu_file": "src/havok/hkbase/hkMatrix4.cpp"
+    },
+    {
+      "name": "?mul@hkMatrix4@@QAAXABVhkSimdReal@@@Z",
+      "symbol": "?mul@hkMatrix4@@QAAXABVhkSimdReal@@@Z",
+      "rva": "0x83f11150",
+      "size_bytes": 140,
+      "tu_file": "src/havok/hkbase/hkMatrix4.cpp"
+    },
+    {
+      "name": "?setMul@hkMatrix4@@QAAXABV1@0@Z",
+      "symbol": "?setMul@hkMatrix4@@QAAXABV1@0@Z",
+      "rva": "0x83f111e0",
+      "size_bytes": 432,
+      "tu_file": "src/havok/hkbase/hkMatrix4.cpp"
+    },
+    {
+      "name": "?mul@hkMatrix4@@QAAXABV1@@Z",
+      "symbol": "?mul@hkMatrix4@@QAAXABV1@@Z",
+      "rva": "0x83f11390",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkbase/hkMatrix4.cpp"
+    },
+    {
+      "name": "?isAffineTransformation@hkMatrix4@@QBAHXZ",
+      "symbol": "?isAffineTransformation@hkMatrix4@@QBAHXZ",
+      "rva": "0x83f113d8",
+      "size_bytes": 144,
+      "tu_file": "src/havok/hkbase/hkMatrix4.cpp"
+    },
+    {
+      "name": "?resetFourthRow@hkMatrix4@@QAAXXZ",
+      "symbol": "?resetFourthRow@hkMatrix4@@QAAXXZ",
+      "rva": "0x83f11468",
+      "size_bytes": 140,
+      "tu_file": "src/havok/hkbase/hkMatrix4.cpp"
+    },
+    {
+      "name": "?get4x4RowMajor@hkMatrix4@@QBAXPAM@Z",
+      "symbol": "?get4x4RowMajor@hkMatrix4@@QBAXPAM@Z",
+      "rva": "0x83f114f8",
+      "size_bytes": 180,
+      "tu_file": "src/havok/hkbase/hkMatrix4.cpp"
+    },
+    {
+      "name": "?set4x4RowMajor@hkMatrix4@@QAAXPBM@Z",
+      "symbol": "?set4x4RowMajor@hkMatrix4@@QAAXPBM@Z",
+      "rva": "0x83f115b0",
+      "size_bytes": 180,
+      "tu_file": "src/havok/hkbase/hkMatrix4.cpp"
+    },
+    {
+      "name": "?get4x4ColumnMajor@hkMatrix4@@QBAXPAM@Z",
+      "symbol": "?get4x4ColumnMajor@hkMatrix4@@QBAXPAM@Z",
+      "rva": "0x83f11668",
+      "size_bytes": 180,
+      "tu_file": "src/havok/hkbase/hkMatrix4.cpp"
+    },
+    {
+      "name": "?set4x4ColumnMajor@hkMatrix4@@QAAXPBM@Z",
+      "symbol": "?set4x4ColumnMajor@hkMatrix4@@QAAXPBM@Z",
+      "rva": "0x83f11720",
+      "size_bytes": 180,
+      "tu_file": "src/havok/hkbase/hkMatrix4.cpp"
+    },
+    {
+      "name": "?set@hkMatrix4@@QAAXABVhkTransform@@@Z",
+      "symbol": "?set@hkMatrix4@@QAAXABVhkTransform@@@Z",
+      "rva": "0x83f117d8",
+      "size_bytes": 260,
+      "tu_file": "src/havok/hkbase/hkMatrix4.cpp"
+    },
+    {
+      "name": "?get@hkMatrix4@@QBAXAAVhkTransform@@@Z",
+      "symbol": "?get@hkMatrix4@@QBAXAAVhkTransform@@@Z",
+      "rva": "0x83f118e0",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkbase/hkMatrix4.cpp"
+    },
+    {
+      "name": "??0hkMatrix4@@QAA@ABV0@@Z",
+      "symbol": "??0hkMatrix4@@QAA@ABV0@@Z",
+      "rva": "0x83f11920",
+      "size_bytes": 112,
+      "tu_file": "src/havok/hkbase/hkMatrix4.cpp"
+    },
+    {
+      "name": "?getColumn@hkMatrix4@@QBAABVhkVector4@@H@Z",
+      "symbol": "?getColumn@hkMatrix4@@QBAABVhkVector4@@H@Z",
+      "rva": "0x83f11990",
+      "size_bytes": 28,
+      "tu_file": "src/havok/hkbase/hkMatrix4.cpp"
+    },
+    {
+      "name": "??RhkMatrix4@@QBAABMHH@Z",
+      "symbol": "??RhkMatrix4@@QBAABMHH@Z",
+      "rva": "0x83f119b0",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkbase/hkMatrix4.cpp"
+    },
+    {
+      "name": "??4hkMatrix4@@QAAXABV0@@Z",
+      "symbol": "??4hkMatrix4@@QAAXABV0@@Z",
+      "rva": "0x83f119f8",
+      "size_bytes": 144,
+      "tu_file": "src/havok/hkbase/hkMatrix4.cpp"
+    },
+    {
+      "name": "?getRow@hkMatrix4@@QBAXHAAVhkVector4@@@Z",
+      "symbol": "?getRow@hkMatrix4@@QBAXHAAVhkVector4@@@Z",
+      "rva": "0x83f11a88",
+      "size_bytes": 204,
+      "tu_file": "src/havok/hkbase/hkMatrix4.cpp"
+    },
+    {
+      "name": "?setMulAffine@hkMatrix4@@QAAXABV1@0@Z",
+      "symbol": "?setMulAffine@hkMatrix4@@QAAXABV1@0@Z",
+      "rva": "0x83f11b58",
+      "size_bytes": 440,
+      "tu_file": "src/havok/hkbase/hkMatrix4.cpp"
+    },
+    {
+      "name": "?transformPosition@hkMatrix4@@QBAXABVhkVector4@@AAV2@@Z",
+      "symbol": "?transformPosition@hkMatrix4@@QBAXABVhkVector4@@AAV2@@Z",
+      "rva": "0x83f11d10",
+      "size_bytes": 320,
+      "tu_file": "src/havok/hkbase/hkMatrix4.cpp"
+    },
+    {
+      "name": "?transformDirection@hkMatrix4@@QBAXABVhkVector4@@AAV2@@Z",
+      "symbol": "?transformDirection@hkMatrix4@@QBAXABVhkVector4@@AAV2@@Z",
+      "rva": "0x83f11e50",
+      "size_bytes": 304,
+      "tu_file": "src/havok/hkbase/hkMatrix4.cpp"
+    },
+    {
+      "name": "??__EhkMatrix4Identity@@YAXXZ",
+      "symbol": "??__EhkMatrix4Identity@@YAXXZ",
+      "rva": "0x85013530",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkbase/hkMatrix4.cpp"
+    }
+  ]
+}

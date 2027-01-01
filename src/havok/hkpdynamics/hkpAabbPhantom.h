@@ -16,6 +16,8 @@
 class hkpAabbPhantom : public hkpPhantom
 {
 public:
+    hkAabb const & getAabb() const;
+    void setAabb(hkAabb const & aabb);
     static hkClass const & staticClass();
     static hkInternalClassMember const Members[];
 

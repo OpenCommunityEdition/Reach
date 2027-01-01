@@ -17,6 +17,14 @@ class hkpRigidBodyCinfo;
 class hkpRigidBody : public hkpEntity
 {
 public:
+    hkVector4 const & getAngularVelocity() const;
+    void getInertiaLocal(class hkMatrix3 & inertia) const;
+    void applyTorque(float deltaTime, hkVector4 const & torque);
+    void getPointVelocity(hkVector4 const & point, hkVector4 & velocity) const;
+    void applyForce(float deltaTime, hkVector4 const & force, hkVector4 const & point);
+    class hkQuaternion const & getRotation() const;
+    void applyAngularImpulse(hkVector4 const & impulse);
+    void setTransform(hkTransform const & transform);
     void approxTransformAt(float time, hkTransform & transform) const;
     class hkpMotion * getRigidMotion() const;
     class hkVector4 const & getLinearVelocity() const;

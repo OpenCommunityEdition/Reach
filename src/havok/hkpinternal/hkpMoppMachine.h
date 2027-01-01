@@ -14,6 +14,10 @@ class hkpMoppPrimitiveInfo;
 
 class hkpMoppVirtualMachine
 {
+public:
+    hkpMoppVirtualMachine();
+    ~hkpMoppVirtualMachine();
+
 protected:
 
     static int read24(unsigned char const * code);

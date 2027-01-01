@@ -15,11 +15,13 @@
 namespace hkMath
 {
     float fabs(float value);
+    float sqrt(float value);
     float sin(float angle);
     float cos(float angle);
     float max2(float a, float b);
     float min2(float a, float b);
 #ifndef __HAVOK_BASE_H__
+    hkBool isFinite(float value);
     hkBool equal(float a, float b, float tolerance = 1e-5f);
 #endif
     int hkFloatToInt(float x);

@@ -12,6 +12,204 @@
 
 /* ---------- public code */
 
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
+#include "havok/hkbase/hkArrayInline.h"
+#include "havok/hkbase/hkVector4.h"
+#include "havok/hkbase/hkAabb.h"
+#include "havok/hkbase/hkString.h"
+#include "havok/hkbase/hkRadixSort.h"
+
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ ".\\Algorithm\\Collide\\1AxisSweep\\hk1AxisSweep.cpp"
+
+hkUint32 hkRealToOrderedUint(float const & value)
+{
+    int bits = *reinterpret_cast<int const *>(&value);
+    return ((bits >> 31) | 0x80000000) ^ bits;
+}
+
+void hk1AxisSweep::AabbInt::set(hkAabb const & aabb, int key)
+{
+    m_min[0] = hkRealToOrderedUint(aabb.m_min(0)) >> 1;
+    m_min[1] = hkRealToOrderedUint(aabb.m_min(1)) >> 1;
+    m_min[2] = hkRealToOrderedUint(aabb.m_min(2)) >> 1;
+    getKey() = key;
+    m_max[0] = (hkRealToOrderedUint(aabb.m_max(0)) >> 1) + 1;
+    m_max[1] = (hkRealToOrderedUint(aabb.m_max(1)) >> 1) + 1;
+    m_max[2] = (hkRealToOrderedUint(aabb.m_max(2)) >> 1) + 1;
+}
+
+hkUint32 const & hk1AxisSweep::AabbInt::getKey() const
+{
+    hkUint32 const * values = m_min;
+    return values[3];
+}
+
+hkUint32 hk1AxisSweep::AabbInt::yzDisjoint(AabbInt const & a, AabbInt const & b)
+{
+    hkUint32 dz0;
+    {
+        hkUint32 y1 = a.m_max[1] - b.m_min[1];
+        hkUint32 dy0 = b.m_max[1] - a.m_min[1];
+        hkUint32 dz1 = a.m_max[2] - b.m_min[2];
+        dz0 = b.m_max[2] - a.m_min[2];
+        hkUint32 combined = (y1 | dy0) | (dz1 | dz0);
+        return combined & 0x80000000;
+    }
+}
+
+template<bool flip>
+hkKeyPair * hk1AxisSweep_appendPair(hk1AxisSweep::AabbInt const & a, hk1AxisSweep::AabbInt const & b,
+    hkKeyPair * __restrict out, hkKeyPair const * __restrict end, hkPadSpu<int> & skipped)
+{
+    if (out < end)
+    {
+        if (!flip)
+        {
+            out->m_keyA = a.getKey();
+            out->m_keyB = b.getKey();
+        }
+        else
+        {
+            out->m_keyA = b.getKey();
+            out->m_keyB = a.getKey();
+        }
+        ++out;
+    }
+    else
+    {
+        skipped = skipped + 1;
+    }
+    return out;
+}
+
+template<bool flip>
+hkKeyPair * hk1AxisSweep_scanList(hk1AxisSweep::AabbInt const & a, hk1AxisSweep::AabbInt const * __restrict b,
+    hkKeyPair * __restrict out, hkKeyPair const * __restrict end, hkPadSpu<int> & skipped)
+{
+    hkUint32 maxX = a.m_max[0];
+    while (b->m_min[0] < maxX)
+    {
+        int d0 = hk1AxisSweep::AabbInt::yzDisjoint(a, b[0]);
+        int test1 = hk1AxisSweep::AabbInt::yzDisjoint(a, b[1]);
+        int d2 = hk1AxisSweep::AabbInt::yzDisjoint(a, b[2]);
+        int d3 = hk1AxisSweep::AabbInt::yzDisjoint(a, b[3]);
+        if (!((d0 & test1) & (d2 & d3)))
+        {
+            if (!d0)
+                out = hk1AxisSweep_appendPair<flip>(a, b[0], out, end, skipped);
+            if (!test1 && b[1].m_min[0] <= maxX)
+                out = hk1AxisSweep_appendPair<flip>(a, b[1], out, end, skipped);
+            if (!d2 && b[2].m_min[0] <= maxX)
+                out = hk1AxisSweep_appendPair<flip>(a, b[2], out, end, skipped);
+            if (!d3 && b[3].m_min[0] <= maxX)
+                out = hk1AxisSweep_appendPair<flip>(a, b[3], out, end, skipped);
+        }
+        b += 4;
+    }
+    return out;
+}
+
+int hk1AxisSweep::collide(AabbInt const * pa, int numA, AabbInt const * pb, int numB,
+    hkKeyPair * __restrict pairs, int maxPairs, hkPadSpu<int> & skipped)
+{
+#line 107
+    HK_ASSERT2(0xad8750aa, numA == 0 || pa[numA-1].m_min[0] != hkUint32(-1), "numA should not include the padding elements at the end.");
+    HK_ASSERT2(0xad8756aa, numB == 0 || pb[numB-1].m_min[0] != hkUint32(-1), "numA should not include the padding elements at the end.");
+
+    HK_ASSERT2(0xad8757aa, pa[numA+0].m_min[0] == hkUint32(-1), "Four max-value padding elements are required at the end.");
+    HK_ASSERT2(0xad8758aa, pb[numB+0].m_min[0] == hkUint32(-1), "Four max-value padding elements are required at the end.");
+    HK_ASSERT2(0xad8759aa, pa[numA+1].m_min[0] == hkUint32(-1), "Four max-value padding elements are required at the end.");
+    HK_ASSERT2(0xad875aaa, pb[numB+1].m_min[0] == hkUint32(-1), "Four max-value padding elements are required at the end.");
+    HK_ASSERT2(0xad875baa, pa[numA+2].m_min[0] == hkUint32(-1), "Four max-value padding elements are required at the end.");
+    HK_ASSERT2(0xad87c5aa, pb[numB+2].m_min[0] == hkUint32(-1), "Four max-value padding elements are required at the end.");
+    HK_ASSERT2(0xad875daa, pa[numA+3].m_min[0] == hkUint32(-1), "Four max-value padding elements are required at the end.");
+    HK_ASSERT2(0xad875eaa, pb[numB+3].m_min[0] == hkUint32(-1), "Four max-value padding elements are required at the end.");
+
+    for (int i = 0; i < numA - 1; ++i)
+    {
+#line 121
+        HK_ASSERT(0xf0341232, pa[i].m_min[0] <= pa[i+1].m_min[0]);
+    }
+    for (int i = 0; i < numB - 1; ++i)
+    {
+#line 122
+        HK_ASSERT(0xf0341233, pb[i].m_min[0] <= pb[i+1].m_min[0]);
+    }
+    hkKeyPair const * end = pairs + maxPairs;
+    hkKeyPair * out = pairs;
+    skipped = 0;
+    for (;;)
+    {
+        if (pa->m_min[0] > pb->m_min[0])
+        {
+            bool const flip = true;
+            out = hk1AxisSweep_scanList<flip>(*pb, pa, out, end, skipped);
+            ++pb;
+            if (--numB <= 0)
+                break;
+        }
+        else
+        {
+            bool const flip = false;
+            out = hk1AxisSweep_scanList<flip>(*pa, pb, out, end, skipped);
+            ++pa;
+            if (--numA <= 0)
+                break;
+        }
+    }
+    return out - pairs;
+}
+
+int hk1AxisSweep::collide(AabbInt const * pa, int numA, hkKeyPair * __restrict pairs, int maxPairs, hkPadSpu<int> & skipped)
+{
+#line 151
+    HK_ASSERT2(0xad8751aa, numA == 0 || pa[numA-1].m_min[0] != hkUint32(-1), "numA should not include the padding elements at the end.");
+
+    HK_ASSERT2(0xad8757ab, pa[numA+0].m_min[0] == hkUint32(-1), "Four max-value padding elements are required at the end.");
+    HK_ASSERT2(0xad8759ab, pa[numA+1].m_min[0] == hkUint32(-1), "Four max-value padding elements are required at the end.");
+    HK_ASSERT2(0xad875bab, pa[numA+2].m_min[0] == hkUint32(-1), "Four max-value padding elements are required at the end.");
+    HK_ASSERT2(0xad875dab, pa[numA+3].m_min[0] == hkUint32(-1), "Four max-value padding elements are required at the end.");
+
+    for (int i = 0; i < numA - 1; ++i)
+    {
+#line 160
+        HK_ASSERT(0xf0341234, pa[i].m_min[0] <= pa[i+1].m_min[0]);
+    }
+    hkKeyPair const * end = pairs + maxPairs;
+    hkKeyPair * out = pairs;
+    skipped = 0;
+    while (--numA > 0)
+    {
+        bool const flip = false;
+        out = hk1AxisSweep_scanList<flip>(*pa, pa + 1, out, end, skipped);
+        ++pa;
+    }
+    return out - pairs;
+}
+
+void hk1AxisSweep::sortAabbs(AabbInt * aabbs, int count)
+{
+    int numKeys = (count + 3) & ~3;
+    hkArray<hkRadixSort::SortData32, hkContainerTempAllocator> keys(numKeys);
+    for (int i = 0; i < numKeys; ++i)
+    {
+        hkRadixSort::SortData32 & entry = keys[i];
+        entry.m_key = aabbs[i].m_min[0];
+        entry.m_userData = i;
+    }
+    {
+        hkArray<hkRadixSort::SortData32, hkContainerTempAllocator> scratch(numKeys);
+        hkRadixSort::sort32(keys.begin(), numKeys, scratch.begin());
+    }
+    hkArray<AabbInt, hkContainerTempAllocator> sortedAabbs(count);
+    for (int i = 0; i < count; ++i)
+    {
+        sortedAabbs[i] = aabbs[keys[i].m_userData];
+    }
+    hkString::memCpy16(aabbs, sortedAabbs.begin(), count * sizeof(AabbInt) / 16);
+}
+
 /* ---------- private code */
 
 /* ---------- reverse engineering */

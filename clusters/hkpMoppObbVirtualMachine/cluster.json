@@ -1,0 +1,69 @@
+{
+  "cluster": "hkpMoppObbVirtualMachine",
+  "description": "havok/hkpinternal/hkpMoppObbVirtualMachine.cpp (8 functions, 7072 bytes of .text)",
+  "tus": [
+    "src/havok/hkpinternal/hkpMoppObbVirtualMachine.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkVector4.h",
+    "src/havok/hkpinternal/hkpMoppObbVirtualMachine.h"
+  ],
+  "functions": [
+    {
+      "name": "?queryAabbOnTree@hkpMoppObbVirtualMachine@@IAAXPBUhkpMoppObbVirtualMachineQuery@@PBEH@Z",
+      "symbol": "?queryAabbOnTree@hkpMoppObbVirtualMachine@@IAAXPBUhkpMoppObbVirtualMachineQuery@@PBEH@Z",
+      "rva": "0x847eb5a0",
+      "size_bytes": 5212,
+      "tu_file": "src/havok/hkpinternal/hkpMoppObbVirtualMachine.cpp"
+    },
+    {
+      "name": "?queryObb@hkpMoppObbVirtualMachine@@QAAXPBVhkpMoppCode@@ABVhkTransform@@ABVhkVector4@@MPAV?$hkArray@VhkpMoppPrimitiveInfo@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "?queryObb@hkpMoppObbVirtualMachine@@QAAXPBVhkpMoppCode@@ABVhkTransform@@ABVhkVector4@@MPAV?$hkArray@VhkpMoppPrimitiveInfo@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x847eca00",
+      "size_bytes": 188,
+      "tu_file": "src/havok/hkpinternal/hkpMoppObbVirtualMachine.cpp"
+    },
+    {
+      "name": "?queryAabb@hkpMoppObbVirtualMachine@@QAAXPBVhkpMoppCode@@ABVhkAabb@@PAV?$hkArray@VhkpMoppPrimitiveInfo@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "?queryAabb@hkpMoppObbVirtualMachine@@QAAXPBVhkpMoppCode@@ABVhkAabb@@PAV?$hkArray@VhkpMoppPrimitiveInfo@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x847ecac0",
+      "size_bytes": 172,
+      "tu_file": "src/havok/hkpinternal/hkpMoppObbVirtualMachine.cpp"
+    },
+    {
+      "name": "?generateQueryFromNode@hkpMoppObbVirtualMachine@@IAAXABVhkVector4@@ABVhkTransform@@MAAUhkpMoppObbVirtualMachineQuery@@@Z",
+      "symbol": "?generateQueryFromNode@hkpMoppObbVirtualMachine@@IAAXABVhkVector4@@ABVhkTransform@@MAAUhkpMoppObbVirtualMachineQuery@@@Z",
+      "rva": "0x847ecb70",
+      "size_bytes": 796,
+      "tu_file": "src/havok/hkpinternal/hkpMoppObbVirtualMachine.cpp"
+    },
+    {
+      "name": "?generateQueryFromAabb@hkpMoppObbVirtualMachine@@IAAXABVhkVector4@@0AAUhkpMoppObbVirtualMachineQuery@@@Z",
+      "symbol": "?generateQueryFromAabb@hkpMoppObbVirtualMachine@@IAAXABVhkVector4@@0AAUhkpMoppObbVirtualMachineQuery@@@Z",
+      "rva": "0x847ece90",
+      "size_bytes": 620,
+      "tu_file": "src/havok/hkpinternal/hkpMoppObbVirtualMachine.cpp"
+    },
+    {
+      "name": "??4?$hkPadSpu@PBVhkpMoppCode@@@@QAAXPBVhkpMoppCode@@@Z",
+      "symbol": "??4?$hkPadSpu@PBVhkpMoppCode@@@@QAAXPBVhkpMoppCode@@@Z",
+      "rva": "0x847ed100",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkpinternal/hkpMoppObbVirtualMachine.cpp"
+    },
+    {
+      "name": "??C?$hkPadSpu@PBVhkpMoppCode@@@@QBAPBVhkpMoppCode@@XZ",
+      "symbol": "??C?$hkPadSpu@PBVhkpMoppCode@@@@QBAPBVhkpMoppCode@@XZ",
+      "rva": "0x847ed118",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpinternal/hkpMoppObbVirtualMachine.cpp"
+    },
+    {
+      "name": "??__EHK_flyingcolors_mopp@@YAXXZ",
+      "symbol": "??__EHK_flyingcolors_mopp@@YAXXZ",
+      "rva": "0x850268d0",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpinternal/hkpMoppObbVirtualMachine.cpp"
+    }
+  ]
+}

@@ -21,6 +21,7 @@ class hkpShapePhantom : public hkpPhantom
 public:
     hkpShapePhantom(hkpShape const * shape, hkTransform const & transform);
     void setPosition(hkVector4 const & position, float extraTolerance);
+    hkTransform const & getTransform() const;
     void setTransform(hkTransform const & transform);
 
     explicit hkpShapePhantom(hkFinishLoadedObjectFlag flag)

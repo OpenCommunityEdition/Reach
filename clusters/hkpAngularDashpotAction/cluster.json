@@ -1,0 +1,34 @@
+{
+  "cluster": "hkpAngularDashpotAction",
+  "description": "havok/hkputilities/hkpAngularDashpotAction.cpp (3 functions, 1368 bytes of .text)",
+  "tus": [
+    "src/havok/hkputilities/hkpAngularDashpotAction.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkQuaternion.h",
+    "src/havok/hkpdynamics/hkpRigidBody.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkpAngularDashpotAction@@QAA@PAVhkpRigidBody@@0K@Z",
+      "symbol": "??0hkpAngularDashpotAction@@QAA@PAVhkpRigidBody@@0K@Z",
+      "rva": "0x83f3c678",
+      "size_bytes": 140,
+      "tu_file": "src/havok/hkputilities/hkpAngularDashpotAction.cpp"
+    },
+    {
+      "name": "?applyAction@hkpAngularDashpotAction@@UAAXABVhkStepInfo@@@Z",
+      "symbol": "?applyAction@hkpAngularDashpotAction@@UAAXABVhkStepInfo@@@Z",
+      "rva": "0x83f3c708",
+      "size_bytes": 644,
+      "tu_file": "src/havok/hkputilities/hkpAngularDashpotAction.cpp"
+    },
+    {
+      "name": "?clone@hkpAngularDashpotAction@@UBAPAVhkpAction@@ABV?$hkArray@PAVhkpEntity@@UhkContainerHeapAllocator@@@@ABV?$hkArray@PAVhkpPhantom@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "?clone@hkpAngularDashpotAction@@UBAPAVhkpAction@@ABV?$hkArray@PAVhkpEntity@@UhkContainerHeapAllocator@@@@ABV?$hkArray@PAVhkpPhantom@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x83f3c990",
+      "size_bytes": 584,
+      "tu_file": "src/havok/hkputilities/hkpAngularDashpotAction.cpp"
+    }
+  ]
+}

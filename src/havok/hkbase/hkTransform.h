@@ -14,6 +14,8 @@ class hkTransform
 {
 public:
     void set4x4ColumnMajor(float const * matrix);
+    hkTransform(hkTransform const & other);
+    void setMulEq(hkTransform const & other);
     class hkRotation const & getRotation() const;
     static hkTransform const & getIdentity();
     void setTranslation(hkVector4 const & v);

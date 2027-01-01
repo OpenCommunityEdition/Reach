@@ -22,6 +22,19 @@ class hkpPhantom;
 class hkpPhysicsSystem : public hkReferencedObject
 {
 public:
+    hkpPhysicsSystem();
+    static void * operator new(unsigned int size);
+    void removeAll();
+    void addRigidBody(hkpRigidBody * body);
+    void removeRigidBody(int index);
+    void addPhantom(hkpPhantom * phantom);
+    void removePhantom(int index);
+    void addConstraint(hkpConstraintInstance * constraint);
+    void removeConstraint(int index);
+    void addAction(hkpAction * action);
+    void removeAction(int index);
+    void removeNullPhantoms();
+    void transform(class hkTransform const & transform);
     static hkClass const & staticClass();
     static hkInternalClassMember const Members[];
     static void * operator new(unsigned int size, void * storage)

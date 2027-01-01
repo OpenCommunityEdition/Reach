@@ -14,6 +14,7 @@
 class hkpMotorAction : public hkpUnaryAction
 {
 public:
+    hkpMotorAction(class hkpRigidBody * body, hkVector4 const & axis, float spinRate, float gain);
     static hkClass const & staticClass();
     static hkInternalClassMember const Members[];
 

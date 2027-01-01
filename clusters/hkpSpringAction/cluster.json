@@ -1,0 +1,63 @@
+{
+  "cluster": "hkpSpringAction",
+  "description": "havok/hkputilities/hkpSpringAction.cpp (7 functions, 2988 bytes of .text)",
+  "tus": [
+    "src/havok/hkputilities/hkpSpringAction.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkVector4.h",
+    "src/havok/hkpdynamics/hkpRigidBody.h",
+    "src/havok/hkputilities/hkpSpringAction.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkpSpringAction@@QAA@PAVhkpRigidBody@@0K@Z",
+      "symbol": "??0hkpSpringAction@@QAA@PAVhkpRigidBody@@0K@Z",
+      "rva": "0x83f2f268",
+      "size_bytes": 200,
+      "tu_file": "src/havok/hkputilities/hkpSpringAction.cpp"
+    },
+    {
+      "name": "?setPositionsInWorldSpace@hkpSpringAction@@QAAXABVhkVector4@@0@Z",
+      "symbol": "?setPositionsInWorldSpace@hkpSpringAction@@QAAXABVhkVector4@@0@Z",
+      "rva": "0x83f2f330",
+      "size_bytes": 352,
+      "tu_file": "src/havok/hkputilities/hkpSpringAction.cpp"
+    },
+    {
+      "name": "?setPositionsInBodySpace@hkpSpringAction@@QAAXABVhkVector4@@0@Z",
+      "symbol": "?setPositionsInBodySpace@hkpSpringAction@@QAAXABVhkVector4@@0@Z",
+      "rva": "0x83f2f490",
+      "size_bytes": 392,
+      "tu_file": "src/havok/hkputilities/hkpSpringAction.cpp"
+    },
+    {
+      "name": "?applyAction@hkpSpringAction@@UAAXABVhkStepInfo@@@Z",
+      "symbol": "?applyAction@hkpSpringAction@@UAAXABVhkStepInfo@@@Z",
+      "rva": "0x83f2f618",
+      "size_bytes": 836,
+      "tu_file": "src/havok/hkputilities/hkpSpringAction.cpp"
+    },
+    {
+      "name": "?clone@hkpSpringAction@@UBAPAVhkpAction@@ABV?$hkArray@PAVhkpEntity@@UhkContainerHeapAllocator@@@@ABV?$hkArray@PAVhkpPhantom@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "?clone@hkpSpringAction@@UBAPAVhkpAction@@ABV?$hkArray@PAVhkpEntity@@UhkContainerHeapAllocator@@@@ABV?$hkArray@PAVhkpPhantom@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x83f2f960",
+      "size_bytes": 652,
+      "tu_file": "src/havok/hkputilities/hkpSpringAction.cpp"
+    },
+    {
+      "name": "?applyForce@hkpRigidBody@@QAAXMABVhkVector4@@0@Z",
+      "symbol": "?applyForce@hkpRigidBody@@QAAXMABVhkVector4@@0@Z",
+      "rva": "0x83f2fbf0",
+      "size_bytes": 452,
+      "tu_file": "src/havok/hkputilities/hkpSpringAction.cpp"
+    },
+    {
+      "name": "??2hkpAction@@SAPAXI@Z",
+      "symbol": "??2hkpAction@@SAPAXI@Z",
+      "rva": "0x83f2fdb8",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkputilities/hkpSpringAction.cpp"
+    }
+  ]
+}

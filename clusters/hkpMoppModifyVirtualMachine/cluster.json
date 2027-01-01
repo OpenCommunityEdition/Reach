@@ -1,0 +1,49 @@
+{
+  "cluster": "hkpMoppModifyVirtualMachine",
+  "description": "havok/hkpinternal/hkpMoppModifyVirtualMachine.cpp (5 functions, 5824 bytes of .text)",
+  "tus": [
+    "src/havok/hkpinternal/hkpMoppModifyVirtualMachine.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpcollide/hkpRemoveTerminalsMoppModifier.h",
+    "src/havok/hkpinternal/hkpMoppModifyVirtualMachine.h",
+    "src/havok/hkpinternal/hkpMoppObbVirtualMachine.h"
+  ],
+  "functions": [
+    {
+      "name": "?queryModicationPointsRecursive@hkpMoppModifyVirtualMachine@@IAA?AVhkBool@@PBUhkpMoppObbVirtualMachineQuery@@PBEH@Z",
+      "symbol": "?queryModicationPointsRecursive@hkpMoppModifyVirtualMachine@@IAA?AVhkBool@@PBUhkpMoppObbVirtualMachineQuery@@PBEH@Z",
+      "rva": "0x84801020",
+      "size_bytes": 5296,
+      "tu_file": "src/havok/hkpinternal/hkpMoppModifyVirtualMachine.cpp"
+    },
+    {
+      "name": "?queryAabb@hkpMoppModifyVirtualMachine@@QAAXPBVhkpMoppCode@@ABVhkAabb@@PAVhkpMoppModifier@@@Z",
+      "symbol": "?queryAabb@hkpMoppModifyVirtualMachine@@QAAXPBVhkpMoppCode@@ABVhkAabb@@PAVhkpMoppModifier@@@Z",
+      "rva": "0x848024d0",
+      "size_bytes": 372,
+      "tu_file": "src/havok/hkpinternal/hkpMoppModifyVirtualMachine.cpp"
+    },
+    {
+      "name": "?hkPointerToInt32@@YAHPBX@Z",
+      "symbol": "?hkPointerToInt32@@YAHPBX@Z",
+      "rva": "0x84802648",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpinternal/hkpMoppModifyVirtualMachine.cpp"
+    },
+    {
+      "name": "?addHit@hkpMoppModifyVirtualMachine@@IAAXIQBIK@Z",
+      "symbol": "?addHit@hkpMoppModifyVirtualMachine@@IAAXIQBIK@Z",
+      "rva": "0x84802658",
+      "size_bytes": 100,
+      "tu_file": "src/havok/hkpinternal/hkpMoppModifyVirtualMachine.cpp"
+    },
+    {
+      "name": "??__EHK_flyingcolors_mopp@@YAXXZ",
+      "symbol": "??__EHK_flyingcolors_mopp@@YAXXZ",
+      "rva": "0x85026a70",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpinternal/hkpMoppModifyVirtualMachine.cpp"
+    }
+  ]
+}

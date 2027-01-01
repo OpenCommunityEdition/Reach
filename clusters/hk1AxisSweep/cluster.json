@@ -1,0 +1,203 @@
+{
+  "cluster": "hk1AxisSweep",
+  "description": "havok/hkbase/hk1AxisSweep.cpp (27 functions, 7752 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hk1AxisSweep.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hk1AxisSweep.h",
+    "src/havok/hkbase/hkArrayInline.h",
+    "src/havok/hkbase/hkString.h"
+  ],
+  "functions": [
+    {
+      "name": "?collide@hk1AxisSweep@@SAHPBUAabbInt@1@H0HPIAUhkKeyPair@@HAAV?$hkPadSpu@H@@@Z",
+      "symbol": "?collide@hk1AxisSweep@@SAHPBUAabbInt@1@H0HPIAUhkKeyPair@@HAAV?$hkPadSpu@H@@@Z",
+      "rva": "0x84c8d3f8",
+      "size_bytes": 2380,
+      "tu_file": "src/havok/hkbase/hk1AxisSweep.cpp"
+    },
+    {
+      "name": "?collide@hk1AxisSweep@@SAHPBUAabbInt@1@HPIAUhkKeyPair@@HAAV?$hkPadSpu@H@@@Z",
+      "symbol": "?collide@hk1AxisSweep@@SAHPBUAabbInt@1@HPIAUhkKeyPair@@HAAV?$hkPadSpu@H@@@Z",
+      "rva": "0x84c8dd48",
+      "size_bytes": 1228,
+      "tu_file": "src/havok/hkbase/hk1AxisSweep.cpp"
+    },
+    {
+      "name": "?sortAabbs@hk1AxisSweep@@SAXPAUAabbInt@1@H@Z",
+      "symbol": "?sortAabbs@hk1AxisSweep@@SAXPAUAabbInt@1@H@Z",
+      "rva": "0x84c8e218",
+      "size_bytes": 392,
+      "tu_file": "src/havok/hkbase/hk1AxisSweep.cpp"
+    },
+    {
+      "name": "?set@AabbInt@hk1AxisSweep@@QAAXABVhkAabb@@H@Z",
+      "symbol": "?set@AabbInt@hk1AxisSweep@@QAAXABVhkAabb@@H@Z",
+      "rva": "0x84c8e3a0",
+      "size_bytes": 248,
+      "tu_file": "src/havok/hkbase/hk1AxisSweep.cpp"
+    },
+    {
+      "name": "?hkRealToOrderedUint@@YAIABM@Z",
+      "symbol": "?hkRealToOrderedUint@@YAIABM@Z",
+      "rva": "0x84c8e498",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkbase/hk1AxisSweep.cpp"
+    },
+    {
+      "name": "??$hk1AxisSweep_scanList@$00@@YAPAUhkKeyPair@@ABUAabbInt@hk1AxisSweep@@PIBU12@PIAU0@PIBU0@AAV?$hkPadSpu@H@@@Z",
+      "symbol": "??$hk1AxisSweep_scanList@$00@@YAPAUhkKeyPair@@ABUAabbInt@hk1AxisSweep@@PIBU12@PIAU0@PIBU0@AAV?$hkPadSpu@H@@@Z",
+      "rva": "0x84c8e4c0",
+      "size_bytes": 444,
+      "tu_file": "src/havok/hkbase/hk1AxisSweep.cpp"
+    },
+    {
+      "name": "?yzDisjoint@AabbInt@hk1AxisSweep@@SAIABU12@0@Z",
+      "symbol": "?yzDisjoint@AabbInt@hk1AxisSweep@@SAIABU12@0@Z",
+      "rva": "0x84c8e680",
+      "size_bytes": 148,
+      "tu_file": "src/havok/hkbase/hk1AxisSweep.cpp"
+    },
+    {
+      "name": "??$hk1AxisSweep_scanList@$0A@@@YAPAUhkKeyPair@@ABUAabbInt@hk1AxisSweep@@PIBU12@PIAU0@PIBU0@AAV?$hkPadSpu@H@@@Z",
+      "symbol": "??$hk1AxisSweep_scanList@$0A@@@YAPAUhkKeyPair@@ABUAabbInt@hk1AxisSweep@@PIBU12@PIAU0@PIBU0@AAV?$hkPadSpu@H@@@Z",
+      "rva": "0x84c8e718",
+      "size_bytes": 444,
+      "tu_file": "src/havok/hkbase/hk1AxisSweep.cpp"
+    },
+    {
+      "name": "??A?$hkArrayBase@USortData32@hkRadixSort@@@@QAAAAUSortData32@hkRadixSort@@H@Z",
+      "symbol": "??A?$hkArrayBase@USortData32@hkRadixSort@@@@QAAAAUSortData32@hkRadixSort@@H@Z",
+      "rva": "0x84c8e8d8",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkbase/hk1AxisSweep.cpp"
+    },
+    {
+      "name": "?begin@?$hkArrayBase@USortData32@hkRadixSort@@@@QAAPAUSortData32@hkRadixSort@@XZ",
+      "symbol": "?begin@?$hkArrayBase@USortData32@hkRadixSort@@@@QAAPAUSortData32@hkRadixSort@@XZ",
+      "rva": "0x84c8e980",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkbase/hk1AxisSweep.cpp"
+    },
+    {
+      "name": "??0?$hkArray@USortData32@hkRadixSort@@UhkContainerTempAllocator@@@@QAA@H@Z",
+      "symbol": "??0?$hkArray@USortData32@hkRadixSort@@UhkContainerTempAllocator@@@@QAA@H@Z",
+      "rva": "0x84c8e990",
+      "size_bytes": 252,
+      "tu_file": "src/havok/hkbase/hk1AxisSweep.cpp"
+    },
+    {
+      "name": "??1?$hkArray@USortData32@hkRadixSort@@UhkContainerTempAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@USortData32@hkRadixSort@@UhkContainerTempAllocator@@@@QAA@XZ",
+      "rva": "0x84c8ea90",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkbase/hk1AxisSweep.cpp"
+    },
+    {
+      "name": "??0?$hkArray@UAabbInt@hk1AxisSweep@@UhkContainerTempAllocator@@@@QAA@H@Z",
+      "symbol": "??0?$hkArray@UAabbInt@hk1AxisSweep@@UhkContainerTempAllocator@@@@QAA@H@Z",
+      "rva": "0x84c8eac0",
+      "size_bytes": 252,
+      "tu_file": "src/havok/hkbase/hk1AxisSweep.cpp"
+    },
+    {
+      "name": "??1?$hkArray@UAabbInt@hk1AxisSweep@@UhkContainerTempAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@UAabbInt@hk1AxisSweep@@UhkContainerTempAllocator@@@@QAA@XZ",
+      "rva": "0x84c8ebc0",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkbase/hk1AxisSweep.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@USortData32@hkRadixSort@@UhkContainerTempAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@USortData32@hkRadixSort@@UhkContainerTempAllocator@@@@QAAXXZ",
+      "rva": "0x84c8ebf0",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkbase/hk1AxisSweep.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@UAabbInt@hk1AxisSweep@@UhkContainerTempAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@UAabbInt@hk1AxisSweep@@UhkContainerTempAllocator@@@@QAAXXZ",
+      "rva": "0x84c8ec40",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkbase/hk1AxisSweep.cpp"
+    },
+    {
+      "name": "??$hk1AxisSweep_appendPair@$00@@YAPAUhkKeyPair@@ABUAabbInt@hk1AxisSweep@@0PIAU0@PIBU0@AAV?$hkPadSpu@H@@@Z",
+      "symbol": "??$hk1AxisSweep_appendPair@$00@@YAPAUhkKeyPair@@ABUAabbInt@hk1AxisSweep@@0PIAU0@PIBU0@AAV?$hkPadSpu@H@@@Z",
+      "rva": "0x84c8ec90",
+      "size_bytes": 192,
+      "tu_file": "src/havok/hkbase/hk1AxisSweep.cpp"
+    },
+    {
+      "name": "?getKey@AabbInt@hk1AxisSweep@@QBAABIXZ",
+      "symbol": "?getKey@AabbInt@hk1AxisSweep@@QBAABIXZ",
+      "rva": "0x84c8ed50",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkbase/hk1AxisSweep.cpp"
+    },
+    {
+      "name": "??$hk1AxisSweep_appendPair@$0A@@@YAPAUhkKeyPair@@ABUAabbInt@hk1AxisSweep@@0PIAU0@PIBU0@AAV?$hkPadSpu@H@@@Z",
+      "symbol": "??$hk1AxisSweep_appendPair@$0A@@@YAPAUhkKeyPair@@ABUAabbInt@hk1AxisSweep@@0PIAU0@PIBU0@AAV?$hkPadSpu@H@@@Z",
+      "rva": "0x84c8ed68",
+      "size_bytes": 188,
+      "tu_file": "src/havok/hkbase/hk1AxisSweep.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@USortData32@hkRadixSort@@@@QAA@XZ",
+      "symbol": "??0?$hkArrayBase@USortData32@hkRadixSort@@@@QAA@XZ",
+      "rva": "0x84c8ee28",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkbase/hk1AxisSweep.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@USortData32@hkRadixSort@@@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@USortData32@hkRadixSort@@@@QAA@XZ",
+      "rva": "0x84c8ee58",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkbase/hk1AxisSweep.cpp"
+    },
+    {
+      "name": "?_clearAndDeallocate@?$hkArrayBase@USortData32@hkRadixSort@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@USortData32@hkRadixSort@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x84c8efc8",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkbase/hk1AxisSweep.cpp"
+    },
+    {
+      "name": "?setOwnedData@?$hkArrayBase@USortData32@hkRadixSort@@@@QAAXPAUSortData32@hkRadixSort@@HH@Z",
+      "symbol": "?setOwnedData@?$hkArrayBase@USortData32@hkRadixSort@@@@QAAXPAUSortData32@hkRadixSort@@HH@Z",
+      "rva": "0x84c8f050",
+      "size_bytes": 264,
+      "tu_file": "src/havok/hkbase/hk1AxisSweep.cpp"
+    },
+    {
+      "name": "??$construct@USortData32@hkRadixSort@@@hkArrayUtil@@SAXPAUSortData32@hkRadixSort@@HU?$hkTraitBool@$0A@@@@Z",
+      "symbol": "??$construct@USortData32@hkRadixSort@@@hkArrayUtil@@SAXPAUSortData32@hkRadixSort@@HU?$hkTraitBool@$0A@@@@Z",
+      "rva": "0x84c8f158",
+      "size_bytes": 112,
+      "tu_file": "src/havok/hkbase/hk1AxisSweep.cpp"
+    },
+    {
+      "name": "?getCapacity@?$hkArrayBase@USortData32@hkRadixSort@@@@QBAHXZ",
+      "symbol": "?getCapacity@?$hkArrayBase@USortData32@hkRadixSort@@@@QBAHXZ",
+      "rva": "0x84c8f1c8",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkbase/hk1AxisSweep.cpp"
+    },
+    {
+      "name": "?clear@?$hkArrayBase@USortData32@hkRadixSort@@@@QAAXXZ",
+      "symbol": "?clear@?$hkArrayBase@USortData32@hkRadixSort@@@@QAAXXZ",
+      "rva": "0x84c8f1e0",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkbase/hk1AxisSweep.cpp"
+    },
+    {
+      "name": "??$destruct@USortData32@hkRadixSort@@@hkArrayUtil@@SAXPAUSortData32@hkRadixSort@@HU?$hkTraitBool@$0A@@@@Z",
+      "symbol": "??$destruct@USortData32@hkRadixSort@@@hkArrayUtil@@SAXPAUSortData32@hkRadixSort@@HU?$hkTraitBool@$0A@@@@Z",
+      "rva": "0x84c8f238",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkbase/hk1AxisSweep.cpp"
+    }
+  ]
+}

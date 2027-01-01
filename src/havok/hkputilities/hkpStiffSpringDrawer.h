@@ -8,6 +8,15 @@
 
 /* ---------- definitions */
 
+#include "havok/hkputilities/hkpConstraintDrawer.h"
+
+class hkpStiffSpringDrawer : public hkpConstraintDrawer
+{
+public:
+    void drawConstraint(hkpConstraintInstance * constraint, hkDebugDisplayHandler * displayHandler, int id, int tag);
+};
+
+
 /* ---------- prototypes */
 
 /* ---------- globals */

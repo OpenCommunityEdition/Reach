@@ -19,19 +19,25 @@ __declspec(align(16)) class hkVector4
 public:
     int equals3(hkVector4 const & other, float tolerance) const;
     void _setMul3(class hkMatrix3 const & matrix, hkVector4 const & v);
+    int equals4(hkVector4 const & other, float tolerance) const;
+    void setBroadcast(hkVector4 const & value, int component);
     hkSimdReal dot4(hkVector4 const & value) const;
     hkSimdReal lengthSquared3() const;
     __vector4 const & getQuad() const;
     void fastNormalize3();
+    class hkBool isOk3() const;
+    void setMul3(class hkMatrix3 const & matrix, hkVector4 const & vector);
 
     hkSimdReal getSimdAt(int component) const;
     void setNeg3(hkVector4 const & value);
     void setNeg4(hkVector4 const & value);
+    void setAbs4(hkVector4 const & value);
 
     float & operator()(int index);
     void set(float x, float y, float z, float w);
     void setInterpolate4(hkVector4 const & a, hkVector4 const & b, hkSimdReal const & t);
     void setAdd4(hkVector4 const & a, hkVector4 const & b);
+    void setRotatedDir(class hkQuaternion const & rotation, hkVector4 const & direction);
     void setRotatedDir(class hkRotation const & rotation, hkVector4 const & v);
     void zeroElement(int index);
     void add3clobberW(hkVector4 const & v);

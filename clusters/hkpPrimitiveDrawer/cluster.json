@@ -1,0 +1,77 @@
+{
+  "cluster": "hkpPrimitiveDrawer",
+  "description": "havok/hkputilities/hkpPrimitiveDrawer.cpp (9 functions, 2940 bytes of .text)",
+  "tus": [
+    "src/havok/hkputilities/hkpPrimitiveDrawer.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkQuaternion.h",
+    "src/havok/hkbase/hkRotation.h",
+    "src/havok/hkbase/hkVector4.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkpPrimitiveDrawer@@QAA@XZ",
+      "symbol": "??0hkpPrimitiveDrawer@@QAA@XZ",
+      "rva": "0x83f67998",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkputilities/hkpPrimitiveDrawer.cpp"
+    },
+    {
+      "name": "?setDisplayHandler@hkpPrimitiveDrawer@@QAAXPAVhkDebugDisplayHandler@@@Z",
+      "symbol": "?setDisplayHandler@hkpPrimitiveDrawer@@QAAXPAVhkDebugDisplayHandler@@@Z",
+      "rva": "0x83f679b0",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkputilities/hkpPrimitiveDrawer.cpp"
+    },
+    {
+      "name": "?displayArrow@hkpPrimitiveDrawer@@QAAXABVhkVector4@@00HMHH@Z",
+      "symbol": "?displayArrow@hkpPrimitiveDrawer@@QAAXABVhkVector4@@00HMHH@Z",
+      "rva": "0x83f679c8",
+      "size_bytes": 472,
+      "tu_file": "src/havok/hkputilities/hkpPrimitiveDrawer.cpp"
+    },
+    {
+      "name": "?drawSemiCircle@hkpPrimitiveDrawer@@QAAXABVhkVector4@@AAV2@1MMMHHHH@Z",
+      "symbol": "?drawSemiCircle@hkpPrimitiveDrawer@@QAAXABVhkVector4@@AAV2@1MMMHHHH@Z",
+      "rva": "0x83f67ba0",
+      "size_bytes": 392,
+      "tu_file": "src/havok/hkputilities/hkpPrimitiveDrawer.cpp"
+    },
+    {
+      "name": "?displayOrientedPoint@hkpPrimitiveDrawer@@QAAXABVhkVector4@@ABVhkRotation@@MHHH@Z",
+      "symbol": "?displayOrientedPoint@hkpPrimitiveDrawer@@QAAXABVhkVector4@@ABVhkRotation@@MHHH@Z",
+      "rva": "0x83f67d28",
+      "size_bytes": 636,
+      "tu_file": "src/havok/hkputilities/hkpPrimitiveDrawer.cpp"
+    },
+    {
+      "name": "?displayCone@hkpPrimitiveDrawer@@QAAXMABVhkVector4@@00HHMHH@Z",
+      "symbol": "?displayCone@hkpPrimitiveDrawer@@QAAXMABVhkVector4@@00HHMHH@Z",
+      "rva": "0x83f67fa8",
+      "size_bytes": 544,
+      "tu_file": "src/havok/hkputilities/hkpPrimitiveDrawer.cpp"
+    },
+    {
+      "name": "?displayPlane@hkpPrimitiveDrawer@@QAAXABVhkVector4@@00HMHH@Z",
+      "symbol": "?displayPlane@hkpPrimitiveDrawer@@QAAXABVhkVector4@@00HMHH@Z",
+      "rva": "0x83f681c8",
+      "size_bytes": 704,
+      "tu_file": "src/havok/hkputilities/hkpPrimitiveDrawer.cpp"
+    },
+    {
+      "name": "??$hkAllocate@VhkVector4@@@@YAPAVhkVector4@@HH@Z",
+      "symbol": "??$hkAllocate@VhkVector4@@@@YAPAVhkVector4@@HH@Z",
+      "rva": "0x83f68488",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkputilities/hkpPrimitiveDrawer.cpp"
+    },
+    {
+      "name": "??$hkDeallocate@VhkVector4@@@@YAXPAVhkVector4@@@Z",
+      "symbol": "??$hkDeallocate@VhkVector4@@@@YAXPAVhkVector4@@@Z",
+      "rva": "0x83f684d8",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkputilities/hkpPrimitiveDrawer.cpp"
+    }
+  ]
+}

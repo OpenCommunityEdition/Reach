@@ -18,6 +18,8 @@ class hkpShapeContainer;
 
 class hkpMoppModifier
 {
+    friend class hkpMoppModifyVirtualMachine;
+
 public:
     virtual ~hkpMoppModifier()
     {

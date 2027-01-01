@@ -84,6 +84,18 @@ inline void hkArrayBase<T>::removeAtAndCopy(int index)
     hkMemUtil::memCpy<__alignof(T)>(&m_data[index], &m_data[index] + 1, (m_size - index) * sizeof(T));
 }
 
+
+template<typename T, typename Allocator>
+inline hkArray<T, Allocator>::hkArray(int size)
+{
+    T * storage = size ? static_cast<T *>(Allocator().get(this).bufAlloc(size, sizeof(T))) : HK_NULL;
+    {
+        int capacity = size ? size : DONT_DEALLOCATE_FLAG;
+        setOwnedData(storage, size, capacity);
+    }
+    hkArrayUtil::construct(m_data, size, typename hkIsPodType<T>::type());
+}
+
 #pragma pop_macro("__FILE_HAVOK__")
 
 template<typename T>

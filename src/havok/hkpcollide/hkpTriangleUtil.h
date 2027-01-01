@@ -8,6 +8,17 @@
 
 /* ---------- definitions */
 
+#include "havok/hkbase/hkBaseTypes.h"
+#include "havok/hkbase/hkVector4.h"
+
+class hkpTriangleUtil
+{
+public:
+    static hkBool rayIntersect(float & t, float & u, float & v, hkVector4 const & origin, hkVector4 const & direction,
+                               hkVector4 const & a, hkVector4 const & b, hkVector4 const & c, hkBool cull);
+    static hkBool isDegenerate(hkVector4 const & a, hkVector4 const & b, hkVector4 const & c, float tolerance);
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

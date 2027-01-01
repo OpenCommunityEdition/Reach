@@ -16,6 +16,9 @@ class hkRotation : public hkMatrix3
 {
 public:
     hkRotation & operator=(hkRotation const & other);
+    void setAxisAngle(hkVector4 const & axis, float angle);
+    hkRotation(hkRotation const & other);
+    hkBool isOk() const;
     hkRotation();
     hkBool isOrthonormal(float epsilon = 0.001f) const;
 

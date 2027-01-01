@@ -1,0 +1,48 @@
+{
+  "cluster": "hkpMoppEarlyExitObbVirtualMachine",
+  "description": "havok/hkpinternal/hkpMoppEarlyExitObbVirtualMachine.cpp (5 functions, 6208 bytes of .text)",
+  "tus": [
+    "src/havok/hkpinternal/hkpMoppEarlyExitObbVirtualMachine.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkVector4.h",
+    "src/havok/hkpinternal/hkpMoppEarlyExitObbVirtualMachine.h"
+  ],
+  "functions": [
+    {
+      "name": "?queryOBBOnTree@hkpMoppEarlyExitObbVirtualMachine@@IAAXPBUhkpMoppEarlyExitObbVirtualMachineQuery@@PBE@Z",
+      "symbol": "?queryOBBOnTree@hkpMoppEarlyExitObbVirtualMachine@@IAAXPBUhkpMoppEarlyExitObbVirtualMachineQuery@@PBE@Z",
+      "rva": "0x847fcce8",
+      "size_bytes": 4512,
+      "tu_file": "src/havok/hkpinternal/hkpMoppEarlyExitObbVirtualMachine.cpp"
+    },
+    {
+      "name": "?generateQueryFromNode@hkpMoppEarlyExitObbVirtualMachine@@IAAXABVhkVector4@@ABVhkTransform@@ABMAAUhkpMoppEarlyExitObbVirtualMachineQuery@@@Z",
+      "symbol": "?generateQueryFromNode@hkpMoppEarlyExitObbVirtualMachine@@IAAXABVhkVector4@@ABVhkTransform@@ABMAAUhkpMoppEarlyExitObbVirtualMachineQuery@@@Z",
+      "rva": "0x847fde88",
+      "size_bytes": 1344,
+      "tu_file": "src/havok/hkpinternal/hkpMoppEarlyExitObbVirtualMachine.cpp"
+    },
+    {
+      "name": "?queryObb@hkpMoppEarlyExitObbVirtualMachine@@QAA?AVhkBool@@PBVhkpMoppCode@@ABVhkTransform@@ABVhkVector4@@ABM@Z",
+      "symbol": "?queryObb@hkpMoppEarlyExitObbVirtualMachine@@QAA?AVhkBool@@PBVhkpMoppCode@@ABVhkTransform@@ABVhkVector4@@ABM@Z",
+      "rva": "0x847fe3c8",
+      "size_bytes": 252,
+      "tu_file": "src/havok/hkpinternal/hkpMoppEarlyExitObbVirtualMachine.cpp"
+    },
+    {
+      "name": "?addHit@hkpMoppEarlyExitObbVirtualMachine@@IAAXIQBI@Z",
+      "symbol": "?addHit@hkpMoppEarlyExitObbVirtualMachine@@IAAXIQBI@Z",
+      "rva": "0x847fe4c8",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkpinternal/hkpMoppEarlyExitObbVirtualMachine.cpp"
+    },
+    {
+      "name": "??__EHK_flyingcolors_mopp@@YAXXZ",
+      "symbol": "??__EHK_flyingcolors_mopp@@YAXXZ",
+      "rva": "0x85026a10",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpinternal/hkpMoppEarlyExitObbVirtualMachine.cpp"
+    }
+  ]
+}

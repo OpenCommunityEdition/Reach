@@ -21,6 +21,15 @@ public:
     float getHighDistance(int index) const;
     void getPlaneEquations(hkTransform const & transform, hkVector4 * planes);
     void translate(hkVector4 const & translation);
+    enum DOP_AXIS
+    {
+        X, Y, Z, YZ, Y_Z, XZ, X_Z, XY, X_Y, XYZ, XY_Z, X_YZ, X_Y_Z
+    };
+
+    void setLow(int axis, float value);
+    void setHigh(int axis, float value);
+    float getLow(int axis) const;
+    float getHigh(int axis) const;
 
 private:
     float m_distances[26];

@@ -12,6 +12,39 @@
 
 /* ---------- public code */
 
+#include "havok/hkbase/hkString.h"
+
+hkpWorldViewerBase::hkpWorldViewerBase(hkArray<hkProcessContext *> const & contexts)
+    : hkProcess(true)
+    , m_context(0)
+{
+    int i;
+    int const numContexts = contexts.getSize();
+    for (i = 0; i < numContexts; ++i)
+    {
+        if (hkString::strCmp("Physics", contexts[i]->getType()) == 0)
+        {
+            m_context = static_cast<hkpPhysicsContext *>(contexts[i]);
+            break;
+        }
+    }
+    if (m_context)
+    {
+        m_context->addWorldAddedListener(this);
+        m_context->addReference();
+    }
+}
+
+hkpWorldViewerBase::~hkpWorldViewerBase()
+{
+    if (m_context)
+    {
+        m_context->removeWorldAddedListener(this);
+        m_context->removeReference();
+        m_context = 0;
+    }
+}
+
 /* ---------- private code */
 
 /* ---------- reverse engineering */

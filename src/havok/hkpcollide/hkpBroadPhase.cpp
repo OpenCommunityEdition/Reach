@@ -14,6 +14,47 @@
 
 /* ---------- private code */
 
+hkpBroadPhase::hkpBroadPhase()
+    : m_criticalSection(HK_NULL)
+{
+    m_multiThreadCheck.disableChecks();
+}
+
+void hkpBroadPhase::enableMultiThreading(int spinCount)
+{
+    if (!m_criticalSection)
+    {
+        m_criticalSection = new hkCriticalSection(spinCount);
+        m_multiThreadCheck.enableChecks();
+    }
+}
+
+hkpBroadPhase::~hkpBroadPhase()
+{
+    if (m_criticalSection)
+    {
+        delete m_criticalSection;
+        m_criticalSection = HK_NULL;
+    }
+}
+
+void hkpBroadPhase::lockImplementation()
+{
+    m_criticalSection->enter();
+    markForWrite();
+}
+
+void hkpBroadPhase::unlockImplementation()
+{
+    unmarkForWrite();
+    m_criticalSection->leave();
+}
+
+void hkpBroadPhase::checkDeterminism()
+{
+    // Concrete broad phases can validate their own spatial ordering.
+}
+
 /* ---------- reverse engineering */
 
 // const hkpBroadPhase::`RTTI Complete Object Locator'; // "??_R4hkpBroadPhase@@6B@"

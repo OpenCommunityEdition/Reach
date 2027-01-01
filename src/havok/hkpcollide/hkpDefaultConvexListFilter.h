@@ -8,6 +8,22 @@
 
 /* ---------- definitions */
 
+#include "havok/hkpcollide/hkpConvexListFilterClass.h"
+
+class hkpDefaultConvexListFilter : public hkpConvexListFilter
+{
+public:
+    static hkClass const & staticClass();
+
+    explicit hkpDefaultConvexListFilter(hkFinishLoadedObjectFlag flag)
+        : hkpConvexListFilter(flag)
+    {
+    }
+
+    virtual ConvexListCollisionType getConvexListCollisionType(hkpCdBody const & a, hkpCdBody const & b,
+        hkpCollisionInput const & input) const;
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

@@ -8,6 +8,16 @@
 
 /* ---------- definitions */
 
+struct hkpAgentNnEntry;
+class hkpLinkedCollidable;
+extern "C" hkpAgentNnEntry * hkAgentNnMachine_FindAgent(hkpLinkedCollidable * a, hkpLinkedCollidable * b);
+
+class hkpWorldAgentUtil
+{
+public:
+    static void removeAgentAndItsToiEvents(hkpAgentNnEntry * entry);
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

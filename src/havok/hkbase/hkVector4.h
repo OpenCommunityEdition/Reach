@@ -17,8 +17,10 @@ __declspec(align(16)) class hkVector4
 public:
 
     float const & operator()(int index) const;
+#if !defined(HK_DISABLE_MATH_CONSTRUCTORS)
     hkVector4(hkVector4 const & other);
     hkVector4();
+#endif
     hkSimdReal length3() const;
     hkSimdReal distanceTo3(hkVector4 const & v) const;
     void setSub4(hkVector4 const & a, hkVector4 const & b);

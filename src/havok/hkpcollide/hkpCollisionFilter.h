@@ -74,7 +74,13 @@ public:
     };
 
     hkpCollisionFilter();
+    explicit hkpCollisionFilter(hkFinishLoadedObjectFlag flag);
     virtual ~hkpCollisionFilter();
+    static void operator delete(void * memory);
+    using hkpCollidableCollidableFilter::isCollisionEnabled;
+    using hkpShapeCollectionFilter::isCollisionEnabled;
+    using hkpRayShapeCollectionFilter::isCollisionEnabled;
+    using hkpRayCollidableFilter::isCollisionEnabled;
     static void * operator new(unsigned int size, void * storage);
     virtual int numShapeKeyHitsLimitBreached(hkpCollisionInput const & input, hkpCdBody const & a, hkpCdBody const & b,
         hkpBvTreeShape const * tree, hkAabb & bounds, unsigned int * keys, int capacity) const;
@@ -83,6 +89,24 @@ public:
     unsigned int m_prepad[2];
     hkEnum<hkpFilterType, unsigned int> m_type;
     unsigned int m_postpad[3];
+};
+
+#include "havok/hkbase/hkVector4.h"
+
+struct hkpShapeRayCastInput
+{
+    hkVector4 m_from;
+    hkVector4 m_to;
+    unsigned int m_filterInfo;
+    hkpRayShapeCollectionFilter const * m_rayShapeCollectionFilter;
+};
+
+struct hkpWorldRayCastInput
+{
+    hkVector4 m_from;
+    hkVector4 m_to;
+    bool m_enableShapeCollectionFilter;
+    unsigned int m_filterInfo;
 };
 
 /* ---------- prototypes */

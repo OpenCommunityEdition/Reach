@@ -14,6 +14,168 @@
 
 /* ---------- private code */
 
+#include <stddef.h>
+
+#include "havok/hkbase/hkMemoryRouter.h"
+
+void * hkpConstraintData::operator new(unsigned int, void * storage)
+{
+    return storage;
+}
+
+void hkpConstraintData::operator delete(void * object)
+{
+    hkReferencedObject * referenced = static_cast<hkReferencedObject *>(object);
+    hkMemoryRouter::getInstance().heap().blockFree(object, referenced->m_memSizeAndFlags);
+}
+
+hkpConstraintData::hkpConstraintData(hkFinishLoadedObjectFlag flag)
+    : hkReferencedObject(flag)
+{
+}
+
+hkpConstraintData::~hkpConstraintData()
+{
+}
+
+#define __FILE_HAVOK__ "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/Dynamics/Constraint/hkpConstraintData.h"
+
+void hkpConstraintData::setMaxLinearImpulse(float)
+{
+#line 91
+    HK_WARN_ONCE(0xad809031, "setMaxLinearImpulse() called on a constraint that doesn't support it.");
+}
+
+float hkpConstraintData::getMaxLinearImpulse() const
+{
+    return 3.40282e38f;
+}
+
+void hkpConstraintData::setBodyToNotify(int)
+{
+    // Constraints without a maximum impulse do not issue notifications.
+}
+
+unsigned char hkpConstraintData::getNotifiedBodyIndex() const
+{
+#line 109
+    HK_ASSERT2(0xad809033, false, "getNotifiedBodyIndex() called on a constaint that doesn't support max impulse.");
+    return 0xff;
+}
+
+void hkpConstraintData::buildJacobian(hkpConstraintQueryIn const &, hkpConstraintQueryOut &)
+{
+#line 163
+    HK_ASSERT2(0xad567bbd, false, "Function deprecated");
+}
+
+hkBool hkpConstraintData::isBuildJacobianCallbackRequired() const
+{
+    return false;
+}
+
+void hkpConstraintData::buildJacobianCallback(hkpConstraintQueryIn const &)
+{
+#line 169
+    HK_ASSERT2(0xad567bbd, false, "This function must be overwritten, if the constraint requires a callback.");
+}
+
+#undef __FILE_HAVOK__
+
+static hkInternalClassEnumItem const AxisItems[] =
+{
+    { hkpWheelConstraintData::Atoms::AXIS_SUSPENSION, "AXIS_SUSPENSION" },
+    { hkpWheelConstraintData::Atoms::AXIS_PERP_SUSPENSION, "AXIS_PERP_SUSPENSION" },
+    { hkpWheelConstraintData::Atoms::AXIS_AXLE, "AXIS_AXLE" },
+    { hkpWheelConstraintData::Atoms::AXIS_STEERING, "AXIS_STEERING" }
+};
+
+static hkInternalClassEnum const hkpWheelConstraintDataAtomsEnums[] =
+{
+    { "Axis", AxisItems, 4, 0, 0 }
+};
+
+hkClassEnum const * hkpWheelConstraintDataAtomsAxisEnum = reinterpret_cast<hkClassEnum const *>(hkpWheelConstraintDataAtomsEnums);
+
+static hkInternalClassMember const hkpWheelConstraintDataAtomsClass_Members[] =
+{
+    { "suspensionBase", &hkpSetLocalTransformsConstraintAtomClass, 0, 25, 0, 0, 0, offsetof(hkpWheelConstraintData::Atoms, m_suspensionBase), 0 },
+    { "lin0Limit", &hkpLinLimitConstraintAtomClass, 0, 25, 0, 0, 0, offsetof(hkpWheelConstraintData::Atoms, m_lin0Limit), 0 },
+    { "lin0Soft", &hkpLinSoftConstraintAtomClass, 0, 25, 0, 0, 0, offsetof(hkpWheelConstraintData::Atoms, m_lin0Soft), 0 },
+    { "lin1", &hkpLinConstraintAtomClass, 0, 25, 0, 0, 0, offsetof(hkpWheelConstraintData::Atoms, m_lin1), 0 },
+    { "lin2", &hkpLinConstraintAtomClass, 0, 25, 0, 0, 0, offsetof(hkpWheelConstraintData::Atoms, m_lin2), 0 },
+    { "steeringBase", &hkpSetLocalRotationsConstraintAtomClass, 0, 25, 0, 0, 0, offsetof(hkpWheelConstraintData::Atoms, m_steeringBase), 0 },
+    { "2dAng", &hkp2dAngConstraintAtomClass, 0, 25, 0, 0, 0, offsetof(hkpWheelConstraintData::Atoms, m_2dAng), 0 }
+};
+
+hkClass const hkpWheelConstraintDataAtomsClass(
+    "hkpWheelConstraintDataAtoms", 0, sizeof(hkpWheelConstraintData::Atoms), 0, 0,
+    reinterpret_cast<hkClassEnum const *>(hkpWheelConstraintDataAtomsEnums), 1,
+    reinterpret_cast<hkClassMember const *>(hkpWheelConstraintDataAtomsClass_Members), 7,
+    0, 0, 0, 0);
+
+hkClass const & hkpWheelConstraintData::Atoms::staticClass()
+{
+    return hkpWheelConstraintDataAtomsClass;
+}
+
+void finishLoadedObjecthkpWheelConstraintDataAtoms(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpWheelConstraintData::Atoms(flag);
+}
+
+void cleanupLoadedObjecthkpWheelConstraintDataAtoms(void * object)
+{
+    static_cast<hkpWheelConstraintData::Atoms *>(object)->~Atoms();
+}
+
+hkTypeInfo const hkpWheelConstraintDataAtomsTypeInfo("hkpWheelConstraintDataAtoms", finishLoadedObjecthkpWheelConstraintDataAtoms, cleanupLoadedObjecthkpWheelConstraintDataAtoms, 0);
+
+static hkInternalClassMember const hkpWheelConstraintDataClass_Members[] =
+{
+    { "atoms", &hkpWheelConstraintDataAtomsClass, 0, 25, 0, 0, 256, offsetof(hkpWheelConstraintData, m_atoms), 0 },
+    { "initialAxleInB", 0, 0, 12, 0, 0, 0, offsetof(hkpWheelConstraintData, m_initialAxleInB), 0 },
+    { "initialSteeringAxisInB", 0, 0, 12, 0, 0, 0, offsetof(hkpWheelConstraintData, m_initialSteeringAxisInB), 0 }
+};
+
+hkClass const hkpWheelConstraintDataClass(
+    "hkpWheelConstraintData", &hkpConstraintDataClass, sizeof(hkpWheelConstraintData), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpWheelConstraintDataClass_Members), 3,
+    0, 0, 0, 0);
+
+hkClass const & hkpWheelConstraintData::staticClass()
+{
+    return hkpWheelConstraintDataClass;
+}
+
+void finishLoadedObjecthkpWheelConstraintData(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpWheelConstraintData(flag);
+}
+
+void cleanupLoadedObjecthkpWheelConstraintData(void * object)
+{
+    static_cast<hkpWheelConstraintData *>(object)->~hkpWheelConstraintData();
+}
+
+void const * getVtablehkpWheelConstraintData()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpWheelConstraintData)];
+    } storage;
+    new (storage.bytes) hkpWheelConstraintData(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpWheelConstraintDataTypeInfo("hkpWheelConstraintData", finishLoadedObjecthkpWheelConstraintData, cleanupLoadedObjecthkpWheelConstraintData, getVtablehkpWheelConstraintData());
+
 /* ---------- reverse engineering */
 
 // const hkpWheelConstraintData::`RTTI Complete Object Locator'; // "??_R4hkpWheelConstraintData@@6B@"

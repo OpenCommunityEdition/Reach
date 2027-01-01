@@ -8,6 +8,22 @@
 
 /* ---------- definitions */
 
+#include "havok/hkpdynamics/hkpPairCollisionFilter.h"
+#include "havok/hkpdynamics/hkpConstraintInstance.h"
+
+class hkpConstraintCollisionFilter : public hkpPairCollisionFilter, public hkpConstraintListener
+{
+public:
+    explicit hkpConstraintCollisionFilter(hkpCollisionFilter const * childFilter);
+    virtual ~hkpConstraintCollisionFilter();
+    void updateFromWorld(hkpWorld * world);
+    virtual void constraintAddedCallback(hkpConstraintInstance * constraint);
+    virtual void constraintRemovedCallback(hkpConstraintInstance * constraint);
+    void _constraintBreakingCallbackImmediate(hkpConstraintInstance * constraint, hkBool broken);
+    virtual void constraintBreakingCallback(hkpConstraintBrokenEvent const & event);
+    virtual void constraintRepairedCallback(hkpConstraintRepairedEvent const & event);
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

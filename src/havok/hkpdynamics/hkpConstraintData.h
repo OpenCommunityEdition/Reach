@@ -11,6 +11,11 @@
 #include "havok/hkbase/hkReferencedObject.h"
 #include "havok/hkbase/hkFinishLoadedObjectFlag.h"
 
+class hkpConstraintInstance;
+class hkpConstraintQueryIn;
+class hkpConstraintQueryOut;
+class hkpSolverResults;
+
 class hkpConstraintData : public hkReferencedObject
 {
 public:
@@ -24,6 +29,21 @@ public:
     virtual float getMaxLinearImpulse() const;
     virtual void setBodyToNotify(int body);
     virtual unsigned char getNotifiedBodyIndex() const;
+
+    virtual hkBool isValid() const = 0;
+    virtual int getType() const = 0;
+    struct ConstraintInfo;
+    struct RuntimeInfo;
+
+    virtual void getRuntimeInfo(hkBool wantRuntime, RuntimeInfo & info) const = 0;
+    virtual hkpSolverResults * getSolverResults(void * runtime);
+    virtual void addInstance(hkpConstraintInstance * instance, void * runtime, int size) const;
+    virtual void buildJacobian(hkpConstraintQueryIn const & input, hkpConstraintQueryOut & output);
+    virtual hkBool isBuildJacobianCallbackRequired() const;
+    virtual void buildJacobianCallback(hkpConstraintQueryIn const & input);
+    virtual void getConstraintInfo(ConstraintInfo & info) const = 0;
+
+    enum ConstraintType { CONSTRAINT_TYPE_CONTACT = 11 };
 
     unsigned long m_userData;
 };

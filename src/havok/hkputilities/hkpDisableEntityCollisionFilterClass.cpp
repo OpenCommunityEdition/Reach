@@ -14,6 +14,49 @@
 
 /* ---------- private code */
 
+#include <stddef.h>
+
+static hkInternalClassMember const hkpDisableEntityCollisionFilterClass_Members[] =
+{
+    { "disabledEntities", &hkpEntityClass, 0, 22, 20, 0, 0, offsetof(hkpDisableEntityCollisionFilter, m_disabledEntities), 0 }
+};
+
+hkClass const hkpDisableEntityCollisionFilterClass(
+    "hkpDisableEntityCollisionFilter", &hkpCollisionFilterClass, sizeof(hkpDisableEntityCollisionFilter), 0, 1, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpDisableEntityCollisionFilterClass_Members), 1,
+    0, 0, 0, 0);
+
+hkClass const & hkpDisableEntityCollisionFilter::staticClass()
+{
+    return hkpDisableEntityCollisionFilterClass;
+}
+
+void finishLoadedObjecthkpDisableEntityCollisionFilter(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpDisableEntityCollisionFilter(flag);
+}
+
+void cleanupLoadedObjecthkpDisableEntityCollisionFilter(void * object)
+{
+    static_cast<hkpDisableEntityCollisionFilter *>(object)->~hkpDisableEntityCollisionFilter();
+}
+
+void const * getVtablehkpDisableEntityCollisionFilter()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpDisableEntityCollisionFilter)];
+    } storage;
+    new (storage.bytes) hkpDisableEntityCollisionFilter(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpDisableEntityCollisionFilterTypeInfo("hkpDisableEntityCollisionFilter", finishLoadedObjecthkpDisableEntityCollisionFilter, cleanupLoadedObjecthkpDisableEntityCollisionFilter, getVtablehkpDisableEntityCollisionFilter());
+
 /* ---------- reverse engineering */
 
 // const hkpDisableEntityCollisionFilter::`vftable'{for `hkpRayCollidableFilter'}; // "??_7hkpDisableEntityCollisionFilter@@6BhkpRayCollidableFilter@@@"

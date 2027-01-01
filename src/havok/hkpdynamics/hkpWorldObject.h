@@ -10,7 +10,14 @@
 
 #include "havok/hkbase/hkReferencedObject.h"
 
+#include "havok/hkpcollide/hkpLinkedCollidable.h"
+#include "havok/hkbase/hkMultiThreadCheck.h"
+#include "havok/hkbase/hkStringPtr.h"
+
+class hkpProperty;
+class hkaiObjectData;
 class hkpShape;
+class hkpWorld;
 class hkMotionState;
 namespace hkWorldOperation { enum Result; }
 
@@ -19,13 +26,35 @@ class hkpWorldObject : public hkReferencedObject
 public:
     enum BroadPhaseType
     {
+        BROAD_PHASE_ENTITY = 1,
+        BROAD_PHASE_PHANTOM = 2,
         BROAD_PHASE_BORDER = 3
     };
+
+    hkpWorld * getWorld() const
+    {
+        return m_world;
+    }
+    hkpCollidable const * getCollidable() const;
+    hkpLinkedCollidable * getLinkedCollidable();
+    inline hkpLinkedCollidable const * getCollidableMtUnchecked() const
+    {
+        return &m_collidable;
+    }
 
     virtual hkWorldOperation::Result setShape(hkpShape const * shape);
 
 protected:
     virtual hkMotionState * getMotionState() = 0;
+
+    hkpWorld * m_world;
+    unsigned long m_userData;
+    hkpLinkedCollidable m_collidable;
+    hkMultiThreadCheck m_multiThreadCheck;
+    hkStringPtr m_name;
+    hkArray<hkpProperty> m_properties;
+    hkaiObjectData * m_aiData;
+    void * m_treeData;
 };
 
 /* ---------- prototypes */

@@ -32,6 +32,18 @@
         } \
     } while (0)
 
+#define HK_WARN_ONCE(id, msg) \
+    do { \
+        if (hkSingleton<hkError>::getInstance().isEnabled(id)) \
+        { \
+            char buf[512]; \
+            hkErrStream ostr(buf, sizeof(buf)); \
+            ostr << msg; \
+            hkSingleton<hkError>::getInstance().message(hkSingleton<hkError>::getInstance().MESSAGE_WARNING, id, buf, __FILE_HAVOK__, __LINE__); \
+            hkSingleton<hkError>::getInstance().setEnabled(id, false); \
+        } \
+    } while (0)
+
 /* ---------- definitions */
 
 class hkErrStream : public hkOstream
@@ -54,6 +66,8 @@ public:
 
     virtual ~hkError();
     virtual int message(Message m, int id, char const * description, char const * file, int line) = 0;
+    virtual void setEnabled(int id, hkBool enabled) = 0;
+    virtual hkBool isEnabled(int id) = 0;
 };
 
 /* ---------- prototypes */

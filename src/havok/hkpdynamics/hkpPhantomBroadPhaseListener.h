@@ -8,6 +8,16 @@
 
 /* ---------- definitions */
 
+#include "havok/hkpcollide/hkpBroadPhaseListener.h"
+#include "havok/hkbase/hkReferencedObject.h"
+
+class hkpPhantomBroadPhaseListener : public hkReferencedObject, public hkpBroadPhaseListener
+{
+public:
+    virtual void addCollisionPair(hkpTypedBroadPhaseHandlePair & pair);
+    virtual void removeCollisionPair(hkpTypedBroadPhaseHandlePair & pair);
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

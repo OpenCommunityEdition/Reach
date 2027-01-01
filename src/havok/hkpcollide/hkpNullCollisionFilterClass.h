@@ -8,6 +8,14 @@
 
 /* ---------- definitions */
 
+#include "havok/hkpcollide/hkpNullCollisionFilter.h"
+#include "havok/hkbase/hkClass.h"
+
+extern hkClass const hkpCollisionFilterClass;
+extern hkClass const hkpNullCollisionFilterClass;
+extern hkTypeInfo const hkpNullCollisionFilterTypeInfo;
+
+
 /* ---------- prototypes */
 
 /* ---------- globals */

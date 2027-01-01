@@ -14,6 +14,42 @@
 
 /* ---------- private code */
 
+hkClass const hkpDefaultConvexListFilterClass(
+    "hkpDefaultConvexListFilter", &hkpConvexListFilterClass, sizeof(hkpDefaultConvexListFilter), 0, 0, 0, 0,
+    0, 0,
+    0, 0, 0, 0);
+
+hkClass const & hkpDefaultConvexListFilter::staticClass()
+{
+    return hkpDefaultConvexListFilterClass;
+}
+
+void finishLoadedObjecthkpDefaultConvexListFilter(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpDefaultConvexListFilter(flag);
+}
+
+void cleanupLoadedObjecthkpDefaultConvexListFilter(void * object)
+{
+    static_cast<hkpDefaultConvexListFilter *>(object)->~hkpDefaultConvexListFilter();
+}
+
+void const * getVtablehkpDefaultConvexListFilter()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpDefaultConvexListFilter)];
+    } storage;
+    new (storage.bytes) hkpDefaultConvexListFilter(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpDefaultConvexListFilterTypeInfo("hkpDefaultConvexListFilter", finishLoadedObjecthkpDefaultConvexListFilter, cleanupLoadedObjecthkpDefaultConvexListFilter, getVtablehkpDefaultConvexListFilter());
+
 /* ---------- reverse engineering */
 
 // const hkpDefaultConvexListFilter::`RTTI Complete Object Locator'; // "??_R4hkpDefaultConvexListFilter@@6B@"

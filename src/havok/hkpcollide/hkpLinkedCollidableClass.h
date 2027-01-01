@@ -8,6 +8,12 @@
 
 /* ---------- definitions */
 
+#include "havok/hkpcollide/hkpLinkedCollidable.h"
+
+extern hkClass const hkpCollidableClass;
+extern hkClass const hkpLinkedCollidableClass;
+extern hkTypeInfo const hkpLinkedCollidableTypeInfo;
+
 /* ---------- prototypes */
 
 /* ---------- globals */

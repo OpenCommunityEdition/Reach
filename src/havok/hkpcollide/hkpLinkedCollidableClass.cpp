@@ -14,6 +14,37 @@
 
 /* ---------- private code */
 
+#include <stddef.h>
+
+hkInternalClassMember const hkpLinkedCollidable::Members[] =
+{
+    { "collisionEntries", 0, 0, 22, 0, 0, 1024, offsetof(hkpLinkedCollidable, m_collisionEntries), 0 }
+};
+
+hkClass const hkpLinkedCollidableClass(
+    "hkpLinkedCollidable", &hkpCollidableClass, sizeof(hkpLinkedCollidable), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpLinkedCollidable::Members), 1,
+    0, 0, 0, 0);
+
+hkClass const & hkpLinkedCollidable::staticClass()
+{
+    return hkpLinkedCollidableClass;
+}
+
+void finishLoadedObjecthkpLinkedCollidable(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpLinkedCollidable(flag);
+}
+
+void cleanupLoadedObjecthkpLinkedCollidable(void * object)
+{
+    static_cast<hkpLinkedCollidable *>(object)->~hkpLinkedCollidable();
+}
+
+hkTypeInfo const hkpLinkedCollidableTypeInfo("hkpLinkedCollidable", finishLoadedObjecthkpLinkedCollidable, cleanupLoadedObjecthkpLinkedCollidable, 0);
+
 /* ---------- reverse engineering */
 
 // public: static struct hkInternalClassMember const *const const hkpLinkedCollidable::Members; // "?Members@hkpLinkedCollidable@@2QBUhkInternalClassMember@@B"

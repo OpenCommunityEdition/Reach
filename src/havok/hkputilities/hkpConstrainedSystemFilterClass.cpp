@@ -14,6 +14,49 @@
 
 /* ---------- private code */
 
+#include <stddef.h>
+
+hkInternalClassMember const hkpConstrainedSystemFilter::Members[] =
+{
+    { "otherFilter", &hkpCollisionFilterClass, 0, 20, 25, 0, 0, offsetof(hkpConstrainedSystemFilter, m_otherFilter), 0 }
+};
+
+hkClass const hkpConstrainedSystemFilterClass(
+    "hkpConstrainedSystemFilter", &hkpCollisionFilterClass, sizeof(hkpConstrainedSystemFilter), 0, 1, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpConstrainedSystemFilter::Members), 1,
+    0, 0, 0, 0);
+
+hkClass const & hkpConstrainedSystemFilter::staticClass()
+{
+    return hkpConstrainedSystemFilterClass;
+}
+
+void finishLoadedObjecthkpConstrainedSystemFilter(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpConstrainedSystemFilter(flag);
+}
+
+void cleanupLoadedObjecthkpConstrainedSystemFilter(void * object)
+{
+    static_cast<hkpConstrainedSystemFilter *>(object)->~hkpConstrainedSystemFilter();
+}
+
+void const * getVtablehkpConstrainedSystemFilter()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpConstrainedSystemFilter)];
+    } storage;
+    new (storage.bytes) hkpConstrainedSystemFilter(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpConstrainedSystemFilterTypeInfo("hkpConstrainedSystemFilter", finishLoadedObjecthkpConstrainedSystemFilter, cleanupLoadedObjecthkpConstrainedSystemFilter, getVtablehkpConstrainedSystemFilter());
+
 /* ---------- reverse engineering */
 
 // public: static struct hkInternalClassMember const *const const hkpConstrainedSystemFilter::Members; // "?Members@hkpConstrainedSystemFilter@@2QBUhkInternalClassMember@@B"

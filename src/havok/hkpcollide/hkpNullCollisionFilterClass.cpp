@@ -12,6 +12,43 @@
 
 /* ---------- public code */
 
+hkClass const hkpNullCollisionFilterClass(
+    "hkpNullCollisionFilter", &hkpCollisionFilterClass, sizeof(hkpNullCollisionFilter), 0, 0, 0, 0,
+    0, 0,
+    0, 0, 0, 0);
+
+hkClass const & hkpNullCollisionFilter::staticClass()
+{
+    return hkpNullCollisionFilterClass;
+}
+
+void finishLoadedObjecthkpNullCollisionFilter(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpNullCollisionFilter(flag);
+}
+
+void cleanupLoadedObjecthkpNullCollisionFilter(void * object)
+{
+    static_cast<hkpNullCollisionFilter *>(object)->~hkpNullCollisionFilter();
+}
+
+void const * getVtablehkpNullCollisionFilter()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpNullCollisionFilter)];
+    } storage;
+    new (storage.bytes) hkpNullCollisionFilter(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpNullCollisionFilterTypeInfo("hkpNullCollisionFilter", finishLoadedObjecthkpNullCollisionFilter, cleanupLoadedObjecthkpNullCollisionFilter, getVtablehkpNullCollisionFilter());
+
+
 /* ---------- private code */
 
 /* ---------- reverse engineering */

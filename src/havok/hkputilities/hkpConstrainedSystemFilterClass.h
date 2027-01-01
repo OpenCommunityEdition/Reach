@@ -8,6 +8,11 @@
 
 /* ---------- definitions */
 
+#include "havok/hkputilities/hkpConstrainedSystemFilter.h"
+
+extern hkClass const hkpCollisionFilterClass;
+extern hkTypeInfo const hkpConstrainedSystemFilterTypeInfo;
+
 /* ---------- prototypes */
 
 /* ---------- globals */

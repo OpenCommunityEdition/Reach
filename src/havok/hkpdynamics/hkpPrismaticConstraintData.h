@@ -15,6 +15,11 @@
 class hkpPrismaticConstraintData : public hkpConstraintData
 {
 public:
+    virtual hkBool isValid() const;
+    virtual int getType() const;
+    virtual void getRuntimeInfo(hkBool wantRuntime, RuntimeInfo & info) const;
+    virtual void getConstraintInfo(hkpConstraintData::ConstraintInfo & info) const;
+
     struct Atoms
     {
         enum Axis

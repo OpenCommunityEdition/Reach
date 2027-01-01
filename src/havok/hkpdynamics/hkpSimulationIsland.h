@@ -8,6 +8,15 @@
 
 /* ---------- definitions */
 
+#include "havok/hkbase/hkArrayUtil.h"
+
+class hkpEntity;
+class hkpSimulationIsland
+{
+public:
+    hkArray<hkpEntity *> const & getEntities() const;
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

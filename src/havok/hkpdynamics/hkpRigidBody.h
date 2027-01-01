@@ -8,6 +8,17 @@
 
 /* ---------- definitions */
 
+#include "havok/hkpdynamics/hkpEntity.h"
+
+class hkpCollidable;
+class hkpRigidBody : public hkpEntity
+{
+public:
+    class hkMotionState * getMotionState();
+};
+
+hkpRigidBody * hkGetRigidBody(hkpCollidable const * collidable);
+
 /* ---------- prototypes */
 
 /* ---------- globals */

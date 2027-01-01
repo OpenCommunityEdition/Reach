@@ -17,6 +17,7 @@ public:
     hkPadSpu() {}
     void operator=(T value);
     operator T() const;
+    T operator->() const;
 
 private:
     T m_value;

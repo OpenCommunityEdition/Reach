@@ -8,6 +8,14 @@
 
 /* ---------- definitions */
 
+#include "havok/hkpcollide/hkpShapeContainer.h"
+
+class hkpCdBody;
+namespace hkBvTreeAgent3
+{
+    hkpShapeContainer const * getShapeContainerFrom(hkpCdBody const * parent, hkpShapeBuffer & buffer);
+}
+
 /* ---------- prototypes */
 
 /* ---------- globals */

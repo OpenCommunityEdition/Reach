@@ -1,0 +1,112 @@
+{
+  "cluster": "hkpDefaultConvexListFilterClass",
+  "description": "havok/hkpcollide/hkpDefaultConvexListFilterClass.cpp (14 functions, 936 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpDefaultConvexListFilterClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpcollide/hkpConvexListFilterClass.h",
+    "src/havok/hkpcollide/hkpDefaultConvexListFilter.h",
+    "src/havok/hkpcollide/hkpDefaultConvexListFilterClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkpDefaultConvexListFilter@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpDefaultConvexListFilter@@SAABVhkClass@@XZ",
+      "rva": "0x83f77b10",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpcollide/hkpDefaultConvexListFilterClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpDefaultConvexListFilter@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpDefaultConvexListFilter@@YAXPAXH@Z",
+      "rva": "0x83f77b20",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpcollide/hkpDefaultConvexListFilterClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpDefaultConvexListFilter@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpDefaultConvexListFilter@@YAXPAX@Z",
+      "rva": "0x83f77b90",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpcollide/hkpDefaultConvexListFilterClass.cpp"
+    },
+    {
+      "name": "?getVtablehkpDefaultConvexListFilter@@YAPBXXZ",
+      "symbol": "?getVtablehkpDefaultConvexListFilter@@YAPBXXZ",
+      "rva": "0x83f77bd0",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpcollide/hkpDefaultConvexListFilterClass.cpp"
+    },
+    {
+      "name": "??2hkpConvexListFilter@@SAPAXIPAX@Z",
+      "symbol": "??2hkpConvexListFilter@@SAPAXIPAX@Z",
+      "rva": "0x83f77c30",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpcollide/hkpDefaultConvexListFilterClass.cpp"
+    },
+    {
+      "name": "??0hkpDefaultConvexListFilter@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkpDefaultConvexListFilter@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x83f77c40",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpcollide/hkpDefaultConvexListFilterClass.cpp"
+    },
+    {
+      "name": "??0hkpConvexListFilter@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkpConvexListFilter@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x83f77c88",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpcollide/hkpDefaultConvexListFilterClass.cpp"
+    },
+    {
+      "name": "merged_83F77CD0",
+      "symbol": "merged_83F77CD0",
+      "rva": "0x83f77cd0",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpcollide/hkpDefaultConvexListFilterClass.cpp"
+    },
+    {
+      "name": "??3hkpConvexListFilter@@SAXPAX@Z",
+      "symbol": "??3hkpConvexListFilter@@SAXPAX@Z",
+      "rva": "0x83f77d18",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpcollide/hkpDefaultConvexListFilterClass.cpp"
+    },
+    {
+      "name": "??1hkpConvexListFilter@@UAA@XZ",
+      "symbol": "??1hkpConvexListFilter@@UAA@XZ",
+      "rva": "0x83f77d70",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpcollide/hkpDefaultConvexListFilterClass.cpp"
+    },
+    {
+      "name": "merged_83F77D98",
+      "symbol": "merged_83F77D98",
+      "rva": "0x83f77d98",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpcollide/hkpDefaultConvexListFilterClass.cpp"
+    },
+    {
+      "name": "??1hkpDefaultConvexListFilter@@UAA@XZ",
+      "symbol": "??1hkpDefaultConvexListFilter@@UAA@XZ",
+      "rva": "0x83f77de0",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpcollide/hkpDefaultConvexListFilterClass.cpp"
+    },
+    {
+      "name": "??__EhkpDefaultConvexListFilterClass@@YAXXZ",
+      "symbol": "??__EhkpDefaultConvexListFilterClass@@YAXXZ",
+      "rva": "0x8501c198",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkpcollide/hkpDefaultConvexListFilterClass.cpp"
+    },
+    {
+      "name": "??__EhkpDefaultConvexListFilterTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpDefaultConvexListFilterTypeInfo@@YAXXZ",
+      "rva": "0x8501c218",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpcollide/hkpDefaultConvexListFilterClass.cpp"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "cluster": "hkpBroadPhase",
+  "description": "havok/hkpcollide/hkpBroadPhase.cpp (9 functions, 640 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpBroadPhase.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkMultiThreadCheck.h",
+    "src/havok/hkpcollide/hkpBroadPhase.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkpBroadPhase@@QAA@XZ",
+      "symbol": "??0hkpBroadPhase@@QAA@XZ",
+      "rva": "0x83fd9b90",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpcollide/hkpBroadPhase.cpp"
+    },
+    {
+      "name": "?enableMultiThreading@hkpBroadPhase@@QAAXH@Z",
+      "symbol": "?enableMultiThreading@hkpBroadPhase@@QAAXH@Z",
+      "rva": "0x83fd9bf0",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpcollide/hkpBroadPhase.cpp"
+    },
+    {
+      "name": "??1hkpBroadPhase@@UAA@XZ",
+      "symbol": "??1hkpBroadPhase@@UAA@XZ",
+      "rva": "0x83fd9c70",
+      "size_bytes": 144,
+      "tu_file": "src/havok/hkpcollide/hkpBroadPhase.cpp"
+    },
+    {
+      "name": "?lockImplementation@hkpBroadPhase@@IAAXXZ",
+      "symbol": "?lockImplementation@hkpBroadPhase@@IAAXXZ",
+      "rva": "0x83fd9d00",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkpcollide/hkpBroadPhase.cpp"
+    },
+    {
+      "name": "?unlockImplementation@hkpBroadPhase@@IAAXXZ",
+      "symbol": "?unlockImplementation@hkpBroadPhase@@IAAXXZ",
+      "rva": "0x83fd9d38",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkpcollide/hkpBroadPhase.cpp"
+    },
+    {
+      "name": "?checkDeterminism@hkpBroadPhase@@UAAXXZ",
+      "symbol": "?checkDeterminism@hkpBroadPhase@@UAAXXZ",
+      "rva": "0x83fd9d70",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkpcollide/hkpBroadPhase.cpp"
+    },
+    {
+      "name": "merged_83FD9D78",
+      "symbol": "merged_83FD9D78",
+      "rva": "0x83fd9d78",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpcollide/hkpBroadPhase.cpp"
+    },
+    {
+      "name": "?markForWrite@hkpBroadPhase@@QAAXXZ",
+      "symbol": "?markForWrite@hkpBroadPhase@@QAAXXZ",
+      "rva": "0x83fd9dc0",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpcollide/hkpBroadPhase.cpp"
+    },
+    {
+      "name": "?unmarkForWrite@hkpBroadPhase@@QAAXXZ",
+      "symbol": "?unmarkForWrite@hkpBroadPhase@@QAAXXZ",
+      "rva": "0x83fd9df0",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpcollide/hkpBroadPhase.cpp"
+    }
+  ]
+}

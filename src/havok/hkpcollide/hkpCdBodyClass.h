@@ -20,6 +20,11 @@ public:
     static hkClass const & staticClass();
     static hkInternalClassMember const Members[];
 
+    hkpCdBody() {}
+
+    hkpCdBody const * getParent() const;
+    unsigned int getShapeKey() const;
+    hkpShape const * getShape() const;
     hkpCollidable const * getRootCollidable() const;
 
     hkpShape const * m_shape;

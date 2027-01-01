@@ -2,6 +2,14 @@
 
 #include "havok\hkpdynamics\hkpPairCollisionFilter.h"
 
+#include "havok/hkpdynamics/hkpRigidBody.h"
+#include "havok/hkpdynamics/hkpWorld.h"
+
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ ".\\Collide\\Filter\\Pair\\hkpPairCollisionFilter.cpp"
+#define HK_ACCESS_CHECK_WORLD(world, access) \
+    do { if (world) { (world)->m_multiThreadCheck.accessCheck(access); } } while (0)
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -11,6 +19,137 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+hkpPairCollisionFilter::hkpPairCollisionFilter(hkpCollisionFilter const * childFilter)
+    : m_childFilter(childFilter)
+{
+    m_type = HK_FILTER_PAIR;
+    if (m_childFilter)
+    {
+        m_childFilter->addReference();
+    }
+}
+
+hkpPairCollisionFilter::~hkpPairCollisionFilter()
+{
+    if (m_childFilter)
+    {
+        m_childFilter->removeReference();
+    }
+}
+
+hkBool hkpPairCollisionFilter::isCollisionEnabled(hkpEntity const * entityA, hkpEntity const * entityB) const
+{
+    if (!entityA || !entityB)
+    {
+        return true;
+    }
+
+    PairKey key;
+    calcKey(entityA, entityB, key);
+    if (m_disabledPairs.hasKey(key))
+    {
+        return false;
+    }
+    else
+    {
+        return true;
+    }
+}
+
+hkBool hkpPairCollisionFilter::isCollisionEnabled(hkpCollidable const & a, hkpCollidable const & b) const
+{
+    if (m_childFilter && !m_childFilter->isCollisionEnabled(a, b))
+    {
+        return false;
+    }
+
+    hkpRigidBody * bodyA = hkGetRigidBody(&a);
+    hkpRigidBody * bodyB = hkGetRigidBody(&b);
+    return isCollisionEnabled(bodyA, bodyB);
+}
+
+hkBool hkpPairCollisionFilter::isCollisionEnabled(hkpCollisionInput const & input, hkpCdBody const & a, hkpCdBody const & b,
+        hkpShapeContainer const & containerB, unsigned int keyB) const
+{
+    return !m_childFilter || m_childFilter->isCollisionEnabled(input, a, b, containerB, keyB);
+}
+
+hkBool hkpPairCollisionFilter::isCollisionEnabled(hkpCollisionInput const & input, hkpCdBody const & a, hkpCdBody const & b,
+        hkpShapeContainer const & containerA, hkpShapeContainer const & containerB, unsigned int keyA, unsigned int keyB) const
+{
+    return !m_childFilter || m_childFilter->isCollisionEnabled(input, a, b, containerA, containerB, keyA, keyB);
+}
+
+hkBool hkpPairCollisionFilter::isCollisionEnabled(hkpShapeRayCastInput const & input, hkpShape const & shape,
+        hkpShapeContainer const & container, unsigned int key) const
+{
+    return !m_childFilter || m_childFilter->isCollisionEnabled(input, shape, container, key);
+}
+
+hkBool hkpPairCollisionFilter::isCollisionEnabled(hkpWorldRayCastInput const & input, hkpCollidable const & collidable) const
+{
+    return !m_childFilter || m_childFilter->isCollisionEnabled(input, collidable);
+}
+
+int hkpPairCollisionFilter::enableCollisionsBetween(hkpEntity const * entityA, hkpEntity const * entityB)
+{
+#line 96
+    HK_ASSERT2(0xaf25142e, entityA && entityB, "You cannot pass in HK_NULL for an entity.");
+    if (entityA->getWorld())
+    {
+        HK_ACCESS_CHECK_WORLD(entityA->getWorld(), hkMultiThreadCheck::HK_ACCESS_RW);
+    }
+
+    PairKey key;
+    calcKey(entityA, entityB, key);
+    unsigned __int64 count = m_disabledPairs.getWithDefault(key, 0);
+    if (!count)
+    {
+        return 0;
+    }
+    --count;
+    if (count > 0)
+    {
+        m_disabledPairs.insert(key, count);
+    }
+    else
+    {
+        m_disabledPairs.remove(key);
+    }
+    return static_cast<int>(count);
+}
+
+int hkpPairCollisionFilter::disableCollisionsBetween(hkpEntity const * entityA, hkpEntity const * entityB)
+{
+#line 127
+    HK_ASSERT2(0xaf25142f, entityA && entityB, "You cannot pass in HK_NULL for an entity.");
+    if (entityA->getWorld())
+    {
+        HK_ACCESS_CHECK_WORLD(entityA->getWorld(), hkMultiThreadCheck::HK_ACCESS_RW);
+    }
+
+    PairKey key;
+    calcKey(entityA, entityB, key);
+    unsigned __int64 count = m_disabledPairs.getWithDefault(key, 0);
+    ++count;
+    m_disabledPairs.insert(key, count);
+    return static_cast<int>(count);
+}
+
+void hkpPairCollisionFilter::calcKey(hkpEntity const * entityA, hkpEntity const * entityB, PairKey & key) const
+{
+    PairKey a = reinterpret_cast<PairKey>(entityA);
+    PairKey b = reinterpret_cast<PairKey>(entityB);
+    if (a < b)
+    {
+        key = (a << 32) + b;
+    }
+    else
+    {
+        key = (b << 32) + a;
+    }
+}
 
 /* ---------- private code */
 

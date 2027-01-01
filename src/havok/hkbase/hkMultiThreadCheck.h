@@ -23,6 +23,10 @@ public:
     enum ReadMode { NON_RECURSIVE, RECURSIVE };
     enum AccessType { HK_ACCESS_IGNORE, HK_ACCESS_RO, HK_ACCESS_RW };
 
+    hkMultiThreadCheck();
+    void markForWrite();
+    void unmarkForWrite();
+
     static hkCriticalSection * m_criticalSection;
     static void staticInit();
     static void staticQuit();

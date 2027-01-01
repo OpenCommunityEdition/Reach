@@ -1,0 +1,168 @@
+{
+  "cluster": "hkpConstrainedSystemFilterClass",
+  "description": "havok/hkputilities/hkpConstrainedSystemFilterClass.cpp (22 functions, 948 bytes of .text)",
+  "tus": [
+    "src/havok/hkputilities/hkpConstrainedSystemFilterClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpcollide/hkpCollisionFilter.h",
+    "src/havok/hkputilities/hkpConstrainedSystemFilter.h",
+    "src/havok/hkputilities/hkpConstrainedSystemFilterClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkpConstrainedSystemFilter@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpConstrainedSystemFilter@@SAABVhkClass@@XZ",
+      "rva": "0x83f18220",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkputilities/hkpConstrainedSystemFilterClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpConstrainedSystemFilter@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpConstrainedSystemFilter@@YAXPAXH@Z",
+      "rva": "0x83f18230",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkputilities/hkpConstrainedSystemFilterClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpConstrainedSystemFilter@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpConstrainedSystemFilter@@YAXPAX@Z",
+      "rva": "0x83f182a0",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkputilities/hkpConstrainedSystemFilterClass.cpp"
+    },
+    {
+      "name": "?getVtablehkpConstrainedSystemFilter@@YAPBXXZ",
+      "symbol": "?getVtablehkpConstrainedSystemFilter@@YAPBXXZ",
+      "rva": "0x83f182e0",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkputilities/hkpConstrainedSystemFilterClass.cpp"
+    },
+    {
+      "name": "??0hkpConstrainedSystemFilter@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkpConstrainedSystemFilter@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x83f18340",
+      "size_bytes": 160,
+      "tu_file": "src/havok/hkputilities/hkpConstrainedSystemFilterClass.cpp"
+    },
+    {
+      "name": "?constraintDeletedCallback@hkpConstraintListener@@UAAXPAVhkpConstraintInstance@@@Z",
+      "symbol": "?constraintDeletedCallback@hkpConstraintListener@@UAAXPAVhkpConstraintInstance@@@Z",
+      "rva": "0x83f183e0",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkputilities/hkpConstrainedSystemFilterClass.cpp"
+    },
+    {
+      "name": "?constraintBreakingCallback@hkpConstraintListener@@UAAXABUhkpConstraintBrokenEvent@@@Z",
+      "symbol": "?constraintBreakingCallback@hkpConstraintListener@@UAAXABUhkpConstraintBrokenEvent@@@Z",
+      "rva": "0x83f183f0",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkputilities/hkpConstrainedSystemFilterClass.cpp"
+    },
+    {
+      "name": "?constraintRepairedCallback@hkpConstraintListener@@UAAXABUhkpConstraintRepairedEvent@@@Z",
+      "symbol": "?constraintRepairedCallback@hkpConstraintListener@@UAAXABUhkpConstraintRepairedEvent@@@Z",
+      "rva": "0x83f18400",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkputilities/hkpConstrainedSystemFilterClass.cpp"
+    },
+    {
+      "name": "?getClassType@hkpConstrainedSystemFilter@@UBAPBVhkClass@@XZ",
+      "symbol": "?getClassType@hkpConstrainedSystemFilter@@UBAPBVhkClass@@XZ",
+      "rva": "0x83f18410",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpConstrainedSystemFilterClass.cpp"
+    },
+    {
+      "name": "merged_83F18420",
+      "symbol": "merged_83F18420",
+      "rva": "0x83f18420",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpConstrainedSystemFilterClass.cpp"
+    },
+    {
+      "name": "??0hkpConstraintListener@@QAA@XZ",
+      "symbol": "??0hkpConstraintListener@@QAA@XZ",
+      "rva": "0x83f18468",
+      "size_bytes": 28,
+      "tu_file": "src/havok/hkputilities/hkpConstrainedSystemFilterClass.cpp"
+    },
+    {
+      "name": "?constraintAddedCallback@hkpConstraintListener@@UAAXPAVhkpConstraintInstance@@@Z",
+      "symbol": "?constraintAddedCallback@hkpConstraintListener@@UAAXPAVhkpConstraintInstance@@@Z",
+      "rva": "0x83f18488",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkputilities/hkpConstrainedSystemFilterClass.cpp"
+    },
+    {
+      "name": "?constraintRemovedCallback@hkpConstraintListener@@UAAXPAVhkpConstraintInstance@@@Z",
+      "symbol": "?constraintRemovedCallback@hkpConstraintListener@@UAAXPAVhkpConstraintInstance@@@Z",
+      "rva": "0x83f18498",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkputilities/hkpConstrainedSystemFilterClass.cpp"
+    },
+    {
+      "name": "merged_83F184A8",
+      "symbol": "merged_83F184A8",
+      "rva": "0x83f184a8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpConstrainedSystemFilterClass.cpp"
+    },
+    {
+      "name": "??1hkpConstraintListener@@UAA@XZ",
+      "symbol": "??1hkpConstraintListener@@UAA@XZ",
+      "rva": "0x83f184f0",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkputilities/hkpConstrainedSystemFilterClass.cpp"
+    },
+    {
+      "name": "??_EhkpConstrainedSystemFilter@@W7AAPAXI@Z",
+      "symbol": "??_EhkpConstrainedSystemFilter@@W7AAPAXI@Z",
+      "rva": "0x83f18508",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkputilities/hkpConstrainedSystemFilterClass.cpp"
+    },
+    {
+      "name": "??_EhkpConstrainedSystemFilter@@WM@AAPAXI@Z",
+      "symbol": "??_EhkpConstrainedSystemFilter@@WM@AAPAXI@Z",
+      "rva": "0x83f18510",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkputilities/hkpConstrainedSystemFilterClass.cpp"
+    },
+    {
+      "name": "??_EhkpConstrainedSystemFilter@@WBA@AAPAXI@Z",
+      "symbol": "??_EhkpConstrainedSystemFilter@@WBA@AAPAXI@Z",
+      "rva": "0x83f18518",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkputilities/hkpConstrainedSystemFilterClass.cpp"
+    },
+    {
+      "name": "??_EhkpConstrainedSystemFilter@@WDA@AAPAXI@Z",
+      "symbol": "??_EhkpConstrainedSystemFilter@@WDA@AAPAXI@Z",
+      "rva": "0x83f18520",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkputilities/hkpConstrainedSystemFilterClass.cpp"
+    },
+    {
+      "name": "??_EhkpConstrainedSystemFilter@@WBE@AAPAXI@Z",
+      "symbol": "??_EhkpConstrainedSystemFilter@@WBE@AAPAXI@Z",
+      "rva": "0x83f18528",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkputilities/hkpConstrainedSystemFilterClass.cpp"
+    },
+    {
+      "name": "??__EhkpConstrainedSystemFilterClass@@YAXXZ",
+      "symbol": "??__EhkpConstrainedSystemFilterClass@@YAXXZ",
+      "rva": "0x85016498",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkputilities/hkpConstrainedSystemFilterClass.cpp"
+    },
+    {
+      "name": "??__EhkpConstrainedSystemFilterTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpConstrainedSystemFilterTypeInfo@@YAXXZ",
+      "rva": "0x85016518",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpConstrainedSystemFilterClass.cpp"
+    }
+  ]
+}

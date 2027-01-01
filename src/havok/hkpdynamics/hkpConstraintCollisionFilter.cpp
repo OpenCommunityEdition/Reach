@@ -2,6 +2,12 @@
 
 #include "havok\hkpdynamics\hkpConstraintCollisionFilter.h"
 
+#include "havok/hkpdynamics/hkpWorld.h"
+#include "havok/hkpdynamics/hkpWorldOperationQueue.h"
+#include "havok/hkpdynamics/hkpWorldAgentUtil.h"
+#include "havok/hkpdynamics/hkpSimulationIsland.h"
+#include "havok/hkpdynamics/hkpEntity.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -11,6 +17,138 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+hkpConstraintCollisionFilter::hkpConstraintCollisionFilter(hkpCollisionFilter const * childFilter)
+    : hkpPairCollisionFilter(childFilter)
+{
+    m_type = HK_FILTER_CONSTRAINT;
+}
+
+hkpConstraintCollisionFilter::~hkpConstraintCollisionFilter()
+{
+}
+
+void hkpConstraintCollisionFilter::updateFromWorld(hkpWorld * world)
+{
+    m_disabledPairs.clear();
+    hkArray<hkpSimulationIsland *> const * islands = &world->getActiveSimulationIslands();
+    for (int pass = 0; pass < 2; ++pass)
+    {
+        for (int i = 0; i < islands->getSize(); ++i)
+        {
+            hkpSimulationIsland * island = (*islands)[i];
+            for (int j = 0; j < island->getEntities().getSize(); ++j)
+            {
+                hkpEntity * entity = island->getEntities()[j];
+                int numConstraints = entity->getNumConstraints();
+                for (int k = 0; k < numConstraints; ++k)
+                {
+                    constraintAddedCallback(entity->getConstraint(k));
+                }
+            }
+        }
+        islands = &world->getInactiveSimulationIslands();
+    }
+}
+
+void hkpConstraintCollisionFilter::constraintAddedCallback(hkpConstraintInstance * constraint)
+{
+    if (constraint && constraint->getData()->getType() != hkpConstraintData::CONSTRAINT_TYPE_CONTACT &&
+        constraint->getEntityA()->getCollidable()->getShape() && constraint->getEntityB()->getCollidable()->getShape())
+    {
+        hkpEntity * entityA = constraint->getEntityA();
+        hkpEntity * entityB = constraint->getEntityB();
+        int count = disableCollisionsBetween(entityA, entityB);
+        if (count == 1)
+        {
+            hkpAgentNnEntry * agent = hkAgentNnMachine_FindAgent(constraint->getEntityA()->getLinkedCollidable(),
+                constraint->getEntityB()->getLinkedCollidable());
+            if (agent)
+            {
+                hkpWorld * world = entityA->getWorld();
+                if (!world)
+                {
+                    return;
+                }
+                world->lockCriticalOperations();
+                hkpWorldAgentUtil::removeAgentAndItsToiEvents(agent);
+                world->unlockAndAttemptToExecutePendingOperations();
+            }
+        }
+    }
+}
+
+void hkpConstraintCollisionFilter::constraintRemovedCallback(hkpConstraintInstance * constraint)
+{
+    if (constraint && constraint->getData()->getType() != hkpConstraintData::CONSTRAINT_TYPE_CONTACT &&
+        constraint->getEntityA()->getCollidable()->getShape() && constraint->getEntityB()->getCollidable()->getShape())
+    {
+        hkpEntity * entityA = constraint->getEntityA();
+        hkpEntity * entityB = constraint->getEntityB();
+        int count = enableCollisionsBetween(entityA, entityB);
+        if (count > 0)
+        {
+            return;
+        }
+        if (m_childFilter && !m_childFilter->isCollisionEnabled(*entityA->getCollidableMtUnchecked(),
+            *entityB->getCollidableMtUnchecked()))
+        {
+            return;
+        }
+        hkpWorld * world = entityA->getWorld();
+        if (!world)
+        {
+            return;
+        }
+        world->lockCriticalOperations();
+        world->reenableCollisionBetweenEntityPair(entityA, entityB);
+        world->unlockAndAttemptToExecutePendingOperations();
+    }
+}
+
+void hkpConstraintCollisionFilter::_constraintBreakingCallbackImmediate(hkpConstraintInstance * constraint, hkBool broken)
+{
+    if (broken)
+    {
+        constraintRemovedCallback(constraint);
+    }
+    else
+    {
+        constraintAddedCallback(constraint);
+    }
+}
+
+void hkpConstraintCollisionFilter::constraintBreakingCallback(hkpConstraintBrokenEvent const & event)
+{
+    if (event.m_world->areCriticalOperationsLocked())
+    {
+        hkWorldOperation::ConstraintCollisionFilterConstraintBroken operation;
+        operation.m_filter = this;
+        operation.m_constraint = event.m_constraintInstance;
+        operation.m_broken = true;
+        event.m_world->queueOperation(operation);
+    }
+    else
+    {
+        _constraintBreakingCallbackImmediate(event.m_constraintInstance, true);
+    }
+}
+
+void hkpConstraintCollisionFilter::constraintRepairedCallback(hkpConstraintRepairedEvent const & event)
+{
+    if (event.m_world->areCriticalOperationsLocked())
+    {
+        hkWorldOperation::ConstraintCollisionFilterConstraintBroken operation;
+        operation.m_filter = this;
+        operation.m_constraint = event.m_constraintInstance;
+        operation.m_broken = false;
+        event.m_world->queueOperation(operation);
+    }
+    else
+    {
+        _constraintBreakingCallbackImmediate(event.m_constraintInstance, false);
+    }
+}
 
 /* ---------- private code */
 

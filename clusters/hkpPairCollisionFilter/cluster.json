@@ -1,0 +1,134 @@
+{
+  "cluster": "hkpPairCollisionFilter",
+  "description": "havok/hkpdynamics/hkpPairCollisionFilter.cpp (16 functions, 2436 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpPairCollisionFilter.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkError.h",
+    "src/havok/hkbase/hkMap.h",
+    "src/havok/hkbase/hkVector4.h",
+    "src/havok/hkpcollide/hkpCollidable.h",
+    "src/havok/hkpcollide/hkpCollisionFilter.h",
+    "src/havok/hkpdynamics/hkpEntity.h",
+    "src/havok/hkpdynamics/hkpPairCollisionFilter.h",
+    "src/havok/hkpdynamics/hkpRigidBody.h",
+    "src/havok/hkpdynamics/hkpWorld.h",
+    "src/havok/hkpdynamics/hkpWorldObject.h",
+    "src/havok/hkputilities/hkpGroupCollisionFilter.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkpPairCollisionFilter@@QAA@PBVhkpCollisionFilter@@@Z",
+      "symbol": "??0hkpPairCollisionFilter@@QAA@PBVhkpCollisionFilter@@@Z",
+      "rva": "0x846c36c0",
+      "size_bytes": 200,
+      "tu_file": "src/havok/hkpdynamics/hkpPairCollisionFilter.cpp"
+    },
+    {
+      "name": "??1hkpPairCollisionFilter@@UAA@XZ",
+      "symbol": "??1hkpPairCollisionFilter@@UAA@XZ",
+      "rva": "0x846c3788",
+      "size_bytes": 160,
+      "tu_file": "src/havok/hkpdynamics/hkpPairCollisionFilter.cpp"
+    },
+    {
+      "name": "?isCollisionEnabled@hkpPairCollisionFilter@@QBA?AVhkBool@@PBVhkpEntity@@0@Z",
+      "symbol": "?isCollisionEnabled@hkpPairCollisionFilter@@QBA?AVhkBool@@PBVhkpEntity@@0@Z",
+      "rva": "0x846c3828",
+      "size_bytes": 184,
+      "tu_file": "src/havok/hkpdynamics/hkpPairCollisionFilter.cpp"
+    },
+    {
+      "name": "?isCollisionEnabled@hkpPairCollisionFilter@@UBA?AVhkBool@@ABVhkpCollidable@@0@Z",
+      "symbol": "?isCollisionEnabled@hkpPairCollisionFilter@@UBA?AVhkBool@@ABVhkpCollidable@@0@Z",
+      "rva": "0x846c38e0",
+      "size_bytes": 196,
+      "tu_file": "src/havok/hkpdynamics/hkpPairCollisionFilter.cpp"
+    },
+    {
+      "name": "?isCollisionEnabled@hkpPairCollisionFilter@@UBA?AVhkBool@@ABUhkpCollisionInput@@ABVhkpCdBody@@1ABVhkpShapeContainer@@I@Z",
+      "symbol": "?isCollisionEnabled@hkpPairCollisionFilter@@UBA?AVhkBool@@ABUhkpCollisionInput@@ABVhkpCdBody@@1ABVhkpShapeContainer@@I@Z",
+      "rva": "0x846c39a8",
+      "size_bytes": 184,
+      "tu_file": "src/havok/hkpdynamics/hkpPairCollisionFilter.cpp"
+    },
+    {
+      "name": "?isCollisionEnabled@hkpPairCollisionFilter@@UBA?AVhkBool@@ABUhkpCollisionInput@@ABVhkpCdBody@@1ABVhkpShapeContainer@@2II@Z",
+      "symbol": "?isCollisionEnabled@hkpPairCollisionFilter@@UBA?AVhkBool@@ABUhkpCollisionInput@@ABVhkpCdBody@@1ABVhkpShapeContainer@@2II@Z",
+      "rva": "0x846c3a60",
+      "size_bytes": 200,
+      "tu_file": "src/havok/hkpdynamics/hkpPairCollisionFilter.cpp"
+    },
+    {
+      "name": "?isCollisionEnabled@hkpPairCollisionFilter@@UBA?AVhkBool@@ABUhkpShapeRayCastInput@@ABVhkpShape@@ABVhkpShapeContainer@@I@Z",
+      "symbol": "?isCollisionEnabled@hkpPairCollisionFilter@@UBA?AVhkBool@@ABUhkpShapeRayCastInput@@ABVhkpShape@@ABVhkpShapeContainer@@I@Z",
+      "rva": "0x846c3b28",
+      "size_bytes": 180,
+      "tu_file": "src/havok/hkpdynamics/hkpPairCollisionFilter.cpp"
+    },
+    {
+      "name": "?isCollisionEnabled@hkpPairCollisionFilter@@UBA?AVhkBool@@ABUhkpWorldRayCastInput@@ABVhkpCollidable@@@Z",
+      "symbol": "?isCollisionEnabled@hkpPairCollisionFilter@@UBA?AVhkBool@@ABUhkpWorldRayCastInput@@ABVhkpCollidable@@@Z",
+      "rva": "0x846c3be0",
+      "size_bytes": 160,
+      "tu_file": "src/havok/hkpdynamics/hkpPairCollisionFilter.cpp"
+    },
+    {
+      "name": "?enableCollisionsBetween@hkpPairCollisionFilter@@QAAHPBVhkpEntity@@0@Z",
+      "symbol": "?enableCollisionsBetween@hkpPairCollisionFilter@@QAAHPBVhkpEntity@@0@Z",
+      "rva": "0x846c3c80",
+      "size_bytes": 404,
+      "tu_file": "src/havok/hkpdynamics/hkpPairCollisionFilter.cpp"
+    },
+    {
+      "name": "?disableCollisionsBetween@hkpPairCollisionFilter@@QAAHPBVhkpEntity@@0@Z",
+      "symbol": "?disableCollisionsBetween@hkpPairCollisionFilter@@QAAHPBVhkpEntity@@0@Z",
+      "rva": "0x846c3e18",
+      "size_bytes": 352,
+      "tu_file": "src/havok/hkpdynamics/hkpPairCollisionFilter.cpp"
+    },
+    {
+      "name": "merged_846C3F78",
+      "symbol": "merged_846C3F78",
+      "rva": "0x846c3f78",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpPairCollisionFilter.cpp"
+    },
+    {
+      "name": "?calcKey@hkpPairCollisionFilter@@ABAXPBVhkpEntity@@0AA_K@Z",
+      "symbol": "?calcKey@hkpPairCollisionFilter@@ABAXPBVhkpEntity@@0AA_K@Z",
+      "rva": "0x846c3fc0",
+      "size_bytes": 112,
+      "tu_file": "src/havok/hkpdynamics/hkpPairCollisionFilter.cpp"
+    },
+    {
+      "name": "??_EhkpPairCollisionFilter@@W7AAPAXI@Z",
+      "symbol": "??_EhkpPairCollisionFilter@@W7AAPAXI@Z",
+      "rva": "0x846c4030",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkpdynamics/hkpPairCollisionFilter.cpp"
+    },
+    {
+      "name": "??_EhkpPairCollisionFilter@@WM@AAPAXI@Z",
+      "symbol": "??_EhkpPairCollisionFilter@@WM@AAPAXI@Z",
+      "rva": "0x846c4038",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkpdynamics/hkpPairCollisionFilter.cpp"
+    },
+    {
+      "name": "??_EhkpPairCollisionFilter@@WBA@AAPAXI@Z",
+      "symbol": "??_EhkpPairCollisionFilter@@WBA@AAPAXI@Z",
+      "rva": "0x846c4040",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkpdynamics/hkpPairCollisionFilter.cpp"
+    },
+    {
+      "name": "??_EhkpPairCollisionFilter@@WBE@AAPAXI@Z",
+      "symbol": "??_EhkpPairCollisionFilter@@WBE@AAPAXI@Z",
+      "rva": "0x846c4048",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkpdynamics/hkpPairCollisionFilter.cpp"
+    }
+  ]
+}

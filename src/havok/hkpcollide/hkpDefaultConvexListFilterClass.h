@@ -8,6 +8,12 @@
 
 /* ---------- definitions */
 
+#include "havok/hkpcollide/hkpDefaultConvexListFilter.h"
+#include "havok/hkbase/hkClass.h"
+
+extern hkClass const hkpDefaultConvexListFilterClass;
+extern hkTypeInfo const hkpDefaultConvexListFilterTypeInfo;
+
 /* ---------- prototypes */
 
 /* ---------- globals */

@@ -14,6 +14,49 @@
 
 /* ---------- private code */
 
+#include <stddef.h>
+
+hkInternalClassMember const hkpCollisionFilterList::Members[] =
+{
+    { "collisionFilters", &hkpCollisionFilterClass, 0, 22, 20, 0, 0, offsetof(hkpCollisionFilterList, m_collisionFilters), 0 }
+};
+
+hkClass const hkpCollisionFilterListClass(
+    "hkpCollisionFilterList", &hkpCollisionFilterClass, sizeof(hkpCollisionFilterList), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpCollisionFilterList::Members), 1,
+    0, 0, 0, 0);
+
+hkClass const & hkpCollisionFilterList::staticClass()
+{
+    return hkpCollisionFilterListClass;
+}
+
+void finishLoadedObjecthkpCollisionFilterList(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpCollisionFilterList(flag);
+}
+
+void cleanupLoadedObjecthkpCollisionFilterList(void * object)
+{
+    static_cast<hkpCollisionFilterList *>(object)->~hkpCollisionFilterList();
+}
+
+void const * getVtablehkpCollisionFilterList()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpCollisionFilterList)];
+    } storage;
+    new (storage.bytes) hkpCollisionFilterList(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpCollisionFilterListTypeInfo("hkpCollisionFilterList", finishLoadedObjecthkpCollisionFilterList, cleanupLoadedObjecthkpCollisionFilterList, getVtablehkpCollisionFilterList());
+
 /* ---------- reverse engineering */
 
 // public: static struct hkInternalClassMember const *const const hkpCollisionFilterList::Members; // "?Members@hkpCollisionFilterList@@2QBUhkInternalClassMember@@B"

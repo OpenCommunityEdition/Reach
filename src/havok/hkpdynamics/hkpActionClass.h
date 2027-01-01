@@ -21,6 +21,8 @@ class hkpWorld;
 class hkpAction : public hkReferencedObject
 {
 public:
+    static hkInternalClassMember const Members[];
+
     static void * operator new(unsigned int size);
     hkpWorld * getWorld() { return m_world; }
 

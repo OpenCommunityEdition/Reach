@@ -1,0 +1,47 @@
+{
+  "cluster": "hkpBinaryActionClass",
+  "description": "havok/hkpdynamics/hkpBinaryActionClass.cpp (5 functions, 584 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpBinaryActionClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpdynamics/hkpBinaryAction.h"
+  ],
+  "functions": [
+    {
+      "name": "??__EhkpBinaryAction_entityA_hkLink@@YAXXZ",
+      "symbol": "??__EhkpBinaryAction_entityA_hkLink@@YAXXZ",
+      "rva": "0x8501da30",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpdynamics/hkpBinaryActionClass.cpp"
+    },
+    {
+      "name": "??__EhkpBinaryAction_entityA_hkUi@@YAXXZ",
+      "symbol": "??__EhkpBinaryAction_entityA_hkUi@@YAXXZ",
+      "rva": "0x8501da60",
+      "size_bytes": 184,
+      "tu_file": "src/havok/hkpdynamics/hkpBinaryActionClass.cpp"
+    },
+    {
+      "name": "??__EhkpBinaryAction_entityB_hkLink@@YAXXZ",
+      "symbol": "??__EhkpBinaryAction_entityB_hkLink@@YAXXZ",
+      "rva": "0x8501db18",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpdynamics/hkpBinaryActionClass.cpp"
+    },
+    {
+      "name": "??__EhkpBinaryAction_entityB_hkUi@@YAXXZ",
+      "symbol": "??__EhkpBinaryAction_entityB_hkUi@@YAXXZ",
+      "rva": "0x8501db48",
+      "size_bytes": 184,
+      "tu_file": "src/havok/hkpdynamics/hkpBinaryActionClass.cpp"
+    },
+    {
+      "name": "??__EhkpBinaryActionClass@@YAXXZ",
+      "symbol": "??__EhkpBinaryActionClass@@YAXXZ",
+      "rva": "0x8501dc00",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpdynamics/hkpBinaryActionClass.cpp"
+    }
+  ]
+}

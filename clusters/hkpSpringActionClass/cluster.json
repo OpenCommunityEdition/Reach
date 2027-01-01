@@ -1,0 +1,265 @@
+{
+  "cluster": "hkpSpringActionClass",
+  "description": "havok/hkputilities/hkpSpringActionClass.cpp (36 functions, 3696 bytes of .text)",
+  "tus": [
+    "src/havok/hkputilities/hkpSpringActionClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkputilities/hkpSpringAction.h",
+    "src/havok/hkputilities/hkpSpringActionClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkpSpringAction@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpSpringAction@@SAABVhkClass@@XZ",
+      "rva": "0x83f14130",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkputilities/hkpSpringActionClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpSpringAction@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpSpringAction@@YAXPAXH@Z",
+      "rva": "0x83f14140",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkputilities/hkpSpringActionClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpSpringAction@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpSpringAction@@YAXPAX@Z",
+      "rva": "0x83f141b0",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkputilities/hkpSpringActionClass.cpp"
+    },
+    {
+      "name": "?getVtablehkpSpringAction@@YAPBXXZ",
+      "symbol": "?getVtablehkpSpringAction@@YAPBXXZ",
+      "rva": "0x83f141f0",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkputilities/hkpSpringActionClass.cpp"
+    },
+    {
+      "name": "??0hkRangeRealAttribute@@QAA@MMMM@Z",
+      "symbol": "??0hkRangeRealAttribute@@QAA@MMMM@Z",
+      "rva": "0x83f14250",
+      "size_bytes": 636,
+      "tu_file": "src/havok/hkputilities/hkpSpringActionClass.cpp"
+    },
+    {
+      "name": "??0?$hkEnum@W4HideInModeler@hkUiAttribute@@C@@QAA@W4HideInModeler@hkUiAttribute@@@Z",
+      "symbol": "??0?$hkEnum@W4HideInModeler@hkUiAttribute@@C@@QAA@W4HideInModeler@hkUiAttribute@@@Z",
+      "rva": "0x83f144d0",
+      "size_bytes": 32,
+      "tu_file": "src/havok/hkputilities/hkpSpringActionClass.cpp"
+    },
+    {
+      "name": "??0?$hkEnum@W4Semantics@hkSemanticsAttribute@@C@@QAA@W4Semantics@hkSemanticsAttribute@@@Z",
+      "symbol": "??0?$hkEnum@W4Semantics@hkSemanticsAttribute@@C@@QAA@W4Semantics@hkSemanticsAttribute@@@Z",
+      "rva": "0x83f144f0",
+      "size_bytes": 32,
+      "tu_file": "src/havok/hkputilities/hkpSpringActionClass.cpp"
+    },
+    {
+      "name": "??2hkpAction@@SAPAXIPAX@Z",
+      "symbol": "??2hkpAction@@SAPAXIPAX@Z",
+      "rva": "0x83f14510",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpSpringActionClass.cpp"
+    },
+    {
+      "name": "??0hkpSpringAction@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkpSpringAction@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x83f14520",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkputilities/hkpSpringActionClass.cpp"
+    },
+    {
+      "name": "?getPhantoms@hkpAction@@UAAXAAV?$hkArray@PAVhkpPhantom@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "?getPhantoms@hkpAction@@UAAXAAV?$hkArray@PAVhkpPhantom@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x83f145a0",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkputilities/hkpSpringActionClass.cpp"
+    },
+    {
+      "name": "?getClassType@hkpBinaryAction@@UBAPBVhkClass@@XZ",
+      "symbol": "?getClassType@hkpBinaryAction@@UBAPBVhkClass@@XZ",
+      "rva": "0x83f145b0",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpSpringActionClass.cpp"
+    },
+    {
+      "name": "??0hkpBinaryAction@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkpBinaryAction@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x83f145c0",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkputilities/hkpSpringActionClass.cpp"
+    },
+    {
+      "name": "??0hkpAction@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkpAction@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x83f14608",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkputilities/hkpSpringActionClass.cpp"
+    },
+    {
+      "name": "merged_83F14660",
+      "symbol": "merged_83F14660",
+      "rva": "0x83f14660",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpSpringActionClass.cpp"
+    },
+    {
+      "name": "??3hkpAction@@SAXPAX@Z",
+      "symbol": "??3hkpAction@@SAXPAX@Z",
+      "rva": "0x83f146a8",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkputilities/hkpSpringActionClass.cpp"
+    },
+    {
+      "name": "??1hkpAction@@UAA@XZ",
+      "symbol": "??1hkpAction@@UAA@XZ",
+      "rva": "0x83f14700",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkputilities/hkpSpringActionClass.cpp"
+    },
+    {
+      "name": "merged_83F14748",
+      "symbol": "merged_83F14748",
+      "rva": "0x83f14748",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpSpringActionClass.cpp"
+    },
+    {
+      "name": "merged_83F14790",
+      "symbol": "merged_83F14790",
+      "rva": "0x83f14790",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpSpringActionClass.cpp"
+    },
+    {
+      "name": "??1hkpSpringAction@@UAA@XZ",
+      "symbol": "??1hkpSpringAction@@UAA@XZ",
+      "rva": "0x83f147d8",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkputilities/hkpSpringActionClass.cpp"
+    },
+    {
+      "name": "??__EhkpSpringAction_positionAinA_hkRangeReal@@YAXXZ",
+      "symbol": "??__EhkpSpringAction_positionAinA_hkRangeReal@@YAXXZ",
+      "rva": "0x85014240",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpSpringActionClass.cpp"
+    },
+    {
+      "name": "??__EhkpSpringAction_positionAinA_hkUi@@YAXXZ",
+      "symbol": "??__EhkpSpringAction_positionAinA_hkUi@@YAXXZ",
+      "rva": "0x85014288",
+      "size_bytes": 184,
+      "tu_file": "src/havok/hkputilities/hkpSpringActionClass.cpp"
+    },
+    {
+      "name": "??__EhkpSpringAction_positionAinA_hkSemantics@@YAXXZ",
+      "symbol": "??__EhkpSpringAction_positionAinA_hkSemantics@@YAXXZ",
+      "rva": "0x85014340",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkputilities/hkpSpringActionClass.cpp"
+    },
+    {
+      "name": "??__EhkpSpringAction_positionBinB_hkRangeReal@@YAXXZ",
+      "symbol": "??__EhkpSpringAction_positionBinB_hkRangeReal@@YAXXZ",
+      "rva": "0x85014370",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpSpringActionClass.cpp"
+    },
+    {
+      "name": "??__EhkpSpringAction_positionBinB_hkUi@@YAXXZ",
+      "symbol": "??__EhkpSpringAction_positionBinB_hkUi@@YAXXZ",
+      "rva": "0x850143b8",
+      "size_bytes": 184,
+      "tu_file": "src/havok/hkputilities/hkpSpringActionClass.cpp"
+    },
+    {
+      "name": "??__EhkpSpringAction_positionBinB_hkSemantics@@YAXXZ",
+      "symbol": "??__EhkpSpringAction_positionBinB_hkSemantics@@YAXXZ",
+      "rva": "0x85014470",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkputilities/hkpSpringActionClass.cpp"
+    },
+    {
+      "name": "??__EhkpSpringAction_restLength_hkRangeReal@@YAXXZ",
+      "symbol": "??__EhkpSpringAction_restLength_hkRangeReal@@YAXXZ",
+      "rva": "0x850144a0",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpSpringActionClass.cpp"
+    },
+    {
+      "name": "??__EhkpSpringAction_restLength_hkUi@@YAXXZ",
+      "symbol": "??__EhkpSpringAction_restLength_hkUi@@YAXXZ",
+      "rva": "0x850144e8",
+      "size_bytes": 184,
+      "tu_file": "src/havok/hkputilities/hkpSpringActionClass.cpp"
+    },
+    {
+      "name": "??__EhkpSpringAction_restLength_hkSemantics@@YAXXZ",
+      "symbol": "??__EhkpSpringAction_restLength_hkSemantics@@YAXXZ",
+      "rva": "0x850145a0",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkputilities/hkpSpringActionClass.cpp"
+    },
+    {
+      "name": "??__EhkpSpringAction_strength_hkRangeReal@@YAXXZ",
+      "symbol": "??__EhkpSpringAction_strength_hkRangeReal@@YAXXZ",
+      "rva": "0x850145d0",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpSpringActionClass.cpp"
+    },
+    {
+      "name": "??__EhkpSpringAction_strength_hkUi@@YAXXZ",
+      "symbol": "??__EhkpSpringAction_strength_hkUi@@YAXXZ",
+      "rva": "0x85014618",
+      "size_bytes": 184,
+      "tu_file": "src/havok/hkputilities/hkpSpringActionClass.cpp"
+    },
+    {
+      "name": "??__EhkpSpringAction_damping_hkRangeReal@@YAXXZ",
+      "symbol": "??__EhkpSpringAction_damping_hkRangeReal@@YAXXZ",
+      "rva": "0x850146d0",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpSpringActionClass.cpp"
+    },
+    {
+      "name": "??__EhkpSpringAction_damping_hkUi@@YAXXZ",
+      "symbol": "??__EhkpSpringAction_damping_hkUi@@YAXXZ",
+      "rva": "0x85014718",
+      "size_bytes": 184,
+      "tu_file": "src/havok/hkputilities/hkpSpringActionClass.cpp"
+    },
+    {
+      "name": "??__EhkpSpringAction_onCompression_hkUi@@YAXXZ",
+      "symbol": "??__EhkpSpringAction_onCompression_hkUi@@YAXXZ",
+      "rva": "0x850147d0",
+      "size_bytes": 184,
+      "tu_file": "src/havok/hkputilities/hkpSpringActionClass.cpp"
+    },
+    {
+      "name": "??__EhkpSpringAction_onExtension_hkUi@@YAXXZ",
+      "symbol": "??__EhkpSpringAction_onExtension_hkUi@@YAXXZ",
+      "rva": "0x85014888",
+      "size_bytes": 184,
+      "tu_file": "src/havok/hkputilities/hkpSpringActionClass.cpp"
+    },
+    {
+      "name": "??__EhkpSpringActionClass@@YAXXZ",
+      "symbol": "??__EhkpSpringActionClass@@YAXXZ",
+      "rva": "0x85014940",
+      "size_bytes": 132,
+      "tu_file": "src/havok/hkputilities/hkpSpringActionClass.cpp"
+    },
+    {
+      "name": "??__EhkpSpringActionTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpSpringActionTypeInfo@@YAXXZ",
+      "rva": "0x850149c8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpSpringActionClass.cpp"
+    }
+  ]
+}

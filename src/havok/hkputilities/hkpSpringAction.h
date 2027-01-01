@@ -15,6 +15,9 @@ class hkpRigidBody;
 class hkpSpringAction : public hkpBinaryAction
 {
 public:
+    static hkClass const & staticClass();
+    explicit hkpSpringAction(hkFinishLoadedObjectFlag flag);
+
     hkpSpringAction(hkpRigidBody * bodyA, hkpRigidBody * bodyB, unsigned long userData);
     void setPositionsInWorldSpace(hkVector4 const & pivotA, hkVector4 const & pivotB);
     void setPositionsInBodySpace(hkVector4 const & pivotA, hkVector4 const & pivotB);

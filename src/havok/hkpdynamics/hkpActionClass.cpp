@@ -1,28 +1,29 @@
-/* ---------- headers */
+#define HK_LIBRARY_BUILD
+#define __FILE_HAVOK__ HK_FILE
+#include "havok/hkbase/hkAttributes.h"
+#include "havok/hkpdynamics/hkpActionClass.h"
+#include <stddef.h>
 
-#include "havok\hkpdynamics\hkpActionClass.h"
+extern hkClass const hkReferencedObjectClass;
+extern hkClass const hkModelerNodeTypeAttributeClass;
 
-/* ---------- constants */
+static hkModelerNodeTypeAttribute const hkpAction_hkModelerNodeType = { hkModelerNodeTypeAttribute::LOCATOR };
 
-/* ---------- definitions */
+static hkCustomAttributes::Attribute const actionAttributes[] =
+{
+    { "hk.ModelerNodeType", &hkpAction_hkModelerNodeType, &hkModelerNodeTypeAttributeClass }
+};
 
-/* ---------- prototypes */
+static hkCustomAttributes const attributes = { actionAttributes, 1 };
 
-/* ---------- globals */
+hkInternalClassMember const hkpAction::Members[] =
+{
+    { "world", 0, 0, 20, 0, 0, 1024, offsetof(hkpAction, m_world), 0 },
+    { "island", 0, 0, 20, 0, 0, 1024, offsetof(hkpAction, m_island), 0 },
+    { "userData", 0, 0, 30, 0, 0, 0, offsetof(hkpAction, m_userData), 0 },
+    { "name", 0, 0, 33, 0, 0, 0, offsetof(hkpAction, m_name), 0 }
+};
 
-/* ---------- public code */
-
-/* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// public: static struct hkInternalClassMember const *const const hkpAction::Members; // "?Members@hkpAction@@2QBUhkInternalClassMember@@B"
-// class hkClass const hkpActionClass; // "?hkpActionClass@@3VhkClass@@B"
-
-// public: hkEnum<enum hkModelerNodeTypeAttribute::ModelerType, signed char>::hkEnum<enum hkModelerNodeTypeAttribute::ModelerType, signed char>(enum hkModelerNodeTypeAttribute::ModelerType);
-
-//public: hkEnum<enum hkModelerNodeTypeAttribute::ModelerType, signed char>::hkEnum<enum hkModelerNodeTypeAttribute::ModelerType, signed char>(enum hkModelerNodeTypeAttribute::ModelerType)
-//{
-//    mangled_ppc("??0?$hkEnum@W4ModelerType@hkModelerNodeTypeAttribute@@C@@QAA@W4ModelerType@hkModelerNodeTypeAttribute@@@Z");
-//};
-
+hkClass const hkpActionClass(
+    "hkpAction", &hkReferencedObjectClass, sizeof(hkpAction), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpAction::Members), 4, 0, &attributes, 0, 0);

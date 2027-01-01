@@ -15,6 +15,8 @@ extern hkClass const hkpBinaryActionClass;
 class hkpBinaryAction : public hkpAction
 {
 public:
+    static hkInternalClassMember const Members[];
+
     virtual hkClass const * getClassType() const
     {
         return &hkpBinaryActionClass;

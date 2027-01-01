@@ -13568,7 +13568,7 @@ havok/hkputilities/hkpCharacterProxyCinfoClass.cpp:
 	.pdata      start:0x826222A0 end:0x826222B0
 	.text       start:0x83F14118 end:0x83F14130
 	.text       start:0x85014180 end:0x85014240 rename:.text$yc
-	.data       start:0x86C4B240 end:0x86C4B2E8 rename:.bss
+	.data       start:0x86C4B240 end:0x86C4B280 rename:.bss
 
 havok/hkputilities/hkpSpringActionClass.cpp:
 	.rdata      start:0x8242C254 end:0x8242C748
@@ -13578,7 +13578,7 @@ havok/hkputilities/hkpSpringActionClass.cpp:
 	.text       start:0x83F14130 end:0x83F14800
 	.text       start:0x85014240 end:0x85014A10 rename:.text$yc
 	.data       start:0x85354668 end:0x853546C4
-	.data       start:0x86C4B2E8 end:0x86C4B3A0 rename:.bss
+	.data       start:0x86C4B280 end:0x86C4B3A0 rename:.bss
 
 havok/hkputilities/hkpSerializedDisplayMarkerListClass.cpp:
 	.rdata      start:0x8242C748 end:0x8242C7B8
@@ -13674,7 +13674,7 @@ havok/hkputilities/hkpGroupCollisionFilterClass.cpp:
 	.text       start:0x83F16768 end:0x83F169A8
 	.text       start:0x85015448 end:0x85015510 rename:.text$yc
 	.data       start:0x85354834 end:0x85354934
-	.data       start:0x86C4B650 end:0x86C4B6E8 rename:.bss
+	.data       start:0x86C4B650 end:0x86C4B690 rename:.bss
 
 havok/hkputilities/hkpGravityGunClass.cpp:
 	.rdata      start:0x8242D010 end:0x8242D3B4
@@ -13682,7 +13682,7 @@ havok/hkputilities/hkpGravityGunClass.cpp:
 	.pdata      start:0x82622410 end:0x826224A8
 	.text       start:0x83F169A8 end:0x83F16AD8
 	.text       start:0x85015510 end:0x85015D60 rename:.text$yc
-	.data       start:0x86C4B6E8 end:0x86C4B7D0 rename:.bss
+	.data       start:0x86C4B690 end:0x86C4B7D0 rename:.bss
 
 havok/hkputilities/hkpFirstPersonGunClass.cpp:
 	.rdata      start:0x8242D3B4 end:0x8242D690
@@ -13731,7 +13731,7 @@ havok/hkputilities/hkpConstrainedSystemFilterClass.cpp:
 	.text       start:0x83F18220 end:0x83F18530
 	.text       start:0x85016498 end:0x85016560 rename:.text$yc
 	.data       start:0x85354AA8 end:0x85354B00
-	.data       start:0x86C4B978 end:0x86C4B9CC rename:.bss
+	.data       start:0x86C4B978 end:0x86C4B9B8 rename:.bss
 
 havok/hkputilities/hkpBallGunClass.cpp:
 	.rdata      start:0x8242DB04 end:0x8242DE08
@@ -13739,7 +13739,7 @@ havok/hkputilities/hkpBallGunClass.cpp:
 	.pdata      start:0x82622528 end:0x826225A8
 	.text       start:0x83F18530 end:0x83F18660
 	.text       start:0x85016560 end:0x85016C80 rename:.text$yc
-	.data       start:0x86C4B9CC end:0x86C4BAD4 rename:.bss
+	.data       start:0x86C4B9B8 end:0x86C4BAD4 rename:.bss
 
 havok/hkputilities/hkpAngularDashpotActionClass.cpp:
 	.rdata      start:0x8242DE08 end:0x8242DE70
@@ -15145,14 +15145,14 @@ havok/hkpdynamics/hkpWorldObjectClass.cpp:
 	.pdata      start:0x82622A90 end:0x82622A98
 	.text       start:0x8501CD08 end:0x8501CD90 rename:.text$yc
 	.data       start:0x853578A0 end:0x853578B0
-	.data       start:0x86C4D320 end:0x86C4D354 rename:.bss
+	.data       start:0x86C4D320 end:0x86C4D350 rename:.bss
 
 havok/hkpdynamics/hkpUnaryActionClass.cpp:
 	.rdata      start:0x824426F8 end:0x8244273C
 	.pdata      start:0x82622A98 end:0x82622AA8
 	.text       start:0x84009188 end:0x840091A8
 	.text       start:0x8501CD90 end:0x8501CE40 rename:.text$yc
-	.data       start:0x86C4D354 end:0x86C4D384 rename:.bss
+	.data       start:0x86C4D350 end:0x86C4D384 rename:.bss
 
 havok/hkpdynamics/hkpShapePhantomClass.cpp:
 	.rdata      start:0x8244273C end:0x82442770
@@ -15209,26 +15209,26 @@ havok/hkpdynamics/hkpBreakableBodyClass.cpp:
 	.rdata      start:0x82442EC0 end:0x82442ED4
 	.pdata      start:0x82622AE8 end:0x82622AF0
 	.text       start:0x8501D9B0 end:0x8501DA30 rename:.text$yc
-	.data       start:0x86C4D504 end:0x86C4D560 rename:.bss
+	.data       start:0x86C4D504 end:0x86C4D534 rename:.bss
 
 havok/hkpdynamics/hkpBinaryActionClass.cpp:
 	.rdata      start:0x82442ED4 end:0x82442F7C
 	.pdata      start:0x82622AF0 end:0x82622B18
 	.text       start:0x8501DA30 end:0x8501DC80 rename:.text$yc
-	.data       start:0x86C4D560 end:0x86C4D590 rename:.bss
+	.data       start:0x86C4D534 end:0x86C4D590 rename:.bss
 
 havok/hkpdynamics/hkpArrayActionClass.cpp:
 	.rdata      start:0x82442F7C end:0x82442FB0
 	.pdata      start:0x82622B18 end:0x82622B20
 	.text       start:0x8501DC80 end:0x8501DD00 rename:.text$yc
-	.data       start:0x86C4D590 end:0x86C4D5C4 rename:.bss
+	.data       start:0x86C4D590 end:0x86C4D5C0 rename:.bss
 
 havok/hkpdynamics/hkpActionClass.cpp:
 	.rdata      start:0x82442FB0 end:0x82443054
 	.pdata      start:0x82622B20 end:0x82622B30
 	.text       start:0x840091A8 end:0x840091C8
 	.text       start:0x8501DD00 end:0x8501DDB8 rename:.text$yc
-	.data       start:0x86C4D5C4 end:0x86C4D5F4 rename:.bss
+	.data       start:0x86C4D5C0 end:0x86C4D5F4 rename:.bss
 
 havok/hkpdynamics/hkpWorldMemoryAvailableWatchDogClass.cpp:
 	.rdata      start:0x82443054 end:0x82443074

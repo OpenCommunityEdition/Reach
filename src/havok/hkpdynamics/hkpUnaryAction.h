@@ -15,6 +15,8 @@ extern hkClass const hkpUnaryActionClass;
 class hkpUnaryAction : public hkpAction
 {
 public:
+    static hkInternalClassMember const Members[];
+
     class hkpRigidBody * getRigidBody();
     hkpUnaryAction(hkpEntity * entity, unsigned long userData);
     void setEntity(hkpEntity * entity);

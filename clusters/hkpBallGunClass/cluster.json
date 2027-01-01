@@ -1,0 +1,161 @@
+{
+  "cluster": "hkpBallGunClass",
+  "description": "havok/hkputilities/hkpBallGunClass.cpp (21 functions, 2104 bytes of .text)",
+  "tus": [
+    "src/havok/hkputilities/hkpBallGunClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkputilities/hkpBallGun.h",
+    "src/havok/hkputilities/hkpBallGunClass.h",
+    "src/havok/hkputilities/hkpFirstPersonGun.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkpBallGun@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpBallGun@@SAABVhkClass@@XZ",
+      "rva": "0x83f18530",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkputilities/hkpBallGunClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpBallGun@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpBallGun@@YAXPAXH@Z",
+      "rva": "0x83f18540",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkputilities/hkpBallGunClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpBallGun@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpBallGun@@YAXPAX@Z",
+      "rva": "0x83f185b0",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkputilities/hkpBallGunClass.cpp"
+    },
+    {
+      "name": "?getVtablehkpBallGun@@YAPBXXZ",
+      "symbol": "?getVtablehkpBallGun@@YAPBXXZ",
+      "rva": "0x83f185f0",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkputilities/hkpBallGunClass.cpp"
+    },
+    {
+      "name": "??2hkpBallGun@@SAPAXIPAX@Z",
+      "symbol": "??2hkpBallGun@@SAPAXIPAX@Z",
+      "rva": "0x83f18650",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpBallGunClass.cpp"
+    },
+    {
+      "name": "??__EhkpBallGun_bulletRadius_hkRangeReal@@YAXXZ",
+      "symbol": "??__EhkpBallGun_bulletRadius_hkRangeReal@@YAXXZ",
+      "rva": "0x85016560",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpBallGunClass.cpp"
+    },
+    {
+      "name": "??__EhkpBallGun_bulletRadius_hkUi@@YAXXZ",
+      "symbol": "??__EhkpBallGun_bulletRadius_hkUi@@YAXXZ",
+      "rva": "0x850165a8",
+      "size_bytes": 184,
+      "tu_file": "src/havok/hkputilities/hkpBallGunClass.cpp"
+    },
+    {
+      "name": "??__EhkpBallGun_bulletRadius_hkSemantics@@YAXXZ",
+      "symbol": "??__EhkpBallGun_bulletRadius_hkSemantics@@YAXXZ",
+      "rva": "0x85016660",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkputilities/hkpBallGunClass.cpp"
+    },
+    {
+      "name": "??__EhkpBallGun_bulletVelocity_hkRangeReal@@YAXXZ",
+      "symbol": "??__EhkpBallGun_bulletVelocity_hkRangeReal@@YAXXZ",
+      "rva": "0x85016690",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpBallGunClass.cpp"
+    },
+    {
+      "name": "??__EhkpBallGun_bulletVelocity_hkUi@@YAXXZ",
+      "symbol": "??__EhkpBallGun_bulletVelocity_hkUi@@YAXXZ",
+      "rva": "0x850166d8",
+      "size_bytes": 184,
+      "tu_file": "src/havok/hkputilities/hkpBallGunClass.cpp"
+    },
+    {
+      "name": "??__EhkpBallGun_bulletMass_hkRangeReal@@YAXXZ",
+      "symbol": "??__EhkpBallGun_bulletMass_hkRangeReal@@YAXXZ",
+      "rva": "0x85016790",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpBallGunClass.cpp"
+    },
+    {
+      "name": "??__EhkpBallGun_bulletMass_hkUi@@YAXXZ",
+      "symbol": "??__EhkpBallGun_bulletMass_hkUi@@YAXXZ",
+      "rva": "0x850167d8",
+      "size_bytes": 184,
+      "tu_file": "src/havok/hkputilities/hkpBallGunClass.cpp"
+    },
+    {
+      "name": "??__EhkpBallGun_damageMultiplier_hkRangeReal@@YAXXZ",
+      "symbol": "??__EhkpBallGun_damageMultiplier_hkRangeReal@@YAXXZ",
+      "rva": "0x85016890",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpBallGunClass.cpp"
+    },
+    {
+      "name": "??__EhkpBallGun_damageMultiplier_hkUi@@YAXXZ",
+      "symbol": "??__EhkpBallGun_damageMultiplier_hkUi@@YAXXZ",
+      "rva": "0x850168d8",
+      "size_bytes": 184,
+      "tu_file": "src/havok/hkputilities/hkpBallGunClass.cpp"
+    },
+    {
+      "name": "??__EhkpBallGun_maxBulletsInWorld_hkUi@@YAXXZ",
+      "symbol": "??__EhkpBallGun_maxBulletsInWorld_hkUi@@YAXXZ",
+      "rva": "0x85016990",
+      "size_bytes": 184,
+      "tu_file": "src/havok/hkputilities/hkpBallGunClass.cpp"
+    },
+    {
+      "name": "??__EhkpBallGun_maxBulletsInWorld_hkRangeInt32@@YAXXZ",
+      "symbol": "??__EhkpBallGun_maxBulletsInWorld_hkRangeInt32@@YAXXZ",
+      "rva": "0x85016a48",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkputilities/hkpBallGunClass.cpp"
+    },
+    {
+      "name": "??__EhkpBallGun_bulletOffsetFromCenter_hkRangeReal@@YAXXZ",
+      "symbol": "??__EhkpBallGun_bulletOffsetFromCenter_hkRangeReal@@YAXXZ",
+      "rva": "0x85016a80",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpBallGunClass.cpp"
+    },
+    {
+      "name": "??__EhkpBallGun_bulletOffsetFromCenter_hkUi@@YAXXZ",
+      "symbol": "??__EhkpBallGun_bulletOffsetFromCenter_hkUi@@YAXXZ",
+      "rva": "0x85016ac8",
+      "size_bytes": 184,
+      "tu_file": "src/havok/hkputilities/hkpBallGunClass.cpp"
+    },
+    {
+      "name": "??__EhkpBallGun_bulletOffsetFromCenter_hkSemantics@@YAXXZ",
+      "symbol": "??__EhkpBallGun_bulletOffsetFromCenter_hkSemantics@@YAXXZ",
+      "rva": "0x85016b80",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkputilities/hkpBallGunClass.cpp"
+    },
+    {
+      "name": "??__EhkpBallGunClass@@YAXXZ",
+      "symbol": "??__EhkpBallGunClass@@YAXXZ",
+      "rva": "0x85016bb0",
+      "size_bytes": 132,
+      "tu_file": "src/havok/hkputilities/hkpBallGunClass.cpp"
+    },
+    {
+      "name": "??__EhkpBallGunTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpBallGunTypeInfo@@YAXXZ",
+      "rva": "0x85016c38",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpBallGunClass.cpp"
+    }
+  ]
+}

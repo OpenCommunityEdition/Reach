@@ -1,0 +1,182 @@
+{
+  "cluster": "hkpGravityGunClass",
+  "description": "havok/hkputilities/hkpGravityGunClass.cpp (24 functions, 2404 bytes of .text)",
+  "tus": [
+    "src/havok/hkputilities/hkpGravityGunClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkputilities/hkpFirstPersonGun.h",
+    "src/havok/hkputilities/hkpGravityGun.h",
+    "src/havok/hkputilities/hkpGravityGunClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkpGravityGun@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpGravityGun@@SAABVhkClass@@XZ",
+      "rva": "0x83f169a8",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkputilities/hkpGravityGunClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpGravityGun@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpGravityGun@@YAXPAXH@Z",
+      "rva": "0x83f169b8",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkputilities/hkpGravityGunClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpGravityGun@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpGravityGun@@YAXPAX@Z",
+      "rva": "0x83f16a28",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkputilities/hkpGravityGunClass.cpp"
+    },
+    {
+      "name": "?getVtablehkpGravityGun@@YAPBXXZ",
+      "symbol": "?getVtablehkpGravityGun@@YAPBXXZ",
+      "rva": "0x83f16a68",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkputilities/hkpGravityGunClass.cpp"
+    },
+    {
+      "name": "??2hkpGravityGun@@SAPAXIPAX@Z",
+      "symbol": "??2hkpGravityGun@@SAPAXIPAX@Z",
+      "rva": "0x83f16ac8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpGravityGunClass.cpp"
+    },
+    {
+      "name": "??__EhkpGravityGun_maxNumObjectsPicked_hkUi@@YAXXZ",
+      "symbol": "??__EhkpGravityGun_maxNumObjectsPicked_hkUi@@YAXXZ",
+      "rva": "0x85015510",
+      "size_bytes": 184,
+      "tu_file": "src/havok/hkputilities/hkpGravityGunClass.cpp"
+    },
+    {
+      "name": "??__EhkpGravityGun_maxNumObjectsPicked_hkRangeInt32@@YAXXZ",
+      "symbol": "??__EhkpGravityGun_maxNumObjectsPicked_hkRangeInt32@@YAXXZ",
+      "rva": "0x850155c8",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkputilities/hkpGravityGunClass.cpp"
+    },
+    {
+      "name": "??__EhkpGravityGun_maxMassOfObjectPicked_hkRangeReal@@YAXXZ",
+      "symbol": "??__EhkpGravityGun_maxMassOfObjectPicked_hkRangeReal@@YAXXZ",
+      "rva": "0x85015600",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpGravityGunClass.cpp"
+    },
+    {
+      "name": "??__EhkpGravityGun_maxMassOfObjectPicked_hkUi@@YAXXZ",
+      "symbol": "??__EhkpGravityGun_maxMassOfObjectPicked_hkUi@@YAXXZ",
+      "rva": "0x85015648",
+      "size_bytes": 184,
+      "tu_file": "src/havok/hkputilities/hkpGravityGunClass.cpp"
+    },
+    {
+      "name": "??__EhkpGravityGun_maxDistOfObjectPicked_hkRangeReal@@YAXXZ",
+      "symbol": "??__EhkpGravityGun_maxDistOfObjectPicked_hkRangeReal@@YAXXZ",
+      "rva": "0x85015700",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpGravityGunClass.cpp"
+    },
+    {
+      "name": "??__EhkpGravityGun_maxDistOfObjectPicked_hkUi@@YAXXZ",
+      "symbol": "??__EhkpGravityGun_maxDistOfObjectPicked_hkUi@@YAXXZ",
+      "rva": "0x85015748",
+      "size_bytes": 184,
+      "tu_file": "src/havok/hkputilities/hkpGravityGunClass.cpp"
+    },
+    {
+      "name": "??__EhkpGravityGun_maxDistOfObjectPicked_hkSemantics@@YAXXZ",
+      "symbol": "??__EhkpGravityGun_maxDistOfObjectPicked_hkSemantics@@YAXXZ",
+      "rva": "0x85015800",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkputilities/hkpGravityGunClass.cpp"
+    },
+    {
+      "name": "??__EhkpGravityGun_impulseAppliedWhenObjectNotPicked_hkRangeReal@@YAXXZ",
+      "symbol": "??__EhkpGravityGun_impulseAppliedWhenObjectNotPicked_hkRangeReal@@YAXXZ",
+      "rva": "0x85015830",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpGravityGunClass.cpp"
+    },
+    {
+      "name": "??__EhkpGravityGun_impulseAppliedWhenObjectNotPicked_hkUi@@YAXXZ",
+      "symbol": "??__EhkpGravityGun_impulseAppliedWhenObjectNotPicked_hkUi@@YAXXZ",
+      "rva": "0x85015878",
+      "size_bytes": 184,
+      "tu_file": "src/havok/hkputilities/hkpGravityGunClass.cpp"
+    },
+    {
+      "name": "??__EhkpGravityGun_throwVelocity_hkRangeReal@@YAXXZ",
+      "symbol": "??__EhkpGravityGun_throwVelocity_hkRangeReal@@YAXXZ",
+      "rva": "0x85015930",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpGravityGunClass.cpp"
+    },
+    {
+      "name": "??__EhkpGravityGun_throwVelocity_hkUi@@YAXXZ",
+      "symbol": "??__EhkpGravityGun_throwVelocity_hkUi@@YAXXZ",
+      "rva": "0x85015978",
+      "size_bytes": 184,
+      "tu_file": "src/havok/hkputilities/hkpGravityGunClass.cpp"
+    },
+    {
+      "name": "??__EhkpGravityGun_capturedObjectPosition_hkRangeReal@@YAXXZ",
+      "symbol": "??__EhkpGravityGun_capturedObjectPosition_hkRangeReal@@YAXXZ",
+      "rva": "0x85015a30",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpGravityGunClass.cpp"
+    },
+    {
+      "name": "??__EhkpGravityGun_capturedObjectPosition_hkUi@@YAXXZ",
+      "symbol": "??__EhkpGravityGun_capturedObjectPosition_hkUi@@YAXXZ",
+      "rva": "0x85015a78",
+      "size_bytes": 184,
+      "tu_file": "src/havok/hkputilities/hkpGravityGunClass.cpp"
+    },
+    {
+      "name": "??__EhkpGravityGun_capturedObjectPosition_hkSemantics@@YAXXZ",
+      "symbol": "??__EhkpGravityGun_capturedObjectPosition_hkSemantics@@YAXXZ",
+      "rva": "0x85015b30",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkputilities/hkpGravityGunClass.cpp"
+    },
+    {
+      "name": "??__EhkpGravityGun_capturedObjectsOffset_hkRangeReal@@YAXXZ",
+      "symbol": "??__EhkpGravityGun_capturedObjectsOffset_hkRangeReal@@YAXXZ",
+      "rva": "0x85015b60",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpGravityGunClass.cpp"
+    },
+    {
+      "name": "??__EhkpGravityGun_capturedObjectsOffset_hkUi@@YAXXZ",
+      "symbol": "??__EhkpGravityGun_capturedObjectsOffset_hkUi@@YAXXZ",
+      "rva": "0x85015ba8",
+      "size_bytes": 184,
+      "tu_file": "src/havok/hkputilities/hkpGravityGunClass.cpp"
+    },
+    {
+      "name": "??__EhkpGravityGun_capturedObjectsOffset_hkSemantics@@YAXXZ",
+      "symbol": "??__EhkpGravityGun_capturedObjectsOffset_hkSemantics@@YAXXZ",
+      "rva": "0x85015c60",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkputilities/hkpGravityGunClass.cpp"
+    },
+    {
+      "name": "??__EhkpGravityGunClass@@YAXXZ",
+      "symbol": "??__EhkpGravityGunClass@@YAXXZ",
+      "rva": "0x85015c90",
+      "size_bytes": 132,
+      "tu_file": "src/havok/hkputilities/hkpGravityGunClass.cpp"
+    },
+    {
+      "name": "??__EhkpGravityGunTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpGravityGunTypeInfo@@YAXXZ",
+      "rva": "0x85015d18",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpGravityGunClass.cpp"
+    }
+  ]
+}

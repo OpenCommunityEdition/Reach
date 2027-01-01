@@ -1,28 +1,26 @@
-/* ---------- headers */
+#define HK_LIBRARY_BUILD
+#define __FILE_HAVOK__ HK_FILE
+#include "havok/hkbase/hkAttributes.h"
+#include "havok/hkpdynamics/hkpUnaryAction.h"
+#include <stddef.h>
 
-#include "havok\hkpdynamics\hkpUnaryActionClass.h"
+extern hkClass const hkpEntityClass;
+extern hkClass const hkLinkAttributeClass;
 
-/* ---------- constants */
+static hkLinkAttribute const hkpUnaryAction_entity_hkLink = { hkLinkAttribute::PARENT_NAME };
 
-/* ---------- definitions */
+static hkCustomAttributes::Attribute const entityAttributes[] =
+{
+    { "hk.Link", &hkpUnaryAction_entity_hkLink, &hkLinkAttributeClass },
+};
 
-/* ---------- prototypes */
+static hkCustomAttributes const entity = { entityAttributes, 1 };
 
-/* ---------- globals */
+hkInternalClassMember const hkpUnaryAction::Members[] =
+{
+    { "entity", &hkpEntityClass, 0, 20, 25, 0, 0, offsetof(hkpUnaryAction, m_entity), &entity },
+};
 
-/* ---------- public code */
-
-/* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// public: static struct hkInternalClassMember const *const const hkpUnaryAction::Members; // "?Members@hkpUnaryAction@@2QBUhkInternalClassMember@@B"
-// class hkClass const hkpUnaryActionClass; // "?hkpUnaryActionClass@@3VhkClass@@B"
-
-// public: hkEnum<enum hkLinkAttribute::Link, signed char>::hkEnum<enum hkLinkAttribute::Link, signed char>(enum hkLinkAttribute::Link);
-
-//public: hkEnum<enum hkLinkAttribute::Link, signed char>::hkEnum<enum hkLinkAttribute::Link, signed char>(enum hkLinkAttribute::Link)
-//{
-//    mangled_ppc("??0?$hkEnum@W4Link@hkLinkAttribute@@C@@QAA@W4Link@hkLinkAttribute@@@Z");
-//};
-
+hkClass const hkpUnaryActionClass(
+    "hkpUnaryAction", &hkpActionClass, sizeof(hkpUnaryAction), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpUnaryAction::Members), 1, 0, 0, 0, 0);

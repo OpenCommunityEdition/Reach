@@ -1,151 +1,189 @@
-/* ---------- headers */
+#define HK_LIBRARY_BUILD
+#define __FILE_HAVOK__ HK_FILE
+#include "havok/hkputilities/hkpSpringActionClass.h"
+#include <stddef.h>
 
-#include "havok\hkputilities\hkpSpringActionClass.h"
+static hkRangeRealAttribute const hkpSpringAction_positionAinA_hkRangeReal(-1000.0f, 1000.0f, -10.0f, 10.0f);
+static hkUiAttribute const hkpSpringAction_positionAinA_hkUi = { true, hkUiAttribute::SHOW, "Pivot", "Pivot", "", false, false, false };
+static hkSemanticsAttribute const hkpSpringAction_positionAinA_hkSemantics = { hkSemanticsAttribute::POSITION };
 
-/* ---------- constants */
+static hkCustomAttributes::Attribute const positionAinAAttributes[] =
+{
+    { "hk.RangeReal", &hkpSpringAction_positionAinA_hkRangeReal, &hkRangeRealAttributeClass },
+    { "hk.Ui", &hkpSpringAction_positionAinA_hkUi, &hkUiAttributeClass },
+    { "hk.Semantics", &hkpSpringAction_positionAinA_hkSemantics, &hkSemanticsAttributeClass },
+};
 
-/* ---------- definitions */
+static hkCustomAttributes const positionAinA = { positionAinAAttributes, 3 };
 
-/* ---------- prototypes */
+static hkRangeRealAttribute const hkpSpringAction_positionBinB_hkRangeReal(-1000.0f, 1000.0f, -10.0f, 10.0f);
+static hkUiAttribute const hkpSpringAction_positionBinB_hkUi = { true, hkUiAttribute::SHOW, "Pivot On Other Body", "", "", true, false, false };
+static hkSemanticsAttribute const hkpSpringAction_positionBinB_hkSemantics = { hkSemanticsAttribute::POSITION };
 
-/* ---------- globals */
+static hkCustomAttributes::Attribute const positionBinBAttributes[] =
+{
+    { "hk.RangeReal", &hkpSpringAction_positionBinB_hkRangeReal, &hkRangeRealAttributeClass },
+    { "hk.Ui", &hkpSpringAction_positionBinB_hkUi, &hkUiAttributeClass },
+    { "hk.Semantics", &hkpSpringAction_positionBinB_hkSemantics, &hkSemanticsAttributeClass },
+};
 
-/* ---------- public code */
+static hkCustomAttributes const positionBinB = { positionBinBAttributes, 3 };
 
-/* ---------- private code */
+static hkRangeRealAttribute const hkpSpringAction_restLength_hkRangeReal(0.0f, 1000.0f, 0.1f, 10.0f);
+static hkUiAttribute const hkpSpringAction_restLength_hkUi = { true, hkUiAttribute::SHOW, "Resting Length", "Constants", "", false, false, false };
+static hkSemanticsAttribute const hkpSpringAction_restLength_hkSemantics = { hkSemanticsAttribute::DISTANCE };
 
-/* ---------- reverse engineering */
+static hkCustomAttributes::Attribute const restLengthAttributes[] =
+{
+    { "hk.RangeReal", &hkpSpringAction_restLength_hkRangeReal, &hkRangeRealAttributeClass },
+    { "hk.Ui", &hkpSpringAction_restLength_hkUi, &hkUiAttributeClass },
+    { "hk.Semantics", &hkpSpringAction_restLength_hkSemantics, &hkSemanticsAttributeClass },
+};
 
-// const hkpSpringAction::`RTTI Complete Object Locator'; // "??_R4hkpSpringAction@@6B@"
-// hkpSpringAction::`RTTI Class Hierarchy Descriptor'; // "??_R3hkpSpringAction@@8"
-// hkpSpringAction::`RTTI Base Class Array'; // "??_R2hkpSpringAction@@8"
-// hkpSpringAction::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkpSpringAction@@8"
-// hkpBinaryAction::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkpBinaryAction@@8"
-// hkpBinaryAction::`RTTI Class Hierarchy Descriptor'; // "??_R3hkpBinaryAction@@8"
-// hkpBinaryAction::`RTTI Base Class Array'; // "??_R2hkpBinaryAction@@8"
-// hkpAction::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkpAction@@8"
-// hkpAction::`RTTI Class Hierarchy Descriptor'; // "??_R3hkpAction@@8"
-// hkpAction::`RTTI Base Class Array'; // "??_R2hkpAction@@8"
-// const hkpBinaryAction::`RTTI Complete Object Locator'; // "??_R4hkpBinaryAction@@6B@"
-// const hkpAction::`RTTI Complete Object Locator'; // "??_R4hkpAction@@6B@"
-// class hkpSpringAction::`RTTI Type Descriptor'; // "??_R0?AVhkpSpringAction@@@8"
-// class hkpBinaryAction::`RTTI Type Descriptor'; // "??_R0?AVhkpBinaryAction@@@8"
-// class hkpAction::`RTTI Type Descriptor'; // "??_R0?AVhkpAction@@@8"
-// class hkTypeInfo const hkpSpringActionTypeInfo; // "?hkpSpringActionTypeInfo@@3VhkTypeInfo@@B"
-// class hkClass const hkpSpringActionClass; // "?hkpSpringActionClass@@3VhkClass@@B"
+static hkCustomAttributes const restLength = { restLengthAttributes, 3 };
 
-// public: static class hkClass const & hkpSpringAction::staticClass(void);
-// void finishLoadedObjecthkpSpringAction(void *, int);
-// void cleanupLoadedObjecthkpSpringAction(void *);
-// void const * getVtablehkpSpringAction(void);
-// public: hkRangeRealAttribute::hkRangeRealAttribute(float, float, float, float);
-// public: hkEnum<enum hkUiAttribute::HideInModeler, signed char>::hkEnum<enum hkUiAttribute::HideInModeler, signed char>(enum hkUiAttribute::HideInModeler);
-// public: hkEnum<enum hkSemanticsAttribute::Semantics, signed char>::hkEnum<enum hkSemanticsAttribute::Semantics, signed char>(enum hkSemanticsAttribute::Semantics);
-// public: static void * hkpAction::operator new(unsigned int, void *);
-// public: hkpSpringAction::hkpSpringAction(class hkFinishLoadedObjectFlag);
-// public: virtual void hkpAction::getPhantoms(class hkArray<class hkpPhantom *, struct hkContainerHeapAllocator> &);
-// public: virtual class hkClass const * hkpBinaryAction::getClassType(void) const;
-// public: hkpBinaryAction::hkpBinaryAction(class hkFinishLoadedObjectFlag);
-// public: hkpAction::hkpAction(class hkFinishLoadedObjectFlag);
-// merged_83F14660;
-// public: static void hkpAction::operator delete(void *);
-// public: virtual hkpAction::~hkpAction(void);
-// merged_83F14748;
-// merged_83F14790;
-// public: virtual hkpSpringAction::~hkpSpringAction(void);
+static hkRangeRealAttribute const hkpSpringAction_strength_hkRangeReal(0.1f, 1000.0f, 0.1f, 1000.0f);
+static hkUiAttribute const hkpSpringAction_strength_hkUi = { true, hkUiAttribute::SHOW, "", "", "", false, false, false };
 
-//public: static class hkClass const & hkpSpringAction::staticClass(void)
-//{
-//    mangled_ppc("?staticClass@hkpSpringAction@@SAABVhkClass@@XZ");
-//};
+static hkCustomAttributes::Attribute const strengthAttributes[] =
+{
+    { "hk.RangeReal", &hkpSpringAction_strength_hkRangeReal, &hkRangeRealAttributeClass },
+    { "hk.Ui", &hkpSpringAction_strength_hkUi, &hkUiAttributeClass },
+};
 
-//void finishLoadedObjecthkpSpringAction(void *, int)
-//{
-//    mangled_ppc("?finishLoadedObjecthkpSpringAction@@YAXPAXH@Z");
-//};
+static hkCustomAttributes const strength = { strengthAttributes, 2 };
 
-//void cleanupLoadedObjecthkpSpringAction(void *)
-//{
-//    mangled_ppc("?cleanupLoadedObjecthkpSpringAction@@YAXPAX@Z");
-//};
+static hkRangeRealAttribute const hkpSpringAction_damping_hkRangeReal(0.1f, 1000.0f, 0.1f, 1000.0f);
+static hkUiAttribute const hkpSpringAction_damping_hkUi = { true, hkUiAttribute::SHOW, "", "", "", false, false, false };
 
-//void const * getVtablehkpSpringAction(void)
-//{
-//    mangled_ppc("?getVtablehkpSpringAction@@YAPBXXZ");
-//};
+static hkCustomAttributes::Attribute const dampingAttributes[] =
+{
+    { "hk.RangeReal", &hkpSpringAction_damping_hkRangeReal, &hkRangeRealAttributeClass },
+    { "hk.Ui", &hkpSpringAction_damping_hkUi, &hkUiAttributeClass },
+};
 
-//public: hkRangeRealAttribute::hkRangeRealAttribute(float, float, float, float)
-//{
-//    mangled_ppc("??0hkRangeRealAttribute@@QAA@MMMM@Z");
-//};
+static hkCustomAttributes const damping = { dampingAttributes, 2 };
 
-//public: hkEnum<enum hkUiAttribute::HideInModeler, signed char>::hkEnum<enum hkUiAttribute::HideInModeler, signed char>(enum hkUiAttribute::HideInModeler)
-//{
-//    mangled_ppc("??0?$hkEnum@W4HideInModeler@hkUiAttribute@@C@@QAA@W4HideInModeler@hkUiAttribute@@@Z");
-//};
+static hkUiAttribute const hkpSpringAction_onCompression_hkUi = { true, hkUiAttribute::SHOW, "", "", "", false, false, false };
 
-//public: hkEnum<enum hkSemanticsAttribute::Semantics, signed char>::hkEnum<enum hkSemanticsAttribute::Semantics, signed char>(enum hkSemanticsAttribute::Semantics)
-//{
-//    mangled_ppc("??0?$hkEnum@W4Semantics@hkSemanticsAttribute@@C@@QAA@W4Semantics@hkSemanticsAttribute@@@Z");
-//};
+static hkCustomAttributes::Attribute const onCompressionAttributes[] =
+{
+    { "hk.Ui", &hkpSpringAction_onCompression_hkUi, &hkUiAttributeClass },
+};
 
-//public: static void * hkpAction::operator new(unsigned int, void *)
-//{
-//    mangled_ppc("??2hkpAction@@SAPAXIPAX@Z");
-//};
+static hkCustomAttributes const onCompression = { onCompressionAttributes, 1 };
 
-//public: hkpSpringAction::hkpSpringAction(class hkFinishLoadedObjectFlag)
-//{
-//    mangled_ppc("??0hkpSpringAction@@QAA@VhkFinishLoadedObjectFlag@@@Z");
-//};
+static hkUiAttribute const hkpSpringAction_onExtension_hkUi = { true, hkUiAttribute::SHOW, "", "", "", true, false, false };
 
-//public: virtual void hkpAction::getPhantoms(class hkArray<class hkpPhantom *, struct hkContainerHeapAllocator> &)
-//{
-//    mangled_ppc("?getPhantoms@hkpAction@@UAAXAAV?$hkArray@PAVhkpPhantom@@UhkContainerHeapAllocator@@@@@Z");
-//};
+static hkCustomAttributes::Attribute const onExtensionAttributes[] =
+{
+    { "hk.Ui", &hkpSpringAction_onExtension_hkUi, &hkUiAttributeClass },
+};
 
-//public: virtual class hkClass const * hkpBinaryAction::getClassType(void) const
-//{
-//    mangled_ppc("?getClassType@hkpBinaryAction@@UBAPBVhkClass@@XZ");
-//};
+static hkCustomAttributes const onExtension = { onExtensionAttributes, 1 };
 
-//public: hkpBinaryAction::hkpBinaryAction(class hkFinishLoadedObjectFlag)
-//{
-//    mangled_ppc("??0hkpBinaryAction@@QAA@VhkFinishLoadedObjectFlag@@@Z");
-//};
+static hkInternalClassMember const hkpSpringActionClass_Members[] =
+{
+    { "lastForce", 0, 0, 12, 0, 0, 0, offsetof(hkpSpringAction, m_lastForce), 0 },
+    { "positionAinA", 0, 0, 12, 0, 0, 0, offsetof(hkpSpringAction, m_positionAinA), &positionAinA },
+    { "positionBinB", 0, 0, 12, 0, 0, 0, offsetof(hkpSpringAction, m_positionBinB), &positionBinB },
+    { "restLength", 0, 0, 11, 0, 0, 0, offsetof(hkpSpringAction, m_restLength), &restLength },
+    { "strength", 0, 0, 11, 0, 0, 0, offsetof(hkpSpringAction, m_strength), &strength },
+    { "damping", 0, 0, 11, 0, 0, 0, offsetof(hkpSpringAction, m_damping), &damping },
+    { "onCompression", 0, 0, 1, 0, 0, 0, offsetof(hkpSpringAction, m_onCompression), &onCompression },
+    { "onExtension", 0, 0, 1, 0, 0, 0, offsetof(hkpSpringAction, m_onExtension), &onExtension },
+};
 
-//public: hkpAction::hkpAction(class hkFinishLoadedObjectFlag)
-//{
-//    mangled_ppc("??0hkpAction@@QAA@VhkFinishLoadedObjectFlag@@@Z");
-//};
+static hkpSpringActionDefaults const defaults =
+{
+    {
+        -1, -1, -1,
+        offsetof(hkpSpringActionDefaults, restLength),
+        offsetof(hkpSpringActionDefaults, strength),
+        offsetof(hkpSpringActionDefaults, damping),
+        offsetof(hkpSpringActionDefaults, onCompression),
+        offsetof(hkpSpringActionDefaults, onExtension)
+    },
+    1.0f, 1000.0f, 0.1f, true, true
+};
 
-//merged_83F14660
-//{
-//    mangled_ppc("merged_83F14660");
-//};
+hkClass const hkpSpringActionClass(
+    "hkpSpringAction", &hkpBinaryActionClass, sizeof(hkpSpringAction), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpSpringActionClass_Members), 8, &defaults, 0, 0, 0);
 
-//public: static void hkpAction::operator delete(void *)
-//{
-//    mangled_ppc("??3hkpAction@@SAXPAX@Z");
-//};
+hkClass const & hkpSpringAction::staticClass()
+{
+    return hkpSpringActionClass;
+}
 
-//public: virtual hkpAction::~hkpAction(void)
-//{
-//    mangled_ppc("??1hkpAction@@UAA@XZ");
-//};
+void finishLoadedObjecthkpSpringAction(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpSpringAction(flag);
+}
 
-//merged_83F14748
-//{
-//    mangled_ppc("merged_83F14748");
-//};
+void cleanupLoadedObjecthkpSpringAction(void * object)
+{
+    static_cast<hkpSpringAction *>(object)->~hkpSpringAction();
+}
 
-//merged_83F14790
-//{
-//    mangled_ppc("merged_83F14790");
-//};
+void const * getVtablehkpSpringAction()
+{
+    hkFinishLoadedObjectFlag flag;
+    union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpSpringAction)];
+    } storage;
+    new (storage.bytes) hkpSpringAction(flag);
+    return storage.vtable;
+}
 
-//public: virtual hkpSpringAction::~hkpSpringAction(void)
-//{
-//    mangled_ppc("??1hkpSpringAction@@UAA@XZ");
-//};
+hkTypeInfo const hkpSpringActionTypeInfo("hkpSpringAction", finishLoadedObjecthkpSpringAction, cleanupLoadedObjecthkpSpringAction, getVtablehkpSpringAction());
 
+hkRangeRealAttribute::hkRangeRealAttribute(float absmin, float absmax, float softmin, float softmax)
+    : m_absmin(absmin), m_absmax(absmax), m_softmin(softmin), m_softmax(softmax)
+{
+#define HK_FILE "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Common/Base/Reflection/Attributes/hkAttributes.h"
+#line 29
+    HK_ASSERT2(0x2fd9e4a5, m_absmin <= m_absmax, "Make sure that absmin is less or equal than absmax.");
+    HK_ASSERT2(0x2fd9e4a6, m_softmin <= m_softmax, "Make sure that softmin is less or equal than softmax.");
+    HK_ASSERT2(0x2fd9e4a7, m_absmin <= m_softmin && m_softmax <= m_absmax, "Make sure that softmin and softmax are within [absmin,absmax] range.");
+#undef HK_FILE
+}
+
+void * hkpAction::operator new(unsigned int, void * storage)
+{
+    return storage;
+}
+
+hkpSpringAction::hkpSpringAction(hkFinishLoadedObjectFlag flag)
+    : hkpBinaryAction(flag)
+{
+}
+
+void hkpAction::getPhantoms(hkArray<hkpPhantom *> &)
+{
+    // The retail base action leaves the phantom list unchanged.
+}
+
+hkpBinaryAction::hkpBinaryAction(hkFinishLoadedObjectFlag flag)
+    : hkpAction(flag)
+{
+}
+
+hkpAction::hkpAction(hkFinishLoadedObjectFlag flag)
+    : hkReferencedObject(flag), m_name(flag)
+{
+}
+
+void hkpAction::operator delete(void * object)
+{
+    hkpAction * action = static_cast<hkpAction *>(object);
+    hkMemoryRouter::getInstance().heap().blockFree(object, action->m_memSizeAndFlags);
+}
+
+hkpAction::~hkpAction()
+{
+}

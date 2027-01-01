@@ -1,0 +1,33 @@
+{
+  "cluster": "hkpUnaryActionClass",
+  "description": "havok/hkpdynamics/hkpUnaryActionClass.cpp (3 functions, 204 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpUnaryActionClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpdynamics/hkpUnaryAction.h"
+  ],
+  "functions": [
+    {
+      "name": "??0?$hkEnum@W4Link@hkLinkAttribute@@C@@QAA@W4Link@hkLinkAttribute@@@Z",
+      "symbol": "??0?$hkEnum@W4Link@hkLinkAttribute@@C@@QAA@W4Link@hkLinkAttribute@@@Z",
+      "rva": "0x84009188",
+      "size_bytes": 32,
+      "tu_file": "src/havok/hkpdynamics/hkpUnaryActionClass.cpp"
+    },
+    {
+      "name": "??__EhkpUnaryAction_entity_hkLink@@YAXXZ",
+      "symbol": "??__EhkpUnaryAction_entity_hkLink@@YAXXZ",
+      "rva": "0x8501cd90",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpdynamics/hkpUnaryActionClass.cpp"
+    },
+    {
+      "name": "??__EhkpUnaryActionClass@@YAXXZ",
+      "symbol": "??__EhkpUnaryActionClass@@YAXXZ",
+      "rva": "0x8501cdc0",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpdynamics/hkpUnaryActionClass.cpp"
+    }
+  ]
+}

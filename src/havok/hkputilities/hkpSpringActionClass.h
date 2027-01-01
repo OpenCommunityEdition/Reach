@@ -6,7 +6,23 @@
 
 /* ---------- constants */
 
+#include "havok/hkbase/hkAttributesClass.h"
+#include "havok/hkputilities/hkpSpringAction.h"
+
 /* ---------- definitions */
+
+struct hkpSpringActionDefaults
+{
+    int offsets[8];
+    float restLength;
+    float strength;
+    float damping;
+    bool onCompression;
+    bool onExtension;
+};
+
+extern hkClass const hkpSpringActionClass;
+extern hkTypeInfo const hkpSpringActionTypeInfo;
 
 /* ---------- prototypes */
 

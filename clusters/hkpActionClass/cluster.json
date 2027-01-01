@@ -1,0 +1,33 @@
+{
+  "cluster": "hkpActionClass",
+  "description": "havok/hkpdynamics/hkpActionClass.cpp (3 functions, 208 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpActionClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpdynamics/hkpActionClass.h"
+  ],
+  "functions": [
+    {
+      "name": "??0?$hkEnum@W4ModelerType@hkModelerNodeTypeAttribute@@C@@QAA@W4ModelerType@hkModelerNodeTypeAttribute@@@Z",
+      "symbol": "??0?$hkEnum@W4ModelerType@hkModelerNodeTypeAttribute@@C@@QAA@W4ModelerType@hkModelerNodeTypeAttribute@@@Z",
+      "rva": "0x840091a8",
+      "size_bytes": 32,
+      "tu_file": "src/havok/hkpdynamics/hkpActionClass.cpp"
+    },
+    {
+      "name": "??__EhkpAction_hkModelerNodeType@@YAXXZ",
+      "symbol": "??__EhkpAction_hkModelerNodeType@@YAXXZ",
+      "rva": "0x8501dd00",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpdynamics/hkpActionClass.cpp"
+    },
+    {
+      "name": "??__EhkpActionClass@@YAXXZ",
+      "symbol": "??__EhkpActionClass@@YAXXZ",
+      "rva": "0x8501dd30",
+      "size_bytes": 132,
+      "tu_file": "src/havok/hkpdynamics/hkpActionClass.cpp"
+    }
+  ]
+}

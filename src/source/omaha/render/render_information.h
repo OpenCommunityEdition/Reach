@@ -21,7 +21,11 @@ struct s_shader_extern_lighting_info
     s_geometry_sample lightprobe_sample;
     c_dynamic_cubemap_sample cubemap_state;
     long cinematic_sh_light_index;
+    union
+    {
     unsigned char reserved[0x14];
+        unsigned long change_colors[4];
+    };
 };
 
 struct s_shader_extern_info

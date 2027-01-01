@@ -1,0 +1,258 @@
+{
+  "cluster": "scenario_interpolators",
+  "description": "source/omaha/scenario/scenario_interpolators.cpp (35 functions, 6732 bytes of .text)",
+  "tus": [
+    "src/source/omaha/scenario/scenario_interpolators.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/scenario/scenario.h",
+    "src/source/omaha/scenario/scenario_interpolators.h"
+  ],
+  "functions": [
+    {
+      "name": "?__tls_set_g_scenario_interpolator_globals_allocator@@YAXPAX@Z",
+      "symbol": "?__tls_set_g_scenario_interpolator_globals_allocator@@YAXPAX@Z",
+      "rva": "0x82f312e0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/scenario/scenario_interpolators.cpp"
+    },
+    {
+      "name": "?scenario_interpolators_initialize@@YAXXZ",
+      "symbol": "?scenario_interpolators_initialize@@YAXXZ",
+      "rva": "0x82f312f8",
+      "size_bytes": 156,
+      "tu_file": "src/source/omaha/scenario/scenario_interpolators.cpp"
+    },
+    {
+      "name": "?scenario_interpolators_dispose@@YAXXZ",
+      "symbol": "?scenario_interpolators_dispose@@YAXXZ",
+      "rva": "0x82f31398",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/scenario/scenario_interpolators.cpp"
+    },
+    {
+      "name": "?scenario_interpolators_initialize_for_new_map@@YAXXZ",
+      "symbol": "?scenario_interpolators_initialize_for_new_map@@YAXXZ",
+      "rva": "0x82f313a0",
+      "size_bytes": 120,
+      "tu_file": "src/source/omaha/scenario/scenario_interpolators.cpp"
+    },
+    {
+      "name": "?scenario_interpolators_dispose_from_old_map@@YAXXZ",
+      "symbol": "?scenario_interpolators_dispose_from_old_map@@YAXXZ",
+      "rva": "0x82f31418",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/scenario/scenario_interpolators.cpp"
+    },
+    {
+      "name": "?scenario_interpolators_reset_state@@YAXJ@Z",
+      "symbol": "?scenario_interpolators_reset_state@@YAXJ@Z",
+      "rva": "0x82f31420",
+      "size_bytes": 408,
+      "tu_file": "src/source/omaha/scenario/scenario_interpolators.cpp"
+    },
+    {
+      "name": "?hs_interpolator_start@@YAXJ@Z",
+      "symbol": "?hs_interpolator_start@@YAXJ@Z",
+      "rva": "0x82f315b8",
+      "size_bytes": 296,
+      "tu_file": "src/source/omaha/scenario/scenario_interpolators.cpp"
+    },
+    {
+      "name": "?hs_interpolator_stop@@YAXJ@Z",
+      "symbol": "?hs_interpolator_stop@@YAXJ@Z",
+      "rva": "0x82f316e0",
+      "size_bytes": 712,
+      "tu_file": "src/source/omaha/scenario/scenario_interpolators.cpp"
+    },
+    {
+      "name": "?hs_interpolator_stop_all@@YAXXZ",
+      "symbol": "?hs_interpolator_stop_all@@YAXXZ",
+      "rva": "0x82f319a8",
+      "size_bytes": 188,
+      "tu_file": "src/source/omaha/scenario/scenario_interpolators.cpp"
+    },
+    {
+      "name": "?scenario_interpolator_is_active@@YA_NJ@Z",
+      "symbol": "?scenario_interpolator_is_active@@YA_NJ@Z",
+      "rva": "0x82f31a68",
+      "size_bytes": 416,
+      "tu_file": "src/source/omaha/scenario/scenario_interpolators.cpp"
+    },
+    {
+      "name": "?hs_interpolator_dump_all@@YAXXZ",
+      "symbol": "?hs_interpolator_dump_all@@YAXXZ",
+      "rva": "0x82f31c08",
+      "size_bytes": 220,
+      "tu_file": "src/source/omaha/scenario/scenario_interpolators.cpp"
+    },
+    {
+      "name": "?interpolator_print@@YAXJPAUs_scenario_interpolator_state@@PBUs_scenario_interpolator_entry_definition@@@Z",
+      "symbol": "?interpolator_print@@YAXJPAUs_scenario_interpolator_state@@PBUs_scenario_interpolator_entry_definition@@@Z",
+      "rva": "0x82f31ce8",
+      "size_bytes": 624,
+      "tu_file": "src/source/omaha/scenario/scenario_interpolators.cpp"
+    },
+    {
+      "name": "?hs_interpolator_dump@@YAXJ@Z",
+      "symbol": "?hs_interpolator_dump@@YAXJ@Z",
+      "rva": "0x82f31f58",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/scenario/scenario_interpolators.cpp"
+    },
+    {
+      "name": "?scenario_interpolator_update@@YAXXZ",
+      "symbol": "?scenario_interpolator_update@@YAXXZ",
+      "rva": "0x82f31fd0",
+      "size_bytes": 372,
+      "tu_file": "src/source/omaha/scenario/scenario_interpolators.cpp"
+    },
+    {
+      "name": "?scenario_interpolator_evaluate@@YAMJPA_N@Z",
+      "symbol": "?scenario_interpolator_evaluate@@YAMJPA_N@Z",
+      "rva": "0x82f32148",
+      "size_bytes": 1336,
+      "tu_file": "src/source/omaha/scenario/scenario_interpolators.cpp"
+    },
+    {
+      "name": "?scenario_find_interpolator_data@@YAJJPAPAUs_scenario_interpolator_state@@PAPBUs_scenario_interpolator_entry_definition@@@Z",
+      "symbol": "?scenario_find_interpolator_data@@YAJJPAPAUs_scenario_interpolator_state@@PAPBUs_scenario_interpolator_entry_definition@@@Z",
+      "rva": "0x82f32680",
+      "size_bytes": 312,
+      "tu_file": "src/source/omaha/scenario/scenario_interpolators.cpp"
+    },
+    {
+      "name": "?scenario_interpolator_entry_postprocess@@YA_NJPAX_N@Z",
+      "symbol": "?scenario_interpolator_entry_postprocess@@YA_NJPAX_N@Z",
+      "rva": "0x82f327b8",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/scenario/scenario_interpolators.cpp"
+    },
+    {
+      "name": "?scenario_interpolator_entry_format_proc@@YAPADJ_JPAUs_tag_block@@JPADJ@Z",
+      "symbol": "?scenario_interpolator_entry_format_proc@@YAPADJ_JPAUs_tag_block@@JPADJ@Z",
+      "rva": "0x82f32808",
+      "size_bytes": 116,
+      "tu_file": "src/source/omaha/scenario/scenario_interpolators.cpp"
+    },
+    {
+      "name": "?scenario_interpolator_postprocess@@YA_NJ_N@Z",
+      "symbol": "?scenario_interpolator_postprocess@@YA_NJ_N@Z",
+      "rva": "0x82f32880",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/scenario/scenario_interpolators.cpp"
+    },
+    {
+      "name": "??B?$c_enum_no_init@W4e_scenario_interpolator_reset_value_type@@J$0A@$02Us_default_enum_string_resolver@@@@QBA?AW4e_scenario_interpolator_reset_value_type@@XZ",
+      "symbol": "??B?$c_enum_no_init@W4e_scenario_interpolator_reset_value_type@@J$0A@$02Us_default_enum_string_resolver@@@@QBA?AW4e_scenario_interpolator_reset_value_type@@XZ",
+      "rva": "0x82f328c0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/scenario/scenario_interpolators.cpp"
+    },
+    {
+      "name": "??B?$c_enum_no_init@W4e_scenario_interpolator_start_value_type@@J$0A@$01Us_default_enum_string_resolver@@@@QBA?AW4e_scenario_interpolator_start_value_type@@XZ",
+      "symbol": "??B?$c_enum_no_init@W4e_scenario_interpolator_start_value_type@@J$0A@$01Us_default_enum_string_resolver@@@@QBA?AW4e_scenario_interpolator_start_value_type@@XZ",
+      "rva": "0x82f328d0",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/scenario/scenario_interpolators.cpp"
+    },
+    {
+      "name": "??8?$c_enum_no_init@W4e_scenario_interpolator_start_value_type@@J$0A@$01Us_default_enum_string_resolver@@@@QBA_NW4e_scenario_interpolator_start_value_type@@@Z",
+      "symbol": "??8?$c_enum_no_init@W4e_scenario_interpolator_start_value_type@@J$0A@$01Us_default_enum_string_resolver@@@@QBA_NW4e_scenario_interpolator_start_value_type@@@Z",
+      "rva": "0x82f328e0",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/scenario/scenario_interpolators.cpp"
+    },
+    {
+      "name": "??B?$c_enum_no_init@W4e_scenario_interpolator_stop_value_type@@J$0A@$03Us_default_enum_string_resolver@@@@QBA?AW4e_scenario_interpolator_stop_value_type@@XZ",
+      "symbol": "??B?$c_enum_no_init@W4e_scenario_interpolator_stop_value_type@@J$0A@$03Us_default_enum_string_resolver@@@@QBA?AW4e_scenario_interpolator_stop_value_type@@XZ",
+      "rva": "0x82f32908",
+      "size_bytes": 16,
+      "tu_file": "src/source/omaha/scenario/scenario_interpolators.cpp"
+    },
+    {
+      "name": "?reserve_memory@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_scenario_interpolator_globals_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z",
+      "symbol": "?reserve_memory@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_scenario_interpolator_globals_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z",
+      "rva": "0x82f32918",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/scenario/scenario_interpolators.cpp"
+    },
+    {
+      "name": "?valid@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_scenario_interpolator_globals_allocator@@YAXPAX@Z@@QBA_NXZ",
+      "symbol": "?valid@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_scenario_interpolator_globals_allocator@@YAXPAX@Z@@QBA_NXZ",
+      "rva": "0x82f329e8",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/scenario/scenario_interpolators.cpp"
+    },
+    {
+      "name": "??0?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_scenario_interpolator_globals_allocator@@YAXPAX@Z@@QAA@XZ",
+      "symbol": "??0?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_scenario_interpolator_globals_allocator@@YAXPAX@Z@@QAA@XZ",
+      "rva": "0x82f32a70",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/scenario/scenario_interpolators.cpp"
+    },
+    {
+      "name": "?allocate@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_scenario_interpolator_globals_allocator@@YAXPAX@Z@@UAAPAXIPBDJ000@Z",
+      "symbol": "?allocate@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_scenario_interpolator_globals_allocator@@YAXPAX@Z@@UAAPAXIPBDJ000@Z",
+      "rva": "0x82f32ac8",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/scenario/scenario_interpolators.cpp"
+    },
+    {
+      "name": "?deallocate@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_scenario_interpolator_globals_allocator@@YAXPAX@Z@@UAAXPAXPBDJ@Z",
+      "symbol": "?deallocate@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_scenario_interpolator_globals_allocator@@YAXPAX@Z@@UAAXPAXPBDJ@Z",
+      "rva": "0x82f32b18",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/scenario/scenario_interpolators.cpp"
+    },
+    {
+      "name": "?free_memory@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_scenario_interpolator_globals_allocator@@YAXPAX@Z@@QAAXXZ",
+      "symbol": "?free_memory@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_scenario_interpolator_globals_allocator@@YAXPAX@Z@@QAAXXZ",
+      "rva": "0x82f32b50",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/scenario/scenario_interpolators.cpp"
+    },
+    {
+      "name": "??1?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_scenario_interpolator_globals_allocator@@YAXPAX@Z@@QAA@XZ",
+      "symbol": "??1?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_scenario_interpolator_globals_allocator@@YAXPAX@Z@@QAA@XZ",
+      "rva": "0x82f32c38",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/scenario/scenario_interpolators.cpp"
+    },
+    {
+      "name": "??__Eg_scenario_interpolator_globals_allocator@@YAXXZ",
+      "symbol": "??__Eg_scenario_interpolator_globals_allocator@@YAXXZ",
+      "rva": "0x84f5bba0",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/scenario/scenario_interpolators.cpp"
+    },
+    {
+      "name": "??__Escenario_interpolator_data_block_struct_definition_vtable_shim@@YAXXZ",
+      "symbol": "??__Escenario_interpolator_data_block_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f5bbd8",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/scenario/scenario_interpolators.cpp"
+    },
+    {
+      "name": "??__Escenario_interpolator_struct_definition_vtable_shim@@YAXXZ",
+      "symbol": "??__Escenario_interpolator_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84f5bc10",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/scenario/scenario_interpolators.cpp"
+    },
+    {
+      "name": "??__Elegacy_scenario_interpolator_vtable_shim@@YAXXZ",
+      "symbol": "??__Elegacy_scenario_interpolator_vtable_shim@@YAXXZ",
+      "rva": "0x84f5bc48",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/scenario/scenario_interpolators.cpp"
+    },
+    {
+      "name": "??__Fg_scenario_interpolator_globals_allocator@@YAXXZ",
+      "symbol": "??__Fg_scenario_interpolator_globals_allocator@@YAXXZ",
+      "rva": "0x8517f760",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/scenario/scenario_interpolators.cpp"
+    }
+  ]
+}

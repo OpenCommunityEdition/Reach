@@ -100,4 +100,29 @@ extern bool tag_interop_object_exists(s_tag_interop const *interop_object);
 
 /* ---------- public code */
 
+
+inline void * tag_interop_object_get_with_size(s_tag_interop const * interop_object, unsigned long size)
+{
+    (void)size;
+    assert_decomp(interop_object && interop_object->address, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\tag_files\\tag_api_interop.h", 60);
+    assert_decomp(interop_object->definition, "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\tag_files\\tag_api_interop.h", 63);
+    return interop_object->address;
+}
+
+template<typename t_descriptor, typename t_object>
+class c_typed_tag_interop :
+    public s_tag_interop
+{
+public:
+    t_object * get(void)
+    {
+        return static_cast<t_object *>(tag_interop_object_get_with_size(this, sizeof(t_object)));
+    }
+
+    t_descriptor * get_descriptor(void)
+    {
+        return static_cast<t_descriptor *>(tag_interop_descriptor_get_with_size(this, sizeof(t_descriptor)));
+    }
+};
+
 #endif // __TAG_API_INTEROP_H__

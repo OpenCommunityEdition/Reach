@@ -391,7 +391,11 @@ struct scenario
             unsigned char pad_694_prefix[0x69C - 0x694];
             s_tag_block ai_mission_dialogue;
             s_tag_reference objectives_reference;
+            union
+            {
             unsigned char pad_6B8[0x6C8 - 0x6B8];
+                s_tag_reference scenario_interpolators;
+            };
             s_tag_block shared_references;
             union
             {

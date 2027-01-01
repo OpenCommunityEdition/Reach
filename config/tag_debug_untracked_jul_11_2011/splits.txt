@@ -445,7 +445,7 @@ source/omaha/gpu_particle/particle_block.cpp:
 	.text       start:0x84E8A050 end:0x84E8A260 rename:.text$yc
 	.text       start:0x8517D660 end:0x8517D6D8 rename:.text$yd
 	.data       start:0x85202440 end:0x852025C4
-	.data       start:0x8548B250 end:0x8548C7B8 rename:.bss
+	.data       start:0x8548B250 end:0x8548C7B4 rename:.bss
 	.tls        start:0x86DC5034 end:0x86DC5040 rename:.tls$
 
 source/omaha/rasterizer/rasterizer_implicit_geometry.cpp:
@@ -456,7 +456,7 @@ source/omaha/rasterizer/rasterizer_implicit_geometry.cpp:
 	.text       start:0x826CE908 end:0x826D0628
 	.text       start:0x84E8A260 end:0x84E8A2D0 rename:.text$yc
 	.text       start:0x8517D6D8 end:0x8517D700 rename:.text$yd
-	.data       start:0x8548C7B8 end:0x8548C7C4 rename:.bss
+	.data       start:0x8548C7B4 end:0x8548C7C4 rename:.bss
 	.tls        start:0x86DC5040 end:0x86DC5044 rename:.tls$
 
 source/omaha/rasterizer/rasterizer_instance_occlusion.cpp:
@@ -3612,7 +3612,7 @@ source/omaha/motor/giant_scarab_motor_program.cpp:
 	.text       start:0x82CF8E78 end:0x82CFAF80
 	.text       start:0x84F3B7E0 end:0x84F3BA58 rename:.text$yc
 	.data       start:0x8525C8DC end:0x8525CB8C
-	.data       start:0x85958510 end:0x85958560 rename:.bss
+	.data       start:0x85958510 end:0x85958558 rename:.bss
 
 source/omaha/motor/creature_flying_motor_program.cpp:
 	.rdata      start:0x821266C4 end:0x821267C0
@@ -3620,7 +3620,7 @@ source/omaha/motor/creature_flying_motor_program.cpp:
 	.pdata      start:0x82615E98 end:0x82615EA0
 	.text       start:0x82CFAF80 end:0x82CFB6E8
 	.text       start:0x84F3BA58 end:0x84F3BB10 rename:.text$yc
-	.data       start:0x85958560 end:0x859585A8 rename:.bss
+	.data       start:0x85958558 end:0x859585A8 rename:.bss
 
 source/omaha/motor/creature_ground_motor_program.cpp:
 	.rdata      start:0x821267C0 end:0x82126A30
@@ -4656,7 +4656,7 @@ source/omaha/game/game_engine.cpp:
 	.text       start:0x84F5AB48 end:0x84F5BBA0 rename:.text$yc
 	.text       start:0x8517F6C0 end:0x8517F760 rename:.text$yd
 	.data       start:0x852733A8 end:0x852737F8
-	.data       start:0x86005B20 end:0x860064FC rename:.bss
+	.data       start:0x86005B20 end:0x860064D0 rename:.bss
 	.tls        start:0x86DC5214 end:0x86DC5220 rename:.tls$
 
 source/omaha/scenario/scenario_interpolators.cpp:
@@ -4668,7 +4668,7 @@ source/omaha/scenario/scenario_interpolators.cpp:
 	.text       start:0x84F5BBA0 end:0x84F5BC88 rename:.text$yc
 	.text       start:0x8517F760 end:0x8517F788 rename:.text$yd
 	.data       start:0x852737F8 end:0x85273E88
-	.data       start:0x860064FC end:0x86006E28 rename:.bss
+	.data       start:0x860064D0 end:0x86006E28 rename:.bss
 	.tls        start:0x86DC5220 end:0x86DC5224 rename:.tls$
 
 source/omaha/scenario/scenario_definitions.cpp:
@@ -5261,7 +5261,7 @@ source/omaha/models/render_models.cpp:
 	.rdata      start:0x821C5458 end:0x821C5750
 	.pdata      start:0x8255FD08 end:0x8255FD40
 	.text       start:0x830686E0 end:0x8306A5A0
-	.data       start:0x860B96E4 end:0x860B98CC rename:.bss
+	.data       start:0x860B96E4 end:0x860B98C0 rename:.bss
 
 source/omaha/physics/collision_models.cpp:
 	.rdata      start:0x821C5750 end:0x821C59AC
@@ -6292,7 +6292,7 @@ source/omaha/animations/animation_definitions.cpp:
 	.text       start:0x83281828 end:0x832924B8
 	.text       start:0x84F9FAC0 end:0x84FA14A8 rename:.text$yc
 	.data       start:0x852B8A8C end:0x852C149C
-	.data       start:0x863BE0BC end:0x863BE8E8 rename:.bss
+	.data       start:0x863BE0BC end:0x863BE8E0 rename:.bss
 
 source/omaha/animations/mixing_board/channels/auxilary_channel.cpp:
 	.rdata      start:0x82219710 end:0x82219898
@@ -6305,7 +6305,7 @@ source/omaha/animations/mixing_board/channels/aiming_channel.cpp:
 	.text       start:0x83292EC8 end:0x83294190
 	.text       start:0x84FA14A8 end:0x84FA14E8 rename:.text$yc
 	.data       start:0x852C149C end:0x852C15D0
-	.data       start:0x863BE8E8 end:0x863BE914 rename:.bss
+	.data       start:0x863BE8E0 end:0x863BE914 rename:.bss
 
 source/omaha/physics/grounded_friction_definitions.cpp:
 	.rdata      start:0x82219944 end:0x8221A304
@@ -22667,7 +22667,7 @@ source/omaha/objects/collision_damage_definitions.cpp:
 	.pdata      start:0x8262B930 end:0x8262B948
 	.text       start:0x85113FA0 end:0x85114050 rename:.text$yc
 	.data       start:0x8539EC78 end:0x8539EE40
-	.data       start:0x86DC4660 end:0x86DC482C rename:.bss
+	.data       start:0x86DC4660 end:0x86DC47D8 rename:.bss
 
 source/omaha/objects/reference_lists.cpp:
 	.rdata      start:0x825058D8 end:0x82505AFC
@@ -22700,7 +22700,7 @@ source/omaha/saved_games/saved_film_scratch_memory.cpp:
 	.text       start:0x84C32DD0 end:0x84C33638
 	.text       start:0x85115E30 end:0x85116768 rename:.text$yc
 	.text       start:0x85183630 end:0x85183658 rename:.text$yd
-	.data       start:0x86DC482C end:0x86DC49A4 rename:.bss
+	.data       start:0x86DC47D8 end:0x86DC49A4 rename:.bss
 
 source/omaha/memory/data_packet_groups.cpp:
 	.rdata      start:0x825061F8 end:0x825065C8
@@ -23500,7 +23500,7 @@ source/blamlib/instance_geometry_marker.cpp:
 	.text       start:0x83071588 end:0x830716E8
 	.text       start:0x84F6AE70 end:0x84F6AF38 rename:.text$yc
 	.text       start:0x8517FC30 end:0x8517FC58 rename:.text$yd
-	.data       start:0x860B98CC end:0x860D18EC rename:.bss
+	.data       start:0x860B98C0 end:0x860D18EC rename:.bss
 	.tls        start:0x86DC5284 end:0x86DC528C rename:.tls$
 
 source/blamlib/megalogamengine_progress_bar_state.cpp:

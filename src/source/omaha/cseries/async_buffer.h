@@ -137,6 +137,19 @@ public:
     ~c_async_double_buffer(void);
 };
 
+template<long k_priority, long k_category>
+class c_async_single_buffer : public c_async_buffer_set
+{
+public:
+    c_async_single_buffer(void) :
+        c_async_buffer_set(1, k_priority, k_category)
+    {
+    }
+    ~c_async_single_buffer(void)
+    {
+    }
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

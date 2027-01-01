@@ -1,0 +1,181 @@
+{
+  "cluster": "rasterizer_implicit_geometry",
+  "description": "source/omaha/rasterizer/rasterizer_implicit_geometry.cpp (24 functions, 7560 bytes of .text)",
+  "tus": [
+    "src/source/omaha/rasterizer/rasterizer_implicit_geometry.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/rasterizer/rasterizer_implicit_geometry.h",
+    "src/source/omaha/render/render_information.h"
+  ],
+  "functions": [
+    {
+      "name": "?__tls_set_g_rasterizer_implicit_geometry_data_allocator@@YAXPAX@Z",
+      "symbol": "?__tls_set_g_rasterizer_implicit_geometry_data_allocator@@YAXPAX@Z",
+      "rva": "0x826ce908",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_implicit_geometry.cpp"
+    },
+    {
+      "name": "?implicit_geometry_initialize@c_rasterizer_dynamic_geometry@@SAXXZ",
+      "symbol": "?implicit_geometry_initialize@c_rasterizer_dynamic_geometry@@SAXXZ",
+      "rva": "0x826ce920",
+      "size_bytes": 196,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_implicit_geometry.cpp"
+    },
+    {
+      "name": "?implicit_geometry_dispose@c_rasterizer_dynamic_geometry@@SAXXZ",
+      "symbol": "?implicit_geometry_dispose@c_rasterizer_dynamic_geometry@@SAXXZ",
+      "rva": "0x826ce9e8",
+      "size_bytes": 4,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_implicit_geometry.cpp"
+    },
+    {
+      "name": "?implicit_geometry_notify_game_tick_begin@c_rasterizer_dynamic_geometry@@SAXXZ",
+      "symbol": "?implicit_geometry_notify_game_tick_begin@c_rasterizer_dynamic_geometry@@SAXXZ",
+      "rva": "0x826ce9f0",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_implicit_geometry.cpp"
+    },
+    {
+      "name": "?submit_implicit_cylinder_transparent@c_rasterizer_dynamic_geometry@@SAXJPBTargb_color@@PBUreal_matrix4x3@@MMMJ@Z",
+      "symbol": "?submit_implicit_cylinder_transparent@c_rasterizer_dynamic_geometry@@SAXJPBTargb_color@@PBUreal_matrix4x3@@MMMJ@Z",
+      "rva": "0x826cea08",
+      "size_bytes": 268,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_implicit_geometry.cpp"
+    },
+    {
+      "name": "?submit_implicit_object@@YAPAUs_rasterizer_implicit_object@@JPBTargb_color@@PBUreal_matrix4x3@@@Z",
+      "symbol": "?submit_implicit_object@@YAPAUs_rasterizer_implicit_object@@JPBTargb_color@@PBUreal_matrix4x3@@@Z",
+      "rva": "0x826ceb18",
+      "size_bytes": 632,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_implicit_geometry.cpp"
+    },
+    {
+      "name": "?submit_implicit_sphere_transparent@c_rasterizer_dynamic_geometry@@SAXJPBTargb_color@@PBUreal_matrix4x3@@MJ@Z",
+      "symbol": "?submit_implicit_sphere_transparent@c_rasterizer_dynamic_geometry@@SAXJPBTargb_color@@PBUreal_matrix4x3@@MJ@Z",
+      "rva": "0x826ced90",
+      "size_bytes": 228,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_implicit_geometry.cpp"
+    },
+    {
+      "name": "?submit_implicit_box_transparent@c_rasterizer_dynamic_geometry@@SAXJPBTargb_color@@PBUreal_matrix4x3@@MMMMJ@Z",
+      "symbol": "?submit_implicit_box_transparent@c_rasterizer_dynamic_geometry@@SAXJPBTargb_color@@PBUreal_matrix4x3@@MMMMJ@Z",
+      "rva": "0x826cee78",
+      "size_bytes": 284,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_implicit_geometry.cpp"
+    },
+    {
+      "name": "?rasterizer_implicit_object_render_callback@@YAXPBXJFF@Z",
+      "symbol": "?rasterizer_implicit_object_render_callback@@YAXPBXJFF@Z",
+      "rva": "0x826cef98",
+      "size_bytes": 1852,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_implicit_geometry.cpp"
+    },
+    {
+      "name": "?implicit_geometry_submit@c_rasterizer_dynamic_geometry@@SAXJ@Z",
+      "symbol": "?implicit_geometry_submit@c_rasterizer_dynamic_geometry@@SAXJ@Z",
+      "rva": "0x826cf6d8",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_implicit_geometry.cpp"
+    },
+    {
+      "name": "?initialize_circle_strip@@YAXXZ",
+      "symbol": "?initialize_circle_strip@@YAXXZ",
+      "rva": "0x826cf7d8",
+      "size_bytes": 960,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_implicit_geometry.cpp"
+    },
+    {
+      "name": "?initialize_chamfer_strip@@YAXXZ",
+      "symbol": "?initialize_chamfer_strip@@YAXXZ",
+      "rva": "0x826cfb98",
+      "size_bytes": 1116,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_implicit_geometry.cpp"
+    },
+    {
+      "name": "?initialize_box_quad@@YAXXZ",
+      "symbol": "?initialize_box_quad@@YAXXZ",
+      "rva": "0x826cfff8",
+      "size_bytes": 696,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_implicit_geometry.cpp"
+    },
+    {
+      "name": "?reserve_memory@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_rasterizer_implicit_geometry_data_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z",
+      "symbol": "?reserve_memory@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_rasterizer_implicit_geometry_data_allocator@@YAXPAX@Z@@QAAPAXPBD0IJ@Z",
+      "rva": "0x826d02b0",
+      "size_bytes": 208,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_implicit_geometry.cpp"
+    },
+    {
+      "name": "?valid@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_rasterizer_implicit_geometry_data_allocator@@YAXPAX@Z@@QBA_NXZ",
+      "symbol": "?valid@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_rasterizer_implicit_geometry_data_allocator@@YAXPAX@Z@@QBA_NXZ",
+      "rva": "0x826d0380",
+      "size_bytes": 132,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_implicit_geometry.cpp"
+    },
+    {
+      "name": "?set_real_point3d@@YAPATreal_point3d@@PAT1@MMM@Z",
+      "symbol": "?set_real_point3d@@YAPATreal_point3d@@PAT1@MMM@Z",
+      "rva": "0x826d0408",
+      "size_bytes": 60,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_implicit_geometry.cpp"
+    },
+    {
+      "name": "??0?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_rasterizer_implicit_geometry_data_allocator@@YAXPAX@Z@@QAA@XZ",
+      "symbol": "??0?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_rasterizer_implicit_geometry_data_allocator@@YAXPAX@Z@@QAA@XZ",
+      "rva": "0x826d0448",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_implicit_geometry.cpp"
+    },
+    {
+      "name": "?allocate@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_rasterizer_implicit_geometry_data_allocator@@YAXPAX@Z@@UAAPAXIPBDJ000@Z",
+      "symbol": "?allocate@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_rasterizer_implicit_geometry_data_allocator@@YAXPAX@Z@@UAAPAXIPBDJ000@Z",
+      "rva": "0x826d04a0",
+      "size_bytes": 80,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_implicit_geometry.cpp"
+    },
+    {
+      "name": "?deallocate@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_rasterizer_implicit_geometry_data_allocator@@YAXPAX@Z@@UAAXPAXPBDJ@Z",
+      "symbol": "?deallocate@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_rasterizer_implicit_geometry_data_allocator@@YAXPAX@Z@@UAAXPAXPBDJ@Z",
+      "rva": "0x826d04f0",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_implicit_geometry.cpp"
+    },
+    {
+      "name": "?free_memory@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_rasterizer_implicit_geometry_data_allocator@@YAXPAX@Z@@QAAXXZ",
+      "symbol": "?free_memory@?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_rasterizer_implicit_geometry_data_allocator@@YAXPAX@Z@@QAAXXZ",
+      "rva": "0x826d0528",
+      "size_bytes": 232,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_implicit_geometry.cpp"
+    },
+    {
+      "name": "??1?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_rasterizer_implicit_geometry_data_allocator@@YAXPAX@Z@@QAA@XZ",
+      "symbol": "??1?$t_restricted_allocation_manager@$03$0A@$0A@$1?__tls_set_g_rasterizer_implicit_geometry_data_allocator@@YAXPAX@Z@@QAA@XZ",
+      "rva": "0x826d0610",
+      "size_bytes": 24,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_implicit_geometry.cpp"
+    },
+    {
+      "name": "??__Ek_chamfer_distance@@YAXXZ",
+      "symbol": "??__Ek_chamfer_distance@@YAXXZ",
+      "rva": "0x84e8a260",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_implicit_geometry.cpp"
+    },
+    {
+      "name": "??__Eg_rasterizer_implicit_geometry_data_allocator@@YAXXZ",
+      "symbol": "??__Eg_rasterizer_implicit_geometry_data_allocator@@YAXXZ",
+      "rva": "0x84e8a298",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_implicit_geometry.cpp"
+    },
+    {
+      "name": "??__Fg_rasterizer_implicit_geometry_data_allocator@@YAXXZ",
+      "symbol": "??__Fg_rasterizer_implicit_geometry_data_allocator@@YAXXZ",
+      "rva": "0x8517d6d8",
+      "size_bytes": 40,
+      "tu_file": "src/source/omaha/rasterizer/rasterizer_implicit_geometry.cpp"
+    }
+  ]
+}

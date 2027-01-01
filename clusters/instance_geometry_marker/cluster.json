@@ -1,0 +1,76 @@
+{
+  "cluster": "instance_geometry_marker",
+  "description": "source/blamlib/instance_geometry_marker.cpp (9 functions, 580 bytes of .text)",
+  "tus": [
+    "src/source/blamlib/instance_geometry_marker.cpp"
+  ],
+  "headers": [
+    "src/source/blamlib/instance_geometry_marker.h",
+    "src/source/foundation/threadlib/multithreading/datatypes/scratchpad.h"
+  ],
+  "functions": [
+    {
+      "name": "?get_structure_globals@@YAPAVc_structure_globals@@XZ",
+      "symbol": "?get_structure_globals@@YAPAVc_structure_globals@@XZ",
+      "rva": "0x83071588",
+      "size_bytes": 84,
+      "tu_file": "src/source/blamlib/instance_geometry_marker.cpp"
+    },
+    {
+      "name": "?get_scratchpad@?$c_scratchpad@Vc_structure_globals@@$05@@QAAPAVc_structure_globals@@XZ",
+      "symbol": "?get_scratchpad@?$c_scratchpad@Vc_structure_globals@@$05@@QAAPAVc_structure_globals@@XZ",
+      "rva": "0x830715e0",
+      "size_bytes": 152,
+      "tu_file": "src/source/blamlib/instance_geometry_marker.cpp"
+    },
+    {
+      "name": "??0?$c_scratchpad@Vc_structure_globals@@$05@@QAA@XZ",
+      "symbol": "??0?$c_scratchpad@Vc_structure_globals@@$05@@QAA@XZ",
+      "rva": "0x83071678",
+      "size_bytes": 56,
+      "tu_file": "src/source/blamlib/instance_geometry_marker.cpp"
+    },
+    {
+      "name": "??1?$c_scratchpad@Vc_structure_globals@@$05@@QAA@XZ",
+      "symbol": "??1?$c_scratchpad@Vc_structure_globals@@$05@@QAA@XZ",
+      "rva": "0x830716b0",
+      "size_bytes": 52,
+      "tu_file": "src/source/blamlib/instance_geometry_marker.cpp"
+    },
+    {
+      "name": "??__Ek_log_complex_geometry_edge_length_cutoff@@YAXXZ",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_cutoff@@YAXXZ",
+      "rva": "0x84f6ae70",
+      "size_bytes": 48,
+      "tu_file": "src/source/blamlib/instance_geometry_marker.cpp"
+    },
+    {
+      "name": "??__Ek_log_complex_geometry_edge_length_max@@YAXXZ",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_max@@YAXXZ",
+      "rva": "0x84f6aea0",
+      "size_bytes": 48,
+      "tu_file": "src/source/blamlib/instance_geometry_marker.cpp"
+    },
+    {
+      "name": "??__Ek_log_complex_geometry_edge_length_min@@YAXXZ",
+      "symbol": "??__Ek_log_complex_geometry_edge_length_min@@YAXXZ",
+      "rva": "0x84f6aed0",
+      "size_bytes": 48,
+      "tu_file": "src/source/blamlib/instance_geometry_marker.cpp"
+    },
+    {
+      "name": "??__Estructure_globals_pad@@YAXXZ",
+      "symbol": "??__Estructure_globals_pad@@YAXXZ",
+      "rva": "0x84f6af00",
+      "size_bytes": 52,
+      "tu_file": "src/source/blamlib/instance_geometry_marker.cpp"
+    },
+    {
+      "name": "??__Fstructure_globals_pad@@YAXXZ",
+      "symbol": "??__Fstructure_globals_pad@@YAXXZ",
+      "rva": "0x8517fc30",
+      "size_bytes": 40,
+      "tu_file": "src/source/blamlib/instance_geometry_marker.cpp"
+    }
+  ]
+}

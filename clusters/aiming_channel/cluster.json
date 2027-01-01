@@ -1,0 +1,118 @@
+{
+  "cluster": "aiming_channel",
+  "description": "source/omaha/animations/mixing_board/channels/aiming_channel.cpp (15 functions, 4844 bytes of .text)",
+  "tus": [
+    "src/source/omaha/animations/mixing_board/channels/aiming_channel.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/animations/animation_compute_orientations.h",
+    "src/source/omaha/animations/mixing_board/channels/aiming_channel.h"
+  ],
+  "functions": [
+    {
+      "name": "??0c_aiming_channel@@QAA@XZ",
+      "symbol": "??0c_aiming_channel@@QAA@XZ",
+      "rva": "0x83292ec8",
+      "size_bytes": 52,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/aiming_channel.cpp"
+    },
+    {
+      "name": "??1c_aiming_channel@@QAA@XZ",
+      "symbol": "??1c_aiming_channel@@QAA@XZ",
+      "rva": "0x83292f00",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/aiming_channel.cpp"
+    },
+    {
+      "name": "?initialize@c_aiming_channel@@QAAXXZ",
+      "symbol": "?initialize@c_aiming_channel@@QAAXXZ",
+      "rva": "0x83292f30",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/aiming_channel.cpp"
+    },
+    {
+      "name": "?reset@c_aiming_channel@@QAAXXZ",
+      "symbol": "?reset@c_aiming_channel@@QAAXXZ",
+      "rva": "0x83292f60",
+      "size_bytes": 252,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/aiming_channel.cpp"
+    },
+    {
+      "name": "?append_debug_string@c_aiming_channel@@QBAXPBD0PADH@Z",
+      "symbol": "?append_debug_string@c_aiming_channel@@QBAXPBD0PADH@Z",
+      "rva": "0x83293060",
+      "size_bytes": 188,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/aiming_channel.cpp"
+    },
+    {
+      "name": "?apply_node_orientations@c_aiming_channel@@QAAXPBUrender_model_definition@@MPBV?$c_big_flags_typed_no_init@J$0BAA@@@JPAUreal_orientation@@P6AXJPBVc_model_animation_graph@@Vc_animation_id@@PBKM@ZJ@Z",
+      "symbol": "?apply_node_orientations@c_aiming_channel@@QAAXPBUrender_model_definition@@MPBV?$c_big_flags_typed_no_init@J$0BAA@@@JPAUreal_orientation@@P6AXJPBVc_model_animation_graph@@Vc_animation_id@@PBKM@ZJ@Z",
+      "rva": "0x83293120",
+      "size_bytes": 812,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/aiming_channel.cpp"
+    },
+    {
+      "name": "?set_euler_angles@c_aiming_channel@@QAAXABTeuler_angles2d@@@Z",
+      "symbol": "?set_euler_angles@c_aiming_channel@@QAAXABTeuler_angles2d@@@Z",
+      "rva": "0x83293450",
+      "size_bytes": 152,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/aiming_channel.cpp"
+    },
+    {
+      "name": "?set_yaw@c_aiming_channel@@QAAXM@Z",
+      "symbol": "?set_yaw@c_aiming_channel@@QAAXM@Z",
+      "rva": "0x832934e8",
+      "size_bytes": 792,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/aiming_channel.cpp"
+    },
+    {
+      "name": "?set_pitch@c_aiming_channel@@QAAXM@Z",
+      "symbol": "?set_pitch@c_aiming_channel@@QAAXM@Z",
+      "rva": "0x83293800",
+      "size_bytes": 792,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/aiming_channel.cpp"
+    },
+    {
+      "name": "?get_aiming_screen_bounds@c_aiming_channel@@QBAPBUanimation_aiming_screen_bounds@@XZ",
+      "symbol": "?get_aiming_screen_bounds@c_aiming_channel@@QBAPBUanimation_aiming_screen_bounds@@XZ",
+      "rva": "0x83293b18",
+      "size_bytes": 196,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/aiming_channel.cpp"
+    },
+    {
+      "name": "?get_channel_settings@c_aiming_channel@@QBAXPAVc_aiming_channel_settings@@@Z",
+      "symbol": "?get_channel_settings@c_aiming_channel@@QBAXPAVc_aiming_channel_settings@@@Z",
+      "rva": "0x83293be0",
+      "size_bytes": 236,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/aiming_channel.cpp"
+    },
+    {
+      "name": "?setup_channel@c_aiming_channel@@AAA_NPBVc_aiming_channel_settings@@@Z",
+      "symbol": "?setup_channel@c_aiming_channel@@AAA_NPBVc_aiming_channel_settings@@@Z",
+      "rva": "0x83293cd0",
+      "size_bytes": 836,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/aiming_channel.cpp"
+    },
+    {
+      "name": "?update@c_aiming_channel@@QAA_NXZ",
+      "symbol": "?update@c_aiming_channel@@QAA_NXZ",
+      "rva": "0x83294018",
+      "size_bytes": 376,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/aiming_channel.cpp"
+    },
+    {
+      "name": "??__Ek_aiming_interpolation_stop_delta@@YAXXZ",
+      "symbol": "??__Ek_aiming_interpolation_stop_delta@@YAXXZ",
+      "rva": "0x84fa14a8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/aiming_channel.cpp"
+    },
+    {
+      "name": "??__Ek_aiming_interpolation_start_delta@@YAXXZ",
+      "symbol": "??__Ek_aiming_interpolation_start_delta@@YAXXZ",
+      "rva": "0x84fa14c8",
+      "size_bytes": 32,
+      "tu_file": "src/source/omaha/animations/mixing_board/channels/aiming_channel.cpp"
+    }
+  ]
+}

@@ -536,11 +536,6 @@
       "reason": "10/26 (3120/6392B); 26/26 instruction-exact; splits.txt .bss + lbl_853394A4/A8 + dup __real@3ea8f5c3"
     },
     {
-      "tu_file": "src/source/omaha/scenario/scenario_interpolators.cpp",
-      "category": "frozen_oracle_limitation",
-      "reason": "31/35 (5788/6732B); 35/35 instruction-exact; __savefpr_28 + TLS 0xf + splits.txt .bss"
-    },
-    {
       "tu_file": "src/source/omaha/physics/character_physics_mode_dead.cpp",
       "category": "compiler_version_codegen_mismatch",
       "reason": "20/21 (5184/6408B); SET_FLAG offset!=0 temp-spill in move @ 0x83243BA8"
@@ -604,11 +599,6 @@
       "tu_file": "src/source/omaha/physics/collision_model_definitions.cpp",
       "category": "compiler_version_codegen_mismatch",
       "reason": "17/24 (5264/6880B); POD/non-POD init + SET_FLAG temp-spill + splits.txt .bss"
-    },
-    {
-      "tu_file": "src/source/omaha/rasterizer/rasterizer_implicit_geometry.cpp",
-      "category": "frozen_oracle_limitation",
-      "reason": "21/24 (5444/7560B); 24/24 instruction-exact; 4B splits.txt gap + TLS reloc 0xf"
     },
     {
       "tu_file": "src/source/omaha/cutscene/recorded_animations.cpp",
@@ -736,11 +726,6 @@
       "reason": "11 funcs use g_event_thread_globals at .tls:0x86DC5310, absent from symbols.txt (e.g. 0x837121C8); codegen otherwise exact in a 3-function probe"
     },
     {
-      "tu_file": "src/source/omaha/saved_games/saved_film_scratch_memory.cpp",
-      "category": "split_boundary",
-      "reason": "16/28 official; 28/28 (4,484B) with proposed .bss start 0x86DC482C -> 0x86DC47D8 (collision_damage_definitions.cpp end)"
-    },
-    {
       "tu_file": "src/source/omaha/bitmaps/bitmap_group_tag_definition.cpp",
       "category": "set_flag_temp_spill",
       "reason": "build_bitmap_group_interop_resources @ 0x833b6df8, 6 sites; TU not attempted"
@@ -769,11 +754,6 @@
       "tu_file": "src/source/omaha/saved_games/storage_device_manager.cpp",
       "category": "split_boundary",
       "reason": "11 header initializers; proposed .data 0x86360928-0x86360ae8 -> 0x863608d0-0x86360a80, game_allegiance end 0x863608d0, storage_device.cpp gets 0x86360a80-0x86360ae8. 45 funcs not attempted"
-    },
-    {
-      "tu_file": "src/source/omaha/animations/mixing_board/channels/aiming_channel.cpp",
-      "category": "split_boundary",
-      "reason": "14/15 (4,032B); apply_node_orientations @ 0x83293120 has an empty diff, only its static fails; proposed .bss start 0x863BE8E8 -> 0x863BE8E0 (animation_definitions.cpp end)"
     },
     {
       "tu_file": "src/source/omaha/sound/sound_manager_channel_debugger.cpp",
@@ -1779,15 +1759,6 @@
       "blocked_function": "?biped_perch_update@@YA_NJ@Z",
       "rva": "0x82D05A10",
       "reason": "Frozen oracle rejects local BSS REFHI/REFLO targets preceding the splits.txt uninitialized .data span [0x85958920, 0x85958998). The biped_perch_update static guard at 0x859588FC fails at +0x14 and +0x28. Motion, weapon, latch and facing-dot initializers also fail at 0x85958900, 0x85958908, 0x85958910 and 0x85958918."
-    },
-    {
-      "tu_file": "src/source/omaha/motor/creature_flying_motor_program.cpp",
-      "category": "frozen_oracle_limitation",
-      "matched_without_blocker": "6/9 BYTE_MATCH (608/2072B) in a fresh XDK 9328 /Od /Z7 build of the supplied scratch probe.",
-      "blocked_function": "?creature_flying_update@@YA_NJ@Z",
-      "rva": "0x82CFB038",
-      "size_bytes": 1104,
-      "reason": "At +0x20 the profile initialization guard at 0x8595855C and the profile index at 0x85958558 precede this TU's sole .data split [0x85958560,0x859585D8). At +0xC the oracle also rejects REL24 __savefpr_26 targeting 0x839BD100. The other mismatches are __real@00000000 in activate and a local .text relocation in the dynamic initializer."
     },
     {
       "tu_file": "src/source/omaha/motor/giant_scarab_motor_program.cpp",
@@ -2911,13 +2882,6 @@
       "reason": "Five REFHI/REFLO pairs fail verification because the render_object_mesh_parts profiler guard at 0x8552707C and definition ID at 0x85527078 both precede the render_decals.cpp .data range [0x85527080, 0x855270F4). The retail function writes them at +0x120 and +0x144, respectively."
     },
     {
-      "tu_file": "src/source/blamlib/instance_geometry_marker.cpp",
-      "category": "split_boundary",
-      "blocked_function": "??__Ek_log_complex_geometry_edge_length_cutoff@@YAXXZ",
-      "rva": "0x84F6AE70",
-      "reason": "The cutoff, max and min initializers fail REFHI/REFLO verification at +0x18 and +0x1C. Their retail stores target 0x860B98C0, 0x860B98C4 and 0x860B98C8, respectively, all below the translation unit's .data start at 0x860B98CC."
-    },
-    {
       "tu_file": "src/source/omaha/objects/widgets/cellular_automata2d.cpp",
       "category": "split_boundary",
       "blocked_function": "?cellular_automata2d_update@@YAXM@Z",
@@ -3168,13 +3132,6 @@
       "blocked_function": "?set_forced_constant@c_editable_property_base@@QAAXM@Z",
       "rva": "0x82EE1948",
       "reason": "The frozen reference resolver cannot establish the exact leaf extent of set_forced_constant at 0x82EE1948."
-    },
-    {
-      "tu_file": "src/source/omaha/rasterizer/rasterizer_shader_definitions.cpp",
-      "category": "frozen_oracle_limitation",
-      "blocked_function": "??0exception@stdext@@QAA@PBDH@Z",
-      "rva": "0x82701750",
-      "reason": "Both constructor bodies are 48 bytes. The frozen oracle rejects the vtable REFHI/REFLO at +0x0C. Slot 0 at 0x82019248 points to 0x827017C0. The retail map assigns both the COFF weak reference ??_Eexception@stdext@@UAAPAXI@Z and its default ??_Gexception@stdext@@UAAPAXI@Z to that address. The frozen symbol table lists only merged_827017C0 there."
     },
     {
       "tu_file": "src/source/omaha/ai/actor_stimulus.cpp",

@@ -175,6 +175,8 @@ inline c_tag_index::c_tag_index(long index) :
 {
 }
 
+extern void tag_data_free(s_tag_data * data);
+extern long tag_block_insert_element(s_tag_block * block, long index);
 inline c_tag_index::operator long(void) const
 {
     return m_index;

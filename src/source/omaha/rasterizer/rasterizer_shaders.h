@@ -105,6 +105,8 @@ public:
     static e_gpr_allocation get_gprs_allocation(s_gpr_allocation * allocation);
     static e_gpr_allocation set_gprs_allocation(e_gpr_allocation allocation);
     static bool set_pixel_shader(c_rasterizer_pixel_shader const * pixel_shader, e_entry_point entry_point);
+    static void update_max_vs_gprs(unsigned long gprs);
+    static void update_max_ps_gprs(unsigned long gprs);
     static void set_pixel_shader_constant(long start_register, long vector4f_count, vector4d const * constant_data)
     {
         c_rasterizer::get_device()->SetPixelShaderConstantF(start_register, reinterpret_cast<float const *>(constant_data), vector4f_count);

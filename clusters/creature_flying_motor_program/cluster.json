@@ -1,0 +1,75 @@
+{
+  "cluster": "creature_flying_motor_program",
+  "description": "source/omaha/motor/creature_flying_motor_program.cpp (9 functions, 2072 bytes of .text)",
+  "tus": [
+    "src/source/omaha/motor/creature_flying_motor_program.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/motor/creature_flying_motor_program.h"
+  ],
+  "functions": [
+    {
+      "name": "?creature_flying_activate@@YA_NJ@Z",
+      "symbol": "?creature_flying_activate@@YA_NJ@Z",
+      "rva": "0x82cfaf80",
+      "size_bytes": 176,
+      "tu_file": "src/source/omaha/motor/creature_flying_motor_program.cpp"
+    },
+    {
+      "name": "?creature_flying_delete_program@@YAXJ@Z",
+      "symbol": "?creature_flying_delete_program@@YAXJ@Z",
+      "rva": "0x82cfb030",
+      "size_bytes": 8,
+      "tu_file": "src/source/omaha/motor/creature_flying_motor_program.cpp"
+    },
+    {
+      "name": "?creature_flying_update@@YA_NJ@Z",
+      "symbol": "?creature_flying_update@@YA_NJ@Z",
+      "rva": "0x82cfb038",
+      "size_bytes": 1104,
+      "tu_file": "src/source/omaha/motor/creature_flying_motor_program.cpp"
+    },
+    {
+      "name": "?creature_update_animation_desires@@YA_NJPAUs_animation_control_data@@@Z",
+      "symbol": "?creature_update_animation_desires@@YA_NJPAUs_animation_control_data@@@Z",
+      "rva": "0x82cfb488",
+      "size_bytes": 392,
+      "tu_file": "src/source/omaha/motor/creature_flying_motor_program.cpp"
+    },
+    {
+      "name": "?set_state_desired@s_animation_control_data@@QAAXJW4e_physics_animation_state@@@Z",
+      "symbol": "?set_state_desired@s_animation_control_data@@QAAXJW4e_physics_animation_state@@@Z",
+      "rva": "0x82cfb610",
+      "size_bytes": 84,
+      "tu_file": "src/source/omaha/motor/creature_flying_motor_program.cpp"
+    },
+    {
+      "name": "?set_physics_state_desired@s_animation_control_data@@QAAXW4e_physics_animation_state@@@Z",
+      "symbol": "?set_physics_state_desired@s_animation_control_data@@QAAXW4e_physics_animation_state@@@Z",
+      "rva": "0x82cfb668",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/motor/creature_flying_motor_program.cpp"
+    },
+    {
+      "name": "?creature_flying_move@@YA?AW4e_motor_program@@J@Z",
+      "symbol": "?creature_flying_move@@YA?AW4e_motor_program@@J@Z",
+      "rva": "0x82cfb6a8",
+      "size_bytes": 48,
+      "tu_file": "src/source/omaha/motor/creature_flying_motor_program.cpp"
+    },
+    {
+      "name": "?creature_flying_in_airborne_state@@YA_NJ@Z",
+      "symbol": "?creature_flying_in_airborne_state@@YA_NJ@Z",
+      "rva": "0x82cfb6d8",
+      "size_bytes": 12,
+      "tu_file": "src/source/omaha/motor/creature_flying_motor_program.cpp"
+    },
+    {
+      "name": "??__Ecreature_flying_program_definition@@YAXXZ",
+      "symbol": "??__Ecreature_flying_program_definition@@YAXXZ",
+      "rva": "0x84f3ba58",
+      "size_bytes": 184,
+      "tu_file": "src/source/omaha/motor/creature_flying_motor_program.cpp"
+    }
+  ]
+}

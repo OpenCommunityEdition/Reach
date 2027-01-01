@@ -1,0 +1,43 @@
+{
+  "cluster": "hkRadixSort",
+  "description": "havok/hkbase/hkRadixSort.cpp (4 functions, 5940 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkRadixSort.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkMath.h",
+    "src/havok/hkbase/hkOStream.h",
+    "src/havok/hkbase/hkRadixSort.h",
+    "src/havok/hkbase/hkString.h"
+  ],
+  "functions": [
+    {
+      "name": "?sort16@hkRadixSort@@SAXPAUSortData16@1@H0@Z",
+      "symbol": "?sort16@hkRadixSort@@SAXPAUSortData16@1@H0@Z",
+      "rva": "0x84c8aad8",
+      "size_bytes": 2144,
+      "tu_file": "src/havok/hkbase/hkRadixSort.cpp"
+    },
+    {
+      "name": "?sort32@hkRadixSort@@SAXPAUSortData32@1@H0@Z",
+      "symbol": "?sort32@hkRadixSort@@SAXPAUSortData32@1@H0@Z",
+      "rva": "0x84c8b338",
+      "size_bytes": 3748,
+      "tu_file": "src/havok/hkbase/hkRadixSort.cpp"
+    },
+    {
+      "name": "??$hkAddByteOffsetConst@USortData16@hkRadixSort@@@@YAPBUSortData16@hkRadixSort@@PBU01@J@Z",
+      "symbol": "??$hkAddByteOffsetConst@USortData16@hkRadixSort@@@@YAPBUSortData16@hkRadixSort@@PBU01@J@Z",
+      "rva": "0x84c8c1e0",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkbase/hkRadixSort.cpp"
+    },
+    {
+      "name": "??$hkAddByteOffsetConst@USortData32@hkRadixSort@@@@YAPBUSortData32@hkRadixSort@@PBU01@J@Z",
+      "symbol": "??$hkAddByteOffsetConst@USortData32@hkRadixSort@@@@YAPBUSortData32@hkRadixSort@@PBU01@J@Z",
+      "rva": "0x84c8c1f8",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkbase/hkRadixSort.cpp"
+    }
+  ]
+}

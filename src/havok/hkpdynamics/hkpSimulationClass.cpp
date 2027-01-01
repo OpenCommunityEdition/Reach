@@ -1,97 +1,83 @@
-/* ---------- headers */
+#include "havok/hkpdynamics/hkpSimulationClass.h"
+#include <stddef.h>
 
-#include "havok\hkpdynamics\hkpSimulationClass.h"
+static hkInternalClassEnumItem const FindContactsItems[] =
+{
+    { hkpSimulation::FIND_CONTACTS_DEFAULT, "FIND_CONTACTS_DEFAULT" },
+    { hkpSimulation::FIND_CONTACTS_EXTRA, "FIND_CONTACTS_EXTRA" }
+};
 
-/* ---------- constants */
+static hkInternalClassEnumItem const ResetCollisionInformationItems[] =
+{
+    { hkpSimulation::RESET_TOI, "RESET_TOI" },
+    { hkpSimulation::RESET_TIM, "RESET_TIM" },
+    { hkpSimulation::RESET_AABB, "RESET_AABB" },
+    { hkpSimulation::RESET_ALL, "RESET_ALL" }
+};
 
-/* ---------- definitions */
+static hkInternalClassEnumItem const LastProcessingStepItems[] =
+{
+    { hkpSimulation::INTEGRATE, "INTEGRATE" },
+    { hkpSimulation::COLLIDE, "COLLIDE" }
+};
 
-/* ---------- prototypes */
+static hkInternalClassEnum const hkpSimulationEnums[] =
+{
+    { "FindContacts", FindContactsItems, 2, 0, 0 },
+    { "ResetCollisionInformation", ResetCollisionInformationItems, 4, 0, 0 },
+    { "LastProcessingStep", LastProcessingStepItems, 2, 0, 0 }
+};
 
-/* ---------- globals */
+hkClassEnum const * hkpSimulationFindContactsEnum = reinterpret_cast<hkClassEnum const *>(&hkpSimulationEnums[0]);
+hkClassEnum const * hkpSimulationResetCollisionInformationEnum = reinterpret_cast<hkClassEnum const *>(&hkpSimulationEnums[1]);
+hkClassEnum const * hkpSimulationLastProcessingStepEnum = reinterpret_cast<hkClassEnum const *>(&hkpSimulationEnums[2]);
 
-/* ---------- public code */
+hkInternalClassMember const hkpSimulation::Members[] =
+{
+    { "determinismCheckFrameCounter", 0, 0, 8, 0, 0, 0, offsetof(hkpSimulation, m_determinismCheckFrameCounter), 0 },
+    { "world", &hkpWorldClass, 0, 20, 25, 0, 0, offsetof(hkpSimulation, m_world), 0 },
+    { "lastProcessingStep", 0, hkpSimulationLastProcessingStepEnum, 24, 4, 0, 0, offsetof(hkpSimulation, m_lastProcessingStep), 0 },
+    { "currentTime", 0, 0, 11, 0, 0, 0, offsetof(hkpSimulation, m_currentTime), 0 },
+    { "currentPsiTime", 0, 0, 11, 0, 0, 0, offsetof(hkpSimulation, m_currentPsiTime), 0 },
+    { "physicsDeltaTime", 0, 0, 11, 0, 0, 0, offsetof(hkpSimulation, m_physicsDeltaTime), 0 },
+    { "simulateUntilTime", 0, 0, 11, 0, 0, 0, offsetof(hkpSimulation, m_simulateUntilTime), 0 },
+    { "frameMarkerPsiSnap", 0, 0, 11, 0, 0, 0, offsetof(hkpSimulation, m_frameMarkerPsiSnap), 0 },
+    { "previousStepResult", 0, 0, 8, 0, 0, 0, offsetof(hkpSimulation, m_previousStepResult), 0 },
+};
 
-/* ---------- private code */
+hkClass const hkpSimulationClass(
+    "hkpSimulation", &hkReferencedObjectClass, sizeof(hkpSimulation), 0, 0,
+    reinterpret_cast<hkClassEnum const *>(hkpSimulationEnums), 3,
+    reinterpret_cast<hkClassMember const *>(hkpSimulation::Members), 9,
+    0, 0, 1, 0);
 
-/* ---------- reverse engineering */
+hkClass const & hkpSimulation::staticClass()
+{
+    return hkpSimulationClass;
+}
 
-// const hkpSimulation::`RTTI Complete Object Locator'; // "??_R4hkpSimulation@@6B@"
-// hkpSimulation::`RTTI Class Hierarchy Descriptor'; // "??_R3hkpSimulation@@8"
-// hkpSimulation::`RTTI Base Class Array'; // "??_R2hkpSimulation@@8"
-// hkpSimulation::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkpSimulation@@8"
-// class hkClassEnum const *const hkpSimulationFindContactsEnum; // "?hkpSimulationFindContactsEnum@@3PBVhkClassEnum@@B"
-// class hkClassEnum const *const hkpSimulationResetCollisionInformationEnum; // "?hkpSimulationResetCollisionInformationEnum@@3PBVhkClassEnum@@B"
-// class hkClassEnum const *const hkpSimulationLastProcessingStepEnum; // "?hkpSimulationLastProcessingStepEnum@@3PBVhkClassEnum@@B"
-// public: static struct hkInternalClassMember const *const const hkpSimulation::Members; // "?Members@hkpSimulation@@2QBUhkInternalClassMember@@B"
-// class hkpSimulation::`RTTI Type Descriptor'; // "??_R0?AVhkpSimulation@@@8"
-// class hkClass const hkpSimulationClass; // "?hkpSimulationClass@@3VhkClass@@B"
-// class hkTypeInfo const hkpSimulationTypeInfo; // "?hkpSimulationTypeInfo@@3VhkTypeInfo@@B"
+void finishLoadedObjecthkpSimulation(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpSimulation(flag);
+}
 
-// public: static class hkClass const & hkpSimulation::staticClass(void);
-// void finishLoadedObjecthkpSimulation(void *, int);
-// void cleanupLoadedObjecthkpSimulation(void *);
-// void const * getVtablehkpSimulation(void);
-// public: hkpSimulation::hkpSimulation(class hkFinishLoadedObjectFlag);
-// public: virtual void hkpSimulation::assertThereIsNoCollisionInformationForEntities(class hkpEntity **, int, class hkpWorld *);
-// public: virtual void hkpSimulation::removeCollisionInformationForAgent(struct hkpAgentNnEntry *);
-// public: virtual void hkpSimulation::assertThereIsNoCollisionInformationForAgent(struct hkpAgentNnEntry *);
-// public: virtual void hkpSimulation::warpTime(float);
-// merged_84011000;
-// public: hkEnum<enum hkpSimulation::LastProcessingStep, unsigned char>::hkEnum<enum hkpSimulation::LastProcessingStep, unsigned char>(void);
+void cleanupLoadedObjecthkpSimulation(void * object)
+{
+    static_cast<hkpSimulation *>(object)->~hkpSimulation();
+}
 
-//public: static class hkClass const & hkpSimulation::staticClass(void)
-//{
-//    mangled_ppc("?staticClass@hkpSimulation@@SAABVhkClass@@XZ");
-//};
+void const * getVtablehkpSimulation()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpSimulation)];
+    } storage;
+    new (storage.bytes) hkpSimulation(flag);
+    return storage.vtable;
+}
 
-//void finishLoadedObjecthkpSimulation(void *, int)
-//{
-//    mangled_ppc("?finishLoadedObjecthkpSimulation@@YAXPAXH@Z");
-//};
-
-//void cleanupLoadedObjecthkpSimulation(void *)
-//{
-//    mangled_ppc("?cleanupLoadedObjecthkpSimulation@@YAXPAX@Z");
-//};
-
-//void const * getVtablehkpSimulation(void)
-//{
-//    mangled_ppc("?getVtablehkpSimulation@@YAPBXXZ");
-//};
-
-//public: hkpSimulation::hkpSimulation(class hkFinishLoadedObjectFlag)
-//{
-//    mangled_ppc("??0hkpSimulation@@QAA@VhkFinishLoadedObjectFlag@@@Z");
-//};
-
-//public: virtual void hkpSimulation::assertThereIsNoCollisionInformationForEntities(class hkpEntity **, int, class hkpWorld *)
-//{
-//    mangled_ppc("?assertThereIsNoCollisionInformationForEntities@hkpSimulation@@UAAXPAPAVhkpEntity@@HPAVhkpWorld@@@Z");
-//};
-
-//public: virtual void hkpSimulation::removeCollisionInformationForAgent(struct hkpAgentNnEntry *)
-//{
-//    mangled_ppc("?removeCollisionInformationForAgent@hkpSimulation@@UAAXPAUhkpAgentNnEntry@@@Z");
-//};
-
-//public: virtual void hkpSimulation::assertThereIsNoCollisionInformationForAgent(struct hkpAgentNnEntry *)
-//{
-//    mangled_ppc("?assertThereIsNoCollisionInformationForAgent@hkpSimulation@@UAAXPAUhkpAgentNnEntry@@@Z");
-//};
-
-//public: virtual void hkpSimulation::warpTime(float)
-//{
-//    mangled_ppc("?warpTime@hkpSimulation@@UAAXM@Z");
-//};
-
-//merged_84011000
-//{
-//    mangled_ppc("merged_84011000");
-//};
-
-//public: hkEnum<enum hkpSimulation::LastProcessingStep, unsigned char>::hkEnum<enum hkpSimulation::LastProcessingStep, unsigned char>(void)
-//{
-//    mangled_ppc("??0?$hkEnum@W4LastProcessingStep@hkpSimulation@@E@@QAA@XZ");
-//};
-
+hkTypeInfo const hkpSimulationTypeInfo("hkpSimulation", finishLoadedObjecthkpSimulation, cleanupLoadedObjecthkpSimulation, getVtablehkpSimulation());

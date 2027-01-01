@@ -1,52 +1,55 @@
-/* ---------- headers */
+#include "havok/hkpcollide/hkpTriangleShapeClass.h"
+#include <stddef.h>
 
-#include "havok\hkpcollide\hkpTriangleShapeClass.h"
+hkInternalClassMember const hkpTriangleShape::Members[] =
+{
+    { "weldingInfo", 0, 0, 6, 0, 0, 0, offsetof(hkpTriangleShape, m_weldingInfo), 0 },
+    { "weldingType", 0, hkpWeldingUtilityWeldingTypeEnum, 24, 4, 0, 0, offsetof(hkpTriangleShape, m_weldingType), 0 },
+    { "isExtruded", 0, 0, 4, 0, 0, 0, offsetof(hkpTriangleShape, m_isExtruded), 0 },
+    { "vertexA", 0, 0, 12, 0, 0, 0, offsetof(hkpTriangleShape, m_vertexA), 0 },
+    { "vertexB", 0, 0, 12, 0, 0, 0, offsetof(hkpTriangleShape, m_vertexB), 0 },
+    { "vertexC", 0, 0, 12, 0, 0, 0, offsetof(hkpTriangleShape, m_vertexC), 0 },
+    { "extrusion", 0, 0, 12, 0, 0, 0, offsetof(hkpTriangleShape, m_extrusion), 0 }
+};
 
-/* ---------- constants */
+static hkpTriangleShapeDefaultValues const hkpTriangleShapeDefaults =
+{
+    { -1, offsetof(hkpTriangleShapeDefaultValues, weldingType), -1, -1, -1, -1, -1 },
+    6
+};
 
-/* ---------- definitions */
+hkClass const hkpTriangleShapeClass(
+    "hkpTriangleShape", &hkpConvexShapeClass, sizeof(hkpTriangleShape), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpTriangleShape::Members), 7,
+    &hkpTriangleShapeDefaults, 0, 0, 0);
 
-/* ---------- prototypes */
+hkClass const & hkpTriangleShape::staticClass()
+{
+    return hkpTriangleShapeClass;
+}
 
-/* ---------- globals */
+void finishLoadedObjecthkpTriangleShape(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpTriangleShape(flag);
+}
 
-/* ---------- public code */
+void cleanupLoadedObjecthkpTriangleShape(void * object)
+{
+    static_cast<hkpTriangleShape *>(object)->~hkpTriangleShape();
+}
 
-/* ---------- private code */
+void const * getVtablehkpTriangleShape()
+{
+    hkFinishLoadedObjectFlag flag;
+    union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpTriangleShape)];
+    } storage;
+    new (storage.bytes) hkpTriangleShape(flag);
+    return storage.vtable;
+}
 
-/* ---------- reverse engineering */
-
-// const hkpTriangleShape::`RTTI Complete Object Locator'; // "??_R4hkpTriangleShape@@6B@"
-// hkpTriangleShape::`RTTI Class Hierarchy Descriptor'; // "??_R3hkpTriangleShape@@8"
-// hkpTriangleShape::`RTTI Base Class Array'; // "??_R2hkpTriangleShape@@8"
-// hkpTriangleShape::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkpTriangleShape@@8"
-// class hkpTriangleShape::`RTTI Type Descriptor'; // "??_R0?AVhkpTriangleShape@@@8"
-// public: static struct hkInternalClassMember const *const const hkpTriangleShape::Members; // "?Members@hkpTriangleShape@@2QBUhkInternalClassMember@@B"
-// class hkClass const hkpTriangleShapeClass; // "?hkpTriangleShapeClass@@3VhkClass@@B"
-// class hkTypeInfo const hkpTriangleShapeTypeInfo; // "?hkpTriangleShapeTypeInfo@@3VhkTypeInfo@@B"
-
-// public: static class hkClass const & hkpTriangleShape::staticClass(void);
-// void finishLoadedObjecthkpTriangleShape(void *, int);
-// void cleanupLoadedObjecthkpTriangleShape(void *);
-// void const * getVtablehkpTriangleShape(void);
-
-//public: static class hkClass const & hkpTriangleShape::staticClass(void)
-//{
-//    mangled_ppc("?staticClass@hkpTriangleShape@@SAABVhkClass@@XZ");
-//};
-
-//void finishLoadedObjecthkpTriangleShape(void *, int)
-//{
-//    mangled_ppc("?finishLoadedObjecthkpTriangleShape@@YAXPAXH@Z");
-//};
-
-//void cleanupLoadedObjecthkpTriangleShape(void *)
-//{
-//    mangled_ppc("?cleanupLoadedObjecthkpTriangleShape@@YAXPAX@Z");
-//};
-
-//void const * getVtablehkpTriangleShape(void)
-//{
-//    mangled_ppc("?getVtablehkpTriangleShape@@YAPBXXZ");
-//};
-
+hkTypeInfo const hkpTriangleShapeTypeInfo("hkpTriangleShape", finishLoadedObjecthkpTriangleShape, cleanupLoadedObjecthkpTriangleShape, getVtablehkpTriangleShape());

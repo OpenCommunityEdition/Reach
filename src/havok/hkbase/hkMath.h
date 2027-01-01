@@ -10,6 +10,10 @@
 
 namespace hkMath
 {
+    int hkFloatToInt(float x);
+    float floor(float x);
+    void prefetch128(void const * address);
+
     template<typename T>
     inline T max2(T a, T b)
     {

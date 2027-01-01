@@ -28,6 +28,10 @@ struct hkContainerTempAllocator
 
 struct hkArrayUtil
 {
+    static void _reserve(hkMemoryAllocator & alloc, void * array, int numElem, int sizeElem);
+    static void _reserveMore(hkMemoryAllocator & alloc, void * array, int sizeElem);
+    static void _reduce(hkMemoryAllocator & alloc, void * array, int sizeElem, char * inplaceMem, int requestedCapacity);
+
     template<typename T>
     static inline void destruct(T * p, int numElem, hkTraitBool<true>)
     {

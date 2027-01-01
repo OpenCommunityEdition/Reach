@@ -4,9 +4,19 @@
 
 /* ---------- headers */
 
+#include "havok/hkbase/hkReferencedObject.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
+
+enum hkpShapeType;
+class hkpShape : public hkReferencedObject
+{
+public:
+    unsigned long m_userData;
+    hkpShapeType m_type;
+};
 
 /* ---------- prototypes */
 

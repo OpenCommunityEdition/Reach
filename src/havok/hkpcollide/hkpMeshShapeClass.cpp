@@ -1,69 +1,121 @@
-/* ---------- headers */
+#include "havok/hkpcollide/hkpMeshShapeClass.h"
+#include <stddef.h>
 
-#include "havok\hkpcollide\hkpMeshShapeClass.h"
+static hkInternalClassEnumItem const MeshShapeIndexStridingTypeItems[] =
+{
+    { hkpMeshShape::INDICES_INVALID, "INDICES_INVALID" },
+    { hkpMeshShape::INDICES_INT16, "INDICES_INT16" },
+    { hkpMeshShape::INDICES_INT32, "INDICES_INT32" },
+    { hkpMeshShape::INDICES_MAX_ID, "INDICES_MAX_ID" },
+};
 
-/* ---------- constants */
+static hkInternalClassEnumItem const MeshShapeMaterialIndexStridingTypeItems[] =
+{
+    { hkpMeshShape::MATERIAL_INDICES_INVALID, "MATERIAL_INDICES_INVALID" },
+    { hkpMeshShape::MATERIAL_INDICES_INT8, "MATERIAL_INDICES_INT8" },
+    { hkpMeshShape::MATERIAL_INDICES_INT16, "MATERIAL_INDICES_INT16" },
+    { hkpMeshShape::MATERIAL_INDICES_MAX_ID, "MATERIAL_INDICES_MAX_ID" },
+};
 
-/* ---------- definitions */
+static hkInternalClassEnum const hkpMeshShapeEnums[] =
+{
+    { "MeshShapeIndexStridingType", MeshShapeIndexStridingTypeItems, 4, 0, 0 },
+    { "MeshShapeMaterialIndexStridingType", MeshShapeMaterialIndexStridingTypeItems, 4, 0, 0 }
+};
 
-/* ---------- prototypes */
+hkClassEnum const * hkpMeshShapeMeshShapeIndexStridingTypeEnum = reinterpret_cast<hkClassEnum const *>(&hkpMeshShapeEnums[0]);
+hkClassEnum const * hkpMeshShapeMeshShapeMaterialIndexStridingTypeEnum = reinterpret_cast<hkClassEnum const *>(&hkpMeshShapeEnums[1]);
 
-/* ---------- globals */
+static hkInternalClassMember hkpMeshShape_SubpartClass_Members[] =
+{
+    { "vertexBase", 0, 0, 20, 0, 0, 1024, offsetof(hkpMeshShape::Subpart, m_vertexBase), 0 },
+    { "vertexStriding", 0, 0, 7, 0, 0, 0, offsetof(hkpMeshShape::Subpart, m_vertexStriding), 0 },
+    { "numVertices", 0, 0, 7, 0, 0, 0, offsetof(hkpMeshShape::Subpart, m_numVertices), 0 },
+    { "indexBase", 0, 0, 20, 0, 0, 1024, offsetof(hkpMeshShape::Subpart, m_indexBase), 0 },
+    { "stridingType", 0, hkpMeshShapeMeshShapeIndexStridingTypeEnum, 24, 3, 0, 0, offsetof(hkpMeshShape::Subpart, m_stridingType), 0 },
+    { "materialIndexStridingType", 0, hkpMeshShapeMeshShapeMaterialIndexStridingTypeEnum, 24, 3, 0, 0, offsetof(hkpMeshShape::Subpart, m_materialIndexStridingType), 0 },
+    { "indexStriding", 0, 0, 7, 0, 0, 0, offsetof(hkpMeshShape::Subpart, m_indexStriding), 0 },
+    { "flipAlternateTriangles", 0, 0, 7, 0, 0, 0, offsetof(hkpMeshShape::Subpart, m_flipAlternateTriangles), 0 },
+    { "numTriangles", 0, 0, 7, 0, 0, 0, offsetof(hkpMeshShape::Subpart, m_numTriangles), 0 },
+    { "materialIndexBase", 0, 0, 20, 0, 0, 1024, offsetof(hkpMeshShape::Subpart, m_materialIndexBase), 0 },
+    { "materialIndexStriding", 0, 0, 7, 0, 0, 0, offsetof(hkpMeshShape::Subpart, m_materialIndexStriding), 0 },
+    { "materialBase", 0, 0, 20, 0, 0, 1024, offsetof(hkpMeshShape::Subpart, m_materialBase), 0 },
+    { "materialStriding", 0, 0, 7, 0, 0, 0, offsetof(hkpMeshShape::Subpart, m_materialStriding), 0 },
+    { "numMaterials", 0, 0, 7, 0, 0, 0, offsetof(hkpMeshShape::Subpart, m_numMaterials), 0 },
+    { "triangleOffset", 0, 0, 7, 0, 0, 0, offsetof(hkpMeshShape::Subpart, m_triangleOffset), 0 },
+};
 
-/* ---------- public code */
+static hkpMeshShapeSubpartDefaults const subpartDefaults =
+{
+    { -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, offsetof(hkpMeshShapeSubpartDefaults, triangleOffset) },
+    -1
+};
 
-/* ---------- private code */
+hkClass const hkpMeshShapeSubpartClass(
+    "hkpMeshShapeSubpart", 0, sizeof(hkpMeshShape::Subpart), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpMeshShape_SubpartClass_Members), 15, &subpartDefaults, 0, 0, 0);
 
-/* ---------- reverse engineering */
+hkClass const & hkpMeshShape::Subpart::staticClass()
+{
+    return hkpMeshShapeSubpartClass;
+}
 
-// class hkClassEnum const *const hkpMeshShapeMeshShapeIndexStridingTypeEnum; // "?hkpMeshShapeMeshShapeIndexStridingTypeEnum@@3PBVhkClassEnum@@B"
-// class hkClassEnum const *const hkpMeshShapeMeshShapeMaterialIndexStridingTypeEnum; // "?hkpMeshShapeMeshShapeMaterialIndexStridingTypeEnum@@3PBVhkClassEnum@@B"
-// public: static struct hkInternalClassMember const *const const hkpMeshShape::Members; // "?Members@hkpMeshShape@@2QBUhkInternalClassMember@@B"
-// class hkClass const hkpMeshShapeSubpartClass; // "?hkpMeshShapeSubpartClass@@3VhkClass@@B"
-// class hkTypeInfo const hkpMeshShapeSubpartTypeInfo; // "?hkpMeshShapeSubpartTypeInfo@@3VhkTypeInfo@@B"
-// class hkClass const hkpMeshShapeClass; // "?hkpMeshShapeClass@@3VhkClass@@B"
-// class hkTypeInfo const hkpMeshShapeTypeInfo; // "?hkpMeshShapeTypeInfo@@3VhkTypeInfo@@B"
+void cleanupLoadedObjecthkpMeshShapeSubpart(void * object)
+{
+    static_cast<hkpMeshShape::Subpart *>(object)->~Subpart();
+}
 
-// public: static class hkClass const & hkpMeshShape::Subpart::staticClass(void);
-// public: static class hkClass const & hkpMeshShape::staticClass(void);
-// void cleanupLoadedObjecthkpMeshShapeSubpart(void *);
-// void finishLoadedObjecthkpMeshShape(void *, int);
-// void cleanupLoadedObjecthkpMeshShape(void *);
-// void const * getVtablehkpMeshShape(void);
-// public: static void * hkpMeshShape::operator new(unsigned int, void *);
+hkTypeInfo const hkpMeshShapeSubpartTypeInfo("hkpMeshShapeSubpart", 0, cleanupLoadedObjecthkpMeshShapeSubpart, 0);
 
-//public: static class hkClass const & hkpMeshShape::Subpart::staticClass(void)
-//{
-//    mangled_ppc("?staticClass@Subpart@hkpMeshShape@@SAABVhkClass@@XZ");
-//};
+hkInternalClassMember const hkpMeshShape::Members[] =
+{
+    { "scaling", 0, 0, 12, 0, 0, 0, offsetof(hkpMeshShape, m_scaling), 0 },
+    { "numBitsForSubpartIndex", 0, 0, 7, 0, 0, 0, offsetof(hkpMeshShape, m_numBitsForSubpartIndex), 0 },
+    { "subparts", &hkpMeshShapeSubpartClass, 0, 22, 25, 0, 0, offsetof(hkpMeshShape, m_subparts), 0 },
+    { "weldingInfo", 0, 0, 22, 6, 0, 0, offsetof(hkpMeshShape, m_weldingInfo), 0 },
+    { "weldingType", 0, hkpWeldingUtilityWeldingTypeEnum, 24, 4, 0, 0, offsetof(hkpMeshShape, m_weldingType), 0 },
+    { "radius", 0, 0, 11, 0, 0, 0, offsetof(hkpMeshShape, m_radius), 0 },
+    { "pad", 0, 0, 7, 0, 3, 0, offsetof(hkpMeshShape, m_pad), 0 }
+};
 
-//public: static class hkClass const & hkpMeshShape::staticClass(void)
-//{
-//    mangled_ppc("?staticClass@hkpMeshShape@@SAABVhkClass@@XZ");
-//};
+static hkpMeshShapeDefaults const meshDefaults =
+{
+    { -1, -1, -1, -1, offsetof(hkpMeshShapeDefaults, weldingType), -1, -1 },
+    6
+};
 
-//void cleanupLoadedObjecthkpMeshShapeSubpart(void *)
-//{
-//    mangled_ppc("?cleanupLoadedObjecthkpMeshShapeSubpart@@YAXPAX@Z");
-//};
+hkClass const hkpMeshShapeClass(
+    "hkpMeshShape", &hkpShapeCollectionClass, sizeof(hkpMeshShape), 0, 0,
+    reinterpret_cast<hkClassEnum const *>(hkpMeshShapeEnums), 2,
+    reinterpret_cast<hkClassMember const *>(hkpMeshShape::Members), 7, &meshDefaults, 0, 0, 0);
 
-//void finishLoadedObjecthkpMeshShape(void *, int)
-//{
-//    mangled_ppc("?finishLoadedObjecthkpMeshShape@@YAXPAXH@Z");
-//};
+hkClass const & hkpMeshShape::staticClass()
+{
+    return hkpMeshShapeClass;
+}
 
-//void cleanupLoadedObjecthkpMeshShape(void *)
-//{
-//    mangled_ppc("?cleanupLoadedObjecthkpMeshShape@@YAXPAX@Z");
-//};
+void finishLoadedObjecthkpMeshShape(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpMeshShape(flag);
+}
 
-//void const * getVtablehkpMeshShape(void)
-//{
-//    mangled_ppc("?getVtablehkpMeshShape@@YAPBXXZ");
-//};
+void cleanupLoadedObjecthkpMeshShape(void * object)
+{
+    static_cast<hkpMeshShape *>(object)->~hkpMeshShape();
+}
 
-//public: static void * hkpMeshShape::operator new(unsigned int, void *)
-//{
-//    mangled_ppc("??2hkpMeshShape@@SAPAXIPAX@Z");
-//};
+void const * getVtablehkpMeshShape()
+{
+    hkFinishLoadedObjectFlag flag;
+    union
+    {
+        void const * vtable;
+        __declspec(align(16)) char bytes[sizeof(hkpMeshShape)];
+    } storage;
+    new (storage.bytes) hkpMeshShape(flag);
+    return storage.vtable;
+}
 
+hkTypeInfo const hkpMeshShapeTypeInfo("hkpMeshShape", finishLoadedObjecthkpMeshShape, cleanupLoadedObjecthkpMeshShape, getVtablehkpMeshShape());

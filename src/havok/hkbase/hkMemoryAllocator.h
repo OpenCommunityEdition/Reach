@@ -17,8 +17,9 @@ public:
     virtual ~hkMemoryAllocator() {}
     virtual void * blockAlloc(int numBytes) = 0;
     virtual void blockFree(void * p, int numBytes) = 0;
-    virtual void * bufAlloc(int & reqNumBytesInOut);
+    virtual void * bufAlloc(int & reqNumElemInOut, int elemSize);
     virtual void bufFree(void * p, int currentNumBytes, int elemSize);
+    virtual void * bufRealloc(void * p, int oldNumElem, int & reqNumElemInOut, int elemSize);
 };
 
 // Only the library declaration supplies the nested statistics type.

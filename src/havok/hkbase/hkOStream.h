@@ -21,7 +21,6 @@ public:
 
 protected:
     hkStreamWriter * m_writer;
-    hkBool m_isOk;
 };
 
 /* ---------- prototypes */

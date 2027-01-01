@@ -1,0 +1,62 @@
+{
+  "cluster": "hkpTriangleShapeClass",
+  "description": "havok/hkpcollide/hkpTriangleShapeClass.cpp (7 functions, 1340 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpTriangleShapeClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpcollide/hkpTriangleShape.h",
+    "src/havok/hkpcollide/hkpTriangleShapeClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkpTriangleShape@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpTriangleShape@@SAABVhkClass@@XZ",
+      "rva": "0x83f75008",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpcollide/hkpTriangleShapeClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpTriangleShape@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpTriangleShape@@YAXPAXH@Z",
+      "rva": "0x83f75018",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpcollide/hkpTriangleShapeClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpTriangleShape@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpTriangleShape@@YAXPAX@Z",
+      "rva": "0x83f75088",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpcollide/hkpTriangleShapeClass.cpp"
+    },
+    {
+      "name": "?getVtablehkpTriangleShape@@YAPBXXZ",
+      "symbol": "?getVtablehkpTriangleShape@@YAPBXXZ",
+      "rva": "0x83f750c8",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpcollide/hkpTriangleShapeClass.cpp"
+    },
+    {
+      "name": "??__E?Members@hkpTriangleShape@@2QBUhkInternalClassMember@@B@@YAXXZ",
+      "symbol": "??__E?Members@hkpTriangleShape@@2QBUhkInternalClassMember@@B@@YAXXZ",
+      "rva": "0x8501b278",
+      "size_bytes": 860,
+      "tu_file": "src/havok/hkpcollide/hkpTriangleShapeClass.cpp"
+    },
+    {
+      "name": "??__EhkpTriangleShapeClass@@YAXXZ",
+      "symbol": "??__EhkpTriangleShapeClass@@YAXXZ",
+      "rva": "0x8501b5d8",
+      "size_bytes": 132,
+      "tu_file": "src/havok/hkpcollide/hkpTriangleShapeClass.cpp"
+    },
+    {
+      "name": "??__EhkpTriangleShapeTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpTriangleShapeTypeInfo@@YAXXZ",
+      "rva": "0x8501b660",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpcollide/hkpTriangleShapeClass.cpp"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "cluster": "hkArrayUtil",
+  "description": "havok/hkbase/hkArrayUtil.cpp (3 functions, 1880 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkArrayUtil.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkArrayUtil.h",
+    "src/havok/hkbase/hkMemoryAllocator.h",
+    "src/havok/hkbase/hkOStream.h"
+  ],
+  "functions": [
+    {
+      "name": "?_reserve@hkArrayUtil@@SAXAAVhkMemoryAllocator@@PAXHH@Z",
+      "symbol": "?_reserve@hkArrayUtil@@SAXAAVhkMemoryAllocator@@PAXHH@Z",
+      "rva": "0x83eb88d0",
+      "size_bytes": 660,
+      "tu_file": "src/havok/hkbase/hkArrayUtil.cpp"
+    },
+    {
+      "name": "?_reserveMore@hkArrayUtil@@SAXAAVhkMemoryAllocator@@PAXH@Z",
+      "symbol": "?_reserveMore@hkArrayUtil@@SAXAAVhkMemoryAllocator@@PAXH@Z",
+      "rva": "0x83eb8b68",
+      "size_bytes": 456,
+      "tu_file": "src/havok/hkbase/hkArrayUtil.cpp"
+    },
+    {
+      "name": "?_reduce@hkArrayUtil@@SAXAAVhkMemoryAllocator@@PAXHPADH@Z",
+      "symbol": "?_reduce@hkArrayUtil@@SAXAAVhkMemoryAllocator@@PAXHPADH@Z",
+      "rva": "0x83eb8d30",
+      "size_bytes": 764,
+      "tu_file": "src/havok/hkbase/hkArrayUtil.cpp"
+    }
+  ]
+}

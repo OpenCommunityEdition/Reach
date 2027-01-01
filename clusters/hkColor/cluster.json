@@ -1,0 +1,77 @@
+{
+  "cluster": "hkColor",
+  "description": "havok/hkbase/hkColor.cpp (9 functions, 2888 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkColor.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkColor.h",
+    "src/havok/hkbase/hkMath.h",
+    "src/havok/hkbase/hkOStream.h"
+  ],
+  "functions": [
+    {
+      "name": "?rgbFromChars@hkColor@@SAHEEEE@Z",
+      "symbol": "?rgbFromChars@hkColor@@SAHEEEE@Z",
+      "rva": "0x84c88ca0",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkbase/hkColor.cpp"
+    },
+    {
+      "name": "?rgbFromFloats@hkColor@@SAHMMMM@Z",
+      "symbol": "?rgbFromFloats@hkColor@@SAHMMMM@Z",
+      "rva": "0x84c88cf0",
+      "size_bytes": 920,
+      "tu_file": "src/havok/hkbase/hkColor.cpp"
+    },
+    {
+      "name": "?rgbFromHSV@hkColor@@SAHMMMM@Z",
+      "symbol": "?rgbFromHSV@hkColor@@SAHMMMM@Z",
+      "rva": "0x84c89088",
+      "size_bytes": 836,
+      "tu_file": "src/havok/hkbase/hkColor.cpp"
+    },
+    {
+      "name": "?_HSVtoRGB@@YAXPAM00MMM@Z",
+      "symbol": "?_HSVtoRGB@@YAXPAM00MMM@Z",
+      "rva": "0x84c893d0",
+      "size_bytes": 636,
+      "tu_file": "src/havok/hkbase/hkColor.cpp"
+    },
+    {
+      "name": "?getRandomColor@hkColor@@SAHXZ",
+      "symbol": "?getRandomColor@hkColor@@SAHXZ",
+      "rva": "0x84c89650",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkbase/hkColor.cpp"
+    },
+    {
+      "name": "?getRandomColor@hkColor@@SAHAAVhkPseudoRandomGenerator@@@Z",
+      "symbol": "?getRandomColor@hkColor@@SAHAAVhkPseudoRandomGenerator@@@Z",
+      "rva": "0x84c896b0",
+      "size_bytes": 148,
+      "tu_file": "src/havok/hkbase/hkColor.cpp"
+    },
+    {
+      "name": "?getPaletteColor@hkColor@@SAHHH@Z",
+      "symbol": "?getPaletteColor@hkColor@@SAHHH@Z",
+      "rva": "0x84c89748",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkbase/hkColor.cpp"
+    },
+    {
+      "name": "?getRandRange@hkPseudoRandomGenerator@@QAAMMM@Z",
+      "symbol": "?getRandRange@hkPseudoRandomGenerator@@QAAMMM@Z",
+      "rva": "0x84c89788",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkbase/hkColor.cpp"
+    },
+    {
+      "name": "?floor@hkMath@@YAMM@Z",
+      "symbol": "?floor@hkMath@@YAMM@Z",
+      "rva": "0x84c897d0",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkbase/hkColor.cpp"
+    }
+  ]
+}

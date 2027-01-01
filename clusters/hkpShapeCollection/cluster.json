@@ -1,0 +1,76 @@
+{
+  "cluster": "hkpShapeCollection",
+  "description": "havok/hkpcollide/hkpShapeCollection.cpp (9 functions, 3140 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpShapeCollection.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkAabb.h",
+    "src/havok/hkpcollide/hkpShapeCollection.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkpShapeCollection@@QAA@W4hkpShapeType@@W4CollectionType@0@@Z",
+      "symbol": "??0hkpShapeCollection@@QAA@W4hkpShapeType@@W4CollectionType@0@@Z",
+      "rva": "0x83fa1060",
+      "size_bytes": 156,
+      "tu_file": "src/havok/hkpcollide/hkpShapeCollection.cpp"
+    },
+    {
+      "name": "?castRayImpl@hkpShapeCollection@@UBA?AVhkBool@@ABUhkpShapeRayCastInput@@AAUhkpShapeRayCastOutput@@@Z",
+      "symbol": "?castRayImpl@hkpShapeCollection@@UBA?AVhkBool@@ABUhkpShapeRayCastInput@@AAUhkpShapeRayCastOutput@@@Z",
+      "rva": "0x83fa1100",
+      "size_bytes": 788,
+      "tu_file": "src/havok/hkpcollide/hkpShapeCollection.cpp"
+    },
+    {
+      "name": "?getAabbImpl@hkpShapeCollection@@UBAXABVhkTransform@@MAAVhkAabb@@@Z",
+      "symbol": "?getAabbImpl@hkpShapeCollection@@UBAXABVhkTransform@@MAAVhkAabb@@@Z",
+      "rva": "0x83fa1418",
+      "size_bytes": 428,
+      "tu_file": "src/havok/hkpcollide/hkpShapeCollection.cpp"
+    },
+    {
+      "name": "?getMaximumProjection@hkpShapeCollection@@UBAMABVhkVector4@@@Z",
+      "symbol": "?getMaximumProjection@hkpShapeCollection@@UBAMABVhkVector4@@@Z",
+      "rva": "0x83fa15c8",
+      "size_bytes": 408,
+      "tu_file": "src/havok/hkpcollide/hkpShapeCollection.cpp"
+    },
+    {
+      "name": "?castRayWithCollectorImpl@hkpShapeCollection@@UBAXABUhkpShapeRayCastInput@@ABVhkpCdBody@@AAVhkpRayHitCollector@@@Z",
+      "symbol": "?castRayWithCollectorImpl@hkpShapeCollection@@UBAXABUhkpShapeRayCastInput@@ABVhkpCdBody@@AAVhkpRayHitCollector@@@Z",
+      "rva": "0x83fa1760",
+      "size_bytes": 872,
+      "tu_file": "src/havok/hkpcollide/hkpShapeCollection.cpp"
+    },
+    {
+      "name": "?getContainer@hkpShapeCollection@@UBAPBVhkpShapeContainer@@XZ",
+      "symbol": "?getContainer@hkpShapeCollection@@UBAPBVhkpShapeContainer@@XZ",
+      "rva": "0x83fa1ac8",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpcollide/hkpShapeCollection.cpp"
+    },
+    {
+      "name": "?calcContentStatistics@hkpShapeCollection@@UBAXPAVhkStatisticsCollector@@PBVhkClass@@@Z",
+      "symbol": "?calcContentStatistics@hkpShapeCollection@@UBAXPAVhkStatisticsCollector@@PBVhkClass@@@Z",
+      "rva": "0x83fa1af8",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpcollide/hkpShapeCollection.cpp"
+    },
+    {
+      "name": "?setWeldingInfo@hkpShapeCollection@@UAAXIF@Z",
+      "symbol": "?setWeldingInfo@hkpShapeCollection@@UAAXIF@Z",
+      "rva": "0x83fa1b38",
+      "size_bytes": 192,
+      "tu_file": "src/havok/hkpcollide/hkpShapeCollection.cpp"
+    },
+    {
+      "name": "?initWeldingInfo@hkpShapeCollection@@UAAXW4WeldingType@hkpWeldingUtility@@@Z",
+      "symbol": "?initWeldingInfo@hkpShapeCollection@@UAAXW4WeldingType@hkpWeldingUtility@@@Z",
+      "rva": "0x83fa1bf8",
+      "size_bytes": 188,
+      "tu_file": "src/havok/hkpcollide/hkpShapeCollection.cpp"
+    }
+  ]
+}

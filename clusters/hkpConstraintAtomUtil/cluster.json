@@ -1,0 +1,66 @@
+{
+  "cluster": "hkpConstraintAtomUtil",
+  "description": "havok/hkpdynamics/hkpConstraintAtomUtil.cpp (7 functions, 2608 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpConstraintAtomUtil.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkMemoryRouter.h",
+    "src/havok/hkbase/hkString.h",
+    "src/havok/hkpconstraintsolver/hkpSimpleContactConstraintInfo.h",
+    "src/havok/hkpdynamics/hkpConstraintAtom.h",
+    "src/havok/hkpdynamics/hkpConstraintAtomUtil.h",
+    "src/havok/hkpdynamics/hkpSimpleContactConstraintData.h"
+  ],
+  "functions": [
+    {
+      "name": "?atomSizeRoundUp@@YAHH@Z",
+      "symbol": "?atomSizeRoundUp@@YAHH@Z",
+      "rva": "0x84666a40",
+      "size_bytes": 396,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintAtomUtil.cpp"
+    },
+    {
+      "name": "?allocateAtom@hkpSimpleContactConstraintAtomUtil@@SAPAUhkpSimpleContactConstraintAtom@@HHHH@Z",
+      "symbol": "?allocateAtom@hkpSimpleContactConstraintAtomUtil@@SAPAUhkpSimpleContactConstraintAtom@@HHHH@Z",
+      "rva": "0x84666bd0",
+      "size_bytes": 288,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintAtomUtil.cpp"
+    },
+    {
+      "name": "?copyContents@hkpSimpleContactConstraintAtomUtil@@SAXPAUhkpSimpleContactConstraintAtom@@PBU2@@Z",
+      "symbol": "?copyContents@hkpSimpleContactConstraintAtomUtil@@SAXPAUhkpSimpleContactConstraintAtom@@PBU2@@Z",
+      "rva": "0x84666cf0",
+      "size_bytes": 720,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintAtomUtil.cpp"
+    },
+    {
+      "name": "?expandOne@hkpSimpleContactConstraintAtomUtil@@SAPAUhkpSimpleContactConstraintAtom@@PAU2@AAV?$hkPadSpu@VhkBool@@@@@Z",
+      "symbol": "?expandOne@hkpSimpleContactConstraintAtomUtil@@SAPAUhkpSimpleContactConstraintAtom@@PAU2@AAV?$hkPadSpu@VhkBool@@@@@Z",
+      "rva": "0x84666fc0",
+      "size_bytes": 680,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintAtomUtil.cpp"
+    },
+    {
+      "name": "?optimizeCapacity@hkpSimpleContactConstraintAtomUtil@@SAPAUhkpSimpleContactConstraintAtom@@PAU2@HAAV?$hkPadSpu@VhkBool@@@@@Z",
+      "symbol": "?optimizeCapacity@hkpSimpleContactConstraintAtomUtil@@SAPAUhkpSimpleContactConstraintAtom@@PAU2@HAAV?$hkPadSpu@VhkBool@@@@@Z",
+      "rva": "0x84667268",
+      "size_bytes": 380,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintAtomUtil.cpp"
+    },
+    {
+      "name": "??4?$hkEnum@W4AtomType@hkpConstraintAtom@@G@@QAAXW4AtomType@hkpConstraintAtom@@@Z",
+      "symbol": "??4?$hkEnum@W4AtomType@hkpConstraintAtom@@G@@QAAXW4AtomType@hkpConstraintAtom@@@Z",
+      "rva": "0x846673e8",
+      "size_bytes": 28,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintAtomUtil.cpp"
+    },
+    {
+      "name": "?memCpy4@hkString@@SAXPAXPBXH@Z",
+      "symbol": "?memCpy4@hkString@@SAXPAXPBXH@Z",
+      "rva": "0x84667408",
+      "size_bytes": 116,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintAtomUtil.cpp"
+    }
+  ]
+}

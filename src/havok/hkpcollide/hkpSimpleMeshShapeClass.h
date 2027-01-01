@@ -28,6 +28,7 @@ public:
 
     static hkClass const & staticClass();
 
+    explicit hkpSimpleMeshShape(float radius);
     explicit hkpSimpleMeshShape(hkFinishLoadedObjectFlag flag)
         : hkpShapeCollection(flag), m_vertices(flag), m_triangles(flag), m_materialIndices(flag)
     {

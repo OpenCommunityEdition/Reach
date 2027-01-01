@@ -13,6 +13,7 @@
 
 class hkpShape;
 typedef unsigned int hkpShapeKey;
+enum { HK_SHAPE_BUFFER_SIZE = 512 };
 typedef char hkpShapeBuffer[512];
 static hkpShapeKey const HK_INVALID_SHAPE_KEY = 0xffffffff;
 

@@ -1,0 +1,281 @@
+{
+  "cluster": "hkpConstraintData",
+  "description": "havok/hkpdynamics/hkpConstraintData.cpp (38 functions, 2652 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpConstraintData.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpdynamics/hkpConstraintAtom.h",
+    "src/havok/hkpdynamics/hkpConstraintData.h",
+    "src/havok/hkpdynamics/hkpSimpleContactConstraintData.h",
+    "src/havok/hkpdynamics/hkpSimulationIsland.h"
+  ],
+  "functions": [
+    {
+      "name": "?addInstance@hkpConstraintData@@UBAXPAVhkpConstraintInstance@@PAXH@Z",
+      "symbol": "?addInstance@hkpConstraintData@@UBAXPAVhkpConstraintInstance@@PAXH@Z",
+      "rva": "0x8466a188",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintData.cpp"
+    },
+    {
+      "name": "?getSolverResults@hkpConstraintData@@UAAPAVhkpSolverResults@@PAX@Z",
+      "symbol": "?getSolverResults@hkpConstraintData@@UAAPAVhkpSolverResults@@PAX@Z",
+      "rva": "0x8466a1d0",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintData.cpp"
+    },
+    {
+      "name": "?getConstraintInfoUtil@hkpConstraintData@@SAXPBUhkpConstraintAtom@@HAAUConstraintInfo@1@@Z",
+      "symbol": "?getConstraintInfoUtil@hkpConstraintData@@SAXPBUhkpConstraintAtom@@HAAUConstraintInfo@1@@Z",
+      "rva": "0x8466a1e0",
+      "size_bytes": 1320,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintData.cpp"
+    },
+    {
+      "name": "?next@hkpBallSocketConstraintAtom@@QBAPAUhkpConstraintAtom@@XZ",
+      "symbol": "?next@hkpBallSocketConstraintAtom@@QBAPAUhkpConstraintAtom@@XZ",
+      "rva": "0x8466a708",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintData.cpp"
+    },
+    {
+      "name": "?addToConstraintInfo@hkpBallSocketConstraintAtom@@QBAXAAUhkpConstraintInfo@@@Z",
+      "symbol": "?addToConstraintInfo@hkpBallSocketConstraintAtom@@QBAXAAUhkpConstraintInfo@@@Z",
+      "rva": "0x8466a718",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintData.cpp"
+    },
+    {
+      "name": "?next@hkpStiffSpringConstraintAtom@@QBAPAUhkpConstraintAtom@@XZ",
+      "symbol": "?next@hkpStiffSpringConstraintAtom@@QBAPAUhkpConstraintAtom@@XZ",
+      "rva": "0x8466a750",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintData.cpp"
+    },
+    {
+      "name": "?addToConstraintInfo@hkpStiffSpringConstraintAtom@@QBAXAAUhkpConstraintInfo@@@Z",
+      "symbol": "?addToConstraintInfo@hkpStiffSpringConstraintAtom@@QBAXAAUhkpConstraintInfo@@@Z",
+      "rva": "0x8466a760",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintData.cpp"
+    },
+    {
+      "name": "?next@hkpSetLocalTransformsConstraintAtom@@QBAPAUhkpConstraintAtom@@XZ",
+      "symbol": "?next@hkpSetLocalTransformsConstraintAtom@@QBAPAUhkpConstraintAtom@@XZ",
+      "rva": "0x8466a798",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintData.cpp"
+    },
+    {
+      "name": "?next@hkpSetLocalTranslationsConstraintAtom@@QBAPAUhkpConstraintAtom@@XZ",
+      "symbol": "?next@hkpSetLocalTranslationsConstraintAtom@@QBAPAUhkpConstraintAtom@@XZ",
+      "rva": "0x8466a7a8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintData.cpp"
+    },
+    {
+      "name": "?next@hkpSetLocalRotationsConstraintAtom@@QBAPAUhkpConstraintAtom@@XZ",
+      "symbol": "?next@hkpSetLocalRotationsConstraintAtom@@QBAPAUhkpConstraintAtom@@XZ",
+      "rva": "0x8466a7b8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintData.cpp"
+    },
+    {
+      "name": "?addToConstraintInfo@hkpLinConstraintAtom@@QBAXAAUhkpConstraintInfo@@@Z",
+      "symbol": "?addToConstraintInfo@hkpLinConstraintAtom@@QBAXAAUhkpConstraintInfo@@@Z",
+      "rva": "0x8466a7c8",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintData.cpp"
+    },
+    {
+      "name": "?next@hkpLinSoftConstraintAtom@@QBAPAUhkpConstraintAtom@@XZ",
+      "symbol": "?next@hkpLinSoftConstraintAtom@@QBAPAUhkpConstraintAtom@@XZ",
+      "rva": "0x8466a800",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintData.cpp"
+    },
+    {
+      "name": "?addToConstraintInfo@hkpLinSoftConstraintAtom@@QBAXAAUhkpConstraintInfo@@@Z",
+      "symbol": "?addToConstraintInfo@hkpLinSoftConstraintAtom@@QBAXAAUhkpConstraintInfo@@@Z",
+      "rva": "0x8466a810",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintData.cpp"
+    },
+    {
+      "name": "?next@hkpLinLimitConstraintAtom@@QBAPAUhkpConstraintAtom@@XZ",
+      "symbol": "?next@hkpLinLimitConstraintAtom@@QBAPAUhkpConstraintAtom@@XZ",
+      "rva": "0x8466a848",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintData.cpp"
+    },
+    {
+      "name": "?addToConstraintInfo@hkpLinLimitConstraintAtom@@QBAXAAUhkpConstraintInfo@@@Z",
+      "symbol": "?addToConstraintInfo@hkpLinLimitConstraintAtom@@QBAXAAUhkpConstraintInfo@@@Z",
+      "rva": "0x8466a858",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintData.cpp"
+    },
+    {
+      "name": "?next@hkp2dAngConstraintAtom@@QBAPAUhkpConstraintAtom@@XZ",
+      "symbol": "?next@hkp2dAngConstraintAtom@@QBAPAUhkpConstraintAtom@@XZ",
+      "rva": "0x8466a890",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintData.cpp"
+    },
+    {
+      "name": "?addToConstraintInfo@hkp2dAngConstraintAtom@@QBAXAAUhkpConstraintInfo@@@Z",
+      "symbol": "?addToConstraintInfo@hkp2dAngConstraintAtom@@QBAXAAUhkpConstraintInfo@@@Z",
+      "rva": "0x8466a8a0",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintData.cpp"
+    },
+    {
+      "name": "?next@hkpAngConstraintAtom@@QBAPAUhkpConstraintAtom@@XZ",
+      "symbol": "?next@hkpAngConstraintAtom@@QBAPAUhkpConstraintAtom@@XZ",
+      "rva": "0x8466a8d8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintData.cpp"
+    },
+    {
+      "name": "?addToConstraintInfo@hkpAngConstraintAtom@@QBAXAAUhkpConstraintInfo@@@Z",
+      "symbol": "?addToConstraintInfo@hkpAngConstraintAtom@@QBAXAAUhkpConstraintInfo@@@Z",
+      "rva": "0x8466a8e8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintData.cpp"
+    },
+    {
+      "name": "?next@hkpAngLimitConstraintAtom@@QBAPAUhkpConstraintAtom@@XZ",
+      "symbol": "?next@hkpAngLimitConstraintAtom@@QBAPAUhkpConstraintAtom@@XZ",
+      "rva": "0x8466a930",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintData.cpp"
+    },
+    {
+      "name": "?addToConstraintInfo@hkpAngLimitConstraintAtom@@QBAXAAUhkpConstraintInfo@@@Z",
+      "symbol": "?addToConstraintInfo@hkpAngLimitConstraintAtom@@QBAXAAUhkpConstraintInfo@@@Z",
+      "rva": "0x8466a940",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintData.cpp"
+    },
+    {
+      "name": "?next@hkpTwistLimitConstraintAtom@@QBAPAUhkpConstraintAtom@@XZ",
+      "symbol": "?next@hkpTwistLimitConstraintAtom@@QBAPAUhkpConstraintAtom@@XZ",
+      "rva": "0x8466a978",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintData.cpp"
+    },
+    {
+      "name": "?addToConstraintInfo@hkpTwistLimitConstraintAtom@@QBAXAAUhkpConstraintInfo@@@Z",
+      "symbol": "?addToConstraintInfo@hkpTwistLimitConstraintAtom@@QBAXAAUhkpConstraintInfo@@@Z",
+      "rva": "0x8466a988",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintData.cpp"
+    },
+    {
+      "name": "?next@hkpConeLimitConstraintAtom@@QBAPAUhkpConstraintAtom@@XZ",
+      "symbol": "?next@hkpConeLimitConstraintAtom@@QBAPAUhkpConstraintAtom@@XZ",
+      "rva": "0x8466a9c0",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintData.cpp"
+    },
+    {
+      "name": "?addToConstraintInfo@hkpConeLimitConstraintAtom@@QBAXAAUhkpConstraintInfo@@@Z",
+      "symbol": "?addToConstraintInfo@hkpConeLimitConstraintAtom@@QBAXAAUhkpConstraintInfo@@@Z",
+      "rva": "0x8466a9d0",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintData.cpp"
+    },
+    {
+      "name": "?next@hkpAngFrictionConstraintAtom@@QBAPAUhkpConstraintAtom@@XZ",
+      "symbol": "?next@hkpAngFrictionConstraintAtom@@QBAPAUhkpConstraintAtom@@XZ",
+      "rva": "0x8466aa08",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintData.cpp"
+    },
+    {
+      "name": "?addToConstraintInfo@hkpAngFrictionConstraintAtom@@QBAXAAUhkpConstraintInfo@@@Z",
+      "symbol": "?addToConstraintInfo@hkpAngFrictionConstraintAtom@@QBAXAAUhkpConstraintInfo@@@Z",
+      "rva": "0x8466aa18",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintData.cpp"
+    },
+    {
+      "name": "?next@hkpAngMotorConstraintAtom@@QBAPAUhkpConstraintAtom@@XZ",
+      "symbol": "?next@hkpAngMotorConstraintAtom@@QBAPAUhkpConstraintAtom@@XZ",
+      "rva": "0x8466aa68",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintData.cpp"
+    },
+    {
+      "name": "?addToConstraintInfo@hkpAngMotorConstraintAtom@@QBAXAAUhkpConstraintInfo@@@Z",
+      "symbol": "?addToConstraintInfo@hkpAngMotorConstraintAtom@@QBAXAAUhkpConstraintInfo@@@Z",
+      "rva": "0x8466aa78",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintData.cpp"
+    },
+    {
+      "name": "?next@hkpRagdollMotorConstraintAtom@@QBAPAUhkpConstraintAtom@@XZ",
+      "symbol": "?next@hkpRagdollMotorConstraintAtom@@QBAPAUhkpConstraintAtom@@XZ",
+      "rva": "0x8466aab0",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintData.cpp"
+    },
+    {
+      "name": "?addToConstraintInfo@hkpRagdollMotorConstraintAtom@@QBAXAAUhkpConstraintInfo@@@Z",
+      "symbol": "?addToConstraintInfo@hkpRagdollMotorConstraintAtom@@QBAXAAUhkpConstraintInfo@@@Z",
+      "rva": "0x8466aac0",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintData.cpp"
+    },
+    {
+      "name": "?next@hkpLinFrictionConstraintAtom@@QBAPAUhkpConstraintAtom@@XZ",
+      "symbol": "?next@hkpLinFrictionConstraintAtom@@QBAPAUhkpConstraintAtom@@XZ",
+      "rva": "0x8466aaf8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintData.cpp"
+    },
+    {
+      "name": "?addToConstraintInfo@hkpLinFrictionConstraintAtom@@QBAXAAUhkpConstraintInfo@@@Z",
+      "symbol": "?addToConstraintInfo@hkpLinFrictionConstraintAtom@@QBAXAAUhkpConstraintInfo@@@Z",
+      "rva": "0x8466ab08",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintData.cpp"
+    },
+    {
+      "name": "?next@hkpLinMotorConstraintAtom@@QBAPAUhkpConstraintAtom@@XZ",
+      "symbol": "?next@hkpLinMotorConstraintAtom@@QBAPAUhkpConstraintAtom@@XZ",
+      "rva": "0x8466ab40",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintData.cpp"
+    },
+    {
+      "name": "?addToConstraintInfo@hkpLinMotorConstraintAtom@@QBAXAAUhkpConstraintInfo@@@Z",
+      "symbol": "?addToConstraintInfo@hkpLinMotorConstraintAtom@@QBAXAAUhkpConstraintInfo@@@Z",
+      "rva": "0x8466ab50",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintData.cpp"
+    },
+    {
+      "name": "?next@hkpPulleyConstraintAtom@@QBAPAUhkpConstraintAtom@@XZ",
+      "symbol": "?next@hkpPulleyConstraintAtom@@QBAPAUhkpConstraintAtom@@XZ",
+      "rva": "0x8466ab88",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintData.cpp"
+    },
+    {
+      "name": "?addToConstraintInfo@hkpPulleyConstraintAtom@@QBAXAAUhkpConstraintInfo@@@Z",
+      "symbol": "?addToConstraintInfo@hkpPulleyConstraintAtom@@QBAXAAUhkpConstraintInfo@@@Z",
+      "rva": "0x8466ab98",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintData.cpp"
+    },
+    {
+      "name": "??$hkAddByteOffsetConst@$$CBUhkpConstraintAtom@@@@YAPBUhkpConstraintAtom@@PBU0@J@Z",
+      "symbol": "??$hkAddByteOffsetConst@$$CBUhkpConstraintAtom@@@@YAPBUhkpConstraintAtom@@PBU0@J@Z",
+      "rva": "0x8466abd0",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintData.cpp"
+    }
+  ]
+}

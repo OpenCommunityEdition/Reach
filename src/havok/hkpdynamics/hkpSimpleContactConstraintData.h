@@ -31,8 +31,15 @@ public:
 #include "havok/hkpdynamics/hkpConstraintAtom.h"
 #include "havok/hkpconstraintsolver/hkpSimpleContactConstraintInfo.h"
 
+class hkpContactPointPropertiesStream;
+
 struct hkpSimpleContactConstraintAtom : public hkpConstraintAtom
 {
+    hkContactPoint * getContactPoints() const;
+    hkpContactPointPropertiesStream * getContactPointPropertiesStream() const;
+    int getContactPointPropertiesStriding() const;
+    void addToConstraintInfo(hkpConstraintInfo & info) const;
+
     unsigned short m_sizeOfAllAtoms;
     unsigned short m_numContactPoints;
     unsigned short m_numReservedContactPoints;

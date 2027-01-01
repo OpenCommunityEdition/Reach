@@ -1,0 +1,56 @@
+{
+  "cluster": "hkpVehicleDefaultBrake",
+  "description": "havok/hkpVehicle/hkpVehicleDefaultBrake.cpp (6 functions, 1328 bytes of .text)",
+  "tus": [
+    "src/havok/hkpVehicle/hkpVehicleDefaultBrake.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpVehicle/hkpVehicleBrakeClass.h",
+    "src/havok/hkpVehicle/hkpVehicleDefaultBrake.h",
+    "src/havok/hkpVehicle/hkpVehicleDriverInputClass.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkpVehicleDefaultBrake@@QAA@XZ",
+      "symbol": "??0hkpVehicleDefaultBrake@@QAA@XZ",
+      "rva": "0x8483a298",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultBrake.cpp"
+    },
+    {
+      "name": "?calcBreakingInfo@hkpVehicleDefaultBrake@@UAAXMPBVhkpVehicleInstance@@ABUFilteredDriverInputOutput@hkpVehicleDriverInput@@AAUWheelBreakingOutput@hkpVehicleBrake@@@Z",
+      "symbol": "?calcBreakingInfo@hkpVehicleDefaultBrake@@UAAXMPBVhkpVehicleInstance@@ABUFilteredDriverInputOutput@hkpVehicleDriverInput@@AAUWheelBreakingOutput@hkpVehicleBrake@@@Z",
+      "rva": "0x8483a2f0",
+      "size_bytes": 924,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultBrake.cpp"
+    },
+    {
+      "name": "??0?$hkArray@UWheelBrakingProperties@hkpVehicleDefaultBrake@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??0?$hkArray@UWheelBrakingProperties@hkpVehicleDefaultBrake@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x8483a690",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultBrake.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@UWheelBrakingProperties@hkpVehicleDefaultBrake@@@@QAA@XZ",
+      "symbol": "??0?$hkArrayBase@UWheelBrakingProperties@hkpVehicleDefaultBrake@@@@QAA@XZ",
+      "rva": "0x8483a6c0",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultBrake.cpp"
+    },
+    {
+      "name": "??A?$hkArrayBase@UWheelBrakingProperties@hkpVehicleDefaultBrake@@@@QAAAAUWheelBrakingProperties@hkpVehicleDefaultBrake@@H@Z",
+      "symbol": "??A?$hkArrayBase@UWheelBrakingProperties@hkpVehicleDefaultBrake@@@@QAAAAUWheelBrakingProperties@hkpVehicleDefaultBrake@@H@Z",
+      "rva": "0x8483a6f0",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultBrake.cpp"
+    },
+    {
+      "name": "??0hkpVehicleBrake@@IAA@XZ",
+      "symbol": "??0hkpVehicleBrake@@IAA@XZ",
+      "rva": "0x8483a798",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultBrake.cpp"
+    }
+  ]
+}

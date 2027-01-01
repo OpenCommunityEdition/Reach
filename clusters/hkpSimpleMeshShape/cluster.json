@@ -1,0 +1,149 @@
+{
+  "cluster": "hkpSimpleMeshShape",
+  "description": "havok/hkpcollide/hkpSimpleMeshShape.cpp (19 functions, 3592 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpSimpleMeshShape.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkAabb.h",
+    "src/havok/hkpcollide/hkpShapeCollection.h",
+    "src/havok/hkpcollide/hkpSimpleMeshShape.h",
+    "src/havok/hkpcollide/hkpSimpleMeshShapeClass.h",
+    "src/havok/hkpcollide/hkpTriangleShape.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkpSimpleMeshShape@@QAA@M@Z",
+      "symbol": "??0hkpSimpleMeshShape@@QAA@M@Z",
+      "rva": "0x83fc0810",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkpcollide/hkpSimpleMeshShape.cpp"
+    },
+    {
+      "name": "?setWeldingInfo@hkpSimpleMeshShape@@UAAXIF@Z",
+      "symbol": "?setWeldingInfo@hkpSimpleMeshShape@@UAAXIF@Z",
+      "rva": "0x83fc08b8",
+      "size_bytes": 272,
+      "tu_file": "src/havok/hkpcollide/hkpSimpleMeshShape.cpp"
+    },
+    {
+      "name": "?initWeldingInfo@hkpSimpleMeshShape@@UAAXW4WeldingType@hkpWeldingUtility@@@Z",
+      "symbol": "?initWeldingInfo@hkpSimpleMeshShape@@UAAXW4WeldingType@hkpWeldingUtility@@@Z",
+      "rva": "0x83fc09c8",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkpcollide/hkpSimpleMeshShape.cpp"
+    },
+    {
+      "name": "?getAabbImpl@hkpSimpleMeshShape@@UBAXABVhkTransform@@MAAVhkAabb@@@Z",
+      "symbol": "?getAabbImpl@hkpSimpleMeshShape@@UBAXABVhkTransform@@MAAVhkAabb@@@Z",
+      "rva": "0x83fc0a00",
+      "size_bytes": 308,
+      "tu_file": "src/havok/hkpcollide/hkpSimpleMeshShape.cpp"
+    },
+    {
+      "name": "?getChildShape@hkpSimpleMeshShape@@UBAPBVhkpShape@@IAAY0CAA@D@Z",
+      "symbol": "?getChildShape@hkpSimpleMeshShape@@UBAPBVhkpShape@@IAAY0CAA@D@Z",
+      "rva": "0x83fc0b38",
+      "size_bytes": 700,
+      "tu_file": "src/havok/hkpcollide/hkpSimpleMeshShape.cpp"
+    },
+    {
+      "name": "?getFirstKey@hkpSimpleMeshShape@@UBAIXZ",
+      "symbol": "?getFirstKey@hkpSimpleMeshShape@@UBAIXZ",
+      "rva": "0x83fc0df8",
+      "size_bytes": 296,
+      "tu_file": "src/havok/hkpcollide/hkpSimpleMeshShape.cpp"
+    },
+    {
+      "name": "?getNextKey@hkpSimpleMeshShape@@UBAII@Z",
+      "symbol": "?getNextKey@hkpSimpleMeshShape@@UBAII@Z",
+      "rva": "0x83fc0f20",
+      "size_bytes": 304,
+      "tu_file": "src/havok/hkpcollide/hkpSimpleMeshShape.cpp"
+    },
+    {
+      "name": "?calcContentStatistics@hkpSimpleMeshShape@@UBAXPAVhkStatisticsCollector@@PBVhkClass@@@Z",
+      "symbol": "?calcContentStatistics@hkpSimpleMeshShape@@UBAXPAVhkStatisticsCollector@@PBVhkClass@@@Z",
+      "rva": "0x83fc1050",
+      "size_bytes": 132,
+      "tu_file": "src/havok/hkpcollide/hkpSimpleMeshShape.cpp"
+    },
+    {
+      "name": "??0hkpTriangleShape@@QAA@MGW4WeldingType@hkpWeldingUtility@@@Z",
+      "symbol": "??0hkpTriangleShape@@QAA@MGW4WeldingType@hkpWeldingUtility@@@Z",
+      "rva": "0x83fc10d8",
+      "size_bytes": 140,
+      "tu_file": "src/havok/hkpcollide/hkpSimpleMeshShape.cpp"
+    },
+    {
+      "name": "?setVertex@hkpTriangleShape@@QAAXHABVhkVector4@@@Z",
+      "symbol": "?setVertex@hkpTriangleShape@@QAAXHABVhkVector4@@@Z",
+      "rva": "0x83fc1168",
+      "size_bytes": 244,
+      "tu_file": "src/havok/hkpcollide/hkpSimpleMeshShape.cpp"
+    },
+    {
+      "name": "??0?$hkArray@UTriangle@hkpSimpleMeshShape@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??0?$hkArray@UTriangle@hkpSimpleMeshShape@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x83fc1260",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpcollide/hkpSimpleMeshShape.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@UTriangle@hkpSimpleMeshShape@@@@QAA@XZ",
+      "symbol": "??0?$hkArrayBase@UTriangle@hkpSimpleMeshShape@@@@QAA@XZ",
+      "rva": "0x83fc1290",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpcollide/hkpSimpleMeshShape.cpp"
+    },
+    {
+      "name": "??A?$hkArrayBase@UTriangle@hkpSimpleMeshShape@@@@QBAABUTriangle@hkpSimpleMeshShape@@H@Z",
+      "symbol": "??A?$hkArrayBase@UTriangle@hkpSimpleMeshShape@@@@QBAABUTriangle@hkpSimpleMeshShape@@H@Z",
+      "rva": "0x83fc12c0",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkpcollide/hkpSimpleMeshShape.cpp"
+    },
+    {
+      "name": "??A?$hkArrayBase@UTriangle@hkpSimpleMeshShape@@@@QAAAAUTriangle@hkpSimpleMeshShape@@H@Z",
+      "symbol": "??A?$hkArrayBase@UTriangle@hkpSimpleMeshShape@@@@QAAAAUTriangle@hkpSimpleMeshShape@@H@Z",
+      "rva": "0x83fc1368",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkpcollide/hkpSimpleMeshShape.cpp"
+    },
+    {
+      "name": "?getSize@?$hkArrayBase@UTriangle@hkpSimpleMeshShape@@@@QBAHXZ",
+      "symbol": "?getSize@?$hkArrayBase@UTriangle@hkpSimpleMeshShape@@@@QBAHXZ",
+      "rva": "0x83fc1410",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpcollide/hkpSimpleMeshShape.cpp"
+    },
+    {
+      "name": "??$addArray@VhkVector4@@@hkStatisticsCollector@@QAAXPBDABV?$hkArray@VhkVector4@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "??$addArray@VhkVector4@@@hkStatisticsCollector@@QAAXPBDABV?$hkArray@VhkVector4@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x83fc1420",
+      "size_bytes": 176,
+      "tu_file": "src/havok/hkpcollide/hkpSimpleMeshShape.cpp"
+    },
+    {
+      "name": "??$addArray@UTriangle@hkpSimpleMeshShape@@@hkStatisticsCollector@@QAAXPBDABV?$hkArray@UTriangle@hkpSimpleMeshShape@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "??$addArray@UTriangle@hkpSimpleMeshShape@@@hkStatisticsCollector@@QAAXPBDABV?$hkArray@UTriangle@hkpSimpleMeshShape@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x83fc14d0",
+      "size_bytes": 176,
+      "tu_file": "src/havok/hkpcollide/hkpSimpleMeshShape.cpp"
+    },
+    {
+      "name": "??$addArray@E@hkStatisticsCollector@@QAAXPBDABV?$hkArray@EUhkContainerHeapAllocator@@@@@Z",
+      "symbol": "??$addArray@E@hkStatisticsCollector@@QAAXPBDABV?$hkArray@EUhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x83fc1580",
+      "size_bytes": 176,
+      "tu_file": "src/havok/hkpcollide/hkpSimpleMeshShape.cpp"
+    },
+    {
+      "name": "?begin@?$hkArrayBase@UTriangle@hkpSimpleMeshShape@@@@QBAPBUTriangle@hkpSimpleMeshShape@@XZ",
+      "symbol": "?begin@?$hkArrayBase@UTriangle@hkpSimpleMeshShape@@@@QBAPBUTriangle@hkpSimpleMeshShape@@XZ",
+      "rva": "0x83fc1630",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpcollide/hkpSimpleMeshShape.cpp"
+    }
+  ]
+}

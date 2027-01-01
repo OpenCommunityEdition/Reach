@@ -30,6 +30,8 @@ public:
         COLLECTION_MAX
     };
 
+    hkpShapeCollection(hkpShapeType type, CollectionType collectionType);
+    virtual void getAabbImpl(hkTransform const & transform, float tolerance, hkAabb & bounds) const;
     explicit hkpShapeCollection(hkFinishLoadedObjectFlag flag);
     virtual ~hkpShapeCollection();
     virtual void calcContentStatistics(hkStatisticsCollector * collector, hkClass const * cls) const;
@@ -41,7 +43,7 @@ public:
     virtual void initWeldingInfo(hkpWeldingUtility::WeldingType type);
     virtual void setWeldingInfo(hkpShapeKey key, short info);
 
-    bool m_disableWelding;
+    hkBool m_disableWelding;
     hkEnum<CollectionType, unsigned char> m_collectionType;
 };
 

@@ -33,6 +33,7 @@ public:
     {
         static hkClass const & staticClass();
 
+        Subpart();
         float const * m_vertexBase;
         int m_vertexStriding;
         int m_numVertices;
@@ -54,18 +55,37 @@ public:
     static hkInternalClassMember const Members[];
     static void * operator new(unsigned int size, void * storage) { return storage; }
 
+    static void operator delete(void * p);
+
+    hkpMeshShape(float radius, int numBitsForSubpartIndex);
     hkpMeshShape(hkFinishLoadedObjectFlag flag);
-    virtual ~hkpMeshShape();
+    virtual void calcContentStatistics(hkStatisticsCollector * collector, hkClass const * cls) const;
+    virtual void getAabbImpl(hkTransform const & transform, float tolerance, hkAabb & bounds) const;
+    virtual void initWeldingInfo(hkpWeldingUtility::WeldingType type);
+    virtual void setWeldingInfo(hkpShapeKey key, short info);
+    virtual void addSubpart(Subpart const & subpart);
     virtual hkpShapeKey getFirstKey() const;
     virtual hkpShapeKey getNextKey(hkpShapeKey oldKey) const;
     virtual hkpShape const * getChildShape(hkpShapeKey key, hkpShapeBuffer & buffer) const;
     virtual unsigned int getCollisionFilterInfo(hkpShapeKey key) const;
 
+    int getNumSubparts() const;
+    Subpart const & getSubpartAt(int i) const;
+    int getNumBitsForSubpartIndex() const;
+    float getRadius() const;
+    void setScaling(hkVector4 const & scaling);
+    hkpMeshMaterial const * getMeshMaterial(hkpShapeKey key) const;
+    int getMaterialIndex(hkpShapeKey key) const;
+
+protected:
+    void assertSubpartValidity(Subpart const & part);
+
+public:
     __declspec(align(16)) hkVector4 m_scaling;
     int m_numBitsForSubpartIndex;
     hkArray<Subpart> m_subparts;
     hkArray<unsigned short> m_weldingInfo;
-    unsigned char m_weldingType;
+    hkEnum<hkpWeldingUtility::WeldingType, unsigned char> m_weldingType;
     float m_radius;
     int m_pad[3];
 };

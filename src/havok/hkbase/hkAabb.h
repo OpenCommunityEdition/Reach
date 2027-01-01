@@ -24,6 +24,7 @@ public:
     static hkClass const & staticClass();
 
     hkAabb();
+    void setEmpty();
     void getCenter(hkVector4 & center) const;
     void getHalfExtents(hkVector4 & halfExtents) const;
 

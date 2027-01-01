@@ -1,5 +1,8 @@
 /* ---------- headers */
 
+#define HK_LIBRARY_BUILD
+#define HK_DISABLE_MATH_CONSTRUCTORS
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
 #include "havok\hkpcollide\hkpStorageMeshShape.h"
 
 /* ---------- constants */
@@ -11,6 +14,322 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+#include "havok/hkbase/hkArrayInline.h"
+#include "havok/hkbase/hkRadixSort.h"
+#include "havok/hkbase/hkMemoryRouter.h"
+#include "havok/hkpcollide/hkpTriangleShape.h"
+#include "havok/hkpcollide/hkpMeshMaterialClass.h"
+
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ ".\\Shape\\Deprecated\\StorageMesh\\hkpStorageMeshShape.cpp"
+
+hkpStorageMeshShape::SubpartStorage::SubpartStorage(hkFinishLoadedObjectFlag flag)
+    : hkReferencedObject(flag), m_vertices(flag), m_indices16(flag), m_indices32(flag),
+      m_materialIndices(flag), m_materials(flag), m_materialIndices16(flag)
+{
+}
+
+hkpStorageMeshShape::hkpStorageMeshShape(hkFinishLoadedObjectFlag flag)
+    : hkpMeshShape(flag), m_storage(flag)
+{
+    if (flag.m_finishing)
+    {
+        for (int i = 0; i < m_subparts.getSize(); ++i)
+        {
+            Subpart & part = m_subparts[i];
+            SubpartStorage & data = *m_storage[i];
+            part.m_vertexBase = data.m_vertices.begin();
+            if (part.m_stridingType == INDICES_INT16)
+                part.m_indexBase = data.m_indices16.begin();
+            else
+                part.m_indexBase = data.m_indices32.begin();
+            if (part.m_materialIndexStridingType == MATERIAL_INDICES_INT8)
+                part.m_materialIndexBase = data.m_materialIndices.begin();
+            else
+                part.m_materialIndexBase = data.m_materialIndices16.begin();
+            part.m_materialBase = reinterpret_cast<hkpMeshMaterial const *>(data.m_materials.begin());
+        }
+    }
+}
+
+hkpStorageMeshShape::hkpStorageMeshShape(float radius, int numBitsForSubpartIndex)
+    : hkpMeshShape(radius, numBitsForSubpartIndex)
+{
+}
+
+hkpStorageMeshShape::~hkpStorageMeshShape()
+{
+    for (int i = 0; i < m_storage.getSize(); ++i)
+        m_storage[i]->removeReference();
+}
+
+hkpStorageMeshShape::hkpStorageMeshShape(hkpMeshShape const * original)
+    : hkpMeshShape(original->getRadius(), original->getNumBitsForSubpartIndex())
+{
+    m_scaling = original->m_scaling;
+    m_userData = original->m_userData;
+    m_disableWelding = original->m_disableWelding;
+    for (int i = 0; i < original->getNumSubparts(); ++i)
+        addSubpart(original->getSubpartAt(i));
+    m_weldingInfo = original->m_weldingInfo;
+    m_weldingType = original->m_weldingType;
+
+    hkpShapeKey korig = original->getFirstKey();
+    hkpShapeKey kthis = getFirstKey();
+    for (;;)
+    {
+#line 94
+        HK_ASSERT(0x30fa7b46, korig == kthis);
+        if (korig == HK_INVALID_SHAPE_KEY)
+            break;
+        __declspec(align(16)) hkpShapeBuffer borig, bthis;
+        hkpTriangleShape const * torig = static_cast<hkpTriangleShape const *>(original->getChildShape(korig, borig));
+        hkpTriangleShape const * tthis = static_cast<hkpTriangleShape const *>(getChildShape(kthis, bthis));
+        for (int j = 0; j < 3; ++j)
+        {
+#line 105
+            HK_ASSERT(0x55c9ebfc, torig->getVertex(j).equals3( tthis->getVertex(j), 0 ));
+        }
+        korig = original->getNextKey(korig);
+        kthis = original->getNextKey(kthis);
+    }
+}
+
+int storageMeshShape_numIndices(int stride, int numTriangles)
+{
+    switch (stride)
+    {
+    case 1: return numTriangles + 2;
+    case 2: return numTriangles * 2 + 1;
+    default: return numTriangles * 3;
+    }
+}
+
+void hkpStorageMeshShape::addSubpart(Subpart const & partIn)
+{
+    assertSubpartValidity(partIn);
+    Subpart & part = m_subparts.expandOne();
+    m_storage.pushBack(new SubpartStorage);
+    SubpartStorage & data = *m_storage.back();
+    {
+        float * dst = data.m_vertices.expandBy(partIn.m_numVertices * 3);
+        float const * src = partIn.m_vertexBase;
+        for (int i = 0; i < partIn.m_numVertices; ++i)
+        {
+            dst[0] = src[0];
+            dst[1] = src[1];
+            dst[2] = src[2];
+            dst += 3;
+            src = hkAddByteOffsetConst(src, partIn.m_vertexStriding);
+        }
+        part.m_vertexBase = data.m_vertices.begin();
+        part.m_vertexStriding = 3 * sizeof(float);
+        part.m_numVertices = partIn.m_numVertices;
+    }
+    {
+        void const * indexBase;
+        if (partIn.m_stridingType == INDICES_INT16)
+        {
+            int stride = partIn.m_indexStriding / sizeof(unsigned short);
+            part.m_indexStriding = (stride <= 2 ? stride : 3) * sizeof(unsigned short);
+            int numStoredIndices = storageMeshShape_numIndices(stride, partIn.m_numTriangles);
+            unsigned short * dst = data.m_indices16.expandBy(numStoredIndices);
+            indexBase = dst;
+            unsigned short const * src = static_cast<unsigned short const *>(partIn.m_indexBase);
+            for (int i = 0; i < partIn.m_numTriangles; ++i)
+            {
+                dst[0] = src[0];
+                dst[1] = src[1];
+                dst[2] = src[2];
+                dst = hkAddByteOffset(dst, part.m_indexStriding);
+                src = hkAddByteOffsetConst(src, partIn.m_indexStriding);
+            }
+        }
+        else
+        {
+            int stride = partIn.m_indexStriding / sizeof(unsigned int);
+            part.m_indexStriding = (stride <= 2 ? stride : 3) * sizeof(unsigned int);
+            int numStoredIndices = storageMeshShape_numIndices(stride, partIn.m_numTriangles);
+            unsigned int * dst = data.m_indices32.expandBy(numStoredIndices);
+            indexBase = dst;
+            unsigned int const * src = static_cast<unsigned int const *>(partIn.m_indexBase);
+            for (int i = 0; i < partIn.m_numTriangles; ++i)
+            {
+                dst[0] = src[0];
+                dst[1] = src[1];
+                dst[2] = src[2];
+                dst = hkAddByteOffset(dst, part.m_indexStriding);
+                src = hkAddByteOffsetConst(src, partIn.m_indexStriding);
+            }
+        }
+        part.m_stridingType = partIn.m_stridingType;
+        part.m_numTriangles = partIn.m_numTriangles;
+        part.m_flipAlternateTriangles = partIn.m_flipAlternateTriangles;
+        part.m_indexBase = indexBase;
+    }
+
+    part.m_materialIndexStridingType = partIn.m_materialIndexStridingType;
+    if (partIn.m_materialIndexBase)
+    {
+        if (partIn.m_materialIndexStridingType == MATERIAL_INDICES_INT8)
+        {
+            if (partIn.m_materialIndexStriding == 0)
+            {
+                data.m_materialIndices.pushBack(*static_cast<unsigned char const *>(partIn.m_materialIndexBase));
+                part.m_materialIndexBase = &data.m_materialIndices.back();
+            }
+            else
+            {
+                unsigned char * dst = data.m_materialIndices.expandBy(partIn.m_numTriangles);
+                part.m_materialIndexBase = dst;
+                unsigned char const * src = static_cast<unsigned char const *>(partIn.m_materialIndexBase);
+                for (int i = 0; i < partIn.m_numTriangles; ++i)
+                {
+                    dst[i] = *src;
+                    src = hkAddByteOffsetConst(src, partIn.m_materialIndexStriding);
+                }
+            }
+        }
+        else
+        {
+            if (partIn.m_materialIndexStriding == 0)
+            {
+                data.m_materialIndices16.pushBack(*static_cast<unsigned short const *>(partIn.m_materialIndexBase));
+                part.m_materialIndexBase = &data.m_materialIndices16.back();
+            }
+            else
+            {
+                unsigned short * dst = data.m_materialIndices16.expandBy(partIn.m_numTriangles);
+                part.m_materialIndexBase = dst;
+                unsigned short const * src = static_cast<unsigned short const *>(partIn.m_materialIndexBase);
+                for (int i = 0; i < partIn.m_numTriangles; ++i)
+                {
+                    dst[i] = *src;
+                    src = hkAddByteOffsetConst(src, partIn.m_materialIndexStriding);
+                }
+            }
+        }
+
+        part.m_materialIndexStriding = partIn.m_materialIndexStriding;
+        if (part.m_materialIndexStriding)
+        {
+            switch (part.m_materialIndexStridingType)
+            {
+            case MATERIAL_INDICES_INT8: part.m_materialIndexStriding = sizeof(unsigned char); break;
+            case MATERIAL_INDICES_INT16: part.m_materialIndexStriding = sizeof(unsigned short); break;
+            default:
+#line 240
+                HK_ASSERT2(0xad45f3f3, 0, "hkpMeshShape::m_materialIndexType not properly specified.");
+            }
+        }
+    }
+    else
+    {
+        part.m_materialIndexBase = HK_NULL;
+        part.m_materialIndexStriding = 0;
+    }
+    if (part.m_materialIndexBase)
+    {
+#line 255
+        HK_ASSERT2(0xad87fb7b, partIn.m_materialBase, "Materials not defined for a hkpMeshShape::SubPart.");
+        if (partIn.m_materialStriding == 0)
+        {
+            data.m_materials.pushBack(partIn.m_materialBase->m_filterInfo);
+            part.m_materialStriding = 0;
+            part.m_numMaterials = 1;
+        }
+        else
+        {
+            hkUint32 * dst = data.m_materials.expandBy(partIn.m_numMaterials);
+            hkUint32 const * src = &partIn.m_materialBase->m_filterInfo;
+            for (int i = 0; i < partIn.m_numMaterials; ++i)
+            {
+                dst[i] = *src;
+                src = hkAddByteOffsetConst(src, partIn.m_materialStriding);
+            }
+            part.m_materialStriding = sizeof(hkUint32);
+            part.m_numMaterials = partIn.m_numMaterials;
+        }
+        part.m_materialBase = reinterpret_cast<hkpMeshMaterial const *>(data.m_materials.begin());
+    }
+    else
+    {
+        part.m_numMaterials = 1;
+        part.m_materialBase = reinterpret_cast<hkpMeshMaterial const *>(&hkVector4::getZero());
+        part.m_materialStriding = 0;
+        part.m_materialIndexBase = &hkVector4::getZero();
+    }
+    part.m_triangleOffset = partIn.m_triangleOffset;
+#line 287
+    HK_ASSERT2(0x75971a9b, partIn.m_materialStriding==0 || partIn.m_materialStriding==sizeof(hkUint32), "Only the m_filterInfo member is copied from the mesh material.");
+}
+
+void * hkpStorageMeshShape::SubpartStorage::operator new(unsigned int size)
+{
+    HK_ASSERT_OBJECT_SIZE_OK_FUNC(size);
+    hkReferencedObject * object = static_cast<hkReferencedObject *>(hkMemoryRouter::getInstance().heap().blockAlloc(size));
+    object->m_memSizeAndFlags = static_cast<unsigned short>(size);
+    return object;
+}
+
+void hkpStorageMeshShape::SubpartStorage::operator delete(void * p)
+{
+    hkReferencedObject * object = static_cast<hkReferencedObject *>(p);
+    hkMemoryRouter::getInstance().heap().blockFree(p, object->m_memSizeAndFlags);
+}
+
+hkpStorageMeshShape::SubpartStorage::SubpartStorage()
+{
+}
+
+hkpStorageMeshShape::SubpartStorage::~SubpartStorage()
+{
+}
+
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ HK_SOURCE_ROOT "Physics/Collide/Shape/Deprecated/Mesh/hkpMeshShape.inl"
+
+int hkpMeshShape::getNumSubparts() const
+{
+    return m_subparts.getSize();
+}
+
+hkpMeshShape::Subpart const & hkpMeshShape::getSubpartAt(int i) const
+{
+#line 22
+    HK_ASSERT2(0x2bb0d984, i < m_subparts.getSize(), "You are trying to access a subpart which is not in the subpart array");
+    return m_subparts[i];
+}
+
+int hkpMeshShape::getNumBitsForSubpartIndex() const
+{
+    return m_numBitsForSubpartIndex;
+}
+
+float hkpMeshShape::getRadius() const
+{
+    return m_radius;
+}
+
+hkpMeshShape::Subpart::Subpart()
+{
+    m_materialIndexStridingType = MATERIAL_INDICES_INT8;
+    m_materialIndexStriding = 0;
+    m_materialStriding = 0;
+    m_numMaterials = 1;
+    m_materialBase = HK_NULL;
+    m_materialIndexBase = HK_NULL;
+    m_triangleOffset = -1;
+    m_flipAlternateTriangles = 0;
+    m_vertexBase = HK_NULL;
+    m_vertexStriding = -1;
+    m_numVertices = -1;
+    m_indexBase = HK_NULL;
+    m_stridingType = INDICES_INVALID;
+    m_indexStriding = -1;
+    m_numTriangles = -1;
+}
 
 /* ---------- private code */
 

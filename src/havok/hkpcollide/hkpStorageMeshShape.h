@@ -13,11 +13,14 @@
 class hkpStorageMeshShape : public hkpMeshShape
 {
 public:
-    class SubpartStorage : public hkReferencedObject
+    struct SubpartStorage : public hkReferencedObject
     {
     public:
         static hkClass const & staticClass();
         static void * operator new(unsigned int, void * storage) { return storage; }
+        static void * operator new(unsigned int size);
+        static void operator delete(void * p);
+        SubpartStorage();
         explicit SubpartStorage(hkFinishLoadedObjectFlag flag);
         virtual ~SubpartStorage();
 
@@ -31,6 +34,9 @@ public:
 
     static hkClass const & staticClass();
     static hkInternalClassMember const Members[];
+    hkpStorageMeshShape(float radius, int numBitsForSubpartIndex);
+    explicit hkpStorageMeshShape(hkpMeshShape const * original);
+    virtual void addSubpart(Subpart const & partIn);
     explicit hkpStorageMeshShape(hkFinishLoadedObjectFlag flag);
     virtual ~hkpStorageMeshShape();
 

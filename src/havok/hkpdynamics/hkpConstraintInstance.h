@@ -107,6 +107,7 @@ protected:
     explicit hkpConstraintInstance(ConstraintPriority priority);
 
 public:
+    void * getRuntime() const;
     hkpConstraintOwner * getOwner() const;
     virtual ~hkpConstraintInstance();
     virtual void entityAddedCallback(hkpEntity * entity);

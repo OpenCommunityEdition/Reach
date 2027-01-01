@@ -66,7 +66,7 @@ public:
         float m_acceleratorPedalInput;
         float m_brakePedalInput;
         float m_steeringWheelInput;
-        hkUint8 m_handbrakeOn;
+        hkBool m_handbrakeOn;
         hkUint8 m_tryingToReverse;
     };
 

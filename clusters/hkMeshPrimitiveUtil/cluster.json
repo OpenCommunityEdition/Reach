@@ -1,0 +1,104 @@
+{
+  "cluster": "hkMeshPrimitiveUtil",
+  "description": "havok/hkGeometryUtilities/hkMeshPrimitiveUtil.cpp (13 functions, 4420 bytes of .text)",
+  "tus": [
+    "src/havok/hkGeometryUtilities/hkMeshPrimitiveUtil.cpp"
+  ],
+  "headers": [
+    "src/havok/hkGeometryUtilities/hkMeshPrimitiveUtil.h",
+    "src/havok/hkGeometryUtilities/hkMeshShapeClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?getPrimitiveStyle@hkMeshPrimitiveUtil@@SA?AW4PrimitiveStyle@1@W4PrimitiveType@hkMeshSection@@@Z",
+      "symbol": "?getPrimitiveStyle@hkMeshPrimitiveUtil@@SA?AW4PrimitiveStyle@1@W4PrimitiveType@hkMeshSection@@@Z",
+      "rva": "0x8482c0d8",
+      "size_bytes": 212,
+      "tu_file": "src/havok/hkGeometryUtilities/hkMeshPrimitiveUtil.cpp"
+    },
+    {
+      "name": "?calculateNumIndices@hkMeshPrimitiveUtil@@SAHW4PrimitiveType@hkMeshSection@@H@Z",
+      "symbol": "?calculateNumIndices@hkMeshPrimitiveUtil@@SAHW4PrimitiveType@hkMeshSection@@H@Z",
+      "rva": "0x8482c1b0",
+      "size_bytes": 236,
+      "tu_file": "src/havok/hkGeometryUtilities/hkMeshPrimitiveUtil.cpp"
+    },
+    {
+      "name": "?calculateNumPrimitives@hkMeshPrimitiveUtil@@SAHW4PrimitiveType@hkMeshSection@@H@Z",
+      "symbol": "?calculateNumPrimitives@hkMeshPrimitiveUtil@@SAHW4PrimitiveType@hkMeshSection@@H@Z",
+      "rva": "0x8482c2a0",
+      "size_bytes": 244,
+      "tu_file": "src/havok/hkGeometryUtilities/hkMeshPrimitiveUtil.cpp"
+    },
+    {
+      "name": "?appendTriangleIndices@hkMeshPrimitiveUtil@@SAXW4PrimitiveType@hkMeshSection@@HHAAV?$hkArray@GUhkContainerHeapAllocator@@@@@Z",
+      "symbol": "?appendTriangleIndices@hkMeshPrimitiveUtil@@SAXW4PrimitiveType@hkMeshSection@@HHAAV?$hkArray@GUhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x8482c398",
+      "size_bytes": 552,
+      "tu_file": "src/havok/hkGeometryUtilities/hkMeshPrimitiveUtil.cpp"
+    },
+    {
+      "name": "?appendTriangleIndices@hkMeshPrimitiveUtil@@SAXW4PrimitiveType@hkMeshSection@@HHAAV?$hkArray@IUhkContainerHeapAllocator@@@@@Z",
+      "symbol": "?appendTriangleIndices@hkMeshPrimitiveUtil@@SAXW4PrimitiveType@hkMeshSection@@HHAAV?$hkArray@IUhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x8482c5c0",
+      "size_bytes": 536,
+      "tu_file": "src/havok/hkGeometryUtilities/hkMeshPrimitiveUtil.cpp"
+    },
+    {
+      "name": "?appendTriangleIndices16@hkMeshPrimitiveUtil@@SAXW4PrimitiveType@hkMeshSection@@PBGHHAAV?$hkArray@GUhkContainerHeapAllocator@@@@@Z",
+      "symbol": "?appendTriangleIndices16@hkMeshPrimitiveUtil@@SAXW4PrimitiveType@hkMeshSection@@PBGHHAAV?$hkArray@GUhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x8482c7d8",
+      "size_bytes": 664,
+      "tu_file": "src/havok/hkGeometryUtilities/hkMeshPrimitiveUtil.cpp"
+    },
+    {
+      "name": "?appendTriangleIndices32@hkMeshPrimitiveUtil@@SAXW4PrimitiveType@hkMeshSection@@PBIHHAAV?$hkArray@IUhkContainerHeapAllocator@@@@@Z",
+      "symbol": "?appendTriangleIndices32@hkMeshPrimitiveUtil@@SAXW4PrimitiveType@hkMeshSection@@PBIHHAAV?$hkArray@IUhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x8482ca70",
+      "size_bytes": 640,
+      "tu_file": "src/havok/hkGeometryUtilities/hkMeshPrimitiveUtil.cpp"
+    },
+    {
+      "name": "?appendTriangleIndices@hkMeshPrimitiveUtil@@SAXABUhkMeshSection@@AAV?$hkArray@GUhkContainerHeapAllocator@@@@@Z",
+      "symbol": "?appendTriangleIndices@hkMeshPrimitiveUtil@@SAXABUhkMeshSection@@AAV?$hkArray@GUhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x8482ccf0",
+      "size_bytes": 412,
+      "tu_file": "src/havok/hkGeometryUtilities/hkMeshPrimitiveUtil.cpp"
+    },
+    {
+      "name": "?appendTriangleIndices@hkMeshPrimitiveUtil@@SAXABUhkMeshSection@@AAV?$hkArray@IUhkContainerHeapAllocator@@@@@Z",
+      "symbol": "?appendTriangleIndices@hkMeshPrimitiveUtil@@SAXABUhkMeshSection@@AAV?$hkArray@IUhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x8482ce90",
+      "size_bytes": 720,
+      "tu_file": "src/havok/hkGeometryUtilities/hkMeshPrimitiveUtil.cpp"
+    },
+    {
+      "name": "?appendTriangleIndices@hkMeshPrimitiveUtil@@SAXPBVhkMeshShape@@HAAV?$hkArray@GUhkContainerHeapAllocator@@@@@Z",
+      "symbol": "?appendTriangleIndices@hkMeshPrimitiveUtil@@SAXPBVhkMeshShape@@HAAV?$hkArray@GUhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x8482d160",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkGeometryUtilities/hkMeshPrimitiveUtil.cpp"
+    },
+    {
+      "name": "??0hkMeshSection@@QAA@XZ",
+      "symbol": "??0hkMeshSection@@QAA@XZ",
+      "rva": "0x8482d1e0",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkGeometryUtilities/hkMeshPrimitiveUtil.cpp"
+    },
+    {
+      "name": "??0?$hkEnum@W4PrimitiveType@hkMeshSection@@E@@QAA@XZ",
+      "symbol": "??0?$hkEnum@W4PrimitiveType@hkMeshSection@@E@@QAA@XZ",
+      "rva": "0x8482d218",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkGeometryUtilities/hkMeshPrimitiveUtil.cpp"
+    },
+    {
+      "name": "??0?$hkEnum@W4MeshSectionIndexType@hkMeshSection@@E@@QAA@XZ",
+      "symbol": "??0?$hkEnum@W4MeshSectionIndexType@hkMeshSection@@E@@QAA@XZ",
+      "rva": "0x8482d228",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkGeometryUtilities/hkMeshPrimitiveUtil.cpp"
+    }
+  ]
+}

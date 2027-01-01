@@ -4,6 +4,8 @@
 
 /* ---------- headers */
 
+#include "havok/hkpdynamics/hkpConstraintConstructionKit.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -64,6 +66,12 @@ public:
     static int const BEGIN_CONSTRAINT_CHAIN_TYPES = 100;
 
     unsigned long m_userData;
+};
+
+struct hkpConstraintData::ConstraintInfo : public hkpConstraintInfo
+{
+    hkpConstraintAtom const * m_atoms;
+    int m_sizeOfAllAtoms;
 };
 
 struct hkpConstraintData::RuntimeInfo

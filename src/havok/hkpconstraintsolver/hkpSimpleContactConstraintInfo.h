@@ -33,6 +33,9 @@ struct hkpSimpleContactConstraintDataInfo
     {
     }
 
+    void init();
+
+    __declspec(align(16))
     unsigned short m_flags;
     unsigned short m_index;
     unsigned int m_data[7];

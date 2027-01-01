@@ -24,6 +24,10 @@ public:
     enum MaterialIndexStridingType;
     enum IndexStridingType;
 
+    enum SubpartType { SUBPART_TRIANGLES, SUBPART_SHAPE };
+    enum IndexStridingType { INDICES_INVALID, INDICES_INT8, INDICES_INT16, INDICES_INT32, INDICES_MAX_ID };
+    enum MaterialIndexStridingType { MATERIAL_INDICES_INVALID, MATERIAL_INDICES_INT8, MATERIAL_INDICES_INT16, MATERIAL_INDICES_MAX_ID };
+
     struct Subpart
     {
         static hkClass const & staticClass();
@@ -65,6 +69,34 @@ public:
     static hkClass const & staticClass();
     static hkInternalClassMember const Members[];
     static void * operator new(unsigned int, void * storage) { return storage; }
+    static void operator delete(void * p);
+    hkpExtendedMeshShape(float radius, int numBitsForSubpartIndex);
+    virtual void setWeldingInfo(hkpShapeKey key, short info);
+    virtual void initWeldingInfo(hkpWeldingUtility::WeldingType type);
+    virtual int getNumChildShapes() const;
+    virtual unsigned int getCollisionFilterInfo(hkpShapeKey key) const;
+    virtual void getAabbImpl(hkTransform const & transform, float tolerance, hkAabb & bounds) const;
+    virtual int calcSizeForSpu(CalcSizeForSpuInput const & input, int sizeLeft) const;
+    virtual void addTrianglesSubpart(TrianglesSubpart const & partIn);
+    virtual int addShapesSubpart(ShapesSubpart const & partIn);
+    int getNumTrianglesSubparts() const;
+    int getNumShapesSubparts() const;
+    TrianglesSubpart const & getTrianglesSubpartAt(int i) const;
+    ShapesSubpart const & getShapesSubpartAt(int i) const;
+    SubpartType getSubpartType(hkpShapeKey key) const;
+    int getNumBitsForSubpartIndex() const;
+    float getRadius() const;
+    void recalcAabbExtents();
+
+protected:
+    void assertTrianglesSubpartValidity(TrianglesSubpart const & part);
+    void assertShapesSubpartValidity(ShapesSubpart const & part);
+    TrianglesSubpart * expandOneTriangleSubparts();
+    ShapesSubpart * expandOneShapesSubparts();
+    int _getNumChildShapesInTrianglesSubpart(TrianglesSubpart const & part, int index) const;
+    int _getNumChildShapesInShapesSubpart(ShapesSubpart const & part) const;
+
+public:
     explicit hkpExtendedMeshShape(hkFinishLoadedObjectFlag flag);
     virtual ~hkpExtendedMeshShape();
     virtual hkpShapeKey getFirstKey() const;
@@ -79,7 +111,7 @@ public:
     hkArray<TrianglesSubpart> m_trianglesSubparts;
     hkArray<ShapesSubpart> m_shapesSubparts;
     hkArray<hkUint16> m_weldingInfo;
-    hkUint8 m_weldingType;
+    hkEnum<hkpWeldingUtility::WeldingType, hkUint8> m_weldingType;
     unsigned int m_defaultCollisionFilterInfo;
     int m_cachedNumChildShapes;
     float m_triangleRadius;

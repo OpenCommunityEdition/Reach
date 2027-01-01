@@ -41,6 +41,7 @@ public:
             hkMemoryRouter::getInstance().heap().blockFree(p, sizeof(hkpNamedMeshMaterial));
     }
 
+    hkpNamedMeshMaterial();
     explicit hkpNamedMeshMaterial(hkFinishLoadedObjectFlag flag)
         : m_name(flag)
     {

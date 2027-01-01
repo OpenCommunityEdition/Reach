@@ -1,6 +1,14 @@
 /* ---------- headers */
 
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
+
 #include "havok\hkGeometryUtilities\hkMemoryMeshShape.h"
+
+#include "havok/hkGeometryUtilities/hkMeshPrimitiveUtil.h"
+#include "havok/hkbase/hkStatisticsCollector.h"
+#include "havok/hkbase/hkString.h"
+
+#define __FILE_HAVOK__ ".\\Mesh\\Memory\\hkMemoryMeshShape.cpp"
 
 /* ---------- constants */
 
@@ -11,6 +19,117 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+hkMemoryMeshShape::hkMemoryMeshShape(hkMeshSectionCinfo const * sections, int numSections)
+{
+    m_name = HK_NULL;
+    int numIndices16 = 0;
+    int numIndices32 = 0;
+    for (int i = 0; i < numSections; ++i)
+    {
+        hkMeshSectionCinfo const & section = sections[i];
+        int numIndices = hkMeshPrimitiveUtil::calculateNumIndices(section.m_primitiveType, section.m_numPrimitives);
+        switch (section.m_indexType)
+        {
+        case hkMeshSection::INDEX_TYPE_NONE:
+            break;
+        case hkMeshSection::INDEX_TYPE_UINT16:
+            numIndices16 += numIndices;
+            break;
+        case hkMeshSection::INDEX_TYPE_UINT32:
+            numIndices32 += numIndices;
+            break;
+        default:
+#line 39
+            HK_ASSERT(0x01312312, !"Unknown type");
+        }
+    }
+    m_indices16.reserve(numIndices16);
+    m_indices32.reserve(numIndices32);
+    m_sections.setSize(numSections);
+    for (int i = 0; i < numSections; ++i)
+    {
+        hkMeshSectionCinfo const & src = sections[i];
+        hkMeshSectionCinfo & dst = m_sections[i];
+        dst = src;
+        reinterpret_cast<hkReferencedObject const *>(dst.m_vertexBuffer)->addReference();
+        if (dst.m_material)
+            dst.m_material->addReference();
+        switch (src.m_indexType)
+        {
+        case hkMeshSection::INDEX_TYPE_NONE:
+            break;
+        case hkMeshSection::INDEX_TYPE_UINT16:
+        {
+            int numIndices = hkMeshPrimitiveUtil::calculateNumIndices(src.m_primitiveType, src.m_numPrimitives);
+            unsigned short * indices = m_indices16.expandBy(numIndices);
+            hkString::memCpy(indices, src.m_indices, numIndices * sizeof(unsigned short));
+            dst.m_indices = indices;
+            break;
+        }
+        case hkMeshSection::INDEX_TYPE_UINT32:
+        {
+            int numIndices = hkMeshPrimitiveUtil::calculateNumIndices(src.m_primitiveType, src.m_numPrimitives);
+            unsigned int * indices = m_indices32.expandBy(numIndices);
+            hkString::memCpy(indices, src.m_indices, numIndices * sizeof(unsigned int));
+            dst.m_indices = indices;
+        }
+        }
+    }
+}
+
+hkMemoryMeshShape::~hkMemoryMeshShape()
+{
+    int numSections = m_sections.getSize();
+    for (int i = 0; i < numSections; ++i)
+    {
+        hkMeshSectionCinfo & section = m_sections[i];
+        reinterpret_cast<hkReferencedObject const *>(section.m_vertexBuffer)->removeReference();
+        if (section.m_material)
+            section.m_material->removeReference();
+    }
+}
+
+int hkMemoryMeshShape::getNumSections() const
+{
+    return m_sections.getSize();
+}
+
+void hkMemoryMeshShape::lockSection(int section, unsigned char access, hkMeshSection & result) const
+{
+    hkMeshSectionCinfo const & src = m_sections[section];
+    result.m_primitiveType = src.m_primitiveType;
+    result.m_numPrimitives = src.m_numPrimitives;
+    result.m_numIndices = hkMeshPrimitiveUtil::calculateNumIndices(src.m_primitiveType, src.m_numPrimitives);
+    result.m_vertexStartIndex = src.m_vertexStartIndex;
+    result.m_indexType = src.m_indexType;
+    result.m_transformIndex = src.m_transformIndex;
+    result.m_vertexBuffer = (access & ACCESS_VERTEX_BUFFER) ? src.m_vertexBuffer : HK_NULL;
+    result.m_indices = HK_NULL;
+    if ((access & ACCESS_INDICES) && src.m_indexType != hkMeshSection::INDEX_TYPE_NONE)
+        result.m_indices = src.m_indices;
+    result.m_material = src.m_material;
+    result.m_sectionIndex = section;
+}
+
+void hkMemoryMeshShape::unlockSection(hkMeshSection const &) const
+{
+    // Section storage is owned by the shape and remains directly accessible.
+}
+
+void hkMemoryMeshShape::calcContentStatistics(hkStatisticsCollector * collector, hkClass const *) const
+{
+    collector->addArray("indices16", m_indices16);
+    collector->addArray("indices32", m_indices32);
+    collector->addArray("sections", m_sections);
+    int numSections = m_sections.getSize();
+    for (int i = 0; i < numSections; ++i)
+    {
+        hkMeshSectionCinfo const & section = m_sections[i];
+        collector->addReferencedObject("vertexBuffer", reinterpret_cast<hkReferencedObject const *>(section.m_vertexBuffer), 0);
+        collector->addReferencedObject("material", section.m_material, 0);
+    }
+}
 
 /* ---------- private code */
 

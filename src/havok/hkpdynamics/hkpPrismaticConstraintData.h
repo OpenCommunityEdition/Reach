@@ -15,6 +15,27 @@
 class hkpPrismaticConstraintData : public hkpConstraintData
 {
 public:
+    hkpPrismaticConstraintData();
+    void setInWorldSpace(hkTransform const & bodyA, hkTransform const & bodyB, hkVector4 const & pivot, hkVector4 const & axis);
+    void setInBodySpace(hkVector4 const & pivotA, hkVector4 const & pivotB, hkVector4 const & axisA, hkVector4 const & axisB, hkVector4 const & perpA, hkVector4 const & perpB);
+    void setMotor(hkpConstraintMotor * motor);
+    void setMotorActive(hkpConstraintInstance * instance, hkBool active);
+
+    struct Runtime
+    {
+        struct SolverResult
+        {
+            float m_impulse;
+            float m_internalSolverData;
+        };
+
+        SolverResult m_solverResults[8];
+        hkBool m_initialized;
+        float m_previousTargetPosition;
+    };
+
+    static Runtime * getRuntime(void * runtime) { return static_cast<Runtime *>(runtime); }
+
     virtual hkBool isValid() const;
     virtual int getType() const;
     virtual void getRuntimeInfo(hkBool wantRuntime, RuntimeInfo & info) const;
@@ -43,6 +64,10 @@ public:
             }
             return storage;
         }
+
+        Atoms() {}
+        hkpConstraintAtom const * getAtoms() const { return &m_transforms; }
+        int getSizeOfAllAtoms() const { return hkGetByteOffsetInt(this, &m_linLimit + 1); }
 
         explicit Atoms(hkFinishLoadedObjectFlag flag)
             : m_transforms(flag),

@@ -14,12 +14,14 @@ class hkHalf
 {
 public:
     hkHalf();
+    hkHalf & operator=(float const & value);
 
 private:
     short m_value;
 };
 
 typedef unsigned long hkUlong;
+typedef unsigned int hkUint32;
 typedef unsigned char hkUint8;
 typedef signed char hkInt8;
 typedef unsigned short hkUint16;

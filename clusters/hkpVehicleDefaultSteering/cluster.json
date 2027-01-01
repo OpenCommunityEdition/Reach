@@ -1,0 +1,40 @@
+{
+  "cluster": "hkpVehicleDefaultSteering",
+  "description": "havok/hkpVehicle/hkpVehicleDefaultSteering.cpp (4 functions, 680 bytes of .text)",
+  "tus": [
+    "src/havok/hkpVehicle/hkpVehicleDefaultSteering.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpVehicle/hkpVehicleSteeringClass.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkpVehicleDefaultSteering@@QAA@XZ",
+      "symbol": "??0hkpVehicleDefaultSteering@@QAA@XZ",
+      "rva": "0x84843148",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultSteering.cpp"
+    },
+    {
+      "name": "?calcMainSteeringAngle@hkpVehicleDefaultSteering@@UAAXMPBVhkpVehicleInstance@@ABUFilteredDriverInputOutput@hkpVehicleDriverInput@@AAUSteeringAnglesOutput@hkpVehicleSteering@@@Z",
+      "symbol": "?calcMainSteeringAngle@hkpVehicleDefaultSteering@@UAAXMPBVhkpVehicleInstance@@ABUFilteredDriverInputOutput@hkpVehicleDriverInput@@AAUSteeringAnglesOutput@hkpVehicleSteering@@@Z",
+      "rva": "0x848431b0",
+      "size_bytes": 284,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultSteering.cpp"
+    },
+    {
+      "name": "?calcSteering@hkpVehicleDefaultSteering@@UAAXMPBVhkpVehicleInstance@@ABUFilteredDriverInputOutput@hkpVehicleDriverInput@@AAUSteeringAnglesOutput@hkpVehicleSteering@@@Z",
+      "symbol": "?calcSteering@hkpVehicleDefaultSteering@@UAAXMPBVhkpVehicleInstance@@ABUFilteredDriverInputOutput@hkpVehicleDriverInput@@AAUSteeringAnglesOutput@hkpVehicleSteering@@@Z",
+      "rva": "0x848432d0",
+      "size_bytes": 232,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultSteering.cpp"
+    },
+    {
+      "name": "??0hkpVehicleSteering@@IAA@XZ",
+      "symbol": "??0hkpVehicleSteering@@IAA@XZ",
+      "rva": "0x848433b8",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultSteering.cpp"
+    }
+  ]
+}

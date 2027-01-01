@@ -54,6 +54,15 @@ public:
     static int vsnprintf(char * buffer, int capacity, char const * format, void * args);
     static int strCasecmp(char const * a, char const * b);
     static int strLen(char const * str);
+    static void memCpy4(void * destination, void const * source, int count)
+    {
+        unsigned int const * src = static_cast<unsigned int const *>(source);
+        unsigned int * dst = static_cast<unsigned int *>(destination);
+        for (int i = 0; i < count; ++i)
+        {
+            *dst++ = *src++;
+        }
+    }
     static void memSet4(void * dst, int value, int numWords);
     static void memClear16(void * dst, int numQuads);
 #ifndef __HAVOK_BASE_H__

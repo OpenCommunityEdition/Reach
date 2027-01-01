@@ -12,6 +12,11 @@
 
 /* ---------- definitions */
 
+template<>
+struct hkIsPodType<hkMeshSectionCinfo> : public hkTraitBool<true>
+{
+};
+
 class hkMemoryMeshShape : public hkMeshShape
 {
 public:
@@ -28,6 +33,8 @@ public:
         hkReferencedObject * object = static_cast<hkReferencedObject *>(p);
         hkMemoryRouter::getInstance().heap().blockFree(p, object->m_memSizeAndFlags);
     }
+
+    hkMemoryMeshShape(hkMeshSectionCinfo const * sections, int numSections);
 
     explicit hkMemoryMeshShape(hkFinishLoadedObjectFlag flag)
         : hkMeshShape(flag), m_sections(flag), m_indices16(flag), m_indices32(flag), m_name(flag)

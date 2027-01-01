@@ -187,5 +187,13 @@ inline void hkDeallocateChunk(T * data, int count, int memoryClass)
     hkMemoryRouter::getInstance().heap().blockFree(data, count * sizeof(T));
 }
 
+#ifndef __HAVOK_BASE_H__
+template<>
+inline void * hkAllocateChunk<void>(int count, int memoryClass)
+{
+    return hkMemoryRouter::getInstance().heap().blockAlloc(count);
+}
+#endif
+
 #endif // __HKMEMORYROUTER_H__
 

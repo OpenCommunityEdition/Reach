@@ -45,6 +45,12 @@ protected:
 
 /* ---------- definitions */
 
+struct hkpVehicleSteering::SteeringAnglesOutput
+{
+    float m_mainSteeringAngle;
+    hkArray<float> m_wheelsSteeringAngle;
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

@@ -15,7 +15,7 @@ public:
 
         float m_maxBreakingTorque;
         float m_minPedalInputToBlock;
-        bool m_isConnectedToHandbrake;
+        hkBool m_isConnectedToHandbrake;
     };
 
     static hkClass const & staticClass();

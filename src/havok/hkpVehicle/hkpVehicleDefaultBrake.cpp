@@ -1,55 +1,67 @@
-/* ---------- headers */
+#define HK_SOURCE_ROOT "d:\\build\\20090926_024535\\Source\\"
+#include "havok/hkpVehicle/hkpVehicleDefaultBrake.h"
+#include "havok/hkpVehicle/hkpVehicleInstance.h"
+#include "havok/hkpVehicle/hkpVehicleData.h"
+#include "havok/hkbase/hkMath.h"
+#include <float.h>
 
-#include "havok\hkpVehicle\hkpVehicleDefaultBrake.h"
+#define __FILE_HAVOK__ ".\\Brake\\Default\\hkpVehicleDefaultBrake.cpp"
+#define HK_REAL_EPSILON FLT_EPSILON
 
-/* ---------- constants */
+hkpVehicleBrake::hkpVehicleBrake()
+    : hkReferencedObject()
+{
+}
 
-/* ---------- definitions */
+hkpVehicleDefaultBrake::hkpVehicleDefaultBrake()
+    : m_wheelsMinTimeToBlock(0.f)
+{
+}
 
-/* ---------- prototypes */
+void hkpVehicleDefaultBrake::calcBreakingInfo(float deltaTime, hkpVehicleInstance const * vehicle,
+    hkpVehicleDriverInput::FilteredDriverInputOutput const & input, WheelBreakingOutput & output)
+{
+    float brakeInput = input.m_brakePedalInput;
+    hkBool handBrake = input.m_handbrakeOn;
+    hkBool blocking = false;
+    for (int i = 0; i < vehicle->m_data->m_numWheels; ++i)
+    {
+        output.m_isFixed[i] = hkBool(handBrake & m_wheelBrakingProperties[i].m_isConnectedToHandbrake);
+        if (brakeInput > m_wheelBrakingProperties[i].m_minPedalInputToBlock)
+            blocking = true;
 
-/* ---------- globals */
+        hkpVehicleInstance::WheelInfo const & info = vehicle->m_wheelsInfo[i];
+        float spinSpeed = info.m_spinVelocity;
+        float wheelMass = vehicle->m_data->m_wheelParams[i].m_mass;
+        float radius = vehicle->m_data->m_wheelParams[i].m_radius;
+#line 49
+        HK_ASSERT2(0xad45dee3, deltaTime > HK_REAL_EPSILON, "Non-zero deltaTime required for hkpVehicleDefaultBrake::calcBreakingInfo.");
+        float brakingForce = -(spinSpeed * radius) * (wheelMass * (1.f / deltaTime));
+        float brakeTorque = brakingForce * radius;
+        float torqueLimit = m_wheelBrakingProperties[i].m_maxBreakingTorque * brakeInput;
+        if (hkMath::fabs(brakeTorque) > torqueLimit)
+            brakeTorque = brakeTorque > 0.f ? torqueLimit : -torqueLimit;
 
-/* ---------- public code */
+        output.m_brakingTorque[i] = brakeTorque;
+    }
 
-/* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// public: hkpVehicleDefaultBrake::hkpVehicleDefaultBrake(void);
-// public: virtual void hkpVehicleDefaultBrake::calcBreakingInfo(float, class hkpVehicleInstance const *, struct hkpVehicleDriverInput::FilteredDriverInputOutput const &, struct hkpVehicleBrake::WheelBreakingOutput &);
-// public: hkArray<struct hkpVehicleDefaultBrake::WheelBrakingProperties, struct hkContainerHeapAllocator>::hkArray<struct hkpVehicleDefaultBrake::WheelBrakingProperties, struct hkContainerHeapAllocator>(void);
-// public: hkArrayBase<struct hkpVehicleDefaultBrake::WheelBrakingProperties>::hkArrayBase<struct hkpVehicleDefaultBrake::WheelBrakingProperties>(void);
-// public: struct hkpVehicleDefaultBrake::WheelBrakingProperties & hkArrayBase<struct hkpVehicleDefaultBrake::WheelBrakingProperties>::operator[](int);
-// protected: hkpVehicleBrake::hkpVehicleBrake(void);
-
-//public: hkpVehicleDefaultBrake::hkpVehicleDefaultBrake(void)
-//{
-//    mangled_ppc("??0hkpVehicleDefaultBrake@@QAA@XZ");
-//};
-
-//public: virtual void hkpVehicleDefaultBrake::calcBreakingInfo(float, class hkpVehicleInstance const *, struct hkpVehicleDriverInput::FilteredDriverInputOutput const &, struct hkpVehicleBrake::WheelBreakingOutput &)
-//{
-//    mangled_ppc("?calcBreakingInfo@hkpVehicleDefaultBrake@@UAAXMPBVhkpVehicleInstance@@ABUFilteredDriverInputOutput@hkpVehicleDriverInput@@AAUWheelBreakingOutput@hkpVehicleBrake@@@Z");
-//};
-
-//public: hkArray<struct hkpVehicleDefaultBrake::WheelBrakingProperties, struct hkContainerHeapAllocator>::hkArray<struct hkpVehicleDefaultBrake::WheelBrakingProperties, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??0?$hkArray@UWheelBrakingProperties@hkpVehicleDefaultBrake@@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: hkArrayBase<struct hkpVehicleDefaultBrake::WheelBrakingProperties>::hkArrayBase<struct hkpVehicleDefaultBrake::WheelBrakingProperties>(void)
-//{
-//    mangled_ppc("??0?$hkArrayBase@UWheelBrakingProperties@hkpVehicleDefaultBrake@@@@QAA@XZ");
-//};
-
-//public: struct hkpVehicleDefaultBrake::WheelBrakingProperties & hkArrayBase<struct hkpVehicleDefaultBrake::WheelBrakingProperties>::operator[](int)
-//{
-//    mangled_ppc("??A?$hkArrayBase@UWheelBrakingProperties@hkpVehicleDefaultBrake@@@@QAAAAUWheelBrakingProperties@hkpVehicleDefaultBrake@@H@Z");
-//};
-
-//protected: hkpVehicleBrake::hkpVehicleBrake(void)
-//{
-//    mangled_ppc("??0hkpVehicleBrake@@IAA@XZ");
-//};
-
+    if (blocking)
+    {
+        if (output.m_wheelsTimeSinceMaxPedalInput >= m_wheelsMinTimeToBlock)
+        {
+            for (int i = 0; i < vehicle->m_data->m_numWheels; ++i)
+            {
+                if (brakeInput > m_wheelBrakingProperties[i].m_minPedalInputToBlock)
+                    output.m_isFixed[i] = true;
+            }
+        }
+        else
+        {
+            output.m_wheelsTimeSinceMaxPedalInput += deltaTime;
+        }
+    }
+    else
+    {
+        output.m_wheelsTimeSinceMaxPedalInput = 0.f;
+    }
+}

@@ -40,12 +40,12 @@ struct hkMeshSection
 
     static hkClass const & staticClass();
 
-    unsigned char m_primitiveType;
+    hkEnum<hkMeshSection::PrimitiveType, unsigned char> m_primitiveType;
     int m_numPrimitives;
     int m_numIndices;
     int m_vertexStartIndex;
     int m_transformIndex;
-    unsigned char m_indexType;
+    hkEnum<hkMeshSection::MeshSectionIndexType, unsigned char> m_indexType;
     void const * m_indices;
     hkMeshVertexBuffer * m_vertexBuffer;
     hkMeshMaterial * m_material;
@@ -58,9 +58,9 @@ struct hkMeshSectionCinfo
 
     hkMeshVertexBuffer * m_vertexBuffer;
     hkMeshMaterial * m_material;
-    unsigned char m_primitiveType;
+    hkEnum<hkMeshSection::PrimitiveType, unsigned char> m_primitiveType;
     int m_numPrimitives;
-    unsigned char m_indexType;
+    hkEnum<hkMeshSection::MeshSectionIndexType, unsigned char> m_indexType;
     void const * m_indices;
     int m_vertexStartIndex;
     int m_transformIndex;
@@ -69,6 +69,8 @@ struct hkMeshSectionCinfo
 class hkMeshShape : public hkReferencedObject
 {
 public:
+    hkMeshShape() {}
+
     explicit hkMeshShape(hkFinishLoadedObjectFlag flag)
         : hkReferencedObject(flag)
     {

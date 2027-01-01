@@ -1,0 +1,211 @@
+{
+  "cluster": "hkMemoryMeshShape",
+  "description": "havok/hkGeometryUtilities/hkMemoryMeshShape.cpp (28 functions, 3856 bytes of .text)",
+  "tus": [
+    "src/havok/hkGeometryUtilities/hkMemoryMeshShape.cpp"
+  ],
+  "headers": [
+    "src/havok/hkGeometryUtilities/hkMemoryMeshShape.h",
+    "src/havok/hkGeometryUtilities/hkMemoryMeshShapeClass.h",
+    "src/havok/hkGeometryUtilities/hkMeshPrimitiveUtil.h",
+    "src/havok/hkGeometryUtilities/hkMeshShapeClass.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkMemoryMeshShape@@QAA@PBUhkMeshSectionCinfo@@H@Z",
+      "symbol": "??0hkMemoryMeshShape@@QAA@PBUhkMeshSectionCinfo@@H@Z",
+      "rva": "0x8482b1a0",
+      "size_bytes": 936,
+      "tu_file": "src/havok/hkGeometryUtilities/hkMemoryMeshShape.cpp"
+    },
+    {
+      "name": "??1hkMemoryMeshShape@@UAA@XZ",
+      "symbol": "??1hkMemoryMeshShape@@UAA@XZ",
+      "rva": "0x8482b548",
+      "size_bytes": 224,
+      "tu_file": "src/havok/hkGeometryUtilities/hkMemoryMeshShape.cpp"
+    },
+    {
+      "name": "?getNumSections@hkMemoryMeshShape@@UBAHXZ",
+      "symbol": "?getNumSections@hkMemoryMeshShape@@UBAHXZ",
+      "rva": "0x8482b628",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkGeometryUtilities/hkMemoryMeshShape.cpp"
+    },
+    {
+      "name": "?lockSection@hkMemoryMeshShape@@UBAXHEAAUhkMeshSection@@@Z",
+      "symbol": "?lockSection@hkMemoryMeshShape@@UBAXHEAAUhkMeshSection@@@Z",
+      "rva": "0x8482b658",
+      "size_bytes": 348,
+      "tu_file": "src/havok/hkGeometryUtilities/hkMemoryMeshShape.cpp"
+    },
+    {
+      "name": "?unlockSection@hkMemoryMeshShape@@UBAXABUhkMeshSection@@@Z",
+      "symbol": "?unlockSection@hkMemoryMeshShape@@UBAXABUhkMeshSection@@@Z",
+      "rva": "0x8482b7b8",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkGeometryUtilities/hkMemoryMeshShape.cpp"
+    },
+    {
+      "name": "?calcContentStatistics@hkMemoryMeshShape@@UBAXPAVhkStatisticsCollector@@PBVhkClass@@@Z",
+      "symbol": "?calcContentStatistics@hkMemoryMeshShape@@UBAXPAVhkStatisticsCollector@@PBVhkClass@@@Z",
+      "rva": "0x8482b7c8",
+      "size_bytes": 280,
+      "tu_file": "src/havok/hkGeometryUtilities/hkMemoryMeshShape.cpp"
+    },
+    {
+      "name": "??0hkMeshShape@@QAA@XZ",
+      "symbol": "??0hkMeshShape@@QAA@XZ",
+      "rva": "0x8482b8e0",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkGeometryUtilities/hkMemoryMeshShape.cpp"
+    },
+    {
+      "name": "??B?$hkEnum@W4PrimitiveType@hkMeshSection@@E@@QBA?AW4PrimitiveType@hkMeshSection@@XZ",
+      "symbol": "??B?$hkEnum@W4PrimitiveType@hkMeshSection@@E@@QBA?AW4PrimitiveType@hkMeshSection@@XZ",
+      "rva": "0x8482b920",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkGeometryUtilities/hkMemoryMeshShape.cpp"
+    },
+    {
+      "name": "??B?$hkEnum@W4MeshSectionIndexType@hkMeshSection@@E@@QBA?AW4MeshSectionIndexType@hkMeshSection@@XZ",
+      "symbol": "??B?$hkEnum@W4MeshSectionIndexType@hkMeshSection@@E@@QBA?AW4MeshSectionIndexType@hkMeshSection@@XZ",
+      "rva": "0x8482b930",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkGeometryUtilities/hkMemoryMeshShape.cpp"
+    },
+    {
+      "name": "??9?$hkEnum@W4MeshSectionIndexType@hkMeshSection@@E@@QBA?AVhkBool@@W4MeshSectionIndexType@hkMeshSection@@@Z",
+      "symbol": "??9?$hkEnum@W4MeshSectionIndexType@hkMeshSection@@E@@QBA?AVhkBool@@W4MeshSectionIndexType@hkMeshSection@@@Z",
+      "rva": "0x8482b940",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkGeometryUtilities/hkMemoryMeshShape.cpp"
+    },
+    {
+      "name": "??0?$hkArray@UhkMeshSectionCinfo@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??0?$hkArray@UhkMeshSectionCinfo@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x8482b998",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkGeometryUtilities/hkMemoryMeshShape.cpp"
+    },
+    {
+      "name": "?setSize@?$hkArray@UhkMeshSectionCinfo@@UhkContainerHeapAllocator@@@@QAAXH@Z",
+      "symbol": "?setSize@?$hkArray@UhkMeshSectionCinfo@@UhkContainerHeapAllocator@@@@QAAXH@Z",
+      "rva": "0x8482b9c8",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkGeometryUtilities/hkMemoryMeshShape.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@UhkMeshSectionCinfo@@@@QAA@XZ",
+      "symbol": "??0?$hkArrayBase@UhkMeshSectionCinfo@@@@QAA@XZ",
+      "rva": "0x8482ba28",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkGeometryUtilities/hkMemoryMeshShape.cpp"
+    },
+    {
+      "name": "??A?$hkArrayBase@UhkMeshSectionCinfo@@@@QBAABUhkMeshSectionCinfo@@H@Z",
+      "symbol": "??A?$hkArrayBase@UhkMeshSectionCinfo@@@@QBAABUhkMeshSectionCinfo@@H@Z",
+      "rva": "0x8482ba58",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkGeometryUtilities/hkMemoryMeshShape.cpp"
+    },
+    {
+      "name": "??A?$hkArrayBase@UhkMeshSectionCinfo@@@@QAAAAUhkMeshSectionCinfo@@H@Z",
+      "symbol": "??A?$hkArrayBase@UhkMeshSectionCinfo@@@@QAAAAUhkMeshSectionCinfo@@H@Z",
+      "rva": "0x8482bb00",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkGeometryUtilities/hkMemoryMeshShape.cpp"
+    },
+    {
+      "name": "?getSize@?$hkArrayBase@UhkMeshSectionCinfo@@@@QBAHXZ",
+      "symbol": "?getSize@?$hkArrayBase@UhkMeshSectionCinfo@@@@QBAHXZ",
+      "rva": "0x8482bba8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkGeometryUtilities/hkMemoryMeshShape.cpp"
+    },
+    {
+      "name": "?_setSize@?$hkArrayBase@UhkMeshSectionCinfo@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "symbol": "?_setSize@?$hkArrayBase@UhkMeshSectionCinfo@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "rva": "0x8482bbb8",
+      "size_bytes": 200,
+      "tu_file": "src/havok/hkGeometryUtilities/hkMemoryMeshShape.cpp"
+    },
+    {
+      "name": "??1?$hkArray@UhkMeshSectionCinfo@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@UhkMeshSectionCinfo@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x8482bc80",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkGeometryUtilities/hkMemoryMeshShape.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@UhkMeshSectionCinfo@@@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@UhkMeshSectionCinfo@@@@QAA@XZ",
+      "rva": "0x8482bcb0",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkGeometryUtilities/hkMemoryMeshShape.cpp"
+    },
+    {
+      "name": "??$addArray@UhkMeshSectionCinfo@@@hkStatisticsCollector@@QAAXPBDABV?$hkArray@UhkMeshSectionCinfo@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "??$addArray@UhkMeshSectionCinfo@@@hkStatisticsCollector@@QAAXPBDABV?$hkArray@UhkMeshSectionCinfo@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x8482be20",
+      "size_bytes": 176,
+      "tu_file": "src/havok/hkGeometryUtilities/hkMemoryMeshShape.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@UhkMeshSectionCinfo@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@UhkMeshSectionCinfo@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x8482bed0",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkGeometryUtilities/hkMemoryMeshShape.cpp"
+    },
+    {
+      "name": "?getCapacity@?$hkArrayBase@UhkMeshSectionCinfo@@@@QBAHXZ",
+      "symbol": "?getCapacity@?$hkArrayBase@UhkMeshSectionCinfo@@@@QBAHXZ",
+      "rva": "0x8482bf20",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkGeometryUtilities/hkMemoryMeshShape.cpp"
+    },
+    {
+      "name": "?_clearAndDeallocate@?$hkArrayBase@UhkMeshSectionCinfo@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@UhkMeshSectionCinfo@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x8482bf38",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkGeometryUtilities/hkMemoryMeshShape.cpp"
+    },
+    {
+      "name": "?_reserve@?$hkArrayBase@UhkMeshSectionCinfo@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "symbol": "?_reserve@?$hkArrayBase@UhkMeshSectionCinfo@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "rva": "0x8482bfc0",
+      "size_bytes": 144,
+      "tu_file": "src/havok/hkGeometryUtilities/hkMemoryMeshShape.cpp"
+    },
+    {
+      "name": "?begin@?$hkArrayBase@UhkMeshSectionCinfo@@@@QBAPBUhkMeshSectionCinfo@@XZ",
+      "symbol": "?begin@?$hkArrayBase@UhkMeshSectionCinfo@@@@QBAPBUhkMeshSectionCinfo@@XZ",
+      "rva": "0x8482c050",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkGeometryUtilities/hkMemoryMeshShape.cpp"
+    },
+    {
+      "name": "??$destruct@UhkMeshSectionCinfo@@@hkArrayUtil@@SAXPAUhkMeshSectionCinfo@@HU?$hkTraitBool@$00@@@Z",
+      "symbol": "??$destruct@UhkMeshSectionCinfo@@@hkArrayUtil@@SAXPAUhkMeshSectionCinfo@@HU?$hkTraitBool@$00@@@Z",
+      "rva": "0x8482c060",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkGeometryUtilities/hkMemoryMeshShape.cpp"
+    },
+    {
+      "name": "??$construct@UhkMeshSectionCinfo@@@hkArrayUtil@@SAXPAUhkMeshSectionCinfo@@HU?$hkTraitBool@$00@@@Z",
+      "symbol": "??$construct@UhkMeshSectionCinfo@@@hkArrayUtil@@SAXPAUhkMeshSectionCinfo@@HU?$hkTraitBool@$00@@@Z",
+      "rva": "0x8482c070",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkGeometryUtilities/hkMemoryMeshShape.cpp"
+    },
+    {
+      "name": "?clear@?$hkArrayBase@UhkMeshSectionCinfo@@@@QAAXXZ",
+      "symbol": "?clear@?$hkArrayBase@UhkMeshSectionCinfo@@@@QAAXXZ",
+      "rva": "0x8482c080",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkGeometryUtilities/hkMemoryMeshShape.cpp"
+    }
+  ]
+}

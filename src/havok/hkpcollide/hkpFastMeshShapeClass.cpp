@@ -1,6 +1,10 @@
 /* ---------- headers */
 
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
 #include "havok\hkpcollide\hkpFastMeshShapeClass.h"
+
+#undef HK_SOURCE_ROOT
+#include <stddef.h>
 
 /* ---------- constants */
 
@@ -11,6 +15,49 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+void hkpMeshShape::operator delete(void * p)
+{
+    hkReferencedObject * object = static_cast<hkReferencedObject *>(p);
+    hkMemoryRouter::getInstance().heap().blockFree(p, object->m_memSizeAndFlags);
+}
+
+hkClass const hkpFastMeshShapeClass(
+    "hkpFastMeshShape", &hkpMeshShapeClass, sizeof(hkpFastMeshShape), 0, 0, 0, 0,
+    0, 0,
+    0, 0, 0, 0);
+
+hkClass const & hkpFastMeshShape::staticClass()
+{
+    return hkpFastMeshShapeClass;
+}
+
+void finishLoadedObjecthkpFastMeshShape(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpFastMeshShape(flag);
+}
+
+void cleanupLoadedObjecthkpFastMeshShape(void * object)
+{
+    static_cast<hkpFastMeshShape *>(object)->~hkpFastMeshShape();
+}
+
+void const * getVtablehkpFastMeshShape()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpFastMeshShape)];
+    } storage;
+    new (storage.bytes) hkpFastMeshShape(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpFastMeshShapeTypeInfo(
+    "hkpFastMeshShape", finishLoadedObjecthkpFastMeshShape, cleanupLoadedObjecthkpFastMeshShape, getVtablehkpFastMeshShape());
 
 /* ---------- private code */
 

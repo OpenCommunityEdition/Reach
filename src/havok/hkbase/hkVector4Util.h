@@ -10,6 +10,7 @@
 
 class hkMatrix3;
 class hkTransform;
+class hkRotation;
 class hkVector4;
 
 __declspec(align(16)) union hkIntUnion64
@@ -24,6 +25,7 @@ namespace hkVector4Util
     void convertToUint16(hkVector4 const & position, hkVector4 const & offset, hkVector4 const & scale, hkIntUnion64 & result);
     void mulSigns4(hkVector4 & value, hkVector4 const & signs);
     void transformPoints(hkTransform const & transform, hkVector4 const * points, int count, hkVector4 * result);
+    void rotateInversePoints(hkRotation const & rotation, hkVector4 const * points, int count, hkVector4 * result);
     void calculatePerpendicularVector(hkVector4 const & direction, hkVector4 & perpendicular);
 }
 

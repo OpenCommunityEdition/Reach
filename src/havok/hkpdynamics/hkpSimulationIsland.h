@@ -20,14 +20,7 @@ class hkpEntity;
 
 class hkpWorld;
 
-class hkpConstraintInfo
-{
-public:
-    int m_maxSizeOfSchema;
-    int m_sizeOfSchemas;
-    int m_numSolverResults;
-    int m_numSolverElemTemps;
-};
+#include "havok/hkpdynamics/hkpConstraintConstructionKit.h"
 
 class hkpConstraintOwner : public hkReferencedObject
 {

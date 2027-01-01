@@ -2,6 +2,12 @@
 
 #include "havok\hkpdynamics\hkpConstraintData.h"
 
+#include "havok/hkpdynamics/hkpSimpleContactConstraintData.h"
+#include "havok/hkbase/hkString.h"
+#include "havok/hkbase/hkRadixSort.h"
+
+#define __FILE_HAVOK__ ".\\Constraint\\hkpConstraintData.cpp"
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -11,6 +17,268 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+inline void hkpBallSocketConstraintAtom::addToConstraintInfo(hkpConstraintInfo & info) const
+{
+    info.add(144, 3, 3);
+}
+
+inline void hkpStiffSpringConstraintAtom::addToConstraintInfo(hkpConstraintInfo & info) const
+{
+    info.add(48, 1, 1);
+}
+
+inline void hkpLinConstraintAtom::addToConstraintInfo(hkpConstraintInfo & info) const
+{
+    info.add(48, 1, 1);
+}
+
+inline void hkpLinSoftConstraintAtom::addToConstraintInfo(hkpConstraintInfo & info) const
+{
+    info.add(64, 1, 1);
+}
+
+inline void hkpLinLimitConstraintAtom::addToConstraintInfo(hkpConstraintInfo & info) const
+{
+    info.add(64, 1, 1);
+}
+
+inline void hkpLinFrictionConstraintAtom::addToConstraintInfo(hkpConstraintInfo & info) const
+{
+    info.add(64, 1, 2);
+}
+
+inline void hkpLinMotorConstraintAtom::addToConstraintInfo(hkpConstraintInfo & info) const
+{
+    info.add(80, 1, 3);
+}
+
+inline void hkp2dAngConstraintAtom::addToConstraintInfo(hkpConstraintInfo & info) const
+{
+    info.add(96, 2, 2);
+}
+
+inline void hkpAngConstraintAtom::addToConstraintInfo(hkpConstraintInfo & info) const
+{
+    info.add(48 * m_numConstrainedAxes, m_numConstrainedAxes, m_numConstrainedAxes);
+}
+
+inline void hkpAngLimitConstraintAtom::addToConstraintInfo(hkpConstraintInfo & info) const
+{
+    info.add(48, 1, 1);
+}
+
+inline void hkpConeLimitConstraintAtom::addToConstraintInfo(hkpConstraintInfo & info) const
+{
+    info.add(48, 1, 1);
+}
+
+inline void hkpTwistLimitConstraintAtom::addToConstraintInfo(hkpConstraintInfo & info) const
+{
+    info.add(48, 1, 1);
+}
+
+inline void hkpAngFrictionConstraintAtom::addToConstraintInfo(hkpConstraintInfo & info) const
+{
+    info.add(48 * m_numFrictionAxes, m_numFrictionAxes, 2 * m_numFrictionAxes);
+}
+
+inline void hkpAngMotorConstraintAtom::addToConstraintInfo(hkpConstraintInfo & info) const
+{
+    info.add(64, 1, 3);
+}
+
+inline void hkpRagdollMotorConstraintAtom::addToConstraintInfo(hkpConstraintInfo & info) const
+{
+    info.add(192, 3, 9);
+}
+
+inline void hkpPulleyConstraintAtom::addToConstraintInfo(hkpConstraintInfo & info) const
+{
+    info.add(64, 1, 1);
+}
+
+void hkpConstraintData::addInstance(hkpConstraintInstance *, void * runtime, int size) const
+{
+    if (runtime)
+        hkString::memSet(runtime, 0, size);
+}
+
+hkpSolverResults * hkpConstraintData::getSolverResults(void * runtime)
+{
+    return static_cast<hkpSolverResults *>(runtime);
+}
+
+void hkpConstraintData::getConstraintInfoUtil(hkpConstraintAtom const * atoms, int size, ConstraintInfo & info)
+{
+    info.m_atoms = atoms;
+    info.m_sizeOfAllAtoms = size;
+    info.clear();
+    if (atoms->m_type == hkpConstraintAtom::TYPE_CONTACT)
+    {
+        hkpSimpleContactConstraintAtom const * contact = static_cast<hkpSimpleContactConstraintAtom const *>(atoms);
+        contact->addToConstraintInfo(info);
+    }
+    else
+    {
+        info.addHeader();
+        hkpConstraintAtom const * end = hkAddByteOffsetConst<hkpConstraintAtom const>(atoms, size);
+        hkpConstraintAtom const * atom = atoms;
+        while (atom < end)
+        {
+        dispatch:
+            switch (atom->m_type)
+            {
+            case hkpConstraintAtom::TYPE_INVALID:
+                atom = reinterpret_cast<hkpConstraintAtom const *>((reinterpret_cast<hkUlong>(atom) + 15) & ~15);
+                goto dispatch;
+            case hkpConstraintAtom::TYPE_BALL_SOCKET:
+            {
+                hkpBallSocketConstraintAtom const * current = static_cast<hkpBallSocketConstraintAtom const *>(atom);
+                current->addToConstraintInfo(info);
+                atom = current->next();
+                break;
+            }
+            case hkpConstraintAtom::TYPE_STIFF_SPRING:
+            {
+                hkpStiffSpringConstraintAtom const * current = static_cast<hkpStiffSpringConstraintAtom const *>(atom);
+                current->addToConstraintInfo(info);
+                atom = current->next();
+                break;
+            }
+            case hkpConstraintAtom::TYPE_LIN:
+            {
+                hkpLinConstraintAtom const * current = static_cast<hkpLinConstraintAtom const *>(atom);
+                current->addToConstraintInfo(info);
+                atom = current->next();
+                break;
+            }
+            case hkpConstraintAtom::TYPE_LIN_SOFT:
+            {
+                hkpLinSoftConstraintAtom const * current = static_cast<hkpLinSoftConstraintAtom const *>(atom);
+                current->addToConstraintInfo(info);
+                atom = current->next();
+                break;
+            }
+            case hkpConstraintAtom::TYPE_LIN_LIMIT:
+            {
+                hkpLinLimitConstraintAtom const * current = static_cast<hkpLinLimitConstraintAtom const *>(atom);
+                current->addToConstraintInfo(info);
+                atom = current->next();
+                break;
+            }
+            case hkpConstraintAtom::TYPE_LIN_FRICTION:
+            {
+                hkpLinFrictionConstraintAtom const * current = static_cast<hkpLinFrictionConstraintAtom const *>(atom);
+                current->addToConstraintInfo(info);
+                atom = current->next();
+                break;
+            }
+            case hkpConstraintAtom::TYPE_LIN_MOTOR:
+            {
+                hkpLinMotorConstraintAtom const * current = static_cast<hkpLinMotorConstraintAtom const *>(atom);
+                current->addToConstraintInfo(info);
+                atom = current->next();
+                break;
+            }
+            case hkpConstraintAtom::TYPE_2D_ANG:
+            {
+                hkp2dAngConstraintAtom const * current = static_cast<hkp2dAngConstraintAtom const *>(atom);
+                current->addToConstraintInfo(info);
+                atom = current->next();
+                break;
+            }
+            case hkpConstraintAtom::TYPE_ANG:
+            {
+                hkpAngConstraintAtom const * current = static_cast<hkpAngConstraintAtom const *>(atom);
+                current->addToConstraintInfo(info);
+                atom = current->next();
+                break;
+            }
+            case hkpConstraintAtom::TYPE_ANG_LIMIT:
+            {
+                hkpAngLimitConstraintAtom const * current = static_cast<hkpAngLimitConstraintAtom const *>(atom);
+                current->addToConstraintInfo(info);
+                atom = current->next();
+                break;
+            }
+            case hkpConstraintAtom::TYPE_CONE_LIMIT:
+            {
+                hkpConeLimitConstraintAtom const * current = static_cast<hkpConeLimitConstraintAtom const *>(atom);
+                current->addToConstraintInfo(info);
+                atom = current->next();
+                break;
+            }
+            case hkpConstraintAtom::TYPE_TWIST_LIMIT:
+            {
+                hkpTwistLimitConstraintAtom const * current = static_cast<hkpTwistLimitConstraintAtom const *>(atom);
+                current->addToConstraintInfo(info);
+                atom = current->next();
+                break;
+            }
+            case hkpConstraintAtom::TYPE_ANG_FRICTION:
+            {
+                hkpAngFrictionConstraintAtom const * current = static_cast<hkpAngFrictionConstraintAtom const *>(atom);
+                current->addToConstraintInfo(info);
+                atom = current->next();
+                break;
+            }
+            case hkpConstraintAtom::TYPE_ANG_MOTOR:
+            {
+                hkpAngMotorConstraintAtom const * current = static_cast<hkpAngMotorConstraintAtom const *>(atom);
+                current->addToConstraintInfo(info);
+                atom = current->next();
+                break;
+            }
+            case hkpConstraintAtom::TYPE_RAGDOLL_MOTOR:
+            {
+                hkpRagdollMotorConstraintAtom const * current = static_cast<hkpRagdollMotorConstraintAtom const *>(atom);
+                current->addToConstraintInfo(info);
+                atom = current->next();
+                break;
+            }
+            case hkpConstraintAtom::TYPE_PULLEY:
+            {
+                hkpPulleyConstraintAtom const * current = static_cast<hkpPulleyConstraintAtom const *>(atom);
+                current->addToConstraintInfo(info);
+                atom = current->next();
+                break;
+            }
+            case hkpConstraintAtom::TYPE_SET_LOCAL_TRANSFORMS:
+            {
+                hkpSetLocalTransformsConstraintAtom const * current = static_cast<hkpSetLocalTransformsConstraintAtom const *>(atom);
+                atom = current->next();
+                break;
+            }
+            case hkpConstraintAtom::TYPE_SET_LOCAL_ROTATIONS:
+            {
+                hkpSetLocalRotationsConstraintAtom const * current = static_cast<hkpSetLocalRotationsConstraintAtom const *>(atom);
+                atom = current->next();
+                break;
+            }
+            case hkpConstraintAtom::TYPE_SET_LOCAL_TRANSLATIONS:
+            {
+                hkpSetLocalTranslationsConstraintAtom const * current = static_cast<hkpSetLocalTranslationsConstraintAtom const *>(atom);
+                atom = current->next();
+                break;
+            }
+            case hkpConstraintAtom::TYPE_BRIDGE:
+            case hkpConstraintAtom::TYPE_MODIFIER_SOFT_CONTACT:
+            case hkpConstraintAtom::TYPE_MODIFIER_MASS_CHANGER:
+            case hkpConstraintAtom::TYPE_MODIFIER_VISCOUS_SURFACE:
+            case hkpConstraintAtom::TYPE_MODIFIER_MOVING_SURFACE:
+            case hkpConstraintAtom::TYPE_MODIFIER_IGNORE:
+                atom = end;
+#line 120
+                HK_ASSERT2(0x74890f9d, false, "What do we do here ?");
+                break;
+            default:
+#line 125
+                HK_ASSERT2(0xad67de77, 0, "Illegal atom.");
+            }
+        }
+    }
+}
 
 /* ---------- private code */
 

@@ -18,6 +18,7 @@ public:
     struct Material : public hkpMeshMaterial
     {
         static hkClass const & staticClass();
+        static void * operator new(unsigned int n, void * p);
         hkHalf m_restitution;
         hkHalf m_friction;
         unsigned long m_userData;
@@ -27,6 +28,9 @@ public:
     {
         static hkClass const & staticClass();
         static void * operator new(unsigned int, void * storage) { return storage; }
+        static void * operator new(unsigned int size);
+        static void operator delete(void * p);
+        MeshSubpartStorage();
         explicit MeshSubpartStorage(hkFinishLoadedObjectFlag flag);
         virtual ~MeshSubpartStorage();
 
@@ -44,6 +48,9 @@ public:
     {
         static hkClass const & staticClass();
         static void * operator new(unsigned int, void * storage) { return storage; }
+        static void * operator new(unsigned int size);
+        static void operator delete(void * p);
+        ShapeSubpartStorage();
         explicit ShapeSubpartStorage(hkFinishLoadedObjectFlag flag);
         virtual ~ShapeSubpartStorage();
 
@@ -54,6 +61,10 @@ public:
 
     static hkClass const & staticClass();
     static hkInternalClassMember const Members[];
+    hkpStorageExtendedMeshShape(float radius, int numBitsForSubpartIndex);
+    explicit hkpStorageExtendedMeshShape(hkpExtendedMeshShape const * original);
+    virtual void addTrianglesSubpart(TrianglesSubpart const & partIn);
+    virtual int addShapesSubpart(ShapesSubpart const & partIn);
     explicit hkpStorageExtendedMeshShape(hkFinishLoadedObjectFlag flag);
     virtual ~hkpStorageExtendedMeshShape();
 

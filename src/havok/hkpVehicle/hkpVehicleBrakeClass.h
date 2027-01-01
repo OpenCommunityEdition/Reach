@@ -29,7 +29,10 @@ public:
         hkMemoryRouter::getInstance().heap().blockFree(p, object->m_memSizeAndFlags);
     }
 
+protected:
     hkpVehicleBrake();
+
+public:
     explicit hkpVehicleBrake(hkFinishLoadedObjectFlag flag)
         : hkReferencedObject(flag)
     {
@@ -42,6 +45,13 @@ public:
 /* ---------- constants */
 
 /* ---------- definitions */
+
+struct hkpVehicleBrake::WheelBreakingOutput
+{
+    hkArray<float> m_brakingTorque;
+    hkArray<hkBool> m_isFixed;
+    float m_wheelsTimeSinceMaxPedalInput;
+};
 
 /* ---------- prototypes */
 

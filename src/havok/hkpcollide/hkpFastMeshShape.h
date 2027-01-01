@@ -4,6 +4,8 @@
 
 /* ---------- headers */
 
+#include "havok/hkpcollide/hkpFastMeshShapeClass.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */

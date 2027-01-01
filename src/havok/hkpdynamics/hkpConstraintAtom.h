@@ -4,6 +4,8 @@
 
 /* ---------- headers */
 
+#include "havok/hkbase/hkBaseTypes.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -12,10 +14,37 @@
 #include "havok/hkbase/hkVector4.h"
 #include "havok/hkbase/hkTransform.h"
 
+struct hkpConstraintInfo;
+
 struct hkpConstraintAtom
 {
     enum AtomType
     {
+        TYPE_INVALID = 0,
+        TYPE_BRIDGE = 1,
+        TYPE_SET_LOCAL_TRANSFORMS = 2,
+        TYPE_SET_LOCAL_ROTATIONS = 4,
+        TYPE_BALL_SOCKET = 5,
+        TYPE_LIN = 7,
+        TYPE_LIN_SOFT = 8,
+        TYPE_LIN_LIMIT = 9,
+        TYPE_LIN_FRICTION = 10,
+        TYPE_LIN_MOTOR = 11,
+        TYPE_2D_ANG = 12,
+        TYPE_ANG = 13,
+        TYPE_ANG_LIMIT = 14,
+        TYPE_TWIST_LIMIT = 15,
+        TYPE_CONE_LIMIT = 16,
+        TYPE_ANG_FRICTION = 17,
+        TYPE_ANG_MOTOR = 18,
+        TYPE_RAGDOLL_MOTOR = 19,
+        TYPE_OVERWRITE_PIVOT = 21,
+        TYPE_CONTACT = 22,
+        TYPE_MODIFIER_SOFT_CONTACT = 23,
+        TYPE_MODIFIER_MASS_CHANGER = 24,
+        TYPE_MODIFIER_VISCOUS_SURFACE = 25,
+        TYPE_MODIFIER_MOVING_SURFACE = 26,
+        TYPE_MODIFIER_IGNORE = 27,
         TYPE_SET_LOCAL_TRANSLATIONS = 3,
         TYPE_STIFF_SPRING = 6,
         TYPE_PULLEY = 20
@@ -26,11 +55,13 @@ protected:
 
 public:
 
-    unsigned short m_type;
+    hkEnum<AtomType, unsigned short> m_type;
 };
 
 struct hkpSetLocalTranslationsConstraintAtom : public hkpConstraintAtom
 {
+    hkpConstraintAtom * next() const { return const_cast<hkpSetLocalTranslationsConstraintAtom *>(this + 1); }
+
     hkpSetLocalTranslationsConstraintAtom();
 
     explicit hkpSetLocalTranslationsConstraintAtom(hkFinishLoadedObjectFlag flag);
@@ -41,6 +72,9 @@ struct hkpSetLocalTranslationsConstraintAtom : public hkpConstraintAtom
 
 struct hkpBallSocketConstraintAtom : public hkpConstraintAtom
 {
+    hkpConstraintAtom * next() const { return const_cast<hkpBallSocketConstraintAtom *>(this + 1); }
+    void addToConstraintInfo(hkpConstraintInfo & info) const;
+
     hkpBallSocketConstraintAtom();
 
     explicit hkpBallSocketConstraintAtom(hkFinishLoadedObjectFlag flag);
@@ -52,6 +86,8 @@ struct hkpBallSocketConstraintAtom : public hkpConstraintAtom
 
 struct hkpSetLocalTransformsConstraintAtom : public hkpConstraintAtom
 {
+    hkpConstraintAtom * next() const { return const_cast<hkpSetLocalTransformsConstraintAtom *>(this + 1); }
+
     hkpSetLocalTransformsConstraintAtom();
 
     explicit hkpSetLocalTransformsConstraintAtom(hkFinishLoadedObjectFlag flag);
@@ -62,6 +98,9 @@ struct hkpSetLocalTransformsConstraintAtom : public hkpConstraintAtom
 
 struct hkpLinConstraintAtom : public hkpConstraintAtom
 {
+    hkpConstraintAtom * next() const { return const_cast<hkpLinConstraintAtom *>(this + 1); }
+    void addToConstraintInfo(hkpConstraintInfo & info) const;
+
     hkpLinConstraintAtom();
 
     explicit hkpLinConstraintAtom(hkFinishLoadedObjectFlag flag);
@@ -91,9 +130,13 @@ struct hkpBridgeAtoms
 
 struct hkpLinMotorConstraintAtom : public hkpConstraintAtom
 {
+    hkpConstraintAtom * next() const { return const_cast<hkpLinMotorConstraintAtom *>(this + 1); }
+    void addToConstraintInfo(hkpConstraintInfo & info) const;
+
+    hkpLinMotorConstraintAtom();
     explicit hkpLinMotorConstraintAtom(hkFinishLoadedObjectFlag flag);
 
-    bool m_isEnabled;
+    hkBool m_isEnabled;
     unsigned char m_motorAxis;
     short m_initializedOffset;
     short m_previousTargetPositionOffset;
@@ -103,6 +146,10 @@ struct hkpLinMotorConstraintAtom : public hkpConstraintAtom
 
 struct hkpLinFrictionConstraintAtom : public hkpConstraintAtom
 {
+    hkpConstraintAtom * next() const { return const_cast<hkpLinFrictionConstraintAtom *>(this + 1); }
+    void addToConstraintInfo(hkpConstraintInfo & info) const;
+
+    hkpLinFrictionConstraintAtom();
     explicit hkpLinFrictionConstraintAtom(hkFinishLoadedObjectFlag flag);
 
     unsigned char m_isEnabled;
@@ -112,6 +159,10 @@ struct hkpLinFrictionConstraintAtom : public hkpConstraintAtom
 
 struct hkpAngConstraintAtom : public hkpConstraintAtom
 {
+    hkpConstraintAtom * next() const { return const_cast<hkpAngConstraintAtom *>(this + 1); }
+    void addToConstraintInfo(hkpConstraintInfo & info) const;
+
+    hkpAngConstraintAtom();
     explicit hkpAngConstraintAtom(hkFinishLoadedObjectFlag flag);
 
     unsigned char m_firstConstrainedAxis;
@@ -120,6 +171,10 @@ struct hkpAngConstraintAtom : public hkpConstraintAtom
 
 struct hkpLinLimitConstraintAtom : public hkpConstraintAtom
 {
+    hkpConstraintAtom * next() const { return const_cast<hkpLinLimitConstraintAtom *>(this + 1); }
+    void addToConstraintInfo(hkpConstraintInfo & info) const;
+
+    hkpLinLimitConstraintAtom();
     explicit hkpLinLimitConstraintAtom(hkFinishLoadedObjectFlag flag);
 
     unsigned char m_axisIndex;
@@ -129,6 +184,9 @@ struct hkpLinLimitConstraintAtom : public hkpConstraintAtom
 
 struct hkpAngMotorConstraintAtom : public hkpConstraintAtom
 {
+    hkpConstraintAtom * next() const { return const_cast<hkpAngMotorConstraintAtom *>(this + 1); }
+    void addToConstraintInfo(hkpConstraintInfo & info) const;
+
     explicit hkpAngMotorConstraintAtom(hkFinishLoadedObjectFlag flag);
 
     bool m_isEnabled;
@@ -142,6 +200,9 @@ struct hkpAngMotorConstraintAtom : public hkpConstraintAtom
 
 struct hkpAngFrictionConstraintAtom : public hkpConstraintAtom
 {
+    hkpConstraintAtom * next() const { return const_cast<hkpAngFrictionConstraintAtom *>(this + 1); }
+    void addToConstraintInfo(hkpConstraintInfo & info) const;
+
     explicit hkpAngFrictionConstraintAtom(hkFinishLoadedObjectFlag flag);
 
     unsigned char m_isEnabled;
@@ -152,6 +213,9 @@ struct hkpAngFrictionConstraintAtom : public hkpConstraintAtom
 
 struct hkpAngLimitConstraintAtom : public hkpConstraintAtom
 {
+    hkpConstraintAtom * next() const { return const_cast<hkpAngLimitConstraintAtom *>(this + 1); }
+    void addToConstraintInfo(hkpConstraintInfo & info) const;
+
     explicit hkpAngLimitConstraintAtom(hkFinishLoadedObjectFlag flag);
 
     unsigned char m_isEnabled;
@@ -163,6 +227,9 @@ struct hkpAngLimitConstraintAtom : public hkpConstraintAtom
 
 struct hkp2dAngConstraintAtom : public hkpConstraintAtom
 {
+    hkpConstraintAtom * next() const { return const_cast<hkp2dAngConstraintAtom *>(this + 1); }
+    void addToConstraintInfo(hkpConstraintInfo & info) const;
+
     hkp2dAngConstraintAtom();
 
     explicit hkp2dAngConstraintAtom(hkFinishLoadedObjectFlag flag);
@@ -172,6 +239,8 @@ struct hkp2dAngConstraintAtom : public hkpConstraintAtom
 
 struct hkpSetLocalRotationsConstraintAtom : public hkpConstraintAtom
 {
+    hkpConstraintAtom * next() const { return const_cast<hkpSetLocalRotationsConstraintAtom *>(this + 1); }
+
     explicit hkpSetLocalRotationsConstraintAtom(hkFinishLoadedObjectFlag flag);
 
     hkVector4 m_rotationA[3];
@@ -180,6 +249,9 @@ struct hkpSetLocalRotationsConstraintAtom : public hkpConstraintAtom
 
 struct hkpPulleyConstraintAtom : public hkpConstraintAtom
 {
+    hkpConstraintAtom * next() const { return const_cast<hkpPulleyConstraintAtom *>(this + 1); }
+    void addToConstraintInfo(hkpConstraintInfo & info) const;
+
     hkpPulleyConstraintAtom();
 
     explicit hkpPulleyConstraintAtom(hkFinishLoadedObjectFlag flag);
@@ -192,6 +264,9 @@ struct hkpPulleyConstraintAtom : public hkpConstraintAtom
 
 struct hkpStiffSpringConstraintAtom : public hkpConstraintAtom
 {
+    hkpConstraintAtom * next() const { return const_cast<hkpStiffSpringConstraintAtom *>(this + 1); }
+    void addToConstraintInfo(hkpConstraintInfo & info) const;
+
     hkpStiffSpringConstraintAtom();
 
     explicit hkpStiffSpringConstraintAtom(hkFinishLoadedObjectFlag flag);
@@ -201,6 +276,9 @@ struct hkpStiffSpringConstraintAtom : public hkpConstraintAtom
 
 struct hkpTwistLimitConstraintAtom : public hkpConstraintAtom
 {
+    hkpConstraintAtom * next() const { return const_cast<hkpTwistLimitConstraintAtom *>(this + 1); }
+    void addToConstraintInfo(hkpConstraintInfo & info) const;
+
     explicit hkpTwistLimitConstraintAtom(hkFinishLoadedObjectFlag flag);
 
     unsigned char m_isEnabled;
@@ -213,6 +291,9 @@ struct hkpTwistLimitConstraintAtom : public hkpConstraintAtom
 
 struct hkpConeLimitConstraintAtom : public hkpConstraintAtom
 {
+    hkpConstraintAtom * next() const { return const_cast<hkpConeLimitConstraintAtom *>(this + 1); }
+    void addToConstraintInfo(hkpConstraintInfo & info) const;
+
     explicit hkpConeLimitConstraintAtom(hkFinishLoadedObjectFlag flag);
 
     unsigned char m_isEnabled;
@@ -227,6 +308,9 @@ struct hkpConeLimitConstraintAtom : public hkpConstraintAtom
 
 struct hkpRagdollMotorConstraintAtom : public hkpConstraintAtom
 {
+    hkpConstraintAtom * next() const { return const_cast<hkpRagdollMotorConstraintAtom *>(this + 1); }
+    void addToConstraintInfo(hkpConstraintInfo & info) const;
+
     explicit hkpRagdollMotorConstraintAtom(hkFinishLoadedObjectFlag flag);
 
     hkBool m_isEnabled;
@@ -238,6 +322,9 @@ struct hkpRagdollMotorConstraintAtom : public hkpConstraintAtom
 
 struct hkpLinSoftConstraintAtom : public hkpConstraintAtom
 {
+    hkpConstraintAtom * next() const { return const_cast<hkpLinSoftConstraintAtom *>(this + 1); }
+    void addToConstraintInfo(hkpConstraintInfo & info) const;
+
     explicit hkpLinSoftConstraintAtom(hkFinishLoadedObjectFlag flag);
 
     unsigned char m_axisIndex;

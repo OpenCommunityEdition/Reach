@@ -1,0 +1,37 @@
+{
+  "cluster": "hkpFastMeshShape",
+  "description": "havok/hkpcollide/hkpFastMeshShape.cpp (3 functions, 2164 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpFastMeshShape.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpcollide/hkpFastMeshShape.h",
+    "src/havok/hkpcollide/hkpFastMeshShapeClass.h",
+    "src/havok/hkpcollide/hkpMeshShape.h",
+    "src/havok/hkpcollide/hkpShapeContainer.h",
+    "src/havok/hkpcollide/hkpTriangleShape.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkpFastMeshShape@@QAA@MH@Z",
+      "symbol": "??0hkpFastMeshShape@@QAA@MH@Z",
+      "rva": "0x83fd3968",
+      "size_bytes": 192,
+      "tu_file": "src/havok/hkpcollide/hkpFastMeshShape.cpp"
+    },
+    {
+      "name": "?getChildShape@hkpFastMeshShape@@UBAPBVhkpShape@@IAAY0CAA@D@Z",
+      "symbol": "?getChildShape@hkpFastMeshShape@@UBAPBVhkpShape@@IAAY0CAA@D@Z",
+      "rva": "0x83fd3a28",
+      "size_bytes": 1740,
+      "tu_file": "src/havok/hkpcollide/hkpFastMeshShape.cpp"
+    },
+    {
+      "name": "?getVertex@hkpTriangleShape@@QAAAAVhkVector4@@H@Z",
+      "symbol": "?getVertex@hkpTriangleShape@@QAAAAVhkVector4@@H@Z",
+      "rva": "0x83fd40f8",
+      "size_bytes": 232,
+      "tu_file": "src/havok/hkpcollide/hkpFastMeshShape.cpp"
+    }
+  ]
+}

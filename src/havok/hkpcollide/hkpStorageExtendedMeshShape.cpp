@@ -1,5 +1,8 @@
 /* ---------- headers */
 
+#define HK_LIBRARY_BUILD
+#define HK_DISABLE_MATH_CONSTRUCTORS
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
 #include "havok\hkpcollide\hkpStorageExtendedMeshShape.h"
 
 /* ---------- constants */
@@ -11,6 +14,576 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+#include "havok/hkSceneData/hkxIndexBuffer.h"
+#include "havok/hkbase/hkArrayInline.h"
+#include "havok/hkbase/hkRadixSort.h"
+#include "havok/hkbase/hkMemoryRouter.h"
+#include "havok/hkpcollide/hkpTriangleShape.h"
+#include "havok/hkpcollide/hkpMeshMaterialClass.h"
+
+#include "havok/hkbase/hkRefPtr.h"
+#include "havok/hkbase/hkString.h"
+#include "havok/hkpcollide/hkpNamedMeshMaterialClass.h"
+#include "havok/hkpcollide/hkpStorageExtendedMeshShapeClass.h"
+
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ ".\\Shape\\Compound\\Collection\\StorageExtendedMesh\\hkpStorageExtendedMeshShape.cpp"
+
+hkpStorageExtendedMeshShape::MeshSubpartStorage::MeshSubpartStorage(hkFinishLoadedObjectFlag flag)
+    : hkReferencedObject(flag), m_vertices(flag), m_indices8(flag), m_indices16(flag), m_indices32(flag),
+      m_materialIndices(flag), m_materials(flag), m_namedMaterials(flag), m_materialIndices16(flag)
+{
+}
+
+hkpStorageExtendedMeshShape::ShapeSubpartStorage::ShapeSubpartStorage(hkFinishLoadedObjectFlag flag)
+    : hkReferencedObject(flag), m_materialIndices(flag), m_materials(flag), m_materialIndices16(flag)
+{
+}
+
+hkpStorageExtendedMeshShape::hkpStorageExtendedMeshShape(hkFinishLoadedObjectFlag flag)
+    : hkpExtendedMeshShape(flag), m_meshstorage(flag), m_shapestorage(flag)
+{
+    if (flag.m_finishing)
+    {
+        int i;
+        for (i = 0; i < m_trianglesSubparts.getSize(); ++i)
+        {
+            TrianglesSubpart & part = m_trianglesSubparts[i];
+            new (m_meshstorage[i]) MeshSubpartStorage(flag);
+            MeshSubpartStorage & data = *m_meshstorage[i];
+            part.m_vertexBase = reinterpret_cast<float const *>(data.m_vertices.begin());
+            if (part.m_stridingType == INDICES_INT8)
+                part.m_indexBase = data.m_indices8.begin();
+            else if (part.m_stridingType == INDICES_INT16)
+                part.m_indexBase = data.m_indices16.begin();
+            else
+            {
+#line 56
+                HK_ASSERT2(0x12131a31, part.m_stridingType == INDICES_INT32, "Subpart index type is not set or out of range (8, 16, or 32 bit only).");
+                part.m_indexBase = data.m_indices32.begin();
+            }
+            if (part.m_materialIndexStridingType == MATERIAL_INDICES_INT8)
+                part.m_materialIndexBase = data.m_materialIndices.begin();
+            else
+                part.m_materialIndexBase = data.m_materialIndices16.begin();
+            if (data.m_namedMaterials.getSize())
+                part.m_materialBase = data.m_namedMaterials.begin();
+            else
+                part.m_materialBase = data.m_materials.begin();
+        }
+        for (i = 0; i < m_shapesSubparts.getSize(); ++i)
+        {
+            ShapesSubpart & part = m_shapesSubparts[i];
+            new (m_shapestorage[i]) ShapeSubpartStorage(flag);
+            ShapeSubpartStorage & data = *m_shapestorage[i];
+            if (part.m_materialIndexStridingType == MATERIAL_INDICES_INT8)
+                part.m_materialIndexBase = data.m_materialIndices.begin();
+            else
+                part.m_materialIndexBase = data.m_materialIndices16.begin();
+            part.m_materialBase = data.m_materials.begin();
+        }
+    }
+}
+
+hkpStorageExtendedMeshShape::hkpStorageExtendedMeshShape(float radius, int numBitsForSubpartIndex)
+    : hkpExtendedMeshShape(radius, numBitsForSubpartIndex)
+{
+}
+
+hkpStorageExtendedMeshShape::~hkpStorageExtendedMeshShape()
+{
+    for (int i = 0; i < m_meshstorage.getSize(); ++i)
+        m_meshstorage[i]->removeReference();
+    m_shapesSubparts.clear();
+    for (int j = 0; j < m_shapestorage.getSize(); ++j)
+        m_shapestorage[j]->removeReference();
+}
+
+hkpStorageExtendedMeshShape::hkpStorageExtendedMeshShape(hkpExtendedMeshShape const * original)
+    : hkpExtendedMeshShape(original->getRadius(), original->getNumBitsForSubpartIndex())
+{
+    m_scaling = original->m_scaling;
+    m_userData = original->m_userData;
+    m_disableWelding = original->m_disableWelding;
+    int i;
+    for (i = 0; i < original->getNumTrianglesSubparts(); ++i)
+        addTrianglesSubpart(original->getTrianglesSubpartAt(i));
+    for (i = 0; i < original->getNumShapesSubparts(); ++i)
+        addShapesSubpart(original->getShapesSubpartAt(i));
+    m_weldingInfo = original->m_weldingInfo;
+    m_weldingType = original->m_weldingType;
+
+    hkpShapeKey korig = original->getFirstKey();
+    hkpShapeKey kthis = getFirstKey();
+    for (;;)
+    {
+#line 168
+        HK_ASSERT(0x2f720403, korig == kthis);
+        if (korig == HK_INVALID_SHAPE_KEY)
+            break;
+        if (getSubpartType(korig) == SUBPART_TRIANGLES)
+        {
+            __declspec(align(16)) hkpShapeBuffer borig, bthis;
+            hkpTriangleShape const * torig = static_cast<hkpTriangleShape const *>(original->getChildShape(korig, borig));
+            hkpTriangleShape const * tthis = static_cast<hkpTriangleShape const *>(getChildShape(kthis, bthis));
+            for (int j = 0; j < 3; ++j)
+            {
+#line 181
+                HK_ASSERT(0x7ffdd20a, torig->getVertex(j).equals3( tthis->getVertex(j), 0 ));
+            }
+        }
+        korig = original->getNextKey(korig);
+        kthis = original->getNextKey(kthis);
+    }
+    recalcAabbExtents();
+}
+
+int numIndices(int stride, int numTriangles)
+{
+    switch (stride)
+    {
+    case 1: return numTriangles + 2;
+    case 2: return numTriangles * 2 + 1;
+    default: return numTriangles * 4;
+    }
+}
+
+void hkpStorageExtendedMeshShape::addTrianglesSubpart(TrianglesSubpart const & partIn)
+{
+    assertTrianglesSubpartValidity(partIn);
+    TrianglesSubpart & part = *expandOneTriangleSubparts();
+    part = partIn;
+    m_meshstorage.pushBack(new MeshSubpartStorage);
+    MeshSubpartStorage & data = *m_meshstorage.back();
+    {
+        hkVector4 * dst = data.m_vertices.expandBy(partIn.m_numVertices);
+        float const * src = partIn.m_vertexBase;
+        for (int i = 0; i < partIn.m_numVertices; ++i)
+        {
+            dst->set(src[0], src[1], src[2], 0.0f);
+            ++dst;
+            src = hkAddByteOffsetConst(src, partIn.m_vertexStriding);
+        }
+        part.m_vertexBase = reinterpret_cast<float const *>(data.m_vertices.begin());
+        part.m_vertexStriding = sizeof(hkVector4);
+        part.m_numVertices = partIn.m_numVertices;
+    }
+    {
+        void const * indexBase;
+        if (partIn.m_stridingType == INDICES_INT8)
+        {
+            int stride = partIn.m_indexStriding / sizeof(unsigned char);
+            part.m_indexStriding = (stride <= 2 ? stride : 4) * sizeof(unsigned char);
+            int numStoredIndices = numIndices(stride, partIn.m_numTriangleShapes);
+            unsigned char * dst = data.m_indices8.expandBy(numStoredIndices);
+            hkString::memSet(dst, 0, numStoredIndices * sizeof(unsigned char));
+            indexBase = dst;
+            unsigned char const * src = static_cast<unsigned char const *>(partIn.m_indexBase);
+            for (int i = 0; i < partIn.m_numTriangleShapes; ++i)
+            {
+                dst[0] = src[0];
+                dst[1] = src[1];
+                dst[2] = src[2];
+                dst = hkAddByteOffset(dst, part.m_indexStriding);
+                src = hkAddByteOffsetConst(src, partIn.m_indexStriding);
+            }
+        }
+        else if (partIn.m_stridingType == INDICES_INT16)
+        {
+            int stride = partIn.m_indexStriding / sizeof(unsigned short);
+            part.m_indexStriding = (stride <= 2 ? stride : 4) * sizeof(unsigned short);
+            int numStoredIndices = numIndices(stride, partIn.m_numTriangleShapes);
+            unsigned short * dst = data.m_indices16.expandBy(numStoredIndices);
+            hkString::memSet(dst, 0, numStoredIndices * sizeof(unsigned short));
+            indexBase = dst;
+            unsigned short const * src = static_cast<unsigned short const *>(partIn.m_indexBase);
+            for (int i = 0; i < partIn.m_numTriangleShapes; ++i)
+            {
+                dst[0] = src[0];
+                dst[1] = src[1];
+                dst[2] = src[2];
+                dst = hkAddByteOffset(dst, part.m_indexStriding);
+                src = hkAddByteOffsetConst(src, partIn.m_indexStriding);
+            }
+        }
+        else
+        {
+#line 273
+            HK_ASSERT2(0x12131a31, part.m_stridingType == INDICES_INT32, "Subpart index type is not set or out of range (8, 16, or 32 bit only).");
+            int stride = partIn.m_indexStriding / sizeof(unsigned int);
+            part.m_indexStriding = (stride <= 2 ? stride : 4) * sizeof(unsigned int);
+            int numStoredIndices = numIndices(stride, partIn.m_numTriangleShapes);
+            unsigned int * dst = data.m_indices32.expandBy(numStoredIndices);
+            hkString::memSet(dst, 0, numStoredIndices * sizeof(unsigned int));
+            indexBase = dst;
+            unsigned int const * src = static_cast<unsigned int const *>(partIn.m_indexBase);
+            for (int i = 0; i < partIn.m_numTriangleShapes; ++i)
+            {
+                dst[0] = src[0];
+                dst[1] = src[1];
+                dst[2] = src[2];
+                dst = hkAddByteOffset(dst, part.m_indexStriding);
+                src = hkAddByteOffsetConst(src, partIn.m_indexStriding);
+            }
+        }
+        part.m_stridingType = partIn.m_stridingType;
+        part.m_numTriangleShapes = partIn.m_numTriangleShapes;
+        part.m_flipAlternateTriangles = partIn.m_flipAlternateTriangles;
+        part.m_indexBase = indexBase;
+    }
+
+    part.m_materialIndexStridingType = partIn.m_materialIndexStridingType;
+    if (partIn.m_materialIndexBase)
+    {
+        if (partIn.m_materialIndexStridingType == MATERIAL_INDICES_INT8)
+        {
+            if (partIn.m_materialIndexStriding == 0)
+            {
+                data.m_materialIndices.pushBack(*static_cast<unsigned char const *>(partIn.m_materialIndexBase));
+                part.m_materialIndexBase = &data.m_materialIndices.back();
+            }
+            else
+            {
+                unsigned char * dst = data.m_materialIndices.expandBy(partIn.m_numTriangleShapes);
+                part.m_materialIndexBase = dst;
+                unsigned char const * src = static_cast<unsigned char const *>(partIn.m_materialIndexBase);
+                for (int i = 0; i < partIn.m_numTriangleShapes; ++i)
+                {
+                    dst[i] = *src;
+                    src = hkAddByteOffsetConst(src, partIn.m_materialIndexStriding);
+                }
+            }
+        }
+        else
+        {
+            if (partIn.m_materialIndexStriding == 0)
+            {
+                data.m_materialIndices16.pushBack(*static_cast<unsigned short const *>(partIn.m_materialIndexBase));
+                part.m_materialIndexBase = &data.m_materialIndices16.back();
+            }
+            else
+            {
+                unsigned short * dst = data.m_materialIndices16.expandBy(partIn.m_numTriangleShapes);
+                part.m_materialIndexBase = dst;
+                unsigned short const * src = static_cast<unsigned short const *>(partIn.m_materialIndexBase);
+                for (int i = 0; i < partIn.m_numTriangleShapes; ++i)
+                {
+                    dst[i] = *src;
+                    src = hkAddByteOffsetConst(src, partIn.m_materialIndexStriding);
+                }
+            }
+        }
+
+        part.m_materialIndexStriding = partIn.m_materialIndexStriding;
+        if (part.m_materialIndexStriding)
+        {
+            switch (part.m_materialIndexStridingType)
+            {
+            case MATERIAL_INDICES_INT8: part.m_materialIndexStriding = sizeof(unsigned char); break;
+            case MATERIAL_INDICES_INT16: part.m_materialIndexStriding = sizeof(unsigned short); break;
+            default:
+#line 352
+                HK_ASSERT2(0xad45f3f3, 0, "hkpMeshShape::m_materialIndexType not properly specified.");
+            }
+        }
+    }
+    else
+    {
+        part.m_materialIndexBase = HK_NULL;
+        part.m_materialIndexStriding = 0;
+    }
+    if (part.m_materialIndexBase)
+    {
+#line 366
+        HK_ASSERT2(0xad87fb7b, partIn.m_materialBase, "Materials not defined for a hkpMeshShape::SubPart.");
+        if (partIn.m_materialClass == &hkpNamedMeshMaterialClass)
+        {
+            hkpNamedMeshMaterial * dst = data.m_namedMaterials.expandBy(partIn.m_numMaterials);
+            hkpMeshMaterial const * src = partIn.m_materialBase;
+            for (int i = 0; i < partIn.m_numMaterials; ++i)
+            {
+                hkpNamedMeshMaterial * material = new (&dst[i]) hkpNamedMeshMaterial;
+                hkpNamedMeshMaterial const * source = static_cast<hkpNamedMeshMaterial const *>(src);
+                *material = *source;
+                src = hkAddByteOffsetConst(src, partIn.m_materialStriding);
+            }
+            part.m_materialBase = data.m_namedMaterials.begin();
+            if (partIn.m_materialStriding)
+            {
+                part.m_materialStriding = sizeof(hkpNamedMeshMaterial);
+                part.m_numMaterials = partIn.m_numMaterials;
+            }
+            else
+            {
+                part.m_materialStriding = 0;
+                part.m_numMaterials = 1;
+            }
+        }
+        else
+        {
+            Material * dst = data.m_materials.expandBy(partIn.m_numMaterials);
+            hkpMeshMaterial const * src = partIn.m_materialBase;
+            for (int i = 0; i < partIn.m_numMaterials; ++i)
+            {
+                Material * material = new (&dst[i]) Material;
+                if (partIn.m_materialClass == &hkpStorageExtendedMeshShapeMaterialClass)
+                {
+                    Material const * source = static_cast<Material const *>(src);
+                    *material = *source;
+                }
+                else
+                {
+                    material->m_filterInfo = src->m_filterInfo;
+                    material->m_friction = 1.0f;
+                    material->m_restitution = 0.0f;
+#line 415
+                    HK_WARN_ONCE(0x75971a9c, "Only the m_filterInfo member is copied from the mesh material.");
+                }
+                src = hkAddByteOffsetConst(src, partIn.m_materialStriding);
+            }
+            part.m_materialBase = data.m_materials.begin();
+            if (partIn.m_materialStriding)
+            {
+                part.m_materialStriding = sizeof(Material);
+                part.m_numMaterials = partIn.m_numMaterials;
+            }
+            else
+            {
+                part.m_materialStriding = 0;
+                part.m_numMaterials = 1;
+            }
+        }
+    }
+    assertTrianglesSubpartValidity(part);
+    recalcAabbExtents();
+    m_cachedNumChildShapes += _getNumChildShapesInTrianglesSubpart(part, m_trianglesSubparts.getSize() - 1);
+}
+
+int hkpStorageExtendedMeshShape::addShapesSubpart(ShapesSubpart const & partIn)
+{
+    assertShapesSubpartValidity(partIn);
+    ShapesSubpart & part = *expandOneShapesSubparts();
+    m_shapestorage.pushBack(new ShapeSubpartStorage);
+    ShapeSubpartStorage & data = *m_shapestorage.back();
+    part = partIn;
+    part.m_materialIndexStridingType = partIn.m_materialIndexStridingType;
+    if (partIn.m_materialIndexBase)
+    {
+        if (partIn.m_materialIndexStridingType == MATERIAL_INDICES_INT8)
+        {
+            if (partIn.m_materialIndexStriding == 0)
+            {
+                data.m_materialIndices.pushBack(*static_cast<unsigned char const *>(partIn.m_materialIndexBase));
+                part.m_materialIndexBase = &data.m_materialIndices.back();
+            }
+            else
+            {
+                int numChildShapes = partIn.m_childShapes.getSize();
+                unsigned char * dst = data.m_materialIndices.expandBy(numChildShapes);
+                part.m_materialIndexBase = dst;
+                unsigned char const * src = static_cast<unsigned char const *>(partIn.m_materialIndexBase);
+                for (int i = 0; i < numChildShapes; ++i)
+                {
+                    dst[i] = *src;
+                    src = hkAddByteOffsetConst(src, partIn.m_materialIndexStriding);
+                }
+            }
+        }
+        else
+        {
+            if (partIn.m_materialIndexStriding == 0)
+            {
+                data.m_materialIndices16.pushBack(*static_cast<unsigned short const *>(partIn.m_materialIndexBase));
+                part.m_materialIndexBase = &data.m_materialIndices16.back();
+            }
+            else
+            {
+                int numChildShapes = partIn.m_childShapes.getSize();
+                unsigned short * dst = data.m_materialIndices16.expandBy(numChildShapes);
+                part.m_materialIndexBase = dst;
+                unsigned short const * src = static_cast<unsigned short const *>(partIn.m_materialIndexBase);
+                for (int i = 0; i < numChildShapes; ++i)
+                {
+                    dst[i] = *src;
+                    src = hkAddByteOffsetConst(src, partIn.m_materialIndexStriding);
+                }
+            }
+        }
+
+        part.m_materialIndexStriding = partIn.m_materialIndexStriding;
+        if (part.m_materialIndexStriding)
+        {
+            switch (part.m_materialIndexStridingType)
+            {
+            case MATERIAL_INDICES_INT8: part.m_materialIndexStriding = sizeof(unsigned char); break;
+            case MATERIAL_INDICES_INT16: part.m_materialIndexStriding = sizeof(unsigned short); break;
+            default:
+#line 513
+                HK_ASSERT2(0xad45f3f3, 0, "hkpMeshShape::m_materialIndexType not properly specified.");
+            }
+        }
+    }
+    else
+    {
+        part.m_materialIndexBase = HK_NULL;
+        part.m_materialIndexStriding = 0;
+    }
+    if (part.m_materialIndexBase)
+    {
+#line 528
+        HK_ASSERT2(0xad87fb7b, partIn.m_materialBase, "Materials not defined for a hkpMeshShape::SubPart.");
+        Material * dst = data.m_materials.expandBy(partIn.m_numMaterials);
+        hkpMeshMaterial const * src = partIn.m_materialBase;
+        for (int i = 0; i < partIn.m_numMaterials; ++i)
+        {
+            Material * material = new (&dst[i]) Material;
+            if (partIn.m_materialClass == &hkpStorageExtendedMeshShapeMaterialClass)
+            {
+                Material const * source = static_cast<Material const *>(src);
+                *material = *source;
+            }
+            else
+            {
+                material->m_filterInfo = src->m_filterInfo;
+                material->m_friction = 1.0f;
+                material->m_restitution = 0.0f;
+#line 547
+                HK_WARN_ONCE(0x75971a9b, "Only the m_filterInfo member is copied from the mesh material.");
+            }
+            src = hkAddByteOffsetConst(src, partIn.m_materialStriding);
+        }
+        if (partIn.m_materialStriding)
+        {
+            part.m_materialStriding = sizeof(Material);
+            part.m_numMaterials = partIn.m_numMaterials;
+        }
+        else
+        {
+            part.m_materialStriding = 0;
+            part.m_numMaterials = 1;
+        }
+        part.m_materialBase = data.m_materials.begin();
+    }
+    recalcAabbExtents();
+    m_cachedNumChildShapes += _getNumChildShapesInShapesSubpart(part);
+    return m_shapesSubparts.getSize() - 1;
+}
+
+void * hkpStorageExtendedMeshShape::MeshSubpartStorage::operator new(unsigned int size)
+{
+    HK_ASSERT_OBJECT_SIZE_OK_FUNC(size);
+    hkReferencedObject * object = static_cast<hkReferencedObject *>(hkMemoryRouter::getInstance().heap().blockAlloc(size));
+    object->m_memSizeAndFlags = static_cast<unsigned short>(size);
+    return object;
+}
+
+void hkpStorageExtendedMeshShape::MeshSubpartStorage::operator delete(void * p)
+{
+    hkReferencedObject * object = static_cast<hkReferencedObject *>(p);
+    hkMemoryRouter::getInstance().heap().blockFree(p, object->m_memSizeAndFlags);
+}
+
+hkpStorageExtendedMeshShape::MeshSubpartStorage::MeshSubpartStorage()
+{
+}
+
+hkpStorageExtendedMeshShape::MeshSubpartStorage::~MeshSubpartStorage()
+{
+}
+
+void * hkpStorageExtendedMeshShape::ShapeSubpartStorage::operator new(unsigned int size)
+{
+    HK_ASSERT_OBJECT_SIZE_OK_FUNC(size);
+    hkReferencedObject * object = static_cast<hkReferencedObject *>(hkMemoryRouter::getInstance().heap().blockAlloc(size));
+    object->m_memSizeAndFlags = static_cast<unsigned short>(size);
+    return object;
+}
+
+void hkpStorageExtendedMeshShape::ShapeSubpartStorage::operator delete(void * p)
+{
+    hkReferencedObject * object = static_cast<hkReferencedObject *>(p);
+    hkMemoryRouter::getInstance().heap().blockFree(p, object->m_memSizeAndFlags);
+}
+
+hkpStorageExtendedMeshShape::ShapeSubpartStorage::ShapeSubpartStorage()
+{
+}
+
+hkpStorageExtendedMeshShape::ShapeSubpartStorage::~ShapeSubpartStorage()
+{
+}
+
+void hkpExtendedMeshShape::operator delete(void * p)
+{
+    hkReferencedObject * object = static_cast<hkReferencedObject *>(p);
+    hkMemoryRouter::getInstance().heap().blockFree(p, object->m_memSizeAndFlags);
+}
+
+hkHalf::hkHalf()
+{
+}
+
+hkpNamedMeshMaterial::hkpNamedMeshMaterial()
+    : m_name("Default")
+{
+    m_filterInfo = 0;
+}
+
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ HK_SOURCE_ROOT "Physics/Collide/Shape/Compound/Collection/StorageExtendedMesh/hkpStorageExtendedMeshShape.h"
+
+void * hkpStorageExtendedMeshShape::Material::operator new(unsigned int n, void * p)
+{
+#line 60
+    HK_ASSERT(0x77bb90a1, n == sizeof(Material));
+    return p;
+}
+
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ HK_SOURCE_ROOT "Physics/Collide/Shape/Compound/Collection/ExtendedMeshShape/hkpExtendedMeshShape.inl"
+
+int hkpExtendedMeshShape::getNumTrianglesSubparts() const
+{
+    return m_trianglesSubparts.getSize();
+}
+
+int hkpExtendedMeshShape::getNumShapesSubparts() const
+{
+    return m_shapesSubparts.getSize();
+}
+
+hkpExtendedMeshShape::TrianglesSubpart const & hkpExtendedMeshShape::getTrianglesSubpartAt(int i) const
+{
+#line 27
+    HK_ASSERT2(0x2bb0d984, i < getNumTrianglesSubparts(), "You are trying to access a triangles-subpart which is not in the triangle subpart array");
+    return m_trianglesSubparts[i];
+}
+
+hkpExtendedMeshShape::ShapesSubpart const & hkpExtendedMeshShape::getShapesSubpartAt(int i) const
+{
+#line 39
+    HK_ASSERT2(0x2bb05984, i < getNumShapesSubparts(), "You are trying to access a shapes-subpart which is not in the shape subpart array");
+    return m_shapesSubparts[i];
+}
+
+hkpExtendedMeshShape::SubpartType hkpExtendedMeshShape::getSubpartType(hkpShapeKey key) const
+{
+    if ((key & 0x80000000) == 0)
+        return SUBPART_TRIANGLES;
+    else
+        return SUBPART_SHAPE;
+}
+
+int hkpExtendedMeshShape::getNumBitsForSubpartIndex() const
+{
+    return m_numBitsForSubpartIndex;
+}
+
+float hkpExtendedMeshShape::getRadius() const
+{
+    return m_triangleRadius;
+}
 
 /* ---------- private code */
 

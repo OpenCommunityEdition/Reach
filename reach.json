@@ -9,6 +9,7 @@
   "symbols_txt_sha256": "8312ded1b3c1fc3637318b5f885d51d77d2275e12c78f9f972d82941e7960b96",
   "splits_txt": "config/tag_debug_untracked_jul_11_2011/splits.txt",
   "splits_txt_sha256": "8fe85b1911cab7786a0872c47f77c1d25b9bf310e03bccbbfbdbb6fe310dd8d4",
+  "ppc_coff_oracle_sha256": "30a1a9a9b9345d70a6cfd9d51ae687b0fff961a01e41c71e5044d69260db633d",
   "toolchain": {
     "xdk_dir": "XDK/9328",
     "cl_exe": "XDK/9328/bin/win32/cl.exe",

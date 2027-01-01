@@ -522,6 +522,84 @@ def _try_extract_coff_inline_switch_table(
     return tbl_off, entry_count, case_offs
 
 
+def _large_switch_targets(
+    buf: bytes, start: int, stop: int, off: int, base_va: int | None,
+    sec_idx: int | None, refs: dict[int, list[tuple[int, str, int, int]]],
+    relocations: list[tuple[int, int, int]] | None,
+) -> list[int] | None:
+    """Prove the contiguous /Od spill/reload dispatch for a large inline table."""
+    if off - start < 36:
+        return None
+    load, cmpw, branch, reload, hi, shift, lo, fetch, ctr = struct.unpack_from(">9I", buf, off - 36)
+    count = (cmpw & 0xFFFF) + 1
+    table = off + 4
+    end = table + count * 4
+    if not 513 <= count <= 2048 or end > stop - 4:
+        return None
+
+    # cmplwi crN,rA,max; bgt crN,default. Both lwz instructions read the
+    # same stack slot. Neither load may change the stack base.
+    cr = (cmpw >> 23) & 7
+    checked = (cmpw >> 16) & 31
+    source = (reload >> 21) & 31
+    if (cmpw & 0xFC600000) != 0x28000000 or checked == 1 or source == 1:
+        return None
+    if load >> 16 != (0x8001 | checked << 5) or (load ^ reload) & 0xFC1FFFFF:
+        return None
+    if (branch & 0xFFFF0003) != (0x41810000 | cr << 18):
+        return None
+    default = off - 28 + signed(branch & 0xFFFC, 16)
+    if not end <= default <= stop - 4:
+        return None
+
+    # lis; slwi ...,2; addi; lwzx; mtctr; bctr. Check all intervening writes.
+    reg = (hi >> 21) & 31
+    index = (shift >> 16) & 31
+    dest = (fetch >> 21) & 31
+    if reg in (0, 1, source, index) or index == 1 or dest == 1 or hi >> 16 != (0x3C00 | reg << 5):
+        return None
+    if shift != (0x5400103A | source << 21 | index << 16):
+        return None
+    if lo >> 16 != (0x3800 | reg << 5 | reg):
+        return None
+    if fetch != (0x7C00002E | dest << 21 | reg << 16 | index << 11):
+        return None
+    if ctr != (0x7C0903A6 | dest << 21):
+        return None
+
+    targets = []
+    if base_va is not None:
+        address = ((hi & 0xFFFF) << 16) + signed(lo & 0xFFFF, 16)
+        if base_va % 4 or address != base_va + table - start:
+            return None
+        targets = [word - base_va + start for (word,) in struct.iter_unpack(">I", buf[table:end])]
+    else:
+        if sec_idx is None or sec_idx <= 0 or not relocations or (hi | lo) & 0xFFFF:
+            return None
+        # Preserve multiplicity, order, raw symbol indices and PAIR addends.
+        rel = [r for r in relocations if start <= r[0] < stop]
+        if len(rel) != count + 4:
+            return None
+        label = rel[0][1]
+        for i, pos, kind in ((0, off - 20, REL_REFHI), (2, off - 12, REL_REFLO)):
+            if rel[i:i+2] != [(pos, label, kind), (pos, 0, REL_PAIR)]:
+                return None
+            entries = refs.get(pos, [])
+            if len(entries) != 1 or not entries[0][1].startswith("$LN") or entries[0][2:] != (table, sec_idx):
+                return None
+        for slot, (pos, _, kind) in enumerate(rel[4:]):
+            entries = refs.get(pos, [])
+            if pos != table + slot * 4 or kind != REL_ADDR32 or len(entries) != 1:
+                return None
+            _, name, target, section = entries[0]
+            if section != sec_idx or not name.startswith("$LN") or struct.unpack_from(">I", buf, pos)[0]:
+                return None
+            targets.append(target)
+    if any(t % 4 or not end <= t <= stop - 4 for t in targets):
+        return None
+    return targets
+
+
 def bounded_leaf_extent(
     buf: bytes,
     start: int,
@@ -531,6 +609,7 @@ def bounded_leaf_extent(
     base_va: int | None = None,
     sec_idx: int | None = None,
     reloc_refs_by_off: dict[int, list[tuple[int, str, int, int]]] | None = None,
+    relocations: list[tuple[int, int, int]] | None = None,
 ) -> int | None:
     """Compute exact byte extent of a PPC leaf function (up to blr, excluding padding)."""
     if start % 4 != 0 or stop <= start:
@@ -541,9 +620,12 @@ def bounded_leaf_extent(
     seen: set[int] = set()
     table_words: set[int] = set()
     returned = False
+    large_table = False
 
     while pending:
         off = pending.pop()
+        if large_table and off in table_words:
+            return None
         if off in seen or off in table_words:
             continue
         if not (start <= off <= stop - 4):
@@ -570,6 +652,23 @@ def bounded_leaf_extent(
                         table_words.add(tbl_off + i * 4)
                     pending.extend(case_offs)
                     continue
+                # A malformed large dispatch must never become a short tail thunk.
+                if off - start >= 32:
+                    compare = struct.unpack_from(">I", buf, off - 32)[0]
+                    fetch = struct.unpack_from(">I", buf, off - 8)[0]
+                    indexed = (fetch & 0xFC0007FF) == 0x7C00002E
+                    if (compare & 0xFFFF) >= 512 and (compare >> 26 == 10 or indexed):
+                        targets = _large_switch_targets(
+                            buf, start, stop, off, base_va, sec_idx, reloc_refs_by_off or {}, relocations
+                        )
+                        if not targets or table_words or any(p not in seen for p in range(off - 36, off, 4)):
+                            return None
+                        large_table = True
+                        table_words.update(range(off + 4, off + 4 + 4 * len(targets), 4))
+                        if table_words & seen:
+                            return None
+                        pending.extend(targets)
+                        continue
             returned = True
             continue
         op = word >> 26
@@ -613,6 +712,10 @@ def bounded_leaf_extent(
         return None
     all_seen = seen | table_words
     extent = max(all_seen) + 4 - start
+    if large_table:
+        if len(all_seen) * 4 != extent or any(buf[start + extent:stop]):
+            return None
+        return extent
     if len(all_seen) * 4 == extent:
         return extent
     if _validate_dead_interior_branches(buf, start, all_seen, reloc_kinds_by_off):
@@ -674,7 +777,8 @@ def extract_coff_function(coff_bytes: bytes, symbol: str) -> COFFFunction:
                     rnm, rval, rsec, _ = symbols[rsym]
                     rel_refs[roff].append((rkind, rnm, rval, rsec))
         extent = bounded_leaf_extent(
-            sec.data, start, stop, rel_kinds, sec_idx=sec_idx, reloc_refs_by_off=rel_refs
+            sec.data, start, stop, rel_kinds, sec_idx=sec_idx, reloc_refs_by_off=rel_refs,
+            relocations=sec.relocations,
         )
         evidence = "COFF bounded leaf CFG"
         if not extent and _is_mi_adjustor_thunk(sec.data, start, stop, rel_kinds):

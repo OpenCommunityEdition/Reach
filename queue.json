@@ -2609,13 +2609,6 @@
       "reason": "Both bodies are 624 B. Retail loads double zero between fcmpu and mfcr at all four __fsel sites. The XDK 9328 /Od probe emits mfcr at +0x98/+0xE4/+0x130/+0x17C (retail +0xA0/+0xEC/+0x138/+0x184), then loads zero after lfsx at +0xB8/+0x104/+0x150/+0x19C. At +0xBC retail fsel f10,f11,f12,f3 becomes fsel f10,f12,f11,f3. The frozen oracle reports eight REFHI/REFLO mismatches. Locals also differ starting at +0x1C. The 268 B position_valid_slow control matched. The path_state_find +0xB4 BSS flag is spurious: +0xB0 overwrites r10 with the sign-extended ai_profile counter before addi. Both real local statics (0x86C3D6EC and 0x86C3D6F0) lie inside the 0x86C3AED8..0x86C3D784 data split."
     },
     {
-      "tu_file": "src/source/blamlib/game_variant_macro_hell.cpp",
-      "category": "frozen_oracle_limitation",
-      "blocked_function": "?get_expected_game_engine_setting_parameter_type@c_game_variant@@SA?AW4e_text_value_pair_parameter_type@@W4e_game_variant_parameter@@@Z",
-      "rva": "0x84C29DF0",
-      "reason": "Frozen resolve_reference_extent rejects this genuine MAP symbol (size 0, no PE .pdata entry) with Cannot establish exact leaf extent. bounded_leaf_extent returns None through the split bound 0x84C2EDC8. Switch dispatch at +0x30 (0x84C29E20, 0x4E800420 bctr, opcode 19 XO 528) falls outside the permitted leaf instructions and precedes an embedded target table. No verified extent."
-    },
-    {
       "tu_file": "src/source/omaha/interface/cui/debug/cui_debug.cpp",
       "category": "frozen_oracle_limitation",
       "blocked_function": "??B?$c_cui_unique_ptr@Us_cui_debug_state@@@@QBAPQ0@PAUs_cui_debug_state@@XZ",

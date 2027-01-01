@@ -1,0 +1,80 @@
+{
+  "cluster": "game_variant_macro_hell",
+  "description": "source/blamlib/game_variant_macro_hell.cpp (10 functions, 22652 bytes of .text)",
+  "tus": [
+    "src/source/blamlib/game_variant_macro_hell.cpp"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "?get_expected_game_engine_setting_parameter_type@c_game_variant@@SA?AW4e_text_value_pair_parameter_type@@W4e_game_variant_parameter@@@Z",
+      "symbol": "?get_expected_game_engine_setting_parameter_type@c_game_variant@@SA?AW4e_text_value_pair_parameter_type@@W4e_game_variant_parameter@@@Z",
+      "rva": "0x84c29df0",
+      "size_bytes": 20436,
+      "tu_file": "src/source/blamlib/game_variant_macro_hell.cpp"
+    },
+    {
+      "name": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x85114c70",
+      "size_bytes": 156,
+      "tu_file": "src/source/blamlib/game_variant_macro_hell.cpp"
+    },
+    {
+      "name": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x85114d10",
+      "size_bytes": 44,
+      "tu_file": "src/source/blamlib/game_variant_macro_hell.cpp"
+    },
+    {
+      "name": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x85114d40",
+      "size_bytes": 476,
+      "tu_file": "src/source/blamlib/game_variant_macro_hell.cpp"
+    },
+    {
+      "name": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x85114f20",
+      "size_bytes": 20,
+      "tu_file": "src/source/blamlib/game_variant_macro_hell.cpp"
+    },
+    {
+      "name": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x85114f38",
+      "size_bytes": 892,
+      "tu_file": "src/source/blamlib/game_variant_macro_hell.cpp"
+    },
+    {
+      "name": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x851152b8",
+      "size_bytes": 300,
+      "tu_file": "src/source/blamlib/game_variant_macro_hell.cpp"
+    },
+    {
+      "name": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x851153e8",
+      "size_bytes": 20,
+      "tu_file": "src/source/blamlib/game_variant_macro_hell.cpp"
+    },
+    {
+      "name": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x85115400",
+      "size_bytes": 108,
+      "tu_file": "src/source/blamlib/game_variant_macro_hell.cpp"
+    },
+    {
+      "name": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x85115470",
+      "size_bytes": 200,
+      "tu_file": "src/source/blamlib/game_variant_macro_hell.cpp"
+    }
+  ]
+}

@@ -18,6 +18,7 @@ public:
     hkOstream(hkStreamWriter * sw);
     virtual ~hkOstream();
     hkOstream & operator<<(char const * s);
+    hkOstream & operator<<(int value);
 
 protected:
     hkStreamWriter * m_writer;

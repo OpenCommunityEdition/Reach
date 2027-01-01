@@ -72,6 +72,10 @@ public:
     class hkSimdReal length3(void) const;
     class hkSimdReal lengthSquared3(void) const;
     class hkSimdReal lengthInverse3(void) const;
+    void setAll(float value);
+    void normalize4(void);
+    void mul4(hkVector4 const & v);
+    void setInterpolate4(hkVector4 const & a, hkVector4 const & b, hkSimdReal const & t);
     void normalize3(void);
     class hkVector4Comparison compareLessThan4(hkVector4 const & a) const;
 
@@ -120,6 +124,7 @@ class hkOstream : public hkReferencedObject
 public:
     virtual ~hkOstream(void);
     hkOstream & operator<<(char const * string);
+    hkOstream & operator<<(int value);
 
 protected:
     hkStreamWriter * m_writer;
@@ -139,6 +144,7 @@ public:
     hkBool(bool b);
     operator bool(void) const;
     hkBool & operator=(bool b);
+    hkBool operator==(bool b) const;
 
 private:
     char m_bool;

@@ -122,6 +122,8 @@ class hkArray : public hkArrayBase<T>
 {
 public:
     explicit hkArray(int size);
+
+    explicit hkArray(class hkFinishLoadedObjectFlag flag);
     void setSize(int size);
     void pushBack(T const & value);
 

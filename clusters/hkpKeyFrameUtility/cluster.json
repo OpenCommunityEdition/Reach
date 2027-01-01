@@ -1,0 +1,63 @@
+{
+  "cluster": "hkpKeyFrameUtility",
+  "description": "havok/hkputilities/hkpKeyFrameUtility.cpp (7 functions, 4552 bytes of .text)",
+  "tus": [
+    "src/havok/hkputilities/hkpKeyFrameUtility.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/physics/havok.h",
+    "src/source/omaha/physics/havok_base.h",
+    "src/havok/hkputilities/hkpKeyFrameUtility.h"
+  ],
+  "functions": [
+    {
+      "name": "?fastSetUsingPositionOrientationPair@KeyFrameInfo@hkpKeyFrameUtility@@QAAXABVhkVector4@@ABVhkQuaternion@@01M@Z",
+      "symbol": "?fastSetUsingPositionOrientationPair@KeyFrameInfo@hkpKeyFrameUtility@@QAAXABVhkVector4@@ABVhkQuaternion@@01M@Z",
+      "rva": "0x83f18840",
+      "size_bytes": 264,
+      "tu_file": "src/havok/hkputilities/hkpKeyFrameUtility.cpp"
+    },
+    {
+      "name": "??0AccelerationInfo@hkpKeyFrameUtility@@QAA@XZ",
+      "symbol": "??0AccelerationInfo@hkpKeyFrameUtility@@QAA@XZ",
+      "rva": "0x83f18948",
+      "size_bytes": 204,
+      "tu_file": "src/havok/hkputilities/hkpKeyFrameUtility.cpp"
+    },
+    {
+      "name": "?setUsingPositionOrientationPair@KeyFrameInfo@hkpKeyFrameUtility@@QAAXABVhkVector4@@ABVhkQuaternion@@01M@Z",
+      "symbol": "?setUsingPositionOrientationPair@KeyFrameInfo@hkpKeyFrameUtility@@QAAXABVhkVector4@@ABVhkQuaternion@@01M@Z",
+      "rva": "0x83f18a18",
+      "size_bytes": 292,
+      "tu_file": "src/havok/hkputilities/hkpKeyFrameUtility.cpp"
+    },
+    {
+      "name": "?applySoftKeyFrame@hkpKeyFrameUtility@@SAXABUKeyFrameInfo@1@AAUAccelerationInfo@1@MMPAVhkpRigidBody@@@Z",
+      "symbol": "?applySoftKeyFrame@hkpKeyFrameUtility@@SAXABUKeyFrameInfo@1@AAUAccelerationInfo@1@MMPAVhkpRigidBody@@@Z",
+      "rva": "0x83f18b40",
+      "size_bytes": 2984,
+      "tu_file": "src/havok/hkputilities/hkpKeyFrameUtility.cpp"
+    },
+    {
+      "name": "?applyHardKeyFrame@hkpKeyFrameUtility@@SAXABVhkVector4@@ABVhkQuaternion@@MPAVhkpRigidBody@@@Z",
+      "symbol": "?applyHardKeyFrame@hkpKeyFrameUtility@@SAXABVhkVector4@@ABVhkQuaternion@@MPAVhkpRigidBody@@@Z",
+      "rva": "0x83f196e8",
+      "size_bytes": 328,
+      "tu_file": "src/havok/hkputilities/hkpKeyFrameUtility.cpp"
+    },
+    {
+      "name": "?applyHardKeyFrameAsynchronously@hkpKeyFrameUtility@@SAXABVhkVector4@@ABVhkQuaternion@@MPAVhkpRigidBody@@@Z",
+      "symbol": "?applyHardKeyFrameAsynchronously@hkpKeyFrameUtility@@SAXABVhkVector4@@ABVhkQuaternion@@MPAVhkpRigidBody@@@Z",
+      "rva": "0x83f19830",
+      "size_bytes": 464,
+      "tu_file": "src/havok/hkputilities/hkpKeyFrameUtility.cpp"
+    },
+    {
+      "name": "?getSweptTransform@hkMotionState@@QAAAAVhkSweptTransform@@XZ",
+      "symbol": "?getSweptTransform@hkMotionState@@QAAAAVhkSweptTransform@@XZ",
+      "rva": "0x83f19a00",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpKeyFrameUtility.cpp"
+    }
+  ]
+}

@@ -8,6 +8,39 @@
 
 /* ---------- definitions */
 
+class hkCriticalSection;
+
+class hkMultiThreadCheck
+{
+public:
+    typedef unsigned int hkUint32;
+
+    enum ReadMode { NON_RECURSIVE, RECURSIVE };
+    enum AccessType { HK_ACCESS_IGNORE, HK_ACCESS_RO, HK_ACCESS_RW };
+
+    static hkCriticalSection * m_criticalSection;
+    static void staticInit();
+    static void staticQuit();
+    void accessCheck(AccessType type) const;
+    static void accessCheckWithParent(hkMultiThreadCheck const * parent, AccessType parentType, hkMultiThreadCheck const & child, AccessType type);
+    void disableChecks();
+    void enableChecks();
+    bool isCheckingEnabled() const;
+
+protected:
+    enum Mark { UNMARKED = -15, MARKED_RO = -31, DISABLED = -47, MARKED_RO_SELF_ONLY = -63 };
+    void markForReadImpl(ReadMode mode);
+    void markForWriteImpl();
+    bool isMarkedForWriteImpl();
+    void unmarkForReadImpl();
+    void unmarkForWriteImpl();
+
+    hkUint32 m_threadId;
+    short m_markCount;
+    unsigned short m_markBitStack;
+};
+
+
 /* ---------- prototypes */
 
 /* ---------- globals */

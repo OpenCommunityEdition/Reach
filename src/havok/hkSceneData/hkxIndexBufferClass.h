@@ -4,6 +4,14 @@
 
 /* ---------- headers */
 
+#include "havok/hkSceneData/hkxIndexBuffer.h"
+#include "havok/hkbase/hkClassEnum.h"
+
+extern hkClass const hkReferencedObjectClass;
+extern hkClass const hkxIndexBufferClass;
+extern hkTypeInfo const hkxIndexBufferTypeInfo;
+extern hkClassEnum const * hkxIndexBufferIndexTypeEnum;
+
 /* ---------- constants */
 
 /* ---------- definitions */

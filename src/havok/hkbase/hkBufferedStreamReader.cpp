@@ -1,121 +1,186 @@
 /* ---------- headers */
 
 #include "havok\hkbase\hkBufferedStreamReader.h"
+#include "havok\hkbase\hkString.h"
 
 /* ---------- constants */
 
-/* ---------- definitions */
+#define HK_FILE ".\\System\\Io\\Reader\\Buffered\\hkBufferedStreamReader.cpp"
+#define HK_NULL 0
 
-/* ---------- prototypes */
-
-/* ---------- globals */
+static const int READ_BUFFER_BLOCK_SIZE = 512;
 
 /* ---------- public code */
 
-/* ---------- private code */
+hkBufferedStreamReader::Buffer::Buffer(int cap) :
+    data(hkAlignedAllocate<char>(64, cap, 27)),
+    current(0),
+    size(0),
+    capacity(cap),
+    mark(-1),
+    markLimit(-1)
+{
+#line 24
+    HK_ASSERT2(0x3a82bd7f, cap % READ_BUFFER_BLOCK_SIZE == 0, "block size needs to be a multiple of " << READ_BUFFER_BLOCK_SIZE);
+}
 
-/* ---------- reverse engineering */
+hkBufferedStreamReader::Buffer::~Buffer()
+{
+    hkAlignedDeallocate(data);
+}
 
-// const hkBufferedStreamReader::`RTTI Complete Object Locator'; // "??_R4hkBufferedStreamReader@@6B@"
-// hkBufferedStreamReader::`RTTI Class Hierarchy Descriptor'; // "??_R3hkBufferedStreamReader@@8"
-// hkBufferedStreamReader::`RTTI Base Class Array'; // "??_R2hkBufferedStreamReader@@8"
-// hkBufferedStreamReader::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkBufferedStreamReader@@8"
-// class hkBufferedStreamReader::`RTTI Type Descriptor'; // "??_R0?AVhkBufferedStreamReader@@@8"
+hkBufferedStreamReader::hkBufferedStreamReader(hkStreamReader * stream, int capacity) :
+    m_stream(stream),
+    m_buf(capacity)
+{
+#line 37
+    HK_ASSERT(0x3a82bd80, m_stream != HK_NULL);
+    m_stream->addReference();
+}
 
-// public: hkBufferedStreamReader::Buffer::Buffer(int);
-// public: hkBufferedStreamReader::Buffer::~Buffer(void);
-// public: hkBufferedStreamReader::hkBufferedStreamReader(class hkStreamReader *, int);
-// public: virtual hkBufferedStreamReader::~hkBufferedStreamReader(void);
-// protected: void hkBufferedStreamReader::prepareBufferForRefill(void);
-// protected: virtual enum hkResult hkBufferedStreamReader::refillBuffer(void);
-// public: virtual int hkBufferedStreamReader::read(void *, int);
-// public: virtual int hkBufferedStreamReader::skip(int);
-// public: virtual class hkBool hkBufferedStreamReader::isOk(void) const;
-// public: virtual class hkBool hkBufferedStreamReader::markSupported(void) const;
-// public: virtual enum hkResult hkBufferedStreamReader::setMark(int);
-// public: virtual enum hkResult hkBufferedStreamReader::rewindToMark(void);
-// public: virtual class hkBool hkBufferedStreamReader::seekTellSupported(void) const;
-// public: virtual enum hkResult hkBufferedStreamReader::seek(int, enum hkStreamReader::SeekWhence);
-// public: virtual int hkBufferedStreamReader::tell(void) const;
-// merged_83EDFD18;
+hkBufferedStreamReader::~hkBufferedStreamReader()
+{
+    m_stream->removeReference();
+}
 
-//public: hkBufferedStreamReader::Buffer::Buffer(int)
-//{
-//    mangled_ppc("??0Buffer@hkBufferedStreamReader@@QAA@H@Z");
-//};
+void hkBufferedStreamReader::prepareBufferForRefill()
+{
+    if (m_buf.mark < 0)
+    {
+        m_buf.current = 0;
+        m_buf.size = 0;
+    }
+    else if (m_buf.current - m_buf.mark > m_buf.markLimit)
+    {
+        m_buf.current = 0;
+        m_buf.size = 0;
+        m_buf.mark = -1;
+        m_buf.markLimit = -1;
+    }
+    else if (m_buf.mark > 0)
+    {
+        int bytesPreserved = m_buf.current - m_buf.mark;
+        int partial = bytesPreserved % READ_BUFFER_BLOCK_SIZE;
+        int newMark = partial ? READ_BUFFER_BLOCK_SIZE - partial : 0;
+        hkString::memMove(m_buf.data + newMark, m_buf.data + m_buf.mark, bytesPreserved);
+        m_buf.mark = newMark;
+        int numBlocks = bytesPreserved / READ_BUFFER_BLOCK_SIZE + (partial != 0);
+        m_buf.current = numBlocks * READ_BUFFER_BLOCK_SIZE;
+        m_buf.size = m_buf.current;
+    }
+}
 
-//public: hkBufferedStreamReader::Buffer::~Buffer(void)
-//{
-//    mangled_ppc("??1Buffer@hkBufferedStreamReader@@QAA@XZ");
-//};
+hkResult hkBufferedStreamReader::refillBuffer()
+{
+    if (m_stream->isOk() == false)
+    {
+        return HK_FAILURE;
+    }
+    prepareBufferForRefill();
+    int space = m_buf.capacity - m_buf.size;
+    int accumulated = 0;
+    while (accumulated < space)
+    {
+        int count = m_stream->read(m_buf.data + m_buf.current, space);
+        accumulated += count;
+        m_buf.size += count;
+        if (count != space)
+        {
+            return accumulated ? HK_SUCCESS : HK_FAILURE;
+        }
+    }
+    return HK_SUCCESS;
+}
 
-//public: hkBufferedStreamReader::hkBufferedStreamReader(class hkStreamReader *, int)
-//{
-//    mangled_ppc("??0hkBufferedStreamReader@@QAA@PAVhkStreamReader@@H@Z");
-//};
+int hkBufferedStreamReader::read(void * buffer, int bytes)
+{
+    int left = bytes;
+    int available = m_buf.size - m_buf.current;
+    char * destination = static_cast<char *>(buffer);
+    while (left > available)
+    {
+        hkString::memCpy(destination, m_buf.data + m_buf.current, available);
+        destination += available;
+        left -= available;
+        m_buf.current += available;
+        if (refillBuffer() != HK_SUCCESS)
+        {
+            return bytes - left;
+        }
+        available = m_buf.size - m_buf.current;
+    }
+    hkString::memCpy(destination, m_buf.data + m_buf.current, left);
+    m_buf.current += left;
+    return bytes;
+}
 
-//public: virtual hkBufferedStreamReader::~hkBufferedStreamReader(void)
-//{
-//    mangled_ppc("??1hkBufferedStreamReader@@UAA@XZ");
-//};
+int hkBufferedStreamReader::skip(int bytes)
+{
+    int remaining = bytes;
+    int available = m_buf.size - m_buf.current;
+    while (remaining > available)
+    {
+        remaining -= available;
+        if (refillBuffer() != HK_SUCCESS)
+        {
+            return bytes - remaining;
+        }
+        available = m_buf.size - m_buf.current;
+    }
+    m_buf.current += remaining;
+    return bytes;
+}
 
-//protected: void hkBufferedStreamReader::prepareBufferForRefill(void)
-//{
-//    mangled_ppc("?prepareBufferForRefill@hkBufferedStreamReader@@IAAXXZ");
-//};
+hkBool hkBufferedStreamReader::isOk() const
+{
+    return m_buf.current != m_buf.size || m_stream->isOk();
+}
 
-//protected: virtual enum hkResult hkBufferedStreamReader::refillBuffer(void)
-//{
-//    mangled_ppc("?refillBuffer@hkBufferedStreamReader@@MAA?AW4hkResult@@XZ");
-//};
+hkBool hkBufferedStreamReader::markSupported() const
+{
+    return m_buf.capacity != 0;
+}
 
-//public: virtual int hkBufferedStreamReader::read(void *, int)
-//{
-//    mangled_ppc("?read@hkBufferedStreamReader@@UAAHPAXH@Z");
-//};
+hkResult hkBufferedStreamReader::setMark(int markLimit)
+{
+#line 172
+    HK_ASSERT2(0x6e85f2fe, markLimit <= m_buf.capacity, "setMark() was called with an limit greater than the buffer size.");
+    m_buf.mark = m_buf.current;
+    m_buf.markLimit = markLimit;
+    return markLimit <= m_buf.capacity ? HK_SUCCESS : HK_FAILURE;
+}
 
-//public: virtual int hkBufferedStreamReader::skip(int)
-//{
-//    mangled_ppc("?skip@hkBufferedStreamReader@@UAAHH@Z");
-//};
+hkResult hkBufferedStreamReader::rewindToMark()
+{
+    if (m_buf.mark >= 0)
+    {
+        m_buf.current = m_buf.mark;
+        return HK_SUCCESS;
+    }
+    return HK_FAILURE;
+}
 
-//public: virtual class hkBool hkBufferedStreamReader::isOk(void) const
-//{
-//    mangled_ppc("?isOk@hkBufferedStreamReader@@UBA?AVhkBool@@XZ");
-//};
+hkBool hkBufferedStreamReader::seekTellSupported() const
+{
+    return m_stream->seekTellSupported();
+}
 
-//public: virtual class hkBool hkBufferedStreamReader::markSupported(void) const
-//{
-//    mangled_ppc("?markSupported@hkBufferedStreamReader@@UBA?AVhkBool@@XZ");
-//};
+hkResult hkBufferedStreamReader::seek(int offset, SeekWhence whence)
+{
+    m_buf.mark = -1;
+    m_buf.markLimit = -1;
+    m_buf.current = 0;
+    m_buf.size = 0;
+    return m_stream->seek(offset, whence);
+}
 
-//public: virtual enum hkResult hkBufferedStreamReader::setMark(int)
-//{
-//    mangled_ppc("?setMark@hkBufferedStreamReader@@UAA?AW4hkResult@@H@Z");
-//};
-
-//public: virtual enum hkResult hkBufferedStreamReader::rewindToMark(void)
-//{
-//    mangled_ppc("?rewindToMark@hkBufferedStreamReader@@UAA?AW4hkResult@@XZ");
-//};
-
-//public: virtual class hkBool hkBufferedStreamReader::seekTellSupported(void) const
-//{
-//    mangled_ppc("?seekTellSupported@hkBufferedStreamReader@@UBA?AVhkBool@@XZ");
-//};
-
-//public: virtual enum hkResult hkBufferedStreamReader::seek(int, enum hkStreamReader::SeekWhence)
-//{
-//    mangled_ppc("?seek@hkBufferedStreamReader@@UAA?AW4hkResult@@HW4SeekWhence@hkStreamReader@@@Z");
-//};
-
-//public: virtual int hkBufferedStreamReader::tell(void) const
-//{
-//    mangled_ppc("?tell@hkBufferedStreamReader@@UBAHXZ");
-//};
-
-//merged_83EDFD18
-//{
-//    mangled_ppc("merged_83EDFD18");
-//};
-
+int hkBufferedStreamReader::tell() const
+{
+    int position = m_stream->tell();
+    if (position >= 0)
+    {
+        int available = m_buf.size - m_buf.current;
+        return position - available;
+    }
+    return -1;
+}

@@ -1,0 +1,120 @@
+{
+  "cluster": "hkMultiThreadCheck",
+  "description": "havok/hkbase/hkMultiThreadCheck.cpp (15 functions, 4548 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkMultiThreadCheck.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkMultiThreadCheck.h",
+    "src/havok/hkbase/hkOStream.h",
+    "src/havok/hkbase/hkWin32CriticalSection.h",
+    "src/havok/hkbase/hkWin32Thread.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticInit@hkMultiThreadCheck@@SAXXZ",
+      "symbol": "?staticInit@hkMultiThreadCheck@@SAXXZ",
+      "rva": "0x83eb9030",
+      "size_bytes": 92,
+      "tu_file": "src/havok/hkbase/hkMultiThreadCheck.cpp"
+    },
+    {
+      "name": "?staticQuit@hkMultiThreadCheck@@SAXXZ",
+      "symbol": "?staticQuit@hkMultiThreadCheck@@SAXXZ",
+      "rva": "0x83eb9090",
+      "size_bytes": 116,
+      "tu_file": "src/havok/hkbase/hkMultiThreadCheck.cpp"
+    },
+    {
+      "name": "?markForReadImpl@hkMultiThreadCheck@@IAAXW4ReadMode@1@@Z",
+      "symbol": "?markForReadImpl@hkMultiThreadCheck@@IAAXW4ReadMode@1@@Z",
+      "rva": "0x83eb9108",
+      "size_bytes": 772,
+      "tu_file": "src/havok/hkbase/hkMultiThreadCheck.cpp"
+    },
+    {
+      "name": "?markForWriteImpl@hkMultiThreadCheck@@IAAXXZ",
+      "symbol": "?markForWriteImpl@hkMultiThreadCheck@@IAAXXZ",
+      "rva": "0x83eb9410",
+      "size_bytes": 700,
+      "tu_file": "src/havok/hkbase/hkMultiThreadCheck.cpp"
+    },
+    {
+      "name": "?isMarkedForWriteImpl@hkMultiThreadCheck@@IAA_NXZ",
+      "symbol": "?isMarkedForWriteImpl@hkMultiThreadCheck@@IAA_NXZ",
+      "rva": "0x83eb96d0",
+      "size_bytes": 152,
+      "tu_file": "src/havok/hkbase/hkMultiThreadCheck.cpp"
+    },
+    {
+      "name": "?unmarkForReadImpl@hkMultiThreadCheck@@IAAXXZ",
+      "symbol": "?unmarkForReadImpl@hkMultiThreadCheck@@IAAXXZ",
+      "rva": "0x83eb9768",
+      "size_bytes": 656,
+      "tu_file": "src/havok/hkbase/hkMultiThreadCheck.cpp"
+    },
+    {
+      "name": "?unmarkForWriteImpl@hkMultiThreadCheck@@IAAXXZ",
+      "symbol": "?unmarkForWriteImpl@hkMultiThreadCheck@@IAAXXZ",
+      "rva": "0x83eb99f8",
+      "size_bytes": 652,
+      "tu_file": "src/havok/hkbase/hkMultiThreadCheck.cpp"
+    },
+    {
+      "name": "?accessCheck@hkMultiThreadCheck@@QBAXW4AccessType@1@@Z",
+      "symbol": "?accessCheck@hkMultiThreadCheck@@QBAXW4AccessType@1@@Z",
+      "rva": "0x83eb9c88",
+      "size_bytes": 600,
+      "tu_file": "src/havok/hkbase/hkMultiThreadCheck.cpp"
+    },
+    {
+      "name": "?accessCheckWithParent@hkMultiThreadCheck@@SAXPBV1@W4AccessType@1@ABV1@1@Z",
+      "symbol": "?accessCheckWithParent@hkMultiThreadCheck@@SAXPBV1@W4AccessType@1@ABV1@1@Z",
+      "rva": "0x83eb9ee0",
+      "size_bytes": 424,
+      "tu_file": "src/havok/hkbase/hkMultiThreadCheck.cpp"
+    },
+    {
+      "name": "?disableChecks@hkMultiThreadCheck@@QAAXXZ",
+      "symbol": "?disableChecks@hkMultiThreadCheck@@QAAXXZ",
+      "rva": "0x83eba088",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkbase/hkMultiThreadCheck.cpp"
+    },
+    {
+      "name": "?enableChecks@hkMultiThreadCheck@@QAAXXZ",
+      "symbol": "?enableChecks@hkMultiThreadCheck@@QAAXXZ",
+      "rva": "0x83eba0a0",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkbase/hkMultiThreadCheck.cpp"
+    },
+    {
+      "name": "?isCheckingEnabled@hkMultiThreadCheck@@QBA_NXZ",
+      "symbol": "?isCheckingEnabled@hkMultiThreadCheck@@QBA_NXZ",
+      "rva": "0x83eba0d8",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkbase/hkMultiThreadCheck.cpp"
+    },
+    {
+      "name": "??2hkCriticalSection@@SAPAXI@Z",
+      "symbol": "??2hkCriticalSection@@SAPAXI@Z",
+      "rva": "0x83eba100",
+      "size_bytes": 168,
+      "tu_file": "src/havok/hkbase/hkMultiThreadCheck.cpp"
+    },
+    {
+      "name": "??0hkCriticalSectionLock@@QAA@PAVhkCriticalSection@@@Z",
+      "symbol": "??0hkCriticalSectionLock@@QAA@PAVhkCriticalSection@@@Z",
+      "rva": "0x83eba1a8",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkbase/hkMultiThreadCheck.cpp"
+    },
+    {
+      "name": "??1hkCriticalSectionLock@@QAA@XZ",
+      "symbol": "??1hkCriticalSectionLock@@QAA@XZ",
+      "rva": "0x83eba1e8",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkbase/hkMultiThreadCheck.cpp"
+    }
+  ]
+}

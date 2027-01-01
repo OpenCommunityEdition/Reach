@@ -1,0 +1,104 @@
+{
+  "cluster": "hkxMaterialShaderClass",
+  "description": "havok/hkSceneData/hkxMaterialShaderClass.cpp (13 functions, 1640 bytes of .text)",
+  "tus": [
+    "src/havok/hkSceneData/hkxMaterialShaderClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkArrayUtil.h",
+    "src/havok/hkSceneData/hkxMaterialShaderClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkxMaterialShader@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkxMaterialShader@@SAABVhkClass@@XZ",
+      "rva": "0x8484a560",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkSceneData/hkxMaterialShaderClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkxMaterialShader@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkxMaterialShader@@YAXPAXH@Z",
+      "rva": "0x8484a570",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkSceneData/hkxMaterialShaderClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkxMaterialShader@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkxMaterialShader@@YAXPAX@Z",
+      "rva": "0x8484a5e0",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkSceneData/hkxMaterialShaderClass.cpp"
+    },
+    {
+      "name": "?getVtablehkxMaterialShader@@YAPBXXZ",
+      "symbol": "?getVtablehkxMaterialShader@@YAPBXXZ",
+      "rva": "0x8484a620",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkSceneData/hkxMaterialShaderClass.cpp"
+    },
+    {
+      "name": "??2hkxMaterialShader@@SAPAXIPAX@Z",
+      "symbol": "??2hkxMaterialShader@@SAPAXIPAX@Z",
+      "rva": "0x8484a680",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkSceneData/hkxMaterialShaderClass.cpp"
+    },
+    {
+      "name": "??0hkxMaterialShader@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkxMaterialShader@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x8484a690",
+      "size_bytes": 160,
+      "tu_file": "src/havok/hkSceneData/hkxMaterialShaderClass.cpp"
+    },
+    {
+      "name": "merged_8484A730",
+      "symbol": "merged_8484A730",
+      "rva": "0x8484a730",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkSceneData/hkxMaterialShaderClass.cpp"
+    },
+    {
+      "name": "??3hkxMaterialShader@@SAXPAX@Z",
+      "symbol": "??3hkxMaterialShader@@SAXPAX@Z",
+      "rva": "0x8484a778",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkSceneData/hkxMaterialShaderClass.cpp"
+    },
+    {
+      "name": "??1hkxMaterialShader@@UAA@XZ",
+      "symbol": "??1hkxMaterialShader@@UAA@XZ",
+      "rva": "0x8484a7d0",
+      "size_bytes": 100,
+      "tu_file": "src/havok/hkSceneData/hkxMaterialShaderClass.cpp"
+    },
+    {
+      "name": "??0?$hkEnum@W4ShaderType@hkxMaterialShader@@E@@QAA@XZ",
+      "symbol": "??0?$hkEnum@W4ShaderType@hkxMaterialShader@@E@@QAA@XZ",
+      "rva": "0x8484a838",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkSceneData/hkxMaterialShaderClass.cpp"
+    },
+    {
+      "name": "??__EhkxMaterialShaderClass_Members@@YAXXZ",
+      "symbol": "??__EhkxMaterialShaderClass_Members@@YAXXZ",
+      "rva": "0x8502b0f8",
+      "size_bytes": 712,
+      "tu_file": "src/havok/hkSceneData/hkxMaterialShaderClass.cpp"
+    },
+    {
+      "name": "??__EhkxMaterialShaderClass@@YAXXZ",
+      "symbol": "??__EhkxMaterialShaderClass@@YAXXZ",
+      "rva": "0x8502b3c0",
+      "size_bytes": 132,
+      "tu_file": "src/havok/hkSceneData/hkxMaterialShaderClass.cpp"
+    },
+    {
+      "name": "??__EhkxMaterialShaderTypeInfo@@YAXXZ",
+      "symbol": "??__EhkxMaterialShaderTypeInfo@@YAXXZ",
+      "rva": "0x8502b448",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkSceneData/hkxMaterialShaderClass.cpp"
+    }
+  ]
+}

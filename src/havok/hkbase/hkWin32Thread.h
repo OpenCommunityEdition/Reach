@@ -8,6 +8,13 @@
 
 /* ---------- definitions */
 
+class hkThread
+{
+public:
+    static unsigned __int64 getMyThreadId();
+};
+
+
 /* ---------- prototypes */
 
 /* ---------- globals */

@@ -1,0 +1,126 @@
+{
+  "cluster": "hkBufferedStreamReader",
+  "description": "havok/hkbase/hkBufferedStreamReader.cpp (16 functions, 2816 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkBufferedStreamReader.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/physics/havok_base.h",
+    "src/havok/hkbase/hkBufferedStreamReader.h",
+    "src/havok/hkbase/hkString.h"
+  ],
+  "functions": [
+    {
+      "name": "??0Buffer@hkBufferedStreamReader@@QAA@H@Z",
+      "symbol": "??0Buffer@hkBufferedStreamReader@@QAA@H@Z",
+      "rva": "0x83edf238",
+      "size_bytes": 308,
+      "tu_file": "src/havok/hkbase/hkBufferedStreamReader.cpp"
+    },
+    {
+      "name": "??1Buffer@hkBufferedStreamReader@@QAA@XZ",
+      "symbol": "??1Buffer@hkBufferedStreamReader@@QAA@XZ",
+      "rva": "0x83edf370",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkbase/hkBufferedStreamReader.cpp"
+    },
+    {
+      "name": "??0hkBufferedStreamReader@@QAA@PAVhkStreamReader@@H@Z",
+      "symbol": "??0hkBufferedStreamReader@@QAA@PAVhkStreamReader@@H@Z",
+      "rva": "0x83edf3a0",
+      "size_bytes": 200,
+      "tu_file": "src/havok/hkbase/hkBufferedStreamReader.cpp"
+    },
+    {
+      "name": "??1hkBufferedStreamReader@@UAA@XZ",
+      "symbol": "??1hkBufferedStreamReader@@UAA@XZ",
+      "rva": "0x83edf468",
+      "size_bytes": 80,
+      "tu_file": "src/havok/hkbase/hkBufferedStreamReader.cpp"
+    },
+    {
+      "name": "?prepareBufferForRefill@hkBufferedStreamReader@@IAAXXZ",
+      "symbol": "?prepareBufferForRefill@hkBufferedStreamReader@@IAAXXZ",
+      "rva": "0x83edf4b8",
+      "size_bytes": 396,
+      "tu_file": "src/havok/hkbase/hkBufferedStreamReader.cpp"
+    },
+    {
+      "name": "?refillBuffer@hkBufferedStreamReader@@MAA?AW4hkResult@@XZ",
+      "symbol": "?refillBuffer@hkBufferedStreamReader@@MAA?AW4hkResult@@XZ",
+      "rva": "0x83edf648",
+      "size_bytes": 316,
+      "tu_file": "src/havok/hkbase/hkBufferedStreamReader.cpp"
+    },
+    {
+      "name": "?read@hkBufferedStreamReader@@UAAHPAXH@Z",
+      "symbol": "?read@hkBufferedStreamReader@@UAAHPAXH@Z",
+      "rva": "0x83edf788",
+      "size_bytes": 320,
+      "tu_file": "src/havok/hkbase/hkBufferedStreamReader.cpp"
+    },
+    {
+      "name": "?skip@hkBufferedStreamReader@@UAAHH@Z",
+      "symbol": "?skip@hkBufferedStreamReader@@UAAHH@Z",
+      "rva": "0x83edf8c8",
+      "size_bytes": 204,
+      "tu_file": "src/havok/hkbase/hkBufferedStreamReader.cpp"
+    },
+    {
+      "name": "?isOk@hkBufferedStreamReader@@UBA?AVhkBool@@XZ",
+      "symbol": "?isOk@hkBufferedStreamReader@@UBA?AVhkBool@@XZ",
+      "rva": "0x83edf998",
+      "size_bytes": 148,
+      "tu_file": "src/havok/hkbase/hkBufferedStreamReader.cpp"
+    },
+    {
+      "name": "?markSupported@hkBufferedStreamReader@@UBA?AVhkBool@@XZ",
+      "symbol": "?markSupported@hkBufferedStreamReader@@UBA?AVhkBool@@XZ",
+      "rva": "0x83edfa30",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkbase/hkBufferedStreamReader.cpp"
+    },
+    {
+      "name": "?setMark@hkBufferedStreamReader@@UAA?AW4hkResult@@H@Z",
+      "symbol": "?setMark@hkBufferedStreamReader@@UAA?AW4hkResult@@H@Z",
+      "rva": "0x83edfa78",
+      "size_bytes": 280,
+      "tu_file": "src/havok/hkbase/hkBufferedStreamReader.cpp"
+    },
+    {
+      "name": "?rewindToMark@hkBufferedStreamReader@@UAA?AW4hkResult@@XZ",
+      "symbol": "?rewindToMark@hkBufferedStreamReader@@UAA?AW4hkResult@@XZ",
+      "rva": "0x83edfb90",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkbase/hkBufferedStreamReader.cpp"
+    },
+    {
+      "name": "?seekTellSupported@hkBufferedStreamReader@@UBA?AVhkBool@@XZ",
+      "symbol": "?seekTellSupported@hkBufferedStreamReader@@UBA?AVhkBool@@XZ",
+      "rva": "0x83edfbc8",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkbase/hkBufferedStreamReader.cpp"
+    },
+    {
+      "name": "?seek@hkBufferedStreamReader@@UAA?AW4hkResult@@HW4SeekWhence@hkStreamReader@@@Z",
+      "symbol": "?seek@hkBufferedStreamReader@@UAA?AW4hkResult@@HW4SeekWhence@hkStreamReader@@@Z",
+      "rva": "0x83edfc18",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkbase/hkBufferedStreamReader.cpp"
+    },
+    {
+      "name": "?tell@hkBufferedStreamReader@@UBAHXZ",
+      "symbol": "?tell@hkBufferedStreamReader@@UBAHXZ",
+      "rva": "0x83edfc98",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkbase/hkBufferedStreamReader.cpp"
+    },
+    {
+      "name": "merged_83EDFD18",
+      "symbol": "merged_83EDFD18",
+      "rva": "0x83edfd18",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkbase/hkBufferedStreamReader.cpp"
+    }
+  ]
+}

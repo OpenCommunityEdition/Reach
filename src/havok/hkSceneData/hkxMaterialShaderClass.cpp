@@ -1,88 +1,66 @@
-/* ---------- headers */
+#include "havok/hkSceneData/hkxMaterialShaderClass.h"
+#include <stddef.h>
 
-#include "havok\hkSceneData\hkxMaterialShaderClass.h"
+static hkInternalClassEnumItem const ShaderTypeItems[] =
+{
+    { hkxMaterialShader::EFFECT_TYPE_INVALID, "EFFECT_TYPE_INVALID" },
+    { hkxMaterialShader::EFFECT_TYPE_UNKNOWN, "EFFECT_TYPE_UNKNOWN" },
+    { hkxMaterialShader::EFFECT_TYPE_HLSL_INLINE, "EFFECT_TYPE_HLSL_INLINE" },
+    { hkxMaterialShader::EFFECT_TYPE_CG_INLINE, "EFFECT_TYPE_CG_INLINE" },
+    { hkxMaterialShader::EFFECT_TYPE_HLSL_FILENAME, "EFFECT_TYPE_HLSL_FILENAME" },
+    { hkxMaterialShader::EFFECT_TYPE_CG_FILENAME, "EFFECT_TYPE_CG_FILENAME" },
+    { hkxMaterialShader::EFFECT_TYPE_MAX_ID, "EFFECT_TYPE_MAX_ID" },
+};
 
-/* ---------- constants */
+static hkInternalClassEnum const hkxMaterialShaderEnums[] =
+{
+    { "ShaderType", ShaderTypeItems, 7, 0, 0 }
+};
 
-/* ---------- definitions */
+hkClassEnum const * hkxMaterialShaderShaderTypeEnum = reinterpret_cast<hkClassEnum const *>(hkxMaterialShaderEnums);
 
-/* ---------- prototypes */
+static hkInternalClassMember hkxMaterialShaderClass_Members[] =
+{
+    { "name", 0, 0, 33, 0, 0, 0, offsetof(hkxMaterialShader, m_name), 0 },
+    { "type", 0, hkxMaterialShaderShaderTypeEnum, 24, 4, 0, 0, offsetof(hkxMaterialShader, m_type), 0 },
+    { "vertexEntryName", 0, 0, 33, 0, 0, 0, offsetof(hkxMaterialShader, m_vertexEntryName), 0 },
+    { "geomEntryName", 0, 0, 33, 0, 0, 0, offsetof(hkxMaterialShader, m_geomEntryName), 0 },
+    { "pixelEntryName", 0, 0, 33, 0, 0, 0, offsetof(hkxMaterialShader, m_pixelEntryName), 0 },
+    { "data", 0, 0, 22, 4, 0, 0, offsetof(hkxMaterialShader, m_data), 0 }
+};
 
-/* ---------- globals */
+hkClass const hkxMaterialShaderClass(
+    "hkxMaterialShader", &hkReferencedObjectClass, sizeof(hkxMaterialShader), 0, 0,
+    reinterpret_cast<hkClassEnum const *>(hkxMaterialShaderEnums), 1,
+    reinterpret_cast<hkClassMember const *>(hkxMaterialShaderClass_Members), 6, 0, 0, 0, 1);
 
-/* ---------- public code */
+hkClass const & hkxMaterialShader::staticClass()
+{
+    return hkxMaterialShaderClass;
+}
 
-/* ---------- private code */
+void finishLoadedObjecthkxMaterialShader(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkxMaterialShader(flag);
+}
 
-/* ---------- reverse engineering */
+void cleanupLoadedObjecthkxMaterialShader(void * object)
+{
+    static_cast<hkxMaterialShader *>(object)->~hkxMaterialShader();
+}
 
-// const hkxMaterialShader::`RTTI Complete Object Locator'; // "??_R4hkxMaterialShader@@6B@"
-// hkxMaterialShader::`RTTI Class Hierarchy Descriptor'; // "??_R3hkxMaterialShader@@8"
-// hkxMaterialShader::`RTTI Base Class Array'; // "??_R2hkxMaterialShader@@8"
-// hkxMaterialShader::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkxMaterialShader@@8"
-// class hkClassEnum const *const hkxMaterialShaderShaderTypeEnum; // "?hkxMaterialShaderShaderTypeEnum@@3PBVhkClassEnum@@B"
-// class hkxMaterialShader::`RTTI Type Descriptor'; // "??_R0?AVhkxMaterialShader@@@8"
-// class hkClass const hkxMaterialShaderClass; // "?hkxMaterialShaderClass@@3VhkClass@@B"
-// class hkTypeInfo const hkxMaterialShaderTypeInfo; // "?hkxMaterialShaderTypeInfo@@3VhkTypeInfo@@B"
+void const * getVtablehkxMaterialShader()
+{
+    hkFinishLoadedObjectFlag flag;
+    union
+    {
+        void const * vtable;
+        __declspec(align(16)) char bytes[sizeof(hkxMaterialShader)];
+    } storage;
+    new (storage.bytes) hkxMaterialShader(flag);
+    return storage.vtable;
+}
 
-// public: static class hkClass const & hkxMaterialShader::staticClass(void);
-// void finishLoadedObjecthkxMaterialShader(void *, int);
-// void cleanupLoadedObjecthkxMaterialShader(void *);
-// void const * getVtablehkxMaterialShader(void);
-// public: static void * hkxMaterialShader::operator new(unsigned int, void *);
-// public: hkxMaterialShader::hkxMaterialShader(class hkFinishLoadedObjectFlag);
-// merged_8484A730;
-// public: static void hkxMaterialShader::operator delete(void *);
-// public: virtual hkxMaterialShader::~hkxMaterialShader(void);
-// public: hkEnum<enum hkxMaterialShader::ShaderType, unsigned char>::hkEnum<enum hkxMaterialShader::ShaderType, unsigned char>(void);
-
-//public: static class hkClass const & hkxMaterialShader::staticClass(void)
-//{
-//    mangled_ppc("?staticClass@hkxMaterialShader@@SAABVhkClass@@XZ");
-//};
-
-//void finishLoadedObjecthkxMaterialShader(void *, int)
-//{
-//    mangled_ppc("?finishLoadedObjecthkxMaterialShader@@YAXPAXH@Z");
-//};
-
-//void cleanupLoadedObjecthkxMaterialShader(void *)
-//{
-//    mangled_ppc("?cleanupLoadedObjecthkxMaterialShader@@YAXPAX@Z");
-//};
-
-//void const * getVtablehkxMaterialShader(void)
-//{
-//    mangled_ppc("?getVtablehkxMaterialShader@@YAPBXXZ");
-//};
-
-//public: static void * hkxMaterialShader::operator new(unsigned int, void *)
-//{
-//    mangled_ppc("??2hkxMaterialShader@@SAPAXIPAX@Z");
-//};
-
-//public: hkxMaterialShader::hkxMaterialShader(class hkFinishLoadedObjectFlag)
-//{
-//    mangled_ppc("??0hkxMaterialShader@@QAA@VhkFinishLoadedObjectFlag@@@Z");
-//};
-
-//merged_8484A730
-//{
-//    mangled_ppc("merged_8484A730");
-//};
-
-//public: static void hkxMaterialShader::operator delete(void *)
-//{
-//    mangled_ppc("??3hkxMaterialShader@@SAXPAX@Z");
-//};
-
-//public: virtual hkxMaterialShader::~hkxMaterialShader(void)
-//{
-//    mangled_ppc("??1hkxMaterialShader@@UAA@XZ");
-//};
-
-//public: hkEnum<enum hkxMaterialShader::ShaderType, unsigned char>::hkEnum<enum hkxMaterialShader::ShaderType, unsigned char>(void)
-//{
-//    mangled_ppc("??0?$hkEnum@W4ShaderType@hkxMaterialShader@@E@@QAA@XZ");
-//};
-
+hkTypeInfo const hkxMaterialShaderTypeInfo("hkxMaterialShader", finishLoadedObjecthkxMaterialShader, cleanupLoadedObjecthkxMaterialShader, getVtablehkxMaterialShader());

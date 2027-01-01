@@ -69,6 +69,7 @@ class hkpWorld
 public:
     hkArray<hkpSimulationIsland *> const & getActiveSimulationIslands(void) const;
     hkArray<hkpSimulationIsland *> const & getInactiveSimulationIslands(void) const;
+    float getCurrentTime(void) const;
     hkpSimulationIsland const * getFixedIsland(void) const;
 };
 
@@ -79,6 +80,7 @@ class hkVector4Comparison;
 class hkSimdReal
 {
 public:
+    static hkSimdReal create(float value);
     hkSimdReal(void);
     hkSimdReal(float const & r);
     operator float(void) const;
@@ -120,6 +122,8 @@ public:
 class hkQuaternion
 {
 public:
+    void operator=(hkQuaternion const & other);
+    float getReal(void) const;
     hkQuaternion(void);
     float const & operator()(int i) const;
     hkVector4 const & getImag(void) const;
@@ -136,6 +140,7 @@ public:
 namespace hkMath
 {
     float fabs(float r);
+    float sqrtInverse(float r);
     float acos(float r);
 }
 
@@ -148,9 +153,11 @@ class hkpCdBody;
 class hkpRayHitCollector;
 class hkpCdVertex;
 
+
 class hkpWorldObject
 {
 public:
+    hkpWorld * getWorld(void) const;
     hkpCollidable const * getCollidable(void) const;
 };
 
@@ -213,6 +220,19 @@ public:
     hkVector4 m_translation;
 };
 
+class hkSweptTransform
+{
+public:
+    float getBaseTime(void) const;
+    float getInvDeltaTime(void) const;
+
+    hkVector4 m_centerOfMass0;
+    hkVector4 m_centerOfMass1;
+    hkQuaternion m_rotation0;
+    hkQuaternion m_rotation1;
+    hkVector4 m_centerOfMassLocal;
+};
+
 class hkMotionState
 {
 public:
@@ -221,7 +241,10 @@ public:
         return m_transform;
     }
 
+    hkSweptTransform & getSweptTransform(void);
     hkTransform m_transform;
+    hkSweptTransform m_sweptTransform;
+
 };
 
 class hkpMotion : public hkReferencedObject
@@ -268,6 +291,7 @@ public:
         return getRigidMotion()->getTransform();
     }
 
+    void setPositionAndRotation(hkVector4 const & position, hkQuaternion const & rotation);
     void getCinfo(hkpRigidBodyCinfo & info) const;
     hkVector4 const & getLinearVelocity(void) const;
     hkVector4 const & getAngularVelocity(void) const;

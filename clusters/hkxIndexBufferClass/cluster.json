@@ -1,0 +1,105 @@
+{
+  "cluster": "hkxIndexBufferClass",
+  "description": "havok/hkSceneData/hkxIndexBufferClass.cpp (13 functions, 1556 bytes of .text)",
+  "tus": [
+    "src/havok/hkSceneData/hkxIndexBufferClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkArrayUtil.h",
+    "src/havok/hkSceneData/hkxIndexBuffer.h",
+    "src/havok/hkSceneData/hkxIndexBufferClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkxIndexBuffer@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkxIndexBuffer@@SAABVhkClass@@XZ",
+      "rva": "0x8484ad30",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkSceneData/hkxIndexBufferClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkxIndexBuffer@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkxIndexBuffer@@YAXPAXH@Z",
+      "rva": "0x8484ad40",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkSceneData/hkxIndexBufferClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkxIndexBuffer@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkxIndexBuffer@@YAXPAX@Z",
+      "rva": "0x8484adb0",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkSceneData/hkxIndexBufferClass.cpp"
+    },
+    {
+      "name": "?getVtablehkxIndexBuffer@@YAPBXXZ",
+      "symbol": "?getVtablehkxIndexBuffer@@YAPBXXZ",
+      "rva": "0x8484adf0",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkSceneData/hkxIndexBufferClass.cpp"
+    },
+    {
+      "name": "??2hkxIndexBuffer@@SAPAXIPAX@Z",
+      "symbol": "??2hkxIndexBuffer@@SAPAXIPAX@Z",
+      "rva": "0x8484ae50",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkSceneData/hkxIndexBufferClass.cpp"
+    },
+    {
+      "name": "??0hkxIndexBuffer@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkxIndexBuffer@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x8484ae60",
+      "size_bytes": 112,
+      "tu_file": "src/havok/hkSceneData/hkxIndexBufferClass.cpp"
+    },
+    {
+      "name": "merged_8484AED0",
+      "symbol": "merged_8484AED0",
+      "rva": "0x8484aed0",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkSceneData/hkxIndexBufferClass.cpp"
+    },
+    {
+      "name": "??3hkxIndexBuffer@@SAXPAX@Z",
+      "symbol": "??3hkxIndexBuffer@@SAXPAX@Z",
+      "rva": "0x8484af18",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkSceneData/hkxIndexBufferClass.cpp"
+    },
+    {
+      "name": "??1hkxIndexBuffer@@UAA@XZ",
+      "symbol": "??1hkxIndexBuffer@@UAA@XZ",
+      "rva": "0x8484af70",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkSceneData/hkxIndexBufferClass.cpp"
+    },
+    {
+      "name": "??0?$hkEnum@W4IndexType@hkxIndexBuffer@@C@@QAA@XZ",
+      "symbol": "??0?$hkEnum@W4IndexType@hkxIndexBuffer@@C@@QAA@XZ",
+      "rva": "0x8484afb0",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkSceneData/hkxIndexBufferClass.cpp"
+    },
+    {
+      "name": "??__EhkxIndexBufferClass_Members@@YAXXZ",
+      "symbol": "??__EhkxIndexBufferClass_Members@@YAXXZ",
+      "rva": "0x8502ba08",
+      "size_bytes": 712,
+      "tu_file": "src/havok/hkSceneData/hkxIndexBufferClass.cpp"
+    },
+    {
+      "name": "??__EhkxIndexBufferClass@@YAXXZ",
+      "symbol": "??__EhkxIndexBufferClass@@YAXXZ",
+      "rva": "0x8502bcd0",
+      "size_bytes": 132,
+      "tu_file": "src/havok/hkSceneData/hkxIndexBufferClass.cpp"
+    },
+    {
+      "name": "??__EhkxIndexBufferTypeInfo@@YAXXZ",
+      "symbol": "??__EhkxIndexBufferTypeInfo@@YAXXZ",
+      "rva": "0x8502bd58",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkSceneData/hkxIndexBufferClass.cpp"
+    }
+  ]
+}

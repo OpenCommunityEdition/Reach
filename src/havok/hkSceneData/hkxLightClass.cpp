@@ -1,88 +1,62 @@
-/* ---------- headers */
+#include "havok/hkSceneData/hkxLightClass.h"
+#include <stddef.h>
 
-#include "havok\hkSceneData\hkxLightClass.h"
+static hkInternalClassEnumItem const LightTypeItems[] =
+{
+    { hkxLight::POINT_LIGHT, "POINT_LIGHT" },
+    { hkxLight::DIRECTIONAL_LIGHT, "DIRECTIONAL_LIGHT" },
+    { hkxLight::SPOT_LIGHT, "SPOT_LIGHT" }
+};
 
-/* ---------- constants */
+static hkInternalClassEnum const hkxLightEnums[] =
+{
+    { "LightType", LightTypeItems, 3, 0, 0 }
+};
 
-/* ---------- definitions */
+hkClassEnum const * const hkxLightLightTypeEnum = reinterpret_cast<hkClassEnum const *>(&hkxLightEnums[0]);
 
-/* ---------- prototypes */
+static hkInternalClassMember hkxLightClass_Members[] =
+{
+    { "type", 0, hkxLightLightTypeEnum, 24, 3, 0, 0, offsetof(hkxLight, m_type), 0 },
+    { "position", 0, 0, 12, 0, 0, 0, offsetof(hkxLight, m_position), 0 },
+    { "direction", 0, 0, 12, 0, 0, 0, offsetof(hkxLight, m_direction), 0 },
+    { "color", 0, 0, 8, 0, 0, 0, offsetof(hkxLight, m_color), 0 },
+    { "angle", 0, 0, 11, 0, 0, 0, offsetof(hkxLight, m_angle), 0 }
+};
 
-/* ---------- globals */
+hkClass const hkxLightClass(
+    "hkxLight", &hkReferencedObjectClass, sizeof(hkxLight), 0, 0,
+    reinterpret_cast<hkClassEnum const *>(hkxLightEnums), 1,
+    reinterpret_cast<hkClassMember const *>(hkxLightClass_Members), 5,
+    0, 0, 0, 1);
 
-/* ---------- public code */
+hkClass const & hkxLight::staticClass()
+{
+    return hkxLightClass;
+}
 
-/* ---------- private code */
+void finishLoadedObjecthkxLight(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkxLight(flag);
+}
 
-/* ---------- reverse engineering */
+void cleanupLoadedObjecthkxLight(void * object)
+{
+    static_cast<hkxLight *>(object)->~hkxLight();
+}
 
-// const hkxLight::`RTTI Complete Object Locator'; // "??_R4hkxLight@@6B@"
-// hkxLight::`RTTI Class Hierarchy Descriptor'; // "??_R3hkxLight@@8"
-// hkxLight::`RTTI Base Class Array'; // "??_R2hkxLight@@8"
-// hkxLight::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkxLight@@8"
-// class hkClassEnum const *const hkxLightLightTypeEnum; // "?hkxLightLightTypeEnum@@3PBVhkClassEnum@@B"
-// class hkxLight::`RTTI Type Descriptor'; // "??_R0?AVhkxLight@@@8"
-// class hkClass const hkxLightClass; // "?hkxLightClass@@3VhkClass@@B"
-// class hkTypeInfo const hkxLightTypeInfo; // "?hkxLightTypeInfo@@3VhkTypeInfo@@B"
+void const * getVtablehkxLight()
+{
+    hkFinishLoadedObjectFlag flag;
+    union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkxLight)];
+    } storage;
+    new (storage.bytes) hkxLight(flag);
+    return storage.vtable;
+}
 
-// public: static class hkClass const & hkxLight::staticClass(void);
-// void finishLoadedObjecthkxLight(void *, int);
-// void cleanupLoadedObjecthkxLight(void *);
-// void const * getVtablehkxLight(void);
-// public: static void * hkxLight::operator new(unsigned int, void *);
-// public: hkxLight::hkxLight(class hkFinishLoadedObjectFlag);
-// merged_8484AC58;
-// public: static void hkxLight::operator delete(void *);
-// public: virtual hkxLight::~hkxLight(void);
-// public: hkEnum<enum hkxLight::LightType, signed char>::hkEnum<enum hkxLight::LightType, signed char>(void);
-
-//public: static class hkClass const & hkxLight::staticClass(void)
-//{
-//    mangled_ppc("?staticClass@hkxLight@@SAABVhkClass@@XZ");
-//};
-
-//void finishLoadedObjecthkxLight(void *, int)
-//{
-//    mangled_ppc("?finishLoadedObjecthkxLight@@YAXPAXH@Z");
-//};
-
-//void cleanupLoadedObjecthkxLight(void *)
-//{
-//    mangled_ppc("?cleanupLoadedObjecthkxLight@@YAXPAX@Z");
-//};
-
-//void const * getVtablehkxLight(void)
-//{
-//    mangled_ppc("?getVtablehkxLight@@YAPBXXZ");
-//};
-
-//public: static void * hkxLight::operator new(unsigned int, void *)
-//{
-//    mangled_ppc("??2hkxLight@@SAPAXIPAX@Z");
-//};
-
-//public: hkxLight::hkxLight(class hkFinishLoadedObjectFlag)
-//{
-//    mangled_ppc("??0hkxLight@@QAA@VhkFinishLoadedObjectFlag@@@Z");
-//};
-
-//merged_8484AC58
-//{
-//    mangled_ppc("merged_8484AC58");
-//};
-
-//public: static void hkxLight::operator delete(void *)
-//{
-//    mangled_ppc("??3hkxLight@@SAXPAX@Z");
-//};
-
-//public: virtual hkxLight::~hkxLight(void)
-//{
-//    mangled_ppc("??1hkxLight@@UAA@XZ");
-//};
-
-//public: hkEnum<enum hkxLight::LightType, signed char>::hkEnum<enum hkxLight::LightType, signed char>(void)
-//{
-//    mangled_ppc("??0?$hkEnum@W4LightType@hkxLight@@C@@QAA@XZ");
-//};
-
+hkTypeInfo const hkxLightTypeInfo("hkxLight", finishLoadedObjecthkxLight, cleanupLoadedObjecthkxLight, getVtablehkxLight());

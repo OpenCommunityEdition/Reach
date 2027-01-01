@@ -1,0 +1,246 @@
+{
+  "cluster": "hkLocalFrameClass",
+  "description": "havok/hkbase/hkLocalFrameClass.cpp (33 functions, 2152 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkLocalFrameClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkArrayUtil.h",
+    "src/havok/hkbase/hkLocalFrameClass.h",
+    "src/havok/hkbase/hkStringPtr.h",
+    "src/havok/hkbase/hkTransform.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkLocalFrameGroup@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkLocalFrameGroup@@SAABVhkClass@@XZ",
+      "rva": "0x83eb3b68",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkbase/hkLocalFrameClass.cpp"
+    },
+    {
+      "name": "?staticClass@hkSimpleLocalFrame@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkSimpleLocalFrame@@SAABVhkClass@@XZ",
+      "rva": "0x83eb3b78",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkbase/hkLocalFrameClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkLocalFrameGroup@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkLocalFrameGroup@@YAXPAXH@Z",
+      "rva": "0x83eb3b88",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkbase/hkLocalFrameClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkLocalFrameGroup@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkLocalFrameGroup@@YAXPAX@Z",
+      "rva": "0x83eb3bf8",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkbase/hkLocalFrameClass.cpp"
+    },
+    {
+      "name": "?getVtablehkLocalFrameGroup@@YAPBXXZ",
+      "symbol": "?getVtablehkLocalFrameGroup@@YAPBXXZ",
+      "rva": "0x83eb3c38",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkbase/hkLocalFrameClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkSimpleLocalFrame@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkSimpleLocalFrame@@YAXPAXH@Z",
+      "rva": "0x83eb3c98",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkbase/hkLocalFrameClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkSimpleLocalFrame@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkSimpleLocalFrame@@YAXPAX@Z",
+      "rva": "0x83eb3d08",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkbase/hkLocalFrameClass.cpp"
+    },
+    {
+      "name": "?getVtablehkSimpleLocalFrame@@YAPBXXZ",
+      "symbol": "?getVtablehkSimpleLocalFrame@@YAPBXXZ",
+      "rva": "0x83eb3d48",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkbase/hkLocalFrameClass.cpp"
+    },
+    {
+      "name": "??2hkLocalFrameGroup@@SAPAXIPAX@Z",
+      "symbol": "??2hkLocalFrameGroup@@SAPAXIPAX@Z",
+      "rva": "0x83eb3da8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkbase/hkLocalFrameClass.cpp"
+    },
+    {
+      "name": "??0hkLocalFrameGroup@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkLocalFrameGroup@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x83eb3db8",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkbase/hkLocalFrameClass.cpp"
+    },
+    {
+      "name": "merged_83EB3E10",
+      "symbol": "merged_83EB3E10",
+      "rva": "0x83eb3e10",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkbase/hkLocalFrameClass.cpp"
+    },
+    {
+      "name": "??3hkLocalFrameGroup@@SAXPAX@Z",
+      "symbol": "??3hkLocalFrameGroup@@SAXPAX@Z",
+      "rva": "0x83eb3e58",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkbase/hkLocalFrameClass.cpp"
+    },
+    {
+      "name": "??1hkLocalFrameGroup@@UAA@XZ",
+      "symbol": "??1hkLocalFrameGroup@@UAA@XZ",
+      "rva": "0x83eb3eb0",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkbase/hkLocalFrameClass.cpp"
+    },
+    {
+      "name": "??2hkSimpleLocalFrame@@SAPAXIPAX@Z",
+      "symbol": "??2hkSimpleLocalFrame@@SAPAXIPAX@Z",
+      "rva": "0x83eb3ee8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkbase/hkLocalFrameClass.cpp"
+    },
+    {
+      "name": "??0hkSimpleLocalFrame@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkSimpleLocalFrame@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x83eb3ef8",
+      "size_bytes": 112,
+      "tu_file": "src/havok/hkbase/hkLocalFrameClass.cpp"
+    },
+    {
+      "name": "??0hkLocalFrame@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkLocalFrame@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x83eb3f68",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkbase/hkLocalFrameClass.cpp"
+    },
+    {
+      "name": "merged_83EB3FB0",
+      "symbol": "merged_83EB3FB0",
+      "rva": "0x83eb3fb0",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkbase/hkLocalFrameClass.cpp"
+    },
+    {
+      "name": "??3hkLocalFrame@@SAXPAX@Z",
+      "symbol": "??3hkLocalFrame@@SAXPAX@Z",
+      "rva": "0x83eb3ff8",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkbase/hkLocalFrameClass.cpp"
+    },
+    {
+      "name": "??1hkLocalFrame@@UAA@XZ",
+      "symbol": "??1hkLocalFrame@@UAA@XZ",
+      "rva": "0x83eb4050",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkbase/hkLocalFrameClass.cpp"
+    },
+    {
+      "name": "?getName@hkSimpleLocalFrame@@UBAPBDXZ",
+      "symbol": "?getName@hkSimpleLocalFrame@@UBAPBDXZ",
+      "rva": "0x83eb4078",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkbase/hkLocalFrameClass.cpp"
+    },
+    {
+      "name": "?getParentFrame@hkSimpleLocalFrame@@UBAPBVhkLocalFrame@@XZ",
+      "symbol": "?getParentFrame@hkSimpleLocalFrame@@UBAPBVhkLocalFrame@@XZ",
+      "rva": "0x83eb40a8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkbase/hkLocalFrameClass.cpp"
+    },
+    {
+      "name": "?setParentFrame@hkSimpleLocalFrame@@UAAXPBVhkLocalFrame@@@Z",
+      "symbol": "?setParentFrame@hkSimpleLocalFrame@@UAAXPBVhkLocalFrame@@@Z",
+      "rva": "0x83eb40b8",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkbase/hkLocalFrameClass.cpp"
+    },
+    {
+      "name": "?getGroup@hkSimpleLocalFrame@@UBAPBVhkLocalFrameGroup@@XZ",
+      "symbol": "?getGroup@hkSimpleLocalFrame@@UBAPBVhkLocalFrameGroup@@XZ",
+      "rva": "0x83eb40d0",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkbase/hkLocalFrameClass.cpp"
+    },
+    {
+      "name": "merged_83EB40E0",
+      "symbol": "merged_83EB40E0",
+      "rva": "0x83eb40e0",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkbase/hkLocalFrameClass.cpp"
+    },
+    {
+      "name": "??3hkSimpleLocalFrame@@SAXPAX@Z",
+      "symbol": "??3hkSimpleLocalFrame@@SAXPAX@Z",
+      "rva": "0x83eb4128",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkbase/hkLocalFrameClass.cpp"
+    },
+    {
+      "name": "??0?$hkArray@PAVhkLocalFrame@@UhkContainerHeapAllocator@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0?$hkArray@PAVhkLocalFrame@@UhkContainerHeapAllocator@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x83eb4180",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkbase/hkLocalFrameClass.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@PAVhkLocalFrame@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0?$hkArrayBase@PAVhkLocalFrame@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x83eb41b8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkbase/hkLocalFrameClass.cpp"
+    },
+    {
+      "name": "??BhkStringPtr@@QBAPBDXZ",
+      "symbol": "??BhkStringPtr@@QBAPBDXZ",
+      "rva": "0x83eb41c8",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkbase/hkLocalFrameClass.cpp"
+    },
+    {
+      "name": "??__EhkLocalFrameClass@@YAXXZ",
+      "symbol": "??__EhkLocalFrameClass@@YAXXZ",
+      "rva": "0x8500f280",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkbase/hkLocalFrameClass.cpp"
+    },
+    {
+      "name": "??__EhkLocalFrameGroupClass@@YAXXZ",
+      "symbol": "??__EhkLocalFrameGroupClass@@YAXXZ",
+      "rva": "0x8500f300",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkbase/hkLocalFrameClass.cpp"
+    },
+    {
+      "name": "??__EhkLocalFrameGroupTypeInfo@@YAXXZ",
+      "symbol": "??__EhkLocalFrameGroupTypeInfo@@YAXXZ",
+      "rva": "0x8500f380",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkbase/hkLocalFrameClass.cpp"
+    },
+    {
+      "name": "??__EhkSimpleLocalFrameClass@@YAXXZ",
+      "symbol": "??__EhkSimpleLocalFrameClass@@YAXXZ",
+      "rva": "0x8500f3c8",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkbase/hkLocalFrameClass.cpp"
+    },
+    {
+      "name": "??__EhkSimpleLocalFrameTypeInfo@@YAXXZ",
+      "symbol": "??__EhkSimpleLocalFrameTypeInfo@@YAXXZ",
+      "rva": "0x8500f448",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkbase/hkLocalFrameClass.cpp"
+    }
+  ]
+}

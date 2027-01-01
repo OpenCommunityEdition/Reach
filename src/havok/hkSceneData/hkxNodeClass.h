@@ -8,6 +8,15 @@
 
 /* ---------- definitions */
 
+#include "havok/hkSceneData/hkxNode.h"
+
+extern hkClass const hkReferencedObjectClass;
+extern hkClass const hkxAttributeHolderClass;
+extern hkClass const hkxNodeAnnotationDataClass;
+extern hkTypeInfo const hkxNodeAnnotationDataTypeInfo;
+extern hkClass const hkxNodeClass;
+extern hkTypeInfo const hkxNodeTypeInfo;
+
 /* ---------- prototypes */
 
 /* ---------- globals */

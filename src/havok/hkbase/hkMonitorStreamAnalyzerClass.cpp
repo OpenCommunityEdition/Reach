@@ -1,6 +1,10 @@
 /* ---------- headers */
 
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
 #include "havok\hkbase\hkMonitorStreamAnalyzerClass.h"
+
+#undef HK_SOURCE_ROOT
+#include <stddef.h>
 
 /* ---------- constants */
 
@@ -11,6 +15,187 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+static hkInternalClassEnumItem const AbsoluteTimeCounterItems[] =
+{
+    { hkMonitorStreamFrameInfo::ABSOLUTE_TIME_TIMER_0, "ABSOLUTE_TIME_TIMER_0" },
+    { hkMonitorStreamFrameInfo::ABSOLUTE_TIME_TIMER_1, "ABSOLUTE_TIME_TIMER_1" },
+    { hkMonitorStreamFrameInfo::ABSOLUTE_TIME_NOT_TIMED, "ABSOLUTE_TIME_NOT_TIMED" }
+};
+
+static hkInternalClassEnum const hkMonitorStreamFrameInfoEnums[] =
+{
+    { "AbsoluteTimeCounter", AbsoluteTimeCounterItems, 3, 0, 0 }
+};
+
+hkClassEnum const * hkMonitorStreamFrameInfoAbsoluteTimeCounterEnum =
+    reinterpret_cast<hkClassEnum const *>(hkMonitorStreamFrameInfoEnums);
+
+static hkInternalClassMember const hkMonitorStreamStringMapStringMapClass_Members[] =
+{
+    { "id", 0, 0, 10, 0, 0, 128, offsetof(hkMonitorStreamStringMap::StringMap, m_id), 0 },
+    { "string", 0, 0, 33, 0, 0, 0, offsetof(hkMonitorStreamStringMap::StringMap, m_string), 0 },
+};
+
+hkClass const hkMonitorStreamStringMapStringMapClass(
+    "hkMonitorStreamStringMapStringMap", 0, sizeof(hkMonitorStreamStringMap::StringMap), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkMonitorStreamStringMapStringMapClass_Members), 2,
+    0, 0, 0, 0);
+
+hkClass const & hkMonitorStreamStringMap::StringMap::staticClass()
+{
+    return hkMonitorStreamStringMapStringMapClass;
+}
+
+void finishLoadedObjecthkMonitorStreamStringMapStringMap(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkMonitorStreamStringMap::StringMap(flag);
+}
+
+void cleanupLoadedObjecthkMonitorStreamStringMapStringMap(void * object)
+{
+    static_cast<hkMonitorStreamStringMap::StringMap *>(object)->~StringMap();
+}
+
+hkTypeInfo const hkMonitorStreamStringMapStringMapTypeInfo(
+    "hkMonitorStreamStringMapStringMap", finishLoadedObjecthkMonitorStreamStringMapStringMap, cleanupLoadedObjecthkMonitorStreamStringMapStringMap, 0);
+
+static hkInternalClassMember const hkMonitorStreamStringMapClass_Members[] =
+{
+    { "map", &hkMonitorStreamStringMapStringMapClass, 0, 22, 25, 0, 0, offsetof(hkMonitorStreamStringMap, m_map), 0 },
+};
+
+hkClass const hkMonitorStreamStringMapClass(
+    "hkMonitorStreamStringMap", 0, sizeof(hkMonitorStreamStringMap), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkMonitorStreamStringMapClass_Members), 1,
+    0, 0, 0, 0);
+
+hkClass const & hkMonitorStreamStringMap::staticClass()
+{
+    return hkMonitorStreamStringMapClass;
+}
+
+void finishLoadedObjecthkMonitorStreamStringMap(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkMonitorStreamStringMap(flag);
+}
+
+void cleanupLoadedObjecthkMonitorStreamStringMap(void * object)
+{
+    static_cast<hkMonitorStreamStringMap *>(object)->~hkMonitorStreamStringMap();
+}
+
+hkTypeInfo const hkMonitorStreamStringMapTypeInfo(
+    "hkMonitorStreamStringMap", finishLoadedObjecthkMonitorStreamStringMap, cleanupLoadedObjecthkMonitorStreamStringMap, 0);
+
+static hkInternalClassMember hkMonitorStreamFrameInfoClass_Members[] =
+{
+    { "heading", 0, 0, 29, 0, 0, 0, offsetof(hkMonitorStreamFrameInfo, m_heading), 0 },
+    { "indexOfTimer0", 0, 0, 7, 0, 0, 0, offsetof(hkMonitorStreamFrameInfo, m_indexOfTimer0), 0 },
+    { "indexOfTimer1", 0, 0, 7, 0, 0, 0, offsetof(hkMonitorStreamFrameInfo, m_indexOfTimer1), 0 },
+    { "absoluteTimeCounter", 0, hkMonitorStreamFrameInfoAbsoluteTimeCounterEnum, 24, 8, 0, 0, offsetof(hkMonitorStreamFrameInfo, m_absoluteTimeCounter), 0 },
+    { "timerFactor0", 0, 0, 11, 0, 0, 0, offsetof(hkMonitorStreamFrameInfo, m_timerFactor0), 0 },
+    { "timerFactor1", 0, 0, 11, 0, 0, 0, offsetof(hkMonitorStreamFrameInfo, m_timerFactor1), 0 },
+    { "threadId", 0, 0, 7, 0, 0, 0, offsetof(hkMonitorStreamFrameInfo, m_threadId), 0 },
+    { "frameStreamStart", 0, 0, 7, 0, 0, 0, offsetof(hkMonitorStreamFrameInfo, m_frameStreamStart), 0 },
+    { "frameStreamEnd", 0, 0, 7, 0, 0, 0, offsetof(hkMonitorStreamFrameInfo, m_frameStreamEnd), 0 },
+};
+
+hkClass const hkMonitorStreamFrameInfoClass(
+    "hkMonitorStreamFrameInfo", 0, sizeof(hkMonitorStreamFrameInfo), 0, 0, reinterpret_cast<hkClassEnum const *>(hkMonitorStreamFrameInfoEnums), 1,
+    reinterpret_cast<hkClassMember const *>(hkMonitorStreamFrameInfoClass_Members), 9,
+    0, 0, 0, 0);
+
+hkClass const & hkMonitorStreamFrameInfo::staticClass()
+{
+    return hkMonitorStreamFrameInfoClass;
+}
+
+void cleanupLoadedObjecthkMonitorStreamFrameInfo(void * object)
+{
+    static_cast<hkMonitorStreamFrameInfo *>(object)->~hkMonitorStreamFrameInfo();
+}
+
+hkTypeInfo const hkMonitorStreamFrameInfoTypeInfo(
+    "hkMonitorStreamFrameInfo", 0, cleanupLoadedObjecthkMonitorStreamFrameInfo, 0);
+
+static hkInternalClassMember hkMonitorStreamColorTable_ColorPairClass_Members[] =
+{
+    { "colorName", 0, 0, 33, 0, 0, 0, offsetof(hkMonitorStreamColorTable::ColorPair, m_colorName), 0 },
+    { "color", 0, hkColorExtendedColorsEnum, 24, 8, 0, 0, offsetof(hkMonitorStreamColorTable::ColorPair, m_color), 0 },
+};
+
+hkClass const hkMonitorStreamColorTableColorPairClass(
+    "hkMonitorStreamColorTableColorPair", 0, sizeof(hkMonitorStreamColorTable::ColorPair), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkMonitorStreamColorTable_ColorPairClass_Members), 2,
+    0, 0, 0, 0);
+
+hkClass const & hkMonitorStreamColorTable::ColorPair::staticClass()
+{
+    return hkMonitorStreamColorTableColorPairClass;
+}
+
+void finishLoadedObjecthkMonitorStreamColorTableColorPair(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkMonitorStreamColorTable::ColorPair(flag);
+}
+
+void cleanupLoadedObjecthkMonitorStreamColorTableColorPair(void * object)
+{
+    static_cast<hkMonitorStreamColorTable::ColorPair *>(object)->~ColorPair();
+}
+
+hkTypeInfo const hkMonitorStreamColorTableColorPairTypeInfo(
+    "hkMonitorStreamColorTableColorPair", finishLoadedObjecthkMonitorStreamColorTableColorPair, cleanupLoadedObjecthkMonitorStreamColorTableColorPair, 0);
+
+static hkInternalClassMember const hkMonitorStreamColorTableClass_Members[] =
+{
+    { "colorPairs", &hkMonitorStreamColorTableColorPairClass, 0, 22, 25, 0, 0, offsetof(hkMonitorStreamColorTable, m_colorPairs), 0 },
+    { "defaultColor", 0, 0, 8, 0, 0, 0, offsetof(hkMonitorStreamColorTable, m_defaultColor), 0 },
+};
+
+hkClass const hkMonitorStreamColorTableClass(
+    "hkMonitorStreamColorTable", &hkReferencedObjectClass, sizeof(hkMonitorStreamColorTable), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkMonitorStreamColorTableClass_Members), 2,
+    0, 0, 0, 0);
+
+hkClass const & hkMonitorStreamColorTable::staticClass()
+{
+    return hkMonitorStreamColorTableClass;
+}
+
+void finishLoadedObjecthkMonitorStreamColorTable(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkMonitorStreamColorTable(flag);
+}
+
+void cleanupLoadedObjecthkMonitorStreamColorTable(void * object)
+{
+    static_cast<hkMonitorStreamColorTable *>(object)->~hkMonitorStreamColorTable();
+}
+
+void const * getVtablehkMonitorStreamColorTable()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkMonitorStreamColorTable)];
+    } storage;
+    new (storage.bytes) hkMonitorStreamColorTable(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkMonitorStreamColorTableTypeInfo(
+    "hkMonitorStreamColorTable", finishLoadedObjecthkMonitorStreamColorTable, cleanupLoadedObjecthkMonitorStreamColorTable, getVtablehkMonitorStreamColorTable());
 
 /* ---------- private code */
 

@@ -1,0 +1,108 @@
+{
+  "cluster": "hkStatisticsCollector",
+  "description": "havok/hkbase/hkStatisticsCollector.cpp (13 functions, 1772 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkStatisticsCollector.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkClass.h",
+    "src/havok/hkbase/hkMemoryAllocator.h",
+    "src/havok/hkbase/hkStatisticsCollector.h",
+    "src/havok/hkbase/hkStringBuf.h",
+    "src/havok/hkbase/hkStringPtr.h",
+    "src/havok/hkbase/hkVtableClassRegistry.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkStatisticsCollector@@QAA@PAVhkVtableClassRegistry@@@Z",
+      "symbol": "??0hkStatisticsCollector@@QAA@PAVhkVtableClassRegistry@@@Z",
+      "rva": "0x83ef8fb8",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkbase/hkStatisticsCollector.cpp"
+    },
+    {
+      "name": "?findClassType@hkStatisticsCollector@@QAAPBVhkClass@@PBVhkReferencedObject@@@Z",
+      "symbol": "?findClassType@hkStatisticsCollector@@QAAPBVhkClass@@PBVhkReferencedObject@@@Z",
+      "rva": "0x83ef9010",
+      "size_bytes": 184,
+      "tu_file": "src/havok/hkbase/hkStatisticsCollector.cpp"
+    },
+    {
+      "name": "??1hkStatisticsCollector@@UAA@XZ",
+      "symbol": "??1hkStatisticsCollector@@UAA@XZ",
+      "rva": "0x83ef90c8",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkbase/hkStatisticsCollector.cpp"
+    },
+    {
+      "name": "?getAllocatedSize@hkStatisticsCollector@@SAHPBXH@Z",
+      "symbol": "?getAllocatedSize@hkStatisticsCollector@@SAHPBXH@Z",
+      "rva": "0x83ef9110",
+      "size_bytes": 80,
+      "tu_file": "src/havok/hkbase/hkStatisticsCollector.cpp"
+    },
+    {
+      "name": "?addNormalChunk@hkStatisticsCollector@@QAAXPBDPBXHH@Z",
+      "symbol": "?addNormalChunk@hkStatisticsCollector@@QAAXPBDPBXHH@Z",
+      "rva": "0x83ef9160",
+      "size_bytes": 132,
+      "tu_file": "src/havok/hkbase/hkStatisticsCollector.cpp"
+    },
+    {
+      "name": "?addObjectChunk@hkStatisticsCollector@@QAAXPBDPBXHH@Z",
+      "symbol": "?addObjectChunk@hkStatisticsCollector@@QAAXPBDPBXHH@Z",
+      "rva": "0x83ef91e8",
+      "size_bytes": 132,
+      "tu_file": "src/havok/hkbase/hkStatisticsCollector.cpp"
+    },
+    {
+      "name": "?addStringPtr@hkStatisticsCollector@@QAAXPBDABVhkStringPtr@@@Z",
+      "symbol": "?addStringPtr@hkStatisticsCollector@@QAAXPBDABVhkStringPtr@@@Z",
+      "rva": "0x83ef9270",
+      "size_bytes": 132,
+      "tu_file": "src/havok/hkbase/hkStatisticsCollector.cpp"
+    },
+    {
+      "name": "?getReferencedObjectSize@hkStatisticsCollector@@QAAHPBVhkReferencedObject@@@Z",
+      "symbol": "?getReferencedObjectSize@hkStatisticsCollector@@QAAHPBVhkReferencedObject@@@Z",
+      "rva": "0x83ef92f8",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkbase/hkStatisticsCollector.cpp"
+    },
+    {
+      "name": "?addReferencedObjectMemory@hkStatisticsCollector@@IAAXPBVhkReferencedObject@@H@Z",
+      "symbol": "?addReferencedObjectMemory@hkStatisticsCollector@@IAAXPBVhkReferencedObject@@H@Z",
+      "rva": "0x83ef93a0",
+      "size_bytes": 168,
+      "tu_file": "src/havok/hkbase/hkStatisticsCollector.cpp"
+    },
+    {
+      "name": "?addObjectMemory@hkStatisticsCollector@@IAAXABVhkClass@@PBXH@Z",
+      "symbol": "?addObjectMemory@hkStatisticsCollector@@IAAXABVhkClass@@PBXH@Z",
+      "rva": "0x83ef9448",
+      "size_bytes": 168,
+      "tu_file": "src/havok/hkbase/hkStatisticsCollector.cpp"
+    },
+    {
+      "name": "?memoryTypeToCstring@hkStatisticsCollector@@SAPBDW4MemoryType@1@@Z",
+      "symbol": "?memoryTypeToCstring@hkStatisticsCollector@@SAPBDW4MemoryType@1@@Z",
+      "rva": "0x83ef94f0",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkbase/hkStatisticsCollector.cpp"
+    },
+    {
+      "name": "?memorySizeToText@hkStatisticsCollector@@SAXHAAVhkStringBuf@@@Z",
+      "symbol": "?memorySizeToText@hkStatisticsCollector@@SAXHAAVhkStringBuf@@@Z",
+      "rva": "0x83ef9570",
+      "size_bytes": 256,
+      "tu_file": "src/havok/hkbase/hkStatisticsCollector.cpp"
+    },
+    {
+      "name": "merged_83EF9670",
+      "symbol": "merged_83EF9670",
+      "rva": "0x83ef9670",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkbase/hkStatisticsCollector.cpp"
+    }
+  ]
+}

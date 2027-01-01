@@ -16,6 +16,8 @@ public:
     hkStringPtr();
     explicit hkStringPtr(hkFinishLoadedObjectFlag flag);
     ~hkStringPtr();
+    char const * cString() const;
+    operator char const *() const { return cString(); }
 
 private:
     char const * m_stringAndFlag;

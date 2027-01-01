@@ -8,6 +8,14 @@
 
 /* ---------- definitions */
 
+#include "havok/hkbase/hkClass.h"
+#include "havok/hkbase/hkReferencedObject.h"
+#include "havok/hkbase/hkFinishLoadedObjectFlag.h"
+
+extern hkClass const hkReferencedObjectClass;
+extern hkTypeInfo const hkReferencedObjectTypeInfo;
+extern hkClass const hkBaseObjectClass;
+
 /* ---------- prototypes */
 
 /* ---------- globals */

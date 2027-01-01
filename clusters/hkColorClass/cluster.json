@@ -1,0 +1,41 @@
+{
+  "cluster": "hkColorClass",
+  "description": "havok/hkbase/hkColorClass.cpp (4 functions, 208 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkColorClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkColor.h",
+    "src/havok/hkbase/hkColorClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkColor@@CAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkColor@@CAABVhkClass@@XZ",
+      "rva": "0x83eb61c8",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkbase/hkColorClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkColor@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkColor@@YAXPAX@Z",
+      "rva": "0x83eb61d8",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkbase/hkColorClass.cpp"
+    },
+    {
+      "name": "??__EhkColorClass@@YAXXZ",
+      "symbol": "??__EhkColorClass@@YAXXZ",
+      "rva": "0x850113e0",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkbase/hkColorClass.cpp"
+    },
+    {
+      "name": "??__EhkColorTypeInfo@@YAXXZ",
+      "symbol": "??__EhkColorTypeInfo@@YAXXZ",
+      "rva": "0x85011460",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkbase/hkColorClass.cpp"
+    }
+  ]
+}

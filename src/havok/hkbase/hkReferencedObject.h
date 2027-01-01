@@ -23,6 +23,8 @@ public:
 class hkReferencedObject : public hkBaseObject
 {
 public:
+
+    static hkClass const & staticClass();
     inline hkReferencedObject()
     {
         m_referenceCount = 1;

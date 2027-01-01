@@ -1,0 +1,92 @@
+{
+  "cluster": "hkRttiParserAllocator",
+  "description": "havok/hkbase/hkRttiParserAllocator.cpp (11 functions, 856 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkRttiParserAllocator.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkFreeList.h",
+    "src/havok/hkbase/hkRttiParser.h",
+    "src/havok/hkbase/hkRttiParserAllocator.h",
+    "src/havok/hkbase/hkSubString.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkRttiParserAllocator@@QAA@PAVhkMemoryAllocator@@@Z",
+      "symbol": "??0hkRttiParserAllocator@@QAA@PAVhkMemoryAllocator@@@Z",
+      "rva": "0x83f0ef50",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkbase/hkRttiParserAllocator.cpp"
+    },
+    {
+      "name": "??1hkRttiParserAllocator@@UAA@XZ",
+      "symbol": "??1hkRttiParserAllocator@@UAA@XZ",
+      "rva": "0x83f0efd8",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkbase/hkRttiParserAllocator.cpp"
+    },
+    {
+      "name": "?newNode@hkRttiParserAllocator@@UAAPAUNode@hkRttiParser@@W4Type@3@@Z",
+      "symbol": "?newNode@hkRttiParserAllocator@@UAAPAUNode@hkRttiParser@@W4Type@3@@Z",
+      "rva": "0x83f0f030",
+      "size_bytes": 116,
+      "tu_file": "src/havok/hkbase/hkRttiParserAllocator.cpp"
+    },
+    {
+      "name": "?newBuffer@hkRttiParserAllocator@@UAAPAXH@Z",
+      "symbol": "?newBuffer@hkRttiParserAllocator@@UAAPAXH@Z",
+      "rva": "0x83f0f0a8",
+      "size_bytes": 132,
+      "tu_file": "src/havok/hkbase/hkRttiParserAllocator.cpp"
+    },
+    {
+      "name": "?clear@hkRttiParserAllocator@@UAAXXZ",
+      "symbol": "?clear@hkRttiParserAllocator@@UAAXXZ",
+      "rva": "0x83f0f130",
+      "size_bytes": 148,
+      "tu_file": "src/havok/hkbase/hkRttiParserAllocator.cpp"
+    },
+    {
+      "name": "merged_83F0F1C8",
+      "symbol": "merged_83F0F1C8",
+      "rva": "0x83f0f1c8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkbase/hkRttiParserAllocator.cpp"
+    },
+    {
+      "name": "??3hkRttiParserAllocator@@SAXPAX@Z",
+      "symbol": "??3hkRttiParserAllocator@@SAXPAX@Z",
+      "rva": "0x83f0f210",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkbase/hkRttiParserAllocator.cpp"
+    },
+    {
+      "name": "??0Allocator@hkRttiParser@@QAA@XZ",
+      "symbol": "??0Allocator@hkRttiParser@@QAA@XZ",
+      "rva": "0x83f0f218",
+      "size_bytes": 28,
+      "tu_file": "src/havok/hkbase/hkRttiParserAllocator.cpp"
+    },
+    {
+      "name": "merged_83F0F238",
+      "symbol": "merged_83F0F238",
+      "rva": "0x83f0f238",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkbase/hkRttiParserAllocator.cpp"
+    },
+    {
+      "name": "??1Allocator@hkRttiParser@@UAA@XZ",
+      "symbol": "??1Allocator@hkRttiParser@@UAA@XZ",
+      "rva": "0x83f0f280",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkbase/hkRttiParserAllocator.cpp"
+    },
+    {
+      "name": "?empty@hkSubString@@QAAXXZ",
+      "symbol": "?empty@hkSubString@@QAAXXZ",
+      "rva": "0x83f0f298",
+      "size_bytes": 32,
+      "tu_file": "src/havok/hkbase/hkRttiParserAllocator.cpp"
+    }
+  ]
+}

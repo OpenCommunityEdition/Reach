@@ -1,0 +1,191 @@
+{
+  "cluster": "hkxSceneClass",
+  "description": "havok/hkSceneData/hkxSceneClass.cpp (25 functions, 1404 bytes of .text)",
+  "tus": [
+    "src/havok/hkSceneData/hkxSceneClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkArrayUtil.h",
+    "src/havok/hkbase/hkMatrix3.h",
+    "src/havok/hkbase/hkRefPtr.h",
+    "src/havok/hkSceneData/hkxScene.h",
+    "src/havok/hkSceneData/hkxSceneClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkxScene@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkxScene@@SAABVhkClass@@XZ",
+      "rva": "0x84848928",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkSceneData/hkxSceneClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkxScene@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkxScene@@YAXPAXH@Z",
+      "rva": "0x84848938",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkSceneData/hkxSceneClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkxScene@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkxScene@@YAXPAX@Z",
+      "rva": "0x848489a8",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkSceneData/hkxSceneClass.cpp"
+    },
+    {
+      "name": "?getVtablehkxScene@@YAPBXXZ",
+      "symbol": "?getVtablehkxScene@@YAPBXXZ",
+      "rva": "0x848489e8",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkSceneData/hkxSceneClass.cpp"
+    },
+    {
+      "name": "??2hkxScene@@SAPAXIPAX@Z",
+      "symbol": "??2hkxScene@@SAPAXIPAX@Z",
+      "rva": "0x84848a48",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkSceneData/hkxSceneClass.cpp"
+    },
+    {
+      "name": "??0hkxScene@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkxScene@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x84848a58",
+      "size_bytes": 256,
+      "tu_file": "src/havok/hkSceneData/hkxSceneClass.cpp"
+    },
+    {
+      "name": "merged_84848B58",
+      "symbol": "merged_84848B58",
+      "rva": "0x84848b58",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkSceneData/hkxSceneClass.cpp"
+    },
+    {
+      "name": "??3hkxScene@@SAXPAX@Z",
+      "symbol": "??3hkxScene@@SAXPAX@Z",
+      "rva": "0x84848ba0",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkSceneData/hkxSceneClass.cpp"
+    },
+    {
+      "name": "??0?$hkArray@V?$hkRefPtr@VhkxNodeSelectionSet@@@@UhkContainerHeapAllocator@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0?$hkArray@V?$hkRefPtr@VhkxNodeSelectionSet@@@@UhkContainerHeapAllocator@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x84848bf8",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkSceneData/hkxSceneClass.cpp"
+    },
+    {
+      "name": "??0?$hkArray@V?$hkRefPtr@VhkxCamera@@@@UhkContainerHeapAllocator@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0?$hkArray@V?$hkRefPtr@VhkxCamera@@@@UhkContainerHeapAllocator@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x84848c30",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkSceneData/hkxSceneClass.cpp"
+    },
+    {
+      "name": "??0?$hkArray@V?$hkRefPtr@VhkxLight@@@@UhkContainerHeapAllocator@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0?$hkArray@V?$hkRefPtr@VhkxLight@@@@UhkContainerHeapAllocator@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x84848c68",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkSceneData/hkxSceneClass.cpp"
+    },
+    {
+      "name": "??0?$hkArray@V?$hkRefPtr@VhkxMesh@@@@UhkContainerHeapAllocator@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0?$hkArray@V?$hkRefPtr@VhkxMesh@@@@UhkContainerHeapAllocator@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x84848ca0",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkSceneData/hkxSceneClass.cpp"
+    },
+    {
+      "name": "??0?$hkArray@V?$hkRefPtr@VhkxTextureInplace@@@@UhkContainerHeapAllocator@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0?$hkArray@V?$hkRefPtr@VhkxTextureInplace@@@@UhkContainerHeapAllocator@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x84848cd8",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkSceneData/hkxSceneClass.cpp"
+    },
+    {
+      "name": "??0?$hkArray@V?$hkRefPtr@VhkxTextureFile@@@@UhkContainerHeapAllocator@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0?$hkArray@V?$hkRefPtr@VhkxTextureFile@@@@UhkContainerHeapAllocator@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x84848d10",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkSceneData/hkxSceneClass.cpp"
+    },
+    {
+      "name": "??0?$hkArray@V?$hkRefPtr@VhkxSkinBinding@@@@UhkContainerHeapAllocator@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0?$hkArray@V?$hkRefPtr@VhkxSkinBinding@@@@UhkContainerHeapAllocator@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x84848d48",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkSceneData/hkxSceneClass.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@V?$hkRefPtr@VhkxNodeSelectionSet@@@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0?$hkArrayBase@V?$hkRefPtr@VhkxNodeSelectionSet@@@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x84848d80",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkSceneData/hkxSceneClass.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@V?$hkRefPtr@VhkxCamera@@@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0?$hkArrayBase@V?$hkRefPtr@VhkxCamera@@@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x84848d90",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkSceneData/hkxSceneClass.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@V?$hkRefPtr@VhkxLight@@@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0?$hkArrayBase@V?$hkRefPtr@VhkxLight@@@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x84848da0",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkSceneData/hkxSceneClass.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@V?$hkRefPtr@VhkxMesh@@@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0?$hkArrayBase@V?$hkRefPtr@VhkxMesh@@@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x84848db0",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkSceneData/hkxSceneClass.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@V?$hkRefPtr@VhkxTextureInplace@@@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0?$hkArrayBase@V?$hkRefPtr@VhkxTextureInplace@@@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x84848dc0",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkSceneData/hkxSceneClass.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@V?$hkRefPtr@VhkxTextureFile@@@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0?$hkArrayBase@V?$hkRefPtr@VhkxTextureFile@@@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x84848dd0",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkSceneData/hkxSceneClass.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@V?$hkRefPtr@VhkxSkinBinding@@@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0?$hkArrayBase@V?$hkRefPtr@VhkxSkinBinding@@@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x84848de0",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkSceneData/hkxSceneClass.cpp"
+    },
+    {
+      "name": "??0?$hkRefPtr@VhkxNode@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0?$hkRefPtr@VhkxNode@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x84848df0",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkSceneData/hkxSceneClass.cpp"
+    },
+    {
+      "name": "??__EhkxSceneClass@@YAXXZ",
+      "symbol": "??__EhkxSceneClass@@YAXXZ",
+      "rva": "0x8502ac40",
+      "size_bytes": 132,
+      "tu_file": "src/havok/hkSceneData/hkxSceneClass.cpp"
+    },
+    {
+      "name": "??__EhkxSceneTypeInfo@@YAXXZ",
+      "symbol": "??__EhkxSceneTypeInfo@@YAXXZ",
+      "rva": "0x8502acc8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkSceneData/hkxSceneClass.cpp"
+    }
+  ]
+}

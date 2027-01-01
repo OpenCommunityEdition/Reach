@@ -5,6 +5,8 @@
 /* ---------- headers */
 
 #include "havok/hkbase/hkClass.h"
+#include "havok/hkbase/hkFinishLoadedObjectFlag.h"
+#include "havok/hkbase/hkMemoryRouter.h"
 #include "havok/hkbase/hkClassEnum.h"
 #include "havok/hkbase/hkReferencedObject.h"
 
@@ -67,6 +69,25 @@ struct hkMeshSectionCinfo
 class hkMeshShape : public hkReferencedObject
 {
 public:
+    explicit hkMeshShape(hkFinishLoadedObjectFlag flag)
+        : hkReferencedObject(flag)
+    {
+    }
+
+    static void operator delete(void * p)
+    {
+        hkReferencedObject * object = static_cast<hkReferencedObject *>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, object->m_memSizeAndFlags);
+    }
+
+    virtual int getNumSections() const = 0;
+    virtual void lockSection(int section, unsigned char access, hkMeshSection & result) const = 0;
+    virtual void unlockSection(hkMeshSection const & section) const = 0;
+
+    // Names are optional. The base shape has no name storage.
+    virtual char const * getName() const { return HK_NULL; }
+    virtual void setName(char const *) const {}
+
     enum AccessFlags
     {
         ACCESS_INDICES = 1,

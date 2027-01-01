@@ -15,6 +15,12 @@ namespace hkMath
     void prefetch128(void const * address);
 
     template<typename T>
+    inline T min2(T a, T b)
+    {
+        return a < b ? a : b;
+    }
+
+    template<typename T>
     inline T max2(T a, T b)
     {
         return a > b ? a : b;

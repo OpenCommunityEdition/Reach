@@ -7,6 +7,12 @@
 /* ---------- constants */
 
 /* ---------- definitions */
+class hkStringBuf
+{
+public:
+    void printf(char const * format, ...);
+};
+
 
 /* ---------- prototypes */
 

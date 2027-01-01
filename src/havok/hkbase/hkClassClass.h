@@ -8,6 +8,11 @@
 
 /* ---------- definitions */
 
+#include "havok/hkbase/hkClass.h"
+#include "havok/hkbase/hkClassMemberClass.h"
+
+extern hkTypeInfo const hkClassTypeInfo;
+
 /* ---------- prototypes */
 
 /* ---------- globals */

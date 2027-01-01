@@ -1,4 +1,11 @@
 /* ---------- headers */
+#include "havok\hkbase\hkClass.h"
+#include "havok\hkbase\hkMemoryRouter.h"
+#include "havok\hkbase\hkString.h"
+#include "havok\hkbase\hkStringBuf.h"
+#include "havok\hkbase\hkStringPtr.h"
+#include "havok\hkbase\hkVtableClassRegistry.h"
+
 
 #include "havok\hkbase\hkStatisticsCollector.h"
 
@@ -11,6 +18,143 @@
 /* ---------- globals */
 
 /* ---------- public code */
+hkStatisticsCollector::hkStatisticsCollector(hkVtableClassRegistry * registry) :
+    m_registry(registry),
+    m_useClassSize(false)
+{
+}
+
+hkClass const * hkStatisticsCollector::findClassType(hkReferencedObject const * object)
+{
+    if (!object)
+    {
+        return HK_NULL;
+    }
+    if (hkClass const * cls = object->getClassType())
+    {
+        return cls;
+    }
+    if (m_registry)
+    {
+        if (hkClass const * registered = m_registry->getClassFromVirtualInstance(object))
+        {
+            return registered;
+        }
+    }
+    return HK_NULL;
+}
+
+hkStatisticsCollector::~hkStatisticsCollector()
+{
+    m_currentObject = HK_NULL;
+}
+
+int hkStatisticsCollector::getAllocatedSize(void const * ptr, int size)
+{
+    return hkMemoryRouter::getInstance().heap().getAllocatedSize(ptr, size);
+}
+
+void hkStatisticsCollector::addNormalChunk(char const * name, void const * ptr, int size, int allocated)
+{
+    if (size > 0 && allocated == 0)
+    {
+        allocated = getAllocatedSize(ptr, size);
+    }
+    addChunk(MEMORY_NORMAL, name, ptr, size, allocated);
+}
+
+void hkStatisticsCollector::addObjectChunk(char const * name, void const * ptr, int size, int allocated)
+{
+    if (size > 0 && allocated == 0)
+    {
+        allocated = getAllocatedSize(ptr, size);
+    }
+    addChunk(MEMORY_OBJECT, name, ptr, size, allocated);
+}
+
+void hkStatisticsCollector::addStringPtr(char const * name, hkStringPtr const & string)
+{
+    char const * text = string.cString();
+    if (text)
+    {
+        int length = hkString::strLen(text);
+        addChunk(MEMORY_ARRAY, name, text, length, getAllocatedSize(text, length));
+    }
+}
+
+int hkStatisticsCollector::getReferencedObjectSize(hkReferencedObject const * object)
+{
+    int size = object->m_memSizeAndFlags & 0x7fff;
+    if (size == 0 && m_useClassSize)
+    {
+        hkClass const * cls = m_registry->getClassFromVirtualInstance(object);
+        if (cls)
+        {
+            size = cls->getObjectSize();
+        }
+        else
+        {
+            size = 0;
+        }
+    }
+    return size;
+}
+
+void hkStatisticsCollector::addReferencedObjectMemory(hkReferencedObject const * object, int flags)
+{
+    if (flags & OBJECT_IS_EMBEDDED)
+    {
+        return;
+    }
+    int size = getReferencedObjectSize(object);
+    int allocatedSize = hkMemoryRouter::getInstance().heap().getAllocatedSize(object, size);
+    addChunk(MEMORY_OBJECT, HK_NULL, object, size, allocatedSize);
+}
+
+void hkStatisticsCollector::addObjectMemory(hkClass const & cls, void const * object, int flags)
+{
+    if (flags & OBJECT_IS_EMBEDDED)
+    {
+        return;
+    }
+    int size = cls.getObjectSize();
+    int allocatedSize = hkMemoryRouter::getInstance().heap().getAllocatedSize(object, size);
+    addChunk(MEMORY_OBJECT, HK_NULL, object, size, allocatedSize);
+}
+
+char const * hkStatisticsCollector::memoryTypeToCstring(MemoryType type)
+{
+    switch (type)
+    {
+    case MEMORY_OBJECT: return "Object ";
+    case MEMORY_NORMAL: return "Normal ";
+    case MEMORY_ALLOCATED: return "Alloc'd";
+    case MEMORY_ARRAY: return "Array  ";
+    case MEMORY_OTHER: return "Other  ";
+    default: return "Unknown";
+    }
+}
+
+void hkStatisticsCollector::memorySizeToText(int size, hkStringBuf & text)
+{
+    if (size < 1024)
+    {
+        text.printf("%i Bytes", size);
+    }
+    else if (size < 10 * 1024)
+    {
+        text.printf("%.1f Kb", size / 1024.0f);
+    }
+    else if (size < 1024 * 1024)
+    {
+        text.printf("%i Kb", size / 1024);
+    }
+    else
+    {
+        text.printf("%.2f Mb", size / (1024.0f * 1024.0f));
+    }
+}
+
 
 /* ---------- private code */
 

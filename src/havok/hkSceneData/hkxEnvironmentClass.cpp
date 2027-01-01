@@ -1,103 +1,74 @@
-/* ---------- headers */
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
+#include "havok/hkSceneData/hkxEnvironmentClass.h"
+#include <stddef.h>
 
-#include "havok\hkSceneData\hkxEnvironmentClass.h"
+static hkInternalClassMember const hkxEnvironmentVariableClass_Members[] =
+{
+    { "name", 0, 0, 33, 0, 0, 0, offsetof(hkxEnvironment::Variable, m_name), 0 },
+    { "value", 0, 0, 33, 0, 0, 0, offsetof(hkxEnvironment::Variable, m_value), 0 }
+};
 
-/* ---------- constants */
+hkClass const hkxEnvironmentVariableClass(
+    "hkxEnvironmentVariable", 0, sizeof(hkxEnvironment::Variable), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkxEnvironmentVariableClass_Members), 2,
+    0, 0, 0, 0);
 
-/* ---------- definitions */
+hkClass const & hkxEnvironment::Variable::staticClass()
+{
+    return hkxEnvironmentVariableClass;
+}
 
-/* ---------- prototypes */
+void finishLoadedObjecthkxEnvironmentVariable(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkxEnvironment::Variable(flag);
+}
 
-/* ---------- globals */
+void cleanupLoadedObjecthkxEnvironmentVariable(void * object)
+{
+    static_cast<hkxEnvironment::Variable *>(object)->~Variable();
+}
 
-/* ---------- public code */
+hkTypeInfo const hkxEnvironmentVariableTypeInfo("hkxEnvironmentVariable", finishLoadedObjecthkxEnvironmentVariable, cleanupLoadedObjecthkxEnvironmentVariable, 0);
 
-/* ---------- private code */
+hkInternalClassMember const hkxEnvironment::Members[] =
+{
+    { "variables", &hkxEnvironmentVariableClass, 0, 22, 25, 0, 0, offsetof(hkxEnvironment, m_variables), 0 }
+};
 
-/* ---------- reverse engineering */
+hkClass const hkxEnvironmentClass(
+    "hkxEnvironment", &hkReferencedObjectClass, sizeof(hkxEnvironment), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkxEnvironment::Members), 1,
+    0, 0, 0, 1);
 
-// public: static struct hkInternalClassMember const *const const hkxEnvironment::Members; // "?Members@hkxEnvironment@@2QBUhkInternalClassMember@@B"
-// class hkClass const hkxEnvironmentVariableClass; // "?hkxEnvironmentVariableClass@@3VhkClass@@B"
-// class hkTypeInfo const hkxEnvironmentVariableTypeInfo; // "?hkxEnvironmentVariableTypeInfo@@3VhkTypeInfo@@B"
-// class hkClass const hkxEnvironmentClass; // "?hkxEnvironmentClass@@3VhkClass@@B"
-// class hkTypeInfo const hkxEnvironmentTypeInfo; // "?hkxEnvironmentTypeInfo@@3VhkTypeInfo@@B"
+hkClass const & hkxEnvironment::staticClass()
+{
+    return hkxEnvironmentClass;
+}
 
-// public: static class hkClass const & hkxEnvironment::Variable::staticClass(void);
-// public: static class hkClass const & hkxEnvironment::staticClass(void);
-// void finishLoadedObjecthkxEnvironmentVariable(void *, int);
-// void cleanupLoadedObjecthkxEnvironmentVariable(void *);
-// void finishLoadedObjecthkxEnvironment(void *, int);
-// void cleanupLoadedObjecthkxEnvironment(void *);
-// void const * getVtablehkxEnvironment(void);
-// public: static void * hkxEnvironment::Variable::operator new(unsigned int, void *);
-// public: hkxEnvironment::Variable::Variable(class hkFinishLoadedObjectFlag);
-// public: void * hkxEnvironment::Variable::`scalar deleting destructor'(unsigned int);
-// public: static void hkxEnvironment::Variable::operator delete(void *);
-// public: hkxEnvironment::Variable::~Variable(void);
-// public: static void * hkxEnvironment::operator new(unsigned int, void *);
+void finishLoadedObjecthkxEnvironment(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkxEnvironment(flag);
+}
 
-//public: static class hkClass const & hkxEnvironment::Variable::staticClass(void)
-//{
-//    mangled_ppc("?staticClass@Variable@hkxEnvironment@@SAABVhkClass@@XZ");
-//};
+void cleanupLoadedObjecthkxEnvironment(void * object)
+{
+    static_cast<hkxEnvironment *>(object)->~hkxEnvironment();
+}
 
-//public: static class hkClass const & hkxEnvironment::staticClass(void)
-//{
-//    mangled_ppc("?staticClass@hkxEnvironment@@SAABVhkClass@@XZ");
-//};
+void const * getVtablehkxEnvironment()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkxEnvironment)];
+    } storage;
+    new (storage.bytes) hkxEnvironment(flag);
+    return storage.vtable;
+}
 
-//void finishLoadedObjecthkxEnvironmentVariable(void *, int)
-//{
-//    mangled_ppc("?finishLoadedObjecthkxEnvironmentVariable@@YAXPAXH@Z");
-//};
-
-//void cleanupLoadedObjecthkxEnvironmentVariable(void *)
-//{
-//    mangled_ppc("?cleanupLoadedObjecthkxEnvironmentVariable@@YAXPAX@Z");
-//};
-
-//void finishLoadedObjecthkxEnvironment(void *, int)
-//{
-//    mangled_ppc("?finishLoadedObjecthkxEnvironment@@YAXPAXH@Z");
-//};
-
-//void cleanupLoadedObjecthkxEnvironment(void *)
-//{
-//    mangled_ppc("?cleanupLoadedObjecthkxEnvironment@@YAXPAX@Z");
-//};
-
-//void const * getVtablehkxEnvironment(void)
-//{
-//    mangled_ppc("?getVtablehkxEnvironment@@YAPBXXZ");
-//};
-
-//public: static void * hkxEnvironment::Variable::operator new(unsigned int, void *)
-//{
-//    mangled_ppc("??2Variable@hkxEnvironment@@SAPAXIPAX@Z");
-//};
-
-//public: hkxEnvironment::Variable::Variable(class hkFinishLoadedObjectFlag)
-//{
-//    mangled_ppc("??0Variable@hkxEnvironment@@QAA@VhkFinishLoadedObjectFlag@@@Z");
-//};
-
-//public: void * hkxEnvironment::Variable::`scalar deleting destructor'(unsigned int)
-//{
-//    mangled_ppc("??_GVariable@hkxEnvironment@@QAAPAXI@Z");
-//};
-
-//public: static void hkxEnvironment::Variable::operator delete(void *)
-//{
-//    mangled_ppc("??3Variable@hkxEnvironment@@SAXPAX@Z");
-//};
-
-//public: hkxEnvironment::Variable::~Variable(void)
-//{
-//    mangled_ppc("??1Variable@hkxEnvironment@@QAA@XZ");
-//};
-
-//public: static void * hkxEnvironment::operator new(unsigned int, void *)
-//{
-//    mangled_ppc("??2hkxEnvironment@@SAPAXIPAX@Z");
-//};
-
+hkTypeInfo const hkxEnvironmentTypeInfo("hkxEnvironment", finishLoadedObjecthkxEnvironment, cleanupLoadedObjecthkxEnvironment, getVtablehkxEnvironment());

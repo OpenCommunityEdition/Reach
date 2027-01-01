@@ -3,6 +3,8 @@
 #define __HKOSTREAM_H__
 
 /* ---------- headers */
+#include "havok\hkbase\hkFinishLoadedObjectFlag.h"
+
 
 #include "havok\hkbase\hkReferencedObject.h"
 
@@ -11,12 +13,23 @@
 /* ---------- definitions */
 
 class hkStreamWriter;
+struct hkInternalClassMember;
+
 
 class hkOstream : public hkReferencedObject
 {
 public:
     hkOstream(hkStreamWriter * sw);
+    explicit hkOstream(hkFinishLoadedObjectFlag) {}
+    static void * operator new(unsigned int, void * storage) { return storage; }
+
+    static hkClass const & staticClass();
+    static hkInternalClassMember const Members[];
+
     virtual ~hkOstream();
+    virtual hkClass const * getClassType() const;
+    virtual void calcContentStatistics(hkStatisticsCollector * collector, hkClass const * cls) const;
+
     hkOstream & operator<<(char const * s);
     hkOstream & operator<<(int value);
 

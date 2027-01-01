@@ -1,0 +1,110 @@
+{
+  "cluster": "hkRootLevelContainerClass",
+  "description": "havok/hkserialize/hkRootLevelContainerClass.cpp (14 functions, 1128 bytes of .text)",
+  "tus": [
+    "src/havok/hkserialize/hkRootLevelContainerClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkserialize/hkRootLevelContainerClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@NamedVariant@hkRootLevelContainer@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@NamedVariant@hkRootLevelContainer@@SAABVhkClass@@XZ",
+      "rva": "0x846e0b38",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkserialize/hkRootLevelContainerClass.cpp"
+    },
+    {
+      "name": "?staticClass@hkRootLevelContainer@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkRootLevelContainer@@SAABVhkClass@@XZ",
+      "rva": "0x846e0b48",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkserialize/hkRootLevelContainerClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkRootLevelContainerNamedVariant@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkRootLevelContainerNamedVariant@@YAXPAXH@Z",
+      "rva": "0x846e0b58",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkserialize/hkRootLevelContainerClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkRootLevelContainerNamedVariant@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkRootLevelContainerNamedVariant@@YAXPAX@Z",
+      "rva": "0x846e0bc8",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkserialize/hkRootLevelContainerClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkRootLevelContainer@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkRootLevelContainer@@YAXPAXH@Z",
+      "rva": "0x846e0bf8",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkserialize/hkRootLevelContainerClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkRootLevelContainer@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkRootLevelContainer@@YAXPAX@Z",
+      "rva": "0x846e0c68",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkserialize/hkRootLevelContainerClass.cpp"
+    },
+    {
+      "name": "??2NamedVariant@hkRootLevelContainer@@SAPAXIPAX@Z",
+      "symbol": "??2NamedVariant@hkRootLevelContainer@@SAPAXIPAX@Z",
+      "rva": "0x846e0c98",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkserialize/hkRootLevelContainerClass.cpp"
+    },
+    {
+      "name": "??2hkRootLevelContainer@@SAPAXIPAX@Z",
+      "symbol": "??2hkRootLevelContainer@@SAPAXIPAX@Z",
+      "rva": "0x846e0d18",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkserialize/hkRootLevelContainerClass.cpp"
+    },
+    {
+      "name": "??_GhkRootLevelContainer@@QAAPAXI@Z",
+      "symbol": "??_GhkRootLevelContainer@@QAAPAXI@Z",
+      "rva": "0x846e0d98",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkserialize/hkRootLevelContainerClass.cpp"
+    },
+    {
+      "name": "??3hkRootLevelContainer@@SAXPAX@Z",
+      "symbol": "??3hkRootLevelContainer@@SAXPAX@Z",
+      "rva": "0x846e0de0",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkserialize/hkRootLevelContainerClass.cpp"
+    },
+    {
+      "name": "??__EhkRootLevelContainerNamedVariantClass@@YAXXZ",
+      "symbol": "??__EhkRootLevelContainerNamedVariantClass@@YAXXZ",
+      "rva": "0x850260e0",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkserialize/hkRootLevelContainerClass.cpp"
+    },
+    {
+      "name": "??__EhkRootLevelContainerNamedVariantTypeInfo@@YAXXZ",
+      "symbol": "??__EhkRootLevelContainerNamedVariantTypeInfo@@YAXXZ",
+      "rva": "0x85026160",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkserialize/hkRootLevelContainerClass.cpp"
+    },
+    {
+      "name": "??__EhkRootLevelContainerClass@@YAXXZ",
+      "symbol": "??__EhkRootLevelContainerClass@@YAXXZ",
+      "rva": "0x850261a8",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkserialize/hkRootLevelContainerClass.cpp"
+    },
+    {
+      "name": "??__EhkRootLevelContainerTypeInfo@@YAXXZ",
+      "symbol": "??__EhkRootLevelContainerTypeInfo@@YAXXZ",
+      "rva": "0x85026228",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkserialize/hkRootLevelContainerClass.cpp"
+    }
+  ]
+}

@@ -2,6 +2,8 @@
 
 #include "havok\hkbase\hkReferencedObjectClass.h"
 
+#include <stddef.h>
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -11,6 +13,48 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+static hkInternalClassMember const hkReferencedObjectClass_Members[] =
+{
+    { "memSizeAndFlags", 0, 0, 6, 0, 0, 1024, offsetof(hkReferencedObject, m_memSizeAndFlags), 0 },
+    { "referenceCount", 0, 0, 5, 0, 0, 1024, offsetof(hkReferencedObject, m_referenceCount), 0 }
+};
+
+hkClass const hkReferencedObjectClass(
+    "hkReferencedObject", &hkBaseObjectClass, sizeof(hkReferencedObject), 0, 0,
+    0, 0, reinterpret_cast<hkClassMember const *>(hkReferencedObjectClass_Members), 2,
+    0, 0, 0, 0);
+
+hkClass const & hkReferencedObject::staticClass()
+{
+    return hkReferencedObjectClass;
+}
+
+void finishLoadedObjecthkReferencedObject(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkReferencedObject(flag);
+}
+
+void cleanupLoadedObjecthkReferencedObject(void * object)
+{
+    static_cast<hkReferencedObject *>(object)->~hkReferencedObject();
+}
+
+void const * getVtablehkReferencedObject()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkReferencedObject)];
+    } storage;
+    new (storage.bytes) hkReferencedObject(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkReferencedObjectTypeInfo("hkReferencedObject", finishLoadedObjecthkReferencedObject, cleanupLoadedObjecthkReferencedObject, getVtablehkReferencedObject());
 
 /* ---------- private code */
 

@@ -8,6 +8,15 @@
 
 /* ---------- definitions */
 
+#include "havok/hkbase/hkClassMember.h"
+#include "havok/hkbase/hkClassEnum.h"
+
+extern hkClass const hkClassClass;
+extern hkClass const hkClassMemberClass;
+extern hkClass const hkClassEnumClass;
+extern hkClass const hkCustomAttributesClass;
+extern hkTypeInfo const hkClassMemberTypeInfo;
+
 /* ---------- prototypes */
 
 /* ---------- globals */

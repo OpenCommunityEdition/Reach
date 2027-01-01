@@ -1,0 +1,203 @@
+{
+  "cluster": "hkThreadMemory",
+  "description": "havok/hkbase/hkThreadMemory.cpp (27 functions, 4228 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkThreadMemory.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkMath.h",
+    "src/havok/hkbase/hkMemoryAllocator.h",
+    "src/havok/hkbase/hkThreadMemory.h"
+  ],
+  "functions": [
+    {
+      "name": "?bufAlloc@hkThreadMemory@@UAAPAXAAHH@Z",
+      "symbol": "?bufAlloc@hkThreadMemory@@UAAPAXAAHH@Z",
+      "rva": "0x83ec5890",
+      "size_bytes": 80,
+      "tu_file": "src/havok/hkbase/hkThreadMemory.cpp"
+    },
+    {
+      "name": "?bufFree@hkThreadMemory@@UAAXPAXHH@Z",
+      "symbol": "?bufFree@hkThreadMemory@@UAAXPAXHH@Z",
+      "rva": "0x83ec58e0",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkbase/hkThreadMemory.cpp"
+    },
+    {
+      "name": "?bufRealloc@hkThreadMemory@@UAAPAXPAXHAAHH@Z",
+      "symbol": "?bufRealloc@hkThreadMemory@@UAAPAXPAXHAAHH@Z",
+      "rva": "0x83ec5938",
+      "size_bytes": 172,
+      "tu_file": "src/havok/hkbase/hkThreadMemory.cpp"
+    },
+    {
+      "name": "?blockAllocBatch@hkThreadMemory@@UAAXPAPAXHH@Z",
+      "symbol": "?blockAllocBatch@hkThreadMemory@@UAAXPAPAXHH@Z",
+      "rva": "0x83ec59e8",
+      "size_bytes": 192,
+      "tu_file": "src/havok/hkbase/hkThreadMemory.cpp"
+    },
+    {
+      "name": "?blockFreeBatch@hkThreadMemory@@UAAXPAPAXHH@Z",
+      "symbol": "?blockFreeBatch@hkThreadMemory@@UAAXPAPAXHH@Z",
+      "rva": "0x83ec5aa8",
+      "size_bytes": 196,
+      "tu_file": "src/havok/hkbase/hkThreadMemory.cpp"
+    },
+    {
+      "name": "??0hkThreadMemory@@QAA@XZ",
+      "symbol": "??0hkThreadMemory@@QAA@XZ",
+      "rva": "0x83ec5b70",
+      "size_bytes": 112,
+      "tu_file": "src/havok/hkbase/hkThreadMemory.cpp"
+    },
+    {
+      "name": "??0hkThreadMemory@@QAA@PAVhkMemoryAllocator@@@Z",
+      "symbol": "??0hkThreadMemory@@QAA@PAVhkMemoryAllocator@@@Z",
+      "rva": "0x83ec5be0",
+      "size_bytes": 116,
+      "tu_file": "src/havok/hkbase/hkThreadMemory.cpp"
+    },
+    {
+      "name": "?getMemoryStatistics@hkThreadMemory@@UAAXAAUMemoryStatistics@hkMemoryAllocator@@@Z",
+      "symbol": "?getMemoryStatistics@hkThreadMemory@@UAAXAAUMemoryStatistics@hkMemoryAllocator@@@Z",
+      "rva": "0x83ec5c58",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkbase/hkThreadMemory.cpp"
+    },
+    {
+      "name": "?initLookupTables@hkThreadMemory@@IAAXXZ",
+      "symbol": "?initLookupTables@hkThreadMemory@@IAAXXZ",
+      "rva": "0x83ec5ca0",
+      "size_bytes": 260,
+      "tu_file": "src/havok/hkbase/hkThreadMemory.cpp"
+    },
+    {
+      "name": "?getCachedSizeUnchecked@hkThreadMemory@@QAAIXZ",
+      "symbol": "?getCachedSizeUnchecked@hkThreadMemory@@QAAIXZ",
+      "rva": "0x83ec5da8",
+      "size_bytes": 152,
+      "tu_file": "src/havok/hkbase/hkThreadMemory.cpp"
+    },
+    {
+      "name": "?setMemory@hkThreadMemory@@QAAXPAVhkMemoryAllocator@@H@Z",
+      "symbol": "?setMemory@hkThreadMemory@@QAAXPAVhkMemoryAllocator@@H@Z",
+      "rva": "0x83ec5e40",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkbase/hkThreadMemory.cpp"
+    },
+    {
+      "name": "?releaseCachedMemory@hkThreadMemory@@UAAXXZ",
+      "symbol": "?releaseCachedMemory@hkThreadMemory@@UAAXXZ",
+      "rva": "0x83ec5e88",
+      "size_bytes": 116,
+      "tu_file": "src/havok/hkbase/hkThreadMemory.cpp"
+    },
+    {
+      "name": "?onRowEmpty@hkThreadMemory@@IAAPAXH@Z",
+      "symbol": "?onRowEmpty@hkThreadMemory@@IAAPAXH@Z",
+      "rva": "0x83ec5f00",
+      "size_bytes": 320,
+      "tu_file": "src/havok/hkbase/hkThreadMemory.cpp"
+    },
+    {
+      "name": "?onRowFull@hkThreadMemory@@IAAXHPAX@Z",
+      "symbol": "?onRowFull@hkThreadMemory@@IAAXHPAX@Z",
+      "rva": "0x83ec6040",
+      "size_bytes": 412,
+      "tu_file": "src/havok/hkbase/hkThreadMemory.cpp"
+    },
+    {
+      "name": "?clearRow@hkThreadMemory@@IAAXH@Z",
+      "symbol": "?clearRow@hkThreadMemory@@IAAXH@Z",
+      "rva": "0x83ec61e0",
+      "size_bytes": 280,
+      "tu_file": "src/havok/hkbase/hkThreadMemory.cpp"
+    },
+    {
+      "name": "?blockAlloc@hkThreadMemory@@UAAPAXH@Z",
+      "symbol": "?blockAlloc@hkThreadMemory@@UAAPAXH@Z",
+      "rva": "0x83ec62f8",
+      "size_bytes": 172,
+      "tu_file": "src/havok/hkbase/hkThreadMemory.cpp"
+    },
+    {
+      "name": "?blockFree@hkThreadMemory@@UAAXPAXH@Z",
+      "symbol": "?blockFree@hkThreadMemory@@UAAXPAXH@Z",
+      "rva": "0x83ec63a8",
+      "size_bytes": 216,
+      "tu_file": "src/havok/hkbase/hkThreadMemory.cpp"
+    },
+    {
+      "name": "?canAllocTotal@hkThreadMemory@@UAA_NH@Z",
+      "symbol": "?canAllocTotal@hkThreadMemory@@UAA_NH@Z",
+      "rva": "0x83ec6480",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkbase/hkThreadMemory.cpp"
+    },
+    {
+      "name": "?getAllocatedSize@hkThreadMemory@@UAAHPBXH@Z",
+      "symbol": "?getAllocatedSize@hkThreadMemory@@UAAHPBXH@Z",
+      "rva": "0x83ec64c8",
+      "size_bytes": 132,
+      "tu_file": "src/havok/hkbase/hkThreadMemory.cpp"
+    },
+    {
+      "name": "??0FreeList@hkThreadMemory@@QAA@XZ",
+      "symbol": "??0FreeList@hkThreadMemory@@QAA@XZ",
+      "rva": "0x83ec6550",
+      "size_bytes": 36,
+      "tu_file": "src/havok/hkbase/hkThreadMemory.cpp"
+    },
+    {
+      "name": "?constSizeToRow@hkThreadMemory@@SAHH@Z",
+      "symbol": "?constSizeToRow@hkThreadMemory@@SAHH@Z",
+      "rva": "0x83ec6578",
+      "size_bytes": 592,
+      "tu_file": "src/havok/hkbase/hkThreadMemory.cpp"
+    },
+    {
+      "name": "?rowToSize@hkThreadMemory@@QBAHH@Z",
+      "symbol": "?rowToSize@hkThreadMemory@@QBAHH@Z",
+      "rva": "0x83ec67c8",
+      "size_bytes": 32,
+      "tu_file": "src/havok/hkbase/hkThreadMemory.cpp"
+    },
+    {
+      "name": "?put@FreeList@hkThreadMemory@@QAAXPAX@Z",
+      "symbol": "?put@FreeList@hkThreadMemory@@QAAXPAX@Z",
+      "rva": "0x83ec67e8",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkbase/hkThreadMemory.cpp"
+    },
+    {
+      "name": "?get@FreeList@hkThreadMemory@@QAAPAXXZ",
+      "symbol": "?get@FreeList@hkThreadMemory@@QAAPAXXZ",
+      "rva": "0x83ec6830",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkbase/hkThreadMemory.cpp"
+    },
+    {
+      "name": "?getRow@hkThreadMemory@@QBAHH@Z",
+      "symbol": "?getRow@hkThreadMemory@@QBAHH@Z",
+      "rva": "0x83ec6888",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkbase/hkThreadMemory.cpp"
+    },
+    {
+      "name": "??__Es_debugLock@@YAXXZ",
+      "symbol": "??__Es_debugLock@@YAXXZ",
+      "rva": "0x85012908",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkbase/hkThreadMemory.cpp"
+    },
+    {
+      "name": "??__Fs_debugLock@@YAXXZ",
+      "symbol": "??__Fs_debugLock@@YAXXZ",
+      "rva": "0x851811a8",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkbase/hkThreadMemory.cpp"
+    }
+  ]
+}

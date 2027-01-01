@@ -8,6 +8,13 @@
 
 /* ---------- definitions */
 
+#include "havok/hkbase/hkClass.h"
+#include "havok/hkbase/hkClassEnum.h"
+#include "havok/hkbase/hkColor.h"
+
+extern hkClass const hkColorClass;
+extern hkTypeInfo const hkColorTypeInfo;
+
 /* ---------- prototypes */
 
 /* ---------- globals */

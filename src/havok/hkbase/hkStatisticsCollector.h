@@ -3,10 +3,59 @@
 #define __HKSTATISTICSCOLLECTOR_H__
 
 /* ---------- headers */
+#include "havok\hkbase\hkReferencedObject.h"
+
 
 /* ---------- constants */
 
 /* ---------- definitions */
+class hkStringBuf;
+class hkStringPtr;
+class hkVtableClassRegistry;
+
+class hkStatisticsCollector : public hkReferencedObject
+{
+public:
+    enum MemoryType
+    {
+        MEMORY_OBJECT,
+        MEMORY_NORMAL,
+        MEMORY_ALLOCATED,
+        MEMORY_ARRAY,
+        MEMORY_OTHER
+    };
+
+    enum ObjectFlags
+    {
+        OBJECT_IS_EMBEDDED = 1
+    };
+
+    hkStatisticsCollector(hkVtableClassRegistry * registry);
+    virtual ~hkStatisticsCollector();
+    virtual void addReferencedObject(char const * name, hkReferencedObject const * object, int flags) = 0;
+    virtual void addObject(hkClass const & cls, char const * name, void const * object, int flags) = 0;
+    virtual void addChunk(MemoryType type, char const * name, void const * ptr, int size, int allocated) = 0;
+    virtual void pushDir(char const * name) = 0;
+    virtual void popDir() = 0;
+
+    hkClass const * findClassType(hkReferencedObject const * object);
+    static int getAllocatedSize(void const * ptr, int size);
+    void addNormalChunk(char const * name, void const * ptr, int size, int allocated);
+    void addObjectChunk(char const * name, void const * ptr, int size, int allocated);
+    void addStringPtr(char const * name, hkStringPtr const & string);
+    int getReferencedObjectSize(hkReferencedObject const * object);
+    static char const * memoryTypeToCstring(MemoryType type);
+    static void memorySizeToText(int size, hkStringBuf & text);
+
+protected:
+    void addReferencedObjectMemory(hkReferencedObject const * object, int flags);
+    void addObjectMemory(hkClass const & cls, void const * object, int flags);
+
+    void const * m_currentObject;
+    hkVtableClassRegistry * m_registry;
+    bool m_useClassSize;
+};
+
 
 /* ---------- prototypes */
 

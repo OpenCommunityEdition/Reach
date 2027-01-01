@@ -2,6 +2,8 @@
 
 #include "havok\hkbase\hkRttiParserAllocator.h"
 
+#include "havok\hkbase\hkMemoryAllocator.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -11,6 +13,52 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+hkRttiParserAllocator::hkRttiParserAllocator(hkMemoryAllocator * allocator)
+    : m_server(allocator)
+    , m_nodes(sizeof(hkRttiParser::Node), __alignof(hkRttiParser::Node), 1024, &m_server)
+    , m_allocator(allocator)
+    , m_buffers(0)
+{
+}
+
+hkRttiParserAllocator::~hkRttiParserAllocator()
+{
+    clear();
+}
+
+hkRttiParser::Node * hkRttiParserAllocator::newNode(hkRttiParser::Type type)
+{
+    hkRttiParser::Node * node = static_cast<hkRttiParser::Node *>(m_nodes.alloc());
+    node->m_type = type;
+    node->m_name.empty();
+    node->m_contains = 0;
+    node->m_next = 0;
+    node->m_dimension = 0;
+    return node;
+}
+
+void * hkRttiParserAllocator::newBuffer(int size)
+{
+    Buffer * buffer = static_cast<Buffer *>(m_allocator->blockAlloc(size + sizeof(Buffer)));
+    buffer->m_size = size + sizeof(Buffer);
+    buffer->m_next = m_buffers;
+    m_buffers = buffer;
+    return buffer + 1;
+}
+
+void hkRttiParserAllocator::clear()
+{
+    m_nodes.freeAll();
+    Buffer * buffer = m_buffers;
+    while (buffer)
+    {
+        Buffer * next = buffer->m_next;
+        m_allocator->blockFree(buffer, buffer->m_size);
+        buffer = next;
+    }
+    m_buffers = 0;
+}
 
 /* ---------- private code */
 

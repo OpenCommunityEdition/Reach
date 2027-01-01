@@ -29,6 +29,22 @@ struct hkInternalClassMember
 class hkClass
 {
 public:
+
+    enum SignatureFlags
+    {
+        SIGNATURE_LOCAL = 1
+    };
+
+    enum FlagValues
+    {
+        FLAGS_NONE = 0,
+        FLAGS_NOT_SERIALIZABLE = 1
+    };
+
+    static hkClass const & staticClass();
+    static hkInternalClassMember const Members[];
+    int getObjectSize() const;
+
     hkClass(char const * name, hkClass const * parent, int size, hkClass const ** interfaces,
         int numInterfaces, hkClassEnum const * enums, int numEnums,
         hkClassMember const * members, int numMembers, void const * defaults,

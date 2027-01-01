@@ -1,0 +1,132 @@
+{
+  "cluster": "hkxVertexBufferClass",
+  "description": "havok/hkSceneData/hkxVertexBufferClass.cpp (17 functions, 1340 bytes of .text)",
+  "tus": [
+    "src/havok/hkSceneData/hkxVertexBufferClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkSceneData/hkxVertexBuffer.h",
+    "src/havok/hkSceneData/hkxVertexBufferClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@VertexData@hkxVertexBuffer@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@VertexData@hkxVertexBuffer@@SAABVhkClass@@XZ",
+      "rva": "0x84844188",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkSceneData/hkxVertexBufferClass.cpp"
+    },
+    {
+      "name": "?staticClass@hkxVertexBuffer@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkxVertexBuffer@@SAABVhkClass@@XZ",
+      "rva": "0x84844198",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkSceneData/hkxVertexBufferClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkxVertexBufferVertexData@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkxVertexBufferVertexData@@YAXPAXH@Z",
+      "rva": "0x848441a8",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkSceneData/hkxVertexBufferClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkxVertexBufferVertexData@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkxVertexBufferVertexData@@YAXPAX@Z",
+      "rva": "0x84844218",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkSceneData/hkxVertexBufferClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkxVertexBuffer@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkxVertexBuffer@@YAXPAXH@Z",
+      "rva": "0x84844248",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkSceneData/hkxVertexBufferClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkxVertexBuffer@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkxVertexBuffer@@YAXPAX@Z",
+      "rva": "0x848442b8",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkSceneData/hkxVertexBufferClass.cpp"
+    },
+    {
+      "name": "?getVtablehkxVertexBuffer@@YAPBXXZ",
+      "symbol": "?getVtablehkxVertexBuffer@@YAPBXXZ",
+      "rva": "0x848442f8",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkSceneData/hkxVertexBufferClass.cpp"
+    },
+    {
+      "name": "??2VertexData@hkxVertexBuffer@@SAPAXIPAX@Z",
+      "symbol": "??2VertexData@hkxVertexBuffer@@SAPAXIPAX@Z",
+      "rva": "0x84844358",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkSceneData/hkxVertexBufferClass.cpp"
+    },
+    {
+      "name": "??0VertexData@hkxVertexBuffer@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0VertexData@hkxVertexBuffer@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x848443d8",
+      "size_bytes": 116,
+      "tu_file": "src/havok/hkSceneData/hkxVertexBufferClass.cpp"
+    },
+    {
+      "name": "??_GVertexData@hkxVertexBuffer@@QAAPAXI@Z",
+      "symbol": "??_GVertexData@hkxVertexBuffer@@QAAPAXI@Z",
+      "rva": "0x84844450",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkSceneData/hkxVertexBufferClass.cpp"
+    },
+    {
+      "name": "??3VertexData@hkxVertexBuffer@@SAXPAX@Z",
+      "symbol": "??3VertexData@hkxVertexBuffer@@SAXPAX@Z",
+      "rva": "0x84844498",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkSceneData/hkxVertexBufferClass.cpp"
+    },
+    {
+      "name": "??1VertexData@hkxVertexBuffer@@QAA@XZ",
+      "symbol": "??1VertexData@hkxVertexBuffer@@QAA@XZ",
+      "rva": "0x848444f0",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkSceneData/hkxVertexBufferClass.cpp"
+    },
+    {
+      "name": "??2hkxVertexBuffer@@SAPAXIPAX@Z",
+      "symbol": "??2hkxVertexBuffer@@SAPAXIPAX@Z",
+      "rva": "0x84844548",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkSceneData/hkxVertexBufferClass.cpp"
+    },
+    {
+      "name": "??__EhkxVertexBufferVertexDataClass@@YAXXZ",
+      "symbol": "??__EhkxVertexBufferVertexDataClass@@YAXXZ",
+      "rva": "0x850297e8",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkSceneData/hkxVertexBufferClass.cpp"
+    },
+    {
+      "name": "??__EhkxVertexBufferVertexDataTypeInfo@@YAXXZ",
+      "symbol": "??__EhkxVertexBufferVertexDataTypeInfo@@YAXXZ",
+      "rva": "0x85029868",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkSceneData/hkxVertexBufferClass.cpp"
+    },
+    {
+      "name": "??__EhkxVertexBufferClass@@YAXXZ",
+      "symbol": "??__EhkxVertexBufferClass@@YAXXZ",
+      "rva": "0x850298b0",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkSceneData/hkxVertexBufferClass.cpp"
+    },
+    {
+      "name": "??__EhkxVertexBufferTypeInfo@@YAXXZ",
+      "symbol": "??__EhkxVertexBufferTypeInfo@@YAXXZ",
+      "rva": "0x85029930",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkSceneData/hkxVertexBufferClass.cpp"
+    }
+  ]
+}

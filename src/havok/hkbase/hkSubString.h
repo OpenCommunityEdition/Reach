@@ -12,6 +12,12 @@ struct hkSubString
 {
     hkSubString(char const * str);
 
+    void empty()
+    {
+        m_start = 0;
+        m_end = 0;
+    }
+
     char const * m_start;
     char const * m_end;
 };

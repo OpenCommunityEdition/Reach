@@ -1,0 +1,40 @@
+{
+  "cluster": "hkContactPointMaterialClass",
+  "description": "havok/hkbase/hkContactPointMaterialClass.cpp (4 functions, 212 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkContactPointMaterialClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkContactPointMaterialClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkContactPointMaterial@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkContactPointMaterial@@SAABVhkClass@@XZ",
+      "rva": "0x83eb6198",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkbase/hkContactPointMaterialClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkContactPointMaterial@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkContactPointMaterial@@YAXPAX@Z",
+      "rva": "0x83eb61a8",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkbase/hkContactPointMaterialClass.cpp"
+    },
+    {
+      "name": "??__EhkContactPointMaterialClass@@YAXXZ",
+      "symbol": "??__EhkContactPointMaterialClass@@YAXXZ",
+      "rva": "0x85011260",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkbase/hkContactPointMaterialClass.cpp"
+    },
+    {
+      "name": "??__EhkContactPointMaterialTypeInfo@@YAXXZ",
+      "symbol": "??__EhkContactPointMaterialTypeInfo@@YAXXZ",
+      "rva": "0x850112e0",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkbase/hkContactPointMaterialClass.cpp"
+    }
+  ]
+}

@@ -28,6 +28,7 @@ public:
     virtual bool canAllocTotal(int numBytes);
     virtual void getMemoryStatistics(MemoryStatistics & stats) = 0;
     virtual int getAllocatedSize(void const * p, int numBytes) = 0;
+    virtual void resetPeakMemoryStatistics();
 };
 
 // Only the library declaration supplies the nested statistics type.

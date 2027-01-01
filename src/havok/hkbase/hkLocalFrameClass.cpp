@@ -2,6 +2,8 @@
 
 #include "havok\hkbase\hkLocalFrameClass.h"
 
+#include <stddef.h>
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -11,6 +13,98 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+hkClass const hkLocalFrameClass(
+    "hkLocalFrame", &hkReferencedObjectClass, sizeof(hkLocalFrame), 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0);
+
+hkInternalClassMember const hkLocalFrameGroup::Members[] =
+{
+    { "name", 0, 0, 33, 0, 0, 0, offsetof(hkLocalFrameGroup, m_name), 0 },
+};
+
+hkClass const hkLocalFrameGroupClass(
+    "hkLocalFrameGroup", &hkReferencedObjectClass, sizeof(hkLocalFrameGroup), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkLocalFrameGroup::Members), 1,
+    0, 0, 0, 0);
+
+hkClass const & hkLocalFrameGroup::staticClass()
+{
+    return hkLocalFrameGroupClass;
+}
+
+void finishLoadedObjecthkLocalFrameGroup(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkLocalFrameGroup(flag);
+}
+
+void cleanupLoadedObjecthkLocalFrameGroup(void * object)
+{
+    static_cast<hkLocalFrameGroup *>(object)->~hkLocalFrameGroup();
+}
+
+void const * getVtablehkLocalFrameGroup()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkLocalFrameGroup)];
+    } storage;
+    new (storage.bytes) hkLocalFrameGroup(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkLocalFrameGroupTypeInfo(
+    "hkLocalFrameGroup", finishLoadedObjecthkLocalFrameGroup, cleanupLoadedObjecthkLocalFrameGroup, getVtablehkLocalFrameGroup());
+
+static hkInternalClassMember const hkSimpleLocalFrameClass_Members[] =
+{
+    { "transform", 0, 0, 18, 0, 0, 0, offsetof(hkSimpleLocalFrame, m_transform), 0 },
+    { "children", &hkLocalFrameClass, 0, 22, 20, 0, 0, offsetof(hkSimpleLocalFrame, m_children), 0 },
+    { "parentFrame", &hkLocalFrameClass, 0, 20, 25, 0, 512, offsetof(hkSimpleLocalFrame, m_parentFrame), 0 },
+    { "group", &hkLocalFrameGroupClass, 0, 20, 25, 0, 0, offsetof(hkSimpleLocalFrame, m_group), 0 },
+    { "name", 0, 0, 33, 0, 0, 0, offsetof(hkSimpleLocalFrame, m_name), 0 },
+};
+
+hkClass const hkSimpleLocalFrameClass(
+    "hkSimpleLocalFrame", &hkLocalFrameClass, sizeof(hkSimpleLocalFrame), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkSimpleLocalFrameClass_Members), 5,
+    0, 0, 0, 1);
+
+hkClass const & hkSimpleLocalFrame::staticClass()
+{
+    return hkSimpleLocalFrameClass;
+}
+
+void finishLoadedObjecthkSimpleLocalFrame(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkSimpleLocalFrame(flag);
+}
+
+void cleanupLoadedObjecthkSimpleLocalFrame(void * object)
+{
+    static_cast<hkSimpleLocalFrame *>(object)->~hkSimpleLocalFrame();
+}
+
+void const * getVtablehkSimpleLocalFrame()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkSimpleLocalFrame)];
+    } storage;
+    new (storage.bytes) hkSimpleLocalFrame(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkSimpleLocalFrameTypeInfo(
+    "hkSimpleLocalFrame", finishLoadedObjecthkSimpleLocalFrame, cleanupLoadedObjecthkSimpleLocalFrame, getVtablehkSimpleLocalFrame());
 
 /* ---------- private code */
 

@@ -8,6 +8,14 @@
 
 /* ---------- definitions */
 
+#include "havok/hkSceneData/hkxEnvironment.h"
+
+extern hkClass const hkReferencedObjectClass;
+extern hkClass const hkxEnvironmentVariableClass;
+extern hkTypeInfo const hkxEnvironmentVariableTypeInfo;
+extern hkClass const hkxEnvironmentClass;
+extern hkTypeInfo const hkxEnvironmentTypeInfo;
+
 /* ---------- prototypes */
 
 /* ---------- globals */

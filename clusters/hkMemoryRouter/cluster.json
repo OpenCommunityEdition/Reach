@@ -1,0 +1,90 @@
+{
+  "cluster": "hkMemoryRouter",
+  "description": "havok/hkbase/hkMemoryRouter.cpp (11 functions, 1020 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkMemoryRouter.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkMemoryAllocator.h",
+    "src/havok/hkbase/hkMemoryRouter.h"
+  ],
+  "functions": [
+    {
+      "name": "?replaceInstance@hkMemoryRouter@@SAXPAV1@@Z",
+      "symbol": "?replaceInstance@hkMemoryRouter@@SAXPAV1@@Z",
+      "rva": "0x83eb1710",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkbase/hkMemoryRouter.cpp"
+    },
+    {
+      "name": "?getInstance@hkMemoryRouter@@SAAAV1@XZ",
+      "symbol": "?getInstance@hkMemoryRouter@@SAAAV1@XZ",
+      "rva": "0x83eb1728",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkbase/hkMemoryRouter.cpp"
+    },
+    {
+      "name": "?getInstancePtr@hkMemoryRouter@@SAPAV1@XZ",
+      "symbol": "?getInstancePtr@hkMemoryRouter@@SAPAV1@XZ",
+      "rva": "0x83eb1738",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkbase/hkMemoryRouter.cpp"
+    },
+    {
+      "name": "??0hkMemoryRouter@@QAA@XZ",
+      "symbol": "??0hkMemoryRouter@@QAA@XZ",
+      "rva": "0x83eb1748",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkbase/hkMemoryRouter.cpp"
+    },
+    {
+      "name": "?alignedAlloc@hkMemoryRouter@@SAPAXAAVhkMemoryAllocator@@HH@Z",
+      "symbol": "?alignedAlloc@hkMemoryRouter@@SAPAXAAVhkMemoryAllocator@@HH@Z",
+      "rva": "0x83eb17b0",
+      "size_bytes": 192,
+      "tu_file": "src/havok/hkbase/hkMemoryRouter.cpp"
+    },
+    {
+      "name": "?alignedFree@hkMemoryRouter@@SAXAAVhkMemoryAllocator@@PAX@Z",
+      "symbol": "?alignedFree@hkMemoryRouter@@SAXAAVhkMemoryAllocator@@PAX@Z",
+      "rva": "0x83eb1870",
+      "size_bytes": 132,
+      "tu_file": "src/havok/hkbase/hkMemoryRouter.cpp"
+    },
+    {
+      "name": "?easyAlloc@hkMemoryRouter@@SAPAXAAVhkMemoryAllocator@@H@Z",
+      "symbol": "?easyAlloc@hkMemoryRouter@@SAPAXAAVhkMemoryAllocator@@H@Z",
+      "rva": "0x83eb18f8",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkbase/hkMemoryRouter.cpp"
+    },
+    {
+      "name": "?easyFree@hkMemoryRouter@@SAXAAVhkMemoryAllocator@@PAX@Z",
+      "symbol": "?easyFree@hkMemoryRouter@@SAXAAVhkMemoryAllocator@@PAX@Z",
+      "rva": "0x83eb1960",
+      "size_bytes": 112,
+      "tu_file": "src/havok/hkbase/hkMemoryRouter.cpp"
+    },
+    {
+      "name": "?resetPeakMemoryStatistics@hkMemoryRouter@@QAAXXZ",
+      "symbol": "?resetPeakMemoryStatistics@hkMemoryRouter@@QAAXXZ",
+      "rva": "0x83eb19d0",
+      "size_bytes": 196,
+      "tu_file": "src/havok/hkbase/hkMemoryRouter.cpp"
+    },
+    {
+      "name": "??0hkStackMemory@@QAA@XZ",
+      "symbol": "??0hkStackMemory@@QAA@XZ",
+      "rva": "0x83eb1a98",
+      "size_bytes": 112,
+      "tu_file": "src/havok/hkbase/hkMemoryRouter.cpp"
+    },
+    {
+      "name": "??0?$hkPadSpu@PAX@@QAA@XZ",
+      "symbol": "??0?$hkPadSpu@PAX@@QAA@XZ",
+      "rva": "0x83eb1b08",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkbase/hkMemoryRouter.cpp"
+    }
+  ]
+}

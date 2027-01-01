@@ -10,6 +10,36 @@
 
 class hkCustomAttributes;
 
+#include "havok/hkbase/hkClass.h"
+
+class hkClassEnum
+{
+public:
+    enum FlagValues
+    {
+        FLAGS_NONE = 0
+    };
+
+    class Item
+    {
+    public:
+        static hkClass const & staticClass();
+        static hkInternalClassMember const Members[];
+
+        int m_value;
+        char const * m_name;
+    };
+
+    static hkClass const & staticClass();
+    static hkInternalClassMember const Members[];
+
+    char const * m_name;
+    Item const * m_items;
+    int m_numItems;
+    hkCustomAttributes const * m_attributes;
+    unsigned int m_flags;
+};
+
 struct hkInternalClassEnumItem
 {
     int value;

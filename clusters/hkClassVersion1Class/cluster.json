@@ -1,0 +1,54 @@
+{
+  "cluster": "hkClassVersion1Class",
+  "description": "havok/hkbase/hkClassVersion1Class.cpp (6 functions, 1340 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkClassVersion1Class.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkClassVersion1Class.h"
+  ],
+  "functions": [
+    {
+      "name": "??__EhkClassVersion1Class@@YAXXZ",
+      "symbol": "??__EhkClassVersion1Class@@YAXXZ",
+      "rva": "0x851171c0",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkbase/hkClassVersion1Class.cpp"
+    },
+    {
+      "name": "??__EhkClassVersion2Class@@YAXXZ",
+      "symbol": "??__EhkClassVersion2Class@@YAXXZ",
+      "rva": "0x85117240",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkbase/hkClassVersion1Class.cpp"
+    },
+    {
+      "name": "??__EhkClassMemberVersion1Class_Members@@YAXXZ",
+      "symbol": "??__EhkClassMemberVersion1Class_Members@@YAXXZ",
+      "rva": "0x851172c0",
+      "size_bytes": 716,
+      "tu_file": "src/havok/hkbase/hkClassVersion1Class.cpp"
+    },
+    {
+      "name": "??__EhkClassMemberVersion1Class@@YAXXZ",
+      "symbol": "??__EhkClassMemberVersion1Class@@YAXXZ",
+      "rva": "0x85117590",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkbase/hkClassVersion1Class.cpp"
+    },
+    {
+      "name": "??__EhkClassEnumItemVersion1Class@@YAXXZ",
+      "symbol": "??__EhkClassEnumItemVersion1Class@@YAXXZ",
+      "rva": "0x85117610",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkbase/hkClassVersion1Class.cpp"
+    },
+    {
+      "name": "??__EhkClassEnumVersion1Class@@YAXXZ",
+      "symbol": "??__EhkClassEnumVersion1Class@@YAXXZ",
+      "rva": "0x85117690",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkbase/hkClassVersion1Class.cpp"
+    }
+  ]
+}

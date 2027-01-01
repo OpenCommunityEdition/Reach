@@ -12,6 +12,90 @@
 
 /* ---------- public code */
 
+__declspec(thread) hkMemoryRouter * s_memoryRouter;
+
+void hkMemoryRouter::replaceInstance(hkMemoryRouter * router)
+{
+    s_memoryRouter = router;
+}
+
+hkMemoryRouter & hkMemoryRouter::getInstance()
+{
+    return *s_memoryRouter;
+}
+
+hkMemoryRouter * hkMemoryRouter::getInstancePtr()
+{
+    return s_memoryRouter;
+}
+
+hkMemoryRouter::hkMemoryRouter()
+    : m_temp(0)
+    , m_heap(0)
+    , m_debug(0)
+    , m_solver(0)
+    , m_global(0)
+{
+}
+
+void * hkMemoryRouter::alignedAlloc(hkMemoryAllocator & allocator, int size, int alignment)
+{
+    char * base = static_cast<char *>(allocator.blockAlloc(alignment + size + sizeof(AllocationHeader)));
+    char * aligned = reinterpret_cast<char *>((reinterpret_cast<unsigned long>(base + sizeof(AllocationHeader))
+        + (alignment - 1)) & ~(alignment - 1));
+    AllocationHeader * header = reinterpret_cast<AllocationHeader *>(aligned) - 1;
+    header->m_allocator = &allocator;
+    header->m_size = size + alignment;
+    header->m_offset = aligned - base;
+    return aligned;
+}
+
+void hkMemoryRouter::alignedFree(hkMemoryAllocator & allocator, void * p)
+{
+    AllocationHeader * header;
+    if (p)
+    {
+        header = static_cast<AllocationHeader *>(p) - 1;
+        header->m_allocator = 0;
+        void * original = static_cast<char *>(p) - header->m_offset;
+        allocator.blockFree(original, header->m_size + sizeof(AllocationHeader));
+    }
+}
+
+void * hkMemoryRouter::easyAlloc(hkMemoryAllocator & allocator, int size)
+{
+    AllocationHeader * header = static_cast<AllocationHeader *>(allocator.blockAlloc(size + sizeof(AllocationHeader)));
+    header->m_allocator = &allocator;
+    header->m_size = size;
+    return header + 1;
+}
+
+void hkMemoryRouter::easyFree(hkMemoryAllocator & allocator, void * p)
+{
+    if (p)
+    {
+        AllocationHeader * header = static_cast<AllocationHeader *>(p) - 1;
+        header->m_allocator = 0;
+        allocator.blockFree(header, header->m_size + sizeof(AllocationHeader));
+    }
+}
+
+void hkMemoryRouter::resetPeakMemoryStatistics()
+{
+    m_debug->resetPeakMemoryStatistics();
+    m_global->resetPeakMemoryStatistics();
+    m_heap->resetPeakMemoryStatistics();
+    m_solver->resetPeakMemoryStatistics();
+    m_temp->resetPeakMemoryStatistics();
+}
+
+hkStackMemory::hkStackMemory()
+{
+    m_next = 0;
+    m_start = 0;
+    m_end = 0;
+}
+
 /* ---------- private code */
 
 /* ---------- reverse engineering */

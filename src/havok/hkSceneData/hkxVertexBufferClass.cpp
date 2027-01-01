@@ -1,103 +1,84 @@
-/* ---------- headers */
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
+#include "havok/hkSceneData/hkxVertexBufferClass.h"
+#include <stddef.h>
 
-#include "havok\hkSceneData\hkxVertexBufferClass.h"
+static hkInternalClassMember const hkxVertexBufferVertexDataClass_Members[] =
+{
+    { "vectorData", 0, 0, 22, 12, 0, 0, offsetof(hkxVertexBuffer::VertexData, m_vectorData), 0 },
+    { "floatData", 0, 0, 22, 11, 0, 0, offsetof(hkxVertexBuffer::VertexData, m_floatData), 0 },
+    { "uint32Data", 0, 0, 22, 8, 0, 0, offsetof(hkxVertexBuffer::VertexData, m_uint32Data), 0 },
+    { "uint16Data", 0, 0, 22, 6, 0, 0, offsetof(hkxVertexBuffer::VertexData, m_uint16Data), 0 },
+    { "uint8Data", 0, 0, 22, 4, 0, 0, offsetof(hkxVertexBuffer::VertexData, m_uint8Data), 0 },
+    { "numVerts", 0, 0, 8, 0, 0, 0, offsetof(hkxVertexBuffer::VertexData, m_numVerts), 0 },
+    { "vectorStride", 0, 0, 8, 0, 0, 0, offsetof(hkxVertexBuffer::VertexData, m_vectorStride), 0 },
+    { "floatStride", 0, 0, 8, 0, 0, 0, offsetof(hkxVertexBuffer::VertexData, m_floatStride), 0 },
+    { "uint32Stride", 0, 0, 8, 0, 0, 0, offsetof(hkxVertexBuffer::VertexData, m_uint32Stride), 0 },
+    { "uint16Stride", 0, 0, 8, 0, 0, 0, offsetof(hkxVertexBuffer::VertexData, m_uint16Stride), 0 },
+    { "uint8Stride", 0, 0, 8, 0, 0, 0, offsetof(hkxVertexBuffer::VertexData, m_uint8Stride), 0 }
+};
 
-/* ---------- constants */
+hkClass const hkxVertexBufferVertexDataClass(
+    "hkxVertexBufferVertexData", 0, sizeof(hkxVertexBuffer::VertexData), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkxVertexBufferVertexDataClass_Members), 11,
+    0, 0, 0, 0);
 
-/* ---------- definitions */
+hkClass const & hkxVertexBuffer::VertexData::staticClass()
+{
+    return hkxVertexBufferVertexDataClass;
+}
 
-/* ---------- prototypes */
+void finishLoadedObjecthkxVertexBufferVertexData(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkxVertexBuffer::VertexData(flag);
+}
 
-/* ---------- globals */
+void cleanupLoadedObjecthkxVertexBufferVertexData(void * object)
+{
+    static_cast<hkxVertexBuffer::VertexData *>(object)->~VertexData();
+}
 
-/* ---------- public code */
+hkTypeInfo const hkxVertexBufferVertexDataTypeInfo("hkxVertexBufferVertexData", finishLoadedObjecthkxVertexBufferVertexData, cleanupLoadedObjecthkxVertexBufferVertexData, 0);
 
-/* ---------- private code */
+hkInternalClassMember const hkxVertexBuffer::Members[] =
+{
+    { "data", &hkxVertexBufferVertexDataClass, 0, 25, 0, 0, 0, offsetof(hkxVertexBuffer, m_data), 0 },
+    { "desc", &hkxVertexDescriptionClass, 0, 25, 0, 0, 0, offsetof(hkxVertexBuffer, m_desc), 0 }
+};
 
-/* ---------- reverse engineering */
+hkClass const hkxVertexBufferClass(
+    "hkxVertexBuffer", &hkReferencedObjectClass, sizeof(hkxVertexBuffer), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkxVertexBuffer::Members), 2,
+    0, 0, 0, 1);
 
-// public: static struct hkInternalClassMember const *const const hkxVertexBuffer::Members; // "?Members@hkxVertexBuffer@@2QBUhkInternalClassMember@@B"
-// class hkClass const hkxVertexBufferVertexDataClass; // "?hkxVertexBufferVertexDataClass@@3VhkClass@@B"
-// class hkTypeInfo const hkxVertexBufferVertexDataTypeInfo; // "?hkxVertexBufferVertexDataTypeInfo@@3VhkTypeInfo@@B"
-// class hkClass const hkxVertexBufferClass; // "?hkxVertexBufferClass@@3VhkClass@@B"
-// class hkTypeInfo const hkxVertexBufferTypeInfo; // "?hkxVertexBufferTypeInfo@@3VhkTypeInfo@@B"
+hkClass const & hkxVertexBuffer::staticClass()
+{
+    return hkxVertexBufferClass;
+}
 
-// public: static class hkClass const & hkxVertexBuffer::VertexData::staticClass(void);
-// public: static class hkClass const & hkxVertexBuffer::staticClass(void);
-// void finishLoadedObjecthkxVertexBufferVertexData(void *, int);
-// void cleanupLoadedObjecthkxVertexBufferVertexData(void *);
-// void finishLoadedObjecthkxVertexBuffer(void *, int);
-// void cleanupLoadedObjecthkxVertexBuffer(void *);
-// void const * getVtablehkxVertexBuffer(void);
-// public: static void * hkxVertexBuffer::VertexData::operator new(unsigned int, void *);
-// public: hkxVertexBuffer::VertexData::VertexData(class hkFinishLoadedObjectFlag);
-// public: void * hkxVertexBuffer::VertexData::`scalar deleting destructor'(unsigned int);
-// public: static void hkxVertexBuffer::VertexData::operator delete(void *);
-// public: hkxVertexBuffer::VertexData::~VertexData(void);
-// public: static void * hkxVertexBuffer::operator new(unsigned int, void *);
+void finishLoadedObjecthkxVertexBuffer(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkxVertexBuffer(flag);
+}
 
-//public: static class hkClass const & hkxVertexBuffer::VertexData::staticClass(void)
-//{
-//    mangled_ppc("?staticClass@VertexData@hkxVertexBuffer@@SAABVhkClass@@XZ");
-//};
+void cleanupLoadedObjecthkxVertexBuffer(void * object)
+{
+    static_cast<hkxVertexBuffer *>(object)->~hkxVertexBuffer();
+}
 
-//public: static class hkClass const & hkxVertexBuffer::staticClass(void)
-//{
-//    mangled_ppc("?staticClass@hkxVertexBuffer@@SAABVhkClass@@XZ");
-//};
+void const * getVtablehkxVertexBuffer()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkxVertexBuffer)];
+    } storage;
+    new (storage.bytes) hkxVertexBuffer(flag);
+    return storage.vtable;
+}
 
-//void finishLoadedObjecthkxVertexBufferVertexData(void *, int)
-//{
-//    mangled_ppc("?finishLoadedObjecthkxVertexBufferVertexData@@YAXPAXH@Z");
-//};
-
-//void cleanupLoadedObjecthkxVertexBufferVertexData(void *)
-//{
-//    mangled_ppc("?cleanupLoadedObjecthkxVertexBufferVertexData@@YAXPAX@Z");
-//};
-
-//void finishLoadedObjecthkxVertexBuffer(void *, int)
-//{
-//    mangled_ppc("?finishLoadedObjecthkxVertexBuffer@@YAXPAXH@Z");
-//};
-
-//void cleanupLoadedObjecthkxVertexBuffer(void *)
-//{
-//    mangled_ppc("?cleanupLoadedObjecthkxVertexBuffer@@YAXPAX@Z");
-//};
-
-//void const * getVtablehkxVertexBuffer(void)
-//{
-//    mangled_ppc("?getVtablehkxVertexBuffer@@YAPBXXZ");
-//};
-
-//public: static void * hkxVertexBuffer::VertexData::operator new(unsigned int, void *)
-//{
-//    mangled_ppc("??2VertexData@hkxVertexBuffer@@SAPAXIPAX@Z");
-//};
-
-//public: hkxVertexBuffer::VertexData::VertexData(class hkFinishLoadedObjectFlag)
-//{
-//    mangled_ppc("??0VertexData@hkxVertexBuffer@@QAA@VhkFinishLoadedObjectFlag@@@Z");
-//};
-
-//public: void * hkxVertexBuffer::VertexData::`scalar deleting destructor'(unsigned int)
-//{
-//    mangled_ppc("??_GVertexData@hkxVertexBuffer@@QAAPAXI@Z");
-//};
-
-//public: static void hkxVertexBuffer::VertexData::operator delete(void *)
-//{
-//    mangled_ppc("??3VertexData@hkxVertexBuffer@@SAXPAX@Z");
-//};
-
-//public: hkxVertexBuffer::VertexData::~VertexData(void)
-//{
-//    mangled_ppc("??1VertexData@hkxVertexBuffer@@QAA@XZ");
-//};
-
-//public: static void * hkxVertexBuffer::operator new(unsigned int, void *)
-//{
-//    mangled_ppc("??2hkxVertexBuffer@@SAPAXIPAX@Z");
-//};
-
+hkTypeInfo const hkxVertexBufferTypeInfo("hkxVertexBuffer", finishLoadedObjecthkxVertexBuffer, cleanupLoadedObjecthkxVertexBuffer, getVtablehkxVertexBuffer());

@@ -2,6 +2,8 @@
 
 #include "havok\hkGeometryUtilities\hkMemoryMeshShapeClass.h"
 
+#include <stddef.h>
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -11,6 +13,56 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+hkClass const * hkMemoryMeshShape::getClassType() const
+{
+    return &hkMemoryMeshShapeClass;
+}
+
+hkInternalClassMember const hkMemoryMeshShape::Members[] =
+{
+    { "sections", &hkMeshSectionCinfoClass, 0, 22, 25, 0, 0, offsetof(hkMemoryMeshShape, m_sections), 0 },
+    { "indices16", 0, 0, 22, 6, 0, 0, offsetof(hkMemoryMeshShape, m_indices16), 0 },
+    { "indices32", 0, 0, 22, 8, 0, 0, offsetof(hkMemoryMeshShape, m_indices32), 0 },
+    { "name", 0, 0, 33, 0, 0, 0, offsetof(hkMemoryMeshShape, m_name), 0 },
+};
+
+hkClass const hkMemoryMeshShapeClass(
+    "hkMemoryMeshShape", &hkMeshShapeClass, sizeof(hkMemoryMeshShape), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkMemoryMeshShape::Members), 4,
+    0, 0, 0, 0);
+
+hkClass const & hkMemoryMeshShape::staticClass()
+{
+    return hkMemoryMeshShapeClass;
+}
+
+void finishLoadedObjecthkMemoryMeshShape(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkMemoryMeshShape(flag);
+}
+
+void cleanupLoadedObjecthkMemoryMeshShape(void * object)
+{
+    static_cast<hkMemoryMeshShape *>(object)->~hkMemoryMeshShape();
+}
+
+void const * getVtablehkMemoryMeshShape()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkMemoryMeshShape)];
+    } storage;
+    new (storage.bytes) hkMemoryMeshShape(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkMemoryMeshShapeTypeInfo(
+    "hkMemoryMeshShape", finishLoadedObjecthkMemoryMeshShape, cleanupLoadedObjecthkMemoryMeshShape, getVtablehkMemoryMeshShape());
 
 /* ---------- private code */
 

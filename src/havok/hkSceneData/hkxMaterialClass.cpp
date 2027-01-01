@@ -1,156 +1,112 @@
-/* ---------- headers */
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
+#include "havok/hkSceneData/hkxMaterialClass.h"
+#include <stddef.h>
 
-#include "havok\hkSceneData\hkxMaterialClass.h"
+static hkInternalClassEnumItem const TextureTypeItems[] =
+{
+    { hkxMaterial::TEX_UNKNOWN, "TEX_UNKNOWN" },
+    { hkxMaterial::TEX_DIFFUSE, "TEX_DIFFUSE" },
+    { hkxMaterial::TEX_REFLECTION, "TEX_REFLECTION" },
+    { hkxMaterial::TEX_BUMP, "TEX_BUMP" },
+    { hkxMaterial::TEX_NORMAL, "TEX_NORMAL" },
+    { hkxMaterial::TEX_DISPLACEMENT, "TEX_DISPLACEMENT" },
+    { hkxMaterial::TEX_SPECULAR, "TEX_SPECULAR" },
+    { hkxMaterial::TEX_SPECULARANDGLOSS, "TEX_SPECULARANDGLOSS" },
+    { hkxMaterial::TEX_OPACITY, "TEX_OPACITY" },
+    { hkxMaterial::TEX_EMISSIVE, "TEX_EMISSIVE" },
+    { hkxMaterial::TEX_REFRACTION, "TEX_REFRACTION" },
+    { hkxMaterial::TEX_GLOSS, "TEX_GLOSS" },
+    { hkxMaterial::TEX_NOTEXPORTED, "TEX_NOTEXPORTED" }
+};
 
-/* ---------- constants */
+static hkInternalClassEnum const hkxMaterialEnums[] =
+{
+    { "TextureType", TextureTypeItems, 13, 0, 0 }
+};
 
-/* ---------- definitions */
+hkClassEnum const * hkxMaterialTextureTypeEnum = reinterpret_cast<hkClassEnum const *>(hkxMaterialEnums);
 
-/* ---------- prototypes */
+static hkxMaterialTextureStageDefaults const hkxMaterialTextureStage_Defaults =
+{
+    { -1, -1, offsetof(hkxMaterialTextureStageDefaults, tcoordChannel) },
+    -1
+};
 
-/* ---------- globals */
+static hkInternalClassMember hkxMaterial_TextureStageClass_Members[] =
+{
+    { "texture", &hkReferencedObjectClass, 0, 20, 25, 0, 0, offsetof(hkxMaterial::TextureStage, m_texture), 0 },
+    { "usageHint", 0, hkxMaterialTextureTypeEnum, 24, 7, 0, 0, offsetof(hkxMaterial::TextureStage, m_usageHint), 0 },
+    { "tcoordChannel", 0, 0, 7, 0, 0, 0, offsetof(hkxMaterial::TextureStage, m_tcoordChannel), 0 }
+};
 
-/* ---------- public code */
+hkClass const hkxMaterialTextureStageClass(
+    "hkxMaterialTextureStage", 0, sizeof(hkxMaterial::TextureStage), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkxMaterial_TextureStageClass_Members), 3,
+    &hkxMaterialTextureStage_Defaults, 0, 0, 0);
 
-/* ---------- private code */
+hkClass const & hkxMaterial::TextureStage::staticClass()
+{
+    return hkxMaterialTextureStageClass;
+}
 
-/* ---------- reverse engineering */
+void finishLoadedObjecthkxMaterialTextureStage(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkxMaterial::TextureStage(flag);
+}
 
-// const hkxMaterial::`RTTI Complete Object Locator'; // "??_R4hkxMaterial@@6B@"
-// hkxMaterial::`RTTI Class Hierarchy Descriptor'; // "??_R3hkxMaterial@@8"
-// hkxMaterial::`RTTI Base Class Array'; // "??_R2hkxMaterial@@8"
-// hkxMaterial::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkxMaterial@@8"
-// class hkClassEnum const *const hkxMaterialTextureTypeEnum; // "?hkxMaterialTextureTypeEnum@@3PBVhkClassEnum@@B"
-// class hkxMaterial::`RTTI Type Descriptor'; // "??_R0?AVhkxMaterial@@@8"
-// class hkClass const hkxMaterialTextureStageClass; // "?hkxMaterialTextureStageClass@@3VhkClass@@B"
-// class hkTypeInfo const hkxMaterialTextureStageTypeInfo; // "?hkxMaterialTextureStageTypeInfo@@3VhkTypeInfo@@B"
-// class hkClass const hkxMaterialClass; // "?hkxMaterialClass@@3VhkClass@@B"
-// class hkTypeInfo const hkxMaterialTypeInfo; // "?hkxMaterialTypeInfo@@3VhkTypeInfo@@B"
+void cleanupLoadedObjecthkxMaterialTextureStage(void * object)
+{
+    static_cast<hkxMaterial::TextureStage *>(object)->~TextureStage();
+}
 
-// public: static class hkClass const & hkxMaterial::TextureStage::staticClass(void);
-// public: static class hkClass const & hkxMaterial::staticClass(void);
-// void finishLoadedObjecthkxMaterialTextureStage(void *, int);
-// void cleanupLoadedObjecthkxMaterialTextureStage(void *);
-// void finishLoadedObjecthkxMaterial(void *, int);
-// void cleanupLoadedObjecthkxMaterial(void *);
-// void const * getVtablehkxMaterial(void);
-// public: static void * hkxMaterial::TextureStage::operator new(unsigned int, void *);
-// public: hkxMaterial::TextureStage::TextureStage(class hkFinishLoadedObjectFlag);
-// public: void * hkxMaterial::TextureStage::`scalar deleting destructor'(unsigned int);
-// public: static void hkxMaterial::TextureStage::operator delete(void *);
-// public: hkxMaterial::TextureStage::~TextureStage(void);
-// public: hkEnum<enum hkxMaterial::TextureType, int>::hkEnum<enum hkxMaterial::TextureType, int>(void);
-// public: static void * hkxMaterial::operator new(unsigned int, void *);
-// public: hkxMaterial::hkxMaterial(class hkFinishLoadedObjectFlag);
-// merged_84845028;
-// public: static void hkxMaterial::operator delete(void *);
-// public: hkArray<struct hkxMaterial::TextureStage, struct hkContainerHeapAllocator>::hkArray<struct hkxMaterial::TextureStage, struct hkContainerHeapAllocator>(class hkFinishLoadedObjectFlag);
-// public: hkArray<class hkRefPtr<class hkxMaterial>, struct hkContainerHeapAllocator>::hkArray<class hkRefPtr<class hkxMaterial>, struct hkContainerHeapAllocator>(class hkFinishLoadedObjectFlag);
-// public: hkArrayBase<struct hkxMaterial::TextureStage>::hkArrayBase<struct hkxMaterial::TextureStage>(class hkFinishLoadedObjectFlag);
-// public: hkArrayBase<class hkRefPtr<class hkxMaterial> >::hkArrayBase<class hkRefPtr<class hkxMaterial> >(class hkFinishLoadedObjectFlag);
+hkTypeInfo const hkxMaterialTextureStageTypeInfo("hkxMaterialTextureStage", finishLoadedObjecthkxMaterialTextureStage, cleanupLoadedObjecthkxMaterialTextureStage, 0);
 
-//public: static class hkClass const & hkxMaterial::TextureStage::staticClass(void)
-//{
-//    mangled_ppc("?staticClass@TextureStage@hkxMaterial@@SAABVhkClass@@XZ");
-//};
+static hkInternalClassMember const hkxMaterialClass_Members[] =
+{
+    { "name", 0, 0, 33, 0, 0, 0, offsetof(hkxMaterial, m_name), 0 },
+    { "stages", &hkxMaterialTextureStageClass, 0, 22, 25, 0, 0, offsetof(hkxMaterial, m_stages), 0 },
+    { "diffuseColor", 0, 0, 12, 0, 0, 0, offsetof(hkxMaterial, m_diffuseColor), 0 },
+    { "ambientColor", 0, 0, 12, 0, 0, 0, offsetof(hkxMaterial, m_ambientColor), 0 },
+    { "specularColor", 0, 0, 12, 0, 0, 0, offsetof(hkxMaterial, m_specularColor), 0 },
+    { "emissiveColor", 0, 0, 12, 0, 0, 0, offsetof(hkxMaterial, m_emissiveColor), 0 },
+    { "subMaterials", &hkxMaterialClass, 0, 22, 20, 0, 0, offsetof(hkxMaterial, m_subMaterials), 0 },
+    { "extraData", &hkReferencedObjectClass, 0, 20, 25, 0, 0, offsetof(hkxMaterial, m_extraData), 0 }
+};
 
-//public: static class hkClass const & hkxMaterial::staticClass(void)
-//{
-//    mangled_ppc("?staticClass@hkxMaterial@@SAABVhkClass@@XZ");
-//};
+hkClass const hkxMaterialClass(
+    "hkxMaterial", &hkxAttributeHolderClass, sizeof(hkxMaterial), 0, 0, reinterpret_cast<hkClassEnum const *>(hkxMaterialEnums), 1,
+    reinterpret_cast<hkClassMember const *>(hkxMaterialClass_Members), 8,
+    0, 0, 0, 0);
 
-//void finishLoadedObjecthkxMaterialTextureStage(void *, int)
-//{
-//    mangled_ppc("?finishLoadedObjecthkxMaterialTextureStage@@YAXPAXH@Z");
-//};
+hkClass const & hkxMaterial::staticClass()
+{
+    return hkxMaterialClass;
+}
 
-//void cleanupLoadedObjecthkxMaterialTextureStage(void *)
-//{
-//    mangled_ppc("?cleanupLoadedObjecthkxMaterialTextureStage@@YAXPAX@Z");
-//};
+void finishLoadedObjecthkxMaterial(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkxMaterial(flag);
+}
 
-//void finishLoadedObjecthkxMaterial(void *, int)
-//{
-//    mangled_ppc("?finishLoadedObjecthkxMaterial@@YAXPAXH@Z");
-//};
+void cleanupLoadedObjecthkxMaterial(void * object)
+{
+    static_cast<hkxMaterial *>(object)->~hkxMaterial();
+}
 
-//void cleanupLoadedObjecthkxMaterial(void *)
-//{
-//    mangled_ppc("?cleanupLoadedObjecthkxMaterial@@YAXPAX@Z");
-//};
+void const * getVtablehkxMaterial()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkxMaterial)];
+    } storage;
+    new (storage.bytes) hkxMaterial(flag);
+    return storage.vtable;
+}
 
-//void const * getVtablehkxMaterial(void)
-//{
-//    mangled_ppc("?getVtablehkxMaterial@@YAPBXXZ");
-//};
-
-//public: static void * hkxMaterial::TextureStage::operator new(unsigned int, void *)
-//{
-//    mangled_ppc("??2TextureStage@hkxMaterial@@SAPAXIPAX@Z");
-//};
-
-//public: hkxMaterial::TextureStage::TextureStage(class hkFinishLoadedObjectFlag)
-//{
-//    mangled_ppc("??0TextureStage@hkxMaterial@@QAA@VhkFinishLoadedObjectFlag@@@Z");
-//};
-
-//public: void * hkxMaterial::TextureStage::`scalar deleting destructor'(unsigned int)
-//{
-//    mangled_ppc("??_GTextureStage@hkxMaterial@@QAAPAXI@Z");
-//};
-
-//public: static void hkxMaterial::TextureStage::operator delete(void *)
-//{
-//    mangled_ppc("??3TextureStage@hkxMaterial@@SAXPAX@Z");
-//};
-
-//public: hkxMaterial::TextureStage::~TextureStage(void)
-//{
-//    mangled_ppc("??1TextureStage@hkxMaterial@@QAA@XZ");
-//};
-
-//public: hkEnum<enum hkxMaterial::TextureType, int>::hkEnum<enum hkxMaterial::TextureType, int>(void)
-//{
-//    mangled_ppc("??0?$hkEnum@W4TextureType@hkxMaterial@@H@@QAA@XZ");
-//};
-
-//public: static void * hkxMaterial::operator new(unsigned int, void *)
-//{
-//    mangled_ppc("??2hkxMaterial@@SAPAXIPAX@Z");
-//};
-
-//public: hkxMaterial::hkxMaterial(class hkFinishLoadedObjectFlag)
-//{
-//    mangled_ppc("??0hkxMaterial@@QAA@VhkFinishLoadedObjectFlag@@@Z");
-//};
-
-//merged_84845028
-//{
-//    mangled_ppc("merged_84845028");
-//};
-
-//public: static void hkxMaterial::operator delete(void *)
-//{
-//    mangled_ppc("??3hkxMaterial@@SAXPAX@Z");
-//};
-
-//public: hkArray<struct hkxMaterial::TextureStage, struct hkContainerHeapAllocator>::hkArray<struct hkxMaterial::TextureStage, struct hkContainerHeapAllocator>(class hkFinishLoadedObjectFlag)
-//{
-//    mangled_ppc("??0?$hkArray@UTextureStage@hkxMaterial@@UhkContainerHeapAllocator@@@@QAA@VhkFinishLoadedObjectFlag@@@Z");
-//};
-
-//public: hkArray<class hkRefPtr<class hkxMaterial>, struct hkContainerHeapAllocator>::hkArray<class hkRefPtr<class hkxMaterial>, struct hkContainerHeapAllocator>(class hkFinishLoadedObjectFlag)
-//{
-//    mangled_ppc("??0?$hkArray@V?$hkRefPtr@VhkxMaterial@@@@UhkContainerHeapAllocator@@@@QAA@VhkFinishLoadedObjectFlag@@@Z");
-//};
-
-//public: hkArrayBase<struct hkxMaterial::TextureStage>::hkArrayBase<struct hkxMaterial::TextureStage>(class hkFinishLoadedObjectFlag)
-//{
-//    mangled_ppc("??0?$hkArrayBase@UTextureStage@hkxMaterial@@@@QAA@VhkFinishLoadedObjectFlag@@@Z");
-//};
-
-//public: hkArrayBase<class hkRefPtr<class hkxMaterial> >::hkArrayBase<class hkRefPtr<class hkxMaterial> >(class hkFinishLoadedObjectFlag)
-//{
-//    mangled_ppc("??0?$hkArrayBase@V?$hkRefPtr@VhkxMaterial@@@@@@QAA@VhkFinishLoadedObjectFlag@@@Z");
-//};
-
+hkTypeInfo const hkxMaterialTypeInfo("hkxMaterial", finishLoadedObjecthkxMaterial, cleanupLoadedObjecthkxMaterial, getVtablehkxMaterial());

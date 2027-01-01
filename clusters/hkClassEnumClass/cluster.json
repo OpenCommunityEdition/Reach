@@ -1,0 +1,76 @@
+{
+  "cluster": "hkClassEnumClass",
+  "description": "havok/hkbase/hkClassEnumClass.cpp (9 functions, 540 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkClassEnumClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkClassEnum.h",
+    "src/havok/hkbase/hkClassEnumClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@Item@hkClassEnum@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@Item@hkClassEnum@@SAABVhkClass@@XZ",
+      "rva": "0x83eb61f8",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkbase/hkClassEnumClass.cpp"
+    },
+    {
+      "name": "?staticClass@hkClassEnum@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkClassEnum@@SAABVhkClass@@XZ",
+      "rva": "0x83eb6208",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkbase/hkClassEnumClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkClassEnumItem@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkClassEnumItem@@YAXPAX@Z",
+      "rva": "0x83eb6218",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkbase/hkClassEnumClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkClassEnum@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkClassEnum@@YAXPAX@Z",
+      "rva": "0x83eb6220",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkbase/hkClassEnumClass.cpp"
+    },
+    {
+      "name": "??__EhkClassEnumItemClass@@YAXXZ",
+      "symbol": "??__EhkClassEnumItemClass@@YAXXZ",
+      "rva": "0x850118c8",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkbase/hkClassEnumClass.cpp"
+    },
+    {
+      "name": "??__EhkClassEnumItemTypeInfo@@YAXXZ",
+      "symbol": "??__EhkClassEnumItemTypeInfo@@YAXXZ",
+      "rva": "0x85011948",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkbase/hkClassEnumClass.cpp"
+    },
+    {
+      "name": "??__E?Members@hkClassEnum@@2QBUhkInternalClassMember@@B@@YAXXZ",
+      "symbol": "??__E?Members@hkClassEnum@@2QBUhkInternalClassMember@@B@@YAXXZ",
+      "rva": "0x85011988",
+      "size_bytes": 120,
+      "tu_file": "src/havok/hkbase/hkClassEnumClass.cpp"
+    },
+    {
+      "name": "??__EhkClassEnumClass@@YAXXZ",
+      "symbol": "??__EhkClassEnumClass@@YAXXZ",
+      "rva": "0x85011a00",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkbase/hkClassEnumClass.cpp"
+    },
+    {
+      "name": "??__EhkClassEnumTypeInfo@@YAXXZ",
+      "symbol": "??__EhkClassEnumTypeInfo@@YAXXZ",
+      "rva": "0x85011a80",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkbase/hkClassEnumClass.cpp"
+    }
+  ]
+}

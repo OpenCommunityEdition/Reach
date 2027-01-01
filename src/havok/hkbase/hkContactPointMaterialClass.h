@@ -8,6 +8,33 @@
 
 /* ---------- definitions */
 
+#include "havok/hkbase/hkClass.h"
+#include "havok/hkbase/hkClassEnum.h"
+
+extern hkClass const hkContactPointMaterialClass;
+extern hkTypeInfo const hkContactPointMaterialTypeInfo;
+
+class hkContactPointMaterial
+{
+public:
+    enum FlagEnum
+    {
+        CONTACT_IS_NEW = 1,
+        CONTACT_USES_SOLVER_PATH2 = 2,
+        CONTACT_BREAKOFF_OBJECT_ID = 4,
+        CONTACT_IS_DISABLED = 8
+    };
+
+    static hkClass const & staticClass();
+    static hkInternalClassMember const Members[];
+
+    unsigned int m_userData;
+    unsigned char m_friction;
+    unsigned char m_restitution;
+    unsigned char m_maxImpulse;
+    unsigned char m_flags;
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

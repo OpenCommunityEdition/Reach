@@ -8,6 +8,13 @@
 
 /* ---------- definitions */
 
+#include "havok/hkpcollide/hkpBroadPhaseHandle.h"
+#include "havok/hkbase/hkClass.h"
+
+extern hkClass const hkpBroadPhaseHandleClass;
+extern hkTypeInfo const hkpBroadPhaseHandleTypeInfo;
+
+
 /* ---------- prototypes */
 
 /* ---------- globals */

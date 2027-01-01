@@ -12,6 +12,40 @@
 
 /* ---------- public code */
 
+#include <stddef.h>
+
+static hkInternalClassMember const hkpSimpleContactConstraintDataInfoClass_Members[] =
+{
+    { "flags", 0, 0, 6, 0, 0, 256, offsetof(hkpSimpleContactConstraintDataInfo, m_flags), 0 },
+    { "index", 0, 0, 6, 0, 0, 0, offsetof(hkpSimpleContactConstraintDataInfo, m_index), 0 },
+    { "data", 0, 0, 8, 0, 7, 0, offsetof(hkpSimpleContactConstraintDataInfo, m_data), 0 }
+};
+
+hkClass const hkpSimpleContactConstraintDataInfoClass(
+    "hkpSimpleContactConstraintDataInfo", 0, sizeof(hkpSimpleContactConstraintDataInfo), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpSimpleContactConstraintDataInfoClass_Members), 3,
+    0, 0, 0, 0);
+
+hkClass const & hkpSimpleContactConstraintDataInfo::staticClass()
+{
+    return hkpSimpleContactConstraintDataInfoClass;
+}
+
+void finishLoadedObjecthkpSimpleContactConstraintDataInfo(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpSimpleContactConstraintDataInfo(flag);
+}
+
+void cleanupLoadedObjecthkpSimpleContactConstraintDataInfo(void * object)
+{
+    static_cast<hkpSimpleContactConstraintDataInfo *>(object)->~hkpSimpleContactConstraintDataInfo();
+}
+
+hkTypeInfo const hkpSimpleContactConstraintDataInfoTypeInfo("hkpSimpleContactConstraintDataInfo", finishLoadedObjecthkpSimpleContactConstraintDataInfo, cleanupLoadedObjecthkpSimpleContactConstraintDataInfo, 0);
+
+
 /* ---------- private code */
 
 /* ---------- reverse engineering */

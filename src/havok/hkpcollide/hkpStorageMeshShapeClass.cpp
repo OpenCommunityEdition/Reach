@@ -1,5 +1,7 @@
 /* ---------- headers */
 
+#include <stddef.h>
+
 #include "havok\hkpcollide\hkpStorageMeshShapeClass.h"
 
 /* ---------- constants */
@@ -11,6 +13,91 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+static hkInternalClassMember const hkpStorageMeshShape_SubpartStorageClass_Members[] =
+{
+    { "vertices", 0, 0, 22, 11, 0, 0, offsetof(hkpStorageMeshShape::SubpartStorage, m_vertices), 0 },
+    { "indices16", 0, 0, 22, 6, 0, 0, offsetof(hkpStorageMeshShape::SubpartStorage, m_indices16), 0 },
+    { "indices32", 0, 0, 22, 8, 0, 0, offsetof(hkpStorageMeshShape::SubpartStorage, m_indices32), 0 },
+    { "materialIndices", 0, 0, 22, 4, 0, 0, offsetof(hkpStorageMeshShape::SubpartStorage, m_materialIndices), 0 },
+    { "materials", 0, 0, 22, 8, 0, 0, offsetof(hkpStorageMeshShape::SubpartStorage, m_materials), 0 },
+    { "materialIndices16", 0, 0, 22, 6, 0, 0, offsetof(hkpStorageMeshShape::SubpartStorage, m_materialIndices16), 0 },
+};
+
+hkClass const hkpStorageMeshShapeSubpartStorageClass(
+    "hkpStorageMeshShapeSubpartStorage", &hkReferencedObjectClass, sizeof(hkpStorageMeshShape::SubpartStorage), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpStorageMeshShape_SubpartStorageClass_Members), 6, 0, 0, 0, 0);
+
+hkClass const & hkpStorageMeshShape::SubpartStorage::staticClass()
+{
+    return hkpStorageMeshShapeSubpartStorageClass;
+}
+
+void finishLoadedObjecthkpStorageMeshShapeSubpartStorage(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpStorageMeshShape::SubpartStorage(flag);
+}
+
+void cleanupLoadedObjecthkpStorageMeshShapeSubpartStorage(void * object)
+{
+    static_cast<hkpStorageMeshShape::SubpartStorage *>(object)->~SubpartStorage();
+}
+
+void const * getVtablehkpStorageMeshShapeSubpartStorage()
+{
+    hkFinishLoadedObjectFlag flag;
+    union
+    {
+        void const * vtable;
+        __declspec(align(16)) char bytes[sizeof(hkpStorageMeshShape::SubpartStorage)];
+    } storage;
+    new (storage.bytes) hkpStorageMeshShape::SubpartStorage(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpStorageMeshShapeSubpartStorageTypeInfo("hkpStorageMeshShapeSubpartStorage", finishLoadedObjecthkpStorageMeshShapeSubpartStorage, cleanupLoadedObjecthkpStorageMeshShapeSubpartStorage, getVtablehkpStorageMeshShapeSubpartStorage());
+
+hkInternalClassMember const hkpStorageMeshShape::Members[] =
+{
+    { "storage", &hkpStorageMeshShapeSubpartStorageClass, 0, 22, 20, 0, 0, offsetof(hkpStorageMeshShape, m_storage), 0 },
+};
+
+hkClass const hkpStorageMeshShapeClass(
+    "hkpStorageMeshShape", &hkpMeshShapeClass, sizeof(hkpStorageMeshShape), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpStorageMeshShape::Members), 1, 0, 0, 0, 0);
+
+hkClass const & hkpStorageMeshShape::staticClass()
+{
+    return hkpStorageMeshShapeClass;
+}
+
+void finishLoadedObjecthkpStorageMeshShape(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpStorageMeshShape(flag);
+}
+
+void cleanupLoadedObjecthkpStorageMeshShape(void * object)
+{
+    static_cast<hkpStorageMeshShape *>(object)->~hkpStorageMeshShape();
+}
+
+void const * getVtablehkpStorageMeshShape()
+{
+    hkFinishLoadedObjectFlag flag;
+    union
+    {
+        void const * vtable;
+        __declspec(align(16)) char bytes[sizeof(hkpStorageMeshShape)];
+    } storage;
+    new (storage.bytes) hkpStorageMeshShape(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpStorageMeshShapeTypeInfo("hkpStorageMeshShape", finishLoadedObjecthkpStorageMeshShape, cleanupLoadedObjecthkpStorageMeshShape, getVtablehkpStorageMeshShape());
 
 /* ---------- private code */
 

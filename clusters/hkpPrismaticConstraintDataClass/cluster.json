@@ -1,0 +1,120 @@
+{
+  "cluster": "hkpPrismaticConstraintDataClass",
+  "description": "havok/hkpdynamics/hkpPrismaticConstraintDataClass.cpp (15 functions, 1232 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpPrismaticConstraintDataClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpdynamics/hkpConstraintAtom.h",
+    "src/havok/hkpdynamics/hkpConstraintData.h",
+    "src/havok/hkpdynamics/hkpPrismaticConstraintData.h",
+    "src/havok/hkpdynamics/hkpPrismaticConstraintDataClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@Atoms@hkpPrismaticConstraintData@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@Atoms@hkpPrismaticConstraintData@@SAABVhkClass@@XZ",
+      "rva": "0x8400db40",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpPrismaticConstraintDataClass.cpp"
+    },
+    {
+      "name": "?staticClass@hkpPrismaticConstraintData@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpPrismaticConstraintData@@SAABVhkClass@@XZ",
+      "rva": "0x8400db50",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpPrismaticConstraintDataClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpPrismaticConstraintDataAtoms@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpPrismaticConstraintDataAtoms@@YAXPAXH@Z",
+      "rva": "0x8400db60",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpdynamics/hkpPrismaticConstraintDataClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpPrismaticConstraintDataAtoms@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpPrismaticConstraintDataAtoms@@YAXPAX@Z",
+      "rva": "0x8400dbd0",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkpdynamics/hkpPrismaticConstraintDataClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpPrismaticConstraintData@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpPrismaticConstraintData@@YAXPAXH@Z",
+      "rva": "0x8400dbd8",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpdynamics/hkpPrismaticConstraintDataClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpPrismaticConstraintData@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpPrismaticConstraintData@@YAXPAX@Z",
+      "rva": "0x8400dc48",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpdynamics/hkpPrismaticConstraintDataClass.cpp"
+    },
+    {
+      "name": "?getVtablehkpPrismaticConstraintData@@YAPBXXZ",
+      "symbol": "?getVtablehkpPrismaticConstraintData@@YAPBXXZ",
+      "rva": "0x8400dc88",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpdynamics/hkpPrismaticConstraintDataClass.cpp"
+    },
+    {
+      "name": "??2Atoms@hkpPrismaticConstraintData@@SAPAXIPAX@Z",
+      "symbol": "??2Atoms@hkpPrismaticConstraintData@@SAPAXIPAX@Z",
+      "rva": "0x8400dce8",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpdynamics/hkpPrismaticConstraintDataClass.cpp"
+    },
+    {
+      "name": "??0Atoms@hkpPrismaticConstraintData@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0Atoms@hkpPrismaticConstraintData@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x8400dd68",
+      "size_bytes": 148,
+      "tu_file": "src/havok/hkpdynamics/hkpPrismaticConstraintDataClass.cpp"
+    },
+    {
+      "name": "??0hkpPrismaticConstraintData@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkpPrismaticConstraintData@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x8400de00",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkpdynamics/hkpPrismaticConstraintDataClass.cpp"
+    },
+    {
+      "name": "merged_8400DE58",
+      "symbol": "merged_8400DE58",
+      "rva": "0x8400de58",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpPrismaticConstraintDataClass.cpp"
+    },
+    {
+      "name": "??__EhkpPrismaticConstraintDataAtomsClass@@YAXXZ",
+      "symbol": "??__EhkpPrismaticConstraintDataAtomsClass@@YAXXZ",
+      "rva": "0x85020910",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpdynamics/hkpPrismaticConstraintDataClass.cpp"
+    },
+    {
+      "name": "??__EhkpPrismaticConstraintDataAtomsTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpPrismaticConstraintDataAtomsTypeInfo@@YAXXZ",
+      "rva": "0x85020990",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpdynamics/hkpPrismaticConstraintDataClass.cpp"
+    },
+    {
+      "name": "??__EhkpPrismaticConstraintDataClass@@YAXXZ",
+      "symbol": "??__EhkpPrismaticConstraintDataClass@@YAXXZ",
+      "rva": "0x850209d8",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpdynamics/hkpPrismaticConstraintDataClass.cpp"
+    },
+    {
+      "name": "??__EhkpPrismaticConstraintDataTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpPrismaticConstraintDataTypeInfo@@YAXXZ",
+      "rva": "0x85020a58",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpPrismaticConstraintDataClass.cpp"
+    }
+  ]
+}

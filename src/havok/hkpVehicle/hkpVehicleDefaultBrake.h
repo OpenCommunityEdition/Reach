@@ -4,6 +4,35 @@
 
 /* ---------- headers */
 
+#include "havok/hkpVehicle/hkpVehicleBrakeClass.h"
+
+class hkpVehicleDefaultBrake : public hkpVehicleBrake
+{
+public:
+    struct WheelBrakingProperties
+    {
+        static hkClass const & staticClass();
+
+        float m_maxBreakingTorque;
+        float m_minPedalInputToBlock;
+        bool m_isConnectedToHandbrake;
+    };
+
+    static hkClass const & staticClass();
+
+    hkpVehicleDefaultBrake();
+    explicit hkpVehicleDefaultBrake(hkFinishLoadedObjectFlag flag)
+        : hkpVehicleBrake(flag), m_wheelBrakingProperties(flag)
+    {
+    }
+
+    virtual void calcBreakingInfo(float deltaTime, hkpVehicleInstance const * vehicle,
+        hkpVehicleDriverInput::FilteredDriverInputOutput const & input, WheelBreakingOutput & output);
+
+    hkArray<WheelBrakingProperties> m_wheelBrakingProperties;
+    float m_wheelsMinTimeToBlock;
+};
+
 /* ---------- constants */
 
 /* ---------- definitions */

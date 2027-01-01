@@ -14,6 +14,98 @@
 
 /* ---------- private code */
 
+#include <stddef.h>
+
+static hkInternalClassEnumItem const AxisItems[] =
+{
+    { hkpPrismaticConstraintData::Atoms::AXIS_SHAFT, "AXIS_SHAFT" },
+    { hkpPrismaticConstraintData::Atoms::AXIS_PERP_TO_SHAFT, "AXIS_PERP_TO_SHAFT" }
+};
+
+static hkInternalClassEnum const hkpPrismaticConstraintDataAtomsEnums[] =
+{
+    { "Axis", AxisItems, 2, 0, 0 }
+};
+
+hkClassEnum const * hkpPrismaticConstraintDataAtomsAxisEnum = reinterpret_cast<hkClassEnum const *>(hkpPrismaticConstraintDataAtomsEnums);
+
+static hkInternalClassMember const hkpPrismaticConstraintDataAtomsClass_Members[] =
+{
+    { "transforms", &hkpSetLocalTransformsConstraintAtomClass, 0, 25, 0, 0, 0, offsetof(hkpPrismaticConstraintData::Atoms, m_transforms), 0 },
+    { "motor", &hkpLinMotorConstraintAtomClass, 0, 25, 0, 0, 0, offsetof(hkpPrismaticConstraintData::Atoms, m_motor), 0 },
+    { "friction", &hkpLinFrictionConstraintAtomClass, 0, 25, 0, 0, 0, offsetof(hkpPrismaticConstraintData::Atoms, m_friction), 0 },
+    { "ang", &hkpAngConstraintAtomClass, 0, 25, 0, 0, 0, offsetof(hkpPrismaticConstraintData::Atoms, m_ang), 0 },
+    { "lin0", &hkpLinConstraintAtomClass, 0, 25, 0, 0, 0, offsetof(hkpPrismaticConstraintData::Atoms, m_lin0), 0 },
+    { "lin1", &hkpLinConstraintAtomClass, 0, 25, 0, 0, 0, offsetof(hkpPrismaticConstraintData::Atoms, m_lin1), 0 },
+    { "linLimit", &hkpLinLimitConstraintAtomClass, 0, 25, 0, 0, 0, offsetof(hkpPrismaticConstraintData::Atoms, m_linLimit), 0 }
+};
+
+hkClass const hkpPrismaticConstraintDataAtomsClass(
+    "hkpPrismaticConstraintDataAtoms", 0, sizeof(hkpPrismaticConstraintData::Atoms), 0, 0,
+    reinterpret_cast<hkClassEnum const *>(hkpPrismaticConstraintDataAtomsEnums), 1,
+    reinterpret_cast<hkClassMember const *>(hkpPrismaticConstraintDataAtomsClass_Members), 7,
+    0, 0, 0, 0);
+
+hkClass const & hkpPrismaticConstraintData::Atoms::staticClass()
+{
+    return hkpPrismaticConstraintDataAtomsClass;
+}
+
+void finishLoadedObjecthkpPrismaticConstraintDataAtoms(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpPrismaticConstraintData::Atoms(flag);
+}
+
+void cleanupLoadedObjecthkpPrismaticConstraintDataAtoms(void * object)
+{
+    static_cast<hkpPrismaticConstraintData::Atoms *>(object)->~Atoms();
+}
+
+hkTypeInfo const hkpPrismaticConstraintDataAtomsTypeInfo("hkpPrismaticConstraintDataAtoms", finishLoadedObjecthkpPrismaticConstraintDataAtoms, cleanupLoadedObjecthkpPrismaticConstraintDataAtoms, 0);
+
+static hkInternalClassMember const hkpPrismaticConstraintDataClass_Members[] =
+{
+    { "atoms", &hkpPrismaticConstraintDataAtomsClass, 0, 25, 0, 0, 256, offsetof(hkpPrismaticConstraintData, m_atoms), 0 }
+};
+
+hkClass const hkpPrismaticConstraintDataClass(
+    "hkpPrismaticConstraintData", &hkpConstraintDataClass, sizeof(hkpPrismaticConstraintData), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpPrismaticConstraintDataClass_Members), 1,
+    0, 0, 0, 0);
+
+hkClass const & hkpPrismaticConstraintData::staticClass()
+{
+    return hkpPrismaticConstraintDataClass;
+}
+
+void finishLoadedObjecthkpPrismaticConstraintData(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpPrismaticConstraintData(flag);
+}
+
+void cleanupLoadedObjecthkpPrismaticConstraintData(void * object)
+{
+    static_cast<hkpPrismaticConstraintData *>(object)->~hkpPrismaticConstraintData();
+}
+
+void const * getVtablehkpPrismaticConstraintData()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpPrismaticConstraintData)];
+    } storage;
+    new (storage.bytes) hkpPrismaticConstraintData(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpPrismaticConstraintDataTypeInfo("hkpPrismaticConstraintData", finishLoadedObjecthkpPrismaticConstraintData, cleanupLoadedObjecthkpPrismaticConstraintData, getVtablehkpPrismaticConstraintData());
+
 /* ---------- reverse engineering */
 
 // const hkpPrismaticConstraintData::`RTTI Complete Object Locator'; // "??_R4hkpPrismaticConstraintData@@6B@"

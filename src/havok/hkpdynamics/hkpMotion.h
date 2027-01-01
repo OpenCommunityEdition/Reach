@@ -11,6 +11,8 @@
 
 /* ---------- definitions */
 
+#include "havok/hkbase/hkFinishLoadedObjectFlag.h"
+
 class hkpMaxSizeMotion;
 
 class hkpMotion : public hkReferencedObject
@@ -30,7 +32,10 @@ public:
     };
 
     hkpMotion(hkVector4 const & position, hkQuaternion const & rotation, bool wantDeactivation);
+    explicit hkpMotion(hkFinishLoadedObjectFlag flag);
     virtual ~hkpMotion();
+    static void * operator new(unsigned int size, void * storage);
+    static void operator delete(void * object);
     hkTransform const & getTransform() const;
     hkVector4 const & getCenterOfMassInWorld() const;
     class hkSimdReal getMassInv() const;

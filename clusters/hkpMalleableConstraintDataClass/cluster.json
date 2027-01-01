@@ -1,0 +1,57 @@
+{
+  "cluster": "hkpMalleableConstraintDataClass",
+  "description": "havok/hkpdynamics/hkpMalleableConstraintDataClass.cpp (6 functions, 476 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpMalleableConstraintDataClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpdynamics/hkpConstraintAtom.h",
+    "src/havok/hkpdynamics/hkpConstraintData.h",
+    "src/havok/hkpdynamics/hkpMalleableConstraintData.h",
+    "src/havok/hkpdynamics/hkpMalleableConstraintDataClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkpMalleableConstraintData@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpMalleableConstraintData@@SAABVhkClass@@XZ",
+      "rva": "0x84011ae8",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpMalleableConstraintDataClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpMalleableConstraintData@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpMalleableConstraintData@@YAXPAXH@Z",
+      "rva": "0x84011af8",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpdynamics/hkpMalleableConstraintDataClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpMalleableConstraintData@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpMalleableConstraintData@@YAXPAX@Z",
+      "rva": "0x84011b68",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpdynamics/hkpMalleableConstraintDataClass.cpp"
+    },
+    {
+      "name": "?getVtablehkpMalleableConstraintData@@YAPBXXZ",
+      "symbol": "?getVtablehkpMalleableConstraintData@@YAPBXXZ",
+      "rva": "0x84011ba8",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpdynamics/hkpMalleableConstraintDataClass.cpp"
+    },
+    {
+      "name": "??__EhkpMalleableConstraintDataClass@@YAXXZ",
+      "symbol": "??__EhkpMalleableConstraintDataClass@@YAXXZ",
+      "rva": "0x85024e58",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpdynamics/hkpMalleableConstraintDataClass.cpp"
+    },
+    {
+      "name": "??__EhkpMalleableConstraintDataTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpMalleableConstraintDataTypeInfo@@YAXXZ",
+      "rva": "0x85024ed8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpMalleableConstraintDataClass.cpp"
+    }
+  ]
+}

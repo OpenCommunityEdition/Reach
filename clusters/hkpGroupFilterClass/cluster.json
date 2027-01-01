@@ -1,0 +1,59 @@
+{
+  "cluster": "hkpGroupFilterClass",
+  "description": "havok/hkpcollide/hkpGroupFilterClass.cpp (6 functions, 476 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpGroupFilterClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkBaseTypes.h",
+    "src/havok/hkbase/hkVector4.h",
+    "src/havok/hkpcollide/hkpCollisionFilter.h",
+    "src/havok/hkpcollide/hkpCollisionFilterClass.h",
+    "src/havok/hkpcollide/hkpGroupFilter.h",
+    "src/havok/hkpcollide/hkpGroupFilterClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkpGroupFilter@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpGroupFilter@@SAABVhkClass@@XZ",
+      "rva": "0x83f77428",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpcollide/hkpGroupFilterClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpGroupFilter@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpGroupFilter@@YAXPAXH@Z",
+      "rva": "0x83f77438",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpcollide/hkpGroupFilterClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpGroupFilter@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpGroupFilter@@YAXPAX@Z",
+      "rva": "0x83f774a8",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpcollide/hkpGroupFilterClass.cpp"
+    },
+    {
+      "name": "?getVtablehkpGroupFilter@@YAPBXXZ",
+      "symbol": "?getVtablehkpGroupFilter@@YAPBXXZ",
+      "rva": "0x83f774e8",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpcollide/hkpGroupFilterClass.cpp"
+    },
+    {
+      "name": "??__EhkpGroupFilterClass@@YAXXZ",
+      "symbol": "??__EhkpGroupFilterClass@@YAXXZ",
+      "rva": "0x8501c008",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpcollide/hkpGroupFilterClass.cpp"
+    },
+    {
+      "name": "??__EhkpGroupFilterTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpGroupFilterTypeInfo@@YAXXZ",
+      "rva": "0x8501c088",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpcollide/hkpGroupFilterClass.cpp"
+    }
+  ]
+}

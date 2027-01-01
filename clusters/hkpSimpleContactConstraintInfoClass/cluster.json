@@ -1,0 +1,62 @@
+{
+  "cluster": "hkpSimpleContactConstraintInfoClass",
+  "description": "havok/hkpdynamics/hkpSimpleContactConstraintInfoClass.cpp (7 functions, 464 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpSimpleContactConstraintInfoClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpconstraintsolver/hkpSimpleContactConstraintInfo.h",
+    "src/havok/hkpdynamics/hkpSimpleContactConstraintInfoClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkpSimpleContactConstraintDataInfo@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpSimpleContactConstraintDataInfo@@SAABVhkClass@@XZ",
+      "rva": "0x8400b920",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpSimpleContactConstraintInfoClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpSimpleContactConstraintDataInfo@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpSimpleContactConstraintDataInfo@@YAXPAXH@Z",
+      "rva": "0x8400b930",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpdynamics/hkpSimpleContactConstraintInfoClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpSimpleContactConstraintDataInfo@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpSimpleContactConstraintDataInfo@@YAXPAX@Z",
+      "rva": "0x8400b9a0",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkpdynamics/hkpSimpleContactConstraintInfoClass.cpp"
+    },
+    {
+      "name": "??2hkpSimpleContactConstraintDataInfo@@SAPAXIPAX@Z",
+      "symbol": "??2hkpSimpleContactConstraintDataInfo@@SAPAXIPAX@Z",
+      "rva": "0x8400b9a8",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpdynamics/hkpSimpleContactConstraintInfoClass.cpp"
+    },
+    {
+      "name": "??0hkpSimpleContactConstraintDataInfo@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkpSimpleContactConstraintDataInfo@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x8400ba28",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpSimpleContactConstraintInfoClass.cpp"
+    },
+    {
+      "name": "??__EhkpSimpleContactConstraintDataInfoClass@@YAXXZ",
+      "symbol": "??__EhkpSimpleContactConstraintDataInfoClass@@YAXXZ",
+      "rva": "0x8501fa48",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkpdynamics/hkpSimpleContactConstraintInfoClass.cpp"
+    },
+    {
+      "name": "??__EhkpSimpleContactConstraintDataInfoTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpSimpleContactConstraintDataInfoTypeInfo@@YAXXZ",
+      "rva": "0x8501fac8",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpdynamics/hkpSimpleContactConstraintInfoClass.cpp"
+    }
+  ]
+}

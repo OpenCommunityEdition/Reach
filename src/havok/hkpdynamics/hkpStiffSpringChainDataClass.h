@@ -8,6 +8,15 @@
 
 /* ---------- definitions */
 
+#include "havok/hkpdynamics/hkpStiffSpringChainData.h"
+#include "havok/hkbase/hkClass.h"
+
+extern hkClass const hkpBridgeAtomsClass;
+extern hkClass const hkpStiffSpringChainDataConstraintInfoClass;
+extern hkTypeInfo const hkpStiffSpringChainDataConstraintInfoTypeInfo;
+extern hkClass const hkpStiffSpringChainDataClass;
+extern hkTypeInfo const hkpStiffSpringChainDataTypeInfo;
+
 /* ---------- prototypes */
 
 /* ---------- globals */

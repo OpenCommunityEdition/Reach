@@ -14,6 +14,95 @@
 
 /* ---------- private code */
 
+#include <stddef.h>
+
+static hkInternalClassEnumItem const AxisItems[] =
+{
+    { hkpHingeLimitsData::Atoms::AXIS_AXLE, "AXIS_AXLE" },
+    { hkpHingeLimitsData::Atoms::AXIS_PERP_TO_AXLE_1, "AXIS_PERP_TO_AXLE_1" },
+    { hkpHingeLimitsData::Atoms::AXIS_PERP_TO_AXLE_2, "AXIS_PERP_TO_AXLE_2" }
+};
+
+static hkInternalClassEnum const hkpHingeLimitsDataAtomsEnums[] =
+{
+    { "Axis", AxisItems, 3, 0, 0 }
+};
+
+hkClassEnum const * hkpHingeLimitsDataAtomsAxisEnum = reinterpret_cast<hkClassEnum const *>(hkpHingeLimitsDataAtomsEnums);
+
+static hkInternalClassMember const hkpHingeLimitsDataAtomsClass_Members[] =
+{
+    { "rotations", &hkpSetLocalRotationsConstraintAtomClass, 0, 25, 0, 0, 0, offsetof(hkpHingeLimitsData::Atoms, m_rotations), 0 },
+    { "angLimit", &hkpAngLimitConstraintAtomClass, 0, 25, 0, 0, 0, offsetof(hkpHingeLimitsData::Atoms, m_angLimit), 0 },
+    { "2dAng", &hkp2dAngConstraintAtomClass, 0, 25, 0, 0, 0, offsetof(hkpHingeLimitsData::Atoms, m_2dAng), 0 }
+};
+
+hkClass const hkpHingeLimitsDataAtomsClass(
+    "hkpHingeLimitsDataAtoms", 0, sizeof(hkpHingeLimitsData::Atoms), 0, 0,
+    reinterpret_cast<hkClassEnum const *>(hkpHingeLimitsDataAtomsEnums), 1,
+    reinterpret_cast<hkClassMember const *>(hkpHingeLimitsDataAtomsClass_Members), 3,
+    0, 0, 0, 0);
+
+hkClass const & hkpHingeLimitsData::Atoms::staticClass()
+{
+    return hkpHingeLimitsDataAtomsClass;
+}
+
+void finishLoadedObjecthkpHingeLimitsDataAtoms(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpHingeLimitsData::Atoms(flag);
+}
+
+void cleanupLoadedObjecthkpHingeLimitsDataAtoms(void * object)
+{
+    static_cast<hkpHingeLimitsData::Atoms *>(object)->~Atoms();
+}
+
+hkTypeInfo const hkpHingeLimitsDataAtomsTypeInfo("hkpHingeLimitsDataAtoms", finishLoadedObjecthkpHingeLimitsDataAtoms, cleanupLoadedObjecthkpHingeLimitsDataAtoms, 0);
+
+static hkInternalClassMember const hkpHingeLimitsDataClass_Members[] =
+{
+    { "atoms", &hkpHingeLimitsDataAtomsClass, 0, 25, 0, 0, 256, offsetof(hkpHingeLimitsData, m_atoms), 0 }
+};
+
+hkClass const hkpHingeLimitsDataClass(
+    "hkpHingeLimitsData", &hkpConstraintDataClass, sizeof(hkpHingeLimitsData), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpHingeLimitsDataClass_Members), 1,
+    0, 0, 0, 0);
+
+hkClass const & hkpHingeLimitsData::staticClass()
+{
+    return hkpHingeLimitsDataClass;
+}
+
+void finishLoadedObjecthkpHingeLimitsData(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpHingeLimitsData(flag);
+}
+
+void cleanupLoadedObjecthkpHingeLimitsData(void * object)
+{
+    static_cast<hkpHingeLimitsData *>(object)->~hkpHingeLimitsData();
+}
+
+void const * getVtablehkpHingeLimitsData()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpHingeLimitsData)];
+    } storage;
+    new (storage.bytes) hkpHingeLimitsData(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpHingeLimitsDataTypeInfo("hkpHingeLimitsData", finishLoadedObjecthkpHingeLimitsData, cleanupLoadedObjecthkpHingeLimitsData, getVtablehkpHingeLimitsData());
+
 /* ---------- reverse engineering */
 
 // const hkpHingeLimitsData::`RTTI Complete Object Locator'; // "??_R4hkpHingeLimitsData@@6B@"

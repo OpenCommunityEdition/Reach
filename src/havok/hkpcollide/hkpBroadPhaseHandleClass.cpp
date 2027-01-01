@@ -12,6 +12,38 @@
 
 /* ---------- public code */
 
+#include <stddef.h>
+
+static hkInternalClassMember const hkpBroadPhaseHandleClass_Members[] =
+{
+    { "id", 0, 0, 8, 0, 0, 1024, offsetof(hkpBroadPhaseHandle, m_id), 0 }
+};
+
+hkClass const hkpBroadPhaseHandleClass(
+    "hkpBroadPhaseHandle", 0, sizeof(hkpBroadPhaseHandle), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpBroadPhaseHandleClass_Members), 1,
+    0, 0, 0, 0);
+
+hkClass const & hkpBroadPhaseHandle::staticClass()
+{
+    return hkpBroadPhaseHandleClass;
+}
+
+void finishLoadedObjecthkpBroadPhaseHandle(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpBroadPhaseHandle(flag);
+}
+
+void cleanupLoadedObjecthkpBroadPhaseHandle(void * object)
+{
+    static_cast<hkpBroadPhaseHandle *>(object)->~hkpBroadPhaseHandle();
+}
+
+hkTypeInfo const hkpBroadPhaseHandleTypeInfo("hkpBroadPhaseHandle", finishLoadedObjecthkpBroadPhaseHandle, cleanupLoadedObjecthkpBroadPhaseHandle, 0);
+
+
 /* ---------- private code */
 
 /* ---------- reverse engineering */

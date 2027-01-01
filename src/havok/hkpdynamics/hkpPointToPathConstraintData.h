@@ -8,6 +8,41 @@
 
 /* ---------- definitions */
 
+#include "havok/hkpdynamics/hkpConstraintData.h"
+#include "havok/hkpdynamics/hkpConstraintAtom.h"
+#include "havok/hkbase/hkClass.h"
+
+class hkpParametricCurve;
+
+class hkpPointToPathConstraintData : public hkpConstraintData
+{
+public:
+    enum OrientationConstraintType
+    {
+        CONSTRAIN_ORIENTATION_INVALID,
+        CONSTRAIN_ORIENTATION_NONE,
+        CONSTRAIN_ORIENTATION_ALLOW_SPIN,
+        CONSTRAIN_ORIENTATION_TO_PATH,
+        CONSTRAIN_ORIENTATION_MAX_ID
+    };
+
+    static hkClass const & staticClass();
+    static hkInternalClassMember const Members[];
+
+    explicit hkpPointToPathConstraintData(hkFinishLoadedObjectFlag flag)
+        : hkpConstraintData(flag), m_atoms(flag)
+    {
+    }
+
+    virtual ~hkpPointToPathConstraintData();
+
+    hkpBridgeAtoms m_atoms;
+    hkpParametricCurve * m_path;
+    float m_maxFrictionForce;
+    hkEnum<OrientationConstraintType, signed char> m_angularConstrainedDOF;
+    hkTransform m_transform_OS_KS[2];
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

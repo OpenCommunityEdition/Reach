@@ -4,9 +4,18 @@
 
 /* ---------- headers */
 
+#include "havok/hkpcollide/hkpStorageMeshShape.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
+
+extern hkClass const hkReferencedObjectClass;
+extern hkClass const hkpMeshShapeClass;
+extern hkClass const hkpStorageMeshShapeSubpartStorageClass;
+extern hkTypeInfo const hkpStorageMeshShapeSubpartStorageTypeInfo;
+extern hkClass const hkpStorageMeshShapeClass;
+extern hkTypeInfo const hkpStorageMeshShapeTypeInfo;
 
 /* ---------- prototypes */
 

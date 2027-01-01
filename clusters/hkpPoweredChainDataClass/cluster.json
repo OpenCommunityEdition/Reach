@@ -1,0 +1,93 @@
+{
+  "cluster": "hkpPoweredChainDataClass",
+  "description": "havok/hkpdynamics/hkpPoweredChainDataClass.cpp (11 functions, 704 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpPoweredChainDataClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpdynamics/hkpConstraintAtom.h",
+    "src/havok/hkpdynamics/hkpConstraintChainDataClass.h",
+    "src/havok/hkpdynamics/hkpConstraintData.h",
+    "src/havok/hkpdynamics/hkpPoweredChainData.h",
+    "src/havok/hkpdynamics/hkpPoweredChainDataClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@ConstraintInfo@hkpPoweredChainData@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@ConstraintInfo@hkpPoweredChainData@@SAABVhkClass@@XZ",
+      "rva": "0x8400dea0",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainDataClass.cpp"
+    },
+    {
+      "name": "?staticClass@hkpPoweredChainData@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpPoweredChainData@@SAABVhkClass@@XZ",
+      "rva": "0x8400deb0",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainDataClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpPoweredChainDataConstraintInfo@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpPoweredChainDataConstraintInfo@@YAXPAX@Z",
+      "rva": "0x8400dec0",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainDataClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpPoweredChainData@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpPoweredChainData@@YAXPAXH@Z",
+      "rva": "0x8400dec8",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainDataClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpPoweredChainData@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpPoweredChainData@@YAXPAX@Z",
+      "rva": "0x8400df38",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainDataClass.cpp"
+    },
+    {
+      "name": "?getVtablehkpPoweredChainData@@YAPBXXZ",
+      "symbol": "?getVtablehkpPoweredChainData@@YAPBXXZ",
+      "rva": "0x8400df78",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainDataClass.cpp"
+    },
+    {
+      "name": "??2hkpPoweredChainData@@SAPAXIPAX@Z",
+      "symbol": "??2hkpPoweredChainData@@SAPAXIPAX@Z",
+      "rva": "0x8400dfd8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainDataClass.cpp"
+    },
+    {
+      "name": "??__EhkpPoweredChainDataConstraintInfoClass@@YAXXZ",
+      "symbol": "??__EhkpPoweredChainDataConstraintInfoClass@@YAXXZ",
+      "rva": "0x85020aa0",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainDataClass.cpp"
+    },
+    {
+      "name": "??__EhkpPoweredChainDataConstraintInfoTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpPoweredChainDataConstraintInfoTypeInfo@@YAXXZ",
+      "rva": "0x85020b20",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainDataClass.cpp"
+    },
+    {
+      "name": "??__EhkpPoweredChainDataClass@@YAXXZ",
+      "symbol": "??__EhkpPoweredChainDataClass@@YAXXZ",
+      "rva": "0x85020b60",
+      "size_bytes": 132,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainDataClass.cpp"
+    },
+    {
+      "name": "??__EhkpPoweredChainDataTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpPoweredChainDataTypeInfo@@YAXXZ",
+      "rva": "0x85020be8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainDataClass.cpp"
+    }
+  ]
+}

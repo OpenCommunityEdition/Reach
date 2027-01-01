@@ -1,5 +1,6 @@
 /* ---------- headers */
 
+#define HK_SOURCE_ROOT "d:\\build\\20090926_024535\\Source\\"
 #include "havok\hkpVehicle\hkpVehicleRayCastBatchingManagerClass.h"
 
 /* ---------- constants */
@@ -11,6 +12,43 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+#include <stddef.h>
+
+hkClass const hkpVehicleRayCastBatchingManagerClass(
+    "hkpVehicleRayCastBatchingManager", &hkpVehicleCastBatchingManagerClass, sizeof(hkpVehicleRayCastBatchingManager), 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0);
+
+hkClass const & hkpVehicleRayCastBatchingManager::staticClass()
+{
+    return hkpVehicleRayCastBatchingManagerClass;
+}
+
+void finishLoadedObjecthkpVehicleRayCastBatchingManager(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpVehicleRayCastBatchingManager(flag);
+}
+
+void cleanupLoadedObjecthkpVehicleRayCastBatchingManager(void * object)
+{
+    static_cast<hkpVehicleRayCastBatchingManager *>(object)->~hkpVehicleRayCastBatchingManager();
+}
+
+void const * getVtablehkpVehicleRayCastBatchingManager()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpVehicleRayCastBatchingManager)];
+    } storage;
+    new (storage.bytes) hkpVehicleRayCastBatchingManager(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpVehicleRayCastBatchingManagerTypeInfo("hkpVehicleRayCastBatchingManager", finishLoadedObjecthkpVehicleRayCastBatchingManager, cleanupLoadedObjecthkpVehicleRayCastBatchingManager, getVtablehkpVehicleRayCastBatchingManager());
 
 /* ---------- private code */
 

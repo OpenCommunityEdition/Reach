@@ -8,6 +8,13 @@
 
 /* ---------- definitions */
 
+#include "havok/hkpconstraintsolver/hkpSimpleContactConstraintInfo.h"
+#include "havok/hkbase/hkClass.h"
+
+extern hkClass const hkpSimpleContactConstraintDataInfoClass;
+extern hkTypeInfo const hkpSimpleContactConstraintDataInfoTypeInfo;
+
+
 /* ---------- prototypes */
 
 /* ---------- globals */

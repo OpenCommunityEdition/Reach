@@ -1,5 +1,6 @@
 /* ---------- headers */
 
+#define HK_SOURCE_ROOT "d:\\build\\20090926_024535\\Source\\"
 #include "havok\hkpVehicle\hkpVehicleDefaultBrakeClass.h"
 
 /* ---------- constants */
@@ -11,6 +12,72 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+#include <stddef.h>
+
+static hkInternalClassMember hkpVehicleDefaultBrakeWheelBrakingPropertiesClass_Members[] =
+{
+    { "maxBreakingTorque", 0, 0, 11, 0, 0, 0, offsetof(hkpVehicleDefaultBrake::WheelBrakingProperties, m_maxBreakingTorque), 0 },
+    { "minPedalInputToBlock", 0, 0, 11, 0, 0, 0, offsetof(hkpVehicleDefaultBrake::WheelBrakingProperties, m_minPedalInputToBlock), 0 },
+    { "isConnectedToHandbrake", 0, 0, 1, 0, 0, 0, offsetof(hkpVehicleDefaultBrake::WheelBrakingProperties, m_isConnectedToHandbrake), 0 },
+};
+
+hkClass const hkpVehicleDefaultBrakeWheelBrakingPropertiesClass(
+    "hkpVehicleDefaultBrakeWheelBrakingProperties", 0, sizeof(hkpVehicleDefaultBrake::WheelBrakingProperties), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpVehicleDefaultBrakeWheelBrakingPropertiesClass_Members), 3, 0, 0, 0, 0);
+
+hkClass const & hkpVehicleDefaultBrake::WheelBrakingProperties::staticClass()
+{
+    return hkpVehicleDefaultBrakeWheelBrakingPropertiesClass;
+}
+
+void cleanupLoadedObjecthkpVehicleDefaultBrakeWheelBrakingProperties(void * object)
+{
+    static_cast<hkpVehicleDefaultBrake::WheelBrakingProperties *>(object)->~WheelBrakingProperties();
+}
+
+hkTypeInfo const hkpVehicleDefaultBrakeWheelBrakingPropertiesTypeInfo("hkpVehicleDefaultBrakeWheelBrakingProperties", 0, cleanupLoadedObjecthkpVehicleDefaultBrakeWheelBrakingProperties, 0);
+
+static hkInternalClassMember hkpVehicleDefaultBrakeClass_Members[] =
+{
+    { "wheelBrakingProperties", &hkpVehicleDefaultBrakeWheelBrakingPropertiesClass, 0, 22, 25, 0, 0, offsetof(hkpVehicleDefaultBrake, m_wheelBrakingProperties), 0 },
+    { "wheelsMinTimeToBlock", 0, 0, 11, 0, 0, 0, offsetof(hkpVehicleDefaultBrake, m_wheelsMinTimeToBlock), 0 },
+};
+
+hkClass const hkpVehicleDefaultBrakeClass(
+    "hkpVehicleDefaultBrake", &hkpVehicleBrakeClass, sizeof(hkpVehicleDefaultBrake), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpVehicleDefaultBrakeClass_Members), 2, 0, 0, 0, 0);
+
+hkClass const & hkpVehicleDefaultBrake::staticClass()
+{
+    return hkpVehicleDefaultBrakeClass;
+}
+
+void finishLoadedObjecthkpVehicleDefaultBrake(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpVehicleDefaultBrake(flag);
+}
+
+void cleanupLoadedObjecthkpVehicleDefaultBrake(void * object)
+{
+    static_cast<hkpVehicleDefaultBrake *>(object)->~hkpVehicleDefaultBrake();
+}
+
+void const * getVtablehkpVehicleDefaultBrake()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpVehicleDefaultBrake)];
+    } storage;
+    new (storage.bytes) hkpVehicleDefaultBrake(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpVehicleDefaultBrakeTypeInfo("hkpVehicleDefaultBrake", finishLoadedObjecthkpVehicleDefaultBrake, cleanupLoadedObjecthkpVehicleDefaultBrake, getVtablehkpVehicleDefaultBrake());
 
 /* ---------- private code */
 

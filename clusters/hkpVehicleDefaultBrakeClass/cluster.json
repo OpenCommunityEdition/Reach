@@ -1,0 +1,205 @@
+{
+  "cluster": "hkpVehicleDefaultBrakeClass",
+  "description": "havok/hkpVehicle/hkpVehicleDefaultBrakeClass.cpp (27 functions, 2036 bytes of .text)",
+  "tus": [
+    "src/havok/hkpVehicle/hkpVehicleDefaultBrakeClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkArrayUtil.h",
+    "src/havok/hkpVehicle/hkpVehicleBrakeClass.h",
+    "src/havok/hkpVehicle/hkpVehicleDefaultBrake.h",
+    "src/havok/hkpVehicle/hkpVehicleDefaultBrakeClass.h",
+    "src/havok/hkpVehicle/hkpVehicleDriverInputClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@WheelBrakingProperties@hkpVehicleDefaultBrake@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@WheelBrakingProperties@hkpVehicleDefaultBrake@@SAABVhkClass@@XZ",
+      "rva": "0x8482e650",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultBrakeClass.cpp"
+    },
+    {
+      "name": "?staticClass@hkpVehicleDefaultBrake@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpVehicleDefaultBrake@@SAABVhkClass@@XZ",
+      "rva": "0x8482e660",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultBrakeClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpVehicleDefaultBrakeWheelBrakingProperties@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpVehicleDefaultBrakeWheelBrakingProperties@@YAXPAX@Z",
+      "rva": "0x8482e670",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultBrakeClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpVehicleDefaultBrake@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpVehicleDefaultBrake@@YAXPAXH@Z",
+      "rva": "0x8482e678",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultBrakeClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpVehicleDefaultBrake@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpVehicleDefaultBrake@@YAXPAX@Z",
+      "rva": "0x8482e6e8",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultBrakeClass.cpp"
+    },
+    {
+      "name": "?getVtablehkpVehicleDefaultBrake@@YAPBXXZ",
+      "symbol": "?getVtablehkpVehicleDefaultBrake@@YAPBXXZ",
+      "rva": "0x8482e728",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultBrakeClass.cpp"
+    },
+    {
+      "name": "??0hkpVehicleDefaultBrake@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkpVehicleDefaultBrake@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x8482e788",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultBrakeClass.cpp"
+    },
+    {
+      "name": "merged_8482E7E0",
+      "symbol": "merged_8482E7E0",
+      "rva": "0x8482e7e0",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultBrakeClass.cpp"
+    },
+    {
+      "name": "??1hkpVehicleDefaultBrake@@UAA@XZ",
+      "symbol": "??1hkpVehicleDefaultBrake@@UAA@XZ",
+      "rva": "0x8482e828",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultBrakeClass.cpp"
+    },
+    {
+      "name": "??0?$hkArray@UWheelBrakingProperties@hkpVehicleDefaultBrake@@UhkContainerHeapAllocator@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0?$hkArray@UWheelBrakingProperties@hkpVehicleDefaultBrake@@UhkContainerHeapAllocator@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x8482e860",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultBrakeClass.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@UWheelBrakingProperties@hkpVehicleDefaultBrake@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0?$hkArrayBase@UWheelBrakingProperties@hkpVehicleDefaultBrake@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x8482e898",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultBrakeClass.cpp"
+    },
+    {
+      "name": "??1?$hkArray@UWheelBrakingProperties@hkpVehicleDefaultBrake@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@UWheelBrakingProperties@hkpVehicleDefaultBrake@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x8482e8a8",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultBrakeClass.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@UWheelBrakingProperties@hkpVehicleDefaultBrake@@@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@UWheelBrakingProperties@hkpVehicleDefaultBrake@@@@QAA@XZ",
+      "rva": "0x8482e8d8",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultBrakeClass.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@UWheelBrakingProperties@hkpVehicleDefaultBrake@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@UWheelBrakingProperties@hkpVehicleDefaultBrake@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x8482ea48",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultBrakeClass.cpp"
+    },
+    {
+      "name": "?_clearAndDeallocate@?$hkArrayBase@UWheelBrakingProperties@hkpVehicleDefaultBrake@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@UWheelBrakingProperties@hkpVehicleDefaultBrake@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x8482ea98",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultBrakeClass.cpp"
+    },
+    {
+      "name": "?getCapacity@?$hkArrayBase@UWheelBrakingProperties@hkpVehicleDefaultBrake@@@@QBAHXZ",
+      "symbol": "?getCapacity@?$hkArrayBase@UWheelBrakingProperties@hkpVehicleDefaultBrake@@@@QBAHXZ",
+      "rva": "0x8482eb20",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultBrakeClass.cpp"
+    },
+    {
+      "name": "?clear@?$hkArrayBase@UWheelBrakingProperties@hkpVehicleDefaultBrake@@@@QAAXXZ",
+      "symbol": "?clear@?$hkArrayBase@UWheelBrakingProperties@hkpVehicleDefaultBrake@@@@QAAXXZ",
+      "rva": "0x8482eb38",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultBrakeClass.cpp"
+    },
+    {
+      "name": "??$destruct@UWheelBrakingProperties@hkpVehicleDefaultBrake@@@hkArrayUtil@@SAXPAUWheelBrakingProperties@hkpVehicleDefaultBrake@@HU?$hkTraitBool@$0A@@@@Z",
+      "symbol": "??$destruct@UWheelBrakingProperties@hkpVehicleDefaultBrake@@@hkArrayUtil@@SAXPAUWheelBrakingProperties@hkpVehicleDefaultBrake@@HU?$hkTraitBool@$0A@@@@Z",
+      "rva": "0x8482eb90",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultBrakeClass.cpp"
+    },
+    {
+      "name": "??3hkpVehicleBrake@@SAXPAX@Z",
+      "symbol": "??3hkpVehicleBrake@@SAXPAX@Z",
+      "rva": "0x8482ebd0",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultBrakeClass.cpp"
+    },
+    {
+      "name": "??2hkpVehicleBrake@@SAPAXIPAX@Z",
+      "symbol": "??2hkpVehicleBrake@@SAPAXIPAX@Z",
+      "rva": "0x8482ec28",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultBrakeClass.cpp"
+    },
+    {
+      "name": "??0hkpVehicleBrake@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkpVehicleBrake@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x8482ec38",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultBrakeClass.cpp"
+    },
+    {
+      "name": "merged_8482EC80",
+      "symbol": "merged_8482EC80",
+      "rva": "0x8482ec80",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultBrakeClass.cpp"
+    },
+    {
+      "name": "??1hkpVehicleBrake@@UAA@XZ",
+      "symbol": "??1hkpVehicleBrake@@UAA@XZ",
+      "rva": "0x8482ecc8",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultBrakeClass.cpp"
+    },
+    {
+      "name": "??__EhkpVehicleDefaultBrakeWheelBrakingPropertiesClass@@YAXXZ",
+      "symbol": "??__EhkpVehicleDefaultBrakeWheelBrakingPropertiesClass@@YAXXZ",
+      "rva": "0x850285e8",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultBrakeClass.cpp"
+    },
+    {
+      "name": "??__EhkpVehicleDefaultBrakeWheelBrakingPropertiesTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpVehicleDefaultBrakeWheelBrakingPropertiesTypeInfo@@YAXXZ",
+      "rva": "0x85028668",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultBrakeClass.cpp"
+    },
+    {
+      "name": "??__EhkpVehicleDefaultBrakeClass@@YAXXZ",
+      "symbol": "??__EhkpVehicleDefaultBrakeClass@@YAXXZ",
+      "rva": "0x850286a8",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultBrakeClass.cpp"
+    },
+    {
+      "name": "??__EhkpVehicleDefaultBrakeTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpVehicleDefaultBrakeTypeInfo@@YAXXZ",
+      "rva": "0x85028728",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultBrakeClass.cpp"
+    }
+  ]
+}

@@ -14,6 +14,79 @@
 
 /* ---------- private code */
 
+#include <stddef.h>
+
+static hkInternalClassMember const hkpStiffSpringConstraintDataAtomsClass_Members[] =
+{
+    { "pivots", &hkpSetLocalTranslationsConstraintAtomClass, 0, 25, 0, 0, 0, offsetof(hkpStiffSpringConstraintData::Atoms, m_pivots), 0 },
+    { "spring", &hkpStiffSpringConstraintAtomClass, 0, 25, 0, 0, 0, offsetof(hkpStiffSpringConstraintData::Atoms, m_spring), 0 }
+};
+
+hkClass const hkpStiffSpringConstraintDataAtomsClass(
+    "hkpStiffSpringConstraintDataAtoms", 0, sizeof(hkpStiffSpringConstraintData::Atoms), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpStiffSpringConstraintDataAtomsClass_Members), 2,
+    0, 0, 0, 0);
+
+hkClass const & hkpStiffSpringConstraintData::Atoms::staticClass()
+{
+    return hkpStiffSpringConstraintDataAtomsClass;
+}
+
+void finishLoadedObjecthkpStiffSpringConstraintDataAtoms(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpStiffSpringConstraintData::Atoms(flag);
+}
+
+void cleanupLoadedObjecthkpStiffSpringConstraintDataAtoms(void * object)
+{
+    static_cast<hkpStiffSpringConstraintData::Atoms *>(object)->~Atoms();
+}
+
+hkTypeInfo const hkpStiffSpringConstraintDataAtomsTypeInfo("hkpStiffSpringConstraintDataAtoms", finishLoadedObjecthkpStiffSpringConstraintDataAtoms, cleanupLoadedObjecthkpStiffSpringConstraintDataAtoms, 0);
+
+static hkInternalClassMember const hkpStiffSpringConstraintDataClass_Members[] =
+{
+    { "atoms", &hkpStiffSpringConstraintDataAtomsClass, 0, 25, 0, 0, 256, offsetof(hkpStiffSpringConstraintData, m_atoms), 0 }
+};
+
+hkClass const hkpStiffSpringConstraintDataClass(
+    "hkpStiffSpringConstraintData", &hkpConstraintDataClass, sizeof(hkpStiffSpringConstraintData), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpStiffSpringConstraintDataClass_Members), 1,
+    0, 0, 0, 0);
+
+hkClass const & hkpStiffSpringConstraintData::staticClass()
+{
+    return hkpStiffSpringConstraintDataClass;
+}
+
+void finishLoadedObjecthkpStiffSpringConstraintData(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpStiffSpringConstraintData(flag);
+}
+
+void cleanupLoadedObjecthkpStiffSpringConstraintData(void * object)
+{
+    static_cast<hkpStiffSpringConstraintData *>(object)->~hkpStiffSpringConstraintData();
+}
+
+void const * getVtablehkpStiffSpringConstraintData()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpStiffSpringConstraintData)];
+    } storage;
+    new (storage.bytes) hkpStiffSpringConstraintData(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpStiffSpringConstraintDataTypeInfo("hkpStiffSpringConstraintData", finishLoadedObjecthkpStiffSpringConstraintData, cleanupLoadedObjecthkpStiffSpringConstraintData, getVtablehkpStiffSpringConstraintData());
+
 /* ---------- reverse engineering */
 
 // const hkpStiffSpringConstraintData::`RTTI Complete Object Locator'; // "??_R4hkpStiffSpringConstraintData@@6B@"

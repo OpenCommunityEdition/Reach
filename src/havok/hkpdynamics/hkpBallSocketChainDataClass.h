@@ -8,6 +8,15 @@
 
 /* ---------- definitions */
 
+#include "havok/hkpdynamics/hkpBallSocketChainData.h"
+#include "havok/hkbase/hkClass.h"
+
+extern hkClass const hkpBridgeAtomsClass;
+extern hkClass const hkpBallSocketChainDataConstraintInfoClass;
+extern hkTypeInfo const hkpBallSocketChainDataConstraintInfoTypeInfo;
+extern hkClass const hkpBallSocketChainDataClass;
+extern hkTypeInfo const hkpBallSocketChainDataTypeInfo;
+
 /* ---------- prototypes */
 
 /* ---------- globals */

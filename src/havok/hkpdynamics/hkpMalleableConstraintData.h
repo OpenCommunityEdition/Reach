@@ -8,6 +8,24 @@
 
 /* ---------- definitions */
 
+#include "havok/hkpdynamics/hkpConstraintData.h"
+#include "havok/hkpdynamics/hkpConstraintAtom.h"
+
+class hkpMalleableConstraintData : public hkpConstraintData
+{
+public:
+    static hkClass const & staticClass();
+    static struct hkInternalClassMember const Members[];
+
+    explicit hkpMalleableConstraintData(hkFinishLoadedObjectFlag flag);
+    virtual ~hkpMalleableConstraintData();
+
+    hkpConstraintData * m_constraintData;
+    hkpBridgeAtoms m_atoms;
+    float m_strength;
+};
+
+
 /* ---------- prototypes */
 
 /* ---------- globals */

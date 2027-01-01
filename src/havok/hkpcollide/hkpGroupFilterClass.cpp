@@ -2,6 +2,8 @@
 
 #include "havok\hkpcollide\hkpGroupFilterClass.h"
 
+#include <stddef.h>
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -11,6 +13,49 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+static hkInternalClassMember const hkpGroupFilterClass_Members[] =
+{
+    { "nextFreeSystemGroup", 0, 0, 7, 0, 0, 0, offsetof(hkpGroupFilter, m_nextFreeSystemGroup), 0 },
+    { "collisionLookupTable", 0, 0, 8, 0, 32, 0, offsetof(hkpGroupFilter, m_collisionLookupTable), 0 },
+    { "pad256", 0, 0, 12, 0, 4, 0, offsetof(hkpGroupFilter, m_pad256), 0 }
+};
+
+hkClass const hkpGroupFilterClass(
+    "hkpGroupFilter", &hkpCollisionFilterClass, sizeof(hkpGroupFilter), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpGroupFilterClass_Members), 3, 0, 0, 0, 0);
+
+hkClass const & hkpGroupFilter::staticClass()
+{
+    return hkpGroupFilterClass;
+}
+
+void finishLoadedObjecthkpGroupFilter(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpGroupFilter(flag);
+}
+
+void cleanupLoadedObjecthkpGroupFilter(void * object)
+{
+    static_cast<hkpGroupFilter *>(object)->~hkpGroupFilter();
+}
+
+void const * getVtablehkpGroupFilter()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpGroupFilter)];
+    } storage;
+    new (storage.bytes) hkpGroupFilter(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpGroupFilterTypeInfo("hkpGroupFilter", finishLoadedObjecthkpGroupFilter,
+    cleanupLoadedObjecthkpGroupFilter, getVtablehkpGroupFilter());
 
 /* ---------- private code */
 

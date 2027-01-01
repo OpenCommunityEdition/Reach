@@ -14,6 +14,8 @@ class hkpKeyframedRigidMotion : public hkpMotion
 {
 public:
     hkpKeyframedRigidMotion(hkVector4 const & position, hkQuaternion const & rotation);
+    explicit hkpKeyframedRigidMotion(hkFinishLoadedObjectFlag flag) : hkpMotion(flag) {}
+    static hkClass const & staticClass();
     virtual ~hkpKeyframedRigidMotion();
     virtual void setMass(float mass);
     virtual void setMassInv(float massInv);
@@ -32,6 +34,13 @@ public:
     virtual void setStepPosition(float position, float deltaTime);
     virtual void setStoredMotion(hkpMaxSizeMotion * motion);
     virtual void getProjectedPointVelocity(hkVector4 const & point, hkVector4 const & normal, float & velocity, float & invVirtualMass) const;
+};
+
+class hkpMaxSizeMotion : public hkpKeyframedRigidMotion
+{
+public:
+    explicit hkpMaxSizeMotion(hkFinishLoadedObjectFlag flag) : hkpKeyframedRigidMotion(flag) {}
+    static hkClass const & staticClass();
 };
 
 /* ---------- prototypes */

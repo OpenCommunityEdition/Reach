@@ -1,0 +1,55 @@
+{
+  "cluster": "hkpBroadPhaseHandleClass",
+  "description": "havok/hkpcollide/hkpBroadPhaseHandleClass.cpp (6 functions, 448 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpBroadPhaseHandleClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpcollide/hkpBroadPhaseHandle.h",
+    "src/havok/hkpcollide/hkpBroadPhaseHandleClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkpBroadPhaseHandle@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpBroadPhaseHandle@@SAABVhkClass@@XZ",
+      "rva": "0x83f74de8",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpcollide/hkpBroadPhaseHandleClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpBroadPhaseHandle@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpBroadPhaseHandle@@YAXPAXH@Z",
+      "rva": "0x83f74df8",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpcollide/hkpBroadPhaseHandleClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpBroadPhaseHandle@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpBroadPhaseHandle@@YAXPAX@Z",
+      "rva": "0x83f74e68",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkpcollide/hkpBroadPhaseHandleClass.cpp"
+    },
+    {
+      "name": "??2hkpBroadPhaseHandle@@SAPAXIPAX@Z",
+      "symbol": "??2hkpBroadPhaseHandle@@SAPAXIPAX@Z",
+      "rva": "0x83f74e70",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpcollide/hkpBroadPhaseHandleClass.cpp"
+    },
+    {
+      "name": "??__EhkpBroadPhaseHandleClass@@YAXXZ",
+      "symbol": "??__EhkpBroadPhaseHandleClass@@YAXXZ",
+      "rva": "0x8501b0e8",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkpcollide/hkpBroadPhaseHandleClass.cpp"
+    },
+    {
+      "name": "??__EhkpBroadPhaseHandleTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpBroadPhaseHandleTypeInfo@@YAXXZ",
+      "rva": "0x8501b168",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpcollide/hkpBroadPhaseHandleClass.cpp"
+    }
+  ]
+}

@@ -49,6 +49,130 @@ struct hkpLinConstraintAtom : public hkpConstraintAtom
     unsigned char m_axisIndex;
 };
 
+class hkpConstraintData;
+class hkpConstraintMotor;
+class hkpConstraintQueryIn;
+class hkpConstraintQueryOut;
+
+struct hkpBridgeConstraintAtom : public hkpConstraintAtom
+{
+    typedef void (*BuildJacobianFunc)(hkpConstraintData *, hkpConstraintQueryIn const &, hkpConstraintQueryOut &);
+
+    BuildJacobianFunc m_buildJacobianFunc;
+    hkpConstraintData * m_constraintData;
+};
+
+struct hkpBridgeAtoms
+{
+    explicit hkpBridgeAtoms(hkFinishLoadedObjectFlag flag);
+
+    hkpBridgeConstraintAtom m_bridgeAtom;
+};
+
+struct hkpLinMotorConstraintAtom : public hkpConstraintAtom
+{
+    explicit hkpLinMotorConstraintAtom(hkFinishLoadedObjectFlag flag);
+
+    bool m_isEnabled;
+    unsigned char m_motorAxis;
+    short m_initializedOffset;
+    short m_previousTargetPositionOffset;
+    float m_targetPosition;
+    hkpConstraintMotor * m_motor;
+};
+
+struct hkpLinFrictionConstraintAtom : public hkpConstraintAtom
+{
+    explicit hkpLinFrictionConstraintAtom(hkFinishLoadedObjectFlag flag);
+
+    unsigned char m_isEnabled;
+    unsigned char m_frictionAxis;
+    float m_maxFrictionForce;
+};
+
+struct hkpAngConstraintAtom : public hkpConstraintAtom
+{
+    explicit hkpAngConstraintAtom(hkFinishLoadedObjectFlag flag);
+
+    unsigned char m_firstConstrainedAxis;
+    unsigned char m_numConstrainedAxes;
+};
+
+struct hkpLinLimitConstraintAtom : public hkpConstraintAtom
+{
+    explicit hkpLinLimitConstraintAtom(hkFinishLoadedObjectFlag flag);
+
+    unsigned char m_axisIndex;
+    float m_min;
+    float m_max;
+};
+
+struct hkpAngMotorConstraintAtom : public hkpConstraintAtom
+{
+    explicit hkpAngMotorConstraintAtom(hkFinishLoadedObjectFlag flag);
+
+    bool m_isEnabled;
+    unsigned char m_motorAxis;
+    short m_initializedOffset;
+    short m_previousTargetAngleOffset;
+    short m_correspondingAngLimitSolverResultOffset;
+    float m_targetAngle;
+    hkpConstraintMotor * m_motor;
+};
+
+struct hkpAngFrictionConstraintAtom : public hkpConstraintAtom
+{
+    explicit hkpAngFrictionConstraintAtom(hkFinishLoadedObjectFlag flag);
+
+    unsigned char m_isEnabled;
+    unsigned char m_firstFrictionAxis;
+    unsigned char m_numFrictionAxes;
+    float m_maxFrictionTorque;
+};
+
+struct hkpAngLimitConstraintAtom : public hkpConstraintAtom
+{
+    explicit hkpAngLimitConstraintAtom(hkFinishLoadedObjectFlag flag);
+
+    unsigned char m_isEnabled;
+    unsigned char m_limitAxis;
+    float m_minAngle;
+    float m_maxAngle;
+    float m_angularLimitsTauFactor;
+};
+
+struct hkp2dAngConstraintAtom : public hkpConstraintAtom
+{
+    explicit hkp2dAngConstraintAtom(hkFinishLoadedObjectFlag flag);
+
+    unsigned char m_freeRotationAxis;
+};
+
+struct hkpSetLocalRotationsConstraintAtom : public hkpConstraintAtom
+{
+    explicit hkpSetLocalRotationsConstraintAtom(hkFinishLoadedObjectFlag flag);
+
+    hkVector4 m_rotationA[3];
+    hkVector4 m_rotationB[3];
+};
+
+struct hkpPulleyConstraintAtom : public hkpConstraintAtom
+{
+    explicit hkpPulleyConstraintAtom(hkFinishLoadedObjectFlag flag);
+
+    hkVector4 m_fixedPivotAinWorld;
+    hkVector4 m_fixedPivotBinWorld;
+    float m_ropeLength;
+    float m_leverageOnBodyB;
+};
+
+struct hkpStiffSpringConstraintAtom : public hkpConstraintAtom
+{
+    explicit hkpStiffSpringConstraintAtom(hkFinishLoadedObjectFlag flag);
+
+    float m_length;
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

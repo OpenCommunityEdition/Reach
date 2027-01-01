@@ -1,0 +1,56 @@
+{
+  "cluster": "hkpBoxMotionClass",
+  "description": "havok/hkpdynamics/hkpBoxMotionClass.cpp (6 functions, 472 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpBoxMotionClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpdynamics/hkpBoxMotion.h",
+    "src/havok/hkpdynamics/hkpBoxMotionClass.h",
+    "src/havok/hkpdynamics/hkpMotion.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkpBoxMotion@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpBoxMotion@@SAABVhkClass@@XZ",
+      "rva": "0x84012f98",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpBoxMotionClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpBoxMotion@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpBoxMotion@@YAXPAXH@Z",
+      "rva": "0x84012fa8",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpdynamics/hkpBoxMotionClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpBoxMotion@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpBoxMotion@@YAXPAX@Z",
+      "rva": "0x84013018",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpdynamics/hkpBoxMotionClass.cpp"
+    },
+    {
+      "name": "?getVtablehkpBoxMotion@@YAPBXXZ",
+      "symbol": "?getVtablehkpBoxMotion@@YAPBXXZ",
+      "rva": "0x84013058",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpdynamics/hkpBoxMotionClass.cpp"
+    },
+    {
+      "name": "??__EhkpBoxMotionClass@@YAXXZ",
+      "symbol": "??__EhkpBoxMotionClass@@YAXXZ",
+      "rva": "0x85025930",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkpdynamics/hkpBoxMotionClass.cpp"
+    },
+    {
+      "name": "??__EhkpBoxMotionTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpBoxMotionTypeInfo@@YAXXZ",
+      "rva": "0x850259b0",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpBoxMotionClass.cpp"
+    }
+  ]
+}

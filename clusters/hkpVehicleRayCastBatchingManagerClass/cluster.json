@@ -1,0 +1,156 @@
+{
+  "cluster": "hkpVehicleRayCastBatchingManagerClass",
+  "description": "havok/hkpVehicle/hkpVehicleRayCastBatchingManagerClass.cpp (20 functions, 1336 bytes of .text)",
+  "tus": [
+    "src/havok/hkpVehicle/hkpVehicleRayCastBatchingManagerClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkArrayUtil.h",
+    "src/havok/hkpVehicle/hkpVehicleCastBatchingManager.h",
+    "src/havok/hkpVehicle/hkpVehicleManager.h",
+    "src/havok/hkpVehicle/hkpVehicleRayCastBatchingManager.h",
+    "src/havok/hkpVehicle/hkpVehicleRayCastBatchingManagerClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkpVehicleRayCastBatchingManager@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpVehicleRayCastBatchingManager@@SAABVhkClass@@XZ",
+      "rva": "0x848301f0",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleRayCastBatchingManagerClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpVehicleRayCastBatchingManager@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpVehicleRayCastBatchingManager@@YAXPAXH@Z",
+      "rva": "0x84830200",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleRayCastBatchingManagerClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpVehicleRayCastBatchingManager@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpVehicleRayCastBatchingManager@@YAXPAX@Z",
+      "rva": "0x84830270",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleRayCastBatchingManagerClass.cpp"
+    },
+    {
+      "name": "?getVtablehkpVehicleRayCastBatchingManager@@YAPBXXZ",
+      "symbol": "?getVtablehkpVehicleRayCastBatchingManager@@YAPBXXZ",
+      "rva": "0x848302b0",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleRayCastBatchingManagerClass.cpp"
+    },
+    {
+      "name": "??2hkpVehicleRayCastBatchingManager@@SAPAXIPAX@Z",
+      "symbol": "??2hkpVehicleRayCastBatchingManager@@SAPAXIPAX@Z",
+      "rva": "0x84830310",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleRayCastBatchingManagerClass.cpp"
+    },
+    {
+      "name": "??0hkpVehicleRayCastBatchingManager@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkpVehicleRayCastBatchingManager@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x84830320",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleRayCastBatchingManagerClass.cpp"
+    },
+    {
+      "name": "??0hkpVehicleCastBatchingManager@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkpVehicleCastBatchingManager@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x84830368",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleRayCastBatchingManagerClass.cpp"
+    },
+    {
+      "name": "??0hkpVehicleManager@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkpVehicleManager@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x848303b0",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleRayCastBatchingManagerClass.cpp"
+    },
+    {
+      "name": "merged_84830408",
+      "symbol": "merged_84830408",
+      "rva": "0x84830408",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleRayCastBatchingManagerClass.cpp"
+    },
+    {
+      "name": "??3hkpVehicleManager@@SAXPAX@Z",
+      "symbol": "??3hkpVehicleManager@@SAXPAX@Z",
+      "rva": "0x84830450",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleRayCastBatchingManagerClass.cpp"
+    },
+    {
+      "name": "merged_848304A8",
+      "symbol": "merged_848304A8",
+      "rva": "0x848304a8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleRayCastBatchingManagerClass.cpp"
+    },
+    {
+      "name": "??3hkpVehicleCastBatchingManager@@SAXPAX@Z",
+      "symbol": "??3hkpVehicleCastBatchingManager@@SAXPAX@Z",
+      "rva": "0x848304f0",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleRayCastBatchingManagerClass.cpp"
+    },
+    {
+      "name": "??1hkpVehicleCastBatchingManager@@UAA@XZ",
+      "symbol": "??1hkpVehicleCastBatchingManager@@UAA@XZ",
+      "rva": "0x84830548",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleRayCastBatchingManagerClass.cpp"
+    },
+    {
+      "name": "merged_84830570",
+      "symbol": "merged_84830570",
+      "rva": "0x84830570",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleRayCastBatchingManagerClass.cpp"
+    },
+    {
+      "name": "??3hkpVehicleRayCastBatchingManager@@SAXPAX@Z",
+      "symbol": "??3hkpVehicleRayCastBatchingManager@@SAXPAX@Z",
+      "rva": "0x848305b8",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleRayCastBatchingManagerClass.cpp"
+    },
+    {
+      "name": "??1hkpVehicleRayCastBatchingManager@@UAA@XZ",
+      "symbol": "??1hkpVehicleRayCastBatchingManager@@UAA@XZ",
+      "rva": "0x84830610",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleRayCastBatchingManagerClass.cpp"
+    },
+    {
+      "name": "??0?$hkArray@PAVhkpVehicleInstance@@UhkContainerHeapAllocator@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0?$hkArray@PAVhkpVehicleInstance@@UhkContainerHeapAllocator@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x84830638",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleRayCastBatchingManagerClass.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@PAVhkpVehicleInstance@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0?$hkArrayBase@PAVhkpVehicleInstance@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x84830670",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleRayCastBatchingManagerClass.cpp"
+    },
+    {
+      "name": "??__EhkpVehicleRayCastBatchingManagerClass@@YAXXZ",
+      "symbol": "??__EhkpVehicleRayCastBatchingManagerClass@@YAXXZ",
+      "rva": "0x85028c20",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleRayCastBatchingManagerClass.cpp"
+    },
+    {
+      "name": "??__EhkpVehicleRayCastBatchingManagerTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpVehicleRayCastBatchingManagerTypeInfo@@YAXXZ",
+      "rva": "0x85028ca0",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleRayCastBatchingManagerClass.cpp"
+    }
+  ]
+}

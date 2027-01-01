@@ -8,6 +8,47 @@
 
 /* ---------- definitions */
 
+#include "havok/hkpdynamics/hkpConstraintChainDataClass.h"
+#include "havok/hkpdynamics/hkpConstraintAtom.h"
+#include "havok/hkbase/hkArrayUtil.h"
+#include "havok/hkbase/hkQuaternion.h"
+
+class hkpPoweredChainData : public hkpConstraintChainData
+{
+public:
+    struct ConstraintInfo
+    {
+        static hkClass const & staticClass();
+
+        hkVector4 m_pivotInA;
+        hkVector4 m_pivotInB;
+        hkQuaternion m_aTc;
+        hkQuaternion m_bTc;
+        hkpConstraintMotor * m_motors[3];
+        bool m_switchBodies;
+    };
+
+    static hkClass const & staticClass();
+
+    static void * operator new(unsigned int size, void * storage)
+    {
+        return storage;
+    }
+
+    explicit hkpPoweredChainData(hkFinishLoadedObjectFlag flag);
+    virtual ~hkpPoweredChainData();
+
+    hkpBridgeAtoms m_atoms;
+    hkArray<ConstraintInfo> m_infos;
+    float m_tau;
+    float m_damping;
+    float m_cfmLinAdd;
+    float m_cfmLinMul;
+    float m_cfmAngAdd;
+    float m_cfmAngMul;
+    float m_maxErrorDistance;
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

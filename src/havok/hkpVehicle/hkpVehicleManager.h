@@ -4,6 +4,39 @@
 
 /* ---------- headers */
 
+#include "havok/hkbase/hkClass.h"
+#include "havok/hkbase/hkFinishLoadedObjectFlag.h"
+#include "havok/hkbase/hkReferencedObject.h"
+#include "havok/hkbase/hkMemoryRouter.h"
+#include "havok/hkbase/hkArrayInline.h"
+
+class hkpVehicleInstance;
+class hkpWorld;
+class hkStepInfo;
+
+class hkpVehicleManager : public hkReferencedObject
+{
+public:
+    static hkClass const & staticClass();
+    static void operator delete(void * p)
+    {
+        hkpVehicleManager * object = static_cast<hkpVehicleManager *>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, object->m_memSizeAndFlags);
+    }
+
+    explicit hkpVehicleManager(hkFinishLoadedObjectFlag flag)
+        : hkReferencedObject(flag), m_registeredVehicles(flag)
+    {
+    }
+
+    virtual ~hkpVehicleManager();
+    virtual void addVehicle(hkpVehicleInstance * vehicle);
+    virtual void removeVehicle(hkpVehicleInstance * vehicle);
+    virtual void stepVehicles(hkStepInfo const & stepInfo);
+
+    hkArray<hkpVehicleInstance *> m_registeredVehicles;
+};
+
 /* ---------- constants */
 
 /* ---------- definitions */

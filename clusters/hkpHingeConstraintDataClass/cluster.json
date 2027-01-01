@@ -1,0 +1,126 @@
+{
+  "cluster": "hkpHingeConstraintDataClass",
+  "description": "havok/hkpdynamics/hkpHingeConstraintDataClass.cpp (16 functions, 1208 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpHingeConstraintDataClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpdynamics/hkpConstraintAtom.h",
+    "src/havok/hkpdynamics/hkpHingeConstraintData.h",
+    "src/havok/hkpdynamics/hkpHingeConstraintDataClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@Atoms@hkpHingeConstraintData@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@Atoms@hkpHingeConstraintData@@SAABVhkClass@@XZ",
+      "rva": "0x8400eb00",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpHingeConstraintDataClass.cpp"
+    },
+    {
+      "name": "?staticClass@hkpHingeConstraintData@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpHingeConstraintData@@SAABVhkClass@@XZ",
+      "rva": "0x8400eb10",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpHingeConstraintDataClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpHingeConstraintDataAtoms@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpHingeConstraintDataAtoms@@YAXPAXH@Z",
+      "rva": "0x8400eb20",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpdynamics/hkpHingeConstraintDataClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpHingeConstraintDataAtoms@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpHingeConstraintDataAtoms@@YAXPAX@Z",
+      "rva": "0x8400eb90",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkpdynamics/hkpHingeConstraintDataClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpHingeConstraintData@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpHingeConstraintData@@YAXPAXH@Z",
+      "rva": "0x8400eb98",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpdynamics/hkpHingeConstraintDataClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpHingeConstraintData@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpHingeConstraintData@@YAXPAX@Z",
+      "rva": "0x8400ec08",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpdynamics/hkpHingeConstraintDataClass.cpp"
+    },
+    {
+      "name": "?getVtablehkpHingeConstraintData@@YAPBXXZ",
+      "symbol": "?getVtablehkpHingeConstraintData@@YAPBXXZ",
+      "rva": "0x8400ec48",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpdynamics/hkpHingeConstraintDataClass.cpp"
+    },
+    {
+      "name": "??2Atoms@hkpHingeConstraintData@@SAPAXIPAX@Z",
+      "symbol": "??2Atoms@hkpHingeConstraintData@@SAPAXIPAX@Z",
+      "rva": "0x8400eca8",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpdynamics/hkpHingeConstraintDataClass.cpp"
+    },
+    {
+      "name": "??0Atoms@hkpHingeConstraintData@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0Atoms@hkpHingeConstraintData@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x8400ed28",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkpdynamics/hkpHingeConstraintDataClass.cpp"
+    },
+    {
+      "name": "??0hkpHingeConstraintData@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkpHingeConstraintData@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x8400ed80",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkpdynamics/hkpHingeConstraintDataClass.cpp"
+    },
+    {
+      "name": "merged_8400EDD8",
+      "symbol": "merged_8400EDD8",
+      "rva": "0x8400edd8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpHingeConstraintDataClass.cpp"
+    },
+    {
+      "name": "??1hkpHingeConstraintData@@UAA@XZ",
+      "symbol": "??1hkpHingeConstraintData@@UAA@XZ",
+      "rva": "0x8400ee20",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpdynamics/hkpHingeConstraintDataClass.cpp"
+    },
+    {
+      "name": "??__EhkpHingeConstraintDataAtomsClass@@YAXXZ",
+      "symbol": "??__EhkpHingeConstraintDataAtomsClass@@YAXXZ",
+      "rva": "0x85021348",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpdynamics/hkpHingeConstraintDataClass.cpp"
+    },
+    {
+      "name": "??__EhkpHingeConstraintDataAtomsTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpHingeConstraintDataAtomsTypeInfo@@YAXXZ",
+      "rva": "0x850213c8",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpdynamics/hkpHingeConstraintDataClass.cpp"
+    },
+    {
+      "name": "??__EhkpHingeConstraintDataClass@@YAXXZ",
+      "symbol": "??__EhkpHingeConstraintDataClass@@YAXXZ",
+      "rva": "0x85021410",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpdynamics/hkpHingeConstraintDataClass.cpp"
+    },
+    {
+      "name": "??__EhkpHingeConstraintDataTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpHingeConstraintDataTypeInfo@@YAXXZ",
+      "rva": "0x85021490",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpHingeConstraintDataClass.cpp"
+    }
+  ]
+}

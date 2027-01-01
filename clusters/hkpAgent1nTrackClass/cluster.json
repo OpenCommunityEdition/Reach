@@ -1,0 +1,62 @@
+{
+  "cluster": "hkpAgent1nTrackClass",
+  "description": "havok/hkpcollide/hkpAgent1nTrackClass.cpp (7 functions, 464 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpAgent1nTrackClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpcollide/hkpAgent1nTrack.h",
+    "src/havok/hkpcollide/hkpAgent1nTrackClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkpAgent1nSector@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpAgent1nSector@@SAABVhkClass@@XZ",
+      "rva": "0x83f74ef0",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpcollide/hkpAgent1nTrackClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpAgent1nSector@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpAgent1nSector@@YAXPAXH@Z",
+      "rva": "0x83f74f00",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpcollide/hkpAgent1nTrackClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpAgent1nSector@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpAgent1nSector@@YAXPAX@Z",
+      "rva": "0x83f74f70",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkpcollide/hkpAgent1nTrackClass.cpp"
+    },
+    {
+      "name": "??2hkpAgent1nSector@@SAPAXIPAX@Z",
+      "symbol": "??2hkpAgent1nSector@@SAPAXIPAX@Z",
+      "rva": "0x83f74f78",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpcollide/hkpAgent1nTrackClass.cpp"
+    },
+    {
+      "name": "??0hkpAgent1nSector@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkpAgent1nSector@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x83f74ff8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpcollide/hkpAgent1nTrackClass.cpp"
+    },
+    {
+      "name": "??__EhkpAgent1nSectorClass@@YAXXZ",
+      "symbol": "??__EhkpAgent1nSectorClass@@YAXXZ",
+      "rva": "0x8501b1b0",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkpcollide/hkpAgent1nTrackClass.cpp"
+    },
+    {
+      "name": "??__EhkpAgent1nSectorTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpAgent1nSectorTypeInfo@@YAXXZ",
+      "rva": "0x8501b230",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpcollide/hkpAgent1nTrackClass.cpp"
+    }
+  ]
+}

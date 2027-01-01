@@ -12,6 +12,80 @@
 
 /* ---------- public code */
 
+hkClass const hkpKeyframedRigidMotionClass(
+    "hkpKeyframedRigidMotion", &hkpMotionClass, sizeof(hkpKeyframedRigidMotion), 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0);
+
+hkClass const & hkpKeyframedRigidMotion::staticClass()
+{
+    return hkpKeyframedRigidMotionClass;
+}
+
+void finishLoadedObjecthkpKeyframedRigidMotion(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpKeyframedRigidMotion(flag);
+}
+
+void cleanupLoadedObjecthkpKeyframedRigidMotion(void * object)
+{
+    static_cast<hkpKeyframedRigidMotion *>(object)->~hkpKeyframedRigidMotion();
+}
+
+void const * getVtablehkpKeyframedRigidMotion()
+{
+    hkFinishLoadedObjectFlag flag;
+    union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpKeyframedRigidMotion)];
+    } storage;
+    new (storage.bytes) hkpKeyframedRigidMotion(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpKeyframedRigidMotionTypeInfo(
+    "hkpKeyframedRigidMotion", finishLoadedObjecthkpKeyframedRigidMotion,
+    cleanupLoadedObjecthkpKeyframedRigidMotion, getVtablehkpKeyframedRigidMotion());
+
+hkClass const hkpMaxSizeMotionClass(
+    "hkpMaxSizeMotion", &hkpKeyframedRigidMotionClass, sizeof(hkpMaxSizeMotion), 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0);
+
+hkClass const & hkpMaxSizeMotion::staticClass()
+{
+    return hkpMaxSizeMotionClass;
+}
+
+void finishLoadedObjecthkpMaxSizeMotion(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpMaxSizeMotion(flag);
+}
+
+void cleanupLoadedObjecthkpMaxSizeMotion(void * object)
+{
+    static_cast<hkpMaxSizeMotion *>(object)->~hkpMaxSizeMotion();
+}
+
+void const * getVtablehkpMaxSizeMotion()
+{
+    hkFinishLoadedObjectFlag flag;
+    union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpMaxSizeMotion)];
+    } storage;
+    new (storage.bytes) hkpMaxSizeMotion(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpMaxSizeMotionTypeInfo(
+    "hkpMaxSizeMotion", finishLoadedObjecthkpMaxSizeMotion,
+    cleanupLoadedObjecthkpMaxSizeMotion, getVtablehkpMaxSizeMotion());
+
 /* ---------- private code */
 
 /* ---------- reverse engineering */

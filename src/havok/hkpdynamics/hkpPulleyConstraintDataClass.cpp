@@ -14,6 +14,79 @@
 
 /* ---------- private code */
 
+#include <stddef.h>
+
+static hkInternalClassMember const hkpPulleyConstraintDataAtomsClass_Members[] =
+{
+    { "translations", &hkpSetLocalTranslationsConstraintAtomClass, 0, 25, 0, 0, 0, offsetof(hkpPulleyConstraintData::Atoms, m_translations), 0 },
+    { "pulley", &hkpPulleyConstraintAtomClass, 0, 25, 0, 0, 0, offsetof(hkpPulleyConstraintData::Atoms, m_pulley), 0 }
+};
+
+hkClass const hkpPulleyConstraintDataAtomsClass(
+    "hkpPulleyConstraintDataAtoms", 0, sizeof(hkpPulleyConstraintData::Atoms), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpPulleyConstraintDataAtomsClass_Members), 2,
+    0, 0, 0, 0);
+
+hkClass const & hkpPulleyConstraintData::Atoms::staticClass()
+{
+    return hkpPulleyConstraintDataAtomsClass;
+}
+
+void finishLoadedObjecthkpPulleyConstraintDataAtoms(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpPulleyConstraintData::Atoms(flag);
+}
+
+void cleanupLoadedObjecthkpPulleyConstraintDataAtoms(void * object)
+{
+    static_cast<hkpPulleyConstraintData::Atoms *>(object)->~Atoms();
+}
+
+hkTypeInfo const hkpPulleyConstraintDataAtomsTypeInfo("hkpPulleyConstraintDataAtoms", finishLoadedObjecthkpPulleyConstraintDataAtoms, cleanupLoadedObjecthkpPulleyConstraintDataAtoms, 0);
+
+static hkInternalClassMember const hkpPulleyConstraintDataClass_Members[] =
+{
+    { "atoms", &hkpPulleyConstraintDataAtomsClass, 0, 25, 0, 0, 256, offsetof(hkpPulleyConstraintData, m_atoms), 0 }
+};
+
+hkClass const hkpPulleyConstraintDataClass(
+    "hkpPulleyConstraintData", &hkpConstraintDataClass, sizeof(hkpPulleyConstraintData), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpPulleyConstraintDataClass_Members), 1,
+    0, 0, 0, 0);
+
+hkClass const & hkpPulleyConstraintData::staticClass()
+{
+    return hkpPulleyConstraintDataClass;
+}
+
+void finishLoadedObjecthkpPulleyConstraintData(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpPulleyConstraintData(flag);
+}
+
+void cleanupLoadedObjecthkpPulleyConstraintData(void * object)
+{
+    static_cast<hkpPulleyConstraintData *>(object)->~hkpPulleyConstraintData();
+}
+
+void const * getVtablehkpPulleyConstraintData()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpPulleyConstraintData)];
+    } storage;
+    new (storage.bytes) hkpPulleyConstraintData(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpPulleyConstraintDataTypeInfo("hkpPulleyConstraintData", finishLoadedObjecthkpPulleyConstraintData, cleanupLoadedObjecthkpPulleyConstraintData, getVtablehkpPulleyConstraintData());
+
 /* ---------- reverse engineering */
 
 // const hkpPulleyConstraintData::`RTTI Complete Object Locator'; // "??_R4hkpPulleyConstraintData@@6B@"

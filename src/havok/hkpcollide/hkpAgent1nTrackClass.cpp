@@ -12,6 +12,42 @@
 
 /* ---------- public code */
 
+#include <stddef.h>
+
+static hkInternalClassMember const hkpAgent1nSectorClass_Members[] =
+{
+    { "bytesAllocated", 0, 0, 8, 0, 0, 0, offsetof(hkpAgent1nSector, m_bytesAllocated), 0 },
+    { "pad0", 0, 0, 8, 0, 0, 0, offsetof(hkpAgent1nSector, m_pad0), 0 },
+    { "pad1", 0, 0, 8, 0, 0, 0, offsetof(hkpAgent1nSector, m_pad1), 0 },
+    { "pad2", 0, 0, 8, 0, 0, 0, offsetof(hkpAgent1nSector, m_pad2), 0 },
+    { "data", 0, 0, 4, 0, 496, 0, offsetof(hkpAgent1nSector, m_data), 0 }
+};
+
+hkClass const hkpAgent1nSectorClass(
+    "hkpAgent1nSector", 0, sizeof(hkpAgent1nSector), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpAgent1nSectorClass_Members), 5,
+    0, 0, 0, 0);
+
+hkClass const & hkpAgent1nSector::staticClass()
+{
+    return hkpAgent1nSectorClass;
+}
+
+void finishLoadedObjecthkpAgent1nSector(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpAgent1nSector(flag);
+}
+
+void cleanupLoadedObjecthkpAgent1nSector(void * object)
+{
+    static_cast<hkpAgent1nSector *>(object)->~hkpAgent1nSector();
+}
+
+hkTypeInfo const hkpAgent1nSectorTypeInfo("hkpAgent1nSector", finishLoadedObjecthkpAgent1nSector, cleanupLoadedObjecthkpAgent1nSector, 0);
+
+
 /* ---------- private code */
 
 /* ---------- reverse engineering */

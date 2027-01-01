@@ -8,6 +8,61 @@
 
 /* ---------- definitions */
 
+#include "havok/hkpdynamics/hkpConstraintData.h"
+#include "havok/hkpdynamics/hkpConstraintAtom.h"
+#include "havok/hkbase/hkError.h"
+
+class hkpHingeLimitsData : public hkpConstraintData
+{
+public:
+    struct Atoms
+    {
+        enum Axis
+        {
+            AXIS_AXLE,
+            AXIS_PERP_TO_AXLE_1,
+            AXIS_PERP_TO_AXLE_2
+        };
+
+        static hkClass const & staticClass();
+
+        static void * operator new(unsigned int n, void * storage)
+        {
+            if (n != sizeof(hkpHingeLimitsData::Atoms))
+            {
+                if (hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ASSERT,
+                    0x77bb90a1, "n == sizeof(hkpHingeLimitsData::Atoms)",
+                    "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/Dynamics/Constraint/Chain/HingeLimits/hkpHingeLimitsData.h", 93))
+                {
+                    __debugbreak();
+                }
+            }
+            return storage;
+        }
+
+        explicit Atoms(hkFinishLoadedObjectFlag flag)
+            : m_rotations(flag),
+              m_angLimit(flag),
+              m_2dAng(flag)
+        {
+        }
+
+        hkpSetLocalRotationsConstraintAtom m_rotations;
+        hkpAngLimitConstraintAtom m_angLimit;
+        hkp2dAngConstraintAtom m_2dAng;
+    };
+
+    static hkClass const & staticClass();
+
+    explicit hkpHingeLimitsData(hkFinishLoadedObjectFlag flag)
+        : hkpConstraintData(flag), m_atoms(flag)
+    {
+    }
+
+
+    Atoms m_atoms;
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

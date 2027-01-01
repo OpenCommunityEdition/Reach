@@ -1,0 +1,34 @@
+{
+  "cluster": "hkpCollisionFilter",
+  "description": "havok/hkpcollide/hkpCollisionFilter.cpp (3 functions, 380 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpCollisionFilter.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkBaseTypes.h",
+    "src/havok/hkpcollide/hkpCollisionFilter.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkpCollisionFilter@@QAA@XZ",
+      "symbol": "??0hkpCollisionFilter@@QAA@XZ",
+      "rva": "0x83fa1cb8",
+      "size_bytes": 188,
+      "tu_file": "src/havok/hkpcollide/hkpCollisionFilter.cpp"
+    },
+    {
+      "name": "?numShapeKeyHitsLimitBreached@hkpCollisionFilter@@UBAHABUhkpCollisionInput@@ABVhkpCdBody@@1PBVhkpBvTreeShape@@AAVhkAabb@@PAIH@Z",
+      "symbol": "?numShapeKeyHitsLimitBreached@hkpCollisionFilter@@UBAHABUhkpCollisionInput@@ABVhkpCdBody@@1PBVhkpBvTreeShape@@AAVhkAabb@@PAIH@Z",
+      "rva": "0x83fa1d78",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkpcollide/hkpCollisionFilter.cpp"
+    },
+    {
+      "name": "??0?$hkEnum@W4hkpFilterType@hkpCollisionFilter@@I@@QAA@W4hkpFilterType@hkpCollisionFilter@@@Z",
+      "symbol": "??0?$hkEnum@W4hkpFilterType@hkpCollisionFilter@@I@@QAA@W4hkpFilterType@hkpCollisionFilter@@@Z",
+      "rva": "0x83fa1e20",
+      "size_bytes": 28,
+      "tu_file": "src/havok/hkpcollide/hkpCollisionFilter.cpp"
+    }
+  ]
+}

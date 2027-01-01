@@ -1,0 +1,133 @@
+{
+  "cluster": "hkpKeyframedRigidMotionClass",
+  "description": "havok/hkpdynamics/hkpKeyframedRigidMotionClass.cpp (17 functions, 1264 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpKeyframedRigidMotionClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpdynamics/hkpKeyframedRigidMotion.h",
+    "src/havok/hkpdynamics/hkpKeyframedRigidMotionClass.h",
+    "src/havok/hkpdynamics/hkpMotion.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkpKeyframedRigidMotion@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpKeyframedRigidMotion@@SAABVhkClass@@XZ",
+      "rva": "0x84011760",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpKeyframedRigidMotionClass.cpp"
+    },
+    {
+      "name": "?staticClass@hkpMaxSizeMotion@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpMaxSizeMotion@@SAABVhkClass@@XZ",
+      "rva": "0x84011770",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpKeyframedRigidMotionClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpKeyframedRigidMotion@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpKeyframedRigidMotion@@YAXPAXH@Z",
+      "rva": "0x84011780",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpdynamics/hkpKeyframedRigidMotionClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpKeyframedRigidMotion@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpKeyframedRigidMotion@@YAXPAX@Z",
+      "rva": "0x840117f0",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpdynamics/hkpKeyframedRigidMotionClass.cpp"
+    },
+    {
+      "name": "?getVtablehkpKeyframedRigidMotion@@YAPBXXZ",
+      "symbol": "?getVtablehkpKeyframedRigidMotion@@YAPBXXZ",
+      "rva": "0x84011830",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpdynamics/hkpKeyframedRigidMotionClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpMaxSizeMotion@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpMaxSizeMotion@@YAXPAXH@Z",
+      "rva": "0x84011890",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpdynamics/hkpKeyframedRigidMotionClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpMaxSizeMotion@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpMaxSizeMotion@@YAXPAX@Z",
+      "rva": "0x84011900",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpdynamics/hkpKeyframedRigidMotionClass.cpp"
+    },
+    {
+      "name": "?getVtablehkpMaxSizeMotion@@YAPBXXZ",
+      "symbol": "?getVtablehkpMaxSizeMotion@@YAPBXXZ",
+      "rva": "0x84011940",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpdynamics/hkpKeyframedRigidMotionClass.cpp"
+    },
+    {
+      "name": "??0hkpKeyframedRigidMotion@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkpKeyframedRigidMotion@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x840119a0",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpdynamics/hkpKeyframedRigidMotionClass.cpp"
+    },
+    {
+      "name": "merged_840119E8",
+      "symbol": "merged_840119E8",
+      "rva": "0x840119e8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpKeyframedRigidMotionClass.cpp"
+    },
+    {
+      "name": "??0hkpMaxSizeMotion@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkpMaxSizeMotion@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x84011a30",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpdynamics/hkpKeyframedRigidMotionClass.cpp"
+    },
+    {
+      "name": "merged_84011A78",
+      "symbol": "merged_84011A78",
+      "rva": "0x84011a78",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpKeyframedRigidMotionClass.cpp"
+    },
+    {
+      "name": "??1hkpMaxSizeMotion@@UAA@XZ",
+      "symbol": "??1hkpMaxSizeMotion@@UAA@XZ",
+      "rva": "0x84011ac0",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpdynamics/hkpKeyframedRigidMotionClass.cpp"
+    },
+    {
+      "name": "??__EhkpKeyframedRigidMotionClass@@YAXXZ",
+      "symbol": "??__EhkpKeyframedRigidMotionClass@@YAXXZ",
+      "rva": "0x85024cc8",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkpdynamics/hkpKeyframedRigidMotionClass.cpp"
+    },
+    {
+      "name": "??__EhkpKeyframedRigidMotionTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpKeyframedRigidMotionTypeInfo@@YAXXZ",
+      "rva": "0x85024d48",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpKeyframedRigidMotionClass.cpp"
+    },
+    {
+      "name": "??__EhkpMaxSizeMotionClass@@YAXXZ",
+      "symbol": "??__EhkpMaxSizeMotionClass@@YAXXZ",
+      "rva": "0x85024d90",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkpdynamics/hkpKeyframedRigidMotionClass.cpp"
+    },
+    {
+      "name": "??__EhkpMaxSizeMotionTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpMaxSizeMotionTypeInfo@@YAXXZ",
+      "rva": "0x85024e10",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpKeyframedRigidMotionClass.cpp"
+    }
+  ]
+}

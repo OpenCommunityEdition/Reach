@@ -12,6 +12,51 @@
 
 /* ---------- public code */
 
+#include <stddef.h>
+
+hkInternalClassMember const hkpGenericConstraintData::Members[] =
+{
+    { "atoms", &hkpBridgeAtomsClass, 0, 25, 0, 0, 0, offsetof(hkpGenericConstraintData, m_atoms), 0 },
+    { "scheme", &hkpGenericConstraintDataSchemeClass, 0, 25, 0, 0, 0, offsetof(hkpGenericConstraintData, m_scheme), 0 }
+};
+
+hkClass const hkpGenericConstraintDataClass(
+    "hkpGenericConstraintData", &hkpConstraintDataClass, sizeof(hkpGenericConstraintData), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpGenericConstraintData::Members), 2,
+    0, 0, 0, 0);
+
+hkClass const & hkpGenericConstraintData::staticClass()
+{
+    return hkpGenericConstraintDataClass;
+}
+
+void finishLoadedObjecthkpGenericConstraintData(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpGenericConstraintData(flag);
+}
+
+void cleanupLoadedObjecthkpGenericConstraintData(void * object)
+{
+    static_cast<hkpGenericConstraintData *>(object)->~hkpGenericConstraintData();
+}
+
+void const * getVtablehkpGenericConstraintData()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpGenericConstraintData)];
+    } storage;
+    new (storage.bytes) hkpGenericConstraintData(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpGenericConstraintDataTypeInfo("hkpGenericConstraintData", finishLoadedObjecthkpGenericConstraintData, cleanupLoadedObjecthkpGenericConstraintData, getVtablehkpGenericConstraintData());
+
+
 /* ---------- private code */
 
 /* ---------- reverse engineering */

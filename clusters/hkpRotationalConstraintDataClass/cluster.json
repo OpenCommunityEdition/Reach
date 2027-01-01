@@ -1,0 +1,126 @@
+{
+  "cluster": "hkpRotationalConstraintDataClass",
+  "description": "havok/hkpdynamics/hkpRotationalConstraintDataClass.cpp (16 functions, 1188 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpRotationalConstraintDataClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpdynamics/hkpConstraintAtom.h",
+    "src/havok/hkpdynamics/hkpRotationalConstraintData.h",
+    "src/havok/hkpdynamics/hkpRotationalConstraintDataClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@Atoms@hkpRotationalConstraintData@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@Atoms@hkpRotationalConstraintData@@SAABVhkClass@@XZ",
+      "rva": "0x8400cbe8",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpRotationalConstraintDataClass.cpp"
+    },
+    {
+      "name": "?staticClass@hkpRotationalConstraintData@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpRotationalConstraintData@@SAABVhkClass@@XZ",
+      "rva": "0x8400cbf8",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpRotationalConstraintDataClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpRotationalConstraintDataAtoms@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpRotationalConstraintDataAtoms@@YAXPAXH@Z",
+      "rva": "0x8400cc08",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpdynamics/hkpRotationalConstraintDataClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpRotationalConstraintDataAtoms@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpRotationalConstraintDataAtoms@@YAXPAX@Z",
+      "rva": "0x8400cc78",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkpdynamics/hkpRotationalConstraintDataClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpRotationalConstraintData@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpRotationalConstraintData@@YAXPAXH@Z",
+      "rva": "0x8400cc80",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpdynamics/hkpRotationalConstraintDataClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpRotationalConstraintData@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpRotationalConstraintData@@YAXPAX@Z",
+      "rva": "0x8400ccf0",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpdynamics/hkpRotationalConstraintDataClass.cpp"
+    },
+    {
+      "name": "?getVtablehkpRotationalConstraintData@@YAPBXXZ",
+      "symbol": "?getVtablehkpRotationalConstraintData@@YAPBXXZ",
+      "rva": "0x8400cd30",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpdynamics/hkpRotationalConstraintDataClass.cpp"
+    },
+    {
+      "name": "??2Atoms@hkpRotationalConstraintData@@SAPAXIPAX@Z",
+      "symbol": "??2Atoms@hkpRotationalConstraintData@@SAPAXIPAX@Z",
+      "rva": "0x8400cd90",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpdynamics/hkpRotationalConstraintDataClass.cpp"
+    },
+    {
+      "name": "??0Atoms@hkpRotationalConstraintData@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0Atoms@hkpRotationalConstraintData@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x8400ce10",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpdynamics/hkpRotationalConstraintDataClass.cpp"
+    },
+    {
+      "name": "??0hkpRotationalConstraintData@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkpRotationalConstraintData@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x8400ce58",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkpdynamics/hkpRotationalConstraintDataClass.cpp"
+    },
+    {
+      "name": "merged_8400CEB0",
+      "symbol": "merged_8400CEB0",
+      "rva": "0x8400ceb0",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpRotationalConstraintDataClass.cpp"
+    },
+    {
+      "name": "??1hkpRotationalConstraintData@@UAA@XZ",
+      "symbol": "??1hkpRotationalConstraintData@@UAA@XZ",
+      "rva": "0x8400cef8",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpdynamics/hkpRotationalConstraintDataClass.cpp"
+    },
+    {
+      "name": "??__EhkpRotationalConstraintDataAtomsClass@@YAXXZ",
+      "symbol": "??__EhkpRotationalConstraintDataAtomsClass@@YAXXZ",
+      "rva": "0x85020140",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkpdynamics/hkpRotationalConstraintDataClass.cpp"
+    },
+    {
+      "name": "??__EhkpRotationalConstraintDataAtomsTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpRotationalConstraintDataAtomsTypeInfo@@YAXXZ",
+      "rva": "0x850201c0",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpdynamics/hkpRotationalConstraintDataClass.cpp"
+    },
+    {
+      "name": "??__EhkpRotationalConstraintDataClass@@YAXXZ",
+      "symbol": "??__EhkpRotationalConstraintDataClass@@YAXXZ",
+      "rva": "0x85020208",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpdynamics/hkpRotationalConstraintDataClass.cpp"
+    },
+    {
+      "name": "??__EhkpRotationalConstraintDataTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpRotationalConstraintDataTypeInfo@@YAXXZ",
+      "rva": "0x85020288",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpRotationalConstraintDataClass.cpp"
+    }
+  ]
+}

@@ -8,6 +8,17 @@
 
 /* ---------- definitions */
 
+#include "havok/hkpdynamics/hkpConstraintData.h"
+
+class hkpConstraintChainData : public hkpConstraintData
+{
+public:
+    explicit hkpConstraintChainData(hkFinishLoadedObjectFlag flag);
+    virtual ~hkpConstraintChainData();
+};
+
+extern hkClass const hkpConstraintChainDataClass;
+
 /* ---------- prototypes */
 
 /* ---------- globals */

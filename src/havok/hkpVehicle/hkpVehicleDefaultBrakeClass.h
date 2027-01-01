@@ -4,6 +4,14 @@
 
 /* ---------- headers */
 
+#include "havok/hkpVehicle/hkpVehicleDefaultBrake.h"
+
+extern hkClass const hkpVehicleBrakeClass;
+extern hkClass const hkpVehicleDefaultBrakeWheelBrakingPropertiesClass;
+extern hkClass const hkpVehicleDefaultBrakeClass;
+extern hkTypeInfo const hkpVehicleDefaultBrakeWheelBrakingPropertiesTypeInfo;
+extern hkTypeInfo const hkpVehicleDefaultBrakeTypeInfo;
+
 /* ---------- constants */
 
 /* ---------- definitions */

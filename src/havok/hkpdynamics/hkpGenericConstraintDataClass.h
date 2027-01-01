@@ -8,6 +8,16 @@
 
 /* ---------- definitions */
 
+#include "havok/hkpdynamics/hkpGenericConstraintData.h"
+#include "havok/hkbase/hkClass.h"
+
+extern hkClass const hkpConstraintDataClass;
+extern hkClass const hkpBridgeAtomsClass;
+extern hkClass const hkpGenericConstraintDataSchemeClass;
+extern hkClass const hkpGenericConstraintDataClass;
+extern hkTypeInfo const hkpGenericConstraintDataTypeInfo;
+
+
 /* ---------- prototypes */
 
 /* ---------- globals */

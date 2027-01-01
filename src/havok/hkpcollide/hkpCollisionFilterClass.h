@@ -8,6 +8,14 @@
 
 /* ---------- definitions */
 
+#include "havok/hkbase/hkClass.h"
+#include "havok/hkbase/hkClassEnum.h"
+#include "havok/hkpcollide/hkpCollisionFilter.h"
+
+extern hkClass const hkReferencedObjectClass;
+extern hkClassEnum const * const hkpCollisionFilterhkpFilterTypeEnum;
+extern hkClass const hkpCollisionFilterClass;
+
 /* ---------- prototypes */
 
 /* ---------- globals */

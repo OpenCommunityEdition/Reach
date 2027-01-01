@@ -2,6 +2,8 @@
 
 #include "havok\hkpcollide\hkpCollisionFilter.h"
 
+#include "havok/hkbase/hkError.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -11,6 +13,25 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+hkpCollisionFilter::hkpCollisionFilter()
+    : m_type(HK_FILTER_UNKNOWN)
+{
+}
+
+int hkpCollisionFilter::numShapeKeyHitsLimitBreached(hkpCollisionInput const &, hkpCdBody const &, hkpCdBody const &,
+    hkpBvTreeShape const *, hkAabb &, unsigned int *, int capacity) const
+{
+    {
+        char buffer[512];
+        hkErrStream stream(buffer, sizeof(buffer));
+        stream << "Critical peformance warning: hkpBvTreeShape::queryAabb() returned more than 4K hkpShapeKey hits. "
+                  "All shapes above 4K are dropped. Consider implementing a custom handler for this case.";
+        hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_WARNING, 0xad87baca, buffer,
+            ".\\Filter\\hkpCollisionFilter.cpp", 25);
+    }
+    return capacity;
+}
 
 /* ---------- private code */
 

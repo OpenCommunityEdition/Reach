@@ -14,6 +14,70 @@
 
 /* ---------- private code */
 
+#include <stddef.h>
+
+static hkInternalClassEnumItem const OrientationConstraintTypeItems[] =
+{
+    { hkpPointToPathConstraintData::CONSTRAIN_ORIENTATION_INVALID, "CONSTRAIN_ORIENTATION_INVALID" },
+    { hkpPointToPathConstraintData::CONSTRAIN_ORIENTATION_NONE, "CONSTRAIN_ORIENTATION_NONE" },
+    { hkpPointToPathConstraintData::CONSTRAIN_ORIENTATION_ALLOW_SPIN, "CONSTRAIN_ORIENTATION_ALLOW_SPIN" },
+    { hkpPointToPathConstraintData::CONSTRAIN_ORIENTATION_TO_PATH, "CONSTRAIN_ORIENTATION_TO_PATH" },
+    { hkpPointToPathConstraintData::CONSTRAIN_ORIENTATION_MAX_ID, "CONSTRAIN_ORIENTATION_MAX_ID" }
+};
+
+static hkInternalClassEnum const hkpPointToPathConstraintDataEnums[] =
+{
+    { "OrientationConstraintType", OrientationConstraintTypeItems, 5, 0, 0 }
+};
+
+hkClassEnum const * hkpPointToPathConstraintDataOrientationConstraintTypeEnum = reinterpret_cast<hkClassEnum const *>(hkpPointToPathConstraintDataEnums);
+
+hkInternalClassMember const hkpPointToPathConstraintData::Members[] =
+{
+    { "atoms", &hkpBridgeAtomsClass, 0, 25, 0, 0, 0, offsetof(hkpPointToPathConstraintData, m_atoms), 0 },
+    { "path", &hkpParametricCurveClass, 0, 20, 25, 0, 0, offsetof(hkpPointToPathConstraintData, m_path), 0 },
+    { "maxFrictionForce", 0, 0, 11, 0, 0, 0, offsetof(hkpPointToPathConstraintData, m_maxFrictionForce), 0 },
+    { "angularConstrainedDOF", 0, hkpPointToPathConstraintDataOrientationConstraintTypeEnum, 24, 3, 0, 0, offsetof(hkpPointToPathConstraintData, m_angularConstrainedDOF), 0 },
+    { "transform_OS_KS", 0, 0, 18, 0, 2, 0, offsetof(hkpPointToPathConstraintData, m_transform_OS_KS), 0 }
+};
+
+hkClass const hkpPointToPathConstraintDataClass(
+    "hkpPointToPathConstraintData", &hkpConstraintDataClass, sizeof(hkpPointToPathConstraintData), 0, 0,
+    reinterpret_cast<hkClassEnum const *>(hkpPointToPathConstraintDataEnums), 1,
+    reinterpret_cast<hkClassMember const *>(hkpPointToPathConstraintData::Members), 5,
+    0, 0, 0, 0);
+
+hkClass const & hkpPointToPathConstraintData::staticClass()
+{
+    return hkpPointToPathConstraintDataClass;
+}
+
+void finishLoadedObjecthkpPointToPathConstraintData(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpPointToPathConstraintData(flag);
+}
+
+void cleanupLoadedObjecthkpPointToPathConstraintData(void * object)
+{
+    static_cast<hkpPointToPathConstraintData *>(object)->~hkpPointToPathConstraintData();
+}
+
+void const * getVtablehkpPointToPathConstraintData()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpPointToPathConstraintData)];
+    } storage;
+    new (storage.bytes) hkpPointToPathConstraintData(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpPointToPathConstraintDataTypeInfo("hkpPointToPathConstraintData", finishLoadedObjecthkpPointToPathConstraintData, cleanupLoadedObjecthkpPointToPathConstraintData, getVtablehkpPointToPathConstraintData());
+
 /* ---------- reverse engineering */
 
 // const hkpPointToPathConstraintData::`RTTI Complete Object Locator'; // "??_R4hkpPointToPathConstraintData@@6B@"

@@ -44,6 +44,23 @@ private:
     int m_valueSize;
 };
 
+template<typename T>
+class hkTree
+{
+public:
+    typedef hkTreeBase::Node * Iterator;
+
+    virtual ~hkTree();
+    void clear();
+    Iterator append(Iterator parent, T const & value) { return m_tree.append(parent, &value, sizeof(T)); }
+    T const & getValue(Iterator i) const { return *static_cast<T const *>(m_tree.getValue(i)); }
+    Iterator iterGetRoot() const { return m_tree.iterGetRoot(); }
+    Iterator iterParent(Iterator i) const { return m_tree.iterParent(i); }
+
+private:
+    hkTreeBase m_tree;
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

@@ -13,10 +13,14 @@ public:
         MASK_Y = 4,
         MASK_Z = 2,
         MASK_W = 1,
+        MASK_XZ = MASK_X | MASK_Z,
         MASK_XYZ = MASK_X | MASK_Y | MASK_Z
     };
 
+    void set(Mask mask);
     int anyIsSet(Mask mask) const;
+    int allAreSet(Mask mask) const;
+    void setAnd(hkVector4Comparison const & a, hkVector4Comparison const & b);
 
 private:
     __vector4 m_mask;

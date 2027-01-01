@@ -20,6 +20,8 @@ class hkpConvexVerticesConnectivity;
 class hkpConvexVerticesShape : public hkpConvexShape
 {
 public:
+    hkArray<hkVector4> const & getPlaneEquations() const;
+    void getOriginalVertices(hkArray<hkVector4> & vertices) const;
     struct FourVectors
     {
         static hkClass const & staticClass();

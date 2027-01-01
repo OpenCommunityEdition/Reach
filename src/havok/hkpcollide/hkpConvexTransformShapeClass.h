@@ -16,6 +16,8 @@
 class hkpConvexTransformShape : public hkpConvexTransformShapeBase
 {
 public:
+    hkTransform const & getTransform() const;
+    hkpConvexShape const * getChildShape() const;
     static hkClass const & staticClass();
     static hkInternalClassMember const Members[];
     static void * operator new(unsigned int size, void * storage);

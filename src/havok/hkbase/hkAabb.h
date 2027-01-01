@@ -24,6 +24,8 @@ public:
     static hkClass const & staticClass();
 
     hkAabb();
+    hkAabb & operator=(hkAabb const & other);
+    class hkBool isEmpty() const;
     void setEmpty();
     void getCenter(hkVector4 & center) const;
     void getHalfExtents(hkVector4 & halfExtents) const;
@@ -35,6 +37,7 @@ public:
 struct hkAabbUint32
 {
 public:
+    void operator=(hkAabbUint32 const & other);
     static hkClass const & staticClass();
 
     __declspec(align(16)) unsigned int m_min[3];

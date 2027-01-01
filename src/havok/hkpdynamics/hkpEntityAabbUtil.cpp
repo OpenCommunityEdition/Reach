@@ -1,8 +1,22 @@
 /* ---------- headers */
 
+#define HK_LIBRARY_BUILD
+#define HK_DISABLE_MATH_CONSTRUCTORS
+#include "havok/hkbase/hkAabbUtilInline.h"
+#include "havok/hkbase/hkAlgorithm.h"
+#include "havok/hkbase/hkUnionFind.h"
+#include "havok/hkbase/hkVector4Util.h"
+#include "havok/hkpcollide/hkpCollisionDispatcher.h"
+#include "havok/hkpcollide/hkpShape.h"
+#include "havok/hkpcollide/hkpShapeContainer.h"
+#include "havok/hkpdynamics/hkpEntity.h"
+
 #include "havok\hkpdynamics\hkpEntityAabbUtil.h"
 
 /* ---------- constants */
+
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ ".\\Entity\\Util\\hkpEntityAabbUtil.cpp"
 
 /* ---------- definitions */
 
@@ -11,6 +25,151 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+void hkpEntityAabbUtil::entityBatchRecalcAabb(hkpCollisionInput const * input, hkpEntity * const * entities, int numEntities)
+{
+    float tolerance = input->getTolerance() * 0.5f;
+    for (int i = 0; i < numEntities; ++i)
+    {
+        hkpEntity * entity = entities[i];
+        hkpCollidable * collidable = const_cast<hkpCollidable *>(entity->getCollidable());
+        hkpShape const * shape = collidable->m_shape;
+        int capacity = collidable->m_boundingVolumeData.m_capacityChildShapeAabbs;
+        if (capacity)
+        {
+            hkpShapeContainer const * container = shape->getContainer();
+            int numChildShapes = container->getNumChildShapes();
+            hkAabbUint32 * childShapeAabbs = HK_NULL;
+            hkpShapeKey * childShapeKeys = HK_NULL;
+            hkLocalBuffer<hkAabbUint32> aabbBuffer(numChildShapes, HK_NULL);
+            hkLocalBuffer<hkpShapeKey> keyBuffer(numChildShapes, HK_NULL);
+            childShapeAabbs = aabbBuffer.begin();
+            childShapeKeys = keyBuffer.begin();
+            hkAabbUtil::OffsetAabbInput inputAabb;
+            hkAabbUtil::initOffsetAabbInput(entity->m_motion.getMotionState(), inputAabb);
+
+            {
+                hkVector4 const & com = entity->getMotion()->getCenterOfMassInWorld();
+                hkAabb aabb;
+                aabb.m_min = com;
+                aabb.m_max = com;
+                hkAabb expandedAabb = aabb;
+                hkpShapeKey * keysPtr;
+                {
+                    __declspec(align(16)) hkpShapeBuffer buffer;
+                    {
+                        hkAabbUint32 * aabbPtr = childShapeAabbs;
+                        keysPtr = childShapeKeys;
+                        for (hkpShapeKey key = container->getFirstKey(); key != HK_INVALID_SHAPE_KEY; key = container->getNextKey(key))
+                        {
+                            hkpShape const * childShape = container->getChildShape(key, buffer);
+                            {
+                                hkAabb localAabb;
+                                childShape->getAabb(entity->m_motion.getTransform(), tolerance, localAabb);
+                                hkAabb sweptAabb;
+                                hkAabbUtil::sweepOffsetAabb(inputAabb, localAabb, sweptAabb);
+                                aabb.m_min.setMin4(aabb.m_min, localAabb.m_min);
+                                aabb.m_max.setMax4(aabb.m_max, localAabb.m_max);
+                                expandedAabb.m_min.setMin4(expandedAabb.m_min, sweptAabb.m_min);
+                                expandedAabb.m_max.setMax4(expandedAabb.m_max, sweptAabb.m_max);
+                                hkVector4Util::convertAabbToUint32(localAabb, input->m_aabb32Info.m_bitOffsetLow,
+                                    input->m_aabb32Info.m_bitOffsetHigh, input->m_aabb32Info.m_bitScale, *aabbPtr);
+                                {
+                                    hkAabbUint32 expandedBounds;
+                                    hkVector4Util::convertAabbToUint32(sweptAabb, input->m_aabb32Info.m_bitOffsetLow,
+                                        input->m_aabb32Info.m_bitOffsetHigh, input->m_aabb32Info.m_bitScale, expandedBounds);
+                                    hkVector4Util::compressExpandedAabbUint32(expandedBounds, *aabbPtr);
+                                }
+                            }
+                            aabbPtr->m_shapeKeyByte = hkUint8(key);
+                            *keysPtr = key;
+                            ++aabbPtr;
+                            ++keysPtr;
+                        }
+                    }
+                    collidable->m_boundingVolumeData.m_numChildShapeAabbs = hkUint16(keysPtr - childShapeKeys);
+                }
+#line 120
+                HK_ASSERT2(0x46aefcee, (((hkUlong)&collidable->m_boundingVolumeData) & 0xF) == 0, "Unaligned bounding volume data!");
+                hkAabbUint32 * collidableAabbPtr = reinterpret_cast<hkAabbUint32 *>(&collidable->m_boundingVolumeData);
+                hkVector4Util::convertAabbToUint32(aabb, input->m_aabb32Info.m_bitOffsetLow,
+                    input->m_aabb32Info.m_bitOffsetHigh, input->m_aabb32Info.m_bitScale, *collidableAabbPtr);
+                hkAabbUint32 expandedUint;
+                hkVector4Util::convertAabbToUint32(expandedAabb, input->m_aabb32Info.m_bitOffsetLow,
+                    input->m_aabb32Info.m_bitOffsetHigh, input->m_aabb32Info.m_bitScale, expandedUint);
+                hkVector4Util::compressExpandedAabbUint32(expandedUint, *collidableAabbPtr);
+            }
+            if (numChildShapes)
+            {
+#line 204
+                HK_ASSERT2(0xad808141, childShapeAabbs && childShapeKeys, "Attempting to sort aabb's although we failed to extract them im the first place.");
+                {
+                    hkLocalBuffer<hkValueIndexPair> sortBuffer(numChildShapes, HK_NULL);
+                    {
+                        hkValueIndexPair * sortPair = sortBuffer.begin();
+                        if (numChildShapes > 1)
+                        {
+                            hkAabbUint32 const * child = childShapeAabbs;
+                            for (int i = 0; i < numChildShapes; ++i)
+                            {
+                                sortPair->m_index = i;
+                                sortPair->m_value = child->m_min[0];
+                                ++child;
+                                ++sortPair;
+                            }
+                            hkAlgorithm::quickSort(sortBuffer.begin(), numChildShapes);
+                        }
+                        else if (numChildShapes == 1)
+                        {
+                            sortPair->m_index = 0;
+                        }
+                        {
+                            hkAabbUint32 * dst = collidable->m_boundingVolumeData.m_childShapeAabbs;
+                            hkpShapeKey * dstKey = collidable->m_boundingVolumeData.m_childShapeKeys;
+                            sortPair = sortBuffer.begin();
+                            for (int i = 0; i < numChildShapes; ++i)
+                            {
+                                *dst++ = childShapeAabbs[sortPair->m_index];
+                                *dstKey = childShapeKeys[sortPair->m_index];
+                                ++dstKey;
+                                ++sortPair;
+                            }
+                        }
+                        for (int i = 0; i < numChildShapes - 1; ++i)
+                        {
+#line 235
+                            HK_ASSERT(0xf0341232, collidable->m_boundingVolumeData.m_childShapeAabbs[i].m_min[0] <= collidable->m_boundingVolumeData.m_childShapeAabbs[i+1].m_min[0]);
+                        }
+                    }
+                }
+            }
+        }
+        else
+        {
+            hkAabb aabb;
+            shape->getAabb(entity->m_motion.getTransform(), tolerance, aabb);
+            hkAabb expandedAabb;
+            hkAabbUtil::sweepAabb(entity->m_motion.getMotionState(), tolerance, aabb, expandedAabb);
+#line 310
+            HK_ASSERT2(0x5237ca31, (((hkUlong)&collidable->m_boundingVolumeData) & 0xF) == 0, "Unaligned bounding volume data!");
+            hkAabbUint32 * aabbOut = reinterpret_cast<hkAabbUint32 *>(&collidable->m_boundingVolumeData);
+            hkVector4Util::convertAabbToUint32(aabb, input->m_aabb32Info.m_bitOffsetLow,
+                input->m_aabb32Info.m_bitOffsetHigh, input->m_aabb32Info.m_bitScale, *aabbOut);
+            hkAabbUint32 expandedUint;
+            hkVector4Util::convertAabbToUint32(expandedAabb, input->m_aabb32Info.m_bitOffsetLow,
+                input->m_aabb32Info.m_bitOffsetHigh, input->m_aabb32Info.m_bitScale, expandedUint);
+            hkVector4Util::compressExpandedAabbUint32(expandedUint, *aabbOut);
+        }
+    }
+}
+
+void hkpEntityAabbUtil::entityBatchInvalidateAabb(hkpEntity * const * entities, int numEntities)
+{
+    for (int i = 0; i < numEntities; ++i)
+    {
+        entities[i]->getCollidableRw()->m_boundingVolumeData.invalidate();
+    }
+}
 
 /* ---------- private code */
 

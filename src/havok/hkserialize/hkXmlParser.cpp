@@ -1,6 +1,12 @@
 /* ---------- headers */
 
+#define HK_LIBRARY_BUILD
 #include "havok\hkserialize\hkXmlParser.h"
+
+#include "havok/hkbase/hkString.h"
+#include "havok/hkbase/hkStringBuf.h"
+#include "havok/hkbase/hkIStream.h"
+#include "havok/hkbase/hkStreamReader.h"
 
 /* ---------- constants */
 
@@ -10,7 +16,575 @@
 
 /* ---------- globals */
 
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ ".\\Util\\Xml\\hkXmlParser.cpp"
+
 /* ---------- public code */
+
+char const * hkXmlParser::StartElement::getAttribute(char const * name, char const * defaultValue)
+{
+    for (int i = 0; i < m_attributes.getSize(); ++i)
+    {
+        if (m_attributes[i].m_name == name)
+        {
+            return m_attributes[i].m_value.cString();
+        }
+    }
+    return defaultValue;
+}
+
+hkResult hkXmlParser::Characters::canonicalize(char const * spaces)
+{
+    hkArray<char, hkContainerTempAllocator> tmp;
+    tmp.setSize(m_text.getLength() + 1);
+    {
+        int n = hkXmlParser::canonicalize(tmp.begin(), m_text.cString(), spaces);
+        if (n != -1)
+        {
+            m_text = tmp.begin();
+            return HK_SUCCESS;
+        }
+    }
+    return HK_FAILURE;
+}
+
+int hkXmlParser::translateEntities(char * dst, char const * src)
+{
+    char * out = dst;
+    char const * in = src;
+    while (*in)
+    {
+        char c = *in++;
+        if (c == '&')
+        {
+            char const * entity = in;
+            while (*in != ';')
+            {
+                if (!*in)
+                {
+#line 87
+                    HK_WARN(0x4687f511, "Invalid entity '" << entity << "'");
+                    return -1;
+                }
+                ++in;
+            }
+            ++in;
+            if (*entity == '#')
+            {
+                char number[10];
+                {
+                    int len = int(in - entity) - 2;
+                    if (len >= 10)
+                    {
+#line 95
+                        HK_WARN(0x5d0c3135, "Invalid numeric entity '" << entity << "'");
+                        return -1;
+                    }
+                    hkString::strNcpy(number, entity + 1, len);
+                    number[len] = 0;
+                    int charCode = hkString::atoi(number, 0);
+                    if (charCode > 255 && charCode != 0x2400)
+                    {
+#line 101
+                        HK_WARN(0x3bbc92b0, "Truncated numeric entity '" << charCode << "'");
+                    }
+                    *out++ = char(charCode);
+                }
+            }
+            else
+            {
+                char const * entities[] = { "<lt", ">gt", "&amp", "\"quot", "'apos", HK_NULL };
+                int i;
+                for (i = 0; entities[i]; ++i)
+                {
+                    char character = entities[i][0];
+                    char const * str = entities[i] + 1;
+                    if (!hkString::strNcmp(entity, str, hkString::strLen(str)))
+                    {
+                        *out++ = character;
+                        break;
+                    }
+                }
+                if (!entities[i])
+                {
+#line 119
+                    HK_WARN(0x20d1742c, "Unknown entity '" << entity << "'");
+                    return -1;
+                }
+            }
+        }
+        else
+        {
+            *out++ = c;
+        }
+    }
+    *out = 0;
+    return int(out - dst);
+}
+
+bool inString(char c, char const * str)
+{
+    if (str)
+    {
+        while (*str)
+        {
+            if (c == *str++)
+            {
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
+int hkXmlParser::canonicalize(char * dst, char const * src, char const * spaces)
+{
+    char * out = dst;
+    char const * s = src;
+    hkBool inSpace = true;
+    while (*s)
+    {
+        char c = *s++;
+        if (c == ' ' || c == '\t' || c == '\n' || c == '\r' || inString(c, spaces))
+        {
+            if (inSpace == false)
+            {
+                *out++ = ' ';
+                inSpace = true;
+            }
+        }
+        else
+        {
+            inSpace = false;
+            *out++ = c;
+        }
+    }
+    if (out != dst && inSpace)
+    {
+        out[-1] = 0;
+    }
+    else
+    {
+        *out = 0;
+    }
+    return int(out - dst);
+}
+
+hkXmlParser::hkXmlParser()
+{
+}
+
+hkXmlParser::~hkXmlParser()
+{
+    for (int i = 0; i < m_pending.getSize(); ++i)
+    {
+        delete m_pending[i];
+    }
+}
+
+hkBool isSpace(char c)
+{
+    return c == ' ' || c == '\t' || c == '\n' || c == '\r';
+}
+
+char const * eatWhite(char const * s)
+{
+    while (isSpace(*s))
+    {
+        ++s;
+    }
+    return s;
+}
+
+hkResult extractAttributes(char const * tag, hkArray<hkXmlParser::Attribute> & attributes)
+{
+    char const * p = tag;
+    for (;;)
+    {
+        p = eatWhite(p);
+        if (!*p)
+        {
+            return HK_SUCCESS;
+        }
+        hkXmlParser::Attribute attr;
+        char const * name = p;
+        while (isSpace(*p) == false && *p != '=')
+        {
+            if (!*p++)
+            {
+#line 216
+                HK_WARN(0x79a36cf5, "Missing '=' in attribute at '" << name << "'");
+                return HK_FAILURE;
+            }
+        }
+        attr.m_name.set(name, hkGetByteOffsetInt(name, p));
+        p = eatWhite(p);
+        if (*p != '=')
+        {
+#line 224
+            HK_WARN(0x6657b1ec, "Equals must follow attribute name");
+            return HK_FAILURE;
+        }
+        ++p;
+        p = eatWhite(p);
+        if (*p != '"')
+        {
+#line 227
+            HK_WARN(0x6657b1eb, "Quote must follow '='");
+            return HK_FAILURE;
+        }
+        ++p;
+        {
+            char const * valueStart = p;
+            while (*p != '"')
+            {
+                if (!*p++)
+                {
+#line 236
+                    HK_WARN(0x76582703, "Missing closing '\"' in attribute at " << valueStart);
+                    return HK_FAILURE;
+                }
+            }
+            attr.m_value.set(valueStart, hkGetByteOffsetInt(valueStart, p));
+            attributes.pushBack(attr);
+        }
+        ++p;
+    }
+}
+
+void eatTag(char * buf, int bufSize, int capacity, hkStreamReader * reader, hkArray<char> * tag)
+{
+    int i = 0;
+    for (;;)
+    {
+        while (i < bufSize && buf[i] != '>')
+        {
+            ++i;
+        }
+        if (tag)
+        {
+            tag->insertAt(tag->getSize(), buf, i);
+        }
+        if (i != bufSize)
+        {
+            reader->rewindToMark();
+            reader->skip(i + 1);
+            break;
+        }
+        else
+        {
+            reader->setMark(capacity);
+            bufSize = reader->read(buf, capacity);
+            if (!bufSize)
+            {
+#line 281
+                HK_WARN(0x7bde7263, "Premature EOF.");
+                break;
+            }
+            i = 0;
+        }
+    }
+}
+
+void eatText(char * buf, int bufSize, int capacity, hkStreamReader * reader, hkArray<char> & text)
+{
+#line 290
+    HK_ASSERT(0x7733d613, bufSize && buf[0] != '<');
+    int i = 0;
+    for (;;)
+    {
+        while (i < bufSize && buf[i] != '<')
+        {
+            ++i;
+        }
+        text.insertAt(text.getSize(), buf, i);
+        if (i != bufSize)
+        {
+            reader->rewindToMark();
+            reader->skip(i);
+            break;
+        }
+        else
+        {
+            reader->setMark(capacity);
+            bufSize = reader->read(buf, capacity);
+            if (!bufSize)
+            {
+                break;
+            }
+            i = 0;
+        }
+    }
+}
+
+void eatComment(char * buf, int bufSize, int capacity, hkStreamReader * reader)
+{
+    int i = 0;
+    char const end[] = "-->";
+    int matchLen = 0;
+    for (;;)
+    {
+        while (i < bufSize)
+        {
+            if (buf[i] == end[matchLen])
+            {
+                ++matchLen;
+                if (!end[matchLen])
+                {
+                    break;
+                }
+            }
+            else if (buf[i] == '-')
+            {
+                // Keep the leading dashes when a comment ends with a run of dashes.
+            }
+            else
+            {
+                matchLen = 0;
+            }
+            ++i;
+        }
+        if (i != bufSize)
+        {
+            reader->rewindToMark();
+            reader->skip(i + 1);
+            break;
+        }
+        else
+        {
+            reader->setMark(capacity);
+            bufSize = reader->read(buf, capacity);
+            if (!bufSize)
+            {
+#line 357
+                HK_WARN(0x7bde7263, "Premature EOF.");
+                break;
+            }
+            i = 0;
+        }
+    }
+}
+
+hkResult hkXmlParser::nextNode(Node ** result, hkStreamReader * streamReader)
+{
+    hkIstream stream(streamReader);
+    if (m_pending.getSize())
+    {
+        *result = m_pending.back();
+        m_pending.popBack();
+        return HK_SUCCESS;
+    }
+    *result = HK_NULL;
+    if (stream.isOk() == false)
+    {
+        m_lastError = "End of stream";
+        return HK_FAILURE;
+    }
+
+    const int BUF_CAPACITY = 32;
+    char buf[BUF_CAPACITY];
+    int bufSize = 0;
+    hkStreamReader * inputStream = stream.getStreamReader();
+    hkArray<char> textBuffer;
+
+    for (;;)
+    {
+        inputStream->setMark(BUF_CAPACITY);
+        bufSize = inputStream->read(buf, BUF_CAPACITY);
+        if (!bufSize || (buf[0] == '<' && bufSize < 2))
+        {
+            m_lastError.printf("premature end of stream");
+            return HK_FAILURE;
+        }
+        if (buf[0] == '<')
+        {
+            if (buf[1] == '?')
+            {
+                eatTag(buf, bufSize, BUF_CAPACITY, inputStream, HK_NULL);
+            }
+            else if (bufSize >= 4 && hkString::strNcmp("!--", buf + 1, 3) == 0)
+            {
+                eatComment(buf, bufSize, BUF_CAPACITY, inputStream);
+            }
+            else if (textBuffer.getSize())
+            {
+                inputStream->rewindToMark();
+                int idx;
+                for (idx = 0; idx < textBuffer.getSize(); ++idx)
+                {
+                    if (isSpace(textBuffer[idx]) == false)
+                    {
+                        break;
+                    }
+                }
+                if (idx != textBuffer.getSize())
+                {
+                    textBuffer.pushBack(0);
+                    char * s = textBuffer.begin();
+                    int numChars = translateEntities(s, s);
+                    if (numChars != 1 || s[0] != 0)
+                    {
+                        *result = new Characters(s, numChars);
+                    }
+                    else
+                    {
+                        *result = new Characters(HK_NULL);
+                    }
+                    return HK_SUCCESS;
+                }
+                textBuffer.clear();
+            }
+            else
+            {
+                hkArray<char> tag;
+                eatTag(buf, bufSize, BUF_CAPACITY, inputStream, &tag);
+                if (!tag.getSize())
+                {
+                    m_lastError.printf("Empty tag");
+                    return HK_FAILURE;
+                }
+                tag.pushBack(0);
+                char * s = tag.begin();
+                int numChars = translateEntities(s, s);
+                if (numChars == -1)
+                {
+                    m_lastError.printf("Bad tag");
+                    return HK_FAILURE;
+                }
+                tag.setSizeUnchecked(numChars);
+                if (tag[1] == '/')
+                {
+                    hkStringBuf str(tag.begin() + 2);
+                    *result = new EndElement(str);
+                    return HK_SUCCESS;
+                }
+                hkBool isEmpty = tag.back() == '/';
+                if (isEmpty)
+                {
+                    tag.back() = 0;
+                    tag.popBack();
+                }
+                int idx = 0;
+                while (idx < tag.getSize() && tag[idx] != ' ')
+                {
+                    ++idx;
+                }
+                hkArray<Attribute> attributes;
+                if (idx != tag.getSize())
+                {
+                    // In permissive mode, keep the attributes read before the first warning.
+                    enum { STRICT_ATTRIBUTES = 0 };
+                    if (extractAttributes(tag.begin() + idx, attributes) == HK_FAILURE && STRICT_ATTRIBUTES)
+                    {
+                        m_lastError.printf("Cannot extract attributes");
+                        return HK_FAILURE;
+                    }
+                    tag[idx] = 0;
+                    tag.setSizeUnchecked(idx);
+                }
+                char const * str = tag.begin() + 1;
+                StartElement * startElement = new StartElement(str);
+                startElement->m_attributes.swap(attributes);
+                if (isEmpty)
+                {
+                    putBack(new EndElement(str));
+                }
+                *result = startElement;
+                return HK_SUCCESS;
+            }
+        }
+        else
+        {
+            eatText(buf, bufSize, BUF_CAPACITY, inputStream, textBuffer);
+        }
+    }
+    return HK_SUCCESS;
+}
+
+void hkXmlParser::putBack(Node * node)
+{
+    m_pending.pushBack(node);
+}
+
+hkResult hkXmlParser::expandNode(StartElement * start, hkTree<Node *> & tree, hkStreamReader * reader)
+{
+    hkIstream is(reader);
+    tree.clear();
+    hkTree<Node *>::Iterator iter = tree.append(tree.iterGetRoot(), start);
+    Node * n = HK_NULL;
+    while (nextNode(&n, reader) == HK_SUCCESS)
+    {
+        if (!n)
+        {
+            return HK_SUCCESS;
+        }
+        switch (n->m_type)
+        {
+        case START_ELEMENT:
+            iter = tree.append(iter, n);
+            break;
+        case END_ELEMENT:
+            {
+                Node * p = tree.getValue(iter);
+                StartElement * se = static_cast<StartElement *>(p);
+                EndElement * ee = static_cast<EndElement *>(n);
+                if (se->m_type == START_ELEMENT && se->m_name != ee->m_name)
+                {
+                    m_lastError.printf("Expected tag to end '%s' but got '%s'", se->m_name.cString(), ee->m_name.cString());
+                    return HK_FAILURE;
+                }
+                if (se->m_type != START_ELEMENT)
+                {
+                    m_lastError.printf("Unexpected end tag '%s'", ee->m_name.cString());
+                    return HK_FAILURE;
+                }
+                iter = tree.iterParent(iter);
+                delete n;
+                if (!iter)
+                {
+                    return HK_SUCCESS;
+                }
+                break;
+            }
+        case CHARACTERS:
+            tree.append(iter, n);
+            break;
+        default:
+#line 557
+            HK_ASSERT(0x18cb354d, 0);
+        }
+    }
+    if (iter)
+    {
+        m_lastError.printf("Missing closing tag of '%s'", tree.getValue(iter)->asStart()->m_name.cString());
+    }
+    return HK_FAILURE;
+}
+
+hkResult hkXmlParser::parse(hkTree<Node *> & tree, hkStreamReader * reader)
+{
+    Node * n;
+    if (nextNode(&n, reader) != HK_SUCCESS)
+    {
+        return HK_FAILURE;
+    }
+    if (!n)
+    {
+        return HK_SUCCESS;
+    }
+    if (n->m_type != START_ELEMENT)
+    {
+        m_lastError.printf("Document does not start with an element.");
+        return HK_FAILURE;
+    }
+    StartElement * root = static_cast<StartElement *>(n);
+    return expandNode(root, tree, reader);
+}
+
+char const * hkXmlParser::getLastError() const
+{
+    return m_lastError.cString();
+}
 
 /* ---------- private code */
 

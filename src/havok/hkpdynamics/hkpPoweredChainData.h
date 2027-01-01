@@ -44,6 +44,7 @@ public:
 
     explicit hkpPoweredChainData(hkFinishLoadedObjectFlag flag);
     virtual ~hkpPoweredChainData();
+    virtual int getNumConstraintInfos();
 
     hkpBridgeAtoms m_atoms;
     hkArray<ConstraintInfo> m_infos;

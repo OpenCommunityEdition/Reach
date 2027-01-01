@@ -12,6 +12,210 @@
 
 /* ---------- public code */
 
+#include "havok/hkbase/hkUnionFind.h"
+#include "havok/hkbase/hkMathTypes.h"
+#include "havok/hkbase/hkMonitorStream.h"
+#include "havok/hkpdynamics/hkpPhysicsSystem.h"
+#include "havok/hkpdynamics/hkpWorld.h"
+#include "havok/hkpVehicle/hkpVehicleData.h"
+#include "havok/hkpVehicle/hkpVehicleInstance.h"
+#include "havok/hkserialize/hkBuiltinTypeRegistry.h"
+#include "havok/hkbase/hkVtableClassRegistry.h"
+#include "havok/hkvisualize/hkDebugDisplay.h"
+
+static int const numSegments = 12;
+int hkpVehicleViewer::m_tag;
+
+void hkpVehicleViewer::registerViewer()
+{
+    m_tag = hkProcessFactory::getInstance().registerProcess(getName(), create);
+}
+
+hkProcess * hkpVehicleViewer::create(hkArray<hkProcessContext *> const & contexts)
+{
+    return new hkpVehicleViewer(contexts);
+}
+
+char const * hkpVehicleViewer::getName()
+{
+    return "Vehicles";
+}
+
+int hkpVehicleViewer::getProcessTag()
+{
+    return m_tag;
+}
+
+hkpVehicleViewer::hkpVehicleViewer(hkArray<hkProcessContext *> const & contexts)
+    : hkpWorldViewerBase(contexts)
+{
+}
+
+void hkpVehicleViewer::init()
+{
+    if (m_context)
+    {
+        for (int i = 0; i < m_context->getNumWorlds(); ++i)
+        {
+            worldAddedCallback(m_context->getWorld(i));
+        }
+    }
+}
+
+hkpVehicleViewer::~hkpVehicleViewer()
+{
+    if (m_context)
+    {
+        for (int i = 0; i < m_context->getNumWorlds(); ++i)
+        {
+            worldRemovedCallback(m_context->getWorld(i));
+        }
+    }
+}
+
+void hkpVehicleViewer::worldAddedCallback(hkpWorld * world)
+{
+    world->markForWrite();
+    world->addActionListener(this);
+    world->addWorldPostSimulationListener(this);
+    hkpPhysicsSystem * system = world->getWorldAsOneSystem();
+    hkArray<hkpAction *> const & actions = system->getActions();
+    for (int i = 0; i < actions.getSize(); ++i)
+    {
+        actionAddedCallback(actions[i]);
+    }
+    system->removeReference();
+    world->unmarkForWrite();
+}
+
+void hkpVehicleViewer::worldRemovedCallback(hkpWorld * world)
+{
+    world->markForWrite();
+    world->removeActionListener(this);
+    world->removeWorldPostSimulationListener(this);
+    world->unmarkForWrite();
+}
+
+char const * getHkVehicleInstanceName(hkpVehicleInstance *)
+{
+    return "hkpVehicleInstance";
+}
+
+void hkpVehicleViewer::actionAddedCallback(hkpAction * action)
+{
+    hkBuiltinTypeRegistry & registry = hkBuiltinTypeRegistry::getInstance();
+    hkClass const * vehicleClass = registry.getClassNameRegistry()->getClassByName(getHkVehicleInstanceName(0));
+    hkClass const * actionClass = registry.getVtableClassRegistry()->getClassFromVirtualInstance(action);
+    if (vehicleClass && actionClass && vehicleClass->isSuperClass(*actionClass))
+    {
+        action->addReference();
+        m_vehicles.pushBack(static_cast<hkpVehicleInstance *>(action));
+    }
+}
+
+void hkpVehicleViewer::actionRemovedCallback(hkpAction * action)
+{
+    int index = m_vehicles.indexOf(static_cast<hkpVehicleInstance *>(action));
+    if (index == -1)
+    {
+        return;
+    }
+    m_vehicles.removeAt(index);
+    action->removeReference();
+}
+
+void hkpVehicleViewer::postSimulationCallback(hkpWorld * world)
+{
+    hkTimeFunctionHelper timer;
+    HK_MONITOR_TIMER("TthkpVehicleViewer::step");
+    int numVehicles = m_vehicles.getSize();
+    for (int i = 0; i < numVehicles; ++i)
+    {
+        hkpVehicleInstance const * vehicle = m_vehicles[i];
+        int numWheels = vehicle->m_wheelsInfo.getSize();
+        hkLocalBuffer<hkVector4> wheelCenters(numWheels, HK_NULL);
+
+        for (int j = 0; j < numWheels; ++j)
+        {
+            hkpVehicleData::WheelComponentParams const & wheelParams = vehicle->m_data->m_wheelParams[j];
+            hkpVehicleInstance::WheelInfo const & wheel = vehicle->m_wheelsInfo[j];
+            hkVector4 const & contactPoint = wheel.m_contactPoint.getPosition();
+            hkVector4 const & hardPoint = wheel.m_hardPointWs;
+            int bodyId = reinterpret_cast<int>(wheel.m_contactBody->getCollidable());
+            m_displayHandler->displayLine(contactPoint, hardPoint, wheel.m_contactBody ? 0xffff0000 : 0xffbc8f8f, bodyId, m_tag);
+
+            wheelCenters[j].setAddMul4(contactPoint, wheel.m_suspensionDirectionWs, -wheelParams.m_radius);
+            hkVector4 radius(wheel.m_suspensionDirectionWs);
+            hkQuaternion spinRotation(wheel.m_spinAxisWs, -wheel.m_spinAngle);
+            radius.setRotatedDir(spinRotation, radius);
+            radius.normalize3();
+            radius.mul4(wheelParams.m_radius);
+            hkVector4 start;
+            start.setAdd4(wheelCenters[j], radius);
+            hkVector4 end;
+            end.setSub4(wheelCenters[j], radius);
+            m_displayHandler->displayLine(start, end, wheel.m_contactBody ? 0xfff5f5f5 : 0xffbc8f8f, bodyId, m_tag);
+
+            hkVector4 circle[numSegments];
+            circle[0].setMul4(wheelParams.m_radius, wheel.m_suspensionDirectionWs);
+            hkQuaternion rotation(wheel.m_spinAxisWs, 360.0f / float(numSegments) * 0.0174532924f);
+            for (int k = 1; k < numSegments + 2; ++k)
+            {
+                if (k < numSegments)
+                {
+                    circle[k].setRotatedDir(rotation, circle[k - 1]);
+                }
+                if (k <= numSegments)
+                {
+                    circle[k - 1].add4(wheelCenters[j]);
+                }
+                if (k >= 2)
+                {
+                    m_displayHandler->displayLine(circle[(k - 2) % numSegments], circle[(k - 1) % numSegments],
+                        wheel.m_contactBody ? 0xfff5f5f5 : 0xffbc8f8f, bodyId, m_tag);
+                }
+            }
+        }
+
+        int axleCount = vehicle->m_data->m_numWheelsPerAxle.getSize();
+        for (int axle = 0; axle < axleCount; ++axle)
+        {
+            hkVector4 axleStart;
+            hkVector4 endPoint;
+            bool isFirst = true;
+            {
+                int wheelCount = vehicle->m_data->m_numWheelsPerAxle[axle];
+                int count = 0;
+                for (int j = 0; j < numWheels; ++j)
+                {
+                    hkpVehicleData::WheelComponentParams const & wheelParams = vehicle->m_data->m_wheelParams[j];
+                    hkpVehicleInstance::WheelInfo const & wheel = vehicle->m_wheelsInfo[j];
+                    int bodyId = reinterpret_cast<int>(wheel.m_contactBody->getCollidable());
+                    if (wheelParams.m_axle != axle)
+                    {
+                        continue;
+                    }
+                    ++count;
+                    axleStart = endPoint;
+                    endPoint = wheelCenters[j];
+                    if (isFirst)
+                    {
+                        isFirst = false;
+                    }
+                    else
+                    {
+                        m_displayHandler->displayLine(axleStart, endPoint, 0xff9acd32, bodyId, m_tag);
+                    }
+                    if (count == wheelCount)
+                    {
+                        break;
+                    }
+                }
+            }
+        }
+    }
+}
+
 /* ---------- private code */
 
 /* ---------- reverse engineering */

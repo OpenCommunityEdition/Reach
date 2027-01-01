@@ -14,9 +14,18 @@ class hkTransform;
 
 class hkSimdReal;
 
+class hkVector4Comparison;
+#ifndef __HAVOK_BASE_H__
+#include "havok/hkbase/hkVector4Comparison.h"
+#endif
+
 __declspec(align(16)) class hkVector4
 {
 public:
+    hkVector4Comparison compareLessThan4(hkVector4 const & other) const;
+    hkVector4Comparison compareGreaterThan4(hkVector4 const & other) const;
+    hkVector4Comparison compareGreaterThanEqual4(hkVector4 const & other) const;
+    void select32(hkVector4 const & a, hkVector4 const & b, hkVector4Comparison const & mask);
     int equals3(hkVector4 const & other, float tolerance) const;
     void _setMul3(class hkMatrix3 const & matrix, hkVector4 const & v);
     int equals4(hkVector4 const & other, float tolerance) const;
@@ -33,6 +42,7 @@ public:
     hkSimdReal horizontalAdd3() const;
     float dot3fpu(hkVector4 const & other) const;
     class hkVector4Comparison compareLessThanZero4() const;
+    hkVector4Comparison compareLessThanEqual4(hkVector4 const & other) const;
 
     hkSimdReal getSimdAt(int component) const;
     void setNeg3(hkVector4 const & value);

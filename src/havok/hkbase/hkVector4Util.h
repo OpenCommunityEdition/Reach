@@ -9,6 +9,8 @@
 /* ---------- definitions */
 
 class hkMatrix3;
+class hkAabb;
+struct hkAabbUint32;
 class hkTransform;
 class hkRotation;
 class hkVector4;
@@ -21,6 +23,11 @@ __declspec(align(16)) union hkIntUnion64
 
 namespace hkVector4Util
 {
+    void convertAabbToUint32(hkAabb const & aabb, hkVector4 const & offsetLow, hkVector4 const & offsetHigh,
+        hkVector4 const & scale, hkAabbUint32 & result);
+    void compressExpandedAabbUint32(hkAabbUint32 const & expanded, hkAabbUint32 & result);
+    void convertToUint16WithClip(hkVector4 const & position, hkVector4 const & offset, hkVector4 const & scale,
+        hkVector4 const & min, hkVector4 const & max, hkIntUnion64 & result);
     void buildOrthonormal(hkVector4 const & normal, hkMatrix3 & basis);
     void convertToUint16(hkVector4 const & position, hkVector4 const & offset, hkVector4 const & scale, hkIntUnion64 & result);
     void mulSigns4(hkVector4 & value, hkVector4 const & signs);

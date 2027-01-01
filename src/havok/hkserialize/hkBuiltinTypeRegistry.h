@@ -24,6 +24,12 @@ public:
     virtual void reinitialize() = 0;
 };
 
+template<>
+inline hkBuiltinTypeRegistry & hkSingleton<hkBuiltinTypeRegistry>::getInstance()
+{
+    return *s_instance;
+}
+
 /* ---------- prototypes */
 
 /* ---------- globals */

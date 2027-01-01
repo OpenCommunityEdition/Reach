@@ -41,6 +41,12 @@ public:
     virtual void initWeldingInfo(hkpWeldingUtility::WeldingType type);
     virtual void setWeldingInfo(hkpShapeKey key, short info);
 
+    hkpSampledHeightFieldShape const * getHeightFieldShape() const;
+    float getRadius() const
+    {
+        return m_radius;
+    }
+
     hkpSampledHeightFieldShape const * m_heightfield;
     int m_childSize;
     float m_radius;

@@ -23,6 +23,8 @@ public:
     ~hkStringPtr();
     hkStringPtr & operator=(char const * string);
 
+    int compareTo(char const * s) const;
+    int operator!=(char const * str) const { return compareTo(str) != 0; }
     int operator==(char const * str) const;
     hkStringPtr & operator=(hkStringPtr const & other);
     int getLength() const;

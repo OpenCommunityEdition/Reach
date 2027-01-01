@@ -23,6 +23,8 @@ struct hkpCylinderShapeDefaults
 class hkpCylinderShape : public hkpConvexShape
 {
 public:
+    float getCylinderRadius() const;
+    hkVector4 const & getVertex(int index) const;
     enum VertexIdEncoding
     {
         VERTEX_ID_ENCODING_IS_BASE_A_SHIFT = 7,

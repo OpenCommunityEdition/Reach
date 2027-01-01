@@ -54,6 +54,7 @@ public:
     {
     }
 
+    hkArray<hkpAction *> const & getActions() const;
     void copy(hkpPhysicsSystem const & other);
     virtual ~hkpPhysicsSystem();
     virtual hkpPhysicsSystem * clone() const;

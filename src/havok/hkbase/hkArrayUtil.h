@@ -492,6 +492,7 @@ public:
         return hkArrayBase<T>::_expandOne(Allocator().get(this));
     }
 
+    void swap(hkArray & a);
     void pushBack(T const & value);
 
     void reserve(int numElements);

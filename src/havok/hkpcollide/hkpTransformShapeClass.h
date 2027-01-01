@@ -18,6 +18,8 @@
 class hkpTransformShape : public hkpShape
 {
 public:
+    hkTransform const & getTransform() const;
+    hkpShape const * getChildShape() const;
     static hkClass const & staticClass();
     static hkInternalClassMember const Members[];
     static void * operator new(unsigned int size, void * storage);

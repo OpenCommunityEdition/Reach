@@ -9,12 +9,18 @@
 /* ---------- definitions */
 
 class hkVector4;
+class hkMotionState;
 class hkAabb;
 class hkTransform;
 
 class hkAabbUtil
 {
 public:
+    struct OffsetAabbInput;
+    static void initOffsetAabbInput(hkMotionState const * motionState, OffsetAabbInput & input);
+    static void sweepOffsetAabb(OffsetAabbInput const & input, hkAabb const & aabbIn, hkAabb & aabbOut);
+    static void sweepAabb(hkMotionState const * motionState, float tolerance, hkAabb const & aabbIn, hkAabb & aabbOut);
+    static void calcAabb(hkTransform const & transform, hkVector4 const & halfExtents, float tolerance, hkAabb & bounds);
     static void calcAabb(hkTransform const & transform, hkVector4 const & halfExtents,
         hkVector4 const & center, float tolerance, hkAabb & bounds);
 };

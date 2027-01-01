@@ -112,6 +112,24 @@ inline void hkArray<T, Allocator>::setSize(int size, T const & fillValue)
     hkArrayBase<T>::_setSize(Allocator().get(this), size, fillValue);
 }
 
+template<typename T, typename Allocator>
+inline void hkArray<T, Allocator>::swap(hkArray & a)
+{
+#line 544
+    HK_ASSERT(0xf032e612, 0==(hkArrayBase<T>::m_capacityAndFlags&hkArrayBase<T>::DONT_DEALLOCATE_FLAG) || hkArrayBase<T>::m_data == HK_NULL);
+    HK_ASSERT(0xf032e613, 0==(a.m_capacityAndFlags&hkArrayBase<T>::DONT_DEALLOCATE_FLAG) || a.m_data == HK_NULL);
+
+    T * data = m_data;
+    m_data = a.m_data;
+    a.m_data = data;
+    int n = m_size;
+    m_size = a.m_size;
+    a.m_size = n;
+    int capacityAndFlags = m_capacityAndFlags;
+    m_capacityAndFlags = a.m_capacityAndFlags;
+    a.m_capacityAndFlags = capacityAndFlags;
+}
+
 #pragma pop_macro("__FILE_HAVOK__")
 
 template<typename T>

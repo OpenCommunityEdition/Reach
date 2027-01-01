@@ -18,6 +18,17 @@
     } while (0)
 
 
+#define HK_ERROR(id, msg) \
+    do { \
+        char buf[512]; \
+        hkErrStream ostr(buf, sizeof(buf)); \
+        ostr << msg; \
+        if (hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ERROR, id, buf, __FILE_HAVOK__, __LINE__)) \
+        { \
+            __debugbreak(); \
+        } \
+    } while (0)
+
 #define HK_ASSERT(id, cond) \
     do { \
         if (!(cond) && hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ASSERT, id, #cond, __FILE_HAVOK__, __LINE__)) \

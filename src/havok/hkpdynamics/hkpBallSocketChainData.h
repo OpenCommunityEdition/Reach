@@ -38,6 +38,7 @@ public:
 
     explicit hkpBallSocketChainData(hkFinishLoadedObjectFlag flag);
     virtual ~hkpBallSocketChainData();
+    virtual int getNumConstraintInfos();
 
     hkpBridgeAtoms m_atoms;
     hkArray<ConstraintInfo> m_infos;

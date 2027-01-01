@@ -1,0 +1,117 @@
+{
+  "cluster": "hkpTriSampledHeightFieldBvTreeShape",
+  "description": "havok/hkpcollide/hkpTriSampledHeightFieldBvTreeShape.cpp (14 functions, 4060 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpTriSampledHeightFieldBvTreeShape.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkAabb.h",
+    "src/havok/hkbase/hkAabbUtil.h",
+    "src/havok/hkbase/hkVector4.h",
+    "src/havok/hkbase/hkVector4Util.h",
+    "src/havok/hkpcollide/hkpBvTreeShape.h",
+    "src/havok/hkpcollide/hkpTriSampledHeightFieldBvTreeShape.h",
+    "src/havok/hkpcollide/hkpTriSampledHeightFieldCollection.h",
+    "src/havok/hkpcollide/hkpTriSampledHeightFieldCollectionClass.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkpTriSampledHeightFieldBvTreeShape@@QAA@PBVhkpTriSampledHeightFieldCollection@@VhkBool@@@Z",
+      "symbol": "??0hkpTriSampledHeightFieldBvTreeShape@@QAA@PBVhkpTriSampledHeightFieldCollection@@VhkBool@@@Z",
+      "rva": "0x83fce608",
+      "size_bytes": 120,
+      "tu_file": "src/havok/hkpcollide/hkpTriSampledHeightFieldBvTreeShape.cpp"
+    },
+    {
+      "name": "?queryObb@hkpTriSampledHeightFieldBvTreeShape@@UBAXABVhkTransform@@ABVhkVector4@@MAAV?$hkArray@IUhkContainerHeapAllocator@@@@@Z",
+      "symbol": "?queryObb@hkpTriSampledHeightFieldBvTreeShape@@UBAXABVhkTransform@@ABVhkVector4@@MAAV?$hkArray@IUhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x83fce680",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpcollide/hkpTriSampledHeightFieldBvTreeShape.cpp"
+    },
+    {
+      "name": "?getExtentsForQueryAabb@hkpTriSampledHeightFieldBvTreeShape@@KA?AVhkBool@@AAVhkAabb@@PBVhkpTriSampledHeightFieldCollection@@AAI222@Z",
+      "symbol": "?getExtentsForQueryAabb@hkpTriSampledHeightFieldBvTreeShape@@KA?AVhkBool@@AAVhkAabb@@PBVhkpTriSampledHeightFieldCollection@@AAI222@Z",
+      "rva": "0x83fce6f0",
+      "size_bytes": 592,
+      "tu_file": "src/havok/hkpcollide/hkpTriSampledHeightFieldBvTreeShape.cpp"
+    },
+    {
+      "name": "?queryAabbImpl@hkpTriSampledHeightFieldBvTreeShape@@UBAIABVhkAabb@@PAIH@Z",
+      "symbol": "?queryAabbImpl@hkpTriSampledHeightFieldBvTreeShape@@UBAIABVhkAabb@@PAIH@Z",
+      "rva": "0x83fce940",
+      "size_bytes": 1172,
+      "tu_file": "src/havok/hkpcollide/hkpTriSampledHeightFieldBvTreeShape.cpp"
+    },
+    {
+      "name": "?queryAabb@hkpTriSampledHeightFieldBvTreeShape@@UBAXABVhkAabb@@AAV?$hkArray@IUhkContainerHeapAllocator@@@@@Z",
+      "symbol": "?queryAabb@hkpTriSampledHeightFieldBvTreeShape@@UBAXABVhkAabb@@AAV?$hkArray@IUhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x83fcedd8",
+      "size_bytes": 1160,
+      "tu_file": "src/havok/hkpcollide/hkpTriSampledHeightFieldBvTreeShape.cpp"
+    },
+    {
+      "name": "?getAabbImpl@hkpTriSampledHeightFieldBvTreeShape@@UBAXABVhkTransform@@MAAVhkAabb@@@Z",
+      "symbol": "?getAabbImpl@hkpTriSampledHeightFieldBvTreeShape@@UBAXABVhkTransform@@MAAVhkAabb@@@Z",
+      "rva": "0x83fcf260",
+      "size_bytes": 112,
+      "tu_file": "src/havok/hkpcollide/hkpTriSampledHeightFieldBvTreeShape.cpp"
+    },
+    {
+      "name": "?castRayImpl@hkpTriSampledHeightFieldBvTreeShape@@UBA?AVhkBool@@ABUhkpShapeRayCastInput@@AAUhkpShapeRayCastOutput@@@Z",
+      "symbol": "?castRayImpl@hkpTriSampledHeightFieldBvTreeShape@@UBA?AVhkBool@@ABUhkpShapeRayCastInput@@AAUhkpShapeRayCastOutput@@@Z",
+      "rva": "0x83fcf2d0",
+      "size_bytes": 92,
+      "tu_file": "src/havok/hkpcollide/hkpTriSampledHeightFieldBvTreeShape.cpp"
+    },
+    {
+      "name": "?castRayWithCollectorImpl@hkpTriSampledHeightFieldBvTreeShape@@UBAXABUhkpShapeRayCastInput@@ABVhkpCdBody@@AAVhkpRayHitCollector@@@Z",
+      "symbol": "?castRayWithCollectorImpl@hkpTriSampledHeightFieldBvTreeShape@@UBAXABUhkpShapeRayCastInput@@ABVhkpCdBody@@AAVhkpRayHitCollector@@@Z",
+      "rva": "0x83fcf330",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkpcollide/hkpTriSampledHeightFieldBvTreeShape.cpp"
+    },
+    {
+      "name": "?calcSizeForSpu@hkpTriSampledHeightFieldBvTreeShape@@UBAHABUCalcSizeForSpuInput@hkpShape@@H@Z",
+      "symbol": "?calcSizeForSpu@hkpTriSampledHeightFieldBvTreeShape@@UBAHABUCalcSizeForSpuInput@hkpShape@@H@Z",
+      "rva": "0x83fcf380",
+      "size_bytes": 140,
+      "tu_file": "src/havok/hkpcollide/hkpTriSampledHeightFieldBvTreeShape.cpp"
+    },
+    {
+      "name": "?getRadius@hkpTriSampledHeightFieldCollection@@QBAMXZ",
+      "symbol": "?getRadius@hkpTriSampledHeightFieldCollection@@QBAMXZ",
+      "rva": "0x83fcf410",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpcollide/hkpTriSampledHeightFieldBvTreeShape.cpp"
+    },
+    {
+      "name": "?_addHit@@YAXIPAIAAHH@Z",
+      "symbol": "?_addHit@@YAXIPAIAAHH@Z",
+      "rva": "0x83fcf420",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkpcollide/hkpTriSampledHeightFieldBvTreeShape.cpp"
+    },
+    {
+      "name": "?setSize@?$hkArray@IUhkContainerHeapAllocator@@@@QAAXH@Z",
+      "symbol": "?setSize@?$hkArray@IUhkContainerHeapAllocator@@@@QAAXH@Z",
+      "rva": "0x83fcf478",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpcollide/hkpTriSampledHeightFieldBvTreeShape.cpp"
+    },
+    {
+      "name": "?_setSize@?$hkArrayBase@I@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "symbol": "?_setSize@?$hkArrayBase@I@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "rva": "0x83fcf4d8",
+      "size_bytes": 200,
+      "tu_file": "src/havok/hkpcollide/hkpTriSampledHeightFieldBvTreeShape.cpp"
+    },
+    {
+      "name": "?isEmpty@hkAabb@@QBA?AVhkBool@@XZ",
+      "symbol": "?isEmpty@hkAabb@@QBA?AVhkBool@@XZ",
+      "rva": "0x83fcf5a0",
+      "size_bytes": 92,
+      "tu_file": "src/havok/hkpcollide/hkpTriSampledHeightFieldBvTreeShape.cpp"
+    }
+  ]
+}

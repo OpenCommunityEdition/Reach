@@ -78,6 +78,10 @@ public:
 
     char const * getName() const;
     hkClass const * getClass() const;
+    int getArrayMemberSize() const;
+    Type getArrayType() const;
+    hkClassEnum const & getEnumType() const;
+    int getEnumValue(void const * value) const;
     int getOffset() const;
     void setOffset(int offset) { m_offset = static_cast<unsigned short>(offset); }
     int getCstyleArraySize() const;

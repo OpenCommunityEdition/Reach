@@ -19,6 +19,13 @@ public:
     static hkClass const & staticClass();
     static hkInternalClassMember const Members[];
 
+    hkpTriSampledHeightFieldBvTreeShape(hkpTriSampledHeightFieldCollection const * collection, hkBool wantAabbRejectionTest);
+
+protected:
+    static hkBool getExtentsForQueryAabb(hkAabb & aabb, hkpTriSampledHeightFieldCollection const * collection,
+        unsigned int & minX, unsigned int & maxX, unsigned int & minZ, unsigned int & maxZ);
+
+public:
     virtual int calcSizeForSpu(CalcSizeForSpuInput const & input, int sizeLeft) const;
     virtual void getAabbImpl(hkTransform const & transform, float tolerance, hkAabb & out) const;
     virtual hkBool castRayImpl(hkpShapeRayCastInput const & input, hkpShapeRayCastOutput & output) const;

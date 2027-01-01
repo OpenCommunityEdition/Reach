@@ -39,6 +39,7 @@ public:
 
     explicit hkpStiffSpringChainData(hkFinishLoadedObjectFlag flag);
     virtual ~hkpStiffSpringChainData();
+    virtual int getNumConstraintInfos();
 
     hkpBridgeAtoms m_atoms;
     hkArray<ConstraintInfo> m_infos;

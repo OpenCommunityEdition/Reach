@@ -137,6 +137,7 @@ public:
     class hkpConstraintInstance * getConstraint(int index);
     virtual void deallocateInternalArrays();
     virtual hkMotionState * getMotionState();
+    hkpMotion * getMotion();
 
     hkpMaterial m_material;
     hkpLimitContactImpulseUtil * m_limitContactImpulseUtil;

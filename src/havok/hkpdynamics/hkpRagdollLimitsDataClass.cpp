@@ -14,6 +14,96 @@
 
 /* ---------- private code */
 
+#include <stddef.h>
+
+static hkInternalClassEnumItem const AxisItems[] =
+{
+    { hkpRagdollLimitsData::Atoms::AXIS_TWIST, "AXIS_TWIST" },
+    { hkpRagdollLimitsData::Atoms::AXIS_PLANES, "AXIS_PLANES" },
+    { hkpRagdollLimitsData::Atoms::AXIS_CROSS_PRODUCT, "AXIS_CROSS_PRODUCT" }
+};
+
+static hkInternalClassEnum const hkpRagdollLimitsDataAtomsEnums[] =
+{
+    { "Axis", AxisItems, 3, 0, 0 }
+};
+
+hkClassEnum const * hkpRagdollLimitsDataAtomsAxisEnum = reinterpret_cast<hkClassEnum const *>(hkpRagdollLimitsDataAtomsEnums);
+
+static hkInternalClassMember const hkpRagdollLimitsDataAtomsClass_Members[] =
+{
+    { "rotations", &hkpSetLocalRotationsConstraintAtomClass, 0, 25, 0, 0, 0, offsetof(hkpRagdollLimitsData::Atoms, m_rotations), 0 },
+    { "twistLimit", &hkpTwistLimitConstraintAtomClass, 0, 25, 0, 0, 0, offsetof(hkpRagdollLimitsData::Atoms, m_twistLimit), 0 },
+    { "coneLimit", &hkpConeLimitConstraintAtomClass, 0, 25, 0, 0, 0, offsetof(hkpRagdollLimitsData::Atoms, m_coneLimit), 0 },
+    { "planesLimit", &hkpConeLimitConstraintAtomClass, 0, 25, 0, 0, 0, offsetof(hkpRagdollLimitsData::Atoms, m_planesLimit), 0 }
+};
+
+hkClass const hkpRagdollLimitsDataAtomsClass(
+    "hkpRagdollLimitsDataAtoms", 0, sizeof(hkpRagdollLimitsData::Atoms), 0, 0,
+    reinterpret_cast<hkClassEnum const *>(hkpRagdollLimitsDataAtomsEnums), 1,
+    reinterpret_cast<hkClassMember const *>(hkpRagdollLimitsDataAtomsClass_Members), 4,
+    0, 0, 0, 0);
+
+hkClass const & hkpRagdollLimitsData::Atoms::staticClass()
+{
+    return hkpRagdollLimitsDataAtomsClass;
+}
+
+void finishLoadedObjecthkpRagdollLimitsDataAtoms(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpRagdollLimitsData::Atoms(flag);
+}
+
+void cleanupLoadedObjecthkpRagdollLimitsDataAtoms(void * object)
+{
+    static_cast<hkpRagdollLimitsData::Atoms *>(object)->~Atoms();
+}
+
+hkTypeInfo const hkpRagdollLimitsDataAtomsTypeInfo("hkpRagdollLimitsDataAtoms", finishLoadedObjecthkpRagdollLimitsDataAtoms, cleanupLoadedObjecthkpRagdollLimitsDataAtoms, 0);
+
+static hkInternalClassMember const hkpRagdollLimitsDataClass_Members[] =
+{
+    { "atoms", &hkpRagdollLimitsDataAtomsClass, 0, 25, 0, 0, 256, offsetof(hkpRagdollLimitsData, m_atoms), 0 }
+};
+
+hkClass const hkpRagdollLimitsDataClass(
+    "hkpRagdollLimitsData", &hkpConstraintDataClass, sizeof(hkpRagdollLimitsData), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpRagdollLimitsDataClass_Members), 1,
+    0, 0, 0, 0);
+
+hkClass const & hkpRagdollLimitsData::staticClass()
+{
+    return hkpRagdollLimitsDataClass;
+}
+
+void finishLoadedObjecthkpRagdollLimitsData(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpRagdollLimitsData(flag);
+}
+
+void cleanupLoadedObjecthkpRagdollLimitsData(void * object)
+{
+    static_cast<hkpRagdollLimitsData *>(object)->~hkpRagdollLimitsData();
+}
+
+void const * getVtablehkpRagdollLimitsData()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpRagdollLimitsData)];
+    } storage;
+    new (storage.bytes) hkpRagdollLimitsData(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpRagdollLimitsDataTypeInfo("hkpRagdollLimitsData", finishLoadedObjecthkpRagdollLimitsData, cleanupLoadedObjecthkpRagdollLimitsData, getVtablehkpRagdollLimitsData());
+
 /* ---------- reverse engineering */
 
 // const hkpRagdollLimitsData::`RTTI Complete Object Locator'; // "??_R4hkpRagdollLimitsData@@6B@"

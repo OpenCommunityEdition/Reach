@@ -6,6 +6,8 @@
 
 #include "havok\hkbase\hkArrayUtil.h"
 
+#include "havok/hkbase/hkPadSpuInline.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -20,12 +22,16 @@ public:
 
     int getSizeDebug() const
     {
-        return m_size;
+        return m_debugSize;
     }
 
+protected:
+    hkFixedArray() {}
+
 private:
-    T * m_data;
-    int m_size;
+    template<typename U> friend class hkLocalBuffer;
+    hkPadSpu<T *> m_data;
+    int m_debugSize;
 };
 
 template<typename T>
@@ -62,6 +68,43 @@ private:
 /* ---------- globals */
 
 /* ---------- public code */
+
+template<typename T>
+inline void hkPadSpu<T>::operator=(T value)
+{
+    m_value = value;
+}
+
+template<typename T>
+inline T & hkFixedArray<T>::operator[](int i)
+{
+#pragma push_macro("__FILE_HAVOK__")
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Common/Base/Container/LocalArray/hkLocalBuffer.h"
+#line 82
+    HK_ASSERT(0x394e9c6c, i >= 0 && i < m_debugSize);
+#pragma pop_macro("__FILE_HAVOK__")
+    return m_data[i];
+}
+
+template<typename T>
+inline T * hkFixedArray<T>::begin()
+{
+    return m_data;
+}
+
+template<typename T>
+inline hkLocalBuffer<T>::hkLocalBuffer(int size, char const * name)
+{
+    m_data = hkAllocateStack<T>(size, HK_NULL);
+    m_debugSize = size;
+}
+
+template<typename T>
+inline hkLocalBuffer<T>::~hkLocalBuffer()
+{
+    hkDeallocateStack(m_data.val());
+}
 
 #endif // __HKUNIONFIND_H__
 

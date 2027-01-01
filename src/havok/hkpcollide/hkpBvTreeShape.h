@@ -23,5 +23,7 @@ public:
         BVTREE_MAX
     };
 
+    hkpBvTreeShape(hkpShapeType type, BvTreeType treeType);
+
     hkEnum<BvTreeType, unsigned char> m_bvTreeType;
 };

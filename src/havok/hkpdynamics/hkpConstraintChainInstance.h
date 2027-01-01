@@ -12,11 +12,7 @@
 #include "havok/hkbase/hkMemoryRouter.h"
 #include "havok/hkbase/hkClass.h"
 
-class hkpConstraintChainData : public hkpConstraintData
-{
-public:
-    virtual int getNumConstraintInfos() = 0;
-};
+#include "havok/hkpdynamics/hkpConstraintChainDataClass.h"
 
 class hkpConstraintChainInstanceAction;
 
@@ -42,6 +38,7 @@ public:
     }
 
     explicit hkpConstraintChainInstance(hkpConstraintChainData * data);
+    hkpConstraintChainData * getData() const;
     void addEntity(hkpEntity * entity);
     virtual ~hkpConstraintChainInstance();
     virtual void entityRemovedCallback(hkpEntity * entity);

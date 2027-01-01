@@ -1,0 +1,264 @@
+{
+  "cluster": "hkpConvexRadiusBuilder",
+  "description": "havok/hkputilities/hkpConvexRadiusBuilder.cpp (35 functions, 8940 bytes of .text)",
+  "tus": [
+    "src/havok/hkputilities/hkpConvexRadiusBuilder.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkAabb.h",
+    "src/havok/hkinternal/hkGeometryUtility.h",
+    "src/havok/hkpcollide/hkpConvexTransformShapeClass.h",
+    "src/havok/hkpcollide/hkpConvexTranslateShapeClass.h",
+    "src/havok/hkpcollide/hkpConvexVerticesShapeClass.h",
+    "src/havok/hkpcollide/hkpCylinderShapeClass.h",
+    "src/havok/hkpcollide/hkpTransformShapeClass.h",
+    "src/havok/hkputilities/hkpConvexRadiusBuilder.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkpConvexRadiusBuilderEnvironment@hkpConvexRadiusBuilder@@QAA@XZ",
+      "symbol": "??0hkpConvexRadiusBuilderEnvironment@hkpConvexRadiusBuilder@@QAA@XZ",
+      "rva": "0x83f60b48",
+      "size_bytes": 28,
+      "tu_file": "src/havok/hkputilities/hkpConvexRadiusBuilder.cpp"
+    },
+    {
+      "name": "??0hkpConvexRadiusBuilder@@QAA@ABUhkpConvexRadiusBuilderEnvironment@0@@Z",
+      "symbol": "??0hkpConvexRadiusBuilder@@QAA@ABUhkpConvexRadiusBuilderEnvironment@0@@Z",
+      "rva": "0x83f60b68",
+      "size_bytes": 92,
+      "tu_file": "src/havok/hkputilities/hkpConvexRadiusBuilder.cpp"
+    },
+    {
+      "name": "?buildDisplayGeometries@hkpConvexRadiusBuilder@@QAAXPBVhkpShape@@AAV?$hkArray@PAVhkDisplayGeometry@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "?buildDisplayGeometries@hkpConvexRadiusBuilder@@QAAXPBVhkpShape@@AAV?$hkArray@PAVhkDisplayGeometry@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x83f60bc8",
+      "size_bytes": 92,
+      "tu_file": "src/havok/hkputilities/hkpConvexRadiusBuilder.cpp"
+    },
+    {
+      "name": "?buildShapeDisplay@hkpConvexRadiusBuilder@@QAAXPBVhkpShape@@ABVhkTransform@@AAV?$hkArray@PAVhkDisplayGeometry@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "?buildShapeDisplay@hkpConvexRadiusBuilder@@QAAXPBVhkpShape@@ABVhkTransform@@AAV?$hkArray@PAVhkDisplayGeometry@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x83f60c28",
+      "size_bytes": 4112,
+      "tu_file": "src/havok/hkputilities/hkpConvexRadiusBuilder.cpp"
+    },
+    {
+      "name": "?_createConvexDisplayFromPlanes@@YAPAVhkDisplayConvex@@ABV?$hkArray@VhkVector4@@UhkContainerHeapAllocator@@@@ABVhkTransform@@@Z",
+      "symbol": "?_createConvexDisplayFromPlanes@@YAPAVhkDisplayConvex@@ABV?$hkArray@VhkVector4@@UhkContainerHeapAllocator@@@@ABVhkTransform@@@Z",
+      "rva": "0x83f61c38",
+      "size_bytes": 432,
+      "tu_file": "src/havok/hkputilities/hkpConvexRadiusBuilder.cpp"
+    },
+    {
+      "name": "?_getPlaneToSurfaceDistance@@YAMPBVhkpConvexVerticesShape@@@Z",
+      "symbol": "?_getPlaneToSurfaceDistance@@YAMPBVhkpConvexVerticesShape@@@Z",
+      "rva": "0x83f61de8",
+      "size_bytes": 324,
+      "tu_file": "src/havok/hkputilities/hkpConvexRadiusBuilder.cpp"
+    },
+    {
+      "name": "?_addBoundingPlanes@@YAXPBVhkpShape@@MAAV?$hkArray@VhkVector4@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "?_addBoundingPlanes@@YAXPBVhkpShape@@MAAV?$hkArray@VhkVector4@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x83f61f30",
+      "size_bytes": 596,
+      "tu_file": "src/havok/hkputilities/hkpConvexRadiusBuilder.cpp"
+    },
+    {
+      "name": "?getCurrentRawGeometry@hkpConvexRadiusBuilder@@IAAPAVhkDisplayGeometry@@AAV?$hkArray@PAVhkDisplayGeometry@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "?getCurrentRawGeometry@hkpConvexRadiusBuilder@@IAAPAVhkDisplayGeometry@@AAV?$hkArray@PAVhkDisplayGeometry@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x83f62188",
+      "size_bytes": 196,
+      "tu_file": "src/havok/hkputilities/hkpConvexRadiusBuilder.cpp"
+    },
+    {
+      "name": "?resetCurrentRawGeometry@hkpConvexRadiusBuilder@@QAAXXZ",
+      "symbol": "?resetCurrentRawGeometry@hkpConvexRadiusBuilder@@QAAXXZ",
+      "rva": "0x83f62250",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkputilities/hkpConvexRadiusBuilder.cpp"
+    },
+    {
+      "name": "?registerUserConvexRadiusDisplayBuilder@hkpUserConvexRadiusBuilder@@QAAXP6AXPBVhkpShape@@ABVhkTransform@@AAV?$hkArray@PAVhkDisplayGeometry@@UhkContainerHeapAllocator@@@@PAVhkpConvexRadiusBuilder@@@ZW4hkpShapeType@@@Z",
+      "symbol": "?registerUserConvexRadiusDisplayBuilder@hkpUserConvexRadiusBuilder@@QAAXP6AXPBVhkpShape@@ABVhkTransform@@AAV?$hkArray@PAVhkDisplayGeometry@@UhkContainerHeapAllocator@@@@PAVhkpConvexRadiusBuilder@@@ZW4hkpShapeType@@@Z",
+      "rva": "0x83f62268",
+      "size_bytes": 304,
+      "tu_file": "src/havok/hkputilities/hkpConvexRadiusBuilder.cpp"
+    },
+    {
+      "name": "?hkpUserConvexRadiusBuildercreate@@YAPAVhkReferencedObject@@XZ",
+      "symbol": "?hkpUserConvexRadiusBuildercreate@@YAPAVhkReferencedObject@@XZ",
+      "rva": "0x83f62398",
+      "size_bytes": 80,
+      "tu_file": "src/havok/hkputilities/hkpConvexRadiusBuilder.cpp"
+    },
+    {
+      "name": "merged_83F623E8",
+      "symbol": "merged_83F623E8",
+      "rva": "0x83f623e8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpConvexRadiusBuilder.cpp"
+    },
+    {
+      "name": "??3hkpConvexRadiusBuilder@@SAXPAX@Z",
+      "symbol": "??3hkpConvexRadiusBuilder@@SAXPAX@Z",
+      "rva": "0x83f62430",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkputilities/hkpConvexRadiusBuilder.cpp"
+    },
+    {
+      "name": "?getInstance@?$hkSingleton@VhkpUserConvexRadiusBuilder@@@@SAAAVhkpUserConvexRadiusBuilder@@XZ",
+      "symbol": "?getInstance@?$hkSingleton@VhkpUserConvexRadiusBuilder@@@@SAAAVhkpUserConvexRadiusBuilder@@XZ",
+      "rva": "0x83f62488",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkputilities/hkpConvexRadiusBuilder.cpp"
+    },
+    {
+      "name": "?pushBack@?$hkArray@UUserShapeBuilder@hkpUserConvexRadiusBuilder@@UhkContainerHeapAllocator@@@@QAAXABUUserShapeBuilder@hkpUserConvexRadiusBuilder@@@Z",
+      "symbol": "?pushBack@?$hkArray@UUserShapeBuilder@hkpUserConvexRadiusBuilder@@UhkContainerHeapAllocator@@@@QAAXABUUserShapeBuilder@hkpUserConvexRadiusBuilder@@@Z",
+      "rva": "0x83f62498",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkputilities/hkpConvexRadiusBuilder.cpp"
+    },
+    {
+      "name": "??0?$hkArray@VhkVector4@@UhkContainerHeapAllocator@@@@QAA@H@Z",
+      "symbol": "??0?$hkArray@VhkVector4@@UhkContainerHeapAllocator@@@@QAA@H@Z",
+      "rva": "0x83f624f8",
+      "size_bytes": 252,
+      "tu_file": "src/havok/hkputilities/hkpConvexRadiusBuilder.cpp"
+    },
+    {
+      "name": "??A?$hkArrayBase@UUserShapeBuilder@hkpUserConvexRadiusBuilder@@@@QAAAAUUserShapeBuilder@hkpUserConvexRadiusBuilder@@H@Z",
+      "symbol": "??A?$hkArrayBase@UUserShapeBuilder@hkpUserConvexRadiusBuilder@@@@QAAAAUUserShapeBuilder@hkpUserConvexRadiusBuilder@@H@Z",
+      "rva": "0x83f625f8",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkputilities/hkpConvexRadiusBuilder.cpp"
+    },
+    {
+      "name": "?getSize@?$hkArrayBase@UUserShapeBuilder@hkpUserConvexRadiusBuilder@@@@QBAHXZ",
+      "symbol": "?getSize@?$hkArrayBase@UUserShapeBuilder@hkpUserConvexRadiusBuilder@@@@QBAHXZ",
+      "rva": "0x83f626a0",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpConvexRadiusBuilder.cpp"
+    },
+    {
+      "name": "?_pushBack@?$hkArrayBase@UUserShapeBuilder@hkpUserConvexRadiusBuilder@@@@QAAXAAVhkMemoryAllocator@@ABUUserShapeBuilder@hkpUserConvexRadiusBuilder@@@Z",
+      "symbol": "?_pushBack@?$hkArrayBase@UUserShapeBuilder@hkpUserConvexRadiusBuilder@@@@QAAXAAVhkMemoryAllocator@@ABUUserShapeBuilder@hkpUserConvexRadiusBuilder@@@Z",
+      "rva": "0x83f626b0",
+      "size_bytes": 368,
+      "tu_file": "src/havok/hkputilities/hkpConvexRadiusBuilder.cpp"
+    },
+    {
+      "name": "?setOwnedData@?$hkArrayBase@VhkVector4@@@@QAAXPAVhkVector4@@HH@Z",
+      "symbol": "?setOwnedData@?$hkArrayBase@VhkVector4@@@@QAAXPAVhkVector4@@HH@Z",
+      "rva": "0x83f62820",
+      "size_bytes": 264,
+      "tu_file": "src/havok/hkputilities/hkpConvexRadiusBuilder.cpp"
+    },
+    {
+      "name": "?getCapacity@?$hkArrayBase@UUserShapeBuilder@hkpUserConvexRadiusBuilder@@@@QBAHXZ",
+      "symbol": "?getCapacity@?$hkArrayBase@UUserShapeBuilder@hkpUserConvexRadiusBuilder@@@@QBAHXZ",
+      "rva": "0x83f62928",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkputilities/hkpConvexRadiusBuilder.cpp"
+    },
+    {
+      "name": "??$constructWithCopy@UUserShapeBuilder@hkpUserConvexRadiusBuilder@@@hkArrayUtil@@SAXPAUUserShapeBuilder@hkpUserConvexRadiusBuilder@@HABU12@U?$hkTraitBool@$0A@@@@Z",
+      "symbol": "??$constructWithCopy@UUserShapeBuilder@hkpUserConvexRadiusBuilder@@@hkArrayUtil@@SAXPAUUserShapeBuilder@hkpUserConvexRadiusBuilder@@HABU12@U?$hkTraitBool@$0A@@@@Z",
+      "rva": "0x83f62940",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkputilities/hkpConvexRadiusBuilder.cpp"
+    },
+    {
+      "name": "??0hkpUserConvexRadiusBuilder@@QAA@XZ",
+      "symbol": "??0hkpUserConvexRadiusBuilder@@QAA@XZ",
+      "rva": "0x83f629e8",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkputilities/hkpConvexRadiusBuilder.cpp"
+    },
+    {
+      "name": "merged_83F62A40",
+      "symbol": "merged_83F62A40",
+      "rva": "0x83f62a40",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpConvexRadiusBuilder.cpp"
+    },
+    {
+      "name": "??1hkpUserConvexRadiusBuilder@@UAA@XZ",
+      "symbol": "??1hkpUserConvexRadiusBuilder@@UAA@XZ",
+      "rva": "0x83f62a88",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkputilities/hkpConvexRadiusBuilder.cpp"
+    },
+    {
+      "name": "??0?$hkSingleton@VhkpUserConvexRadiusBuilder@@@@IAA@XZ",
+      "symbol": "??0?$hkSingleton@VhkpUserConvexRadiusBuilder@@@@IAA@XZ",
+      "rva": "0x83f62ac0",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkputilities/hkpConvexRadiusBuilder.cpp"
+    },
+    {
+      "name": "??0?$hkArray@UUserShapeBuilder@hkpUserConvexRadiusBuilder@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??0?$hkArray@UUserShapeBuilder@hkpUserConvexRadiusBuilder@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x83f62ad0",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkputilities/hkpConvexRadiusBuilder.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@UUserShapeBuilder@hkpUserConvexRadiusBuilder@@@@QAA@XZ",
+      "symbol": "??0?$hkArrayBase@UUserShapeBuilder@hkpUserConvexRadiusBuilder@@@@QAA@XZ",
+      "rva": "0x83f62b00",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkputilities/hkpConvexRadiusBuilder.cpp"
+    },
+    {
+      "name": "??1?$hkArray@UUserShapeBuilder@hkpUserConvexRadiusBuilder@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@UUserShapeBuilder@hkpUserConvexRadiusBuilder@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x83f62b30",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkputilities/hkpConvexRadiusBuilder.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@UUserShapeBuilder@hkpUserConvexRadiusBuilder@@@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@UUserShapeBuilder@hkpUserConvexRadiusBuilder@@@@QAA@XZ",
+      "rva": "0x83f62b60",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkputilities/hkpConvexRadiusBuilder.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@UUserShapeBuilder@hkpUserConvexRadiusBuilder@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@UUserShapeBuilder@hkpUserConvexRadiusBuilder@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x83f62cd0",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkputilities/hkpConvexRadiusBuilder.cpp"
+    },
+    {
+      "name": "?_clearAndDeallocate@?$hkArrayBase@UUserShapeBuilder@hkpUserConvexRadiusBuilder@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@UUserShapeBuilder@hkpUserConvexRadiusBuilder@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x83f62d20",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkputilities/hkpConvexRadiusBuilder.cpp"
+    },
+    {
+      "name": "?clear@?$hkArrayBase@UUserShapeBuilder@hkpUserConvexRadiusBuilder@@@@QAAXXZ",
+      "symbol": "?clear@?$hkArrayBase@UUserShapeBuilder@hkpUserConvexRadiusBuilder@@@@QAAXXZ",
+      "rva": "0x83f62da8",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkputilities/hkpConvexRadiusBuilder.cpp"
+    },
+    {
+      "name": "??$destruct@UUserShapeBuilder@hkpUserConvexRadiusBuilder@@@hkArrayUtil@@SAXPAUUserShapeBuilder@hkpUserConvexRadiusBuilder@@HU?$hkTraitBool@$0A@@@@Z",
+      "symbol": "??$destruct@UUserShapeBuilder@hkpUserConvexRadiusBuilder@@@hkArrayUtil@@SAXPAUUserShapeBuilder@hkpUserConvexRadiusBuilder@@HU?$hkTraitBool@$0A@@@@Z",
+      "rva": "0x83f62e00",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkputilities/hkpConvexRadiusBuilder.cpp"
+    },
+    {
+      "name": "??__EhkSingletonRegisterhkpUserConvexRadiusBuilder@@YAXXZ",
+      "symbol": "??__EhkSingletonRegisterhkpUserConvexRadiusBuilder@@YAXXZ",
+      "rva": "0x85016f50",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkputilities/hkpConvexRadiusBuilder.cpp"
+    }
+  ]
+}

@@ -13,6 +13,7 @@
 class hkHalf
 {
 public:
+    operator float() const;
     hkHalf();
     hkHalf & operator=(float const & value);
 
@@ -133,6 +134,7 @@ inline Storage hkFlags<Enum, Storage>::get(Storage mask) const
 
 /* ---------- prototypes */
 
+int hkGetByteOffsetInt(void const * base, void const * ptr);
 long hkGetByteOffset(void const * base, void const * ptr);
 
 /* ---------- globals */

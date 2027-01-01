@@ -65,6 +65,9 @@ public:
     void removeAction(class hkpAction * action);
     void addContactListener(hkpContactListener * listener);
     void removeContactListener(hkpContactListener * listener);
+    void addActionListener(hkpActionListener * listener);
+    void removeActionListener(hkpActionListener * listener);
+    class hkpPhysicsSystem * getWorldAsOneSystem() const;
     void addEntityListener(class hkpEntityListener * listener);
     void removeEntityListener(class hkpEntityListener * listener);
     void addWorldPostSimulationListener(class hkpWorldPostSimulationListener * listener);

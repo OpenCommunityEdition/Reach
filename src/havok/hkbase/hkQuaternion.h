@@ -8,6 +8,14 @@
 
 /* ---------- definitions */
 
+#include "havok/hkbase/hkVector4.h"
+
+class hkQuaternion
+{
+public:
+    hkVector4 m_vec;
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

@@ -1,35 +1,27 @@
-/* ---------- headers */
+#include "havok/hkpcollide/hkpCdBodyClass.h"
+#include <stddef.h>
 
-#include "havok\hkpcollide\hkpCdBodyClass.h"
+hkInternalClassMember const hkpCdBody::Members[] =
+{
+    { "shape", &hkpShapeClass, 0, 20, 25, 0, 0, offsetof(hkpCdBody, m_shape), 0 },
+    { "shapeKey", 0, 0, 8, 0, 0, 0, offsetof(hkpCdBody, m_shapeKey), 0 },
+    { "motion", 0, 0, 20, 0, 0, 1024, offsetof(hkpCdBody, m_motion), 0 },
+    { "parent", &hkpCdBodyClass, 0, 20, 25, 0, 1024, offsetof(hkpCdBody, m_parent), 0 },
+};
 
-/* ---------- constants */
+hkClass const hkpCdBodyClass(
+    "hkpCdBody", 0, sizeof(hkpCdBody), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpCdBody::Members),
+    sizeof(hkpCdBody::Members) / sizeof(hkpCdBody::Members[0]), 0, 0, 0, 1);
 
-/* ---------- definitions */
+hkClass const & hkpCdBody::staticClass()
+{
+    return hkpCdBodyClass;
+}
 
-/* ---------- prototypes */
+void cleanupLoadedObjecthkpCdBody(void * object)
+{
+    static_cast<hkpCdBody *>(object)->~hkpCdBody();
+}
 
-/* ---------- globals */
-
-/* ---------- public code */
-
-/* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// public: static struct hkInternalClassMember const *const const hkpCdBody::Members; // "?Members@hkpCdBody@@2QBUhkInternalClassMember@@B"
-// class hkClass const hkpCdBodyClass; // "?hkpCdBodyClass@@3VhkClass@@B"
-// class hkTypeInfo const hkpCdBodyTypeInfo; // "?hkpCdBodyTypeInfo@@3VhkTypeInfo@@B"
-
-// public: static class hkClass const & hkpCdBody::staticClass(void);
-// void cleanupLoadedObjecthkpCdBody(void *);
-
-//public: static class hkClass const & hkpCdBody::staticClass(void)
-//{
-//    mangled_ppc("?staticClass@hkpCdBody@@SAABVhkClass@@XZ");
-//};
-
-//void cleanupLoadedObjecthkpCdBody(void *)
-//{
-//    mangled_ppc("?cleanupLoadedObjecthkpCdBody@@YAXPAX@Z");
-//};
-
+hkTypeInfo const hkpCdBodyTypeInfo("hkpCdBody", 0, cleanupLoadedObjecthkpCdBody, 0);

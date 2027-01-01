@@ -8,6 +8,11 @@
 
 /* ---------- definitions */
 
+#include "havok/hkbase/hkSweptTransform.h"
+
+extern hkClass const hkSweptTransformClass;
+extern hkTypeInfo const hkSweptTransformTypeInfo;
+
 /* ---------- prototypes */
 
 /* ---------- globals */

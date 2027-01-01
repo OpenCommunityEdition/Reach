@@ -8,6 +8,11 @@
 
 /* ---------- definitions */
 
+#include "havok/hkserialize/hkPackfileSectionHeader.h"
+
+extern hkClass const hkPackfileSectionHeaderClass;
+extern hkTypeInfo const hkPackfileSectionHeaderTypeInfo;
+
 /* ---------- prototypes */
 
 /* ---------- globals */

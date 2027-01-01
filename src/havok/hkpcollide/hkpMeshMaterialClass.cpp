@@ -1,34 +1,24 @@
-/* ---------- headers */
+#include "havok/hkpcollide/hkpMeshMaterialClass.h"
+#include <stddef.h>
 
-#include "havok\hkpcollide\hkpMeshMaterialClass.h"
+static hkInternalClassMember const hkpMeshMaterialMembers[] =
+{
+    { "filterInfo", 0, 0, 8, 0, 0, 0, offsetof(hkpMeshMaterial, m_filterInfo), 0 },
+};
 
-/* ---------- constants */
+hkClass const hkpMeshMaterialClass(
+    "hkpMeshMaterial", 0, sizeof(hkpMeshMaterial), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpMeshMaterialMembers),
+    sizeof(hkpMeshMaterialMembers) / sizeof(hkpMeshMaterialMembers[0]), 0, 0, 0, 0);
 
-/* ---------- definitions */
+hkClass const & hkpMeshMaterial::staticClass()
+{
+    return hkpMeshMaterialClass;
+}
 
-/* ---------- prototypes */
+void cleanupLoadedObjecthkpMeshMaterial(void * object)
+{
+    static_cast<hkpMeshMaterial *>(object)->~hkpMeshMaterial();
+}
 
-/* ---------- globals */
-
-/* ---------- public code */
-
-/* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// class hkClass const hkpMeshMaterialClass; // "?hkpMeshMaterialClass@@3VhkClass@@B"
-// class hkTypeInfo const hkpMeshMaterialTypeInfo; // "?hkpMeshMaterialTypeInfo@@3VhkTypeInfo@@B"
-
-// public: static class hkClass const & hkpMeshMaterial::staticClass(void);
-// void cleanupLoadedObjecthkpMeshMaterial(void *);
-
-//public: static class hkClass const & hkpMeshMaterial::staticClass(void)
-//{
-//    mangled_ppc("?staticClass@hkpMeshMaterial@@SAABVhkClass@@XZ");
-//};
-
-//void cleanupLoadedObjecthkpMeshMaterial(void *)
-//{
-//    mangled_ppc("?cleanupLoadedObjecthkpMeshMaterial@@YAXPAX@Z");
-//};
-
+hkTypeInfo const hkpMeshMaterialTypeInfo("hkpMeshMaterial", 0, cleanupLoadedObjecthkpMeshMaterial, 0);

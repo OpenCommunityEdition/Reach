@@ -1,0 +1,45 @@
+{
+  "cluster": "hkMotionStateClass",
+  "description": "havok/hkbase/hkMotionStateClass.cpp (4 functions, 208 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkMotionStateClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkClass.h",
+    "src/havok/hkbase/hkMotionState.h",
+    "src/havok/hkbase/hkMotionStateClass.h",
+    "src/havok/hkbase/hkQuaternion.h",
+    "src/havok/hkbase/hkSweptTransform.h",
+    "src/havok/hkbase/hkTransform.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkMotionState@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkMotionState@@SAABVhkClass@@XZ",
+      "rva": "0x83eb48e8",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkbase/hkMotionStateClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkMotionState@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkMotionState@@YAXPAX@Z",
+      "rva": "0x83eb48f8",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkbase/hkMotionStateClass.cpp"
+    },
+    {
+      "name": "??__EhkMotionStateClass@@YAXXZ",
+      "symbol": "??__EhkMotionStateClass@@YAXXZ",
+      "rva": "0x850106e0",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkbase/hkMotionStateClass.cpp"
+    },
+    {
+      "name": "??__EhkMotionStateTypeInfo@@YAXXZ",
+      "symbol": "??__EhkMotionStateTypeInfo@@YAXXZ",
+      "rva": "0x85010760",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkbase/hkMotionStateClass.cpp"
+    }
+  ]
+}

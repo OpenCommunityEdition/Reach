@@ -1,35 +1,24 @@
-/* ---------- headers */
+#include "havok/hkbase/hkSphereClass.h"
+#include <stddef.h>
 
-#include "havok\hkbase\hkSphereClass.h"
+hkInternalClassMember const hkSphere::Members[] =
+{
+    { "pos", 0, 0, 12, 0, 0, 0, offsetof(hkSphere, m_pos), 0 },
+};
 
-/* ---------- constants */
+hkClass const hkSphereClass(
+    "hkSphere", 0, sizeof(hkSphere), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkSphere::Members),
+    sizeof(hkSphere::Members) / sizeof(hkSphere::Members[0]), 0, 0, 0, 0);
 
-/* ---------- definitions */
+hkClass const & hkSphere::staticClass()
+{
+    return hkSphereClass;
+}
 
-/* ---------- prototypes */
+void cleanupLoadedObjecthkSphere(void * object)
+{
+    static_cast<hkSphere *>(object)->~hkSphere();
+}
 
-/* ---------- globals */
-
-/* ---------- public code */
-
-/* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// public: static struct hkInternalClassMember const *const const hkSphere::Members; // "?Members@hkSphere@@2QBUhkInternalClassMember@@B"
-// class hkClass const hkSphereClass; // "?hkSphereClass@@3VhkClass@@B"
-// class hkTypeInfo const hkSphereTypeInfo; // "?hkSphereTypeInfo@@3VhkTypeInfo@@B"
-
-// public: static class hkClass const & hkSphere::staticClass(void);
-// void cleanupLoadedObjecthkSphere(void *);
-
-//public: static class hkClass const & hkSphere::staticClass(void)
-//{
-//    mangled_ppc("?staticClass@hkSphere@@SAABVhkClass@@XZ");
-//};
-
-//void cleanupLoadedObjecthkSphere(void *)
-//{
-//    mangled_ppc("?cleanupLoadedObjecthkSphere@@YAXPAX@Z");
-//};
-
+hkTypeInfo const hkSphereTypeInfo("hkSphere", 0, cleanupLoadedObjecthkSphere, 0);

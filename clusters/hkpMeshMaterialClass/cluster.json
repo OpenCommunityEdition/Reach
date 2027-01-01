@@ -1,0 +1,41 @@
+{
+  "cluster": "hkpMeshMaterialClass",
+  "description": "havok/hkpcollide/hkpMeshMaterialClass.cpp (4 functions, 208 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpMeshMaterialClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkClass.h",
+    "src/havok/hkpcollide/hkpMeshMaterialClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkpMeshMaterial@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpMeshMaterial@@SAABVhkClass@@XZ",
+      "rva": "0x83f737d0",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpcollide/hkpMeshMaterialClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpMeshMaterial@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpMeshMaterial@@YAXPAX@Z",
+      "rva": "0x83f737e0",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkpcollide/hkpMeshMaterialClass.cpp"
+    },
+    {
+      "name": "??__EhkpMeshMaterialClass@@YAXXZ",
+      "symbol": "??__EhkpMeshMaterialClass@@YAXXZ",
+      "rva": "0x850190d8",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkpcollide/hkpMeshMaterialClass.cpp"
+    },
+    {
+      "name": "??__EhkpMeshMaterialTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpMeshMaterialTypeInfo@@YAXXZ",
+      "rva": "0x85019158",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkpcollide/hkpMeshMaterialClass.cpp"
+    }
+  ]
+}

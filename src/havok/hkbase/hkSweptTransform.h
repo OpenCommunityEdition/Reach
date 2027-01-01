@@ -8,6 +8,24 @@
 
 /* ---------- definitions */
 
+#include "havok/hkbase/hkClass.h"
+#include "havok/hkbase/hkVector4.h"
+#include "havok/hkbase/hkQuaternion.h"
+
+
+
+class hkSweptTransform
+{
+public:
+    static hkClass const & staticClass();
+
+    hkVector4 m_centerOfMass0;
+    hkVector4 m_centerOfMass1;
+    hkQuaternion m_rotation0;
+    hkQuaternion m_rotation1;
+    hkVector4 m_centerOfMassLocal;
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

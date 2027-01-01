@@ -8,6 +8,11 @@
 
 /* ---------- definitions */
 
+#include "havok/hkbase/hkMotionState.h"
+
+extern hkClass const hkMotionStateClass;
+extern hkTypeInfo const hkMotionStateTypeInfo;
+
 /* ---------- prototypes */
 
 /* ---------- globals */

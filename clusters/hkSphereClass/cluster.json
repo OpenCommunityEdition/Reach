@@ -1,0 +1,41 @@
+{
+  "cluster": "hkSphereClass",
+  "description": "havok/hkbase/hkSphereClass.cpp (4 functions, 208 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkSphereClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkClass.h",
+    "src/havok/hkbase/hkSphereClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkSphere@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkSphere@@SAABVhkClass@@XZ",
+      "rva": "0x83eb48b8",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkbase/hkSphereClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkSphere@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkSphere@@YAXPAX@Z",
+      "rva": "0x83eb48c8",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkbase/hkSphereClass.cpp"
+    },
+    {
+      "name": "??__EhkSphereClass@@YAXXZ",
+      "symbol": "??__EhkSphereClass@@YAXXZ",
+      "rva": "0x85010560",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkbase/hkSphereClass.cpp"
+    },
+    {
+      "name": "??__EhkSphereTypeInfo@@YAXXZ",
+      "symbol": "??__EhkSphereTypeInfo@@YAXXZ",
+      "rva": "0x850105e0",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkbase/hkSphereClass.cpp"
+    }
+  ]
+}

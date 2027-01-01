@@ -1,0 +1,42 @@
+{
+  "cluster": "hkPackfileSectionHeaderClass",
+  "description": "havok/hkserialize/hkPackfileSectionHeaderClass.cpp (4 functions, 208 bytes of .text)",
+  "tus": [
+    "src/havok/hkserialize/hkPackfileSectionHeaderClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkClass.h",
+    "src/havok/hkserialize/hkPackfileSectionHeader.h",
+    "src/havok/hkserialize/hkPackfileSectionHeaderClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkPackfileSectionHeader@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkPackfileSectionHeader@@SAABVhkClass@@XZ",
+      "rva": "0x846e0e38",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkserialize/hkPackfileSectionHeaderClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkPackfileSectionHeader@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkPackfileSectionHeader@@YAXPAX@Z",
+      "rva": "0x846e0e48",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkserialize/hkPackfileSectionHeaderClass.cpp"
+    },
+    {
+      "name": "??__EhkPackfileSectionHeaderClass@@YAXXZ",
+      "symbol": "??__EhkPackfileSectionHeaderClass@@YAXXZ",
+      "rva": "0x85026270",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkserialize/hkPackfileSectionHeaderClass.cpp"
+    },
+    {
+      "name": "??__EhkPackfileSectionHeaderTypeInfo@@YAXXZ",
+      "symbol": "??__EhkPackfileSectionHeaderTypeInfo@@YAXXZ",
+      "rva": "0x850262f0",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkserialize/hkPackfileSectionHeaderClass.cpp"
+    }
+  ]
+}

@@ -8,6 +8,30 @@
 
 /* ---------- definitions */
 
+#include "havok/hkbase/hkClass.h"
+#include "havok/hkbase/hkTransform.h"
+#include "havok/hkbase/hkSweptTransform.h"
+#include "havok/hkbase/hkVector4.h"
+
+extern hkClass const hkSweptTransformClass;
+
+class hkMotionState
+{
+public:
+    static hkClass const & staticClass();
+    static hkInternalClassMember const Members[];
+
+    hkTransform m_transform;
+    hkSweptTransform m_sweptTransform;
+    hkVector4 m_deltaAngle;
+    float m_objectRadius;
+    float m_linearDamping;
+    float m_angularDamping;
+    unsigned char m_maxLinearVelocity;
+    unsigned char m_maxAngularVelocity;
+    unsigned char m_deactivationClass;
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

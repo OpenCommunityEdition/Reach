@@ -1,0 +1,41 @@
+{
+  "cluster": "hkContactPointClass",
+  "description": "havok/hkbase/hkContactPointClass.cpp (4 functions, 208 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkContactPointClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkClass.h",
+    "src/havok/hkbase/hkContactPointClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkContactPoint@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkContactPoint@@SAABVhkClass@@XZ",
+      "rva": "0x83eb61b0",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkbase/hkContactPointClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkContactPoint@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkContactPoint@@YAXPAX@Z",
+      "rva": "0x83eb61c0",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkbase/hkContactPointClass.cpp"
+    },
+    {
+      "name": "??__EhkContactPointClass@@YAXXZ",
+      "symbol": "??__EhkContactPointClass@@YAXXZ",
+      "rva": "0x85011320",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkbase/hkContactPointClass.cpp"
+    },
+    {
+      "name": "??__EhkContactPointTypeInfo@@YAXXZ",
+      "symbol": "??__EhkContactPointTypeInfo@@YAXXZ",
+      "rva": "0x850113a0",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkbase/hkContactPointClass.cpp"
+    }
+  ]
+}

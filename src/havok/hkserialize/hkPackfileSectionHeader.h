@@ -8,6 +8,26 @@
 
 /* ---------- definitions */
 
+#include "havok/hkbase/hkClass.h"
+
+
+
+class hkPackfileSectionHeader
+{
+public:
+    static hkClass const & staticClass();
+
+    char m_sectionTag[19];
+    char m_nullByte;
+    int m_absoluteDataStart;
+    int m_localFixupsOffset;
+    int m_globalFixupsOffset;
+    int m_virtualFixupsOffset;
+    int m_exportsOffset;
+    int m_importsOffset;
+    int m_endOffset;
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

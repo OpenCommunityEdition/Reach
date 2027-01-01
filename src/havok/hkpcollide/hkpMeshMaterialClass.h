@@ -8,6 +8,21 @@
 
 /* ---------- definitions */
 
+#include "havok/hkbase/hkClass.h"
+
+
+
+class hkpMeshMaterial
+{
+public:
+    static hkClass const & staticClass();
+
+    unsigned int m_filterInfo;
+};
+
+extern hkClass const hkpMeshMaterialClass;
+extern hkTypeInfo const hkpMeshMaterialTypeInfo;
+
 /* ---------- prototypes */
 
 /* ---------- globals */

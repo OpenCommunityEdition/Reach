@@ -8,6 +8,62 @@
 
 /* ---------- definitions */
 
+class hkClass;
+class hkClassEnum;
+class hkClassMember;
+class hkCustomAttributes;
+
+struct hkInternalClassMember
+{
+    char const * name;
+    hkClass const * klass;
+    hkClassEnum const * enumeration;
+    unsigned char type;
+    unsigned char subtype;
+    unsigned short arraySize;
+    unsigned short flags;
+    unsigned short offset;
+    hkCustomAttributes const * attributes;
+};
+
+class hkClass
+{
+public:
+    hkClass(char const * name, hkClass const * parent, int size, hkClass const ** interfaces,
+        int numInterfaces, hkClassEnum const * enums, int numEnums,
+        hkClassMember const * members, int numMembers, void const * defaults,
+        hkCustomAttributes const * attributes, unsigned int flags, unsigned int version);
+
+private:
+    char const * m_name;
+    hkClass const * m_parent;
+    int m_objectSize;
+    int m_numImplementedInterfaces;
+    hkClassEnum const * m_declaredEnums;
+    int m_numDeclaredEnums;
+    hkClassMember const * m_declaredMembers;
+    int m_numDeclaredMembers;
+    void const * m_defaults;
+    hkCustomAttributes const * m_attributes;
+    unsigned int m_flags;
+    unsigned int m_describedVersion;
+};
+
+class hkTypeInfo
+{
+public:
+    typedef void (*FinishFunction)(void *, int);
+    typedef void (*CleanupFunction)(void *);
+
+    hkTypeInfo(char const * name, FinishFunction finish, CleanupFunction cleanup, void const * vtable);
+
+private:
+    char const * m_name;
+    FinishFunction m_finish;
+    CleanupFunction m_cleanup;
+    void const * m_vtable;
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

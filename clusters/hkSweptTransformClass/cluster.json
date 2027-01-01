@@ -1,0 +1,43 @@
+{
+  "cluster": "hkSweptTransformClass",
+  "description": "havok/hkbase/hkSweptTransformClass.cpp (4 functions, 208 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkSweptTransformClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkClass.h",
+    "src/havok/hkbase/hkQuaternion.h",
+    "src/havok/hkbase/hkSweptTransform.h",
+    "src/havok/hkbase/hkSweptTransformClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkSweptTransform@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkSweptTransform@@SAABVhkClass@@XZ",
+      "rva": "0x83eb48a0",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkbase/hkSweptTransformClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkSweptTransform@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkSweptTransform@@YAXPAX@Z",
+      "rva": "0x83eb48b0",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkbase/hkSweptTransformClass.cpp"
+    },
+    {
+      "name": "??__EhkSweptTransformClass@@YAXXZ",
+      "symbol": "??__EhkSweptTransformClass@@YAXXZ",
+      "rva": "0x850104a0",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkbase/hkSweptTransformClass.cpp"
+    },
+    {
+      "name": "??__EhkSweptTransformTypeInfo@@YAXXZ",
+      "symbol": "??__EhkSweptTransformTypeInfo@@YAXXZ",
+      "rva": "0x85010520",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkbase/hkSweptTransformClass.cpp"
+    }
+  ]
+}

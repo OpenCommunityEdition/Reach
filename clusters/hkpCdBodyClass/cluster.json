@@ -1,0 +1,41 @@
+{
+  "cluster": "hkpCdBodyClass",
+  "description": "havok/hkpcollide/hkpCdBodyClass.cpp (4 functions, 208 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpCdBodyClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkClass.h",
+    "src/havok/hkpcollide/hkpCdBodyClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkpCdBody@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpCdBody@@SAABVhkClass@@XZ",
+      "rva": "0x83f74dd0",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpcollide/hkpCdBodyClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpCdBody@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpCdBody@@YAXPAX@Z",
+      "rva": "0x83f74de0",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkpcollide/hkpCdBodyClass.cpp"
+    },
+    {
+      "name": "??__EhkpCdBodyClass@@YAXXZ",
+      "symbol": "??__EhkpCdBodyClass@@YAXXZ",
+      "rva": "0x8501b028",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkpcollide/hkpCdBodyClass.cpp"
+    },
+    {
+      "name": "??__EhkpCdBodyTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpCdBodyTypeInfo@@YAXXZ",
+      "rva": "0x8501b0a8",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkpcollide/hkpCdBodyClass.cpp"
+    }
+  ]
+}

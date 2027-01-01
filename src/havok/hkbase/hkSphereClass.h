@@ -8,6 +8,23 @@
 
 /* ---------- definitions */
 
+#include "havok/hkbase/hkClass.h"
+#include "havok/hkbase/hkVector4.h"
+
+
+
+class hkSphere
+{
+public:
+    static hkClass const & staticClass();
+    static hkInternalClassMember const Members[];
+
+    hkVector4 m_pos;
+};
+
+extern hkClass const hkSphereClass;
+extern hkTypeInfo const hkSphereTypeInfo;
+
 /* ---------- prototypes */
 
 /* ---------- globals */

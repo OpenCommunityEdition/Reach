@@ -1,35 +1,32 @@
-/* ---------- headers */
+#include "havok/hkbase/hkMotionStateClass.h"
+#include <stddef.h>
 
-#include "havok\hkbase\hkMotionStateClass.h"
+hkInternalClassMember const hkMotionState::Members[] =
+{
+    { "transform", 0, 0, 18, 0, 0, 0, offsetof(hkMotionState, m_transform), 0 },
+    { "sweptTransform", &hkSweptTransformClass, 0, 25, 0, 0, 0, offsetof(hkMotionState, m_sweptTransform), 0 },
+    { "deltaAngle", 0, 0, 12, 0, 0, 0, offsetof(hkMotionState, m_deltaAngle), 0 },
+    { "objectRadius", 0, 0, 11, 0, 0, 0, offsetof(hkMotionState, m_objectRadius), 0 },
+    { "linearDamping", 0, 0, 11, 0, 0, 0, offsetof(hkMotionState, m_linearDamping), 0 },
+    { "angularDamping", 0, 0, 11, 0, 0, 0, offsetof(hkMotionState, m_angularDamping), 0 },
+    { "maxLinearVelocity", 0, 0, 4, 0, 0, 0, offsetof(hkMotionState, m_maxLinearVelocity), 0 },
+    { "maxAngularVelocity", 0, 0, 4, 0, 0, 0, offsetof(hkMotionState, m_maxAngularVelocity), 0 },
+    { "deactivationClass", 0, 0, 4, 0, 0, 0, offsetof(hkMotionState, m_deactivationClass), 0 },
+};
 
-/* ---------- constants */
+hkClass const hkMotionStateClass(
+    "hkMotionState", 0, sizeof(hkMotionState), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkMotionState::Members),
+    sizeof(hkMotionState::Members) / sizeof(hkMotionState::Members[0]), 0, 0, 0, 0);
 
-/* ---------- definitions */
+hkClass const & hkMotionState::staticClass()
+{
+    return hkMotionStateClass;
+}
 
-/* ---------- prototypes */
+void cleanupLoadedObjecthkMotionState(void * object)
+{
+    static_cast<hkMotionState *>(object)->~hkMotionState();
+}
 
-/* ---------- globals */
-
-/* ---------- public code */
-
-/* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// public: static struct hkInternalClassMember const *const const hkMotionState::Members; // "?Members@hkMotionState@@2QBUhkInternalClassMember@@B"
-// class hkClass const hkMotionStateClass; // "?hkMotionStateClass@@3VhkClass@@B"
-// class hkTypeInfo const hkMotionStateTypeInfo; // "?hkMotionStateTypeInfo@@3VhkTypeInfo@@B"
-
-// public: static class hkClass const & hkMotionState::staticClass(void);
-// void cleanupLoadedObjecthkMotionState(void *);
-
-//public: static class hkClass const & hkMotionState::staticClass(void)
-//{
-//    mangled_ppc("?staticClass@hkMotionState@@SAABVhkClass@@XZ");
-//};
-
-//void cleanupLoadedObjecthkMotionState(void *)
-//{
-//    mangled_ppc("?cleanupLoadedObjecthkMotionState@@YAXPAX@Z");
-//};
-
+hkTypeInfo const hkMotionStateTypeInfo("hkMotionState", 0, cleanupLoadedObjecthkMotionState, 0);

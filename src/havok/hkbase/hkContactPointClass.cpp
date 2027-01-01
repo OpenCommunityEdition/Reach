@@ -1,35 +1,25 @@
-/* ---------- headers */
+#include "havok/hkbase/hkContactPointClass.h"
+#include <stddef.h>
 
-#include "havok\hkbase\hkContactPointClass.h"
+hkInternalClassMember const hkContactPoint::Members[] =
+{
+    { "position", 0, 0, 12, 0, 0, 0, offsetof(hkContactPoint, m_position), 0 },
+    { "separatingNormal", 0, 0, 12, 0, 0, 0, offsetof(hkContactPoint, m_separatingNormal), 0 },
+};
 
-/* ---------- constants */
+hkClass const hkContactPointClass(
+    "hkContactPoint", 0, sizeof(hkContactPoint), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkContactPoint::Members),
+    sizeof(hkContactPoint::Members) / sizeof(hkContactPoint::Members[0]), 0, 0, 0, 0);
 
-/* ---------- definitions */
+hkClass const & hkContactPoint::staticClass()
+{
+    return hkContactPointClass;
+}
 
-/* ---------- prototypes */
+void cleanupLoadedObjecthkContactPoint(void * object)
+{
+    static_cast<hkContactPoint *>(object)->~hkContactPoint();
+}
 
-/* ---------- globals */
-
-/* ---------- public code */
-
-/* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// public: static struct hkInternalClassMember const *const const hkContactPoint::Members; // "?Members@hkContactPoint@@2QBUhkInternalClassMember@@B"
-// class hkClass const hkContactPointClass; // "?hkContactPointClass@@3VhkClass@@B"
-// class hkTypeInfo const hkContactPointTypeInfo; // "?hkContactPointTypeInfo@@3VhkTypeInfo@@B"
-
-// public: static class hkClass const & hkContactPoint::staticClass(void);
-// void cleanupLoadedObjecthkContactPoint(void *);
-
-//public: static class hkClass const & hkContactPoint::staticClass(void)
-//{
-//    mangled_ppc("?staticClass@hkContactPoint@@SAABVhkClass@@XZ");
-//};
-
-//void cleanupLoadedObjecthkContactPoint(void *)
-//{
-//    mangled_ppc("?cleanupLoadedObjecthkContactPoint@@YAXPAX@Z");
-//};
-
+hkTypeInfo const hkContactPointTypeInfo("hkContactPoint", 0, cleanupLoadedObjecthkContactPoint, 0);

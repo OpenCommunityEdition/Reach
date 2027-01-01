@@ -1,34 +1,28 @@
-/* ---------- headers */
+#include "havok/hkbase/hkSweptTransformClass.h"
+#include <stddef.h>
 
-#include "havok\hkbase\hkSweptTransformClass.h"
+static hkInternalClassMember const hkSweptTransformMembers[] =
+{
+    { "centerOfMass0", 0, 0, 12, 0, 0, 0, offsetof(hkSweptTransform, m_centerOfMass0), 0 },
+    { "centerOfMass1", 0, 0, 12, 0, 0, 0, offsetof(hkSweptTransform, m_centerOfMass1), 0 },
+    { "rotation0", 0, 0, 13, 0, 0, 0, offsetof(hkSweptTransform, m_rotation0), 0 },
+    { "rotation1", 0, 0, 13, 0, 0, 0, offsetof(hkSweptTransform, m_rotation1), 0 },
+    { "centerOfMassLocal", 0, 0, 12, 0, 0, 0, offsetof(hkSweptTransform, m_centerOfMassLocal), 0 },
+};
 
-/* ---------- constants */
+hkClass const hkSweptTransformClass(
+    "hkSweptTransform", 0, sizeof(hkSweptTransform), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkSweptTransformMembers),
+    sizeof(hkSweptTransformMembers) / sizeof(hkSweptTransformMembers[0]), 0, 0, 0, 0);
 
-/* ---------- definitions */
+hkClass const & hkSweptTransform::staticClass()
+{
+    return hkSweptTransformClass;
+}
 
-/* ---------- prototypes */
+void cleanupLoadedObjecthkSweptTransform(void * object)
+{
+    static_cast<hkSweptTransform *>(object)->~hkSweptTransform();
+}
 
-/* ---------- globals */
-
-/* ---------- public code */
-
-/* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// class hkClass const hkSweptTransformClass; // "?hkSweptTransformClass@@3VhkClass@@B"
-// class hkTypeInfo const hkSweptTransformTypeInfo; // "?hkSweptTransformTypeInfo@@3VhkTypeInfo@@B"
-
-// public: static class hkClass const & hkSweptTransform::staticClass(void);
-// void cleanupLoadedObjecthkSweptTransform(void *);
-
-//public: static class hkClass const & hkSweptTransform::staticClass(void)
-//{
-//    mangled_ppc("?staticClass@hkSweptTransform@@SAABVhkClass@@XZ");
-//};
-
-//void cleanupLoadedObjecthkSweptTransform(void *)
-//{
-//    mangled_ppc("?cleanupLoadedObjecthkSweptTransform@@YAXPAX@Z");
-//};
-
+hkTypeInfo const hkSweptTransformTypeInfo("hkSweptTransform", 0, cleanupLoadedObjecthkSweptTransform, 0);

@@ -8,6 +8,15 @@
 
 /* ---------- definitions */
 
+#include "havok/hkbase/hkVector4.h"
+
+class hkTransform
+{
+public:
+    hkVector4 m_rotation[3];
+    hkVector4 m_translation;
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

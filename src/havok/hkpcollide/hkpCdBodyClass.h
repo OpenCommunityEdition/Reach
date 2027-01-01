@@ -8,6 +8,26 @@
 
 /* ---------- definitions */
 
+#include "havok/hkbase/hkClass.h"
+
+extern hkClass const hkpShapeClass;
+class hkpShape;
+
+class hkpCdBody
+{
+public:
+    static hkClass const & staticClass();
+    static hkInternalClassMember const Members[];
+
+    hkpShape const * m_shape;
+    unsigned int m_shapeKey;
+    void const * m_motion;
+    hkpCdBody const * m_parent;
+};
+
+extern hkClass const hkpCdBodyClass;
+extern hkTypeInfo const hkpCdBodyTypeInfo;
+
 /* ---------- prototypes */
 
 /* ---------- globals */

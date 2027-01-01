@@ -163,6 +163,15 @@ public:
     void lockCriticalOperations();
     void unlockAndAttemptToExecutePendingOperations();
     int areCriticalOperationsLocked() const;
+    int areCriticalOperationsLockedUnchecked() const;
+    void checkDeterminism();
+    void checkDeterminismOfIslandBroadPhase(hkpSimulationIsland const * island);
+    void lockForIslandSplit(hkpSimulationIsland * island);
+    void unlockForIslandSplit(hkpSimulationIsland * island);
+    void blockExecutingPendingOperations(hkBool block);
+    void allowCriticalOperations(hkBool allow);
+    void unlockCriticalOperations();
+    void attemptToExecutePendingOperations(bool execute);
     void queueOperation(hkWorldOperation::BaseOperation const & operation);
     void reenableCollisionBetweenEntityPair(hkpEntity * a, hkpEntity * b);
 

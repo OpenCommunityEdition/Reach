@@ -25,6 +25,7 @@ public:
     };
 
     int getSize() const;
+    T * begin() { return m_data; }
     T const * begin() const { return m_data; }
     T & operator[](int index);
     T & back();

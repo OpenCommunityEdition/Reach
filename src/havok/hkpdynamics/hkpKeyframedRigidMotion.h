@@ -39,6 +39,7 @@ public:
 class hkpMaxSizeMotion : public hkpKeyframedRigidMotion
 {
 public:
+    hkpMaxSizeMotion();
     explicit hkpMaxSizeMotion(hkFinishLoadedObjectFlag flag) : hkpKeyframedRigidMotion(flag) {}
     static hkClass const & staticClass();
 };

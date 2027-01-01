@@ -34,7 +34,19 @@ public:
 
     hkpMotion(hkVector4 const & position, hkQuaternion const & rotation, bool wantDeactivation);
     explicit hkpMotion(hkFinishLoadedObjectFlag flag);
+    static void * operator new(unsigned int size);
     static void * operator new(unsigned int size, void * storage);
+    void setLinearDamping(float damping);
+    void setAngularDamping(float damping);
+    float getLinearDamping();
+    float getAngularDamping();
+    MotionType getType() const { return m_type; }
+    hkVector4 const & getCenterOfMassLocal() const;
+    hkQuaternion const & getRotation() const;
+    hkVector4 const & getPosition() const;
+    int getNumInactiveFrames(int index);
+    int getNumInactiveFramesMt(int index, int worldDeactivationNumInactiveFramesSelectFlag);
+    void setWorldSelectFlagsNeg(int index0, int index1, int flag);
     static void operator delete(void * object);
     hkTransform const & getTransform() const;
     hkVector4 const & getLinearVelocity() const;

@@ -52,6 +52,7 @@ public:
     virtual hkpStepResult integrate(float deltaTime);
     virtual hkpStepResult collide();
     virtual hkpStepResult advanceTime();
+    static void collideEntitiesBroadPhaseDiscrete(hkpEntity ** entities, int numEntities, hkpWorld * world);
     virtual void collideEntitiesDiscrete(hkpEntity ** entities, int count, hkpWorld * world, hkStepInfo const & stepInfo, FindContacts findContacts);
     virtual void resetCollisionInformationForEntities(hkpEntity ** entities, int count, hkpWorld * world, ResetCollisionInformation reset);
 

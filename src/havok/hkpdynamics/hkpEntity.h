@@ -154,6 +154,7 @@ public:
     virtual void deallocateInternalArrays();
     virtual hkMotionState * getMotionState();
     hkpMotion * getMotion();
+    void setCachedShapeData(class hkpWorld const * world, hkpShape const * shape);
 
     hkpMaterial m_material;
     hkpLimitContactImpulseUtil * m_limitContactImpulseUtil;

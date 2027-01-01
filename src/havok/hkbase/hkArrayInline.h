@@ -171,6 +171,7 @@ public:
     }
 
 private:
+    friend class hkpWorldOperationUtil;
     T m_storage[N];
 };
 

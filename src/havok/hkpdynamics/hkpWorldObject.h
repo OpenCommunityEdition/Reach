@@ -84,10 +84,13 @@ public:
 
 
     friend class hkpSimulationIsland;
+    friend class hkpWorldOperationUtil;
 
 protected:
     hkpWorldObject(hkpShape const * shape, BroadPhaseType type);
     virtual hkMotionState * getMotionState() = 0;
+
+    void setWorld(hkpWorld * world) { m_world = world; }
 
     hkpWorld * m_world;
     unsigned long m_userData;

@@ -40,6 +40,7 @@ public:
     void applyPointImpulse(hkVector4 const & impulse, hkVector4 const & point);
     explicit hkpRigidBody(hkFinishLoadedObjectFlag flag) : hkpEntity(flag) {}
     static hkClass const & staticClass();
+    static void createDynamicRigidMotion(hkpMotion::MotionType type, hkVector4 const & position, hkQuaternion const & rotation, float mass, hkMatrix3 const & inertiaLocal, hkVector4 const & centerOfMassLocal, float linearDamping, float angularDamping, hkpMaxSizeMotion * storage);
     virtual hkWorldOperation::Result setShape(hkpShape const * shape);
     virtual hkpRigidBody * clone() const;
     void setMassInv(float massInv);

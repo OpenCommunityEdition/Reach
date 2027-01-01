@@ -27,6 +27,7 @@ namespace hkVector4Util
         hkVector4 const & scale, hkAabbUint32 & result);
     void convertAabbFromUint32(hkAabbUint32 const & aabbIn, hkVector4 const & offsetLow, hkVector4 const & scale, hkAabb & aabbOut);
     void compressExpandedAabbUint32(hkAabbUint32 const & expanded, hkAabbUint32 & result);
+    void uncompressExpandedAabbUint32(hkAabbUint32 const & expanded, hkAabbUint32 & result);
     void convertToUint16WithClip(hkVector4 const & position, hkVector4 const & offset, hkVector4 const & scale,
         hkVector4 const & min, hkVector4 const & max, hkIntUnion64 & result);
     void buildOrthonormal(hkVector4 const & normal, hkMatrix3 & basis);

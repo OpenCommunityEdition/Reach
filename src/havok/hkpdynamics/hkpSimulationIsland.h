@@ -48,6 +48,7 @@ class hkpSimulationIsland
     : public hkpConstraintOwner
 {
 public:
+    static void * operator new(unsigned int size);
     static void operator delete(void * p)
     {
         hkpSimulationIsland * island = static_cast<hkpSimulationIsland *>(p);
@@ -83,6 +84,8 @@ public:
     void unmarkForWrite();
     hkMultiThreadCheck & getMultiThreadCheck() const;
     hkpWorld * getWorld();
+    int getStorageIndex();
+    friend class hkpWorldOperationUtil;
     void markAllEntitiesReadOnly() const;
     void unmarkAllEntitiesReadOnly() const;
 
@@ -95,10 +98,10 @@ public:
     hkUint8 m_isSparse : 2;
     hkUint8 m_actionListCleanupNeeded : 2;
     hkUint8 m_allowIslandLocking : 2;
-    hkUint8 m_isInActiveIslandsArray : 2;
-    hkUint8 m_activeMark : 2;
-    hkUint8 m_inPostCollideJob : 2;
-    hkUint8 m_inIntegrateJob : 2;
+    bool m_isInActiveIslandsArray : 2;
+    bool m_activeMark : 2;
+    bool m_inPostCollideJob : 2;
+    bool m_inIntegrateJob : 2;
     hkMultiThreadCheck m_multiThreadCheck;
     float m_timeSinceLastHighFrequencyCheck;
     float m_timeSinceLastLowFrequencyCheck;

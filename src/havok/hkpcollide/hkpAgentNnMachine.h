@@ -86,6 +86,8 @@ struct hkpAgentNnSector
 
 struct hkpAgentNnTrack
 {
+    hkpAgentNnTrack();
+    ~hkpAgentNnTrack();
     int getSectorSize(int index) const;
 
     unsigned int m_bytesUsedInLastSector;
@@ -133,6 +135,9 @@ extern "C" void hkAgentNnMachine_GetAgentType(hkpCdBody const & a, hkpCdBody con
 extern "C" hkpAgentNnEntry * hkAgentNnMachine_CreateAgent(hkpAgentNnTrack & track, hkpLinkedCollidable * a,
     hkpCdBody const * bodyA, hkpLinkedCollidable * b, hkpCdBody const * bodyB, hkUint8 command, int agentType,
     hkpProcessCollisionInput & input, hkpContactMgr * mgr);
+extern "C" void hkAgentNnMachine_AppendTrack(hkpAgentNnTrack & dst, hkpAgentNnTrack & src);
+extern "C" hkpAgentNnEntry * hkAgentNnMachine_CopyAndRelinkAgentEntry(hkpAgentNnTrack & dst, hkpAgentNnEntry * entry);
+extern "C" void hkAgentNnMachine_InternalDeallocateEntry(hkpAgentNnTrack & track, hkpAgentNnEntry * entry);
 extern "C" void hkAgentNnMachine_DestroyAgent(hkpAgentNnTrack & track, hkpAgentNnEntry * entry,
     class hkpCollisionDispatcher * dispatcher, class hkpConstraintOwner & owner);
 extern "C" void hkAgentNnMachine_InvalidateTimInAgent(hkpAgentNnEntry * entry, struct hkpCollisionInput const & input);

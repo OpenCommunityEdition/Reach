@@ -57,6 +57,11 @@ public:
     void sortByGroupId(hkArray<int> const & elementsPerGroup, hkArray<int> & nodeIndices) const;
 
 private:
+    friend void identifyDeactivatedSubgroups(hkUnionFind &, hkArray<class hkpEntity *> const &, class hkpWorld const *, hkArray<int> &, hkFixedArray<signed char> &);
+    friend void findInactiveGroups(hkUnionFind const &, hkArray<class hkpEntity *> const &, class hkpWorld const *, int, hkFixedArray<int> &);
+    friend void mergeSmallSubgroups(class hkpWorld *, hkUnionFind &, hkArray<class hkpEntity *> const &, hkArray<int> &, hkFixedArray<signed char> &);
+    friend void findInactiveGroupsAndEstimateSolverSize(hkUnionFind const &, hkArray<class hkpEntity *> const &, int, hkFixedArray<int> &, hkFixedArray<int> &, unsigned char *);
+    friend void estimateSolverSize(hkUnionFind const &, hkArray<class hkpEntity *> const &, int, hkFixedArray<int> &, hkFixedArray<int> &);
     void collapseTree();
     int _findRootOfNode(int node);
     void _unionRoots(int r1, int r2);

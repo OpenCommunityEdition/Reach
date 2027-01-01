@@ -38,6 +38,7 @@ public:
     void disableChecks();
     void enableChecks();
     bool isCheckingEnabled() const;
+    bool isMarkedForWrite();
 
     friend class hkpWorldOperationQueue;
 

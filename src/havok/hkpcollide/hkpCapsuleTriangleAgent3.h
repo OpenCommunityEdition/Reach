@@ -8,6 +8,14 @@
 
 /* ---------- definitions */
 
+#include "havok/hkpcollide/hkpCollideTriangleUtil.h"
+
+struct hkpCapsuleTriangleCache3
+{
+    unsigned short m_contactPointIds[3];
+    hkpCollideTriangleUtil::PointTriangleDistanceCache m_cache;
+};
+
 class hkpCollisionDispatcher;
 
 namespace hkCapsuleTriangleAgent3

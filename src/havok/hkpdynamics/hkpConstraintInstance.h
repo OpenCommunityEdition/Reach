@@ -131,6 +131,7 @@ public:
     hkBool isConstrainedToWorld() const;
     hkpConstraintInstance * clone(hkpEntity * bodyA, hkpEntity * bodyB, CloningMode mode = CLONE_INSTANCES_ONLY) const;
     void transform(class hkTransform const & transform);
+    hkpEntity * getOtherEntity(hkpEntity const * entity) const;
     hkpEntity * getEntityA() const;
     hkpEntity * getEntityB() const;
 

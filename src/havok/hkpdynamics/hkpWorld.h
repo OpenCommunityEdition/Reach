@@ -69,9 +69,28 @@ enum hkpEntityActivation
     HK_ENTITY_ACTIVATION_ACTIVATE
 };
 
+enum hkpUpdateCollisionFilterOnWorldMode
+{
+    HK_UPDATE_FILTER_ON_WORLD_FULL_CHECK = 0,
+    HK_UPDATE_FILTER_ON_WORLD_DISABLE_ENTITY_ENTITY_COLLISIONS_ONLY = 1
+};
+
+enum hkpUpdateCollectionFilterMode
+{
+    HK_UPDATE_COLLECTION_FILTER_IGNORE_SHAPE_COLLECTIONS = 0,
+    HK_UPDATE_COLLECTION_FILTER_PROCESS_SHAPE_COLLECTIONS = 1
+};
+
+class hkpPhysicsSystem;
+
 class hkpWorld : public hkReferencedObject
 {
 public:
+    explicit hkpWorld(hkpWorldCinfo const & info, unsigned int sdkVersion = 70000);
+    static void * operator new(unsigned int size);
+    void getWorldAsSystems(hkArray<hkpPhysicsSystem *> & systems) const;
+    void addPhysicsSystem(hkpPhysicsSystem const * system);
+    void updateCollisionFilterOnWorld(hkpUpdateCollisionFilterOnWorldMode mode, hkpUpdateCollectionFilterMode collectionMode);
     hkpCollisionDispatcher * getCollisionDispatcher() const;
     hkpProcessCollisionInput const * getCollisionInput() const;
     hkMultiThreadCheck & getMultiThreadCheck() const;

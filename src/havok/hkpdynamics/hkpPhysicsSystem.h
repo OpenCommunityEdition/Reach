@@ -22,6 +22,13 @@ class hkpPhantom;
 class hkpPhysicsSystem : public hkReferencedObject
 {
 public:
+    char const * getName() const { return m_name; }
+    void setName(char const * name) { m_name = name; }
+    unsigned long getUserData() const { return m_userData; }
+    void setUserData(unsigned long data) { m_userData = data; }
+    hkBool isActive() const { return m_active; }
+    void setActive(hkBool active) { m_active = active; }
+
     hkpPhysicsSystem();
     static void * operator new(unsigned int size);
     void removeAll();

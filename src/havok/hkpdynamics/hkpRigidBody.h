@@ -19,6 +19,7 @@ class hkpRigidBody : public hkpEntity
 public:
     void setPosition(hkVector4 const & position);
     void getInertiaInvLocal(class hkMatrix3 & inertia) const;
+    hkpMotion::MotionType getMotionType() const;
     hkVector4 const & getAngularVelocity() const;
     void getInertiaLocal(class hkMatrix3 & inertia) const;
     void applyTorque(float deltaTime, hkVector4 const & torque);

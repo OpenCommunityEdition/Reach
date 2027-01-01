@@ -13,11 +13,29 @@
 #include "havok/hkbase/hkMemoryRouter.h"
 
 class hkpPhysicsSystem;
+class hkpWorld;
+class hkpRigidBody;
 class hkpWorldCinfo;
 
 class hkpPhysicsData : public hkReferencedObject
 {
 public:
+    struct SplitPhysicsSystemsOutput
+    {
+        hkpPhysicsSystem * m_unconstrainedFixedBodies;
+        hkpPhysicsSystem * m_unconstrainedKeyframedBodies;
+        hkpPhysicsSystem * m_unconstrainedMovingBodies;
+        hkpPhysicsSystem * m_phantoms;
+        hkArray<hkpPhysicsSystem *> m_constrainedSystems;
+    };
+
+    hkpPhysicsData();
+    void populateFromWorld(hkpWorld const * world, bool saveContactPoints);
+    hkpWorld * createWorld(hkBool registerAllAgents);
+    static void splitPhysicsSystems(hkpPhysicsSystem const * system, SplitPhysicsSystemsOutput & output);
+    hkpPhysicsSystem * findPhysicsSystemByName(char const * name) const;
+    hkpRigidBody * findRigidBodyByName(char const * name) const;
+
     static hkClass const & staticClass();
     static hkInternalClassMember const Members[];
 

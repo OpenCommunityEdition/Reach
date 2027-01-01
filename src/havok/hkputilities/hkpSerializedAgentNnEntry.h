@@ -46,6 +46,7 @@ struct hkpSerializedAgentNnEntry : public hkReferencedObject
         COLLECTION_AGENT3
     };
 
+    unsigned int & endianCheckUint32();
     virtual ~hkpSerializedAgentNnEntry();
 
     hkpEntity * m_bodyA;

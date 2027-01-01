@@ -24,6 +24,7 @@ struct hkpGskManifold
     hkpGskManifold();
     void init();
     int getTotalSizeInBytes() const;
+    unsigned short * getVertexIds();
     unsigned short const * getVertexIds() const;
 
     unsigned char m_numVertsA;

@@ -11,7 +11,14 @@ public:
     hkVector4 & getCenterOfMassInWorld();
     hkRotation & getCoreFromWorldMatrix();
 
-    hkUint8 m_type;
+    enum hkpAccumulatorType
+    {
+        HK_RIGID_BODY = 0,
+        HK_KEYFRAMED_RIGID_BODY = 1,
+        HK_NO_GRAVITY_RIGID_BODY = 2
+    };
+
+    hkEnum<hkpAccumulatorType, unsigned char> m_type;
     hkUint8 m_context;
     hkUint16 m_deactivationClass;
     float m_gravityFactor;

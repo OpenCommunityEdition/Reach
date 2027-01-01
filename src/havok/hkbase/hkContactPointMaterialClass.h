@@ -29,6 +29,7 @@ public:
     static hkInternalClassMember const Members[];
 
     void reset();
+    float getFriction() const;
 
     unsigned int m_userData;
     unsigned char m_friction;

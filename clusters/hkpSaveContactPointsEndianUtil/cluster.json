@@ -1,0 +1,166 @@
+{
+  "cluster": "hkpSaveContactPointsEndianUtil",
+  "description": "havok/hkputilities/hkpSaveContactPointsEndianUtil.cpp (21 functions, 4128 bytes of .text)",
+  "tus": [
+    "src/havok/hkputilities/hkpSaveContactPointsEndianUtil.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpcollide/hkpBoxBoxManifold.h",
+    "src/havok/hkpcollide/hkpCapsuleTriangleAgent3.h",
+    "src/havok/hkpcollide/hkpCollideTriangleUtil.h",
+    "src/havok/hkpinternal/hkpGskCache.h",
+    "src/havok/hkpinternal/hkpGskManifoldUtil.h",
+    "src/havok/hkputilities/hkpSaveContactPointsEndianUtil.h",
+    "src/havok/hkputilities/hkpSaveContactPointsUtil.h",
+    "src/havok/hkputilities/hkpSerializedAgentNnEntry.h"
+  ],
+  "functions": [
+    {
+      "name": "?swapEndianTypeInCollisionEntry@hkpSaveContactPointsEndianUtil@@SAXPBUhkpProcessCollisionInput@@AAUhkpSerializedAgentNnEntry@@@Z",
+      "symbol": "?swapEndianTypeInCollisionEntry@hkpSaveContactPointsEndianUtil@@SAXPBUhkpProcessCollisionInput@@AAUhkpSerializedAgentNnEntry@@@Z",
+      "rva": "0x83f66958",
+      "size_bytes": 360,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsEndianUtil.cpp"
+    },
+    {
+      "name": "?swapEndianTypeInEntry@hkpSaveContactPointsEndianUtil@@SAXPBUhkpProcessCollisionInput@@PAUhkpAgentEntry@@AAUhkpSerializedTrack1nInfo@@VhkBool@@AAHAA_N@Z",
+      "symbol": "?swapEndianTypeInEntry@hkpSaveContactPointsEndianUtil@@SAXPBUhkpProcessCollisionInput@@PAUhkpAgentEntry@@AAUhkpSerializedTrack1nInfo@@VhkBool@@AAHAA_N@Z",
+      "rva": "0x83f66ac0",
+      "size_bytes": 1456,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsEndianUtil.cpp"
+    },
+    {
+      "name": "?swapEndianTypeIn1nTrack@hkpSaveContactPointsEndianUtil@@SAXPBUhkpProcessCollisionInput@@AAUhkpSerializedTrack1nInfo@@@Z",
+      "symbol": "?swapEndianTypeIn1nTrack@hkpSaveContactPointsEndianUtil@@SAXPBUhkpProcessCollisionInput@@AAUhkpSerializedTrack1nInfo@@@Z",
+      "rva": "0x83f67070",
+      "size_bytes": 948,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsEndianUtil.cpp"
+    },
+    {
+      "name": "?swapEndianType@hkpSaveContactPointsEndianUtil@@SAXAAI@Z",
+      "symbol": "?swapEndianType@hkpSaveContactPointsEndianUtil@@SAXAAI@Z",
+      "rva": "0x83f67428",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsEndianUtil.cpp"
+    },
+    {
+      "name": "?reverseBytes@hkpSaveContactPointsEndianUtil@@SAXPAXH@Z",
+      "symbol": "?reverseBytes@hkpSaveContactPointsEndianUtil@@SAXPAXH@Z",
+      "rva": "0x83f67458",
+      "size_bytes": 168,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsEndianUtil.cpp"
+    },
+    {
+      "name": "?swapEndianType@hkpSaveContactPointsEndianUtil@@SAXPAVhkpContactPointProperties@@@Z",
+      "symbol": "?swapEndianType@hkpSaveContactPointsEndianUtil@@SAXPAVhkpContactPointProperties@@@Z",
+      "rva": "0x83f67500",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsEndianUtil.cpp"
+    },
+    {
+      "name": "?swapEndianType@hkpSaveContactPointsEndianUtil@@SAXAAM@Z",
+      "symbol": "?swapEndianType@hkpSaveContactPointsEndianUtil@@SAXAAM@Z",
+      "rva": "0x83f67550",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsEndianUtil.cpp"
+    },
+    {
+      "name": "?swapEndianType@hkpSaveContactPointsEndianUtil@@SAXPAUhkpAgentNnMachineTimEntry@@@Z",
+      "symbol": "?swapEndianType@hkpSaveContactPointsEndianUtil@@SAXPAUhkpAgentNnMachineTimEntry@@@Z",
+      "rva": "0x83f67580",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsEndianUtil.cpp"
+    },
+    {
+      "name": "?swapEndianType@hkpSaveContactPointsEndianUtil@@SAXAAVhkVector4@@@Z",
+      "symbol": "?swapEndianType@hkpSaveContactPointsEndianUtil@@SAXAAVhkVector4@@@Z",
+      "rva": "0x83f675b8",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsEndianUtil.cpp"
+    },
+    {
+      "name": "?swapEndianType@hkpSaveContactPointsEndianUtil@@SAXPAUhkpAgentNnMachinePaddedEntry@@@Z",
+      "symbol": "?swapEndianType@hkpSaveContactPointsEndianUtil@@SAXPAUhkpAgentNnMachinePaddedEntry@@@Z",
+      "rva": "0x83f67610",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsEndianUtil.cpp"
+    },
+    {
+      "name": "?swapEndianType@hkpSaveContactPointsEndianUtil@@SAXPAUhkpAgent1nMachineTimEntry@@@Z",
+      "symbol": "?swapEndianType@hkpSaveContactPointsEndianUtil@@SAXPAUhkpAgent1nMachineTimEntry@@@Z",
+      "rva": "0x83f67618",
+      "size_bytes": 80,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsEndianUtil.cpp"
+    },
+    {
+      "name": "?swapEndianType@hkpSaveContactPointsEndianUtil@@SAXPAUhkpAgent1nMachinePaddedEntry@@@Z",
+      "symbol": "?swapEndianType@hkpSaveContactPointsEndianUtil@@SAXPAUhkpAgent1nMachinePaddedEntry@@@Z",
+      "rva": "0x83f67668",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsEndianUtil.cpp"
+    },
+    {
+      "name": "?swapEndianType@hkpSaveContactPointsEndianUtil@@SAXPAVhkpBoxBoxManifold@@@Z",
+      "symbol": "?swapEndianType@hkpSaveContactPointsEndianUtil@@SAXPAVhkpBoxBoxManifold@@@Z",
+      "rva": "0x83f676a0",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsEndianUtil.cpp"
+    },
+    {
+      "name": "?swapEndianType@hkpSaveContactPointsEndianUtil@@SAXAAG@Z",
+      "symbol": "?swapEndianType@hkpSaveContactPointsEndianUtil@@SAXAAG@Z",
+      "rva": "0x83f67720",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsEndianUtil.cpp"
+    },
+    {
+      "name": "?swapEndianType@hkpSaveContactPointsEndianUtil@@SAXPAUhkpCapsuleTriangleCache3@@@Z",
+      "symbol": "?swapEndianType@hkpSaveContactPointsEndianUtil@@SAXPAUhkpCapsuleTriangleCache3@@@Z",
+      "rva": "0x83f67750",
+      "size_bytes": 140,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsEndianUtil.cpp"
+    },
+    {
+      "name": "?swapEndianType@hkpSaveContactPointsEndianUtil@@SAXPAVhkpGskCache@@@Z",
+      "symbol": "?swapEndianType@hkpSaveContactPointsEndianUtil@@SAXPAVhkpGskCache@@@Z",
+      "rva": "0x83f677e0",
+      "size_bytes": 92,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsEndianUtil.cpp"
+    },
+    {
+      "name": "?swapEndianType@hkpSaveContactPointsEndianUtil@@SAXPAUhkpGskManifold@@@Z",
+      "symbol": "?swapEndianType@hkpSaveContactPointsEndianUtil@@SAXPAUhkpGskManifold@@@Z",
+      "rva": "0x83f67840",
+      "size_bytes": 208,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsEndianUtil.cpp"
+    },
+    {
+      "name": "?getVertexIds@hkpGskManifold@@QAAPAGXZ",
+      "symbol": "?getVertexIds@hkpGskManifold@@QAAPAGXZ",
+      "rva": "0x83f67910",
+      "size_bytes": 32,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsEndianUtil.cpp"
+    },
+    {
+      "name": "??$swap@E@hkAlgorithm@@YAXAAE0@Z",
+      "symbol": "??$swap@E@hkAlgorithm@@YAXAAE0@Z",
+      "rva": "0x83f67930",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsEndianUtil.cpp"
+    },
+    {
+      "name": "??$hkAddByteOffset@E@@YAPAEPAEJ@Z",
+      "symbol": "??$hkAddByteOffset@E@@YAPAEPAEJ@Z",
+      "rva": "0x83f67968",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsEndianUtil.cpp"
+    },
+    {
+      "name": "??$hkAddByteOffset@UhkpAgentEntry@@@@YAPAUhkpAgentEntry@@PAU0@J@Z",
+      "symbol": "??$hkAddByteOffset@UhkpAgentEntry@@@@YAPAUhkpAgentEntry@@PAU0@J@Z",
+      "rva": "0x83f67980",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsEndianUtil.cpp"
+    }
+  ]
+}

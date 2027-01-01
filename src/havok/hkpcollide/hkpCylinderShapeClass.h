@@ -37,6 +37,7 @@ public:
     static hkClass const & staticClass();
     static hkInternalClassMember const Members[];
 
+    hkpCylinderShape(hkVector4 const & a, hkVector4 const & b, float radius, float convexRadius);
     explicit hkpCylinderShape(hkFinishLoadedObjectFlag flag);
     virtual ~hkpCylinderShape();
 

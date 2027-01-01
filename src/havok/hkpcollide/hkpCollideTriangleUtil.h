@@ -22,6 +22,13 @@ public:
         HIT_TRIANGLE_EDGE
     };
 
+    struct PointTriangleDistanceCache
+    {
+        float m_invEdgeLength[3];
+        float m_invNormalLength;
+        float m_normalLength;
+    };
+
     struct ClosestPointTriangleCache
     {
         float m_qqInvDet;

@@ -56,6 +56,9 @@ public:
 class hkp2AngJacobian
 {
 public:
+    float getInvJacDiag() const;
+    void setInvJacDiag(float value);
+
     hkVector4 m_angular0;
     hkVector4 m_angular1;
 };

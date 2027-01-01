@@ -70,6 +70,23 @@ protected:
     hkJobQueue::JobPopFuncResult popJobTask(hkpMoppAabbJob & task);
 };
 
+class hkpCollidable;
+struct hkpRootCdPoint;
+
+struct hkpPairLinearCastCommand
+{
+    hkpCollidable const * m_collidableA;
+    hkpCollidable const * m_collidableB;
+    hkVector4 m_from;
+    hkVector4 m_to;
+    hkpRootCdPoint * m_results;
+    int m_resultsCapacity;
+    int m_numResultsOut;
+    hkpRootCdPoint * m_startPointResults;
+    int m_startPointResultsCapacity;
+    int m_numStartPointResultsOut;
+};
+
 struct hkpPairLinearCastJob
     : public hkpCollisionQueryJob
 {

@@ -1,0 +1,100 @@
+{
+  "cluster": "hkpSimpleContactConstraintInfo",
+  "description": "havok/hkpconstraintsolver/hkpSimpleContactConstraintInfo.cpp (12 functions, 4932 bytes of .text)",
+  "tus": [
+    "src/havok/hkpconstraintsolver/hkpSimpleContactConstraintInfo.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkContactPointMaterialClass.h",
+    "src/havok/hkpconstraintsolver/hkp1dBilateralConstraintBuildJacobian.h",
+    "src/havok/hkpconstraintsolver/hkpChainBuildJacobian.h",
+    "src/havok/hkpconstraintsolver/hkpSimpleContactConstraintInfo.h",
+    "src/havok/hkpconstraintsolver/hkpVelocityAccumulator.h"
+  ],
+  "functions": [
+    {
+      "name": "hkSimpleContactConstraintDataBuildJacobian",
+      "symbol": "hkSimpleContactConstraintDataBuildJacobian",
+      "rva": "0x846d9d50",
+      "size_bytes": 3580,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpSimpleContactConstraintInfo.cpp"
+    },
+    {
+      "name": "?calculateRhs@@YAMPBVhkContactPoint@@AAVhkpContactPointProperties@@MMAAH@Z",
+      "symbol": "?calculateRhs@@YAMPBVhkContactPoint@@AAVhkpContactPointProperties@@MMAAH@Z",
+      "rva": "0x846dab50",
+      "size_bytes": 288,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpSimpleContactConstraintInfo.cpp"
+    },
+    {
+      "name": "hkSimpleContactConstraintDataAddALittleSurfaceViscosity",
+      "symbol": "hkSimpleContactConstraintDataAddALittleSurfaceViscosity",
+      "rva": "0x846dac70",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpSimpleContactConstraintInfo.cpp"
+    },
+    {
+      "name": "?initSingleContact@hkpJacobianSingleContactSchema@@QAAXABVhkp1Lin2AngJacobian@@H@Z",
+      "symbol": "?initSingleContact@hkpJacobianSingleContactSchema@@QAAXABVhkp1Lin2AngJacobian@@H@Z",
+      "rva": "0x846dacb0",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpSimpleContactConstraintInfo.cpp"
+    },
+    {
+      "name": "?initPairContact@hkpJacobianPairContactSchema@@QAAXABVhkpJacDouble2Bil@@MH@Z",
+      "symbol": "?initPairContact@hkpJacobianPairContactSchema@@QAAXABVhkpJacDouble2Bil@@MH@Z",
+      "rva": "0x846dad08",
+      "size_bytes": 280,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpSimpleContactConstraintInfo.cpp"
+    },
+    {
+      "name": "?init2dFriction@hkpJacobian2dFrictionSchema@@QAAXABVhkpJacDouble2Bil@@MMPAVhkpSolverResults@@@Z",
+      "symbol": "?init2dFriction@hkpJacobian2dFrictionSchema@@QAAXABVhkpJacDouble2Bil@@MMPAVhkpSolverResults@@@Z",
+      "rva": "0x846dae20",
+      "size_bytes": 116,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpSimpleContactConstraintInfo.cpp"
+    },
+    {
+      "name": "?init3dFriction@hkpJacobian3dFrictionSchema@@QAAXABVhkpJacTriple2Bil1Ang@@MMMPAVhkpSolverResults@@@Z",
+      "symbol": "?init3dFriction@hkpJacobian3dFrictionSchema@@QAAXABVhkpJacTriple2Bil1Ang@@MMMPAVhkpSolverResults@@@Z",
+      "rva": "0x846dae98",
+      "size_bytes": 132,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpSimpleContactConstraintInfo.cpp"
+    },
+    {
+      "name": "?exitBuilder@hkJacobianBuilder@@YAXXZ",
+      "symbol": "?exitBuilder@hkJacobianBuilder@@YAXXZ",
+      "rva": "0x846daf20",
+      "size_bytes": 36,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpSimpleContactConstraintInfo.cpp"
+    },
+    {
+      "name": "?mulInvJacDiag@hkJacobianBuilder@@YAXPAVhkp2AngJacobian@@M@Z",
+      "symbol": "?mulInvJacDiag@hkJacobianBuilder@@YAXPAVhkp2AngJacobian@@M@Z",
+      "rva": "0x846daf48",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpSimpleContactConstraintInfo.cpp"
+    },
+    {
+      "name": "?copyJacRegToJac1Reg@hkJacobianBuilder@@YAXXZ",
+      "symbol": "?copyJacRegToJac1Reg@hkJacobianBuilder@@YAXXZ",
+      "rva": "0x846daf88",
+      "size_bytes": 4,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpSimpleContactConstraintInfo.cpp"
+    },
+    {
+      "name": "?getInvJac01Optimized@hkJacobianBuilder@@YAMPBVhkpVelocityAccumulator@@0PAVhkp1Lin2AngJacobian@@MM@Z",
+      "symbol": "?getInvJac01Optimized@hkJacobianBuilder@@YAMPBVhkpVelocityAccumulator@@0PAVhkp1Lin2AngJacobian@@MM@Z",
+      "rva": "0x846daf90",
+      "size_bytes": 220,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpSimpleContactConstraintInfo.cpp"
+    },
+    {
+      "name": "?addLastPosition@hkJacobianBuilder@@YAXABVhkVector4@@0AAV2@1@Z",
+      "symbol": "?addLastPosition@hkJacobianBuilder@@YAXABVhkVector4@@0AAV2@1@Z",
+      "rva": "0x846db070",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpSimpleContactConstraintInfo.cpp"
+    }
+  ]
+}

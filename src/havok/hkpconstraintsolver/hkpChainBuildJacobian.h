@@ -31,6 +31,11 @@ public:
         SCHEMA_TYPE_1D_LINEAR_FRICTION = 9,
         SCHEMA_TYPE_1D_ANGULAR = 12,
         SCHEMA_TYPE_1D_ANGULAR_FRICTION = 14,
+        SCHEMA_TYPE_SINGLE_CONTACT = 16,
+        SCHEMA_TYPE_SINGLE_CONTACT_WITH_ACCESSOR_CHECK = 17,
+        SCHEMA_TYPE_PAIR_CONTACT = 20,
+        SCHEMA_TYPE_2D_FRICTION = 22,
+        SCHEMA_TYPE_3D_FRICTION = 23,
         SCHEMA_TYPE_SET_MASS = 25,
         SCHEMA_TYPE_ADD_VELOCITY = 26,
         SCHEMA_TYPE_SET_CENTER_OF_MASS = 27,
@@ -38,6 +43,7 @@ public:
         SCHEMA_TYPE_BALL_SOCKET_CHAIN = 30
     };
 
+    static hkEnum<SchemaType, signed char> getType(hkpJacobianSchema const * schema);
     static void setType(hkpJacobianSchema * schema, hkEnum<SchemaType, signed char> type);
 };
 
@@ -67,6 +73,9 @@ public:
     float getNonDiagSameObjects(hkpVelocityAccumulator const & a, hkpVelocityAccumulator const & b, hkp1Lin2AngJacobian const & other) const;
     float getNonDiagDifferentObjects_With2ndBodyFromFirstObject(hkpVelocityAccumulator const & b, hkp1Lin2AngJacobian const & other) const;
 
+    float getNonDiagOptimized(hkpVelocityAccumulator const & a, hkpVelocityAccumulator const & b, hkp1Lin2AngJacobian const & other) const;
+    float getUserValue() const;
+    void setUserValue(float value);
     float & getRHS();
     void setRHS(float value);
 

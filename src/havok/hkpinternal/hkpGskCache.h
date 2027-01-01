@@ -18,6 +18,7 @@ public:
         FLAG_USE_CAPSULE_A = 4,
         FLAG_USE_CAPSULE_B = 8,
         FLAG_CYLINDER_MASK = 15,
+        FLAG_CONVEX_LIST_IN_GSK_MODE = 32,
         FLAG_DISABLE_CONTACT_TIM = 16
     };
 

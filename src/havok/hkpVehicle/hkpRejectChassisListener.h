@@ -16,9 +16,9 @@ class hkpPhantomOverlapListener
 {
 public:
     hkpPhantomOverlapListener();
-    virtual ~hkpPhantomOverlapListener();
     virtual void collidableAddedCallback(hkpCollidableAddedEvent const & event) = 0;
     virtual void collidableRemovedCallback(hkpCollidableRemovedEvent const & event) = 0;
+    virtual ~hkpPhantomOverlapListener();
 };
 
 class hkpRejectChassisListener : public hkReferencedObject, public hkpPhantomOverlapListener

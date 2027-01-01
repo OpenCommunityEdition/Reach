@@ -16,6 +16,9 @@ struct hkpSerializedAgentNnEntry;
 class hkpPhysicsSystemWithContacts : public hkpPhysicsSystem
 {
 public:
+    hkpPhysicsSystemWithContacts() {}
+    static void * operator new(unsigned int size);
+
     static hkClass const & staticClass();
     static hkInternalClassMember const Members[];
 

@@ -39,6 +39,7 @@ public:
         BROAD_PHASE_BORDER = 3
     };
 
+    char const * getName() const { return m_name; }
     hkpWorld * getWorld() const
     {
         return m_world;

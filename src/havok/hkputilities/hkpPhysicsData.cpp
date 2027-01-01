@@ -1,277 +1,352 @@
-/* ---------- headers */
+#define HK_LIBRARY_BUILD
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
+#include "havok/hkputilities/hkpPhysicsData.h"
+#include "havok/hkbase/hkString.h"
+#include "havok/hkpcollide/hkpAgentRegisterUtil.h"
+#include "havok/hkpdynamics/hkpActionClass.h"
+#include "havok/hkpdynamics/hkpConstraintInstance.h"
+#include "havok/hkpdynamics/hkpRigidBody.h"
+#include "havok/hkpdynamics/hkpWorld.h"
+#include "havok/hkputilities/hkpPhysicsSystemWithContactsClass.h"
+#include "havok/hkputilities/hkpSaveContactPointsUtil.h"
 
-#include "havok\hkputilities\hkpPhysicsData.h"
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ ".\\Serialize\\hkpPhysicsData.cpp"
 
-/* ---------- constants */
+// Moving a body transfers it out of the working copy.
+void tryMoveEntity(hkpPhysicsSystem * from, hkpPhysicsSystem * to, hkpEntity * entity);
 
-/* ---------- definitions */
+hkpPhysicsData::hkpPhysicsData()
+{
+    // Allocate the world configuration only when a snapshot is requested.
+    m_worldCinfo = 0;
+}
 
-/* ---------- prototypes */
+// A second snapshot reuses the original allocation.
+void hkpPhysicsData::populateFromWorld(hkpWorld const * world, bool saveContactPoints)
+{
+    if (m_worldCinfo)
+    {
+        HK_WARN(0xd698765d, "Overwriting world cinfo");
+    }
+    else
+    {
+        m_worldCinfo = new hkpWorldCinfo;
+    }
+    world->getCinfo(*m_worldCinfo);
+    world->getWorldAsSystems(m_systems);
 
-/* ---------- globals */
+    if (saveContactPoints)
+    {
+        hkpSaveContactPointsUtil::SavePointsInput input;
+        hkpPhysicsSystemWithContacts * systemWithContacts = new hkpPhysicsSystemWithContacts;
+        hkpSaveContactPointsUtil::saveContactPoints(input, world, systemWithContacts);
+        systemWithContacts->setActive(false);
+        m_systems.pushBack(systemWithContacts);
+    }
+}
 
-/* ---------- public code */
+hkpPhysicsData::~hkpPhysicsData()
+{
+    if (m_worldCinfo)
+    {
+        m_worldCinfo->removeReference();
+    }
+    for (int i = 0; i < m_systems.getSize(); ++i)
+    {
+        m_systems[i]->removeReference();
+    }
+}
 
-/* ---------- private code */
+hkpWorld * hkpPhysicsData::createWorld(hkBool registerAllAgents)
+{
+    hkpWorldCinfo defaultCinfo;
+    hkpWorld * world = 0;
+    if (!m_worldCinfo)
+    {
+        world = new hkpWorld(defaultCinfo);
+    }
+    else
+    {
+        world = new hkpWorld(*m_worldCinfo);
+    }
 
-/* ---------- reverse engineering */
+    world->markForWrite();
+    if (registerAllAgents)
+    {
+        hkpAgentRegisterUtil::registerAllAgents(world->getCollisionDispatcher());
+    }
 
-// const hkpWorldCinfo::`RTTI Complete Object Locator'; // "??_R4hkpWorldCinfo@@6B@"
-// hkpWorldCinfo::`RTTI Class Hierarchy Descriptor'; // "??_R3hkpWorldCinfo@@8"
-// hkpWorldCinfo::`RTTI Base Class Array'; // "??_R2hkpWorldCinfo@@8"
-// hkpWorldCinfo::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkpWorldCinfo@@8"
-// class hkpWorldCinfo::`RTTI Type Descriptor'; // "??_R0?AVhkpWorldCinfo@@@8"
+    for (int i = 0; i < m_systems.getSize(); ++i)
+    {
+        world->addPhysicsSystem(m_systems[i]);
+        if (m_systems[i]->hasContacts())
+        {
+            hkpSaveContactPointsUtil::LoadPointsInput loadPointsInput;
+            hkpPhysicsSystemWithContacts * systemWithContacts = static_cast<hkpPhysicsSystemWithContacts *>(m_systems[i]);
+            hkpSaveContactPointsUtil::loadContactPoints(loadPointsInput, systemWithContacts, world);
+        }
+    }
 
-// public: hkpPhysicsData::hkpPhysicsData(void);
-// public: void hkpPhysicsData::populateFromWorld(class hkpWorld const *, bool);
-// public: virtual hkpPhysicsData::~hkpPhysicsData(void);
-// public: class hkpWorld * hkpPhysicsData::createWorld(class hkBool);
-// public: static void hkpPhysicsData::splitPhysicsSystems(class hkpPhysicsSystem const *, struct hkpPhysicsData::SplitPhysicsSystemsOutput &);
-// void tryMoveEntity(class hkpPhysicsSystem *, class hkpPhysicsSystem *, class hkpEntity *);
-// public: class hkpPhysicsSystem * hkpPhysicsData::findPhysicsSystemByName(char const *) const;
-// public: class hkpRigidBody * hkpPhysicsData::findRigidBodyByName(char const *) const;
-// public: void hkpPhysicsSystem::setActive(class hkBool);
-// public: static void * hkpPhysicsSystemWithContacts::operator new(unsigned int);
-// public: hkpPhysicsSystemWithContacts::hkpPhysicsSystemWithContacts(void);
-// public: hkpSaveContactPointsUtil::SavePointsInput::SavePointsInput(void);
-// public: hkpSaveContactPointsUtil::LoadPointsInput::LoadPointsInput(void);
-// public: class hkpEntity * hkpConstraintInstance::getOtherEntity(class hkpEntity const *) const;
-// public: static void * hkpPhysicsSystem::operator new(unsigned int);
-// public: void hkpPhysicsSystem::setName(char const *);
-// public: unsigned long hkpPhysicsSystem::getUserData(void) const;
-// public: void hkpPhysicsSystem::setUserData(unsigned long);
-// public: class hkBool hkpPhysicsSystem::isActive(void) const;
-// public: char const * hkpPhysicsSystem::getName(void) const;
-// public: char const * hkpWorldObject::getName(void) const;
-// public: hkArray<struct hkpSerializedAgentNnEntry *, struct hkContainerHeapAllocator>::hkArray<struct hkpSerializedAgentNnEntry *, struct hkContainerHeapAllocator>(void);
-// public: hkArray<class hkpPhysicsSystem *, struct hkContainerHeapAllocator>::hkArray<class hkpPhysicsSystem *, struct hkContainerHeapAllocator>(void);
-// public: void hkArray<class hkpPhysicsSystem *, struct hkContainerHeapAllocator>::pushBack(class hkpPhysicsSystem *const &);
-// class hkpEntity * hkSelectOther<class hkpEntity *>(class hkpEntity *, class hkpEntity *, class hkpEntity *);
-// public: class hkpCollisionFilter * hkRefPtr<class hkpCollisionFilter>::operator class hkpCollisionFilter *(void) const;
-// public: int hkArrayBase<class hkpRigidBody *>::indexOf(class hkpRigidBody *const &, int, int) const;
-// public: hkArrayBase<struct hkpSerializedAgentNnEntry *>::hkArrayBase<struct hkpSerializedAgentNnEntry *>(void);
-// public: hkArrayBase<class hkpPhysicsSystem *>::hkArrayBase<class hkpPhysicsSystem *>(void);
-// public: class hkpPhysicsSystem *const & hkArrayBase<class hkpPhysicsSystem *>::operator[](int) const;
-// public: class hkpPhysicsSystem *& hkArrayBase<class hkpPhysicsSystem *>::operator[](int);
-// public: int hkArrayBase<class hkpPhysicsSystem *>::getSize(void) const;
-// public: void hkArrayBase<class hkpPhysicsSystem *>::_pushBack(class hkMemoryAllocator &, class hkpPhysicsSystem *const &);
-// public: hkArray<class hkpPhysicsSystem *, struct hkContainerHeapAllocator>::~hkArray<class hkpPhysicsSystem *, struct hkContainerHeapAllocator>(void);
-// public: hkArrayBase<class hkpPhysicsSystem *>::~hkArrayBase<class hkpPhysicsSystem *>(void);
-// public: void hkArray<class hkpPhysicsSystem *, struct hkContainerHeapAllocator>::clearAndDeallocate(void);
-// public: class hkpCollisionFilter * hkRefPtr<class hkpCollisionFilter>::val(void) const;
-// public: int hkArrayBase<class hkpPhysicsSystem *>::getCapacity(void) const;
-// public: void hkArrayBase<class hkpPhysicsSystem *>::_clearAndDeallocate(class hkMemoryAllocator &);
-// public: static void hkArrayUtil::constructWithCopy<class hkpPhysicsSystem *>(class hkpPhysicsSystem **, int, class hkpPhysicsSystem *const &, struct hkTraitBool<1>);
-// public: void hkArrayBase<class hkpPhysicsSystem *>::clear(void);
-// public: static void hkArrayUtil::destruct<class hkpPhysicsSystem *>(class hkpPhysicsSystem **, int, struct hkTraitBool<1>);
+    if (m_worldCinfo && m_worldCinfo->m_collisionFilter)
+    {
+        world->updateCollisionFilterOnWorld(HK_UPDATE_FILTER_ON_WORLD_FULL_CHECK,
+            HK_UPDATE_COLLECTION_FILTER_PROCESS_SHAPE_COLLECTIONS);
+    }
 
-//public: hkpPhysicsData::hkpPhysicsData(void)
-//{
-//    mangled_ppc("??0hkpPhysicsData@@QAA@XZ");
-//};
+    world->unmarkForWrite();
+    return world;
+}
 
-//public: void hkpPhysicsData::populateFromWorld(class hkpWorld const *, bool)
-//{
-//    mangled_ppc("?populateFromWorld@hkpPhysicsData@@QAAXPBVhkpWorld@@_N@Z");
-//};
+void tryMoveEntity(hkpPhysicsSystem * from, hkpPhysicsSystem * to, hkpEntity * entity)
+{
+    hkpRigidBody * body = static_cast<hkpRigidBody *>(entity);
+    int fromIndex = from->getRigidBodies().indexOf(body);
+    int toIndex = to->getRigidBodies().indexOf(body);
+    if (toIndex == -1 && fromIndex != -1)
+    {
+        to->setActive(to->isActive() || body->isActive());
+        to->addRigidBody(body);
+        from->removeRigidBody(fromIndex);
+    }
+}
 
-//public: virtual hkpPhysicsData::~hkpPhysicsData(void)
-//{
-//    mangled_ppc("??1hkpPhysicsData@@UAA@XZ");
-//};
+hkpPhysicsSystem * hkpPhysicsData::findPhysicsSystemByName(char const * name) const
+{
+    for (int i = 0; i < m_systems.getSize(); ++i)
+    {
+        char const * systemName = m_systems[i]->getName();
+        if (systemName && hkString::strCasecmp(systemName, name) == 0)
+        {
+            return m_systems[i];
+        }
+    }
+    return 0;
+}
 
-//public: class hkpWorld * hkpPhysicsData::createWorld(class hkBool)
-//{
-//    mangled_ppc("?createWorld@hkpPhysicsData@@QAAPAVhkpWorld@@VhkBool@@@Z");
-//};
+hkpRigidBody * hkpPhysicsData::findRigidBodyByName(char const * name) const
+{
+    for (int i = 0; i < m_systems.getSize(); ++i)
+    {
+        hkpPhysicsSystem * system = m_systems[i];
+        for (int j = 0; j < system->getRigidBodies().getSize(); ++j)
+        {
+            hkpRigidBody * body = system->getRigidBodies()[j];
+            char const * rbName = body->getName();
+            if (rbName && hkString::strCasecmp(rbName, name) == 0)
+            {
+                return body;
+            }
+        }
+    }
+    return 0;
+}
 
-//public: static void hkpPhysicsData::splitPhysicsSystems(class hkpPhysicsSystem const *, struct hkpPhysicsData::SplitPhysicsSystemsOutput &)
-//{
-//    mangled_ppc("?splitPhysicsSystems@hkpPhysicsData@@SAXPBVhkpPhysicsSystem@@AAUSplitPhysicsSystemsOutput@1@@Z");
-//};
+// Both physics system types store the requested allocation size for operator delete.
+void * hkpPhysicsSystemWithContacts::operator new(unsigned int size)
+{
+    HK_ASSERT_OBJECT_SIZE_OK_FUNC(size);
+    void * memory = hkMemoryRouter::getInstance().heap().blockAlloc(size);
+    static_cast<hkReferencedObject *>(memory)->m_memSizeAndFlags = static_cast<hkUint16>(size);
+    return memory;
+}
 
-//void tryMoveEntity(class hkpPhysicsSystem *, class hkpPhysicsSystem *, class hkpEntity *)
-//{
-//    mangled_ppc("?tryMoveEntity@@YAXPAVhkpPhysicsSystem@@0PAVhkpEntity@@@Z");
-//};
+void * hkpPhysicsSystem::operator new(unsigned int size)
+{
+    HK_ASSERT_OBJECT_SIZE_OK_FUNC(size);
+    void * memory = hkMemoryRouter::getInstance().heap().blockAlloc(size);
+    static_cast<hkReferencedObject *>(memory)->m_memSizeAndFlags = static_cast<hkUint16>(size);
+    return memory;
+}
 
-//public: class hkpPhysicsSystem * hkpPhysicsData::findPhysicsSystemByName(char const *) const
-//{
-//    mangled_ppc("?findPhysicsSystemByName@hkpPhysicsData@@QBAPAVhkpPhysicsSystem@@PBD@Z");
-//};
+// Build a working copy so that each connected component can be removed as it is found.
+void hkpPhysicsData::splitPhysicsSystems(hkpPhysicsSystem const * system, SplitPhysicsSystemsOutput & output)
+{
+    hkpPhysicsSystem * inputSystem = new hkpPhysicsSystem;
+    for (int i = 0; i < system->getRigidBodies().getSize(); ++i)
+    {
+        inputSystem->addRigidBody(system->getRigidBodies()[i]);
+    }
+    for (int i = 0; i < system->getActions().getSize(); ++i)
+    {
+        inputSystem->addAction(system->getActions()[i]);
+    }
+    for (int i = 0; i < system->getConstraints().getSize(); ++i)
+    {
+        inputSystem->addConstraint(system->getConstraints()[i]);
+    }
+    for (int i = 0; i < system->getPhantoms().getSize(); ++i)
+    {
+        inputSystem->addPhantom(system->getPhantoms()[i]);
+    }
 
-//public: class hkpRigidBody * hkpPhysicsData::findRigidBodyByName(char const *) const
-//{
-//    mangled_ppc("?findRigidBodyByName@hkpPhysicsData@@QBAPAVhkpRigidBody@@PBD@Z");
-//};
+    hkArray<hkpRigidBody *> const & rigidBodies = inputSystem->getRigidBodies();
 
-//public: void hkpPhysicsSystem::setActive(class hkBool)
-//{
-//    mangled_ppc("?setActive@hkpPhysicsSystem@@QAAXVhkBool@@@Z");
-//};
+    hkpPhysicsSystem * unconstrained = new hkpPhysicsSystem;
+    unconstrained->setName("Unconstrained Rigid Bodies");
+    unconstrained->setUserData(inputSystem->getUserData());
+    unconstrained->setActive(false);
 
-//public: static void * hkpPhysicsSystemWithContacts::operator new(unsigned int)
-//{
-//    mangled_ppc("??2hkpPhysicsSystemWithContacts@@SAPAXI@Z");
-//};
+    hkpPhysicsSystem * fixedBodies = new hkpPhysicsSystem;
+    fixedBodies->setName("Fixed Rigid Bodies");
+    fixedBodies->setUserData(inputSystem->getUserData());
+    fixedBodies->setActive(false);
 
-//public: hkpPhysicsSystemWithContacts::hkpPhysicsSystemWithContacts(void)
-//{
-//    mangled_ppc("??0hkpPhysicsSystemWithContacts@@QAA@XZ");
-//};
+    hkpPhysicsSystem * keyframed = new hkpPhysicsSystem;
+    keyframed->setName("Keyframed Rigid Bodies");
+    keyframed->setUserData(inputSystem->getUserData());
+    keyframed->setActive(false);
 
-//public: hkpSaveContactPointsUtil::SavePointsInput::SavePointsInput(void)
-//{
-//    mangled_ppc("??0SavePointsInput@hkpSaveContactPointsUtil@@QAA@XZ");
-//};
+    hkArray<hkpConstraintInstance *> const & constraints = inputSystem->getConstraints();
+    hkArray<hkpAction *> const & actions = inputSystem->getActions();
+    while (rigidBodies.getSize() > 0)
+    {
+        hkpPhysicsSystem * constrained = new hkpPhysicsSystem;
+        constrained->setName("Constrained System");
+        constrained->setUserData(inputSystem->getUserData());
+        constrained->setActive(rigidBodies[0]->isActive());
+        constrained->addRigidBody(rigidBodies[0]);
+        inputSystem->removeRigidBody(0);
 
-//public: hkpSaveContactPointsUtil::LoadPointsInput::LoadPointsInput(void)
-//{
-//    mangled_ppc("??0LoadPointsInput@hkpSaveContactPointsUtil@@QAA@XZ");
-//};
+        bool changed = true;
+        while (changed)
+        {
+            changed = false;
+            for (int i = 0; i < constrained->getRigidBodies().getSize(); ++i)
+            {
+                hkpRigidBody * body = constrained->getRigidBodies()[i];
+                for (int j = 0; j < constraints.getSize();)
+                {
+                    if (constraints[j]->getEntityA() == body || constraints[j]->getEntityB() == body)
+                    {
+                        changed = true;
+                        constrained->addConstraint(constraints[j]);
+                        hkpEntity * other = constraints[j]->getOtherEntity(body);
+                        if (other && !other->isFixed())
+                        {
+                            tryMoveEntity(inputSystem, constrained, other);
+                        }
+                        inputSystem->removeConstraint(j);
+                    }
+                    else
+                    {
+                        ++j;
+                    }
+                }
 
-//public: class hkpEntity * hkpConstraintInstance::getOtherEntity(class hkpEntity const *) const
-//{
-//    mangled_ppc("?getOtherEntity@hkpConstraintInstance@@QBAPAVhkpEntity@@PBV2@@Z");
-//};
+                for (int j = 0; j < actions.getSize();)
+                {
+                    hkArray<hkpEntity *> actionEntities;
+                    actions[j]->getEntities(actionEntities);
+                    bool found = false;
+                    for (int k = 0; k < actionEntities.getSize(); ++k)
+                    {
+                        if (actionEntities[k] == body)
+                        {
+                            changed = true;
+                            constrained->addAction(actions[j]);
+                            inputSystem->removeAction(j);
+                            found = true;
+                            for (int l = 0; l < actionEntities.getSize(); ++l)
+                            {
+                                if (actionEntities[l] != body && !actionEntities[l]->isFixed())
+                                {
+                                    tryMoveEntity(inputSystem, constrained, actionEntities[l]);
+                                }
+                            }
+                        }
+                    }
+                    if (!found)
+                    {
+                        ++j;
+                    }
+                }
+            }
+        }
 
-//public: static void * hkpPhysicsSystem::operator new(unsigned int)
-//{
-//    mangled_ppc("??2hkpPhysicsSystem@@SAPAXI@Z");
-//};
+        if (constrained->getConstraints().getSize() == 0 && constrained->getActions().getSize() == 0)
+        {
+            hkpRigidBody * body = constrained->getRigidBodies()[0];
+            bool isActive = (!body->getSimulationIsland() || body->isActive()) ? true : false;
+            if (body->getMotionType() == hkpMotion::MOTION_KEYFRAMED)
+            {
+                keyframed->setActive(keyframed->isActive() || isActive);
+                keyframed->addRigidBody(body);
+            }
+            else if (body->isFixed())
+            {
+                fixedBodies->addRigidBody(body);
+            }
+            else
+            {
+                unconstrained->setActive(unconstrained->isActive() || isActive);
+                unconstrained->addRigidBody(body);
+            }
+            delete constrained;
+        }
+        else
+        {
+            output.m_constrainedSystems.pushBack(constrained);
+        }
+    }
 
-//public: void hkpPhysicsSystem::setName(char const *)
-//{
-//    mangled_ppc("?setName@hkpPhysicsSystem@@QAAXPBD@Z");
-//};
+    HK_ASSERT(0xaa928746, inputSystem->getConstraints().getSize() == 0);
+    HK_ASSERT(0xaa928746, inputSystem->getActions().getSize() == 0);
 
-//public: unsigned long hkpPhysicsSystem::getUserData(void) const
-//{
-//    mangled_ppc("?getUserData@hkpPhysicsSystem@@QBAKXZ");
-//};
+    if (keyframed->getRigidBodies().getSize())
+    {
+        output.m_unconstrainedKeyframedBodies = keyframed;
+    }
+    else
+    {
+        delete keyframed;
+        output.m_unconstrainedKeyframedBodies = 0;
+    }
+    if (fixedBodies->getRigidBodies().getSize())
+    {
+        output.m_unconstrainedFixedBodies = fixedBodies;
+    }
+    else
+    {
+        delete fixedBodies;
+        output.m_unconstrainedFixedBodies = 0;
+    }
+    if (unconstrained->getRigidBodies().getSize())
+    {
+        output.m_unconstrainedMovingBodies = unconstrained;
+    }
+    else
+    {
+        delete unconstrained;
+        output.m_unconstrainedMovingBodies = 0;
+    }
 
-//public: void hkpPhysicsSystem::setUserData(unsigned long)
-//{
-//    mangled_ppc("?setUserData@hkpPhysicsSystem@@QAAXK@Z");
-//};
+    hkArray<hkpPhantom *> const & phantoms = inputSystem->getPhantoms();
+    if (phantoms.getSize() > 0)
+    {
+        hkpPhysicsSystem * phantomSystem = new hkpPhysicsSystem;
+        phantomSystem->setName("Phantoms");
+        phantomSystem->setUserData(inputSystem->getUserData());
+        output.m_phantoms = phantomSystem;
+        for (int i = 0; i < phantoms.getSize(); ++i)
+        {
+            phantomSystem->addPhantom(phantoms[i]);
+        }
+    }
+    else
+    {
+        output.m_phantoms = 0;
+    }
+    delete inputSystem;
+}
 
-//public: class hkBool hkpPhysicsSystem::isActive(void) const
-//{
-//    mangled_ppc("?isActive@hkpPhysicsSystem@@QBA?AVhkBool@@XZ");
-//};
+template <typename T>
+inline T hkSelectOther(T entity, T first, T second)
+{
+    return reinterpret_cast<T>(reinterpret_cast<hkUlong>(entity) ^ reinterpret_cast<hkUlong>(first) ^ reinterpret_cast<hkUlong>(second));
+}
 
-//public: char const * hkpPhysicsSystem::getName(void) const
-//{
-//    mangled_ppc("?getName@hkpPhysicsSystem@@QBAPBDXZ");
-//};
-
-//public: char const * hkpWorldObject::getName(void) const
-//{
-//    mangled_ppc("?getName@hkpWorldObject@@QBAPBDXZ");
-//};
-
-//public: hkArray<struct hkpSerializedAgentNnEntry *, struct hkContainerHeapAllocator>::hkArray<struct hkpSerializedAgentNnEntry *, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??0?$hkArray@PAUhkpSerializedAgentNnEntry@@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: hkArray<class hkpPhysicsSystem *, struct hkContainerHeapAllocator>::hkArray<class hkpPhysicsSystem *, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??0?$hkArray@PAVhkpPhysicsSystem@@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: void hkArray<class hkpPhysicsSystem *, struct hkContainerHeapAllocator>::pushBack(class hkpPhysicsSystem *const &)
-//{
-//    mangled_ppc("?pushBack@?$hkArray@PAVhkpPhysicsSystem@@UhkContainerHeapAllocator@@@@QAAXABQAVhkpPhysicsSystem@@@Z");
-//};
-
-//class hkpEntity * hkSelectOther<class hkpEntity *>(class hkpEntity *, class hkpEntity *, class hkpEntity *)
-//{
-//    mangled_ppc("??$hkSelectOther@PAVhkpEntity@@@@YAPAVhkpEntity@@PAV0@00@Z");
-//};
-
-//public: class hkpCollisionFilter * hkRefPtr<class hkpCollisionFilter>::operator class hkpCollisionFilter *(void) const
-//{
-//    mangled_ppc("??B?$hkRefPtr@VhkpCollisionFilter@@@@QBAPAVhkpCollisionFilter@@XZ");
-//};
-
-//public: int hkArrayBase<class hkpRigidBody *>::indexOf(class hkpRigidBody *const &, int, int) const
-//{
-//    mangled_ppc("?indexOf@?$hkArrayBase@PAVhkpRigidBody@@@@QBAHABQAVhkpRigidBody@@HH@Z");
-//};
-
-//public: hkArrayBase<struct hkpSerializedAgentNnEntry *>::hkArrayBase<struct hkpSerializedAgentNnEntry *>(void)
-//{
-//    mangled_ppc("??0?$hkArrayBase@PAUhkpSerializedAgentNnEntry@@@@QAA@XZ");
-//};
-
-//public: hkArrayBase<class hkpPhysicsSystem *>::hkArrayBase<class hkpPhysicsSystem *>(void)
-//{
-//    mangled_ppc("??0?$hkArrayBase@PAVhkpPhysicsSystem@@@@QAA@XZ");
-//};
-
-//public: class hkpPhysicsSystem *const & hkArrayBase<class hkpPhysicsSystem *>::operator[](int) const
-//{
-//    mangled_ppc("??A?$hkArrayBase@PAVhkpPhysicsSystem@@@@QBAABQAVhkpPhysicsSystem@@H@Z");
-//};
-
-//public: class hkpPhysicsSystem *& hkArrayBase<class hkpPhysicsSystem *>::operator[](int)
-//{
-//    mangled_ppc("??A?$hkArrayBase@PAVhkpPhysicsSystem@@@@QAAAAPAVhkpPhysicsSystem@@H@Z");
-//};
-
-//public: int hkArrayBase<class hkpPhysicsSystem *>::getSize(void) const
-//{
-//    mangled_ppc("?getSize@?$hkArrayBase@PAVhkpPhysicsSystem@@@@QBAHXZ");
-//};
-
-//public: void hkArrayBase<class hkpPhysicsSystem *>::_pushBack(class hkMemoryAllocator &, class hkpPhysicsSystem *const &)
-//{
-//    mangled_ppc("?_pushBack@?$hkArrayBase@PAVhkpPhysicsSystem@@@@QAAXAAVhkMemoryAllocator@@ABQAVhkpPhysicsSystem@@@Z");
-//};
-
-//public: hkArray<class hkpPhysicsSystem *, struct hkContainerHeapAllocator>::~hkArray<class hkpPhysicsSystem *, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??1?$hkArray@PAVhkpPhysicsSystem@@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: hkArrayBase<class hkpPhysicsSystem *>::~hkArrayBase<class hkpPhysicsSystem *>(void)
-//{
-//    mangled_ppc("??1?$hkArrayBase@PAVhkpPhysicsSystem@@@@QAA@XZ");
-//};
-
-//public: void hkArray<class hkpPhysicsSystem *, struct hkContainerHeapAllocator>::clearAndDeallocate(void)
-//{
-//    mangled_ppc("?clearAndDeallocate@?$hkArray@PAVhkpPhysicsSystem@@UhkContainerHeapAllocator@@@@QAAXXZ");
-//};
-
-//public: class hkpCollisionFilter * hkRefPtr<class hkpCollisionFilter>::val(void) const
-//{
-//    mangled_ppc("?val@?$hkRefPtr@VhkpCollisionFilter@@@@QBAPAVhkpCollisionFilter@@XZ");
-//};
-
-//public: int hkArrayBase<class hkpPhysicsSystem *>::getCapacity(void) const
-//{
-//    mangled_ppc("?getCapacity@?$hkArrayBase@PAVhkpPhysicsSystem@@@@QBAHXZ");
-//};
-
-//public: void hkArrayBase<class hkpPhysicsSystem *>::_clearAndDeallocate(class hkMemoryAllocator &)
-//{
-//    mangled_ppc("?_clearAndDeallocate@?$hkArrayBase@PAVhkpPhysicsSystem@@@@QAAXAAVhkMemoryAllocator@@@Z");
-//};
-
-//public: static void hkArrayUtil::constructWithCopy<class hkpPhysicsSystem *>(class hkpPhysicsSystem **, int, class hkpPhysicsSystem *const &, struct hkTraitBool<1>)
-//{
-//    mangled_ppc("??$constructWithCopy@PAVhkpPhysicsSystem@@@hkArrayUtil@@SAXPAPAVhkpPhysicsSystem@@HABQAV1@U?$hkTraitBool@$00@@@Z");
-//};
-
-//public: void hkArrayBase<class hkpPhysicsSystem *>::clear(void)
-//{
-//    mangled_ppc("?clear@?$hkArrayBase@PAVhkpPhysicsSystem@@@@QAAXXZ");
-//};
-
-//public: static void hkArrayUtil::destruct<class hkpPhysicsSystem *>(class hkpPhysicsSystem **, int, struct hkTraitBool<1>)
-//{
-//    mangled_ppc("??$destruct@PAVhkpPhysicsSystem@@@hkArrayUtil@@SAXPAPAVhkpPhysicsSystem@@HU?$hkTraitBool@$00@@@Z");
-//};
-
+hkpEntity * hkpConstraintInstance::getOtherEntity(hkpEntity const * entity) const
+{
+    return hkSelectOther(const_cast<hkpEntity *>(entity), m_entities[0], m_entities[1]);
+}

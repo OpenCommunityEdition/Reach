@@ -38,6 +38,7 @@ public:
     unsigned char m_numPoints;
     hkBool m_isComplete;
     hkBool m_normalInitialized;
+    unsigned int m_packedNormal;
     hkVector4 m_normal;
 
     int getNumPoints();

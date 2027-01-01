@@ -19,6 +19,8 @@ public:
     hkpAabbPhantom(hkAabb const & aabb, unsigned int filterInfo);
     hkArray<hkpCollidable *> & getOverlappingCollidables();
     void castRay(struct hkpWorldRayCastInput const & input, struct hkpWorldRayCastOutput & output) const;
+    void linearCast(hkpCollidable const * const collidable, struct hkpLinearCastInput const & input,
+        class hkpCdPointCollector & collector, class hkpCdPointCollector * startCollector) const;
     hkAabb const & getAabb() const;
     void setAabb(hkAabb const & aabb);
     static hkClass const & staticClass();

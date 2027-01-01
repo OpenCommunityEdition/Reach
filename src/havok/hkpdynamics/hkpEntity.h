@@ -134,6 +134,7 @@ public:
     }
 
     hkUint16 getContactPointCallbackDelay() const;
+    hkBool isActive() const;
     hkBool isFixed() const;
     void activate();
     class hkpSimulationIsland * getSimulationIsland() const;

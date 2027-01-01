@@ -14,6 +14,9 @@
 #include "havok/hkbase/hkRefPtr.h"
 #include "havok/hkbase/hkStringPtr.h"
 
+#include "havok/hkbase/hkResult.h"
+
+class hkMatrix4;
 class hkxNode;
 class hkxNodeSelectionSet;
 class hkxCamera;
@@ -57,6 +60,11 @@ public:
     }
 
     virtual ~hkxScene();
+
+    hkxScene();
+    hkxNode * findNodeByName(char const * name) const;
+    hkResult getFullPathToNode(hkxNode const * node, hkArray<hkxNode const *> & path) const;
+    hkResult getWorldFromNodeTransform(hkxNode const * node, hkMatrix4 & transform, int keyFrame) const;
 
     hkStringPtr m_modeller;
     hkStringPtr m_asset;

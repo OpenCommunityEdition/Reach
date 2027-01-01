@@ -16,6 +16,11 @@ class hkMatrix4
 public:
     hkMatrix4();
 
+    void setZero();
+    void setIdentity();
+    void mul(hkMatrix4 const & other);
+    float & operator()(int row, int column);
+
     hkVector4 m_col0;
     hkVector4 m_col1;
     hkVector4 m_col2;

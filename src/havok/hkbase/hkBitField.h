@@ -47,6 +47,13 @@ public:
 
     hkArray<unsigned int> m_words;
     int m_numBits;
+
+    int getSize() const;
+    void setSize(int numBits, int fillValue);
+    static int countBits(unsigned int const * words, int numWords);
+
+private:
+    void fillUnusedBits(int fillValue);
 };
 
 

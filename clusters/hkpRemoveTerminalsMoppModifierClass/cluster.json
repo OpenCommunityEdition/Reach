@@ -1,0 +1,111 @@
+{
+  "cluster": "hkpRemoveTerminalsMoppModifierClass",
+  "description": "havok/hkpcollide/hkpRemoveTerminalsMoppModifierClass.cpp (14 functions, 896 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpRemoveTerminalsMoppModifierClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpcollide/hkpRemoveTerminalsMoppModifier.h",
+    "src/havok/hkpcollide/hkpRemoveTerminalsMoppModifierClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkpRemoveTerminalsMoppModifier@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpRemoveTerminalsMoppModifier@@SAABVhkClass@@XZ",
+      "rva": "0x83f76ad0",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpcollide/hkpRemoveTerminalsMoppModifierClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpRemoveTerminalsMoppModifier@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpRemoveTerminalsMoppModifier@@YAXPAXH@Z",
+      "rva": "0x83f76ae0",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpcollide/hkpRemoveTerminalsMoppModifierClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpRemoveTerminalsMoppModifier@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpRemoveTerminalsMoppModifier@@YAXPAX@Z",
+      "rva": "0x83f76b50",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpcollide/hkpRemoveTerminalsMoppModifierClass.cpp"
+    },
+    {
+      "name": "?getVtablehkpRemoveTerminalsMoppModifier@@YAPBXXZ",
+      "symbol": "?getVtablehkpRemoveTerminalsMoppModifier@@YAPBXXZ",
+      "rva": "0x83f76b90",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpcollide/hkpRemoveTerminalsMoppModifierClass.cpp"
+    },
+    {
+      "name": "??2hkpRemoveTerminalsMoppModifier@@SAPAXIPAX@Z",
+      "symbol": "??2hkpRemoveTerminalsMoppModifier@@SAPAXIPAX@Z",
+      "rva": "0x83f76bf0",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpcollide/hkpRemoveTerminalsMoppModifierClass.cpp"
+    },
+    {
+      "name": "??0hkpRemoveTerminalsMoppModifier@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkpRemoveTerminalsMoppModifier@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x83f76c00",
+      "size_bytes": 112,
+      "tu_file": "src/havok/hkpcollide/hkpRemoveTerminalsMoppModifierClass.cpp"
+    },
+    {
+      "name": "merged_83F76C70",
+      "symbol": "merged_83F76C70",
+      "rva": "0x83f76c70",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpcollide/hkpRemoveTerminalsMoppModifierClass.cpp"
+    },
+    {
+      "name": "??3hkpRemoveTerminalsMoppModifier@@SAXPAX@Z",
+      "symbol": "??3hkpRemoveTerminalsMoppModifier@@SAXPAX@Z",
+      "rva": "0x83f76cb8",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpcollide/hkpRemoveTerminalsMoppModifierClass.cpp"
+    },
+    {
+      "name": "??0hkpMoppModifier@@QAA@XZ",
+      "symbol": "??0hkpMoppModifier@@QAA@XZ",
+      "rva": "0x83f76d10",
+      "size_bytes": 28,
+      "tu_file": "src/havok/hkpcollide/hkpRemoveTerminalsMoppModifierClass.cpp"
+    },
+    {
+      "name": "merged_83F76D30",
+      "symbol": "merged_83F76D30",
+      "rva": "0x83f76d30",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpcollide/hkpRemoveTerminalsMoppModifierClass.cpp"
+    },
+    {
+      "name": "??1hkpMoppModifier@@UAA@XZ",
+      "symbol": "??1hkpMoppModifier@@UAA@XZ",
+      "rva": "0x83f76d78",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkpcollide/hkpRemoveTerminalsMoppModifierClass.cpp"
+    },
+    {
+      "name": "??_EhkpRemoveTerminalsMoppModifier@@W7AAPAXI@Z",
+      "symbol": "??_EhkpRemoveTerminalsMoppModifier@@W7AAPAXI@Z",
+      "rva": "0x83f76d90",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkpcollide/hkpRemoveTerminalsMoppModifierClass.cpp"
+    },
+    {
+      "name": "??__EhkpRemoveTerminalsMoppModifierClass@@YAXXZ",
+      "symbol": "??__EhkpRemoveTerminalsMoppModifierClass@@YAXXZ",
+      "rva": "0x8501bce8",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpcollide/hkpRemoveTerminalsMoppModifierClass.cpp"
+    },
+    {
+      "name": "??__EhkpRemoveTerminalsMoppModifierTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpRemoveTerminalsMoppModifierTypeInfo@@YAXXZ",
+      "rva": "0x8501bd68",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpcollide/hkpRemoveTerminalsMoppModifierClass.cpp"
+    }
+  ]
+}

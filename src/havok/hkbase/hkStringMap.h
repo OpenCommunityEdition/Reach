@@ -20,6 +20,8 @@ class hkCachedHashMap
 public:
     hkCachedHashMap(Operations operations);
     ~hkCachedHashMap();
+    void insert(unsigned long key, unsigned long value);
+    unsigned long getWithDefault(unsigned long key, unsigned long fallback) const;
 
 protected:
     unsigned long * m_elem;
@@ -35,9 +37,31 @@ public:
     hkStringMap();
     ~hkStringMap();
 
+    void insert(char const * key, T value)
+    {
+        m_map.insert(reinterpret_cast<unsigned long>(key), reinterpret_cast<unsigned long>(value));
+    }
+
+    T getWithDefault(char const * key, T fallback) const
+    {
+        return reinterpret_cast<T>(m_map.getWithDefault(reinterpret_cast<unsigned long>(key),
+            reinterpret_cast<unsigned long>(fallback)));
+    }
+
 private:
     hkCachedHashMap<hkStringMapOperations> m_map;
 };
+
+template<typename T>
+inline hkStringMap<T>::hkStringMap()
+    : m_map(hkStringMapOperations())
+{
+}
+
+template<typename T>
+inline hkStringMap<T>::~hkStringMap()
+{
+}
 
 /* ---------- prototypes */
 

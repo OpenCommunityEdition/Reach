@@ -2,6 +2,10 @@
 
 #include "havok\hkbase\hkSingleton.h"
 
+#include "havok\hkbase\hkStringMap.h"
+#include "havok\hkbase\hkString.h"
+#include "havok\hkbase\hkReferencedObject.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -11,6 +15,53 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+hkSingletonInitNode * hkSingletonInitList = 0;
+
+void hkSingletonInitNode::populate(hkSingletonInitNode * list, hkSingletonInitNode const * source)
+{
+    hkStringMap<hkSingletonInitNode const *> byName;
+    for (hkSingletonInitNode const * entry = source; entry; entry = entry->m_next)
+        byName.insert(entry->m_name, entry);
+
+    for (hkSingletonInitNode * node = list; node; node = node->m_next)
+    {
+        hkSingletonInitNode const * match = byName.getWithDefault(node->m_name, 0);
+        if (match)
+        {
+            *node->m_instance = *match->m_instance;
+            if (*node->m_instance)
+                static_cast<hkReferencedObject *>(*node->m_instance)->addReferenceLockUnchecked();
+        }
+    }
+}
+
+void hkSingletonInitNode::depopulate(hkSingletonInitNode * list, hkSingletonInitNode const * source)
+{
+    hkStringMap<hkSingletonInitNode const *> byName;
+    for (hkSingletonInitNode const * entry = source; entry; entry = entry->m_next)
+        byName.insert(entry->m_name, entry);
+
+    for (hkSingletonInitNode * node = list; node; node = node->m_next)
+    {
+        hkSingletonInitNode const * match = byName.getWithDefault(node->m_name, 0);
+        if (match)
+        {
+            if (*node->m_instance)
+                static_cast<hkReferencedObject *>(*node->m_instance)->removeReferenceLockUnchecked();
+            *node->m_instance = 0;
+        }
+    }
+}
+
+hkSingletonInitNode * hkSingletonInitNode::findByName(char const * name)
+{
+    if (m_name && hkString::strCmp(name, m_name) == 0)
+        return this;
+    if (m_next)
+        return m_next->findByName(name);
+    return 0;
+}
 
 /* ---------- private code */
 

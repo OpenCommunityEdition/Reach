@@ -1,0 +1,62 @@
+{
+  "cluster": "hkAlignSceneToNodeOptionsClass",
+  "description": "havok/hkSceneData/hkAlignSceneToNodeOptionsClass.cpp (7 functions, 492 bytes of .text)",
+  "tus": [
+    "src/havok/hkSceneData/hkAlignSceneToNodeOptionsClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkSceneData/hkAlignSceneToNodeOptions.h",
+    "src/havok/hkSceneData/hkAlignSceneToNodeOptionsClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkAlignSceneToNodeOptions@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkAlignSceneToNodeOptions@@SAABVhkClass@@XZ",
+      "rva": "0x8484c270",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkSceneData/hkAlignSceneToNodeOptionsClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkAlignSceneToNodeOptions@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkAlignSceneToNodeOptions@@YAXPAXH@Z",
+      "rva": "0x8484c280",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkSceneData/hkAlignSceneToNodeOptionsClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkAlignSceneToNodeOptions@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkAlignSceneToNodeOptions@@YAXPAX@Z",
+      "rva": "0x8484c2f0",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkSceneData/hkAlignSceneToNodeOptionsClass.cpp"
+    },
+    {
+      "name": "?getVtablehkAlignSceneToNodeOptions@@YAPBXXZ",
+      "symbol": "?getVtablehkAlignSceneToNodeOptions@@YAPBXXZ",
+      "rva": "0x8484c330",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkSceneData/hkAlignSceneToNodeOptionsClass.cpp"
+    },
+    {
+      "name": "??2hkAlignSceneToNodeOptions@@SAPAXIPAX@Z",
+      "symbol": "??2hkAlignSceneToNodeOptions@@SAPAXIPAX@Z",
+      "rva": "0x8484c390",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkSceneData/hkAlignSceneToNodeOptionsClass.cpp"
+    },
+    {
+      "name": "??__EhkAlignSceneToNodeOptionsClass@@YAXXZ",
+      "symbol": "??__EhkAlignSceneToNodeOptionsClass@@YAXXZ",
+      "rva": "0x8502c480",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkSceneData/hkAlignSceneToNodeOptionsClass.cpp"
+    },
+    {
+      "name": "??__EhkAlignSceneToNodeOptionsTypeInfo@@YAXXZ",
+      "symbol": "??__EhkAlignSceneToNodeOptionsTypeInfo@@YAXXZ",
+      "rva": "0x8502c500",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkSceneData/hkAlignSceneToNodeOptionsClass.cpp"
+    }
+  ]
+}

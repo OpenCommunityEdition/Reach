@@ -1,6 +1,11 @@
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
 /* ---------- headers */
 
 #include "havok\hkbase\hkMemorySystem.h"
+
+#include "havok\hkbase\hkArrayInline.h"
+#include "havok\hkbase\hkThreadMemory.h"
+#include "havok\hkbase\hkMath.h"
 
 /* ---------- constants */
 
@@ -11,6 +16,126 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+hkMemorySystem * hkMemorySystem::s_instance = 0;
+
+hkMemorySystem::FrameInfo::FrameInfo()
+    : m_stackSize(200 * 1024)
+    , m_solverBufferSize(6 * 1024 * 1024)
+{
+}
+
+void hkMemorySystem::replaceInstance(hkMemorySystem * instance)
+{
+    s_instance = instance;
+}
+
+hkMemorySystem & hkMemorySystem::getInstance()
+{
+    return *s_instance;
+}
+
+hkMemorySystem * hkMemorySystem::getInstancePtr()
+{
+    return s_instance;
+}
+
+hkMemorySystem::~hkMemorySystem()
+{
+}
+
+void printDetailedStatistics(char const * name, hkOstream & stream,
+    hkMemoryAllocator::MemoryStatistics & stats, unsigned int softLimit)
+{
+    unsigned int total = hkMath::max2(stats.m_allocated, stats.m_inUse);
+    int overhead = total - stats.m_inUse - stats.m_available;
+    float scale = float(overhead) / (stats.m_inUse + stats.m_available);
+    if (softLimit == 0 || softLimit == 0x7fffffff)
+        softLimit = total;
+    float fraction;
+    unsigned int reservedSize;
+    {
+        unsigned int available = static_cast<unsigned int>((1.0f - scale) * softLimit);
+        reservedSize = total - softLimit;
+        fraction = 100.0f / hkMath::min2(softLimit, available);
+
+        stream.printf("\t%s:\n", name);
+        stream.printf("            totalSize:   %10i\n", total);
+        if (softLimit < total)
+        {
+            stream.printf("\n            - reserved:  %10i (%4.1f%%)\n", reservedSize, 100.0f * reservedSize / available);
+            stream.printf("            = softlimit: %10i\n", softLimit);
+        }
+        stream.printf("            - overhead:  %10i (%4.1f%%)\n", overhead, 100.0f * overhead / softLimit);
+        stream.printf("            = available: %10i\n", available);
+    }
+    stream.printf("              used:      %10i (%4.1f%%)\n", stats.m_inUse, stats.m_inUse * fraction);
+    stream.printf("              free:      %10i (%4.1f%%)\n", stats.m_available, stats.m_available * fraction);
+    stream.printf("              peak:      %10i (%4.1f%%)\n\n", stats.m_peakInUse, stats.m_peakInUse * fraction);
+}
+
+void hkMemorySystem::_printStatistics(hkOstream & stream, _PrintStatisticsInput const & input)
+{
+    hkMemoryAllocator::MemoryStatistics stats;
+    unsigned int total;
+    {
+        hkMemoryAllocator * heap = input.m_heap;
+        heap->getMemoryStatistics(stats);
+        total = stats.m_inUse;
+    }
+    printDetailedStatistics("Heap", stream, stats, input.m_softLimit);
+
+    {
+        stream.printf("\tThreadMemory (=CachedHeapMemory)\n");
+        unsigned int total = 0;
+        for (int i = 0; i < input.m_threads.getSize(); ++i)
+        {
+            unsigned int size = input.m_threads[i]->getCachedSizeUnchecked();
+            if (size > 0)
+            {
+                stream.printf("            Thread %i  size %10i\n", i, size);
+                total += size;
+            }
+        }
+        stream.printf("            = total %i\n\n", total);
+    }
+
+    {
+        stream.printf("\tStackMemory\n");
+        int total = 0;
+        for (int i = 0; i < input.m_stacks.getSize(); ++i)
+        {
+            int size;
+            int stackUsed;
+            {
+                hkStackMemory * stack = input.m_stacks[i];
+                size = hkGetByteOffset(stack->getStackStart(), stack->getStackEnd());
+                total += size;
+                stackUsed = size - stack->getFreeStackSize();
+            }
+            stream.printf("            Thread %i  size %10i      used:    %6i (%4.1f%%)\n",
+                i, size, stackUsed, 100.0f * stackUsed / size);
+        }
+        if (input.m_stacks.isEmpty())
+            total = input.m_stackSize;
+        stream.printf("            = total %i\n\n", total);
+    }
+
+    hkMemoryRouter::getInstance().solver().getMemoryStatistics(stats);
+    stream.printf("\t%s:\n", "Solver");
+    stream.printf("            totalSize:   %10i\n", stats.m_allocated);
+    stream.printf("              peak:      %10i (%4.1f%%)\n\n", stats.m_peakInUse,
+        100.0f * stats.m_peakInUse / stats.m_allocated);
+
+    {
+        hkMemoryAllocator & debug = hkMemoryRouter::getInstance().debug();
+        debug.getMemoryStatistics(stats);
+        if (total == stats.m_inUse)
+            stream.printf("\tDebugMem: Not used.\n\n");
+        else
+            printDetailedStatistics("DebugMem", stream, stats, 0x7fffffff);
+    }
+}
 
 /* ---------- private code */
 

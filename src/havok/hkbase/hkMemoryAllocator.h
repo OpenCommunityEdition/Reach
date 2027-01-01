@@ -35,6 +35,8 @@ public:
 #ifndef __HAVOK_BASE_H__
 struct hkMemoryAllocator::MemoryStatistics
 {
+    MemoryStatistics();
+
     unsigned int m_allocated;
     unsigned int m_inUse;
     unsigned int m_peakInUse;

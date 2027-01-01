@@ -1,0 +1,34 @@
+{
+  "cluster": "hkSmallArray",
+  "description": "havok/hkbase/hkSmallArray.cpp (3 functions, 952 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkSmallArray.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkMemoryRouter.h",
+    "src/havok/hkbase/hkSmallArray.h"
+  ],
+  "functions": [
+    {
+      "name": "?_reserve@hkSmallArrayUtil@@YAXPAXHH@Z",
+      "symbol": "?_reserve@hkSmallArrayUtil@@YAXPAXHH@Z",
+      "rva": "0x84c8f6c0",
+      "size_bytes": 520,
+      "tu_file": "src/havok/hkbase/hkSmallArray.cpp"
+    },
+    {
+      "name": "?_reserveMore@hkSmallArrayUtil@@YAXPAXH@Z",
+      "symbol": "?_reserveMore@hkSmallArrayUtil@@YAXPAXH@Z",
+      "rva": "0x84c8f8c8",
+      "size_bytes": 412,
+      "tu_file": "src/havok/hkbase/hkSmallArray.cpp"
+    },
+    {
+      "name": "?getCapacity@?$hkSmallArray@D@@QBAHXZ",
+      "symbol": "?getCapacity@?$hkSmallArray@D@@QBAHXZ",
+      "rva": "0x84c8fa68",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkbase/hkSmallArray.cpp"
+    }
+  ]
+}

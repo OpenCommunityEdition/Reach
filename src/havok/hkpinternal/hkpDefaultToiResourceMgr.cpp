@@ -2,6 +2,11 @@
 
 #include "havok\hkpinternal\hkpDefaultToiResourceMgr.h"
 
+#include "havok/hkbase/hkMemoryRouter.h"
+#include "havok/hkbase/hkStatisticsCollector.h"
+
+#define __FILE_HAVOK__ ".\\Dynamics\\World\\Simulation\\Continuous\\ToiResourceMgr\\Default\\hkpDefaultToiResourceMgr.cpp"
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -11,6 +16,81 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+hkClass const hkpDefaultToiResourceMgrClass(
+    "hkpDefaultToiResourceMgr", &hkReferencedObjectClass, sizeof(hkpDefaultToiResourceMgr),
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+
+hkpDefaultToiResourceMgr::hkpDefaultToiResourceMgr()
+    : m_scratchpadSize(128 * 1024)
+{
+}
+
+hkResult hkpDefaultToiResourceMgr::beginToiAndSetupResources(hkpToiEvent const & event, hkArray<hkpToiEvent> const & events, hkpToiResources & resourcesOut)
+{
+    if (shouldHandleGivenToi(event))
+    {
+        resourcesOut.m_scratchpadSize = m_scratchpadSize;
+#line 38
+        HK_ASSERT2(0xf032dede, hkMemoryRouter::getInstance().solver().canAllocSingleBlock(resourcesOut.m_scratchpadSize), "Your solver buffer is too small, minimum size " << resourcesOut.m_scratchpadSize);
+        m_allocatedSize = resourcesOut.m_scratchpadSize;
+        resourcesOut.m_scratchpad = hkMemSolverBufAlloc<char>(m_allocatedSize);
+        resourcesOut.m_numToiSolverIterations = 3;
+        resourcesOut.m_numToiSolverMicrosteps = 4;
+        resourcesOut.m_maxNumActiveEntities = 1000;
+        resourcesOut.m_maxNumConstraints = 1000;
+        resourcesOut.m_maxNumEntities = 1000;
+        resourcesOut.m_minPriorityToProcess = 3;
+        return static_cast<hkResult>(0);
+    }
+    else
+    {
+        return static_cast<hkResult>(1);
+    }
+}
+
+void hkpDefaultToiResourceMgr::endToiAndFreeResources(hkpToiEvent const & event, hkArray<hkpToiEvent> const & events, hkpToiResources const & resources)
+{
+    hkMemSolverBufFree(resources.m_scratchpad, m_allocatedSize);
+}
+
+hkpDefaultToiResourceMgr::~hkpDefaultToiResourceMgr()
+{
+}
+
+hkBool hkpDefaultToiResourceMgr::shouldHandleGivenToi(hkpToiEvent const & event)
+{
+    // The default manager accepts all time-of-impact events.
+    return true;
+}
+
+void hkpDefaultToiResourceMgr::calcContentStatistics(hkStatisticsCollector * collector, hkClass const * cls) const
+{
+    collector->pushDir("hkpDefaultToiResourceMgr");
+    collector->popDir();
+}
+
+hkpToiResourceMgrResponse hkpDefaultToiResourceMgr::resourcesDepleted()
+{
+    {
+        char buffer[512];
+        hkErrStream message(buffer, sizeof(buffer));
+        message << "Toi Resources depleted!";
+#line 84
+        hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_WARNING, 0xad000302, buffer, __FILE_HAVOK__, __LINE__);
+    }
+    return TOI_RESPONSE_STOP;
+}
+
+hkpToiResourceMgrResponse hkpDefaultToiResourceMgr::cannotSolve(hkArray<ConstraintViolationInfo> & violations)
+{
+    return TOI_RESPONSE_CONTINUE;
+}
+
+hkClass const * hkpDefaultToiResourceMgr::getClassType() const
+{
+    return &hkpDefaultToiResourceMgrClass;
+}
 
 /* ---------- private code */
 

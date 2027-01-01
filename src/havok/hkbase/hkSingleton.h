@@ -16,6 +16,10 @@ struct hkSingletonInitNode
 
     hkSingletonInitNode(char const * name, CreateFunction create, void ** instance);
 
+    static void populate(hkSingletonInitNode * list, hkSingletonInitNode const * source);
+    static void depopulate(hkSingletonInitNode * list, hkSingletonInitNode const * source);
+    hkSingletonInitNode * findByName(char const * name);
+
     char const * m_name;
     CreateFunction m_create;
     hkSingletonInitNode * m_next;
@@ -36,6 +40,8 @@ protected:
 /* ---------- prototypes */
 
 /* ---------- globals */
+
+extern hkSingletonInitNode * hkSingletonInitList;
 
 /* ---------- public code */
 

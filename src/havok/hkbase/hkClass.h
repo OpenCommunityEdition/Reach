@@ -13,6 +13,12 @@ class hkClassEnum;
 class hkClassMember;
 class hkCustomAttributes;
 
+struct hkVariant
+{
+    void * m_object;
+    hkClass const * m_class;
+};
+
 struct hkInternalClassMember
 {
     char const * name;
@@ -29,6 +35,7 @@ struct hkInternalClassMember
 class hkClass
 {
 public:
+    hkClassMember const * getMemberByName(char const * name) const;
 
     enum SignatureFlags
     {

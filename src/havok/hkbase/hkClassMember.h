@@ -4,6 +4,8 @@
 
 /* ---------- headers */
 
+#include "havok/hkbase/hkBaseTypes.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -73,6 +75,13 @@ public:
 
     static hkClass const & staticClass();
     static hkInternalClassMember const Members[];
+
+    int getOffset() const;
+    hkClass const & getStructClass() const;
+    hkBool hasClass() const
+    {
+        return m_class != HK_NULL;
+    }
 
     char const * m_name;
     hkClass const * m_class;

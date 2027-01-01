@@ -1,53 +1,52 @@
-/* ---------- headers */
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
+#include "havok/hkSceneData/hkAlignSceneToNodeOptionsClass.h"
+#include <stddef.h>
 
-#include "havok\hkSceneData\hkAlignSceneToNodeOptionsClass.h"
+hkInternalClassMember const hkAlignSceneToNodeOptions::Members[] =
+{
+    { "invert", 0, 0, 1, 0, 0, 0, offsetof(hkAlignSceneToNodeOptions, m_invert), 0 },
+    { "transformPositionX", 0, 0, 1, 0, 0, 0, offsetof(hkAlignSceneToNodeOptions, m_transformPositionX), 0 },
+    { "transformPositionY", 0, 0, 1, 0, 0, 0, offsetof(hkAlignSceneToNodeOptions, m_transformPositionY), 0 },
+    { "transformPositionZ", 0, 0, 1, 0, 0, 0, offsetof(hkAlignSceneToNodeOptions, m_transformPositionZ), 0 },
+    { "transformRotation", 0, 0, 1, 0, 0, 0, offsetof(hkAlignSceneToNodeOptions, m_transformRotation), 0 },
+    { "transformScale", 0, 0, 1, 0, 0, 0, offsetof(hkAlignSceneToNodeOptions, m_transformScale), 0 },
+    { "transformSkew", 0, 0, 1, 0, 0, 0, offsetof(hkAlignSceneToNodeOptions, m_transformSkew), 0 },
+    { "keyframe", 0, 0, 7, 0, 0, 0, offsetof(hkAlignSceneToNodeOptions, m_keyframe), 0 },
+    { "nodeName", 0, 0, 33, 0, 0, 0, offsetof(hkAlignSceneToNodeOptions, m_nodeName), 0 }
+};
 
-/* ---------- constants */
+hkClass const hkAlignSceneToNodeOptionsClass(
+    "hkAlignSceneToNodeOptions", &hkReferencedObjectClass, sizeof(hkAlignSceneToNodeOptions), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkAlignSceneToNodeOptions::Members), 9,
+    0, 0, 0, 2);
 
-/* ---------- definitions */
+hkClass const & hkAlignSceneToNodeOptions::staticClass()
+{
+    return hkAlignSceneToNodeOptionsClass;
+}
 
-/* ---------- prototypes */
+void finishLoadedObjecthkAlignSceneToNodeOptions(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkAlignSceneToNodeOptions(flag);
+}
 
-/* ---------- globals */
+void cleanupLoadedObjecthkAlignSceneToNodeOptions(void * object)
+{
+    static_cast<hkAlignSceneToNodeOptions *>(object)->~hkAlignSceneToNodeOptions();
+}
 
-/* ---------- public code */
+void const * getVtablehkAlignSceneToNodeOptions()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkAlignSceneToNodeOptions)];
+    } storage;
+    new (storage.bytes) hkAlignSceneToNodeOptions(flag);
+    return storage.vtable;
+}
 
-/* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// public: static struct hkInternalClassMember const *const const hkAlignSceneToNodeOptions::Members; // "?Members@hkAlignSceneToNodeOptions@@2QBUhkInternalClassMember@@B"
-// class hkClass const hkAlignSceneToNodeOptionsClass; // "?hkAlignSceneToNodeOptionsClass@@3VhkClass@@B"
-// class hkTypeInfo const hkAlignSceneToNodeOptionsTypeInfo; // "?hkAlignSceneToNodeOptionsTypeInfo@@3VhkTypeInfo@@B"
-
-// public: static class hkClass const & hkAlignSceneToNodeOptions::staticClass(void);
-// void finishLoadedObjecthkAlignSceneToNodeOptions(void *, int);
-// void cleanupLoadedObjecthkAlignSceneToNodeOptions(void *);
-// void const * getVtablehkAlignSceneToNodeOptions(void);
-// public: static void * hkAlignSceneToNodeOptions::operator new(unsigned int, void *);
-
-//public: static class hkClass const & hkAlignSceneToNodeOptions::staticClass(void)
-//{
-//    mangled_ppc("?staticClass@hkAlignSceneToNodeOptions@@SAABVhkClass@@XZ");
-//};
-
-//void finishLoadedObjecthkAlignSceneToNodeOptions(void *, int)
-//{
-//    mangled_ppc("?finishLoadedObjecthkAlignSceneToNodeOptions@@YAXPAXH@Z");
-//};
-
-//void cleanupLoadedObjecthkAlignSceneToNodeOptions(void *)
-//{
-//    mangled_ppc("?cleanupLoadedObjecthkAlignSceneToNodeOptions@@YAXPAX@Z");
-//};
-
-//void const * getVtablehkAlignSceneToNodeOptions(void)
-//{
-//    mangled_ppc("?getVtablehkAlignSceneToNodeOptions@@YAPBXXZ");
-//};
-
-//public: static void * hkAlignSceneToNodeOptions::operator new(unsigned int, void *)
-//{
-//    mangled_ppc("??2hkAlignSceneToNodeOptions@@SAPAXIPAX@Z");
-//};
-
+hkTypeInfo const hkAlignSceneToNodeOptionsTypeInfo("hkAlignSceneToNodeOptions", finishLoadedObjecthkAlignSceneToNodeOptions, cleanupLoadedObjecthkAlignSceneToNodeOptions, getVtablehkAlignSceneToNodeOptions());

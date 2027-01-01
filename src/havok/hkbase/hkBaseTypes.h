@@ -95,7 +95,19 @@ inline T * hkAddByteOffset(T * ptr, long offset)
     return reinterpret_cast<T *>(reinterpret_cast<char *>(ptr) + offset);
 }
 
+template<typename Enum, typename Storage>
+class hkFlags
+{
+public:
+    Storage get(Storage mask) const;
+
+private:
+    Storage m_storage;
+};
+
 /* ---------- prototypes */
+
+long hkGetByteOffset(void const * base, void const * ptr);
 
 /* ---------- globals */
 

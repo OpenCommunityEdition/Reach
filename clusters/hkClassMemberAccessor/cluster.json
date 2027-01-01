@@ -1,0 +1,267 @@
+{
+  "cluster": "hkClassMemberAccessor",
+  "description": "havok/hkbase/hkClassMemberAccessor.cpp (36 functions, 5960 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkClassMemberAccessor.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkBaseTypes.h",
+    "src/havok/hkbase/hkClass.h",
+    "src/havok/hkbase/hkClassMember.h",
+    "src/havok/hkbase/hkClassMemberAccessor.h"
+  ],
+  "functions": [
+    {
+      "name": "?connect@hkClassMemberAccessor@@AAAXPAXPBVhkClassMember@@@Z",
+      "symbol": "?connect@hkClassMemberAccessor@@AAAXPAXPBVhkClassMember@@@Z",
+      "rva": "0x83efc488",
+      "size_bytes": 252,
+      "tu_file": "src/havok/hkbase/hkClassMemberAccessor.cpp"
+    },
+    {
+      "name": "?connect@hkClassMemberAccessor@@AAAXPAXABVhkClass@@PBD@Z",
+      "symbol": "?connect@hkClassMemberAccessor@@AAAXPAXABVhkClass@@PBD@Z",
+      "rva": "0x83efc588",
+      "size_bytes": 376,
+      "tu_file": "src/havok/hkbase/hkClassMemberAccessor.cpp"
+    },
+    {
+      "name": "??0hkClassMemberAccessor@@QAA@PAXPBVhkClassMember@@@Z",
+      "symbol": "??0hkClassMemberAccessor@@QAA@PAXPBVhkClassMember@@@Z",
+      "rva": "0x83efc700",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkbase/hkClassMemberAccessor.cpp"
+    },
+    {
+      "name": "??0hkClassMemberAccessor@@QAA@ABUhkVariant@@PBD@Z",
+      "symbol": "??0hkClassMemberAccessor@@QAA@ABUhkVariant@@PBD@Z",
+      "rva": "0x83efc740",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkbase/hkClassMemberAccessor.cpp"
+    },
+    {
+      "name": "??0hkClassMemberAccessor@@QAA@PAXABVhkClass@@PBD@Z",
+      "symbol": "??0hkClassMemberAccessor@@QAA@PAXABVhkClass@@PBD@Z",
+      "rva": "0x83efc788",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkbase/hkClassMemberAccessor.cpp"
+    },
+    {
+      "name": "?isOk@hkClassMemberAccessor@@QBA?AVhkBool@@XZ",
+      "symbol": "?isOk@hkClassMemberAccessor@@QBA?AVhkBool@@XZ",
+      "rva": "0x83efc7d0",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkbase/hkClassMemberAccessor.cpp"
+    },
+    {
+      "name": "?asRaw@hkClassMemberAccessor@@QBAPAXXZ",
+      "symbol": "?asRaw@hkClassMemberAccessor@@QBAPAXXZ",
+      "rva": "0x83efc818",
+      "size_bytes": 144,
+      "tu_file": "src/havok/hkbase/hkClassMemberAccessor.cpp"
+    },
+    {
+      "name": "?getAddress@hkClassMemberAccessor@@QBAPAXXZ",
+      "symbol": "?getAddress@hkClassMemberAccessor@@QBAPAXXZ",
+      "rva": "0x83efc8a8",
+      "size_bytes": 144,
+      "tu_file": "src/havok/hkbase/hkClassMemberAccessor.cpp"
+    },
+    {
+      "name": "?asPointer@hkClassMemberAccessor@@QBAAAPAXH@Z",
+      "symbol": "?asPointer@hkClassMemberAccessor@@QBAAAPAXH@Z",
+      "rva": "0x83efc938",
+      "size_bytes": 160,
+      "tu_file": "src/havok/hkbase/hkClassMemberAccessor.cpp"
+    },
+    {
+      "name": "?asCstring@hkClassMemberAccessor@@QBAAAPADH@Z",
+      "symbol": "?asCstring@hkClassMemberAccessor@@QBAAAPADH@Z",
+      "rva": "0x83efc9d8",
+      "size_bytes": 160,
+      "tu_file": "src/havok/hkbase/hkClassMemberAccessor.cpp"
+    },
+    {
+      "name": "?asStringPtr@hkClassMemberAccessor@@QBAAAVhkStringPtr@@H@Z",
+      "symbol": "?asStringPtr@hkClassMemberAccessor@@QBAAAVhkStringPtr@@H@Z",
+      "rva": "0x83efca78",
+      "size_bytes": 160,
+      "tu_file": "src/havok/hkbase/hkClassMemberAccessor.cpp"
+    },
+    {
+      "name": "?asBool@hkClassMemberAccessor@@QBAAAVhkBool@@H@Z",
+      "symbol": "?asBool@hkClassMemberAccessor@@QBAAAVhkBool@@H@Z",
+      "rva": "0x83efcb18",
+      "size_bytes": 156,
+      "tu_file": "src/havok/hkbase/hkClassMemberAccessor.cpp"
+    },
+    {
+      "name": "?asReal@hkClassMemberAccessor@@QBAAAMH@Z",
+      "symbol": "?asReal@hkClassMemberAccessor@@QBAAAMH@Z",
+      "rva": "0x83efcbb8",
+      "size_bytes": 160,
+      "tu_file": "src/havok/hkbase/hkClassMemberAccessor.cpp"
+    },
+    {
+      "name": "?asHalf@hkClassMemberAccessor@@QBAAAVhkHalf@@H@Z",
+      "symbol": "?asHalf@hkClassMemberAccessor@@QBAAAVhkHalf@@H@Z",
+      "rva": "0x83efcc58",
+      "size_bytes": 160,
+      "tu_file": "src/havok/hkbase/hkClassMemberAccessor.cpp"
+    },
+    {
+      "name": "?asInt32@hkClassMemberAccessor@@QBAAAHH@Z",
+      "symbol": "?asInt32@hkClassMemberAccessor@@QBAAAHH@Z",
+      "rva": "0x83efccf8",
+      "size_bytes": 160,
+      "tu_file": "src/havok/hkbase/hkClassMemberAccessor.cpp"
+    },
+    {
+      "name": "?asUint32@hkClassMemberAccessor@@QBAAAIH@Z",
+      "symbol": "?asUint32@hkClassMemberAccessor@@QBAAAIH@Z",
+      "rva": "0x83efcd98",
+      "size_bytes": 160,
+      "tu_file": "src/havok/hkbase/hkClassMemberAccessor.cpp"
+    },
+    {
+      "name": "?asInt64@hkClassMemberAccessor@@QBAAA_JH@Z",
+      "symbol": "?asInt64@hkClassMemberAccessor@@QBAAA_JH@Z",
+      "rva": "0x83efce38",
+      "size_bytes": 160,
+      "tu_file": "src/havok/hkbase/hkClassMemberAccessor.cpp"
+    },
+    {
+      "name": "?asUint64@hkClassMemberAccessor@@QBAAA_KH@Z",
+      "symbol": "?asUint64@hkClassMemberAccessor@@QBAAA_KH@Z",
+      "rva": "0x83efced8",
+      "size_bytes": 160,
+      "tu_file": "src/havok/hkbase/hkClassMemberAccessor.cpp"
+    },
+    {
+      "name": "?asUlong@hkClassMemberAccessor@@QBAAAKH@Z",
+      "symbol": "?asUlong@hkClassMemberAccessor@@QBAAAKH@Z",
+      "rva": "0x83efcf78",
+      "size_bytes": 160,
+      "tu_file": "src/havok/hkbase/hkClassMemberAccessor.cpp"
+    },
+    {
+      "name": "?asInt16@hkClassMemberAccessor@@QBAAAFH@Z",
+      "symbol": "?asInt16@hkClassMemberAccessor@@QBAAAFH@Z",
+      "rva": "0x83efd018",
+      "size_bytes": 160,
+      "tu_file": "src/havok/hkbase/hkClassMemberAccessor.cpp"
+    },
+    {
+      "name": "?asUint16@hkClassMemberAccessor@@QBAAAGH@Z",
+      "symbol": "?asUint16@hkClassMemberAccessor@@QBAAAGH@Z",
+      "rva": "0x83efd0b8",
+      "size_bytes": 160,
+      "tu_file": "src/havok/hkbase/hkClassMemberAccessor.cpp"
+    },
+    {
+      "name": "?asInt8@hkClassMemberAccessor@@QBAAACH@Z",
+      "symbol": "?asInt8@hkClassMemberAccessor@@QBAAACH@Z",
+      "rva": "0x83efd158",
+      "size_bytes": 156,
+      "tu_file": "src/havok/hkbase/hkClassMemberAccessor.cpp"
+    },
+    {
+      "name": "?asUint8@hkClassMemberAccessor@@QBAAAEH@Z",
+      "symbol": "?asUint8@hkClassMemberAccessor@@QBAAAEH@Z",
+      "rva": "0x83efd1f8",
+      "size_bytes": 156,
+      "tu_file": "src/havok/hkbase/hkClassMemberAccessor.cpp"
+    },
+    {
+      "name": "?asVector4@hkClassMemberAccessor@@QBAAAUVector4@1@H@Z",
+      "symbol": "?asVector4@hkClassMemberAccessor@@QBAAAUVector4@1@H@Z",
+      "rva": "0x83efd298",
+      "size_bytes": 160,
+      "tu_file": "src/havok/hkbase/hkClassMemberAccessor.cpp"
+    },
+    {
+      "name": "?asMatrix3@hkClassMemberAccessor@@QBAAAUMatrix3@1@H@Z",
+      "symbol": "?asMatrix3@hkClassMemberAccessor@@QBAAAUMatrix3@1@H@Z",
+      "rva": "0x83efd338",
+      "size_bytes": 160,
+      "tu_file": "src/havok/hkbase/hkClassMemberAccessor.cpp"
+    },
+    {
+      "name": "?asTransform@hkClassMemberAccessor@@QBAAAUTransform@1@H@Z",
+      "symbol": "?asTransform@hkClassMemberAccessor@@QBAAAUTransform@1@H@Z",
+      "rva": "0x83efd3d8",
+      "size_bytes": 160,
+      "tu_file": "src/havok/hkbase/hkClassMemberAccessor.cpp"
+    },
+    {
+      "name": "?asRotation@hkClassMemberAccessor@@QBAAAUMatrix3@1@H@Z",
+      "symbol": "?asRotation@hkClassMemberAccessor@@QBAAAUMatrix3@1@H@Z",
+      "rva": "0x83efd478",
+      "size_bytes": 160,
+      "tu_file": "src/havok/hkbase/hkClassMemberAccessor.cpp"
+    },
+    {
+      "name": "?asSimpleArray@hkClassMemberAccessor@@QBAAAUSimpleArray@1@H@Z",
+      "symbol": "?asSimpleArray@hkClassMemberAccessor@@QBAAAUSimpleArray@1@H@Z",
+      "rva": "0x83efd518",
+      "size_bytes": 160,
+      "tu_file": "src/havok/hkbase/hkClassMemberAccessor.cpp"
+    },
+    {
+      "name": "?asHomogeneousArray@hkClassMemberAccessor@@QBAAAUHomogeneousArray@1@H@Z",
+      "symbol": "?asHomogeneousArray@hkClassMemberAccessor@@QBAAAUHomogeneousArray@1@H@Z",
+      "rva": "0x83efd5b8",
+      "size_bytes": 160,
+      "tu_file": "src/havok/hkbase/hkClassMemberAccessor.cpp"
+    },
+    {
+      "name": "?asVariant@hkClassMemberAccessor@@QBAAAUhkVariant@@H@Z",
+      "symbol": "?asVariant@hkClassMemberAccessor@@QBAAAUhkVariant@@H@Z",
+      "rva": "0x83efd658",
+      "size_bytes": 160,
+      "tu_file": "src/havok/hkbase/hkClassMemberAccessor.cpp"
+    },
+    {
+      "name": "?getClassMember@hkClassMemberAccessor@@QBAABVhkClassMember@@XZ",
+      "symbol": "?getClassMember@hkClassMemberAccessor@@QBAABVhkClassMember@@XZ",
+      "rva": "0x83efd6f8",
+      "size_bytes": 144,
+      "tu_file": "src/havok/hkbase/hkClassMemberAccessor.cpp"
+    },
+    {
+      "name": "?member@hkClassMemberAccessor@@QBA?AV1@PBD@Z",
+      "symbol": "?member@hkClassMemberAccessor@@QBA?AV1@PBD@Z",
+      "rva": "0x83efd788",
+      "size_bytes": 500,
+      "tu_file": "src/havok/hkbase/hkClassMemberAccessor.cpp"
+    },
+    {
+      "name": "?object@hkClassMemberAccessor@@QBA?AVhkClassAccessor@@XZ",
+      "symbol": "?object@hkClassMemberAccessor@@QBA?AVhkClassAccessor@@XZ",
+      "rva": "0x83efd980",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkbase/hkClassMemberAccessor.cpp"
+    },
+    {
+      "name": "??0hkClassAccessor@@QAA@PAXPBVhkClass@@@Z",
+      "symbol": "??0hkClassAccessor@@QAA@PAXPBVhkClass@@@Z",
+      "rva": "0x83efd9c8",
+      "size_bytes": 244,
+      "tu_file": "src/havok/hkbase/hkClassMemberAccessor.cpp"
+    },
+    {
+      "name": "??0hkClassAccessor@@QAA@AAUhkVariant@@@Z",
+      "symbol": "??0hkClassAccessor@@QAA@AAUhkVariant@@@Z",
+      "rva": "0x83efdac0",
+      "size_bytes": 240,
+      "tu_file": "src/havok/hkbase/hkClassMemberAccessor.cpp"
+    },
+    {
+      "name": "?hasClass@hkClassMember@@QBA?AVhkBool@@XZ",
+      "symbol": "?hasClass@hkClassMember@@QBA?AVhkBool@@XZ",
+      "rva": "0x83efdbb0",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkbase/hkClassMemberAccessor.cpp"
+    }
+  ]
+}

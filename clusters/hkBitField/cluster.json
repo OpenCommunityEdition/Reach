@@ -1,0 +1,34 @@
+{
+  "cluster": "hkBitField",
+  "description": "havok/hkbase/hkBitField.cpp (3 functions, 836 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkBitField.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkArrayUtil.h",
+    "src/havok/hkbase/hkBitField.h"
+  ],
+  "functions": [
+    {
+      "name": "?setSize@hkBitField@@QAAXHH@Z",
+      "symbol": "?setSize@hkBitField@@QAAXHH@Z",
+      "rva": "0x84c8c210",
+      "size_bytes": 240,
+      "tu_file": "src/havok/hkbase/hkBitField.cpp"
+    },
+    {
+      "name": "?fillUnusedBits@hkBitField@@AAAXH@Z",
+      "symbol": "?fillUnusedBits@hkBitField@@AAAXH@Z",
+      "rva": "0x84c8c300",
+      "size_bytes": 300,
+      "tu_file": "src/havok/hkbase/hkBitField.cpp"
+    },
+    {
+      "name": "?countBits@hkBitField@@SAHPBIH@Z",
+      "symbol": "?countBits@hkBitField@@SAHPBIH@Z",
+      "rva": "0x84c8c430",
+      "size_bytes": 296,
+      "tu_file": "src/havok/hkbase/hkBitField.cpp"
+    }
+  ]
+}

@@ -8,6 +8,13 @@ template<typename T>
 class hkRefPtr
 {
 public:
+
+    hkRefPtr() : m_pntr(HK_NULL)
+    {
+    }
+
+    operator T *() const;
+    T * operator->() const;
     explicit hkRefPtr(hkFinishLoadedObjectFlag)
     {
     }

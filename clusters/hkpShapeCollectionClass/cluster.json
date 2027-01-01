@@ -1,0 +1,27 @@
+{
+  "cluster": "hkpShapeCollectionClass",
+  "description": "havok/hkpcollide/hkpShapeCollectionClass.cpp (2 functions, 256 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpShapeCollectionClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpcollide/hkpShapeCollection.h",
+    "src/havok/hkpcollide/hkpShapeCollectionClass.h"
+  ],
+  "functions": [
+    {
+      "name": "??__EhkpShapeCollectionClass_Members@@YAXXZ",
+      "symbol": "??__EhkpShapeCollectionClass_Members@@YAXXZ",
+      "rva": "0x850171c8",
+      "size_bytes": 120,
+      "tu_file": "src/havok/hkpcollide/hkpShapeCollectionClass.cpp"
+    },
+    {
+      "name": "??__EhkpShapeCollectionClass@@YAXXZ",
+      "symbol": "??__EhkpShapeCollectionClass@@YAXXZ",
+      "rva": "0x85017240",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkpcollide/hkpShapeCollectionClass.cpp"
+    }
+  ]
+}

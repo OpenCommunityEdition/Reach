@@ -1,3 +1,4 @@
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
 /* ---------- headers */
 
 #include "havok\hkpcollide\hkpRemoveTerminalsMoppModifierClass.h"
@@ -11,6 +12,51 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+#include <stddef.h>
+
+hkInternalClassMember const hkpRemoveTerminalsMoppModifier::Members[] =
+{
+    { "removeInfo", 0, 0, 22, 8, 0, 0, offsetof(hkpRemoveTerminalsMoppModifier, m_removeInfo), 0 },
+    { "tempShapesToRemove", 0, 0, 20, 0, 0, 1024, offsetof(hkpRemoveTerminalsMoppModifier, m_tempShapesToRemove), 0 }
+};
+
+hkClass const hkpRemoveTerminalsMoppModifierClass(
+    "hkpRemoveTerminalsMoppModifier", &hkReferencedObjectClass, sizeof(hkpRemoveTerminalsMoppModifier), 0, 1, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpRemoveTerminalsMoppModifier::Members), 2,
+    0, 0, 0, 0);
+
+hkClass const & hkpRemoveTerminalsMoppModifier::staticClass()
+{
+    return hkpRemoveTerminalsMoppModifierClass;
+}
+
+void finishLoadedObjecthkpRemoveTerminalsMoppModifier(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpRemoveTerminalsMoppModifier(flag);
+}
+
+void cleanupLoadedObjecthkpRemoveTerminalsMoppModifier(void * object)
+{
+    static_cast<hkpRemoveTerminalsMoppModifier *>(object)->~hkpRemoveTerminalsMoppModifier();
+}
+
+void const * getVtablehkpRemoveTerminalsMoppModifier()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpRemoveTerminalsMoppModifier)];
+    } storage;
+    new (storage.bytes) hkpRemoveTerminalsMoppModifier(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpRemoveTerminalsMoppModifierTypeInfo("hkpRemoveTerminalsMoppModifier", finishLoadedObjecthkpRemoveTerminalsMoppModifier, cleanupLoadedObjecthkpRemoveTerminalsMoppModifier, getVtablehkpRemoveTerminalsMoppModifier());
+
 
 /* ---------- private code */
 

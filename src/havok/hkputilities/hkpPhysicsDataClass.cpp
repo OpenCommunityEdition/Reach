@@ -14,6 +14,50 @@
 
 /* ---------- private code */
 
+#include <stddef.h>
+
+hkInternalClassMember const hkpPhysicsData::Members[] =
+{
+    { "worldCinfo", &hkpWorldCinfoClass, 0, 20, 25, 0, 0, offsetof(hkpPhysicsData, m_worldCinfo), 0 },
+    { "systems", &hkpPhysicsSystemClass, 0, 22, 20, 0, 0, offsetof(hkpPhysicsData, m_systems), 0 }
+};
+
+hkClass const hkpPhysicsDataClass(
+    "hkpPhysicsData", &hkReferencedObjectClass, sizeof(hkpPhysicsData), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpPhysicsData::Members), 2,
+    0, 0, 0, 0);
+
+hkClass const & hkpPhysicsData::staticClass()
+{
+    return hkpPhysicsDataClass;
+}
+
+void finishLoadedObjecthkpPhysicsData(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpPhysicsData(flag);
+}
+
+void cleanupLoadedObjecthkpPhysicsData(void * object)
+{
+    static_cast<hkpPhysicsData *>(object)->~hkpPhysicsData();
+}
+
+void const * getVtablehkpPhysicsData()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpPhysicsData)];
+    } storage;
+    new (storage.bytes) hkpPhysicsData(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpPhysicsDataTypeInfo("hkpPhysicsData", finishLoadedObjecthkpPhysicsData, cleanupLoadedObjecthkpPhysicsData, getVtablehkpPhysicsData());
+
 /* ---------- reverse engineering */
 
 // public: static struct hkInternalClassMember const *const const hkpPhysicsData::Members; // "?Members@hkpPhysicsData@@2QBUhkInternalClassMember@@B"

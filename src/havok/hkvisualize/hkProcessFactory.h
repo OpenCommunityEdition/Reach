@@ -8,6 +8,19 @@
 
 /* ---------- definitions */
 
+#include "havok/hkbase/hkArrayUtil.h"
+
+class hkProcess;
+class hkProcessContext;
+
+class hkProcessFactory
+{
+public:
+    typedef hkProcess * (*CreateFunction)(hkArray<hkProcessContext *> const & contexts);
+    int registerProcess(char const * name, CreateFunction create);
+};
+
+
 /* ---------- prototypes */
 
 /* ---------- globals */

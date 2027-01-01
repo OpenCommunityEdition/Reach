@@ -45,6 +45,7 @@ public:
 
     void addReference() const;
     void removeReference() const;
+    void addReferenceLockUnchecked() const;
     void removeReferenceLockUnchecked() const;
 
     virtual hkClass const * getClassType() const;

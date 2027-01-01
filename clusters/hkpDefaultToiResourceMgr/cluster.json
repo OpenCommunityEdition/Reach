@@ -1,0 +1,125 @@
+{
+  "cluster": "hkpDefaultToiResourceMgr",
+  "description": "havok/hkpinternal/hkpDefaultToiResourceMgr.cpp (16 functions, 1364 bytes of .text)",
+  "tus": [
+    "src/havok/hkpinternal/hkpDefaultToiResourceMgr.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkMemoryRouter.h",
+    "src/havok/hkpinternal/hkpDefaultToiResourceMgr.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkpDefaultToiResourceMgr@@QAA@XZ",
+      "symbol": "??0hkpDefaultToiResourceMgr@@QAA@XZ",
+      "rva": "0x847fc808",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpinternal/hkpDefaultToiResourceMgr.cpp"
+    },
+    {
+      "name": "?beginToiAndSetupResources@hkpDefaultToiResourceMgr@@UAA?AW4hkResult@@ABUhkpToiEvent@@ABV?$hkArray@UhkpToiEvent@@UhkContainerHeapAllocator@@@@AAUhkpToiResources@@@Z",
+      "symbol": "?beginToiAndSetupResources@hkpDefaultToiResourceMgr@@UAA?AW4hkResult@@ABUhkpToiEvent@@ABV?$hkArray@UhkpToiEvent@@UhkContainerHeapAllocator@@@@AAUhkpToiResources@@@Z",
+      "rva": "0x847fc850",
+      "size_bytes": 440,
+      "tu_file": "src/havok/hkpinternal/hkpDefaultToiResourceMgr.cpp"
+    },
+    {
+      "name": "?endToiAndFreeResources@hkpDefaultToiResourceMgr@@UAAXABUhkpToiEvent@@ABV?$hkArray@UhkpToiEvent@@UhkContainerHeapAllocator@@@@ABUhkpToiResources@@@Z",
+      "symbol": "?endToiAndFreeResources@hkpDefaultToiResourceMgr@@UAAXABUhkpToiEvent@@ABV?$hkArray@UhkpToiEvent@@UhkContainerHeapAllocator@@@@ABUhkpToiResources@@@Z",
+      "rva": "0x847fca08",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkpinternal/hkpDefaultToiResourceMgr.cpp"
+    },
+    {
+      "name": "??1hkpDefaultToiResourceMgr@@UAA@XZ",
+      "symbol": "??1hkpDefaultToiResourceMgr@@UAA@XZ",
+      "rva": "0x847fca48",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkpinternal/hkpDefaultToiResourceMgr.cpp"
+    },
+    {
+      "name": "?shouldHandleGivenToi@hkpDefaultToiResourceMgr@@AAA?AVhkBool@@ABUhkpToiEvent@@@Z",
+      "symbol": "?shouldHandleGivenToi@hkpDefaultToiResourceMgr@@AAA?AVhkBool@@ABUhkpToiEvent@@@Z",
+      "rva": "0x847fca80",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkpinternal/hkpDefaultToiResourceMgr.cpp"
+    },
+    {
+      "name": "?calcContentStatistics@hkpDefaultToiResourceMgr@@UBAXPAVhkStatisticsCollector@@PBVhkClass@@@Z",
+      "symbol": "?calcContentStatistics@hkpDefaultToiResourceMgr@@UBAXPAVhkStatisticsCollector@@PBVhkClass@@@Z",
+      "rva": "0x847fcab8",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpinternal/hkpDefaultToiResourceMgr.cpp"
+    },
+    {
+      "name": "?resourcesDepleted@hkpDefaultToiResourceMgr@@UAA?AW4hkpToiResourceMgrResponse@@XZ",
+      "symbol": "?resourcesDepleted@hkpDefaultToiResourceMgr@@UAA?AW4hkpToiResourceMgrResponse@@XZ",
+      "rva": "0x847fcb18",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkpinternal/hkpDefaultToiResourceMgr.cpp"
+    },
+    {
+      "name": "?cannotSolve@hkpDefaultToiResourceMgr@@UAA?AW4hkpToiResourceMgrResponse@@AAV?$hkArray@UConstraintViolationInfo@hkpToiResourceMgr@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "?cannotSolve@hkpDefaultToiResourceMgr@@UAA?AW4hkpToiResourceMgrResponse@@AAV?$hkArray@UConstraintViolationInfo@hkpToiResourceMgr@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x847fcba0",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpinternal/hkpDefaultToiResourceMgr.cpp"
+    },
+    {
+      "name": "?getClassType@hkpDefaultToiResourceMgr@@UBAPBVhkClass@@XZ",
+      "symbol": "?getClassType@hkpDefaultToiResourceMgr@@UBAPBVhkClass@@XZ",
+      "rva": "0x847fcbb0",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpinternal/hkpDefaultToiResourceMgr.cpp"
+    },
+    {
+      "name": "merged_847FCBC0",
+      "symbol": "merged_847FCBC0",
+      "rva": "0x847fcbc0",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpinternal/hkpDefaultToiResourceMgr.cpp"
+    },
+    {
+      "name": "??0hkpToiResourceMgr@@QAA@XZ",
+      "symbol": "??0hkpToiResourceMgr@@QAA@XZ",
+      "rva": "0x847fcc08",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpinternal/hkpDefaultToiResourceMgr.cpp"
+    },
+    {
+      "name": "?cannotSolve@hkpToiResourceMgr@@UAA?AW4hkpToiResourceMgrResponse@@AAV?$hkArray@UConstraintViolationInfo@hkpToiResourceMgr@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "?cannotSolve@hkpToiResourceMgr@@UAA?AW4hkpToiResourceMgrResponse@@AAV?$hkArray@UConstraintViolationInfo@hkpToiResourceMgr@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x847fcc48",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpinternal/hkpDefaultToiResourceMgr.cpp"
+    },
+    {
+      "name": "?resourcesDepleted@hkpToiResourceMgr@@UAA?AW4hkpToiResourceMgrResponse@@XZ",
+      "symbol": "?resourcesDepleted@hkpToiResourceMgr@@UAA?AW4hkpToiResourceMgrResponse@@XZ",
+      "rva": "0x847fcc58",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpinternal/hkpDefaultToiResourceMgr.cpp"
+    },
+    {
+      "name": "merged_847FCC68",
+      "symbol": "merged_847FCC68",
+      "rva": "0x847fcc68",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpinternal/hkpDefaultToiResourceMgr.cpp"
+    },
+    {
+      "name": "??1hkpToiResourceMgr@@UAA@XZ",
+      "symbol": "??1hkpToiResourceMgr@@UAA@XZ",
+      "rva": "0x847fccb0",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkpinternal/hkpDefaultToiResourceMgr.cpp"
+    },
+    {
+      "name": "??__EhkpDefaultToiResourceMgrClass@@YAXXZ",
+      "symbol": "??__EhkpDefaultToiResourceMgrClass@@YAXXZ",
+      "rva": "0x85026990",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkpinternal/hkpDefaultToiResourceMgr.cpp"
+    }
+  ]
+}

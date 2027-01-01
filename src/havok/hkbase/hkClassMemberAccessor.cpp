@@ -2,7 +2,11 @@
 
 #include "havok\hkbase\hkClassMemberAccessor.h"
 
+#include "havok\hkbase\hkError.h"
+
 /* ---------- constants */
+
+#define __FILE_HAVOK__ ".\\Reflection\\hkClassMemberAccessor.cpp"
 
 /* ---------- definitions */
 
@@ -11,6 +15,261 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+void hkClassMemberAccessor::connect(void * obj, hkClassMember const * mem)
+{
+#line 16
+    HK_ASSERT(0x2a93cc79, obj != HK_NULL);
+    HK_ASSERT(0x40645d7c, mem != HK_NULL);
+    m_address = static_cast<char *>(obj) + mem->getOffset();
+    m_member = mem;
+}
+
+void hkClassMemberAccessor::connect(void * obj, hkClass const & klass, char const * memberName)
+{
+#line 25
+    HK_ASSERT(0x2a93cc79, obj != HK_NULL);
+    HK_ASSERT(0x6be6f5df, memberName != HK_NULL);
+    m_address = HK_NULL;
+    m_member = klass.getMemberByName(memberName);
+    if (m_member)
+    {
+        m_address = static_cast<char *>(obj) + m_member->getOffset();
+    }
+    else
+    {
+#line 36
+        HK_ASSERT(0x25dd405b, 0);
+    }
+}
+
+hkClassMemberAccessor::hkClassMemberAccessor(void * obj, hkClassMember const * mem)
+{
+    connect(obj, mem);
+}
+
+hkClassMemberAccessor::hkClassMemberAccessor(hkVariant const & v, char const * memberName)
+{
+    connect(v.m_object, *v.m_class, memberName);
+}
+
+hkClassMemberAccessor::hkClassMemberAccessor(void * obj, hkClass const & klass, char const * memberName)
+{
+    connect(obj, klass, memberName);
+}
+
+hkBool hkClassMemberAccessor::isOk() const
+{
+    return m_address != HK_NULL;
+}
+
+void * hkClassMemberAccessor::asRaw() const
+{
+#line 62
+    HK_ASSERT(0x4463949a, isOk());
+    return m_address;
+}
+
+void * hkClassMemberAccessor::getAddress() const
+{
+#line 68
+    HK_ASSERT(0x4463949a, isOk());
+    return m_address;
+}
+
+void * & hkClassMemberAccessor::asPointer(int index) const
+{
+#line 74
+    HK_ASSERT(0x4463949a, isOk());
+    return static_cast<void * *>(m_address)[index];
+}
+
+char * & hkClassMemberAccessor::asCstring(int index) const
+{
+#line 80
+    HK_ASSERT(0x4463949a, isOk());
+    return static_cast<char * *>(m_address)[index];
+}
+
+hkStringPtr & hkClassMemberAccessor::asStringPtr(int index) const
+{
+#line 86
+    HK_ASSERT(0x2ba4dfdc, isOk());
+    return static_cast<hkStringPtr *>(m_address)[index];
+}
+
+hkBool & hkClassMemberAccessor::asBool(int index) const
+{
+#line 92
+    HK_ASSERT(0x4463949a, isOk());
+    return static_cast<hkBool *>(m_address)[index];
+}
+
+float & hkClassMemberAccessor::asReal(int index) const
+{
+#line 98
+    HK_ASSERT(0x4463949a, isOk());
+    return static_cast<float *>(m_address)[index];
+}
+
+hkHalf & hkClassMemberAccessor::asHalf(int index) const
+{
+#line 104
+    HK_ASSERT(0x1c46d0c2, isOk());
+    return static_cast<hkHalf *>(m_address)[index];
+}
+
+int & hkClassMemberAccessor::asInt32(int index) const
+{
+#line 110
+    HK_ASSERT(0x4463949a, isOk());
+    return static_cast<int *>(m_address)[index];
+}
+
+unsigned int & hkClassMemberAccessor::asUint32(int index) const
+{
+#line 116
+    HK_ASSERT(0x4463949a, isOk());
+    return static_cast<unsigned int *>(m_address)[index];
+}
+
+__int64 & hkClassMemberAccessor::asInt64(int index) const
+{
+#line 122
+    HK_ASSERT(0x4463949a, isOk());
+    return static_cast<__int64 *>(m_address)[index];
+}
+
+unsigned __int64 & hkClassMemberAccessor::asUint64(int index) const
+{
+#line 128
+    HK_ASSERT(0x4463949a, isOk());
+    return static_cast<unsigned __int64 *>(m_address)[index];
+}
+
+unsigned long & hkClassMemberAccessor::asUlong(int index) const
+{
+#line 134
+    HK_ASSERT(0x4463949a, isOk());
+    return static_cast<unsigned long *>(m_address)[index];
+}
+
+short & hkClassMemberAccessor::asInt16(int index) const
+{
+#line 140
+    HK_ASSERT(0x4463949a, isOk());
+    return static_cast<short *>(m_address)[index];
+}
+
+unsigned short & hkClassMemberAccessor::asUint16(int index) const
+{
+#line 146
+    HK_ASSERT(0x4463949a, isOk());
+    return static_cast<unsigned short *>(m_address)[index];
+}
+
+signed char & hkClassMemberAccessor::asInt8(int index) const
+{
+#line 152
+    HK_ASSERT(0x4463949a, isOk());
+    return static_cast<signed char *>(m_address)[index];
+}
+
+unsigned char & hkClassMemberAccessor::asUint8(int index) const
+{
+#line 158
+    HK_ASSERT(0x4463949a, isOk());
+    return static_cast<unsigned char *>(m_address)[index];
+}
+
+hkClassMemberAccessor::Vector4 & hkClassMemberAccessor::asVector4(int index) const
+{
+#line 164
+    HK_ASSERT(0x4463949a, isOk());
+    return static_cast<Vector4 *>(m_address)[index];
+}
+
+hkClassMemberAccessor::Matrix3 & hkClassMemberAccessor::asMatrix3(int index) const
+{
+#line 170
+    HK_ASSERT(0x4463949a, isOk());
+    return static_cast<Matrix3 *>(m_address)[index];
+}
+
+hkClassMemberAccessor::Transform & hkClassMemberAccessor::asTransform(int index) const
+{
+#line 176
+    HK_ASSERT(0x4463949a, isOk());
+    return static_cast<Transform *>(m_address)[index];
+}
+
+hkClassMemberAccessor::Matrix3 & hkClassMemberAccessor::asRotation(int index) const
+{
+#line 182
+    HK_ASSERT(0x4463949a, isOk());
+    return static_cast<Matrix3 *>(m_address)[index];
+}
+
+hkClassMemberAccessor::SimpleArray & hkClassMemberAccessor::asSimpleArray(int index) const
+{
+#line 188
+    HK_ASSERT(0x4463949a, isOk());
+    return static_cast<SimpleArray *>(m_address)[index];
+}
+
+hkClassMemberAccessor::HomogeneousArray & hkClassMemberAccessor::asHomogeneousArray(int index) const
+{
+#line 194
+    HK_ASSERT(0x4463949a, isOk());
+    return static_cast<HomogeneousArray *>(m_address)[index];
+}
+
+hkVariant & hkClassMemberAccessor::asVariant(int index) const
+{
+#line 200
+    HK_ASSERT(0x4463949a, isOk());
+    return static_cast<hkVariant *>(m_address)[index];
+}
+
+hkClassMember const & hkClassMemberAccessor::getClassMember() const
+{
+#line 206
+    HK_ASSERT(0x4463949a, isOk());
+    return *m_member;
+}
+
+hkClassMemberAccessor hkClassMemberAccessor::member(char const * name) const
+{
+#line 212
+    HK_ASSERT(0x4463949a, isOk());
+    HK_ASSERT(0x4463949b, name != HK_NULL);
+    HK_ASSERT(0x4463949c, m_member->hasClass());
+    HK_ASSERT(0x4463949d, m_member->getStructClass().getMemberByName(name) != HK_NULL);
+    return hkClassMemberAccessor(m_address, m_member->getStructClass(), name);
+}
+
+hkClassAccessor hkClassMemberAccessor::object() const
+{
+    return hkClassAccessor(m_address, &m_member->getStructClass());
+}
+
+hkClassAccessor::hkClassAccessor(void * object, hkClass const * klass)
+{
+#line 228
+    HK_ASSERT(0x6a8cbbd4, object != HK_NULL);
+    HK_ASSERT(0x72cdb4e0, klass != HK_NULL);
+    m_variant.m_object = object;
+    m_variant.m_class = klass;
+}
+
+hkClassAccessor::hkClassAccessor(hkVariant & v)
+    : m_variant(v)
+{
+#line 237
+    HK_ASSERT(0x6a8cbbd4, v.m_object != HK_NULL);
+    HK_ASSERT(0x72cdb4e0, v.m_class != HK_NULL);
+}
+
 
 /* ---------- private code */
 

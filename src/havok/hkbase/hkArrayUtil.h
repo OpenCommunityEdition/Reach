@@ -122,6 +122,8 @@ public:
         return m_data;
     }
 
+    inline hkBool isEmpty() const { return m_size == 0; }
+
     inline int getSize() const
     {
         return m_size;
@@ -168,6 +170,7 @@ public:
 
     explicit hkArray(class hkFinishLoadedObjectFlag flag);
     void setSize(int size);
+    void setSize(int size, T const & fillValue);
     void pushBack(T const & value);
 
     inline hkArray(T * buffer, int size, int capacity)

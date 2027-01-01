@@ -1,0 +1,247 @@
+{
+  "cluster": "hkDebugDisplayProcess",
+  "description": "havok/hkvisualize/hkDebugDisplayProcess.cpp (33 functions, 2776 bytes of .text)",
+  "tus": [
+    "src/havok/hkvisualize/hkDebugDisplayProcess.cpp"
+  ],
+  "headers": [
+    "src/havok/hkvisualize/hkDebugDisplay.h",
+    "src/havok/hkvisualize/hkDebugDisplayHandler.h",
+    "src/havok/hkvisualize/hkDebugDisplayProcess.h",
+    "src/havok/hkvisualize/hkProcess.h",
+    "src/havok/hkvisualize/hkProcessFactory.h"
+  ],
+  "functions": [
+    {
+      "name": "?create@hkDebugDisplayProcess@@SAPAVhkProcess@@ABV?$hkArray@PAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "?create@hkDebugDisplayProcess@@SAPAVhkProcess@@ABV?$hkArray@PAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x84823d80",
+      "size_bytes": 120,
+      "tu_file": "src/havok/hkvisualize/hkDebugDisplayProcess.cpp"
+    },
+    {
+      "name": "??0hkDebugDisplayProcess@@QAA@XZ",
+      "symbol": "??0hkDebugDisplayProcess@@QAA@XZ",
+      "rva": "0x84823df8",
+      "size_bytes": 220,
+      "tu_file": "src/havok/hkvisualize/hkDebugDisplayProcess.cpp"
+    },
+    {
+      "name": "?registerProcess@hkDebugDisplayProcess@@SAXXZ",
+      "symbol": "?registerProcess@hkDebugDisplayProcess@@SAXXZ",
+      "rva": "0x84823ed8",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkvisualize/hkDebugDisplayProcess.cpp"
+    },
+    {
+      "name": "??1hkDebugDisplayProcess@@UAA@XZ",
+      "symbol": "??1hkDebugDisplayProcess@@UAA@XZ",
+      "rva": "0x84823f30",
+      "size_bytes": 172,
+      "tu_file": "src/havok/hkvisualize/hkDebugDisplayProcess.cpp"
+    },
+    {
+      "name": "?addGeometry@hkDebugDisplayProcess@@UAA?AW4hkResult@@ABV?$hkArray@PAVhkDisplayGeometry@@UhkContainerHeapAllocator@@@@ABVhkTransform@@KHK@Z",
+      "symbol": "?addGeometry@hkDebugDisplayProcess@@UAA?AW4hkResult@@ABV?$hkArray@PAVhkDisplayGeometry@@UhkContainerHeapAllocator@@@@ABVhkTransform@@KHK@Z",
+      "rva": "0x84823fe0",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkvisualize/hkDebugDisplayProcess.cpp"
+    },
+    {
+      "name": "?addGeometryInstance@hkDebugDisplayProcess@@UAA?AW4hkResult@@KABVhkTransform@@KHK@Z",
+      "symbol": "?addGeometryInstance@hkDebugDisplayProcess@@UAA?AW4hkResult@@KABVhkTransform@@KHK@Z",
+      "rva": "0x84824050",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkvisualize/hkDebugDisplayProcess.cpp"
+    },
+    {
+      "name": "?displayGeometry@hkDebugDisplayProcess@@UAA?AW4hkResult@@ABV?$hkArrayBase@PAVhkDisplayGeometry@@@@ABVhkTransform@@HHH@Z",
+      "symbol": "?displayGeometry@hkDebugDisplayProcess@@UAA?AW4hkResult@@ABV?$hkArrayBase@PAVhkDisplayGeometry@@@@ABVhkTransform@@HHH@Z",
+      "rva": "0x848240c0",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkvisualize/hkDebugDisplayProcess.cpp"
+    },
+    {
+      "name": "?displayGeometry@hkDebugDisplayProcess@@UAA?AW4hkResult@@ABV?$hkArrayBase@PAVhkDisplayGeometry@@@@HHH@Z",
+      "symbol": "?displayGeometry@hkDebugDisplayProcess@@UAA?AW4hkResult@@ABV?$hkArrayBase@PAVhkDisplayGeometry@@@@HHH@Z",
+      "rva": "0x84824130",
+      "size_bytes": 100,
+      "tu_file": "src/havok/hkvisualize/hkDebugDisplayProcess.cpp"
+    },
+    {
+      "name": "?setGeometryColor@hkDebugDisplayProcess@@UAA?AW4hkResult@@HKH@Z",
+      "symbol": "?setGeometryColor@hkDebugDisplayProcess@@UAA?AW4hkResult@@HKH@Z",
+      "rva": "0x84824198",
+      "size_bytes": 92,
+      "tu_file": "src/havok/hkvisualize/hkDebugDisplayProcess.cpp"
+    },
+    {
+      "name": "?updateGeometry@hkDebugDisplayProcess@@UAA?AW4hkResult@@ABVhkTransform@@KH@Z",
+      "symbol": "?updateGeometry@hkDebugDisplayProcess@@UAA?AW4hkResult@@ABVhkTransform@@KH@Z",
+      "rva": "0x848241f8",
+      "size_bytes": 92,
+      "tu_file": "src/havok/hkvisualize/hkDebugDisplayProcess.cpp"
+    },
+    {
+      "name": "?removeGeometry@hkDebugDisplayProcess@@UAA?AW4hkResult@@KHK@Z",
+      "symbol": "?removeGeometry@hkDebugDisplayProcess@@UAA?AW4hkResult@@KHK@Z",
+      "rva": "0x84824258",
+      "size_bytes": 92,
+      "tu_file": "src/havok/hkvisualize/hkDebugDisplayProcess.cpp"
+    },
+    {
+      "name": "?updateCamera@hkDebugDisplayProcess@@UAA?AW4hkResult@@ABVhkVector4@@00MMMPBD@Z",
+      "symbol": "?updateCamera@hkDebugDisplayProcess@@UAA?AW4hkResult@@ABVhkVector4@@00MMMPBD@Z",
+      "rva": "0x848242b8",
+      "size_bytes": 120,
+      "tu_file": "src/havok/hkvisualize/hkDebugDisplayProcess.cpp"
+    },
+    {
+      "name": "?updateBehavior@hkDebugDisplayProcess@@UAA?AW4hkResult@@AAV?$hkArray@HUhkContainerHeapAllocator@@@@00AAV?$hkArray@VhkVector4@@UhkContainerHeapAllocator@@@@AAV?$hkArray@PADUhkContainerHeapAllocator@@@@00AAV?$hkArray@VhkQsTransform@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "?updateBehavior@hkDebugDisplayProcess@@UAA?AW4hkResult@@AAV?$hkArray@HUhkContainerHeapAllocator@@@@00AAV?$hkArray@VhkVector4@@UhkContainerHeapAllocator@@@@AAV?$hkArray@PADUhkContainerHeapAllocator@@@@00AAV?$hkArray@VhkQsTransform@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x84824330",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkvisualize/hkDebugDisplayProcess.cpp"
+    },
+    {
+      "name": "?displayPoint@hkDebugDisplayProcess@@UAA?AW4hkResult@@ABVhkVector4@@HHH@Z",
+      "symbol": "?displayPoint@hkDebugDisplayProcess@@UAA?AW4hkResult@@ABVhkVector4@@HHH@Z",
+      "rva": "0x848243b0",
+      "size_bytes": 100,
+      "tu_file": "src/havok/hkvisualize/hkDebugDisplayProcess.cpp"
+    },
+    {
+      "name": "?displayLine@hkDebugDisplayProcess@@UAA?AW4hkResult@@ABVhkVector4@@0HHH@Z",
+      "symbol": "?displayLine@hkDebugDisplayProcess@@UAA?AW4hkResult@@ABVhkVector4@@0HHH@Z",
+      "rva": "0x84824418",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkvisualize/hkDebugDisplayProcess.cpp"
+    },
+    {
+      "name": "?displayTriangle@hkDebugDisplayProcess@@UAA?AW4hkResult@@ABVhkVector4@@00HHH@Z",
+      "symbol": "?displayTriangle@hkDebugDisplayProcess@@UAA?AW4hkResult@@ABVhkVector4@@00HHH@Z",
+      "rva": "0x84824488",
+      "size_bytes": 120,
+      "tu_file": "src/havok/hkvisualize/hkDebugDisplayProcess.cpp"
+    },
+    {
+      "name": "?displayText@hkDebugDisplayProcess@@UAA?AW4hkResult@@PBDHHH@Z",
+      "symbol": "?displayText@hkDebugDisplayProcess@@UAA?AW4hkResult@@PBDHHH@Z",
+      "rva": "0x84824500",
+      "size_bytes": 100,
+      "tu_file": "src/havok/hkvisualize/hkDebugDisplayProcess.cpp"
+    },
+    {
+      "name": "?display3dText@hkDebugDisplayProcess@@UAA?AW4hkResult@@PBDABVhkVector4@@HHH@Z",
+      "symbol": "?display3dText@hkDebugDisplayProcess@@UAA?AW4hkResult@@PBDABVhkVector4@@HHH@Z",
+      "rva": "0x84824568",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkvisualize/hkDebugDisplayProcess.cpp"
+    },
+    {
+      "name": "?displayAnnotation@hkDebugDisplayProcess@@UAA?AW4hkResult@@PBDHH@Z",
+      "symbol": "?displayAnnotation@hkDebugDisplayProcess@@UAA?AW4hkResult@@PBDHH@Z",
+      "rva": "0x848245d8",
+      "size_bytes": 92,
+      "tu_file": "src/havok/hkvisualize/hkDebugDisplayProcess.cpp"
+    },
+    {
+      "name": "?sendMemStatsDump@hkDebugDisplayProcess@@UAA?AW4hkResult@@PBDH@Z",
+      "symbol": "?sendMemStatsDump@hkDebugDisplayProcess@@UAA?AW4hkResult@@PBDH@Z",
+      "rva": "0x84824638",
+      "size_bytes": 80,
+      "tu_file": "src/havok/hkvisualize/hkDebugDisplayProcess.cpp"
+    },
+    {
+      "name": "?holdImmediate@hkDebugDisplayProcess@@UAA?AW4hkResult@@XZ",
+      "symbol": "?holdImmediate@hkDebugDisplayProcess@@UAA?AW4hkResult@@XZ",
+      "rva": "0x84824688",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkvisualize/hkDebugDisplayProcess.cpp"
+    },
+    {
+      "name": "??2hkDebugDisplayProcess@@SAPAXI@Z",
+      "symbol": "??2hkDebugDisplayProcess@@SAPAXI@Z",
+      "rva": "0x848246c8",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkvisualize/hkDebugDisplayProcess.cpp"
+    },
+    {
+      "name": "?lockForUpdate@hkDebugDisplayHandler@@UAAXXZ",
+      "symbol": "?lockForUpdate@hkDebugDisplayHandler@@UAAXXZ",
+      "rva": "0x84824730",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkvisualize/hkDebugDisplayProcess.cpp"
+    },
+    {
+      "name": "?unlockForUpdate@hkDebugDisplayHandler@@UAAXXZ",
+      "symbol": "?unlockForUpdate@hkDebugDisplayHandler@@UAAXXZ",
+      "rva": "0x84824738",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkvisualize/hkDebugDisplayProcess.cpp"
+    },
+    {
+      "name": "?getProcessTag@hkDebugDisplayProcess@@UAAHXZ",
+      "symbol": "?getProcessTag@hkDebugDisplayProcess@@UAAHXZ",
+      "rva": "0x84824740",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkvisualize/hkDebugDisplayProcess.cpp"
+    },
+    {
+      "name": "merged_84824750",
+      "symbol": "merged_84824750",
+      "rva": "0x84824750",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkvisualize/hkDebugDisplayProcess.cpp"
+    },
+    {
+      "name": "??3hkDebugDisplayProcess@@SAXPAX@Z",
+      "symbol": "??3hkDebugDisplayProcess@@SAXPAX@Z",
+      "rva": "0x84824798",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkvisualize/hkDebugDisplayProcess.cpp"
+    },
+    {
+      "name": "??0hkDebugDisplayHandler@@QAA@XZ",
+      "symbol": "??0hkDebugDisplayHandler@@QAA@XZ",
+      "rva": "0x848247f0",
+      "size_bytes": 28,
+      "tu_file": "src/havok/hkvisualize/hkDebugDisplayProcess.cpp"
+    },
+    {
+      "name": "?displayAnnotation@hkDebugDisplayHandler@@UAA?AW4hkResult@@PBDHH@Z",
+      "symbol": "?displayAnnotation@hkDebugDisplayHandler@@UAA?AW4hkResult@@PBDHH@Z",
+      "rva": "0x84824810",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkvisualize/hkDebugDisplayProcess.cpp"
+    },
+    {
+      "name": "merged_84824828",
+      "symbol": "merged_84824828",
+      "rva": "0x84824828",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkvisualize/hkDebugDisplayProcess.cpp"
+    },
+    {
+      "name": "??1hkDebugDisplayHandler@@UAA@XZ",
+      "symbol": "??1hkDebugDisplayHandler@@UAA@XZ",
+      "rva": "0x84824870",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkvisualize/hkDebugDisplayProcess.cpp"
+    },
+    {
+      "name": "??_EhkDebugDisplayProcess@@WCA@AAPAXI@Z",
+      "symbol": "??_EhkDebugDisplayProcess@@WCA@AAPAXI@Z",
+      "rva": "0x84824888",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkvisualize/hkDebugDisplayProcess.cpp"
+    },
+    {
+      "name": "??_EhkDebugDisplayProcess@@W7AAPAXI@Z",
+      "symbol": "??_EhkDebugDisplayProcess@@W7AAPAXI@Z",
+      "rva": "0x84824890",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkvisualize/hkDebugDisplayProcess.cpp"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "cluster": "hkSingleton",
+  "description": "havok/hkbase/hkSingleton.cpp (7 functions, 832 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkSingleton.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkReferencedObject.h",
+    "src/havok/hkbase/hkSingleton.h",
+    "src/havok/hkbase/hkString.h",
+    "src/havok/hkbase/hkStringMap.h"
+  ],
+  "functions": [
+    {
+      "name": "?populate@hkSingletonInitNode@@SAXPAU1@PBU1@@Z",
+      "symbol": "?populate@hkSingletonInitNode@@SAXPAU1@PBU1@@Z",
+      "rva": "0x83ec77a8",
+      "size_bytes": 248,
+      "tu_file": "src/havok/hkbase/hkSingleton.cpp"
+    },
+    {
+      "name": "?depopulate@hkSingletonInitNode@@SAXPAU1@PBU1@@Z",
+      "symbol": "?depopulate@hkSingletonInitNode@@SAXPAU1@PBU1@@Z",
+      "rva": "0x83ec78a0",
+      "size_bytes": 240,
+      "tu_file": "src/havok/hkbase/hkSingleton.cpp"
+    },
+    {
+      "name": "?findByName@hkSingletonInitNode@@QAAPAU1@PBD@Z",
+      "symbol": "?findByName@hkSingletonInitNode@@QAAPAU1@PBD@Z",
+      "rva": "0x83ec7990",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkbase/hkSingleton.cpp"
+    },
+    {
+      "name": "??1?$hkStringMap@PBUhkSingletonInitNode@@@@QAA@XZ",
+      "symbol": "??1?$hkStringMap@PBUhkSingletonInitNode@@@@QAA@XZ",
+      "rva": "0x83ec7a10",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkbase/hkSingleton.cpp"
+    },
+    {
+      "name": "??0?$hkStringMap@PBUhkSingletonInitNode@@@@QAA@XZ",
+      "symbol": "??0?$hkStringMap@PBUhkSingletonInitNode@@@@QAA@XZ",
+      "rva": "0x83ec7a38",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkbase/hkSingleton.cpp"
+    },
+    {
+      "name": "?insert@?$hkStringMap@PBUhkSingletonInitNode@@@@QAAXPBDPBUhkSingletonInitNode@@@Z",
+      "symbol": "?insert@?$hkStringMap@PBUhkSingletonInitNode@@@@QAAXPBDPBUhkSingletonInitNode@@@Z",
+      "rva": "0x83ec7a80",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkbase/hkSingleton.cpp"
+    },
+    {
+      "name": "?getWithDefault@?$hkStringMap@PBUhkSingletonInitNode@@@@QBAPBUhkSingletonInitNode@@PBDPBU2@@Z",
+      "symbol": "?getWithDefault@?$hkStringMap@PBUhkSingletonInitNode@@@@QBAPBUhkSingletonInitNode@@PBDPBU2@@Z",
+      "rva": "0x83ec7ab8",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkbase/hkSingleton.cpp"
+    }
+  ]
+}

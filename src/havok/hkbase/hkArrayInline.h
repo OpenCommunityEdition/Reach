@@ -30,6 +30,19 @@ inline T const & hkArrayBase<T>::operator[](int i) const
 
 #pragma pop_macro("__FILE_HAVOK__")
 
+template<typename T, int N, typename Allocator = hkContainerHeapAllocator>
+class hkInplaceArray : public hkArray<T, Allocator>
+{
+public:
+    explicit hkInplaceArray(int size = 0)
+        : hkArray<T, Allocator>(m_storage, size, N)
+    {
+    }
+
+private:
+    T m_storage[N];
+};
+
 template<typename T, typename Allocator>
 inline hkArray<T, Allocator>::hkArray(hkFinishLoadedObjectFlag flag)
     : hkArrayBase<T>(flag)

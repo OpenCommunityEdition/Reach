@@ -2,6 +2,9 @@
 
 #include "havok\hkvisualize\hkDebugDisplayProcess.h"
 
+#include "havok/hkvisualize/hkDebugDisplay.h"
+#include "havok/hkvisualize/hkProcessFactory.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -10,7 +13,118 @@
 
 /* ---------- globals */
 
+int hkDebugDisplayProcess::m_tag = 0;
+
 /* ---------- public code */
+
+hkProcess * hkDebugDisplayProcess::create(hkArray<hkProcessContext *> const &)
+{
+    return new hkDebugDisplayProcess();
+}
+
+hkDebugDisplayProcess::hkDebugDisplayProcess()
+    : hkProcess(true)
+{
+    if (!m_tag)
+        registerProcess();
+    hkSingleton<hkDebugDisplay>::getInstance().addDebugDisplayHandler(this);
+}
+
+void hkDebugDisplayProcess::registerProcess()
+{
+    m_tag = hkSingleton<hkProcessFactory>::getInstance().registerProcess(getName(), create);
+}
+
+hkDebugDisplayProcess::~hkDebugDisplayProcess()
+{
+    hkSingleton<hkDebugDisplay>::getInstance().removeDebugDisplayHandler(this);
+}
+
+hkResult hkDebugDisplayProcess::addGeometry(hkArray<hkDisplayGeometry *> const & geometries, hkTransform const & transform, unsigned long id, int, unsigned long shapeId)
+{
+    return m_displayHandler->addGeometry(geometries, transform, id, m_tag, shapeId);
+}
+
+hkResult hkDebugDisplayProcess::addGeometryInstance(unsigned long originalId, hkTransform const & transform, unsigned long id, int, unsigned long shapeId)
+{
+    return m_displayHandler->addGeometryInstance(originalId, transform, id, m_tag, shapeId);
+}
+
+hkResult hkDebugDisplayProcess::setGeometryColor(int color, unsigned long id, int)
+{
+    return m_displayHandler->setGeometryColor(color, id, m_tag);
+}
+
+hkResult hkDebugDisplayProcess::updateGeometry(hkTransform const & transform, unsigned long id, int)
+{
+    return m_displayHandler->updateGeometry(transform, id, m_tag);
+}
+
+hkResult hkDebugDisplayProcess::removeGeometry(unsigned long id, int, unsigned long shapeId)
+{
+    return m_displayHandler->removeGeometry(id, m_tag, shapeId);
+}
+
+hkResult hkDebugDisplayProcess::updateCamera(hkVector4 const & from, hkVector4 const & to, hkVector4 const & up, float nearPlane, float farPlane, float fov, char const * name)
+{
+    return m_displayHandler->updateCamera(from, to, up, nearPlane, farPlane, fov, name);
+}
+
+hkResult hkDebugDisplayProcess::updateBehavior(hkArray<int> & wordIndices, hkArray<int> & wordValues, hkArray<int> & quadIndices, hkArray<hkVector4> & quadValues, hkArray<char *> & names, hkArray<int> & activeNodes, hkArray<int> & activeTransitions, hkArray<hkQsTransform> & transforms)
+{
+    return m_displayHandler->updateBehavior(wordIndices, wordValues, quadIndices, quadValues, names, activeNodes, activeTransitions, transforms);
+}
+
+hkResult hkDebugDisplayProcess::displayPoint(hkVector4 const & position, int color, int id, int)
+{
+    return m_displayHandler->displayPoint(position, color, id, m_tag);
+}
+
+hkResult hkDebugDisplayProcess::displayLine(hkVector4 const & start, hkVector4 const & end, int color, int id, int)
+{
+    return m_displayHandler->displayLine(start, end, color, id, m_tag);
+}
+
+hkResult hkDebugDisplayProcess::displayTriangle(hkVector4 const & a, hkVector4 const & b, hkVector4 const & c, int color, int id, int)
+{
+    return m_displayHandler->displayTriangle(a, b, c, color, id, m_tag);
+}
+
+hkResult hkDebugDisplayProcess::displayText(char const * text, int color, int id, int)
+{
+    return m_displayHandler->displayText(text, color, id, m_tag);
+}
+
+hkResult hkDebugDisplayProcess::display3dText(char const * text, hkVector4 const & position, int color, int id, int)
+{
+    return m_displayHandler->display3dText(text, position, color, id, m_tag);
+}
+
+hkResult hkDebugDisplayProcess::displayAnnotation(char const * text, int id, int)
+{
+    return m_displayHandler->displayAnnotation(text, id, m_tag);
+}
+
+hkResult hkDebugDisplayProcess::displayGeometry(hkArrayBase<hkDisplayGeometry *> const & geometries, hkTransform const & transform, int color, int id, int)
+{
+    return m_displayHandler->displayGeometry(geometries, transform, color, id, m_tag);
+}
+
+hkResult hkDebugDisplayProcess::displayGeometry(hkArrayBase<hkDisplayGeometry *> const & geometries, int color, int id, int)
+{
+    return m_displayHandler->displayGeometry(geometries, color, id, m_tag);
+}
+
+hkResult hkDebugDisplayProcess::sendMemStatsDump(char const * data, int size)
+{
+    return m_displayHandler->sendMemStatsDump(data, size);
+}
+
+hkResult hkDebugDisplayProcess::holdImmediate()
+{
+    return m_displayHandler->holdImmediate();
+}
+
 
 /* ---------- private code */
 

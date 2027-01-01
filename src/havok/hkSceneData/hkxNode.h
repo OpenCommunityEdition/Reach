@@ -10,6 +10,7 @@
 
 #include "havok/hkSceneData/hkxAttributeHolder.h"
 #include "havok/hkbase/hkMatrix4.h"
+#include "havok/hkbase/hkResult.h"
 #include "havok/hkbase/hkRefPtr.h"
 #include "havok/hkbase/hkRefVariant.h"
 #include "havok/hkbase/hkStringPtr.h"
@@ -71,6 +72,9 @@ public:
     }
 
     virtual ~hkxNode();
+
+    hkxNode * findDescendantByName(char const * name) const;
+    hkResult getPathToNode(hkxNode const * node, hkArray<hkxNode const *> & path) const;
 
     hkStringPtr m_name;
     hkRefVariant m_object;

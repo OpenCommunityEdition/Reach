@@ -11,6 +11,7 @@
 class hkString
 {
 public:
+    static int strCmp(char const * left, char const * right);
     static void memCpy(void * destination, void const * source, int size);
     static void memMove(void * destination, void const * source, int size);
     static int strCasecmp(char const * a, char const * b);

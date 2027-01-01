@@ -1,6 +1,11 @@
 /* ---------- headers */
 
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
+
 #include "havok\hkSceneData\hkxScene.h"
+
+#include "havok/hkSceneData/hkxNode.h"
+#include "havok/hkbase/hkString.h"
 
 /* ---------- constants */
 
@@ -11,6 +16,58 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+hkxScene::hkxScene()
+    : m_sceneLength(0.0f)
+    , m_appliedTransform(hkMatrix3::getIdentity())
+{
+}
+
+hkxScene::~hkxScene()
+{
+}
+
+hkxNode * hkxScene::findNodeByName(char const * name) const
+{
+    if (!name || !m_rootNode)
+        return HK_NULL;
+    else if (m_rootNode->m_name && hkString::strCasecmp(m_rootNode->m_name, name) == 0)
+        return m_rootNode;
+    else
+        return m_rootNode->findDescendantByName(name);
+}
+
+hkResult hkxScene::getFullPathToNode(hkxNode const * node, hkArray<hkxNode const *> & path) const
+{
+    return m_rootNode->getPathToNode(node, path);
+}
+
+hkResult hkxScene::getWorldFromNodeTransform(hkxNode const * node, hkMatrix4 & transform, int keyFrame) const
+{
+    hkInplaceArray<hkxNode const *, 32> path;
+    hkResult result = getFullPathToNode(node, path);
+    if (result != HK_SUCCESS)
+        return HK_FAILURE;
+
+    transform.setIdentity();
+    for (int i = 0; i < path.getSize(); ++i)
+    {
+        int frame = keyFrame < path[i]->m_keyFrames.getSize() ? keyFrame : path[i]->m_keyFrames.getSize() - 1;
+        hkMatrix4 const & local = path[i]->m_keyFrames[frame];
+        transform.mul(local);
+    }
+    return HK_SUCCESS;
+}
+
+void hkMatrix4::setIdentity()
+{
+    setZero();
+    float one = 1.0f;
+    (*this)(0, 0) = one;
+    (*this)(1, 1) = one;
+    (*this)(2, 2) = one;
+    (*this)(3, 3) = one;
+}
 
 /* ---------- private code */
 

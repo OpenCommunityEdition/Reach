@@ -8,6 +8,12 @@
 
 /* ---------- definitions */
 
+#include "havok/hkSceneData/hkAlignSceneToNodeOptions.h"
+
+extern hkClass const hkReferencedObjectClass;
+extern hkClass const hkAlignSceneToNodeOptionsClass;
+extern hkTypeInfo const hkAlignSceneToNodeOptionsTypeInfo;
+
 /* ---------- prototypes */
 
 /* ---------- globals */

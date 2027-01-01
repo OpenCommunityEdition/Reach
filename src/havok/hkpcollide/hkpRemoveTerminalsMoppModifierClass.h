@@ -8,6 +8,14 @@
 
 /* ---------- definitions */
 
+#include "havok/hkpcollide/hkpRemoveTerminalsMoppModifier.h"
+#include "havok/hkbase/hkClass.h"
+
+extern hkClass const hkReferencedObjectClass;
+extern hkClass const hkpRemoveTerminalsMoppModifierClass;
+extern hkTypeInfo const hkpRemoveTerminalsMoppModifierTypeInfo;
+
+
 /* ---------- prototypes */
 
 /* ---------- globals */

@@ -1,0 +1,97 @@
+{
+  "cluster": "hkpPhysicsDataClass",
+  "description": "havok/hkputilities/hkpPhysicsDataClass.cpp (12 functions, 804 bytes of .text)",
+  "tus": [
+    "src/havok/hkputilities/hkpPhysicsDataClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkputilities/hkpPhysicsData.h",
+    "src/havok/hkputilities/hkpPhysicsDataClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkpPhysicsData@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpPhysicsData@@SAABVhkClass@@XZ",
+      "rva": "0x83f15c78",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkputilities/hkpPhysicsDataClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpPhysicsData@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpPhysicsData@@YAXPAXH@Z",
+      "rva": "0x83f15c88",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkputilities/hkpPhysicsDataClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpPhysicsData@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpPhysicsData@@YAXPAX@Z",
+      "rva": "0x83f15cf8",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkputilities/hkpPhysicsDataClass.cpp"
+    },
+    {
+      "name": "?getVtablehkpPhysicsData@@YAPBXXZ",
+      "symbol": "?getVtablehkpPhysicsData@@YAPBXXZ",
+      "rva": "0x83f15d38",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkputilities/hkpPhysicsDataClass.cpp"
+    },
+    {
+      "name": "??2hkpPhysicsData@@SAPAXIPAX@Z",
+      "symbol": "??2hkpPhysicsData@@SAPAXIPAX@Z",
+      "rva": "0x83f15d98",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpPhysicsDataClass.cpp"
+    },
+    {
+      "name": "??0hkpPhysicsData@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkpPhysicsData@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x83f15da8",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkputilities/hkpPhysicsDataClass.cpp"
+    },
+    {
+      "name": "merged_83F15E00",
+      "symbol": "merged_83F15E00",
+      "rva": "0x83f15e00",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpPhysicsDataClass.cpp"
+    },
+    {
+      "name": "??3hkpPhysicsData@@SAXPAX@Z",
+      "symbol": "??3hkpPhysicsData@@SAXPAX@Z",
+      "rva": "0x83f15e48",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkputilities/hkpPhysicsDataClass.cpp"
+    },
+    {
+      "name": "??0?$hkArray@PAVhkpPhysicsSystem@@UhkContainerHeapAllocator@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0?$hkArray@PAVhkpPhysicsSystem@@UhkContainerHeapAllocator@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x83f15ea0",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkputilities/hkpPhysicsDataClass.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@PAVhkpPhysicsSystem@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0?$hkArrayBase@PAVhkpPhysicsSystem@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x83f15ed8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpPhysicsDataClass.cpp"
+    },
+    {
+      "name": "??__EhkpPhysicsDataClass@@YAXXZ",
+      "symbol": "??__EhkpPhysicsDataClass@@YAXXZ",
+      "rva": "0x85014ff0",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkputilities/hkpPhysicsDataClass.cpp"
+    },
+    {
+      "name": "??__EhkpPhysicsDataTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpPhysicsDataTypeInfo@@YAXXZ",
+      "rva": "0x85015070",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpPhysicsDataClass.cpp"
+    }
+  ]
+}

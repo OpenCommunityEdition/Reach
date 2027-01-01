@@ -26,6 +26,11 @@ struct hkStackMemory
 {
     hkStackMemory();
     ~hkStackMemory();
+    void initMemory(void * p, int size);
+    void const * getStackNext();
+    void const * getStackStart();
+    void const * getStackEnd() { return m_end; }
+    int getFreeStackSize();
 
     hkPadSpu<void *> m_next;
     hkPadSpu<void *> m_start;
@@ -39,7 +44,17 @@ public:
     static void replaceInstance(hkMemoryRouter * router);
     static hkMemoryRouter * getInstancePtr();
     static hkMemoryRouter & getInstance();
+    hkStackMemory & stack();
+    void setTemp(hkMemoryAllocator * allocator);
+    void setHeap(hkMemoryAllocator * allocator);
+    void setDebug(hkMemoryAllocator * allocator);
+    void setGlobal(hkMemoryAllocator * allocator);
+    void setSolver(hkMemoryAllocator * allocator);
+    void * getUserData() const;
+    void setUserData(void * data);
     hkMemoryAllocator & heap();
+    hkMemoryAllocator & debug();
+    hkMemoryAllocator & solver() { return *m_solver; }
     static void * alignedAlloc(hkMemoryAllocator & allocator, int size, int alignment);
     static void alignedFree(hkMemoryAllocator & allocator, void * p);
     static void * easyAlloc(hkMemoryAllocator & allocator, int size);
@@ -68,6 +83,18 @@ private:
 /* ---------- globals */
 
 /* ---------- public code */
+
+template<typename T>
+T * hkAllocateChunk(int count, int memoryClass);
+
+template<typename T>
+void hkDeallocateChunk(T * data, int count, int memoryClass);
+
+template<typename T>
+T * hkMemSolverBufAlloc(int & size);
+
+template<typename T>
+void hkMemSolverBufFree(T * buffer, int size);
 
 #endif // __HKMEMORYROUTER_H__
 

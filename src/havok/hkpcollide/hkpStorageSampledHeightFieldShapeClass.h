@@ -19,6 +19,7 @@ class hkpStorageSampledHeightFieldShape : public hkpSampledHeightFieldShape
 public:
     static hkClass const & staticClass();
 
+    explicit hkpStorageSampledHeightFieldShape(hkpSampledHeightFieldShape const * original);
     explicit hkpStorageSampledHeightFieldShape(hkFinishLoadedObjectFlag flag)
         : hkpSampledHeightFieldShape(flag), m_storage(flag)
     {

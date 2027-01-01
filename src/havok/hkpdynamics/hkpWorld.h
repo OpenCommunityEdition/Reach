@@ -112,6 +112,8 @@ public:
     void castRay(struct hkpWorldRayCastInput const & input, class hkpRayHitCollector & collector) const;
     float getCurrentTime() const;
     hkpBroadPhase * getBroadPhase();
+    hkpBroadPhase const * getBroadPhase() const;
+    hkpRigidBody const * getFixedRigidBody() const;
     class hkpAction * addAction(class hkpAction * action);
     void removeAction(class hkpAction * action);
     void addContactListener(hkpContactListener * listener);
@@ -133,6 +135,7 @@ public:
     void removeEntityListener(class hkpEntityListener * listener);
     void addWorldPostSimulationListener(class hkpWorldPostSimulationListener * listener);
     void removeWorldPostSimulationListener(class hkpWorldPostSimulationListener * listener);
+    hkpRigidBody * getFixedRigidBody();
     hkpSimulationIsland const * getFixedIsland() const;
     void markForWrite();
     void unmarkForWrite();

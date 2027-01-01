@@ -1,10 +1,37 @@
 /* ---------- headers */
 
+#define HK_LIBRARY_BUILD
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
+
 #include "havok\hkpdynamics\hkpKdTreeWorldManager.h"
 
 /* ---------- constants */
 
 /* ---------- definitions */
+
+#include "havok/hkbase/hkArrayInline.h"
+#include "havok/hkbase/hkJobQueue.h"
+#include "havok/hkbase/hkJobThreadPool.h"
+#include "havok/hkbase/hkMonitorStream.h"
+#include "havok/hkbase/hkWin32Semaphore.h"
+#include "havok/hkinternal/hkKdTree.h"
+#include "havok/hkinternal/hkKdTreeBuildingUtils.h"
+#include "havok/hkinternal/hkKdTreeUtils.h"
+#include "havok/hkpcollide/hkpBroadPhase.h"
+#include "havok/hkpcollide/hkpCollidableMediator.h"
+#include "havok/hkpcollide/hkpCollisionFilter.h"
+#include "havok/hkpcollide/hkpCollisionQueryJobs.h"
+#include "havok/hkpcollide/hkpKdTreeCollidableRaycaster.h"
+#include "havok/hkpcollide/hkpKdTreeWorldLinearCaster.h"
+#include "havok/hkpcollide/hkpRayCastQueryJobs.h"
+#include "havok/hkpcollide/hkpRayHitCollector.h"
+#include "havok/hkpdynamics/hkpPhantom.h"
+#include "havok/hkpdynamics/hkpRigidBody.h"
+#include "havok/hkpdynamics/hkpSimulationIsland.h"
+#include "havok/hkpdynamics/hkpWorld.h"
+
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ ".\\World\\Util\\KdTree\\hkpKdTreeWorldManager.cpp"
 
 /* ---------- prototypes */
 
@@ -12,193 +39,299 @@
 
 /* ---------- public code */
 
+hkpKdTreeWorldManager::hkpKdTreeWorldManager(hkpWorld * world, ObjectRemovedBehavior objectRemovedBehavior)
+    : m_world(world)
+    , m_mustUpdateTree(true)
+    , m_objectRemovedBehavior(objectRemovedBehavior)
+{
+    m_type = MANAGER_KDTREE;
+    m_world->addEntityListener(this);
+    m_world->addPhantomListener(this);
+}
+
+hkpKdTreeWorldManager::~hkpKdTreeWorldManager()
+{
+    m_world->removeEntityListener(this);
+    m_world->removePhantomListener(this);
+    delete m_tree;
+}
+
+void hkpKdTreeWorldManager::removeObjectFromTree(hkpWorldObject const * object)
+{
+    hkUlong primitiveId = reinterpret_cast<hkUlong>(object->getCollidable());
+    m_tree->invalidatePrimitive(primitiveId);
+}
+
+void hkpKdTreeWorldManager::entityAddedCallback(hkpEntity *)
+{
+    m_mustUpdateTree = true;
+}
+
+void hkpKdTreeWorldManager::entityRemovedCallback(hkpEntity * entity)
+{
+    if (m_objectRemovedBehavior == BEHAVIOR_SET_OUT_OF_DATE)
+    {
+        m_mustUpdateTree = true;
+    }
+    else
+    {
+        removeObjectFromTree(entity);
+    }
+}
+
+void hkpKdTreeWorldManager::entitySetMotionTypeCallback(hkpEntity *)
+{
+}
+
+void hkpKdTreeWorldManager::phantomAddedCallback(hkpPhantom * phantom)
+{
+    if (phantom->getCollidable()->getShape())
+    {
+        m_mustUpdateTree = true;
+    }
+}
+
+void hkpKdTreeWorldManager::phantomRemovedCallback(hkpPhantom * phantom)
+{
+    if (phantom->getCollidable()->getShape())
+    {
+        if (m_objectRemovedBehavior == BEHAVIOR_SET_OUT_OF_DATE)
+        {
+            m_mustUpdateTree = true;
+        }
+        else
+        {
+            removeObjectFromTree(phantom);
+        }
+    }
+}
+
+void hkpKdTreeWorldManager::gatherCollidablesFromWorld(hkArray<hkpCollidable const *> & collidables)
+{
+    collidables.clear();
+    int totalNumCollidables = static_cast<hkpWorld const *>(m_world)->getBroadPhase()->getNumObjects();
+    collidables.reserve(totalNumCollidables);
+
+    {
+        hkArray<hkpSimulationIsland *> const & activeIslands = m_world->getActiveSimulationIslands();
+        for (int i = 0; i < activeIslands.getSize(); ++i)
+        {
+            for (int j = 0; j < activeIslands[i]->getEntities().getSize(); ++j)
+            {
+                hkpCollidable const * col = activeIslands[i]->getEntities()[j]->getCollidable();
+                collidables.pushBackUnchecked(col);
+            }
+        }
+    }
+
+    {
+        hkArray<hkpSimulationIsland *> const & inactiveIslands = m_world->getInactiveSimulationIslands();
+        for (int i = 0; i < inactiveIslands.getSize(); ++i)
+        {
+            for (int j = 0; j < inactiveIslands[i]->getEntities().getSize(); ++j)
+            {
+                hkpCollidable const * col = inactiveIslands[i]->getEntities()[j]->getCollidable();
+                collidables.pushBackUnchecked(col);
+            }
+        }
+    }
+
+    {
+        hkArray<hkpPhantom *> const & phantoms = m_world->getPhantoms();
+        for (int i = 0; i < phantoms.getSize(); ++i)
+        {
+            if (phantoms[i]->getCollidable()->getShape())
+            {
+                hkpCollidable const * col = phantoms[i]->getCollidable();
+                collidables.pushBackUnchecked(col);
+            }
+        }
+    }
+
+    {
+        hkpSimulationIsland const * fixedIsland = m_world->getFixedIsland();
+        hkpRigidBody const * fixedRigidBody = static_cast<hkpWorld const *>(m_world)->getFixedRigidBody();
+        for (int i = 0; i < fixedIsland->getEntities().getSize(); ++i)
+        {
+            hkpEntity const * entity = fixedIsland->getEntities()[i];
+            if (entity != fixedRigidBody)
+            {
+                hkpCollidable const * col = fixedIsland->getEntities()[i]->getCollidable();
+                collidables.pushBackUnchecked(col);
+            }
+        }
+    }
+}
+
+void hkpKdTreeWorldManager::updateFromWorld(hkJobQueue * jobQueue, hkJobThreadPool * jobThreadPool)
+{
+    HK_MONITOR_TIMER_LIST("LtkdTreeUpdate", "Stgather");
+
+    hkArray<hkpCollidable const *> collidables;
+    gatherCollidablesFromWorld(collidables);
+
+    HK_MONITOR_TIMER("Strebuild");
+
+    buildTree(m_tree, collidables, jobQueue, jobThreadPool);
+    m_mustUpdateTree = false;
+
+    HK_MONITOR_TIMER("lt");
+}
+
+void hkpKdTreeWorldManager::buildTree(hkKdTree * & tree, hkArray<hkpCollidable const *> & collidables, hkJobQueue * jobQueue, hkJobThreadPool * jobThreadPool)
+{
+    if (jobQueue && jobThreadPool)
+    {
+        buildTreeDistributed(tree, collidables, jobQueue, jobThreadPool);
+    }
+    else
+    {
+        buildTreeSingleThreaded(tree, collidables);
+    }
+}
+
+void hkpKdTreeWorldManager::buildTreeSingleThreaded(hkKdTree * & tree, hkArray<hkpCollidable const *> & collidables)
+{
+    m_world->markForRead();
+
+    hkpCollidableMediator med(collidables, m_world);
+    if (tree)
+    {
+        delete tree;
+    }
+
+    int numPrims = med.getNumPrimitives();
+    hkKdTreeBuildInput::WorkingSet workingSet;
+    hkKdTreeCinfo treeCinfo;
+    static_cast<hkpWorld const *>(m_world)->getBroadPhase()->getExtents(treeCinfo.m_aabb.m_min, treeCinfo.m_aabb.m_max);
+    treeCinfo.m_numPrimitives = numPrims;
+    treeCinfo.m_distributed = false;
+    tree = new hkKdTree(treeCinfo);
+
+    m_world->unmarkForRead();
+
+    HK_MONITOR_TIMER("TtbuildTreeSingleThreaded");
+
+    hkKdTreeBuildingUtils::allocateBuffers(workingSet, numPrims);
+    hkKdTreeBuildingUtils::projectPrimitives(&med, 0, numPrims, workingSet.m_left);
+    hkKdTreeBuildingUtils::buildTree(workingSet, tree);
+    hkKdTreeBuildingUtils::deallocateBuffers(workingSet, numPrims);
+
+    HK_MONITOR_TIMER("Et");
+}
+
+void hkpKdTreeWorldManager::buildTreeDistributed(hkKdTree * & tree, hkArray<hkpCollidable const *> & collidables, hkJobQueue * jobQueue, hkJobThreadPool * jobThreadPool)
+{
+#line 237
+    HK_ASSERT(0x33293c83, jobThreadPool);
+#line 238
+    HK_ASSERT(0x33293c84, jobQueue);
+
+    if (tree)
+    {
+        delete tree;
+    }
+
+    int numPrimitives = collidables.getSize();
+    hkKdTreeCinfo treeCinfo;
+    treeCinfo.m_numPrimitives = numPrimitives;
+    treeCinfo.m_distributed = true;
+
+    m_world->markForRead();
+    static_cast<hkpWorld const *>(m_world)->getBroadPhase()->getExtents(treeCinfo.m_aabb.m_min, treeCinfo.m_aabb.m_max);
+    tree = new hkKdTree(treeCinfo);
+    m_world->unmarkForRead();
+
+    hkKdTreeBuildInput::WorkingSet buffers;
+    hkKdTreeBuildingUtils::allocateBuffers(buffers, numPrimitives);
+
+    hkpCollisionQueryJobHeader * hdr = hkAllocateChunk<hkpCollisionQueryJobHeader>(1, 20);
+    hdr->m_openJobs = 4;
+
+    hkArray<int, hkContainerTempAllocator> numNodesPerJob(4);
+    hkArray<int, hkContainerTempAllocator> numPrimitivesPerJob(4);
+
+    hkSemaphore * jobSemaphore = new hkSemaphore(0, 1000);
+
+    hkpKdTreeBuildCoordinatorJob buildJob(hdr, m_world);
+    buildJob.m_semaphore = jobSemaphore;
+    buildJob.m_collidables = collidables.begin();
+    buildJob.m_tree = buffers.m_left;
+    buildJob.m_nodes = buffers.m_right;
+    buildJob.m_primIndices = numNodesPerJob.begin();
+    buildJob.m_buildContext = numPrimitivesPerJob.begin();
+    buildJob.m_numPrimitives = tree->getNumPrimitives();
+    buildJob.m_primitives = tree->getRoot();
+    buildJob.m_treeData = reinterpret_cast<void *>(static_cast<hkUlong>(tree->getTotalNumNodes()));
+    buildJob.m_nodeIndices = tree->getProjectedEntries();
+    buildJob.m_extraData = reinterpret_cast<void *>(static_cast<hkUlong>(tree->getNumReservedEmptyNodes()));
+
+    HK_MONITOR_TIMER_LIST("LtbuildTreeDistributed", "Stqueue");
+
+    jobQueue->addJob(reinterpret_cast<hkJobQueue::JobQueueEntry &>(buildJob), hkJobQueue::PRIORITY_HIGH);
+
+    HK_MONITOR_TIMER("Ststart");
+
+    jobThreadPool->processAllJobs(jobQueue, HK_JOB_TYPE_RAYCAST_QUERY);
+    jobQueue->processAllJobs();
+
+    HK_MONITOR_TIMER("StwaitForCompletion");
+
+    jobThreadPool->waitForCompletion();
+
+    HK_MONITOR_TIMER("StwaitSemaphore");
+
+    jobSemaphore->acquire();
+
+    HK_MONITOR_TIMER("StfinishPpu");
+
+    hkKdTreeBuildingUtils::completeDistributedBuild(tree, numPrimitives, static_cast<int *>(buildJob.m_primIndices), static_cast<int *>(buildJob.m_buildContext));
+
+    HK_MONITOR_TIMER("lt");
+
+    hkKdTreeBuildingUtils::deallocateBuffers(buffers, numPrimitives);
+    hkDeallocateChunk(hdr, 1, 20);
+    delete jobSemaphore;
+}
+
+void hkpKdTreeWorldManager::castRay(hkpWorldRayCastInput const & input, hkpCollisionFilter const * filter, hkpWorldRayCastOutput & output) const
+{
+    hkpKdTreeCollidableRaycaster raycaster;
+    raycaster.m_result = &output;
+    raycaster.m_input = &input;
+    raycaster.m_collidableFilter = filter;
+    raycaster.m_shapeCollectionFilter = filter;
+    hkKdTreeUtils::castRayIterative(m_tree, input.m_from, input.m_to, &raycaster);
+}
+
+void hkpKdTreeWorldManager::castRay(hkpWorldRayCastInput const & input, hkpCollisionFilter const * filter, hkpRayHitCollector & collector) const
+{
+    hkpKdTreeCollidableRaycaster raycaster;
+    raycaster.m_input = &input;
+    raycaster.m_collector = &collector;
+    raycaster.m_collidableFilter = filter;
+    raycaster.m_shapeCollectionFilter = filter;
+    hkpWorldRayCastOutput output;
+    raycaster.m_result = &output;
+    hkKdTreeUtils::castRayIterative(m_tree, input.m_from, input.m_to, &raycaster);
+}
+
+void hkpKdTreeWorldManager::linearCast(hkpCollidable const * collA, hkpLinearCastInput const & input,
+    hkpCollidableCollidableFilter const * filter, hkpCollisionInput const & collInput,
+    hkpCollisionAgentConfig * config, hkpCdPointCollector & castCollector, hkpCdPointCollector * startCollector)
+{
+    hkpKdTreeWorldLinearCaster caster;
+    caster.linearCast(m_tree, collA, input, filter, collInput, config, castCollector, startCollector);
+}
+
+bool hkpKdTreeWorldManager::isUpToDate() const
+{
+    return !m_mustUpdateTree;
+}
+
+void hkpKdTreeWorldManager::setUpToDate(bool upToDate)
+{
+    m_mustUpdateTree = !upToDate;
+}
+
 /* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// const hkpKdTreeWorldManager::`vftable'{for `hkpPhantomListener'}; // "??_7hkpKdTreeWorldManager@@6BhkpPhantomListener@@@"
-// const hkpKdTreeWorldManager::`vftable'{for `hkpEntityListener'}; // "??_7hkpKdTreeWorldManager@@6BhkpEntityListener@@@"
-// const hkpKdTreeWorldManager::`vftable'{for `hkpTreeWorldManager'}; // "??_7hkpKdTreeWorldManager@@6BhkpTreeWorldManager@@@"
-// const hkpKdTreeWorldManager::`RTTI Complete Object Locator'{for `hkpTreeWorldManager'}; // "??_R4hkpKdTreeWorldManager@@6BhkpTreeWorldManager@@@"
-// hkpKdTreeWorldManager::`RTTI Class Hierarchy Descriptor'; // "??_R3hkpKdTreeWorldManager@@8"
-// hkpKdTreeWorldManager::`RTTI Base Class Array'; // "??_R2hkpKdTreeWorldManager@@8"
-// hkpKdTreeWorldManager::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkpKdTreeWorldManager@@8"
-// const hkpKdTreeWorldManager::`RTTI Complete Object Locator'{for `hkpEntityListener'}; // "??_R4hkpKdTreeWorldManager@@6BhkpEntityListener@@@"
-// const hkpKdTreeWorldManager::`RTTI Complete Object Locator'{for `hkpPhantomListener'}; // "??_R4hkpKdTreeWorldManager@@6BhkpPhantomListener@@@"
-// class hkpKdTreeWorldManager::`RTTI Type Descriptor'; // "??_R0?AVhkpKdTreeWorldManager@@@8"
-
-// public: hkpKdTreeWorldManager::hkpKdTreeWorldManager(class hkpWorld *, enum hkpKdTreeWorldManager::ObjectRemovedBehavior);
-// public: virtual hkpKdTreeWorldManager::~hkpKdTreeWorldManager(void);
-// protected: void hkpKdTreeWorldManager::removeObjectFromTree(class hkpWorldObject const *);
-// public: virtual void hkpKdTreeWorldManager::entityAddedCallback(class hkpEntity *);
-// public: virtual void hkpKdTreeWorldManager::entityRemovedCallback(class hkpEntity *);
-// public: virtual void hkpKdTreeWorldManager::entitySetMotionTypeCallback(class hkpEntity *);
-// public: virtual void hkpKdTreeWorldManager::phantomAddedCallback(class hkpPhantom *);
-// public: virtual void hkpKdTreeWorldManager::phantomRemovedCallback(class hkpPhantom *);
-// protected: void hkpKdTreeWorldManager::gatherCollidablesFromWorld(class hkArray<class hkpCollidable const *, struct hkContainerHeapAllocator> &);
-// public: virtual void hkpKdTreeWorldManager::updateFromWorld(class hkJobQueue *, class hkJobThreadPool *);
-// public: void hkpKdTreeWorldManager::buildTree(class hkKdTree *&, class hkArray<class hkpCollidable const *, struct hkContainerHeapAllocator> &, class hkJobQueue *, class hkJobThreadPool *);
-// protected: void hkpKdTreeWorldManager::buildTreeSingleThreaded(class hkKdTree *&, class hkArray<class hkpCollidable const *, struct hkContainerHeapAllocator> &);
-// protected: void hkpKdTreeWorldManager::buildTreeDistributed(class hkKdTree *&, class hkArray<class hkpCollidable const *, struct hkContainerHeapAllocator> &, class hkJobQueue *, class hkJobThreadPool *);
-// public: virtual void hkpKdTreeWorldManager::castRay(struct hkpWorldRayCastInput const &, class hkpCollisionFilter const *, struct hkpWorldRayCastOutput &) const;
-// public: virtual void hkpKdTreeWorldManager::castRay(struct hkpWorldRayCastInput const &, class hkpCollisionFilter const *, class hkpRayHitCollector &) const;
-// public: virtual void hkpKdTreeWorldManager::linearCast(class hkpCollidable const *, struct hkpLinearCastInput const &, class hkpCollidableCollidableFilter const *, struct hkpCollisionInput const &, struct hkpCollisionAgentConfig *, class hkpCdPointCollector &, class hkpCdPointCollector *);
-// public: virtual bool hkpKdTreeWorldManager::isUpToDate(void) const;
-// public: virtual void hkpKdTreeWorldManager::setUpToDate(bool);
-// merged_84696E78;
-// public: static void hkpKdTreeWorldManager::operator delete(void *);
-// public: hkEnum<enum hkpKdTreeWorldManager::ObjectRemovedBehavior, unsigned char>::hkEnum<enum hkpKdTreeWorldManager::ObjectRemovedBehavior, unsigned char>(enum hkpKdTreeWorldManager::ObjectRemovedBehavior);
-// public: class hkBool hkEnum<enum hkpKdTreeWorldManager::ObjectRemovedBehavior, unsigned char>::operator==(enum hkpKdTreeWorldManager::ObjectRemovedBehavior) const;
-// public: void hkArray<class hkpCollidable const *, struct hkContainerHeapAllocator>::reserve(int);
-// public: void hkArrayBase<class hkpCollidable const *>::_reserve(class hkMemoryAllocator &, int);
-// public: hkArray<int, struct hkContainerTempAllocator>::hkArray<int, struct hkContainerTempAllocator>(int);
-// public: hkArray<int, struct hkContainerTempAllocator>::~hkArray<int, struct hkContainerTempAllocator>(void);
-// public: void hkArray<int, struct hkContainerTempAllocator>::clearAndDeallocate(void);
-// [thunk]: public: virtual void * hkpKdTreeWorldManager::`vector deleting destructor'(unsigned int);
-// [thunk]: public: virtual void * hkpKdTreeWorldManager::`vector deleting destructor'(unsigned int);
-
-//public: hkpKdTreeWorldManager::hkpKdTreeWorldManager(class hkpWorld *, enum hkpKdTreeWorldManager::ObjectRemovedBehavior)
-//{
-//    mangled_ppc("??0hkpKdTreeWorldManager@@QAA@PAVhkpWorld@@W4ObjectRemovedBehavior@0@@Z");
-//};
-
-//public: virtual hkpKdTreeWorldManager::~hkpKdTreeWorldManager(void)
-//{
-//    mangled_ppc("??1hkpKdTreeWorldManager@@UAA@XZ");
-//};
-
-//protected: void hkpKdTreeWorldManager::removeObjectFromTree(class hkpWorldObject const *)
-//{
-//    mangled_ppc("?removeObjectFromTree@hkpKdTreeWorldManager@@IAAXPBVhkpWorldObject@@@Z");
-//};
-
-//public: virtual void hkpKdTreeWorldManager::entityAddedCallback(class hkpEntity *)
-//{
-//    mangled_ppc("?entityAddedCallback@hkpKdTreeWorldManager@@UAAXPAVhkpEntity@@@Z");
-//};
-
-//public: virtual void hkpKdTreeWorldManager::entityRemovedCallback(class hkpEntity *)
-//{
-//    mangled_ppc("?entityRemovedCallback@hkpKdTreeWorldManager@@UAAXPAVhkpEntity@@@Z");
-//};
-
-//public: virtual void hkpKdTreeWorldManager::entitySetMotionTypeCallback(class hkpEntity *)
-//{
-//    mangled_ppc("?entitySetMotionTypeCallback@hkpKdTreeWorldManager@@UAAXPAVhkpEntity@@@Z");
-//};
-
-//public: virtual void hkpKdTreeWorldManager::phantomAddedCallback(class hkpPhantom *)
-//{
-//    mangled_ppc("?phantomAddedCallback@hkpKdTreeWorldManager@@UAAXPAVhkpPhantom@@@Z");
-//};
-
-//public: virtual void hkpKdTreeWorldManager::phantomRemovedCallback(class hkpPhantom *)
-//{
-//    mangled_ppc("?phantomRemovedCallback@hkpKdTreeWorldManager@@UAAXPAVhkpPhantom@@@Z");
-//};
-
-//protected: void hkpKdTreeWorldManager::gatherCollidablesFromWorld(class hkArray<class hkpCollidable const *, struct hkContainerHeapAllocator> &)
-//{
-//    mangled_ppc("?gatherCollidablesFromWorld@hkpKdTreeWorldManager@@IAAXAAV?$hkArray@PBVhkpCollidable@@UhkContainerHeapAllocator@@@@@Z");
-//};
-
-//public: virtual void hkpKdTreeWorldManager::updateFromWorld(class hkJobQueue *, class hkJobThreadPool *)
-//{
-//    mangled_ppc("?updateFromWorld@hkpKdTreeWorldManager@@UAAXPAVhkJobQueue@@PAVhkJobThreadPool@@@Z");
-//};
-
-//public: void hkpKdTreeWorldManager::buildTree(class hkKdTree *&, class hkArray<class hkpCollidable const *, struct hkContainerHeapAllocator> &, class hkJobQueue *, class hkJobThreadPool *)
-//{
-//    mangled_ppc("?buildTree@hkpKdTreeWorldManager@@QAAXAAPAVhkKdTree@@AAV?$hkArray@PBVhkpCollidable@@UhkContainerHeapAllocator@@@@PAVhkJobQueue@@PAVhkJobThreadPool@@@Z");
-//};
-
-//protected: void hkpKdTreeWorldManager::buildTreeSingleThreaded(class hkKdTree *&, class hkArray<class hkpCollidable const *, struct hkContainerHeapAllocator> &)
-//{
-//    mangled_ppc("?buildTreeSingleThreaded@hkpKdTreeWorldManager@@IAAXAAPAVhkKdTree@@AAV?$hkArray@PBVhkpCollidable@@UhkContainerHeapAllocator@@@@@Z");
-//};
-
-//protected: void hkpKdTreeWorldManager::buildTreeDistributed(class hkKdTree *&, class hkArray<class hkpCollidable const *, struct hkContainerHeapAllocator> &, class hkJobQueue *, class hkJobThreadPool *)
-//{
-//    mangled_ppc("?buildTreeDistributed@hkpKdTreeWorldManager@@IAAXAAPAVhkKdTree@@AAV?$hkArray@PBVhkpCollidable@@UhkContainerHeapAllocator@@@@PAVhkJobQueue@@PAVhkJobThreadPool@@@Z");
-//};
-
-//public: virtual void hkpKdTreeWorldManager::castRay(struct hkpWorldRayCastInput const &, class hkpCollisionFilter const *, struct hkpWorldRayCastOutput &) const
-//{
-//    mangled_ppc("?castRay@hkpKdTreeWorldManager@@UBAXABUhkpWorldRayCastInput@@PBVhkpCollisionFilter@@AAUhkpWorldRayCastOutput@@@Z");
-//};
-
-//public: virtual void hkpKdTreeWorldManager::castRay(struct hkpWorldRayCastInput const &, class hkpCollisionFilter const *, class hkpRayHitCollector &) const
-//{
-//    mangled_ppc("?castRay@hkpKdTreeWorldManager@@UBAXABUhkpWorldRayCastInput@@PBVhkpCollisionFilter@@AAVhkpRayHitCollector@@@Z");
-//};
-
-//public: virtual void hkpKdTreeWorldManager::linearCast(class hkpCollidable const *, struct hkpLinearCastInput const &, class hkpCollidableCollidableFilter const *, struct hkpCollisionInput const &, struct hkpCollisionAgentConfig *, class hkpCdPointCollector &, class hkpCdPointCollector *)
-//{
-//    mangled_ppc("?linearCast@hkpKdTreeWorldManager@@UAAXPBVhkpCollidable@@ABUhkpLinearCastInput@@PBVhkpCollidableCollidableFilter@@ABUhkpCollisionInput@@PAUhkpCollisionAgentConfig@@AAVhkpCdPointCollector@@PAV7@@Z");
-//};
-
-//public: virtual bool hkpKdTreeWorldManager::isUpToDate(void) const
-//{
-//    mangled_ppc("?isUpToDate@hkpKdTreeWorldManager@@UBA_NXZ");
-//};
-
-//public: virtual void hkpKdTreeWorldManager::setUpToDate(bool)
-//{
-//    mangled_ppc("?setUpToDate@hkpKdTreeWorldManager@@UAAX_N@Z");
-//};
-
-//merged_84696E78
-//{
-//    mangled_ppc("merged_84696E78");
-//};
-
-//public: static void hkpKdTreeWorldManager::operator delete(void *)
-//{
-//    mangled_ppc("??3hkpKdTreeWorldManager@@SAXPAX@Z");
-//};
-
-//public: hkEnum<enum hkpKdTreeWorldManager::ObjectRemovedBehavior, unsigned char>::hkEnum<enum hkpKdTreeWorldManager::ObjectRemovedBehavior, unsigned char>(enum hkpKdTreeWorldManager::ObjectRemovedBehavior)
-//{
-//    mangled_ppc("??0?$hkEnum@W4ObjectRemovedBehavior@hkpKdTreeWorldManager@@E@@QAA@W4ObjectRemovedBehavior@hkpKdTreeWorldManager@@@Z");
-//};
-
-//public: class hkBool hkEnum<enum hkpKdTreeWorldManager::ObjectRemovedBehavior, unsigned char>::operator==(enum hkpKdTreeWorldManager::ObjectRemovedBehavior) const
-//{
-//    mangled_ppc("??8?$hkEnum@W4ObjectRemovedBehavior@hkpKdTreeWorldManager@@E@@QBA?AVhkBool@@W4ObjectRemovedBehavior@hkpKdTreeWorldManager@@@Z");
-//};
-
-//public: void hkArray<class hkpCollidable const *, struct hkContainerHeapAllocator>::reserve(int)
-//{
-//    mangled_ppc("?reserve@?$hkArray@PBVhkpCollidable@@UhkContainerHeapAllocator@@@@QAAXH@Z");
-//};
-
-//public: void hkArrayBase<class hkpCollidable const *>::_reserve(class hkMemoryAllocator &, int)
-//{
-//    mangled_ppc("?_reserve@?$hkArrayBase@PBVhkpCollidable@@@@QAAXAAVhkMemoryAllocator@@H@Z");
-//};
-
-//public: hkArray<int, struct hkContainerTempAllocator>::hkArray<int, struct hkContainerTempAllocator>(int)
-//{
-//    mangled_ppc("??0?$hkArray@HUhkContainerTempAllocator@@@@QAA@H@Z");
-//};
-
-//public: hkArray<int, struct hkContainerTempAllocator>::~hkArray<int, struct hkContainerTempAllocator>(void)
-//{
-//    mangled_ppc("??1?$hkArray@HUhkContainerTempAllocator@@@@QAA@XZ");
-//};
-
-//public: void hkArray<int, struct hkContainerTempAllocator>::clearAndDeallocate(void)
-//{
-//    mangled_ppc("?clearAndDeallocate@?$hkArray@HUhkContainerTempAllocator@@@@QAAXXZ");
-//};
-
-//[thunk]: public: virtual void * hkpKdTreeWorldManager::`vector deleting destructor'(unsigned int)
-//{
-//    mangled_ppc("??_EhkpKdTreeWorldManager@@WBE@AAPAXI@Z");
-//};
-
-//[thunk]: public: virtual void * hkpKdTreeWorldManager::`vector deleting destructor'(unsigned int)
-//{
-//    mangled_ppc("??_EhkpKdTreeWorldManager@@WBI@AAPAXI@Z");
-//};
-

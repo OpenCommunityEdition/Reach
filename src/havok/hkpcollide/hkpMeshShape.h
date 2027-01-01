@@ -9,6 +9,7 @@
 #include "havok/hkbase/hkArrayUtil.h"
 #include "havok/hkbase/hkVector4.h"
 #include "havok/hkpcollide/hkpShapeCollection.h"
+#include "havok/hkbase/hkMemoryRouter.h"
 
 /* ---------- constants */
 
@@ -53,6 +54,13 @@ public:
 
     static hkClass const & staticClass();
     static hkInternalClassMember const Members[];
+    static void * operator new(unsigned int nbytes)
+    {
+        HK_ASSERT_OBJECT_SIZE_OK_FUNC(nbytes);
+        hkReferencedObject * b = static_cast<hkReferencedObject *>(hkMemoryRouter::getInstance().heap().blockAlloc(static_cast<int>(nbytes)));
+        b->m_memSizeAndFlags = static_cast<unsigned short>(nbytes);
+        return b;
+    }
     static void * operator new(unsigned int size, void * storage) { return storage; }
 
     static void operator delete(void * p);

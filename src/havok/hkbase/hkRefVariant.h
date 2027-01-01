@@ -56,5 +56,14 @@ private:
 
 /* ---------- public code */
 
+inline hkRefVariant::hkRefVariant()
+{
+}
+
+inline hkRefVariant::~hkRefVariant()
+{
+}
+
+
 #endif // __HKREFVARIANT_H__
 

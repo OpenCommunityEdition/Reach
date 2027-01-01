@@ -42,6 +42,11 @@ public:
         return m_numHits;
     }
 
+    hkBool hasHit() const
+    {
+        return m_numHits > 0;
+    }
+
     static void registerDefaultAddCdPointFunction();
     static void addCdPointImplementation(hkpCdPoint const & point, hkpFixedBufferCdPointCollector * collector);
 

@@ -8,6 +8,18 @@
 
 /* ---------- definitions */
 
+#include "havok/hkbase/hkBaseTypes.h"
+
+class hkKdTree;
+class hkKdTreeCastCollector;
+class hkVector4;
+
+class hkKdTreeUtils
+{
+public:
+    static hkBool castRayIterative(hkKdTree const * tree, hkVector4 const & start, hkVector4 const & end, hkKdTreeCastCollector * collector);
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

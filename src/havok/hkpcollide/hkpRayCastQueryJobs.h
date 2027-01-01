@@ -17,6 +17,7 @@ class hkKdTree;
 class hkSemaphore;
 class hkVector4;
 class hkpBroadPhase;
+class hkpWorld;
 class hkpCollidable;
 struct hkpCollisionQueryJobHeader;
 struct hkpProcessCollisionInput;
@@ -170,6 +171,13 @@ struct hkpKdTreeBuildSetupJob : public hkpKdTreeBuildDistributedJob
     int m_numNodes;
     int m_numCollidables;
     int m_buildDistributed;
+};
+
+struct hkpKdTreeBuildCoordinatorJob : public hkpKdTreeBuildDistributedJob
+{
+    hkpKdTreeBuildCoordinatorJob(hkpCollisionQueryJobHeader * jobHeader, hkpWorld const * world);
+
+    hkpCollidable const * * m_collidables;
 };
 
 struct hkpAutoRayBundleJob : public hkpRayCastQueryJob

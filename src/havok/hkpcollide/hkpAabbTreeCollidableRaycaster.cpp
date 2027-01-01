@@ -12,105 +12,86 @@
 
 /* ---------- public code */
 
+#include "havok/hkbase/hkError.h"
+#include "havok/hkbase/hkTransform.h"
+#include "havok/hkpcollide/hkpCollidable.h"
+#include "havok/hkpcollide/hkpCollisionFilter.h"
+#include "havok/hkpcollide/hkpRayHitCollector.h"
+#include "havok/hkpcollide/hkpShape.h"
+
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ ".\\Query\\Collector\\AabbTreeCollector\\hkpAabbTreeCollidableRaycaster.cpp"
+
+hkpAabbTreeCollidableRaycaster::hkpAabbTreeCollidableRaycaster()
+    : m_input(HK_NULL)
+    , m_filter(HK_NULL)
+    , m_rayShapeCollectionFilter(HK_NULL)
+    , m_output(HK_NULL)
+    , m_collector(HK_NULL)
+    , m_earlyOutHitFraction(1.0f)
+{
+}
+
+float hkpAabbTreeCollidableRaycaster::addLeaf(hkAabbTree<hkAabbTreeData::hkAabbTreeAabb, unsigned short>::Node const * leaf)
+{
+#line 32
+    HK_ASSERT2(0x221bea50, m_output, "Output must be provided");
+    hkpCollidable const * collidable = leaf->getLeafData<hkpCollidable const *>();
+    testCollidable(collidable);
+    return m_earlyOutHitFraction;
+}
+
+float hkpAabbTreeCollidableRaycaster::addLeaf(hkAabbTree<hkAabbTreeData::hkAabbTreeAabb16, unsigned short>::Node const * leaf)
+{
+#line 40
+    HK_ASSERT2(0x221bea50, m_output, "Output must be provided");
+    hkpCollidable const * collidable = leaf->getLeafData<hkpCollidable const *>();
+    testCollidable(collidable);
+    return m_earlyOutHitFraction;
+}
+
+float hkpAabbTreeCollidableRaycaster::addLeaf(hkAabbTree<hkAabbTreeData::hkAabbTreeAabb, unsigned int>::Node const * leaf)
+{
+#line 48
+    HK_ASSERT2(0x221bea50, m_output, "Output must be provided");
+    hkpCollidable const * collidable = leaf->getLeafData<hkpCollidable const *>();
+    testCollidable(collidable);
+    return m_earlyOutHitFraction;
+}
+
+float hkpAabbTreeCollidableRaycaster::addLeaf(hkAabbTree<hkAabbTreeData::hkAabbTreeAabb16, unsigned int>::Node const * leaf)
+{
+#line 56
+    HK_ASSERT2(0x221bea50, m_output, "Output must be provided");
+    hkpCollidable const * collidable = leaf->getLeafData<hkpCollidable const *>();
+    testCollidable(collidable);
+    return m_earlyOutHitFraction;
+}
+
 /* ---------- private code */
 
-/* ---------- reverse engineering */
+void hkpAabbTreeCollidableRaycaster::testCollidable(hkpCollidable const * collidable)
+{
+    hkpShape const * shape = collidable->getShape();
+    if (shape && (!m_filter || m_filter->isCollisionEnabled(*m_input, *collidable)))
+    {
+        hkTransform const & transform = collidable->getTransform();
+        hkpShapeRayCastInput shapeInput;
+        shapeInput.m_from._setTransformedInversePos(transform, m_input->m_from);
+        shapeInput.m_to._setTransformedInversePos(transform, m_input->m_to);
+        shapeInput.m_filterInfo = m_input->m_filterInfo;
+        shapeInput.m_rayShapeCollectionFilter = m_rayShapeCollectionFilter;
 
-// const hkpAabbTreeCollidableRaycaster::`vftable'{for `hkAabbTreeQueryUtils<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int>::Collector'}; // "??_7hkpAabbTreeCollidableRaycaster@@6BCollector@?$hkAabbTreeQueryUtils@UhkAabbTreeAabb16@hkAabbTreeData@@I@@@"
-// const hkpAabbTreeCollidableRaycaster::`vftable'{for `hkAabbTreeQueryUtils<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int>::Collector'}; // "??_7hkpAabbTreeCollidableRaycaster@@6BCollector@?$hkAabbTreeQueryUtils@UhkAabbTreeAabb@hkAabbTreeData@@I@@@"
-// const hkpAabbTreeCollidableRaycaster::`vftable'{for `hkAabbTreeQueryUtils<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short>::Collector'}; // "??_7hkpAabbTreeCollidableRaycaster@@6BCollector@?$hkAabbTreeQueryUtils@UhkAabbTreeAabb16@hkAabbTreeData@@G@@@"
-// const hkpAabbTreeCollidableRaycaster::`vftable'{for `hkAabbTreeQueryUtils<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short>::Collector'}; // "??_7hkpAabbTreeCollidableRaycaster@@6BCollector@?$hkAabbTreeQueryUtils@UhkAabbTreeAabb@hkAabbTreeData@@G@@@"
-// const hkpAabbTreeCollidableRaycaster::`RTTI Complete Object Locator'{for `hkAabbTreeQueryUtils<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short>::Collector'}; // "??_R4hkpAabbTreeCollidableRaycaster@@6BCollector@?$hkAabbTreeQueryUtils@UhkAabbTreeAabb@hkAabbTreeData@@G@@@"
-// hkpAabbTreeCollidableRaycaster::`RTTI Class Hierarchy Descriptor'; // "??_R3hkpAabbTreeCollidableRaycaster@@8"
-// hkpAabbTreeCollidableRaycaster::`RTTI Base Class Array'; // "??_R2hkpAabbTreeCollidableRaycaster@@8"
-// hkpAabbTreeCollidableRaycaster::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkpAabbTreeCollidableRaycaster@@8"
-// const hkpAabbTreeCollidableRaycaster::`RTTI Complete Object Locator'{for `hkAabbTreeQueryUtils<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short>::Collector'}; // "??_R4hkpAabbTreeCollidableRaycaster@@6BCollector@?$hkAabbTreeQueryUtils@UhkAabbTreeAabb16@hkAabbTreeData@@G@@@"
-// const hkpAabbTreeCollidableRaycaster::`RTTI Complete Object Locator'{for `hkAabbTreeQueryUtils<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int>::Collector'}; // "??_R4hkpAabbTreeCollidableRaycaster@@6BCollector@?$hkAabbTreeQueryUtils@UhkAabbTreeAabb@hkAabbTreeData@@I@@@"
-// const hkpAabbTreeCollidableRaycaster::`RTTI Complete Object Locator'{for `hkAabbTreeQueryUtils<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int>::Collector'}; // "??_R4hkpAabbTreeCollidableRaycaster@@6BCollector@?$hkAabbTreeQueryUtils@UhkAabbTreeAabb16@hkAabbTreeData@@I@@@"
-// class hkpAabbTreeCollidableRaycaster::`RTTI Type Descriptor'; // "??_R0?AVhkpAabbTreeCollidableRaycaster@@@8"
-
-// public: hkpAabbTreeCollidableRaycaster::hkpAabbTreeCollidableRaycaster(void);
-// public: virtual float hkpAabbTreeCollidableRaycaster::addLeaf(struct hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short>::Node const *);
-// public: virtual float hkpAabbTreeCollidableRaycaster::addLeaf(struct hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short>::Node const *);
-// public: virtual float hkpAabbTreeCollidableRaycaster::addLeaf(struct hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int>::Node const *);
-// public: virtual float hkpAabbTreeCollidableRaycaster::addLeaf(struct hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int>::Node const *);
-// private: void hkpAabbTreeCollidableRaycaster::testCollidable(class hkpCollidable const *);
-// merged_84C9E9B0;
-// public: static void hkpAabbTreeCollidableRaycaster::operator delete(void *);
-// public: class hkpCollidable const * hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short>::Node::getLeafData<class hkpCollidable const *>(void) const;
-// public: class hkpCollidable const * hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int>::Node::getLeafData<class hkpCollidable const *>(void) const;
-// public: class hkpCollidable const * hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int>::Node::getLeafData<class hkpCollidable const *>(void) const;
-// [thunk]: public: virtual void * hkpAabbTreeCollidableRaycaster::`vector deleting destructor'(unsigned int);
-// [thunk]: public: virtual void * hkpAabbTreeCollidableRaycaster::`vector deleting destructor'(unsigned int);
-// [thunk]: public: virtual void * hkpAabbTreeCollidableRaycaster::`vector deleting destructor'(unsigned int);
-
-//public: hkpAabbTreeCollidableRaycaster::hkpAabbTreeCollidableRaycaster(void)
-//{
-//    mangled_ppc("??0hkpAabbTreeCollidableRaycaster@@QAA@XZ");
-//};
-
-//public: virtual float hkpAabbTreeCollidableRaycaster::addLeaf(struct hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short>::Node const *)
-//{
-//    mangled_ppc("?addLeaf@hkpAabbTreeCollidableRaycaster@@UAAMPBUNode@?$hkAabbTree@UhkAabbTreeAabb@hkAabbTreeData@@G@@@Z");
-//};
-
-//public: virtual float hkpAabbTreeCollidableRaycaster::addLeaf(struct hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short>::Node const *)
-//{
-//    mangled_ppc("?addLeaf@hkpAabbTreeCollidableRaycaster@@UAAMPBUNode@?$hkAabbTree@UhkAabbTreeAabb16@hkAabbTreeData@@G@@@Z");
-//};
-
-//public: virtual float hkpAabbTreeCollidableRaycaster::addLeaf(struct hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int>::Node const *)
-//{
-//    mangled_ppc("?addLeaf@hkpAabbTreeCollidableRaycaster@@UAAMPBUNode@?$hkAabbTree@UhkAabbTreeAabb@hkAabbTreeData@@I@@@Z");
-//};
-
-//public: virtual float hkpAabbTreeCollidableRaycaster::addLeaf(struct hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int>::Node const *)
-//{
-//    mangled_ppc("?addLeaf@hkpAabbTreeCollidableRaycaster@@UAAMPBUNode@?$hkAabbTree@UhkAabbTreeAabb16@hkAabbTreeData@@I@@@Z");
-//};
-
-//private: void hkpAabbTreeCollidableRaycaster::testCollidable(class hkpCollidable const *)
-//{
-//    mangled_ppc("?testCollidable@hkpAabbTreeCollidableRaycaster@@AAAXPBVhkpCollidable@@@Z");
-//};
-
-//merged_84C9E9B0
-//{
-//    mangled_ppc("merged_84C9E9B0");
-//};
-
-//public: static void hkpAabbTreeCollidableRaycaster::operator delete(void *)
-//{
-//    mangled_ppc("??3hkpAabbTreeCollidableRaycaster@@SAXPAX@Z");
-//};
-
-//public: class hkpCollidable const * hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short>::Node::getLeafData<class hkpCollidable const *>(void) const
-//{
-//    mangled_ppc("??$getLeafData@PBVhkpCollidable@@@Node@?$hkAabbTree@UhkAabbTreeAabb@hkAabbTreeData@@G@@QBAPBVhkpCollidable@@XZ");
-//};
-
-//public: class hkpCollidable const * hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int>::Node::getLeafData<class hkpCollidable const *>(void) const
-//{
-//    mangled_ppc("??$getLeafData@PBVhkpCollidable@@@Node@?$hkAabbTree@UhkAabbTreeAabb@hkAabbTreeData@@I@@QBAPBVhkpCollidable@@XZ");
-//};
-
-//public: class hkpCollidable const * hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int>::Node::getLeafData<class hkpCollidable const *>(void) const
-//{
-//    mangled_ppc("??$getLeafData@PBVhkpCollidable@@@Node@?$hkAabbTree@UhkAabbTreeAabb16@hkAabbTreeData@@I@@QBAPBVhkpCollidable@@XZ");
-//};
-
-//[thunk]: public: virtual void * hkpAabbTreeCollidableRaycaster::`vector deleting destructor'(unsigned int)
-//{
-//    mangled_ppc("??_EhkpAabbTreeCollidableRaycaster@@W7AAPAXI@Z");
-//};
-
-//[thunk]: public: virtual void * hkpAabbTreeCollidableRaycaster::`vector deleting destructor'(unsigned int)
-//{
-//    mangled_ppc("??_EhkpAabbTreeCollidableRaycaster@@WM@AAPAXI@Z");
-//};
-
-//[thunk]: public: virtual void * hkpAabbTreeCollidableRaycaster::`vector deleting destructor'(unsigned int)
-//{
-//    mangled_ppc("??_EhkpAabbTreeCollidableRaycaster@@W3AAPAXI@Z");
-//};
-
+        if (m_collector)
+        {
+            shape->castRayWithCollector(shapeInput, *collidable, *m_collector);
+            m_earlyOutHitFraction = static_cast<float const volatile &>(m_collector->m_earlyOutHitFraction);
+        }
+        else if (shape->castRay(shapeInput, *m_output))
+        {
+            m_output->m_rootCollidable = collidable;
+            m_output->m_normal._setRotatedDir(transform.getRotation(), m_output->m_normal);
+            m_earlyOutHitFraction = static_cast<float const volatile &>(m_output->m_hitFraction);
+        }
+    }
+}

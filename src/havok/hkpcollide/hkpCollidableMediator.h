@@ -8,6 +8,23 @@
 
 /* ---------- definitions */
 
+#include "havok/hkbase/hkArrayUtil.h"
+#include "havok/hkinternal/hkKdTreeBuildingUtils.h"
+
+class hkpCollidable;
+class hkpWorld;
+
+class hkpCollidableMediator : public hkKdTreeBuildInput::Mediator
+{
+public:
+    hkpCollidableMediator(hkArray<hkpCollidable const *> & collidables, hkpWorld const * world);
+    virtual ~hkpCollidableMediator();
+    virtual int getNumPrimitives() const;
+
+private:
+    hkArray<hkpCollidable const *> * m_collidables;
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

@@ -49,6 +49,7 @@ class hkpRayHitCollector
     friend class hkpConvexShape;
     friend class hkpPlaneShape;
     friend class hkpWorldRayCaster;
+    friend class hkpAabbTreeCollidableRaycaster;
 public:
     hkpRayHitCollector();
     void reset();

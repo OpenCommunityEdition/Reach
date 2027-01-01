@@ -21,6 +21,13 @@ extern hkClass const hkRootLevelContainerClass;
 class hkLoader : public hkReferencedObject
 {
 public:
+    friend class hkpHavokSnapshot;
+    hkLoader() {}
+    static void operator delete(void * p)
+    {
+        hkReferencedObject * b = static_cast<hkReferencedObject *>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, b->m_memSizeAndFlags);
+    }
     virtual ~hkLoader();
     virtual hkRootLevelContainer * load(char const * filename);
     virtual hkRootLevelContainer * load(hkStreamReader * reader);

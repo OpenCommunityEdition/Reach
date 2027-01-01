@@ -189,6 +189,29 @@ inline hkpPairLinearCastJob::hkpPairLinearCastJob(
 
 #pragma pop_macro("__FILE_HAVOK__")
 
+#include "havok/hkpcollide/hkpKdTreeWorldLinearCaster.h"
+
+template<class Aabb, class hkIdxType> class hkAabbTree;
+namespace hkAabbTreeData
+{
+    struct hkAabbTreeAabb;
+    struct hkAabbTreeAabb16;
+}
+
+struct hkpWorldLinearCastCommand
+{
+    enum
+    {
+        MAXIMUM_RESULTS_CAPACITY = 16
+    };
+
+    hkpLinearCastInput m_input;
+    hkpCollidable const * m_collidable;
+    hkpRootCdPoint * m_results;
+    int m_resultsCapacity;
+    int m_numResultsOut;
+};
+
 struct hkpWorldLinearCastJob
     : public hkpCollisionQueryJob
 {
@@ -199,6 +222,9 @@ public:
     hkpWorldLinearCastCommand const * m_commandArray;
     int m_numCommands;
     hkpBroadPhase const * m_broadPhase;
+    hkAabbTree<hkAabbTreeData::hkAabbTreeAabb, unsigned short> const * m_aabbTree;
+    hkAabbTree<hkAabbTreeData::hkAabbTreeAabb16, unsigned short> const * m_aabbTree16;
+    hkKdTree const * m_kdTree;
 
 protected:
     friend class hkpCollisionQueryJobQueueUtils;

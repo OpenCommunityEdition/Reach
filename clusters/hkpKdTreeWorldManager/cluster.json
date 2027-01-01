@@ -1,0 +1,224 @@
+{
+  "cluster": "hkpKdTreeWorldManager",
+  "description": "havok/hkpdynamics/hkpKdTreeWorldManager.cpp (29 functions, 5944 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpKdTreeWorldManager.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkJobQueue.h",
+    "src/havok/hkbase/hkWin32Semaphore.h",
+    "src/havok/hkinternal/hkKdTree.h",
+    "src/havok/hkinternal/hkKdTreeBuildingUtils.h",
+    "src/havok/hkinternal/hkKdTreeUtils.h",
+    "src/havok/hkpcollide/hkpCollidableMediator.h",
+    "src/havok/hkpcollide/hkpKdTreeCollidableRaycaster.h",
+    "src/havok/hkpcollide/hkpRayCastQueryJobs.h",
+    "src/havok/hkpdynamics/hkpKdTreeWorldManager.h",
+    "src/havok/hkpdynamics/hkpWorld.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkpKdTreeWorldManager@@QAA@PAVhkpWorld@@W4ObjectRemovedBehavior@0@@Z",
+      "symbol": "??0hkpKdTreeWorldManager@@QAA@PAVhkpWorld@@W4ObjectRemovedBehavior@0@@Z",
+      "rva": "0x84695a98",
+      "size_bytes": 284,
+      "tu_file": "src/havok/hkpdynamics/hkpKdTreeWorldManager.cpp"
+    },
+    {
+      "name": "??1hkpKdTreeWorldManager@@UAA@XZ",
+      "symbol": "??1hkpKdTreeWorldManager@@UAA@XZ",
+      "rva": "0x84695bb8",
+      "size_bytes": 276,
+      "tu_file": "src/havok/hkpdynamics/hkpKdTreeWorldManager.cpp"
+    },
+    {
+      "name": "?removeObjectFromTree@hkpKdTreeWorldManager@@IAAXPBVhkpWorldObject@@@Z",
+      "symbol": "?removeObjectFromTree@hkpKdTreeWorldManager@@IAAXPBVhkpWorldObject@@@Z",
+      "rva": "0x84695cd0",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkpdynamics/hkpKdTreeWorldManager.cpp"
+    },
+    {
+      "name": "?entityAddedCallback@hkpKdTreeWorldManager@@UAAXPAVhkpEntity@@@Z",
+      "symbol": "?entityAddedCallback@hkpKdTreeWorldManager@@UAAXPAVhkpEntity@@@Z",
+      "rva": "0x84695d10",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkpdynamics/hkpKdTreeWorldManager.cpp"
+    },
+    {
+      "name": "?entityRemovedCallback@hkpKdTreeWorldManager@@UAAXPAVhkpEntity@@@Z",
+      "symbol": "?entityRemovedCallback@hkpKdTreeWorldManager@@UAAXPAVhkpEntity@@@Z",
+      "rva": "0x84695d48",
+      "size_bytes": 116,
+      "tu_file": "src/havok/hkpdynamics/hkpKdTreeWorldManager.cpp"
+    },
+    {
+      "name": "?entitySetMotionTypeCallback@hkpKdTreeWorldManager@@UAAXPAVhkpEntity@@@Z",
+      "symbol": "?entitySetMotionTypeCallback@hkpKdTreeWorldManager@@UAAXPAVhkpEntity@@@Z",
+      "rva": "0x84695dc0",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpKdTreeWorldManager.cpp"
+    },
+    {
+      "name": "?phantomAddedCallback@hkpKdTreeWorldManager@@UAAXPAVhkpPhantom@@@Z",
+      "symbol": "?phantomAddedCallback@hkpKdTreeWorldManager@@UAAXPAVhkpPhantom@@@Z",
+      "rva": "0x84695dd0",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkpdynamics/hkpKdTreeWorldManager.cpp"
+    },
+    {
+      "name": "?phantomRemovedCallback@hkpKdTreeWorldManager@@UAAXPAVhkpPhantom@@@Z",
+      "symbol": "?phantomRemovedCallback@hkpKdTreeWorldManager@@UAAXPAVhkpPhantom@@@Z",
+      "rva": "0x84695e20",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkpdynamics/hkpKdTreeWorldManager.cpp"
+    },
+    {
+      "name": "?gatherCollidablesFromWorld@hkpKdTreeWorldManager@@IAAXAAV?$hkArray@PBVhkpCollidable@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "?gatherCollidablesFromWorld@hkpKdTreeWorldManager@@IAAXAAV?$hkArray@PBVhkpCollidable@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x84695ea8",
+      "size_bytes": 780,
+      "tu_file": "src/havok/hkpdynamics/hkpKdTreeWorldManager.cpp"
+    },
+    {
+      "name": "?updateFromWorld@hkpKdTreeWorldManager@@UAAXPAVhkJobQueue@@PAVhkJobThreadPool@@@Z",
+      "symbol": "?updateFromWorld@hkpKdTreeWorldManager@@UAAXPAVhkJobQueue@@PAVhkJobThreadPool@@@Z",
+      "rva": "0x846961b8",
+      "size_bytes": 392,
+      "tu_file": "src/havok/hkpdynamics/hkpKdTreeWorldManager.cpp"
+    },
+    {
+      "name": "?buildTree@hkpKdTreeWorldManager@@QAAXAAPAVhkKdTree@@AAV?$hkArray@PBVhkpCollidable@@UhkContainerHeapAllocator@@@@PAVhkJobQueue@@PAVhkJobThreadPool@@@Z",
+      "symbol": "?buildTree@hkpKdTreeWorldManager@@QAAXAAPAVhkKdTree@@AAV?$hkArray@PBVhkpCollidable@@UhkContainerHeapAllocator@@@@PAVhkJobQueue@@PAVhkJobThreadPool@@@Z",
+      "rva": "0x84696340",
+      "size_bytes": 116,
+      "tu_file": "src/havok/hkpdynamics/hkpKdTreeWorldManager.cpp"
+    },
+    {
+      "name": "?buildTreeSingleThreaded@hkpKdTreeWorldManager@@IAAXAAPAVhkKdTree@@AAV?$hkArray@PBVhkpCollidable@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "?buildTreeSingleThreaded@hkpKdTreeWorldManager@@IAAXAAPAVhkKdTree@@AAV?$hkArray@PBVhkpCollidable@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x846963b8",
+      "size_bytes": 556,
+      "tu_file": "src/havok/hkpdynamics/hkpKdTreeWorldManager.cpp"
+    },
+    {
+      "name": "?buildTreeDistributed@hkpKdTreeWorldManager@@IAAXAAPAVhkKdTree@@AAV?$hkArray@PBVhkpCollidable@@UhkContainerHeapAllocator@@@@PAVhkJobQueue@@PAVhkJobThreadPool@@@Z",
+      "symbol": "?buildTreeDistributed@hkpKdTreeWorldManager@@IAAXAAPAVhkKdTree@@AAV?$hkArray@PBVhkpCollidable@@UhkContainerHeapAllocator@@@@PAVhkJobQueue@@PAVhkJobThreadPool@@@Z",
+      "rva": "0x846965e8",
+      "size_bytes": 1520,
+      "tu_file": "src/havok/hkpdynamics/hkpKdTreeWorldManager.cpp"
+    },
+    {
+      "name": "?castRay@hkpKdTreeWorldManager@@UBAXABUhkpWorldRayCastInput@@PBVhkpCollisionFilter@@AAUhkpWorldRayCastOutput@@@Z",
+      "symbol": "?castRay@hkpKdTreeWorldManager@@UBAXABUhkpWorldRayCastInput@@PBVhkpCollisionFilter@@AAUhkpWorldRayCastOutput@@@Z",
+      "rva": "0x84696bd8",
+      "size_bytes": 196,
+      "tu_file": "src/havok/hkpdynamics/hkpKdTreeWorldManager.cpp"
+    },
+    {
+      "name": "?castRay@hkpKdTreeWorldManager@@UBAXABUhkpWorldRayCastInput@@PBVhkpCollisionFilter@@AAVhkpRayHitCollector@@@Z",
+      "symbol": "?castRay@hkpKdTreeWorldManager@@UBAXABUhkpWorldRayCastInput@@PBVhkpCollisionFilter@@AAVhkpRayHitCollector@@@Z",
+      "rva": "0x84696ca0",
+      "size_bytes": 212,
+      "tu_file": "src/havok/hkpdynamics/hkpKdTreeWorldManager.cpp"
+    },
+    {
+      "name": "?linearCast@hkpKdTreeWorldManager@@UAAXPBVhkpCollidable@@ABUhkpLinearCastInput@@PBVhkpCollidableCollidableFilter@@ABUhkpCollisionInput@@PAUhkpCollisionAgentConfig@@AAVhkpCdPointCollector@@PAV7@@Z",
+      "symbol": "?linearCast@hkpKdTreeWorldManager@@UAAXPBVhkpCollidable@@ABUhkpLinearCastInput@@PBVhkpCollidableCollidableFilter@@ABUhkpCollisionInput@@PAUhkpCollisionAgentConfig@@AAVhkpCdPointCollector@@PAV7@@Z",
+      "rva": "0x84696d78",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkpdynamics/hkpKdTreeWorldManager.cpp"
+    },
+    {
+      "name": "?isUpToDate@hkpKdTreeWorldManager@@UBA_NXZ",
+      "symbol": "?isUpToDate@hkpKdTreeWorldManager@@UBA_NXZ",
+      "rva": "0x84696df8",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpdynamics/hkpKdTreeWorldManager.cpp"
+    },
+    {
+      "name": "?setUpToDate@hkpKdTreeWorldManager@@UAAX_N@Z",
+      "symbol": "?setUpToDate@hkpKdTreeWorldManager@@UAAX_N@Z",
+      "rva": "0x84696e38",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpdynamics/hkpKdTreeWorldManager.cpp"
+    },
+    {
+      "name": "merged_84696E78",
+      "symbol": "merged_84696E78",
+      "rva": "0x84696e78",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpKdTreeWorldManager.cpp"
+    },
+    {
+      "name": "??3hkpKdTreeWorldManager@@SAXPAX@Z",
+      "symbol": "??3hkpKdTreeWorldManager@@SAXPAX@Z",
+      "rva": "0x84696ec0",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpKdTreeWorldManager.cpp"
+    },
+    {
+      "name": "??0?$hkEnum@W4ObjectRemovedBehavior@hkpKdTreeWorldManager@@E@@QAA@W4ObjectRemovedBehavior@hkpKdTreeWorldManager@@@Z",
+      "symbol": "??0?$hkEnum@W4ObjectRemovedBehavior@hkpKdTreeWorldManager@@E@@QAA@W4ObjectRemovedBehavior@hkpKdTreeWorldManager@@@Z",
+      "rva": "0x84696f18",
+      "size_bytes": 32,
+      "tu_file": "src/havok/hkpdynamics/hkpKdTreeWorldManager.cpp"
+    },
+    {
+      "name": "??8?$hkEnum@W4ObjectRemovedBehavior@hkpKdTreeWorldManager@@E@@QBA?AVhkBool@@W4ObjectRemovedBehavior@hkpKdTreeWorldManager@@@Z",
+      "symbol": "??8?$hkEnum@W4ObjectRemovedBehavior@hkpKdTreeWorldManager@@E@@QBA?AVhkBool@@W4ObjectRemovedBehavior@hkpKdTreeWorldManager@@@Z",
+      "rva": "0x84696f38",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkpdynamics/hkpKdTreeWorldManager.cpp"
+    },
+    {
+      "name": "?reserve@?$hkArray@PBVhkpCollidable@@UhkContainerHeapAllocator@@@@QAAXH@Z",
+      "symbol": "?reserve@?$hkArray@PBVhkpCollidable@@UhkContainerHeapAllocator@@@@QAAXH@Z",
+      "rva": "0x84696f90",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpdynamics/hkpKdTreeWorldManager.cpp"
+    },
+    {
+      "name": "?_reserve@?$hkArrayBase@PBVhkpCollidable@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "symbol": "?_reserve@?$hkArrayBase@PBVhkpCollidable@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "rva": "0x84696ff0",
+      "size_bytes": 144,
+      "tu_file": "src/havok/hkpdynamics/hkpKdTreeWorldManager.cpp"
+    },
+    {
+      "name": "??0?$hkArray@HUhkContainerTempAllocator@@@@QAA@H@Z",
+      "symbol": "??0?$hkArray@HUhkContainerTempAllocator@@@@QAA@H@Z",
+      "rva": "0x84697080",
+      "size_bytes": 252,
+      "tu_file": "src/havok/hkpdynamics/hkpKdTreeWorldManager.cpp"
+    },
+    {
+      "name": "??1?$hkArray@HUhkContainerTempAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@HUhkContainerTempAllocator@@@@QAA@XZ",
+      "rva": "0x84697180",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpKdTreeWorldManager.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@HUhkContainerTempAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@HUhkContainerTempAllocator@@@@QAAXXZ",
+      "rva": "0x846971b0",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkpdynamics/hkpKdTreeWorldManager.cpp"
+    },
+    {
+      "name": "??_EhkpKdTreeWorldManager@@WBE@AAPAXI@Z",
+      "symbol": "??_EhkpKdTreeWorldManager@@WBE@AAPAXI@Z",
+      "rva": "0x84697200",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkpdynamics/hkpKdTreeWorldManager.cpp"
+    },
+    {
+      "name": "??_EhkpKdTreeWorldManager@@WBI@AAPAXI@Z",
+      "symbol": "??_EhkpKdTreeWorldManager@@WBI@AAPAXI@Z",
+      "rva": "0x84697208",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkpdynamics/hkpKdTreeWorldManager.cpp"
+    }
+  ]
+}

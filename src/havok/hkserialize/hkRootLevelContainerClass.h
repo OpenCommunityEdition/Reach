@@ -42,6 +42,7 @@ public:
             }
         }
 
+        NamedVariant() {}
         NamedVariant(char const * name, void * object, hkClass const * klass);
         NamedVariant(char const * name, hkVariant const & variant);
         void set(char const * name, void * object, hkClass const * klass);
@@ -79,6 +80,7 @@ public:
         }
     }
 
+    hkRootLevelContainer() {}
     explicit hkRootLevelContainer(hkFinishLoadedObjectFlag flag);
     ~hkRootLevelContainer();
 
@@ -100,6 +102,22 @@ extern hkClass const hkRootLevelContainerClass;
 extern hkTypeInfo const hkRootLevelContainerTypeInfo;
 
 /* ---------- public code */
+
+inline hkRootLevelContainer::~hkRootLevelContainer()
+{
+}
+
+inline hkRootLevelContainer::NamedVariant::~NamedVariant()
+{
+}
+
+inline void hkRootLevelContainer::NamedVariant::set(char const * name, void * object, hkClass const * klass)
+{
+    m_name = name;
+    m_variant.set(object, klass);
+    m_className = m_variant.getClass() ? m_variant.getClass()->getName() : HK_NULL;
+}
+
 
 #endif // __HKROOTLEVELCONTAINERCLASS_H__
 

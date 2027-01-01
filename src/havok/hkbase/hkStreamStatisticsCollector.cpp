@@ -1,6 +1,20 @@
+#define HK_LIBRARY_BUILD
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
+
 /* ---------- headers */
 
-#include "havok\hkbase\hkStreamStatisticsCollector.h"
+#include "havok/hkbase/hkStreamStatisticsCollector.h"
+#include "havok/hkbase/hkArrayInline.h"
+#include "havok/hkbase/hkPointerMap.h"
+#include "havok/hkbase/hkStatisticsCollectorUtil.h"
+#include "havok/hkbase/hkString.h"
+#include "havok/hkbase/hkStringPtr.h"
+#include "havok/hkbase/hkClass.h"
+#include "havok/hkbase/hkError.h"
+#include "havok/hkbase/hkMemoryRouter.h"
+
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ ".\\DebugUtil\\StatisticsCollector\\Stream\\hkStreamStatisticsCollector.cpp"
 
 /* ---------- constants */
 
@@ -8,240 +22,406 @@
 
 /* ---------- prototypes */
 
+void _byteSwapUint16(unsigned short & value);
+hkStreamStatisticsCollector::Command * _newCommand(hkArray<char> & stream, int nameLen);
+hkMonitorStreamAnalyzer::Node * _newNode(hkMonitorStreamAnalyzer::Node * parent, char const * name, int used, int allocated, hkArray<hkStringPtr> * strings);
+void _sumNodes(hkMonitorStreamAnalyzer::Node * node, hkArray<hkStringPtr> * strings);
+
 /* ---------- globals */
 
 /* ---------- public code */
 
-/* ---------- private code */
+hkStreamStatisticsCollector::hkStreamStatisticsCollector(hkVtableClassRegistry * registry, int bufferSize)
+    : hkStatisticsCollector(registry)
+    , m_stream(bufferSize)
+    , m_knownObjects()
+{
+    m_stream.setSize(0);
+}
 
-/* ---------- reverse engineering */
+hkStreamStatisticsCollector::~hkStreamStatisticsCollector()
+{
+}
 
-// const hkStreamStatisticsCollector::`RTTI Complete Object Locator'; // "??_R4hkStreamStatisticsCollector@@6B@"
-// hkStreamStatisticsCollector::`RTTI Class Hierarchy Descriptor'; // "??_R3hkStreamStatisticsCollector@@8"
-// hkStreamStatisticsCollector::`RTTI Base Class Array'; // "??_R2hkStreamStatisticsCollector@@8"
-// hkStreamStatisticsCollector::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkStreamStatisticsCollector@@8"
-// class hkStreamStatisticsCollector::`RTTI Type Descriptor'; // "??_R0?AVhkStreamStatisticsCollector@@@8"
+void hkStreamStatisticsCollector::setDataByCopying(char const * data, int size, hkBool byteSwap)
+{
+    m_stream.setSize(size);
+    hkString::memCpy(m_stream.begin(), data, size);
+    if (byteSwap)
+    {
+        int i = 0;
+        while (i < m_stream.getSize())
+        {
+            Command * cmd = reinterpret_cast<Command *>(&m_stream[i]);
+            _byteSwapUint16(cmd->m_used);
+            _byteSwapUint16(cmd->m_allocated);
+            i += cmd->m_nameLength + sizeof(Command);
+        }
+    }
+}
 
-// public: hkStreamStatisticsCollector::hkStreamStatisticsCollector(class hkVtableClassRegistry *, int);
-// public: virtual hkStreamStatisticsCollector::~hkStreamStatisticsCollector(void);
-// public: void hkStreamStatisticsCollector::setDataByCopying(char const *, int, class hkBool);
-// void _sumNodes(struct hkMonitorStreamAnalyzer::Node *, class hkArray<class hkStringPtr, struct hkContainerHeapAllocator> *);
-// struct hkMonitorStreamAnalyzer::Node * _newNode(struct hkMonitorStreamAnalyzer::Node *, char const *, int, int, class hkArray<class hkStringPtr, struct hkContainerHeapAllocator> *);
-// public: void hkStreamStatisticsCollector::makeTree(class hkArray<struct hkMonitorStreamAnalyzer::Node *, struct hkContainerHeapAllocator> &, class hkArray<class hkStringPtr, struct hkContainerHeapAllocator> *);
-// public: void hkStreamStatisticsCollector::writeStatistics(class hkOstream &, int);
-// public: void hkStreamStatisticsCollector::beginSnapshot(int);
-// public: void hkStreamStatisticsCollector::endSnapshot(void);
-// public: void hkStreamStatisticsCollector::reset(void);
-// public: virtual void hkStreamStatisticsCollector::addReferencedObject(char const *, class hkReferencedObject const *, int);
-// public: virtual void hkStreamStatisticsCollector::addObject(class hkClass const &, char const *, void const *, int);
-// protected: void hkStreamStatisticsCollector::_startObject(char const *, void const *, int);
-// struct hkStreamStatisticsCollector::Command * _newCommand(class hkArray<char, struct hkContainerHeapAllocator> &, int);
-// protected: void hkStreamStatisticsCollector::_endObject(void);
-// public: virtual void hkStreamStatisticsCollector::addChunk(enum hkStatisticsCollector::MemoryType, char const *, void const *, int, int);
-// public: virtual void hkStreamStatisticsCollector::pushDir(char const *);
-// public: virtual void hkStreamStatisticsCollector::popDir(void);
-// merged_84C88158;
-// void _byteSwapUint16(unsigned short &);
-// public: class hkBool hkStreamStatisticsCollector::hasSpace(void);
-// protected: class hkBool hkStreamStatisticsCollector::_isKnown(void const *) const;
-// protected: void hkStreamStatisticsCollector::_addKnown(void const *);
-// public: char & hkArray<char, struct hkContainerHeapAllocator>::expandOne(void);
-// public: void hkArray<struct hkMonitorStreamAnalyzer::Node *, struct hkContainerHeapAllocator>::insertAt(int, struct hkMonitorStreamAnalyzer::Node *const &);
-// public: void hkPointerMap<void const *, int, struct hkContainerHeapAllocator>::clear(void);
-// public: void hkArray<class hkStringPtr, struct hkContainerHeapAllocator>::pushBack(class hkStringPtr const &);
-// public: void hkArrayBase<struct hkMonitorStreamAnalyzer::Node *>::popBack(int);
-// public: void hkArrayBase<struct hkMonitorStreamAnalyzer::Node *>::_insertAt(class hkMemoryAllocator &, int, struct hkMonitorStreamAnalyzer::Node *const &);
-// public: char & hkArrayBase<char>::_expandOne(class hkMemoryAllocator &);
-// public: hkArray<char, struct hkContainerHeapAllocator>::hkArray<char, struct hkContainerHeapAllocator>(int);
-// public: class hkStringPtr & hkArrayBase<class hkStringPtr>::back(void);
-// public: void hkArrayBase<class hkStringPtr>::_pushBack(class hkMemoryAllocator &, class hkStringPtr const &);
-// public: void hkArrayBase<struct hkMonitorStreamAnalyzer::Node *>::_insertAt(class hkMemoryAllocator &, int, struct hkMonitorStreamAnalyzer::Node *const *, int);
-// public: static void hkArrayUtil::constructWithCopy<class hkStringPtr>(class hkStringPtr *, int, class hkStringPtr const &, struct hkTraitBool<0>);
-// public: void hkArrayBase<struct hkMonitorStreamAnalyzer::Node *>::_spliceInto(class hkMemoryAllocator &, int, int, struct hkMonitorStreamAnalyzer::Node *const *, int);
-// public: static void hkArrayUtil::constructWithArray<struct hkMonitorStreamAnalyzer::Node *>(struct hkMonitorStreamAnalyzer::Node **, int, struct hkMonitorStreamAnalyzer::Node *const *, struct hkTraitBool<1>);
+void _sumNodes(hkMonitorStreamAnalyzer::Node * node, hkArray<hkStringPtr> * strings)
+{
+    if (node && node->m_children.getSize())
+    {
+        int i = 0;
+        for (i = 0; i < node->m_children.getSize(); ++i)
+        {
+            _sumNodes(node->m_children[i], strings);
+        }
 
-//public: hkStreamStatisticsCollector::hkStreamStatisticsCollector(class hkVtableClassRegistry *, int)
-//{
-//    mangled_ppc("??0hkStreamStatisticsCollector@@QAA@PAVhkVtableClassRegistry@@H@Z");
-//};
+        if (node->m_value[0] != 0.0f)
+        {
+            hkMonitorStreamAnalyzer::Node * self = _newNode(
+                node,
+                "self",
+                static_cast<int>(node->m_value[0]),
+                static_cast<int>(node->m_value[1]),
+                strings);
+            if (node->m_children.back() == self)
+            {
+                node->m_children.popBack();
+                node->m_children.insertAt(0, self);
+            }
+        }
 
-//public: virtual hkStreamStatisticsCollector::~hkStreamStatisticsCollector(void)
-//{
-//    mangled_ppc("??1hkStreamStatisticsCollector@@UAA@XZ");
-//};
+        node->m_value[0] = 0.0f;
+        node->m_value[1] = 0.0f;
+        for (i = 0; i < node->m_children.getSize(); ++i)
+        {
+            hkMonitorStreamAnalyzer::Node * child = node->m_children[i];
+            node->m_value[0] += child->m_value[0];
+            node->m_value[1] += child->m_value[1];
+        }
+    }
+}
 
-//public: void hkStreamStatisticsCollector::setDataByCopying(char const *, int, class hkBool)
-//{
-//    mangled_ppc("?setDataByCopying@hkStreamStatisticsCollector@@QAAXPBDHVhkBool@@@Z");
-//};
+hkMonitorStreamAnalyzer::Node * _newNode(hkMonitorStreamAnalyzer::Node * parent, char const * name, int used, int allocated, hkArray<hkStringPtr> * strings)
+{
+    if (!allocated)
+    {
+        allocated = used;
+    }
+    if (!name)
+    {
+        name = "?";
+    }
 
-//void _sumNodes(struct hkMonitorStreamAnalyzer::Node *, class hkArray<class hkStringPtr, struct hkContainerHeapAllocator> *)
-//{
-//    mangled_ppc("?_sumNodes@@YAXPAUNode@hkMonitorStreamAnalyzer@@PAV?$hkArray@VhkStringPtr@@UhkContainerHeapAllocator@@@@@Z");
-//};
+    hkMonitorStreamAnalyzer::Node * node = HK_NULL;
+    for (int i = 0; parent && i < parent->m_children.getSize(); ++i)
+    {
+        if (hkString::strCmp(parent->m_children[i]->m_name, name) == 0)
+        {
+            node = parent->m_children[i];
+            break;
+        }
+    }
 
-//struct hkMonitorStreamAnalyzer::Node * _newNode(struct hkMonitorStreamAnalyzer::Node *, char const *, int, int, class hkArray<class hkStringPtr, struct hkContainerHeapAllocator> *)
-//{
-//    mangled_ppc("?_newNode@@YAPAUNode@hkMonitorStreamAnalyzer@@PAU12@PBDHHPAV?$hkArray@VhkStringPtr@@UhkContainerHeapAllocator@@@@@Z");
-//};
+    if (!node)
+    {
+        if (strings && name)
+        {
+            strings->pushBack(name);
+            name = strings->back();
+        }
+        node = new hkMonitorStreamAnalyzer::Node(parent, name, hkMonitorStreamAnalyzer::Node::NODE_TYPE_DIRECTORY);
+    }
 
-//public: void hkStreamStatisticsCollector::makeTree(class hkArray<struct hkMonitorStreamAnalyzer::Node *, struct hkContainerHeapAllocator> &, class hkArray<class hkStringPtr, struct hkContainerHeapAllocator> *)
-//{
-//    mangled_ppc("?makeTree@hkStreamStatisticsCollector@@QAAXAAV?$hkArray@PAUNode@hkMonitorStreamAnalyzer@@UhkContainerHeapAllocator@@@@PAV?$hkArray@VhkStringPtr@@UhkContainerHeapAllocator@@@@@Z");
-//};
+    node->m_value[0] += used;
+    node->m_value[1] += allocated;
+    node->m_count[0] += 1;
+    node->m_count[1] += 1;
+    return node;
+}
 
-//public: void hkStreamStatisticsCollector::writeStatistics(class hkOstream &, int)
-//{
-//    mangled_ppc("?writeStatistics@hkStreamStatisticsCollector@@QAAXAAVhkOstream@@H@Z");
-//};
+void hkStreamStatisticsCollector::makeTree(hkArray<hkMonitorStreamAnalyzer::Node *> & nodes, hkArray<hkStringPtr> * strings)
+{
+    bool hasRoot;
+    {
+        hkArray<hkMonitorStreamAnalyzer::Node *> stack;
+        hasRoot = nodes.getSize() > 0;
+        {
+            hkMonitorStreamAnalyzer::Node * root = HK_NULL;
+            if (hasRoot)
+            {
+                root = nodes[0];
+                int diff = hkString::strCmp(root->m_name, "/");
+#line 164
+                HK_ASSERT2(0x6d0d92fa, diff == 0, "Root node give is not the proper root dir.");
+                while (nodes.getSize() > 1)
+                {
+                    delete nodes.back();
+                    nodes.popBack();
+                }
+            }
+            else
+            {
+                root = new hkMonitorStreamAnalyzer::Node(HK_NULL, "/", hkMonitorStreamAnalyzer::Node::NODE_TYPE_DIRECTORY);
+                nodes.pushBack(root);
+            }
 
-//public: void hkStreamStatisticsCollector::beginSnapshot(int)
-//{
-//    mangled_ppc("?beginSnapshot@hkStreamStatisticsCollector@@QAAXH@Z");
-//};
+            stack.pushBack(root);
 
-//public: void hkStreamStatisticsCollector::endSnapshot(void)
-//{
-//    mangled_ppc("?endSnapshot@hkStreamStatisticsCollector@@QAAXXZ");
-//};
+            int i = 0;
+            while (i < m_stream.getSize())
+            {
+                char const * name;
+                {
+                    int size;
+                    {
+                        Command * cmd = reinterpret_cast<Command *>(&m_stream[i]);
+                        name = cmd->m_nameLength > 0 ? reinterpret_cast<char const *>(cmd + 1) : HK_NULL;
+                        size = cmd->m_nameLength + sizeof(Command);
+                        switch (cmd->m_command)
+                        {
+                        case 'P':
+                            {
+                                hkMonitorStreamAnalyzer::Node * cur = stack.back();
+                                hkMonitorStreamAnalyzer::Node * n = _newNode(cur, name, cmd->m_used, cmd->m_allocated, strings);
+                                stack.pushBack(n);
+                            }
+                            break;
+                        case 'C':
+                            {
+                                hkMonitorStreamAnalyzer::Node * cur = stack.back();
+                                _newNode(cur, name, cmd->m_used, cmd->m_allocated, strings);
+                            }
+                            break;
+                        case 'p':
+                            stack.popBack();
+                            break;
+                        default:
+#line 219
+                            HK_ASSERT2(0xf0212f61, 0, "Invalid command stream");
+                            return;
+                        }
+                    }
+                    i += size;
+                }
+            }
 
-//public: void hkStreamStatisticsCollector::reset(void)
-//{
-//    mangled_ppc("?reset@hkStreamStatisticsCollector@@QAAXXZ");
-//};
+            _sumNodes(root, strings);
+        }
+    }
+}
 
-//public: virtual void hkStreamStatisticsCollector::addReferencedObject(char const *, class hkReferencedObject const *, int)
-//{
-//    mangled_ppc("?addReferencedObject@hkStreamStatisticsCollector@@UAAXPBDPBVhkReferencedObject@@H@Z");
-//};
+void hkStreamStatisticsCollector::writeStatistics(hkOstream & out, int flags)
+{
+    hkArray<hkMonitorStreamAnalyzer::Node *> nodes;
+    makeTree(nodes, HK_NULL);
+    while (nodes.getSize())
+    {
+        delete nodes.back();
+        nodes.popBack();
+    }
+}
 
-//public: virtual void hkStreamStatisticsCollector::addObject(class hkClass const &, char const *, void const *, int)
-//{
-//    mangled_ppc("?addObject@hkStreamStatisticsCollector@@UAAXABVhkClass@@PBDPBXH@Z");
-//};
+void hkStreamStatisticsCollector::beginSnapshot(int flags)
+{
+    m_knownObjects.clear();
+}
 
-//protected: void hkStreamStatisticsCollector::_startObject(char const *, void const *, int)
-//{
-//    mangled_ppc("?_startObject@hkStreamStatisticsCollector@@IAAXPBDPBXH@Z");
-//};
+void hkStreamStatisticsCollector::endSnapshot()
+{
+    m_knownObjects.clear();
+}
 
-//struct hkStreamStatisticsCollector::Command * _newCommand(class hkArray<char, struct hkContainerHeapAllocator> &, int)
-//{
-//    mangled_ppc("?_newCommand@@YAPAUCommand@hkStreamStatisticsCollector@@AAV?$hkArray@DUhkContainerHeapAllocator@@@@H@Z");
-//};
+void hkStreamStatisticsCollector::reset()
+{
+    m_knownObjects.clear();
+    m_stream.clear();
+}
 
-//protected: void hkStreamStatisticsCollector::_endObject(void)
-//{
-//    mangled_ppc("?_endObject@hkStreamStatisticsCollector@@IAAXXZ");
-//};
+void hkStreamStatisticsCollector::addReferencedObject(char const * name, hkReferencedObject const * object, int flags)
+{
+    if (hasSpace())
+    {
+        if (!object || _isKnown(object))
+        {
+            return;
+        }
+        _addKnown(object);
+        if (!(flags & OBJECT_IS_EMBEDDED))
+        {
+            _startObject(name, object, getReferencedObjectSize(object));
+            object->calcContentStatistics(this, findClassType(object));
+            _endObject();
+        }
+        else
+        {
+            object->calcContentStatistics(this, findClassType(object));
+        }
+    }
+}
 
-//public: virtual void hkStreamStatisticsCollector::addChunk(enum hkStatisticsCollector::MemoryType, char const *, void const *, int, int)
-//{
-//    mangled_ppc("?addChunk@hkStreamStatisticsCollector@@UAAXW4MemoryType@hkStatisticsCollector@@PBDPBXHH@Z");
-//};
+void hkStreamStatisticsCollector::addObject(hkClass const & cls, char const * name, void const * object, int flags)
+{
+    if (hasSpace())
+    {
+        if (!object || _isKnown(object))
+        {
+            return;
+        }
+        _addKnown(object);
+        if (!(flags & OBJECT_IS_EMBEDDED))
+        {
+            _startObject(name, object, cls.getObjectSize());
+            hkStatisticsCollectorUtil::addClassContentsAll(object, cls, this);
+            _endObject();
+        }
+        else
+        {
+            hkStatisticsCollectorUtil::addClassContentsAll(object, cls, this);
+        }
+    }
+}
 
-//public: virtual void hkStreamStatisticsCollector::pushDir(char const *)
-//{
-//    mangled_ppc("?pushDir@hkStreamStatisticsCollector@@UAAXPBD@Z");
-//};
+void hkStreamStatisticsCollector::_startObject(char const * name, void const * obj, int size)
+{
+    int pad;
+    {
+        int nameLen;
+        nameLen = 0;
+        pad = 0;
+        if (name)
+        {
+            nameLen = hkString::strLen(name) + 1;
+            pad = nameLen % 2;
+        }
 
-//public: virtual void hkStreamStatisticsCollector::popDir(void)
-//{
-//    mangled_ppc("?popDir@hkStreamStatisticsCollector@@UAAXXZ");
-//};
+        {
+            Command * cmd = _newCommand(m_stream, nameLen + pad);
+            cmd->m_command = 'P';
+            cmd->m_nameLength = static_cast<unsigned char>(nameLen + pad);
+            cmd->m_used = static_cast<unsigned short>(size);
+            cmd->m_allocated = static_cast<unsigned short>(size == 0 ? 0 : hkMemoryRouter::getInstance().heap().getAllocatedSize(obj, size));
 
-//merged_84C88158
-//{
-//    mangled_ppc("merged_84C88158");
-//};
+            if (nameLen > 0)
+            {
+                hkString::memCpy(cmd + 1, name, nameLen);
+                if (pad)
+                {
+                    reinterpret_cast<char *>(cmd + 1)[nameLen] = 0;
+                }
+            }
+        }
+    }
+}
 
-//void _byteSwapUint16(unsigned short &)
-//{
-//    mangled_ppc("?_byteSwapUint16@@YAXAAG@Z");
-//};
+hkStreamStatisticsCollector::Command * _newCommand(hkArray<char> & stream, int nameLen)
+{
+    char * dst;
+    if (stream.getSize() > 0)
+    {
+        dst = &stream.back() + 1;
+    }
+    else
+    {
+        dst = &stream.expandOne();
+        stream.setSize(0);
+    }
+    hkStreamStatisticsCollector::Command * cmd = reinterpret_cast<hkStreamStatisticsCollector::Command *>(dst);
+    stream.setSize(stream.getSize() + sizeof(hkStreamStatisticsCollector::Command) + nameLen);
+    return cmd;
+}
 
-//public: class hkBool hkStreamStatisticsCollector::hasSpace(void)
-//{
-//    mangled_ppc("?hasSpace@hkStreamStatisticsCollector@@QAA?AVhkBool@@XZ");
-//};
+void hkStreamStatisticsCollector::_endObject()
+{
+    popDir();
+}
 
-//protected: class hkBool hkStreamStatisticsCollector::_isKnown(void const *) const
-//{
-//    mangled_ppc("?_isKnown@hkStreamStatisticsCollector@@IBA?AVhkBool@@PBX@Z");
-//};
+void hkStreamStatisticsCollector::addChunk(MemoryType type, char const * name, void const * address, int used, int allocated)
+{
+    if (hasSpace())
+    {
+        if (used == 0 && allocated == 0)
+        {
+            return;
+        }
+        int pad;
+        {
+            int nameLen;
+            nameLen = 0;
+            pad = 0;
+            if (name)
+            {
+                nameLen = hkString::strLen(name) + 1;
+                pad = nameLen % 2;
+            }
 
-//protected: void hkStreamStatisticsCollector::_addKnown(void const *)
-//{
-//    mangled_ppc("?_addKnown@hkStreamStatisticsCollector@@IAAXPBX@Z");
-//};
+            {
+                Command * cmd = _newCommand(m_stream, nameLen + pad);
+                cmd->m_command = 'C';
+                cmd->m_nameLength = static_cast<unsigned char>(nameLen + pad);
+                cmd->m_used = static_cast<unsigned short>(used);
+                cmd->m_allocated = static_cast<unsigned short>(allocated == 0 ? 0 : hkMemoryRouter::getInstance().heap().getAllocatedSize(address, allocated));
 
-//public: char & hkArray<char, struct hkContainerHeapAllocator>::expandOne(void)
-//{
-//    mangled_ppc("?expandOne@?$hkArray@DUhkContainerHeapAllocator@@@@QAAAADXZ");
-//};
+                if (nameLen > 0)
+                {
+                    hkString::memCpy(cmd + 1, name, nameLen);
+                    if (pad)
+                    {
+                        reinterpret_cast<char *>(cmd + 1)[nameLen] = 0;
+                    }
+                }
+            }
+        }
+    }
+}
 
-//public: void hkArray<struct hkMonitorStreamAnalyzer::Node *, struct hkContainerHeapAllocator>::insertAt(int, struct hkMonitorStreamAnalyzer::Node *const &)
-//{
-//    mangled_ppc("?insertAt@?$hkArray@PAUNode@hkMonitorStreamAnalyzer@@UhkContainerHeapAllocator@@@@QAAXHABQAUNode@hkMonitorStreamAnalyzer@@@Z");
-//};
+void hkStreamStatisticsCollector::pushDir(char const * name)
+{
+    if (hasSpace())
+    {
+        int pad;
+        {
+            int nameLen;
+            nameLen = 0;
+            pad = 0;
+            if (name)
+            {
+                nameLen = hkString::strLen(name) + 1;
+                pad = nameLen % 2;
+            }
 
-//public: void hkPointerMap<void const *, int, struct hkContainerHeapAllocator>::clear(void)
-//{
-//    mangled_ppc("?clear@?$hkPointerMap@PBXHUhkContainerHeapAllocator@@@@QAAXXZ");
-//};
+            {
+                Command * cmd = _newCommand(m_stream, nameLen + pad);
+                cmd->m_command = 'P';
+                cmd->m_nameLength = static_cast<unsigned char>(nameLen + pad);
+                cmd->m_used = 0;
+                cmd->m_allocated = 0;
 
-//public: void hkArray<class hkStringPtr, struct hkContainerHeapAllocator>::pushBack(class hkStringPtr const &)
-//{
-//    mangled_ppc("?pushBack@?$hkArray@VhkStringPtr@@UhkContainerHeapAllocator@@@@QAAXABVhkStringPtr@@@Z");
-//};
+                if (nameLen > 0)
+                {
+                    hkString::memCpy(cmd + 1, name, nameLen);
+                    if (pad)
+                    {
+                        reinterpret_cast<char *>(cmd + 1)[nameLen] = 0;
+                    }
+                }
+            }
+        }
+    }
+}
 
-//public: void hkArrayBase<struct hkMonitorStreamAnalyzer::Node *>::popBack(int)
-//{
-//    mangled_ppc("?popBack@?$hkArrayBase@PAUNode@hkMonitorStreamAnalyzer@@@@QAAXH@Z");
-//};
+void hkStreamStatisticsCollector::popDir()
+{
+    if (hasSpace())
+    {
+        Command * cmd = _newCommand(m_stream, 0);
+        cmd->m_command = 'p';
+        cmd->m_nameLength = 0;
+        cmd->m_used = 0;
+        cmd->m_allocated = 0;
+    }
+}
 
-//public: void hkArrayBase<struct hkMonitorStreamAnalyzer::Node *>::_insertAt(class hkMemoryAllocator &, int, struct hkMonitorStreamAnalyzer::Node *const &)
-//{
-//    mangled_ppc("?_insertAt@?$hkArrayBase@PAUNode@hkMonitorStreamAnalyzer@@@@QAAXAAVhkMemoryAllocator@@HABQAUNode@hkMonitorStreamAnalyzer@@@Z");
-//};
-
-//public: char & hkArrayBase<char>::_expandOne(class hkMemoryAllocator &)
-//{
-//    mangled_ppc("?_expandOne@?$hkArrayBase@D@@QAAAADAAVhkMemoryAllocator@@@Z");
-//};
-
-//public: hkArray<char, struct hkContainerHeapAllocator>::hkArray<char, struct hkContainerHeapAllocator>(int)
-//{
-//    mangled_ppc("??0?$hkArray@DUhkContainerHeapAllocator@@@@QAA@H@Z");
-//};
-
-//public: class hkStringPtr & hkArrayBase<class hkStringPtr>::back(void)
-//{
-//    mangled_ppc("?back@?$hkArrayBase@VhkStringPtr@@@@QAAAAVhkStringPtr@@XZ");
-//};
-
-//public: void hkArrayBase<class hkStringPtr>::_pushBack(class hkMemoryAllocator &, class hkStringPtr const &)
-//{
-//    mangled_ppc("?_pushBack@?$hkArrayBase@VhkStringPtr@@@@QAAXAAVhkMemoryAllocator@@ABVhkStringPtr@@@Z");
-//};
-
-//public: void hkArrayBase<struct hkMonitorStreamAnalyzer::Node *>::_insertAt(class hkMemoryAllocator &, int, struct hkMonitorStreamAnalyzer::Node *const *, int)
-//{
-//    mangled_ppc("?_insertAt@?$hkArrayBase@PAUNode@hkMonitorStreamAnalyzer@@@@QAAXAAVhkMemoryAllocator@@HPBQAUNode@hkMonitorStreamAnalyzer@@H@Z");
-//};
-
-//public: static void hkArrayUtil::constructWithCopy<class hkStringPtr>(class hkStringPtr *, int, class hkStringPtr const &, struct hkTraitBool<0>)
-//{
-//    mangled_ppc("??$constructWithCopy@VhkStringPtr@@@hkArrayUtil@@SAXPAVhkStringPtr@@HABV1@U?$hkTraitBool@$0A@@@@Z");
-//};
-
-//public: void hkArrayBase<struct hkMonitorStreamAnalyzer::Node *>::_spliceInto(class hkMemoryAllocator &, int, int, struct hkMonitorStreamAnalyzer::Node *const *, int)
-//{
-//    mangled_ppc("?_spliceInto@?$hkArrayBase@PAUNode@hkMonitorStreamAnalyzer@@@@QAAXAAVhkMemoryAllocator@@HHPBQAUNode@hkMonitorStreamAnalyzer@@H@Z");
-//};
-
-//public: static void hkArrayUtil::constructWithArray<struct hkMonitorStreamAnalyzer::Node *>(struct hkMonitorStreamAnalyzer::Node **, int, struct hkMonitorStreamAnalyzer::Node *const *, struct hkTraitBool<1>)
-//{
-//    mangled_ppc("??$constructWithArray@PAUNode@hkMonitorStreamAnalyzer@@@hkArrayUtil@@SAXPAPAUNode@hkMonitorStreamAnalyzer@@HPBQAU12@U?$hkTraitBool@$00@@@Z");
-//};
-
+void _byteSwapUint16(unsigned short & value)
+{
+    unsigned char a[2];
+    unsigned char b[2];
+    *(unsigned short *)a = value;
+    b[0] = a[1];
+    b[1] = a[0];
+    value = *(unsigned short *)b;
+}

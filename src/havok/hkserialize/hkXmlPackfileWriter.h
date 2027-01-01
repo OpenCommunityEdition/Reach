@@ -8,6 +8,16 @@
 
 /* ---------- definitions */
 
+#include "havok/hkserialize/hkPackfileWriter.h"
+
+class hkXmlPackfileWriter : public hkPackfileWriter
+{
+public:
+    hkXmlPackfileWriter();
+    virtual ~hkXmlPackfileWriter();
+    virtual hkResult save(hkStreamWriter * writer, Options const & options);
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

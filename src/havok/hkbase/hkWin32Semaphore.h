@@ -24,6 +24,8 @@ public:
         return memory;
     }
 
+    static void * operator new(unsigned int nbytes);
+    static void operator delete(void * p);
     hkSemaphore(int initialCount, int maxCount);
     ~hkSemaphore();
 

@@ -31,6 +31,13 @@ public:
 
     hkPackfileWriter();
     virtual ~hkPackfileWriter();
+    static void * operator new(unsigned int nbytes)
+    {
+        HK_ASSERT_OBJECT_SIZE_OK_FUNC(nbytes);
+        hkReferencedObject * b = static_cast<hkReferencedObject *>(hkMemoryRouter::getInstance().heap().blockAlloc(static_cast<int>(nbytes)));
+        b->m_memSizeAndFlags = static_cast<unsigned short>(nbytes);
+        return b;
+    }
     static void operator delete(void * p);
     virtual void setContentsWithRegistry(void const * object, hkClass const & klass,
         hkVtableClassRegistry const * registry, AddObjectListener * listener);
@@ -83,6 +90,23 @@ protected:
     hkPointerMap<void const *, unsigned int> m_sectionForPointer;
     hkStringMap<unsigned int> m_sectionForClass;
     hkSerializeMultiMap<void const *, int> m_references;
+};
+
+#include "havok/hkserialize/hkStructureLayout.h"
+
+struct hkPackfileWriter::Options
+{
+    Options()
+        : m_userTag(0),
+          m_writeMetaInfo(true),
+          m_contentsVersion(HK_NULL)
+    {
+    }
+
+    unsigned int m_userTag;
+    hkStructureLayout m_layout;
+    hkBool m_writeMetaInfo;
+    char const * m_contentsVersion;
 };
 
 /* ---------- prototypes */

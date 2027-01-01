@@ -4,9 +4,18 @@
 
 /* ---------- headers */
 
+#include "omaha\physics\havok_base.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
+
+class hkAabb
+{
+public:
+    hkVector4 m_min;
+    hkVector4 m_max;
+};
 
 /* ---------- prototypes */
 

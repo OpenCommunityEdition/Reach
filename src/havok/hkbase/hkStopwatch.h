@@ -8,6 +8,16 @@
 
 /* ---------- definitions */
 
+class hkStopwatch
+{
+public:
+    static unsigned __int64 getTickCounter();
+    static unsigned __int64 getTicksPerSecond();
+
+protected:
+    static float divide64(unsigned __int64 numerator, unsigned __int64 denominator);
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

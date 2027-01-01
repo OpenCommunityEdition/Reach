@@ -4,34 +4,23 @@
 
 /* ---------- constants */
 
-/* ---------- definitions */
-
-/* ---------- prototypes */
-
-/* ---------- globals */
+#define HK_FILE ".\\System\\Io\\Writer\\hkStreamWriter.cpp"
 
 /* ---------- public code */
 
-/* ---------- private code */
+hkBool hkStreamWriter::seekTellSupported() const
+{
+    return false;
+}
 
-/* ---------- reverse engineering */
+hkResult hkStreamWriter::seek(int offset, SeekWhence whence)
+{
+    HK_ASSERT(0x2f2d9d5c, 0);
+    return HK_FAILURE;
+}
 
-// public: virtual class hkBool hkStreamWriter::seekTellSupported(void) const;
-// public: virtual enum hkResult hkStreamWriter::seek(int, enum hkStreamWriter::SeekWhence);
-// public: virtual int hkStreamWriter::tell(void) const;
-
-//public: virtual class hkBool hkStreamWriter::seekTellSupported(void) const
-//{
-//    mangled_ppc("?seekTellSupported@hkStreamWriter@@UBA?AVhkBool@@XZ");
-//};
-
-//public: virtual enum hkResult hkStreamWriter::seek(int, enum hkStreamWriter::SeekWhence)
-//{
-//    mangled_ppc("?seek@hkStreamWriter@@UAA?AW4hkResult@@HW4SeekWhence@1@@Z");
-//};
-
-//public: virtual int hkStreamWriter::tell(void) const
-//{
-//    mangled_ppc("?tell@hkStreamWriter@@UBAHXZ");
-//};
-
+int hkStreamWriter::tell() const
+{
+    HK_ASSERT(0x3e6eb54c, 0);
+    return -1;
+}

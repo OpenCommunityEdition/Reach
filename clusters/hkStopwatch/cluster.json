@@ -1,0 +1,42 @@
+{
+  "cluster": "hkStopwatch",
+  "description": "havok/hkbase/hkStopwatch.cpp (4 functions, 168 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkStopwatch.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkSingleton.h",
+    "src/havok/hkbase/hkStopwatch.h",
+    "src/havok/hkbase/hkSystemClock.h"
+  ],
+  "functions": [
+    {
+      "name": "?divide64@hkStopwatch@@KAM_K0@Z",
+      "symbol": "?divide64@hkStopwatch@@KAM_K0@Z",
+      "rva": "0x84c99920",
+      "size_bytes": 36,
+      "tu_file": "src/havok/hkbase/hkStopwatch.cpp"
+    },
+    {
+      "name": "?getTickCounter@hkStopwatch@@SA_KXZ",
+      "symbol": "?getTickCounter@hkStopwatch@@SA_KXZ",
+      "rva": "0x84c99948",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkbase/hkStopwatch.cpp"
+    },
+    {
+      "name": "?getTicksPerSecond@hkStopwatch@@SA_KXZ",
+      "symbol": "?getTicksPerSecond@hkStopwatch@@SA_KXZ",
+      "rva": "0x84c99988",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkbase/hkStopwatch.cpp"
+    },
+    {
+      "name": "?getInstance@?$hkSingleton@VhkSystemClock@@@@SAAAVhkSystemClock@@XZ",
+      "symbol": "?getInstance@?$hkSingleton@VhkSystemClock@@@@SAAAVhkSystemClock@@XZ",
+      "rva": "0x84c999c8",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkbase/hkStopwatch.cpp"
+    }
+  ]
+}

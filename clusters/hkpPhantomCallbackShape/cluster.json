@@ -1,0 +1,41 @@
+{
+  "cluster": "hkpPhantomCallbackShape",
+  "description": "havok/hkpcollide/hkpPhantomCallbackShape.cpp (4 functions, 204 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpPhantomCallbackShape.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkAabb.h",
+    "src/havok/hkpcollide/hkpPhantomCallbackShape.h"
+  ],
+  "functions": [
+    {
+      "name": "?getAabbImpl@hkpPhantomCallbackShape@@UBAXABVhkTransform@@MAAVhkAabb@@@Z",
+      "symbol": "?getAabbImpl@hkpPhantomCallbackShape@@UBAXABVhkTransform@@MAAVhkAabb@@@Z",
+      "rva": "0x83f9eaa8",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkpcollide/hkpPhantomCallbackShape.cpp"
+    },
+    {
+      "name": "?castRayImpl@hkpPhantomCallbackShape@@UBA?AVhkBool@@ABUhkpShapeRayCastInput@@AAUhkpShapeRayCastOutput@@@Z",
+      "symbol": "?castRayImpl@hkpPhantomCallbackShape@@UBA?AVhkBool@@ABUhkpShapeRayCastInput@@AAUhkpShapeRayCastOutput@@@Z",
+      "rva": "0x83f9eae8",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpcollide/hkpPhantomCallbackShape.cpp"
+    },
+    {
+      "name": "?castRayWithCollectorImpl@hkpPhantomCallbackShape@@UBAXABUhkpShapeRayCastInput@@ABVhkpCdBody@@AAVhkpRayHitCollector@@@Z",
+      "symbol": "?castRayWithCollectorImpl@hkpPhantomCallbackShape@@UBAXABUhkpShapeRayCastInput@@ABVhkpCdBody@@AAVhkpRayHitCollector@@@Z",
+      "rva": "0x83f9eb28",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkpcollide/hkpPhantomCallbackShape.cpp"
+    },
+    {
+      "name": "?calcContentStatistics@hkpPhantomCallbackShape@@UBAXPAVhkStatisticsCollector@@PBVhkClass@@@Z",
+      "symbol": "?calcContentStatistics@hkpPhantomCallbackShape@@UBAXPAVhkStatisticsCollector@@PBVhkClass@@@Z",
+      "rva": "0x83f9eb40",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpcollide/hkpPhantomCallbackShape.cpp"
+    }
+  ]
+}

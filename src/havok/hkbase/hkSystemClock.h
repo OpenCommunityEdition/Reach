@@ -4,9 +4,21 @@
 
 /* ---------- headers */
 
+#include "havok\hkbase\hkReferencedObject.h"
+#include "havok\hkbase\hkSingleton.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
+
+class hkSystemClock : public hkReferencedObject, public hkSingleton<hkSystemClock>
+{
+public:
+    hkSystemClock();
+    virtual ~hkSystemClock();
+    virtual unsigned __int64 getTickCounter() = 0;
+    virtual unsigned __int64 getTicksPerSecond() = 0;
+};
 
 /* ---------- prototypes */
 

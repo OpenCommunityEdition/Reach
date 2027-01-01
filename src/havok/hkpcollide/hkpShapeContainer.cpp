@@ -1,37 +1,32 @@
 /* ---------- headers */
 
 #include "havok\hkpcollide\hkpShapeContainer.h"
+#include "havok\hkbase\hkError.h"
 
 /* ---------- constants */
 
-/* ---------- definitions */
-
-/* ---------- prototypes */
-
-/* ---------- globals */
+#define __FILE_HAVOK__ ".\\Shape\\hkpShapeContainer.cpp"
 
 /* ---------- public code */
 
-/* ---------- private code */
+unsigned int hkpShapeContainer::getCollisionFilterInfo(hkpShapeKey key) const
+{
+    return 0;
+}
 
-/* ---------- reverse engineering */
+int hkpShapeContainer::getNumChildShapes() const
+{
+    int count = 0;
+    for (hkpShapeKey key = getFirstKey(); key != HK_INVALID_SHAPE_KEY; key = getNextKey(key))
+    {
+        ++count;
+    }
 
-// public: virtual unsigned int hkpShapeContainer::getCollisionFilterInfo(unsigned int) const;
-// public: virtual int hkpShapeContainer::getNumChildShapes(void) const;
-// public: virtual class hkpShape const * hkpSingleShapeContainer::getChildShape(unsigned int, char (&)[512]) const;
+    return count;
+}
 
-//public: virtual unsigned int hkpShapeContainer::getCollisionFilterInfo(unsigned int) const
-//{
-//    mangled_ppc("?getCollisionFilterInfo@hkpShapeContainer@@UBAII@Z");
-//};
-
-//public: virtual int hkpShapeContainer::getNumChildShapes(void) const
-//{
-//    mangled_ppc("?getNumChildShapes@hkpShapeContainer@@UBAHXZ");
-//};
-
-//public: virtual class hkpShape const * hkpSingleShapeContainer::getChildShape(unsigned int, char (&)[512]) const
-//{
-//    mangled_ppc("?getChildShape@hkpSingleShapeContainer@@UBAPBVhkpShape@@IAAY0CAA@D@Z");
-//};
-
+hkpShape const * hkpSingleShapeContainer::getChildShape(hkpShapeKey key, hkpShapeBuffer & buffer) const
+{
+    HK_ASSERT2(0xdb10e5f9, key == 0, "The shape key does not belong to this container");
+    return m_childShape;
+}

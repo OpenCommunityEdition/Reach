@@ -8,20 +8,18 @@
 
 /* ---------- prototypes */
 
+hkReferencedObject * hkDefaultClassNameRegistrycreate();
+
 /* ---------- globals */
+
+template<> hkDefaultClassNameRegistry * hkSingleton<hkDefaultClassNameRegistry>::s_instance = HK_NULL;
+
+static hkSingletonInitNode hkSingletonRegisterhkDefaultClassNameRegistry(
+    "hkDefaultClassNameRegistry", hkDefaultClassNameRegistrycreate, reinterpret_cast<void **>(&hkSingleton<hkDefaultClassNameRegistry>::s_instance));
 
 /* ---------- public code */
 
-/* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// public: static class hkDefaultClassNameRegistry *hkSingleton<class hkDefaultClassNameRegistry>::s_instance; // "?s_instance@?$hkSingleton@VhkDefaultClassNameRegistry@@@@2PAVhkDefaultClassNameRegistry@@A"
-
-// class hkReferencedObject * hkDefaultClassNameRegistrycreate(void);
-
-//class hkReferencedObject * hkDefaultClassNameRegistrycreate(void)
-//{
-//    mangled_ppc("?hkDefaultClassNameRegistrycreate@@YAPAVhkReferencedObject@@XZ");
-//};
-
+hkReferencedObject * hkDefaultClassNameRegistrycreate()
+{
+    return new hkDefaultClassNameRegistry();
+}

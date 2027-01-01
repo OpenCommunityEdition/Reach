@@ -1,43 +1,26 @@
 /* ---------- headers */
 
 #include "havok\hkpcollide\hkpPhantomCallbackShape.h"
-
-/* ---------- constants */
-
-/* ---------- definitions */
-
-/* ---------- prototypes */
-
-/* ---------- globals */
+#include "havok\hkbase\hkAabb.h"
 
 /* ---------- public code */
 
-/* ---------- private code */
+void hkpPhantomCallbackShape::getAabbImpl(hkTransform const & localToWorld, float tolerance, hkAabb & out) const
+{
+    out.m_min.setZero4();
+    out.m_max.setZero4();
+}
 
-/* ---------- reverse engineering */
+hkBool hkpPhantomCallbackShape::castRayImpl(hkpShapeRayCastInput const & input, hkpShapeRayCastOutput & output) const
+{
+    return false;
+}
 
-// public: virtual void hkpPhantomCallbackShape::getAabbImpl(class hkTransform const &, float, class hkAabb &) const;
-// public: virtual class hkBool hkpPhantomCallbackShape::castRayImpl(struct hkpShapeRayCastInput const &, struct hkpShapeRayCastOutput &) const;
-// public: virtual void hkpPhantomCallbackShape::castRayWithCollectorImpl(struct hkpShapeRayCastInput const &, class hkpCdBody const &, class hkpRayHitCollector &) const;
-// public: virtual void hkpPhantomCallbackShape::calcContentStatistics(class hkStatisticsCollector *, class hkClass const *) const;
+void hkpPhantomCallbackShape::castRayWithCollectorImpl(hkpShapeRayCastInput const & input, hkpCdBody const & cdBody, hkpRayHitCollector & collector) const
+{
+}
 
-//public: virtual void hkpPhantomCallbackShape::getAabbImpl(class hkTransform const &, float, class hkAabb &) const
-//{
-//    mangled_ppc("?getAabbImpl@hkpPhantomCallbackShape@@UBAXABVhkTransform@@MAAVhkAabb@@@Z");
-//};
-
-//public: virtual class hkBool hkpPhantomCallbackShape::castRayImpl(struct hkpShapeRayCastInput const &, struct hkpShapeRayCastOutput &) const
-//{
-//    mangled_ppc("?castRayImpl@hkpPhantomCallbackShape@@UBA?AVhkBool@@ABUhkpShapeRayCastInput@@AAUhkpShapeRayCastOutput@@@Z");
-//};
-
-//public: virtual void hkpPhantomCallbackShape::castRayWithCollectorImpl(struct hkpShapeRayCastInput const &, class hkpCdBody const &, class hkpRayHitCollector &) const
-//{
-//    mangled_ppc("?castRayWithCollectorImpl@hkpPhantomCallbackShape@@UBAXABUhkpShapeRayCastInput@@ABVhkpCdBody@@AAVhkpRayHitCollector@@@Z");
-//};
-
-//public: virtual void hkpPhantomCallbackShape::calcContentStatistics(class hkStatisticsCollector *, class hkClass const *) const
-//{
-//    mangled_ppc("?calcContentStatistics@hkpPhantomCallbackShape@@UBAXPAVhkStatisticsCollector@@PBVhkClass@@@Z");
-//};
-
+void hkpPhantomCallbackShape::calcContentStatistics(hkStatisticsCollector * collector, hkClass const * cls) const
+{
+    hkReferencedObject::calcContentStatistics(collector, &hkpShapeClass);
+}

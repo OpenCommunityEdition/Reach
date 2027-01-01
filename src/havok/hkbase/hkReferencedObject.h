@@ -29,6 +29,14 @@ public:
     }
 
     virtual ~hkReferencedObject();
+
+    static void * operator new(unsigned int size);
+    static void operator delete(void * p);
+
+    void addReference() const;
+    void removeReference() const;
+    void removeReferenceLockUnchecked() const;
+
     virtual hkClass const * getClassType() const;
     virtual void calcContentStatistics(hkStatisticsCollector * collector, hkClass const * cls) const;
 

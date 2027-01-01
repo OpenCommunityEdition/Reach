@@ -1,0 +1,33 @@
+{
+  "cluster": "hkStreamWriter",
+  "description": "havok/hkbase/hkStreamWriter.cpp (3 functions, 284 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkStreamWriter.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkStreamWriter.h"
+  ],
+  "functions": [
+    {
+      "name": "?seekTellSupported@hkStreamWriter@@UBA?AVhkBool@@XZ",
+      "symbol": "?seekTellSupported@hkStreamWriter@@UBA?AVhkBool@@XZ",
+      "rva": "0x83ec9478",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkbase/hkStreamWriter.cpp"
+    },
+    {
+      "name": "?seek@hkStreamWriter@@UAA?AW4hkResult@@HW4SeekWhence@1@@Z",
+      "symbol": "?seek@hkStreamWriter@@UAA?AW4hkResult@@HW4SeekWhence@1@@Z",
+      "rva": "0x83ec94b0",
+      "size_bytes": 120,
+      "tu_file": "src/havok/hkbase/hkStreamWriter.cpp"
+    },
+    {
+      "name": "?tell@hkStreamWriter@@UBAHXZ",
+      "symbol": "?tell@hkStreamWriter@@UBAHXZ",
+      "rva": "0x83ec9528",
+      "size_bytes": 112,
+      "tu_file": "src/havok/hkbase/hkStreamWriter.cpp"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "cluster": "hkTypeInfoRegistry",
+  "description": "havok/hkbase/hkTypeInfoRegistry.cpp (2 functions, 144 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkTypeInfoRegistry.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkReferencedObject.h",
+    "src/havok/hkbase/hkSingleton.h",
+    "src/havok/hkbase/hkStringMap.h",
+    "src/havok/hkbase/hkTypeInfoRegistry.h"
+  ],
+  "functions": [
+    {
+      "name": "?hkTypeInfoRegistrycreate@@YAPAVhkReferencedObject@@XZ",
+      "symbol": "?hkTypeInfoRegistrycreate@@YAPAVhkReferencedObject@@XZ",
+      "rva": "0x84c96028",
+      "size_bytes": 80,
+      "tu_file": "src/havok/hkbase/hkTypeInfoRegistry.cpp"
+    },
+    {
+      "name": "??__EhkSingletonRegisterhkTypeInfoRegistry@@YAXXZ",
+      "symbol": "??__EhkSingletonRegisterhkTypeInfoRegistry@@YAXXZ",
+      "rva": "0x85116b60",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkbase/hkTypeInfoRegistry.cpp"
+    }
+  ]
+}

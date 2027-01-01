@@ -1,0 +1,29 @@
+{
+  "cluster": "hkDefaultClassNameRegistry",
+  "description": "havok/hkbase/hkDefaultClassNameRegistry.cpp (2 functions, 144 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkDefaultClassNameRegistry.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkDefaultClassNameRegistry.h",
+    "src/havok/hkbase/hkReferencedObject.h",
+    "src/havok/hkbase/hkSingleton.h",
+    "src/havok/hkbase/hkStringMap.h"
+  ],
+  "functions": [
+    {
+      "name": "?hkDefaultClassNameRegistrycreate@@YAPAVhkReferencedObject@@XZ",
+      "symbol": "?hkDefaultClassNameRegistrycreate@@YAPAVhkReferencedObject@@XZ",
+      "rva": "0x84c95fd8",
+      "size_bytes": 80,
+      "tu_file": "src/havok/hkbase/hkDefaultClassNameRegistry.cpp"
+    },
+    {
+      "name": "??__EhkSingletonRegisterhkDefaultClassNameRegistry@@YAXXZ",
+      "symbol": "??__EhkSingletonRegisterhkDefaultClassNameRegistry@@YAXXZ",
+      "rva": "0x85116b20",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkbase/hkDefaultClassNameRegistry.cpp"
+    }
+  ]
+}

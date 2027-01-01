@@ -1,0 +1,33 @@
+{
+  "cluster": "hkpShapeContainer",
+  "description": "havok/hkpcollide/hkpShapeContainer.cpp (3 functions, 364 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpShapeContainer.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpcollide/hkpShapeContainer.h"
+  ],
+  "functions": [
+    {
+      "name": "?getCollisionFilterInfo@hkpShapeContainer@@UBAII@Z",
+      "symbol": "?getCollisionFilterInfo@hkpShapeContainer@@UBAII@Z",
+      "rva": "0x83f6b070",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpcollide/hkpShapeContainer.cpp"
+    },
+    {
+      "name": "?getNumChildShapes@hkpShapeContainer@@UBAHXZ",
+      "symbol": "?getNumChildShapes@hkpShapeContainer@@UBAHXZ",
+      "rva": "0x83f6b080",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkpcollide/hkpShapeContainer.cpp"
+    },
+    {
+      "name": "?getChildShape@hkpSingleShapeContainer@@UBAPBVhkpShape@@IAAY0CAA@D@Z",
+      "symbol": "?getChildShape@hkpSingleShapeContainer@@UBAPBVhkpShape@@IAAY0CAA@D@Z",
+      "rva": "0x83f6b108",
+      "size_bytes": 212,
+      "tu_file": "src/havok/hkpcollide/hkpShapeContainer.cpp"
+    }
+  ]
+}

@@ -52,6 +52,7 @@ public:
     }
 
 protected:
+    friend class hkpShapeDisplayViewer;
     hkGeometry * m_geometry;
     hkTransform m_transform;
     hkDisplayGeometryType m_type;

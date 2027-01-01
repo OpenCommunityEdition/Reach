@@ -11,6 +11,16 @@
 class hkpGskCache
 {
 public:
+    enum GskFlagValues
+    {
+        FLAG_CYLINDER_A = 1,
+        FLAG_CYLINDER_B = 2,
+        FLAG_USE_CAPSULE_A = 4,
+        FLAG_USE_CAPSULE_B = 8,
+        FLAG_CYLINDER_MASK = 15,
+        FLAG_DISABLE_CONTACT_TIM = 16
+    };
+
     void init(class hkpConvexShape const *, class hkpConvexShape const *, class hkTransform const &);
     void initTriangle(hkpConvexShape const *, class hkpTriangleShape const *, hkTransform const &);
 

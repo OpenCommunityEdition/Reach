@@ -1,0 +1,498 @@
+{
+  "cluster": "hkpShapeDisplayViewer",
+  "description": "havok/hkputilities/hkpShapeDisplayViewer.cpp (69 functions, 11420 bytes of .text)",
+  "tus": [
+    "src/havok/hkputilities/hkpShapeDisplayViewer.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpdynamics/hkpPropertyClass.h",
+    "src/havok/hkpdynamics/hkpWorldObject.h",
+    "src/havok/hkputilities/hkpShapeDisplayViewer.h",
+    "src/havok/hkvisualize/hkDisplayGeometry.h"
+  ],
+  "functions": [
+    {
+      "name": "?create@hkpShapeDisplayViewer@@SAPAVhkProcess@@ABV?$hkArray@PAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "?create@hkpShapeDisplayViewer@@SAPAVhkProcess@@ABV?$hkArray@PAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x83f44468",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkputilities/hkpShapeDisplayViewer.cpp"
+    },
+    {
+      "name": "?registerViewer@hkpShapeDisplayViewer@@SAXXZ",
+      "symbol": "?registerViewer@hkpShapeDisplayViewer@@SAXXZ",
+      "rva": "0x83f444e8",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkputilities/hkpShapeDisplayViewer.cpp"
+    },
+    {
+      "name": "??0hkpShapeDisplayViewer@@IAA@ABV?$hkArray@PAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "??0hkpShapeDisplayViewer@@IAA@ABV?$hkArray@PAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x83f44540",
+      "size_bytes": 660,
+      "tu_file": "src/havok/hkputilities/hkpShapeDisplayViewer.cpp"
+    },
+    {
+      "name": "?init@hkpShapeDisplayViewer@@UAAXXZ",
+      "symbol": "?init@hkpShapeDisplayViewer@@UAAXXZ",
+      "rva": "0x83f447d8",
+      "size_bytes": 132,
+      "tu_file": "src/havok/hkputilities/hkpShapeDisplayViewer.cpp"
+    },
+    {
+      "name": "??1hkpShapeDisplayViewer@@MAA@XZ",
+      "symbol": "??1hkpShapeDisplayViewer@@MAA@XZ",
+      "rva": "0x83f44860",
+      "size_bytes": 264,
+      "tu_file": "src/havok/hkputilities/hkpShapeDisplayViewer.cpp"
+    },
+    {
+      "name": "?worldRemovedCallback@hkpShapeDisplayViewer@@UAAXPAVhkpWorld@@@Z",
+      "symbol": "?worldRemovedCallback@hkpShapeDisplayViewer@@UAAXPAVhkpWorld@@@Z",
+      "rva": "0x83f44968",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkputilities/hkpShapeDisplayViewer.cpp"
+    },
+    {
+      "name": "?worldAddedCallback@hkpShapeDisplayViewer@@UAAXPAVhkpWorld@@@Z",
+      "symbol": "?worldAddedCallback@hkpShapeDisplayViewer@@UAAXPAVhkpWorld@@@Z",
+      "rva": "0x83f449c0",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkputilities/hkpShapeDisplayViewer.cpp"
+    },
+    {
+      "name": "?addWorld@hkpShapeDisplayViewer@@QAAXPAVhkpWorld@@@Z",
+      "symbol": "?addWorld@hkpShapeDisplayViewer@@QAAXPAVhkpWorld@@@Z",
+      "rva": "0x83f449f8",
+      "size_bytes": 708,
+      "tu_file": "src/havok/hkputilities/hkpShapeDisplayViewer.cpp"
+    },
+    {
+      "name": "?setInstancingEnabled@hkpShapeDisplayViewer@@QAAX_N@Z",
+      "symbol": "?setInstancingEnabled@hkpShapeDisplayViewer@@QAAX_N@Z",
+      "rva": "0x83f44cc0",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkputilities/hkpShapeDisplayViewer.cpp"
+    },
+    {
+      "name": "?setAutoColorMode@hkpShapeDisplayViewer@@QAAX_N@Z",
+      "symbol": "?setAutoColorMode@hkpShapeDisplayViewer@@QAAX_N@Z",
+      "rva": "0x83f44cf8",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkputilities/hkpShapeDisplayViewer.cpp"
+    },
+    {
+      "name": "?setDisplayBodyCachingEnabled@hkpShapeDisplayViewer@@QAAX_N@Z",
+      "symbol": "?setDisplayBodyCachingEnabled@hkpShapeDisplayViewer@@QAAX_N@Z",
+      "rva": "0x83f44d30",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkputilities/hkpShapeDisplayViewer.cpp"
+    },
+    {
+      "name": "?setDisplayBodyCreateEnabled@hkpShapeDisplayViewer@@QAAX_N@Z",
+      "symbol": "?setDisplayBodyCreateEnabled@hkpShapeDisplayViewer@@QAAX_N@Z",
+      "rva": "0x83f44d68",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkputilities/hkpShapeDisplayViewer.cpp"
+    },
+    {
+      "name": "?setAutoGeometryCreation@hkpShapeDisplayViewer@@QAAX_N@Z",
+      "symbol": "?setAutoGeometryCreation@hkpShapeDisplayViewer@@QAAX_N@Z",
+      "rva": "0x83f44da0",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkputilities/hkpShapeDisplayViewer.cpp"
+    },
+    {
+      "name": "?entityAddedCallback@hkpShapeDisplayViewer@@UAAXPAVhkpEntity@@@Z",
+      "symbol": "?entityAddedCallback@hkpShapeDisplayViewer@@UAAXPAVhkpEntity@@@Z",
+      "rva": "0x83f44dd8",
+      "size_bytes": 1924,
+      "tu_file": "src/havok/hkputilities/hkpShapeDisplayViewer.cpp"
+    },
+    {
+      "name": "?_getProxyShape@@YAPBVhkpShape@@PAVhkpEntity@@_NAA_N@Z",
+      "symbol": "?_getProxyShape@@YAPBVhkpShape@@PAVhkpEntity@@_NAA_N@Z",
+      "rva": "0x83f45560",
+      "size_bytes": 380,
+      "tu_file": "src/havok/hkputilities/hkpShapeDisplayViewer.cpp"
+    },
+    {
+      "name": "?entityRemovedCallback@hkpShapeDisplayViewer@@UAAXPAVhkpEntity@@@Z",
+      "symbol": "?entityRemovedCallback@hkpShapeDisplayViewer@@UAAXPAVhkpEntity@@@Z",
+      "rva": "0x83f456e0",
+      "size_bytes": 600,
+      "tu_file": "src/havok/hkputilities/hkpShapeDisplayViewer.cpp"
+    },
+    {
+      "name": "?clearCache@hkpShapeDisplayViewer@@QAAXXZ",
+      "symbol": "?clearCache@hkpShapeDisplayViewer@@QAAXXZ",
+      "rva": "0x83f45938",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkputilities/hkpShapeDisplayViewer.cpp"
+    },
+    {
+      "name": "?synchronizeTransforms@hkpShapeDisplayViewer@@UAAXPAVhkDebugDisplayHandler@@PAVhkpWorld@@@Z",
+      "symbol": "?synchronizeTransforms@hkpShapeDisplayViewer@@UAAXPAVhkDebugDisplayHandler@@PAVhkpWorld@@@Z",
+      "rva": "0x83f45968",
+      "size_bytes": 772,
+      "tu_file": "src/havok/hkputilities/hkpShapeDisplayViewer.cpp"
+    },
+    {
+      "name": "?synchronizeTransforms@hkpShapeDisplayViewer@@UAAXPAVhkpWorld@@@Z",
+      "symbol": "?synchronizeTransforms@hkpShapeDisplayViewer@@UAAXPAVhkpWorld@@@Z",
+      "rva": "0x83f45c70",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpShapeDisplayViewer.cpp"
+    },
+    {
+      "name": "?postSimulationCallback@hkpShapeDisplayViewer@@UAAXPAVhkpWorld@@@Z",
+      "symbol": "?postSimulationCallback@hkpShapeDisplayViewer@@UAAXPAVhkpWorld@@@Z",
+      "rva": "0x83f45cb8",
+      "size_bytes": 372,
+      "tu_file": "src/havok/hkputilities/hkpShapeDisplayViewer.cpp"
+    },
+    {
+      "name": "?removeAllGeometries@hkpShapeDisplayViewer@@QAAXH@Z",
+      "symbol": "?removeAllGeometries@hkpShapeDisplayViewer@@QAAXH@Z",
+      "rva": "0x83f45e30",
+      "size_bytes": 244,
+      "tu_file": "src/havok/hkputilities/hkpShapeDisplayViewer.cpp"
+    },
+    {
+      "name": "?findWorld@hkpShapeDisplayViewer@@QAAHPAVhkpWorld@@@Z",
+      "symbol": "?findWorld@hkpShapeDisplayViewer@@QAAHPAVhkpWorld@@@Z",
+      "rva": "0x83f45f28",
+      "size_bytes": 144,
+      "tu_file": "src/havok/hkputilities/hkpShapeDisplayViewer.cpp"
+    },
+    {
+      "name": "?removeWorld@hkpShapeDisplayViewer@@QAAXH@Z",
+      "symbol": "?removeWorld@hkpShapeDisplayViewer@@QAAXH@Z",
+      "rva": "0x83f45fb8",
+      "size_bytes": 344,
+      "tu_file": "src/havok/hkputilities/hkpShapeDisplayViewer.cpp"
+    },
+    {
+      "name": "?inactiveEntityMovedCallback@hkpShapeDisplayViewer@@UAAXPAVhkpEntity@@@Z",
+      "symbol": "?inactiveEntityMovedCallback@hkpShapeDisplayViewer@@UAAXPAVhkpEntity@@@Z",
+      "rva": "0x83f46110",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkputilities/hkpShapeDisplayViewer.cpp"
+    },
+    {
+      "name": "?getName@hkpShapeDisplayViewer@@SAPBDXZ",
+      "symbol": "?getName@hkpShapeDisplayViewer@@SAPBDXZ",
+      "rva": "0x83f46198",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkputilities/hkpShapeDisplayViewer.cpp"
+    },
+    {
+      "name": "?getProcessTag@hkpShapeDisplayViewer@@UAAHXZ",
+      "symbol": "?getProcessTag@hkpShapeDisplayViewer@@UAAHXZ",
+      "rva": "0x83f461a8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpShapeDisplayViewer.cpp"
+    },
+    {
+      "name": "merged_83F461B8",
+      "symbol": "merged_83F461B8",
+      "rva": "0x83f461b8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpShapeDisplayViewer.cpp"
+    },
+    {
+      "name": "??1?$hkPointerMap@PBVhkpShape@@KUhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkPointerMap@PBVhkpShape@@KUhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x83f46200",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkputilities/hkpShapeDisplayViewer.cpp"
+    },
+    {
+      "name": "??2WorldToEntityData@hkpShapeDisplayViewer@@SAPAXI@Z",
+      "symbol": "??2WorldToEntityData@hkpShapeDisplayViewer@@SAPAXI@Z",
+      "rva": "0x83f46228",
+      "size_bytes": 168,
+      "tu_file": "src/havok/hkputilities/hkpShapeDisplayViewer.cpp"
+    },
+    {
+      "name": "??0WorldToEntityData@hkpShapeDisplayViewer@@QAA@XZ",
+      "symbol": "??0WorldToEntityData@hkpShapeDisplayViewer@@QAA@XZ",
+      "rva": "0x83f462d0",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkputilities/hkpShapeDisplayViewer.cpp"
+    },
+    {
+      "name": "?getPtr@hkpPropertyValue@@QBAPAXXZ",
+      "symbol": "?getPtr@hkpPropertyValue@@QBAPAXXZ",
+      "rva": "0x83f46300",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkputilities/hkpShapeDisplayViewer.cpp"
+    },
+    {
+      "name": "?getId@hkpShapeDisplayViewer@@SAKPAVhkpEntity@@@Z",
+      "symbol": "?getId@hkpShapeDisplayViewer@@SAKPAVhkpEntity@@@Z",
+      "rva": "0x83f46318",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkputilities/hkpShapeDisplayViewer.cpp"
+    },
+    {
+      "name": "?approxTransformAt@hkpRigidBody@@QBAXMAAVhkTransform@@@Z",
+      "symbol": "?approxTransformAt@hkpRigidBody@@QBAXMAAVhkTransform@@@Z",
+      "rva": "0x83f46388",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkputilities/hkpShapeDisplayViewer.cpp"
+    },
+    {
+      "name": "??_GWorldToEntityData@hkpShapeDisplayViewer@@QAAPAXI@Z",
+      "symbol": "??_GWorldToEntityData@hkpShapeDisplayViewer@@QAAPAXI@Z",
+      "rva": "0x83f463e0",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpShapeDisplayViewer.cpp"
+    },
+    {
+      "name": "??3WorldToEntityData@hkpShapeDisplayViewer@@SAXPAX@Z",
+      "symbol": "??3WorldToEntityData@hkpShapeDisplayViewer@@SAXPAX@Z",
+      "rva": "0x83f46428",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkputilities/hkpShapeDisplayViewer.cpp"
+    },
+    {
+      "name": "??1WorldToEntityData@hkpShapeDisplayViewer@@QAA@XZ",
+      "symbol": "??1WorldToEntityData@hkpShapeDisplayViewer@@QAA@XZ",
+      "rva": "0x83f46480",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkputilities/hkpShapeDisplayViewer.cpp"
+    },
+    {
+      "name": "??0?$hkArray@PAUWorldToEntityData@hkpShapeDisplayViewer@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??0?$hkArray@PAUWorldToEntityData@hkpShapeDisplayViewer@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x83f464b0",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkputilities/hkpShapeDisplayViewer.cpp"
+    },
+    {
+      "name": "?pushBack@?$hkArray@PAUWorldToEntityData@hkpShapeDisplayViewer@@UhkContainerHeapAllocator@@@@QAAXABQAUWorldToEntityData@hkpShapeDisplayViewer@@@Z",
+      "symbol": "?pushBack@?$hkArray@PAUWorldToEntityData@hkpShapeDisplayViewer@@UhkContainerHeapAllocator@@@@QAAXABQAUWorldToEntityData@hkpShapeDisplayViewer@@@Z",
+      "rva": "0x83f464e0",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkputilities/hkpShapeDisplayViewer.cpp"
+    },
+    {
+      "name": "??0?$hkPointerMap@PBVhkpShape@@KUhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??0?$hkPointerMap@PBVhkpShape@@KUhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x83f46540",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkputilities/hkpShapeDisplayViewer.cpp"
+    },
+    {
+      "name": "?insert@?$hkPointerMap@PBVhkpShape@@KUhkContainerHeapAllocator@@@@QAAHPBVhkpShape@@K@Z",
+      "symbol": "?insert@?$hkPointerMap@PBVhkpShape@@KUhkContainerHeapAllocator@@@@QAAHPBVhkpShape@@K@Z",
+      "rva": "0x83f46570",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkputilities/hkpShapeDisplayViewer.cpp"
+    },
+    {
+      "name": "?getWithDefault@?$hkPointerMap@PBVhkpShape@@KUhkContainerHeapAllocator@@@@QBAKPBVhkpShape@@K@Z",
+      "symbol": "?getWithDefault@?$hkPointerMap@PBVhkpShape@@KUhkContainerHeapAllocator@@@@QBAKPBVhkpShape@@K@Z",
+      "rva": "0x83f465a8",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkputilities/hkpShapeDisplayViewer.cpp"
+    },
+    {
+      "name": "?remove@?$hkPointerMap@PBVhkpShape@@KUhkContainerHeapAllocator@@@@QAA?AW4hkResult@@PBVhkpShape@@@Z",
+      "symbol": "?remove@?$hkPointerMap@PBVhkpShape@@KUhkContainerHeapAllocator@@@@QAA?AW4hkResult@@PBVhkpShape@@@Z",
+      "rva": "0x83f465e0",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkputilities/hkpShapeDisplayViewer.cpp"
+    },
+    {
+      "name": "?clear@?$hkPointerMap@PBVhkpShape@@KUhkContainerHeapAllocator@@@@QAAXXZ",
+      "symbol": "?clear@?$hkPointerMap@PBVhkpShape@@KUhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x83f46610",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkputilities/hkpShapeDisplayViewer.cpp"
+    },
+    {
+      "name": "??1?$hkInplaceArray@PAVhkDisplayGeometry@@$07UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkInplaceArray@PAVhkDisplayGeometry@@$07UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x83f46638",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkputilities/hkpShapeDisplayViewer.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@PAUWorldToEntityData@hkpShapeDisplayViewer@@@@QAA@XZ",
+      "symbol": "??0?$hkArrayBase@PAUWorldToEntityData@hkpShapeDisplayViewer@@@@QAA@XZ",
+      "rva": "0x83f46660",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkputilities/hkpShapeDisplayViewer.cpp"
+    },
+    {
+      "name": "??A?$hkArrayBase@PAUWorldToEntityData@hkpShapeDisplayViewer@@@@QAAAAPAUWorldToEntityData@hkpShapeDisplayViewer@@H@Z",
+      "symbol": "??A?$hkArrayBase@PAUWorldToEntityData@hkpShapeDisplayViewer@@@@QAAAAPAUWorldToEntityData@hkpShapeDisplayViewer@@H@Z",
+      "rva": "0x83f46690",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkputilities/hkpShapeDisplayViewer.cpp"
+    },
+    {
+      "name": "?getSize@?$hkArrayBase@PAUWorldToEntityData@hkpShapeDisplayViewer@@@@QBAHXZ",
+      "symbol": "?getSize@?$hkArrayBase@PAUWorldToEntityData@hkpShapeDisplayViewer@@@@QBAHXZ",
+      "rva": "0x83f46738",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpShapeDisplayViewer.cpp"
+    },
+    {
+      "name": "?removeAt@?$hkArrayBase@PAUWorldToEntityData@hkpShapeDisplayViewer@@@@QAAXH@Z",
+      "symbol": "?removeAt@?$hkArrayBase@PAUWorldToEntityData@hkpShapeDisplayViewer@@@@QAAXH@Z",
+      "rva": "0x83f46748",
+      "size_bytes": 284,
+      "tu_file": "src/havok/hkputilities/hkpShapeDisplayViewer.cpp"
+    },
+    {
+      "name": "?_pushBack@?$hkArrayBase@PAUWorldToEntityData@hkpShapeDisplayViewer@@@@QAAXAAVhkMemoryAllocator@@ABQAUWorldToEntityData@hkpShapeDisplayViewer@@@Z",
+      "symbol": "?_pushBack@?$hkArrayBase@PAUWorldToEntityData@hkpShapeDisplayViewer@@@@QAAXAAVhkMemoryAllocator@@ABQAUWorldToEntityData@hkpShapeDisplayViewer@@@Z",
+      "rva": "0x83f46868",
+      "size_bytes": 368,
+      "tu_file": "src/havok/hkputilities/hkpShapeDisplayViewer.cpp"
+    },
+    {
+      "name": "??1?$hkArray@PAUWorldToEntityData@hkpShapeDisplayViewer@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@PAUWorldToEntityData@hkpShapeDisplayViewer@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x83f469d8",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkputilities/hkpShapeDisplayViewer.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@PAUWorldToEntityData@hkpShapeDisplayViewer@@@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@PAUWorldToEntityData@hkpShapeDisplayViewer@@@@QAA@XZ",
+      "rva": "0x83f46a08",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkputilities/hkpShapeDisplayViewer.cpp"
+    },
+    {
+      "name": "??A?$hkArrayBase@PAVhkProcessContext@@@@QBAABQAVhkProcessContext@@H@Z",
+      "symbol": "??A?$hkArrayBase@PAVhkProcessContext@@@@QBAABQAVhkProcessContext@@H@Z",
+      "rva": "0x83f46b78",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkputilities/hkpShapeDisplayViewer.cpp"
+    },
+    {
+      "name": "?getSize@?$hkArrayBase@PAVhkProcessContext@@@@QBAHXZ",
+      "symbol": "?getSize@?$hkArrayBase@PAVhkProcessContext@@@@QBAHXZ",
+      "rva": "0x83f46c20",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpShapeDisplayViewer.cpp"
+    },
+    {
+      "name": "?pushBackUnchecked@?$hkArrayBase@PAVhkDisplayGeometry@@@@QAAXABQAVhkDisplayGeometry@@@Z",
+      "symbol": "?pushBackUnchecked@?$hkArrayBase@PAVhkDisplayGeometry@@@@QAAXABQAVhkDisplayGeometry@@@Z",
+      "rva": "0x83f46c30",
+      "size_bytes": 224,
+      "tu_file": "src/havok/hkputilities/hkpShapeDisplayViewer.cpp"
+    },
+    {
+      "name": "??0?$hkInplaceArray@PAVhkDisplayGeometry@@$07UhkContainerHeapAllocator@@@@QAA@H@Z",
+      "symbol": "??0?$hkInplaceArray@PAVhkDisplayGeometry@@$07UhkContainerHeapAllocator@@@@QAA@H@Z",
+      "rva": "0x83f46d10",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkputilities/hkpShapeDisplayViewer.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@PAUWorldToEntityData@hkpShapeDisplayViewer@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@PAUWorldToEntityData@hkpShapeDisplayViewer@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x83f46d50",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkputilities/hkpShapeDisplayViewer.cpp"
+    },
+    {
+      "name": "??0?$hkArray@PAVhkDisplayGeometry@@UhkContainerHeapAllocator@@@@QAA@PAPAVhkDisplayGeometry@@HH@Z",
+      "symbol": "??0?$hkArray@PAVhkDisplayGeometry@@UhkContainerHeapAllocator@@@@QAA@PAPAVhkDisplayGeometry@@HH@Z",
+      "rva": "0x83f46da0",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkputilities/hkpShapeDisplayViewer.cpp"
+    },
+    {
+      "name": "?getCapacity@?$hkArrayBase@PAUWorldToEntityData@hkpShapeDisplayViewer@@@@QBAHXZ",
+      "symbol": "?getCapacity@?$hkArrayBase@PAUWorldToEntityData@hkpShapeDisplayViewer@@@@QBAHXZ",
+      "rva": "0x83f46de8",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkputilities/hkpShapeDisplayViewer.cpp"
+    },
+    {
+      "name": "?_clearAndDeallocate@?$hkArrayBase@PAUWorldToEntityData@hkpShapeDisplayViewer@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@PAUWorldToEntityData@hkpShapeDisplayViewer@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x83f46e00",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkputilities/hkpShapeDisplayViewer.cpp"
+    },
+    {
+      "name": "??$destruct@PAUWorldToEntityData@hkpShapeDisplayViewer@@@hkArrayUtil@@SAXPAPAUWorldToEntityData@hkpShapeDisplayViewer@@HU?$hkTraitBool@$00@@@Z",
+      "symbol": "??$destruct@PAUWorldToEntityData@hkpShapeDisplayViewer@@@hkArrayUtil@@SAXPAPAUWorldToEntityData@hkpShapeDisplayViewer@@HU?$hkTraitBool@$00@@@Z",
+      "rva": "0x83f46e88",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpShapeDisplayViewer.cpp"
+    },
+    {
+      "name": "??$constructWithCopy@PAUWorldToEntityData@hkpShapeDisplayViewer@@@hkArrayUtil@@SAXPAPAUWorldToEntityData@hkpShapeDisplayViewer@@HABQAU12@U?$hkTraitBool@$00@@@Z",
+      "symbol": "??$constructWithCopy@PAUWorldToEntityData@hkpShapeDisplayViewer@@@hkArrayUtil@@SAXPAPAUWorldToEntityData@hkpShapeDisplayViewer@@HABQAU12@U?$hkTraitBool@$00@@@Z",
+      "rva": "0x83f46e98",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkputilities/hkpShapeDisplayViewer.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@PAVhkDisplayGeometry@@@@QAA@PAPAVhkDisplayGeometry@@HH@Z",
+      "symbol": "??0?$hkArrayBase@PAVhkDisplayGeometry@@@@QAA@PAPAVhkDisplayGeometry@@HH@Z",
+      "rva": "0x83f46ef0",
+      "size_bytes": 424,
+      "tu_file": "src/havok/hkputilities/hkpShapeDisplayViewer.cpp"
+    },
+    {
+      "name": "?clear@?$hkArrayBase@PAUWorldToEntityData@hkpShapeDisplayViewer@@@@QAAXXZ",
+      "symbol": "?clear@?$hkArrayBase@PAUWorldToEntityData@hkpShapeDisplayViewer@@@@QAAXXZ",
+      "rva": "0x83f47098",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkputilities/hkpShapeDisplayViewer.cpp"
+    },
+    {
+      "name": "??_EhkpShapeDisplayViewer@@OCA@AAPAXI@Z",
+      "symbol": "??_EhkpShapeDisplayViewer@@OCA@AAPAXI@Z",
+      "rva": "0x83f470f0",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkputilities/hkpShapeDisplayViewer.cpp"
+    },
+    {
+      "name": "??_EhkpShapeDisplayViewer@@O7AAPAXI@Z",
+      "symbol": "??_EhkpShapeDisplayViewer@@O7AAPAXI@Z",
+      "rva": "0x83f470f8",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkputilities/hkpShapeDisplayViewer.cpp"
+    },
+    {
+      "name": "??_EhkpShapeDisplayViewer@@OCI@AAPAXI@Z",
+      "symbol": "??_EhkpShapeDisplayViewer@@OCI@AAPAXI@Z",
+      "rva": "0x83f47100",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkputilities/hkpShapeDisplayViewer.cpp"
+    },
+    {
+      "name": "??_EhkpShapeDisplayViewer@@OCM@AAPAXI@Z",
+      "symbol": "??_EhkpShapeDisplayViewer@@OCM@AAPAXI@Z",
+      "rva": "0x83f47108",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkputilities/hkpShapeDisplayViewer.cpp"
+    },
+    {
+      "name": "??__EHK_SHAPE_DISPLAY_VIEWER_DEFAULT_OBJECT_COLOR@@YAXXZ",
+      "symbol": "??__EHK_SHAPE_DISPLAY_VIEWER_DEFAULT_OBJECT_COLOR@@YAXXZ",
+      "rva": "0x85016df8",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkputilities/hkpShapeDisplayViewer.cpp"
+    },
+    {
+      "name": "??__EHK_SHAPE_DISPLAY_VIEWER_DEFAULT_FIXED_OBJECT_COLOR@@YAXXZ",
+      "symbol": "??__EHK_SHAPE_DISPLAY_VIEWER_DEFAULT_FIXED_OBJECT_COLOR@@YAXXZ",
+      "rva": "0x85016e30",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkputilities/hkpShapeDisplayViewer.cpp"
+    }
+  ]
+}

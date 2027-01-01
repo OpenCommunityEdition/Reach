@@ -23,6 +23,8 @@ struct hkpGskManifold
 
     hkpGskManifold();
     void init();
+    int getTotalSizeInBytes() const;
+    unsigned short const * getVertexIds() const;
 
     unsigned char m_numVertsA;
     unsigned char m_numVertsB;
@@ -36,6 +38,25 @@ extern "C" void hkGskManifold_removePoint(hkpGskManifold & manifold, int index);
 extern "C" void hkGskManifold_cleanup(hkpGskManifold & manifold, hkpContactMgr * manager, hkpConstraintOwner & owner);
 
 /* ---------- prototypes */
+
+#include "havok/hkpcollide/hkpConvexShape.h"
+#include "havok/hkpcollide/hkpCdVertex.h"
+#include "havok/hkbase/hkMemoryRouter.h"
+
+struct hkpProcessCollisionOutput;
+
+struct hkpGskManifoldWork
+{
+    hkpCdVertex m_vertices[16];
+    hkVector4 m_separatingNormal;
+    hkPadSpu<float> m_radiusA;
+    hkPadSpu<float> m_radiusB;
+    hkPadSpu<float> m_tolerance;
+    hkPadSpu<float> m_maxDistanceSquared;
+};
+
+extern "C" void hkGskManifold_init(hkpGskManifold const &, hkVector4 const &, hkpCdBody const &, hkpCdBody const &, float, hkpGskManifoldWork &);
+extern "C" void hkGskManifold_verifyAndGetPoints(hkpGskManifold &, hkpGskManifoldWork const &, int, hkpProcessCollisionOutput &, hkpContactMgr *);
 
 /* ---------- globals */
 

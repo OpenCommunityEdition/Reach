@@ -1,0 +1,162 @@
+{
+  "cluster": "hkStatisticsCollectorUtil",
+  "description": "havok/hkbase/hkStatisticsCollectorUtil.cpp (21 functions, 5612 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkStatisticsCollectorUtil.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkBaseTypes.h",
+    "src/havok/hkbase/hkClassMember.h",
+    "src/havok/hkbase/hkStatisticsCollector.h",
+    "src/havok/hkbase/hkStatisticsCollectorUtil.h"
+  ],
+  "functions": [
+    {
+      "name": "?_addCstring@hkStatisticsCollectorUtil@@KAXABVhkClassMember@@PBDPAVhkStatisticsCollector@@@Z",
+      "symbol": "?_addCstring@hkStatisticsCollectorUtil@@KAXABVhkClassMember@@PBDPAVhkStatisticsCollector@@@Z",
+      "rva": "0x83ecf300",
+      "size_bytes": 176,
+      "tu_file": "src/havok/hkbase/hkStatisticsCollectorUtil.cpp"
+    },
+    {
+      "name": "?_addObject@hkStatisticsCollectorUtil@@KAXPBDPBXABVhkClass@@PAVhkStatisticsCollector@@@Z",
+      "symbol": "?_addObject@hkStatisticsCollectorUtil@@KAXPBDPBXABVhkClass@@PAVhkStatisticsCollector@@@Z",
+      "rva": "0x83ecf3b0",
+      "size_bytes": 176,
+      "tu_file": "src/havok/hkbase/hkStatisticsCollectorUtil.cpp"
+    },
+    {
+      "name": "?_getArrayElementSize@hkStatisticsCollectorUtil@@KAHABVhkClassMember@@@Z",
+      "symbol": "?_getArrayElementSize@hkStatisticsCollectorUtil@@KAHABVhkClassMember@@@Z",
+      "rva": "0x83ecf460",
+      "size_bytes": 168,
+      "tu_file": "src/havok/hkbase/hkStatisticsCollectorUtil.cpp"
+    },
+    {
+      "name": "?_addArrayData@hkStatisticsCollectorUtil@@KAXPBDPAXHHHPAVhkStatisticsCollector@@@Z",
+      "symbol": "?_addArrayData@hkStatisticsCollectorUtil@@KAXPBDPAXHHHPAVhkStatisticsCollector@@@Z",
+      "rva": "0x83ecf508",
+      "size_bytes": 160,
+      "tu_file": "src/havok/hkbase/hkStatisticsCollectorUtil.cpp"
+    },
+    {
+      "name": "?_addHomogeneousArrayContents@hkStatisticsCollectorUtil@@KAXPBDABVhkClass@@PAXHPAVhkStatisticsCollector@@@Z",
+      "symbol": "?_addHomogeneousArrayContents@hkStatisticsCollectorUtil@@KAXPBDABVhkClass@@PAXHPAVhkStatisticsCollector@@@Z",
+      "rva": "0x83ecf5a8",
+      "size_bytes": 348,
+      "tu_file": "src/havok/hkbase/hkStatisticsCollectorUtil.cpp"
+    },
+    {
+      "name": "?_addArrayContents@hkStatisticsCollectorUtil@@KAXABVhkClassMember@@PAXHPAVhkStatisticsCollector@@@Z",
+      "symbol": "?_addArrayContents@hkStatisticsCollectorUtil@@KAXABVhkClassMember@@PAXHPAVhkStatisticsCollector@@@Z",
+      "rva": "0x83ecf708",
+      "size_bytes": 604,
+      "tu_file": "src/havok/hkbase/hkStatisticsCollectorUtil.cpp"
+    },
+    {
+      "name": "?_findObjectName@@YAPBDPBXABVhkClass@@@Z",
+      "symbol": "?_findObjectName@@YAPBDPBXABVhkClass@@@Z",
+      "rva": "0x83ecf968",
+      "size_bytes": 336,
+      "tu_file": "src/havok/hkbase/hkStatisticsCollectorUtil.cpp"
+    },
+    {
+      "name": "?_addObjectContents@hkStatisticsCollectorUtil@@KAXPBDPBXABVhkClass@@PAVhkStatisticsCollector@@@Z",
+      "symbol": "?_addObjectContents@hkStatisticsCollectorUtil@@KAXPBDPBXABVhkClass@@PAVhkStatisticsCollector@@@Z",
+      "rva": "0x83ecfab8",
+      "size_bytes": 184,
+      "tu_file": "src/havok/hkbase/hkStatisticsCollectorUtil.cpp"
+    },
+    {
+      "name": "?isMemberSimple@hkStatisticsCollectorUtil@@SA?AVhkBool@@ABVhkClassMember@@@Z",
+      "symbol": "?isMemberSimple@hkStatisticsCollectorUtil@@SA?AVhkBool@@ABVhkClassMember@@@Z",
+      "rva": "0x83ecfb70",
+      "size_bytes": 456,
+      "tu_file": "src/havok/hkbase/hkStatisticsCollectorUtil.cpp"
+    },
+    {
+      "name": "?_isClassSimple@hkStatisticsCollectorUtil@@KA?AVhkBool@@ABVhkClass@@@Z",
+      "symbol": "?_isClassSimple@hkStatisticsCollectorUtil@@KA?AVhkBool@@ABVhkClass@@@Z",
+      "rva": "0x83ecfd38",
+      "size_bytes": 168,
+      "tu_file": "src/havok/hkbase/hkStatisticsCollectorUtil.cpp"
+    },
+    {
+      "name": "?isClassSimple@hkStatisticsCollectorUtil@@SA?AVhkBool@@ABVhkClass@@@Z",
+      "symbol": "?isClassSimple@hkStatisticsCollectorUtil@@SA?AVhkBool@@ABVhkClass@@@Z",
+      "rva": "0x83ecfde0",
+      "size_bytes": 132,
+      "tu_file": "src/havok/hkbase/hkStatisticsCollectorUtil.cpp"
+    },
+    {
+      "name": "?addClassContents@hkStatisticsCollectorUtil@@SAXPBXABVhkClass@@PAVhkStatisticsCollector@@@Z",
+      "symbol": "?addClassContents@hkStatisticsCollectorUtil@@SAXPBXABVhkClass@@PAVhkStatisticsCollector@@@Z",
+      "rva": "0x83ecfe68",
+      "size_bytes": 1856,
+      "tu_file": "src/havok/hkbase/hkStatisticsCollectorUtil.cpp"
+    },
+    {
+      "name": "?addClassContentsAll@hkStatisticsCollectorUtil@@SAXPBXABVhkClass@@PAVhkStatisticsCollector@@@Z",
+      "symbol": "?addClassContentsAll@hkStatisticsCollectorUtil@@SAXPBXABVhkClass@@PAVhkStatisticsCollector@@@Z",
+      "rva": "0x83ed05a8",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkbase/hkStatisticsCollectorUtil.cpp"
+    },
+    {
+      "name": "?defaultCalcStatistics@hkStatisticsCollectorUtil@@SAXPBXABVhkClass@@PAVhkStatisticsCollector@@@Z",
+      "symbol": "?defaultCalcStatistics@hkStatisticsCollectorUtil@@SAXPBXABVhkClass@@PAVhkStatisticsCollector@@@Z",
+      "rva": "0x83ed0610",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkbase/hkStatisticsCollectorUtil.cpp"
+    },
+    {
+      "name": "?defaultCalcStatistics@hkStatisticsCollectorUtil@@SAXPBVhkReferencedObject@@PAVhkStatisticsCollector@@@Z",
+      "symbol": "?defaultCalcStatistics@hkStatisticsCollectorUtil@@SAXPBVhkReferencedObject@@PAVhkStatisticsCollector@@@Z",
+      "rva": "0x83ed0650",
+      "size_bytes": 188,
+      "tu_file": "src/havok/hkbase/hkStatisticsCollectorUtil.cpp"
+    },
+    {
+      "name": "?addClassContentsAll@hkStatisticsCollectorUtil@@SAXPBVhkReferencedObject@@PAVhkStatisticsCollector@@@Z",
+      "symbol": "?addClassContentsAll@hkStatisticsCollectorUtil@@SAXPBVhkReferencedObject@@PAVhkStatisticsCollector@@@Z",
+      "rva": "0x83ed0710",
+      "size_bytes": 184,
+      "tu_file": "src/havok/hkbase/hkStatisticsCollectorUtil.cpp"
+    },
+    {
+      "name": "?hasContents@hkStatisticsCollectorUtil@@SA?AVhkBool@@ABVhkClass@@@Z",
+      "symbol": "?hasContents@hkStatisticsCollectorUtil@@SA?AVhkBool@@ABVhkClass@@@Z",
+      "rva": "0x83ed07c8",
+      "size_bytes": 152,
+      "tu_file": "src/havok/hkbase/hkStatisticsCollectorUtil.cpp"
+    },
+    {
+      "name": "?getFlags@hkClassMember@@QBAABV?$hkFlags@W4FlagValues@hkClassMember@@G@@XZ",
+      "symbol": "?getFlags@hkClassMember@@QBAABV?$hkFlags@W4FlagValues@hkClassMember@@G@@XZ",
+      "rva": "0x83ed0860",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkbase/hkStatisticsCollectorUtil.cpp"
+    },
+    {
+      "name": "??8?$hkEnum@W4Type@hkClassMember@@E@@QBA?AVhkBool@@W4Type@hkClassMember@@@Z",
+      "symbol": "??8?$hkEnum@W4Type@hkClassMember@@E@@QBA?AVhkBool@@W4Type@hkClassMember@@@Z",
+      "rva": "0x83ed0870",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkbase/hkStatisticsCollectorUtil.cpp"
+    },
+    {
+      "name": "?anyIsSet@?$hkFlags@W4FlagValues@hkClassMember@@G@@QBA_NG@Z",
+      "symbol": "?anyIsSet@?$hkFlags@W4FlagValues@hkClassMember@@G@@QBA_NG@Z",
+      "rva": "0x83ed08c8",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkbase/hkStatisticsCollectorUtil.cpp"
+    },
+    {
+      "name": "?getCapacityAndFlags@?$hkArrayBase@D@@QBAHXZ",
+      "symbol": "?getCapacityAndFlags@?$hkArrayBase@D@@QBAHXZ",
+      "rva": "0x83ed08f8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkbase/hkStatisticsCollectorUtil.cpp"
+    }
+  ]
+}

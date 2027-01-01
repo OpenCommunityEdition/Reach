@@ -30,6 +30,7 @@ class hkpShape : public hkReferencedObject
 {
 public:
     hkpShapeType getType() const;
+    static void * operator new(unsigned int size);
     static void * operator new(unsigned int size, void * storage);
 
     void getAabb(hkTransform const & transform, float tolerance, hkAabb & bounds) const;

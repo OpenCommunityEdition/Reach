@@ -26,6 +26,7 @@ public:
     hkVector4Comparison compareGreaterThan4(hkVector4 const & other) const;
     hkVector4Comparison compareGreaterThanEqual4(hkVector4 const & other) const;
     void select32(hkVector4 const & a, hkVector4 const & b, hkVector4Comparison const & mask);
+    hkVector4Comparison compareEqual4(hkVector4 const & other) const;
     int equals3(hkVector4 const & other, float tolerance) const;
     void _setMul3(class hkMatrix3 const & matrix, hkVector4 const & v);
     int equals4(hkVector4 const & other, float tolerance) const;
@@ -46,6 +47,7 @@ public:
     hkVector4Comparison compareLessThanEqual4(hkVector4 const & other) const;
 
     hkSimdReal getSimdAt(int component) const;
+    void setReciprocal3(hkVector4 const & value);
     void setNeg3(hkVector4 const & value);
     void setNeg4(hkVector4 const & value);
     void setAbs4(hkVector4 const & value);

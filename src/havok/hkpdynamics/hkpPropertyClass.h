@@ -12,12 +12,14 @@
 #include "havok/hkbase/hkFinishLoadedObjectFlag.h"
 #include "havok/hkbase/hkError.h"
 
-class hkpPropertyValue
+struct hkpPropertyValue
 {
 public:
     static hkClass const & staticClass();
 
     hkpPropertyValue();
+    void * getPtr() const;
+    int getInt() const;
 
     unsigned __int64 m_data;
 };

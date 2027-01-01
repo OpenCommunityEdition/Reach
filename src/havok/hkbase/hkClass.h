@@ -4,6 +4,10 @@
 
 /* ---------- headers */
 
+#ifdef HK_LIBRARY_BUILD
+#include "havok/hkbase/hkBaseTypes.h"
+#endif
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -20,6 +24,9 @@ class hkClass;
 class hkClassEnum;
 class hkClassMember;
 class hkCustomAttributes;
+class hkStreamWriter;
+class hkTypedUnion;
+enum hkResult;
 
 struct hkVariant
 {
@@ -61,6 +68,30 @@ public:
     static hkInternalClassMember const Members[];
     char const * getName() const;
     hkBool isSuperClass(hkClass const & cls) const;
+    hkClass * getParent();
+    int getInheritanceDepth() const;
+    int getNumInterfaces() const;
+    hkClass const * getInterface(int index) const;
+    hkClass const * getDeclaredInterface(int index) const;
+    int getNumEnums() const;
+    int getNumDeclaredEnums() const;
+    hkClassEnum const & getEnum(int enumIndex) const;
+    hkClassEnum const & getDeclaredEnum(int enumIndex) const;
+    hkClassEnum const * getEnumByName(char const * name) const;
+    hkClassEnum const * getDeclaredEnumByName(char const * name) const;
+    hkClassMember const * getDeclaredMemberByName(char const * name) const;
+    int getMemberIndexByName(char const * name) const;
+    int getDeclaredMemberIndexByName(char const * name) const;
+    int getDescribedVersion() const;
+    int hasDefault(int memberIndex) const;
+    int hasDeclaredDefault(int declaredIndex) const;
+    hkResult getDefault(int memberIndex, hkStreamWriter * stream) const;
+    hkResult getDefault(int memberIndex, hkTypedUnion & value) const;
+    hkResult getDeclaredDefault(int declaredIndex, hkStreamWriter * stream) const;
+    hkResult getDeclaredDefault(int declaredIndex, hkTypedUnion & value) const;
+    void writeSignature(hkStreamWriter * stream) const;
+    hkVariant const * getAttribute(char const * name) const;
+    hkFlags<FlagValues, unsigned int> & getFlags();
     int getObjectSize() const;
     hkClass const * getParent() const;
     int getNumDeclaredMembers() const;
@@ -81,6 +112,8 @@ public:
         hkCustomAttributes const * attributes, unsigned int flags, unsigned int version);
 
 private:
+    hkResult retrieveMember(int memberIndex, void const * & data, hkClassMember const * & member) const;
+
     char const * m_name;
     hkClass const * m_parent;
     int m_objectSize;
@@ -91,7 +124,11 @@ private:
     int m_numDeclaredMembers;
     void const * m_defaults;
     hkCustomAttributes const * m_attributes;
+#ifdef HK_LIBRARY_BUILD
+    hkFlags<FlagValues, unsigned int> m_flags;
+#else
     unsigned int m_flags;
+#endif
     unsigned int m_describedVersion;
 };
 

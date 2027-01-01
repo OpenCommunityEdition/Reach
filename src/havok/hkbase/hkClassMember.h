@@ -73,6 +73,15 @@ public:
         DEPRECATED_ENUM_32 = 32
     };
 
+    struct TypeProperties
+    {
+        hkEnum<Type, unsigned char> m_type;
+        char const * m_name;
+        short m_size;
+        short m_align;
+    };
+
+    static TypeProperties const & getClassMemberTypeProperties(Type type);
     static hkClass const & staticClass();
     static hkInternalClassMember const Members[];
 
@@ -87,6 +96,13 @@ public:
     int getCstyleArraySize() const;
     Type getType() const;
     Type getSubType() const;
+    hkBool isNotOwner() const;
+    int getTypeName(char * buffer, int size) const;
+    hkClassEnum const & getEnumClass() const;
+    void setEnumValue(void * ptr, int value) const;
+    hkVariant const * getAttribute(char const * name) const;
+    static Type getTypeOf(char const * name);
+    static Type getSubtypeOf(char const * name);
     int getAlignment() const;
     int getSizeInBytes() const;
     hkFlags<FlagValues, unsigned short> const & getFlags() const;
@@ -99,10 +115,10 @@ public:
     char const * m_name;
     hkClass const * m_class;
     hkClassEnum const * m_enum;
-    unsigned char m_type;
-    unsigned char m_subtype;
+    hkEnum<Type, unsigned char> m_type;
+    hkEnum<Type, unsigned char> m_subtype;
     short m_cArraySize;
-    unsigned short m_flags;
+    hkFlags<FlagValues, unsigned short> m_flags;
     unsigned short m_offset;
     hkCustomAttributes const * m_attributes;
 };

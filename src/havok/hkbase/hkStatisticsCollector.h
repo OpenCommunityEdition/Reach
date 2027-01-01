@@ -72,6 +72,7 @@ protected:
 
     friend class hkpBvTreeStreamAgent;
 
+    friend class hkStatisticsCollectorUtil;
     friend class hkpListAgent;
     friend void hkAgent3Bridge::calcStatistics(hkpAgentEntry *, void *, hkpCollisionInput const &, hkStatisticsCollector *);
 

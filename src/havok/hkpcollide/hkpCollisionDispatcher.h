@@ -145,6 +145,13 @@ struct hkpCollisionQualityInfo
     float m_createContact;
     float m_manifoldTimDistance;
     hkPadSpu<int> m_useContinuousPhysics;
+    float m_useSimpleToiHandling;
+    float m_minSeparation;
+    float m_minExtraSeparation;
+    float m_minSafeDeltaTime;
+    float m_minAbsoluteSafeDeltaTime;
+    float m_toiSeparation;
+    float m_toiExtraSeparation;
 };
 
 #include "havok/hkpcollide/hkpConvexListFilterClass.h"

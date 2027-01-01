@@ -15,6 +15,7 @@
 #include "havok/hkbase/hkStringPtr.h"
 
 class hkpProperty;
+struct hkpPropertyValue;
 class hkaiObjectData;
 class hkpShape;
 class hkpWorld;
@@ -38,6 +39,11 @@ public:
     {
         return m_world;
     }
+    enum MtChecks { MT_CHECKS_ENABLED, MT_CHECKS_DISABLED };
+    bool hasProperty(unsigned int key, MtChecks checks = MT_CHECKS_ENABLED) const;
+    hkpPropertyValue getProperty(unsigned int key, MtChecks checks = MT_CHECKS_ENABLED) const;
+    hkpPropertyValue removeProperty(unsigned int key);
+
     hkBool isAddedToWorld() const;
     void checkReadOnly() const;
 

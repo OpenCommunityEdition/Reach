@@ -27,6 +27,7 @@ public:
     static hkClass const & staticClass();
     static hkInternalClassMember const Members[];
 
+    hkpCapsuleShape(hkVector4 const & a, hkVector4 const & b, float radius);
     explicit hkpCapsuleShape(hkFinishLoadedObjectFlag flag);
     virtual ~hkpCapsuleShape();
     hkVector4 const * getVertices() const;

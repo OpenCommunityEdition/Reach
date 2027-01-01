@@ -14,6 +14,7 @@ template<typename T>
 class hkPadSpu
 {
 public:
+    hkPadSpu(T value);
     hkPadSpu() {}
     T val() const { return m_value; }
     void operator=(T value);

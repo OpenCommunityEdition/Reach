@@ -179,12 +179,12 @@ class hkInplaceArrayAligned16 : public hkArray<T>
 {
 public:
     explicit hkInplaceArrayAligned16(int size = 0)
-        : hkArray<T>(m_storage, size, N)
+        : hkArray<T>(reinterpret_cast<T *>(m_storage), size, N)
     {
     }
 
 private:
-    __declspec(align(16)) T m_storage[N];
+    __declspec(align(16)) hkUint8 m_storage[N * sizeof(T)];
 };
 
 template<typename T>

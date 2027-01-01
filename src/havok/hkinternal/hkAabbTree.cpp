@@ -1,6 +1,11 @@
+#define HK_LIBRARY_BUILD
+#define HK_DISABLE_MATH_CONSTRUCTORS
+#define HK_SOURCE_ROOT "d:\\build\\20090926_024535\\Source\\"
 /* ---------- headers */
 
 #include "havok\hkinternal\hkAabbTree.h"
+
+#include <float.h>
 
 /* ---------- constants */
 
@@ -11,6 +16,580 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+#define __FILE_HAVOK__ ".\\Collide\\Tree\\AabbTree\\hkAabbTree.cpp"
+
+template<class Aabb, class hkIdxType>
+void hkAabbTree<Aabb, hkIdxType>::build(hkAabb * boxes, void ** data, int numLeaves, hkArray<hkIdxType> & indices)
+{
+    m_numLeaves = numLeaves;
+    if (!numLeaves)
+        return;
+    indices.setSize(numLeaves);
+    m_nodeManager.reserve(2 * numLeaves - 1, m_rootNode, m_rootNodeIdx);
+    m_rootNode = m_nodeManager.newNode(m_rootNode, m_rootNodeIdx, m_rootNodeIdx);
+    m_rootNode->setParentNodeIdx(INVALID_IDX);
+    Node * rootPtr = m_rootNode;
+    hkArray<Aabb> treeBoxes;
+    treeBoxes.setSize(numLeaves);
+    for (int i = 0; i < numLeaves; ++i)
+        Aabb::convertAabbToTreeSpace(boxes[i], m_offsetLow, m_offsetHigh, m_scale, treeBoxes[i]);
+
+    if (numLeaves == 1)
+    {
+        m_rootNode->setLeafData(data[0]);
+        m_rootNode->setSkipNodeIdx(INVALID_IDX);
+        indices[0] = m_rootNodeIdx;
+    }
+    else
+    {
+        buildTreeInternal(treeBoxes.begin(), data, numLeaves, m_rootNode, indices, false);
+    }
+#line 291
+    HK_ASSERT(0x0f42169a, rootPtr == m_rootNode);
+    fixupTree(m_rootNode, m_rootNodeIdx, INVALID_IDX);
+    checkConsistency(m_rootNode, 0);
+}
+
+template<class Aabb, class hkIdxType>
+void hkAabbTree<Aabb, hkIdxType>::buildTreeInternal(Aabb * boxes, void ** data, int count, Node * root, hkArray<hkIdxType> & indices, bool rebuilding)
+{
+    hkArray<hkIdxType> permutation;
+    permutation.setSize(count);
+    for (int i = 0; i < count; ++i)
+        permutation[i] = hkIdxType(i);
+
+    typedef OptimizeStruct<Aabb, hkIdxType> Task;
+    hkInplaceArrayAligned16<Task, 64> stack;
+    {
+        hkAabb bounds;
+        bounds.setEmpty();
+        for (int i = 0; i < count; ++i)
+        {
+            hkVector4 center;
+            boxes[i].center(center);
+            bounds.includePoint(center);
+        }
+
+        Task * initial = stack.expandByUnchecked(1);
+        initial->m_start = 0;
+        initial->m_count = count;
+        initial->m_bounds = bounds;
+        initial->m_node = root;
+    }
+
+    while (!stack.isEmpty())
+    {
+        Task entry = stack.back();
+        stack.popBack();
+        if (entry.m_count <= 2)
+        {
+            for (int i = 0; i < 2; ++i)
+            {
+                int pos = entry.m_start + i;
+                int dataIdx = permutation[pos];
+                hkIdxType childIdx;
+                Node * child;
+                if (rebuilding)
+                {
+                    childIdx = indices[dataIdx];
+                    child = getNode(childIdx);
+                }
+                else
+                    child = m_nodeManager.newNode(m_rootNode, m_rootNodeIdx, childIdx);
+                indices[dataIdx] = childIdx;
+                child->m_volume = boxes[dataIdx];
+                child->setLeafData(data[dataIdx]);
+                entry.m_node->setChildIdx(i, childIdx);
+            }
+            continue;
+        }
+
+        hkAabb childSpaces[2];
+        int numChildren[2];
+        splitInto2(entry.m_bounds, boxes, permutation, entry.m_start, entry.m_count,
+            childSpaces[0], childSpaces[1], numChildren[0], numChildren[1]);
+#line 180
+        HK_ASSERT(0x0934350d, numChildren[0] >= 1);
+        HK_ASSERT(0x363e48ab, numChildren[1] >= 1);
+        Task branches[2];
+        for (int i = 0; i < 2; ++i)
+        {
+            hkIdxType childIdx;
+            Node * child;
+            if (numChildren[i] > 1)
+            {
+                child = m_nodeManager.newNode(m_rootNode, m_rootNodeIdx, childIdx);
+                branches[i].m_node = child;
+                branches[i].m_count = numChildren[i];
+                branches[i].m_bounds = childSpaces[i];
+                branches[i].m_start = entry.m_start + numChildren[0] * i;
+            }
+            else
+            {
+                int pos = entry.m_start + numChildren[0] * i;
+                int dataIdx = permutation[pos];
+                if (rebuilding)
+                {
+                    childIdx = indices[dataIdx];
+                    child = getNode(childIdx);
+                }
+                else
+                    child = m_nodeManager.newNode(m_rootNode, m_rootNodeIdx, childIdx);
+                child->m_volume = boxes[dataIdx];
+                child->setLeafData(data[dataIdx]);
+                indices[dataIdx] = childIdx;
+            }
+            entry.m_node->setChildIdx(i, childIdx);
+        }
+        for (int i = 1; i >= 0; --i)
+        {
+            if (numChildren[i] > 1)
+                stack.pushBack(branches[i]);
+        }
+    }
+}
+
+int hkAabb::equals(hkAabb const & other) const
+{
+    // Retail compares the upper bounds twice.
+    hkVector4Comparison maskA = other.m_max.compareEqual4(m_max);
+    hkVector4Comparison maskB = other.m_max.compareEqual4(m_max);
+    hkVector4Comparison mask;
+    mask.setAnd(maskA, maskB);
+    return mask.allAreSet(hkVector4Comparison::MASK_XYZ);
+}
+
+template<class Aabb, class hkIdxType>
+void hkAabbTree<Aabb, hkIdxType>::fixupTree(Node * node, hkIdxType idx, hkIdxType skipIdx)
+{
+    node->setSkipNodeIdx(skipIdx);
+    if (node->isLeaf())
+        return;
+    Node * child0 = getChild(node, 0);
+    Node * child1 = getChild(node, 1);
+    child0->setParentNodeIdx(idx);
+    child1->setParentNodeIdx(idx);
+    fixupTree(child0, node->getChildIdx(0), node->getChildIdx(1));
+    fixupTree(child1, node->getChildIdx(1), skipIdx);
+    Aabb::combine(child0->m_volume, child1->m_volume, node->m_volume);
+}
+
+template<class Aabb, class hkIdxType>
+hkIdxType hkAabbTree<Aabb, hkIdxType>::add(hkAabb const & box, void * data)
+{
+    Node leaf;
+    Aabb::convertAabbToTreeSpace(box, m_offsetLow, m_offsetHigh, m_scale, leaf.m_volume);
+    leaf.setLeafData(data);
+    hkIdxType idx = m_nodeManager.pushBack(m_rootNode, m_rootNodeIdx, leaf);
+    if (m_rootNodeIdx == INVALID_IDX)
+    {
+        Node * node = m_nodeManager.getNode(idx);
+        node->setParentNodeIdx(INVALID_IDX);
+        node->setSkipNodeIdx(INVALID_IDX);
+        m_rootNode = node;
+        m_rootNodeIdx = idx;
+    }
+    else
+    {
+        hkIdxType parentIdx;
+        m_nodeManager.newNode(m_rootNode, m_rootNodeIdx, parentIdx);
+        addLeafInternal(m_rootNodeIdx, idx, parentIdx);
+    }
+    ++m_numLeaves;
+    return idx;
+}
+
+template<class Aabb, class hkIdxType>
+void hkAabbTree<Aabb, hkIdxType>::remove(hkIdxType idx)
+{
+    if (!m_rootNode->isLeaf())
+    {
+        hkIdxType parentIdx;
+        removeLeafInternal(idx, parentIdx);
+        m_nodeManager.deleteNode(parentIdx);
+    }
+    else
+    {
+        m_rootNode = 0;
+        m_rootNodeIdx = INVALID_IDX;
+    }
+    m_nodeManager.deleteNode(idx);
+    --m_numLeaves;
+}
+
+template<class Aabb, class hkIdxType>
+void hkAabbTree<Aabb, hkIdxType>::update(hkIdxType idx, hkAabb const & box)
+{
+    if (m_rootNodeIdx == idx)
+    {
+        Node * root = getNode(idx);
+        Aabb::convertAabbToTreeSpace(box, m_offsetLow, m_offsetHigh, m_scale, root->m_volume);
+        return;
+    }
+
+    hkIdxType nodeIdx;
+    removeLeafInternal(idx, nodeIdx);
+    Node * leaf = getNode(idx);
+    Aabb volume;
+    Aabb::convertAabbToTreeSpace(box, m_offsetLow, m_offsetHigh, m_scale, volume);
+    leaf->m_volume = volume;
+    addLeafInternal(m_rootNodeIdx, idx, nodeIdx);
+}
+
+template<class Aabb, class hkIdxType>
+void hkAabbTree<Aabb, hkIdxType>::checkConsistency(Node * start, Node * skipNode)
+{
+    if (start)
+    {
+        Node const * node = start;
+        hkInplaceArray<Node const *, 128> stack;
+        while (true)
+        {
+            if (node->isLeaf())
+            {
+                if (stack.isEmpty())
+                {
+                    Node const * thisSkipNode = getSkipNode(node);
+#line 341
+                    HK_ASSERT(0x1b6082b6, thisSkipNode == skipNode);
+                    break;
+                }
+                Node const * thisSkipNode = getSkipNode(node);
+#line 345
+                HK_ASSERT(0x138c05c1, thisSkipNode == stack.back());
+                node = stack.back();
+                stack.popBack();
+            }
+            else
+            {
+                Node const * child0 = getChild(node, 0);
+                Node const * child1 = getChild(node, 1);
+                Node const * childParent0 = getParent(child0);
+                Node const * childParent1 = getParent(child1);
+                Node const * childSkip0 = getSkipNode(child0);
+                Node const * childSkip1 = getSkipNode(child1);
+#line 358
+                HK_ASSERT(0x392956f9, childParent0 == childParent1);
+                HK_ASSERT(0x10dc9f17, childSkip0 == child1);
+                if (stack.getSize())
+                {
+#line 363
+                    HK_ASSERT(0x58043233, childSkip1 == stack.back());
+                }
+                else
+                {
+#line 367
+                    HK_ASSERT(0x6a33c813, childSkip1 == skipNode);
+                }
+                Aabb bv;
+                Aabb::combine(child0->m_volume, child1->m_volume, bv);
+#line 372
+                HK_ASSERT(0x2d7c7574, bv.equals( node->m_volume ));
+                node = child0;
+                stack.pushBack(childSkip0);
+            }
+        }
+    }
+}
+
+template<class Aabb, class hkIdxType>
+void hkAabbTree<Aabb, hkIdxType>::rebuild()
+{
+    hkArray<hkIdxType> leafNodes;
+    hkArray<hkIdxType> branchNodes;
+    collectNodesInternal(m_rootNodeIdx, &branchNodes, &leafNodes);
+    for (int i = 0; i < branchNodes.getSize(); ++i)
+        if (branchNodes[i] != m_rootNodeIdx)
+            m_nodeManager.removeAt(branchNodes[i]);
+    m_numLeaves = leafNodes.getSize();
+    if (!m_numLeaves)
+        return;
+
+    Node * rootPtr = m_rootNode;
+    hkArray<Aabb> leafVolumes;
+    leafVolumes.setSize(m_numLeaves);
+    hkArray<void *> userDatas;
+    userDatas.setSize(m_numLeaves);
+    for (int i = 0; i < m_numLeaves; ++i)
+    {
+        Node * leaf = getNode(leafNodes[i]);
+        leafVolumes[i] = leaf->m_volume;
+        userDatas[i] = leaf->template getLeafData<void*>();
+    }
+    if (m_numLeaves == 1)
+    {
+        m_rootNode->setLeafData(userDatas[0]);
+        m_rootNode->setSkipNodeIdx(INVALID_IDX);
+    }
+    else
+    {
+        buildTreeInternal(leafVolumes.begin(), userDatas.begin(), m_numLeaves, m_rootNode, leafNodes, true);
+    }
+    {
+        hkArray<hkIdxType> checkLeaves;
+        collectLeaves(m_rootNodeIdx, checkLeaves);
+        for (int i = 0; i < leafNodes.getSize(); ++i)
+        {
+            int idx = checkLeaves.indexOf(leafNodes[i]);
+#line 582
+            HK_ASSERT(0x31683442, idx != -1);
+            Node * leaf = m_nodeManager.getNode(checkLeaves[idx]);
+            HK_ASSERT(0x22191d84, leaf->template getLeafData<void*>() == userDatas[i]);
+            HK_ASSERT(0x519c22cb, leaf->m_volume.equals( leafVolumes[i] ));
+            checkLeaves.removeAt(idx);
+        }
+#line 589
+        HK_ASSERT(0x5f29286d, checkLeaves.getSize() == 0);
+    }
+#line 593
+    HK_ASSERT(0x2c1f792e, rootPtr == m_rootNode);
+    fixupTree(m_rootNode, m_rootNodeIdx, INVALID_IDX);
+    checkConsistency(m_rootNode, 0);
+}
+
+template<class T>
+inline T hkSelectOther(T selected, T first, T second)
+{
+    return T(hkUlong(selected) ^ hkUlong(first) ^ hkUlong(second));
+}
+
+template<class Aabb, class hkIdxType>
+void hkAabbTree<Aabb, hkIdxType>::addLeafInternal(hkIdxType rootIdx, hkIdxType leafIdx, hkIdxType parentIdx)
+{
+    Node * rootNode = m_nodeManager.getNode(rootIdx);
+    Node * newLeaf = m_nodeManager.getNode(leafIdx);
+    Node * pair = m_nodeManager.getNode(parentIdx);
+    Aabb volume = newLeaf->m_volume;
+    typename Aabb::Metric metric = volume.getMetric();
+    Node * currentNode = rootNode;
+    hkIdxType currentIdx = rootIdx;
+    int childIdx = 0;
+    while (!currentNode->isLeaf())
+    {
+        Node * leftChild = getChild(currentNode, 0);
+        Node * rightChild = getChild(currentNode, 1);
+        childIdx = metric.select(leftChild->m_volume, rightChild->m_volume);
+        currentIdx = currentNode->getChildIdx(childIdx);
+        currentNode = getChild(currentNode, childIdx);
+    }
+    Node * parent = getParent(currentNode);
+    hkIdxType nodeIdx = currentNode->getParentIdx();
+    Aabb::combine(newLeaf->m_volume, currentNode->m_volume, pair->m_volume);
+    pair->setChildIdx(0, currentIdx);
+    pair->setChildIdx(1, leafIdx);
+    currentNode->setParentNodeIdx(parentIdx);
+    newLeaf->setParentNodeIdx(parentIdx);
+    {
+        hkIdxType skipIdx = currentNode->getSkipNodeIdx();
+        currentNode->setSkipNodeIdx(leafIdx);
+        newLeaf->setSkipNodeIdx(skipIdx);
+        pair->setSkipNodeIdx(skipIdx);
+    }
+    if (parent)
+    {
+        parent->setChildIdx(childIdx, parentIdx);
+        pair->setParentNodeIdx(nodeIdx);
+        if (childIdx == 1)
+        {
+            Node * left = getChild(parent, 0);
+            while (true)
+            {
+                left->setSkipNodeIdx(parentIdx);
+                if (!left->isLeaf())
+                {
+                    left = getChild(left, 1);
+                    continue;
+                }
+                break;
+            }
+        }
+        do
+        {
+            if (!parent->m_volume.contains(volume))
+                parent->m_volume.includeAabb(volume);
+            else
+                break;
+            parent = getParent(parent);
+        } while (parent);
+    }
+    else
+    {
+        m_rootNode = pair;
+        m_rootNode->setParentNodeIdx(INVALID_IDX);
+        m_rootNodeIdx = parentIdx;
+    }
+}
+
+template<class Aabb, class hkIdxType>
+typename hkAabbTree<Aabb, hkIdxType>::Node * hkAabbTree<Aabb, hkIdxType>::removeLeafInternal(hkIdxType idx, hkIdxType & parentIdx)
+{
+    Node * leaf = m_nodeManager.getNode(idx);
+    Node * parent = getParent(leaf);
+    Node * ancestorNode = getParent(parent);
+    hkIdxType ancestorIndex = parent->getParentIdx();
+    Node * brother = hkSelectOther(leaf, getChild(parent, 0), getChild(parent, 1));
+    hkIdxType brotherIdx = hkSelectOther(idx, parent->getChildIdx(0), parent->getChildIdx(1));
+    parentIdx = leaf->getParentIdx();
+    Node * newRoot;
+    if (ancestorNode)
+    {
+        int index = getChild(ancestorNode, 1) == parent;
+        ancestorNode->setChildIdx(index, brotherIdx);
+        brother->setParentNodeIdx(ancestorIndex);
+        newRoot = m_rootNode;
+        if (index == 1)
+        {
+            Node * left = getChild(ancestorNode, 0);
+            while (true)
+            {
+                left->setSkipNodeIdx(brotherIdx);
+                if (left->isLeaf())
+                    break;
+                left = getChild(left, 1);
+            }
+        }
+        do
+        {
+            Aabb volume;
+            Aabb::combine(getChild(ancestorNode, 0)->m_volume, getChild(ancestorNode, 1)->m_volume, volume);
+            if (!volume.equals(ancestorNode->m_volume))
+            {
+                ancestorNode->m_volume = volume;
+                ancestorNode = getParent(ancestorNode);
+            }
+            else
+            {
+                newRoot = ancestorNode;
+                break;
+            }
+        } while (ancestorNode);
+    }
+    else
+    {
+        m_rootNode = brother;
+        brother->setParentNodeIdx(INVALID_IDX);
+        newRoot = m_rootNode;
+        m_rootNodeIdx = brotherIdx;
+    }
+
+    if (getChild(parent, 0) == brother)
+    {
+        Node * current = brother;
+        hkIdxType skipIdx = parent->getSkipNodeIdx();
+        while (true)
+        {
+            current->setSkipNodeIdx(skipIdx);
+            if (current->isLeaf())
+                break;
+            current = getChild(current, 1);
+        }
+    }
+    return newRoot;
+}
+
+template<class Aabb, class Index>
+void splitInto2(hkAabb const & bounds, Aabb * boxes, hkArray<Index> & order, Index start, int count,
+    hkAabb & leftSpace, hkAabb & rightSpace, int & numLeft, int & numRight)
+{
+    leftSpace.setEmpty();
+    rightSpace.setEmpty();
+    hkVector4 centroid;
+    hkVector4 dimensions;
+    // Delay halving the center until the split axis is known.
+    centroid.setAdd4(bounds.m_max, bounds.m_min);
+    dimensions.setSub4(bounds.m_max, bounds.m_min);
+    int dimension = dimensions.getMajorAxis();
+    float width = dimensions(dimension);
+    float pivot = centroid(dimension) * 0.5f;
+    int middle;
+    if (width > 2.0f * FLT_EPSILON)
+    {
+        int left = start;
+        int right = start + count - 1;
+        do
+        {
+            while (true)
+            {
+                int idx = order[left];
+                hkVector4 point;
+                boxes[idx].center(point);
+                if (point(dimension) <= pivot)
+                {
+                    ++left;
+                    leftSpace.includePoint(point);
+                    continue;
+                }
+                break;
+            }
+            while (true)
+            {
+                int idx = order[right];
+                hkVector4 point;
+                boxes[idx].center(point);
+                if (point(dimension) > pivot)
+                {
+                    --right;
+                    rightSpace.includePoint(point);
+                    continue;
+                }
+                break;
+            }
+            if (left >= right)
+                break;
+            hkAlgorithm::swap(order[left], order[right]);
+            {
+                int idx0 = order[left];
+                int idx1 = order[right];
+                hkVector4 pointA;
+                hkVector4 pointB;
+                boxes[idx0].center(pointA);
+                boxes[idx1].center(pointB);
+                leftSpace.includePoint(pointA);
+                rightSpace.includePoint(pointB);
+            }
+            ++left;
+            --right;
+        } while (left <= right);
+        middle = left;
+        {
+            int leftCount = middle - start;
+            int nRight = count - leftCount;
+            hkAabb lV;
+            lV.setEmpty();
+            hkAabb rV;
+            rV.setEmpty();
+            for (int i = 0; i < leftCount; ++i)
+            {
+                hkVector4 point;
+                boxes[order[start + i]].center(point);
+                lV.includePoint(point);
+            }
+            for (int i = 0; i < nRight; ++i)
+            {
+                hkVector4 point;
+                boxes[order[start + leftCount + i]].center(point);
+                rV.includePoint(point);
+            }
+#line 102
+            HK_ASSERT(0x10687443, lV.equals( (const hkAabb&)leftSpace ));
+            HK_ASSERT(0x7687a1d8, rV.equals( (const hkAabb&)rightSpace ));
+        }
+    }
+    else
+    {
+        middle = start + (count >> 1);
+        leftSpace = bounds;
+        rightSpace = bounds;
+    }
+    numLeft = middle - start;
+    numRight = count - numLeft;
+}
+
+template class hkAabbTree<hkAabbTreeData::hkAabbTreeAabb, unsigned int>;
+template class hkAabbTree<hkAabbTreeData::hkAabbTreeAabb, unsigned short>;
+template class hkAabbTree<hkAabbTreeData::hkAabbTreeAabb16, unsigned int>;
+template class hkAabbTree<hkAabbTreeData::hkAabbTreeAabb16, unsigned short>;
 
 /* ---------- private code */
 

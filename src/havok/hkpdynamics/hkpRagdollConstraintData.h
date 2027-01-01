@@ -15,6 +15,42 @@
 class hkpRagdollConstraintData : public hkpConstraintData
 {
 public:
+    hkpRagdollConstraintData();
+    void setInWorldSpace(hkTransform const & bodyA, hkTransform const & bodyB, hkVector4 const & pivot, hkVector4 const & twistAxisW, hkVector4 const & planeAxisW);
+    void setInBodySpace(hkVector4 const & pivotA, hkVector4 const & pivotB, hkVector4 const & planeAxisA, hkVector4 const & planeAxisB, hkVector4 const & twistAxisA, hkVector4 const & twistAxisB);
+    void setMaxFrictionTorque(float torque);
+    void setAsymmetricConeAngle(float minAngle, float maxAngle);
+    void setConeAngularLimit(float angle);
+    void getConstraintFrameA(hkMatrix3 & frame) const;
+    void getConstraintFrameB(hkMatrix3 & frame) const;
+    void setTarget(hkMatrix3 const & target);
+    void setTargetRelativeOrientationOfBodies(hkRotation const & rotation);
+    void getTarget(hkMatrix3 & target);
+    hkpConstraintMotor * getTwistMotor() const;
+    hkpConstraintMotor * getConeMotor() const;
+    hkpConstraintMotor * getPlaneMotor() const;
+    void setTwistMotor(hkpConstraintMotor * motor);
+    void setConeMotor(hkpConstraintMotor * motor);
+    void setPlaneMotor(hkpConstraintMotor * motor);
+    hkBool getMotorsActive() const;
+    void setMotorsActive(hkpConstraintInstance * instance, hkBool active);
+
+    struct __declspec(align(16)) Runtime
+    {
+        struct SolverResult
+        {
+            float m_impulse;
+            float m_internalSolverData;
+        };
+
+        SolverResult m_solverResults[12];
+        hkBool m_initialized[3];
+        float m_previousTargetAngles[3];
+        float m_coneAngleOffset;
+    };
+
+    static Runtime * getRuntime(void * runtime) { return static_cast<Runtime *>(runtime); }
+
     virtual hkBool isValid() const;
     virtual int getType() const;
     virtual void getRuntimeInfo(hkBool wantRuntime, RuntimeInfo & info) const;
@@ -27,8 +63,14 @@ public:
         MOTOR_CONE
     };
 
+    void setMotor(MotorIndex index, hkpConstraintMotor * motor);
+
     struct Atoms
     {
+        Atoms();
+        hkpConstraintAtom const * getAtoms() const;
+        int getSizeOfAllAtoms() const;
+
         enum Axis
         {
             AXIS_TWIST,

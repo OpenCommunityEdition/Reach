@@ -27,6 +27,10 @@ public:
     hkAabb & operator=(hkAabb const & other);
     class hkBool isEmpty() const;
     void setEmpty();
+    class hkBool contains(hkAabb const & other) const;
+    void includeAabb(hkAabb const & other);
+    int equals(hkAabb const & other) const;
+    void includePoint(hkVector4 const & point);
     void getCenter(hkVector4 & center) const;
     void getHalfExtents(hkVector4 & halfExtents) const;
 

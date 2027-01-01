@@ -5,6 +5,7 @@
 /* ---------- headers */
 
 #include "havok/hkbase/hkBaseTypes.h"
+#include "havok/hkbase/hkMemoryAllocator.h"
 
 /* ---------- constants */
 
@@ -46,6 +47,23 @@ private:
 class hkFreeList
 {
 public:
+    typedef void (*MemoryWalkCallback)(void * address, unsigned int size, hkBool allocated, int pool, void * param);
+
+    hkFreeList();
+    void init(unsigned int elementSize, unsigned int align, unsigned int blockSize, hkFreeListAllocatorServer * memoryServer);
+    void freeAllMemory();
+    hkBool incrementalFindGarbage(int maxBlocks, int & numBlocks);
+    int findGarbage();
+    void walkMemory(MemoryWalkCallback callback, int pool, void * param);
+    int freeAllFreeBlocks();
+    void freeSmallFreeBlocks(unsigned int size);
+    static unsigned int bestBlockSize(unsigned int size, unsigned int alignment);
+    void calculateStatistics(hkMemoryAllocator::MemoryStatistics & stats);
+    void getBlocks(void ** blocks, int numBlocks);
+    unsigned int getNumFreeElements() const;
+    unsigned int getTotalNumElements() const;
+    int getTotalNumBlocks() const;
+
     hkFreeList(unsigned int elementSize, unsigned int alignment, unsigned int blockSize,
         hkFreeListAllocatorServer * server);
     ~hkFreeList();
@@ -57,6 +75,33 @@ protected:
     struct Element;
     struct Block;
 
+    struct Element
+    {
+        Element * m_next;
+    };
+
+    struct Block
+    {
+        Block * m_next;
+        unsigned int m_size;
+        char * m_start;
+        int m_numElements;
+    };
+
+    void _init(unsigned int elementSize, unsigned int align, unsigned int blockSize, hkFreeListAllocatorServer * memoryServer);
+    hkBool _checkFreeBlocks();
+    int _freeBlocks(Block * block);
+    int _calcBlockFree(Block * block);
+    unsigned int _calcNumFreeElements() const;
+    static unsigned int _calcTotalNumElements(Block * block);
+    unsigned int _calcTotalNumElements() const;
+    unsigned int _calculateBlockAllocatedSize(Block * block);
+    void _walkMemoryBlockList(Block * block, MemoryWalkCallback callback, int pool, void * param);
+    void * addSpace();
+    static hkBool _compareElements(Element const * a, Element const * b);
+    static hkBool _compareBlocks(Block const * a, Block const * b);
+    void _addBlockElements(Block * block);
+
     Element * m_free;
     unsigned int m_elementSize;
     Block * m_lastIncrementalBlock;
@@ -66,7 +111,7 @@ protected:
     unsigned int m_alignment;
     unsigned int m_bestBlockSize;
     char * m_top;
-    char * m_end;
+    char * m_blockEnd;
     unsigned int m_numFreeElements;
     unsigned int m_totalNumElements;
     hkFreeListAllocatorServer * m_memoryServer;

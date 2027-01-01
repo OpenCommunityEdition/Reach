@@ -25,6 +25,7 @@ public:
     hkMatrix3();
     void setMul(hkMatrix3 const & a, hkMatrix3 const & b);
     void setIdentity();
+    void setMulInverseMul(class hkRotation const & a, hkMatrix3 const & b);
 
     hkMatrix3(hkMatrix3 const & other);
     static hkMatrix3 const & getIdentity();

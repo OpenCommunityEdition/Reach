@@ -10,6 +10,17 @@
 
 /* ---------- definitions */
 
+class hkUFloat8
+{
+public:
+    hkUFloat8();
+    hkUFloat8(float value);
+    operator float() const;
+
+private:
+    unsigned char m_value;
+};
+
 class hkHalf
 {
 public:
@@ -124,6 +135,7 @@ public:
     void andWith(Storage mask) { m_storage &= mask; }
     Storage get(Storage mask) const;
     bool allAreSet(Storage mask) const;
+    bool anyIsSet(Storage mask) const { return (m_storage & mask) != 0; }
 
 private:
     Storage m_storage;
@@ -133,6 +145,12 @@ template<typename Enum, typename Storage>
 inline Storage hkFlags<Enum, Storage>::get(Storage mask) const
 {
     return m_storage & mask;
+}
+
+template<typename Enum, typename Storage>
+inline bool hkFlags<Enum, Storage>::allAreSet(Storage mask) const
+{
+    return (m_storage & mask) == mask;
 }
 
 /* ---------- prototypes */

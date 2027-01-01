@@ -1,265 +1,326 @@
 /* ---------- headers */
 
+#define HK_DISABLE_MATH_CONSTRUCTORS
+
 #include "havok\hkpdynamics\hkpRagdollConstraintData.h"
 
-/* ---------- constants */
+#include "havok/hkbase/hkRotation.h"
+#include "havok/hkbase/hkMath.h"
+#include "havok/hkbase/hkMathTypes.h"
+#include "havok/hkbase/hkVector4Util.h"
+#include "havok/hkpdynamics/hkpConstraintMotor.h"
+#include "havok/hkpdynamics/hkpConstraintInstance.h"
+#include "havok/hkbase/hkQuaternion.h"
+#include <stddef.h>
 
-/* ---------- definitions */
+#define __FILE_HAVOK__ ".\\Constraint\\Bilateral\\Ragdoll\\hkpRagdollConstraintData.cpp"
 
-/* ---------- prototypes */
+hkpConstraintData::hkpConstraintData() : m_userData(0)
+{
+}
 
-/* ---------- globals */
+hkpRagdollConstraintData::Atoms::Atoms()
+{
+}
 
-/* ---------- public code */
+hkpSetLocalTransformsConstraintAtom::hkpSetLocalTransformsConstraintAtom() : hkpConstraintAtom(TYPE_SET_LOCAL_TRANSFORMS)
+{
+}
 
-/* ---------- private code */
+hkpBallSocketConstraintAtom::hkpBallSocketConstraintAtom()
+    : hkpConstraintAtom(TYPE_BALL_SOCKET), m_bodiesToNotify(0), m_stabilizationFactor(1.0f), m_maxImpulse(3.40282e38f)
+{
+}
 
-/* ---------- reverse engineering */
+hkpTwistLimitConstraintAtom::hkpTwistLimitConstraintAtom() : hkpConstraintAtom(TYPE_TWIST_LIMIT), m_isEnabled(true)
+{
+}
 
-// public: hkpRagdollConstraintData::hkpRagdollConstraintData(void);
-// public: void hkpRagdollConstraintData::setInWorldSpace(class hkTransform const &, class hkTransform const &, class hkVector4const &, class hkVector4const &, class hkVector4const &);
-// public: void hkpRagdollConstraintData::setInBodySpace(class hkVector4const &, class hkVector4const &, class hkVector4const &, class hkVector4const &, class hkVector4const &, class hkVector4const &);
-// public: virtual void hkpRagdollConstraintData::setMaxLinearImpulse(float);
-// public: virtual float hkpRagdollConstraintData::getMaxLinearImpulse(void) const;
-// public: virtual void hkpRagdollConstraintData::setBodyToNotify(int);
-// public: virtual unsigned char hkpRagdollConstraintData::getNotifiedBodyIndex(void) const;
-// public: virtual void hkpRagdollConstraintData::getConstraintInfo(struct hkpConstraintData::ConstraintInfo &) const;
-// public: virtual void hkpRagdollConstraintData::getRuntimeInfo(class hkBool, struct hkpConstraintData::RuntimeInfo &) const;
-// public: void hkpRagdollConstraintData::setMaxFrictionTorque(float);
-// public: void hkpRagdollConstraintData::setConeLimitStabilization(class hkBool);
-// public: void hkpRagdollConstraintData::setAsymmetricConeAngle(float, float);
-// public: virtual class hkBool hkpRagdollConstraintData::isValid(void) const;
-// public: void hkpRagdollConstraintData::getConstraintFrameA(class hkMatrix3&) const;
-// public: void hkpRagdollConstraintData::getConstraintFrameB(class hkMatrix3&) const;
-// public: virtual hkpRagdollConstraintData::~hkpRagdollConstraintData(void);
-// public: void hkpRagdollConstraintData::setTarget(class hkMatrix3const &);
-// public: void hkpRagdollConstraintData::setTargetRelativeOrientationOfBodies(class hkRotation const &);
-// public: void hkpRagdollConstraintData::getTarget(class hkMatrix3&);
-// public: class hkpConstraintMotor * hkpRagdollConstraintData::getTwistMotor(void) const;
-// public: void hkpRagdollConstraintData::setMotor(enum hkpRagdollConstraintData::MotorIndex, class hkpConstraintMotor *);
-// public: void hkpRagdollConstraintData::setTwistMotor(class hkpConstraintMotor *);
-// public: class hkpConstraintMotor * hkpRagdollConstraintData::getConeMotor(void) const;
-// public: void hkpRagdollConstraintData::setConeMotor(class hkpConstraintMotor *);
-// public: class hkpConstraintMotor * hkpRagdollConstraintData::getPlaneMotor(void) const;
-// public: void hkpRagdollConstraintData::setPlaneMotor(class hkpConstraintMotor *);
-// public: class hkBool hkpRagdollConstraintData::getMotorsActive(void) const;
-// public: void hkpRagdollConstraintData::setMotorsActive(class hkpConstraintInstance *, class hkBool);
-// public: virtual int hkpRagdollConstraintData::getType(void) const;
-// public: hkpRagdollConstraintData::Atoms::Atoms(void);
-// public: hkpBallSocketConstraintAtom::hkpBallSocketConstraintAtom(void);
-// public: hkpSetLocalTransformsConstraintAtom::hkpSetLocalTransformsConstraintAtom(void);
-// public: hkpTwistLimitConstraintAtom::hkpTwistLimitConstraintAtom(void);
-// public: hkpConeLimitConstraintAtom::hkpConeLimitConstraintAtom(void);
-// public: hkpAngFrictionConstraintAtom::hkpAngFrictionConstraintAtom(void);
-// public: hkpRagdollMotorConstraintAtom::hkpRagdollMotorConstraintAtom(void);
-// public: struct hkpConstraintAtom const * hkpRagdollConstraintData::Atoms::getAtoms(void) const;
-// public: int hkpRagdollConstraintData::Atoms::getSizeOfAllAtoms(void) const;
-// public: static struct hkpRagdollConstraintData::Runtime * hkpRagdollConstraintData::getRuntime(void *);
-// public: void hkEnum<enum hkpConeLimitConstraintAtom::MeasurementMode, unsigned char>::operator=(enum hkpConeLimitConstraintAtom::MeasurementMode);
-// public: hkpConstraintData::hkpConstraintData(void);
+hkpConeLimitConstraintAtom::hkpConeLimitConstraintAtom() : hkpConstraintAtom(TYPE_CONE_LIMIT), m_isEnabled(true), m_memOffsetToAngleOffset(0)
+{
+}
 
-//public: hkpRagdollConstraintData::hkpRagdollConstraintData(void)
-//{
-//    mangled_ppc("??0hkpRagdollConstraintData@@QAA@XZ");
-//};
+hkpAngFrictionConstraintAtom::hkpAngFrictionConstraintAtom()
+    : hkpConstraintAtom(TYPE_ANG_FRICTION), m_isEnabled(true), m_numFrictionAxes(1)
+{
+}
 
-//public: void hkpRagdollConstraintData::setInWorldSpace(class hkTransform const &, class hkTransform const &, class hkVector4const &, class hkVector4const &, class hkVector4const &)
-//{
-//    mangled_ppc("?setInWorldSpace@hkpRagdollConstraintData@@QAAXABVhkTransform@@0ABVhkVector4@@11@Z");
-//};
+hkpRagdollMotorConstraintAtom::hkpRagdollMotorConstraintAtom() : hkpConstraintAtom(TYPE_RAGDOLL_MOTOR)
+{
+    m_isEnabled = true;
+    m_initializedOffset = 0;
+    m_previousTargetAnglesOffset = 0;
+}
 
-//public: void hkpRagdollConstraintData::setInBodySpace(class hkVector4const &, class hkVector4const &, class hkVector4const &, class hkVector4const &, class hkVector4const &, class hkVector4const &)
-//{
-//    mangled_ppc("?setInBodySpace@hkpRagdollConstraintData@@QAAXABVhkVector4@@00000@Z");
-//};
+hkpRagdollConstraintData::hkpRagdollConstraintData()
+{
+    m_atoms.m_transforms.m_transformA.setIdentity();
+    m_atoms.m_transforms.m_transformB.setIdentity();
+    m_atoms.m_angFriction.m_firstFrictionAxis = 0;
+    m_atoms.m_angFriction.m_numFrictionAxes = 3;
+    m_atoms.m_angFriction.m_maxFrictionTorque = 0.0f;
+    m_atoms.m_ragdollMotors.m_isEnabled = false;
+    m_atoms.m_ragdollMotors.m_initializedOffset = offsetof(Runtime, m_initialized);
+    m_atoms.m_ragdollMotors.m_previousTargetAnglesOffset = offsetof(Runtime, m_previousTargetAngles);
+    m_atoms.m_ragdollMotors.m_target_bRca.setIdentity();
+    m_atoms.m_ragdollMotors.m_motors[MOTOR_TWIST] = HK_NULL;
+    m_atoms.m_ragdollMotors.m_motors[MOTOR_PLANE] = HK_NULL;
+    m_atoms.m_ragdollMotors.m_motors[MOTOR_CONE] = HK_NULL;
+    m_atoms.m_twistLimit.m_twistAxis = Atoms::AXIS_TWIST;
+    m_atoms.m_twistLimit.m_refAxis = Atoms::AXIS_PLANES;
+    m_atoms.m_twistLimit.m_minAngle = -0.5236f;
+    m_atoms.m_twistLimit.m_maxAngle = 0.5236f;
+    m_atoms.m_twistLimit.m_angularLimitsTauFactor = 0.8f;
+    m_atoms.m_coneLimit.m_twistAxisInA = Atoms::AXIS_TWIST;
+    m_atoms.m_coneLimit.m_refAxisInB = Atoms::AXIS_TWIST;
+    m_atoms.m_coneLimit.m_angleMeasurementMode = hkpConeLimitConstraintAtom::ZERO_WHEN_VECTORS_ALIGNED;
+    m_atoms.m_coneLimit.m_minAngle = -100.0f;
+    m_atoms.m_coneLimit.m_maxAngle = 1.0f;
+    m_atoms.m_coneLimit.m_angularLimitsTauFactor = 0.8f;
+    setConeLimitStabilization(true);
+    m_atoms.m_planesLimit.m_twistAxisInA = Atoms::AXIS_TWIST;
+    m_atoms.m_planesLimit.m_refAxisInB = Atoms::AXIS_PLANES;
+    m_atoms.m_planesLimit.m_angleMeasurementMode = hkpConeLimitConstraintAtom::ZERO_WHEN_VECTORS_PERPENDICULAR;
+    m_atoms.m_planesLimit.m_minAngle = -0.025f;
+    m_atoms.m_planesLimit.m_maxAngle = 0.025f;
+    m_atoms.m_planesLimit.m_angularLimitsTauFactor = 0.8f;
+}
 
-//public: virtual void hkpRagdollConstraintData::setMaxLinearImpulse(float)
-//{
-//    mangled_ppc("?setMaxLinearImpulse@hkpRagdollConstraintData@@UAAXM@Z");
-//};
+hkpRagdollConstraintData::~hkpRagdollConstraintData()
+{
+    for (int i = 0; i < 3; ++i)
+    {
+        if (m_atoms.m_ragdollMotors.m_motors[i])
+            m_atoms.m_ragdollMotors.m_motors[i]->removeReference();
+    }
+}
 
-//public: virtual float hkpRagdollConstraintData::getMaxLinearImpulse(void) const
-//{
-//    mangled_ppc("?getMaxLinearImpulse@hkpRagdollConstraintData@@UBAMXZ");
-//};
+void hkpRagdollConstraintData::setInWorldSpace(hkTransform const & bodyA, hkTransform const & bodyB, hkVector4 const & pivot, hkVector4 const & twistAxisW, hkVector4 const & planeAxisW)
+{
+#line 68
+    HK_ASSERT2(0x77ad7e93, hkMath::equal( twistAxisW.dot3(planeAxisW), 0.0f), "twistAxisW && planeAxisW should be perpendicular");
+    {
+        hkVector4 constraintBaseInW[3];
+        constraintBaseInW[0] = twistAxisW;
+        constraintBaseInW[0].normalize3();
+        constraintBaseInW[1] = planeAxisW;
+        constraintBaseInW[1].normalize3();
+        constraintBaseInW[2].setCross(constraintBaseInW[0], constraintBaseInW[1]);
+        hkVector4Util::rotateInversePoints(bodyA.getRotation(), constraintBaseInW, 3, &m_atoms.m_transforms.m_transformA.getRotation().getColumn(0));
+        hkVector4Util::rotateInversePoints(bodyB.getRotation(), constraintBaseInW, 3, &m_atoms.m_transforms.m_transformB.getRotation().getColumn(0));
+    }
+    m_atoms.m_transforms.m_transformA.getTranslation().setTransformedInversePos(bodyA, pivot);
+    m_atoms.m_transforms.m_transformB.getTranslation().setTransformedInversePos(bodyB, pivot);
+    m_atoms.m_ragdollMotors.m_target_bRca = m_atoms.m_transforms.m_transformB.getRotation();
+#line 88
+    HK_ASSERT2(0xadea65ee, isValid(), "Members of ragdoll constraint inconsistent.");
+}
 
-//public: virtual void hkpRagdollConstraintData::setBodyToNotify(int)
-//{
-//    mangled_ppc("?setBodyToNotify@hkpRagdollConstraintData@@UAAXH@Z");
-//};
+void hkpRagdollConstraintData::setInBodySpace(hkVector4 const & pivotA, hkVector4 const & pivotB, hkVector4 const & planeAxisA, hkVector4 const & planeAxisB, hkVector4 const & twistAxisA, hkVector4 const & twistAxisB)
+{
+    hkVector4 * baseA = &m_atoms.m_transforms.m_transformA.getColumn(0);
+    baseA[0] = twistAxisA;
+    baseA[0].normalize3();
+    baseA[1] = planeAxisA;
+    baseA[1].normalize3();
+    baseA[2].setCross(baseA[0], baseA[1]);
+    m_atoms.m_transforms.m_transformA.getTranslation() = pivotA;
+    hkVector4 * baseB = &m_atoms.m_transforms.m_transformB.getColumn(0);
+    baseB[0] = twistAxisB;
+    baseB[0].normalize3();
+    baseB[1] = planeAxisB;
+    baseB[1].normalize3();
+    baseB[2].setCross(baseB[0], baseB[1]);
+    m_atoms.m_transforms.m_transformB.getTranslation() = pivotB;
+    m_atoms.m_ragdollMotors.m_target_bRca = m_atoms.m_transforms.m_transformB.getRotation();
+#line 110
+    HK_ASSERT2(0xadea65ef, isValid(), "Members of ragdoll constraint inconsistent.");
+}
 
-//public: virtual unsigned char hkpRagdollConstraintData::getNotifiedBodyIndex(void) const
-//{
-//    mangled_ppc("?getNotifiedBodyIndex@hkpRagdollConstraintData@@UBAEXZ");
-//};
+void hkpRagdollConstraintData::setMaxLinearImpulse(float impulse)
+{
+    m_atoms.m_ballSocket.m_maxImpulse = impulse;
+}
 
-//public: virtual void hkpRagdollConstraintData::getConstraintInfo(struct hkpConstraintData::ConstraintInfo &) const
-//{
-//    mangled_ppc("?getConstraintInfo@hkpRagdollConstraintData@@UBAXAAUConstraintInfo@hkpConstraintData@@@Z");
-//};
+float hkpRagdollConstraintData::getMaxLinearImpulse() const
+{
+    return m_atoms.m_ballSocket.m_maxImpulse;
+}
 
-//public: virtual void hkpRagdollConstraintData::getRuntimeInfo(class hkBool, struct hkpConstraintData::RuntimeInfo &) const
-//{
-//    mangled_ppc("?getRuntimeInfo@hkpRagdollConstraintData@@UBAXVhkBool@@AAURuntimeInfo@hkpConstraintData@@@Z");
-//};
+void hkpRagdollConstraintData::setBodyToNotify(int bodyIdx)
+{
+#line 127
+    HK_ASSERT2(0xad808071, bodyIdx >= 0 && bodyIdx <= 1, "Notify body index must be 0 or 1.");
+    m_atoms.m_ballSocket.m_bodiesToNotify = static_cast<unsigned char>(1 << bodyIdx);
+}
 
-//public: void hkpRagdollConstraintData::setMaxFrictionTorque(float)
-//{
-//    mangled_ppc("?setMaxFrictionTorque@hkpRagdollConstraintData@@QAAXM@Z");
-//};
+unsigned char hkpRagdollConstraintData::getNotifiedBodyIndex() const
+{
+#line 134
+    HK_ASSERT2(0xad809032, m_atoms.m_ballSocket.m_bodiesToNotify & 0x3, "Body to be notified not set.");
+    return static_cast<unsigned char>(m_atoms.m_ballSocket.m_bodiesToNotify >> 1);
+}
 
-//public: void hkpRagdollConstraintData::setConeLimitStabilization(class hkBool)
-//{
-//    mangled_ppc("?setConeLimitStabilization@hkpRagdollConstraintData@@QAAXVhkBool@@@Z");
-//};
+void hkpRagdollConstraintData::getConstraintInfo(ConstraintInfo & info) const
+{
+    getConstraintInfoUtil(m_atoms.getAtoms(), m_atoms.getSizeOfAllAtoms(), info);
+}
 
-//public: void hkpRagdollConstraintData::setAsymmetricConeAngle(float, float)
-//{
-//    mangled_ppc("?setAsymmetricConeAngle@hkpRagdollConstraintData@@QAAXMM@Z");
-//};
+hkpConstraintAtom const * hkpRagdollConstraintData::Atoms::getAtoms() const
+{
+    return &m_transforms;
+}
 
-//public: virtual class hkBool hkpRagdollConstraintData::isValid(void) const
-//{
-//    mangled_ppc("?isValid@hkpRagdollConstraintData@@UBA?AVhkBool@@XZ");
-//};
+int hkpRagdollConstraintData::Atoms::getSizeOfAllAtoms() const
+{
+    return hkGetByteOffsetInt(this, &m_ballSocket + 1);
+}
 
-//public: void hkpRagdollConstraintData::getConstraintFrameA(class hkMatrix3&) const
-//{
-//    mangled_ppc("?getConstraintFrameA@hkpRagdollConstraintData@@QBAXAAVhkMatrix3@@@Z");
-//};
 
-//public: void hkpRagdollConstraintData::getConstraintFrameB(class hkMatrix3&) const
-//{
-//    mangled_ppc("?getConstraintFrameB@hkpRagdollConstraintData@@QBAXAAVhkMatrix3@@@Z");
-//};
+void hkpRagdollConstraintData::getRuntimeInfo(hkBool, RuntimeInfo & info) const
+{
+    info.m_numSolverResults = 12;
+    info.m_sizeOfExternalRuntime = sizeof(Runtime);
+}
 
-//public: virtual hkpRagdollConstraintData::~hkpRagdollConstraintData(void)
-//{
-//    mangled_ppc("??1hkpRagdollConstraintData@@UAA@XZ");
-//};
+int hkpRagdollConstraintData::getType() const
+{
+    return CONSTRAINT_TYPE_RAGDOLL;
+}
 
-//public: void hkpRagdollConstraintData::setTarget(class hkMatrix3const &)
-//{
-//    mangled_ppc("?setTarget@hkpRagdollConstraintData@@QAAXABVhkMatrix3@@@Z");
-//};
+void hkpRagdollConstraintData::setMaxFrictionTorque(float torque)
+{
+    m_atoms.m_angFriction.m_maxFrictionTorque = torque;
+}
 
-//public: void hkpRagdollConstraintData::setTargetRelativeOrientationOfBodies(class hkRotation const &)
-//{
-//    mangled_ppc("?setTargetRelativeOrientationOfBodies@hkpRagdollConstraintData@@QAAXABVhkRotation@@@Z");
-//};
+void hkpRagdollConstraintData::setConeLimitStabilization(hkBool enabled)
+{
+    // The atom stores the byte offset relative to the cone solver result.
+    enum { SOLVER_RESULT_CONE = 7, RUNTIME_ALIGNMENT = __alignof(Runtime) };
+    int memOffset = offsetof(Runtime, m_coneAngleOffset) -
+        (reinterpret_cast<int>(&reinterpret_cast<Runtime *>(RUNTIME_ALIGNMENT)->m_solverResults[SOLVER_RESULT_CONE]) - RUNTIME_ALIGNMENT);
+#line 160
+    HK_ASSERT2(0xad8755aa, memOffset == (memOffset & 0xff), "Offset doesn't fit into hkUint8.");
+    m_atoms.m_coneLimit.m_memOffsetToAngleOffset = static_cast<hkUint8>(enabled * memOffset);
+}
 
-//public: void hkpRagdollConstraintData::getTarget(class hkMatrix3&)
-//{
-//    mangled_ppc("?getTarget@hkpRagdollConstraintData@@QAAXAAVhkMatrix3@@@Z");
-//};
+void hkpRagdollConstraintData::setAsymmetricConeAngle(float minAngle, float maxAngle)
+{
+    float offsetAngle = (maxAngle + minAngle) * 0.5f;
+    float angle = (maxAngle - minAngle) * 0.5f;
+    hkTransform & baseB = m_atoms.m_transforms.m_transformB;
+    {
+        hkQuaternion rotation(baseB.getColumn(1), -offsetAngle);
+        baseB.getColumn(0).setRotatedDir(rotation, baseB.getColumn(0));
+    }
+    baseB.getColumn(2).setCross(baseB.getColumn(0), baseB.getColumn(1));
+#line 174
+    HK_ASSERT2(0xad67ddaa, baseB.getRotation().isOrthonormal(), "Base B is not orthonormal");
+    setConeAngularLimit(angle);
+}
 
-//public: class hkpConstraintMotor * hkpRagdollConstraintData::getTwistMotor(void) const
-//{
-//    mangled_ppc("?getTwistMotor@hkpRagdollConstraintData@@QBAPAVhkpConstraintMotor@@XZ");
-//};
+hkBool hkpRagdollConstraintData::isValid() const
+{
+    hkBool valid = true;
+    valid = valid && m_atoms.m_transforms.m_transformA.getRotation().isOrthonormal();
+    valid = valid && m_atoms.m_transforms.m_transformB.getRotation().isOrthonormal();
+    valid = valid && m_atoms.m_coneLimit.m_minAngle == -100.0f;
+    valid = valid && m_atoms.m_coneLimit.m_maxAngle >= 0.0f;
+    valid = valid && m_atoms.m_coneLimit.m_maxAngle < 3.14159265f;
+    valid = valid && m_atoms.m_planesLimit.m_minAngle <= m_atoms.m_planesLimit.m_maxAngle;
+    valid = valid && m_atoms.m_twistLimit.m_minAngle <= m_atoms.m_twistLimit.m_maxAngle;
+    return valid;
+}
 
-//public: void hkpRagdollConstraintData::setMotor(enum hkpRagdollConstraintData::MotorIndex, class hkpConstraintMotor *)
-//{
-//    mangled_ppc("?setMotor@hkpRagdollConstraintData@@QAAXW4MotorIndex@1@PAVhkpConstraintMotor@@@Z");
-//};
+void hkpRagdollConstraintData::getConstraintFrameA(hkMatrix3 & frame) const
+{
+    frame = m_atoms.m_transforms.m_transformA.getRotation();
+}
 
-//public: void hkpRagdollConstraintData::setTwistMotor(class hkpConstraintMotor *)
-//{
-//    mangled_ppc("?setTwistMotor@hkpRagdollConstraintData@@QAAXPAVhkpConstraintMotor@@@Z");
-//};
+void hkpRagdollConstraintData::getConstraintFrameB(hkMatrix3 & frame) const
+{
+    frame = m_atoms.m_transforms.m_transformB.getRotation();
+}
 
-//public: class hkpConstraintMotor * hkpRagdollConstraintData::getConeMotor(void) const
-//{
-//    mangled_ppc("?getConeMotor@hkpRagdollConstraintData@@QBAPAVhkpConstraintMotor@@XZ");
-//};
+void hkpRagdollConstraintData::setTarget(hkMatrix3 const & target)
+{
+    m_atoms.m_ragdollMotors.m_target_bRca.setMul(m_atoms.m_transforms.m_transformB.getRotation(), target);
+}
 
-//public: void hkpRagdollConstraintData::setConeMotor(class hkpConstraintMotor *)
-//{
-//    mangled_ppc("?setConeMotor@hkpRagdollConstraintData@@QAAXPAVhkpConstraintMotor@@@Z");
-//};
+void hkpRagdollConstraintData::setTargetRelativeOrientationOfBodies(hkRotation const & rotation)
+{
+#line 250
+    HK_ASSERT2(0xad67dd88, hkpRagdollConstraintData::Atoms::AXIS_TWIST == 0, "Assuming twist axis has index 0 in base");
+    m_atoms.m_ragdollMotors.m_target_bRca.setMul(rotation, m_atoms.m_transforms.m_transformA.getRotation());
+}
 
-//public: class hkpConstraintMotor * hkpRagdollConstraintData::getPlaneMotor(void) const
-//{
-//    mangled_ppc("?getPlaneMotor@hkpRagdollConstraintData@@QBAPAVhkpConstraintMotor@@XZ");
-//};
+void hkpRagdollConstraintData::getTarget(hkMatrix3 & target)
+{
+    target.setMulInverseMul(m_atoms.m_transforms.m_transformB.getRotation(), m_atoms.m_ragdollMotors.m_target_bRca);
+}
 
-//public: void hkpRagdollConstraintData::setPlaneMotor(class hkpConstraintMotor *)
-//{
-//    mangled_ppc("?setPlaneMotor@hkpRagdollConstraintData@@QAAXPAVhkpConstraintMotor@@@Z");
-//};
+void hkpRagdollConstraintData::setMotor(MotorIndex index, hkpConstraintMotor * motor)
+{
+    if (motor)
+        motor->addReference();
+    if (m_atoms.m_ragdollMotors.m_motors[index])
+        m_atoms.m_ragdollMotors.m_motors[index]->removeReference();
+    m_atoms.m_ragdollMotors.m_motors[index] = motor;
+}
 
-//public: class hkBool hkpRagdollConstraintData::getMotorsActive(void) const
-//{
-//    mangled_ppc("?getMotorsActive@hkpRagdollConstraintData@@QBA?AVhkBool@@XZ");
-//};
+hkpConstraintMotor * hkpRagdollConstraintData::getTwistMotor() const
+{
+    return m_atoms.m_ragdollMotors.m_motors[MOTOR_TWIST];
+}
 
-//public: void hkpRagdollConstraintData::setMotorsActive(class hkpConstraintInstance *, class hkBool)
-//{
-//    mangled_ppc("?setMotorsActive@hkpRagdollConstraintData@@QAAXPAVhkpConstraintInstance@@VhkBool@@@Z");
-//};
+void hkpRagdollConstraintData::setTwistMotor(hkpConstraintMotor * motor)
+{
+    setMotor(MOTOR_TWIST, motor);
+}
 
-//public: virtual int hkpRagdollConstraintData::getType(void) const
-//{
-//    mangled_ppc("?getType@hkpRagdollConstraintData@@UBAHXZ");
-//};
+hkpConstraintMotor * hkpRagdollConstraintData::getConeMotor() const
+{
+    return m_atoms.m_ragdollMotors.m_motors[MOTOR_CONE];
+}
 
-//public: hkpRagdollConstraintData::Atoms::Atoms(void)
-//{
-//    mangled_ppc("??0Atoms@hkpRagdollConstraintData@@QAA@XZ");
-//};
+void hkpRagdollConstraintData::setConeMotor(hkpConstraintMotor * motor)
+{
+    setMotor(MOTOR_CONE, motor);
+}
 
-//public: hkpBallSocketConstraintAtom::hkpBallSocketConstraintAtom(void)
-//{
-//    mangled_ppc("??0hkpBallSocketConstraintAtom@@QAA@XZ");
-//};
+hkpConstraintMotor * hkpRagdollConstraintData::getPlaneMotor() const
+{
+    return m_atoms.m_ragdollMotors.m_motors[MOTOR_PLANE];
+}
 
-//public: hkpSetLocalTransformsConstraintAtom::hkpSetLocalTransformsConstraintAtom(void)
-//{
-//    mangled_ppc("??0hkpSetLocalTransformsConstraintAtom@@QAA@XZ");
-//};
+void hkpRagdollConstraintData::setPlaneMotor(hkpConstraintMotor * motor)
+{
+    setMotor(MOTOR_PLANE, motor);
+}
 
-//public: hkpTwistLimitConstraintAtom::hkpTwistLimitConstraintAtom(void)
-//{
-//    mangled_ppc("??0hkpTwistLimitConstraintAtom@@QAA@XZ");
-//};
+hkBool hkpRagdollConstraintData::getMotorsActive() const
+{
+    return m_atoms.m_ragdollMotors.m_isEnabled;
+}
 
-//public: hkpConeLimitConstraintAtom::hkpConeLimitConstraintAtom(void)
-//{
-//    mangled_ppc("??0hkpConeLimitConstraintAtom@@QAA@XZ");
-//};
-
-//public: hkpAngFrictionConstraintAtom::hkpAngFrictionConstraintAtom(void)
-//{
-//    mangled_ppc("??0hkpAngFrictionConstraintAtom@@QAA@XZ");
-//};
-
-//public: hkpRagdollMotorConstraintAtom::hkpRagdollMotorConstraintAtom(void)
-//{
-//    mangled_ppc("??0hkpRagdollMotorConstraintAtom@@QAA@XZ");
-//};
-
-//public: struct hkpConstraintAtom const * hkpRagdollConstraintData::Atoms::getAtoms(void) const
-//{
-//    mangled_ppc("?getAtoms@Atoms@hkpRagdollConstraintData@@QBAPBUhkpConstraintAtom@@XZ");
-//};
-
-//public: int hkpRagdollConstraintData::Atoms::getSizeOfAllAtoms(void) const
-//{
-//    mangled_ppc("?getSizeOfAllAtoms@Atoms@hkpRagdollConstraintData@@QBAHXZ");
-//};
-
-//public: static struct hkpRagdollConstraintData::Runtime * hkpRagdollConstraintData::getRuntime(void *)
-//{
-//    mangled_ppc("?getRuntime@hkpRagdollConstraintData@@SAPAURuntime@1@PAX@Z");
-//};
-
-//public: void hkEnum<enum hkpConeLimitConstraintAtom::MeasurementMode, unsigned char>::operator=(enum hkpConeLimitConstraintAtom::MeasurementMode)
-//{
-//    mangled_ppc("??4?$hkEnum@W4MeasurementMode@hkpConeLimitConstraintAtom@@E@@QAAXW4MeasurementMode@hkpConeLimitConstraintAtom@@@Z");
-//};
-
-//public: hkpConstraintData::hkpConstraintData(void)
-//{
-//    mangled_ppc("??0hkpConstraintData@@QAA@XZ");
-//};
-
+void hkpRagdollConstraintData::setMotorsActive(hkpConstraintInstance * instance, hkBool active)
+{
+    m_atoms.m_ragdollMotors.m_isEnabled = active;
+    m_atoms.m_angFriction.m_isEnabled = !active;
+    if (instance && instance->m_internal && instance->getRuntime())
+    {
+        Runtime * runtime = getRuntime(instance->getRuntime());
+        runtime->m_solverResults[3].m_impulse = 0.0f;
+        runtime->m_solverResults[3].m_internalSolverData = 0.0f;
+        runtime->m_solverResults[4].m_impulse = 0.0f;
+        runtime->m_solverResults[4].m_internalSolverData = 0.0f;
+        runtime->m_solverResults[5].m_impulse = 0.0f;
+        runtime->m_solverResults[5].m_internalSolverData = 0.0f;
+        runtime->m_solverResults[0].m_impulse = 0.0f;
+        runtime->m_solverResults[0].m_internalSolverData = 0.0f;
+        runtime->m_solverResults[1].m_impulse = 0.0f;
+        runtime->m_solverResults[1].m_internalSolverData = 0.0f;
+        runtime->m_solverResults[2].m_impulse = 0.0f;
+        runtime->m_solverResults[2].m_internalSolverData = 0.0f;
+    }
+}

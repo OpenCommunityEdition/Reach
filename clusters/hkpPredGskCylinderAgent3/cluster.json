@@ -1,0 +1,110 @@
+{
+  "cluster": "hkpPredGskCylinderAgent3",
+  "description": "havok/hkpcollide/hkpPredGskCylinderAgent3.cpp (13 functions, 4816 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpPredGskCylinderAgent3.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkMemoryRouter.h",
+    "src/havok/hkpcollide/hkpCapsuleShapeClass.h",
+    "src/havok/hkpcollide/hkpCollisionDispatcher.h",
+    "src/havok/hkpcollide/hkpPredGskAgent3.h",
+    "src/havok/hkpcollide/hkpPredGskCylinderAgent3.h",
+    "src/havok/hkpcollide/hkpShape.h",
+    "src/havok/hkpinternal/hkpGskCache.h",
+    "src/havok/hkpinternal/hkpGskManifoldUtil.h"
+  ],
+  "functions": [
+    {
+      "name": "?registerAgent3@hkPredGskCylinderAgent3@@YAXPAVhkpCollisionDispatcher@@@Z",
+      "symbol": "?registerAgent3@hkPredGskCylinderAgent3@@YAXPAVhkpCollisionDispatcher@@@Z",
+      "rva": "0x83fb46e8",
+      "size_bytes": 212,
+      "tu_file": "src/havok/hkpcollide/hkpPredGskCylinderAgent3.cpp"
+    },
+    {
+      "name": "?create@hkPredGskCylinderAgent3@@YAPAXABUhkpAgent3Input@@PAUhkpAgentEntry@@PAX@Z",
+      "symbol": "?create@hkPredGskCylinderAgent3@@YAPAXABUhkpAgent3Input@@PAUhkpAgentEntry@@PAX@Z",
+      "rva": "0x83fb47c0",
+      "size_bytes": 176,
+      "tu_file": "src/havok/hkpcollide/hkpPredGskCylinderAgent3.cpp"
+    },
+    {
+      "name": "?process@hkPredGskCylinderAgent3@@YAPAXABUhkpAgent3ProcessInput@@PAUhkpAgentEntry@@PAXPAVhkVector4@@AAUhkpProcessCollisionOutput@@@Z",
+      "symbol": "?process@hkPredGskCylinderAgent3@@YAPAXABUhkpAgent3ProcessInput@@PAUhkpAgentEntry@@PAXPAVhkVector4@@AAUhkpProcessCollisionOutput@@@Z",
+      "rva": "0x83fb4870",
+      "size_bytes": 2216,
+      "tu_file": "src/havok/hkpcollide/hkpPredGskCylinderAgent3.cpp"
+    },
+    {
+      "name": "?replaceCylindersWithCapsulesInCdBodies@@YAXPAPAV?$hkPadSpu@PBVhkpCdBody@@@@PAV?$hkPadSpu@H@@PAVhkpCdBody@@PAV1@@Z",
+      "symbol": "?replaceCylindersWithCapsulesInCdBodies@@YAXPAPAV?$hkPadSpu@PBVhkpCdBody@@@@PAV?$hkPadSpu@H@@PAVhkpCdBody@@PAV1@@Z",
+      "rva": "0x83fb5118",
+      "size_bytes": 544,
+      "tu_file": "src/havok/hkpcollide/hkpPredGskCylinderAgent3.cpp"
+    },
+    {
+      "name": "?restoreOriginalShapesInCdBodies@@YAXPAPAV?$hkPadSpu@PBVhkpCdBody@@@@PAV1@@Z",
+      "symbol": "?restoreOriginalShapesInCdBodies@@YAXPAPAV?$hkPadSpu@PBVhkpCdBody@@@@PAV1@@Z",
+      "rva": "0x83fb5338",
+      "size_bytes": 168,
+      "tu_file": "src/havok/hkpcollide/hkpPredGskCylinderAgent3.cpp"
+    },
+    {
+      "name": "?resetGskManifold@@YAXPAUhkpGskManifold@@PAUhkpAgentEntry@@PAVhkpContactMgr@@AAVhkpConstraintOwner@@@Z",
+      "symbol": "?resetGskManifold@@YAXPAUhkpGskManifold@@PAUhkpAgentEntry@@PAVhkpContactMgr@@AAVhkpConstraintOwner@@@Z",
+      "rva": "0x83fb53e0",
+      "size_bytes": 244,
+      "tu_file": "src/havok/hkpcollide/hkpPredGskCylinderAgent3.cpp"
+    },
+    {
+      "name": "?convertCylinderCacheToCapsuleCache@@YAXAAVhkpGskCache@@PAV?$hkPadSpu@H@@@Z",
+      "symbol": "?convertCylinderCacheToCapsuleCache@@YAXAAVhkpGskCache@@PAV?$hkPadSpu@H@@@Z",
+      "rva": "0x83fb54d8",
+      "size_bytes": 348,
+      "tu_file": "src/havok/hkpcollide/hkpPredGskCylinderAgent3.cpp"
+    },
+    {
+      "name": "?separatingDistanceUsingCapsuleRepresentations@@YAMABUhkpAgent3ProcessInput@@PAUhkpAgentEntry@@PAX@Z",
+      "symbol": "?separatingDistanceUsingCapsuleRepresentations@@YAMABUhkpAgent3ProcessInput@@PAUhkpAgentEntry@@PAX@Z",
+      "rva": "0x83fb5638",
+      "size_bytes": 288,
+      "tu_file": "src/havok/hkpcollide/hkpPredGskCylinderAgent3.cpp"
+    },
+    {
+      "name": "?getTotalSizeInBytes@hkpGskManifold@@QBAHXZ",
+      "symbol": "?getTotalSizeInBytes@hkpGskManifold@@QBAHXZ",
+      "rva": "0x83fb5758",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkpcollide/hkpPredGskCylinderAgent3.cpp"
+    },
+    {
+      "name": "hkGskManifold_init",
+      "symbol": "hkGskManifold_init",
+      "rva": "0x83fb5790",
+      "size_bytes": 436,
+      "tu_file": "src/havok/hkpcollide/hkpPredGskCylinderAgent3.cpp"
+    },
+    {
+      "name": "?getVertexIds@hkpGskManifold@@QBAPBGXZ",
+      "symbol": "?getVertexIds@hkpGskManifold@@QBAPBGXZ",
+      "rva": "0x83fb5948",
+      "size_bytes": 32,
+      "tu_file": "src/havok/hkpcollide/hkpPredGskCylinderAgent3.cpp"
+    },
+    {
+      "name": "??0hkpGskManifoldWork@@QAA@XZ",
+      "symbol": "??0hkpGskManifoldWork@@QAA@XZ",
+      "rva": "0x83fb5968",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkpcollide/hkpPredGskCylinderAgent3.cpp"
+    },
+    {
+      "name": "??C?$hkPadSpu@PAUPotentialInfo@hkpProcessCollisionOutput@@@@QBAPAUPotentialInfo@hkpProcessCollisionOutput@@XZ",
+      "symbol": "??C?$hkPadSpu@PAUPotentialInfo@hkpProcessCollisionOutput@@@@QBAPAUPotentialInfo@hkpProcessCollisionOutput@@XZ",
+      "rva": "0x83fb59c0",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpcollide/hkpPredGskCylinderAgent3.cpp"
+    }
+  ]
+}

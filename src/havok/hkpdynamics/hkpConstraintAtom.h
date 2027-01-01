@@ -13,6 +13,7 @@
 #include "havok/hkbase/hkFinishLoadedObjectFlag.h"
 #include "havok/hkbase/hkVector4.h"
 #include "havok/hkbase/hkTransform.h"
+#include "havok/hkbase/hkMatrix3.h"
 
 struct hkpConstraintInfo;
 
@@ -80,7 +81,7 @@ struct hkpBallSocketConstraintAtom : public hkpConstraintAtom
     explicit hkpBallSocketConstraintAtom(hkFinishLoadedObjectFlag flag);
 
     unsigned char m_bodiesToNotify;
-    unsigned char m_stabilizationFactor;
+    hkUFloat8 m_stabilizationFactor;
     float m_maxImpulse;
 };
 
@@ -210,6 +211,7 @@ struct hkpAngFrictionConstraintAtom : public hkpConstraintAtom
     hkpConstraintAtom * next() const { return const_cast<hkpAngFrictionConstraintAtom *>(this + 1); }
     void addToConstraintInfo(hkpConstraintInfo & info) const;
 
+    hkpAngFrictionConstraintAtom();
     explicit hkpAngFrictionConstraintAtom(hkFinishLoadedObjectFlag flag);
 
     unsigned char m_isEnabled;
@@ -286,6 +288,7 @@ struct hkpTwistLimitConstraintAtom : public hkpConstraintAtom
     hkpConstraintAtom * next() const { return const_cast<hkpTwistLimitConstraintAtom *>(this + 1); }
     void addToConstraintInfo(hkpConstraintInfo & info) const;
 
+    hkpTwistLimitConstraintAtom();
     explicit hkpTwistLimitConstraintAtom(hkFinishLoadedObjectFlag flag);
 
     unsigned char m_isEnabled;
@@ -301,12 +304,19 @@ struct hkpConeLimitConstraintAtom : public hkpConstraintAtom
     hkpConstraintAtom * next() const { return const_cast<hkpConeLimitConstraintAtom *>(this + 1); }
     void addToConstraintInfo(hkpConstraintInfo & info) const;
 
+    hkpConeLimitConstraintAtom();
     explicit hkpConeLimitConstraintAtom(hkFinishLoadedObjectFlag flag);
 
     unsigned char m_isEnabled;
     unsigned char m_twistAxisInA;
     unsigned char m_refAxisInB;
-    unsigned char m_angleMeasurementMode;
+    enum MeasurementMode
+    {
+        ZERO_WHEN_VECTORS_ALIGNED,
+        ZERO_WHEN_VECTORS_PERPENDICULAR
+    };
+
+    hkEnum<MeasurementMode, unsigned char> m_angleMeasurementMode;
     unsigned char m_memOffsetToAngleOffset;
     float m_minAngle;
     float m_maxAngle;
@@ -318,12 +328,13 @@ struct hkpRagdollMotorConstraintAtom : public hkpConstraintAtom
     hkpConstraintAtom * next() const { return const_cast<hkpRagdollMotorConstraintAtom *>(this + 1); }
     void addToConstraintInfo(hkpConstraintInfo & info) const;
 
+    hkpRagdollMotorConstraintAtom();
     explicit hkpRagdollMotorConstraintAtom(hkFinishLoadedObjectFlag flag);
 
     hkBool m_isEnabled;
     short m_initializedOffset;
     short m_previousTargetAnglesOffset;
-    hkVector4 m_target_bRca[3];
+    hkMatrix3 m_target_bRca;
     hkpConstraintMotor * m_motors[3];
 };
 

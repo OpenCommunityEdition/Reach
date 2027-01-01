@@ -8,6 +8,26 @@
 
 /* ---------- definitions */
 
+#include "havok/hkpdynamics/hkpConstraintData.h"
+
+class hkContactPoint;
+struct hkpSimpleConstraintInfoInitInput;
+struct hkpBodyVelocity;
+
+class hkpSimpleContactConstraintData : public hkpConstraintData
+{
+public:
+    virtual ~hkpSimpleContactConstraintData();
+    virtual int getType() const;
+    virtual hkBool isValid() const;
+    virtual void getRuntimeInfo(hkBool wantRuntime, RuntimeInfo & info) const;
+    virtual void getConstraintInfo(ConstraintInfo & info) const;
+    virtual void collisionResponseBeginCallback(hkContactPoint const & point, hkpSimpleConstraintInfoInitInput & a, hkpBodyVelocity & va,
+                                                hkpSimpleConstraintInfoInitInput & b, hkpBodyVelocity & vb);
+    virtual void collisionResponseEndCallback(hkContactPoint const & point, float impulse, hkpSimpleConstraintInfoInitInput & a,
+                                              hkpBodyVelocity & va, hkpSimpleConstraintInfoInitInput & b, hkpBodyVelocity & vb);
+};
+
 #include "havok/hkpdynamics/hkpConstraintAtom.h"
 #include "havok/hkpconstraintsolver/hkpSimpleContactConstraintInfo.h"
 

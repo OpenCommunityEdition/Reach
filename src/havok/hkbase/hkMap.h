@@ -6,6 +6,8 @@
 
 #include "havok/hkbase/hkResult.h"
 
+#include "havok/hkbase/hkNew.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -23,7 +25,32 @@ template<typename Key, typename Value, typename Operations>
 class hkMapBase
 {
 public:
+#pragma push_macro("__FILE_HAVOK__")
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Common/Base/Container/PointerMap/hkMap.h"
+#line 55
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkMapBase)
+#undef __FILE_HAVOK__
+#pragma pop_macro("__FILE_HAVOK__")
+
+    typedef Operations OPS;
+    hkMapBase() : m_elem(HK_NULL), m_numElems(0), m_hashMod(-1) {}
+    hkMapBase(void * mem, int sizeInBytes);
+    ~hkMapBase();
+
     typedef Dummy * Iterator;
+    Iterator findKey(Key key) const;
+    void setValue(Iterator iterator, Value value);
+    int insert(hkMemoryAllocator & alloc, Key key, Value value);
+    Iterator findOrInsertKey(hkMemoryAllocator & alloc, Key key, Value value);
+    int getCapacity() const { return (m_hashMod + 1) & NUM_ELEMS_MASK; }
+    void * getMemStart() const { return m_elem; }
+    hkBool wasReallocated() const { return (m_numElems & DONT_DEALLOCATE_FLAG) == 0; }
+    void clearAndDeallocate(hkMemoryAllocator & alloc);
+    void reserve(hkMemoryAllocator & alloc, int numElements);
+    hkBool isOk() const;
+    int getMemSize() const;
+    static int getSizeInBytesFor(int numElements);
     Key getKey(Iterator iterator) const;
     Value getValue(Iterator it) const;
     Iterator getIterator() const;
@@ -38,6 +65,9 @@ public:
     void clear();
 
 protected:
+    enum { NUM_ELEMS_MASK = 0x7fffffff, DONT_DEALLOCATE_FLAG = 0x80000000, s_minimumCapacity = 8 };
+    static int isPower2(unsigned int x) { return (x & (x - 1)) == 0; }
+    void resizeTable(hkMemoryAllocator & alloc, int newcap);
     struct Pair;
     Pair * m_elem;
     int m_numElems;
@@ -48,6 +78,19 @@ template<typename Key, typename Value, typename Operations = hkMapOperations<Key
 class hkMap : public hkMapBase<Key, Value, Operations>
 {
 public:
+#pragma push_macro("__FILE_HAVOK__")
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Common/Base/Container/PointerMap/hkMap.h"
+#line 181
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkMap)
+#undef __FILE_HAVOK__
+#pragma pop_macro("__FILE_HAVOK__")
+
+    typedef hkMapBase<Key, Value, Operations> Base;
+    hkMap(void * mem, int sizeInBytes);
+    typename Base::Iterator findOrInsertKey(Key key, Value value);
+    void reserve(int numElements);
+    void swap(hkMap & other);
     explicit hkMap(int initialCapacity = 0);
     ~hkMap();
     int insert(Key key, Value value);

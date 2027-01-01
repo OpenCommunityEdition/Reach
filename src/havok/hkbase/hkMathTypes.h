@@ -11,6 +11,8 @@
 __declspec(align(16)) class hkSimdReal
 {
 public:
+    hkSimdReal(struct __vector4 const & value);
+    static hkSimdReal create(float value);
     hkSimdReal(float const & value);
     operator float() const;
 

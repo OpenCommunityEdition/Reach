@@ -37,6 +37,15 @@ public:
         m_pntr = ptr;
     }
 
+    void operator=(hkRefPtr const & other)
+    {
+        if (other.m_pntr)
+            reinterpret_cast<hkReferencedObject const *>(other.m_pntr)->addReference();
+        if (m_pntr)
+            reinterpret_cast<hkReferencedObject const *>(m_pntr)->removeReference();
+        m_pntr = other.m_pntr;
+    }
+
     void operator=(T * ptr)
     {
         if (ptr)

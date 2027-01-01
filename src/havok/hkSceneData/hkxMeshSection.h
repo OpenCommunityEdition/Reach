@@ -13,6 +13,8 @@
 #include "havok/hkbase/hkRefPtr.h"
 #include "havok/hkbase/hkRefVariant.h"
 
+class hkVector4;
+struct hkGeometry;
 class hkxVertexBuffer;
 class hkxIndexBuffer;
 class hkxMaterial;
@@ -20,6 +22,12 @@ class hkxMaterial;
 class hkxMeshSection : public hkReferencedObject
 {
 public:
+    hkxMeshSection(hkxMeshSection const & other);
+    unsigned int getNumTriangles() const;
+    void getTriangleIndices(unsigned int triangle, unsigned int & a, unsigned int & b, unsigned int & c) const;
+    void collectVertexPositions(hkArray<hkVector4> & vertices) const;
+    void appendGeometry(hkGeometry & geometry, int materialIndex);
+
     static hkClass const & staticClass();
 
     static void * operator new(unsigned int, void * storage)

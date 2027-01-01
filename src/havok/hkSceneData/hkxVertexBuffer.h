@@ -14,6 +14,8 @@
 class hkxVertexBuffer : public hkReferencedObject
 {
 public:
+    int getNumVertices() const { return m_data.m_numVerts; }
+    hkxVertexDescription const & getVertexDesc() const { return m_desc; }
     struct VertexData
     {
         static hkClass const & staticClass();

@@ -1,0 +1,64 @@
+{
+  "cluster": "hkpSimpleCollisionResponse",
+  "description": "havok/hkpdynamics/hkpSimpleCollisionResponse.cpp (6 functions, 2656 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpSimpleCollisionResponse.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkContactPointClass.h",
+    "src/havok/hkbase/hkMatrix3.h",
+    "src/havok/hkbase/hkSweptTransformUtil.h",
+    "src/havok/hkbase/hkVector4Util.h",
+    "src/havok/hkpcollide/hkpAgentNnMachine.h",
+    "src/havok/hkpconstraintsolver/hkpSimpleConstraintUtil.h",
+    "src/havok/hkpconstraintsolver/hkpVelocityAccumulator.h",
+    "src/havok/hkpdynamics/hkpDynamicsContactMgr.h",
+    "src/havok/hkpdynamics/hkpMotion.h",
+    "src/havok/hkpdynamics/hkpSimpleCollisionResponse.h",
+    "src/havok/hkpdynamics/hkpSimpleContactConstraintData.h"
+  ],
+  "functions": [
+    {
+      "name": "?solveSingleContact@hkpSimpleCollisionResponse@@SAXABVhkContactPoint@@MAAUhkpSimpleConstraintUtilCollideParams@@PAVhkpMotion@@2PAVhkpDynamicsContactMgr@@AAUSolveSingleOutput@1@@Z",
+      "symbol": "?solveSingleContact@hkpSimpleCollisionResponse@@SAXABVhkContactPoint@@MAAUhkpSimpleConstraintUtilCollideParams@@PAVhkpMotion@@2PAVhkpDynamicsContactMgr@@AAUSolveSingleOutput@1@@Z",
+      "rva": "0x846c2c60",
+      "size_bytes": 1168,
+      "tu_file": "src/havok/hkpdynamics/hkpSimpleCollisionResponse.cpp"
+    },
+    {
+      "name": "?solveSingleContact2@hkpSimpleCollisionResponse@@SAXPAVhkpSimpleContactConstraintData@@ABVhkContactPoint@@AAUhkpSimpleConstraintUtilCollideParams@@PAVhkpRigidBody@@3PAVhkpVelocityAccumulator@@4AAUSolveSingleOutput2@1@@Z",
+      "symbol": "?solveSingleContact2@hkpSimpleCollisionResponse@@SAXPAVhkpSimpleContactConstraintData@@ABVhkContactPoint@@AAUhkpSimpleConstraintUtilCollideParams@@PAVhkpRigidBody@@3PAVhkpVelocityAccumulator@@4AAUSolveSingleOutput2@1@@Z",
+      "rva": "0x846c30f0",
+      "size_bytes": 1128,
+      "tu_file": "src/havok/hkpdynamics/hkpSimpleCollisionResponse.cpp"
+    },
+    {
+      "name": "?buildOrthonormal@hkVector4Util@@YAXABVhkVector4@@AAVhkMatrix3@@@Z",
+      "symbol": "?buildOrthonormal@hkVector4Util@@YAXABVhkVector4@@AAVhkMatrix3@@@Z",
+      "rva": "0x846c3558",
+      "size_bytes": 160,
+      "tu_file": "src/havok/hkpdynamics/hkpSimpleCollisionResponse.cpp"
+    },
+    {
+      "name": "??0hkpSimpleConstraintInfoInitInput@@QAA@XZ",
+      "symbol": "??0hkpSimpleConstraintInfoInitInput@@QAA@XZ",
+      "rva": "0x846c35f8",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpSimpleCollisionResponse.cpp"
+    },
+    {
+      "name": "??0hkpSimpleConstraintInfo@@QAA@XZ",
+      "symbol": "??0hkpSimpleConstraintInfo@@QAA@XZ",
+      "rva": "0x846c3628",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpdynamics/hkpSimpleCollisionResponse.cpp"
+    },
+    {
+      "name": "??0BodyInfo@hkpSimpleConstraintInfo@@QAA@XZ",
+      "symbol": "??0BodyInfo@hkpSimpleConstraintInfo@@QAA@XZ",
+      "rva": "0x846c3688",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkpdynamics/hkpSimpleCollisionResponse.cpp"
+    }
+  ]
+}

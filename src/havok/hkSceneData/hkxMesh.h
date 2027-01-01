@@ -13,6 +13,9 @@
 #include "havok/hkbase/hkStringPtr.h"
 
 class hkxMeshSection;
+class hkVector4;
+class hkxMaterial;
+struct hkGeometry;
 
 class hkxMesh : public hkReferencedObject
 {
@@ -46,6 +49,8 @@ public:
 
     explicit hkxMesh(hkFinishLoadedObjectFlag flag);
     virtual ~hkxMesh();
+    void collectVertexPositions(hkArray<hkVector4> & vertices) const;
+    void appendGeometry(hkGeometry & geometry, hkArray<hkxMaterial *> * materials) const;
 
     hkArray<hkRefPtr<hkxMeshSection> > m_sections;
     hkArray<hkRefPtr<UserChannelInfo> > m_userChannelInfos;

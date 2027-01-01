@@ -1,0 +1,506 @@
+{
+  "cluster": "hkLeakDetectAllocator",
+  "description": "havok/hkbase/hkLeakDetectAllocator.cpp (70 functions, 11956 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkLeakDetectAllocator.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkDebugMemorySnapshot.h",
+    "src/havok/hkbase/hkLeakDetectAllocator.h",
+    "src/havok/hkbase/hkMap.h",
+    "src/havok/hkbase/hkMapInline.h",
+    "src/havok/hkbase/hkStackTracer.h"
+  ],
+  "functions": [
+    {
+      "name": "?init@hkLeakDetectAllocator@@QAAXPAVhkMemoryAllocator@@0P6AXPBDPAX@Z2@Z",
+      "symbol": "?init@hkLeakDetectAllocator@@QAAXPAVhkMemoryAllocator@@0P6AXPBDPAX@Z2@Z",
+      "rva": "0x83f057c8",
+      "size_bytes": 264,
+      "tu_file": "src/havok/hkbase/hkLeakDetectAllocator.cpp"
+    },
+    {
+      "name": "?getMemorySnapshot@hkLeakDetectAllocator@@QAA?AW4hkResult@@AAVhkDebugMemorySnapshot@@@Z",
+      "symbol": "?getMemorySnapshot@hkLeakDetectAllocator@@QAA?AW4hkResult@@AAVhkDebugMemorySnapshot@@@Z",
+      "rva": "0x83f058d0",
+      "size_bytes": 872,
+      "tu_file": "src/havok/hkbase/hkLeakDetectAllocator.cpp"
+    },
+    {
+      "name": "?quit@hkLeakDetectAllocator@@QAAXXZ",
+      "symbol": "?quit@hkLeakDetectAllocator@@QAAXXZ",
+      "rva": "0x83f05c38",
+      "size_bytes": 440,
+      "tu_file": "src/havok/hkbase/hkLeakDetectAllocator.cpp"
+    },
+    {
+      "name": "?checkedAlloc@hkLeakDetectAllocator@@IAAPAXHH@Z",
+      "symbol": "?checkedAlloc@hkLeakDetectAllocator@@IAAPAXHH@Z",
+      "rva": "0x83f05df0",
+      "size_bytes": 336,
+      "tu_file": "src/havok/hkbase/hkLeakDetectAllocator.cpp"
+    },
+    {
+      "name": "?checkedFree@hkLeakDetectAllocator@@IAAXHPAXH@Z",
+      "symbol": "?checkedFree@hkLeakDetectAllocator@@IAAXHPAXH@Z",
+      "rva": "0x83f05f40",
+      "size_bytes": 564,
+      "tu_file": "src/havok/hkbase/hkLeakDetectAllocator.cpp"
+    },
+    {
+      "name": "?blockAlloc@hkLeakDetectAllocator@@UAAPAXH@Z",
+      "symbol": "?blockAlloc@hkLeakDetectAllocator@@UAAPAXH@Z",
+      "rva": "0x83f06178",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkbase/hkLeakDetectAllocator.cpp"
+    },
+    {
+      "name": "?blockFree@hkLeakDetectAllocator@@UAAXPAXH@Z",
+      "symbol": "?blockFree@hkLeakDetectAllocator@@UAAXPAXH@Z",
+      "rva": "0x83f061b0",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkbase/hkLeakDetectAllocator.cpp"
+    },
+    {
+      "name": "?bufAlloc@hkLeakDetectAllocator@@UAAPAXAAHH@Z",
+      "symbol": "?bufAlloc@hkLeakDetectAllocator@@UAAPAXAAHH@Z",
+      "rva": "0x83f061f0",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkbase/hkLeakDetectAllocator.cpp"
+    },
+    {
+      "name": "?bufFree@hkLeakDetectAllocator@@UAAXPAXHH@Z",
+      "symbol": "?bufFree@hkLeakDetectAllocator@@UAAXPAXHH@Z",
+      "rva": "0x83f06238",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkbase/hkLeakDetectAllocator.cpp"
+    },
+    {
+      "name": "?bufRealloc@hkLeakDetectAllocator@@UAAPAXPAXHAAHH@Z",
+      "symbol": "?bufRealloc@hkLeakDetectAllocator@@UAAPAXPAXHAAHH@Z",
+      "rva": "0x83f06280",
+      "size_bytes": 148,
+      "tu_file": "src/havok/hkbase/hkLeakDetectAllocator.cpp"
+    },
+    {
+      "name": "?danger@hkLeakDetectAllocator@@IBAXPBDPBXABUAllocInfo@1@@Z",
+      "symbol": "?danger@hkLeakDetectAllocator@@IBAXPBDPBXABUAllocInfo@1@@Z",
+      "rva": "0x83f06318",
+      "size_bytes": 232,
+      "tu_file": "src/havok/hkbase/hkLeakDetectAllocator.cpp"
+    },
+    {
+      "name": "?getMemoryStatistics@hkLeakDetectAllocator@@UAAXAAUMemoryStatistics@hkMemoryAllocator@@@Z",
+      "symbol": "?getMemoryStatistics@hkLeakDetectAllocator@@UAAXAAUMemoryStatistics@hkMemoryAllocator@@@Z",
+      "rva": "0x83f06400",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkbase/hkLeakDetectAllocator.cpp"
+    },
+    {
+      "name": "?getAllocatedSize@hkLeakDetectAllocator@@UAAHPBXH@Z",
+      "symbol": "?getAllocatedSize@hkLeakDetectAllocator@@UAAHPBXH@Z",
+      "rva": "0x83f06448",
+      "size_bytes": 80,
+      "tu_file": "src/havok/hkbase/hkLeakDetectAllocator.cpp"
+    },
+    {
+      "name": "??2Dynamic@hkLeakDetectAllocator@@SAPAXIPAX@Z",
+      "symbol": "??2Dynamic@hkLeakDetectAllocator@@SAPAXIPAX@Z",
+      "rva": "0x83f06498",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkbase/hkLeakDetectAllocator.cpp"
+    },
+    {
+      "name": "??0Dynamic@hkLeakDetectAllocator@@QAA@PAVhkMemoryAllocator@@@Z",
+      "symbol": "??0Dynamic@hkLeakDetectAllocator@@QAA@PAVhkMemoryAllocator@@@Z",
+      "rva": "0x83f064a8",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkbase/hkLeakDetectAllocator.cpp"
+    },
+    {
+      "name": "?quit@Dynamic@hkLeakDetectAllocator@@QAAXPAVhkMemoryAllocator@@@Z",
+      "symbol": "?quit@Dynamic@hkLeakDetectAllocator@@QAAXPAVhkMemoryAllocator@@@Z",
+      "rva": "0x83f064d8",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkbase/hkLeakDetectAllocator.cpp"
+    },
+    {
+      "name": "??_GDynamic@hkLeakDetectAllocator@@QAAPAXI@Z",
+      "symbol": "??_GDynamic@hkLeakDetectAllocator@@QAAPAXI@Z",
+      "rva": "0x83f06508",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkbase/hkLeakDetectAllocator.cpp"
+    },
+    {
+      "name": "??3Dynamic@hkLeakDetectAllocator@@SAXPAX@Z",
+      "symbol": "??3Dynamic@hkLeakDetectAllocator@@SAXPAX@Z",
+      "rva": "0x83f06550",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkbase/hkLeakDetectAllocator.cpp"
+    },
+    {
+      "name": "??1Dynamic@hkLeakDetectAllocator@@QAA@XZ",
+      "symbol": "??1Dynamic@hkLeakDetectAllocator@@QAA@XZ",
+      "rva": "0x83f06558",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkbase/hkLeakDetectAllocator.cpp"
+    },
+    {
+      "name": "??0AllocInfo@hkLeakDetectAllocator@@QAA@XZ",
+      "symbol": "??0AllocInfo@hkLeakDetectAllocator@@QAA@XZ",
+      "rva": "0x83f06580",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkbase/hkLeakDetectAllocator.cpp"
+    },
+    {
+      "name": "?iShouldNotHaveVtable@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QBAXXZ",
+      "symbol": "?iShouldNotHaveVtable@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QBAXXZ",
+      "rva": "0x83f065b0",
+      "size_bytes": 28,
+      "tu_file": "src/havok/hkbase/hkLeakDetectAllocator.cpp"
+    },
+    {
+      "name": "??2?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@SAPAXI@Z",
+      "symbol": "??2?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@SAPAXI@Z",
+      "rva": "0x83f065d0",
+      "size_bytes": 168,
+      "tu_file": "src/havok/hkbase/hkLeakDetectAllocator.cpp"
+    },
+    {
+      "name": "??3?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@SAXPAX@Z",
+      "symbol": "??3?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@SAXPAX@Z",
+      "rva": "0x83f06678",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkbase/hkLeakDetectAllocator.cpp"
+    },
+    {
+      "name": "??2?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@SAPAXIPAX@Z",
+      "symbol": "??2?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@SAPAXIPAX@Z",
+      "rva": "0x83f066d0",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkbase/hkLeakDetectAllocator.cpp"
+    },
+    {
+      "name": "??_U?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@SAPAXIPAX@Z",
+      "symbol": "??_U?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@SAPAXIPAX@Z",
+      "rva": "0x83f06750",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkbase/hkLeakDetectAllocator.cpp"
+    },
+    {
+      "name": "??3?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@SAXPAX0@Z",
+      "symbol": "??3?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@SAXPAX0@Z",
+      "rva": "0x83f06760",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkbase/hkLeakDetectAllocator.cpp"
+    },
+    {
+      "name": "??_V?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@SAXPAX0@Z",
+      "symbol": "??_V?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@SAXPAX0@Z",
+      "rva": "0x83f06770",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkbase/hkLeakDetectAllocator.cpp"
+    },
+    {
+      "name": "??0?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QAA@XZ",
+      "symbol": "??0?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QAA@XZ",
+      "rva": "0x83f06780",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkbase/hkLeakDetectAllocator.cpp"
+    },
+    {
+      "name": "?hasKey@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QBA?AVhkBool@@K@Z",
+      "symbol": "?hasKey@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QBA?AVhkBool@@K@Z",
+      "rva": "0x83f067b0",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkbase/hkLeakDetectAllocator.cpp"
+    },
+    {
+      "name": "?getSize@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QBAHXZ",
+      "symbol": "?getSize@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QBAHXZ",
+      "rva": "0x83f067f8",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkbase/hkLeakDetectAllocator.cpp"
+    },
+    {
+      "name": "?getCapacity@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QBAHXZ",
+      "symbol": "?getCapacity@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QBAHXZ",
+      "rva": "0x83f06810",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkbase/hkLeakDetectAllocator.cpp"
+    },
+    {
+      "name": "?getMemStart@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QBAPAXXZ",
+      "symbol": "?getMemStart@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QBAPAXXZ",
+      "rva": "0x83f06828",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkbase/hkLeakDetectAllocator.cpp"
+    },
+    {
+      "name": "?wasReallocated@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QBA?AVhkBool@@XZ",
+      "symbol": "?wasReallocated@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QBA?AVhkBool@@XZ",
+      "rva": "0x83f06838",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkbase/hkLeakDetectAllocator.cpp"
+    },
+    {
+      "name": "?isPower2@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@KAHI@Z",
+      "symbol": "?isPower2@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@KAHI@Z",
+      "rva": "0x83f06880",
+      "size_bytes": 32,
+      "tu_file": "src/havok/hkbase/hkLeakDetectAllocator.cpp"
+    },
+    {
+      "name": "?iShouldNotHaveVtable@?$hkMap@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@UhkContainerHeapAllocator@@@@QBAXXZ",
+      "symbol": "?iShouldNotHaveVtable@?$hkMap@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@UhkContainerHeapAllocator@@@@QBAXXZ",
+      "rva": "0x83f068a0",
+      "size_bytes": 28,
+      "tu_file": "src/havok/hkbase/hkLeakDetectAllocator.cpp"
+    },
+    {
+      "name": "??2?$hkMap@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@UhkContainerHeapAllocator@@@@SAPAXI@Z",
+      "symbol": "??2?$hkMap@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@UhkContainerHeapAllocator@@@@SAPAXI@Z",
+      "rva": "0x83f068c0",
+      "size_bytes": 168,
+      "tu_file": "src/havok/hkbase/hkLeakDetectAllocator.cpp"
+    },
+    {
+      "name": "??3?$hkMap@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@UhkContainerHeapAllocator@@@@SAXPAX@Z",
+      "symbol": "??3?$hkMap@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@UhkContainerHeapAllocator@@@@SAXPAX@Z",
+      "rva": "0x83f06968",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkbase/hkLeakDetectAllocator.cpp"
+    },
+    {
+      "name": "??2?$hkMap@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@UhkContainerHeapAllocator@@@@SAPAXIPAX@Z",
+      "symbol": "??2?$hkMap@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@UhkContainerHeapAllocator@@@@SAPAXIPAX@Z",
+      "rva": "0x83f069c0",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkbase/hkLeakDetectAllocator.cpp"
+    },
+    {
+      "name": "??_U?$hkMap@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@UhkContainerHeapAllocator@@@@SAPAXIPAX@Z",
+      "symbol": "??_U?$hkMap@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@UhkContainerHeapAllocator@@@@SAPAXIPAX@Z",
+      "rva": "0x83f06a40",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkbase/hkLeakDetectAllocator.cpp"
+    },
+    {
+      "name": "??3?$hkMap@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@UhkContainerHeapAllocator@@@@SAXPAX0@Z",
+      "symbol": "??3?$hkMap@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@UhkContainerHeapAllocator@@@@SAXPAX0@Z",
+      "rva": "0x83f06a50",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkbase/hkLeakDetectAllocator.cpp"
+    },
+    {
+      "name": "??_V?$hkMap@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@UhkContainerHeapAllocator@@@@SAXPAX0@Z",
+      "symbol": "??_V?$hkMap@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@UhkContainerHeapAllocator@@@@SAXPAX0@Z",
+      "rva": "0x83f06a60",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkbase/hkLeakDetectAllocator.cpp"
+    },
+    {
+      "name": "??0?$hkMap@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@UhkContainerHeapAllocator@@@@QAA@H@Z",
+      "symbol": "??0?$hkMap@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@UhkContainerHeapAllocator@@@@QAA@H@Z",
+      "rva": "0x83f06a70",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkbase/hkLeakDetectAllocator.cpp"
+    },
+    {
+      "name": "??0?$hkMap@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@UhkContainerHeapAllocator@@@@QAA@PAXH@Z",
+      "symbol": "??0?$hkMap@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@UhkContainerHeapAllocator@@@@QAA@PAXH@Z",
+      "rva": "0x83f06ab0",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkbase/hkLeakDetectAllocator.cpp"
+    },
+    {
+      "name": "??1?$hkMap@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkMap@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x83f06af0",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkbase/hkLeakDetectAllocator.cpp"
+    },
+    {
+      "name": "?insert@?$hkMap@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@UhkContainerHeapAllocator@@@@QAAHKUAllocInfo@hkLeakDetectAllocator@@@Z",
+      "symbol": "?insert@?$hkMap@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@UhkContainerHeapAllocator@@@@QAAHKUAllocInfo@hkLeakDetectAllocator@@@Z",
+      "rva": "0x83f06b48",
+      "size_bytes": 140,
+      "tu_file": "src/havok/hkbase/hkLeakDetectAllocator.cpp"
+    },
+    {
+      "name": "?findOrInsertKey@?$hkMap@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@UhkContainerHeapAllocator@@@@QAAPAVDummy@@KUAllocInfo@hkLeakDetectAllocator@@@Z",
+      "symbol": "?findOrInsertKey@?$hkMap@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@UhkContainerHeapAllocator@@@@QAAPAVDummy@@KUAllocInfo@hkLeakDetectAllocator@@@Z",
+      "rva": "0x83f06bd8",
+      "size_bytes": 140,
+      "tu_file": "src/havok/hkbase/hkLeakDetectAllocator.cpp"
+    },
+    {
+      "name": "?reserve@?$hkMap@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@UhkContainerHeapAllocator@@@@QAAXH@Z",
+      "symbol": "?reserve@?$hkMap@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@UhkContainerHeapAllocator@@@@QAAXH@Z",
+      "rva": "0x83f06c68",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkbase/hkLeakDetectAllocator.cpp"
+    },
+    {
+      "name": "??0?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QAA@PAXH@Z",
+      "symbol": "??0?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QAA@PAXH@Z",
+      "rva": "0x83f06cc8",
+      "size_bytes": 444,
+      "tu_file": "src/havok/hkbase/hkLeakDetectAllocator.cpp"
+    },
+    {
+      "name": "??1?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QAA@XZ",
+      "symbol": "??1?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QAA@XZ",
+      "rva": "0x83f06e88",
+      "size_bytes": 220,
+      "tu_file": "src/havok/hkbase/hkLeakDetectAllocator.cpp"
+    },
+    {
+      "name": "?getIterator@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QBAPAVDummy@@XZ",
+      "symbol": "?getIterator@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QBAPAVDummy@@XZ",
+      "rva": "0x83f06f68",
+      "size_bytes": 120,
+      "tu_file": "src/havok/hkbase/hkLeakDetectAllocator.cpp"
+    },
+    {
+      "name": "?getKey@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QBAKPAVDummy@@@Z",
+      "symbol": "?getKey@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QBAKPAVDummy@@@Z",
+      "rva": "0x83f06fe0",
+      "size_bytes": 172,
+      "tu_file": "src/havok/hkbase/hkLeakDetectAllocator.cpp"
+    },
+    {
+      "name": "?getValue@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QBA?AUAllocInfo@hkLeakDetectAllocator@@PAVDummy@@@Z",
+      "symbol": "?getValue@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QBA?AUAllocInfo@hkLeakDetectAllocator@@PAVDummy@@@Z",
+      "rva": "0x83f07090",
+      "size_bytes": 212,
+      "tu_file": "src/havok/hkbase/hkLeakDetectAllocator.cpp"
+    },
+    {
+      "name": "?setValue@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QAAXPAVDummy@@UAllocInfo@hkLeakDetectAllocator@@@Z",
+      "symbol": "?setValue@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QAAXPAVDummy@@UAllocInfo@hkLeakDetectAllocator@@@Z",
+      "rva": "0x83f07168",
+      "size_bytes": 208,
+      "tu_file": "src/havok/hkbase/hkLeakDetectAllocator.cpp"
+    },
+    {
+      "name": "?getNext@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QBAPAVDummy@@PAV2@@Z",
+      "symbol": "?getNext@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QBAPAVDummy@@PAV2@@Z",
+      "rva": "0x83f07238",
+      "size_bytes": 244,
+      "tu_file": "src/havok/hkbase/hkLeakDetectAllocator.cpp"
+    },
+    {
+      "name": "?isValid@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QBA?AVhkBool@@PAVDummy@@@Z",
+      "symbol": "?isValid@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QBA?AVhkBool@@PAVDummy@@@Z",
+      "rva": "0x83f07330",
+      "size_bytes": 216,
+      "tu_file": "src/havok/hkbase/hkLeakDetectAllocator.cpp"
+    },
+    {
+      "name": "?insert@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QAAHAAVhkMemoryAllocator@@KUAllocInfo@hkLeakDetectAllocator@@@Z",
+      "symbol": "?insert@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QAAHAAVhkMemoryAllocator@@KUAllocInfo@hkLeakDetectAllocator@@@Z",
+      "rva": "0x83f07408",
+      "size_bytes": 536,
+      "tu_file": "src/havok/hkbase/hkLeakDetectAllocator.cpp"
+    },
+    {
+      "name": "?findKey@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QBAPAVDummy@@K@Z",
+      "symbol": "?findKey@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QBAPAVDummy@@K@Z",
+      "rva": "0x83f07620",
+      "size_bytes": 192,
+      "tu_file": "src/havok/hkbase/hkLeakDetectAllocator.cpp"
+    },
+    {
+      "name": "?findOrInsertKey@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QAAPAVDummy@@AAVhkMemoryAllocator@@KUAllocInfo@hkLeakDetectAllocator@@@Z",
+      "symbol": "?findOrInsertKey@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QAAPAVDummy@@AAVhkMemoryAllocator@@KUAllocInfo@hkLeakDetectAllocator@@@Z",
+      "rva": "0x83f076e0",
+      "size_bytes": 528,
+      "tu_file": "src/havok/hkbase/hkLeakDetectAllocator.cpp"
+    },
+    {
+      "name": "?getWithDefault@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QBA?AUAllocInfo@hkLeakDetectAllocator@@KU23@@Z",
+      "symbol": "?getWithDefault@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QBA?AUAllocInfo@hkLeakDetectAllocator@@KU23@@Z",
+      "rva": "0x83f078f0",
+      "size_bytes": 276,
+      "tu_file": "src/havok/hkbase/hkLeakDetectAllocator.cpp"
+    },
+    {
+      "name": "?get@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QBA?AW4hkResult@@KPAUAllocInfo@hkLeakDetectAllocator@@@Z",
+      "symbol": "?get@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QBA?AW4hkResult@@KPAUAllocInfo@hkLeakDetectAllocator@@@Z",
+      "rva": "0x83f07a08",
+      "size_bytes": 144,
+      "tu_file": "src/havok/hkbase/hkLeakDetectAllocator.cpp"
+    },
+    {
+      "name": "?remove@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QAA?AW4hkResult@@K@Z",
+      "symbol": "?remove@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QAA?AW4hkResult@@K@Z",
+      "rva": "0x83f07a98",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkbase/hkLeakDetectAllocator.cpp"
+    },
+    {
+      "name": "?remove@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QAAXPAVDummy@@@Z",
+      "symbol": "?remove@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QAAXPAVDummy@@@Z",
+      "rva": "0x83f07b08",
+      "size_bytes": 1004,
+      "tu_file": "src/havok/hkbase/hkLeakDetectAllocator.cpp"
+    },
+    {
+      "name": "?getMemSize@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QBAHXZ",
+      "symbol": "?getMemSize@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QBAHXZ",
+      "rva": "0x83f07ef8",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkbase/hkLeakDetectAllocator.cpp"
+    },
+    {
+      "name": "?isOk@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QBA?AVhkBool@@XZ",
+      "symbol": "?isOk@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QBA?AVhkBool@@XZ",
+      "rva": "0x83f07f10",
+      "size_bytes": 548,
+      "tu_file": "src/havok/hkbase/hkLeakDetectAllocator.cpp"
+    },
+    {
+      "name": "?clear@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QAAXXZ",
+      "symbol": "?clear@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QAAXXZ",
+      "rva": "0x83f08138",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkbase/hkLeakDetectAllocator.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?clearAndDeallocate@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x83f081c0",
+      "size_bytes": 132,
+      "tu_file": "src/havok/hkbase/hkLeakDetectAllocator.cpp"
+    },
+    {
+      "name": "?reserve@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "symbol": "?reserve@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "rva": "0x83f08248",
+      "size_bytes": 228,
+      "tu_file": "src/havok/hkbase/hkLeakDetectAllocator.cpp"
+    },
+    {
+      "name": "?getSizeInBytesFor@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@SAHH@Z",
+      "symbol": "?getSizeInBytesFor@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@SAHH@Z",
+      "rva": "0x83f08330",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkbase/hkLeakDetectAllocator.cpp"
+    },
+    {
+      "name": "?resizeTable@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@IAAXAAVhkMemoryAllocator@@H@Z",
+      "symbol": "?resizeTable@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@IAAXAAVhkMemoryAllocator@@H@Z",
+      "rva": "0x83f08378",
+      "size_bytes": 756,
+      "tu_file": "src/havok/hkbase/hkLeakDetectAllocator.cpp"
+    },
+    {
+      "name": "?swap@?$hkMap@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@UhkContainerHeapAllocator@@@@QAAXAAV1@@Z",
+      "symbol": "?swap@?$hkMap@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@UhkContainerHeapAllocator@@@@QAAXAAV1@@Z",
+      "rva": "0x83f08670",
+      "size_bytes": 132,
+      "tu_file": "src/havok/hkbase/hkLeakDetectAllocator.cpp"
+    }
+  ]
+}

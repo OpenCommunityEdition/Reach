@@ -69,6 +69,13 @@ protected:
     static hkMemorySystem * s_instance;
 };
 
+struct hkMemorySystem::MemoryStatistics
+{
+    unsigned int m_allocated;
+    unsigned int m_inUse;
+    unsigned int m_available;
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

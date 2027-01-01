@@ -21,6 +21,7 @@ public:
     static hkInternalClassMember const Members[];
 
     float getDistance() const;
+    hkVector4 const & getNormal() const;
     void setFlipped(hkContactPoint const & other);
     hkVector4 & getPosition();
     hkVector4 const & getPosition() const;

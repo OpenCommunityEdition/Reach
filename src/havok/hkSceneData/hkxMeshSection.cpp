@@ -1,6 +1,12 @@
 /* ---------- headers */
 
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
 #include "havok\hkSceneData\hkxMeshSection.h"
+
+#include "havok/hkbase/hkGeometryClass.h"
+#include "havok/hkbase/hkMemUtil.h"
+#include "havok/hkSceneData/hkxIndexBuffer.h"
+#include "havok/hkSceneData/hkxVertexBuffer.h"
 
 /* ---------- constants */
 
@@ -11,6 +17,122 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+hkxMeshSection::hkxMeshSection(hkxMeshSection const & other)
+    : hkReferencedObject(other)
+{
+    *this = other;
+}
+
+unsigned int hkxMeshSection::getNumTriangles() const
+{
+    unsigned int total = 0;
+    for (int i = 0; i < m_indexBuffers.getSize(); ++i)
+    {
+        hkxIndexBuffer * buffer = m_indexBuffers[i];
+        total += buffer->getNumTriangles();
+    }
+    return total;
+}
+
+void hkxMeshSection::getTriangleIndices(unsigned int triangle, unsigned int & a, unsigned int & b, unsigned int & c) const
+{
+    unsigned int first = 0;
+    for (int i = 0; i < m_indexBuffers.getSize(); ++i)
+    {
+        hkxIndexBuffer * ib = m_indexBuffers[i];
+        unsigned int numTris = ib->getNumTriangles();
+        if (triangle < first + numTris)
+        {
+            ib->getTriangleIndices(triangle - first, a, b, c);
+            return;
+        }
+        first += numTris;
+    }
+}
+
+void hkxMeshSection::collectVertexPositions(hkArray<hkVector4> & vertices) const
+{
+    hkxVertexBuffer * buffer = m_vertexBuffer;
+    if (buffer)
+    {
+        hkxVertexDescription const & description = buffer->getVertexDesc();
+        hkxVertexDescription::ElementDecl const * positionDecl = description.getElementDecl(hkxVertexDescription::HKX_DU_POSITION, 0);
+        int numVertices = buffer->getNumVertices();
+        if (positionDecl && numVertices > 0)
+        {
+            void * data = buffer->getVertexDataPtr(*positionDecl);
+            int stride = positionDecl->m_byteStride;
+            int offset = vertices.getSize();
+            vertices.setSize(offset + numVertices);
+            for (int i = 0; i < numVertices; ++i)
+            {
+                hkVector4 const & point = *static_cast<hkVector4 const *>(data);
+                vertices[i + offset] = point;
+                data = hkAddByteOffset(data, stride);
+            }
+        }
+    }
+}
+
+void hkxMeshSection::appendGeometry(hkGeometry & geometry, int materialIndex)
+{
+    collectVertexPositions(geometry.m_vertices);
+    for (int i = 0; i < m_indexBuffers.getSize(); ++i)
+    {
+        hkxIndexBuffer * ib = m_indexBuffers[i];
+        int numIndices = ib->m_indices16.getSize() | ib->m_indices32.getSize();
+        bool use16BitIndices = ib->m_indices16.getSize() > 0;
+        int index = 0;
+        while (index < numIndices)
+        {
+            hkGeometry::Triangle triangle;
+            triangle.m_material = materialIndex;
+            switch (ib->m_indexType)
+            {
+            case hkxIndexBuffer::INDEX_TYPE_TRI_LIST:
+                triangle.m_a = use16BitIndices ? ib->m_indices16[index] : ib->m_indices32[index];
+                triangle.m_b = use16BitIndices ? ib->m_indices16[index + 1] : ib->m_indices32[index + 1];
+                triangle.m_c = use16BitIndices ? ib->m_indices16[index + 2] : ib->m_indices32[index + 2];
+                index += 3;
+                break;
+            case hkxIndexBuffer::INDEX_TYPE_TRI_STRIP:
+                if (index < 2)
+                {
+                    ++index;
+                    continue;
+                }
+                if (index == 2)
+                {
+                    triangle.m_a = use16BitIndices ? ib->m_indices16[0] : ib->m_indices32[0];
+                    triangle.m_b = use16BitIndices ? ib->m_indices16[1] : ib->m_indices32[1];
+                    triangle.m_c = use16BitIndices ? ib->m_indices16[2] : ib->m_indices32[2];
+                    ++index;
+                    break;
+                }
+                {
+                    hkGeometry::Triangle const & previous = geometry.m_triangles[geometry.m_triangles.getSize() - 1];
+                    triangle.m_a = previous.m_c;
+                    triangle.m_b = previous.m_b;
+                    triangle.m_c = use16BitIndices ? ib->m_indices16[index] : ib->m_indices32[index];
+                    ++index;
+                }
+                break;
+            default:
+                {
+                    char buf[512];
+                    hkErrStream ostr(buf, sizeof(buf));
+                    ostr << "Unsupported index buffer type - Ignoring";
+                    hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_WARNING, 0xabbaa883, buf, ".\\Mesh\\hkxMeshSection.cpp", 141);
+                }
+                index = numIndices;
+                continue;
+            }
+            geometry.m_triangles.pushBack(triangle);
+        }
+    }
+}
+
 
 /* ---------- private code */
 

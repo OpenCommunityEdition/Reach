@@ -25,7 +25,11 @@ public:
     void subtract(hkDebugMemorySnapshot & other);
 
     void ** m_pointers;
+    union
+    {
     PointerInfo * m_infos;
+        PointerInfo * m_info;
+    };
     int m_numPointers;
 
 protected:

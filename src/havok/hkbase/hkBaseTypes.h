@@ -113,6 +113,7 @@ template<typename Enum, typename Storage>
 class hkFlags
 {
 public:
+    hkFlags() {}
     hkFlags(Storage value) : m_storage(value) {}
 
     Storage get(Storage mask) const;

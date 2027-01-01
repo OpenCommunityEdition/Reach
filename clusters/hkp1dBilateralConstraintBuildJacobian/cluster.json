@@ -1,0 +1,211 @@
+{
+  "cluster": "hkp1dBilateralConstraintBuildJacobian",
+  "description": "havok/hkpconstraintsolver/hkp1dBilateralConstraintBuildJacobian.cpp (28 functions, 4224 bytes of .text)",
+  "tus": [
+    "src/havok/hkpconstraintsolver/hkp1dBilateralConstraintBuildJacobian.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkVector4.h",
+    "src/havok/hkpconstraintsolver/hkp1dBilateralConstraintBuildJacobian.h",
+    "src/havok/hkpconstraintsolver/hkpChainBuildJacobian.h",
+    "src/havok/hkpconstraintsolver/hkpVelocityAccumulator.h"
+  ],
+  "functions": [
+    {
+      "name": "hkLoadVelocityAccumulators",
+      "symbol": "hkLoadVelocityAccumulators",
+      "rva": "0x846d17b0",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkpconstraintsolver/hkp1dBilateralConstraintBuildJacobian.cpp"
+    },
+    {
+      "name": "hk1dAngularBilateralConstraintBuildJacobian",
+      "symbol": "hk1dAngularBilateralConstraintBuildJacobian",
+      "rva": "0x846d1818",
+      "size_bytes": 224,
+      "tu_file": "src/havok/hkpconstraintsolver/hkp1dBilateralConstraintBuildJacobian.cpp"
+    },
+    {
+      "name": "hk1dAngularFrictionBuildJacobian",
+      "symbol": "hk1dAngularFrictionBuildJacobian",
+      "rva": "0x846d18f8",
+      "size_bytes": 352,
+      "tu_file": "src/havok/hkpconstraintsolver/hkp1dBilateralConstraintBuildJacobian.cpp"
+    },
+    {
+      "name": "hk1dLinearFrictionBuildJacobian",
+      "symbol": "hk1dLinearFrictionBuildJacobian",
+      "rva": "0x846d1a58",
+      "size_bytes": 276,
+      "tu_file": "src/havok/hkpconstraintsolver/hkp1dBilateralConstraintBuildJacobian.cpp"
+    },
+    {
+      "name": "hk1dLinearBilateralConstraintBuildJacobian",
+      "symbol": "hk1dLinearBilateralConstraintBuildJacobian",
+      "rva": "0x846d1b70",
+      "size_bytes": 296,
+      "tu_file": "src/havok/hkpconstraintsolver/hkp1dBilateralConstraintBuildJacobian.cpp"
+    },
+    {
+      "name": "hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs",
+      "symbol": "hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs",
+      "rva": "0x846d1c98",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkpconstraintsolver/hkp1dBilateralConstraintBuildJacobian.cpp"
+    },
+    {
+      "name": "?hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs_noSchema_inline@@YAXABVhkp1dLinearBilateralConstraintInfo@@ABVhkpConstraintQueryIn@@AAVhkp1Lin2AngJacobian@@M@Z",
+      "symbol": "?hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs_noSchema_inline@@YAXABVhkp1dLinearBilateralConstraintInfo@@ABVhkpConstraintQueryIn@@AAVhkp1Lin2AngJacobian@@M@Z",
+      "rva": "0x846d1d18",
+      "size_bytes": 160,
+      "tu_file": "src/havok/hkpconstraintsolver/hkp1dBilateralConstraintBuildJacobian.cpp"
+    },
+    {
+      "name": "hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs_noSchema",
+      "symbol": "hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs_noSchema",
+      "rva": "0x846d1db8",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkpconstraintsolver/hkp1dBilateralConstraintBuildJacobian.cpp"
+    },
+    {
+      "name": "hk1dLinearBilateralConstraintUserTauBuildJacobian",
+      "symbol": "hk1dLinearBilateralConstraintUserTauBuildJacobian",
+      "rva": "0x846d1df8",
+      "size_bytes": 240,
+      "tu_file": "src/havok/hkpconstraintsolver/hkp1dBilateralConstraintBuildJacobian.cpp"
+    },
+    {
+      "name": "hk1dLinearLimitBuildJacobian",
+      "symbol": "hk1dLinearLimitBuildJacobian",
+      "rva": "0x846d1ee8",
+      "size_bytes": 292,
+      "tu_file": "src/havok/hkpconstraintsolver/hkp1dBilateralConstraintBuildJacobian.cpp"
+    },
+    {
+      "name": "hkStabilizedBallSocketConstraintBuildJacobian_noSchema",
+      "symbol": "hkStabilizedBallSocketConstraintBuildJacobian_noSchema",
+      "rva": "0x846d2010",
+      "size_bytes": 684,
+      "tu_file": "src/havok/hkpconstraintsolver/hkp1dBilateralConstraintBuildJacobian.cpp"
+    },
+    {
+      "name": "hkSetInvMassBuildJacobian",
+      "symbol": "hkSetInvMassBuildJacobian",
+      "rva": "0x846d22c0",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkpconstraintsolver/hkp1dBilateralConstraintBuildJacobian.cpp"
+    },
+    {
+      "name": "hkAddVelocityBuildJacobian",
+      "symbol": "hkAddVelocityBuildJacobian",
+      "rva": "0x846d2318",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkpconstraintsolver/hkp1dBilateralConstraintBuildJacobian.cpp"
+    },
+    {
+      "name": "hkSetCenterOfMassBuildJacobian",
+      "symbol": "hkSetCenterOfMassBuildJacobian",
+      "rva": "0x846d2370",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkpconstraintsolver/hkp1dBilateralConstraintBuildJacobian.cpp"
+    },
+    {
+      "name": "?init@hkpJacobian1dAngularSchema@@QAAXABVhkp2AngJacobian@@@Z",
+      "symbol": "?init@hkpJacobian1dAngularSchema@@QAAXABVhkp2AngJacobian@@@Z",
+      "rva": "0x846d23c8",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpconstraintsolver/hkp1dBilateralConstraintBuildJacobian.cpp"
+    },
+    {
+      "name": "?init1dAngularFriction@hkpJacobian1dAngularFrictionSchema@@QAAXABVhkp2AngJacobian@@M@Z",
+      "symbol": "?init1dAngularFriction@hkpJacobian1dAngularFrictionSchema@@QAAXABVhkp2AngJacobian@@M@Z",
+      "rva": "0x846d2410",
+      "size_bytes": 256,
+      "tu_file": "src/havok/hkpconstraintsolver/hkp1dBilateralConstraintBuildJacobian.cpp"
+    },
+    {
+      "name": "?init1dFriction@hkpJacobian1dFrictionSchema@@QAAXABVhkp1Lin2AngJacobian@@M@Z",
+      "symbol": "?init1dFriction@hkpJacobian1dFrictionSchema@@QAAXABVhkp1Lin2AngJacobian@@M@Z",
+      "rva": "0x846d2510",
+      "size_bytes": 180,
+      "tu_file": "src/havok/hkpconstraintsolver/hkp1dBilateralConstraintBuildJacobian.cpp"
+    },
+    {
+      "name": "?init1dBilateralUserTau@hkpJacobian1dBilateralUserTauSchema@@QAAXABVhkp1Lin2AngJacobian@@MM@Z",
+      "symbol": "?init1dBilateralUserTau@hkpJacobian1dBilateralUserTauSchema@@QAAXABVhkp1Lin2AngJacobian@@MM@Z",
+      "rva": "0x846d25c8",
+      "size_bytes": 100,
+      "tu_file": "src/havok/hkpconstraintsolver/hkp1dBilateralConstraintBuildJacobian.cpp"
+    },
+    {
+      "name": "?init1dLinearLimits@hkpJacobian1dLinearLimitsSchema@@QAAXABVhkp1Lin2AngJacobian@@MM@Z",
+      "symbol": "?init1dLinearLimits@hkpJacobian1dLinearLimitsSchema@@QAAXABVhkp1Lin2AngJacobian@@MM@Z",
+      "rva": "0x846d2630",
+      "size_bytes": 100,
+      "tu_file": "src/havok/hkpconstraintsolver/hkp1dBilateralConstraintBuildJacobian.cpp"
+    },
+    {
+      "name": "?getRHS@hkp1Lin2AngJacobian@@QAAAAMXZ",
+      "symbol": "?getRHS@hkp1Lin2AngJacobian@@QAAAAMXZ",
+      "rva": "0x846d2698",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpconstraintsolver/hkp1dBilateralConstraintBuildJacobian.cpp"
+    },
+    {
+      "name": "?initSetMass@hkpJacobianSetMassSchema@@QAAXABVhkVector4@@0@Z",
+      "symbol": "?initSetMass@hkpJacobianSetMassSchema@@QAAXABVhkVector4@@0@Z",
+      "rva": "0x846d26c8",
+      "size_bytes": 100,
+      "tu_file": "src/havok/hkpconstraintsolver/hkp1dBilateralConstraintBuildJacobian.cpp"
+    },
+    {
+      "name": "?initAddVelocity@hkpJacobianAddVelocitySchema@@QAAXABVhkVector4@@H@Z",
+      "symbol": "?initAddVelocity@hkpJacobianAddVelocitySchema@@QAAXABVhkVector4@@H@Z",
+      "rva": "0x846d2730",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpconstraintsolver/hkp1dBilateralConstraintBuildJacobian.cpp"
+    },
+    {
+      "name": "?initAddAngularVelocity@hkpJacobianSetCenterOfMassSchema@@QAAXABVhkMatrix3@@0@Z",
+      "symbol": "?initAddAngularVelocity@hkpJacobianSetCenterOfMassSchema@@QAAXABVhkMatrix3@@0@Z",
+      "rva": "0x846d2790",
+      "size_bytes": 100,
+      "tu_file": "src/havok/hkpconstraintsolver/hkp1dBilateralConstraintBuildJacobian.cpp"
+    },
+    {
+      "name": "??B?$hkPadSpu@PBVhkVector4@@@@QBAPBVhkVector4@@XZ",
+      "symbol": "??B?$hkPadSpu@PBVhkVector4@@@@QBAPBVhkVector4@@XZ",
+      "rva": "0x846d27f8",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpconstraintsolver/hkp1dBilateralConstraintBuildJacobian.cpp"
+    },
+    {
+      "name": "?val@?$hkPadSpu@PAVhkpSolverResults@@@@QBAPAVhkpSolverResults@@XZ",
+      "symbol": "?val@?$hkPadSpu@PAVhkpSolverResults@@@@QBAPAVhkpSolverResults@@XZ",
+      "rva": "0x846d2820",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpconstraintsolver/hkp1dBilateralConstraintBuildJacobian.cpp"
+    },
+    {
+      "name": "??C?$hkPadSpu@PAVhkpSolverResults@@@@QBAPAVhkpSolverResults@@XZ",
+      "symbol": "??C?$hkPadSpu@PAVhkpSolverResults@@@@QBAPAVhkpSolverResults@@XZ",
+      "rva": "0x846d2830",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpconstraintsolver/hkp1dBilateralConstraintBuildJacobian.cpp"
+    },
+    {
+      "name": "?val@?$hkPadSpu@PBVhkVector4@@@@QBAPBVhkVector4@@XZ",
+      "symbol": "?val@?$hkPadSpu@PBVhkVector4@@@@QBAPBVhkVector4@@XZ",
+      "rva": "0x846d2840",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpconstraintsolver/hkp1dBilateralConstraintBuildJacobian.cpp"
+    },
+    {
+      "name": "??$hkAddByteOffset@VhkpSolverResults@@@@YAPAVhkpSolverResults@@PAV0@J@Z",
+      "symbol": "??$hkAddByteOffset@VhkpSolverResults@@@@YAPAVhkpSolverResults@@PAV0@J@Z",
+      "rva": "0x846d2850",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkpconstraintsolver/hkp1dBilateralConstraintBuildJacobian.cpp"
+    }
+  ]
+}

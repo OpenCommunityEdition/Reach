@@ -27,6 +27,10 @@ public:
     void fastNormalize3();
     class hkBool isOk3() const;
     void setMul3(class hkMatrix3 const & matrix, hkVector4 const & vector);
+    void subMul4(hkSimdReal const & scale, hkVector4 const & vector);
+    void setReciprocal4(hkVector4 const & source);
+    hkSimdReal horizontalAdd3() const;
+    float dot3fpu(hkVector4 const & other) const;
 
     hkSimdReal getSimdAt(int component) const;
     void setNeg3(hkVector4 const & value);

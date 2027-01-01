@@ -1,0 +1,464 @@
+{
+  "cluster": "hkOptimizerMemorySystem",
+  "description": "havok/hkbase/hkOptimizerMemorySystem.cpp (64 functions, 10892 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkOptimizerMemorySystem.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkMap.h",
+    "src/havok/hkbase/hkMapInline.h",
+    "src/havok/hkbase/hkOptimizerMemorySystem.h",
+    "src/havok/hkbase/hkStackTracer.h",
+    "src/havok/hkbase/hkTempDetectAllocator.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkOptimizerMemorySystem@@QAA@XZ",
+      "symbol": "??0hkOptimizerMemorySystem@@QAA@XZ",
+      "rva": "0x83eea008",
+      "size_bytes": 120,
+      "tu_file": "src/havok/hkbase/hkOptimizerMemorySystem.cpp"
+    },
+    {
+      "name": "?init@hkOptimizerMemorySystem@@QAAXPAVhkMemoryAllocator@@P6AXPBDPAX@Z2@Z",
+      "symbol": "?init@hkOptimizerMemorySystem@@QAAXPAVhkMemoryAllocator@@P6AXPBDPAX@Z2@Z",
+      "rva": "0x83eea080",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkbase/hkOptimizerMemorySystem.cpp"
+    },
+    {
+      "name": "?mainInit@hkOptimizerMemorySystem@@UAAPAVhkMemoryRouter@@ABUFrameInfo@hkMemorySystem@@V?$hkFlags@W4FlagBits@hkMemorySystem@@H@@@Z",
+      "symbol": "?mainInit@hkOptimizerMemorySystem@@UAAPAVhkMemoryRouter@@ABUFrameInfo@hkMemorySystem@@V?$hkFlags@W4FlagBits@hkMemorySystem@@H@@@Z",
+      "rva": "0x83eea0e8",
+      "size_bytes": 268,
+      "tu_file": "src/havok/hkbase/hkOptimizerMemorySystem.cpp"
+    },
+    {
+      "name": "?mainQuit@hkOptimizerMemorySystem@@UAAXV?$hkFlags@W4FlagBits@hkMemorySystem@@H@@@Z",
+      "symbol": "?mainQuit@hkOptimizerMemorySystem@@UAAXV?$hkFlags@W4FlagBits@hkMemorySystem@@H@@@Z",
+      "rva": "0x83eea1f8",
+      "size_bytes": 216,
+      "tu_file": "src/havok/hkbase/hkOptimizerMemorySystem.cpp"
+    },
+    {
+      "name": "?threadInit@hkOptimizerMemorySystem@@UAAXAAVhkMemoryRouter@@PBDV?$hkFlags@W4FlagBits@hkMemorySystem@@H@@@Z",
+      "symbol": "?threadInit@hkOptimizerMemorySystem@@UAAXAAVhkMemoryRouter@@PBDV?$hkFlags@W4FlagBits@hkMemorySystem@@H@@@Z",
+      "rva": "0x83eea2d0",
+      "size_bytes": 388,
+      "tu_file": "src/havok/hkbase/hkOptimizerMemorySystem.cpp"
+    },
+    {
+      "name": "?threadQuit@hkOptimizerMemorySystem@@UAAXAAVhkMemoryRouter@@V?$hkFlags@W4FlagBits@hkMemorySystem@@H@@@Z",
+      "symbol": "?threadQuit@hkOptimizerMemorySystem@@UAAXAAVhkMemoryRouter@@V?$hkFlags@W4FlagBits@hkMemorySystem@@H@@@Z",
+      "rva": "0x83eea458",
+      "size_bytes": 352,
+      "tu_file": "src/havok/hkbase/hkOptimizerMemorySystem.cpp"
+    },
+    {
+      "name": "?printStatistics@hkOptimizerMemorySystem@@UAAXAAVhkOstream@@@Z",
+      "symbol": "?printStatistics@hkOptimizerMemorySystem@@UAAXAAVhkOstream@@@Z",
+      "rva": "0x83eea5b8",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkbase/hkOptimizerMemorySystem.cpp"
+    },
+    {
+      "name": "?advanceFrame@hkOptimizerMemorySystem@@UAAXXZ",
+      "symbol": "?advanceFrame@hkOptimizerMemorySystem@@UAAXXZ",
+      "rva": "0x83eea628",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkbase/hkOptimizerMemorySystem.cpp"
+    },
+    {
+      "name": "?walkMemory@hkOptimizerMemorySystem@@UAA?AW4hkResult@@P6AXPAXIVhkBool@@H0@Z0@Z",
+      "symbol": "?walkMemory@hkOptimizerMemorySystem@@UAA?AW4hkResult@@P6AXPAXIVhkBool@@H0@Z0@Z",
+      "rva": "0x83eea658",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkbase/hkOptimizerMemorySystem.cpp"
+    },
+    {
+      "name": "merged_83EEA670",
+      "symbol": "merged_83EEA670",
+      "rva": "0x83eea670",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkbase/hkOptimizerMemorySystem.cpp"
+    },
+    {
+      "name": "??1hkOptimizerMemorySystem@@UAA@XZ",
+      "symbol": "??1hkOptimizerMemorySystem@@UAA@XZ",
+      "rva": "0x83eea6b8",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkbase/hkOptimizerMemorySystem.cpp"
+    },
+    {
+      "name": "??1hkTempDetectAllocator@@UAA@XZ",
+      "symbol": "??1hkTempDetectAllocator@@UAA@XZ",
+      "rva": "0x83eea708",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkbase/hkOptimizerMemorySystem.cpp"
+    },
+    {
+      "name": "?iShouldNotHaveVtable@?$hkMapBase@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@@@QBAXXZ",
+      "symbol": "?iShouldNotHaveVtable@?$hkMapBase@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@@@QBAXXZ",
+      "rva": "0x83eea760",
+      "size_bytes": 28,
+      "tu_file": "src/havok/hkbase/hkOptimizerMemorySystem.cpp"
+    },
+    {
+      "name": "??2?$hkMapBase@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@@@SAPAXI@Z",
+      "symbol": "??2?$hkMapBase@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@@@SAPAXI@Z",
+      "rva": "0x83eea780",
+      "size_bytes": 168,
+      "tu_file": "src/havok/hkbase/hkOptimizerMemorySystem.cpp"
+    },
+    {
+      "name": "??3?$hkMapBase@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@@@SAXPAX@Z",
+      "symbol": "??3?$hkMapBase@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@@@SAXPAX@Z",
+      "rva": "0x83eea828",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkbase/hkOptimizerMemorySystem.cpp"
+    },
+    {
+      "name": "??2?$hkMapBase@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@@@SAPAXIPAX@Z",
+      "symbol": "??2?$hkMapBase@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@@@SAPAXIPAX@Z",
+      "rva": "0x83eea880",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkbase/hkOptimizerMemorySystem.cpp"
+    },
+    {
+      "name": "??_U?$hkMapBase@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@@@SAPAXIPAX@Z",
+      "symbol": "??_U?$hkMapBase@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@@@SAPAXIPAX@Z",
+      "rva": "0x83eea900",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkbase/hkOptimizerMemorySystem.cpp"
+    },
+    {
+      "name": "??3?$hkMapBase@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@@@SAXPAX0@Z",
+      "symbol": "??3?$hkMapBase@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@@@SAXPAX0@Z",
+      "rva": "0x83eea910",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkbase/hkOptimizerMemorySystem.cpp"
+    },
+    {
+      "name": "??_V?$hkMapBase@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@@@SAXPAX0@Z",
+      "symbol": "??_V?$hkMapBase@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@@@SAXPAX0@Z",
+      "rva": "0x83eea920",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkbase/hkOptimizerMemorySystem.cpp"
+    },
+    {
+      "name": "??0?$hkMapBase@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@@@QAA@XZ",
+      "symbol": "??0?$hkMapBase@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@@@QAA@XZ",
+      "rva": "0x83eea930",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkbase/hkOptimizerMemorySystem.cpp"
+    },
+    {
+      "name": "?hasKey@?$hkMapBase@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@@@QBA?AVhkBool@@K@Z",
+      "symbol": "?hasKey@?$hkMapBase@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@@@QBA?AVhkBool@@K@Z",
+      "rva": "0x83eea960",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkbase/hkOptimizerMemorySystem.cpp"
+    },
+    {
+      "name": "?getSize@?$hkMapBase@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@@@QBAHXZ",
+      "symbol": "?getSize@?$hkMapBase@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@@@QBAHXZ",
+      "rva": "0x83eea9a8",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkbase/hkOptimizerMemorySystem.cpp"
+    },
+    {
+      "name": "?getCapacity@?$hkMapBase@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@@@QBAHXZ",
+      "symbol": "?getCapacity@?$hkMapBase@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@@@QBAHXZ",
+      "rva": "0x83eea9c0",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkbase/hkOptimizerMemorySystem.cpp"
+    },
+    {
+      "name": "?getMemStart@?$hkMapBase@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@@@QBAPAXXZ",
+      "symbol": "?getMemStart@?$hkMapBase@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@@@QBAPAXXZ",
+      "rva": "0x83eea9d8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkbase/hkOptimizerMemorySystem.cpp"
+    },
+    {
+      "name": "?wasReallocated@?$hkMapBase@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@@@QBA?AVhkBool@@XZ",
+      "symbol": "?wasReallocated@?$hkMapBase@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@@@QBA?AVhkBool@@XZ",
+      "rva": "0x83eea9e8",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkbase/hkOptimizerMemorySystem.cpp"
+    },
+    {
+      "name": "?isPower2@?$hkMapBase@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@@@KAHI@Z",
+      "symbol": "?isPower2@?$hkMapBase@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@@@KAHI@Z",
+      "rva": "0x83eeaa30",
+      "size_bytes": 32,
+      "tu_file": "src/havok/hkbase/hkOptimizerMemorySystem.cpp"
+    },
+    {
+      "name": "?iShouldNotHaveVtable@?$hkMap@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@UhkContainerHeapAllocator@@@@QBAXXZ",
+      "symbol": "?iShouldNotHaveVtable@?$hkMap@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@UhkContainerHeapAllocator@@@@QBAXXZ",
+      "rva": "0x83eeaa50",
+      "size_bytes": 28,
+      "tu_file": "src/havok/hkbase/hkOptimizerMemorySystem.cpp"
+    },
+    {
+      "name": "??2?$hkMap@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@UhkContainerHeapAllocator@@@@SAPAXI@Z",
+      "symbol": "??2?$hkMap@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@UhkContainerHeapAllocator@@@@SAPAXI@Z",
+      "rva": "0x83eeaa70",
+      "size_bytes": 168,
+      "tu_file": "src/havok/hkbase/hkOptimizerMemorySystem.cpp"
+    },
+    {
+      "name": "??3?$hkMap@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@UhkContainerHeapAllocator@@@@SAXPAX@Z",
+      "symbol": "??3?$hkMap@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@UhkContainerHeapAllocator@@@@SAXPAX@Z",
+      "rva": "0x83eeab18",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkbase/hkOptimizerMemorySystem.cpp"
+    },
+    {
+      "name": "??2?$hkMap@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@UhkContainerHeapAllocator@@@@SAPAXIPAX@Z",
+      "symbol": "??2?$hkMap@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@UhkContainerHeapAllocator@@@@SAPAXIPAX@Z",
+      "rva": "0x83eeab70",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkbase/hkOptimizerMemorySystem.cpp"
+    },
+    {
+      "name": "??_U?$hkMap@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@UhkContainerHeapAllocator@@@@SAPAXIPAX@Z",
+      "symbol": "??_U?$hkMap@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@UhkContainerHeapAllocator@@@@SAPAXIPAX@Z",
+      "rva": "0x83eeabf0",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkbase/hkOptimizerMemorySystem.cpp"
+    },
+    {
+      "name": "??3?$hkMap@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@UhkContainerHeapAllocator@@@@SAXPAX0@Z",
+      "symbol": "??3?$hkMap@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@UhkContainerHeapAllocator@@@@SAXPAX0@Z",
+      "rva": "0x83eeac00",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkbase/hkOptimizerMemorySystem.cpp"
+    },
+    {
+      "name": "??_V?$hkMap@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@UhkContainerHeapAllocator@@@@SAXPAX0@Z",
+      "symbol": "??_V?$hkMap@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@UhkContainerHeapAllocator@@@@SAXPAX0@Z",
+      "rva": "0x83eeac10",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkbase/hkOptimizerMemorySystem.cpp"
+    },
+    {
+      "name": "??0?$hkMap@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@UhkContainerHeapAllocator@@@@QAA@H@Z",
+      "symbol": "??0?$hkMap@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@UhkContainerHeapAllocator@@@@QAA@H@Z",
+      "rva": "0x83eeac20",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkbase/hkOptimizerMemorySystem.cpp"
+    },
+    {
+      "name": "??0?$hkMap@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@UhkContainerHeapAllocator@@@@QAA@PAXH@Z",
+      "symbol": "??0?$hkMap@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@UhkContainerHeapAllocator@@@@QAA@PAXH@Z",
+      "rva": "0x83eeac60",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkbase/hkOptimizerMemorySystem.cpp"
+    },
+    {
+      "name": "??1?$hkMap@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkMap@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x83eeaca0",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkbase/hkOptimizerMemorySystem.cpp"
+    },
+    {
+      "name": "?insert@?$hkMap@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@UhkContainerHeapAllocator@@@@QAAHKUAllocInfo@hkTempDetectAllocator@@@Z",
+      "symbol": "?insert@?$hkMap@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@UhkContainerHeapAllocator@@@@QAAHKUAllocInfo@hkTempDetectAllocator@@@Z",
+      "rva": "0x83eeacf8",
+      "size_bytes": 160,
+      "tu_file": "src/havok/hkbase/hkOptimizerMemorySystem.cpp"
+    },
+    {
+      "name": "?findOrInsertKey@?$hkMap@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@UhkContainerHeapAllocator@@@@QAAPAVDummy@@KUAllocInfo@hkTempDetectAllocator@@@Z",
+      "symbol": "?findOrInsertKey@?$hkMap@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@UhkContainerHeapAllocator@@@@QAAPAVDummy@@KUAllocInfo@hkTempDetectAllocator@@@Z",
+      "rva": "0x83eead98",
+      "size_bytes": 160,
+      "tu_file": "src/havok/hkbase/hkOptimizerMemorySystem.cpp"
+    },
+    {
+      "name": "?reserve@?$hkMap@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@UhkContainerHeapAllocator@@@@QAAXH@Z",
+      "symbol": "?reserve@?$hkMap@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@UhkContainerHeapAllocator@@@@QAAXH@Z",
+      "rva": "0x83eeae38",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkbase/hkOptimizerMemorySystem.cpp"
+    },
+    {
+      "name": "??1?$hkMapBase@PAXUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@PAX@@@@QAA@XZ",
+      "symbol": "??1?$hkMapBase@PAXUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@PAX@@@@QAA@XZ",
+      "rva": "0x83eeae98",
+      "size_bytes": 220,
+      "tu_file": "src/havok/hkbase/hkOptimizerMemorySystem.cpp"
+    },
+    {
+      "name": "??1?$hkMapBase@HHU?$hkMapOperations@H@@@@QAA@XZ",
+      "symbol": "??1?$hkMapBase@HHU?$hkMapOperations@H@@@@QAA@XZ",
+      "rva": "0x83eeaf78",
+      "size_bytes": 220,
+      "tu_file": "src/havok/hkbase/hkOptimizerMemorySystem.cpp"
+    },
+    {
+      "name": "??0?$hkMapBase@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@@@QAA@PAXH@Z",
+      "symbol": "??0?$hkMapBase@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@@@QAA@PAXH@Z",
+      "rva": "0x83eeb058",
+      "size_bytes": 444,
+      "tu_file": "src/havok/hkbase/hkOptimizerMemorySystem.cpp"
+    },
+    {
+      "name": "??1?$hkMapBase@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@@@QAA@XZ",
+      "symbol": "??1?$hkMapBase@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@@@QAA@XZ",
+      "rva": "0x83eeb218",
+      "size_bytes": 220,
+      "tu_file": "src/havok/hkbase/hkOptimizerMemorySystem.cpp"
+    },
+    {
+      "name": "?getIterator@?$hkMapBase@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@@@QBAPAVDummy@@XZ",
+      "symbol": "?getIterator@?$hkMapBase@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@@@QBAPAVDummy@@XZ",
+      "rva": "0x83eeb2f8",
+      "size_bytes": 120,
+      "tu_file": "src/havok/hkbase/hkOptimizerMemorySystem.cpp"
+    },
+    {
+      "name": "?getKey@?$hkMapBase@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@@@QBAKPAVDummy@@@Z",
+      "symbol": "?getKey@?$hkMapBase@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@@@QBAKPAVDummy@@@Z",
+      "rva": "0x83eeb370",
+      "size_bytes": 172,
+      "tu_file": "src/havok/hkbase/hkOptimizerMemorySystem.cpp"
+    },
+    {
+      "name": "?getValue@?$hkMapBase@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@@@QBA?AUAllocInfo@hkTempDetectAllocator@@PAVDummy@@@Z",
+      "symbol": "?getValue@?$hkMapBase@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@@@QBA?AUAllocInfo@hkTempDetectAllocator@@PAVDummy@@@Z",
+      "rva": "0x83eeb420",
+      "size_bytes": 228,
+      "tu_file": "src/havok/hkbase/hkOptimizerMemorySystem.cpp"
+    },
+    {
+      "name": "?setValue@?$hkMapBase@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@@@QAAXPAVDummy@@UAllocInfo@hkTempDetectAllocator@@@Z",
+      "symbol": "?setValue@?$hkMapBase@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@@@QAAXPAVDummy@@UAllocInfo@hkTempDetectAllocator@@@Z",
+      "rva": "0x83eeb508",
+      "size_bytes": 228,
+      "tu_file": "src/havok/hkbase/hkOptimizerMemorySystem.cpp"
+    },
+    {
+      "name": "?getNext@?$hkMapBase@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@@@QBAPAVDummy@@PAV2@@Z",
+      "symbol": "?getNext@?$hkMapBase@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@@@QBAPAVDummy@@PAV2@@Z",
+      "rva": "0x83eeb5f0",
+      "size_bytes": 244,
+      "tu_file": "src/havok/hkbase/hkOptimizerMemorySystem.cpp"
+    },
+    {
+      "name": "?isValid@?$hkMapBase@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@@@QBA?AVhkBool@@PAVDummy@@@Z",
+      "symbol": "?isValid@?$hkMapBase@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@@@QBA?AVhkBool@@PAVDummy@@@Z",
+      "rva": "0x83eeb6e8",
+      "size_bytes": 216,
+      "tu_file": "src/havok/hkbase/hkOptimizerMemorySystem.cpp"
+    },
+    {
+      "name": "?insert@?$hkMapBase@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@@@QAAHAAVhkMemoryAllocator@@KUAllocInfo@hkTempDetectAllocator@@@Z",
+      "symbol": "?insert@?$hkMapBase@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@@@QAAHAAVhkMemoryAllocator@@KUAllocInfo@hkTempDetectAllocator@@@Z",
+      "rva": "0x83eeb7c0",
+      "size_bytes": 556,
+      "tu_file": "src/havok/hkbase/hkOptimizerMemorySystem.cpp"
+    },
+    {
+      "name": "?findKey@?$hkMapBase@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@@@QBAPAVDummy@@K@Z",
+      "symbol": "?findKey@?$hkMapBase@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@@@QBAPAVDummy@@K@Z",
+      "rva": "0x83eeb9f0",
+      "size_bytes": 192,
+      "tu_file": "src/havok/hkbase/hkOptimizerMemorySystem.cpp"
+    },
+    {
+      "name": "?findOrInsertKey@?$hkMapBase@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@@@QAAPAVDummy@@AAVhkMemoryAllocator@@KUAllocInfo@hkTempDetectAllocator@@@Z",
+      "symbol": "?findOrInsertKey@?$hkMapBase@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@@@QAAPAVDummy@@AAVhkMemoryAllocator@@KUAllocInfo@hkTempDetectAllocator@@@Z",
+      "rva": "0x83eebab0",
+      "size_bytes": 548,
+      "tu_file": "src/havok/hkbase/hkOptimizerMemorySystem.cpp"
+    },
+    {
+      "name": "?getWithDefault@?$hkMapBase@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@@@QBA?AUAllocInfo@hkTempDetectAllocator@@KU23@@Z",
+      "symbol": "?getWithDefault@?$hkMapBase@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@@@QBA?AUAllocInfo@hkTempDetectAllocator@@KU23@@Z",
+      "rva": "0x83eebcd8",
+      "size_bytes": 312,
+      "tu_file": "src/havok/hkbase/hkOptimizerMemorySystem.cpp"
+    },
+    {
+      "name": "?get@?$hkMapBase@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@@@QBA?AW4hkResult@@KPAUAllocInfo@hkTempDetectAllocator@@@Z",
+      "symbol": "?get@?$hkMapBase@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@@@QBA?AW4hkResult@@KPAUAllocInfo@hkTempDetectAllocator@@@Z",
+      "rva": "0x83eebe10",
+      "size_bytes": 160,
+      "tu_file": "src/havok/hkbase/hkOptimizerMemorySystem.cpp"
+    },
+    {
+      "name": "?remove@?$hkMapBase@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@@@QAA?AW4hkResult@@K@Z",
+      "symbol": "?remove@?$hkMapBase@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@@@QAA?AW4hkResult@@K@Z",
+      "rva": "0x83eebeb0",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkbase/hkOptimizerMemorySystem.cpp"
+    },
+    {
+      "name": "?remove@?$hkMapBase@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@@@QAAXPAVDummy@@@Z",
+      "symbol": "?remove@?$hkMapBase@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@@@QAAXPAVDummy@@@Z",
+      "rva": "0x83eebf20",
+      "size_bytes": 1020,
+      "tu_file": "src/havok/hkbase/hkOptimizerMemorySystem.cpp"
+    },
+    {
+      "name": "?getMemSize@?$hkMapBase@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@@@QBAHXZ",
+      "symbol": "?getMemSize@?$hkMapBase@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@@@QBAHXZ",
+      "rva": "0x83eec320",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkbase/hkOptimizerMemorySystem.cpp"
+    },
+    {
+      "name": "?isOk@?$hkMapBase@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@@@QBA?AVhkBool@@XZ",
+      "symbol": "?isOk@?$hkMapBase@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@@@QBA?AVhkBool@@XZ",
+      "rva": "0x83eec338",
+      "size_bytes": 548,
+      "tu_file": "src/havok/hkbase/hkOptimizerMemorySystem.cpp"
+    },
+    {
+      "name": "?clear@?$hkMapBase@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@@@QAAXXZ",
+      "symbol": "?clear@?$hkMapBase@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@@@QAAXXZ",
+      "rva": "0x83eec560",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkbase/hkOptimizerMemorySystem.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkMapBase@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?clearAndDeallocate@?$hkMapBase@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x83eec5e8",
+      "size_bytes": 132,
+      "tu_file": "src/havok/hkbase/hkOptimizerMemorySystem.cpp"
+    },
+    {
+      "name": "?reserve@?$hkMapBase@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "symbol": "?reserve@?$hkMapBase@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "rva": "0x83eec670",
+      "size_bytes": 228,
+      "tu_file": "src/havok/hkbase/hkOptimizerMemorySystem.cpp"
+    },
+    {
+      "name": "?getSizeInBytesFor@?$hkMapBase@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@@@SAHH@Z",
+      "symbol": "?getSizeInBytesFor@?$hkMapBase@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@@@SAHH@Z",
+      "rva": "0x83eec758",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkbase/hkOptimizerMemorySystem.cpp"
+    },
+    {
+      "name": "?resizeTable@?$hkMapBase@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@@@IAAXAAVhkMemoryAllocator@@H@Z",
+      "symbol": "?resizeTable@?$hkMapBase@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@@@IAAXAAVhkMemoryAllocator@@H@Z",
+      "rva": "0x83eec7a0",
+      "size_bytes": 752,
+      "tu_file": "src/havok/hkbase/hkOptimizerMemorySystem.cpp"
+    },
+    {
+      "name": "?swap@?$hkMap@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@UhkContainerHeapAllocator@@@@QAAXAAV1@@Z",
+      "symbol": "?swap@?$hkMap@KUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@K@@UhkContainerHeapAllocator@@@@QAAXAAV1@@Z",
+      "rva": "0x83eeca90",
+      "size_bytes": 132,
+      "tu_file": "src/havok/hkbase/hkOptimizerMemorySystem.cpp"
+    }
+  ]
+}

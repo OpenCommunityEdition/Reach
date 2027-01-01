@@ -1,439 +1,195 @@
-/* ---------- headers */
-
-#include "havok\hkbase\hkLeakDetectAllocator.h"
-
-/* ---------- constants */
-
-/* ---------- definitions */
-
-/* ---------- prototypes */
-
-/* ---------- globals */
-
-/* ---------- public code */
-
-/* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// public: void hkLeakDetectAllocator::init(class hkMemoryAllocator *, class hkMemoryAllocator *, void (*)(char const *, void *), void *);
-// public: enum hkResult hkLeakDetectAllocator::getMemorySnapshot(class hkDebugMemorySnapshot &);
-// public: void hkLeakDetectAllocator::quit(void);
-// protected: void * hkLeakDetectAllocator::checkedAlloc(int, int);
-// protected: void hkLeakDetectAllocator::checkedFree(int, void *, int);
-// public: virtual void * hkLeakDetectAllocator::blockAlloc(int);
-// public: virtual void hkLeakDetectAllocator::blockFree(void *, int);
-// public: virtual void * hkLeakDetectAllocator::bufAlloc(int &, int);
-// public: virtual void hkLeakDetectAllocator::bufFree(void *, int, int);
-// public: virtual void * hkLeakDetectAllocator::bufRealloc(void *, int, int &, int);
-// protected: void hkLeakDetectAllocator::danger(char const *, void const *, struct hkLeakDetectAllocator::AllocInfo const &) const;
-// public: virtual void hkLeakDetectAllocator::getMemoryStatistics(struct hkMemoryAllocator::MemoryStatistics &);
-// public: virtual int hkLeakDetectAllocator::getAllocatedSize(void const *, int);
-// public: static void * hkLeakDetectAllocator::Dynamic::operator new(unsigned int, void *);
-// public: hkLeakDetectAllocator::Dynamic::Dynamic(class hkMemoryAllocator *);
-// public: void hkLeakDetectAllocator::Dynamic::quit(class hkMemoryAllocator *);
-// public: void * hkLeakDetectAllocator::Dynamic::`scalar deleting destructor'(unsigned int);
-// public: static void hkLeakDetectAllocator::Dynamic::operator delete(void *);
-// public: hkLeakDetectAllocator::Dynamic::~Dynamic(void);
-// public: hkLeakDetectAllocator::AllocInfo::AllocInfo(void);
-// public: void hkMapBase<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long> >::iShouldNotHaveVtable(void) const;
-// public: static void * hkMapBase<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long> >::operator new(unsigned int);
-// public: static void hkMapBase<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long> >::operator delete(void *);
-// public: static void * hkMapBase<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long> >::operator new(unsigned int, void *);
-// public: static void * hkMapBase<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long> >::operator new[](unsigned int, void *);
-// public: static void hkMapBase<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long> >::operator delete(void *, void *);
-// public: static void hkMapBase<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long> >::operator delete[](void *, void *);
-// public: hkMapBase<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long> >::hkMapBase<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long> >(void);
-// public: class hkBool hkMapBase<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long> >::hasKey(unsigned long) const;
-// public: int hkMapBase<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long> >::getSize(void) const;
-// public: int hkMapBase<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long> >::getCapacity(void) const;
-// public: void * hkMapBase<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long> >::getMemStart(void) const;
-// public: class hkBool hkMapBase<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long> >::wasReallocated(void) const;
-// protected: static int hkMapBase<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long> >::isPower2(unsigned int);
-// public: void hkMap<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long>, struct hkContainerHeapAllocator>::iShouldNotHaveVtable(void) const;
-// public: static void * hkMap<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long>, struct hkContainerHeapAllocator>::operator new(unsigned int);
-// public: static void hkMap<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long>, struct hkContainerHeapAllocator>::operator delete(void *);
-// public: static void * hkMap<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long>, struct hkContainerHeapAllocator>::operator new(unsigned int, void *);
-// public: static void * hkMap<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long>, struct hkContainerHeapAllocator>::operator new[](unsigned int, void *);
-// public: static void hkMap<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long>, struct hkContainerHeapAllocator>::operator delete(void *, void *);
-// public: static void hkMap<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long>, struct hkContainerHeapAllocator>::operator delete[](void *, void *);
-// public: hkMap<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long>, struct hkContainerHeapAllocator>::hkMap<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long>, struct hkContainerHeapAllocator>(int);
-// public: hkMap<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long>, struct hkContainerHeapAllocator>::hkMap<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long>, struct hkContainerHeapAllocator>(void *, int);
-// public: hkMap<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long>, struct hkContainerHeapAllocator>::~hkMap<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long>, struct hkContainerHeapAllocator>(void);
-// public: int hkMap<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long>, struct hkContainerHeapAllocator>::insert(unsigned long, struct hkLeakDetectAllocator::AllocInfo);
-// public: class Dummy * hkMap<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long>, struct hkContainerHeapAllocator>::findOrInsertKey(unsigned long, struct hkLeakDetectAllocator::AllocInfo);
-// public: void hkMap<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long>, struct hkContainerHeapAllocator>::reserve(int);
-// public: hkMapBase<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long> >::hkMapBase<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long> >(void *, int);
-// public: hkMapBase<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long> >::~hkMapBase<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long> >(void);
-// public: class Dummy * hkMapBase<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long> >::getIterator(void) const;
-// public: unsigned long hkMapBase<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long> >::getKey(class Dummy *) const;
-// public: struct hkLeakDetectAllocator::AllocInfo hkMapBase<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long> >::getValue(class Dummy *) const;
-// public: void hkMapBase<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long> >::setValue(class Dummy *, struct hkLeakDetectAllocator::AllocInfo);
-// public: class Dummy * hkMapBase<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long> >::getNext(class Dummy *) const;
-// public: class hkBool hkMapBase<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long> >::isValid(class Dummy *) const;
-// public: int hkMapBase<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long> >::insert(class hkMemoryAllocator &, unsigned long, struct hkLeakDetectAllocator::AllocInfo);
-// public: class Dummy * hkMapBase<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long> >::findKey(unsigned long) const;
-// public: class Dummy * hkMapBase<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long> >::findOrInsertKey(class hkMemoryAllocator &, unsigned long, struct hkLeakDetectAllocator::AllocInfo);
-// public: struct hkLeakDetectAllocator::AllocInfo hkMapBase<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long> >::getWithDefault(unsigned long, struct hkLeakDetectAllocator::AllocInfo) const;
-// public: enum hkResult hkMapBase<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long> >::get(unsigned long, struct hkLeakDetectAllocator::AllocInfo *) const;
-// public: enum hkResult hkMapBase<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long> >::remove(unsigned long);
-// public: void hkMapBase<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long> >::remove(class Dummy *);
-// public: int hkMapBase<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long> >::getMemSize(void) const;
-// public: class hkBool hkMapBase<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long> >::isOk(void) const;
-// public: void hkMapBase<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long> >::clear(void);
-// public: void hkMapBase<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long> >::clearAndDeallocate(class hkMemoryAllocator &);
-// public: void hkMapBase<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long> >::reserve(class hkMemoryAllocator &, int);
-// public: static int hkMapBase<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long> >::getSizeInBytesFor(int);
-// protected: void hkMapBase<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long> >::resizeTable(class hkMemoryAllocator &, int);
-// public: void hkMap<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long>, struct hkContainerHeapAllocator>::swap(class hkMap<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long>, struct hkContainerHeapAllocator> &);
-
-//public: void hkLeakDetectAllocator::init(class hkMemoryAllocator *, class hkMemoryAllocator *, void (*)(char const *, void *), void *)
-//{
-//    mangled_ppc("?init@hkLeakDetectAllocator@@QAAXPAVhkMemoryAllocator@@0P6AXPBDPAX@Z2@Z");
-//};
-
-//public: enum hkResult hkLeakDetectAllocator::getMemorySnapshot(class hkDebugMemorySnapshot &)
-//{
-//    mangled_ppc("?getMemorySnapshot@hkLeakDetectAllocator@@QAA?AW4hkResult@@AAVhkDebugMemorySnapshot@@@Z");
-//};
-
-//public: void hkLeakDetectAllocator::quit(void)
-//{
-//    mangled_ppc("?quit@hkLeakDetectAllocator@@QAAXXZ");
-//};
-
-//protected: void * hkLeakDetectAllocator::checkedAlloc(int, int)
-//{
-//    mangled_ppc("?checkedAlloc@hkLeakDetectAllocator@@IAAPAXHH@Z");
-//};
-
-//protected: void hkLeakDetectAllocator::checkedFree(int, void *, int)
-//{
-//    mangled_ppc("?checkedFree@hkLeakDetectAllocator@@IAAXHPAXH@Z");
-//};
-
-//public: virtual void * hkLeakDetectAllocator::blockAlloc(int)
-//{
-//    mangled_ppc("?blockAlloc@hkLeakDetectAllocator@@UAAPAXH@Z");
-//};
-
-//public: virtual void hkLeakDetectAllocator::blockFree(void *, int)
-//{
-//    mangled_ppc("?blockFree@hkLeakDetectAllocator@@UAAXPAXH@Z");
-//};
-
-//public: virtual void * hkLeakDetectAllocator::bufAlloc(int &, int)
-//{
-//    mangled_ppc("?bufAlloc@hkLeakDetectAllocator@@UAAPAXAAHH@Z");
-//};
-
-//public: virtual void hkLeakDetectAllocator::bufFree(void *, int, int)
-//{
-//    mangled_ppc("?bufFree@hkLeakDetectAllocator@@UAAXPAXHH@Z");
-//};
-
-//public: virtual void * hkLeakDetectAllocator::bufRealloc(void *, int, int &, int)
-//{
-//    mangled_ppc("?bufRealloc@hkLeakDetectAllocator@@UAAPAXPAXHAAHH@Z");
-//};
-
-//protected: void hkLeakDetectAllocator::danger(char const *, void const *, struct hkLeakDetectAllocator::AllocInfo const &) const
-//{
-//    mangled_ppc("?danger@hkLeakDetectAllocator@@IBAXPBDPBXABUAllocInfo@1@@Z");
-//};
-
-//public: virtual void hkLeakDetectAllocator::getMemoryStatistics(struct hkMemoryAllocator::MemoryStatistics &)
-//{
-//    mangled_ppc("?getMemoryStatistics@hkLeakDetectAllocator@@UAAXAAUMemoryStatistics@hkMemoryAllocator@@@Z");
-//};
-
-//public: virtual int hkLeakDetectAllocator::getAllocatedSize(void const *, int)
-//{
-//    mangled_ppc("?getAllocatedSize@hkLeakDetectAllocator@@UAAHPBXH@Z");
-//};
-
-//public: static void * hkLeakDetectAllocator::Dynamic::operator new(unsigned int, void *)
-//{
-//    mangled_ppc("??2Dynamic@hkLeakDetectAllocator@@SAPAXIPAX@Z");
-//};
-
-//public: hkLeakDetectAllocator::Dynamic::Dynamic(class hkMemoryAllocator *)
-//{
-//    mangled_ppc("??0Dynamic@hkLeakDetectAllocator@@QAA@PAVhkMemoryAllocator@@@Z");
-//};
-
-//public: void hkLeakDetectAllocator::Dynamic::quit(class hkMemoryAllocator *)
-//{
-//    mangled_ppc("?quit@Dynamic@hkLeakDetectAllocator@@QAAXPAVhkMemoryAllocator@@@Z");
-//};
-
-//public: void * hkLeakDetectAllocator::Dynamic::`scalar deleting destructor'(unsigned int)
-//{
-//    mangled_ppc("??_GDynamic@hkLeakDetectAllocator@@QAAPAXI@Z");
-//};
-
-//public: static void hkLeakDetectAllocator::Dynamic::operator delete(void *)
-//{
-//    mangled_ppc("??3Dynamic@hkLeakDetectAllocator@@SAXPAX@Z");
-//};
-
-//public: hkLeakDetectAllocator::Dynamic::~Dynamic(void)
-//{
-//    mangled_ppc("??1Dynamic@hkLeakDetectAllocator@@QAA@XZ");
-//};
-
-//public: hkLeakDetectAllocator::AllocInfo::AllocInfo(void)
-//{
-//    mangled_ppc("??0AllocInfo@hkLeakDetectAllocator@@QAA@XZ");
-//};
-
-//public: void hkMapBase<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long> >::iShouldNotHaveVtable(void) const
-//{
-//    mangled_ppc("?iShouldNotHaveVtable@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QBAXXZ");
-//};
-
-//public: static void * hkMapBase<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long> >::operator new(unsigned int)
-//{
-//    mangled_ppc("??2?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@SAPAXI@Z");
-//};
-
-//public: static void hkMapBase<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long> >::operator delete(void *)
-//{
-//    mangled_ppc("??3?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@SAXPAX@Z");
-//};
-
-//public: static void * hkMapBase<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long> >::operator new(unsigned int, void *)
-//{
-//    mangled_ppc("??2?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@SAPAXIPAX@Z");
-//};
-
-//public: static void * hkMapBase<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long> >::operator new[](unsigned int, void *)
-//{
-//    mangled_ppc("??_U?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@SAPAXIPAX@Z");
-//};
-
-//public: static void hkMapBase<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long> >::operator delete(void *, void *)
-//{
-//    mangled_ppc("??3?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@SAXPAX0@Z");
-//};
-
-//public: static void hkMapBase<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long> >::operator delete[](void *, void *)
-//{
-//    mangled_ppc("??_V?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@SAXPAX0@Z");
-//};
-
-//public: hkMapBase<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long> >::hkMapBase<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long> >(void)
-//{
-//    mangled_ppc("??0?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QAA@XZ");
-//};
-
-//public: class hkBool hkMapBase<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long> >::hasKey(unsigned long) const
-//{
-//    mangled_ppc("?hasKey@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QBA?AVhkBool@@K@Z");
-//};
-
-//public: int hkMapBase<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long> >::getSize(void) const
-//{
-//    mangled_ppc("?getSize@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QBAHXZ");
-//};
-
-//public: int hkMapBase<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long> >::getCapacity(void) const
-//{
-//    mangled_ppc("?getCapacity@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QBAHXZ");
-//};
-
-//public: void * hkMapBase<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long> >::getMemStart(void) const
-//{
-//    mangled_ppc("?getMemStart@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QBAPAXXZ");
-//};
-
-//public: class hkBool hkMapBase<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long> >::wasReallocated(void) const
-//{
-//    mangled_ppc("?wasReallocated@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QBA?AVhkBool@@XZ");
-//};
-
-//protected: static int hkMapBase<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long> >::isPower2(unsigned int)
-//{
-//    mangled_ppc("?isPower2@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@KAHI@Z");
-//};
-
-//public: void hkMap<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long>, struct hkContainerHeapAllocator>::iShouldNotHaveVtable(void) const
-//{
-//    mangled_ppc("?iShouldNotHaveVtable@?$hkMap@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@UhkContainerHeapAllocator@@@@QBAXXZ");
-//};
-
-//public: static void * hkMap<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long>, struct hkContainerHeapAllocator>::operator new(unsigned int)
-//{
-//    mangled_ppc("??2?$hkMap@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@UhkContainerHeapAllocator@@@@SAPAXI@Z");
-//};
-
-//public: static void hkMap<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long>, struct hkContainerHeapAllocator>::operator delete(void *)
-//{
-//    mangled_ppc("??3?$hkMap@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@UhkContainerHeapAllocator@@@@SAXPAX@Z");
-//};
-
-//public: static void * hkMap<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long>, struct hkContainerHeapAllocator>::operator new(unsigned int, void *)
-//{
-//    mangled_ppc("??2?$hkMap@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@UhkContainerHeapAllocator@@@@SAPAXIPAX@Z");
-//};
-
-//public: static void * hkMap<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long>, struct hkContainerHeapAllocator>::operator new[](unsigned int, void *)
-//{
-//    mangled_ppc("??_U?$hkMap@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@UhkContainerHeapAllocator@@@@SAPAXIPAX@Z");
-//};
-
-//public: static void hkMap<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long>, struct hkContainerHeapAllocator>::operator delete(void *, void *)
-//{
-//    mangled_ppc("??3?$hkMap@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@UhkContainerHeapAllocator@@@@SAXPAX0@Z");
-//};
-
-//public: static void hkMap<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long>, struct hkContainerHeapAllocator>::operator delete[](void *, void *)
-//{
-//    mangled_ppc("??_V?$hkMap@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@UhkContainerHeapAllocator@@@@SAXPAX0@Z");
-//};
-
-//public: hkMap<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long>, struct hkContainerHeapAllocator>::hkMap<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long>, struct hkContainerHeapAllocator>(int)
-//{
-//    mangled_ppc("??0?$hkMap@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@UhkContainerHeapAllocator@@@@QAA@H@Z");
-//};
-
-//public: hkMap<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long>, struct hkContainerHeapAllocator>::hkMap<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long>, struct hkContainerHeapAllocator>(void *, int)
-//{
-//    mangled_ppc("??0?$hkMap@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@UhkContainerHeapAllocator@@@@QAA@PAXH@Z");
-//};
-
-//public: hkMap<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long>, struct hkContainerHeapAllocator>::~hkMap<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long>, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??1?$hkMap@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: int hkMap<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long>, struct hkContainerHeapAllocator>::insert(unsigned long, struct hkLeakDetectAllocator::AllocInfo)
-//{
-//    mangled_ppc("?insert@?$hkMap@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@UhkContainerHeapAllocator@@@@QAAHKUAllocInfo@hkLeakDetectAllocator@@@Z");
-//};
-
-//public: class Dummy * hkMap<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long>, struct hkContainerHeapAllocator>::findOrInsertKey(unsigned long, struct hkLeakDetectAllocator::AllocInfo)
-//{
-//    mangled_ppc("?findOrInsertKey@?$hkMap@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@UhkContainerHeapAllocator@@@@QAAPAVDummy@@KUAllocInfo@hkLeakDetectAllocator@@@Z");
-//};
-
-//public: void hkMap<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long>, struct hkContainerHeapAllocator>::reserve(int)
-//{
-//    mangled_ppc("?reserve@?$hkMap@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@UhkContainerHeapAllocator@@@@QAAXH@Z");
-//};
-
-//public: hkMapBase<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long> >::hkMapBase<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long> >(void *, int)
-//{
-//    mangled_ppc("??0?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QAA@PAXH@Z");
-//};
-
-//public: hkMapBase<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long> >::~hkMapBase<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long> >(void)
-//{
-//    mangled_ppc("??1?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QAA@XZ");
-//};
-
-//public: class Dummy * hkMapBase<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long> >::getIterator(void) const
-//{
-//    mangled_ppc("?getIterator@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QBAPAVDummy@@XZ");
-//};
-
-//public: unsigned long hkMapBase<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long> >::getKey(class Dummy *) const
-//{
-//    mangled_ppc("?getKey@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QBAKPAVDummy@@@Z");
-//};
-
-//public: struct hkLeakDetectAllocator::AllocInfo hkMapBase<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long> >::getValue(class Dummy *) const
-//{
-//    mangled_ppc("?getValue@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QBA?AUAllocInfo@hkLeakDetectAllocator@@PAVDummy@@@Z");
-//};
-
-//public: void hkMapBase<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long> >::setValue(class Dummy *, struct hkLeakDetectAllocator::AllocInfo)
-//{
-//    mangled_ppc("?setValue@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QAAXPAVDummy@@UAllocInfo@hkLeakDetectAllocator@@@Z");
-//};
-
-//public: class Dummy * hkMapBase<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long> >::getNext(class Dummy *) const
-//{
-//    mangled_ppc("?getNext@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QBAPAVDummy@@PAV2@@Z");
-//};
-
-//public: class hkBool hkMapBase<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long> >::isValid(class Dummy *) const
-//{
-//    mangled_ppc("?isValid@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QBA?AVhkBool@@PAVDummy@@@Z");
-//};
-
-//public: int hkMapBase<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long> >::insert(class hkMemoryAllocator &, unsigned long, struct hkLeakDetectAllocator::AllocInfo)
-//{
-//    mangled_ppc("?insert@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QAAHAAVhkMemoryAllocator@@KUAllocInfo@hkLeakDetectAllocator@@@Z");
-//};
-
-//public: class Dummy * hkMapBase<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long> >::findKey(unsigned long) const
-//{
-//    mangled_ppc("?findKey@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QBAPAVDummy@@K@Z");
-//};
-
-//public: class Dummy * hkMapBase<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long> >::findOrInsertKey(class hkMemoryAllocator &, unsigned long, struct hkLeakDetectAllocator::AllocInfo)
-//{
-//    mangled_ppc("?findOrInsertKey@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QAAPAVDummy@@AAVhkMemoryAllocator@@KUAllocInfo@hkLeakDetectAllocator@@@Z");
-//};
-
-//public: struct hkLeakDetectAllocator::AllocInfo hkMapBase<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long> >::getWithDefault(unsigned long, struct hkLeakDetectAllocator::AllocInfo) const
-//{
-//    mangled_ppc("?getWithDefault@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QBA?AUAllocInfo@hkLeakDetectAllocator@@KU23@@Z");
-//};
-
-//public: enum hkResult hkMapBase<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long> >::get(unsigned long, struct hkLeakDetectAllocator::AllocInfo *) const
-//{
-//    mangled_ppc("?get@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QBA?AW4hkResult@@KPAUAllocInfo@hkLeakDetectAllocator@@@Z");
-//};
-
-//public: enum hkResult hkMapBase<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long> >::remove(unsigned long)
-//{
-//    mangled_ppc("?remove@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QAA?AW4hkResult@@K@Z");
-//};
-
-//public: void hkMapBase<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long> >::remove(class Dummy *)
-//{
-//    mangled_ppc("?remove@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QAAXPAVDummy@@@Z");
-//};
-
-//public: int hkMapBase<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long> >::getMemSize(void) const
-//{
-//    mangled_ppc("?getMemSize@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QBAHXZ");
-//};
-
-//public: class hkBool hkMapBase<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long> >::isOk(void) const
-//{
-//    mangled_ppc("?isOk@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QBA?AVhkBool@@XZ");
-//};
-
-//public: void hkMapBase<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long> >::clear(void)
-//{
-//    mangled_ppc("?clear@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QAAXXZ");
-//};
-
-//public: void hkMapBase<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long> >::clearAndDeallocate(class hkMemoryAllocator &)
-//{
-//    mangled_ppc("?clearAndDeallocate@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QAAXAAVhkMemoryAllocator@@@Z");
-//};
-
-//public: void hkMapBase<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long> >::reserve(class hkMemoryAllocator &, int)
-//{
-//    mangled_ppc("?reserve@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@QAAXAAVhkMemoryAllocator@@H@Z");
-//};
-
-//public: static int hkMapBase<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long> >::getSizeInBytesFor(int)
-//{
-//    mangled_ppc("?getSizeInBytesFor@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@SAHH@Z");
-//};
-
-//protected: void hkMapBase<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long> >::resizeTable(class hkMemoryAllocator &, int)
-//{
-//    mangled_ppc("?resizeTable@?$hkMapBase@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@@@IAAXAAVhkMemoryAllocator@@H@Z");
-//};
-
-//public: void hkMap<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long>, struct hkContainerHeapAllocator>::swap(class hkMap<unsigned long, struct hkLeakDetectAllocator::AllocInfo, struct hkMapOperations<unsigned long>, struct hkContainerHeapAllocator> &)
-//{
-//    mangled_ppc("?swap@?$hkMap@KUAllocInfo@hkLeakDetectAllocator@@U?$hkMapOperations@K@@UhkContainerHeapAllocator@@@@QAAXAAV1@@Z");
-//};
-
+#include "havok/hkbase/hkLeakDetectAllocator.h"
+#include "havok/hkbase/hkMapInline.h"
+#include "havok/hkbase/hkString.h"
+#include "havok/hkbase/hkDebugMemorySnapshot.h"
+
+template class hkMapBase<hkUlong, hkLeakDetectAllocator::AllocInfo, hkMapOperations<hkUlong> >;
+template class hkMap<hkUlong, hkLeakDetectAllocator::AllocInfo>;
+
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ ".\\Memory\\Allocator\\Checking\\hkLeakDetectAllocator.cpp"
+
+void hkLeakDetectAllocator::init(hkMemoryAllocator * allocator, hkMemoryAllocator * debug, void (*output)(char const *, void *), void * userData)
+{
+    m_allocator = allocator;
+    m_debug = debug;
+    m_output = output;
+    m_userData = userData;
+    m_inUse = 0;
+    if (!&hkStackTracer::getInstance())
+        hkStackTracer::replaceInstance(hkStackTracer::create());
+    m_tracer = &hkStackTracer::getInstance();
+    m_tracer->addReferenceLockUnchecked();
+    m_dynamic = new (debug->blockAlloc(sizeof(Dynamic))) Dynamic(allocator);
+    m_callTree.init(debug);
+}
+
+hkResult hkLeakDetectAllocator::getMemorySnapshot(hkDebugMemorySnapshot & snapshot)
+{
+    hkCriticalSectionLock lock(&m_lock);
+    snapshot.reset();
+    AllocMap & active = m_dynamic->m_allocs;
+    int total = active.getSize();
+    if (!total)
+        return HK_SUCCESS;
+
+    snapshot.m_numPointers = total;
+    snapshot.m_info = hkMemDebugBlockAlloc<hkDebugMemorySnapshot::PointerInfo>(total);
+    hkMemUtil::memSet(snapshot.m_info, 0, total * sizeof(hkDebugMemorySnapshot::PointerInfo));
+    snapshot.m_pointers = hkMemDebugBlockAlloc<void *>(total);
+
+    hkDebugMemorySnapshot::PointerInfo * outInfo = snapshot.m_info;
+    void ** outPointers = snapshot.m_pointers;
+    hkMemoryRouter & router = hkMemoryRouter::getInstance();
+    unsigned int sumAllocatedMemory = 0;
+    for (AllocMap::Iterator it = active.getIterator(); active.isValid(it); it = active.getNext(it))
+    {
+        AllocInfo info = active.getValue(it);
+        *outPointers = reinterpret_cast<void *>(active.getKey(it));
+        const int traceSize = 16;
+        hkUlong trace[traceSize];
+        int numFrames = m_callTree.getCallStack(info.m_traceId, trace, traceSize);
+        outInfo->m_numStackTrace = numFrames;
+        hkString::memCpy(outInfo->m_stackTrace, trace, numFrames * sizeof(hkUlong));
+        outInfo->m_size = info.m_size;
+        sumAllocatedMemory += router.heap().getAllocatedSize(*outPointers, info.m_size);
+        ++outInfo;
+        ++outPointers;
+    }
+#line 71
+    HK_ASSERT2(0xf0434565, sumAllocatedMemory == m_inUse, "Your memory statistics got out of sync");
+    HK_ASSERT2(0xdafec31b, outInfo == ( snapshot.m_info + snapshot.m_numPointers ), "Allocated the wrong number of pointer info records.");
+    return HK_SUCCESS;
+}
+
+void hkLeakDetectAllocator::quit()
+{
+    if (m_dynamic->m_allocs.getSize())
+    {
+        m_output("**************************************************************\n"
+                 "* Begin hkLeakDetectorAllocator                              *\n"
+                 "**************************************************************\n", m_userData);
+        AllocMap::Iterator it;
+        for (it = m_dynamic->m_allocs.getIterator(); m_dynamic->m_allocs.isValid(it); it = m_dynamic->m_allocs.getNext(it))
+            danger("Memory Leaked:\n", reinterpret_cast<void *>(m_dynamic->m_allocs.getKey(it)), m_dynamic->m_allocs.getValue(it));
+        char buffer[256];
+        hkString::snprintf(buffer, sizeof(buffer), "\n%i leaks found\n", m_dynamic->m_allocs.getSize());
+        m_output(buffer, m_userData);
+        m_output("**************************************************************\n"
+                 "* End hkLeadDetectorAllocator                                *\n"
+                 "**************************************************************\n", m_userData);
+        __debugbreak();
+    }
+    m_callTree.quit();
+    m_dynamic->quit(m_allocator);
+    m_dynamic->~Dynamic();
+    m_debug->blockFree(m_dynamic, sizeof(Dynamic));
+    m_tracer->removeReference();
+}
+
+void * hkLeakDetectAllocator::checkedAlloc(int buffer, int numBytes)
+{
+    hkCriticalSectionLock lock(&m_lock);
+    void * p = m_allocator->blockAlloc(numBytes);
+    int size = m_allocator->getAllocatedSize(p, numBytes);
+    m_inUse += size;
+    AllocInfo info;
+    info.m_size = numBytes;
+    info.m_isBuffer = buffer != 0;
+    if (m_tracer)
+    {
+        hkUlong trace[32];
+        int depth = m_tracer->getStackTrace(trace, 32);
+        info.m_traceId = m_callTree.insertCallStack(trace, depth);
+    }
+    else
+        info.m_traceId = 0;
+    m_dynamic->m_allocs.insert(*m_debug, reinterpret_cast<hkUlong>(p), info);
+    return p;
+}
+
+void hkLeakDetectAllocator::checkedFree(int, void * p, int numBytes)
+{
+    hkCriticalSectionLock lock(&m_lock);
+    if (p && !numBytes)
+    {
+        m_output("Given zero bytes to free with an nonnull address\n", m_userData);
+        __debugbreak();
+        return;
+    }
+    else if (!p && numBytes)
+    {
+        m_output("Given nonzero bytes to free with an null address\n", m_userData);
+        __debugbreak();
+        return;
+    }
+    else if (!p && !numBytes)
+        return;
+
+    AllocMap::Iterator it = m_dynamic->m_allocs.findKey(reinterpret_cast<hkUlong>(p));
+    if (m_dynamic->m_allocs.isValid(it) == false)
+    {
+        m_output("Freeing block not from this allocator", m_userData);
+        __debugbreak();
+    }
+    AllocInfo info = m_dynamic->m_allocs.getValue(it);
+    if (info.m_size != numBytes)
+    {
+        danger("Freeing block of incorrect size", p, info);
+        __debugbreak();
+    }
+    m_dynamic->m_allocs.remove(it);
+    int size = m_allocator->getAllocatedSize(p, numBytes);
+    m_inUse -= size;
+    m_allocator->blockFree(p, numBytes);
+}
+
+void * hkLeakDetectAllocator::blockAlloc(int numBytes)
+{
+    return checkedAlloc(0, numBytes);
+}
+
+void hkLeakDetectAllocator::blockFree(void * p, int numBytes)
+{
+    checkedFree(0, p, numBytes);
+}
+
+void * hkLeakDetectAllocator::bufAlloc(int & count, int elemSize)
+{
+    return checkedAlloc(1, count * elemSize);
+}
+
+void hkLeakDetectAllocator::bufFree(void * p, int count, int elemSize)
+{
+    checkedFree(1, p, count * elemSize);
+}
+
+void * hkLeakDetectAllocator::bufRealloc(void * p, int oldCount, int & newCount, int elemSize)
+{
+    void * result = checkedAlloc(1, newCount * elemSize);
+    hkMemUtil::memCpy(result, p, hkMath::min2(newCount, oldCount) * elemSize);
+    checkedFree(1, p, oldCount * elemSize);
+    return result;
+}
+
+void hkLeakDetectAllocator::danger(char const * message, void const * p, AllocInfo const & info) const
+{
+    char buffer[256];
+    hkString::snprintf(buffer, sizeof(buffer), "\nAddress=0x%p size=%i\n", p, info.m_size);
+    m_output(message, m_userData);
+    m_output(buffer, m_userData);
+    hkUlong trace[32];
+    int numFrames = m_callTree.getCallStack(info.m_traceId, trace, 32);
+    m_tracer->dumpStackTrace(trace, numFrames, m_output, m_userData);
+    m_output("-------------------------------------------------------------------\n\n", m_userData);
+}
+
+void hkLeakDetectAllocator::getMemoryStatistics(MemoryStatistics & stats)
+{
+    m_allocator->getMemoryStatistics(stats);
+}
+
+int hkLeakDetectAllocator::getAllocatedSize(void const * p, int numBytes)
+{
+    return m_allocator->getAllocatedSize(p, numBytes);
+}

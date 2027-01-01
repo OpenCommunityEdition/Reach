@@ -16,6 +16,11 @@
 class hkpConvexVerticesConnectivity : public hkReferencedObject
 {
 public:
+    virtual void clear();
+    void addFace(int * indices, int numIndices);
+    hkBool isClosed() const;
+    int getNumFaces() const;
+
     static hkClass const & staticClass();
     static void * operator new(unsigned int size, void * storage) { return storage; }
     static void operator delete(void * memory)

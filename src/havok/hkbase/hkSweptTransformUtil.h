@@ -16,6 +16,8 @@ class hkMotionState;
 
 namespace hkSweptTransformUtil
 {
+    void calcCenterOfMassAt(hkMotionState const & state, float time, hkVector4 & center);
+    void getVelocity(hkMotionState const & state, hkVector4 & linear, hkVector4 & angular);
     void calcTimInfo(hkMotionState const & a, hkMotionState const & b, float deltaTime, hkVector4 & tim);
 
     void lerp2(hkSweptTransform const & st, float time, hkTransform & result);

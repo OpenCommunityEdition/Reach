@@ -12,6 +12,8 @@
 #include "havok/hkbase/hkMemoryRouter.h"
 
 class hkpCdBody;
+#include "havok/hkbase/hkResult.h"
+
 class hkpContactMgr;
 struct hkpProcessCollisionInput;
 
@@ -32,6 +34,20 @@ class hkpContactMgr : public hkReferencedObject
 {
 public:
     virtual ~hkpContactMgr();
+
+    enum ToiAccept { TOI_ACCEPT, TOI_REJECT };
+    enum Type { TYPE_SIMPLE_CONSTRAINT_CONTACT_MGR, TYPE_REPORT_CONTACT_MGR, TYPE_NULL_CONTACT_MGR };
+    virtual Type getType() const = 0;
+    virtual unsigned short addContactPointImpl(class hkpCdBody const &, hkpCdBody const &, hkpProcessCollisionInput const &,
+                                               struct hkpProcessCollisionOutput &, class hkpGskCache const *, class hkContactPoint &) = 0;
+    virtual hkResult reserveContactPointsImpl(int count) = 0;
+    virtual void removeContactPointImpl(unsigned short id, class hkpConstraintOwner & owner) = 0;
+    virtual void processContactImpl(class hkpCollidable const &, hkpCollidable const &, hkpProcessCollisionInput const &,
+                                    struct hkpProcessCollisionData &) = 0;
+    virtual ToiAccept addToiImpl(hkpCdBody const &, hkpCdBody const &, hkpProcessCollisionInput const &, hkpProcessCollisionOutput &,
+                                 float, hkContactPoint &, hkpGskCache const *, float &, class hkpContactPointProperties &) = 0;
+    virtual void removeToiImpl(hkpConstraintOwner &, hkpContactPointProperties &) = 0;
+    virtual void cleanup();
 };
 
 struct __declspec(align(16)) hkpAgentNnEntry : hkpAgentEntry

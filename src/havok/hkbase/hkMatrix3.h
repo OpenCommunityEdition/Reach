@@ -23,6 +23,7 @@ public:
     hkBool isApproximatelyEqual(hkMatrix3 const & other, float epsilon) const;
     void setCols(hkVector4 const & a, hkVector4 const & b, hkVector4 const & c);
     hkMatrix3();
+    void setMul(hkMatrix3 const & a, hkMatrix3 const & b);
     void setIdentity();
 
     hkMatrix3(hkMatrix3 const & other);

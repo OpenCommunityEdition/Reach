@@ -1,3 +1,4 @@
+#define HK_DISABLE_MATH_CONSTRUCTORS
 /* ---------- headers */
 
 #include "havok\hkpconstraintsolver\hkp1dBilateralConstraintBuildJacobian.h"
@@ -11,6 +12,269 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+float & hkp1Lin2AngJacobian::getRHS()
+{
+    return m_linear0(3);
+}
+
+void hkpJacobian1dAngularSchema::init(hkp2AngJacobian const & jac)
+{
+    hkpJacobianSchema::setType(reinterpret_cast<hkpJacobianSchema *>(this), hkpJacobianSchema::SCHEMA_TYPE_1D_ANGULAR);
+}
+
+#define __FILE_HAVOK__ "d:\\build\\20090926_024535\\Source\\Physics/ConstraintSolver/Jacobian/hkpJacobian1dAngularFrictionSchema.h"
+void hkpJacobian1dAngularFrictionSchema::init1dAngularFriction(hkp2AngJacobian const & jac, float maxImpulse)
+{
+#line 25
+    HK_ASSERT2(0x346a190b, maxImpulse >= 0, "Friction with negative maximal impulse not allowed");
+    m_maxImpulse = maxImpulse;
+    hkpJacobianSchema::setType(reinterpret_cast<hkpJacobianSchema *>(this), hkpJacobianSchema::SCHEMA_TYPE_1D_ANGULAR_FRICTION);
+}
+#undef __FILE_HAVOK__
+
+#define __FILE_HAVOK__ "d:\\build\\20090926_024535\\Source\\Physics/ConstraintSolver/Jacobian/hkpJacobian1dFrictionSchema.h"
+void hkpJacobian1dFrictionSchema::init1dFriction(hkp1Lin2AngJacobian const & jac, float maxImpulse)
+{
+#line 23
+    HK_ASSERT(0x59e11648, maxImpulse > 0.0f);
+    m_maxImpulse = maxImpulse;
+    hkpJacobianSchema::setType(reinterpret_cast<hkpJacobianSchema *>(this), hkpJacobianSchema::SCHEMA_TYPE_1D_LINEAR_FRICTION);
+}
+#undef __FILE_HAVOK__
+
+void hkpJacobian1dBilateralUserTauSchema::init1dBilateralUserTau(hkp1Lin2AngJacobian const & jac, float tau, float damping)
+{
+    m_tau = tau;
+    m_damping = damping;
+    hkpJacobianSchema::setType(reinterpret_cast<hkpJacobianSchema *>(this), hkpJacobianSchema::SCHEMA_TYPE_1D_LINEAR_BILATERAL_USER_TAU);
+}
+
+void hkpJacobian1dLinearLimitsSchema::init1dLinearLimits(hkp1Lin2AngJacobian const & jac, float minRhs, float maxRhs)
+{
+    m_minRhs = minRhs;
+    m_maxRhs = maxRhs;
+    hkpJacobianSchema::setType(reinterpret_cast<hkpJacobianSchema *>(this), hkpJacobianSchema::SCHEMA_TYPE_1D_LINEAR_LIMITS);
+}
+
+void hkpJacobianSetMassSchema::initSetMass(hkVector4 const & invMassA, hkVector4 const & invMassB)
+{
+    m_invMassA = invMassA;
+    m_invMassB = invMassB;
+    hkpJacobianSchema::setType(reinterpret_cast<hkpJacobianSchema *>(this), hkpJacobianSchema::SCHEMA_TYPE_SET_MASS);
+}
+
+extern "C" void hkSetInvMassBuildJacobian(hkVector4 const & invMassA, hkVector4 const & invMassB, hkpConstraintQueryOut & out)
+{
+    hkpJacobianSetMassSchema * schema = reinterpret_cast<hkpJacobianSetMassSchema *>(out.m_jacobianSchemas.val());
+    schema->initSetMass(invMassA, invMassB);
+    out.m_jacobianSchemas = reinterpret_cast<hkpJacobianSchema *>(schema + 1);
+}
+
+void hkpJacobianAddVelocitySchema::initAddVelocity(hkVector4 const & velocity, int bodyIndex)
+{
+    m_velocity = velocity;
+    m_bodyIndex = bodyIndex;
+    hkpJacobianSchema::setType(reinterpret_cast<hkpJacobianSchema *>(this), hkpJacobianSchema::SCHEMA_TYPE_ADD_VELOCITY);
+}
+
+extern "C" void hkAddVelocityBuildJacobian(hkVector4 const & velocity, int bodyIndex, hkpConstraintQueryOut & out)
+{
+    hkpJacobianAddVelocitySchema * schema = reinterpret_cast<hkpJacobianAddVelocitySchema *>(out.m_jacobianSchemas.val());
+    schema->initAddVelocity(velocity, bodyIndex);
+    out.m_jacobianSchemas = reinterpret_cast<hkpJacobianSchema *>(schema + 1);
+}
+
+void hkpJacobianSetCenterOfMassSchema::initAddAngularVelocity(hkMatrix3 const & transformA, hkMatrix3 const & transformB)
+{
+    m_transformA = transformA;
+    m_transformB = transformB;
+    hkpJacobianSchema::setType(reinterpret_cast<hkpJacobianSchema *>(this), hkpJacobianSchema::SCHEMA_TYPE_SET_CENTER_OF_MASS);
+}
+
+extern "C" void hkSetCenterOfMassBuildJacobian(hkMatrix3 const & transformA, hkMatrix3 const & transformB, hkpConstraintQueryOut & out)
+{
+    hkpJacobianSetCenterOfMassSchema * schema = reinterpret_cast<hkpJacobianSetCenterOfMassSchema *>(out.m_jacobianSchemas.val());
+    schema->initAddAngularVelocity(transformA, transformB);
+    out.m_jacobianSchemas = reinterpret_cast<hkpJacobianSchema *>(schema + 1);
+}
+
+extern "C" void hkLoadVelocityAccumulators(hkpConstraintQueryIn const & in)
+{
+    hkJacobianBuilder::initBuilder(in.m_bodyA, in.m_bodyB, in.m_invMicroStepDeltaTime);
+}
+
+extern "C" void hk1dAngularBilateralConstraintBuildJacobian(hkp1dAngularBilateralConstraintInfo const & info, hkpConstraintQueryIn const & in, hkpConstraintQueryOut & out)
+{
+    hkp2AngJacobian & jac = *reinterpret_cast<hkp2AngJacobian *>(out.m_jacobianSchemas.val());
+    hkJacobianBuilder::buildAngularBegin(in.m_bodyA, in.m_bodyB, info.m_constrainedAxis, in.m_virtualMassFactor, jac);
+    float rhs = -info.m_axisA.dot3fpu(info.m_axisB);
+    hkJacobianBuilder::buildAngularEnd(jac, rhs, in.m_rhsFactor);
+    hkpJacobian1dAngularSchema * angularSchema = reinterpret_cast<hkpJacobian1dAngularSchema *>(out.m_jacobianSchemas.val());
+    out.m_jacobianSchemas = reinterpret_cast<hkpJacobianSchema *>(angularSchema + 1);
+    hkJacobianBuilder::flush();
+    angularSchema->init(jac);
+}
+
+extern "C" void hk1dAngularFrictionBuildJacobian(hkp1dAngularFrictionInfo const & info, hkpConstraintQueryIn const & in, hkpConstraintQueryOut & out)
+{
+    hkVector4 const * axis = info.m_axes;
+    hkpSolverResults * results = info.m_results.val();
+    hkpJacobian1dAngularFrictionSchema * schema = reinterpret_cast<hkpJacobian1dAngularFrictionSchema *>(out.m_jacobianSchemas.val());
+    for (int i = info.m_numAxes - 1; i >= 0; --i)
+    {
+        hkp2AngJacobian & jac = schema->m_jacobian;
+        hkJacobianBuilder::buildAngularBegin(in.m_bodyA, in.m_bodyB, *axis, 1.0f, jac);
+        float rhs = results->m_internalSolverData;
+        hkJacobianBuilder::buildAngularEnd(jac, rhs, in.m_invMicroStepDeltaTime);
+        hkJacobianBuilder::flush();
+        {
+            float maxImpulse = info.m_maxFrictionTorque * in.m_microStepDeltaTime;
+            schema->init1dAngularFriction(jac, maxImpulse);
+        }
+        ++schema;
+        ++axis;
+        results = hkAddByteOffset(results, sizeof(hkpSolverResults));
+    }
+    out.m_jacobianSchemas = reinterpret_cast<hkpJacobianSchema *>(schema);
+}
+
+extern "C" void hk1dLinearFrictionBuildJacobian(hkp1dLinearFrictionInfo const & info, hkpConstraintQueryIn const & in, hkpConstraintQueryOut & out)
+{
+    hkpVelocityAccumulator const * accA = in.m_bodyA;
+    hkpVelocityAccumulator const * velB = in.m_bodyB;
+    hkp1Lin2AngJacobian & jac = *reinterpret_cast<hkp1Lin2AngJacobian *>(out.m_jacobianSchemas.val());
+
+    hkJacobianBuilder::buildLinearBegin(accA, velB, info.m_pivot, info.m_direction, in.m_virtualMassFactor, jac);
+    float linearRhs = info.m_results->m_internalSolverData;
+    hkJacobianBuilder::buildLinearEnd(jac, linearRhs, in.m_rhsFactor);
+    hkpJacobian1dFrictionSchema * jacobianSchema = reinterpret_cast<hkpJacobian1dFrictionSchema *>(out.m_jacobianSchemas.val());
+    out.m_jacobianSchemas = reinterpret_cast<hkpJacobianSchema *>(jacobianSchema + 1);
+    float maxFrictionImpulse = info.m_maxFrictionForce * in.m_microStepDeltaTime;
+    hkJacobianBuilder::flush();
+    jacobianSchema->init1dFriction(jac, maxFrictionImpulse);
+}
+
+extern "C" void hk1dLinearBilateralConstraintBuildJacobian(hkp1dLinearBilateralConstraintInfo const & info, hkpConstraintQueryIn const & in, hkpConstraintQueryOut & out)
+{
+    hkp1Lin2AngJacobian & jac = *reinterpret_cast<hkp1Lin2AngJacobian *>(out.m_jacobianSchemas.val());
+    hkpJacobian1dBilateralSchema * outputSchema;
+    {
+        hkpVelocityAccumulator const * accumulatorA = in.m_bodyA;
+        hkpVelocityAccumulator const * accumulatorB = in.m_bodyB;
+
+        hkJacobianBuilder::buildLinearAndRhs(accumulatorA, accumulatorB, info.m_pivotA, info.m_pivotA, info.m_direction, in.m_rhsFactor, in.m_virtualMassFactor, jac);
+        hkVector4 delta;
+        delta.setSub4(info.m_pivotB, info.m_pivotA);
+        float rhs = delta.dot3(info.m_direction);
+        hkJacobianBuilder::buildLinearEnd(jac, rhs, in.m_rhsFactor);
+        hkJacobianBuilder::flush();
+    }
+    outputSchema = reinterpret_cast<hkpJacobian1dBilateralSchema *>(out.m_jacobianSchemas.val());
+    outputSchema->init1dBilateral(jac, 3.40282e38f);
+    out.m_jacobianSchemas = reinterpret_cast<hkpJacobianSchema *>(outputSchema + 1);
+}
+
+void hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs_noSchema_inline(hkp1dLinearBilateralConstraintInfo const & info, hkpConstraintQueryIn const & in, hkp1Lin2AngJacobian & jac, float rhs)
+{
+    hkpVelocityAccumulator const * bodyA = in.m_bodyA;
+    hkpVelocityAccumulator const * bodyB = in.m_bodyB;
+
+    hkJacobianBuilder::buildLinearBegin(bodyA, bodyB, info.m_pivotA, info.m_direction, in.m_virtualMassFactor, jac);
+    hkJacobianBuilder::buildLinearEnd(jac, rhs, in.m_rhsFactor);
+    hkJacobianBuilder::flush();
+}
+
+extern "C" void hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs_noSchema(hkp1dLinearBilateralConstraintInfo const & info, hkpConstraintQueryIn const & in, hkp1Lin2AngJacobian & jac, float rhs)
+{
+    hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs_noSchema_inline(info, in, jac, rhs);
+}
+
+extern "C" void hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs(hkp1dLinearBilateralConstraintInfo const & info, hkpConstraintQueryIn const & in, hkpConstraintQueryOut & out, float rhs)
+{
+    hkp1Lin2AngJacobian & linearJac = *reinterpret_cast<hkp1Lin2AngJacobian *>(out.m_jacobianSchemas.val());
+    hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs_noSchema_inline(info, in, linearJac, rhs);
+    hkpJacobian1dBilateralSchema * nextSchema = reinterpret_cast<hkpJacobian1dBilateralSchema *>(out.m_jacobianSchemas.val());
+    nextSchema->init1dBilateral(linearJac, 3.40282e38f);
+    out.m_jacobianSchemas = reinterpret_cast<hkpJacobianSchema *>(nextSchema + 1);
+}
+
+extern "C" void hk1dLinearBilateralConstraintUserTauBuildJacobian(hkp1dLinearBilateralUserTauConstraintInfo const & info, hkpConstraintQueryIn const & in, hkpConstraintQueryOut & out)
+{
+    hkpVelocityAccumulator const * bodyA = in.m_bodyA;
+    hkpVelocityAccumulator const * accB = in.m_bodyB;
+    hkp1Lin2AngJacobian & linearJac = *reinterpret_cast<hkp1Lin2AngJacobian *>(out.m_jacobianSchemas.val());
+
+    hkJacobianBuilder::buildLinearAndRhs(bodyA, accB, info.m_pivotA, info.m_pivotB, info.m_direction, in.m_rhsFactor, 1.0f, linearJac);
+    hkJacobianBuilder::flush();
+    hkpJacobian1dBilateralUserTauSchema * nextSchema = reinterpret_cast<hkpJacobian1dBilateralUserTauSchema *>(out.m_jacobianSchemas.val());
+    nextSchema->init1dBilateralUserTau(linearJac, info.m_tau, info.m_damping);
+    out.m_jacobianSchemas = reinterpret_cast<hkpJacobianSchema *>(nextSchema + 1);
+}
+
+extern "C" void hk1dLinearLimitBuildJacobian(hkp1dLinearLimitConstraintInfo const & info, hkpConstraintQueryIn const & in, hkpConstraintQueryOut & out)
+{
+    hkp1Lin2AngJacobian * jac;
+    {
+        hkpVelocityAccumulator const * accumulatorA = in.m_bodyA;
+        hkpVelocityAccumulator const * accumulatorB = in.m_bodyB;
+        jac = reinterpret_cast<hkp1Lin2AngJacobian *>(out.m_jacobianSchemas.val());
+
+        hkJacobianBuilder::buildLinearAndRhs(accumulatorA, accumulatorB, info.m_pivotA, info.m_pivotB, info.m_direction, in.m_rhsFactor, in.m_virtualMassFactor, *jac);
+        float factor = -in.m_rhsFactor;
+        float minRhs = info.m_min * factor;
+        {
+            float maxRhs = info.m_max * factor;
+            hkpJacobian1dLinearLimitsSchema * schema = reinterpret_cast<hkpJacobian1dLinearLimitsSchema *>(out.m_jacobianSchemas.val());
+            out.m_jacobianSchemas = reinterpret_cast<hkpJacobianSchema *>(schema + 1);
+            hkJacobianBuilder::flush();
+            schema->init1dLinearLimits(*jac, minRhs, maxRhs);
+        }
+    }
+}
+
+extern "C" void hkStabilizedBallSocketConstraintBuildJacobian_noSchema(hkVector4 const & pivotA, hkVector4 const & pivotB,
+    float maxDistance, hkpConstraintQueryIn const & in, hkp1Lin2AngJacobian * jacobians)
+{
+    hkpVelocityAccumulator const * bodyA = in.m_bodyA;
+    hkpVelocityAccumulator const * bodyB = in.m_bodyB;
+
+    hkBallSocketConstraintBuildJacobian_noSchema(pivotA, pivotB, in, jacobians);
+    {
+        hkVector4 rhs;
+        rhs(0) = jacobians[0].getRHS();
+        rhs(1) = jacobians[1].getRHS();
+        rhs(2) = jacobians[2].getRHS();
+        float length = rhs.length3();
+        float maxLength = maxDistance * in.m_rhsFactor;
+        if (length > maxLength)
+        {
+            hkVector4 pivotAAdjusted;
+            hkVector4 newPivotB;
+            {
+                float scale;
+                float rhsMultiplier;
+                {
+                    float lengthRatio = maxLength / length;
+                    scale = hkMath::sqrt(lengthRatio);
+                    scale = hkMath::sqrt(scale);
+                    pivotAAdjusted.setInterpolate4(bodyA->getCenterOfMassInWorld(), pivotA, scale);
+                    newPivotB.setInterpolate4(bodyB->getCenterOfMassInWorld(), pivotB, scale);
+                    hkVector4 const * axes = &hkTransform::getIdentity().getRotation().getColumn(0);
+                    for (int i = 0; i < 3; ++i)
+                    {
+                        hkJacobianBuilder::buildLinearAndRhs(bodyA, bodyB, pivotAAdjusted, newPivotB, *axes, in.m_rhsFactor, in.m_virtualMassFactor, jacobians[i]);
+                        ++axes;
+                    }
+                }
+                rhsMultiplier = scale;
+                jacobians[0].setRHS(rhs(0) * rhsMultiplier);
+                jacobians[1].setRHS(rhs(1) * rhsMultiplier);
+                jacobians[2].setRHS(rhs(2) * rhsMultiplier);
+            }
+        }
+    }
+}
 
 /* ---------- private code */
 

@@ -38,6 +38,8 @@ public:
     static void * operator new(unsigned int size, void * storage);
     static void operator delete(void * object);
     hkTransform const & getTransform() const;
+    hkVector4 const & getLinearVelocity() const;
+    hkVector4 const & getAngularVelocity() const;
     hkVector4 const & getCenterOfMassInWorld() const;
     class hkSimdReal getMassInv() const;
 

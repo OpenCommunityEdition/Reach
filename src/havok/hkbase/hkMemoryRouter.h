@@ -56,6 +56,7 @@ public:
     void setSolver(hkMemoryAllocator * allocator);
     void * getUserData() const;
     void setUserData(void * data);
+    hkMemoryAllocator & temp();
     hkMemoryAllocator & heap();
     hkMemoryAllocator & debug();
     hkMemoryAllocator & solver() { return *m_solver; }

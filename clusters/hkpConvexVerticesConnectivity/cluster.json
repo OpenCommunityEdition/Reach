@@ -1,0 +1,98 @@
+{
+  "cluster": "hkpConvexVerticesConnectivity",
+  "description": "havok/hkpcollide/hkpConvexVerticesConnectivity.cpp (12 functions, 1556 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpConvexVerticesConnectivity.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkMap.h",
+    "src/havok/hkbase/hkPointerMap.h",
+    "src/havok/hkpcollide/hkpConvexVerticesConnectivity.h"
+  ],
+  "functions": [
+    {
+      "name": "?clear@hkpConvexVerticesConnectivity@@UAAXXZ",
+      "symbol": "?clear@hkpConvexVerticesConnectivity@@UAAXXZ",
+      "rva": "0x83fd4258",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkpcollide/hkpConvexVerticesConnectivity.cpp"
+    },
+    {
+      "name": "?addFace@hkpConvexVerticesConnectivity@@QAAXPAHH@Z",
+      "symbol": "?addFace@hkpConvexVerticesConnectivity@@QAAXPAHH@Z",
+      "rva": "0x83fd4290",
+      "size_bytes": 252,
+      "tu_file": "src/havok/hkpcollide/hkpConvexVerticesConnectivity.cpp"
+    },
+    {
+      "name": "?isClosed@hkpConvexVerticesConnectivity@@QBA?AVhkBool@@XZ",
+      "symbol": "?isClosed@hkpConvexVerticesConnectivity@@QBA?AVhkBool@@XZ",
+      "rva": "0x83fd4390",
+      "size_bytes": 804,
+      "tu_file": "src/havok/hkpcollide/hkpConvexVerticesConnectivity.cpp"
+    },
+    {
+      "name": "??1?$hkPointerMap@IIUhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkPointerMap@IIUhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x83fd46b8",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpcollide/hkpConvexVerticesConnectivity.cpp"
+    },
+    {
+      "name": "??0?$hkPointerMap@IIUhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??0?$hkPointerMap@IIUhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x83fd46e0",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpcollide/hkpConvexVerticesConnectivity.cpp"
+    },
+    {
+      "name": "?insert@?$hkPointerMap@IIUhkContainerHeapAllocator@@@@QAAHII@Z",
+      "symbol": "?insert@?$hkPointerMap@IIUhkContainerHeapAllocator@@@@QAAHII@Z",
+      "rva": "0x83fd4710",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkpcollide/hkpConvexVerticesConnectivity.cpp"
+    },
+    {
+      "name": "?findKey@?$hkPointerMap@IIUhkContainerHeapAllocator@@@@QBAPAVDummy@@I@Z",
+      "symbol": "?findKey@?$hkPointerMap@IIUhkContainerHeapAllocator@@@@QBAPAVDummy@@I@Z",
+      "rva": "0x83fd4748",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpcollide/hkpConvexVerticesConnectivity.cpp"
+    },
+    {
+      "name": "?getIterator@?$hkPointerMap@IIUhkContainerHeapAllocator@@@@QBAPAVDummy@@XZ",
+      "symbol": "?getIterator@?$hkPointerMap@IIUhkContainerHeapAllocator@@@@QBAPAVDummy@@XZ",
+      "rva": "0x83fd4778",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpcollide/hkpConvexVerticesConnectivity.cpp"
+    },
+    {
+      "name": "?getValue@?$hkPointerMap@IIUhkContainerHeapAllocator@@@@QBAIPAVDummy@@@Z",
+      "symbol": "?getValue@?$hkPointerMap@IIUhkContainerHeapAllocator@@@@QBAIPAVDummy@@@Z",
+      "rva": "0x83fd47a0",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpcollide/hkpConvexVerticesConnectivity.cpp"
+    },
+    {
+      "name": "?setValue@?$hkPointerMap@IIUhkContainerHeapAllocator@@@@QAAXPAVDummy@@I@Z",
+      "symbol": "?setValue@?$hkPointerMap@IIUhkContainerHeapAllocator@@@@QAAXPAVDummy@@I@Z",
+      "rva": "0x83fd47d0",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkpcollide/hkpConvexVerticesConnectivity.cpp"
+    },
+    {
+      "name": "?getNext@?$hkPointerMap@IIUhkContainerHeapAllocator@@@@QBAPAVDummy@@PAV2@@Z",
+      "symbol": "?getNext@?$hkPointerMap@IIUhkContainerHeapAllocator@@@@QBAPAVDummy@@PAV2@@Z",
+      "rva": "0x83fd4808",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpcollide/hkpConvexVerticesConnectivity.cpp"
+    },
+    {
+      "name": "?isValid@?$hkPointerMap@IIUhkContainerHeapAllocator@@@@QBA?AVhkBool@@PAVDummy@@@Z",
+      "symbol": "?isValid@?$hkPointerMap@IIUhkContainerHeapAllocator@@@@QBA?AVhkBool@@PAVDummy@@@Z",
+      "rva": "0x83fd4838",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpcollide/hkpConvexVerticesConnectivity.cpp"
+    }
+  ]
+}

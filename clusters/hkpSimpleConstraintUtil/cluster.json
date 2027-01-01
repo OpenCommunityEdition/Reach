@@ -1,0 +1,113 @@
+{
+  "cluster": "hkpSimpleConstraintUtil",
+  "description": "havok/hkpconstraintsolver/hkpSimpleConstraintUtil.cpp (14 functions, 4824 bytes of .text)",
+  "tus": [
+    "src/havok/hkpconstraintsolver/hkpSimpleConstraintUtil.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkMathTypes.h",
+    "src/havok/hkbase/hkMatrix3.h",
+    "src/havok/hkbase/hkVector4.h",
+    "src/havok/hkpconstraintsolver/hkpSimpleConstraintUtil.h"
+  ],
+  "functions": [
+    {
+      "name": "hkSimpleConstraintUtil_InitInfo",
+      "symbol": "hkSimpleConstraintUtil_InitInfo",
+      "rva": "0x846dd000",
+      "size_bytes": 816,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpSimpleConstraintUtil.cpp"
+    },
+    {
+      "name": "hkSimpleConstraintUtil_applyImpulse",
+      "symbol": "hkSimpleConstraintUtil_applyImpulse",
+      "rva": "0x846dd330",
+      "size_bytes": 280,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpSimpleConstraintUtil.cpp"
+    },
+    {
+      "name": "hkSimpleConstraintUtil_getPointVelocity",
+      "symbol": "hkSimpleConstraintUtil_getPointVelocity",
+      "rva": "0x846dd448",
+      "size_bytes": 152,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpSimpleConstraintUtil.cpp"
+    },
+    {
+      "name": "hkSimpleConstraintUtil_Collide",
+      "symbol": "hkSimpleConstraintUtil_Collide",
+      "rva": "0x846dd4e0",
+      "size_bytes": 1908,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpSimpleConstraintUtil.cpp"
+    },
+    {
+      "name": "?getEnergy@BodyInfo@hkpSimpleConstraintInfo@@QBAMABUhkpBodyVelocity@@@Z",
+      "symbol": "?getEnergy@BodyInfo@hkpSimpleConstraintInfo@@QBAMABUhkpBodyVelocity@@@Z",
+      "rva": "0x846ddc58",
+      "size_bytes": 240,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpSimpleConstraintUtil.cpp"
+    },
+    {
+      "name": "?setMul@hkVector4Util@@YAXABVhkMatrix3@@0AAV2@@Z",
+      "symbol": "?setMul@hkVector4Util@@YAXABVhkMatrix3@@0AAV2@@Z",
+      "rva": "0x846ddd48",
+      "size_bytes": 280,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpSimpleConstraintUtil.cpp"
+    },
+    {
+      "name": "?transpose@hkVector4Util@@YAXAAVhkMatrix3@@@Z",
+      "symbol": "?transpose@hkVector4Util@@YAXAAVhkMatrix3@@@Z",
+      "rva": "0x846dde60",
+      "size_bytes": 316,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpSimpleConstraintUtil.cpp"
+    },
+    {
+      "name": "?add@hkVector4Util@@YAXAAVhkMatrix3@@ABV2@@Z",
+      "symbol": "?add@hkVector4Util@@YAXAAVhkMatrix3@@ABV2@@Z",
+      "rva": "0x846ddfa0",
+      "size_bytes": 152,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpSimpleConstraintUtil.cpp"
+    },
+    {
+      "name": "?invertSymmetric@hkVector4Util@@YAXABVhkMatrix3@@MAAV2@@Z",
+      "symbol": "?invertSymmetric@hkVector4Util@@YAXABVhkMatrix3@@MAAV2@@Z",
+      "rva": "0x846de038",
+      "size_bytes": 404,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpSimpleConstraintUtil.cpp"
+    },
+    {
+      "name": "?getMass00@hkpSimpleConstraintInfo@@QAAAAMXZ",
+      "symbol": "?getMass00@hkpSimpleConstraintInfo@@QAAAAMXZ",
+      "rva": "0x846de1d0",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpSimpleConstraintUtil.cpp"
+    },
+    {
+      "name": "?getInvDetM12@hkpSimpleConstraintInfo@@QAAAAMXZ",
+      "symbol": "?getInvDetM12@hkpSimpleConstraintInfo@@QAAAAMXZ",
+      "rva": "0x846de208",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpSimpleConstraintUtil.cpp"
+    },
+    {
+      "name": "?getMass00@hkpSimpleConstraintInfo@@QBAMXZ",
+      "symbol": "?getMass00@hkpSimpleConstraintInfo@@QBAMXZ",
+      "rva": "0x846de240",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpSimpleConstraintUtil.cpp"
+    },
+    {
+      "name": "?getInvDetM12@hkpSimpleConstraintInfo@@QBAMXZ",
+      "symbol": "?getInvDetM12@hkpSimpleConstraintInfo@@QBAMXZ",
+      "rva": "0x846de280",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpSimpleConstraintUtil.cpp"
+    },
+    {
+      "name": "??__EHK_flyingcolors_constraintutil@@YAXXZ",
+      "symbol": "??__EHK_flyingcolors_constraintutil@@YAXXZ",
+      "rva": "0x85025c50",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpSimpleConstraintUtil.cpp"
+    }
+  ]
+}

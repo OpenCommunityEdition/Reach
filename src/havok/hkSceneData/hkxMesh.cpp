@@ -1,6 +1,10 @@
 /* ---------- headers */
 
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
 #include "havok\hkSceneData\hkxMesh.h"
+
+#include "havok/hkbase/hkGeometryClass.h"
+#include "havok/hkSceneData/hkxMeshSection.h"
 
 /* ---------- constants */
 
@@ -11,6 +15,55 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+hkxMesh::hkxMesh(hkFinishLoadedObjectFlag flag)
+    : hkReferencedObject(flag), m_sections(flag), m_userChannelInfos(flag)
+{
+}
+
+hkxMesh::~hkxMesh()
+{
+}
+
+void hkxMesh::collectVertexPositions(hkArray<hkVector4> & vertices) const
+{
+    for (int i = 0; i < m_sections.getSize(); ++i)
+    {
+        hkxMeshSection const * section = m_sections[i];
+        section->collectVertexPositions(vertices);
+    }
+}
+
+void hkxMesh::appendGeometry(hkGeometry & geometry, hkArray<hkxMaterial *> * materials) const
+{
+    int materialIndex = -1;
+    for (int i = 0; i < m_sections.getSize(); ++i)
+    {
+        int vertexOffset = geometry.m_vertices.getSize();
+        if (materials)
+        {
+            hkxMaterial * material = m_sections[i]->m_material;
+            materialIndex = materials->indexOf(material);
+            if (materialIndex == -1)
+            {
+                materialIndex = materials->getSize();
+                materials->pushBack(material);
+            }
+        }
+
+        hkGeometry section;
+        m_sections[i]->appendGeometry(section, materialIndex);
+        for (int j = 0; j < section.m_triangles.getSize(); ++j)
+        {
+            section.m_triangles[j].m_a += vertexOffset;
+            section.m_triangles[j].m_b += vertexOffset;
+            section.m_triangles[j].m_c += vertexOffset;
+        }
+        geometry.m_vertices.insertAt(vertexOffset, section.m_vertices.begin(), section.m_vertices.getSize());
+        geometry.m_triangles.insertAt(geometry.m_triangles.getSize(), section.m_triangles.begin(), section.m_triangles.getSize());
+    }
+}
+
 
 /* ---------- private code */
 

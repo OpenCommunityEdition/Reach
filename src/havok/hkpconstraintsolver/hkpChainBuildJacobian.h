@@ -24,6 +24,8 @@ class hkPadSpu
 {
 public:
     T val() const;
+    operator T() const { return val(); }
+    T operator->() const { return m_value; }
     void operator=(T value);
 
 private:
@@ -35,6 +37,14 @@ class hkpJacobianSchema
 public:
     enum SchemaType
     {
+        SCHEMA_TYPE_1D_LINEAR_BILATERAL_USER_TAU = 7,
+        SCHEMA_TYPE_1D_LINEAR_LIMITS = 8,
+        SCHEMA_TYPE_1D_LINEAR_FRICTION = 9,
+        SCHEMA_TYPE_1D_ANGULAR = 12,
+        SCHEMA_TYPE_1D_ANGULAR_FRICTION = 14,
+        SCHEMA_TYPE_SET_MASS = 25,
+        SCHEMA_TYPE_ADD_VELOCITY = 26,
+        SCHEMA_TYPE_SET_CENTER_OF_MASS = 27,
         SCHEMA_TYPE_STIFF_SPRING_CHAIN = 29,
         SCHEMA_TYPE_BALL_SOCKET_CHAIN = 30
     };
@@ -63,6 +73,9 @@ public:
     float getDiag(hkpVelocityAccumulator const & a, hkpVelocityAccumulator const & b) const;
     float getNonDiagSameObjects(hkpVelocityAccumulator const & a, hkpVelocityAccumulator const & b, hkp1Lin2AngJacobian const & other) const;
     float getNonDiagDifferentObjects_With2ndBodyFromFirstObject(hkpVelocityAccumulator const & b, hkp1Lin2AngJacobian const & other) const;
+
+    float & getRHS();
+    void setRHS(float value);
 
     hkVector4 m_linear0;
     hkVector4 m_angular0;

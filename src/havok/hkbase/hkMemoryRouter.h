@@ -119,6 +119,20 @@ inline void hkDeallocateStack(T * p)
 /* ---------- public code */
 
 template<typename T>
+T * hkAlignedAllocate(int alignment, int count, int memoryClass)
+{
+    hkMemoryRouter & router = hkMemoryRouter::getInstance();
+    return static_cast<T *>(hkMemoryRouter::alignedAlloc(router.heap(), count * sizeof(T), alignment));
+}
+
+template<typename T>
+void hkAlignedDeallocate(T * memory)
+{
+    hkMemoryRouter & router = hkMemoryRouter::getInstance();
+    hkMemoryRouter::alignedFree(router.heap(), memory);
+}
+
+template<typename T>
 inline void hkMemHeapBlockFree(T * ptr, int numBytes)
 {
     hkMemoryRouter::getInstance().heap().blockFree(ptr, numBytes);

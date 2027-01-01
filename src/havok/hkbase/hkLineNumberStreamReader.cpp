@@ -1,73 +1,54 @@
-/* ---------- headers */
+#define HK_LIBRARY_BUILD
 
-#include "havok\hkbase\hkLineNumberStreamReader.h"
+#include "havok/hkbase/hkLineNumberStreamReader.h"
+#include "havok/hkbase/hkError.h"
 
-/* ---------- constants */
+#define __FILE_HAVOK__ ".\\System\\Io\\Reader\\LineNumber\\hkLineNumberStreamReader.cpp"
 
-/* ---------- definitions */
+hkLineNumberStreamReader::hkLineNumberStreamReader(hkStreamReader * s)
+    : m_stream(s), m_lineNumber(0), m_markedLine(0)
+{
+#line 16
+    HK_ASSERT(0x1437d124, s != HK_NULL);
+    m_stream->addReference();
+}
 
-/* ---------- prototypes */
+hkLineNumberStreamReader::~hkLineNumberStreamReader()
+{
+    m_stream->removeReference();
+}
 
-/* ---------- globals */
+int hkLineNumberStreamReader::read(void * buffer, int bytes)
+{
+    int numRead = m_stream->read(buffer, bytes);
+    char const * data = static_cast<char const *>(buffer);
+    for (int i = 0; i < numRead; ++i)
+        m_lineNumber += data[i] == '\n';
+    return numRead;
+}
 
-/* ---------- public code */
+hkBool hkLineNumberStreamReader::isOk() const
+{
+    return m_stream->isOk();
+}
 
-/* ---------- private code */
+hkBool hkLineNumberStreamReader::markSupported() const
+{
+    return m_stream->markSupported();
+}
 
-/* ---------- reverse engineering */
+hkResult hkLineNumberStreamReader::setMark(int markLimit)
+{
+    hkResult result = m_stream->setMark(markLimit);
+    if (result == HK_SUCCESS)
+        m_markedLine = m_lineNumber;
+    return result;
+}
 
-// const hkLineNumberStreamReader::`RTTI Complete Object Locator'; // "??_R4hkLineNumberStreamReader@@6B@"
-// hkLineNumberStreamReader::`RTTI Class Hierarchy Descriptor'; // "??_R3hkLineNumberStreamReader@@8"
-// hkLineNumberStreamReader::`RTTI Base Class Array'; // "??_R2hkLineNumberStreamReader@@8"
-// hkLineNumberStreamReader::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkLineNumberStreamReader@@8"
-// class hkLineNumberStreamReader::`RTTI Type Descriptor'; // "??_R0?AVhkLineNumberStreamReader@@@8"
-
-// public: hkLineNumberStreamReader::hkLineNumberStreamReader(class hkStreamReader *);
-// public: virtual hkLineNumberStreamReader::~hkLineNumberStreamReader(void);
-// public: virtual int hkLineNumberStreamReader::read(void *, int);
-// public: virtual class hkBool hkLineNumberStreamReader::isOk(void) const;
-// public: virtual class hkBool hkLineNumberStreamReader::markSupported(void) const;
-// public: virtual enum hkResult hkLineNumberStreamReader::setMark(int);
-// public: virtual enum hkResult hkLineNumberStreamReader::rewindToMark(void);
-// merged_84C986B8;
-
-//public: hkLineNumberStreamReader::hkLineNumberStreamReader(class hkStreamReader *)
-//{
-//    mangled_ppc("??0hkLineNumberStreamReader@@QAA@PAVhkStreamReader@@@Z");
-//};
-
-//public: virtual hkLineNumberStreamReader::~hkLineNumberStreamReader(void)
-//{
-//    mangled_ppc("??1hkLineNumberStreamReader@@UAA@XZ");
-//};
-
-//public: virtual int hkLineNumberStreamReader::read(void *, int)
-//{
-//    mangled_ppc("?read@hkLineNumberStreamReader@@UAAHPAXH@Z");
-//};
-
-//public: virtual class hkBool hkLineNumberStreamReader::isOk(void) const
-//{
-//    mangled_ppc("?isOk@hkLineNumberStreamReader@@UBA?AVhkBool@@XZ");
-//};
-
-//public: virtual class hkBool hkLineNumberStreamReader::markSupported(void) const
-//{
-//    mangled_ppc("?markSupported@hkLineNumberStreamReader@@UBA?AVhkBool@@XZ");
-//};
-
-//public: virtual enum hkResult hkLineNumberStreamReader::setMark(int)
-//{
-//    mangled_ppc("?setMark@hkLineNumberStreamReader@@UAA?AW4hkResult@@H@Z");
-//};
-
-//public: virtual enum hkResult hkLineNumberStreamReader::rewindToMark(void)
-//{
-//    mangled_ppc("?rewindToMark@hkLineNumberStreamReader@@UAA?AW4hkResult@@XZ");
-//};
-
-//merged_84C986B8
-//{
-//    mangled_ppc("merged_84C986B8");
-//};
-
+hkResult hkLineNumberStreamReader::rewindToMark()
+{
+    hkResult result = m_stream->rewindToMark();
+    if (result == HK_SUCCESS)
+        m_lineNumber = m_markedLine;
+    return result;
+}

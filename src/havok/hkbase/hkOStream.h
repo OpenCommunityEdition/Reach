@@ -28,6 +28,7 @@ public:
     static hkInternalClassMember const Members[];
 
     virtual ~hkOstream();
+    static void operator delete(void * p);
     int write(char const * buffer, int length);
 
     virtual hkClass const * getClassType() const;

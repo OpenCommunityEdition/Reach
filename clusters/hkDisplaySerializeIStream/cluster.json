@@ -1,0 +1,91 @@
+{
+  "cluster": "hkDisplaySerializeIStream",
+  "description": "havok/hkvisualize/hkDisplaySerializeIStream.cpp (10 functions, 2548 bytes of .text)",
+  "tus": [
+    "src/havok/hkvisualize/hkDisplaySerializeIStream.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkIArchive.h",
+    "src/havok/hkbase/hkQuaternion.h",
+    "src/havok/hkbase/hkSphereClass.h",
+    "src/havok/hkvisualize/hkDisplayBox.h",
+    "src/havok/hkvisualize/hkDisplayCone.h",
+    "src/havok/hkvisualize/hkDisplayCylinder.h",
+    "src/havok/hkvisualize/hkDisplayGeometry.h",
+    "src/havok/hkvisualize/hkDisplayPlane.h",
+    "src/havok/hkvisualize/hkDisplaySemiCircle.h",
+    "src/havok/hkvisualize/hkDisplaySerializeIStream.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkDisplaySerializeIStream@@QAA@PAVhkStreamReader@@@Z",
+      "symbol": "??0hkDisplaySerializeIStream@@QAA@PAVhkStreamReader@@@Z",
+      "rva": "0x8481d948",
+      "size_bytes": 92,
+      "tu_file": "src/havok/hkvisualize/hkDisplaySerializeIStream.cpp"
+    },
+    {
+      "name": "?readQuadVector4@hkDisplaySerializeIStream@@QAAXAAVhkVector4@@@Z",
+      "symbol": "?readQuadVector4@hkDisplaySerializeIStream@@QAAXAAVhkVector4@@@Z",
+      "rva": "0x8481d9a8",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkvisualize/hkDisplaySerializeIStream.cpp"
+    },
+    {
+      "name": "?readTransform@hkDisplaySerializeIStream@@QAAXAAVhkTransform@@@Z",
+      "symbol": "?readTransform@hkDisplaySerializeIStream@@QAAXAAVhkTransform@@@Z",
+      "rva": "0x8481da00",
+      "size_bytes": 148,
+      "tu_file": "src/havok/hkvisualize/hkDisplaySerializeIStream.cpp"
+    },
+    {
+      "name": "?readTriangle@hkDisplaySerializeIStream@@QAAXAAUTriangle@hkGeometry@@@Z",
+      "symbol": "?readTriangle@hkDisplaySerializeIStream@@QAAXAAUTriangle@hkGeometry@@@Z",
+      "rva": "0x8481da98",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkvisualize/hkDisplaySerializeIStream.cpp"
+    },
+    {
+      "name": "?readGeometry@hkDisplaySerializeIStream@@QAAXAAUhkGeometry@@@Z",
+      "symbol": "?readGeometry@hkDisplaySerializeIStream@@QAAXAAUhkGeometry@@@Z",
+      "rva": "0x8481daf0",
+      "size_bytes": 200,
+      "tu_file": "src/havok/hkvisualize/hkDisplaySerializeIStream.cpp"
+    },
+    {
+      "name": "?readDisplayGeometry@hkDisplaySerializeIStream@@QAAXAAPAVhkDisplayGeometry@@@Z",
+      "symbol": "?readDisplayGeometry@hkDisplaySerializeIStream@@QAAXAAPAVhkDisplayGeometry@@@Z",
+      "rva": "0x8481dbb8",
+      "size_bytes": 1680,
+      "tu_file": "src/havok/hkvisualize/hkDisplaySerializeIStream.cpp"
+    },
+    {
+      "name": "merged_8481E248",
+      "symbol": "merged_8481E248",
+      "rva": "0x8481e248",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkvisualize/hkDisplaySerializeIStream.cpp"
+    },
+    {
+      "name": "??3hkDisplaySerializeIStream@@SAXPAX@Z",
+      "symbol": "??3hkDisplaySerializeIStream@@SAXPAX@Z",
+      "rva": "0x8481e290",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkvisualize/hkDisplaySerializeIStream.cpp"
+    },
+    {
+      "name": "??1hkDisplaySerializeIStream@@UAA@XZ",
+      "symbol": "??1hkDisplaySerializeIStream@@UAA@XZ",
+      "rva": "0x8481e2e8",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkvisualize/hkDisplaySerializeIStream.cpp"
+    },
+    {
+      "name": "?read8@hkIArchive@@QAACXZ",
+      "symbol": "?read8@hkIArchive@@QAACXZ",
+      "rva": "0x8481e310",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkvisualize/hkDisplaySerializeIStream.cpp"
+    }
+  ]
+}

@@ -17,6 +17,7 @@ class hkPackfileHeader
 public:
     static hkClass const & staticClass();
 
+    hkPackfileHeader();
     int m_magic[2];
     int m_userTag;
     int m_fileVersion;

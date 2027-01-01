@@ -1,15 +1,14 @@
 #pragma once
 #ifndef __HKATTRIBUTES_H__
 #define __HKATTRIBUTES_H__
-
 /* ---------- headers */
-
+#ifdef HK_LIBRARY_BUILD
+#include "havok/hkbase/hkError.h"
+#else
 #include "omaha/physics/havok_listeners.h"
-
+#endif
 #include "havok/hkbase/hkClass.h"
-
 /* ---------- definitions */
-
 class hkCustomAttributes
 {
 public:
@@ -20,6 +19,7 @@ public:
         hkClass const * klass;
     };
 
+    hkVariant const * getAttribute(char const * name) const;
     Attribute const * m_attributes;
     int m_numAttributes;
 };

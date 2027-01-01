@@ -6,7 +6,21 @@
 
 /* ---------- constants */
 
+#include "havok/hkbase/hkStreamWriter.h"
+
 /* ---------- definitions */
+
+class hkCrc32StreamWriter : public hkStreamWriter
+{
+public:
+    explicit hkCrc32StreamWriter(unsigned int initial = 0);
+    virtual hkBool isOk() const;
+    virtual int write(void const * buffer, int bytes);
+    unsigned int getCrc32() const;
+
+private:
+    unsigned int m_crc;
+};
 
 /* ---------- prototypes */
 

@@ -1,0 +1,165 @@
+{
+  "cluster": "hkPlatformObjectWriter",
+  "description": "havok/hkserialize/hkPlatformObjectWriter.cpp (21 functions, 2540 bytes of .text)",
+  "tus": [
+    "src/havok/hkserialize/hkPlatformObjectWriter.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkOffsetOnlyStreamWriter.h",
+    "src/havok/hkbase/hkStreamWriter.h",
+    "src/havok/hkserialize/hkDeepCopier.h",
+    "src/havok/hkserialize/hkObjectCopier.h",
+    "src/havok/hkserialize/hkPlatformObjectWriter.h",
+    "src/havok/hkserialize/hkStructureLayout.h",
+    "src/havok/hkserialize/hkXmlObjectWriter.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkPlatformObjectWriter@@QAA@ABVhkStructureLayout@@@Z",
+      "symbol": "??0hkPlatformObjectWriter@@QAA@ABVhkStructureLayout@@@Z",
+      "rva": "0x846fb160",
+      "size_bytes": 324,
+      "tu_file": "src/havok/hkserialize/hkPlatformObjectWriter.cpp"
+    },
+    {
+      "name": "??1hkPlatformObjectWriter@@UAA@XZ",
+      "symbol": "??1hkPlatformObjectWriter@@UAA@XZ",
+      "rva": "0x846fb2a8",
+      "size_bytes": 144,
+      "tu_file": "src/havok/hkserialize/hkPlatformObjectWriter.cpp"
+    },
+    {
+      "name": "?writeObject@hkPlatformObjectWriter@@UAA?AW4hkResult@@PAVhkStreamWriter@@PBXABVhkClass@@AAVhkRelocationInfo@@@Z",
+      "symbol": "?writeObject@hkPlatformObjectWriter@@UAA?AW4hkResult@@PAVhkStreamWriter@@PBXABVhkClass@@AAVhkRelocationInfo@@@Z",
+      "rva": "0x846fb338",
+      "size_bytes": 604,
+      "tu_file": "src/havok/hkserialize/hkPlatformObjectWriter.cpp"
+    },
+    {
+      "name": "?writeRaw@hkPlatformObjectWriter@@UAA?AW4hkResult@@PAVhkStreamWriter@@PBXH@Z",
+      "symbol": "?writeRaw@hkPlatformObjectWriter@@UAA?AW4hkResult@@PAVhkStreamWriter@@PBXH@Z",
+      "rva": "0x846fb598",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkserialize/hkPlatformObjectWriter.cpp"
+    },
+    {
+      "name": "?getLayout@hkPlatformObjectWriter@@QBAABVhkStructureLayout@@XZ",
+      "symbol": "?getLayout@hkPlatformObjectWriter@@QBAABVhkStructureLayout@@XZ",
+      "rva": "0x846fb5f8",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkserialize/hkPlatformObjectWriter.cpp"
+    },
+    {
+      "name": "??8LayoutRules@hkStructureLayout@@QBA?AVhkBool@@ABU01@@Z",
+      "symbol": "??8LayoutRules@hkStructureLayout@@QBA?AVhkBool@@ABU01@@Z",
+      "rva": "0x846fb628",
+      "size_bytes": 172,
+      "tu_file": "src/havok/hkserialize/hkPlatformObjectWriter.cpp"
+    },
+    {
+      "name": "??2Cache@hkPlatformObjectWriter@@SAPAXI@Z",
+      "symbol": "??2Cache@hkPlatformObjectWriter@@SAPAXI@Z",
+      "rva": "0x846fb6d8",
+      "size_bytes": 168,
+      "tu_file": "src/havok/hkserialize/hkPlatformObjectWriter.cpp"
+    },
+    {
+      "name": "merged_846FB780",
+      "symbol": "merged_846FB780",
+      "rva": "0x846fb780",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkserialize/hkPlatformObjectWriter.cpp"
+    },
+    {
+      "name": "??0Cache@hkPlatformObjectWriter@@QAA@XZ",
+      "symbol": "??0Cache@hkPlatformObjectWriter@@QAA@XZ",
+      "rva": "0x846fb7c8",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkserialize/hkPlatformObjectWriter.cpp"
+    },
+    {
+      "name": "??_GCache@hkPlatformObjectWriter@@QAAPAXI@Z",
+      "symbol": "??_GCache@hkPlatformObjectWriter@@QAAPAXI@Z",
+      "rva": "0x846fb810",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkserialize/hkPlatformObjectWriter.cpp"
+    },
+    {
+      "name": "??3Cache@hkPlatformObjectWriter@@SAXPAX@Z",
+      "symbol": "??3Cache@hkPlatformObjectWriter@@SAXPAX@Z",
+      "rva": "0x846fb858",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkserialize/hkPlatformObjectWriter.cpp"
+    },
+    {
+      "name": "??1Cache@hkPlatformObjectWriter@@QAA@XZ",
+      "symbol": "??1Cache@hkPlatformObjectWriter@@QAA@XZ",
+      "rva": "0x846fb8b0",
+      "size_bytes": 140,
+      "tu_file": "src/havok/hkserialize/hkPlatformObjectWriter.cpp"
+    },
+    {
+      "name": "??1?$hkPointerMap@PBXPAXUhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkPointerMap@PBXPAXUhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x846fb940",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkserialize/hkPlatformObjectWriter.cpp"
+    },
+    {
+      "name": "??1?$hkPointerMap@PBVhkClass@@HUhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkPointerMap@PBVhkClass@@HUhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x846fb968",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkserialize/hkPlatformObjectWriter.cpp"
+    },
+    {
+      "name": "?get@Cache@hkPlatformObjectWriter@@QAAPAVhkClass@@PBV3@ABVhkStructureLayout@@@Z",
+      "symbol": "?get@Cache@hkPlatformObjectWriter@@QAAPAVhkClass@@PBV3@ABVhkStructureLayout@@@Z",
+      "rva": "0x846fb990",
+      "size_bytes": 172,
+      "tu_file": "src/havok/hkserialize/hkPlatformObjectWriter.cpp"
+    },
+    {
+      "name": "?getLayoutOut@hkObjectCopier@@QBAABVhkStructureLayout@@XZ",
+      "symbol": "?getLayoutOut@hkObjectCopier@@QBAABVhkStructureLayout@@XZ",
+      "rva": "0x846fba40",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkserialize/hkPlatformObjectWriter.cpp"
+    },
+    {
+      "name": "??0?$hkFlags@W4ObjectCopierFlagBits@hkObjectCopier@@I@@QAA@I@Z",
+      "symbol": "??0?$hkFlags@W4ObjectCopierFlagBits@hkObjectCopier@@I@@QAA@I@Z",
+      "rva": "0x846fba50",
+      "size_bytes": 28,
+      "tu_file": "src/havok/hkserialize/hkPlatformObjectWriter.cpp"
+    },
+    {
+      "name": "??0?$hkPointerMap@PBXPAXUhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??0?$hkPointerMap@PBXPAXUhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x846fba70",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkserialize/hkPlatformObjectWriter.cpp"
+    },
+    {
+      "name": "?get@?$hkPointerMap@PBXPAXUhkContainerHeapAllocator@@@@QBA?AW4hkResult@@PBXPAPAX@Z",
+      "symbol": "?get@?$hkPointerMap@PBXPAXUhkContainerHeapAllocator@@@@QBA?AW4hkResult@@PBXPAPAX@Z",
+      "rva": "0x846fbaa0",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkserialize/hkPlatformObjectWriter.cpp"
+    },
+    {
+      "name": "??0?$hkPointerMap@PBVhkClass@@HUhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??0?$hkPointerMap@PBVhkClass@@HUhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x846fbaf8",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkserialize/hkPlatformObjectWriter.cpp"
+    },
+    {
+      "name": "??$hkDeallocate@X@@YAXPAX@Z",
+      "symbol": "??$hkDeallocate@X@@YAXPAX@Z",
+      "rva": "0x846fbb28",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkserialize/hkPlatformObjectWriter.cpp"
+    }
+  ]
+}

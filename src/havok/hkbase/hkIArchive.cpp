@@ -1,93 +1,110 @@
-/* ---------- headers */
+#define HK_LIBRARY_BUILD
 
-#include "havok\hkbase\hkIArchive.h"
+#include "havok/hkbase/hkIArchive.h"
+#include "havok/hkbase/hkFileSystem.h"
+#include "havok/hkbase/hkMemoryRouter.h"
+#include "havok/hkbase/hkError.h"
+#include "havok/hkbase/hkMemoryStreamReader.h"
 
-/* ---------- constants */
+#define __FILE_HAVOK__ ".\\System\\Io\\IArchive\\hkIArchive.cpp"
 
-/* ---------- definitions */
+hkIArchive::hkIArchive(hkStreamReader * stream, hkBool byteSwap)
+    : m_stream(stream), m_byteSwap(byteSwap)
+{
+    m_stream->addReference();
+}
 
-/* ---------- prototypes */
+hkIArchive::hkIArchive(char const * name, hkBool byteSwap)
+    : m_byteSwap(byteSwap)
+{
+    m_stream = hkFileSystem::getInstance().openReader(name);
+}
 
-/* ---------- globals */
+hkIArchive::hkIArchive(void const * memory, int size, hkBool byteSwap)
+    : m_byteSwap(byteSwap)
+{
+    m_stream = new hkMemoryStreamReader(memory, size, hkMemoryStreamReader::MEMORY_INPLACE);
+}
 
-/* ---------- public code */
+hkIArchive::~hkIArchive()
+{
+    if (m_stream)
+        m_stream->removeReference();
+}
 
-/* ---------- private code */
+void byteswap(char & a, char & b)
+{
+    char temp = a;
+    a = b;
+    b = temp;
+}
 
-/* ---------- reverse engineering */
+void hkIArchive::readArrayGeneric(void * buffer, int elemSize, int count)
+{
+    m_stream->read(buffer, elemSize * count);
+    if (m_byteSwap)
+    {
+        char * p = static_cast<char *>(buffer);
+        switch (elemSize)
+        {
+        case 1:
+            break;
+        case 2:
+            for (int i = 0; i < count; ++i)
+            {
+                byteswap(p[0], p[1]);
+                p += 2;
+            }
+            break;
+        case 4:
+            for (int i = 0; i < count; ++i)
+            {
+                byteswap(p[0], p[3]);
+                byteswap(p[1], p[2]);
+                p += 4;
+            }
+            break;
+        case 8:
+            for (int i = 0; i < count; ++i)
+            {
+                byteswap(p[0], p[7]);
+                byteswap(p[1], p[6]);
+                byteswap(p[2], p[5]);
+                byteswap(p[3], p[4]);
+                p += 8;
+            }
+            break;
+        default:
+#line 94
+            HK_ASSERT2(0x3d71710d, 0, "elemsize " << elemSize << " not handled.\nelemsize must be a power of two and no greater than 8 (64 bits)");
+        }
+    }
+}
 
-// const hkIArchive::`RTTI Complete Object Locator'; // "??_R4hkIArchive@@6B@"
+int hkIArchive::readRaw(void * buffer, int size)
+{
+    return m_stream->read(buffer, size);
+}
 
-// public: hkIArchive::hkIArchive(class hkStreamReader *, class hkBool);
-// public: hkIArchive::hkIArchive(char const *, class hkBool);
-// public: hkIArchive::hkIArchive(void const *, int, class hkBool);
-// public: virtual hkIArchive::~hkIArchive(void);
-// public: void hkIArchive::readArrayGeneric(void *, int, int);
-// void byteswap(char &, char &);
-// public: int hkIArchive::readRaw(void *, int);
-// public: class hkBool hkIArchive::isOk(void) const;
-// public: class hkStreamReader * hkIArchive::getStreamReader(void);
-// public: void hkIArchive::setStreamReader(class hkStreamReader *);
-// merged_84C89DD0;
-// public: static void hkIArchive::operator delete(void *);
+hkBool hkIArchive::isOk() const
+{
+    return m_stream->isOk();
+}
 
-//public: hkIArchive::hkIArchive(class hkStreamReader *, class hkBool)
-//{
-//    mangled_ppc("??0hkIArchive@@QAA@PAVhkStreamReader@@VhkBool@@@Z");
-//};
+hkStreamReader * hkIArchive::getStreamReader()
+{
+    return m_stream;
+}
 
-//public: hkIArchive::hkIArchive(char const *, class hkBool)
-//{
-//    mangled_ppc("??0hkIArchive@@QAA@PBDVhkBool@@@Z");
-//};
+void hkIArchive::setStreamReader(hkStreamReader * stream)
+{
+    stream->addReference();
+    m_stream->removeReference();
+    m_stream = stream;
+}
 
-//public: hkIArchive::hkIArchive(void const *, int, class hkBool)
-//{
-//    mangled_ppc("??0hkIArchive@@QAA@PBXHVhkBool@@@Z");
-//};
-
-//public: virtual hkIArchive::~hkIArchive(void)
-//{
-//    mangled_ppc("??1hkIArchive@@UAA@XZ");
-//};
-
-//public: void hkIArchive::readArrayGeneric(void *, int, int)
-//{
-//    mangled_ppc("?readArrayGeneric@hkIArchive@@QAAXPAXHH@Z");
-//};
-
-//void byteswap(char &, char &)
-//{
-//    mangled_ppc("?byteswap@@YAXAAD0@Z");
-//};
-
-//public: int hkIArchive::readRaw(void *, int)
-//{
-//    mangled_ppc("?readRaw@hkIArchive@@QAAHPAXH@Z");
-//};
-
-//public: class hkBool hkIArchive::isOk(void) const
-//{
-//    mangled_ppc("?isOk@hkIArchive@@QBA?AVhkBool@@XZ");
-//};
-
-//public: class hkStreamReader * hkIArchive::getStreamReader(void)
-//{
-//    mangled_ppc("?getStreamReader@hkIArchive@@QAAPAVhkStreamReader@@XZ");
-//};
-
-//public: void hkIArchive::setStreamReader(class hkStreamReader *)
-//{
-//    mangled_ppc("?setStreamReader@hkIArchive@@QAAXPAVhkStreamReader@@@Z");
-//};
-
-//merged_84C89DD0
-//{
-//    mangled_ppc("merged_84C89DD0");
-//};
-
-//public: static void hkIArchive::operator delete(void *)
-//{
-//    mangled_ppc("??3hkIArchive@@SAXPAX@Z");
-//};
-
+void hkIArchive::operator delete(void * pointer)
+{
+    hkReferencedObject * object = static_cast<hkReferencedObject *>(pointer);
+    hkMemoryRouter::getInstance().heap().blockFree(pointer, object->m_memSizeAndFlags);
+}

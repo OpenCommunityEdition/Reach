@@ -1,80 +1,60 @@
-/* ---------- headers */
+#define HK_LIBRARY_BUILD
 
-#include "havok\hkbase\hkError.h"
+#include "havok/hkbase/hkError.h"
+#include "havok/hkbase/hkBufferedStreamWriter.h"
+#include "havok/hkbase/hkMemoryRouter.h"
 
-/* ---------- constants */
+#define __FILE_HAVOK__ ".\\System\\Error\\hkError.cpp"
 
-/* ---------- definitions */
+template<> hkError * hkSingleton<hkError>::s_instance = HK_NULL;
 
-/* ---------- prototypes */
+static hkSingletonInitNode hkSingletonRegisterhkError(
+    "hkError", HK_NULL, reinterpret_cast<void **>(&hkSingleton<hkError>::s_instance));
 
-/* ---------- globals */
+hkSingletonInitNode::hkSingletonInitNode(char const * name, CreateFunction create, void ** instance)
+    : m_name(name), m_create(create), m_instance(instance)
+{
+    m_next = hkSingletonInitList;
+    hkSingletonInitList = this;
+}
 
-/* ---------- public code */
+hkErrStream::hkErrStream(void * mem, int memSize)
+    : hkOstream(HK_NULL)
+{
+    int size = (sizeof(hkBufferedStreamWriter) + 15) & ~15;
+    char * writer = static_cast<char *>(mem) + memSize - size;
+    m_writer = new (writer) hkBufferedStreamWriter(mem, memSize - size, true);
+    m_writer->addReferenceLockUnchecked();
+}
 
-/* ---------- private code */
+void hkOstream::operator delete(void * p)
+{
+    hkReferencedObject * object = static_cast<hkReferencedObject *>(p);
+    hkMemoryRouter::getInstance().heap().blockFree(p, object->m_memSizeAndFlags);
+}
 
-/* ---------- reverse engineering */
+void hkReferenceCountError(hkReferencedObject const * object, char const * operation)
+{
+    char buf[512];
+    hkErrStream ostr(buf, sizeof(buf));
+    ostr << "Reference count error on object " << object << " with ref count of "
+         << object->getReferenceCount() << " in " << operation << ".\n"
+         << " * Are you calling delete instead of removeReference?\n"
+         << " * Have you called removeReference too many times?\n"
+         << " * In a multithreaded environment, what is the hkReferencedObject lock mode you use (see setLockMode())?\n"
+         << " * Is this a valid object?\n"
+         << " * Do you have more than 32768 references? (unlikely)\n";
+#line 33
+    if (hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ERROR, 0x2c66f2d8, buf, __FILE_HAVOK__, __LINE__))
+        __debugbreak();
+}
 
-// const hkErrStream::`RTTI Complete Object Locator'; // "??_R4hkErrStream@@6B@"
-// hkErrStream::`RTTI Class Hierarchy Descriptor'; // "??_R3hkErrStream@@8"
-// hkErrStream::`RTTI Base Class Array'; // "??_R2hkErrStream@@8"
-// hkErrStream::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkErrStream@@8"
-// hkOstream::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkOstream@@8"
-// hkOstream::`RTTI Class Hierarchy Descriptor'; // "??_R3hkOstream@@8"
-// hkOstream::`RTTI Base Class Array'; // "??_R2hkOstream@@8"
-// hkReferencedObject::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkReferencedObject@@8"
-// hkReferencedObject::`RTTI Class Hierarchy Descriptor'; // "??_R3hkReferencedObject@@8"
-// hkReferencedObject::`RTTI Base Class Array'; // "??_R2hkReferencedObject@@8"
-// hkBaseObject::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkBaseObject@@8"
-// hkBaseObject::`RTTI Class Hierarchy Descriptor'; // "??_R3hkBaseObject@@8"
-// hkBaseObject::`RTTI Base Class Array'; // "??_R2hkBaseObject@@8"
-// class hkErrStream::`RTTI Type Descriptor'; // "??_R0?AVhkErrStream@@@8"
-// class hkOstream::`RTTI Type Descriptor'; // "??_R0?AVhkOstream@@@8"
-// class hkReferencedObject::`RTTI Type Descriptor'; // "??_R0?AVhkReferencedObject@@@8"
-// class hkBaseObject::`RTTI Type Descriptor'; // "??_R0?AVhkBaseObject@@@8"
-// public: static class hkError *hkSingleton<class hkError>::s_instance; // "?s_instance@?$hkSingleton@VhkError@@@@2PAVhkError@@A"
-
-// public: hkErrStream::hkErrStream(void *, int);
-// void hkReferenceCountError(class hkReferencedObject const *, char const *);
-// hkErrorMessage;
-// public: static void * hkStreamWriter::operator new(unsigned int, void *);
-// merged_83EB1618;
-// public: static void hkOstream::operator delete(void *);
-// public: hkSingletonInitNode::hkSingletonInitNode(char const *, class hkReferencedObject * (*)(void), void **);
-
-//public: hkErrStream::hkErrStream(void *, int)
-//{
-//    mangled_ppc("??0hkErrStream@@QAA@PAXH@Z");
-//};
-
-//void hkReferenceCountError(class hkReferencedObject const *, char const *)
-//{
-//    mangled_ppc("?hkReferenceCountError@@YAXPBVhkReferencedObject@@PBD@Z");
-//};
-
-//hkErrorMessage
-//{
-//    mangled_ppc("hkErrorMessage");
-//};
-
-//public: static void * hkStreamWriter::operator new(unsigned int, void *)
-//{
-//    mangled_ppc("??2hkStreamWriter@@SAPAXIPAX@Z");
-//};
-
-//merged_83EB1618
-//{
-//    mangled_ppc("merged_83EB1618");
-//};
-
-//public: static void hkOstream::operator delete(void *)
-//{
-//    mangled_ppc("??3hkOstream@@SAXPAX@Z");
-//};
-
-//public: hkSingletonInitNode::hkSingletonInitNode(char const *, class hkReferencedObject * (*)(void), void **)
-//{
-//    mangled_ppc("??0hkSingletonInitNode@@QAA@PBDP6APAVhkReferencedObject@@XZPAPAX@Z");
-//};
-
+extern "C" void hkErrorMessage(char const * message)
+{
+    char buf[512];
+    hkErrStream ostr(buf, sizeof(buf));
+    ostr << message;
+#line 40
+    if (hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ERROR, 0x2636fe25, buf, __FILE_HAVOK__, __LINE__))
+        __debugbreak();
+}

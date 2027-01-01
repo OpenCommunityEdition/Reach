@@ -1,6 +1,17 @@
+#define HK_LIBRARY_BUILD
 /* ---------- headers */
 
 #include "havok\hkserialize\hkPackfileReader.h"
+
+#include "havok/hkserialize/hkPackfileHeaderClass.h"
+#include "havok/hkserialize/hkBuiltinTypeRegistry.h"
+#include "havok/hkserialize/hkVersionUtil.h"
+#include "havok/hkbase/hkStreamReader.h"
+#include "havok/hkbase/hkString.h"
+#include "havok/hkbase/hkMemoryRouter.h"
+
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ ".\\Packfile\\hkPackfileReader.cpp"
 
 /* ---------- constants */
 
@@ -8,9 +19,104 @@
 
 /* ---------- prototypes */
 
+
 /* ---------- globals */
 
+
 /* ---------- public code */
+
+hkPackfileReader::hkPackfileReader() : m_contentsVersion(HK_NULL)
+{
+}
+
+hkPackfileReader::~hkPackfileReader()
+{
+    hkDeallocate(m_contentsVersion);
+}
+
+void * hkPackfileReader::getContents(char const * className)
+{
+    return getContentsWithRegistry(className, hkBuiltinTypeRegistry::getInstance().getLoadedObjectRegistry());
+}
+
+void hkPackfileReader::updateMetaDataInplace(hkClass * klass, int classVersion, char const *, hkPointerMap<hkClass const *, int> & classesDone)
+{
+    hkClass::updateMetadataInplace(klass, classesDone, classVersion);
+}
+
+hkEnum<hkPackfileReader::FormatType, int> hkPackfileReader::detectFormat(hkStreamReader * stream)
+{
+    char header[sizeof(hkPackfileHeader)];
+    stream->setMark(sizeof(header));
+    if (stream->read(header, sizeof(header)) != sizeof(header))
+    {
+        return FORMAT_ERROR;
+    }
+    if (stream->rewindToMark() != HK_SUCCESS)
+    {
+#line 65
+        HK_WARN(0x2fbceba8, "Could not rewind after peeking at file header.");
+    }
+
+    hkPackfileHeader buffer;
+    hkPackfileHeader const * fileHeader = reinterpret_cast<hkPackfileHeader const *>(header);
+    if (fileHeader->m_magic[0] == buffer.m_magic[0] && fileHeader->m_magic[1] == buffer.m_magic[1])
+    {
+        return FORMAT_BINARY;
+    }
+
+    char const * p = header;
+    char const * end = p + sizeof(header);
+    for (; p != end && *p != '<'; ++p)
+    {
+    }
+    if (p != end)
+    {
+        char const * tags[] = { "<?xml", "<hkpackfile", "<hksection", HK_NULL };
+        for (int i = 0; tags[i]; ++i)
+        {
+            int len = hkString::strLen(tags[i]);
+            len = len < end - p ? len : end - p;
+            if (hkString::strNcmp(p, tags[i], len) == 0)
+            {
+                return FORMAT_XML;
+            }
+        }
+    }
+    return FORMAT_UNKNOWN;
+}
+
+char const * hkPackfileReader::getContentsVersion() const
+{
+    return m_contentsVersion;
+}
+
+void hkPackfileReader::setContentsVersion(char const * version)
+{
+    hkDeallocate(m_contentsVersion);
+    m_contentsVersion = hkString::strDup(version);
+}
+
+int hkPackfileReader::isVersionUpToDate() const
+{
+    return hkString::strCmp(m_contentsVersion, hkVersionUtil::getCurrentVersion()) == 0;
+}
+
+void hkPackfileReader::warnIfNotUpToDate() const
+{
+    if (!isVersionUpToDate())
+    {
+#line 118
+        HK_WARN(0x7aef6c06, "Loaded data contains version " << m_contentsVersion << " but the current version is " << hkVersionUtil::getCurrentVersion() << ". Did you call hkVersionUtil::updateToCurrentVersion() or did it fail?");
+    }
+}
+
+void hkPackfileReader::operator delete(void * p)
+{
+    hkPackfileReader * reader = static_cast<hkPackfileReader *>(p);
+    hkMemoryRouter::getInstance().heap().blockFree(p, reader->m_memSizeAndFlags);
+}
+
 
 /* ---------- private code */
 

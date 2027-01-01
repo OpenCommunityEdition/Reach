@@ -1,6 +1,10 @@
+#define HK_LIBRARY_BUILD
 /* ---------- headers */
 
 #include "havok\hkbase\hkSocket.h"
+
+#include "havok/hkbase/hkBsdSocket.h"
+#include "havok/hkbase/hkMemoryRouter.h"
 
 /* ---------- constants */
 
@@ -8,9 +12,88 @@
 
 /* ---------- prototypes */
 
+
 /* ---------- globals */
 
+hkSocket * (*hkSocket::create)() = hkSocketCreate;
+void (*hkSocket::s_platformNetInit)() = hkBsdNetworkInit;
+void (*hkSocket::s_platformNetQuit)() = hkBsdNetworkQuit;
+hkBool hkSocket::s_platformNetInitialized = false;
+
+
 /* ---------- public code */
+
+hkSocket * hkSocketCreate()
+{
+    return new hkBsdSocket;
+}
+
+hkSocket::hkSocket()
+{
+    m_reader.m_socket = this;
+    m_writer.m_socket = this;
+    if (s_platformNetInitialized == false && s_platformNetInit)
+    {
+        s_platformNetInit();
+        s_platformNetInitialized = true;
+    }
+}
+
+int hkSocket::ReaderAdapter::read(void * buffer, int bytes)
+{
+    char * data = static_cast<char *>(buffer);
+    int total = 0;
+    while (total < bytes)
+    {
+        int n = m_socket->read(data + total, bytes - total);
+        total += n;
+        if (n == 0)
+        {
+            return total;
+        }
+    }
+    return bytes;
+}
+
+hkBool hkSocket::ReaderAdapter::isOk() const
+{
+    return m_socket->isOk();
+}
+
+int hkSocket::WriterAdapter::write(void const * buffer, int bytes)
+{
+    char const * data = static_cast<char const *>(buffer);
+    int total = 0;
+    while (total < bytes)
+    {
+        int n = m_socket->write(data + total, bytes - total);
+        total += n;
+        if (n == 0)
+        {
+            return total;
+        }
+    }
+    return bytes;
+}
+
+hkBool hkSocket::WriterAdapter::isOk() const
+{
+    return m_socket->isOk();
+}
+
+void * hkBsdSocket::operator new(unsigned int size)
+{
+    HK_ASSERT_OBJECT_SIZE_OK_FUNC(size);
+    hkBsdSocket * socket = static_cast<hkBsdSocket *>(hkMemoryRouter::getInstance().heap().blockAlloc(size));
+    socket->m_memSizeAndFlags = static_cast<hkUint16>(size);
+    return socket;
+}
+
+hkResult hkSocket::asyncSelect(void *, unsigned int, SOCKET_EVENTS)
+{
+    return HK_FAILURE;
+}
+
 
 /* ---------- private code */
 

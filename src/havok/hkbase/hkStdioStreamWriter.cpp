@@ -1,103 +1,81 @@
-/* ---------- headers */
+#define HK_LIBRARY_BUILD
 
-#include "havok\hkbase\hkStdioStreamWriter.h"
+#include "havok/hkbase/hkStdioStreamWriter.h"
+#include "havok/hkbase/hkError.h"
 
-/* ---------- constants */
+#define __FILE_HAVOK__ ".\\System\\Io\\Writer\\Stdio\\hkStdioStreamWriter.cpp"
 
-/* ---------- definitions */
+hkStdioStreamWriter::hkStdioStreamWriter(hkFileSystem::StdStream stream)
+    : m_closeOnDelete(false)
+{
+    m_handle = stream == hkFileSystem::STD_ERROR ? stderr : stdout;
+}
 
-/* ---------- prototypes */
+hkStdioStreamWriter::hkStdioStreamWriter(char const * name)
+    : m_handle(HK_NULL), m_closeOnDelete(true)
+{
+    if (name)
+        open(name, "wb");
+}
 
-/* ---------- globals */
+void hkStdioStreamWriter::open(char const * nameIn, char const * mode)
+{
+#line 31
+    HK_ASSERT(0x95867432, nameIn != HK_NULL);
+    m_handle = fopen(nameIn, mode);
+}
 
-/* ---------- public code */
+void hkStdioStreamWriter::close()
+{
+    if (m_handle && m_closeOnDelete)
+        fclose(m_handle);
+    m_handle = HK_NULL;
+}
 
-/* ---------- private code */
+hkStdioStreamWriter::~hkStdioStreamWriter()
+{
+    close();
+}
 
-/* ---------- reverse engineering */
+int hkStdioStreamWriter::write(void const * buffer, int bytes)
+{
+    if (m_handle)
+    {
+        int numWritten = fwrite(buffer, 1, bytes, m_handle);
+        if (numWritten <= 0)
+            close();
+        return numWritten;
+    }
+    return 0;
+}
 
-// const hkStdioStreamWriter::`RTTI Complete Object Locator'; // "??_R4hkStdioStreamWriter@@6B@"
-// hkStdioStreamWriter::`RTTI Class Hierarchy Descriptor'; // "??_R3hkStdioStreamWriter@@8"
-// hkStdioStreamWriter::`RTTI Base Class Array'; // "??_R2hkStdioStreamWriter@@8"
-// hkStdioStreamWriter::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkStdioStreamWriter@@8"
-// class hkStdioStreamWriter::`RTTI Type Descriptor'; // "??_R0?AVhkStdioStreamWriter@@@8"
+void hkStdioStreamWriter::flush()
+{
+    if (m_handle)
+        fflush(m_handle);
+}
 
-// public: hkStdioStreamWriter::hkStdioStreamWriter(enum hkFileSystem::StdStream);
-// public: hkStdioStreamWriter::hkStdioStreamWriter(char const *);
-// public: void hkStdioStreamWriter::open(char const *, char const *);
-// public: void hkStdioStreamWriter::close(void);
-// public: virtual hkStdioStreamWriter::~hkStdioStreamWriter(void);
-// public: virtual int hkStdioStreamWriter::write(void const *, int);
-// public: virtual void hkStdioStreamWriter::flush(void);
-// public: virtual class hkBool hkStdioStreamWriter::isOk(void) const;
-// public: virtual class hkBool hkStdioStreamWriter::markSupported(void) const;
-// public: virtual class hkBool hkStdioStreamWriter::seekTellSupported(void) const;
-// public: virtual enum hkResult hkStdioStreamWriter::seek(int, enum hkStreamWriter::SeekWhence);
-// public: virtual int hkStdioStreamWriter::tell(void) const;
-// merged_83EE0690;
+hkBool hkStdioStreamWriter::isOk() const
+{
+    return m_handle != HK_NULL;
+}
 
-//public: hkStdioStreamWriter::hkStdioStreamWriter(enum hkFileSystem::StdStream)
-//{
-//    mangled_ppc("??0hkStdioStreamWriter@@QAA@W4StdStream@hkFileSystem@@@Z");
-//};
+hkBool hkStdioStreamWriter::markSupported() const
+{
+    return true;
+}
 
-//public: hkStdioStreamWriter::hkStdioStreamWriter(char const *)
-//{
-//    mangled_ppc("??0hkStdioStreamWriter@@QAA@PBD@Z");
-//};
+hkBool hkStdioStreamWriter::seekTellSupported() const
+{
+    return true;
+}
 
-//public: void hkStdioStreamWriter::open(char const *, char const *)
-//{
-//    mangled_ppc("?open@hkStdioStreamWriter@@QAAXPBD0@Z");
-//};
+hkResult hkStdioStreamWriter::seek(int offset, SeekWhence whence)
+{
+    return fseek(m_handle, offset, whence) == 0 ? HK_SUCCESS : HK_FAILURE;
+}
 
-//public: void hkStdioStreamWriter::close(void)
-//{
-//    mangled_ppc("?close@hkStdioStreamWriter@@QAAXXZ");
-//};
-
-//public: virtual hkStdioStreamWriter::~hkStdioStreamWriter(void)
-//{
-//    mangled_ppc("??1hkStdioStreamWriter@@UAA@XZ");
-//};
-
-//public: virtual int hkStdioStreamWriter::write(void const *, int)
-//{
-//    mangled_ppc("?write@hkStdioStreamWriter@@UAAHPBXH@Z");
-//};
-
-//public: virtual void hkStdioStreamWriter::flush(void)
-//{
-//    mangled_ppc("?flush@hkStdioStreamWriter@@UAAXXZ");
-//};
-
-//public: virtual class hkBool hkStdioStreamWriter::isOk(void) const
-//{
-//    mangled_ppc("?isOk@hkStdioStreamWriter@@UBA?AVhkBool@@XZ");
-//};
-
-//public: virtual class hkBool hkStdioStreamWriter::markSupported(void) const
-//{
-//    mangled_ppc("?markSupported@hkStdioStreamWriter@@UBA?AVhkBool@@XZ");
-//};
-
-//public: virtual class hkBool hkStdioStreamWriter::seekTellSupported(void) const
-//{
-//    mangled_ppc("?seekTellSupported@hkStdioStreamWriter@@UBA?AVhkBool@@XZ");
-//};
-
-//public: virtual enum hkResult hkStdioStreamWriter::seek(int, enum hkStreamWriter::SeekWhence)
-//{
-//    mangled_ppc("?seek@hkStdioStreamWriter@@UAA?AW4hkResult@@HW4SeekWhence@hkStreamWriter@@@Z");
-//};
-
-//public: virtual int hkStdioStreamWriter::tell(void) const
-//{
-//    mangled_ppc("?tell@hkStdioStreamWriter@@UBAHXZ");
-//};
-
-//merged_83EE0690
-//{
-//    mangled_ppc("merged_83EE0690");
-//};
-
+int hkStdioStreamWriter::tell() const
+{
+    return ftell(m_handle);
+}

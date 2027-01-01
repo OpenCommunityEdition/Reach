@@ -1,0 +1,62 @@
+{
+  "cluster": "hkOffsetOnlyStreamWriter",
+  "description": "havok/hkbase/hkOffsetOnlyStreamWriter.cpp (7 functions, 932 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkOffsetOnlyStreamWriter.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkOffsetOnlyStreamWriter.h",
+    "src/havok/hkbase/hkStreamWriter.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkOffsetOnlyStreamWriter@@QAA@XZ",
+      "symbol": "??0hkOffsetOnlyStreamWriter@@QAA@XZ",
+      "rva": "0x84c977b0",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkbase/hkOffsetOnlyStreamWriter.cpp"
+    },
+    {
+      "name": "?isOk@hkOffsetOnlyStreamWriter@@UBA?AVhkBool@@XZ",
+      "symbol": "?isOk@hkOffsetOnlyStreamWriter@@UBA?AVhkBool@@XZ",
+      "rva": "0x84c97808",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkbase/hkOffsetOnlyStreamWriter.cpp"
+    },
+    {
+      "name": "?write@hkOffsetOnlyStreamWriter@@UAAHPBXH@Z",
+      "symbol": "?write@hkOffsetOnlyStreamWriter@@UAAHPBXH@Z",
+      "rva": "0x84c97840",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkbase/hkOffsetOnlyStreamWriter.cpp"
+    },
+    {
+      "name": "?seekTellSupported@hkOffsetOnlyStreamWriter@@UBA?AVhkBool@@XZ",
+      "symbol": "?seekTellSupported@hkOffsetOnlyStreamWriter@@UBA?AVhkBool@@XZ",
+      "rva": "0x84c978b0",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkbase/hkOffsetOnlyStreamWriter.cpp"
+    },
+    {
+      "name": "?seek@hkOffsetOnlyStreamWriter@@UAA?AW4hkResult@@HW4SeekWhence@hkStreamWriter@@@Z",
+      "symbol": "?seek@hkOffsetOnlyStreamWriter@@UAA?AW4hkResult@@HW4SeekWhence@hkStreamWriter@@@Z",
+      "rva": "0x84c978e8",
+      "size_bytes": 548,
+      "tu_file": "src/havok/hkbase/hkOffsetOnlyStreamWriter.cpp"
+    },
+    {
+      "name": "?tell@hkOffsetOnlyStreamWriter@@UBAHXZ",
+      "symbol": "?tell@hkOffsetOnlyStreamWriter@@UBAHXZ",
+      "rva": "0x84c97b10",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkbase/hkOffsetOnlyStreamWriter.cpp"
+    },
+    {
+      "name": "merged_84C97B20",
+      "symbol": "merged_84C97B20",
+      "rva": "0x84c97b20",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkbase/hkOffsetOnlyStreamWriter.cpp"
+    }
+  ]
+}

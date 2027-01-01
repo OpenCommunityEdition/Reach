@@ -1,61 +1,43 @@
-/* ---------- headers */
+#define HK_LIBRARY_BUILD
 
-#include "havok\hkbase\hkCrc32StreamWriter.h"
+#include "havok/hkbase/hkCrc32StreamWriter.h"
 
-/* ---------- constants */
+unsigned int calcPermute(unsigned int value)
+{
+    for (int i = 0; i < 8; ++i)
+    {
+        if (value & 1)
+            value = (value >> 1) ^ 0xedb88320;
+        else
+            value >>= 1;
+    }
+    return value;
+}
 
-/* ---------- definitions */
+hkCrc32StreamWriter::hkCrc32StreamWriter(unsigned int initial)
+    : m_crc(initial ^ 0xffffffff)
+{
+}
 
-/* ---------- prototypes */
+hkBool hkCrc32StreamWriter::isOk() const
+{
+    return true;
+}
 
-/* ---------- globals */
+int hkCrc32StreamWriter::write(void const * buffer, int bytes)
+{
+    hkUint8 const * data = static_cast<hkUint8 const *>(buffer);
+    unsigned int crc = m_crc;
+    for (int i = 0; i < bytes; ++i)
+    {
+        unsigned int permuted = calcPermute((crc ^ data[i]) & 0xff);
+        crc = permuted ^ (crc >> 8);
+    }
+    m_crc = crc;
+    return bytes;
+}
 
-/* ---------- public code */
-
-/* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// const hkCrc32StreamWriter::`RTTI Complete Object Locator'; // "??_R4hkCrc32StreamWriter@@6B@"
-// hkCrc32StreamWriter::`RTTI Class Hierarchy Descriptor'; // "??_R3hkCrc32StreamWriter@@8"
-// hkCrc32StreamWriter::`RTTI Base Class Array'; // "??_R2hkCrc32StreamWriter@@8"
-// hkCrc32StreamWriter::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkCrc32StreamWriter@@8"
-// class hkCrc32StreamWriter::`RTTI Type Descriptor'; // "??_R0?AVhkCrc32StreamWriter@@@8"
-
-// public: hkCrc32StreamWriter::hkCrc32StreamWriter(unsigned int);
-// public: virtual class hkBool hkCrc32StreamWriter::isOk(void) const;
-// public: virtual int hkCrc32StreamWriter::write(void const *, int);
-// public: unsigned int hkCrc32StreamWriter::getCrc32(void) const;
-// merged_83EF9810;
-// unsigned int calcPermute(unsigned int);
-
-//public: hkCrc32StreamWriter::hkCrc32StreamWriter(unsigned int)
-//{
-//    mangled_ppc("??0hkCrc32StreamWriter@@QAA@I@Z");
-//};
-
-//public: virtual class hkBool hkCrc32StreamWriter::isOk(void) const
-//{
-//    mangled_ppc("?isOk@hkCrc32StreamWriter@@UBA?AVhkBool@@XZ");
-//};
-
-//public: virtual int hkCrc32StreamWriter::write(void const *, int)
-//{
-//    mangled_ppc("?write@hkCrc32StreamWriter@@UAAHPBXH@Z");
-//};
-
-//public: unsigned int hkCrc32StreamWriter::getCrc32(void) const
-//{
-//    mangled_ppc("?getCrc32@hkCrc32StreamWriter@@QBAIXZ");
-//};
-
-//merged_83EF9810
-//{
-//    mangled_ppc("merged_83EF9810");
-//};
-
-//unsigned int calcPermute(unsigned int)
-//{
-//    mangled_ppc("?calcPermute@@YAII@Z");
-//};
-
+unsigned int hkCrc32StreamWriter::getCrc32() const
+{
+    return m_crc ^ 0xffffffff;
+}

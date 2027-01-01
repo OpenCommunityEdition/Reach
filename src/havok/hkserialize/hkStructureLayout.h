@@ -25,9 +25,13 @@ public:
         hkUint8 m_littleEndian;
         hkUint8 m_reusePaddingOptimization;
         hkUint8 m_emptyBaseClassOptimization;
+
+        hkBool operator==(LayoutRules const & other) const;
     };
 
+    static LayoutRules const MsvcWin32LayoutRules;
     static LayoutRules const HostLayoutRules;
+    LayoutRules const & getRules() const;
     hkStructureLayout();
     hkStructureLayout(LayoutRules const & rules);
     void computeMemberOffsetsInplace(hkClass & klass, hkPointerMap<hkClass const *, int, hkContainerHeapAllocator> & classesDone, int recursive) const;

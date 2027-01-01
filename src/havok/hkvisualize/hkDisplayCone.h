@@ -8,6 +8,23 @@
 
 /* ---------- definitions */
 
+#include "havok/hkvisualize/hkDisplayGeometry.h"
+
+class hkDisplayCone : public hkDisplayGeometry
+{
+public:
+    hkDisplayCone(float angle, float height, int segments, hkVector4 const & axis, hkVector4 const & position);
+    virtual void getWireframeGeometry(hkArray<hkVector4> & lines);
+    virtual void buildGeometry();
+
+protected:
+    hkVector4 m_position;
+    hkVector4 m_axis;
+    int m_numSegments;
+    float m_angle;
+    float m_height;
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

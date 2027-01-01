@@ -17,6 +17,8 @@ class hkSphere
 {
 public:
 
+    hkSphere(hkVector4 const & center, float radius);
+    hkSphere();
     hkVector4 const & getPosition() const;
     float getRadius() const;
     static hkClass const & staticClass();

@@ -1,67 +1,55 @@
-/* ---------- headers */
+#define HK_LIBRARY_BUILD
 
-#include "havok\hkbase\hkOffsetOnlyStreamWriter.h"
+#include "havok/hkbase/hkOffsetOnlyStreamWriter.h"
+#include "havok/hkbase/hkError.h"
 
-/* ---------- constants */
+#define __FILE_HAVOK__ ".\\System\\Io\\Writer\\OffsetOnly\\hkOffsetOnlyStreamWriter.cpp"
 
-/* ---------- definitions */
+hkOffsetOnlyStreamWriter::hkOffsetOnlyStreamWriter()
+    : m_offset(0), m_end(0)
+{
+}
 
-/* ---------- prototypes */
+hkBool hkOffsetOnlyStreamWriter::isOk() const
+{
+    return true;
+}
 
-/* ---------- globals */
+int hkOffsetOnlyStreamWriter::write(void const * buffer, int bytes)
+{
+    m_offset += bytes;
+    m_end = m_offset > m_end ? m_offset : m_end;
+    return bytes;
+}
 
-/* ---------- public code */
+hkBool hkOffsetOnlyStreamWriter::seekTellSupported() const
+{
+    return true;
+}
 
-/* ---------- private code */
+hkResult hkOffsetOnlyStreamWriter::seek(int offset, SeekWhence whence)
+{
+    switch (whence)
+    {
+    case STREAM_SET:
+        m_offset = offset;
+        break;
+    case STREAM_CUR:
+        m_offset += offset;
+        break;
+    case STREAM_END:
+        m_offset = m_end - offset;
+        break;
+    default:
+#line 48
+        HK_ASSERT2(0x783b0cbf, 0, "Unknown seek type given to fake stream writer.");
+    }
+    m_end = m_offset > m_end ? m_offset : m_end;
+    HK_ASSERT2(0x50df405e, m_offset >= 0, "Underflow in seek() on fake stream writer.");
+    return HK_SUCCESS;
+}
 
-/* ---------- reverse engineering */
-
-// const hkOffsetOnlyStreamWriter::`RTTI Complete Object Locator'; // "??_R4hkOffsetOnlyStreamWriter@@6B@"
-// hkOffsetOnlyStreamWriter::`RTTI Class Hierarchy Descriptor'; // "??_R3hkOffsetOnlyStreamWriter@@8"
-// hkOffsetOnlyStreamWriter::`RTTI Base Class Array'; // "??_R2hkOffsetOnlyStreamWriter@@8"
-// hkOffsetOnlyStreamWriter::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkOffsetOnlyStreamWriter@@8"
-// class hkOffsetOnlyStreamWriter::`RTTI Type Descriptor'; // "??_R0?AVhkOffsetOnlyStreamWriter@@@8"
-
-// public: hkOffsetOnlyStreamWriter::hkOffsetOnlyStreamWriter(void);
-// public: virtual class hkBool hkOffsetOnlyStreamWriter::isOk(void) const;
-// public: virtual int hkOffsetOnlyStreamWriter::write(void const *, int);
-// public: virtual class hkBool hkOffsetOnlyStreamWriter::seekTellSupported(void) const;
-// public: virtual enum hkResult hkOffsetOnlyStreamWriter::seek(int, enum hkStreamWriter::SeekWhence);
-// public: virtual int hkOffsetOnlyStreamWriter::tell(void) const;
-// merged_84C97B20;
-
-//public: hkOffsetOnlyStreamWriter::hkOffsetOnlyStreamWriter(void)
-//{
-//    mangled_ppc("??0hkOffsetOnlyStreamWriter@@QAA@XZ");
-//};
-
-//public: virtual class hkBool hkOffsetOnlyStreamWriter::isOk(void) const
-//{
-//    mangled_ppc("?isOk@hkOffsetOnlyStreamWriter@@UBA?AVhkBool@@XZ");
-//};
-
-//public: virtual int hkOffsetOnlyStreamWriter::write(void const *, int)
-//{
-//    mangled_ppc("?write@hkOffsetOnlyStreamWriter@@UAAHPBXH@Z");
-//};
-
-//public: virtual class hkBool hkOffsetOnlyStreamWriter::seekTellSupported(void) const
-//{
-//    mangled_ppc("?seekTellSupported@hkOffsetOnlyStreamWriter@@UBA?AVhkBool@@XZ");
-//};
-
-//public: virtual enum hkResult hkOffsetOnlyStreamWriter::seek(int, enum hkStreamWriter::SeekWhence)
-//{
-//    mangled_ppc("?seek@hkOffsetOnlyStreamWriter@@UAA?AW4hkResult@@HW4SeekWhence@hkStreamWriter@@@Z");
-//};
-
-//public: virtual int hkOffsetOnlyStreamWriter::tell(void) const
-//{
-//    mangled_ppc("?tell@hkOffsetOnlyStreamWriter@@UBAHXZ");
-//};
-
-//merged_84C97B20
-//{
-//    mangled_ppc("merged_84C97B20");
-//};
-
+int hkOffsetOnlyStreamWriter::tell() const
+{
+    return m_offset;
+}

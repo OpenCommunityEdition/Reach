@@ -1,0 +1,34 @@
+{
+  "cluster": "hkTagfileReader",
+  "description": "havok/hkserialize/hkTagfileReader.cpp (3 functions, 484 bytes of .text)",
+  "tus": [
+    "src/havok/hkserialize/hkTagfileReader.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkStreamWriter.h",
+    "src/havok/hkserialize/hkTagfileReader.h"
+  ],
+  "functions": [
+    {
+      "name": "?detectFormat@hkTagfileReader@@SA?AV?$hkEnum@W4FormatType@hkTagfileReader@@H@@PAVhkStreamReader@@@Z",
+      "symbol": "?detectFormat@hkTagfileReader@@SA?AV?$hkEnum@W4FormatType@hkTagfileReader@@H@@PAVhkStreamReader@@@Z",
+      "rva": "0x8470a878",
+      "size_bytes": 404,
+      "tu_file": "src/havok/hkserialize/hkTagfileReader.cpp"
+    },
+    {
+      "name": "?convertEndianU32@@YAII@Z",
+      "symbol": "?convertEndianU32@@YAII@Z",
+      "rva": "0x8470aa10",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkserialize/hkTagfileReader.cpp"
+    },
+    {
+      "name": "??0?$hkEnum@W4FormatType@hkTagfileReader@@H@@QAA@W4FormatType@hkTagfileReader@@@Z",
+      "symbol": "??0?$hkEnum@W4FormatType@hkTagfileReader@@H@@QAA@W4FormatType@hkTagfileReader@@@Z",
+      "rva": "0x8470aa48",
+      "size_bytes": 28,
+      "tu_file": "src/havok/hkserialize/hkTagfileReader.cpp"
+    }
+  ]
+}

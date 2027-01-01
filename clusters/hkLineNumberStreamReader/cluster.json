@@ -1,0 +1,69 @@
+{
+  "cluster": "hkLineNumberStreamReader",
+  "description": "havok/hkbase/hkLineNumberStreamReader.cpp (8 functions, 888 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkLineNumberStreamReader.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkLineNumberStreamReader.h",
+    "src/havok/hkbase/hkStreamWriter.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkLineNumberStreamReader@@QAA@PAVhkStreamReader@@@Z",
+      "symbol": "??0hkLineNumberStreamReader@@QAA@PAVhkStreamReader@@@Z",
+      "rva": "0x84c98370",
+      "size_bytes": 200,
+      "tu_file": "src/havok/hkbase/hkLineNumberStreamReader.cpp"
+    },
+    {
+      "name": "??1hkLineNumberStreamReader@@UAA@XZ",
+      "symbol": "??1hkLineNumberStreamReader@@UAA@XZ",
+      "rva": "0x84c98438",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkbase/hkLineNumberStreamReader.cpp"
+    },
+    {
+      "name": "?read@hkLineNumberStreamReader@@UAAHPAXH@Z",
+      "symbol": "?read@hkLineNumberStreamReader@@UAAHPAXH@Z",
+      "rva": "0x84c98480",
+      "size_bytes": 188,
+      "tu_file": "src/havok/hkbase/hkLineNumberStreamReader.cpp"
+    },
+    {
+      "name": "?isOk@hkLineNumberStreamReader@@UBA?AVhkBool@@XZ",
+      "symbol": "?isOk@hkLineNumberStreamReader@@UBA?AVhkBool@@XZ",
+      "rva": "0x84c98540",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkbase/hkLineNumberStreamReader.cpp"
+    },
+    {
+      "name": "?markSupported@hkLineNumberStreamReader@@UBA?AVhkBool@@XZ",
+      "symbol": "?markSupported@hkLineNumberStreamReader@@UBA?AVhkBool@@XZ",
+      "rva": "0x84c98590",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkbase/hkLineNumberStreamReader.cpp"
+    },
+    {
+      "name": "?setMark@hkLineNumberStreamReader@@UAA?AW4hkResult@@H@Z",
+      "symbol": "?setMark@hkLineNumberStreamReader@@UAA?AW4hkResult@@H@Z",
+      "rva": "0x84c985e0",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkbase/hkLineNumberStreamReader.cpp"
+    },
+    {
+      "name": "?rewindToMark@hkLineNumberStreamReader@@UAA?AW4hkResult@@XZ",
+      "symbol": "?rewindToMark@hkLineNumberStreamReader@@UAA?AW4hkResult@@XZ",
+      "rva": "0x84c98650",
+      "size_bytes": 100,
+      "tu_file": "src/havok/hkbase/hkLineNumberStreamReader.cpp"
+    },
+    {
+      "name": "merged_84C986B8",
+      "symbol": "merged_84C986B8",
+      "rva": "0x84c986b8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkbase/hkLineNumberStreamReader.cpp"
+    }
+  ]
+}

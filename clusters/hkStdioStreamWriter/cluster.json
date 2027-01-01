@@ -1,0 +1,105 @@
+{
+  "cluster": "hkStdioStreamWriter",
+  "description": "havok/hkbase/hkStdioStreamWriter.cpp (13 functions, 1100 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkStdioStreamWriter.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkFileSystem.h",
+    "src/havok/hkbase/hkStdioStreamWriter.h",
+    "src/havok/hkbase/hkStreamWriter.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkStdioStreamWriter@@QAA@W4StdStream@hkFileSystem@@@Z",
+      "symbol": "??0hkStdioStreamWriter@@QAA@W4StdStream@hkFileSystem@@@Z",
+      "rva": "0x83ee0268",
+      "size_bytes": 132,
+      "tu_file": "src/havok/hkbase/hkStdioStreamWriter.cpp"
+    },
+    {
+      "name": "??0hkStdioStreamWriter@@QAA@PBD@Z",
+      "symbol": "??0hkStdioStreamWriter@@QAA@PBD@Z",
+      "rva": "0x83ee02f0",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkbase/hkStdioStreamWriter.cpp"
+    },
+    {
+      "name": "?open@hkStdioStreamWriter@@QAAXPBD0@Z",
+      "symbol": "?open@hkStdioStreamWriter@@QAAXPBD0@Z",
+      "rva": "0x83ee0370",
+      "size_bytes": 148,
+      "tu_file": "src/havok/hkbase/hkStdioStreamWriter.cpp"
+    },
+    {
+      "name": "?close@hkStdioStreamWriter@@QAAXXZ",
+      "symbol": "?close@hkStdioStreamWriter@@QAAXXZ",
+      "rva": "0x83ee0408",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkbase/hkStdioStreamWriter.cpp"
+    },
+    {
+      "name": "??1hkStdioStreamWriter@@UAA@XZ",
+      "symbol": "??1hkStdioStreamWriter@@UAA@XZ",
+      "rva": "0x83ee0468",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkbase/hkStdioStreamWriter.cpp"
+    },
+    {
+      "name": "?write@hkStdioStreamWriter@@UAAHPBXH@Z",
+      "symbol": "?write@hkStdioStreamWriter@@UAAHPBXH@Z",
+      "rva": "0x83ee04a8",
+      "size_bytes": 116,
+      "tu_file": "src/havok/hkbase/hkStdioStreamWriter.cpp"
+    },
+    {
+      "name": "?flush@hkStdioStreamWriter@@UAAXXZ",
+      "symbol": "?flush@hkStdioStreamWriter@@UAAXXZ",
+      "rva": "0x83ee0520",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkbase/hkStdioStreamWriter.cpp"
+    },
+    {
+      "name": "?isOk@hkStdioStreamWriter@@UBA?AVhkBool@@XZ",
+      "symbol": "?isOk@hkStdioStreamWriter@@UBA?AVhkBool@@XZ",
+      "rva": "0x83ee0560",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkbase/hkStdioStreamWriter.cpp"
+    },
+    {
+      "name": "?markSupported@hkStdioStreamWriter@@UBA?AVhkBool@@XZ",
+      "symbol": "?markSupported@hkStdioStreamWriter@@UBA?AVhkBool@@XZ",
+      "rva": "0x83ee05a8",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkbase/hkStdioStreamWriter.cpp"
+    },
+    {
+      "name": "?seekTellSupported@hkStdioStreamWriter@@UBA?AVhkBool@@XZ",
+      "symbol": "?seekTellSupported@hkStdioStreamWriter@@UBA?AVhkBool@@XZ",
+      "rva": "0x83ee05e0",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkbase/hkStdioStreamWriter.cpp"
+    },
+    {
+      "name": "?seek@hkStdioStreamWriter@@UAA?AW4hkResult@@HW4SeekWhence@hkStreamWriter@@@Z",
+      "symbol": "?seek@hkStdioStreamWriter@@UAA?AW4hkResult@@HW4SeekWhence@hkStreamWriter@@@Z",
+      "rva": "0x83ee0618",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkbase/hkStdioStreamWriter.cpp"
+    },
+    {
+      "name": "?tell@hkStdioStreamWriter@@UBAHXZ",
+      "symbol": "?tell@hkStdioStreamWriter@@UBAHXZ",
+      "rva": "0x83ee0660",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkbase/hkStdioStreamWriter.cpp"
+    },
+    {
+      "name": "merged_83EE0690",
+      "symbol": "merged_83EE0690",
+      "rva": "0x83ee0690",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkbase/hkStdioStreamWriter.cpp"
+    }
+  ]
+}

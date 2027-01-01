@@ -8,6 +8,19 @@
 
 /* ---------- definitions */
 
+#include "havok/hkvisualize/hkDisplayGeometry.h"
+
+class hkDisplayBox : public hkDisplayGeometry
+{
+public:
+    hkDisplayBox(hkVector4 const & halfExtents);
+    virtual void getWireframeGeometry(hkArray<hkVector4> & lines);
+    virtual void buildGeometry();
+
+protected:
+    hkVector4 m_halfExtents;
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

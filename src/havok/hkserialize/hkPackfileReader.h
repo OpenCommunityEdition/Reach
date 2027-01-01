@@ -4,13 +4,60 @@
 
 /* ---------- headers */
 
+#include "havok/hkbase/hkClass.h"
+#include "havok/hkbase/hkMap.h"
+#include "havok/hkbase/hkArrayUtil.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
 
+class hkStreamReader;
+class hkTypeInfoRegistry;
+class hkObjectUpdateTracker;
+class hkPackfileData;
+
+class hkPackfileReader : public hkReferencedObject
+{
+public:
+    enum FormatType
+    {
+        FORMAT_ERROR,
+        FORMAT_UNKNOWN,
+        FORMAT_BINARY,
+        FORMAT_XML
+    };
+
+    hkPackfileReader();
+    virtual ~hkPackfileReader();
+    static void operator delete(void * p);
+
+    virtual hkResult loadEntireFile(hkStreamReader * stream) = 0;
+    virtual void * getContentsWithRegistry(char const * className, hkTypeInfoRegistry const * registry) = 0;
+    virtual void * getContents(char const * className);
+    virtual char const * getContentsClassName() const = 0;
+    virtual hkArray<hkVariant> & getLoadedObjects() const = 0;
+    virtual hkVariant getTopLevelObject() const = 0;
+    virtual hkObjectUpdateTracker & getUpdateTracker() const = 0;
+    virtual char const * getContentsVersion() const;
+    virtual void setContentsVersion(char const * version);
+    virtual hkPackfileData * getPackfileData() const = 0;
+
+    static void updateMetaDataInplace(hkClass * klass, int classVersion, char const * version, hkPointerMap<hkClass const *, int> & classesDone);
+    static hkEnum<FormatType, int> detectFormat(hkStreamReader * stream);
+    int isVersionUpToDate() const;
+    void warnIfNotUpToDate() const;
+
+protected:
+    hkPointerMap<hkClass const *, int> m_classesDone;
+    char * m_contentsVersion;
+};
+
 /* ---------- prototypes */
 
+
 /* ---------- globals */
+
 
 /* ---------- public code */
 

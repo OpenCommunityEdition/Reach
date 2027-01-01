@@ -62,6 +62,10 @@ protected:
     hkpPhysicsContext * m_context;
 };
 
+// These callbacks are optional for viewers that only capture a single frame.
+inline void hkpWorldViewerBase::worldRemovedCallback(hkpWorld *) {}
+inline void hkpWorldViewerBase::worldAddedCallback(hkpWorld *) {}
+
 /* ---------- prototypes */
 
 /* ---------- globals */

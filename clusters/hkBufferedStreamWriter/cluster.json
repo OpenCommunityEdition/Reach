@@ -1,0 +1,126 @@
+{
+  "cluster": "hkBufferedStreamWriter",
+  "description": "havok/hkbase/hkBufferedStreamWriter.cpp (16 functions, 2608 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkBufferedStreamWriter.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkBufferedStreamWriter.h",
+    "src/havok/hkbase/hkMemoryRouter.h",
+    "src/havok/hkbase/hkStreamWriter.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkBufferedStreamWriter@@QAA@PAVhkStreamWriter@@H@Z",
+      "symbol": "??0hkBufferedStreamWriter@@QAA@PAVhkStreamWriter@@H@Z",
+      "rva": "0x83ec6dd8",
+      "size_bytes": 356,
+      "tu_file": "src/havok/hkbase/hkBufferedStreamWriter.cpp"
+    },
+    {
+      "name": "??0hkBufferedStreamWriter@@QAA@PAXHVhkBool@@@Z",
+      "symbol": "??0hkBufferedStreamWriter@@QAA@PAXHVhkBool@@@Z",
+      "rva": "0x83ec6f40",
+      "size_bytes": 216,
+      "tu_file": "src/havok/hkbase/hkBufferedStreamWriter.cpp"
+    },
+    {
+      "name": "??1hkBufferedStreamWriter@@UAA@XZ",
+      "symbol": "??1hkBufferedStreamWriter@@UAA@XZ",
+      "rva": "0x83ec7018",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkbase/hkBufferedStreamWriter.cpp"
+    },
+    {
+      "name": "?flushBuffer@hkBufferedStreamWriter@@IAAHXZ",
+      "symbol": "?flushBuffer@hkBufferedStreamWriter@@IAAHXZ",
+      "rva": "0x83ec7098",
+      "size_bytes": 216,
+      "tu_file": "src/havok/hkbase/hkBufferedStreamWriter.cpp"
+    },
+    {
+      "name": "?write@hkBufferedStreamWriter@@UAAHPBXH@Z",
+      "symbol": "?write@hkBufferedStreamWriter@@UAAHPBXH@Z",
+      "rva": "0x83ec7170",
+      "size_bytes": 320,
+      "tu_file": "src/havok/hkbase/hkBufferedStreamWriter.cpp"
+    },
+    {
+      "name": "?flush@hkBufferedStreamWriter@@UAAXXZ",
+      "symbol": "?flush@hkBufferedStreamWriter@@UAAXXZ",
+      "rva": "0x83ec72b0",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkbase/hkBufferedStreamWriter.cpp"
+    },
+    {
+      "name": "?isOk@hkBufferedStreamWriter@@UBA?AVhkBool@@XZ",
+      "symbol": "?isOk@hkBufferedStreamWriter@@UBA?AVhkBool@@XZ",
+      "rva": "0x83ec7308",
+      "size_bytes": 168,
+      "tu_file": "src/havok/hkbase/hkBufferedStreamWriter.cpp"
+    },
+    {
+      "name": "?seekTellSupported@hkBufferedStreamWriter@@UBA?AVhkBool@@XZ",
+      "symbol": "?seekTellSupported@hkBufferedStreamWriter@@UBA?AVhkBool@@XZ",
+      "rva": "0x83ec73b0",
+      "size_bytes": 140,
+      "tu_file": "src/havok/hkbase/hkBufferedStreamWriter.cpp"
+    },
+    {
+      "name": "?seek@hkBufferedStreamWriter@@UAA?AW4hkResult@@HW4SeekWhence@hkStreamWriter@@@Z",
+      "symbol": "?seek@hkBufferedStreamWriter@@UAA?AW4hkResult@@HW4SeekWhence@hkStreamWriter@@@Z",
+      "rva": "0x83ec7440",
+      "size_bytes": 328,
+      "tu_file": "src/havok/hkbase/hkBufferedStreamWriter.cpp"
+    },
+    {
+      "name": "?tell@hkBufferedStreamWriter@@UBAHXZ",
+      "symbol": "?tell@hkBufferedStreamWriter@@UBAHXZ",
+      "rva": "0x83ec7588",
+      "size_bytes": 140,
+      "tu_file": "src/havok/hkbase/hkBufferedStreamWriter.cpp"
+    },
+    {
+      "name": "?calcContentStatistics@hkBufferedStreamWriter@@UBAXPAVhkStatisticsCollector@@PBVhkClass@@@Z",
+      "symbol": "?calcContentStatistics@hkBufferedStreamWriter@@UBAXPAVhkStatisticsCollector@@PBVhkClass@@@Z",
+      "rva": "0x83ec7618",
+      "size_bytes": 140,
+      "tu_file": "src/havok/hkbase/hkBufferedStreamWriter.cpp"
+    },
+    {
+      "name": "?getClassType@hkBufferedStreamWriter@@UBAPBVhkClass@@XZ",
+      "symbol": "?getClassType@hkBufferedStreamWriter@@UBAPBVhkClass@@XZ",
+      "rva": "0x83ec76a8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkbase/hkBufferedStreamWriter.cpp"
+    },
+    {
+      "name": "merged_83EC76B8",
+      "symbol": "merged_83EC76B8",
+      "rva": "0x83ec76b8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkbase/hkBufferedStreamWriter.cpp"
+    },
+    {
+      "name": "??$hkAlignedAllocate@D@@YAPADHHH@Z",
+      "symbol": "??$hkAlignedAllocate@D@@YAPADHHH@Z",
+      "rva": "0x83ec7700",
+      "size_bytes": 92,
+      "tu_file": "src/havok/hkbase/hkBufferedStreamWriter.cpp"
+    },
+    {
+      "name": "??$hkAlignedDeallocate@D@@YAXPAD@Z",
+      "symbol": "??$hkAlignedDeallocate@D@@YAXPAD@Z",
+      "rva": "0x83ec7760",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkbase/hkBufferedStreamWriter.cpp"
+    },
+    {
+      "name": "??__EhkBufferedStreamWriterClass@@YAXXZ",
+      "symbol": "??__EhkBufferedStreamWriterClass@@YAXXZ",
+      "rva": "0x85012940",
+      "size_bytes": 120,
+      "tu_file": "src/havok/hkbase/hkBufferedStreamWriter.cpp"
+    }
+  ]
+}

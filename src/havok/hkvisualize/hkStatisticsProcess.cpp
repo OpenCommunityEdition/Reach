@@ -1,8 +1,19 @@
 /* ---------- headers */
 
+#define HK_LIBRARY_BUILD
 #include "havok\hkvisualize\hkStatisticsProcess.h"
 
+#include "havok/hkbase/hkArrayStreamWriter.h"
+#include "havok/hkvisualize/hkDisplaySerializeOStream.h"
+#include "havok/hkvisualize/hkObjectSerialize.h"
+#include "havok/hkbase/hkMonitorStream.h"
+#include "havok/hkbase/hkMonitorStreamAnalyzer.h"
+#include "havok/hkbase/hkStopwatch.h"
+#include "havok/hkputilities/hkpPhysicsContext.h"
+
 /* ---------- constants */
+
+#define __FILE_HAVOK__ ".\\Process\\hkStatisticsProcess.cpp"
 
 /* ---------- definitions */
 
@@ -10,7 +21,117 @@
 
 /* ---------- globals */
 
+int hkStatisticsProcess::m_tag;
+
 /* ---------- public code */
+
+hkProcess * hkStatisticsProcess::create(hkArray<hkProcessContext *> const & contexts)
+{
+    return new hkStatisticsProcess(contexts);
+}
+
+void hkStatisticsProcess::registerProcess()
+{
+    m_tag = hkProcessFactory::getInstance().registerProcess(getName(), create);
+}
+
+hkStatisticsProcess::hkStatisticsProcess(hkArray<hkProcessContext *> const & contexts)
+    : hkProcess(true)
+{
+    hkMonitorStreamFrameInfo info;
+    info.m_heading = HK_NULL;
+    info.m_absoluteTimeCounter = hkMonitorStreamFrameInfo::ABSOLUTE_TIME_TIMER_0;
+    info.m_indexOfTimer0 = 0;
+    info.m_indexOfTimer1 = 1;
+    info.m_timerFactor0 = 1000.0f / hkStopwatch::getTicksPerSecond();
+    info.m_timerFactor1 = 1.0f;
+    {
+        hkArray<hkObjectSerialize::GlobalFixup> globalFixups;
+        hkArrayStreamWriter archive(&m_frameInfo, hkArrayStreamWriter::ARRAY_INPLACE);
+        hkObjectSerialize::writeObject(&archive, hkStructureLayout::MsvcWin32LayoutRules, 1, &info, hkMonitorStreamFrameInfoClass, globalFixups);
+#line 62
+        HK_ASSERT2(0x54e4565e, globalFixups.getSize() == 0, "Monitor Stream Info should not have external ptrs!");
+    }
+    m_contexts = contexts;
+}
+
+hkStatisticsProcess::~hkStatisticsProcess()
+{
+}
+
+void hkStatisticsProcess::step(float frameTime)
+{
+    if (!m_outStream)
+        return;
+
+    hkArray<hkObjectSerialize::GlobalFixup> globalFixups;
+    hkArray<char const *> starts;
+    hkArray<char const *> ends;
+    for (int i = 0; i < m_contexts.getSize(); ++i)
+    {
+        if (m_contexts[i]->m_monitorStreamBegins.getSize() > 0)
+        {
+            starts = m_contexts[i]->m_monitorStreamBegins;
+            ends = m_contexts[i]->m_monitorStreamEnds;
+            break;
+        }
+    }
+    if (starts.getSize() == 0)
+    {
+        hkMonitorStream & stream = hkMonitorStream::getInstance();
+        char const * begin = stream.getStart();
+        char const * end = stream.getEnd();
+        starts.pushBack(begin);
+        ends.pushBack(end);
+    }
+
+    m_stringMap.setSize(0);
+    int totalSize = 0;
+    {
+        hkPointerMap<void const *, char const *> stringMap;
+        hkMonitorStreamStringMap strings;
+        for (int i = 0; i < starts.getSize(); ++i)
+        {
+            hkMonitorStreamAnalyzer::extractStringMap(starts[i], ends[i], stringMap);
+            totalSize += ends[i] - starts[i];
+        }
+        for (hkPointerMap<void const *, char const *>::Iterator it = stringMap.getIterator(); stringMap.isValid(it); it = stringMap.getNext(it))
+        {
+            hkMonitorStreamStringMap::StringMap & entry = strings.m_map.expandOne();
+            entry.m_id = reinterpret_cast<unsigned __int64>(stringMap.getKey(it));
+            entry.m_string = stringMap.getValue(it);
+        }
+
+        hkArrayStreamWriter archive(&m_stringMap, hkArrayStreamWriter::ARRAY_INPLACE);
+        hkObjectSerialize::writeObject(&archive, hkStructureLayout::MsvcWin32LayoutRules, 1, &strings, hkMonitorStreamStringMapClass, globalFixups);
+#line 220
+        HK_ASSERT2(0x15456e56, globalFixups.getSize() == 0, "String Map should not have external ptrs!");
+    }
+
+    if (totalSize < 1)
+        return;
+    int numStreams = starts.getSize();
+    // The frame contains the timer data and the serialized string strings packet.
+    int dataSize = m_frameInfo.getSize();
+    int packetSize = m_stringMap.getSize();
+    int frameSize = totalSize + numStreams * 4 + 5 + (packetSize + 4) + (dataSize + 4);
+    m_outStream->write32u(frameSize);
+    m_outStream->write8u(10);
+    m_outStream->write32(dataSize);
+    if (dataSize > 0)
+        m_outStream->writeRaw(m_frameInfo.begin(), dataSize);
+    m_outStream->write32(packetSize);
+    if (packetSize > 0)
+        m_outStream->writeRaw(m_stringMap.begin(), packetSize);
+    m_outStream->write32(numStreams);
+    for (int i = 0; i < numStreams; ++i)
+    {
+        int size = ends[i] - starts[i];
+        m_outStream->write32(size);
+        if (size > 0)
+            m_outStream->writeRaw(starts[i], size);
+    }
+}
 
 /* ---------- private code */
 

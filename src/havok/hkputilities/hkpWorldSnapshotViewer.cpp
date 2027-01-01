@@ -1,6 +1,12 @@
+#define HK_LIBRARY_BUILD
 /* ---------- headers */
 
 #include "havok\hkputilities\hkpWorldSnapshotViewer.h"
+
+#include "havok/hkbase/hkArrayStreamWriter.h"
+#include "havok/hkputilities/hkpHavokSnapshot.h"
+#include "havok/hkvisualize/hkDisplaySerializeOStream.h"
+#include "havok/hkvisualize/hkProcessHandler.h"
 
 /* ---------- constants */
 
@@ -11,6 +17,81 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+int hkpWorldSnapshotViewer::m_tagNative;
+int hkpWorldSnapshotViewer::m_tagPC;
+
+void hkpWorldSnapshotViewer::registerViewer()
+{
+    m_tagNative = hkProcessFactory::getInstance().registerProcess(getNameNative(), createNative);
+    m_tagPC = hkProcessFactory::getInstance().registerProcess(getNamePC(), createPC);
+}
+
+hkProcess * hkpWorldSnapshotViewer::createNative(hkArray<hkProcessContext *> const & contexts)
+{
+    return new hkpWorldSnapshotViewer(contexts, false);
+}
+
+hkProcess * hkpWorldSnapshotViewer::createPC(hkArray<hkProcessContext *> const & contexts)
+{
+    return new hkpWorldSnapshotViewer(contexts, true);
+}
+
+hkpWorldSnapshotViewer::hkpWorldSnapshotViewer(hkArray<hkProcessContext *> const & contexts, bool pc)
+    : hkpWorldViewerBase(contexts), m_pc(pc)
+{
+}
+
+void hkpWorldSnapshotViewer::init()
+{
+    if (m_context)
+    {
+        for (int i = 0; i < m_context->getNumWorlds(); ++i)
+            worldAddedCallback(m_context->getWorld(i));
+    }
+}
+
+hkpWorldSnapshotViewer::~hkpWorldSnapshotViewer()
+{
+    if (m_context)
+    {
+        for (int i = 0; i < m_context->getNumWorlds(); ++i)
+            worldRemovedCallback(m_context->getWorld(i));
+    }
+}
+
+void hkpWorldSnapshotViewer::step(float)
+{
+    hkStructureLayout::LayoutRules const * rules;
+    if (m_outStream)
+    {
+        hkArray<char> buffer;
+        buffer.reserve(100 * 1024);
+        {
+            hkArrayStreamWriter arrayWriter(&buffer, hkArrayStreamWriter::ARRAY_INPLACE);
+            rules = &(m_pc ? hkStructureLayout::MsvcWin32LayoutRules : hkStructureLayout::HostLayoutRules);
+            for (int i = 0; i < m_context->getNumWorlds(); ++i)
+            {
+                buffer.setSize(0);
+                hkpHavokSnapshot::save(m_context->getWorld(i), &arrayWriter, true, rules);
+                int size = buffer.getSize();
+                if (size < 1)
+                    continue;
+                int packetSize = size + 9;
+                m_outStream->write32u(packetSize);
+                m_outStream->write8u(208);
+                m_outStream->write8u(rules->m_bytesInPointer);
+                m_outStream->write8u(rules->m_littleEndian);
+                m_outStream->write8u(rules->m_reusePaddingOptimization);
+                m_outStream->write8u(rules->m_emptyBaseClassOptimization);
+                m_outStream->write32(size);
+                m_outStream->writeRaw(buffer.begin(), size);
+            }
+        }
+    }
+    if (m_processHandler)
+        m_processHandler->deleteProcess(m_pc ? m_tagPC : m_tagNative);
+}
 
 /* ---------- private code */
 

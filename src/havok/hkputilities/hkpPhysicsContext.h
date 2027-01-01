@@ -10,6 +10,8 @@
 
 /* ---------- definitions */
 
+#include "havok/hkbase/hkArrayInline.h"
+
 class hkpWorld;
 
 class hkpPhysicsContextWorldListener
@@ -28,6 +30,10 @@ public:
     virtual ~hkProcessContext();
     virtual char const * getType() = 0;
     virtual void setOwner(hkVisualDebugger * owner);
+
+    hkVisualDebugger * m_owner;
+    hkInplaceArray<char const *, 6> m_monitorStreamBegins;
+    hkInplaceArray<char const *, 6> m_monitorStreamEnds;
 };
 
 class hkpPhysicsContext : public hkReferencedObject, public hkProcessContext

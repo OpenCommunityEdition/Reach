@@ -21,7 +21,12 @@ public:
     };
 
     hkStreamReader();
+#ifndef HK_LIBRARY_BUILD
     virtual ~hkStreamReader();
+#endif
+#ifdef HK_LIBRARY_BUILD
+    static void * operator new(unsigned int size);
+#endif
     static void operator delete(void * pointer);
 
     virtual hkBool isOk() const = 0;

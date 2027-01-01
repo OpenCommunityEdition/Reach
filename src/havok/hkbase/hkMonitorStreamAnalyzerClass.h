@@ -20,6 +20,7 @@ struct hkMonitorStreamStringMap
     struct StringMap
     {
         static hkClass const & staticClass();
+        StringMap();
         explicit StringMap(hkFinishLoadedObjectFlag flag);
 
         static void * operator new(unsigned int n, void * storage)
@@ -46,6 +47,10 @@ struct hkMonitorStreamStringMap
     };
 
     static hkClass const & staticClass();
+    hkMonitorStreamStringMap();
+#ifdef HK_LIBRARY_BUILD
+    ~hkMonitorStreamStringMap();
+#endif
     explicit hkMonitorStreamStringMap(hkFinishLoadedObjectFlag flag);
 
     static void * operator new(unsigned int n, void * storage)
@@ -80,6 +85,8 @@ struct hkMonitorStreamFrameInfo
     };
 
     static hkClass const & staticClass();
+
+    hkMonitorStreamFrameInfo();
 
     char const * m_heading;
     int m_indexOfTimer0;

@@ -1,126 +1,80 @@
-/* ---------- headers */
+#define HK_LIBRARY_BUILD
 
-#include "havok\hkbase\hkStdioStreamReader.h"
+#include "havok/hkbase/hkStdioStreamReader.h"
+#include "havok/hkbase/hkError.h"
 
-/* ---------- constants */
+#define __FILE_HAVOK__ ".\\System\\Io\\Reader\\Stdio\\hkStdioStreamReader.cpp"
 
-/* ---------- definitions */
+hkStdioStreamReader::hkStdioStreamReader(char const * name)
+    : m_isOk(true)
+{
+    m_handle = fopen(name, "rb");
+    m_isOk = m_handle != HK_NULL;
+}
 
-/* ---------- prototypes */
+hkStdioStreamReader::~hkStdioStreamReader()
+{
+    if (m_handle)
+        fclose(m_handle);
+}
 
-/* ---------- globals */
+int hkStdioStreamReader::read(void * buffer, int bytes)
+{
+#line 38
+    HK_ASSERT2(0x6400412c, m_handle != HK_NULL, "Read from closed file");
+    int numRead = fread(buffer, 1, bytes, m_handle);
+    if (numRead <= 0)
+        m_isOk = false;
+    return numRead;
+}
 
-/* ---------- public code */
+hkBool hkStdioStreamReader::isOk() const
+{
+    return m_isOk;
+}
 
-/* ---------- private code */
+hkBool hkStdioStreamReader::markSupported() const
+{
+    return true;
+}
 
-/* ---------- reverse engineering */
+hkBool hkStdioStreamReader::seekTellSupported() const
+{
+    return true;
+}
 
-// const hkStdioStreamReader::`RTTI Complete Object Locator'; // "??_R4hkStdioStreamReader@@6B@"
-// hkStdioStreamReader::`RTTI Class Hierarchy Descriptor'; // "??_R3hkStdioStreamReader@@8"
-// hkStdioStreamReader::`RTTI Base Class Array'; // "??_R2hkStdioStreamReader@@8"
-// hkStdioStreamReader::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkStdioStreamReader@@8"
-// hkSeekableStreamReader::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkSeekableStreamReader@@8"
-// hkSeekableStreamReader::`RTTI Class Hierarchy Descriptor'; // "??_R3hkSeekableStreamReader@@8"
-// hkSeekableStreamReader::`RTTI Base Class Array'; // "??_R2hkSeekableStreamReader@@8"
-// const hkSeekableStreamReader::`RTTI Complete Object Locator'; // "??_R4hkSeekableStreamReader@@6B@"
-// class hkStdioStreamReader::`RTTI Type Descriptor'; // "??_R0?AVhkStdioStreamReader@@@8"
-// class hkSeekableStreamReader::`RTTI Type Descriptor'; // "??_R0?AVhkSeekableStreamReader@@@8"
+hkResult hkStdioStreamReader::seek(int offset, SeekWhence whence)
+{
+    return fseek(m_handle, offset, whence) == 0 ? HK_SUCCESS : HK_FAILURE;
+}
 
-// public: hkStdioStreamReader::hkStdioStreamReader(char const *);
-// public: virtual hkStdioStreamReader::~hkStdioStreamReader(void);
-// public: virtual int hkStdioStreamReader::read(void *, int);
-// public: virtual class hkBool hkStdioStreamReader::isOk(void) const;
-// public: virtual class hkBool hkStdioStreamReader::markSupported(void) const;
-// public: virtual class hkBool hkStdioStreamReader::seekTellSupported(void) const;
-// public: virtual enum hkResult hkStdioStreamReader::seek(int, enum hkStreamReader::SeekWhence);
-// public: virtual int hkStdioStreamReader::tell(void) const;
-// public: hkSeekableStreamReader::hkSeekableStreamReader(void);
-// public: virtual class hkBool hkSeekableStreamReader::markSupported(void) const;
-// public: virtual enum hkResult hkSeekableStreamReader::setMark(int);
-// public: virtual enum hkResult hkSeekableStreamReader::rewindToMark(void);
-// public: virtual class hkBool hkSeekableStreamReader::seekTellSupported(void) const;
-// merged_83EE01B0;
-// public: virtual hkSeekableStreamReader::~hkSeekableStreamReader(void);
-// merged_83EE0220;
+int hkStdioStreamReader::tell() const
+{
+    return ftell(m_handle);
+}
 
-//public: hkStdioStreamReader::hkStdioStreamReader(char const *)
-//{
-//    mangled_ppc("??0hkStdioStreamReader@@QAA@PBD@Z");
-//};
+hkSeekableStreamReader::hkSeekableStreamReader()
+    : m_mark(-1)
+{
+}
 
-//public: virtual hkStdioStreamReader::~hkStdioStreamReader(void)
-//{
-//    mangled_ppc("??1hkStdioStreamReader@@UAA@XZ");
-//};
+hkBool hkSeekableStreamReader::markSupported() const
+{
+    return true;
+}
 
-//public: virtual int hkStdioStreamReader::read(void *, int)
-//{
-//    mangled_ppc("?read@hkStdioStreamReader@@UAAHPAXH@Z");
-//};
+hkResult hkSeekableStreamReader::setMark(int markLimit)
+{
+    m_mark = tell();
+    return m_mark == -1 ? HK_FAILURE : HK_SUCCESS;
+}
 
-//public: virtual class hkBool hkStdioStreamReader::isOk(void) const
-//{
-//    mangled_ppc("?isOk@hkStdioStreamReader@@UBA?AVhkBool@@XZ");
-//};
+hkResult hkSeekableStreamReader::rewindToMark()
+{
+    return seek(m_mark, STREAM_SET);
+}
 
-//public: virtual class hkBool hkStdioStreamReader::markSupported(void) const
-//{
-//    mangled_ppc("?markSupported@hkStdioStreamReader@@UBA?AVhkBool@@XZ");
-//};
-
-//public: virtual class hkBool hkStdioStreamReader::seekTellSupported(void) const
-//{
-//    mangled_ppc("?seekTellSupported@hkStdioStreamReader@@UBA?AVhkBool@@XZ");
-//};
-
-//public: virtual enum hkResult hkStdioStreamReader::seek(int, enum hkStreamReader::SeekWhence)
-//{
-//    mangled_ppc("?seek@hkStdioStreamReader@@UAA?AW4hkResult@@HW4SeekWhence@hkStreamReader@@@Z");
-//};
-
-//public: virtual int hkStdioStreamReader::tell(void) const
-//{
-//    mangled_ppc("?tell@hkStdioStreamReader@@UBAHXZ");
-//};
-
-//public: hkSeekableStreamReader::hkSeekableStreamReader(void)
-//{
-//    mangled_ppc("??0hkSeekableStreamReader@@QAA@XZ");
-//};
-
-//public: virtual class hkBool hkSeekableStreamReader::markSupported(void) const
-//{
-//    mangled_ppc("?markSupported@hkSeekableStreamReader@@UBA?AVhkBool@@XZ");
-//};
-
-//public: virtual enum hkResult hkSeekableStreamReader::setMark(int)
-//{
-//    mangled_ppc("?setMark@hkSeekableStreamReader@@UAA?AW4hkResult@@H@Z");
-//};
-
-//public: virtual enum hkResult hkSeekableStreamReader::rewindToMark(void)
-//{
-//    mangled_ppc("?rewindToMark@hkSeekableStreamReader@@UAA?AW4hkResult@@XZ");
-//};
-
-//public: virtual class hkBool hkSeekableStreamReader::seekTellSupported(void) const
-//{
-//    mangled_ppc("?seekTellSupported@hkSeekableStreamReader@@UBA?AVhkBool@@XZ");
-//};
-
-//merged_83EE01B0
-//{
-//    mangled_ppc("merged_83EE01B0");
-//};
-
-//public: virtual hkSeekableStreamReader::~hkSeekableStreamReader(void)
-//{
-//    mangled_ppc("??1hkSeekableStreamReader@@UAA@XZ");
-//};
-
-//merged_83EE0220
-//{
-//    mangled_ppc("merged_83EE0220");
-//};
-
+hkBool hkSeekableStreamReader::seekTellSupported() const
+{
+    return true;
+}

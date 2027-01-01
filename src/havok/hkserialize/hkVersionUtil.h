@@ -14,6 +14,7 @@ class hkClass;
 
 namespace hkVersionUtil
 {
+    char const * getCurrentVersion();
     void recomputeClassMemberOffsets(hkClass * const * classes, int classVersion);
 }
 

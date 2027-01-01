@@ -1,0 +1,55 @@
+{
+  "cluster": "hkCrc32StreamWriter",
+  "description": "havok/hkbase/hkCrc32StreamWriter.cpp (6 functions, 508 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkCrc32StreamWriter.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkCrc32StreamWriter.h",
+    "src/havok/hkbase/hkStreamWriter.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkCrc32StreamWriter@@QAA@I@Z",
+      "symbol": "??0hkCrc32StreamWriter@@QAA@I@Z",
+      "rva": "0x83ef96b8",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkbase/hkCrc32StreamWriter.cpp"
+    },
+    {
+      "name": "?isOk@hkCrc32StreamWriter@@UBA?AVhkBool@@XZ",
+      "symbol": "?isOk@hkCrc32StreamWriter@@UBA?AVhkBool@@XZ",
+      "rva": "0x83ef9710",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkbase/hkCrc32StreamWriter.cpp"
+    },
+    {
+      "name": "?write@hkCrc32StreamWriter@@UAAHPBXH@Z",
+      "symbol": "?write@hkCrc32StreamWriter@@UAAHPBXH@Z",
+      "rva": "0x83ef9748",
+      "size_bytes": 172,
+      "tu_file": "src/havok/hkbase/hkCrc32StreamWriter.cpp"
+    },
+    {
+      "name": "?getCrc32@hkCrc32StreamWriter@@QBAIXZ",
+      "symbol": "?getCrc32@hkCrc32StreamWriter@@QBAIXZ",
+      "rva": "0x83ef97f8",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkbase/hkCrc32StreamWriter.cpp"
+    },
+    {
+      "name": "merged_83EF9810",
+      "symbol": "merged_83EF9810",
+      "rva": "0x83ef9810",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkbase/hkCrc32StreamWriter.cpp"
+    },
+    {
+      "name": "?calcPermute@@YAII@Z",
+      "symbol": "?calcPermute@@YAII@Z",
+      "rva": "0x83ef9858",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkbase/hkCrc32StreamWriter.cpp"
+    }
+  ]
+}

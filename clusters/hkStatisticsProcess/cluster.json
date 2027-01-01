@@ -1,0 +1,145 @@
+{
+  "cluster": "hkStatisticsProcess",
+  "description": "havok/hkvisualize/hkStatisticsProcess.cpp (18 functions, 3632 bytes of .text)",
+  "tus": [
+    "src/havok/hkvisualize/hkStatisticsProcess.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkArrayStreamWriter.h",
+    "src/havok/hkbase/hkMonitorStreamAnalyzer.h",
+    "src/havok/hkbase/hkMonitorStreamAnalyzerClass.h",
+    "src/havok/hkbase/hkStreamWriter.h",
+    "src/havok/hkputilities/hkpPhysicsContext.h",
+    "src/havok/hkserialize/hkStructureLayout.h",
+    "src/havok/hkvisualize/hkObjectSerialize.h",
+    "src/havok/hkvisualize/hkStatisticsProcess.h"
+  ],
+  "functions": [
+    {
+      "name": "?create@hkStatisticsProcess@@SAPAVhkProcess@@ABV?$hkArray@PAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "?create@hkStatisticsProcess@@SAPAVhkProcess@@ABV?$hkArray@PAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x84822f30",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkvisualize/hkStatisticsProcess.cpp"
+    },
+    {
+      "name": "?registerProcess@hkStatisticsProcess@@SAXXZ",
+      "symbol": "?registerProcess@hkStatisticsProcess@@SAXXZ",
+      "rva": "0x84822fb0",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkvisualize/hkStatisticsProcess.cpp"
+    },
+    {
+      "name": "??0hkStatisticsProcess@@IAA@ABV?$hkArray@PAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "??0hkStatisticsProcess@@IAA@ABV?$hkArray@PAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x84823008",
+      "size_bytes": 512,
+      "tu_file": "src/havok/hkvisualize/hkStatisticsProcess.cpp"
+    },
+    {
+      "name": "??1hkStatisticsProcess@@MAA@XZ",
+      "symbol": "??1hkStatisticsProcess@@MAA@XZ",
+      "rva": "0x84823208",
+      "size_bytes": 120,
+      "tu_file": "src/havok/hkvisualize/hkStatisticsProcess.cpp"
+    },
+    {
+      "name": "?step@hkStatisticsProcess@@UAAXM@Z",
+      "symbol": "?step@hkStatisticsProcess@@UAAXM@Z",
+      "rva": "0x84823280",
+      "size_bytes": 1420,
+      "tu_file": "src/havok/hkvisualize/hkStatisticsProcess.cpp"
+    },
+    {
+      "name": "??2hkStatisticsProcess@@SAPAXI@Z",
+      "symbol": "??2hkStatisticsProcess@@SAPAXI@Z",
+      "rva": "0x84823810",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkvisualize/hkStatisticsProcess.cpp"
+    },
+    {
+      "name": "?getName@hkStatisticsProcess@@SAPBDXZ",
+      "symbol": "?getName@hkStatisticsProcess@@SAPBDXZ",
+      "rva": "0x84823878",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkvisualize/hkStatisticsProcess.cpp"
+    },
+    {
+      "name": "?getProcessTag@hkStatisticsProcess@@UAAHXZ",
+      "symbol": "?getProcessTag@hkStatisticsProcess@@UAAHXZ",
+      "rva": "0x84823888",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkvisualize/hkStatisticsProcess.cpp"
+    },
+    {
+      "name": "merged_84823898",
+      "symbol": "merged_84823898",
+      "rva": "0x84823898",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkvisualize/hkStatisticsProcess.cpp"
+    },
+    {
+      "name": "??3hkStatisticsProcess@@SAXPAX@Z",
+      "symbol": "??3hkStatisticsProcess@@SAXPAX@Z",
+      "rva": "0x848238e0",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkvisualize/hkStatisticsProcess.cpp"
+    },
+    {
+      "name": "?expandOne@?$hkArray@UStringMap@hkMonitorStreamStringMap@@UhkContainerHeapAllocator@@@@QAAAAUStringMap@hkMonitorStreamStringMap@@XZ",
+      "symbol": "?expandOne@?$hkArray@UStringMap@hkMonitorStreamStringMap@@UhkContainerHeapAllocator@@@@QAAAAUStringMap@hkMonitorStreamStringMap@@XZ",
+      "rva": "0x84823938",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkvisualize/hkStatisticsProcess.cpp"
+    },
+    {
+      "name": "??4?$hkEnum@W4AbsoluteTimeCounter@hkMonitorStreamFrameInfo@@I@@QAAXW4AbsoluteTimeCounter@hkMonitorStreamFrameInfo@@@Z",
+      "symbol": "??4?$hkEnum@W4AbsoluteTimeCounter@hkMonitorStreamFrameInfo@@I@@QAAXW4AbsoluteTimeCounter@hkMonitorStreamFrameInfo@@@Z",
+      "rva": "0x84823988",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkvisualize/hkStatisticsProcess.cpp"
+    },
+    {
+      "name": "?_expandOne@?$hkArrayBase@UStringMap@hkMonitorStreamStringMap@@@@QAAAAUStringMap@hkMonitorStreamStringMap@@AAVhkMemoryAllocator@@@Z",
+      "symbol": "?_expandOne@?$hkArrayBase@UStringMap@hkMonitorStreamStringMap@@@@QAAAAUStringMap@hkMonitorStreamStringMap@@AAVhkMemoryAllocator@@@Z",
+      "rva": "0x848239a0",
+      "size_bytes": 192,
+      "tu_file": "src/havok/hkvisualize/hkStatisticsProcess.cpp"
+    },
+    {
+      "name": "??4?$hkArray@PBDUhkContainerHeapAllocator@@@@QAAAAV0@ABV0@@Z",
+      "symbol": "??4?$hkArray@PBDUhkContainerHeapAllocator@@@@QAAAAV0@ABV0@@Z",
+      "rva": "0x84823a60",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkvisualize/hkStatisticsProcess.cpp"
+    },
+    {
+      "name": "??$construct@UStringMap@hkMonitorStreamStringMap@@@hkArrayUtil@@SAXPAUStringMap@hkMonitorStreamStringMap@@HU?$hkTraitBool@$0A@@@@Z",
+      "symbol": "??$construct@UStringMap@hkMonitorStreamStringMap@@@hkArrayUtil@@SAXPAUStringMap@hkMonitorStreamStringMap@@HU?$hkTraitBool@$0A@@@@Z",
+      "rva": "0x84823ae8",
+      "size_bytes": 148,
+      "tu_file": "src/havok/hkvisualize/hkStatisticsProcess.cpp"
+    },
+    {
+      "name": "?copyFromArray@?$hkArrayBase@PBD@@IAAAAV1@AAVhkMemoryAllocator@@ABV1@U?$hkTraitBool@$00@@@Z",
+      "symbol": "?copyFromArray@?$hkArrayBase@PBD@@IAAAAV1@AAVhkMemoryAllocator@@ABV1@U?$hkTraitBool@$00@@@Z",
+      "rva": "0x84823b80",
+      "size_bytes": 260,
+      "tu_file": "src/havok/hkvisualize/hkStatisticsProcess.cpp"
+    },
+    {
+      "name": "?copy@?$hkArrayBase@PBD@@SAXPAPBDPBQBDH@Z",
+      "symbol": "?copy@?$hkArrayBase@PBD@@SAXPAPBDPBQBDH@Z",
+      "rva": "0x84823c88",
+      "size_bytes": 236,
+      "tu_file": "src/havok/hkvisualize/hkStatisticsProcess.cpp"
+    },
+    {
+      "name": "??_EhkStatisticsProcess@@O7AAPAXI@Z",
+      "symbol": "??_EhkStatisticsProcess@@O7AAPAXI@Z",
+      "rva": "0x84823d78",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkvisualize/hkStatisticsProcess.cpp"
+    }
+  ]
+}

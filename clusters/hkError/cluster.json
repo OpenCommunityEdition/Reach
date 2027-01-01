@@ -1,0 +1,70 @@
+{
+  "cluster": "hkError",
+  "description": "havok/hkbase/hkError.cpp (8 functions, 996 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkError.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkBufferedStreamWriter.h",
+    "src/havok/hkbase/hkOStream.h",
+    "src/havok/hkbase/hkStreamWriter.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkErrStream@@QAA@PAXH@Z",
+      "symbol": "??0hkErrStream@@QAA@PAXH@Z",
+      "rva": "0x83eb1360",
+      "size_bytes": 220,
+      "tu_file": "src/havok/hkbase/hkError.cpp"
+    },
+    {
+      "name": "?hkReferenceCountError@@YAXPBVhkReferencedObject@@PBD@Z",
+      "symbol": "?hkReferenceCountError@@YAXPBVhkReferencedObject@@PBD@Z",
+      "rva": "0x83eb1440",
+      "size_bytes": 312,
+      "tu_file": "src/havok/hkbase/hkError.cpp"
+    },
+    {
+      "name": "hkErrorMessage",
+      "symbol": "hkErrorMessage",
+      "rva": "0x83eb1578",
+      "size_bytes": 140,
+      "tu_file": "src/havok/hkbase/hkError.cpp"
+    },
+    {
+      "name": "??2hkStreamWriter@@SAPAXIPAX@Z",
+      "symbol": "??2hkStreamWriter@@SAPAXIPAX@Z",
+      "rva": "0x83eb1608",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkbase/hkError.cpp"
+    },
+    {
+      "name": "merged_83EB1618",
+      "symbol": "merged_83EB1618",
+      "rva": "0x83eb1618",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkbase/hkError.cpp"
+    },
+    {
+      "name": "??3hkOstream@@SAXPAX@Z",
+      "symbol": "??3hkOstream@@SAXPAX@Z",
+      "rva": "0x83eb1660",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkbase/hkError.cpp"
+    },
+    {
+      "name": "??0hkSingletonInitNode@@QAA@PBDP6APAVhkReferencedObject@@XZPAPAX@Z",
+      "symbol": "??0hkSingletonInitNode@@QAA@PBDP6APAVhkReferencedObject@@XZPAPAX@Z",
+      "rva": "0x83eb16b8",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkbase/hkError.cpp"
+    },
+    {
+      "name": "??__EhkSingletonRegisterhkError@@YAXXZ",
+      "symbol": "??__EhkSingletonRegisterhkError@@YAXXZ",
+      "rva": "0x8500f0c0",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkbase/hkError.cpp"
+    }
+  ]
+}

@@ -1,67 +1,64 @@
-/* ---------- headers */
+#define HK_LIBRARY_BUILD
 
-#include "havok\hkbase\hkStreamReader.h"
+#include "havok/hkbase/hkStreamReader.h"
+#include "havok/hkbase/hkError.h"
 
-/* ---------- constants */
+#define __FILE_HAVOK__ ".\\System\\Io\\Reader\\hkStreamReader.cpp"
 
-/* ---------- definitions */
+int hkStreamReader::skip(int bytes)
+{
+    int remaining = bytes;
+    while (remaining)
+    {
+        char buffer[512];
+        int bytesRead = read(buffer, remaining > 512 ? 512 : remaining);
+        if (!bytesRead)
+            break;
+        remaining -= bytesRead;
+    }
+    return bytes - remaining;
+}
 
-/* ---------- prototypes */
+int hkStreamReader::readChar()
+{
+    char c;
+    return read(&c, 1) ? c : -1;
+}
 
-/* ---------- globals */
+hkBool hkStreamReader::markSupported() const
+{
+    return false;
+}
 
-/* ---------- public code */
+hkResult hkStreamReader::setMark(int markLimit)
+{
+#line 41
+    HK_ASSERT(0x37068014, 0);
+    return HK_FAILURE;
+}
 
-/* ---------- private code */
+hkResult hkStreamReader::rewindToMark()
+{
+#line 47
+    HK_ASSERT(0x61d14f0a, 0);
+    return HK_FAILURE;
+}
 
-/* ---------- reverse engineering */
+hkBool hkStreamReader::seekTellSupported() const
+{
+    return false;
+}
 
-// public: virtual int hkStreamReader::skip(int);
-// public: int hkStreamReader::readChar(void);
-// public: virtual class hkBool hkStreamReader::markSupported(void) const;
-// public: virtual enum hkResult hkStreamReader::setMark(int);
-// public: virtual enum hkResult hkStreamReader::rewindToMark(void);
-// public: virtual class hkBool hkStreamReader::seekTellSupported(void) const;
-// public: virtual enum hkResult hkStreamReader::seek(int, enum hkStreamReader::SeekWhence);
-// public: virtual int hkStreamReader::tell(void) const;
+hkResult hkStreamReader::seek(int offset, SeekWhence whence)
+{
+#line 58
+    HK_ASSERT(0x7a359c55, 0);
+    return HK_FAILURE;
+}
 
-//public: virtual int hkStreamReader::skip(int)
-//{
-//    mangled_ppc("?skip@hkStreamReader@@UAAHH@Z");
-//};
-
-//public: int hkStreamReader::readChar(void)
-//{
-//    mangled_ppc("?readChar@hkStreamReader@@QAAHXZ");
-//};
-
-//public: virtual class hkBool hkStreamReader::markSupported(void) const
-//{
-//    mangled_ppc("?markSupported@hkStreamReader@@UBA?AVhkBool@@XZ");
-//};
-
-//public: virtual enum hkResult hkStreamReader::setMark(int)
-//{
-//    mangled_ppc("?setMark@hkStreamReader@@UAA?AW4hkResult@@H@Z");
-//};
-
-//public: virtual enum hkResult hkStreamReader::rewindToMark(void)
-//{
-//    mangled_ppc("?rewindToMark@hkStreamReader@@UAA?AW4hkResult@@XZ");
-//};
-
-//public: virtual class hkBool hkStreamReader::seekTellSupported(void) const
-//{
-//    mangled_ppc("?seekTellSupported@hkStreamReader@@UBA?AVhkBool@@XZ");
-//};
-
-//public: virtual enum hkResult hkStreamReader::seek(int, enum hkStreamReader::SeekWhence)
-//{
-//    mangled_ppc("?seek@hkStreamReader@@UAA?AW4hkResult@@HW4SeekWhence@1@@Z");
-//};
-
-//public: virtual int hkStreamReader::tell(void) const
-//{
-//    mangled_ppc("?tell@hkStreamReader@@UBAHXZ");
-//};
-
+int hkStreamReader::tell() const
+{
+#line 64
+    HK_ASSERT(0x612f894c, 0);
+    return -1;
+}

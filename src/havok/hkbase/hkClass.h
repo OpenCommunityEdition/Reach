@@ -14,6 +14,8 @@ template<typename Enum, typename Storage> class hkFlags;
 class hkBool;
 #endif
 
+template<typename Key, typename Value, typename Allocator> class hkPointerMap;
+struct hkContainerHeapAllocator;
 class hkClass;
 class hkClassEnum;
 class hkClassMember;
@@ -55,6 +57,7 @@ public:
     };
 
     static hkClass const & staticClass();
+    static void updateMetadataInplace(hkClass * klass, hkPointerMap<hkClass const *, int, hkContainerHeapAllocator> & classesDone, int classVersion);
     static hkInternalClassMember const Members[];
     char const * getName() const;
     hkBool isSuperClass(hkClass const & cls) const;

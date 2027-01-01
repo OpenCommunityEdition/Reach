@@ -8,6 +8,22 @@
 
 /* ---------- definitions */
 
+#include "havok/hkvisualize/hkDisplayGeometry.h"
+
+class hkDisplayPlane : public hkDisplayGeometry
+{
+public:
+    hkDisplayPlane(hkVector4 const & normal, hkVector4 const & perpToNormal, hkVector4 const & center, hkVector4 const & extents);
+    virtual void getWireframeGeometry(hkArray<hkVector4> & lines);
+    virtual void buildGeometry();
+
+protected:
+    hkVector4 m_normal;
+    hkVector4 m_center;
+    hkVector4 m_perpToNormal;
+    hkVector4 m_extents;
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

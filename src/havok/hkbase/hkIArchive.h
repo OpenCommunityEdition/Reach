@@ -13,6 +13,17 @@
 class hkIArchive : public hkReferencedObject
 {
 public:
+    hkIArchive(class hkStreamReader * stream, hkBool byteSwap);
+    hkIArchive(char const * name, hkBool byteSwap);
+    hkIArchive(void const * memory, int size, hkBool byteSwap);
+    virtual ~hkIArchive();
+    static void operator delete(void * pointer);
+    hkStreamReader * getStreamReader();
+    void setStreamReader(hkStreamReader * stream);
+    int readRaw(void * buffer, int size);
+    signed char read8();
+    float readFloat32();
+    void readArrayFloat32(float * values, int count);
     int read32();
     unsigned char read8u();
     hkBool isOk() const;

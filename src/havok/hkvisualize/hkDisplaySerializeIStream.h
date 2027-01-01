@@ -12,6 +12,8 @@
 
 /* ---------- definitions */
 
+#include "havok/hkbase/hkGeometryClass.h"
+
 class hkVector4;
 
 class hkDisplaySerializeIStream : public hkIArchive
@@ -27,6 +29,11 @@ public:
     }
 
 
+    static void operator delete(void * pointer);
+    void readTransform(class hkTransform & transform);
+    void readTriangle(hkGeometry::Triangle & triangle);
+    void readGeometry(hkGeometry & geometry);
+    void readDisplayGeometry(class hkDisplayGeometry * & geometry);
     void readQuadVector4(hkVector4 & value);
 };
 

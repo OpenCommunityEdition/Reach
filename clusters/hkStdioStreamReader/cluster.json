@@ -1,0 +1,125 @@
+{
+  "cluster": "hkStdioStreamReader",
+  "description": "havok/hkbase/hkStdioStreamReader.cpp (16 functions, 1256 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkStdioStreamReader.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkStdioStreamReader.h",
+    "src/havok/hkbase/hkStreamWriter.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkStdioStreamReader@@QAA@PBD@Z",
+      "symbol": "??0hkStdioStreamReader@@QAA@PBD@Z",
+      "rva": "0x83edfd60",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkbase/hkStdioStreamReader.cpp"
+    },
+    {
+      "name": "??1hkStdioStreamReader@@UAA@XZ",
+      "symbol": "??1hkStdioStreamReader@@UAA@XZ",
+      "rva": "0x83edfde8",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkbase/hkStdioStreamReader.cpp"
+    },
+    {
+      "name": "?read@hkStdioStreamReader@@UAAHPAXH@Z",
+      "symbol": "?read@hkStdioStreamReader@@UAAHPAXH@Z",
+      "rva": "0x83edfe40",
+      "size_bytes": 268,
+      "tu_file": "src/havok/hkbase/hkStdioStreamReader.cpp"
+    },
+    {
+      "name": "?isOk@hkStdioStreamReader@@UBA?AVhkBool@@XZ",
+      "symbol": "?isOk@hkStdioStreamReader@@UBA?AVhkBool@@XZ",
+      "rva": "0x83edff50",
+      "size_bytes": 32,
+      "tu_file": "src/havok/hkbase/hkStdioStreamReader.cpp"
+    },
+    {
+      "name": "?markSupported@hkStdioStreamReader@@UBA?AVhkBool@@XZ",
+      "symbol": "?markSupported@hkStdioStreamReader@@UBA?AVhkBool@@XZ",
+      "rva": "0x83edff70",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkbase/hkStdioStreamReader.cpp"
+    },
+    {
+      "name": "?seekTellSupported@hkStdioStreamReader@@UBA?AVhkBool@@XZ",
+      "symbol": "?seekTellSupported@hkStdioStreamReader@@UBA?AVhkBool@@XZ",
+      "rva": "0x83edffa8",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkbase/hkStdioStreamReader.cpp"
+    },
+    {
+      "name": "?seek@hkStdioStreamReader@@UAA?AW4hkResult@@HW4SeekWhence@hkStreamReader@@@Z",
+      "symbol": "?seek@hkStdioStreamReader@@UAA?AW4hkResult@@HW4SeekWhence@hkStreamReader@@@Z",
+      "rva": "0x83edffe0",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkbase/hkStdioStreamReader.cpp"
+    },
+    {
+      "name": "?tell@hkStdioStreamReader@@UBAHXZ",
+      "symbol": "?tell@hkStdioStreamReader@@UBAHXZ",
+      "rva": "0x83ee0028",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkbase/hkStdioStreamReader.cpp"
+    },
+    {
+      "name": "??0hkSeekableStreamReader@@QAA@XZ",
+      "symbol": "??0hkSeekableStreamReader@@QAA@XZ",
+      "rva": "0x83ee0058",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkbase/hkStdioStreamReader.cpp"
+    },
+    {
+      "name": "?markSupported@hkSeekableStreamReader@@UBA?AVhkBool@@XZ",
+      "symbol": "?markSupported@hkSeekableStreamReader@@UBA?AVhkBool@@XZ",
+      "rva": "0x83ee00a0",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkbase/hkStdioStreamReader.cpp"
+    },
+    {
+      "name": "?setMark@hkSeekableStreamReader@@UAA?AW4hkResult@@H@Z",
+      "symbol": "?setMark@hkSeekableStreamReader@@UAA?AW4hkResult@@H@Z",
+      "rva": "0x83ee00d8",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkbase/hkStdioStreamReader.cpp"
+    },
+    {
+      "name": "?rewindToMark@hkSeekableStreamReader@@UAA?AW4hkResult@@XZ",
+      "symbol": "?rewindToMark@hkSeekableStreamReader@@UAA?AW4hkResult@@XZ",
+      "rva": "0x83ee0130",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkbase/hkStdioStreamReader.cpp"
+    },
+    {
+      "name": "?seekTellSupported@hkSeekableStreamReader@@UBA?AVhkBool@@XZ",
+      "symbol": "?seekTellSupported@hkSeekableStreamReader@@UBA?AVhkBool@@XZ",
+      "rva": "0x83ee0178",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkbase/hkStdioStreamReader.cpp"
+    },
+    {
+      "name": "merged_83EE01B0",
+      "symbol": "merged_83EE01B0",
+      "rva": "0x83ee01b0",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkbase/hkStdioStreamReader.cpp"
+    },
+    {
+      "name": "??1hkSeekableStreamReader@@UAA@XZ",
+      "symbol": "??1hkSeekableStreamReader@@UAA@XZ",
+      "rva": "0x83ee01f8",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkbase/hkStdioStreamReader.cpp"
+    },
+    {
+      "name": "merged_83EE0220",
+      "symbol": "merged_83EE0220",
+      "rva": "0x83ee0220",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkbase/hkStdioStreamReader.cpp"
+    }
+  ]
+}

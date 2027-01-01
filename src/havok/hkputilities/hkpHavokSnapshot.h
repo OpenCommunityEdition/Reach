@@ -8,6 +8,17 @@
 
 /* ---------- definitions */
 
+#include "havok/hkserialize/hkStructureLayout.h"
+
+class hkpWorld;
+class hkStreamWriter;
+
+class hkpHavokSnapshot
+{
+public:
+    static hkBool save(hkpWorld const * world, hkStreamWriter * writer, hkBool binary, hkStructureLayout::LayoutRules const * layout, bool saveContactPoints = false);
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

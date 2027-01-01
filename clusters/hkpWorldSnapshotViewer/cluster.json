@@ -1,0 +1,136 @@
+{
+  "cluster": "hkpWorldSnapshotViewer",
+  "description": "havok/hkputilities/hkpWorldSnapshotViewer.cpp (17 functions, 1852 bytes of .text)",
+  "tus": [
+    "src/havok/hkputilities/hkpWorldSnapshotViewer.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkArrayStreamWriter.h",
+    "src/havok/hkbase/hkStreamWriter.h",
+    "src/havok/hkputilities/hkpHavokSnapshot.h",
+    "src/havok/hkputilities/hkpWorldSnapshotViewer.h",
+    "src/havok/hkputilities/hkpWorldViewerBase.h",
+    "src/havok/hkserialize/hkStructureLayout.h"
+  ],
+  "functions": [
+    {
+      "name": "?registerViewer@hkpWorldSnapshotViewer@@SAXXZ",
+      "symbol": "?registerViewer@hkpWorldSnapshotViewer@@SAXXZ",
+      "rva": "0x83f3db60",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkputilities/hkpWorldSnapshotViewer.cpp"
+    },
+    {
+      "name": "?createNative@hkpWorldSnapshotViewer@@SAPAVhkProcess@@ABV?$hkArray@PAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "?createNative@hkpWorldSnapshotViewer@@SAPAVhkProcess@@ABV?$hkArray@PAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x83f3dbe0",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkputilities/hkpWorldSnapshotViewer.cpp"
+    },
+    {
+      "name": "?createPC@hkpWorldSnapshotViewer@@SAPAVhkProcess@@ABV?$hkArray@PAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "?createPC@hkpWorldSnapshotViewer@@SAPAVhkProcess@@ABV?$hkArray@PAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x83f3dc60",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkputilities/hkpWorldSnapshotViewer.cpp"
+    },
+    {
+      "name": "??0hkpWorldSnapshotViewer@@IAA@ABV?$hkArray@PAVhkProcessContext@@UhkContainerHeapAllocator@@@@_N@Z",
+      "symbol": "??0hkpWorldSnapshotViewer@@IAA@ABV?$hkArray@PAVhkProcessContext@@UhkContainerHeapAllocator@@@@_N@Z",
+      "rva": "0x83f3dce0",
+      "size_bytes": 116,
+      "tu_file": "src/havok/hkputilities/hkpWorldSnapshotViewer.cpp"
+    },
+    {
+      "name": "?init@hkpWorldSnapshotViewer@@UAAXXZ",
+      "symbol": "?init@hkpWorldSnapshotViewer@@UAAXXZ",
+      "rva": "0x83f3dd58",
+      "size_bytes": 152,
+      "tu_file": "src/havok/hkputilities/hkpWorldSnapshotViewer.cpp"
+    },
+    {
+      "name": "??1hkpWorldSnapshotViewer@@MAA@XZ",
+      "symbol": "??1hkpWorldSnapshotViewer@@MAA@XZ",
+      "rva": "0x83f3ddf0",
+      "size_bytes": 188,
+      "tu_file": "src/havok/hkputilities/hkpWorldSnapshotViewer.cpp"
+    },
+    {
+      "name": "?step@hkpWorldSnapshotViewer@@UAAXM@Z",
+      "symbol": "?step@hkpWorldSnapshotViewer@@UAAXM@Z",
+      "rva": "0x83f3deb0",
+      "size_bytes": 632,
+      "tu_file": "src/havok/hkputilities/hkpWorldSnapshotViewer.cpp"
+    },
+    {
+      "name": "?getNameNative@hkpWorldSnapshotViewer@@SAPBDXZ",
+      "symbol": "?getNameNative@hkpWorldSnapshotViewer@@SAPBDXZ",
+      "rva": "0x83f3e128",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkputilities/hkpWorldSnapshotViewer.cpp"
+    },
+    {
+      "name": "?getNamePC@hkpWorldSnapshotViewer@@SAPBDXZ",
+      "symbol": "?getNamePC@hkpWorldSnapshotViewer@@SAPBDXZ",
+      "rva": "0x83f3e138",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkputilities/hkpWorldSnapshotViewer.cpp"
+    },
+    {
+      "name": "??2hkpWorldSnapshotViewer@@SAPAXI@Z",
+      "symbol": "??2hkpWorldSnapshotViewer@@SAPAXI@Z",
+      "rva": "0x83f3e148",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkputilities/hkpWorldSnapshotViewer.cpp"
+    },
+    {
+      "name": "?worldRemovedCallback@hkpWorldViewerBase@@UAAXPAVhkpWorld@@@Z",
+      "symbol": "?worldRemovedCallback@hkpWorldViewerBase@@UAAXPAVhkpWorld@@@Z",
+      "rva": "0x83f3e1b0",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkputilities/hkpWorldSnapshotViewer.cpp"
+    },
+    {
+      "name": "?worldAddedCallback@hkpWorldViewerBase@@UAAXPAVhkpWorld@@@Z",
+      "symbol": "?worldAddedCallback@hkpWorldViewerBase@@UAAXPAVhkpWorld@@@Z",
+      "rva": "0x83f3e1c0",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkputilities/hkpWorldSnapshotViewer.cpp"
+    },
+    {
+      "name": "?getProcessTag@hkpWorldSnapshotViewer@@UAAHXZ",
+      "symbol": "?getProcessTag@hkpWorldSnapshotViewer@@UAAHXZ",
+      "rva": "0x83f3e1d0",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkputilities/hkpWorldSnapshotViewer.cpp"
+    },
+    {
+      "name": "merged_83F3E208",
+      "symbol": "merged_83F3E208",
+      "rva": "0x83f3e208",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpWorldSnapshotViewer.cpp"
+    },
+    {
+      "name": "??3hkpWorldSnapshotViewer@@SAXPAX@Z",
+      "symbol": "??3hkpWorldSnapshotViewer@@SAXPAX@Z",
+      "rva": "0x83f3e250",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkputilities/hkpWorldSnapshotViewer.cpp"
+    },
+    {
+      "name": "??_EhkpWorldSnapshotViewer@@O7AAPAXI@Z",
+      "symbol": "??_EhkpWorldSnapshotViewer@@O7AAPAXI@Z",
+      "rva": "0x83f3e2a8",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkputilities/hkpWorldSnapshotViewer.cpp"
+    },
+    {
+      "name": "??_EhkpWorldSnapshotViewer@@OCA@AAPAXI@Z",
+      "symbol": "??_EhkpWorldSnapshotViewer@@OCA@AAPAXI@Z",
+      "rva": "0x83f3e2b0",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkputilities/hkpWorldSnapshotViewer.cpp"
+    }
+  ]
+}

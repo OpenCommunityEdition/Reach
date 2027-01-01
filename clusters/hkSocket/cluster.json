@@ -1,0 +1,133 @@
+{
+  "cluster": "hkSocket",
+  "description": "havok/hkbase/hkSocket.cpp (17 functions, 1456 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkSocket.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkBsdSocket.h",
+    "src/havok/hkbase/hkSocket.h",
+    "src/havok/hkbase/hkStreamWriter.h"
+  ],
+  "functions": [
+    {
+      "name": "?hkSocketCreate@@YAPAVhkSocket@@XZ",
+      "symbol": "?hkSocketCreate@@YAPAVhkSocket@@XZ",
+      "rva": "0x83ee10c8",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkbase/hkSocket.cpp"
+    },
+    {
+      "name": "??0hkSocket@@IAA@XZ",
+      "symbol": "??0hkSocket@@IAA@XZ",
+      "rva": "0x83ee1120",
+      "size_bytes": 192,
+      "tu_file": "src/havok/hkbase/hkSocket.cpp"
+    },
+    {
+      "name": "?read@ReaderAdapter@hkSocket@@UAAHPAXH@Z",
+      "symbol": "?read@ReaderAdapter@hkSocket@@UAAHPAXH@Z",
+      "rva": "0x83ee11e0",
+      "size_bytes": 176,
+      "tu_file": "src/havok/hkbase/hkSocket.cpp"
+    },
+    {
+      "name": "?isOk@ReaderAdapter@hkSocket@@UBA?AVhkBool@@XZ",
+      "symbol": "?isOk@ReaderAdapter@hkSocket@@UBA?AVhkBool@@XZ",
+      "rva": "0x83ee1290",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkbase/hkSocket.cpp"
+    },
+    {
+      "name": "?write@WriterAdapter@hkSocket@@UAAHPBXH@Z",
+      "symbol": "?write@WriterAdapter@hkSocket@@UAAHPBXH@Z",
+      "rva": "0x83ee12e0",
+      "size_bytes": 176,
+      "tu_file": "src/havok/hkbase/hkSocket.cpp"
+    },
+    {
+      "name": "?isOk@WriterAdapter@hkSocket@@UBA?AVhkBool@@XZ",
+      "symbol": "?isOk@WriterAdapter@hkSocket@@UBA?AVhkBool@@XZ",
+      "rva": "0x83ee1390",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkbase/hkSocket.cpp"
+    },
+    {
+      "name": "??2hkBsdSocket@@SAPAXI@Z",
+      "symbol": "??2hkBsdSocket@@SAPAXI@Z",
+      "rva": "0x83ee13e0",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkbase/hkSocket.cpp"
+    },
+    {
+      "name": "?asyncSelect@hkSocket@@UAA?AW4hkResult@@PAXIW4SOCKET_EVENTS@1@@Z",
+      "symbol": "?asyncSelect@hkSocket@@UAA?AW4hkResult@@PAXIW4SOCKET_EVENTS@1@@Z",
+      "rva": "0x83ee1448",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkbase/hkSocket.cpp"
+    },
+    {
+      "name": "??0ReaderAdapter@hkSocket@@QAA@XZ",
+      "symbol": "??0ReaderAdapter@hkSocket@@QAA@XZ",
+      "rva": "0x83ee1460",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkbase/hkSocket.cpp"
+    },
+    {
+      "name": "??0WriterAdapter@hkSocket@@QAA@XZ",
+      "symbol": "??0WriterAdapter@hkSocket@@QAA@XZ",
+      "rva": "0x83ee14a8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkbase/hkSocket.cpp"
+    },
+    {
+      "name": "merged_83EE14F0",
+      "symbol": "merged_83EE14F0",
+      "rva": "0x83ee14f0",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkbase/hkSocket.cpp"
+    },
+    {
+      "name": "merged_83EE1538",
+      "symbol": "merged_83EE1538",
+      "rva": "0x83ee1538",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkbase/hkSocket.cpp"
+    },
+    {
+      "name": "??1ReaderAdapter@hkSocket@@UAA@XZ",
+      "symbol": "??1ReaderAdapter@hkSocket@@UAA@XZ",
+      "rva": "0x83ee1580",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkbase/hkSocket.cpp"
+    },
+    {
+      "name": "??1WriterAdapter@hkSocket@@UAA@XZ",
+      "symbol": "??1WriterAdapter@hkSocket@@UAA@XZ",
+      "rva": "0x83ee15a8",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkbase/hkSocket.cpp"
+    },
+    {
+      "name": "merged_83EE15D0",
+      "symbol": "merged_83EE15D0",
+      "rva": "0x83ee15d0",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkbase/hkSocket.cpp"
+    },
+    {
+      "name": "??1hkSocket@@UAA@XZ",
+      "symbol": "??1hkSocket@@UAA@XZ",
+      "rva": "0x83ee1618",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkbase/hkSocket.cpp"
+    },
+    {
+      "name": "??__E?s_platformNetInitialized@hkSocket@@2VhkBool@@A@@YAXXZ",
+      "symbol": "??__E?s_platformNetInitialized@hkSocket@@2VhkBool@@A@@YAXXZ",
+      "rva": "0x85012a70",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkbase/hkSocket.cpp"
+    }
+  ]
+}

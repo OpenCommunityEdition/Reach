@@ -1,8 +1,19 @@
 /* ---------- headers */
 
+#define HK_LIBRARY_BUILD
 #include "havok\hkserialize\hkPlatformObjectWriter.h"
 
+#include "havok/hkbase/hkClassMemberClass.h"
+#include "havok/hkbase/hkMemoryRouter.h"
+#include "havok/hkbase/hkOffsetOnlyStreamWriter.h"
+#include "havok/hkbase/hkString.h"
+#include "havok/hkserialize/hkDeepCopier.h"
+#include "havok/hkserialize/hkRelocationInfo.h"
+
 /* ---------- constants */
+
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ ".\\Serialize\\Platform\\hkPlatformObjectWriter.cpp"
 
 /* ---------- definitions */
 
@@ -11,6 +22,87 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+hkPlatformObjectWriter::hkPlatformObjectWriter(hkStructureLayout const & layout)
+{
+    m_copier = new hkObjectCopier(hkStructureLayout::HostLayoutRules, layout, 2);
+    m_cache = getLayout().getRules() == hkStructureLayout::HostLayoutRules ? HK_NULL : new Cache;
+}
+
+hkPlatformObjectWriter::~hkPlatformObjectWriter()
+{
+    m_copier->removeReference();
+    if (m_cache)
+        delete m_cache;
+}
+
+hkResult hkPlatformObjectWriter::writeObject(hkStreamWriter * writer, void const * object, hkClass const & klass, hkRelocationInfo & relocations)
+{
+    hkClass const * klassOut = m_cache ? m_cache->get(&klass, getLayout()) : &klass;
+    hkOffsetOnlyStreamWriter offsetWriter;
+    hkStreamWriter * origWriter = writer;
+    if (m_cache && hkString::strCmp(klassOut->getName(), "hkClass") == 0)
+    {
+        hkClass * copy = m_cache->get(static_cast<hkClass const *>(object), getLayout());
+        offsetWriter.seek(writer->tell(), hkStreamWriter::STREAM_SET);
+        hkRelocationInfo localRelocations;
+        m_copier->copyObject(copy, klass, writer, *klassOut, localRelocations);
+        writer = &offsetWriter;
+    }
+    m_copier->copyObject(object, klass, writer, *klassOut, relocations);
+#line 103
+    HK_ASSERT(0x263de130, writer == origWriter || writer->tell() == origWriter->tell());
+    return writer->isOk() ? HK_SUCCESS : HK_FAILURE;
+}
+
+hkResult hkPlatformObjectWriter::writeRaw(hkStreamWriter * writer, void const * data, int size)
+{
+    return writer->write(data, size) == size ? HK_SUCCESS : HK_FAILURE;
+}
+
+hkStructureLayout const & hkPlatformObjectWriter::getLayout() const
+{
+    return m_copier->getLayoutOut();
+}
+
+hkBool hkStructureLayout::LayoutRules::operator==(LayoutRules const & other) const
+{
+    return m_bytesInPointer == other.m_bytesInPointer && m_littleEndian == other.m_littleEndian &&
+        m_reusePaddingOptimization == other.m_reusePaddingOptimization &&
+        m_emptyBaseClassOptimization == other.m_emptyBaseClassOptimization;
+}
+
+void * hkPlatformObjectWriter::Cache::operator new(unsigned int nbytes)
+{
+#line 27
+    HK_ASSERT(0x6c787b7f, nbytes == sizeof(hkPlatformObjectWriter::Cache));
+    void * ptr = hkMemoryRouter::getInstance().heap().blockAlloc(nbytes);
+    return ptr;
+}
+
+void hkPlatformObjectWriter::Cache::operator delete(void * ptr)
+{
+    if (ptr)
+        hkMemoryRouter::getInstance().heap().blockFree(ptr, sizeof(Cache));
+}
+
+hkPlatformObjectWriter::Cache::~Cache()
+{
+    for (int i = 0; i < m_allocations.getSize(); ++i)
+        hkDeallocate(m_allocations[i]);
+}
+
+hkClass * hkPlatformObjectWriter::Cache::get(hkClass const * klass, hkStructureLayout const & layout)
+{
+    void * copy = HK_NULL;
+    if (m_copies.get(klass, &copy) == HK_FAILURE)
+    {
+        copy = hkDeepCopier::deepCopy(klass, hkClassClass, &m_copies, HK_NULL, HK_NULL, hkObjectCopier::FLAGS_NONE);
+        m_allocations.pushBack(copy);
+        layout.computeMemberOffsetsInplace(*static_cast<hkClass *>(copy), m_done, 1);
+    }
+    return static_cast<hkClass *>(copy);
+}
 
 /* ---------- private code */
 

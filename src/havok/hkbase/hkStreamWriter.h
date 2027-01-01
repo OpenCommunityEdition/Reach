@@ -4,17 +4,24 @@
 
 /* ---------- headers */
 
+#ifdef HK_LIBRARY_BUILD
+#include "havok/hkbase/hkReferencedObject.h"
+#include "havok/hkbase/hkResult.h"
+#else
 #include "omaha\physics\havok_base.h"
+#endif
 
 /* ---------- constants */
 
 /* ---------- definitions */
 
+#ifndef HK_LIBRARY_BUILD
 enum hkResult
 {
     HK_SUCCESS = 0,
     HK_FAILURE = 1
 };
+#endif
 
 class hkStreamWriter : public hkReferencedObject
 {
@@ -28,6 +35,11 @@ public:
 
     hkStreamWriter();
     virtual ~hkStreamWriter();
+#ifdef HK_LIBRARY_BUILD
+    static void * operator new(unsigned int size);
+    static void * operator new(unsigned int, void * storage) { return storage; }
+    static void operator delete(void * pointer);
+#endif
     virtual hkBool isOk() const = 0;
     virtual int write(void const * buffer, int bytes) = 0;
     virtual void flush();

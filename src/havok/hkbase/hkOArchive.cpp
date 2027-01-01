@@ -1,235 +1,263 @@
-/* ---------- headers */
+#define HK_LIBRARY_BUILD
 
-#include "havok\hkbase\hkOArchive.h"
+#include "havok/hkbase/hkOArchive.h"
+#include "havok/hkbase/hkFileSystem.h"
+#include "havok/hkbase/hkMemoryRouter.h"
+#include "havok/hkbase/hkError.h"
+#include "havok/hkbase/hkString.h"
+#include "havok/hkbase/hkBufferedStreamWriter.h"
+#include "havok/hkbase/hkArrayStreamWriter.h"
 
-/* ---------- constants */
+#define __FILE_HAVOK__ ".\\System\\Io\\OArchive\\hkOArchive.cpp"
 
-/* ---------- definitions */
+hkOArchive::hkOArchive(hkStreamWriter * stream, hkBool byteSwap)
+    : m_stream(stream), m_byteSwap(byteSwap)
+{
+    m_stream->addReference();
+}
 
-/* ---------- prototypes */
+hkOArchive::hkOArchive(char const * name, hkBool byteSwap)
+    : m_byteSwap(byteSwap)
+{
+    m_stream = hkFileSystem::getInstance().openWriter(name);
+}
 
-/* ---------- globals */
+hkOArchive::hkOArchive(void * memory, int size, hkBool byteSwap)
+    : m_byteSwap(byteSwap)
+{
+    m_stream = new hkBufferedStreamWriter(memory, size, false);
+}
 
-/* ---------- public code */
+hkOArchive::hkOArchive(hkArray<char> & array, hkBool byteSwap)
+    : m_byteSwap(byteSwap)
+{
+    m_stream = new hkArrayStreamWriter(&array, hkArrayStreamWriter::ARRAY_INPLACE);
+}
 
-/* ---------- private code */
+hkOArchive::~hkOArchive()
+{
+    m_stream->removeReference();
+}
 
-/* ---------- reverse engineering */
+void hkOArchive::write8(signed char value)
+{
+    m_stream->write(&value, 1);
+}
 
-// const hkOArchive::`RTTI Complete Object Locator'; // "??_R4hkOArchive@@6B@"
-// hkOArchive::`RTTI Class Hierarchy Descriptor'; // "??_R3hkOArchive@@8"
-// hkOArchive::`RTTI Base Class Array'; // "??_R2hkOArchive@@8"
-// hkOArchive::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkOArchive@@8"
-// class hkOArchive::`RTTI Type Descriptor'; // "??_R0?AVhkOArchive@@@8"
+void hkOArchive::write8u(unsigned char value)
+{
+    m_stream->write(&value, 1);
+}
 
-// public: hkOArchive::hkOArchive(class hkStreamWriter *, class hkBool);
-// public: hkOArchive::hkOArchive(char const *, class hkBool);
-// public: hkOArchive::hkOArchive(void *, int, class hkBool);
-// public: hkOArchive::hkOArchive(class hkArray<char, struct hkContainerHeapAllocator> &, class hkBool);
-// public: virtual hkOArchive::~hkOArchive(void);
-// public: void hkOArchive::write8(signed char);
-// public: void hkOArchive::write8u(unsigned char);
-// public: void hkOArchive::write16(short);
-// public: void hkOArchive::write16u(unsigned short);
-// public: void hkOArchive::write32(int);
-// public: void hkOArchive::write32u(unsigned int);
-// public: void hkOArchive::write64(__int64);
-// public: void hkOArchive::write64u(unsigned __int64);
-// public: void hkOArchive::writeFloat32(float);
-// public: void hkOArchive::writeDouble64(double);
-// public: void hkOArchive::writeArray8(signed char const *, int);
-// public: void hkOArchive::writeArray8u(unsigned char const *, int);
-// public: void hkOArchive::writeArray16(short const *, int);
-// public: void hkOArchive::writeArray16u(unsigned short const *, int);
-// public: void hkOArchive::writeArray32(int const *, int);
-// public: void hkOArchive::writeArray32u(unsigned int const *, int);
-// public: void hkOArchive::writeArray64(__int64const *, int);
-// public: void hkOArchive::writeArray64u(unsigned __int64const *, int);
-// public: void hkOArchive::writeArrayFloat32(float const *, int);
-// public: void hkOArchive::writeArrayDouble64(double const *, int);
-// public: void hkOArchive::writeArrayGeneric(void const *, int, int);
-// void localbyteswap(char &, char &);
-// public: int hkOArchive::writeRaw(void const *, int);
-// public: void hkOArchive::setByteSwap(class hkBool);
-// public: class hkBool hkOArchive::getByteSwap(void) const;
-// public: class hkBool hkOArchive::isOk(void) const;
-// public: class hkStreamWriter * hkOArchive::getStreamWriter(void);
-// public: void hkOArchive::setStreamWriter(class hkStreamWriter *);
-// merged_83EFBBF0;
-// public: static void hkOArchive::operator delete(void *);
+void hkOArchive::write16(short value)
+{
+    writeArrayGeneric(&value, sizeof(value), 1);
+}
 
-//public: hkOArchive::hkOArchive(class hkStreamWriter *, class hkBool)
-//{
-//    mangled_ppc("??0hkOArchive@@QAA@PAVhkStreamWriter@@VhkBool@@@Z");
-//};
+void hkOArchive::write16u(unsigned short value)
+{
+    writeArrayGeneric(&value, sizeof(value), 1);
+}
 
-//public: hkOArchive::hkOArchive(char const *, class hkBool)
-//{
-//    mangled_ppc("??0hkOArchive@@QAA@PBDVhkBool@@@Z");
-//};
+void hkOArchive::write32(int value)
+{
+    writeArrayGeneric(&value, sizeof(value), 1);
+}
 
-//public: hkOArchive::hkOArchive(void *, int, class hkBool)
-//{
-//    mangled_ppc("??0hkOArchive@@QAA@PAXHVhkBool@@@Z");
-//};
+void hkOArchive::write32u(unsigned int value)
+{
+    writeArrayGeneric(&value, sizeof(value), 1);
+}
 
-//public: hkOArchive::hkOArchive(class hkArray<char, struct hkContainerHeapAllocator> &, class hkBool)
-//{
-//    mangled_ppc("??0hkOArchive@@QAA@AAV?$hkArray@DUhkContainerHeapAllocator@@@@VhkBool@@@Z");
-//};
+void hkOArchive::write64(__int64 value)
+{
+    writeArrayGeneric(&value, sizeof(value), 1);
+}
 
-//public: virtual hkOArchive::~hkOArchive(void)
-//{
-//    mangled_ppc("??1hkOArchive@@UAA@XZ");
-//};
+void hkOArchive::write64u(unsigned __int64 value)
+{
+    writeArrayGeneric(&value, sizeof(value), 1);
+}
 
-//public: void hkOArchive::write8(signed char)
-//{
-//    mangled_ppc("?write8@hkOArchive@@QAAXC@Z");
-//};
+void hkOArchive::writeFloat32(float value)
+{
+    writeArrayGeneric(&value, sizeof(value), 1);
+}
 
-//public: void hkOArchive::write8u(unsigned char)
-//{
-//    mangled_ppc("?write8u@hkOArchive@@QAAXE@Z");
-//};
+void hkOArchive::writeDouble64(double value)
+{
+    writeArrayGeneric(&value, sizeof(value), 1);
+}
 
-//public: void hkOArchive::write16(short)
-//{
-//    mangled_ppc("?write16@hkOArchive@@QAAXF@Z");
-//};
+void hkOArchive::writeArray8(signed char const * values, int count)
+{
+    writeArrayGeneric(values, sizeof(signed char), count);
+}
 
-//public: void hkOArchive::write16u(unsigned short)
-//{
-//    mangled_ppc("?write16u@hkOArchive@@QAAXG@Z");
-//};
+void hkOArchive::writeArray8u(unsigned char const * values, int count)
+{
+    writeArrayGeneric(values, sizeof(unsigned char), count);
+}
 
-//public: void hkOArchive::write32(int)
-//{
-//    mangled_ppc("?write32@hkOArchive@@QAAXH@Z");
-//};
+void hkOArchive::writeArray16(short const * values, int count)
+{
+    writeArrayGeneric(values, sizeof(short), count);
+}
 
-//public: void hkOArchive::write32u(unsigned int)
-//{
-//    mangled_ppc("?write32u@hkOArchive@@QAAXI@Z");
-//};
+void hkOArchive::writeArray16u(unsigned short const * values, int count)
+{
+    writeArrayGeneric(values, sizeof(unsigned short), count);
+}
 
-//public: void hkOArchive::write64(__int64)
-//{
-//    mangled_ppc("?write64@hkOArchive@@QAAX_J@Z");
-//};
+void hkOArchive::writeArray32(int const * values, int count)
+{
+    writeArrayGeneric(values, sizeof(int), count);
+}
 
-//public: void hkOArchive::write64u(unsigned __int64)
-//{
-//    mangled_ppc("?write64u@hkOArchive@@QAAX_K@Z");
-//};
+void hkOArchive::writeArray32u(unsigned int const * values, int count)
+{
+    writeArrayGeneric(values, sizeof(unsigned int), count);
+}
 
-//public: void hkOArchive::writeFloat32(float)
-//{
-//    mangled_ppc("?writeFloat32@hkOArchive@@QAAXM@Z");
-//};
+void hkOArchive::writeArray64(__int64 const * values, int count)
+{
+    writeArrayGeneric(values, sizeof(__int64), count);
+}
 
-//public: void hkOArchive::writeDouble64(double)
-//{
-//    mangled_ppc("?writeDouble64@hkOArchive@@QAAXN@Z");
-//};
+void hkOArchive::writeArray64u(unsigned __int64 const * values, int count)
+{
+    writeArrayGeneric(values, sizeof(unsigned __int64), count);
+}
 
-//public: void hkOArchive::writeArray8(signed char const *, int)
-//{
-//    mangled_ppc("?writeArray8@hkOArchive@@QAAXPBCH@Z");
-//};
+void hkOArchive::writeArrayFloat32(float const * values, int count)
+{
+    writeArrayGeneric(values, sizeof(float), count);
+}
 
-//public: void hkOArchive::writeArray8u(unsigned char const *, int)
-//{
-//    mangled_ppc("?writeArray8u@hkOArchive@@QAAXPBEH@Z");
-//};
+void hkOArchive::writeArrayDouble64(double const * values, int count)
+{
+    writeArrayGeneric(values, sizeof(double), count);
+}
 
-//public: void hkOArchive::writeArray16(short const *, int)
-//{
-//    mangled_ppc("?writeArray16@hkOArchive@@QAAXPBFH@Z");
-//};
+void localbyteswap(char & a, char & b)
+{
+    char temp = a;
+    a = b;
+    b = temp;
+}
 
-//public: void hkOArchive::writeArray16u(unsigned short const *, int)
-//{
-//    mangled_ppc("?writeArray16u@hkOArchive@@QAAXPBGH@Z");
-//};
+void hkOArchive::writeArrayGeneric(void const * data, int elemSize, int count)
+{
+    if (m_byteSwap == false)
+    {
+        m_stream->write(data, count * elemSize);
+        return;
+    }
 
-//public: void hkOArchive::writeArray32(int const *, int)
-//{
-//    mangled_ppc("?writeArray32@hkOArchive@@QAAXPBHH@Z");
-//};
+    const int BUFSIZE = 512;
+    char buf[BUFSIZE];
+    char const * src = static_cast<char const *>(data);
+    int bytesLeft = elemSize * count;
+    int chunkBytes = BUFSIZE;
+    int numElements = BUFSIZE / elemSize;
+#line 179
+    HK_ASSERT(0x14a08fb1, BUFSIZE % elemSize == 0);
 
-//public: void hkOArchive::writeArray32u(unsigned int const *, int)
-//{
-//    mangled_ppc("?writeArray32u@hkOArchive@@QAAXPBIH@Z");
-//};
+    int leftoverBytes = bytesLeft % BUFSIZE;
+    int leftoverElems = leftoverBytes / elemSize;
+#line 183
+    HK_ASSERT(0x7405771d, leftoverBytes % elemSize == 0);
 
-//public: void hkOArchive::writeArray64(__int64const *, int)
-//{
-//    mangled_ppc("?writeArray64@hkOArchive@@QAAXPB_JH@Z");
-//};
+    while (bytesLeft > 0)
+    {
+        if (bytesLeft < BUFSIZE)
+        {
+            chunkBytes = leftoverBytes;
+            numElements = leftoverElems;
+        }
+        hkString::memCpy(buf, src, chunkBytes);
+        switch (elemSize)
+        {
+        case 1:
+            break;
+        case 2:
+        {
+            char * p = buf;
+            for (int i = 0; i < numElements; ++i)
+            {
+                localbyteswap(p[0], p[1]);
+                p += 2;
+            }
+            break;
+        }
+        case 4:
+        {
+            char * p = buf;
+            for (int i = 0; i < numElements; ++i)
+            {
+                localbyteswap(p[0], p[3]);
+                localbyteswap(p[1], p[2]);
+                p += 4;
+            }
+            break;
+        }
+        case 8:
+        {
+            char * p = buf;
+            for (int i = 0; i < numElements; ++i)
+            {
+                localbyteswap(p[0], p[7]);
+                localbyteswap(p[1], p[6]);
+                localbyteswap(p[2], p[5]);
+                localbyteswap(p[3], p[4]);
+                p += 8;
+            }
+            break;
+        }
+        default:
+#line 238
+            HK_ASSERT2(0x2cbaf98f, 0, "elemsize " << elemSize << " not handled.\nelemsize must be a power of two and no greater than 8 (64 bits)");
+        }
+        m_stream->write(buf, chunkBytes);
+        bytesLeft -= chunkBytes;
+        src += chunkBytes;
+    }
+}
 
-//public: void hkOArchive::writeArray64u(unsigned __int64const *, int)
-//{
-//    mangled_ppc("?writeArray64u@hkOArchive@@QAAXPB_KH@Z");
-//};
+int hkOArchive::writeRaw(void const * buffer, int size)
+{
+    return m_stream->write(buffer, size);
+}
 
-//public: void hkOArchive::writeArrayFloat32(float const *, int)
-//{
-//    mangled_ppc("?writeArrayFloat32@hkOArchive@@QAAXPBMH@Z");
-//};
+void hkOArchive::setByteSwap(hkBool byteSwap)
+{
+    m_byteSwap = byteSwap;
+}
 
-//public: void hkOArchive::writeArrayDouble64(double const *, int)
-//{
-//    mangled_ppc("?writeArrayDouble64@hkOArchive@@QAAXPBNH@Z");
-//};
+hkBool hkOArchive::getByteSwap() const
+{
+    return m_byteSwap;
+}
 
-//public: void hkOArchive::writeArrayGeneric(void const *, int, int)
-//{
-//    mangled_ppc("?writeArrayGeneric@hkOArchive@@QAAXPBXHH@Z");
-//};
+hkBool hkOArchive::isOk() const
+{
+    return m_stream->isOk();
+}
 
-//void localbyteswap(char &, char &)
-//{
-//    mangled_ppc("?localbyteswap@@YAXAAD0@Z");
-//};
+hkStreamWriter * hkOArchive::getStreamWriter()
+{
+    return m_stream;
+}
 
-//public: int hkOArchive::writeRaw(void const *, int)
-//{
-//    mangled_ppc("?writeRaw@hkOArchive@@QAAHPBXH@Z");
-//};
+void hkOArchive::setStreamWriter(hkStreamWriter * stream)
+{
+    stream->addReference();
+    m_stream->removeReference();
+    m_stream = stream;
+}
 
-//public: void hkOArchive::setByteSwap(class hkBool)
-//{
-//    mangled_ppc("?setByteSwap@hkOArchive@@QAAXVhkBool@@@Z");
-//};
-
-//public: class hkBool hkOArchive::getByteSwap(void) const
-//{
-//    mangled_ppc("?getByteSwap@hkOArchive@@QBA?AVhkBool@@XZ");
-//};
-
-//public: class hkBool hkOArchive::isOk(void) const
-//{
-//    mangled_ppc("?isOk@hkOArchive@@QBA?AVhkBool@@XZ");
-//};
-
-//public: class hkStreamWriter * hkOArchive::getStreamWriter(void)
-//{
-//    mangled_ppc("?getStreamWriter@hkOArchive@@QAAPAVhkStreamWriter@@XZ");
-//};
-
-//public: void hkOArchive::setStreamWriter(class hkStreamWriter *)
-//{
-//    mangled_ppc("?setStreamWriter@hkOArchive@@QAAXPAVhkStreamWriter@@@Z");
-//};
-
-//merged_83EFBBF0
-//{
-//    mangled_ppc("merged_83EFBBF0");
-//};
-
-//public: static void hkOArchive::operator delete(void *)
-//{
-//    mangled_ppc("??3hkOArchive@@SAXPAX@Z");
-//};
-
+void hkOArchive::operator delete(void * pointer)
+{
+    hkReferencedObject * object = static_cast<hkReferencedObject *>(pointer);
+    hkMemoryRouter::getInstance().heap().blockFree(pointer, object->m_memSizeAndFlags);
+}

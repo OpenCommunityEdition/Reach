@@ -14,6 +14,7 @@
 class hkQuaternion
 {
 public:
+    float const & operator()(int index) const;
     void normalize();
     void setIdentity();
     void setMul(hkQuaternion const & a, hkQuaternion const & b);

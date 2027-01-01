@@ -12,6 +12,16 @@
 class hkFileSystem : public hkReferencedObject, public hkSingleton<hkFileSystem>
 {
 public:
+    enum StdStream
+    {
+        STD_INPUT,
+        STD_OUTPUT,
+        STD_ERROR
+    };
+
+    virtual class hkStreamReader * openReader(char const * name) = 0;
+    virtual class hkStreamWriter * openWriter(char const * name) = 0;
+
     enum FlagValues
     {
         FLAG_FILE = 1,

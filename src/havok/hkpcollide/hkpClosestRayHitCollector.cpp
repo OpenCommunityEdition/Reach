@@ -1,31 +1,16 @@
 /* ---------- headers */
 
-#include "havok\hkpcollide\hkpClosestRayHitCollector.h"
+#include "havok/hkpcollide/hkpClosestRayHitCollector.h"
 
-/* ---------- constants */
+/* ---------- protected code */
 
-/* ---------- definitions */
-
-/* ---------- prototypes */
-
-/* ---------- globals */
-
-/* ---------- public code */
-
-/* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// protected: virtual void hkpClosestRayHitCollector::addRayHit(class hkpCdBody const &, struct hkpShapeRayCastCollectorOutput const &);
-// public: struct hkpShapeRayCastCollectorOutput & hkpShapeRayCastCollectorOutput::operator=(struct hkpShapeRayCastCollectorOutput const &);
-
-//protected: virtual void hkpClosestRayHitCollector::addRayHit(class hkpCdBody const &, struct hkpShapeRayCastCollectorOutput const &)
-//{
-//    mangled_ppc("?addRayHit@hkpClosestRayHitCollector@@MAAXABVhkpCdBody@@ABUhkpShapeRayCastCollectorOutput@@@Z");
-//};
-
-//public: struct hkpShapeRayCastCollectorOutput & hkpShapeRayCastCollectorOutput::operator=(struct hkpShapeRayCastCollectorOutput const &)
-//{
-//    mangled_ppc("??4hkpShapeRayCastCollectorOutput@@QAAAAU0@ABU0@@Z");
-//};
-
+void hkpClosestRayHitCollector::addRayHit(hkpCdBody const & cdBody, hkpShapeRayCastCollectorOutput const & hitInfo)
+{
+    if (hitInfo.m_hitFraction < m_rayHit.m_hitFraction)
+    {
+        static_cast<hkpShapeRayCastCollectorOutput &>(m_rayHit) = hitInfo;
+        shapeKeysFromCdBody(m_rayHit.m_shapeKeys, hkpShapeRayCastOutput::MAX_HIERARCHY_DEPTH, cdBody);
+        m_rayHit.m_rootCollidable = cdBody.getRootCollidable();
+        m_earlyOutHitFraction = hitInfo.m_hitFraction;
+    }
+}

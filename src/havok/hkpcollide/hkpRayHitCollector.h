@@ -8,6 +8,42 @@
 
 /* ---------- definitions */
 
+#include "havok/hkbase/hkVector4.h"
+#include "havok/hkpcollide/hkpCdBodyClass.h"
+
+struct hkpShapeRayCastCollectorOutput
+{
+    hkVector4 m_normal;
+    float m_hitFraction;
+    int m_extraInfo;
+    int m_shapeKeyData[2];
+};
+
+struct hkpShapeRayCastOutput : public hkpShapeRayCastCollectorOutput
+{
+    enum { MAX_HIERARCHY_DEPTH = 8 };
+
+    unsigned int m_shapeKeys[MAX_HIERARCHY_DEPTH];
+    int m_shapeKeyIndex;
+};
+
+struct hkpWorldRayCastOutput : public hkpShapeRayCastOutput
+{
+    hkpCollidable const * m_rootCollidable;
+};
+
+class hkpRayHitCollector
+{
+public:
+    virtual ~hkpRayHitCollector();
+    virtual void addRayHit(hkpCdBody const & cdBody, hkpShapeRayCastCollectorOutput const & hitInfo) = 0;
+
+    static int shapeKeysFromCdBody(unsigned int * keys, int capacity, hkpCdBody const & cdBody);
+
+protected:
+    float m_earlyOutHitFraction;
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

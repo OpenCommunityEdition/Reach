@@ -11,6 +11,7 @@
 #include "havok/hkbase/hkClass.h"
 
 extern hkClass const hkpShapeClass;
+class hkpCollidable;
 class hkpShape;
 
 class hkpCdBody
@@ -18,6 +19,8 @@ class hkpCdBody
 public:
     static hkClass const & staticClass();
     static hkInternalClassMember const Members[];
+
+    hkpCollidable const * getRootCollidable() const;
 
     hkpShape const * m_shape;
     unsigned int m_shapeKey;

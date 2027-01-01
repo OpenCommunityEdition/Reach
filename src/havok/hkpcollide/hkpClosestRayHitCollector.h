@@ -8,6 +8,16 @@
 
 /* ---------- definitions */
 
+#include "havok/hkpcollide/hkpRayHitCollector.h"
+
+class hkpClosestRayHitCollector : public hkpRayHitCollector
+{
+protected:
+    virtual void addRayHit(hkpCdBody const & cdBody, hkpShapeRayCastCollectorOutput const & hitInfo);
+
+    hkpWorldRayCastOutput m_rayHit;
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

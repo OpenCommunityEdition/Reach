@@ -8,6 +8,15 @@
 
 /* ---------- definitions */
 
+namespace hkMath
+{
+    template<typename T>
+    inline T max2(T a, T b)
+    {
+        return a > b ? a : b;
+    }
+}
+
 /* ---------- prototypes */
 
 /* ---------- globals */

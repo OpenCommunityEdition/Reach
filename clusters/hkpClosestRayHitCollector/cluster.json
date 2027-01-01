@@ -1,0 +1,29 @@
+{
+  "cluster": "hkpClosestRayHitCollector",
+  "description": "havok/hkpcollide/hkpClosestRayHitCollector.cpp (2 functions, 296 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpClosestRayHitCollector.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkVector4.h",
+    "src/havok/hkpcollide/hkpCdBodyClass.h",
+    "src/havok/hkpcollide/hkpClosestRayHitCollector.h",
+    "src/havok/hkpcollide/hkpRayHitCollector.h"
+  ],
+  "functions": [
+    {
+      "name": "?addRayHit@hkpClosestRayHitCollector@@MAAXABVhkpCdBody@@ABUhkpShapeRayCastCollectorOutput@@@Z",
+      "symbol": "?addRayHit@hkpClosestRayHitCollector@@MAAXABVhkpCdBody@@ABUhkpShapeRayCastCollectorOutput@@@Z",
+      "rva": "0x83fa4980",
+      "size_bytes": 132,
+      "tu_file": "src/havok/hkpcollide/hkpClosestRayHitCollector.cpp"
+    },
+    {
+      "name": "??4hkpShapeRayCastCollectorOutput@@QAAAAU0@ABU0@@Z",
+      "symbol": "??4hkpShapeRayCastCollectorOutput@@QAAAAU0@ABU0@@Z",
+      "rva": "0x83fa4a08",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkpcollide/hkpClosestRayHitCollector.cpp"
+    }
+  ]
+}

@@ -18,6 +18,9 @@ class hkSweptTransform
 {
 public:
     static hkClass const & staticClass();
+    void approxTransformAt(float time, class hkTransform & result) const;
+    void _approxTransformAt(float time, class hkTransform & result) const;
+    void initSweptTransform(hkVector4 const & position, hkQuaternion const & rotation);
 
     hkVector4 m_centerOfMass0;
     hkVector4 m_centerOfMass1;

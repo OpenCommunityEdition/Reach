@@ -1,0 +1,26 @@
+{
+  "cluster": "hkpVelocityConstraintMotor",
+  "description": "havok/hkpdynamics/hkpVelocityConstraintMotor.cpp (2 functions, 212 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpVelocityConstraintMotor.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpdynamics/hkpVelocityConstraintMotor.h"
+  ],
+  "functions": [
+    {
+      "name": "?clone@hkpVelocityConstraintMotor@@UBAPAVhkpConstraintMotor@@XZ",
+      "symbol": "?clone@hkpVelocityConstraintMotor@@UBAPAVhkpConstraintMotor@@XZ",
+      "rva": "0x8466e7a8",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpdynamics/hkpVelocityConstraintMotor.cpp"
+    },
+    {
+      "name": "??0hkpVelocityConstraintMotor@@QAA@ABV0@@Z",
+      "symbol": "??0hkpVelocityConstraintMotor@@QAA@ABV0@@Z",
+      "rva": "0x8466e808",
+      "size_bytes": 116,
+      "tu_file": "src/havok/hkpdynamics/hkpVelocityConstraintMotor.cpp"
+    }
+  ]
+}

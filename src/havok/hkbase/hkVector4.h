@@ -12,6 +12,9 @@ __declspec(align(16)) class hkVector4
 {
 public:
     hkVector4(hkVector4 const & other);
+    void setXYZ0(hkVector4 const & value);
+    void setZero4();
+    void operator=(hkVector4 const & other);
 
 private:
     float m_quad[4];

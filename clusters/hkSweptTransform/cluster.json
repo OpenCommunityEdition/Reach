@@ -1,0 +1,28 @@
+{
+  "cluster": "hkSweptTransform",
+  "description": "havok/hkbase/hkSweptTransform.cpp (2 functions, 168 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkSweptTransform.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkQuaternion.h",
+    "src/havok/hkbase/hkSweptTransform.h",
+    "src/havok/hkbase/hkVector4.h"
+  ],
+  "functions": [
+    {
+      "name": "?approxTransformAt@hkSweptTransform@@QBAXMAAVhkTransform@@@Z",
+      "symbol": "?approxTransformAt@hkSweptTransform@@QBAXMAAVhkTransform@@@Z",
+      "rva": "0x84c95698",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkbase/hkSweptTransform.cpp"
+    },
+    {
+      "name": "?initSweptTransform@hkSweptTransform@@QAAXABVhkVector4@@ABVhkQuaternion@@@Z",
+      "symbol": "?initSweptTransform@hkSweptTransform@@QAAXABVhkVector4@@ABVhkQuaternion@@@Z",
+      "rva": "0x84c956d0",
+      "size_bytes": 112,
+      "tu_file": "src/havok/hkbase/hkSweptTransform.cpp"
+    }
+  ]
+}

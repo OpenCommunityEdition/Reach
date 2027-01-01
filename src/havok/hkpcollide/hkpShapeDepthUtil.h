@@ -8,6 +8,14 @@
 
 /* ---------- definitions */
 
+#include "omaha/physics/havok.h"
+
+class hkpShapeDepthUtil
+{
+public:
+    static unsigned char getShapeDepth(hkpShape const * shape);
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

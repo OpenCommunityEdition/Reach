@@ -1,0 +1,27 @@
+{
+  "cluster": "hkpShapeDepthUtil",
+  "description": "havok/hkpcollide/hkpShapeDepthUtil.cpp (2 functions, 460 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpShapeDepthUtil.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkMath.h",
+    "src/havok/hkpcollide/hkpShapeDepthUtil.h"
+  ],
+  "functions": [
+    {
+      "name": "?getShapeDepth@hkpShapeDepthUtil@@SAEPBVhkpShape@@@Z",
+      "symbol": "?getShapeDepth@hkpShapeDepthUtil@@SAEPBVhkpShape@@@Z",
+      "rva": "0x84c9e198",
+      "size_bytes": 408,
+      "tu_file": "src/havok/hkpcollide/hkpShapeDepthUtil.cpp"
+    },
+    {
+      "name": "??$max2@E@hkMath@@YAEEE@Z",
+      "symbol": "??$max2@E@hkMath@@YAEEE@Z",
+      "rva": "0x84c9e330",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkpcollide/hkpShapeDepthUtil.cpp"
+    }
+  ]
+}

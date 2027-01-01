@@ -1,31 +1,34 @@
 /* ---------- headers */
 
-#include "havok\hkpcollide\hkpShapeDepthUtil.h"
+#include "havok/hkpcollide/hkpShapeDepthUtil.h"
+#include "havok/hkbase/hkMath.h"
 
 /* ---------- constants */
 
-/* ---------- definitions */
-
-/* ---------- prototypes */
-
-/* ---------- globals */
+#define HK_FILE ".\\Util\\ShapeDepth\\hkpShapeDepthUtil.cpp"
 
 /* ---------- public code */
 
-/* ---------- private code */
+unsigned char hkpShapeDepthUtil::getShapeDepth(hkpShape const * shape)
+{
+    hkpShapeContainer const * container = shape->getContainer();
+    if (container)
+    {
+        unsigned char maxChildDepth = 0;
+        hkpShapeContainer::ShapeBuffer buffer;
 
-/* ---------- reverse engineering */
+        for (hkpShapeKey key = container->getFirstKey(); key != HK_INVALID_SHAPE_KEY; key = container->getNextKey(key))
+        {
+            hkpShape const * childShape = container->getChildShape(key, buffer);
+            maxChildDepth = hkMath::max2(getShapeDepth(childShape), maxChildDepth);
+        }
 
-// public: static unsigned char hkpShapeDepthUtil::getShapeDepth(class hkpShape const *);
-// unsigned char hkMath::max2<unsigned char>(unsigned char, unsigned char);
-
-//public: static unsigned char hkpShapeDepthUtil::getShapeDepth(class hkpShape const *)
-//{
-//    mangled_ppc("?getShapeDepth@hkpShapeDepthUtil@@SAEPBVhkpShape@@@Z");
-//};
-
-//unsigned char hkMath::max2<unsigned char>(unsigned char, unsigned char)
-//{
-//    mangled_ppc("??$max2@E@hkMath@@YAEEE@Z");
-//};
-
+        // One level is added for this container.
+        HK_ASSERT2(0x95bd1a2e, maxChildDepth != 255, "Shape is too deep.");
+        return maxChildDepth + 1;
+    }
+    else
+    {
+        return 0;
+    }
+}

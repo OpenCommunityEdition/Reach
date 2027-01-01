@@ -1,0 +1,36 @@
+{
+  "cluster": "hkxAttribute",
+  "description": "havok/hkSceneData/hkxAttribute.cpp (3 functions, 184 bytes of .text)",
+  "tus": [
+    "src/havok/hkSceneData/hkxAttribute.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkFinishLoadedObjectFlag.h",
+    "src/havok/hkbase/hkRefVariant.h",
+    "src/havok/hkbase/hkStringPtr.h",
+    "src/havok/hkSceneData/hkxAttribute.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkxAttribute@@QAA@XZ",
+      "symbol": "??0hkxAttribute@@QAA@XZ",
+      "rva": "0x848516c0",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkSceneData/hkxAttribute.cpp"
+    },
+    {
+      "name": "??0hkxAttribute@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkxAttribute@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x848516f8",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkSceneData/hkxAttribute.cpp"
+    },
+    {
+      "name": "?setValue@hkxAttribute@@QAAXPAVhkReferencedObject@@PBVhkClass@@@Z",
+      "symbol": "?setValue@hkxAttribute@@QAAXPAVhkReferencedObject@@PBVhkClass@@@Z",
+      "rva": "0x84851740",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkSceneData/hkxAttribute.cpp"
+    }
+  ]
+}

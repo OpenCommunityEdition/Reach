@@ -45,5 +45,9 @@ public:
 
 /* ---------- public code */
 
+inline hkKdTreeCastCollector::~hkKdTreeCastCollector()
+{
+}
+
 #endif // __HKKDTREEAABBCASTUTILS_H__
 

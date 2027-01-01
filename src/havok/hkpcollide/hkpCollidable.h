@@ -34,6 +34,7 @@ public:
         BoundingVolumeData();
         void allocate(int numChildren);
         void deallocate();
+        bool isValid() const;
 
         bool hasAllocations() const
         {
@@ -149,6 +150,7 @@ public:
     void setShape(hkpShape const * shape);
     void setOwner(void * owner);
     void * getOwner() const;
+    int getType() const;
 
     signed char m_ownerOffset;
     unsigned char m_forceCollideOntoPpu;

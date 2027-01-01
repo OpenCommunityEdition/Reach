@@ -138,5 +138,9 @@ public:
 
 /* ---------- public code */
 
+inline hkpIslandActivationListener::~hkpIslandActivationListener()
+{
+}
+
 #endif // __HKPWORLDCALLBACKUTIL_H__
 

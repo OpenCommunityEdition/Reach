@@ -21,8 +21,6 @@ struct hkKdTreeBuildInput
     class Mediator : public hkReferencedObject
     {
     public:
-        Mediator();
-        virtual ~Mediator();
         virtual int getNumPrimitives() const = 0;
     };
 

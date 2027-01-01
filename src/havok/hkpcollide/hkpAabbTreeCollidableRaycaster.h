@@ -34,7 +34,6 @@ public:
     }
 
     hkpAabbTreeCollidableRaycaster();
-    virtual ~hkpAabbTreeCollidableRaycaster() {}
 
     virtual float addLeaf(hkAabbTree<hkAabbTreeData::hkAabbTreeAabb, unsigned short>::Node const * leaf);
     virtual float addLeaf(hkAabbTree<hkAabbTreeData::hkAabbTreeAabb16, unsigned short>::Node const * leaf);

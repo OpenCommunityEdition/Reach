@@ -149,6 +149,8 @@ public:
     class hkpPhysicsSystem * getWorldAsOneSystem() const;
     void addEntityListener(class hkpEntityListener * listener);
     void removeEntityListener(class hkpEntityListener * listener);
+    void addIslandActivationListener(class hkpIslandActivationListener * listener);
+    void removeIslandActivationListener(class hkpIslandActivationListener * listener);
     void addWorldPostSimulationListener(class hkpWorldPostSimulationListener * listener);
     void removeWorldPostSimulationListener(class hkpWorldPostSimulationListener * listener);
     hkpRigidBody * getFixedRigidBody();
@@ -273,6 +275,15 @@ public:
 /* ---------- globals */
 
 /* ---------- public code */
+
+inline hkpRigidBody const * hkpWorld::getFixedRigidBody() const
+{
+    if (this)
+    {
+        m_multiThreadCheck.accessCheck(hkMultiThreadCheck::HK_ACCESS_RO);
+    }
+    return m_fixedRigidBody;
+}
 
 #endif // __HKPWORLD_H__
 

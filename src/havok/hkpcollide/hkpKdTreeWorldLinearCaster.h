@@ -27,6 +27,7 @@ struct hkpLinearCastInput
 class hkpKdTreeWorldLinearCaster : public hkKdTreeCastCollector
 {
 public:
+    virtual ~hkpKdTreeWorldLinearCaster() {}
     void linearCast(hkKdTree const * tree, hkpCollidable const * collidable, hkpLinearCastInput const & input,
         hkpCollidableCollidableFilter const * filter, hkpCollisionInput const & collisionInput, hkpCollisionAgentConfig * config,
         hkpCdPointCollector & castCollector, hkpCdPointCollector * startCollector);

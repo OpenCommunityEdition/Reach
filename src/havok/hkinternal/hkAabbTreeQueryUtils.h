@@ -35,6 +35,9 @@ struct hkAabbTreeQueryUtils
     static int castAabb(hkAabbTree<Aabb, hkIdxType> const * tree, hkAabb const & aabb,
         hkAabbTreeData::CastVolumeInput & input, Collector * collector,
         float earlyOutHitFraction, void ** hitLeaves, int maxNumHits);
+
+    static void castRay(hkAabbTree<Aabb, hkIdxType> const * tree, hkVector4 const & from,
+        hkVector4 const & to, Collector & collector, float earlyOutHitFraction = 1.0f);
 };
 
 /* ---------- prototypes */

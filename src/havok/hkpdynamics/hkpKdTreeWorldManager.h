@@ -28,6 +28,12 @@ struct hkpLinearCastInput;
 struct hkpWorldRayCastInput;
 struct hkpWorldRayCastOutput;
 
+namespace hkAabbTreeData
+{
+    struct hkAabbTreeAabb16;
+}
+template<class Aabb, class hkIdxType> class hkAabbTree;
+
 class hkpTreeWorldManager : public hkReferencedObject
 {
 public:
@@ -37,8 +43,11 @@ public:
         MANAGER_AABBTREE = 1
     };
 
-    hkpTreeWorldManager();
-    virtual ~hkpTreeWorldManager();
+    hkpTreeWorldManager()
+        : m_aabbTree(HK_NULL),
+          m_tree(HK_NULL)
+    {
+    }
     virtual void updateFromWorld(hkJobQueue * queue, hkJobThreadPool * threadPool) = 0;
     virtual bool isUpToDate() const = 0;
     virtual void setUpToDate(bool upToDate) = 0;
@@ -46,11 +55,11 @@ public:
     virtual void castRay(hkpWorldRayCastInput const & input, hkpCollisionFilter const * filter, hkpRayHitCollector & collector) const = 0;
     virtual void linearCast(hkpCollidable const * collA, hkpLinearCastInput const & input, hkpCollidableCollidableFilter const * filter,
         hkpCollisionInput const & collInput, hkpCollisionAgentConfig * config, hkpCdPointCollector & castCollector, hkpCdPointCollector * startCollector) = 0;
-    virtual int calcWorkingBufferSize(int maxSize);
-    virtual void setWorkingBuffer(void * buffer);
+    virtual int calcWorkingBufferSize(int maxSize) { return 0; }
+    virtual void setWorkingBuffer(void * buffer) {}
 
     Type m_type;
-    hkReferencedObject * m_aabbTree;
+    hkAabbTree<hkAabbTreeData::hkAabbTreeAabb16, unsigned short> * m_aabbTree;
     hkKdTree * m_tree;
 };
 

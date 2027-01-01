@@ -5,6 +5,7 @@
 /* ---------- headers */
 
 #include "havok/hkbase/hkError.h"
+#include "havok/hkbase/hkMemoryRouter.h"
 
 /* ---------- constants */
 
@@ -24,8 +25,25 @@ public:
         return memory;
     }
 
-    static void * operator new(unsigned int nbytes);
-    static void operator delete(void * p);
+    static void * operator new(unsigned int nbytes)
+    {
+        if (nbytes != sizeof(hkSemaphore) && hkSingleton<hkError>::getInstance().message(
+            hkError::MESSAGE_ASSERT, 0x6c787b7f, "nbytes == sizeof(hkSemaphore)",
+            "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Common/Base/Thread/Semaphore/hkSemaphore.h", 39))
+        {
+            __debugbreak();
+        }
+        void * memory = hkMemoryRouter::getInstance().heap().blockAlloc(nbytes);
+        return memory;
+    }
+
+    static void operator delete(void * p)
+    {
+        if (p)
+        {
+            hkMemoryRouter::getInstance().heap().blockFree(p, sizeof(hkSemaphore));
+        }
+    }
     hkSemaphore(int initialCount, int maxCount);
     ~hkSemaphore();
 

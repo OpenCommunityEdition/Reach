@@ -25,6 +25,7 @@ namespace hkVector4Util
 {
     void convertAabbToUint32(hkAabb const & aabb, hkVector4 const & offsetLow, hkVector4 const & offsetHigh,
         hkVector4 const & scale, hkAabbUint32 & result);
+    void convertAabbFromUint32(hkAabbUint32 const & aabbIn, hkVector4 const & offsetLow, hkVector4 const & scale, hkAabb & aabbOut);
     void compressExpandedAabbUint32(hkAabbUint32 const & expanded, hkAabbUint32 & result);
     void convertToUint16WithClip(hkVector4 const & position, hkVector4 const & offset, hkVector4 const & scale,
         hkVector4 const & min, hkVector4 const & max, hkIntUnion64 & result);

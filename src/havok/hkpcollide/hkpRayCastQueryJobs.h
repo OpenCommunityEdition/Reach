@@ -310,5 +310,12 @@ inline hkpShapeRayCastJob::hkpShapeRayCastJob(hkpProcessCollisionInput const * i
 
 #pragma pop_macro("__FILE_HAVOK__")
 
+inline hkpKdTreeBuildDistributedJob::hkpKdTreeBuildDistributedJob(hkpCollisionQueryJobHeader * jobHeader)
+    : hkpRayCastQueryJob(RAYCAST_QUERY_KD_TREE_BUILD_FAST_DISTRIBUTED_JOB, sizeof(hkpKdTreeBuildDistributedJob))
+{
+    m_primIndices = HK_NULL;
+    m_jobHeader = jobHeader;
+}
+
 #endif // __HKPRAYCASTQUERYJOBS_H__
 

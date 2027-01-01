@@ -11,6 +11,7 @@
 #include "havok/hkbase/hkAabb.h"
 #include "havok/hkbase/hkArrayUtil.h"
 #include "havok/hkbase/hkMemoryRouter.h"
+#include "havok/hkbase/hkNew.h"
 
 class hkKdTreeNode;
 struct hkKdTreeProjectedEntry;
@@ -54,16 +55,22 @@ public:
     hkKdTree(hkKdTreeCinfo const & info);
     ~hkKdTree();
 
-    static void * operator new(unsigned int nbytes);
-    static void operator delete(void * p);
+#pragma push_macro("__FILE_HAVOK__")
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Common/Internal/KdTree/hkKdTree.h"
+#line 203
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkKdTree)
+#undef __FILE_HAVOK__
+#pragma pop_macro("__FILE_HAVOK__")
 
+    void reset(hkKdTreeCinfo const & cinfo);
     void invalidatePrimitive(unsigned long primitiveId);
 
-    hkKdTreeNode * getRoot();
-    int getNumPrimitives() const;
-    int getNumReservedEmptyNodes() const;
-    int getTotalNumNodes() const;
-    hkKdTreeProjectedEntry * getProjectedEntries();
+    hkKdTreeNode * getRoot() { return m_nodes.begin(); }
+    int getNumPrimitives() const { return m_numPrimitives; }
+    int getNumReservedEmptyNodes() const { return m_numReservedEmptyNodes; }
+    int getTotalNumNodes() const { return m_numReservedEmptyNodes + m_numNodes; }
+    hkKdTreeProjectedEntry * getProjectedEntries() { return m_projectedEntries.begin(); }
 
 private:
     hkArray<hkKdTreeNode> m_nodes;

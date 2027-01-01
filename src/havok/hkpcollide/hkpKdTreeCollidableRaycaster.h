@@ -8,6 +8,7 @@
 
 /* ---------- definitions */
 
+#include "havok/hkbase/hkNew.h"
 #include "havok/hkinternal/hkKdTreeAabbCastUtils.h"
 
 struct hkpWorldRayCastInput;
@@ -19,8 +20,22 @@ class hkpRayHitCollector;
 class hkpKdTreeCollidableRaycaster : public hkKdTreeCastCollector
 {
 public:
-    hkpKdTreeCollidableRaycaster();
-    virtual ~hkpKdTreeCollidableRaycaster();
+    static void operator delete(void * p)
+    {
+        if (p)
+        {
+            hkMemoryRouter::getInstance().heap().blockFree(p, sizeof(hkpKdTreeCollidableRaycaster));
+        }
+    }
+
+    hkpKdTreeCollidableRaycaster()
+        : m_input(HK_NULL),
+          m_collidableFilter(HK_NULL),
+          m_shapeCollectionFilter(HK_NULL),
+          m_result(HK_NULL),
+          m_collector(HK_NULL)
+    {
+    }
 
     hkpWorldRayCastInput const * m_input;
     hkpRayCollidableFilter const * m_collidableFilter;
@@ -28,7 +43,7 @@ public:
     hkpWorldRayCastOutput * m_result;
     hkpRayHitCollector * m_collector;
 
-protected:
+public:
     virtual hkBool addMidPhaseHit(unsigned long primitiveId);
     virtual hkBool hasHit();
     virtual float getHitFraction();

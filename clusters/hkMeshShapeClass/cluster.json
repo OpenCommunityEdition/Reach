@@ -1,0 +1,97 @@
+{
+  "cluster": "hkMeshShapeClass",
+  "description": "havok/hkGeometryUtilities/hkMeshShapeClass.cpp (12 functions, 3000 bytes of .text)",
+  "tus": [
+    "src/havok/hkGeometryUtilities/hkMeshShapeClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkClassEnum.h",
+    "src/havok/hkGeometryUtilities/hkMeshShapeClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkMeshSection@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkMeshSection@@SAABVhkClass@@XZ",
+      "rva": "0x84828bb0",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkGeometryUtilities/hkMeshShapeClass.cpp"
+    },
+    {
+      "name": "?staticClass@hkMeshSectionCinfo@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkMeshSectionCinfo@@SAABVhkClass@@XZ",
+      "rva": "0x84828bc0",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkGeometryUtilities/hkMeshShapeClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkMeshSection@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkMeshSection@@YAXPAX@Z",
+      "rva": "0x84828bd0",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkGeometryUtilities/hkMeshShapeClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkMeshSectionCinfo@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkMeshSectionCinfo@@YAXPAX@Z",
+      "rva": "0x84828bd8",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkGeometryUtilities/hkMeshShapeClass.cpp"
+    },
+    {
+      "name": "??__EhkMeshMaterialClass@@YAXXZ",
+      "symbol": "??__EhkMeshMaterialClass@@YAXXZ",
+      "rva": "0x85026ba0",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkGeometryUtilities/hkMeshShapeClass.cpp"
+    },
+    {
+      "name": "??__EhkMeshSectionClass_Members@@YAXXZ",
+      "symbol": "??__EhkMeshSectionClass_Members@@YAXXZ",
+      "rva": "0x85026c20",
+      "size_bytes": 1464,
+      "tu_file": "src/havok/hkGeometryUtilities/hkMeshShapeClass.cpp"
+    },
+    {
+      "name": "??__EhkMeshSectionClass@@YAXXZ",
+      "symbol": "??__EhkMeshSectionClass@@YAXXZ",
+      "rva": "0x850271d8",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkGeometryUtilities/hkMeshShapeClass.cpp"
+    },
+    {
+      "name": "??__EhkMeshSectionTypeInfo@@YAXXZ",
+      "symbol": "??__EhkMeshSectionTypeInfo@@YAXXZ",
+      "rva": "0x85027258",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkGeometryUtilities/hkMeshShapeClass.cpp"
+    },
+    {
+      "name": "??__EhkMeshSectionCinfoClass_Members@@YAXXZ",
+      "symbol": "??__EhkMeshSectionCinfoClass_Members@@YAXXZ",
+      "rva": "0x85027298",
+      "size_bytes": 864,
+      "tu_file": "src/havok/hkGeometryUtilities/hkMeshShapeClass.cpp"
+    },
+    {
+      "name": "??__EhkMeshSectionCinfoClass@@YAXXZ",
+      "symbol": "??__EhkMeshSectionCinfoClass@@YAXXZ",
+      "rva": "0x850275f8",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkGeometryUtilities/hkMeshShapeClass.cpp"
+    },
+    {
+      "name": "??__EhkMeshSectionCinfoTypeInfo@@YAXXZ",
+      "symbol": "??__EhkMeshSectionCinfoTypeInfo@@YAXXZ",
+      "rva": "0x85027678",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkGeometryUtilities/hkMeshShapeClass.cpp"
+    },
+    {
+      "name": "??__EhkMeshShapeClass@@YAXXZ",
+      "symbol": "??__EhkMeshShapeClass@@YAXXZ",
+      "rva": "0x850276b8",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkGeometryUtilities/hkMeshShapeClass.cpp"
+    }
+  ]
+}

@@ -4,13 +4,91 @@
 
 /* ---------- headers */
 
+#include "havok/hkbase/hkClass.h"
+#include "havok/hkbase/hkClassEnum.h"
+#include "havok/hkbase/hkReferencedObject.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
 
+class hkMeshVertexBuffer;
+
+class hkMeshMaterial : public hkReferencedObject
+{
+};
+
+struct hkMeshSection
+{
+    enum MeshSectionIndexType
+    {
+        INDEX_TYPE_NONE,
+        INDEX_TYPE_UINT16,
+        INDEX_TYPE_UINT32
+    };
+
+    enum PrimitiveType
+    {
+        PRIMITIVE_TYPE_UNKNOWN,
+        PRIMITIVE_TYPE_POINT_LIST,
+        PRIMITIVE_TYPE_LINE_LIST,
+        PRIMITIVE_TYPE_TRIANGLE_LIST,
+        PRIMITIVE_TYPE_TRIANGLE_STRIP
+    };
+
+    static hkClass const & staticClass();
+
+    unsigned char m_primitiveType;
+    int m_numPrimitives;
+    int m_numIndices;
+    int m_vertexStartIndex;
+    int m_transformIndex;
+    unsigned char m_indexType;
+    void const * m_indices;
+    hkMeshVertexBuffer * m_vertexBuffer;
+    hkMeshMaterial * m_material;
+    int m_sectionIndex;
+};
+
+struct hkMeshSectionCinfo
+{
+    static hkClass const & staticClass();
+
+    hkMeshVertexBuffer * m_vertexBuffer;
+    hkMeshMaterial * m_material;
+    unsigned char m_primitiveType;
+    int m_numPrimitives;
+    unsigned char m_indexType;
+    void const * m_indices;
+    int m_vertexStartIndex;
+    int m_transformIndex;
+};
+
+class hkMeshShape : public hkReferencedObject
+{
+public:
+    enum AccessFlags
+    {
+        ACCESS_INDICES = 1,
+        ACCESS_VERTEX_BUFFER = 2
+    };
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */
+
+extern hkClass const hkReferencedObjectClass;
+extern hkClass const hkMeshVertexBufferClass;
+extern hkClass const hkMeshMaterialClass;
+extern hkClass const hkMeshSectionClass;
+extern hkClass const hkMeshSectionCinfoClass;
+extern hkClass const hkMeshShapeClass;
+extern hkTypeInfo const hkMeshSectionTypeInfo;
+extern hkTypeInfo const hkMeshSectionCinfoTypeInfo;
+extern hkClassEnum const * hkMeshSectionMeshSectionIndexTypeEnum;
+extern hkClassEnum const * hkMeshSectionPrimitiveTypeEnum;
+extern hkClassEnum const * hkMeshShapeAccessFlagsEnum;
 
 /* ---------- public code */
 

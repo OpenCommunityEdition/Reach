@@ -4,9 +4,37 @@
 
 /* ---------- headers */
 
+#include "havok\hkbase\hkStreamWriter.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
+
+class hkStreamReader : public hkReferencedObject
+{
+public:
+    enum SeekWhence
+    {
+        STREAM_SET,
+        STREAM_CUR,
+        STREAM_END
+    };
+
+    hkStreamReader();
+    virtual ~hkStreamReader();
+    static void operator delete(void * pointer);
+
+    virtual hkBool isOk() const = 0;
+    virtual int read(void * buffer, int bytes) = 0;
+    virtual int skip(int bytes);
+    int readChar();
+    virtual hkBool markSupported() const;
+    virtual hkResult setMark(int markLimit);
+    virtual hkResult rewindToMark();
+    virtual hkBool seekTellSupported() const;
+    virtual hkResult seek(int offset, SeekWhence whence);
+    virtual int tell() const;
+};
 
 /* ---------- prototypes */
 

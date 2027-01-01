@@ -1,0 +1,28 @@
+{
+  "cluster": "hkpMotionClass",
+  "description": "havok/hkpdynamics/hkpMotionClass.cpp (2 functions, 1892 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpMotionClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkClassEnum.h",
+    "src/havok/hkpdynamics/hkpMotion.h",
+    "src/havok/hkpdynamics/hkpMotionClass.h"
+  ],
+  "functions": [
+    {
+      "name": "??__EhkpMotionClass_Members@@YAXXZ",
+      "symbol": "??__EhkpMotionClass_Members@@YAXXZ",
+      "rva": "0x8501cfc0",
+      "size_bytes": 1760,
+      "tu_file": "src/havok/hkpdynamics/hkpMotionClass.cpp"
+    },
+    {
+      "name": "??__EhkpMotionClass@@YAXXZ",
+      "symbol": "??__EhkpMotionClass@@YAXXZ",
+      "rva": "0x8501d6a0",
+      "size_bytes": 132,
+      "tu_file": "src/havok/hkpdynamics/hkpMotionClass.cpp"
+    }
+  ]
+}

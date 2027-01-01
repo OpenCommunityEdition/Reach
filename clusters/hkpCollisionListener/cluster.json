@@ -1,0 +1,55 @@
+{
+  "cluster": "hkpCollisionListener",
+  "description": "havok/hkpdynamics/hkpCollisionListener.cpp (6 functions, 1412 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpCollisionListener.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/physics/havok_listeners.h",
+    "src/havok/hkpdynamics/hkpCollisionListener.h"
+  ],
+  "functions": [
+    {
+      "name": "?contactPointCallback@hkpCollisionListener@@UAAXABVhkpContactPointEvent@@@Z",
+      "symbol": "?contactPointCallback@hkpCollisionListener@@UAAXABVhkpContactPointEvent@@@Z",
+      "rva": "0x84657ac0",
+      "size_bytes": 440,
+      "tu_file": "src/havok/hkpdynamics/hkpCollisionListener.cpp"
+    },
+    {
+      "name": "?getSeparatingVelocity@hkpContactPointEvent@@QBAMXZ",
+      "symbol": "?getSeparatingVelocity@hkpContactPointEvent@@QBAMXZ",
+      "rva": "0x84657c78",
+      "size_bytes": 152,
+      "tu_file": "src/havok/hkpdynamics/hkpCollisionListener.cpp"
+    },
+    {
+      "name": "?setSeparatingVelocity@hkpContactPointEvent@@QBAXM@Z",
+      "symbol": "?setSeparatingVelocity@hkpContactPointEvent@@QBAXM@Z",
+      "rva": "0x84657d10",
+      "size_bytes": 220,
+      "tu_file": "src/havok/hkpdynamics/hkpCollisionListener.cpp"
+    },
+    {
+      "name": "?getRotateNormal@hkpContactPointEvent@@QBAMXZ",
+      "symbol": "?getRotateNormal@hkpContactPointEvent@@QBAMXZ",
+      "rva": "0x84657df0",
+      "size_bytes": 212,
+      "tu_file": "src/havok/hkpdynamics/hkpCollisionListener.cpp"
+    },
+    {
+      "name": "?setRotateNormal@hkpContactPointEvent@@QBAXM@Z",
+      "symbol": "?setRotateNormal@hkpContactPointEvent@@QBAXM@Z",
+      "rva": "0x84657ec8",
+      "size_bytes": 220,
+      "tu_file": "src/havok/hkpdynamics/hkpCollisionListener.cpp"
+    },
+    {
+      "name": "??0hkpContactPointConfirmedEvent@@QAA@W4Type@hkpContactPointAddedEvent@@PBVhkpCollidable@@1PBVhkpSimpleContactConstraintData@@PAVhkContactPoint@@PAVhkpContactPointProperties@@MM@Z",
+      "symbol": "??0hkpContactPointConfirmedEvent@@QAA@W4Type@hkpContactPointAddedEvent@@PBVhkpCollidable@@1PBVhkpSimpleContactConstraintData@@PAVhkContactPoint@@PAVhkpContactPointProperties@@MM@Z",
+      "rva": "0x84657fa8",
+      "size_bytes": 168,
+      "tu_file": "src/havok/hkpdynamics/hkpCollisionListener.cpp"
+    }
+  ]
+}

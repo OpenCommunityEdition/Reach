@@ -1,0 +1,98 @@
+{
+  "cluster": "hkMemoryStreamReader",
+  "description": "havok/hkbase/hkMemoryStreamReader.cpp (12 functions, 1392 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkMemoryStreamReader.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkMemoryStreamReader.h",
+    "src/havok/hkbase/hkStreamReader.h",
+    "src/havok/hkbase/hkString.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkMemoryStreamReader@@QAA@PBXHW4MemoryType@0@@Z",
+      "symbol": "??0hkMemoryStreamReader@@QAA@PBXHW4MemoryType@0@@Z",
+      "rva": "0x84c999d8",
+      "size_bytes": 192,
+      "tu_file": "src/havok/hkbase/hkMemoryStreamReader.cpp"
+    },
+    {
+      "name": "??1hkMemoryStreamReader@@UAA@XZ",
+      "symbol": "??1hkMemoryStreamReader@@UAA@XZ",
+      "rva": "0x84c99a98",
+      "size_bytes": 100,
+      "tu_file": "src/havok/hkbase/hkMemoryStreamReader.cpp"
+    },
+    {
+      "name": "?read@hkMemoryStreamReader@@UAAHPAXH@Z",
+      "symbol": "?read@hkMemoryStreamReader@@UAAHPAXH@Z",
+      "rva": "0x84c99b00",
+      "size_bytes": 264,
+      "tu_file": "src/havok/hkbase/hkMemoryStreamReader.cpp"
+    },
+    {
+      "name": "?skip@hkMemoryStreamReader@@UAAHH@Z",
+      "symbol": "?skip@hkMemoryStreamReader@@UAAHH@Z",
+      "rva": "0x84c99c08",
+      "size_bytes": 228,
+      "tu_file": "src/havok/hkbase/hkMemoryStreamReader.cpp"
+    },
+    {
+      "name": "?isOk@hkMemoryStreamReader@@UBA?AVhkBool@@XZ",
+      "symbol": "?isOk@hkMemoryStreamReader@@UBA?AVhkBool@@XZ",
+      "rva": "0x84c99cf0",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkbase/hkMemoryStreamReader.cpp"
+    },
+    {
+      "name": "?markSupported@hkMemoryStreamReader@@UBA?AVhkBool@@XZ",
+      "symbol": "?markSupported@hkMemoryStreamReader@@UBA?AVhkBool@@XZ",
+      "rva": "0x84c99d48",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkbase/hkMemoryStreamReader.cpp"
+    },
+    {
+      "name": "?setMark@hkMemoryStreamReader@@UAA?AW4hkResult@@H@Z",
+      "symbol": "?setMark@hkMemoryStreamReader@@UAA?AW4hkResult@@H@Z",
+      "rva": "0x84c99d90",
+      "size_bytes": 32,
+      "tu_file": "src/havok/hkbase/hkMemoryStreamReader.cpp"
+    },
+    {
+      "name": "?rewindToMark@hkMemoryStreamReader@@UAA?AW4hkResult@@XZ",
+      "symbol": "?rewindToMark@hkMemoryStreamReader@@UAA?AW4hkResult@@XZ",
+      "rva": "0x84c99db0",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkbase/hkMemoryStreamReader.cpp"
+    },
+    {
+      "name": "?seekTellSupported@hkMemoryStreamReader@@UBA?AVhkBool@@XZ",
+      "symbol": "?seekTellSupported@hkMemoryStreamReader@@UBA?AVhkBool@@XZ",
+      "rva": "0x84c99de8",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkbase/hkMemoryStreamReader.cpp"
+    },
+    {
+      "name": "?seek@hkMemoryStreamReader@@UAA?AW4hkResult@@HW4SeekWhence@hkStreamReader@@@Z",
+      "symbol": "?seek@hkMemoryStreamReader@@UAA?AW4hkResult@@HW4SeekWhence@hkStreamReader@@@Z",
+      "rva": "0x84c99e20",
+      "size_bytes": 232,
+      "tu_file": "src/havok/hkbase/hkMemoryStreamReader.cpp"
+    },
+    {
+      "name": "?tell@hkMemoryStreamReader@@UBAHXZ",
+      "symbol": "?tell@hkMemoryStreamReader@@UBAHXZ",
+      "rva": "0x84c99f08",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkbase/hkMemoryStreamReader.cpp"
+    },
+    {
+      "name": "merged_84C99F18",
+      "symbol": "merged_84C99F18",
+      "rva": "0x84c99f18",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkbase/hkMemoryStreamReader.cpp"
+    }
+  ]
+}

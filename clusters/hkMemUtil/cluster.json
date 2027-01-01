@@ -1,0 +1,68 @@
+{
+  "cluster": "hkMemUtil",
+  "description": "havok/hkbase/hkMemUtil.cpp (8 functions, 2516 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkMemUtil.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkMemUtil.h"
+  ],
+  "functions": [
+    {
+      "name": "?memCpy@hkMemUtil@@YAXPAXPBXH@Z",
+      "symbol": "?memCpy@hkMemUtil@@YAXPAXPBXH@Z",
+      "rva": "0x83ee1658",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkbase/hkMemUtil.cpp"
+    },
+    {
+      "name": "?memSet@hkMemUtil@@YAXPAXHH@Z",
+      "symbol": "?memSet@hkMemUtil@@YAXPAXHH@Z",
+      "rva": "0x83ee1690",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkbase/hkMemUtil.cpp"
+    },
+    {
+      "name": "?memCpyBackwards@hkMemUtil@@YAXPAXPBXH@Z",
+      "symbol": "?memCpyBackwards@hkMemUtil@@YAXPAXPBXH@Z",
+      "rva": "0x83ee16c8",
+      "size_bytes": 452,
+      "tu_file": "src/havok/hkbase/hkMemUtil.cpp"
+    },
+    {
+      "name": "?memMove@hkMemUtil@@YAXPAXPBXH@Z",
+      "symbol": "?memMove@hkMemUtil@@YAXPAXPBXH@Z",
+      "rva": "0x83ee1890",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkbase/hkMemUtil.cpp"
+    },
+    {
+      "name": "??$memCopyBackwards@$07@@YAXPAXPBXH@Z",
+      "symbol": "??$memCopyBackwards@$07@@YAXPAXPBXH@Z",
+      "rva": "0x83ee1900",
+      "size_bytes": 476,
+      "tu_file": "src/havok/hkbase/hkMemUtil.cpp"
+    },
+    {
+      "name": "??$memCopyBackwards@$03@@YAXPAXPBXH@Z",
+      "symbol": "??$memCopyBackwards@$03@@YAXPAXPBXH@Z",
+      "rva": "0x83ee1ae0",
+      "size_bytes": 476,
+      "tu_file": "src/havok/hkbase/hkMemUtil.cpp"
+    },
+    {
+      "name": "??$memCopyBackwards@$01@@YAXPAXPBXH@Z",
+      "symbol": "??$memCopyBackwards@$01@@YAXPAXPBXH@Z",
+      "rva": "0x83ee1cc0",
+      "size_bytes": 476,
+      "tu_file": "src/havok/hkbase/hkMemUtil.cpp"
+    },
+    {
+      "name": "??$memCopyBackwards@$00@@YAXPAXPBXH@Z",
+      "symbol": "??$memCopyBackwards@$00@@YAXPAXPBXH@Z",
+      "rva": "0x83ee1ea0",
+      "size_bytes": 416,
+      "tu_file": "src/havok/hkbase/hkMemUtil.cpp"
+    }
+  ]
+}

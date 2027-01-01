@@ -1,97 +1,130 @@
 /* ---------- headers */
 
 #include "havok\hkbase\hkMemoryStreamReader.h"
-
-/* ---------- constants */
-
-/* ---------- definitions */
-
-/* ---------- prototypes */
-
-/* ---------- globals */
+#include "havok\hkbase\hkString.h"
 
 /* ---------- public code */
 
-/* ---------- private code */
+hkMemoryStreamReader::hkMemoryStreamReader(void const * memory, int size, MemoryType memoryType) :
+    m_position(0),
+    m_size(size),
+    m_mark(-1),
+    m_memoryType(memoryType)
+{
+    if (m_memoryType == MEMORY_COPY)
+    {
+        m_buffer = hkAllocate<char>(size, 27);
+        hkString::memCpy(m_buffer, memory, size);
+    }
+    else
+    {
+        m_buffer = static_cast<char *>(const_cast<void *>(memory));
+    }
+}
 
-/* ---------- reverse engineering */
+hkMemoryStreamReader::~hkMemoryStreamReader()
+{
+    if (m_memoryType == MEMORY_COPY || m_memoryType == MEMORY_TAKE)
+    {
+        hkDeallocate(m_buffer);
+    }
+}
 
-// const hkMemoryStreamReader::`RTTI Complete Object Locator'; // "??_R4hkMemoryStreamReader@@6B@"
-// hkMemoryStreamReader::`RTTI Class Hierarchy Descriptor'; // "??_R3hkMemoryStreamReader@@8"
-// hkMemoryStreamReader::`RTTI Base Class Array'; // "??_R2hkMemoryStreamReader@@8"
-// hkMemoryStreamReader::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkMemoryStreamReader@@8"
-// class hkMemoryStreamReader::`RTTI Type Descriptor'; // "??_R0?AVhkMemoryStreamReader@@@8"
+int hkMemoryStreamReader::read(void * buffer, int bytes)
+{
+    if (isOk())
+    {
+        int available = m_size - m_position;
+        int count = bytes < available ? bytes : available;
+        hkString::memCpy(buffer, m_buffer + m_position, count);
+        m_position += count;
+        if (count == 0 && bytes != 0)
+        {
+            m_position = m_size + 1;
+        }
+        return count;
+    }
+    return 0;
+}
 
-// public: hkMemoryStreamReader::hkMemoryStreamReader(void const *, int, enum hkMemoryStreamReader::MemoryType);
-// public: virtual hkMemoryStreamReader::~hkMemoryStreamReader(void);
-// public: virtual int hkMemoryStreamReader::read(void *, int);
-// public: virtual int hkMemoryStreamReader::skip(int);
-// public: virtual class hkBool hkMemoryStreamReader::isOk(void) const;
-// public: virtual class hkBool hkMemoryStreamReader::markSupported(void) const;
-// public: virtual enum hkResult hkMemoryStreamReader::setMark(int);
-// public: virtual enum hkResult hkMemoryStreamReader::rewindToMark(void);
-// public: virtual class hkBool hkMemoryStreamReader::seekTellSupported(void) const;
-// public: virtual enum hkResult hkMemoryStreamReader::seek(int, enum hkStreamReader::SeekWhence);
-// public: virtual int hkMemoryStreamReader::tell(void) const;
-// merged_84C99F18;
+int hkMemoryStreamReader::skip(int bytes)
+{
+    if (isOk())
+    {
+        int available = m_size - m_position;
+        int count = bytes < available ? bytes : available;
+        m_position += count;
+        if (count == 0 && bytes != 0)
+        {
+            m_position = m_size + 1;
+        }
+        return count;
+    }
+    return 0;
+}
 
-//public: hkMemoryStreamReader::hkMemoryStreamReader(void const *, int, enum hkMemoryStreamReader::MemoryType)
-//{
-//    mangled_ppc("??0hkMemoryStreamReader@@QAA@PBXHW4MemoryType@0@@Z");
-//};
+hkBool hkMemoryStreamReader::isOk() const
+{
+    return m_position != m_size + 1;
+}
 
-//public: virtual hkMemoryStreamReader::~hkMemoryStreamReader(void)
-//{
-//    mangled_ppc("??1hkMemoryStreamReader@@UAA@XZ");
-//};
+hkBool hkMemoryStreamReader::markSupported() const
+{
+    return m_size != 0;
+}
 
-//public: virtual int hkMemoryStreamReader::read(void *, int)
-//{
-//    mangled_ppc("?read@hkMemoryStreamReader@@UAAHPAXH@Z");
-//};
+hkResult hkMemoryStreamReader::setMark(int markLimit)
+{
+    m_mark = m_position;
+    return HK_SUCCESS;
+}
 
-//public: virtual int hkMemoryStreamReader::skip(int)
-//{
-//    mangled_ppc("?skip@hkMemoryStreamReader@@UAAHH@Z");
-//};
+hkResult hkMemoryStreamReader::rewindToMark()
+{
+    if (m_mark >= 0)
+    {
+        m_position = m_mark;
+        return HK_SUCCESS;
+    }
+    return HK_FAILURE;
+}
 
-//public: virtual class hkBool hkMemoryStreamReader::isOk(void) const
-//{
-//    mangled_ppc("?isOk@hkMemoryStreamReader@@UBA?AVhkBool@@XZ");
-//};
+hkBool hkMemoryStreamReader::seekTellSupported() const
+{
+    return true;
+}
 
-//public: virtual class hkBool hkMemoryStreamReader::markSupported(void) const
-//{
-//    mangled_ppc("?markSupported@hkMemoryStreamReader@@UBA?AVhkBool@@XZ");
-//};
+hkResult hkMemoryStreamReader::seek(int offset, SeekWhence whence)
+{
+    int newPos = -1;
+    switch (whence)
+    {
+    case STREAM_SET:
+        newPos = offset;
+        break;
+    case STREAM_CUR:
+        newPos = m_position + offset;
+        break;
+    case STREAM_END:
+        newPos = m_size - offset;
+        break;
+    }
+    hkResult result = HK_SUCCESS;
+    if (newPos < 0)
+    {
+        newPos = 0;
+        result = HK_FAILURE;
+    }
+    else if (newPos > m_size)
+    {
+        newPos = m_size;
+        result = HK_FAILURE;
+    }
+    m_position = newPos;
+    return result;
+}
 
-//public: virtual enum hkResult hkMemoryStreamReader::setMark(int)
-//{
-//    mangled_ppc("?setMark@hkMemoryStreamReader@@UAA?AW4hkResult@@H@Z");
-//};
-
-//public: virtual enum hkResult hkMemoryStreamReader::rewindToMark(void)
-//{
-//    mangled_ppc("?rewindToMark@hkMemoryStreamReader@@UAA?AW4hkResult@@XZ");
-//};
-
-//public: virtual class hkBool hkMemoryStreamReader::seekTellSupported(void) const
-//{
-//    mangled_ppc("?seekTellSupported@hkMemoryStreamReader@@UBA?AVhkBool@@XZ");
-//};
-
-//public: virtual enum hkResult hkMemoryStreamReader::seek(int, enum hkStreamReader::SeekWhence)
-//{
-//    mangled_ppc("?seek@hkMemoryStreamReader@@UAA?AW4hkResult@@HW4SeekWhence@hkStreamReader@@@Z");
-//};
-
-//public: virtual int hkMemoryStreamReader::tell(void) const
-//{
-//    mangled_ppc("?tell@hkMemoryStreamReader@@UBAHXZ");
-//};
-
-//merged_84C99F18
-//{
-//    mangled_ppc("merged_84C99F18");
-//};
-
+int hkMemoryStreamReader::tell() const
+{
+    return m_position;
+}

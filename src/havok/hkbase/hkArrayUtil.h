@@ -12,6 +12,20 @@
 
 /* ---------- definitions */
 
+// The Omaha forward declarations use a different hkTraitBool template.
+#ifndef __HAVOK_BASE_H__
+template<>
+struct hkIsPodType<int> : public hkTraitBool<true>
+{
+};
+
+#endif
+
+struct hkContainerTempAllocator
+{
+    hkMemoryAllocator & get(void * p);
+};
+
 struct hkArrayUtil
 {
     template<typename T>
@@ -51,6 +65,9 @@ public:
         HK_ASSERT2(0x1129f768, m_size==0, "Array elements not destructed");
         HK_ASSERT2(0x1129f769, m_capacityAndFlags&DONT_DEALLOCATE_FLAG, "Array memory not freed");
     }
+
+    T & operator[](int i);
+    T const & operator[](int i) const;
 
     inline T * begin()
     {
@@ -100,6 +117,10 @@ template<typename T, typename Allocator = hkContainerHeapAllocator>
 class hkArray : public hkArrayBase<T>
 {
 public:
+    explicit hkArray(int size);
+    void setSize(int size);
+    void pushBack(T const & value);
+
     inline hkArray(T * buffer, int size, int capacity)
         : hkArrayBase<T>(buffer, size, capacity)
     {

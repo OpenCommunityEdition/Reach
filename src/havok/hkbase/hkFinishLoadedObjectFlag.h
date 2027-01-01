@@ -3,5 +3,6 @@
 class hkFinishLoadedObjectFlag
 {
 public:
+    hkFinishLoadedObjectFlag();
     int m_finishing;
 };

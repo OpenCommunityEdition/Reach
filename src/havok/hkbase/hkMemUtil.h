@@ -8,7 +8,21 @@
 
 /* ---------- definitions */
 
+template<unsigned N> struct hkMemCopyWord;
+template<> struct hkMemCopyWord<1> { typedef unsigned char Type; };
+template<> struct hkMemCopyWord<2> { typedef unsigned short Type; };
+template<> struct hkMemCopyWord<4> { typedef unsigned int Type; };
+template<> struct hkMemCopyWord<8> { typedef unsigned __int64 Type; };
+
 /* ---------- prototypes */
+
+namespace hkMemUtil
+{
+    void memCpy(void * dst, void const * src, int nbytes);
+    void memSet(void * dst, int value, int nbytes);
+    void memCpyBackwards(void * dst, void const * src, int nbytes);
+    void memMove(void * dst, void const * src, int nbytes);
+}
 
 /* ---------- globals */
 

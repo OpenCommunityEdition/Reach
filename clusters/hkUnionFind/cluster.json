@@ -1,0 +1,97 @@
+{
+  "cluster": "hkUnionFind",
+  "description": "havok/hkbase/hkUnionFind.cpp (12 functions, 3176 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkUnionFind.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkArrayUtil.h",
+    "src/havok/hkbase/hkUnionFind.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkUnionFind@@QAA@AAV?$hkFixedArray@H@@H@Z",
+      "symbol": "??0hkUnionFind@@QAA@AAV?$hkFixedArray@H@@H@Z",
+      "rva": "0x84c94988",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkbase/hkUnionFind.cpp"
+    },
+    {
+      "name": "?findRootOfNode@hkUnionFind@@QAAHH@Z",
+      "symbol": "?findRootOfNode@hkUnionFind@@QAAHH@Z",
+      "rva": "0x84c94a10",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkbase/hkUnionFind.cpp"
+    },
+    {
+      "name": "?unionRoots@hkUnionFind@@QAAXHH@Z",
+      "symbol": "?unionRoots@hkUnionFind@@QAAXHH@Z",
+      "rva": "0x84c94a40",
+      "size_bytes": 280,
+      "tu_file": "src/havok/hkbase/hkUnionFind.cpp"
+    },
+    {
+      "name": "?addEdge@hkUnionFind@@QAAXHH@Z",
+      "symbol": "?addEdge@hkUnionFind@@QAAXHH@Z",
+      "rva": "0x84c94b58",
+      "size_bytes": 236,
+      "tu_file": "src/havok/hkbase/hkUnionFind.cpp"
+    },
+    {
+      "name": "?collapseTree@hkUnionFind@@AAAXXZ",
+      "symbol": "?collapseTree@hkUnionFind@@AAAXXZ",
+      "rva": "0x84c94c48",
+      "size_bytes": 192,
+      "tu_file": "src/havok/hkbase/hkUnionFind.cpp"
+    },
+    {
+      "name": "?assignGroups@hkUnionFind@@QAAXAAV?$hkArray@HUhkContainerHeapAllocator@@@@@Z",
+      "symbol": "?assignGroups@hkUnionFind@@QAAXAAV?$hkArray@HUhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x84c94d08",
+      "size_bytes": 352,
+      "tu_file": "src/havok/hkbase/hkUnionFind.cpp"
+    },
+    {
+      "name": "?moveBiggestGroupToIndexZero@hkUnionFind@@QAAHAAV?$hkArray@HUhkContainerHeapAllocator@@@@@Z",
+      "symbol": "?moveBiggestGroupToIndexZero@hkUnionFind@@QAAHAAV?$hkArray@HUhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x84c94e68",
+      "size_bytes": 532,
+      "tu_file": "src/havok/hkbase/hkUnionFind.cpp"
+    },
+    {
+      "name": "?reindex@hkUnionFind@@QAAXABV?$hkFixedArray@H@@HAAV?$hkArray@HUhkContainerHeapAllocator@@@@@Z",
+      "symbol": "?reindex@hkUnionFind@@QAAXABV?$hkFixedArray@H@@HAAV?$hkArray@HUhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x84c95080",
+      "size_bytes": 568,
+      "tu_file": "src/havok/hkbase/hkUnionFind.cpp"
+    },
+    {
+      "name": "?sortByGroupId@hkUnionFind@@QBAXABV?$hkArray@HUhkContainerHeapAllocator@@@@AAV2@@Z",
+      "symbol": "?sortByGroupId@hkUnionFind@@QBAXABV?$hkArray@HUhkContainerHeapAllocator@@@@AAV2@@Z",
+      "rva": "0x84c952b8",
+      "size_bytes": 376,
+      "tu_file": "src/havok/hkbase/hkUnionFind.cpp"
+    },
+    {
+      "name": "?_findRootOfNode@hkUnionFind@@AAAHH@Z",
+      "symbol": "?_findRootOfNode@hkUnionFind@@AAAHH@Z",
+      "rva": "0x84c95430",
+      "size_bytes": 196,
+      "tu_file": "src/havok/hkbase/hkUnionFind.cpp"
+    },
+    {
+      "name": "?_unionRoots@hkUnionFind@@AAAXHH@Z",
+      "symbol": "?_unionRoots@hkUnionFind@@AAAXHH@Z",
+      "rva": "0x84c954f8",
+      "size_bytes": 244,
+      "tu_file": "src/havok/hkbase/hkUnionFind.cpp"
+    },
+    {
+      "name": "?getSizeDebug@?$hkFixedArray@H@@QBAHXZ",
+      "symbol": "?getSizeDebug@?$hkFixedArray@H@@QBAHXZ",
+      "rva": "0x84c955f0",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkbase/hkUnionFind.cpp"
+    }
+  ]
+}

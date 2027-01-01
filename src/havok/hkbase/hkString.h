@@ -11,6 +11,7 @@
 class hkString
 {
 public:
+    static void memCpy(void * destination, void const * source, int size);
     static int strLen(char const * str);
 };
 

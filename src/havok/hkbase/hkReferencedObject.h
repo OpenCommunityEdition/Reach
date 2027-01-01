@@ -36,6 +36,7 @@ public:
     virtual ~hkReferencedObject();
 
     static void * operator new(unsigned int size);
+    static void * operator new(unsigned int size, void * storage);
     static void operator delete(void * p);
 
     void addReference() const;

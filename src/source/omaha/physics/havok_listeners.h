@@ -95,6 +95,9 @@ template<typename t_enum, typename t_storage>
 class hkEnum
 {
 public:
+    hkEnum(void) {}
+    hkEnum(t_enum value) : m_storage(static_cast<t_storage>(value)) {}
+
     hkBool operator==(t_enum value) const
     {
         return m_storage == value;

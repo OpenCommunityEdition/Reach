@@ -1,0 +1,65 @@
+{
+  "cluster": "hkpWorldCinfoClass",
+  "description": "havok/hkpdynamics/hkpWorldCinfoClass.cpp (7 functions, 7736 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpWorldCinfoClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkClassEnum.h",
+    "src/havok/hkbase/hkFinishLoadedObjectFlag.h",
+    "src/havok/hkbase/hkReferencedObject.h",
+    "src/havok/hkpdynamics/hkpWorldCinfo.h",
+    "src/havok/hkpdynamics/hkpWorldCinfoClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkpWorldCinfo@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpWorldCinfo@@SAABVhkClass@@XZ",
+      "rva": "0x84010018",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpWorldCinfoClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpWorldCinfo@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpWorldCinfo@@YAXPAXH@Z",
+      "rva": "0x84010028",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpdynamics/hkpWorldCinfoClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpWorldCinfo@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpWorldCinfo@@YAXPAX@Z",
+      "rva": "0x84010098",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpdynamics/hkpWorldCinfoClass.cpp"
+    },
+    {
+      "name": "?getVtablehkpWorldCinfo@@YAPBXXZ",
+      "symbol": "?getVtablehkpWorldCinfo@@YAPBXXZ",
+      "rva": "0x840100d8",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpdynamics/hkpWorldCinfoClass.cpp"
+    },
+    {
+      "name": "??__EhkpWorldCinfoClass_Members@@YAXXZ",
+      "symbol": "??__EhkpWorldCinfoClass_Members@@YAXXZ",
+      "rva": "0x850222b0",
+      "size_bytes": 7252,
+      "tu_file": "src/havok/hkpdynamics/hkpWorldCinfoClass.cpp"
+    },
+    {
+      "name": "??__EhkpWorldCinfoClass@@YAXXZ",
+      "symbol": "??__EhkpWorldCinfoClass@@YAXXZ",
+      "rva": "0x85023f08",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkpdynamics/hkpWorldCinfoClass.cpp"
+    },
+    {
+      "name": "??__EhkpWorldCinfoTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpWorldCinfoTypeInfo@@YAXXZ",
+      "rva": "0x85023f90",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpWorldCinfoClass.cpp"
+    }
+  ]
+}

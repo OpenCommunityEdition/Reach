@@ -13,8 +13,14 @@
 class hkpPositionConstraintMotor : public hkpLimitedForceConstraintMotor
 {
 public:
+    static hkClass const & staticClass();
+
+    explicit hkpPositionConstraintMotor(hkFinishLoadedObjectFlag flag)
+        : hkpLimitedForceConstraintMotor(flag)
+    {
+    }
+
     explicit hkpPositionConstraintMotor(float position);
-    virtual ~hkpPositionConstraintMotor();
     virtual hkpConstraintMotor * clone() const;
 
     float m_tau;

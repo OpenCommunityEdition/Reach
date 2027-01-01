@@ -42,6 +42,14 @@ public:
             }
         }
 
+        NamedVariant(char const * name, void * object, hkClass const * klass);
+        NamedVariant(char const * name, hkVariant const & variant);
+        void set(char const * name, void * object, hkClass const * klass);
+        void set(char const * name, hkVariant const & variant);
+        char const * getTypeName() const;
+        void * getObject() const;
+        char const * getName() const;
+
         explicit NamedVariant(hkFinishLoadedObjectFlag flag);
         ~NamedVariant();
 
@@ -73,6 +81,9 @@ public:
 
     explicit hkRootLevelContainer(hkFinishLoadedObjectFlag flag);
     ~hkRootLevelContainer();
+
+    void * findObjectByType(char const * typeName, void const * prevObject = HK_NULL) const;
+    void * findObjectByName(char const * objectName, void const * prevObject = HK_NULL) const;
 
     hkArray<NamedVariant> m_namedVariants;
 };

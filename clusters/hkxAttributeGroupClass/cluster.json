@@ -1,0 +1,170 @@
+{
+  "cluster": "hkxAttributeGroupClass",
+  "description": "havok/hkSceneData/hkxAttributeGroupClass.cpp (22 functions, 1884 bytes of .text)",
+  "tus": [
+    "src/havok/hkSceneData/hkxAttributeGroupClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkRefPtr.h",
+    "src/havok/hkbase/hkRefVariant.h",
+    "src/havok/hkSceneData/hkxAttribute.h",
+    "src/havok/hkSceneData/hkxAttributeGroup.h",
+    "src/havok/hkSceneData/hkxAttributeGroupClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkxAttributeGroup@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkxAttributeGroup@@SAABVhkClass@@XZ",
+      "rva": "0x84846110",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkSceneData/hkxAttributeGroupClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkxAttributeGroup@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkxAttributeGroup@@YAXPAXH@Z",
+      "rva": "0x84846120",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkSceneData/hkxAttributeGroupClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkxAttributeGroup@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkxAttributeGroup@@YAXPAX@Z",
+      "rva": "0x84846190",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkSceneData/hkxAttributeGroupClass.cpp"
+    },
+    {
+      "name": "??2hkxAttributeGroup@@SAPAXIPAX@Z",
+      "symbol": "??2hkxAttributeGroup@@SAPAXIPAX@Z",
+      "rva": "0x848461c0",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkSceneData/hkxAttributeGroupClass.cpp"
+    },
+    {
+      "name": "??0hkxAttributeGroup@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkxAttributeGroup@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x84846240",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkSceneData/hkxAttributeGroupClass.cpp"
+    },
+    {
+      "name": "??_GhkxAttributeGroup@@QAAPAXI@Z",
+      "symbol": "??_GhkxAttributeGroup@@QAAPAXI@Z",
+      "rva": "0x84846288",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkSceneData/hkxAttributeGroupClass.cpp"
+    },
+    {
+      "name": "??3hkxAttributeGroup@@SAXPAX@Z",
+      "symbol": "??3hkxAttributeGroup@@SAXPAX@Z",
+      "rva": "0x848462d0",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkSceneData/hkxAttributeGroupClass.cpp"
+    },
+    {
+      "name": "??1hkxAttributeGroup@@QAA@XZ",
+      "symbol": "??1hkxAttributeGroup@@QAA@XZ",
+      "rva": "0x84846328",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkSceneData/hkxAttributeGroupClass.cpp"
+    },
+    {
+      "name": "??0?$hkArray@UhkxAttribute@@UhkContainerHeapAllocator@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0?$hkArray@UhkxAttribute@@UhkContainerHeapAllocator@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x84846360",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkSceneData/hkxAttributeGroupClass.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@UhkxAttribute@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0?$hkArrayBase@UhkxAttribute@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x84846398",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkSceneData/hkxAttributeGroupClass.cpp"
+    },
+    {
+      "name": "??1?$hkArray@UhkxAttribute@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@UhkxAttribute@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x848463a8",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkSceneData/hkxAttributeGroupClass.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@UhkxAttribute@@@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@UhkxAttribute@@@@QAA@XZ",
+      "rva": "0x848463d8",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkSceneData/hkxAttributeGroupClass.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@UhkxAttribute@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@UhkxAttribute@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x84846548",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkSceneData/hkxAttributeGroupClass.cpp"
+    },
+    {
+      "name": "?_clearAndDeallocate@?$hkArrayBase@UhkxAttribute@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@UhkxAttribute@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x84846598",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkSceneData/hkxAttributeGroupClass.cpp"
+    },
+    {
+      "name": "?getCapacity@?$hkArrayBase@UhkxAttribute@@@@QBAHXZ",
+      "symbol": "?getCapacity@?$hkArrayBase@UhkxAttribute@@@@QBAHXZ",
+      "rva": "0x84846620",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkSceneData/hkxAttributeGroupClass.cpp"
+    },
+    {
+      "name": "?clear@?$hkArrayBase@UhkxAttribute@@@@QAAXXZ",
+      "symbol": "?clear@?$hkArrayBase@UhkxAttribute@@@@QAAXXZ",
+      "rva": "0x84846638",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkSceneData/hkxAttributeGroupClass.cpp"
+    },
+    {
+      "name": "??$destruct@UhkxAttribute@@@hkArrayUtil@@SAXPAUhkxAttribute@@HU?$hkTraitBool@$0A@@@@Z",
+      "symbol": "??$destruct@UhkxAttribute@@@hkArrayUtil@@SAXPAUhkxAttribute@@HU?$hkTraitBool@$0A@@@@Z",
+      "rva": "0x84846690",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkSceneData/hkxAttributeGroupClass.cpp"
+    },
+    {
+      "name": "??_GhkxAttribute@@QAAPAXI@Z",
+      "symbol": "??_GhkxAttribute@@QAAPAXI@Z",
+      "rva": "0x84846700",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkSceneData/hkxAttributeGroupClass.cpp"
+    },
+    {
+      "name": "??3hkxAttribute@@SAXPAX@Z",
+      "symbol": "??3hkxAttribute@@SAXPAX@Z",
+      "rva": "0x84846748",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkSceneData/hkxAttributeGroupClass.cpp"
+    },
+    {
+      "name": "??1hkxAttribute@@QAA@XZ",
+      "symbol": "??1hkxAttribute@@QAA@XZ",
+      "rva": "0x848467a0",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkSceneData/hkxAttributeGroupClass.cpp"
+    },
+    {
+      "name": "??__EhkxAttributeGroupClass@@YAXXZ",
+      "symbol": "??__EhkxAttributeGroupClass@@YAXXZ",
+      "rva": "0x8502a198",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkSceneData/hkxAttributeGroupClass.cpp"
+    },
+    {
+      "name": "??__EhkxAttributeGroupTypeInfo@@YAXXZ",
+      "symbol": "??__EhkxAttributeGroupTypeInfo@@YAXXZ",
+      "rva": "0x8502a218",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkSceneData/hkxAttributeGroupClass.cpp"
+    }
+  ]
+}

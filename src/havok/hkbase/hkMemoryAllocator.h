@@ -16,7 +16,7 @@ public:
 
     static void operator delete(void * p);
 
-    virtual ~hkMemoryAllocator() {}
+    virtual ~hkMemoryAllocator();
     virtual void * blockAlloc(int numBytes) = 0;
     virtual void blockFree(void * p, int numBytes) = 0;
     virtual void * bufAlloc(int & reqNumElemInOut, int elemSize);
@@ -57,6 +57,8 @@ void hkSetOutOfMemoryState(hkMemoryAllocator::MemoryState state);
 #endif
 
 /* ---------- prototypes */
+
+void HK_ASSERT_OBJECT_SIZE_OK_FUNC(unsigned int nbytes);
 
 /* ---------- globals */
 

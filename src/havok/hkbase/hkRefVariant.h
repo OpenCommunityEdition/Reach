@@ -5,6 +5,7 @@
 /* ---------- headers */
 
 #include "havok/hkbase/hkMemoryRouter.h"
+#include "havok/hkbase/hkRefPtr.h"
 
 /* ---------- constants */
 
@@ -14,6 +15,7 @@
 
 class hkClass;
 class hkReferencedObject;
+struct hkVariant;
 
 class hkRefVariant
 {
@@ -26,6 +28,11 @@ public:
         }
     }
 
+    hkRefVariant(void * object, hkClass const * klass);
+    hkRefVariant(hkVariant const & variant);
+    hkClass const * getClass() const;
+    hkRefVariant(hkReferencedObject const * object);
+    void operator=(hkReferencedObject const * object);
     hkRefVariant();
     hkRefVariant(hkRefVariant const & other);
     void operator=(hkRefVariant const & other);
@@ -35,7 +42,11 @@ public:
     void set(void * object, hkClass const * klass);
 
 private:
-    hkReferencedObject * m_object;
+    friend class hkRootLevelContainer;
+    friend class hkxNode;
+    friend class hkxAttributeHolder;
+    friend struct hkxAttributeGroup;
+    hkRefPtr<hkReferencedObject> m_object;
 };
 
 /* ---------- prototypes */

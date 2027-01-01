@@ -73,6 +73,10 @@ public:
 
     virtual ~hkxNode();
 
+    hkxNode * findChildByName(char const * name) const;
+    hkRefVariant findVariantByObject(hkReferencedObject const * object) const;
+    void replaceAllObjects(hkReferencedObject const * oldObject, hkReferencedObject const * newObject);
+    int getNumDescendants() const;
     hkxNode * findDescendantByName(char const * name) const;
     hkResult getPathToNode(hkxNode const * node, hkArray<hkxNode const *> & path) const;
 

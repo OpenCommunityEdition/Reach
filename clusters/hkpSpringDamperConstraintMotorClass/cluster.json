@@ -1,0 +1,77 @@
+{
+  "cluster": "hkpSpringDamperConstraintMotorClass",
+  "description": "havok/hkpdynamics/hkpSpringDamperConstraintMotorClass.cpp (9 functions, 656 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpSpringDamperConstraintMotorClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpdynamics/hkpConstraintMotor.h",
+    "src/havok/hkpdynamics/hkpSpringDamperConstraintMotor.h",
+    "src/havok/hkpdynamics/hkpSpringDamperConstraintMotorClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkpSpringDamperConstraintMotor@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpSpringDamperConstraintMotor@@SAABVhkClass@@XZ",
+      "rva": "0x84010a98",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpSpringDamperConstraintMotorClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpSpringDamperConstraintMotor@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpSpringDamperConstraintMotor@@YAXPAXH@Z",
+      "rva": "0x84010aa8",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpdynamics/hkpSpringDamperConstraintMotorClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpSpringDamperConstraintMotor@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpSpringDamperConstraintMotor@@YAXPAX@Z",
+      "rva": "0x84010b18",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpdynamics/hkpSpringDamperConstraintMotorClass.cpp"
+    },
+    {
+      "name": "?getVtablehkpSpringDamperConstraintMotor@@YAPBXXZ",
+      "symbol": "?getVtablehkpSpringDamperConstraintMotor@@YAPBXXZ",
+      "rva": "0x84010b58",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpdynamics/hkpSpringDamperConstraintMotorClass.cpp"
+    },
+    {
+      "name": "??0hkpSpringDamperConstraintMotor@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkpSpringDamperConstraintMotor@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x84010bb8",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpdynamics/hkpSpringDamperConstraintMotorClass.cpp"
+    },
+    {
+      "name": "merged_84010C00",
+      "symbol": "merged_84010C00",
+      "rva": "0x84010c00",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpSpringDamperConstraintMotorClass.cpp"
+    },
+    {
+      "name": "??1hkpSpringDamperConstraintMotor@@UAA@XZ",
+      "symbol": "??1hkpSpringDamperConstraintMotor@@UAA@XZ",
+      "rva": "0x84010c48",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpdynamics/hkpSpringDamperConstraintMotorClass.cpp"
+    },
+    {
+      "name": "??__EhkpSpringDamperConstraintMotorClass@@YAXXZ",
+      "symbol": "??__EhkpSpringDamperConstraintMotorClass@@YAXXZ",
+      "rva": "0x85024238",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpdynamics/hkpSpringDamperConstraintMotorClass.cpp"
+    },
+    {
+      "name": "??__EhkpSpringDamperConstraintMotorTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpSpringDamperConstraintMotorTypeInfo@@YAXXZ",
+      "rva": "0x850242b8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpSpringDamperConstraintMotorClass.cpp"
+    }
+  ]
+}

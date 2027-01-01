@@ -12,6 +12,51 @@
 
 /* ---------- public code */
 
+#include <stddef.h>
+
+static hkInternalClassMember const hkpSpringDamperConstraintMotorClass_Members[] =
+{
+    { "springConstant", 0, 0, 11, 0, 0, 0, offsetof(hkpSpringDamperConstraintMotor, m_springConstant), 0 },
+    { "springDamping", 0, 0, 11, 0, 0, 0, offsetof(hkpSpringDamperConstraintMotor, m_springDamping), 0 }
+};
+
+hkClass const hkpSpringDamperConstraintMotorClass(
+    "hkpSpringDamperConstraintMotor", &hkpLimitedForceConstraintMotorClass, sizeof(hkpSpringDamperConstraintMotor), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpSpringDamperConstraintMotorClass_Members), 2,
+    0, 0, 0, 0);
+
+hkClass const & hkpSpringDamperConstraintMotor::staticClass()
+{
+    return hkpSpringDamperConstraintMotorClass;
+}
+
+void finishLoadedObjecthkpSpringDamperConstraintMotor(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpSpringDamperConstraintMotor(flag);
+}
+
+void cleanupLoadedObjecthkpSpringDamperConstraintMotor(void * object)
+{
+    static_cast<hkpSpringDamperConstraintMotor *>(object)->~hkpSpringDamperConstraintMotor();
+}
+
+void const * getVtablehkpSpringDamperConstraintMotor()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpSpringDamperConstraintMotor)];
+    } storage;
+    new (storage.bytes) hkpSpringDamperConstraintMotor(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpSpringDamperConstraintMotorTypeInfo("hkpSpringDamperConstraintMotor", finishLoadedObjecthkpSpringDamperConstraintMotor, cleanupLoadedObjecthkpSpringDamperConstraintMotor, getVtablehkpSpringDamperConstraintMotor());
+
+
 /* ---------- private code */
 
 /* ---------- reverse engineering */

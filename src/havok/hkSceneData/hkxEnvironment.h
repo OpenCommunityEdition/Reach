@@ -10,9 +10,12 @@
 
 #include "havok/hkbase/hkArrayInline.h"
 #include "havok/hkbase/hkClass.h"
+#include "havok/hkbase/hkResult.h"
 #include "havok/hkbase/hkMemoryRouter.h"
 #include "havok/hkbase/hkReferencedObject.h"
 #include "havok/hkbase/hkStringPtr.h"
+
+class hkStringBuf;
 
 class hkxEnvironment : public hkReferencedObject
 {
@@ -42,6 +45,8 @@ public:
             }
         }
 
+        Variable() {}
+
         explicit Variable(hkFinishLoadedObjectFlag flag)
             : m_name(flag), m_value(flag)
         {
@@ -66,9 +71,33 @@ public:
         hkMemoryRouter::getInstance().heap().blockFree(p, object->m_memSizeAndFlags);
     }
 
+    hkxEnvironment();
     explicit hkxEnvironment(hkFinishLoadedObjectFlag flag);
-    virtual ~hkxEnvironment();
 
+    hkResult setVariable(char const * name, char const * value);
+    char const * getVariableValue(char const * name) const;
+    void clear();
+    int getNumVariables() const;
+    char const * getVariableName(int index) const;
+    char const * getVariableValue(int index) const;
+    void convertToString(hkStringBuf & out) const;
+    hkResult interpretString(char const * text);
+
+private:
+    int findVariableByName(char const * name) const;
+
+    enum State { START, NAME, QUOTED_NAME, AFTER_NAME, BEFORE_VALUE, VALUE, QUOTED_VALUE, AFTER_VALUE, DONE, INVALID };
+    enum Token { SPACE, QUOTE, EQUALS, SEPARATOR, CHARACTER, END };
+    enum Action { SKIP, ADD_NAME, ADD_VALUE, SET, REMOVE, FINISH, ERROR };
+    struct Transition
+    {
+        State from;
+        Token token;
+        State to;
+        Action action;
+    };
+
+public:
     hkArray<Variable> m_variables;
 };
 

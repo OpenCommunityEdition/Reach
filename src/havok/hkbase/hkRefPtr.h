@@ -19,6 +19,15 @@ public:
     {
     }
 
+    hkRefPtr(hkRefPtr const & other)
+    {
+        if (other.m_pntr)
+        {
+            reinterpret_cast<hkReferencedObject const *>(other.m_pntr)->addReference();
+        }
+        m_pntr = other.m_pntr;
+    }
+
     hkRefPtr(T * ptr)
     {
         if (ptr)

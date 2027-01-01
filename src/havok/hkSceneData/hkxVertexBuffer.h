@@ -44,6 +44,9 @@ public:
         {
         }
 
+        void clear();
+        void setSize(int numVerts);
+
         hkArray<hkVector4> m_vectorData;
         hkArray<float> m_floatData;
         hkArray<unsigned int> m_uint32Data;
@@ -73,7 +76,12 @@ public:
     }
 
     explicit hkxVertexBuffer(hkFinishLoadedObjectFlag flag);
-    virtual ~hkxVertexBuffer();
+
+    void setNumVertices(int numVerts, hkxVertexDescription const & desc);
+    void * getVertexDataPtr(hkxVertexDescription::ElementDecl const & decl);
+    void const * getVertexDataPtr(hkxVertexDescription::ElementDecl const & decl) const;
+    void copy(hkxVertexBuffer const & source, bool resize);
+    void copyVertex(hkxVertexBuffer const & source, int from, int to);
 
     VertexData m_data;
     hkxVertexDescription m_desc;

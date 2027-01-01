@@ -1,0 +1,77 @@
+{
+  "cluster": "hkpPositionConstraintMotorClass",
+  "description": "havok/hkpdynamics/hkpPositionConstraintMotorClass.cpp (9 functions, 656 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpPositionConstraintMotorClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpdynamics/hkpConstraintMotor.h",
+    "src/havok/hkpdynamics/hkpPositionConstraintMotor.h",
+    "src/havok/hkpdynamics/hkpPositionConstraintMotorClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkpPositionConstraintMotor@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpPositionConstraintMotor@@SAABVhkClass@@XZ",
+      "rva": "0x84011260",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpPositionConstraintMotorClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpPositionConstraintMotor@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpPositionConstraintMotor@@YAXPAXH@Z",
+      "rva": "0x84011270",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpdynamics/hkpPositionConstraintMotorClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpPositionConstraintMotor@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpPositionConstraintMotor@@YAXPAX@Z",
+      "rva": "0x840112e0",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpdynamics/hkpPositionConstraintMotorClass.cpp"
+    },
+    {
+      "name": "?getVtablehkpPositionConstraintMotor@@YAPBXXZ",
+      "symbol": "?getVtablehkpPositionConstraintMotor@@YAPBXXZ",
+      "rva": "0x84011320",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpdynamics/hkpPositionConstraintMotorClass.cpp"
+    },
+    {
+      "name": "??0hkpPositionConstraintMotor@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkpPositionConstraintMotor@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x84011380",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpdynamics/hkpPositionConstraintMotorClass.cpp"
+    },
+    {
+      "name": "merged_840113C8",
+      "symbol": "merged_840113C8",
+      "rva": "0x840113c8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpPositionConstraintMotorClass.cpp"
+    },
+    {
+      "name": "??1hkpPositionConstraintMotor@@UAA@XZ",
+      "symbol": "??1hkpPositionConstraintMotor@@UAA@XZ",
+      "rva": "0x84011410",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpdynamics/hkpPositionConstraintMotorClass.cpp"
+    },
+    {
+      "name": "??__EhkpPositionConstraintMotorClass@@YAXXZ",
+      "symbol": "??__EhkpPositionConstraintMotorClass@@YAXXZ",
+      "rva": "0x85024950",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpdynamics/hkpPositionConstraintMotorClass.cpp"
+    },
+    {
+      "name": "??__EhkpPositionConstraintMotorTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpPositionConstraintMotorTypeInfo@@YAXXZ",
+      "rva": "0x850249d0",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpPositionConstraintMotorClass.cpp"
+    }
+  ]
+}

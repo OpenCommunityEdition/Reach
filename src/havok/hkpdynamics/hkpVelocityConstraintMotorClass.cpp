@@ -12,128 +12,83 @@
 
 /* ---------- public code */
 
-/* ---------- private code */
+#include <stddef.h>
 
-/* ---------- reverse engineering */
+#include "havok/hkbase/hkMemoryRouter.h"
 
-// const hkpVelocityConstraintMotor::`RTTI Complete Object Locator'; // "??_R4hkpVelocityConstraintMotor@@6B@"
-// hkpVelocityConstraintMotor::`RTTI Class Hierarchy Descriptor'; // "??_R3hkpVelocityConstraintMotor@@8"
-// hkpVelocityConstraintMotor::`RTTI Base Class Array'; // "??_R2hkpVelocityConstraintMotor@@8"
-// hkpVelocityConstraintMotor::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkpVelocityConstraintMotor@@8"
-// hkpLimitedForceConstraintMotor::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkpLimitedForceConstraintMotor@@8"
-// hkpLimitedForceConstraintMotor::`RTTI Class Hierarchy Descriptor'; // "??_R3hkpLimitedForceConstraintMotor@@8"
-// hkpLimitedForceConstraintMotor::`RTTI Base Class Array'; // "??_R2hkpLimitedForceConstraintMotor@@8"
-// hkpConstraintMotor::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkpConstraintMotor@@8"
-// hkpConstraintMotor::`RTTI Class Hierarchy Descriptor'; // "??_R3hkpConstraintMotor@@8"
-// hkpConstraintMotor::`RTTI Base Class Array'; // "??_R2hkpConstraintMotor@@8"
-// const hkpLimitedForceConstraintMotor::`RTTI Complete Object Locator'; // "??_R4hkpLimitedForceConstraintMotor@@6B@"
-// const hkpConstraintMotor::`RTTI Complete Object Locator'; // "??_R4hkpConstraintMotor@@6B@"
-// class hkpVelocityConstraintMotor::`RTTI Type Descriptor'; // "??_R0?AVhkpVelocityConstraintMotor@@@8"
-// class hkpLimitedForceConstraintMotor::`RTTI Type Descriptor'; // "??_R0?AVhkpLimitedForceConstraintMotor@@@8"
-// class hkpConstraintMotor::`RTTI Type Descriptor'; // "??_R0?AVhkpConstraintMotor@@@8"
-// class hkClass const hkpVelocityConstraintMotorClass; // "?hkpVelocityConstraintMotorClass@@3VhkClass@@B"
-// class hkTypeInfo const hkpVelocityConstraintMotorTypeInfo; // "?hkpVelocityConstraintMotorTypeInfo@@3VhkTypeInfo@@B"
+hkpConstraintMotor::hkpConstraintMotor(hkFinishLoadedObjectFlag flag)
+    : hkReferencedObject(flag)
+{
+}
 
-// public: static class hkClass const & hkpVelocityConstraintMotor::staticClass(void);
-// void finishLoadedObjecthkpVelocityConstraintMotor(void *, int);
-// void cleanupLoadedObjecthkpVelocityConstraintMotor(void *);
-// void const * getVtablehkpVelocityConstraintMotor(void);
-// public: static void * hkpLimitedForceConstraintMotor::operator new(unsigned int, void *);
-// public: hkpVelocityConstraintMotor::hkpVelocityConstraintMotor(class hkFinishLoadedObjectFlag);
-// public: hkpLimitedForceConstraintMotor::hkpLimitedForceConstraintMotor(class hkFinishLoadedObjectFlag);
-// public: hkpConstraintMotor::hkpConstraintMotor(class hkFinishLoadedObjectFlag);
-// merged_84010480;
-// public: static void hkpConstraintMotor::operator delete(void *);
-// public: virtual hkpConstraintMotor::~hkpConstraintMotor(void);
-// merged_84010548;
-// public: static void hkpLimitedForceConstraintMotor::operator delete(void *);
-// public: virtual hkpLimitedForceConstraintMotor::~hkpLimitedForceConstraintMotor(void);
-// merged_84010610;
-// public: virtual hkpVelocityConstraintMotor::~hkpVelocityConstraintMotor(void);
-// public: hkEnum<enum hkpConstraintMotor::MotorType, signed char>::hkEnum<enum hkpConstraintMotor::MotorType, signed char>(void);
+hkpLimitedForceConstraintMotor::hkpLimitedForceConstraintMotor(hkFinishLoadedObjectFlag flag)
+    : hkpConstraintMotor(flag)
+{
+}
 
-//public: static class hkClass const & hkpVelocityConstraintMotor::staticClass(void)
-//{
-//    mangled_ppc("?staticClass@hkpVelocityConstraintMotor@@SAABVhkClass@@XZ");
-//};
+hkpVelocityConstraintMotor::hkpVelocityConstraintMotor(hkFinishLoadedObjectFlag flag)
+    : hkpLimitedForceConstraintMotor(flag)
+{
+}
 
-//void finishLoadedObjecthkpVelocityConstraintMotor(void *, int)
-//{
-//    mangled_ppc("?finishLoadedObjecthkpVelocityConstraintMotor@@YAXPAXH@Z");
-//};
+void * hkpLimitedForceConstraintMotor::operator new(unsigned int, void * storage)
+{
+    return storage;
+}
 
-//void cleanupLoadedObjecthkpVelocityConstraintMotor(void *)
-//{
-//    mangled_ppc("?cleanupLoadedObjecthkpVelocityConstraintMotor@@YAXPAX@Z");
-//};
+void hkpConstraintMotor::operator delete(void * p)
+{
+    hkpConstraintMotor * object = static_cast<hkpConstraintMotor *>(p);
+    hkMemoryRouter::getInstance().heap().blockFree(p, object->m_memSizeAndFlags);
+}
 
-//void const * getVtablehkpVelocityConstraintMotor(void)
-//{
-//    mangled_ppc("?getVtablehkpVelocityConstraintMotor@@YAPBXXZ");
-//};
+void hkpLimitedForceConstraintMotor::operator delete(void * p)
+{
+    hkpLimitedForceConstraintMotor * object = static_cast<hkpLimitedForceConstraintMotor *>(p);
+    hkMemoryRouter::getInstance().heap().blockFree(p, object->m_memSizeAndFlags);
+}
 
-//public: static void * hkpLimitedForceConstraintMotor::operator new(unsigned int, void *)
-//{
-//    mangled_ppc("??2hkpLimitedForceConstraintMotor@@SAPAXIPAX@Z");
-//};
+static hkInternalClassMember const hkpVelocityConstraintMotorClass_Members[] =
+{
+    { "tau", 0, 0, 11, 0, 0, 0, offsetof(hkpVelocityConstraintMotor, m_tau), 0 },
+    { "velocityTarget", 0, 0, 11, 0, 0, 0, offsetof(hkpVelocityConstraintMotor, m_velocityTarget), 0 },
+    { "useVelocityTargetFromConstraintTargets", 0, 0, 1, 0, 0, 0, offsetof(hkpVelocityConstraintMotor, m_useVelocityTargetFromConstraintTargets), 0 }
+};
 
-//public: hkpVelocityConstraintMotor::hkpVelocityConstraintMotor(class hkFinishLoadedObjectFlag)
-//{
-//    mangled_ppc("??0hkpVelocityConstraintMotor@@QAA@VhkFinishLoadedObjectFlag@@@Z");
-//};
+hkClass const hkpVelocityConstraintMotorClass(
+    "hkpVelocityConstraintMotor", &hkpLimitedForceConstraintMotorClass, sizeof(hkpVelocityConstraintMotor), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpVelocityConstraintMotorClass_Members), 3,
+    0, 0, 0, 0);
 
-//public: hkpLimitedForceConstraintMotor::hkpLimitedForceConstraintMotor(class hkFinishLoadedObjectFlag)
-//{
-//    mangled_ppc("??0hkpLimitedForceConstraintMotor@@QAA@VhkFinishLoadedObjectFlag@@@Z");
-//};
+hkClass const & hkpVelocityConstraintMotor::staticClass()
+{
+    return hkpVelocityConstraintMotorClass;
+}
 
-//public: hkpConstraintMotor::hkpConstraintMotor(class hkFinishLoadedObjectFlag)
-//{
-//    mangled_ppc("??0hkpConstraintMotor@@QAA@VhkFinishLoadedObjectFlag@@@Z");
-//};
+void finishLoadedObjecthkpVelocityConstraintMotor(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpVelocityConstraintMotor(flag);
+}
 
-//merged_84010480
-//{
-//    mangled_ppc("merged_84010480");
-//};
+void cleanupLoadedObjecthkpVelocityConstraintMotor(void * object)
+{
+    static_cast<hkpVelocityConstraintMotor *>(object)->~hkpVelocityConstraintMotor();
+}
 
-//public: static void hkpConstraintMotor::operator delete(void *)
-//{
-//    mangled_ppc("??3hkpConstraintMotor@@SAXPAX@Z");
-//};
+void const * getVtablehkpVelocityConstraintMotor()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpVelocityConstraintMotor)];
+    } storage;
+    new (storage.bytes) hkpVelocityConstraintMotor(flag);
+    return storage.vtable;
+}
 
-//public: virtual hkpConstraintMotor::~hkpConstraintMotor(void)
-//{
-//    mangled_ppc("??1hkpConstraintMotor@@UAA@XZ");
-//};
+hkTypeInfo const hkpVelocityConstraintMotorTypeInfo("hkpVelocityConstraintMotor", finishLoadedObjecthkpVelocityConstraintMotor, cleanupLoadedObjecthkpVelocityConstraintMotor, getVtablehkpVelocityConstraintMotor());
 
-//merged_84010548
-//{
-//    mangled_ppc("merged_84010548");
-//};
-
-//public: static void hkpLimitedForceConstraintMotor::operator delete(void *)
-//{
-//    mangled_ppc("??3hkpLimitedForceConstraintMotor@@SAXPAX@Z");
-//};
-
-//public: virtual hkpLimitedForceConstraintMotor::~hkpLimitedForceConstraintMotor(void)
-//{
-//    mangled_ppc("??1hkpLimitedForceConstraintMotor@@UAA@XZ");
-//};
-
-//merged_84010610
-//{
-//    mangled_ppc("merged_84010610");
-//};
-
-//public: virtual hkpVelocityConstraintMotor::~hkpVelocityConstraintMotor(void)
-//{
-//    mangled_ppc("??1hkpVelocityConstraintMotor@@UAA@XZ");
-//};
-
-//public: hkEnum<enum hkpConstraintMotor::MotorType, signed char>::hkEnum<enum hkpConstraintMotor::MotorType, signed char>(void)
-//{
-//    mangled_ppc("??0?$hkEnum@W4MotorType@hkpConstraintMotor@@C@@QAA@XZ");
-//};
 

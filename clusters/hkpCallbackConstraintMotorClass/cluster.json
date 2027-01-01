@@ -1,0 +1,91 @@
+{
+  "cluster": "hkpCallbackConstraintMotorClass",
+  "description": "havok/hkpdynamics/hkpCallbackConstraintMotorClass.cpp (11 functions, 1248 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpCallbackConstraintMotorClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpdynamics/hkpCallbackConstraintMotor.h",
+    "src/havok/hkpdynamics/hkpCallbackConstraintMotorClass.h",
+    "src/havok/hkpdynamics/hkpConstraintMotor.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkpCallbackConstraintMotor@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpCallbackConstraintMotor@@SAABVhkClass@@XZ",
+      "rva": "0x84012a60",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpCallbackConstraintMotorClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpCallbackConstraintMotor@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpCallbackConstraintMotor@@YAXPAXH@Z",
+      "rva": "0x84012a70",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpdynamics/hkpCallbackConstraintMotorClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpCallbackConstraintMotor@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpCallbackConstraintMotor@@YAXPAX@Z",
+      "rva": "0x84012ae0",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpdynamics/hkpCallbackConstraintMotorClass.cpp"
+    },
+    {
+      "name": "?getVtablehkpCallbackConstraintMotor@@YAPBXXZ",
+      "symbol": "?getVtablehkpCallbackConstraintMotor@@YAPBXXZ",
+      "rva": "0x84012b20",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpdynamics/hkpCallbackConstraintMotorClass.cpp"
+    },
+    {
+      "name": "??0hkpCallbackConstraintMotor@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkpCallbackConstraintMotor@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x84012b80",
+      "size_bytes": 80,
+      "tu_file": "src/havok/hkpdynamics/hkpCallbackConstraintMotorClass.cpp"
+    },
+    {
+      "name": "merged_84012BD0",
+      "symbol": "merged_84012BD0",
+      "rva": "0x84012bd0",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpCallbackConstraintMotorClass.cpp"
+    },
+    {
+      "name": "??1hkpCallbackConstraintMotor@@UAA@XZ",
+      "symbol": "??1hkpCallbackConstraintMotor@@UAA@XZ",
+      "rva": "0x84012c18",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpdynamics/hkpCallbackConstraintMotorClass.cpp"
+    },
+    {
+      "name": "??0?$hkEnum@W4CallbackType@hkpCallbackConstraintMotor@@I@@QAA@XZ",
+      "symbol": "??0?$hkEnum@W4CallbackType@hkpCallbackConstraintMotor@@I@@QAA@XZ",
+      "rva": "0x84012c40",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpCallbackConstraintMotorClass.cpp"
+    },
+    {
+      "name": "??__EhkpCallbackConstraintMotorClass_Members@@YAXXZ",
+      "symbol": "??__EhkpCallbackConstraintMotorClass_Members@@YAXXZ",
+      "rva": "0x85025498",
+      "size_bytes": 564,
+      "tu_file": "src/havok/hkpdynamics/hkpCallbackConstraintMotorClass.cpp"
+    },
+    {
+      "name": "??__EhkpCallbackConstraintMotorClass@@YAXXZ",
+      "symbol": "??__EhkpCallbackConstraintMotorClass@@YAXXZ",
+      "rva": "0x850256d0",
+      "size_bytes": 132,
+      "tu_file": "src/havok/hkpdynamics/hkpCallbackConstraintMotorClass.cpp"
+    },
+    {
+      "name": "??__EhkpCallbackConstraintMotorTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpCallbackConstraintMotorTypeInfo@@YAXXZ",
+      "rva": "0x85025758",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpCallbackConstraintMotorClass.cpp"
+    }
+  ]
+}

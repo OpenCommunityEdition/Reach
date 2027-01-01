@@ -13,9 +13,15 @@
 class hkpSpringDamperConstraintMotor : public hkpLimitedForceConstraintMotor
 {
 public:
+    static hkClass const & staticClass();
+
+    explicit hkpSpringDamperConstraintMotor(hkFinishLoadedObjectFlag flag)
+        : hkpLimitedForceConstraintMotor(flag)
+    {
+    }
+
     hkpSpringDamperConstraintMotor();
     hkpSpringDamperConstraintMotor(float springConstant, float springDamping, float maxForce);
-    virtual ~hkpSpringDamperConstraintMotor();
     virtual hkpConstraintMotor * clone() const;
 
     float m_springConstant;

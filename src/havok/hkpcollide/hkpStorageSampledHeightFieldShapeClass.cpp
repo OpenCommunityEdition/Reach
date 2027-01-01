@@ -1,6 +1,11 @@
+#define HK_DISABLE_MATH_CONSTRUCTORS
 /* ---------- headers */
 
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
 #include "havok\hkpcollide\hkpStorageSampledHeightFieldShapeClass.h"
+
+#undef HK_SOURCE_ROOT
+#include <stddef.h>
 
 /* ---------- constants */
 
@@ -11,6 +16,64 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+hkpHeightFieldShape::hkpHeightFieldShape(hkFinishLoadedObjectFlag flag)
+    : hkpShape(flag)
+{
+    m_type = HK_SHAPE_HEIGHT_FIELD;
+}
+
+hkpSampledHeightFieldShape::hkpSampledHeightFieldShape(hkFinishLoadedObjectFlag flag)
+    : hkpHeightFieldShape(flag)
+{
+    if (flag.m_finishing)
+    {
+        m_type = HK_SHAPE_SAMPLED_HEIGHT_FIELD;
+    }
+}
+
+static hkInternalClassMember const hkpStorageSampledHeightFieldShapeClass_Members[] =
+{
+    { "storage", 0, 0, 22, 11, 0, 0, offsetof(hkpStorageSampledHeightFieldShape, m_storage), 0 },
+    { "triangleFlip", 0, 0, 1, 0, 0, 0, offsetof(hkpStorageSampledHeightFieldShape, m_triangleFlip), 0 },
+};
+
+hkClass const hkpStorageSampledHeightFieldShapeClass(
+    "hkpStorageSampledHeightFieldShape", &hkpSampledHeightFieldShapeClass, sizeof(hkpStorageSampledHeightFieldShape), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpStorageSampledHeightFieldShapeClass_Members), 2,
+    0, 0, 0, 0);
+
+hkClass const & hkpStorageSampledHeightFieldShape::staticClass()
+{
+    return hkpStorageSampledHeightFieldShapeClass;
+}
+
+void finishLoadedObjecthkpStorageSampledHeightFieldShape(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpStorageSampledHeightFieldShape(flag);
+}
+
+void cleanupLoadedObjecthkpStorageSampledHeightFieldShape(void * object)
+{
+    static_cast<hkpStorageSampledHeightFieldShape *>(object)->~hkpStorageSampledHeightFieldShape();
+}
+
+void const * getVtablehkpStorageSampledHeightFieldShape()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpStorageSampledHeightFieldShape)];
+    } storage;
+    new (storage.bytes) hkpStorageSampledHeightFieldShape(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpStorageSampledHeightFieldShapeTypeInfo(
+    "hkpStorageSampledHeightFieldShape", finishLoadedObjecthkpStorageSampledHeightFieldShape, cleanupLoadedObjecthkpStorageSampledHeightFieldShape, getVtablehkpStorageSampledHeightFieldShape());
 
 /* ---------- private code */
 

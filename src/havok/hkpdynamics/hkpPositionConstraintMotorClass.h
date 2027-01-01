@@ -8,6 +8,14 @@
 
 /* ---------- definitions */
 
+#include "havok/hkpdynamics/hkpPositionConstraintMotor.h"
+#include "havok/hkbase/hkClass.h"
+
+extern hkClass const hkpLimitedForceConstraintMotorClass;
+extern hkClass const hkpPositionConstraintMotorClass;
+extern hkTypeInfo const hkpPositionConstraintMotorTypeInfo;
+
+
 /* ---------- prototypes */
 
 /* ---------- globals */

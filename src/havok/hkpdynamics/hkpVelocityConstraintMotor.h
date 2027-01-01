@@ -19,12 +19,13 @@ struct hkBool8
 class hkpVelocityConstraintMotor : public hkpLimitedForceConstraintMotor
 {
 public:
-    virtual ~hkpVelocityConstraintMotor();
+    static hkClass const & staticClass();
+    explicit hkpVelocityConstraintMotor(hkFinishLoadedObjectFlag flag);
     virtual hkpConstraintMotor * clone() const;
 
     float m_tau;
     float m_velocityTarget;
-    hkBool8 m_useVelocityTargetFromConstraintTargets;
+    hkBool m_useVelocityTargetFromConstraintTargets;
 };
 
 /* ---------- prototypes */

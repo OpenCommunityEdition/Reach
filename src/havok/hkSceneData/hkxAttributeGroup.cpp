@@ -1,229 +1,236 @@
-/* ---------- headers */
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
 
-#include "havok\hkSceneData\hkxAttributeGroup.h"
+#include "havok/hkSceneData/hkxAttributeGroup.h"
+#include "havok/hkbase/hkString.h"
+#include "havok/hkSceneData/hkxSparselyAnimatedBoolClass.h"
+#include "havok/hkSceneData/hkxSparselyAnimatedIntClass.h"
+#include "havok/hkSceneData/hkxSparselyAnimatedEnumClass.h"
+#include "havok/hkSceneData/hkxSparselyAnimatedStringClass.h"
+#include "havok/hkSceneData/hkxAnimatedFloatClass.h"
+#include "havok/hkSceneData/hkxAnimatedVectorClass.h"
+#include "havok/hkSceneData/hkxAnimatedQuaternionClass.h"
+#include "havok/hkSceneData/hkxAnimatedMatrixClass.h"
 
-/* ---------- constants */
+#define __FILE_HAVOK__ ".\\Attributes\\hkxAttributeGroup.cpp"
 
-/* ---------- definitions */
+hkxAttributeGroup & hkxAttributeGroup::operator=(hkxAttributeGroup const & other)
+{
+    m_name = other.m_name;
+    m_attributes.setSize(0);
+    if (other.m_attributes.getSize())
+    {
+        m_attributes.insertAt(0, other.m_attributes.begin(), other.m_attributes.getSize());
+    }
+    return *this;
+}
 
-/* ---------- prototypes */
+hkResult hkxAttributeGroup::getBoolValue(char const * name, bool warn, hkBool & value) const
+{
+    hkxSparselyAnimatedBool * attribute = findBoolAttributeByName(name);
+    if (attribute)
+    {
+        value = attribute->m_bools[0];
+        return HK_SUCCESS;
+    }
+    hkxSparselyAnimatedInt * integer = findIntAttributeByName(name);
+    if (integer)
+    {
+        value = integer->m_ints[0] != 0;
+        return HK_SUCCESS;
+    }
+    if (warn)
+    {
+#line 50
+        HK_WARN(0xabbaab81, "Bool attribute " << name << " not found in " << m_name << " attribute group");
+    }
+    return HK_FAILURE;
+}
 
-/* ---------- globals */
+hkResult hkxAttributeGroup::getIntValue(char const * name, bool warn, int & value) const
+{
+    hkxSparselyAnimatedInt * attribute = findIntAttributeByName(name);
+    if (attribute)
+    {
+        value = attribute->m_ints[0];
+        return HK_SUCCESS;
+    }
+    hkxSparselyAnimatedBool * flag = findBoolAttributeByName(name);
+    if (flag)
+    {
+        value = flag->m_bools[0] ? 1 : 0;
+        return HK_SUCCESS;
+    }
+    hkxSparselyAnimatedEnum * enumeration = findEnumAttributeByName(name);
+    if (enumeration)
+    {
+        value = enumeration->m_ints[0];
+        return HK_SUCCESS;
+    }
+    if (warn)
+    {
+#line 90
+        HK_WARN(0xabbaab81, "Integer attribute " << name << " not found in " << m_name << " attribute group");
+    }
+    return HK_FAILURE;
+}
 
-/* ---------- public code */
+hkResult hkxAttributeGroup::getIntValue(char const * name, bool warn, unsigned int & value) const
+{
+    return getIntValue(name, warn, reinterpret_cast<int &>(value));
+}
 
-/* ---------- private code */
+hkResult hkxAttributeGroup::getStringValue(char const * name, bool warn, char const * & value) const
+{
+    hkxSparselyAnimatedString * attribute = findStringAttributeByName(name);
+    if (attribute)
+    {
+        value = attribute->m_strings[0].cString();
+        return HK_SUCCESS;
+    }
+    hkxSparselyAnimatedEnum * enumAttribute = findEnumAttributeByName(name);
+    if (enumAttribute)
+    {
+        int enumValue = enumAttribute->m_ints[0];
+        enumAttribute->m_enum->getNameOfValue(enumValue, &value);
+        return HK_SUCCESS;
+    }
+    if (warn)
+    {
+#line 128
+        HK_WARN(0xabbaab81, "String attribute " << name << " not found in " << m_name << " attribute group");
+    }
+    return HK_FAILURE;
+}
 
-/* ---------- reverse engineering */
+hkResult hkxAttributeGroup::getFloatValue(char const * name, bool warn, float & value) const
+{
+    hkxAnimatedFloat * attribute = findFloatAttributeByName(name);
+    if (attribute)
+    {
+        value = attribute->m_floats[0];
+        return HK_SUCCESS;
+    }
+    if (warn)
+    {
+#line 145
+        HK_WARN(0xabbaab81, "Float attribute " << name << " not found in " << m_name << " attribute group");
+    }
+    return HK_FAILURE;
+}
 
-// public: struct hkxAttributeGroup & hkxAttributeGroup::operator=(struct hkxAttributeGroup const &);
-// public: enum hkResult hkxAttributeGroup::getBoolValue(char const *, bool, class hkBool &) const;
-// public: enum hkResult hkxAttributeGroup::getIntValue(char const *, bool, int &) const;
-// public: enum hkResult hkxAttributeGroup::getIntValue(char const *, bool, unsigned int &) const;
-// public: enum hkResult hkxAttributeGroup::getStringValue(char const *, bool, char const *&) const;
-// public: enum hkResult hkxAttributeGroup::getFloatValue(char const *, bool, float &) const;
-// public: enum hkResult hkxAttributeGroup::getVectorValue(char const *, bool, class hkVector4&) const;
-// public: enum hkResult hkxAttributeGroup::getQuaternionValue(char const *, bool, class hkQuaternion &) const;
-// public: enum hkResult hkxAttributeGroup::getMatrixValue(char const *, bool, class hkMatrix4&) const;
-// public: int hkxAttributeGroup::findAttributeIndexByName(char const *) const;
-// public: class hkRefVariant hkxAttributeGroup::findAttributeVariantByName(char const *) const;
-// public: class hkReferencedObject * hkxAttributeGroup::findAttributeObjectByName(char const *, class hkClass const *) const;
-// public: class hkxSparselyAnimatedBool * hkxAttributeGroup::findBoolAttributeByName(char const *) const;
-// public: class hkxSparselyAnimatedInt * hkxAttributeGroup::findIntAttributeByName(char const *) const;
-// public: class hkxSparselyAnimatedEnum * hkxAttributeGroup::findEnumAttributeByName(char const *) const;
-// public: class hkxSparselyAnimatedString * hkxAttributeGroup::findStringAttributeByName(char const *) const;
-// public: class hkxAnimatedFloat * hkxAttributeGroup::findFloatAttributeByName(char const *) const;
-// public: class hkxAnimatedVector * hkxAttributeGroup::findVectorAttributeByName(char const *) const;
-// public: class hkxAnimatedQuaternion * hkxAttributeGroup::findQuaternionAttributeByName(char const *) const;
-// public: class hkxAnimatedMatrix * hkxAttributeGroup::findMatrixAttributeByName(char const *) const;
-// public: void hkArray<struct hkxAttribute, struct hkContainerHeapAllocator>::setSize(int);
-// public: void hkArray<struct hkxAttribute, struct hkContainerHeapAllocator>::insertAt(int, struct hkxAttribute const *, int);
-// public: class hkxEnum * hkRefPtr<class hkxEnum>::operator->(void) const;
-// public: class hkQuaternion & hkArrayBase<class hkQuaternion>::operator[](int);
-// public: class hkMatrix4& hkArrayBase<class hkMatrix4>::operator[](int);
-// public: struct hkxAttribute const & hkArrayBase<struct hkxAttribute>::operator[](int) const;
-// public: int hkArrayBase<struct hkxAttribute>::getSize(void) const;
-// public: void hkArrayBase<struct hkxAttribute>::_setSize(class hkMemoryAllocator &, int);
-// public: void hkArrayBase<struct hkxAttribute>::_insertAt(class hkMemoryAllocator &, int, struct hkxAttribute const *, int);
-// public: struct hkxAttribute const * hkArrayBase<struct hkxAttribute>::begin(void) const;
-// public: void hkArrayBase<struct hkxAttribute>::_reserve(class hkMemoryAllocator &, int);
-// public: void hkArrayBase<struct hkxAttribute>::_spliceInto(class hkMemoryAllocator &, int, int, struct hkxAttribute const *, int);
-// public: static void hkArrayUtil::construct<struct hkxAttribute>(struct hkxAttribute *, int, struct hkTraitBool<0>);
-// public: static void hkArrayUtil::constructWithArray<struct hkxAttribute>(struct hkxAttribute *, int, struct hkxAttribute const *, struct hkTraitBool<0>);
-// public: hkxAttribute::hkxAttribute(struct hkxAttribute const &);
+hkResult hkxAttributeGroup::getVectorValue(char const * name, bool warn, hkVector4 & value) const
+{
+    hkxAnimatedVector * attribute = findVectorAttributeByName(name);
+    if (attribute)
+    {
+        value = attribute->m_vectors[0];
+        return HK_SUCCESS;
+    }
+    if (warn)
+    {
+#line 162
+        HK_WARN(0xabbaab81, "Float attribute " << name << " not found in " << m_name << " attribute group");
+    }
+    return HK_FAILURE;
+}
 
-//public: struct hkxAttributeGroup & hkxAttributeGroup::operator=(struct hkxAttributeGroup const &)
-//{
-//    mangled_ppc("??4hkxAttributeGroup@@QAAAAU0@ABU0@@Z");
-//};
+hkResult hkxAttributeGroup::getQuaternionValue(char const * name, bool warn, hkQuaternion & value) const
+{
+    hkxAnimatedQuaternion * attribute = findQuaternionAttributeByName(name);
+    if (attribute)
+    {
+        value = attribute->m_quaternions[0];
+        return HK_SUCCESS;
+    }
+    if (warn)
+    {
+#line 179
+        HK_WARN(0xabbaab81, "Quaternion attribute " << name << " not found in " << m_name << " attribute group");
+    }
+    return HK_FAILURE;
+}
 
-//public: enum hkResult hkxAttributeGroup::getBoolValue(char const *, bool, class hkBool &) const
-//{
-//    mangled_ppc("?getBoolValue@hkxAttributeGroup@@QBA?AW4hkResult@@PBD_NAAVhkBool@@@Z");
-//};
+hkResult hkxAttributeGroup::getMatrixValue(char const * name, bool warn, hkMatrix4 & value) const
+{
+    hkxAnimatedMatrix * attribute = findMatrixAttributeByName(name);
+    if (attribute)
+    {
+        value = attribute->m_matrices[0];
+        return HK_SUCCESS;
+    }
+    if (warn)
+    {
+#line 196
+        HK_WARN(0xabbaab81, "Matrix attribute " << name << " not found in " << m_name << " attribute group");
+    }
+    return HK_FAILURE;
+}
 
-//public: enum hkResult hkxAttributeGroup::getIntValue(char const *, bool, int &) const
-//{
-//    mangled_ppc("?getIntValue@hkxAttributeGroup@@QBA?AW4hkResult@@PBD_NAAH@Z");
-//};
+int hkxAttributeGroup::findAttributeIndexByName(char const * name) const
+{
+    for (int i = 0; i < m_attributes.getSize(); ++i)
+    {
+        if (hkString::strCasecmp(m_attributes[i].m_name, name) == 0)
+        {
+            return i;
+        }
+    }
+    return -1;
+}
 
-//public: enum hkResult hkxAttributeGroup::getIntValue(char const *, bool, unsigned int &) const
-//{
-//    mangled_ppc("?getIntValue@hkxAttributeGroup@@QBA?AW4hkResult@@PBD_NAAI@Z");
-//};
+hkRefVariant hkxAttributeGroup::findAttributeVariantByName(char const * name) const
+{
+    int slot = findAttributeIndexByName(name);
+    hkVariant empty = { HK_NULL, HK_NULL };
+    return slot < 0 ? hkRefVariant(empty) : m_attributes[slot].m_value;
+}
 
-//public: enum hkResult hkxAttributeGroup::getStringValue(char const *, bool, char const *&) const
-//{
-//    mangled_ppc("?getStringValue@hkxAttributeGroup@@QBA?AW4hkResult@@PBD_NAAPBD@Z");
-//};
+hkReferencedObject * hkxAttributeGroup::findAttributeObjectByName(char const * name, hkClass const * klass) const
+{
+    hkRefVariant variant = findAttributeVariantByName(name);
+    if (variant.m_object && (!klass || hkString::strCasecmp(klass->getName(), variant.getClass()->getName()) == 0))
+    {
+        return variant.m_object;
+    }
+    return HK_NULL;
+}
 
-//public: enum hkResult hkxAttributeGroup::getFloatValue(char const *, bool, float &) const
-//{
-//    mangled_ppc("?getFloatValue@hkxAttributeGroup@@QBA?AW4hkResult@@PBD_NAAM@Z");
-//};
+hkxSparselyAnimatedBool * hkxAttributeGroup::findBoolAttributeByName(char const * name) const
+{
+    return static_cast<hkxSparselyAnimatedBool *>(findAttributeObjectByName(name, &hkxSparselyAnimatedBoolClass));
+}
 
-//public: enum hkResult hkxAttributeGroup::getVectorValue(char const *, bool, class hkVector4&) const
-//{
-//    mangled_ppc("?getVectorValue@hkxAttributeGroup@@QBA?AW4hkResult@@PBD_NAAVhkVector4@@@Z");
-//};
+hkxSparselyAnimatedInt * hkxAttributeGroup::findIntAttributeByName(char const * name) const
+{
+    return static_cast<hkxSparselyAnimatedInt *>(findAttributeObjectByName(name, &hkxSparselyAnimatedIntClass));
+}
 
-//public: enum hkResult hkxAttributeGroup::getQuaternionValue(char const *, bool, class hkQuaternion &) const
-//{
-//    mangled_ppc("?getQuaternionValue@hkxAttributeGroup@@QBA?AW4hkResult@@PBD_NAAVhkQuaternion@@@Z");
-//};
+hkxSparselyAnimatedEnum * hkxAttributeGroup::findEnumAttributeByName(char const * name) const
+{
+    return static_cast<hkxSparselyAnimatedEnum *>(findAttributeObjectByName(name, &hkxSparselyAnimatedEnumClass));
+}
 
-//public: enum hkResult hkxAttributeGroup::getMatrixValue(char const *, bool, class hkMatrix4&) const
-//{
-//    mangled_ppc("?getMatrixValue@hkxAttributeGroup@@QBA?AW4hkResult@@PBD_NAAVhkMatrix4@@@Z");
-//};
+hkxSparselyAnimatedString * hkxAttributeGroup::findStringAttributeByName(char const * name) const
+{
+    return static_cast<hkxSparselyAnimatedString *>(findAttributeObjectByName(name, &hkxSparselyAnimatedStringClass));
+}
 
-//public: int hkxAttributeGroup::findAttributeIndexByName(char const *) const
-//{
-//    mangled_ppc("?findAttributeIndexByName@hkxAttributeGroup@@QBAHPBD@Z");
-//};
+hkxAnimatedFloat * hkxAttributeGroup::findFloatAttributeByName(char const * name) const
+{
+    return static_cast<hkxAnimatedFloat *>(findAttributeObjectByName(name, &hkxAnimatedFloatClass));
+}
 
-//public: class hkRefVariant hkxAttributeGroup::findAttributeVariantByName(char const *) const
-//{
-//    mangled_ppc("?findAttributeVariantByName@hkxAttributeGroup@@QBA?AVhkRefVariant@@PBD@Z");
-//};
+hkxAnimatedVector * hkxAttributeGroup::findVectorAttributeByName(char const * name) const
+{
+    return static_cast<hkxAnimatedVector *>(findAttributeObjectByName(name, &hkxAnimatedVectorClass));
+}
 
-//public: class hkReferencedObject * hkxAttributeGroup::findAttributeObjectByName(char const *, class hkClass const *) const
-//{
-//    mangled_ppc("?findAttributeObjectByName@hkxAttributeGroup@@QBAPAVhkReferencedObject@@PBDPBVhkClass@@@Z");
-//};
+hkxAnimatedQuaternion * hkxAttributeGroup::findQuaternionAttributeByName(char const * name) const
+{
+    return static_cast<hkxAnimatedQuaternion *>(findAttributeObjectByName(name, &hkxAnimatedQuaternionClass));
+}
 
-//public: class hkxSparselyAnimatedBool * hkxAttributeGroup::findBoolAttributeByName(char const *) const
-//{
-//    mangled_ppc("?findBoolAttributeByName@hkxAttributeGroup@@QBAPAVhkxSparselyAnimatedBool@@PBD@Z");
-//};
-
-//public: class hkxSparselyAnimatedInt * hkxAttributeGroup::findIntAttributeByName(char const *) const
-//{
-//    mangled_ppc("?findIntAttributeByName@hkxAttributeGroup@@QBAPAVhkxSparselyAnimatedInt@@PBD@Z");
-//};
-
-//public: class hkxSparselyAnimatedEnum * hkxAttributeGroup::findEnumAttributeByName(char const *) const
-//{
-//    mangled_ppc("?findEnumAttributeByName@hkxAttributeGroup@@QBAPAVhkxSparselyAnimatedEnum@@PBD@Z");
-//};
-
-//public: class hkxSparselyAnimatedString * hkxAttributeGroup::findStringAttributeByName(char const *) const
-//{
-//    mangled_ppc("?findStringAttributeByName@hkxAttributeGroup@@QBAPAVhkxSparselyAnimatedString@@PBD@Z");
-//};
-
-//public: class hkxAnimatedFloat * hkxAttributeGroup::findFloatAttributeByName(char const *) const
-//{
-//    mangled_ppc("?findFloatAttributeByName@hkxAttributeGroup@@QBAPAVhkxAnimatedFloat@@PBD@Z");
-//};
-
-//public: class hkxAnimatedVector * hkxAttributeGroup::findVectorAttributeByName(char const *) const
-//{
-//    mangled_ppc("?findVectorAttributeByName@hkxAttributeGroup@@QBAPAVhkxAnimatedVector@@PBD@Z");
-//};
-
-//public: class hkxAnimatedQuaternion * hkxAttributeGroup::findQuaternionAttributeByName(char const *) const
-//{
-//    mangled_ppc("?findQuaternionAttributeByName@hkxAttributeGroup@@QBAPAVhkxAnimatedQuaternion@@PBD@Z");
-//};
-
-//public: class hkxAnimatedMatrix * hkxAttributeGroup::findMatrixAttributeByName(char const *) const
-//{
-//    mangled_ppc("?findMatrixAttributeByName@hkxAttributeGroup@@QBAPAVhkxAnimatedMatrix@@PBD@Z");
-//};
-
-//public: void hkArray<struct hkxAttribute, struct hkContainerHeapAllocator>::setSize(int)
-//{
-//    mangled_ppc("?setSize@?$hkArray@UhkxAttribute@@UhkContainerHeapAllocator@@@@QAAXH@Z");
-//};
-
-//public: void hkArray<struct hkxAttribute, struct hkContainerHeapAllocator>::insertAt(int, struct hkxAttribute const *, int)
-//{
-//    mangled_ppc("?insertAt@?$hkArray@UhkxAttribute@@UhkContainerHeapAllocator@@@@QAAXHPBUhkxAttribute@@H@Z");
-//};
-
-//public: class hkxEnum * hkRefPtr<class hkxEnum>::operator->(void) const
-//{
-//    mangled_ppc("??C?$hkRefPtr@VhkxEnum@@@@QBAPAVhkxEnum@@XZ");
-//};
-
-//public: class hkQuaternion & hkArrayBase<class hkQuaternion>::operator[](int)
-//{
-//    mangled_ppc("??A?$hkArrayBase@VhkQuaternion@@@@QAAAAVhkQuaternion@@H@Z");
-//};
-
-//public: class hkMatrix4& hkArrayBase<class hkMatrix4>::operator[](int)
-//{
-//    mangled_ppc("??A?$hkArrayBase@VhkMatrix4@@@@QAAAAVhkMatrix4@@H@Z");
-//};
-
-//public: struct hkxAttribute const & hkArrayBase<struct hkxAttribute>::operator[](int) const
-//{
-//    mangled_ppc("??A?$hkArrayBase@UhkxAttribute@@@@QBAABUhkxAttribute@@H@Z");
-//};
-
-//public: int hkArrayBase<struct hkxAttribute>::getSize(void) const
-//{
-//    mangled_ppc("?getSize@?$hkArrayBase@UhkxAttribute@@@@QBAHXZ");
-//};
-
-//public: void hkArrayBase<struct hkxAttribute>::_setSize(class hkMemoryAllocator &, int)
-//{
-//    mangled_ppc("?_setSize@?$hkArrayBase@UhkxAttribute@@@@QAAXAAVhkMemoryAllocator@@H@Z");
-//};
-
-//public: void hkArrayBase<struct hkxAttribute>::_insertAt(class hkMemoryAllocator &, int, struct hkxAttribute const *, int)
-//{
-//    mangled_ppc("?_insertAt@?$hkArrayBase@UhkxAttribute@@@@QAAXAAVhkMemoryAllocator@@HPBUhkxAttribute@@H@Z");
-//};
-
-//public: struct hkxAttribute const * hkArrayBase<struct hkxAttribute>::begin(void) const
-//{
-//    mangled_ppc("?begin@?$hkArrayBase@UhkxAttribute@@@@QBAPBUhkxAttribute@@XZ");
-//};
-
-//public: void hkArrayBase<struct hkxAttribute>::_reserve(class hkMemoryAllocator &, int)
-//{
-//    mangled_ppc("?_reserve@?$hkArrayBase@UhkxAttribute@@@@QAAXAAVhkMemoryAllocator@@H@Z");
-//};
-
-//public: void hkArrayBase<struct hkxAttribute>::_spliceInto(class hkMemoryAllocator &, int, int, struct hkxAttribute const *, int)
-//{
-//    mangled_ppc("?_spliceInto@?$hkArrayBase@UhkxAttribute@@@@QAAXAAVhkMemoryAllocator@@HHPBUhkxAttribute@@H@Z");
-//};
-
-//public: static void hkArrayUtil::construct<struct hkxAttribute>(struct hkxAttribute *, int, struct hkTraitBool<0>)
-//{
-//    mangled_ppc("??$construct@UhkxAttribute@@@hkArrayUtil@@SAXPAUhkxAttribute@@HU?$hkTraitBool@$0A@@@@Z");
-//};
-
-//public: static void hkArrayUtil::constructWithArray<struct hkxAttribute>(struct hkxAttribute *, int, struct hkxAttribute const *, struct hkTraitBool<0>)
-//{
-//    mangled_ppc("??$constructWithArray@UhkxAttribute@@@hkArrayUtil@@SAXPAUhkxAttribute@@HPBU1@U?$hkTraitBool@$0A@@@@Z");
-//};
-
-//public: hkxAttribute::hkxAttribute(struct hkxAttribute const &)
-//{
-//    mangled_ppc("??0hkxAttribute@@QAA@ABU0@@Z");
-//};
-
+hkxAnimatedMatrix * hkxAttributeGroup::findMatrixAttributeByName(char const * name) const
+{
+    return static_cast<hkxAnimatedMatrix *>(findAttributeObjectByName(name, &hkxAnimatedMatrixClass));
+}

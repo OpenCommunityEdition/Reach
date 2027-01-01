@@ -2,6 +2,10 @@
 
 #include "havok\hkbase\hkMemoryAllocator.h"
 
+#include "havok\hkbase\hkError.h"
+#include "havok\hkbase\hkMath.h"
+#include "havok\hkbase\hkMemUtil.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -11,6 +15,58 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+#define __FILE_HAVOK__ ".\\Memory\\Allocator\\hkMemoryAllocator.cpp"
+
+void HK_ASSERT_OBJECT_SIZE_OK_FUNC(unsigned int nbytes)
+{
+#line 15
+    HK_ASSERT2(0x13aa0880, nbytes <= (hkUint16(-1)>>1), "Object is too big");
+}
+
+hkMemoryAllocator::~hkMemoryAllocator()
+{
+}
+
+void * hkMemoryAllocator::bufAlloc(int & numElem, int elemSize)
+{
+    return blockAlloc(numElem * elemSize);
+}
+
+void hkMemoryAllocator::bufFree(void * p, int numElem, int elemSize)
+{
+    blockFree(p, numElem * elemSize);
+}
+
+void * hkMemoryAllocator::bufRealloc(void * p, int oldNumElem, int & numElem, int elemSize)
+{
+    void * result = bufAlloc(numElem, elemSize);
+    hkMemUtil::memCpy(result, p, hkMath::min2(oldNumElem, numElem) * elemSize);
+    bufFree(p, oldNumElem, elemSize);
+    return result;
+}
+
+void hkMemoryAllocator::blockAllocBatch(void ** blocks, int numBlocks, int blockSize)
+{
+    for (int i = 0; i < numBlocks; ++i)
+        blocks[i] = blockAlloc(blockSize);
+}
+
+void hkMemoryAllocator::blockFreeBatch(void ** blocks, int numBlocks, int blockSize)
+{
+    for (int i = 0; i < numBlocks; ++i)
+        blockFree(blocks[i], blockSize);
+}
+
+bool hkMemoryAllocator::canAllocSingleBlock(int numBytes)
+{
+    return canAllocTotal(numBytes);
+}
+
+bool hkMemoryAllocator::canAllocTotal(int)
+{
+    return true;
+}
 
 /* ---------- private code */
 

@@ -1,0 +1,47 @@
+{
+  "cluster": "hkRefVariant",
+  "description": "havok/hkbase/hkRefVariant.cpp (5 functions, 1112 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkRefVariant.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkRefVariant.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkRefVariant@@QAA@PAXPBVhkClass@@@Z",
+      "symbol": "??0hkRefVariant@@QAA@PAXPBVhkClass@@@Z",
+      "rva": "0x84c89e70",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkbase/hkRefVariant.cpp"
+    },
+    {
+      "name": "?checkObject@@YAXPBXPBVhkClass@@@Z",
+      "symbol": "?checkObject@@YAXPBXPBVhkClass@@@Z",
+      "rva": "0x84c89eb8",
+      "size_bytes": 708,
+      "tu_file": "src/havok/hkbase/hkRefVariant.cpp"
+    },
+    {
+      "name": "??0hkRefVariant@@QAA@ABUhkVariant@@@Z",
+      "symbol": "??0hkRefVariant@@QAA@ABUhkVariant@@@Z",
+      "rva": "0x84c8a180",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkbase/hkRefVariant.cpp"
+    },
+    {
+      "name": "?set@hkRefVariant@@QAAXPAXPBVhkClass@@@Z",
+      "symbol": "?set@hkRefVariant@@QAAXPAXPBVhkClass@@@Z",
+      "rva": "0x84c8a1d0",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkbase/hkRefVariant.cpp"
+    },
+    {
+      "name": "?getClass@hkRefVariant@@QBAPBVhkClass@@XZ",
+      "symbol": "?getClass@hkRefVariant@@QBAPBVhkClass@@XZ",
+      "rva": "0x84c8a210",
+      "size_bytes": 196,
+      "tu_file": "src/havok/hkbase/hkRefVariant.cpp"
+    }
+  ]
+}

@@ -18,7 +18,6 @@ class hkpHeightFieldShape : public hkpShape
 {
 public:
     explicit hkpHeightFieldShape(hkFinishLoadedObjectFlag flag);
-    virtual ~hkpHeightFieldShape();
 
     struct CollideSpheresInput;
     struct hkpSphereCastInput;

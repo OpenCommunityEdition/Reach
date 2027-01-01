@@ -12,6 +12,53 @@
 
 /* ---------- public code */
 
+#include <stddef.h>
+
+static hkInternalClassMember const hkpPositionConstraintMotorClass_Members[] =
+{
+    { "tau", 0, 0, 11, 0, 0, 0, offsetof(hkpPositionConstraintMotor, m_tau), 0 },
+    { "damping", 0, 0, 11, 0, 0, 0, offsetof(hkpPositionConstraintMotor, m_damping), 0 },
+    { "proportionalRecoveryVelocity", 0, 0, 11, 0, 0, 0, offsetof(hkpPositionConstraintMotor, m_proportionalRecoveryVelocity), 0 },
+    { "constantRecoveryVelocity", 0, 0, 11, 0, 0, 0, offsetof(hkpPositionConstraintMotor, m_constantRecoveryVelocity), 0 }
+};
+
+hkClass const hkpPositionConstraintMotorClass(
+    "hkpPositionConstraintMotor", &hkpLimitedForceConstraintMotorClass, sizeof(hkpPositionConstraintMotor), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpPositionConstraintMotorClass_Members), 4,
+    0, 0, 0, 0);
+
+hkClass const & hkpPositionConstraintMotor::staticClass()
+{
+    return hkpPositionConstraintMotorClass;
+}
+
+void finishLoadedObjecthkpPositionConstraintMotor(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpPositionConstraintMotor(flag);
+}
+
+void cleanupLoadedObjecthkpPositionConstraintMotor(void * object)
+{
+    static_cast<hkpPositionConstraintMotor *>(object)->~hkpPositionConstraintMotor();
+}
+
+void const * getVtablehkpPositionConstraintMotor()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpPositionConstraintMotor)];
+    } storage;
+    new (storage.bytes) hkpPositionConstraintMotor(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpPositionConstraintMotorTypeInfo("hkpPositionConstraintMotor", finishLoadedObjecthkpPositionConstraintMotor, cleanupLoadedObjecthkpPositionConstraintMotor, getVtablehkpPositionConstraintMotor());
+
+
 /* ---------- private code */
 
 /* ---------- reverse engineering */

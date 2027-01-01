@@ -1,0 +1,82 @@
+{
+  "cluster": "hkMemoryAllocator",
+  "description": "havok/hkbase/hkMemoryAllocator.cpp (10 functions, 940 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkMemoryAllocator.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkMemoryAllocator.h"
+  ],
+  "functions": [
+    {
+      "name": "?HK_ASSERT_OBJECT_SIZE_OK_FUNC@@YAXI@Z",
+      "symbol": "?HK_ASSERT_OBJECT_SIZE_OK_FUNC@@YAXI@Z",
+      "rva": "0x83eb8510",
+      "size_bytes": 196,
+      "tu_file": "src/havok/hkbase/hkMemoryAllocator.cpp"
+    },
+    {
+      "name": "??1hkMemoryAllocator@@UAA@XZ",
+      "symbol": "??1hkMemoryAllocator@@UAA@XZ",
+      "rva": "0x83eb85d8",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkbase/hkMemoryAllocator.cpp"
+    },
+    {
+      "name": "?bufAlloc@hkMemoryAllocator@@UAAPAXAAHH@Z",
+      "symbol": "?bufAlloc@hkMemoryAllocator@@UAAPAXAAHH@Z",
+      "rva": "0x83eb85f0",
+      "size_bytes": 80,
+      "tu_file": "src/havok/hkbase/hkMemoryAllocator.cpp"
+    },
+    {
+      "name": "?bufFree@hkMemoryAllocator@@UAAXPAXHH@Z",
+      "symbol": "?bufFree@hkMemoryAllocator@@UAAXPAXHH@Z",
+      "rva": "0x83eb8640",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkbase/hkMemoryAllocator.cpp"
+    },
+    {
+      "name": "?bufRealloc@hkMemoryAllocator@@UAAPAXPAXHAAHH@Z",
+      "symbol": "?bufRealloc@hkMemoryAllocator@@UAAPAXPAXHAAHH@Z",
+      "rva": "0x83eb8698",
+      "size_bytes": 160,
+      "tu_file": "src/havok/hkbase/hkMemoryAllocator.cpp"
+    },
+    {
+      "name": "?blockAllocBatch@hkMemoryAllocator@@UAAXPAPAXHH@Z",
+      "symbol": "?blockAllocBatch@hkMemoryAllocator@@UAAXPAPAXHH@Z",
+      "rva": "0x83eb8738",
+      "size_bytes": 132,
+      "tu_file": "src/havok/hkbase/hkMemoryAllocator.cpp"
+    },
+    {
+      "name": "?blockFreeBatch@hkMemoryAllocator@@UAAXPAPAXHH@Z",
+      "symbol": "?blockFreeBatch@hkMemoryAllocator@@UAAXPAPAXHH@Z",
+      "rva": "0x83eb87c0",
+      "size_bytes": 132,
+      "tu_file": "src/havok/hkbase/hkMemoryAllocator.cpp"
+    },
+    {
+      "name": "?canAllocSingleBlock@hkMemoryAllocator@@UAA_NH@Z",
+      "symbol": "?canAllocSingleBlock@hkMemoryAllocator@@UAA_NH@Z",
+      "rva": "0x83eb8848",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkbase/hkMemoryAllocator.cpp"
+    },
+    {
+      "name": "?canAllocTotal@hkMemoryAllocator@@UAA_NH@Z",
+      "symbol": "?canAllocTotal@hkMemoryAllocator@@UAA_NH@Z",
+      "rva": "0x83eb8888",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkbase/hkMemoryAllocator.cpp"
+    },
+    {
+      "name": "??$min2@H@hkMath@@YAHHH@Z",
+      "symbol": "??$min2@H@hkMath@@YAHHH@Z",
+      "rva": "0x83eb8898",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkbase/hkMemoryAllocator.cpp"
+    }
+  ]
+}

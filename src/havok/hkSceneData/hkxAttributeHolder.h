@@ -31,6 +31,10 @@ public:
     {
     }
 
+    hkxAttributeHolder(hkxAttributeHolder const & other);
+    hkxAttributeGroup const * findAttributeGroupByName(char const * name) const;
+    hkRefVariant findAttributeVariantByName(char const * name) const;
+    hkReferencedObject * findAttributeObjectByName(char const * name, hkClass const * klass) const;
     virtual ~hkxAttributeHolder();
 
     hkArray<hkxAttributeGroup> m_attributeGroups;

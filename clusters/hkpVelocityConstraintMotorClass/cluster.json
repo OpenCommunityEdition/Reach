@@ -1,0 +1,147 @@
+{
+  "cluster": "hkpVelocityConstraintMotorClass",
+  "description": "havok/hkpdynamics/hkpVelocityConstraintMotorClass.cpp (19 functions, 1244 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpVelocityConstraintMotorClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpdynamics/hkpConstraintMotor.h",
+    "src/havok/hkpdynamics/hkpVelocityConstraintMotor.h",
+    "src/havok/hkpdynamics/hkpVelocityConstraintMotorClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkpVelocityConstraintMotor@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpVelocityConstraintMotor@@SAABVhkClass@@XZ",
+      "rva": "0x84010268",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpVelocityConstraintMotorClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpVelocityConstraintMotor@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpVelocityConstraintMotor@@YAXPAXH@Z",
+      "rva": "0x84010278",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpdynamics/hkpVelocityConstraintMotorClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpVelocityConstraintMotor@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpVelocityConstraintMotor@@YAXPAX@Z",
+      "rva": "0x840102e8",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpdynamics/hkpVelocityConstraintMotorClass.cpp"
+    },
+    {
+      "name": "?getVtablehkpVelocityConstraintMotor@@YAPBXXZ",
+      "symbol": "?getVtablehkpVelocityConstraintMotor@@YAPBXXZ",
+      "rva": "0x84010328",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpdynamics/hkpVelocityConstraintMotorClass.cpp"
+    },
+    {
+      "name": "??2hkpLimitedForceConstraintMotor@@SAPAXIPAX@Z",
+      "symbol": "??2hkpLimitedForceConstraintMotor@@SAPAXIPAX@Z",
+      "rva": "0x84010388",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpVelocityConstraintMotorClass.cpp"
+    },
+    {
+      "name": "??0hkpVelocityConstraintMotor@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkpVelocityConstraintMotor@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x84010398",
+      "size_bytes": 80,
+      "tu_file": "src/havok/hkpdynamics/hkpVelocityConstraintMotorClass.cpp"
+    },
+    {
+      "name": "??0hkpLimitedForceConstraintMotor@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkpLimitedForceConstraintMotor@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x840103e8",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpdynamics/hkpVelocityConstraintMotorClass.cpp"
+    },
+    {
+      "name": "??0hkpConstraintMotor@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkpConstraintMotor@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x84010430",
+      "size_bytes": 80,
+      "tu_file": "src/havok/hkpdynamics/hkpVelocityConstraintMotorClass.cpp"
+    },
+    {
+      "name": "merged_84010480",
+      "symbol": "merged_84010480",
+      "rva": "0x84010480",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpVelocityConstraintMotorClass.cpp"
+    },
+    {
+      "name": "??3hkpConstraintMotor@@SAXPAX@Z",
+      "symbol": "??3hkpConstraintMotor@@SAXPAX@Z",
+      "rva": "0x840104c8",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpVelocityConstraintMotorClass.cpp"
+    },
+    {
+      "name": "??1hkpConstraintMotor@@UAA@XZ",
+      "symbol": "??1hkpConstraintMotor@@UAA@XZ",
+      "rva": "0x84010520",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpdynamics/hkpVelocityConstraintMotorClass.cpp"
+    },
+    {
+      "name": "merged_84010548",
+      "symbol": "merged_84010548",
+      "rva": "0x84010548",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpVelocityConstraintMotorClass.cpp"
+    },
+    {
+      "name": "??3hkpLimitedForceConstraintMotor@@SAXPAX@Z",
+      "symbol": "??3hkpLimitedForceConstraintMotor@@SAXPAX@Z",
+      "rva": "0x84010590",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpVelocityConstraintMotorClass.cpp"
+    },
+    {
+      "name": "??1hkpLimitedForceConstraintMotor@@UAA@XZ",
+      "symbol": "??1hkpLimitedForceConstraintMotor@@UAA@XZ",
+      "rva": "0x840105e8",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpdynamics/hkpVelocityConstraintMotorClass.cpp"
+    },
+    {
+      "name": "merged_84010610",
+      "symbol": "merged_84010610",
+      "rva": "0x84010610",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpVelocityConstraintMotorClass.cpp"
+    },
+    {
+      "name": "??1hkpVelocityConstraintMotor@@UAA@XZ",
+      "symbol": "??1hkpVelocityConstraintMotor@@UAA@XZ",
+      "rva": "0x84010658",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpdynamics/hkpVelocityConstraintMotorClass.cpp"
+    },
+    {
+      "name": "??0?$hkEnum@W4MotorType@hkpConstraintMotor@@C@@QAA@XZ",
+      "symbol": "??0?$hkEnum@W4MotorType@hkpConstraintMotor@@C@@QAA@XZ",
+      "rva": "0x84010680",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpVelocityConstraintMotorClass.cpp"
+    },
+    {
+      "name": "??__EhkpVelocityConstraintMotorClass@@YAXXZ",
+      "symbol": "??__EhkpVelocityConstraintMotorClass@@YAXXZ",
+      "rva": "0x850240a8",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpdynamics/hkpVelocityConstraintMotorClass.cpp"
+    },
+    {
+      "name": "??__EhkpVelocityConstraintMotorTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpVelocityConstraintMotorTypeInfo@@YAXXZ",
+      "rva": "0x85024128",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpVelocityConstraintMotorClass.cpp"
+    }
+  ]
+}

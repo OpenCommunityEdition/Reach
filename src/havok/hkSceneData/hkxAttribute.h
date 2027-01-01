@@ -15,7 +15,7 @@
 #include "havok/hkbase/hkStringPtr.h"
 #include "havok/hkbase/hkRefVariant.h"
 
-class hkxAttribute
+struct hkxAttribute
 {
 public:
     enum Hint

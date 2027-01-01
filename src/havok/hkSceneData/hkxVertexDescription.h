@@ -45,6 +45,11 @@ public:
     {
         static hkClass const & staticClass();
 
+        ElementDecl()
+            : m_byteOffset(0), m_type(HKX_DT_NONE), m_usage(HKX_DU_NONE), m_byteStride(0)
+        {
+        }
+
         unsigned int m_byteOffset;
         hkEnum<DataType, unsigned short> m_type;
         hkEnum<DataUsage, unsigned short> m_usage;
@@ -77,6 +82,9 @@ public:
     explicit hkxVertexDescription(hkFinishLoadedObjectFlag flag);
 
     bool operator==(hkxVertexDescription const & other) const;
+
+    ElementDecl const * getElementDecl(DataUsage usage, int index) const;
+    ElementDecl * getElementDecl(DataUsage usage, int index);
 
     hkArray<ElementDecl> m_decls;
 };

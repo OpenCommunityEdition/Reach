@@ -1,6 +1,8 @@
 #pragma once
 #ifndef __HKPCONSTRAINTMOTOR_H__
 #define __HKPCONSTRAINTMOTOR_H__
+#include "havok/hkbase/hkFinishLoadedObjectFlag.h"
+
 
 #include "havok\hkbase\hkReferencedObject.h"
 
@@ -18,7 +20,8 @@ public:
     };
 
     hkpConstraintMotor() : m_type(TYPE_INVALID) {}
-    virtual ~hkpConstraintMotor();
+    explicit hkpConstraintMotor(hkFinishLoadedObjectFlag flag);
+    static void operator delete(void * p);
     virtual hkpConstraintMotor * clone() const = 0;
 
     hkEnum<MotorType, hkInt8> m_type;
@@ -27,10 +30,12 @@ public:
 class hkpLimitedForceConstraintMotor : public hkpConstraintMotor
 {
 public:
+    explicit hkpLimitedForceConstraintMotor(hkFinishLoadedObjectFlag flag);
+    static void * operator new(unsigned int size, void * storage);
+
     hkpLimitedForceConstraintMotor()
         : m_minForce(-1000000.0f), m_maxForce(1000000.0f) {}
 
-    virtual ~hkpLimitedForceConstraintMotor();
 
     static void * operator new(unsigned int size);
     static void operator delete(void * p);

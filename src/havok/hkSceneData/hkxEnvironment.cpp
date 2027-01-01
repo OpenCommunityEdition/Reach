@@ -1,6 +1,10 @@
 /* ---------- headers */
 
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
 #include "havok\hkSceneData\hkxEnvironment.h"
+
+#include "havok/hkbase/hkString.h"
+#include "havok/hkbase/hkStringBuf.h"
 
 /* ---------- constants */
 
@@ -11,6 +15,232 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+hkxEnvironment::hkxEnvironment()
+{
+}
+
+hkxEnvironment::hkxEnvironment(hkFinishLoadedObjectFlag flag)
+    : hkReferencedObject(flag), m_variables(flag)
+{
+}
+
+hkResult hkxEnvironment::setVariable(char const * name, char const * value)
+{
+    int index = findVariableByName(name);
+    if (!value)
+    {
+        if (index == -1)
+            return HK_FAILURE;
+        else
+        {
+            m_variables.removeAt(index);
+            return HK_SUCCESS;
+        }
+    }
+    if (index != -1)
+        m_variables[index].m_value = value;
+    else
+    {
+        Variable variable;
+        variable.m_name = name;
+        variable.m_value = value;
+        m_variables.pushBack(variable);
+    }
+    return HK_SUCCESS;
+}
+
+char const * hkxEnvironment::getVariableValue(char const * name) const
+{
+    int index = findVariableByName(name);
+    if (index != -1)
+        return m_variables[index].m_value;
+    else
+        return HK_NULL;
+}
+
+void hkxEnvironment::clear()
+{
+    m_variables.clear();
+}
+
+int hkxEnvironment::findVariableByName(char const * name) const
+{
+    for (int i = 0; i < m_variables.getSize(); ++i)
+        if (hkString::strCasecmp(m_variables[i].m_name, name) == 0)
+            return i;
+    return -1;
+}
+
+int hkxEnvironment::getNumVariables() const
+{
+    return m_variables.getSize();
+}
+
+char const * hkxEnvironment::getVariableName(int index) const
+{
+    return m_variables[index].m_name;
+}
+
+char const * hkxEnvironment::getVariableValue(int index) const
+{
+    return m_variables[index].m_value;
+}
+
+bool _needsQuotes(char const * text)
+{
+    while (*text)
+    {
+        if (*text <= ' ')
+            return true;
+        if (*text == '=')
+            return true;
+        if (*text == ';')
+            return true;
+        ++text;
+    }
+    return false;
+}
+
+void hkxEnvironment::convertToString(hkStringBuf & out) const
+{
+    out.clear();
+    for (int i = 0; i < m_variables.getSize(); ++i)
+    {
+        char const * name = m_variables[i].m_name;
+        char const * value = m_variables[i].m_value;
+        char const * nameQuote = _needsQuotes(name) ? "\"" : "";
+        char const * quoteValue = _needsQuotes(value) ? "\"" : "";
+        out.appendPrintf("%s%s%s=%s%s%s", nameQuote, name, nameQuote, quoteValue, value, quoteValue);
+        if (i < m_variables.getSize() - 1)
+            out += "; ";
+    }
+}
+
+hkResult hkxEnvironment::interpretString(char const * text)
+{
+    static Transition const transitions[] =
+    {
+        { START, SPACE, START, SKIP },
+        { START, SEPARATOR, START, SKIP },
+        { START, QUOTE, QUOTED_NAME, SKIP },
+        { START, CHARACTER, NAME, ADD_NAME },
+        { START, END, DONE, FINISH },
+        { NAME, CHARACTER, NAME, ADD_NAME },
+        { NAME, SPACE, AFTER_NAME, SKIP },
+        { NAME, EQUALS, BEFORE_VALUE, SKIP },
+        { QUOTED_NAME, QUOTE, AFTER_NAME, SKIP },
+        { QUOTED_NAME, CHARACTER, QUOTED_NAME, ADD_NAME },
+        { QUOTED_NAME, SPACE, QUOTED_NAME, ADD_NAME },
+        { QUOTED_NAME, SEPARATOR, QUOTED_NAME, ADD_NAME },
+        { QUOTED_NAME, EQUALS, QUOTED_NAME, ADD_NAME },
+        { AFTER_NAME, SPACE, AFTER_NAME, SKIP },
+        { AFTER_NAME, EQUALS, BEFORE_VALUE, SKIP },
+        { BEFORE_VALUE, SPACE, BEFORE_VALUE, SKIP },
+        { BEFORE_VALUE, QUOTE, QUOTED_VALUE, SKIP },
+        { BEFORE_VALUE, CHARACTER, VALUE, ADD_VALUE },
+        { BEFORE_VALUE, END, DONE, REMOVE },
+        { BEFORE_VALUE, SEPARATOR, START, REMOVE },
+        { VALUE, CHARACTER, VALUE, ADD_VALUE },
+        { VALUE, SEPARATOR, START, SET },
+        { VALUE, SPACE, AFTER_VALUE, SET },
+        { VALUE, END, DONE, SET },
+        { QUOTED_VALUE, QUOTE, AFTER_VALUE, SET },
+        { QUOTED_VALUE, CHARACTER, QUOTED_VALUE, ADD_VALUE },
+        { QUOTED_VALUE, SPACE, QUOTED_VALUE, ADD_VALUE },
+        { QUOTED_VALUE, SEPARATOR, QUOTED_VALUE, ADD_VALUE },
+        { QUOTED_VALUE, EQUALS, QUOTED_VALUE, ADD_VALUE },
+        { AFTER_VALUE, SPACE, AFTER_VALUE, SKIP },
+        { AFTER_VALUE, END, DONE, FINISH },
+        { AFTER_VALUE, SEPARATOR, START, SKIP }
+    };
+    State currentState = START;
+    int position = 0; // Number of input characters consumed.
+    {
+        hkStringBuf variableName;
+        hkStringBuf variableValue;
+        int n = hkString::strLen(text); // End of input.
+        for (;;)
+        {
+            Token input = CHARACTER;
+            if (position >= n)
+                input = END;
+            else
+            {
+                char c = text[position];
+                if (c <= ' ') input = SPACE;
+                if (c == '"') input = QUOTE;
+                if (c == '=') input = EQUALS;
+                if (c == ';') input = SEPARATOR;
+            }
+            Action action = ERROR;
+            State nextState = INVALID;
+            int const count = sizeof(transitions) / sizeof(transitions[0]);
+            for (int row = 0; row < count; ++row)
+            {
+                if (transitions[row].from == currentState && transitions[row].token == input)
+                {
+                    nextState = transitions[row].to;
+                    action = transitions[row].action;
+                }
+            }
+
+            switch (action)
+            {
+            case SKIP:
+                ++position;
+                break;
+            case ADD_NAME:
+                {
+                    char ch[2] = { text[position], 0 };
+                    variableName += ch;
+                    ++position;
+                }
+                break;
+            case ADD_VALUE:
+                {
+                    char ch[2] = { text[position], 0 };
+                    variableValue += ch;
+                    ++position;
+                }
+                break;
+            case SET:
+                setVariable(variableName.cString(), variableValue.cString());
+                variableName = variableValue = "";
+                ++position;
+                break;
+            case REMOVE:
+                setVariable(variableName.cString(), HK_NULL);
+                variableName = variableValue = "";
+                ++position;
+                break;
+            case ERROR:
+                {
+                    char buf[512];
+                    hkErrStream ostr(buf, sizeof(buf));
+                    ostr << "Error parsing environment string: '" << text << "'";
+                    hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_WARNING, 0xabba7881, buf, ".\\Environment\\hkxEnvironment.cpp", 308);
+                }
+                return HK_FAILURE;
+                break;
+            case FINISH:
+                break;
+            default:
+                {
+                    char buf[512];
+                    hkErrStream ostr(buf, sizeof(buf));
+                    ostr << "Internal Error: Unknown action parsing environment string: '" << text << "'";
+                    hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_WARNING, 0xabba0032, buf, ".\\Environment\\hkxEnvironment.cpp", 320);
+                }
+                return HK_FAILURE;
+            }
+            currentState = nextState;
+            if (currentState == DONE)
+                return HK_SUCCESS;
+        }
+    }
+}
+
 
 /* ---------- private code */
 
@@ -31,205 +261,4 @@
 // public: int hkxEnvironment::getNumVariables(void) const;
 // public: char const * hkxEnvironment::getVariableName(int) const;
 // public: char const * hkxEnvironment::getVariableValue(int) const;
-// public: void hkxEnvironment::convertToString(class hkStringBuf &) const;
-// bool _needsQuotes(char const *);
-// public: enum hkResult hkxEnvironment::interpretString(char const *);
-// merged_84850C78;
-// public: static void hkxEnvironment::operator delete(void *);
-// public: virtual hkxEnvironment::~hkxEnvironment(void);
-// public: hkxEnvironment::Variable::Variable(void);
-// public: hkArray<struct hkxEnvironment::Variable, struct hkContainerHeapAllocator>::hkArray<struct hkxEnvironment::Variable, struct hkContainerHeapAllocator>(void);
-// public: hkArray<struct hkxEnvironment::Variable, struct hkContainerHeapAllocator>::hkArray<struct hkxEnvironment::Variable, struct hkContainerHeapAllocator>(class hkFinishLoadedObjectFlag);
-// public: void hkArray<struct hkxEnvironment::Variable, struct hkContainerHeapAllocator>::pushBack(struct hkxEnvironment::Variable const &);
-// public: hkArrayBase<struct hkxEnvironment::Variable>::hkArrayBase<struct hkxEnvironment::Variable>(class hkFinishLoadedObjectFlag);
-// public: hkArrayBase<struct hkxEnvironment::Variable>::hkArrayBase<struct hkxEnvironment::Variable>(void);
-// public: struct hkxEnvironment::Variable const & hkArrayBase<struct hkxEnvironment::Variable>::operator[](int) const;
-// public: struct hkxEnvironment::Variable & hkArrayBase<struct hkxEnvironment::Variable>::operator[](int);
-// public: int hkArrayBase<struct hkxEnvironment::Variable>::getSize(void) const;
-// public: void hkArrayBase<struct hkxEnvironment::Variable>::clear(void);
-// public: void hkArrayBase<struct hkxEnvironment::Variable>::removeAt(int);
-// public: void hkArrayBase<struct hkxEnvironment::Variable>::_pushBack(class hkMemoryAllocator &, struct hkxEnvironment::Variable const &);
-// public: hkArray<struct hkxEnvironment::Variable, struct hkContainerHeapAllocator>::~hkArray<struct hkxEnvironment::Variable, struct hkContainerHeapAllocator>(void);
-// public: hkArrayBase<struct hkxEnvironment::Variable>::~hkArrayBase<struct hkxEnvironment::Variable>(void);
-// public: void hkArray<struct hkxEnvironment::Variable, struct hkContainerHeapAllocator>::clearAndDeallocate(void);
-// public: int hkArrayBase<struct hkxEnvironment::Variable>::getCapacity(void) const;
-// public: void hkArrayBase<struct hkxEnvironment::Variable>::_clearAndDeallocate(class hkMemoryAllocator &);
-// public: static void hkArrayUtil::destruct<struct hkxEnvironment::Variable>(struct hkxEnvironment::Variable *, int, struct hkTraitBool<0>);
-// public: static void hkArrayUtil::constructWithCopy<struct hkxEnvironment::Variable>(struct hkxEnvironment::Variable *, int, struct hkxEnvironment::Variable const &, struct hkTraitBool<0>);
-// public: hkxEnvironment::Variable::Variable(struct hkxEnvironment::Variable const &);
-
-//public: hkxEnvironment::hkxEnvironment(void)
-//{
-//    mangled_ppc("??0hkxEnvironment@@QAA@XZ");
-//};
-
-//public: hkxEnvironment::hkxEnvironment(class hkFinishLoadedObjectFlag)
-//{
-//    mangled_ppc("??0hkxEnvironment@@QAA@VhkFinishLoadedObjectFlag@@@Z");
-//};
-
-//public: enum hkResult hkxEnvironment::setVariable(char const *, char const *)
-//{
-//    mangled_ppc("?setVariable@hkxEnvironment@@QAA?AW4hkResult@@PBD0@Z");
-//};
-
-//public: char const * hkxEnvironment::getVariableValue(char const *) const
-//{
-//    mangled_ppc("?getVariableValue@hkxEnvironment@@QBAPBDPBD@Z");
-//};
-
-//public: void hkxEnvironment::clear(void)
-//{
-//    mangled_ppc("?clear@hkxEnvironment@@QAAXXZ");
-//};
-
-//private: int hkxEnvironment::findVariableByName(char const *) const
-//{
-//    mangled_ppc("?findVariableByName@hkxEnvironment@@ABAHPBD@Z");
-//};
-
-//public: int hkxEnvironment::getNumVariables(void) const
-//{
-//    mangled_ppc("?getNumVariables@hkxEnvironment@@QBAHXZ");
-//};
-
-//public: char const * hkxEnvironment::getVariableName(int) const
-//{
-//    mangled_ppc("?getVariableName@hkxEnvironment@@QBAPBDH@Z");
-//};
-
-//public: char const * hkxEnvironment::getVariableValue(int) const
-//{
-//    mangled_ppc("?getVariableValue@hkxEnvironment@@QBAPBDH@Z");
-//};
-
-//public: void hkxEnvironment::convertToString(class hkStringBuf &) const
-//{
-//    mangled_ppc("?convertToString@hkxEnvironment@@QBAXAAVhkStringBuf@@@Z");
-//};
-
-//bool _needsQuotes(char const *)
-//{
-//    mangled_ppc("?_needsQuotes@@YA_NPBD@Z");
-//};
-
-//public: enum hkResult hkxEnvironment::interpretString(char const *)
-//{
-//    mangled_ppc("?interpretString@hkxEnvironment@@QAA?AW4hkResult@@PBD@Z");
-//};
-
-//merged_84850C78
-//{
-//    mangled_ppc("merged_84850C78");
-//};
-
-//public: static void hkxEnvironment::operator delete(void *)
-//{
-//    mangled_ppc("??3hkxEnvironment@@SAXPAX@Z");
-//};
-
-//public: virtual hkxEnvironment::~hkxEnvironment(void)
-//{
-//    mangled_ppc("??1hkxEnvironment@@UAA@XZ");
-//};
-
-//public: hkxEnvironment::Variable::Variable(void)
-//{
-//    mangled_ppc("??0Variable@hkxEnvironment@@QAA@XZ");
-//};
-
-//public: hkArray<struct hkxEnvironment::Variable, struct hkContainerHeapAllocator>::hkArray<struct hkxEnvironment::Variable, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??0?$hkArray@UVariable@hkxEnvironment@@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: hkArray<struct hkxEnvironment::Variable, struct hkContainerHeapAllocator>::hkArray<struct hkxEnvironment::Variable, struct hkContainerHeapAllocator>(class hkFinishLoadedObjectFlag)
-//{
-//    mangled_ppc("??0?$hkArray@UVariable@hkxEnvironment@@UhkContainerHeapAllocator@@@@QAA@VhkFinishLoadedObjectFlag@@@Z");
-//};
-
-//public: void hkArray<struct hkxEnvironment::Variable, struct hkContainerHeapAllocator>::pushBack(struct hkxEnvironment::Variable const &)
-//{
-//    mangled_ppc("?pushBack@?$hkArray@UVariable@hkxEnvironment@@UhkContainerHeapAllocator@@@@QAAXABUVariable@hkxEnvironment@@@Z");
-//};
-
-//public: hkArrayBase<struct hkxEnvironment::Variable>::hkArrayBase<struct hkxEnvironment::Variable>(class hkFinishLoadedObjectFlag)
-//{
-//    mangled_ppc("??0?$hkArrayBase@UVariable@hkxEnvironment@@@@QAA@VhkFinishLoadedObjectFlag@@@Z");
-//};
-
-//public: hkArrayBase<struct hkxEnvironment::Variable>::hkArrayBase<struct hkxEnvironment::Variable>(void)
-//{
-//    mangled_ppc("??0?$hkArrayBase@UVariable@hkxEnvironment@@@@QAA@XZ");
-//};
-
-//public: struct hkxEnvironment::Variable const & hkArrayBase<struct hkxEnvironment::Variable>::operator[](int) const
-//{
-//    mangled_ppc("??A?$hkArrayBase@UVariable@hkxEnvironment@@@@QBAABUVariable@hkxEnvironment@@H@Z");
-//};
-
-//public: struct hkxEnvironment::Variable & hkArrayBase<struct hkxEnvironment::Variable>::operator[](int)
-//{
-//    mangled_ppc("??A?$hkArrayBase@UVariable@hkxEnvironment@@@@QAAAAUVariable@hkxEnvironment@@H@Z");
-//};
-
-//public: int hkArrayBase<struct hkxEnvironment::Variable>::getSize(void) const
-//{
-//    mangled_ppc("?getSize@?$hkArrayBase@UVariable@hkxEnvironment@@@@QBAHXZ");
-//};
-
-//public: void hkArrayBase<struct hkxEnvironment::Variable>::clear(void)
-//{
-//    mangled_ppc("?clear@?$hkArrayBase@UVariable@hkxEnvironment@@@@QAAXXZ");
-//};
-
-//public: void hkArrayBase<struct hkxEnvironment::Variable>::removeAt(int)
-//{
-//    mangled_ppc("?removeAt@?$hkArrayBase@UVariable@hkxEnvironment@@@@QAAXH@Z");
-//};
-
-//public: void hkArrayBase<struct hkxEnvironment::Variable>::_pushBack(class hkMemoryAllocator &, struct hkxEnvironment::Variable const &)
-//{
-//    mangled_ppc("?_pushBack@?$hkArrayBase@UVariable@hkxEnvironment@@@@QAAXAAVhkMemoryAllocator@@ABUVariable@hkxEnvironment@@@Z");
-//};
-
-//public: hkArray<struct hkxEnvironment::Variable, struct hkContainerHeapAllocator>::~hkArray<struct hkxEnvironment::Variable, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??1?$hkArray@UVariable@hkxEnvironment@@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: hkArrayBase<struct hkxEnvironment::Variable>::~hkArrayBase<struct hkxEnvironment::Variable>(void)
-//{
-//    mangled_ppc("??1?$hkArrayBase@UVariable@hkxEnvironment@@@@QAA@XZ");
-//};
-
-//public: void hkArray<struct hkxEnvironment::Variable, struct hkContainerHeapAllocator>::clearAndDeallocate(void)
-//{
-//    mangled_ppc("?clearAndDeallocate@?$hkArray@UVariable@hkxEnvironment@@UhkContainerHeapAllocator@@@@QAAXXZ");
-//};
-
-//public: int hkArrayBase<struct hkxEnvironment::Variable>::getCapacity(void) const
-//{
-//    mangled_ppc("?getCapacity@?$hkArrayBase@UVariable@hkxEnvironment@@@@QBAHXZ");
-//};
-
-//public: void hkArrayBase<struct hkxEnvironment::Variable>::_clearAndDeallocate(class hkMemoryAllocator &)
-//{
-//    mangled_ppc("?_clearAndDeallocate@?$hkArrayBase@UVariable@hkxEnvironment@@@@QAAXAAVhkMemoryAllocator@@@Z");
-//};
-
-//public: static void hkArrayUtil::destruct<struct hkxEnvironment::Variable>(struct hkxEnvironment::Variable *, int, struct hkTraitBool<0>)
-//{
-//    mangled_ppc("??$destruct@UVariable@hkxEnvironment@@@hkArrayUtil@@SAXPAUVariable@hkxEnvironment@@HU?$hkTraitBool@$0A@@@@Z");
-//};
-
-//public: static void hkArrayUtil::constructWithCopy<struct hkxEnvironment::Variable>(struct hkxEnvironment::Variable *, int, struct hkxEnvironment::Variable const &, struct hkTraitBool<0>)
-//{
-//    mangled_ppc("??$constructWithCopy@UVariable@hkxEnvironment@@@hkArrayUtil@@SAXPAUVariable@hkxEnvironment@@HABU12@U?$hkTraitBool@$0A@@@@Z");
-//};
-
-//public: hkxEnvironment::Variable::Variable(struct hkxEnvironment::Variable const &)
-//{
-//    mangled_ppc("??0Variable@hkxEnvironment@@QAA@ABU01@@Z");
-//};
-
+// public: 

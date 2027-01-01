@@ -13,6 +13,7 @@
 /* ---------- definitions */
 
 class hkStreamWriter;
+class hkStringPtr;
 struct hkInternalClassMember;
 
 
@@ -35,6 +36,7 @@ public:
     void printf(char const * format, ...);
     hkOstream & operator<<(char const * s);
     hkOstream & operator<<(char c);
+    hkOstream & operator<<(hkStringPtr const & string);
     hkOstream & operator<<(int value);
     hkOstream & operator<<(void const * p);
 

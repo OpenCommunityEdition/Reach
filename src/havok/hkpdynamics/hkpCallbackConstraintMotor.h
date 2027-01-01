@@ -6,6 +6,8 @@
 
 #include "havok\hkpdynamics\hkpConstraintMotor.h"
 
+#include "havok/hkbase/hkFinishLoadedObjectFlag.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -28,7 +30,13 @@ public:
     typedef void (*CallbackFunc)(hkpCallbackConstraintMotor const &, hkpConstraintMotorInput const *, hkpConstraintMotorOutput *);
 
     hkpCallbackConstraintMotor(CallbackType type, CallbackFunc callback);
-    virtual ~hkpCallbackConstraintMotor();
+    static hkClass const & staticClass();
+
+    explicit hkpCallbackConstraintMotor(hkFinishLoadedObjectFlag flag)
+        : hkpLimitedForceConstraintMotor(flag)
+    {
+    }
+
     virtual hkpConstraintMotor * clone() const;
 
     CallbackFunc m_callbackFunc;

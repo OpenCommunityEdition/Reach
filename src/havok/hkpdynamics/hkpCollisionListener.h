@@ -4,12 +4,21 @@
 
 /* ---------- headers */
 
+#ifdef HK_LIBRARY_BUILD
+#include "havok/hkpdynamics/hkpContactListener.h"
+#include "havok/hkbase/hkVector4.h"
+class hkpRigidBody;
+class hkpSimpleContactConstraintData;
+class hkpSimpleConstraintContactMgr;
+#else
 #include "omaha\physics\havok_listeners.h"
+#endif
 
 /* ---------- constants */
 
 /* ---------- definitions */
 
+#ifndef HK_LIBRARY_BUILD
 class hkpSimpleContactConstraintData : public hkReferencedObject
 {
 public:
@@ -22,6 +31,8 @@ public:
     unsigned long m_reserved04[4];
     hkpSimpleContactConstraintData m_contactConstraintData;
 };
+
+#endif
 
 class hkpContactPointProperties
 {

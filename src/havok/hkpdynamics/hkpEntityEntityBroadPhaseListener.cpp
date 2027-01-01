@@ -14,6 +14,54 @@
 
 /* ---------- private code */
 
+#include "havok/hkpcollide/hkpCollisionDispatcher.h"
+#include "havok/hkpdynamics/hkpWorld.h"
+#include "havok/hkpdynamics/hkpRigidBody.h"
+#include "havok/hkpdynamics/hkpWorldAgentUtil.h"
+
+hkpEntityEntityBroadPhaseListener::hkpEntityEntityBroadPhaseListener(hkpWorld * world)
+    : m_world(world)
+{
+}
+
+void hkpEntityEntityBroadPhaseListener::addCollisionPair(hkpTypedBroadPhaseHandlePair & pair)
+{
+    hkpLinkedCollidable * a = static_cast<hkpLinkedCollidable *>(pair.m_a->getOwner());
+    hkpLinkedCollidable * b = static_cast<hkpLinkedCollidable *>(pair.m_b->getOwner());
+    hkpProcessCollisionInput * input = const_cast<hkpProcessCollisionInput *>(m_world->getCollisionInput());
+    hkpCollidableQualityType const qualityA = a->getQualityType();
+    hkpCollidableQualityType const qualityOfB = b->getQualityType();
+    unsigned char qualityIndex = input->m_dispatcher->getCollisionQualityIndex(qualityA, qualityOfB);
+    if (qualityIndex == 0u)
+    {
+        return;
+    }
+    hkpCollisionQualityInfo const * collisionQualityInfo = input->m_dispatcher->getCollisionQualityInfo(qualityIndex);
+    input->m_createPredictiveAgents = collisionQualityInfo->m_useContinuousPhysics;
+    hkpRigidBody const * rbA = hkGetRigidBody(a);
+    hkpRigidBody const * bodyB = hkGetRigidBody(b);
+    if (rbA && bodyB && rbA->isFixedOrKeyframed() && bodyB->isFixedOrKeyframed())
+    {
+        char buffer[512];
+        hkErrStream stream(buffer, sizeof(buffer));
+        stream << "Creating an agent between two fixed or keyframed objects. Check the quality types.";
+        hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_WARNING, 0xad16c0e6, buffer,
+            ".\\World\\Util\\BroadPhase\\hkpEntityEntityBroadPhaseListener.cpp", 53);
+    }
+    hkpWorldAgentUtil::addAgent(a, b, *input);
+}
+
+void hkpEntityEntityBroadPhaseListener::removeCollisionPair(hkpTypedBroadPhaseHandlePair & pair)
+{
+    hkpLinkedCollidable * collA = static_cast<hkpLinkedCollidable *>(pair.m_a->getOwner());
+    hkpLinkedCollidable * collB = static_cast<hkpLinkedCollidable *>(pair.m_b->getOwner());
+    hkpAgentNnEntry * entry = hkAgentNnMachine_FindAgent(collA, collB);
+    if (entry)
+    {
+        hkpWorldAgentUtil::removeAgent(entry);
+    }
+}
+
 /* ---------- reverse engineering */
 
 // const hkpEntityEntityBroadPhaseListener::`vftable'{for `hkpBroadPhaseListener'}; // "??_7hkpEntityEntityBroadPhaseListener@@6BhkpBroadPhaseListener@@@"

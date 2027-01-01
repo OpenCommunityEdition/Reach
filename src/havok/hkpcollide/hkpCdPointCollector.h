@@ -33,8 +33,10 @@ struct hkpRootCdPoint
 class hkpCdPointCollector
 {
 public:
+    hkpCdPointCollector();
     virtual ~hkpCdPointCollector();
     virtual void addCdPoint(hkpCdPoint const & point) = 0;
+    virtual void add_phantom_callback_shape(hkpCdBody const & body);
     virtual void reset();
 
     float getEarlyOutDistance() const
@@ -48,8 +50,10 @@ public:
 class hkpCdBodyPairCollector
 {
 public:
+    hkpCdBodyPairCollector();
     virtual ~hkpCdBodyPairCollector();
     virtual void addCdBodyPair(hkpCdBody const & bodyA, hkpCdBody const & bodyB) = 0;
+    virtual void reset();
     hkBool getEarlyOut() const;
 
 protected:

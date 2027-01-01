@@ -27,6 +27,10 @@ public:
     class hkMotionState const * getMotionState() const;
 
     hkpCdBody() {}
+    hkpCdBody(hkpShape const * shape, hkMotionState const * motion);
+    hkpCdBody(hkpCdBody const * parent, hkTransform const * transform);
+    static void * operator new(unsigned int size, void * storage);
+    hkpCdBody(hkpCdBody const * parent, hkMotionState const * motion);
     explicit hkpCdBody(hkpCdBody const * parent);
     void setShape(hkpShape const * shape, unsigned int key);
 

@@ -21,6 +21,7 @@ class hkAabbUint32;
 class hkpCollidable : public hkpCdBody
 {
 public:
+    enum hkpCollidableQualityType getQualityType() const;
     enum ForceCollideOntoPpuReasons
     {
         FORCE_PPU_USER_REQUEST = 1,
@@ -30,6 +31,21 @@ public:
 
     struct BoundingVolumeData
     {
+        BoundingVolumeData();
+        void allocate(int numChildren);
+        void deallocate();
+
+        bool hasAllocations() const
+        {
+#pragma push_macro("__FILE_HAVOK__")
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/Collide/Agent/Collidable/hkpCollidable.inl"
+#line 64
+            HK_ASSERT2(0xad808121, ((m_childShapeAabbs != HK_NULL) == (m_childShapeKeys != HK_NULL)) && ((m_childShapeAabbs != HK_NULL) == (m_capacityChildShapeAabbs != 0)), "BoundingVolumeData sub-allocations incorrect");
+#pragma pop_macro("__FILE_HAVOK__")
+            return HK_NULL != m_childShapeAabbs;
+        }
+
         static hkClass const & staticClass();
 
         static void * operator new(unsigned int n, void * storage)
@@ -85,6 +101,7 @@ public:
         unsigned int * m_childShapeKeys;
     };
 
+    hkpCollidable(hkpShape const * shape, class hkMotionState const * motion, int type);
     explicit hkpCollidable(hkFinishLoadedObjectFlag flag)
         : m_broadPhaseHandle(flag), m_boundingVolumeData(flag)
     {
@@ -94,7 +111,9 @@ public:
         }
     }
 
+    float getAllowedPenetrationDepth() const;
     ~hkpCollidable();
+    hkBool checkPerformance();
     static hkClass const & staticClass();
     static hkInternalClassMember const Members[];
 

@@ -20,6 +20,7 @@ class hkMotionState
 {
 public:
     void initMotionState(hkVector4 const & position, hkQuaternion const & rotation);
+    hkMotionState(hkMotionState const & other);
     hkMotionState();
     hkTransform & getTransform();
     static hkClass const & staticClass();
@@ -34,6 +35,7 @@ public:
     unsigned char m_maxLinearVelocity;
     unsigned char m_maxAngularVelocity;
     unsigned char m_deactivationClass;
+    hkSweptTransform const & getSweptTransform() const;
     hkSweptTransform & getSweptTransform();
     hkTransform const & getTransform() const;
 };

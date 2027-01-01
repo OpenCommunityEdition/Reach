@@ -8,6 +8,26 @@
 
 /* ---------- definitions */
 
+#include "havok/hkpcollide/hkpCdPointCollector.h"
+
+class hkpSimpleClosestContactCollector : public hkpCdPointCollector
+{
+public:
+    virtual ~hkpSimpleClosestContactCollector() {}
+    hkpSimpleClosestContactCollector();
+    void operator delete(void * ptr);
+    virtual void reset();
+protected:
+    virtual void addCdPoint(hkpCdPoint const & point);
+public:
+    hkBool hasHit() const;
+    hkContactPoint const & getHitContact() const { return m_hitContact; }
+
+private:
+    hkBool m_hasHit;
+    hkContactPoint m_hitContact;
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

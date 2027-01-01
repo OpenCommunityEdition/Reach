@@ -1,0 +1,51 @@
+{
+  "cluster": "hkpConvexShape",
+  "description": "havok/hkpcollide/hkpConvexShape.cpp (5 functions, 892 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpConvexShape.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkAabb.h",
+    "src/havok/hkpcollide/hkpConvexShape.h",
+    "src/havok/hkpcollide/hkpConvexTransformShapeClass.h",
+    "src/havok/hkpcollide/hkpConvexTranslateShapeClass.h",
+    "src/havok/hkpcollide/hkpRayHitCollector.h"
+  ],
+  "functions": [
+    {
+      "name": "?getMaximumProjection@hkpConvexShape@@UBAMABVhkVector4@@@Z",
+      "symbol": "?getMaximumProjection@hkpConvexShape@@UBAMABVhkVector4@@@Z",
+      "rva": "0x83f6b1e0",
+      "size_bytes": 92,
+      "tu_file": "src/havok/hkpcollide/hkpConvexShape.cpp"
+    },
+    {
+      "name": "?castRayWithCollectorImpl@hkpConvexShape@@UBAXABUhkpShapeRayCastInput@@ABVhkpCdBody@@AAVhkpRayHitCollector@@@Z",
+      "symbol": "?castRayWithCollectorImpl@hkpConvexShape@@UBAXABUhkpShapeRayCastInput@@ABVhkpCdBody@@AAVhkpRayHitCollector@@@Z",
+      "rva": "0x83f6b240",
+      "size_bytes": 500,
+      "tu_file": "src/havok/hkpcollide/hkpConvexShape.cpp"
+    },
+    {
+      "name": "?weldContactPointImpl@hkpConvexShape@@MBAHPAGAAEAAVhkVector4@@PBVhkTransform@@PBV1@32@Z",
+      "symbol": "?weldContactPointImpl@hkpConvexShape@@MBAHPAGAAEAAVhkVector4@@PBVhkTransform@@PBV1@32@Z",
+      "rva": "0x83f6b438",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpcollide/hkpConvexShape.cpp"
+    },
+    {
+      "name": "?getCentreImpl@hkpConvexShape@@MBAXAAVhkVector4@@@Z",
+      "symbol": "?getCentreImpl@hkpConvexShape@@MBAXAAVhkVector4@@@Z",
+      "rva": "0x83f6b460",
+      "size_bytes": 156,
+      "tu_file": "src/havok/hkpcollide/hkpConvexShape.cpp"
+    },
+    {
+      "name": "??0hkpConvexTransformShapeBase@@QAA@W4hkpShapeType@@MPBVhkpConvexShape@@W4ReferencePolicy@hkpShapeContainer@@@Z",
+      "symbol": "??0hkpConvexTransformShapeBase@@QAA@W4hkpShapeType@@MPBVhkpConvexShape@@W4ReferencePolicy@hkpShapeContainer@@@Z",
+      "rva": "0x83f6b500",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkpcollide/hkpConvexShape.cpp"
+    }
+  ]
+}

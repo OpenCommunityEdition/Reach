@@ -1,0 +1,76 @@
+{
+  "cluster": "hkpCollidable",
+  "description": "havok/hkpcollide/hkpCollidable.cpp (9 functions, 2236 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpCollidable.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkAabb.h",
+    "src/havok/hkpcollide/hkpCollidable.h"
+  ],
+  "functions": [
+    {
+      "name": "?checkPerformance@hkpCollidable@@QAA?AVhkBool@@XZ",
+      "symbol": "?checkPerformance@hkpCollidable@@QAA?AVhkBool@@XZ",
+      "rva": "0x83fa3fe8",
+      "size_bytes": 896,
+      "tu_file": "src/havok/hkpcollide/hkpCollidable.cpp"
+    },
+    {
+      "name": "??0BoundingVolumeData@hkpCollidable@@QAA@XZ",
+      "symbol": "??0BoundingVolumeData@hkpCollidable@@QAA@XZ",
+      "rva": "0x83fa4368",
+      "size_bytes": 92,
+      "tu_file": "src/havok/hkpcollide/hkpCollidable.cpp"
+    },
+    {
+      "name": "?deallocate@BoundingVolumeData@hkpCollidable@@QAAXXZ",
+      "symbol": "?deallocate@BoundingVolumeData@hkpCollidable@@QAAXXZ",
+      "rva": "0x83fa43c8",
+      "size_bytes": 308,
+      "tu_file": "src/havok/hkpcollide/hkpCollidable.cpp"
+    },
+    {
+      "name": "?allocate@BoundingVolumeData@hkpCollidable@@QAAXH@Z",
+      "symbol": "?allocate@BoundingVolumeData@hkpCollidable@@QAAXH@Z",
+      "rva": "0x83fa4500",
+      "size_bytes": 296,
+      "tu_file": "src/havok/hkpcollide/hkpCollidable.cpp"
+    },
+    {
+      "name": "??$hkDeallocateChunk@UhkAabbUint32@@@@YAXPAUhkAabbUint32@@HH@Z",
+      "symbol": "??$hkDeallocateChunk@UhkAabbUint32@@@@YAXPAUhkAabbUint32@@HH@Z",
+      "rva": "0x83fa4628",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpcollide/hkpCollidable.cpp"
+    },
+    {
+      "name": "??$hkDeallocateChunk@I@@YAXPAIHH@Z",
+      "symbol": "??$hkDeallocateChunk@I@@YAXPAIHH@Z",
+      "rva": "0x83fa4680",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpcollide/hkpCollidable.cpp"
+    },
+    {
+      "name": "??$hkAllocateChunk@UhkAabbUint32@@@@YAPAUhkAabbUint32@@HH@Z",
+      "symbol": "??$hkAllocateChunk@UhkAabbUint32@@@@YAPAUhkAabbUint32@@HH@Z",
+      "rva": "0x83fa46d8",
+      "size_bytes": 80,
+      "tu_file": "src/havok/hkpcollide/hkpCollidable.cpp"
+    },
+    {
+      "name": "??$hkAllocateChunk@I@@YAPAIHH@Z",
+      "symbol": "??$hkAllocateChunk@I@@YAPAIHH@Z",
+      "rva": "0x83fa4728",
+      "size_bytes": 80,
+      "tu_file": "src/havok/hkpcollide/hkpCollidable.cpp"
+    },
+    {
+      "name": "?hasAllocations@BoundingVolumeData@hkpCollidable@@QBA_NXZ",
+      "symbol": "?hasAllocations@BoundingVolumeData@hkpCollidable@@QBA_NXZ",
+      "rva": "0x83fa4778",
+      "size_bytes": 308,
+      "tu_file": "src/havok/hkpcollide/hkpCollidable.cpp"
+    }
+  ]
+}

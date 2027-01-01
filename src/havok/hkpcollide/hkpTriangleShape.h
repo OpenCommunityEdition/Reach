@@ -6,7 +6,11 @@
 
 #include "havok/hkbase/hkClass.h"
 #include "havok/hkbase/hkFinishLoadedObjectFlag.h"
+#ifdef HK_LIBRARY_BUILD
+#include "havok/hkpcollide/hkpConvexShape.h"
+#else
 #include "omaha/physics/havok.h"
+#endif
 
 /* ---------- constants */
 
@@ -15,7 +19,10 @@
 class hkpTriangleShape : public hkpConvexShape
 {
 public:
+    bool isExtruded() const { return m_isExtruded != 0; }
+    hkVector4 const * getVertices() const;
     hkpTriangleShape(hkFinishLoadedObjectFlag flag);
+    hkVector4 const & getVertex(int index) const;
 
     static hkClass const & staticClass();
     static hkInternalClassMember const Members[];

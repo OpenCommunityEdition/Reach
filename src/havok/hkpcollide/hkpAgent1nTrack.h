@@ -48,6 +48,7 @@ struct hkpAgent1nSector
 
 struct hkpAgent1nTrack
 {
+    static void * operator new(unsigned int size, void * storage);
     hkpAgent1nTrack();
     ~hkpAgent1nTrack();
 

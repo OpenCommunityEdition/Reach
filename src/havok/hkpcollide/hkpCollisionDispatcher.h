@@ -11,6 +11,7 @@
 #include "havok/hkpcollide/hkpShapeType.h"
 #include "havok/hkbase/hkReferencedObject.h"
 
+enum hkpCollidableQualityType;
 class hkpCollisionAgent;
 class hkpCdBody;
 class hkpContactMgr;
@@ -68,6 +69,7 @@ public:
     };
 
     void registerCollisionAgent(AgentFuncs & funcs, hkpShapeType typeA, hkpShapeType typeB);
+    void registerCollisionAgent2(AgentFuncs & funcs, hkpShapeType typeA, hkpShapeType typeB);
 
     typedef void (*LinearCastFunc)(hkpCdBody const &, hkpCdBody const &, hkpLinearCastCollisionInput const &,
         hkpCdPointCollector &, hkpCdPointCollector *);
@@ -109,6 +111,7 @@ public:
         return m_agent3Funcs[type].m_calcStatisticsFunc;
     }
     int registerAgent3(Agent3Funcs & funcs, hkpShapeType typeA, hkpShapeType typeB);
+    signed char getCollisionQualityIndex(hkpCollidableQualityType qualityA, hkpCollidableQualityType qualityB);
     struct hkpCollisionQualityInfo * getCollisionQualityInfo(signed char index);
     hkpCollisionAgent * getNewCollisionAgent(hkpCdBody const & a, hkpCdBody const & b,
         hkpCollisionInput const & input, hkpContactMgr * manager) const;
@@ -134,6 +137,17 @@ private:
 
 #include "havok/hkbase/hkMemoryRouter.h"
 #include "havok/hkbase/hkVector4.h"
+
+struct hkpCollisionQualityInfo
+{
+    float m_keepContact;
+    float m_create4dContact;
+    float m_createContact;
+    float m_manifoldTimDistance;
+    hkPadSpu<int> m_useContinuousPhysics;
+};
+
+#include "havok/hkpcollide/hkpConvexListFilterClass.h"
 
 struct hkpCollisionInput
 {

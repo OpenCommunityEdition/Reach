@@ -8,6 +8,14 @@
 
 /* ---------- definitions */
 
+#include "havok/hkpcollide/hkpAgentNnMachine.h"
+
+class hkpGskCache;
+struct hkpGskManifold;
+struct hkpProcessCollisionOutput;
+
+void hkGskAgentUtil_processCollisionNoTim(hkpAgent3Input const &, hkpAgentEntry *, void *, hkpGskCache &, hkpGskManifold &, hkVector4 &, hkpProcessCollisionOutput &);
+
 /* ---------- prototypes */
 
 /* ---------- globals */

@@ -1,8 +1,21 @@
 /* ---------- headers */
 
+#define HK_LIBRARY_BUILD
+#define HK_DISABLE_MATH_CONSTRUCTORS
+#include "havok/hkbase/hkAabb.h"
+#include "havok/hkbase/hkError.h"
+#include "havok/hkbase/hkMathTypes.h"
+#include "havok/hkbase/hkRotation.h"
+#include "havok/hkbase/hkTransform.h"
+#include "havok/hkpcollide/hkpCdVertex.h"
+#include "havok/hkpcollide/hkpRayHitCollector.h"
+
 #include "havok\hkpcollide\hkpConvexShape.h"
 
 /* ---------- constants */
+
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ ".\\Shape\\Convex\\hkpConvexShape.cpp"
 
 /* ---------- definitions */
 
@@ -11,6 +24,53 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+float hkpConvexShape::getMaximumProjection(hkVector4 const & direction) const
+{
+    hkpCdVertex vertex;
+    getSupportingVertex(direction, vertex);
+    float projection = float(vertex.dot3(direction)) + m_radius;
+    return projection;
+}
+
+void hkpConvexShape::castRayWithCollectorImpl(hkpShapeRayCastInput const & input,
+    hkpCdBody const & cdBody, hkpRayHitCollector & collector) const
+{
+    hkpShape const * thisShape = this;
+#line 37
+    HK_ASSERT2(0x7f1735a0, cdBody.getShape() == thisShape, "inconsistent cdBody, shapePointer is wrong");
+    hkpShapeRayCastOutput results;
+    results.m_hitFraction = collector.m_earlyOutHitFraction;
+    if (thisShape->castRay(input, results))
+    {
+#line 44
+        HK_ASSERT2(0x6ad83e81, results.m_shapeKeys[0] == HK_INVALID_SHAPE_KEY, "Non leaf convex shape needs to override castRayWithCollector");
+        results.m_normal._setMul3(cdBody.getTransform().getRotation(), results.m_normal);
+        collector.addRayHit(cdBody, results);
+    }
+}
+
+int hkpConvexShape::weldContactPointImpl(unsigned short *, unsigned char &, hkVector4 &,
+    hkTransform const *, hkpConvexShape const *, hkTransform const *, hkVector4 &) const
+{
+    return WELD_RESULT_ACCEPT_CONTACT_POINT_UNMODIFIED;
+}
+
+void hkpConvexShape::getCentreImpl(hkVector4 & centre) const
+{
+    hkpShape const * thisShape = this;
+    hkAabb aabb;
+    thisShape->getAabb(hkTransform::getIdentity(), 0.0f, aabb);
+    centre.setAdd4(aabb.m_max, aabb.m_min);
+    hkSimdReal scale(0.5f);
+    centre.mul4(scale);
+}
+
+hkpConvexTransformShapeBase::hkpConvexTransformShapeBase(hkpShapeType type, float radius,
+    hkpConvexShape const * child, hkpShapeContainer::ReferencePolicy policy)
+    : hkpConvexShape(type, radius), m_childShape(child, policy)
+{
+}
 
 /* ---------- private code */
 

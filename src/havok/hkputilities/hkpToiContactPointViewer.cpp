@@ -1,3 +1,4 @@
+#define HK_LIBRARY_BUILD
 /* ---------- headers */
 
 #include "havok\hkputilities\hkpToiContactPointViewer.h"
@@ -11,6 +12,114 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+#include "havok/hkbase/hkContactPointClass.h"
+#include "havok/hkbase/hkMonitorStream.h"
+#include "havok/hkbase/hkVector4Util.h"
+#include "havok/hkpdynamics/hkpCollisionListener.h"
+#include "havok/hkpdynamics/hkpRigidBody.h"
+#include "havok/hkpdynamics/hkpWorld.h"
+#include "havok/hkvisualize/hkDebugDisplayHandler.h"
+
+int hkpToiContactPointViewer::s_tag;
+
+void hkpToiContactPointViewer::registerViewer()
+{
+    s_tag = hkProcessFactory::getInstance().registerProcess(getName(), create);
+}
+
+hkProcess * hkpToiContactPointViewer::create(hkArray<hkProcessContext *> const & contexts)
+{
+    return new hkpToiContactPointViewer(contexts);
+}
+
+char const * hkpToiContactPointViewer::getName()
+{
+    return "Contact Points (TOI)";
+}
+
+int hkpToiContactPointViewer::getProcessTag()
+{
+    return s_tag;
+}
+
+hkpToiContactPointViewer::hkpToiContactPointViewer(hkArray<hkProcessContext *> const & contexts)
+    : hkpWorldViewerBase(contexts)
+{
+}
+
+void hkpToiContactPointViewer::init()
+{
+    for (int i = 0; m_context && i < m_context->getNumWorlds(); ++i)
+    {
+        worldAddedCallback(m_context->getWorld(i));
+    }
+}
+
+hkpToiContactPointViewer::~hkpToiContactPointViewer()
+{
+    for (int i = 0; m_context && i < m_context->getNumWorlds(); ++i)
+    {
+        worldRemovedCallback(m_context->getWorld(i));
+    }
+}
+
+void hkpToiContactPointViewer::worldAddedCallback(hkpWorld * world)
+{
+    world->markForWrite();
+    world->addContactListener(this);
+    world->unmarkForWrite();
+}
+
+void hkpToiContactPointViewer::worldRemovedCallback(hkpWorld * world)
+{
+    world->markForWrite();
+    world->removeContactListener(this);
+    world->unmarkForWrite();
+}
+
+hkBool hkpContactPointEvent::isToi() const
+{
+    return m_type <= TYPE_TOI;
+}
+
+void hkToiContactPointViewer_displayArrow(hkDebugDisplayHandler * handler, hkVector4 const & start, hkVector4 const & direction, int color, int id, int tag)
+{
+    if (direction.lengthSquared3() > 1.1920929e-7f)
+    {
+        hkTimeFunctionHelper watch;
+        HK_MONITOR_TIMER("TtToiDisplayArrow");
+        hkVector4 to;
+        to.setAdd4(start, direction);
+        hkVector4 axis;
+        hkVector4Util::calculatePerpendicularVector(direction, axis);
+        axis.normalize3();
+        hkVector4 cross;
+        cross.setCross(direction, axis);
+        axis.mul4(direction.length3());
+        float shaftLength = 0.85f;
+        hkVector4 point;
+        point.setInterpolate4(start, to, shaftLength);
+        hkVector4 left;
+        left.setAddMul4(point, axis, 1.0f - shaftLength);
+        hkVector4 right;
+        right.setAddMul4(point, axis, -(1.0f - shaftLength));
+        handler->displayLine(start, to, color, id, tag);
+        handler->displayLine(to, left, color, id, tag);
+        handler->displayLine(to, right, color, id, tag);
+    }
+}
+
+void hkpToiContactPointViewer::contactPointCallback(hkpContactPointEvent const & event)
+{
+    if (event.isToi())
+    {
+        int id = reinterpret_cast<int>(event.m_bodies[0]->getCollidable());
+        hkToiContactPointViewer_displayArrow(m_displayHandler, event.m_contactPoint->getPosition(),
+            event.m_contactPoint->getNormal(), 0xffff0000, id, s_tag);
+    }
+}
+
 
 /* ---------- private code */
 

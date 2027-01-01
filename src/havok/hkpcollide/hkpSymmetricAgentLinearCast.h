@@ -53,8 +53,27 @@ private:
 struct hkpProcessCdPoint
 {
     hkContactPoint m_contact;
-    unsigned short m_contactPointId;
+    hkPadSpu<unsigned int> m_contactPointId;
 };
+
+#ifdef HK_LIBRARY_BUILD
+#include "havok/hkpdynamics/hkpCollisionListener.h"
+#include "havok/hkpinternal/hkpGskCache.h"
+
+class __declspec(align(16)) hkGskCache16 : public hkpGskCache
+{
+public:
+    void set(hkGskCache16 const & other);
+};
+
+class __declspec(align(16)) hkContactPointPropertiesWithExtendedUserData16 : public hkpContactPointProperties
+{
+public:
+    void set(hkContactPointPropertiesWithExtendedUserData16 const & other);
+    unsigned int m_extendedUserData[8];
+};
+
+#endif
 
 struct hkpProcessCollisionData
 {
@@ -64,6 +83,11 @@ struct hkpProcessCollisionData
 
         hkContactPoint m_contactPoint;
         hkPadSpu<float> m_time;
+#ifdef HK_LIBRARY_BUILD
+        hkPadSpu<float> m_separatingVelocity;
+        hkGskCache16 m_gskCache;
+        hkContactPointPropertiesWithExtendedUserData16 m_properties;
+#endif
     };
 
     hkPadSpu<hkpProcessCdPoint *> m_firstFreeContactPoint;
@@ -75,6 +99,25 @@ struct hkpProcessCollisionData
 struct hkpProcessCollisionOutput : public hkpProcessCollisionData
 {
     struct PotentialInfo;
+    hkPadSpu<PotentialInfo *> m_potentialContacts;
+    hkpProcessCdPoint * reserveContactPoints(int count);
+    void commitContactPoints(int count);
+    void abortContactPoints(int count);
+};
+
+struct hkpProcessCollisionOutput::PotentialInfo
+{
+    struct ContactRef
+    {
+        hkpProcessCdPoint * m_contactPoint;
+        hkpAgentEntry * m_agentEntry;
+        void * m_agentData;
+    };
+
+    ContactRef * m_firstFreePotentialContact;
+    hkpProcessCdPoint ** m_firstFreeRepresentativeContact;
+    ContactRef m_potentialContacts[256];
+    hkpProcessCdPoint * m_representativeContacts[256];
 };
 
 template<class Agent>
@@ -82,6 +125,10 @@ class hkpSymmetricAgentLinearCast
     : public Agent
 {
 public:
+    explicit hkpSymmetricAgentLinearCast(hkpContactMgr * manager) : Agent(manager)
+    {
+    }
+
     static void staticGetPenetrations(const hkpCdBody &, const hkpCdBody &, const hkpCollisionInput &, hkpCdBodyPairCollector &);
     static void staticGetClosestPoints(const hkpCdBody &, const hkpCdBody &, const hkpCollisionInput &, hkpCdPointCollector &);
     static void staticLinearCast(const hkpCdBody &, const hkpCdBody &, const hkpLinearCastCollisionInput &, hkpCdPointCollector &, hkpCdPointCollector *);

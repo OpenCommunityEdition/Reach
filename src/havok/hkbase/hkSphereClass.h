@@ -21,6 +21,8 @@ public:
     hkSphere();
     hkVector4 const & getPosition() const;
     float getRadius() const;
+    void setPositionAndRadius(hkVector4 const & value);
+    void setRadius(float radius);
     static hkClass const & staticClass();
     static hkInternalClassMember const Members[];
 

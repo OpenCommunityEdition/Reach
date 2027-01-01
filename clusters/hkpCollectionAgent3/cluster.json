@@ -1,0 +1,54 @@
+{
+  "cluster": "hkpCollectionAgent3",
+  "description": "havok/hkpcollide/hkpCollectionAgent3.cpp (5 functions, 1160 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpCollectionAgent3.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpcollide/hkpAgentNnMachine.h",
+    "src/havok/hkpcollide/hkpCdBodyClass.h",
+    "src/havok/hkpcollide/hkpCollectionAgent3.h",
+    "src/havok/hkpcollide/hkpCollectionCollectionAgent3.h",
+    "src/havok/hkpcollide/hkpCollidable.h",
+    "src/havok/hkpcollide/hkpListAgent3.h",
+    "src/havok/hkpcollide/hkpListShapeClass.h",
+    "src/havok/hkpcollide/hkpTypedBroadPhaseHandleClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?initAgentFunc@hkpCollectionAgent3@@YAXAAUAgent3Funcs@hkpCollisionDispatcher@@@Z",
+      "symbol": "?initAgentFunc@hkpCollectionAgent3@@YAXAAUAgent3Funcs@hkpCollisionDispatcher@@@Z",
+      "rva": "0x83fb01e0",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkpcollide/hkpCollectionAgent3.cpp"
+    },
+    {
+      "name": "?registerAgent3@hkpCollectionAgent3@@YAXPAVhkpCollisionDispatcher@@@Z",
+      "symbol": "?registerAgent3@hkpCollectionAgent3@@YAXPAVhkpCollisionDispatcher@@@Z",
+      "rva": "0x83fb0218",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpcollide/hkpCollectionAgent3.cpp"
+    },
+    {
+      "name": "?process@hkpCollectionAgent3@@YAPAXABUhkpAgent3ProcessInput@@PAUhkpAgentEntry@@PAXPAVhkVector4@@AAUhkpProcessCollisionOutput@@@Z",
+      "symbol": "?process@hkpCollectionAgent3@@YAPAXABUhkpAgent3ProcessInput@@PAUhkpAgentEntry@@PAXPAVhkVector4@@AAUhkpProcessCollisionOutput@@@Z",
+      "rva": "0x83fb0260",
+      "size_bytes": 796,
+      "tu_file": "src/havok/hkpcollide/hkpCollectionAgent3.cpp"
+    },
+    {
+      "name": "??0hkpCollidable@@QAA@PBVhkpShape@@PBVhkMotionState@@H@Z",
+      "symbol": "??0hkpCollidable@@QAA@PBVhkpShape@@PBVhkMotionState@@H@Z",
+      "rva": "0x83fb0580",
+      "size_bytes": 172,
+      "tu_file": "src/havok/hkpcollide/hkpCollectionAgent3.cpp"
+    },
+    {
+      "name": "??0hkpCdBody@@QAA@PBVhkpShape@@PBVhkMotionState@@@Z",
+      "symbol": "??0hkpCdBody@@QAA@PBVhkpShape@@PBVhkMotionState@@@Z",
+      "rva": "0x83fb0630",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpcollide/hkpCollectionAgent3.cpp"
+    }
+  ]
+}

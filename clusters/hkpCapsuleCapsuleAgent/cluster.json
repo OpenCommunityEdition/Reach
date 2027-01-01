@@ -1,0 +1,110 @@
+{
+  "cluster": "hkpCapsuleCapsuleAgent",
+  "description": "havok/hkpcollide/hkpCapsuleCapsuleAgent.cpp (13 functions, 3232 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpCapsuleCapsuleAgent.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkContactPointClass.h",
+    "src/havok/hkbase/hkLineSegmentUtil.h",
+    "src/havok/hkpcollide/hkpAgentNnMachine.h",
+    "src/havok/hkpcollide/hkpCapsuleCapsuleAgent.h",
+    "src/havok/hkpcollide/hkpCapsuleShapeClass.h",
+    "src/havok/hkpcollide/hkpCollideCapsuleUtil.h",
+    "src/havok/hkpcollide/hkpIterativeLinearCastAgent.h",
+    "src/havok/hkpcollide/hkpSymmetricAgentLinearCast.h"
+  ],
+  "functions": [
+    {
+      "name": "?createCapsuleCapsuleAgent@hkpCapsuleCapsuleAgent@@KAPAVhkpCollisionAgent@@ABVhkpCdBody@@0ABUhkpCollisionInput@@PAVhkpContactMgr@@@Z",
+      "symbol": "?createCapsuleCapsuleAgent@hkpCapsuleCapsuleAgent@@KAPAVhkpCollisionAgent@@ABVhkpCdBody@@0ABUhkpCollisionInput@@PAVhkpContactMgr@@@Z",
+      "rva": "0x83fe7700",
+      "size_bytes": 112,
+      "tu_file": "src/havok/hkpcollide/hkpCapsuleCapsuleAgent.cpp"
+    },
+    {
+      "name": "?registerAgent@hkpCapsuleCapsuleAgent@@SAXPAVhkpCollisionDispatcher@@@Z",
+      "symbol": "?registerAgent@hkpCapsuleCapsuleAgent@@SAXPAVhkpCollisionDispatcher@@@Z",
+      "rva": "0x83fe7770",
+      "size_bytes": 132,
+      "tu_file": "src/havok/hkpcollide/hkpCapsuleCapsuleAgent.cpp"
+    },
+    {
+      "name": "?cleanup@hkpCapsuleCapsuleAgent@@UAAXAAVhkpConstraintOwner@@@Z",
+      "symbol": "?cleanup@hkpCapsuleCapsuleAgent@@UAAXAAVhkpConstraintOwner@@@Z",
+      "rva": "0x83fe77f8",
+      "size_bytes": 212,
+      "tu_file": "src/havok/hkpcollide/hkpCapsuleCapsuleAgent.cpp"
+    },
+    {
+      "name": "?getThreeClosestPointsInl@@YAXABVhkpCdBody@@0ABUhkpCollisionInput@@PAVhkContactPoint@@@Z",
+      "symbol": "?getThreeClosestPointsInl@@YAXABVhkpCdBody@@0ABUhkpCollisionInput@@PAVhkContactPoint@@@Z",
+      "rva": "0x83fe78d0",
+      "size_bytes": 276,
+      "tu_file": "src/havok/hkpcollide/hkpCapsuleCapsuleAgent.cpp"
+    },
+    {
+      "name": "?getClosestPoints@hkpCapsuleCapsuleAgent@@UAAXABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkpCdPointCollector@@@Z",
+      "symbol": "?getClosestPoints@hkpCapsuleCapsuleAgent@@UAAXABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkpCdPointCollector@@@Z",
+      "rva": "0x83fe79e8",
+      "size_bytes": 296,
+      "tu_file": "src/havok/hkpcollide/hkpCapsuleCapsuleAgent.cpp"
+    },
+    {
+      "name": "?getClosestPointInternal@@YA?AW4hkResult@@ABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkContactPoint@@@Z",
+      "symbol": "?getClosestPointInternal@@YA?AW4hkResult@@ABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkContactPoint@@@Z",
+      "rva": "0x83fe7b10",
+      "size_bytes": 244,
+      "tu_file": "src/havok/hkpcollide/hkpCapsuleCapsuleAgent.cpp"
+    },
+    {
+      "name": "?staticGetClosestPoints@hkpCapsuleCapsuleAgent@@SAXABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkpCdPointCollector@@@Z",
+      "symbol": "?staticGetClosestPoints@hkpCapsuleCapsuleAgent@@SAXABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkpCdPointCollector@@@Z",
+      "rva": "0x83fe7c08",
+      "size_bytes": 292,
+      "tu_file": "src/havok/hkpcollide/hkpCapsuleCapsuleAgent.cpp"
+    },
+    {
+      "name": "?staticGetPenetrations@hkpCapsuleCapsuleAgent@@SAXABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkpCdBodyPairCollector@@@Z",
+      "symbol": "?staticGetPenetrations@hkpCapsuleCapsuleAgent@@SAXABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkpCdBodyPairCollector@@@Z",
+      "rva": "0x83fe7d30",
+      "size_bytes": 504,
+      "tu_file": "src/havok/hkpcollide/hkpCapsuleCapsuleAgent.cpp"
+    },
+    {
+      "name": "?getPenetrations@hkpCapsuleCapsuleAgent@@UAAXABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkpCdBodyPairCollector@@@Z",
+      "symbol": "?getPenetrations@hkpCapsuleCapsuleAgent@@UAAXABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkpCdBodyPairCollector@@@Z",
+      "rva": "0x83fe7f28",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpcollide/hkpCapsuleCapsuleAgent.cpp"
+    },
+    {
+      "name": "??0hkpCapsuleCapsuleAgent@@IAA@ABVhkpCdBody@@0ABUhkpCollisionInput@@PAVhkpContactMgr@@@Z",
+      "symbol": "??0hkpCapsuleCapsuleAgent@@IAA@ABVhkpCdBody@@0ABUhkpCollisionInput@@PAVhkpContactMgr@@@Z",
+      "rva": "0x83fe7f70",
+      "size_bytes": 116,
+      "tu_file": "src/havok/hkpcollide/hkpCapsuleCapsuleAgent.cpp"
+    },
+    {
+      "name": "merged_83FE7FE8",
+      "symbol": "merged_83FE7FE8",
+      "rva": "0x83fe7fe8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpcollide/hkpCapsuleCapsuleAgent.cpp"
+    },
+    {
+      "name": "??1hkpCapsuleCapsuleAgent@@UAA@XZ",
+      "symbol": "??1hkpCapsuleCapsuleAgent@@UAA@XZ",
+      "rva": "0x83fe8030",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpcollide/hkpCapsuleCapsuleAgent.cpp"
+    },
+    {
+      "name": "?processCollision@hkpCapsuleCapsuleAgent@@UAAXABVhkpCdBody@@0ABUhkpProcessCollisionInput@@AAUhkpProcessCollisionOutput@@@Z",
+      "symbol": "?processCollision@hkpCapsuleCapsuleAgent@@UAAXABVhkpCdBody@@0ABUhkpProcessCollisionInput@@AAUhkpProcessCollisionOutput@@@Z",
+      "rva": "0x83fe8058",
+      "size_bytes": 868,
+      "tu_file": "src/havok/hkpcollide/hkpCapsuleCapsuleAgent.cpp"
+    }
+  ]
+}

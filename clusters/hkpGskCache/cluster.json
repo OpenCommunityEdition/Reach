@@ -1,0 +1,36 @@
+{
+  "cluster": "hkpGskCache",
+  "description": "havok/hkpinternal/hkpGskCache.cpp (3 functions, 996 bytes of .text)",
+  "tus": [
+    "src/havok/hkpinternal/hkpGskCache.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkVector4.h",
+    "src/havok/hkbase/hkVector4Util.h",
+    "src/havok/hkpcollide/hkpTriangleShape.h",
+    "src/havok/hkpinternal/hkpGskCache.h"
+  ],
+  "functions": [
+    {
+      "name": "?initTriangle@hkpGskCache@@QAAXPBVhkpConvexShape@@PBVhkpTriangleShape@@ABVhkTransform@@@Z",
+      "symbol": "?initTriangle@hkpGskCache@@QAAXPBVhkpConvexShape@@PBVhkpTriangleShape@@ABVhkTransform@@@Z",
+      "rva": "0x847e8110",
+      "size_bytes": 480,
+      "tu_file": "src/havok/hkpinternal/hkpGskCache.cpp"
+    },
+    {
+      "name": "?init@hkpGskCache@@QAAXPBVhkpConvexShape@@0ABVhkTransform@@@Z",
+      "symbol": "?init@hkpGskCache@@QAAXPBVhkpConvexShape@@0ABVhkTransform@@@Z",
+      "rva": "0x847e82f0",
+      "size_bytes": 484,
+      "tu_file": "src/havok/hkpinternal/hkpGskCache.cpp"
+    },
+    {
+      "name": "?isExtruded@hkpTriangleShape@@QBA_NXZ",
+      "symbol": "?isExtruded@hkpTriangleShape@@QBA_NXZ",
+      "rva": "0x847e84d8",
+      "size_bytes": 32,
+      "tu_file": "src/havok/hkpinternal/hkpGskCache.cpp"
+    }
+  ]
+}

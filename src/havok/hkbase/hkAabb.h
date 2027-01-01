@@ -5,7 +5,11 @@
 /* ---------- headers */
 
 #ifndef __HKVECTOR4_H__
+#ifdef HK_LIBRARY_BUILD
+#include "havok/hkbase/hkVector4.h"
+#else
 #include "omaha\physics\havok_base.h"
+#endif
 #endif
 
 /* ---------- constants */
@@ -27,7 +31,7 @@ public:
     hkVector4 m_max;
 };
 
-class hkAabbUint32
+struct hkAabbUint32
 {
 public:
     static hkClass const & staticClass();

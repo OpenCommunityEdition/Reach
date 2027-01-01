@@ -8,11 +8,15 @@
 
 /* ---------- definitions */
 
+#include "havok/hkpcollide/hkpGskfAgent.h"
 class hkpCollisionDispatcher;
 
 class hkpPredGskfAgent
+    : public hkpGskfAgent
 {
 public:
+    hkpPredGskfAgent(hkpCdBody const &, hkpCdBody const &, hkpCollisionInput const &, hkpContactMgr *);
+    virtual void processCollision(hkpCdBody const &, hkpCdBody const &, hkpProcessCollisionInput const &, hkpProcessCollisionOutput &);
     static void registerAgent(hkpCollisionDispatcher * dispatcher);
 };
 

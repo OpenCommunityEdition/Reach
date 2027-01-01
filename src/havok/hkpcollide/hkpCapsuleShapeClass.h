@@ -29,6 +29,7 @@ public:
 
     explicit hkpCapsuleShape(hkFinishLoadedObjectFlag flag);
     virtual ~hkpCapsuleShape();
+    hkVector4 const * getVertices() const;
 
     hkVector4 m_vertexA;
     hkVector4 m_vertexB;

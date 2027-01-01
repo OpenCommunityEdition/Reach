@@ -1,6 +1,23 @@
+#define HK_LIBRARY_BUILD
 /* ---------- headers */
 
+#define HK_DISABLE_MATH_CONSTRUCTORS
+
 #include "havok\hkpcollide\hkpSphereCapsuleAgent.h"
+
+#include "havok/hkbase/hkMonitorStream.h"
+#include "havok/hkbase/hkResult.h"
+#include "havok/hkpcollide/hkpAgentNnMachine.h"
+#include "havok/hkpcollide/hkpCdPointCollector.h"
+#include "havok/hkpcollide/hkpSymmetricAgentLinearCast.h"
+#include "havok/hkbase/hkMath.h"
+#include "havok/hkbase/hkLineSegmentUtil.h"
+#include "havok/hkbase/hkVector4Util.h"
+#include "havok/hkpcollide/hkpCapsuleShapeClass.h"
+#include "havok/hkpcollide/hkpSphereShapeClass.h"
+#include "havok/hkpcollide/hkpSymmetricAgentLinearCastInline.h"
+
+#define __FILE_HAVOK__ ".\\Agent\\ConvexAgent\\SphereCapsule\\hkpSphereCapsuleAgent.cpp"
 
 /* ---------- constants */
 
@@ -11,6 +28,182 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+void hkpSphereCapsuleAgent::registerAgent(hkpCollisionDispatcher * dispatcher)
+{
+    typedef hkpSymmetricAgentLinearCast<hkpSphereCapsuleAgent> FlippedAgent;
+    {
+        hkpCollisionDispatcher::AgentFuncs funcs;
+        funcs.m_createFunc = createCapsuleSphereAgent;
+        funcs.m_getPenetrationsFunc = FlippedAgent::staticGetPenetrations;
+        funcs.m_getClosestPointFunc = FlippedAgent::staticGetClosestPoints;
+        funcs.m_linearCastFunc = FlippedAgent::staticLinearCast;
+        funcs.m_isFlipped = true;
+        funcs.m_isPredictive = false;
+        dispatcher->registerCollisionAgent(funcs, HK_SHAPE_CAPSULE, HK_SHAPE_SPHERE);
+    }
+    {
+        hkpCollisionDispatcher::AgentFuncs funcs;
+        funcs.m_createFunc = createSphereCapsuleAgent;
+        funcs.m_getPenetrationsFunc = hkpSphereCapsuleAgent::staticGetPenetrations;
+        funcs.m_getClosestPointFunc = hkpSphereCapsuleAgent::staticGetClosestPoints;
+        funcs.m_linearCastFunc = hkpSphereCapsuleAgent::staticLinearCast;
+        funcs.m_isFlipped = false;
+        funcs.m_isPredictive = false;
+        dispatcher->registerCollisionAgent(funcs, HK_SHAPE_SPHERE, HK_SHAPE_CAPSULE);
+    }
+}
+
+hkpSphereCapsuleAgent::hkpSphereCapsuleAgent(hkpCdBody const &, hkpCdBody const &, hkpCollisionInput const &, hkpContactMgr * manager)
+    : hkpIterativeLinearCastAgent(manager), m_contactPointId(0xffff)
+{
+}
+
+hkpCollisionAgent * hkpSphereCapsuleAgent::createCapsuleSphereAgent(hkpCdBody const & bodyA, hkpCdBody const & bodyB, hkpCollisionInput const & input, hkpContactMgr * manager)
+{
+    hkpCollisionAgent * agent = new hkpSymmetricAgentLinearCast<hkpSphereCapsuleAgent>(bodyA, bodyB, input, manager);
+    return agent;
+}
+
+hkpCollisionAgent * hkpSphereCapsuleAgent::createSphereCapsuleAgent(hkpCdBody const & bodyA, hkpCdBody const & bodyB, hkpCollisionInput const & input, hkpContactMgr * manager)
+{
+    return new hkpSphereCapsuleAgent(bodyA, bodyB, input, manager);
+}
+
+void hkpSphereCapsuleAgent::cleanup(hkpConstraintOwner & owner)
+{
+    if (m_contactPointId != 0xffff)
+        m_contactMgr->removeContactPoint(m_contactPointId, owner);
+    delete this;
+}
+
+void hkpSphereCapsuleAgent::getPenetrations(hkpCdBody const & bodyA, hkpCdBody const & bodyB, hkpCollisionInput const & input, hkpCdBodyPairCollector & collector)
+{
+    staticGetPenetrations(bodyA, bodyB, input, collector);
+}
+
+hkpSphereCapsuleAgent::ClosestPointResult hkpSphereCapsuleAgent::getClosestPoint(hkpCdBody const & bodyA, hkpCdBody const & bodyB, hkpCollisionInput const & input, hkContactPoint & point)
+{
+    return getClosestPointInl(bodyA, bodyB, input, point);
+}
+
+hkpSphereCapsuleAgent::ClosestPointResult hkpSphereCapsuleAgent::getClosestPointInl(hkpCdBody const & bodyA, hkpCdBody const & bodyB, hkpCollisionInput const & input, hkContactPoint & point)
+{
+    hkpSphereShape const * sphereA;
+    float maxDist;
+    hkVector4 const * position;
+    float distSquared;
+    hkVector4 vertices[2];
+    {
+        float actualDistance;
+        {
+            sphereA = static_cast<hkpSphereShape const *>(bodyA.getShape());
+            hkpCapsuleShape const * shapeCapsule = static_cast<hkpCapsuleShape const *>(bodyB.getShape());
+            position = &bodyA.getTransform().getTranslation();
+            hkVector4Util::transformPoints(bodyB.getTransform(), shapeCapsule->getVertices(), 2, vertices);
+            hkLineSegmentUtil::ClosestPointLineSegResult result;
+            hkLineSegmentUtil::closestPointLineSeg(*position, vertices[0], vertices[1], result);
+            hkVector4 diff;
+            diff.setSub4(*position, result.m_point);
+            float sumRadii = sphereA->getRadius() + shapeCapsule->getRadius();
+            maxDist = sumRadii + input.getTolerance();
+            distSquared = diff.lengthSquared3();
+            if (distSquared >= maxDist * maxDist)
+                return POINT_MISS;
+
+            if (distSquared > 0.0f)
+            {
+                actualDistance = hkMath::sqrt(distSquared);
+                point.getSeparatingNormal() = diff;
+            }
+            else
+            {
+                actualDistance = 0.0f;
+                hkVector4 axis;
+                axis.setSub4(vertices[1], vertices[0]);
+                hkVector4Util::calculatePerpendicularVector(axis, point.getSeparatingNormal());
+            }
+            point.getSeparatingNormal().normalize3();
+            point.getPosition().setAddMul4(*position, point.getNormal(), shapeCapsule->getRadius() - actualDistance);
+            point.setDistance(actualDistance - sumRadii);
+            return POINT_HIT;
+        }
+    }
+}
+
+void hkpSphereCapsuleAgent::getClosestPoints(hkpCdBody const & bodyA, hkpCdBody const & bodyB, hkpCollisionInput const & input, hkpCdPointCollector & collector)
+{
+    HK_MONITOR_TIMER("TtSphereCapsule");
+    hkpCdPoint point(bodyA, bodyB);
+    if (getClosestPointInl(bodyA, bodyB, input, point.m_contact))
+        collector.addCdPoint(point);
+    HK_MONITOR_TIMER("Et");
+}
+
+void hkpSphereCapsuleAgent::staticGetClosestPoints(hkpCdBody const & bodyA, hkpCdBody const & bodyB, hkpCollisionInput const & input, hkpCdPointCollector & collector)
+{
+    HK_MONITOR_TIMER("TtSphereCapsule");
+    hkpCdPoint point(bodyA, bodyB);
+    if (getClosestPointInl(bodyA, bodyB, input, point.m_contact))
+        collector.addCdPoint(point);
+    HK_MONITOR_TIMER("Et");
+}
+
+void hkpSphereCapsuleAgent::staticGetPenetrations(hkpCdBody const & bodyA, hkpCdBody const & bodyB, hkpCollisionInput const &, hkpCdBodyPairCollector & collector)
+{
+    hkpSphereShape const * sphereA;
+    float maxDist;
+    hkVector4 const * position;
+    float distSquared;
+    hkVector4 vertices[2];
+    {
+        HK_MONITOR_TIMER("TtSphereCapsule");
+        sphereA = static_cast<hkpSphereShape const *>(bodyA.getShape());
+        hkpCapsuleShape const * shapeCapsule = static_cast<hkpCapsuleShape const *>(bodyB.getShape());
+        position = &bodyA.getTransform().getTranslation();
+        hkVector4Util::transformPoints(bodyB.getTransform(), shapeCapsule->getVertices(), 2, vertices);
+        hkLineSegmentUtil::ClosestPointLineSegResult result;
+        hkLineSegmentUtil::closestPointLineSeg(*position, vertices[0], vertices[1], result);
+        hkVector4 diff;
+        diff.setSub4(result.m_point, *position);
+        float sumRadii = sphereA->getRadius() + shapeCapsule->getRadius();
+        maxDist = sumRadii;
+        distSquared = diff.lengthSquared3();
+        if (distSquared < maxDist * maxDist)
+            collector.addCdBodyPair(bodyA, bodyB);
+        HK_MONITOR_TIMER("Et");
+    }
+}
+
+void hkpSphereCapsuleAgent::processCollision(hkpCdBody const & bodyA, hkpCdBody const & bodyB, hkpProcessCollisionInput const & input, hkpProcessCollisionOutput & output)
+{
+#line 125
+    HK_ASSERT2(0x1beb1a11, m_contactMgr, "No contact manager defined: You probably called processCollision on an Agent which is created without a valid hkpContactMgr (e.g. like hkpShapePhantom)");
+    HK_MONITOR_TIMER("TtSphereCapsule");
+    hkpProcessCdPoint * point = output.reserveContactPoints(1);
+    if (getClosestPointInl(bodyA, bodyB, input, point->m_contact))
+    {
+        if (m_contactPointId == 0xffff)
+            m_contactPointId = m_contactMgr->addContactPoint(bodyA, bodyB, input, output, HK_NULL, point->m_contact);
+        if (m_contactPointId != 0xffff)
+        {
+            point->m_contactPointId = m_contactPointId;
+            output.commitContactPoints(1);
+        }
+        else
+            output.abortContactPoints(1);
+    }
+    else
+    {
+        output.abortContactPoints(1);
+        if (m_contactPointId != 0xffff)
+        {
+            m_contactMgr->removeContactPoint(m_contactPointId, *output.m_constraintOwner.val());
+            m_contactPointId = 0xffff;
+        }
+    }
+    HK_MONITOR_TIMER("Et");
+}
 
 /* ---------- private code */
 

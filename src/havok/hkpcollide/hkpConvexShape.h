@@ -37,10 +37,13 @@ public:
 
     static hkInternalClassMember const Members[];
 
+    void setRadius(float radius);
+
     float getRadius() const;
     void getSupportingVertex(hkVector4 const & direction, hkpCdVertex & vertex) const;
     void convertVertexIdsToVertices(unsigned short const * ids, int count, hkpCdVertex * vertices) const;
     virtual ~hkpConvexShape();
+    virtual void castRayWithCollectorImpl(hkpShapeRayCastInput const & input, hkpCdBody const & body, hkpRayHitCollector & collector) const;
     explicit hkpConvexShape(hkFinishLoadedObjectFlag flag);
     virtual float getMaximumProjection(hkVector4 const & direction) const;
     virtual bool isConvex() const;
@@ -62,6 +65,17 @@ public:
 class hkpConvexTransformShapeBase : public hkpConvexShape
 {
 public:
+    hkpConvexTransformShapeBase(hkpShapeType type, float radius, hkpConvexShape const * child,
+        hkpShapeContainer::ReferencePolicy policy);
+    virtual ~hkpConvexTransformShapeBase();
+
+    virtual void getAabbImpl(hkTransform const &, float, hkAabb &) const = 0;
+    virtual hkBool castRayImpl(hkpShapeRayCastInput const &, hkpShapeRayCastOutput &) const = 0;
+    virtual int getNumCollisionSpheresImpl() const = 0;
+    virtual hkSphere const * getCollisionSpheresImpl(hkSphere *) const = 0;
+    virtual void getFirstVertex(hkVector4 &) const = 0;
+    virtual void getSupportingVertexImpl(hkVector4 const &, hkpCdVertex &) const = 0;
+    virtual void convertVertexIdsToVerticesImpl(unsigned short const *, int, hkpCdVertex *) const = 0;
     static hkInternalClassMember const Members[];
 
     hkpSingleShapeContainer m_childShape;

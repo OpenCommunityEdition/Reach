@@ -17,6 +17,8 @@ class hkpTypedBroadPhaseHandle
     : public hkpBroadPhaseHandle
 {
 public:
+    explicit hkpTypedBroadPhaseHandle(int type);
+
     void setOwner(void * owner);
     int getType() const;
     void * getOwner() const;

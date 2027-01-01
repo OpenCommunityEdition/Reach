@@ -20,8 +20,11 @@ public:
     static hkClass const & staticClass();
     static hkInternalClassMember const Members[];
 
+    void setDistance(float distance);
+    hkContactPoint & operator=(hkContactPoint const & other);
     float getDistance() const;
     hkVector4 const & getNormal() const;
+    void setNormal(hkVector4 const & value);
     void setFlipped(hkContactPoint const & other);
     hkVector4 & getPosition();
     hkVector4 const & getPosition() const;

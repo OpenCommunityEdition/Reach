@@ -22,6 +22,14 @@ public:
 
     explicit hkpConvexTransformShape(hkFinishLoadedObjectFlag flag);
     virtual ~hkpConvexTransformShape();
+    virtual void getAabbImpl(hkTransform const &, float, hkAabb &) const;
+    virtual hkBool castRayImpl(hkpShapeRayCastInput const &, hkpShapeRayCastOutput &) const;
+    virtual int getNumCollisionSpheresImpl() const;
+    virtual hkSphere const * getCollisionSpheresImpl(hkSphere *) const;
+    virtual void getFirstVertex(hkVector4 &) const;
+    virtual void getSupportingVertexImpl(hkVector4 const &, hkpCdVertex &) const;
+    virtual void convertVertexIdsToVerticesImpl(unsigned short const *, int, hkpCdVertex *) const;
+
 
     hkTransform m_transform;
 };

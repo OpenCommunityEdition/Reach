@@ -33,6 +33,9 @@ class hkpLinkedCollidable;
 class hkpContactMgr : public hkReferencedObject
 {
 public:
+    enum Type;
+    explicit hkpContactMgr(Type type);
+    Type m_type;
     virtual ~hkpContactMgr();
 
     enum ToiAccept { TOI_ACCEPT, TOI_REJECT };
@@ -48,6 +51,9 @@ public:
                                  float, hkContactPoint &, hkpGskCache const *, float &, class hkpContactPointProperties &) = 0;
     virtual void removeToiImpl(hkpConstraintOwner &, hkpContactPointProperties &) = 0;
     virtual void cleanup();
+    unsigned short addContactPoint(hkpCdBody const & a, hkpCdBody const & b, hkpProcessCollisionInput const & input,
+                                   struct hkpProcessCollisionOutput & output, class hkpGskCache const * cache, class hkContactPoint & point);
+    void removeContactPoint(unsigned short id, class hkpConstraintOwner & owner);
 };
 
 struct __declspec(align(16)) hkpAgentNnEntry : hkpAgentEntry
@@ -89,6 +95,7 @@ struct hkpAgent3Input
 
 struct hkpAgent3ProcessInput : hkpAgent3Input
 {
+    hkpAgent3ProcessInput(hkpAgent3ProcessInput const & input);
     hkpAgent3ProcessInput();
 
     hkPadSpu<float> m_distAtT1;

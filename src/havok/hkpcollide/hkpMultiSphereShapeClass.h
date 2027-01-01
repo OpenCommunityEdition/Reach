@@ -22,6 +22,9 @@ public:
     explicit hkpMultiSphereShape(hkFinishLoadedObjectFlag flag);
     virtual ~hkpMultiSphereShape();
 
+    int getNumSpheres() const;
+    hkVector4 const * getSpheres() const;
+
     int m_numSpheres;
     hkVector4 m_spheres[8];
 };

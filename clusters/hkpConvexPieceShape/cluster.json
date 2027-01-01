@@ -1,0 +1,128 @@
+{
+  "cluster": "hkpConvexPieceShape",
+  "description": "havok/hkpcollide/hkpConvexPieceShape.cpp (16 functions, 3260 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpConvexPieceShape.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkAabb.h",
+    "src/havok/hkbase/hkSphereClass.h",
+    "src/havok/hkbase/hkVector4.h",
+    "src/havok/hkpcollide/hkpConvexPieceShape.h",
+    "src/havok/hkpcollide/hkpTriangleShape.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkpConvexPieceShape@@QAA@M@Z",
+      "symbol": "??0hkpConvexPieceShape@@QAA@M@Z",
+      "rva": "0x840058d8",
+      "size_bytes": 200,
+      "tu_file": "src/havok/hkpcollide/hkpConvexPieceShape.cpp"
+    },
+    {
+      "name": "?getFirstVertex@hkpConvexPieceShape@@UBAXAAVhkVector4@@@Z",
+      "symbol": "?getFirstVertex@hkpConvexPieceShape@@UBAXAAVhkVector4@@@Z",
+      "rva": "0x840059a0",
+      "size_bytes": 144,
+      "tu_file": "src/havok/hkpcollide/hkpConvexPieceShape.cpp"
+    },
+    {
+      "name": "?getAabbImpl@hkpConvexPieceShape@@UBAXABVhkTransform@@MAAVhkAabb@@@Z",
+      "symbol": "?getAabbImpl@hkpConvexPieceShape@@UBAXABVhkTransform@@MAAVhkAabb@@@Z",
+      "rva": "0x84005a30",
+      "size_bytes": 252,
+      "tu_file": "src/havok/hkpcollide/hkpConvexPieceShape.cpp"
+    },
+    {
+      "name": "?getNumCollisionSpheresImpl@hkpConvexPieceShape@@UBAHXZ",
+      "symbol": "?getNumCollisionSpheresImpl@hkpConvexPieceShape@@UBAHXZ",
+      "rva": "0x84005b30",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpcollide/hkpConvexPieceShape.cpp"
+    },
+    {
+      "name": "?getCollisionSpheresImpl@hkpConvexPieceShape@@UBAPBVhkSphere@@PAV2@@Z",
+      "symbol": "?getCollisionSpheresImpl@hkpConvexPieceShape@@UBAPBVhkSphere@@PAV2@@Z",
+      "rva": "0x84005b40",
+      "size_bytes": 152,
+      "tu_file": "src/havok/hkpcollide/hkpConvexPieceShape.cpp"
+    },
+    {
+      "name": "?getSupportingVertexImpl@hkpConvexPieceShape@@UBAXABVhkVector4@@AAVhkpCdVertex@@@Z",
+      "symbol": "?getSupportingVertexImpl@hkpConvexPieceShape@@UBAXABVhkVector4@@AAVhkpCdVertex@@@Z",
+      "rva": "0x84005bd8",
+      "size_bytes": 300,
+      "tu_file": "src/havok/hkpcollide/hkpConvexPieceShape.cpp"
+    },
+    {
+      "name": "?convertVertexIdsToVerticesImpl@hkpConvexPieceShape@@UBAXPBGHPAVhkpCdVertex@@@Z",
+      "symbol": "?convertVertexIdsToVerticesImpl@hkpConvexPieceShape@@UBAXPBGHPAVhkpCdVertex@@@Z",
+      "rva": "0x84005d08",
+      "size_bytes": 356,
+      "tu_file": "src/havok/hkpcollide/hkpConvexPieceShape.cpp"
+    },
+    {
+      "name": "?castRayImpl@hkpConvexPieceShape@@UBA?AVhkBool@@ABUhkpShapeRayCastInput@@AAUhkpShapeRayCastOutput@@@Z",
+      "symbol": "?castRayImpl@hkpConvexPieceShape@@UBA?AVhkBool@@ABUhkpShapeRayCastInput@@AAUhkpShapeRayCastOutput@@@Z",
+      "rva": "0x84005e70",
+      "size_bytes": 732,
+      "tu_file": "src/havok/hkpcollide/hkpConvexPieceShape.cpp"
+    },
+    {
+      "name": "?castRayWithCollectorImpl@hkpConvexPieceShape@@UBAXABUhkpShapeRayCastInput@@ABVhkpCdBody@@AAVhkpRayHitCollector@@@Z",
+      "symbol": "?castRayWithCollectorImpl@hkpConvexPieceShape@@UBAXABUhkpShapeRayCastInput@@ABVhkpCdBody@@AAVhkpRayHitCollector@@@Z",
+      "rva": "0x84006150",
+      "size_bytes": 652,
+      "tu_file": "src/havok/hkpcollide/hkpConvexPieceShape.cpp"
+    },
+    {
+      "name": "?getContainer@hkpConvexPieceShape@@UBAPBVhkpShapeContainer@@XZ",
+      "symbol": "?getContainer@hkpConvexPieceShape@@UBAPBVhkpShapeContainer@@XZ",
+      "rva": "0x840063e0",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpcollide/hkpConvexPieceShape.cpp"
+    },
+    {
+      "name": "?getFirstKey@hkpConvexPieceShape@@UBAIXZ",
+      "symbol": "?getFirstKey@hkpConvexPieceShape@@UBAIXZ",
+      "rva": "0x84006410",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpcollide/hkpConvexPieceShape.cpp"
+    },
+    {
+      "name": "?getNextKey@hkpConvexPieceShape@@UBAII@Z",
+      "symbol": "?getNextKey@hkpConvexPieceShape@@UBAII@Z",
+      "rva": "0x84006420",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpcollide/hkpConvexPieceShape.cpp"
+    },
+    {
+      "name": "?getChildShape@hkpConvexPieceShape@@UBAPBVhkpShape@@IAAY0CAA@D@Z",
+      "symbol": "?getChildShape@hkpConvexPieceShape@@UBAPBVhkpShape@@IAAY0CAA@D@Z",
+      "rva": "0x84006468",
+      "size_bytes": 196,
+      "tu_file": "src/havok/hkpcollide/hkpConvexPieceShape.cpp"
+    },
+    {
+      "name": "merged_84006530",
+      "symbol": "merged_84006530",
+      "rva": "0x84006530",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpcollide/hkpConvexPieceShape.cpp"
+    },
+    {
+      "name": "??1hkpConvexPieceShape@@UAA@XZ",
+      "symbol": "??1hkpConvexPieceShape@@UAA@XZ",
+      "rva": "0x84006578",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkpcollide/hkpConvexPieceShape.cpp"
+    },
+    {
+      "name": "??_EhkpConvexPieceShape@@WBE@AAPAXI@Z",
+      "symbol": "??_EhkpConvexPieceShape@@WBE@AAPAXI@Z",
+      "rva": "0x840065b0",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkpcollide/hkpConvexPieceShape.cpp"
+    }
+  ]
+}

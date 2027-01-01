@@ -10,8 +10,12 @@
 
 class hkpCollisionDispatcher;
 
+#include "havok/hkpcollide/hkpCollisionDispatcher.h"
+
 namespace hkpCollectionAgent3
 {
+    void initAgentFunc(hkpCollisionDispatcher::Agent3Funcs & funcs);
+    void * process(hkpAgent3ProcessInput const & input, hkpAgentEntry * entry, void * agentData, hkVector4 * separatingNormal, hkpProcessCollisionOutput & output);
     void registerAgent3(hkpCollisionDispatcher * dispatcher);
 }
 

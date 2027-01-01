@@ -1,0 +1,65 @@
+{
+  "cluster": "hkpEntityEntityBroadPhaseListener",
+  "description": "havok/hkpdynamics/hkpEntityEntityBroadPhaseListener.cpp (7 functions, 860 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpEntityEntityBroadPhaseListener.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpcollide/hkpCollidable.h",
+    "src/havok/hkpcollide/hkpCollisionDispatcher.h",
+    "src/havok/hkpdynamics/hkpEntity.h",
+    "src/havok/hkpdynamics/hkpEntityEntityBroadPhaseListener.h",
+    "src/havok/hkpdynamics/hkpWorldAgentUtil.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkpEntityEntityBroadPhaseListener@@QAA@PAVhkpWorld@@@Z",
+      "symbol": "??0hkpEntityEntityBroadPhaseListener@@QAA@PAVhkpWorld@@@Z",
+      "rva": "0x846a88b0",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkpdynamics/hkpEntityEntityBroadPhaseListener.cpp"
+    },
+    {
+      "name": "?addCollisionPair@hkpEntityEntityBroadPhaseListener@@UAAXAAVhkpTypedBroadPhaseHandlePair@@@Z",
+      "symbol": "?addCollisionPair@hkpEntityEntityBroadPhaseListener@@UAAXAAVhkpTypedBroadPhaseHandlePair@@@Z",
+      "rva": "0x846a8918",
+      "size_bytes": 432,
+      "tu_file": "src/havok/hkpdynamics/hkpEntityEntityBroadPhaseListener.cpp"
+    },
+    {
+      "name": "?removeCollisionPair@hkpEntityEntityBroadPhaseListener@@UAAXAAVhkpTypedBroadPhaseHandlePair@@@Z",
+      "symbol": "?removeCollisionPair@hkpEntityEntityBroadPhaseListener@@UAAXAAVhkpTypedBroadPhaseHandlePair@@@Z",
+      "rva": "0x846a8ac8",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkpdynamics/hkpEntityEntityBroadPhaseListener.cpp"
+    },
+    {
+      "name": "merged_846A8B30",
+      "symbol": "merged_846A8B30",
+      "rva": "0x846a8b30",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpEntityEntityBroadPhaseListener.cpp"
+    },
+    {
+      "name": "??3hkpEntityEntityBroadPhaseListener@@SAXPAX@Z",
+      "symbol": "??3hkpEntityEntityBroadPhaseListener@@SAXPAX@Z",
+      "rva": "0x846a8b78",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpEntityEntityBroadPhaseListener.cpp"
+    },
+    {
+      "name": "??1hkpEntityEntityBroadPhaseListener@@UAA@XZ",
+      "symbol": "??1hkpEntityEntityBroadPhaseListener@@UAA@XZ",
+      "rva": "0x846a8bd0",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkpdynamics/hkpEntityEntityBroadPhaseListener.cpp"
+    },
+    {
+      "name": "??_EhkpEntityEntityBroadPhaseListener@@W7AAPAXI@Z",
+      "symbol": "??_EhkpEntityEntityBroadPhaseListener@@W7AAPAXI@Z",
+      "rva": "0x846a8c08",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkpdynamics/hkpEntityEntityBroadPhaseListener.cpp"
+    }
+  ]
+}

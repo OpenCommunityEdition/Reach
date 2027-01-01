@@ -1,0 +1,141 @@
+{
+  "cluster": "hkpToiContactPointViewer",
+  "description": "havok/hkputilities/hkpToiContactPointViewer.cpp (18 functions, 2052 bytes of .text)",
+  "tus": [
+    "src/havok/hkputilities/hkpToiContactPointViewer.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkContactPointClass.h",
+    "src/havok/hkpdynamics/hkpCollisionListener.h",
+    "src/havok/hkpdynamics/hkpWorld.h",
+    "src/havok/hkputilities/hkpToiContactPointViewer.h"
+  ],
+  "functions": [
+    {
+      "name": "?registerViewer@hkpToiContactPointViewer@@SAXXZ",
+      "symbol": "?registerViewer@hkpToiContactPointViewer@@SAXXZ",
+      "rva": "0x83f4b0f0",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkputilities/hkpToiContactPointViewer.cpp"
+    },
+    {
+      "name": "?create@hkpToiContactPointViewer@@SAPAVhkProcess@@ABV?$hkArray@PAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "?create@hkpToiContactPointViewer@@SAPAVhkProcess@@ABV?$hkArray@PAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x83f4b148",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkputilities/hkpToiContactPointViewer.cpp"
+    },
+    {
+      "name": "?getProcessTag@hkpToiContactPointViewer@@UAAHXZ",
+      "symbol": "?getProcessTag@hkpToiContactPointViewer@@UAAHXZ",
+      "rva": "0x83f4b1c8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpToiContactPointViewer.cpp"
+    },
+    {
+      "name": "??0hkpToiContactPointViewer@@IAA@ABV?$hkArray@PAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "??0hkpToiContactPointViewer@@IAA@ABV?$hkArray@PAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x83f4b1d8",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkputilities/hkpToiContactPointViewer.cpp"
+    },
+    {
+      "name": "?init@hkpToiContactPointViewer@@UAAXXZ",
+      "symbol": "?init@hkpToiContactPointViewer@@UAAXXZ",
+      "rva": "0x83f4b258",
+      "size_bytes": 152,
+      "tu_file": "src/havok/hkputilities/hkpToiContactPointViewer.cpp"
+    },
+    {
+      "name": "??1hkpToiContactPointViewer@@MAA@XZ",
+      "symbol": "??1hkpToiContactPointViewer@@MAA@XZ",
+      "rva": "0x83f4b2f0",
+      "size_bytes": 216,
+      "tu_file": "src/havok/hkputilities/hkpToiContactPointViewer.cpp"
+    },
+    {
+      "name": "?worldAddedCallback@hkpToiContactPointViewer@@MAAXPAVhkpWorld@@@Z",
+      "symbol": "?worldAddedCallback@hkpToiContactPointViewer@@MAAXPAVhkpWorld@@@Z",
+      "rva": "0x83f4b3c8",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkputilities/hkpToiContactPointViewer.cpp"
+    },
+    {
+      "name": "?worldRemovedCallback@hkpToiContactPointViewer@@MAAXPAVhkpWorld@@@Z",
+      "symbol": "?worldRemovedCallback@hkpToiContactPointViewer@@MAAXPAVhkpWorld@@@Z",
+      "rva": "0x83f4b430",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkputilities/hkpToiContactPointViewer.cpp"
+    },
+    {
+      "name": "?contactPointCallback@hkpToiContactPointViewer@@UAAXABVhkpContactPointEvent@@@Z",
+      "symbol": "?contactPointCallback@hkpToiContactPointViewer@@UAAXABVhkpContactPointEvent@@@Z",
+      "rva": "0x83f4b498",
+      "size_bytes": 148,
+      "tu_file": "src/havok/hkputilities/hkpToiContactPointViewer.cpp"
+    },
+    {
+      "name": "?hkToiContactPointViewer_displayArrow@@YAXPAVhkDebugDisplayHandler@@ABVhkVector4@@1HHH@Z",
+      "symbol": "?hkToiContactPointViewer_displayArrow@@YAXPAVhkDebugDisplayHandler@@ABVhkVector4@@1HHH@Z",
+      "rva": "0x83f4b530",
+      "size_bytes": 588,
+      "tu_file": "src/havok/hkputilities/hkpToiContactPointViewer.cpp"
+    },
+    {
+      "name": "?getName@hkpToiContactPointViewer@@SAPBDXZ",
+      "symbol": "?getName@hkpToiContactPointViewer@@SAPBDXZ",
+      "rva": "0x83f4b780",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkputilities/hkpToiContactPointViewer.cpp"
+    },
+    {
+      "name": "??2hkpToiContactPointViewer@@SAPAXI@Z",
+      "symbol": "??2hkpToiContactPointViewer@@SAPAXI@Z",
+      "rva": "0x83f4b790",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkputilities/hkpToiContactPointViewer.cpp"
+    },
+    {
+      "name": "merged_83F4B7F8",
+      "symbol": "merged_83F4B7F8",
+      "rva": "0x83f4b7f8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpToiContactPointViewer.cpp"
+    },
+    {
+      "name": "??3hkpToiContactPointViewer@@SAXPAX@Z",
+      "symbol": "??3hkpToiContactPointViewer@@SAXPAX@Z",
+      "rva": "0x83f4b840",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkputilities/hkpToiContactPointViewer.cpp"
+    },
+    {
+      "name": "?isToi@hkpContactPointEvent@@QBA?AVhkBool@@XZ",
+      "symbol": "?isToi@hkpContactPointEvent@@QBA?AVhkBool@@XZ",
+      "rva": "0x83f4b898",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkputilities/hkpToiContactPointViewer.cpp"
+    },
+    {
+      "name": "??_EhkpToiContactPointViewer@@OCA@AAPAXI@Z",
+      "symbol": "??_EhkpToiContactPointViewer@@OCA@AAPAXI@Z",
+      "rva": "0x83f4b8f0",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkputilities/hkpToiContactPointViewer.cpp"
+    },
+    {
+      "name": "??_EhkpToiContactPointViewer@@O7AAPAXI@Z",
+      "symbol": "??_EhkpToiContactPointViewer@@O7AAPAXI@Z",
+      "rva": "0x83f4b8f8",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkputilities/hkpToiContactPointViewer.cpp"
+    },
+    {
+      "name": "??_EhkpToiContactPointViewer@@OCI@AAPAXI@Z",
+      "symbol": "??_EhkpToiContactPointViewer@@OCI@AAPAXI@Z",
+      "rva": "0x83f4b900",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkputilities/hkpToiContactPointViewer.cpp"
+    }
+  ]
+}

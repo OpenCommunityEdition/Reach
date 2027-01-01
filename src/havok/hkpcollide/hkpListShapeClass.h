@@ -36,6 +36,7 @@ public:
 
     static hkClass const & staticClass();
 
+    hkpListShape(hkpShape const * const * shapes, int count, hkpShapeContainer::ReferencePolicy policy);
     explicit hkpListShape(hkFinishLoadedObjectFlag flag);
     virtual ~hkpListShape();
     virtual hkpShapeKey getFirstKey() const;

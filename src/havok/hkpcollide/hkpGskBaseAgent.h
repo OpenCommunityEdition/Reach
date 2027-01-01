@@ -8,6 +8,30 @@
 
 /* ---------- definitions */
 
+#include "havok/hkpcollide/hkpIterativeLinearCastAgent.h"
+#include "havok/hkpinternal/hkpGskCache.h"
+
+class hkpGskBaseAgent : public hkpIterativeLinearCastAgent
+{
+public:
+    hkpGskBaseAgent(hkpCdBody const &, hkpCdBody const &, hkpContactMgr *);
+    static void staticGetPenetrations(hkpCdBody const &, hkpCdBody const &, hkpCollisionInput const &, hkpCdBodyPairCollector &);
+    static void staticGetClosestPoints(hkpCdBody const &, hkpCdBody const &, hkpCollisionInput const &, hkpCdPointCollector &);
+    virtual void getPenetrations(hkpCdBody const &, hkpCdBody const &, hkpCollisionInput const &, hkpCdBodyPairCollector &);
+    virtual void getClosestPoints(hkpCdBody const &, hkpCdBody const &, hkpCollisionInput const &, hkpCdPointCollector &);
+    virtual void processCollision(hkpCdBody const &, hkpCdBody const &, hkpProcessCollisionInput const &, hkpProcessCollisionOutput &);
+    virtual void cleanup(hkpConstraintOwner &);
+
+protected:
+    virtual ~hkpGskBaseAgent() {}
+    virtual void invalidateTim(hkpCollisionInput const &);
+    virtual void warpTime(float, float, hkpCollisionInput const &);
+
+    hkpGskCache m_cache;
+    float m_timeOfSeparatingNormal;
+    hkVector4 m_separatingNormal;
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

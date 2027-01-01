@@ -22,6 +22,7 @@ public:
     int equals4(hkVector4 const & other, float tolerance) const;
     void setBroadcast(hkVector4 const & value, int component);
     hkSimdReal dot4(hkVector4 const & value) const;
+    hkSimdReal normalizeWithLength3();
     hkSimdReal lengthSquared3() const;
     __vector4 const & getQuad() const;
     void fastNormalize3();
@@ -31,6 +32,7 @@ public:
     void setReciprocal4(hkVector4 const & source);
     hkSimdReal horizontalAdd3() const;
     float dot3fpu(hkVector4 const & other) const;
+    class hkVector4Comparison compareLessThanZero4() const;
 
     hkSimdReal getSimdAt(int component) const;
     void setNeg3(hkVector4 const & value);
@@ -49,6 +51,8 @@ public:
     void normalize4();
     void setInt24W(int value);
     void setAll3(float value);
+    void setAll(hkSimdReal const & value);
+    void _setTransformedPos(hkTransform const & transform, hkVector4 const & position);
     void setAll(float value);
     void setMax4(hkVector4 const & a, hkVector4 const & b);
     void setMin4(hkVector4 const & a, hkVector4 const & b);
@@ -59,6 +63,7 @@ public:
     void setMul4(hkSimdReal const & scale, hkVector4 const & value);
     void _setRotatedDir(class hkRotation const & rotation, hkVector4 const & direction);
     void _setRotatedInverseDir(hkRotation const & rotation, hkVector4 const & direction);
+    hkSimdReal dot4xyz1(hkVector4 const & other) const;
     hkSimdReal dot3(hkVector4 const & value) const;
     float const & operator()(int index) const;
 #if !defined(HK_DISABLE_MATH_CONSTRUCTORS)

@@ -15,6 +15,8 @@ extern "C" hkpAgentNnEntry * hkAgentNnMachine_FindAgent(hkpLinkedCollidable * a,
 class hkpWorldAgentUtil
 {
 public:
+    static hkpAgentNnEntry * addAgent(hkpLinkedCollidable * a, hkpLinkedCollidable * b, struct hkpProcessCollisionInput const & input);
+    static void removeAgent(hkpAgentNnEntry * entry);
     static void removeAgentAndItsToiEvents(hkpAgentNnEntry * entry);
 };
 

@@ -21,6 +21,7 @@ public:
 
     explicit hkpBoxShape(hkFinishLoadedObjectFlag flag);
     virtual ~hkpBoxShape();
+    hkVector4 const & getHalfExtents() const;
 
     hkVector4 m_halfExtents;
 };

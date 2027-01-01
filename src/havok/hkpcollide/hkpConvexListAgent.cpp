@@ -1,455 +1,577 @@
-/* ---------- headers */
-
-#include "havok\hkpcollide\hkpConvexListAgent.h"
-
-/* ---------- constants */
-
-/* ---------- definitions */
-
-/* ---------- prototypes */
-
-/* ---------- globals */
-
-/* ---------- public code */
-
-/* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// const hkpConvexListAgent::`RTTI Complete Object Locator'; // "??_R4hkpConvexListAgent@@6B@"
-// hkpConvexListAgent::`RTTI Class Hierarchy Descriptor'; // "??_R3hkpConvexListAgent@@8"
-// hkpConvexListAgent::`RTTI Base Class Array'; // "??_R2hkpConvexListAgent@@8"
-// hkpConvexListAgent::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkpConvexListAgent@@8"
-// hkpPredGskfAgent::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkpPredGskfAgent@@8"
-// hkpPredGskfAgent::`RTTI Class Hierarchy Descriptor'; // "??_R3hkpPredGskfAgent@@8"
-// hkpPredGskfAgent::`RTTI Base Class Array'; // "??_R2hkpPredGskfAgent@@8"
-// hkpGskfAgent::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkpGskfAgent@@8"
-// hkpGskfAgent::`RTTI Class Hierarchy Descriptor'; // "??_R3hkpGskfAgent@@8"
-// hkpGskfAgent::`RTTI Base Class Array'; // "??_R2hkpGskfAgent@@8"
-// hkpGskBaseAgent::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkpGskBaseAgent@@8"
-// hkpGskBaseAgent::`RTTI Class Hierarchy Descriptor'; // "??_R3hkpGskBaseAgent@@8"
-// hkpGskBaseAgent::`RTTI Base Class Array'; // "??_R2hkpGskBaseAgent@@8"
-// hkpIterativeLinearCastAgent::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkpIterativeLinearCastAgent@@8"
-// hkpIterativeLinearCastAgent::`RTTI Class Hierarchy Descriptor'; // "??_R3hkpIterativeLinearCastAgent@@8"
-// hkpIterativeLinearCastAgent::`RTTI Base Class Array'; // "??_R2hkpIterativeLinearCastAgent@@8"
-// const hkpPredGskfAgent::`RTTI Complete Object Locator'; // "??_R4hkpPredGskfAgent@@6B@"
-// const hkpGskfAgent::`RTTI Complete Object Locator'; // "??_R4hkpGskfAgent@@6B@"
-// const hkpGskBaseAgent::`RTTI Complete Object Locator'; // "??_R4hkpGskBaseAgent@@6B@"
-// const hkpIterativeLinearCastAgent::`RTTI Complete Object Locator'; // "??_R4hkpIterativeLinearCastAgent@@6B@"
-// const hkpFlagCdBodyPairCollector::`RTTI Complete Object Locator'; // "??_R4hkpFlagCdBodyPairCollector@@6B@"
-// hkpFlagCdBodyPairCollector::`RTTI Class Hierarchy Descriptor'; // "??_R3hkpFlagCdBodyPairCollector@@8"
-// hkpFlagCdBodyPairCollector::`RTTI Base Class Array'; // "??_R2hkpFlagCdBodyPairCollector@@8"
-// hkpFlagCdBodyPairCollector::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkpFlagCdBodyPairCollector@@8"
-// const hkpSimpleClosestContactCollector::`RTTI Complete Object Locator'; // "??_R4hkpSimpleClosestContactCollector@@6B@"
-// hkpSimpleClosestContactCollector::`RTTI Class Hierarchy Descriptor'; // "??_R3hkpSimpleClosestContactCollector@@8"
-// hkpSimpleClosestContactCollector::`RTTI Base Class Array'; // "??_R2hkpSimpleClosestContactCollector@@8"
-// hkpSimpleClosestContactCollector::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkpSimpleClosestContactCollector@@8"
-// const hkpSymmetricAgent<class hkpConvexListAgent>::`RTTI Complete Object Locator'; // "??_R4?$hkpSymmetricAgent@VhkpConvexListAgent@@@@6B@"
-// hkpSymmetricAgent<class hkpConvexListAgent>::`RTTI Class Hierarchy Descriptor'; // "??_R3?$hkpSymmetricAgent@VhkpConvexListAgent@@@@8"
-// hkpSymmetricAgent<class hkpConvexListAgent>::`RTTI Base Class Array'; // "??_R2?$hkpSymmetricAgent@VhkpConvexListAgent@@@@8"
-// hkpSymmetricAgent<class hkpConvexListAgent>::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@?$hkpSymmetricAgent@VhkpConvexListAgent@@@@8"
-// hkpSymmetricAgentLinearCast<class hkpConvexListAgent>::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@?$hkpSymmetricAgentLinearCast@VhkpConvexListAgent@@@@8"
-// hkpSymmetricAgentLinearCast<class hkpConvexListAgent>::`RTTI Class Hierarchy Descriptor'; // "??_R3?$hkpSymmetricAgentLinearCast@VhkpConvexListAgent@@@@8"
-// hkpSymmetricAgentLinearCast<class hkpConvexListAgent>::`RTTI Base Class Array'; // "??_R2?$hkpSymmetricAgentLinearCast@VhkpConvexListAgent@@@@8"
-// const hkpSymmetricAgentLinearCast<class hkpConvexListAgent>::`RTTI Complete Object Locator'; // "??_R4?$hkpSymmetricAgentLinearCast@VhkpConvexListAgent@@@@6B@"
-// class hkpConvexListAgent::`RTTI Type Descriptor'; // "??_R0?AVhkpConvexListAgent@@@8"
-// class hkpPredGskfAgent::`RTTI Type Descriptor'; // "??_R0?AVhkpPredGskfAgent@@@8"
-// class hkpGskfAgent::`RTTI Type Descriptor'; // "??_R0?AVhkpGskfAgent@@@8"
-// class hkpGskBaseAgent::`RTTI Type Descriptor'; // "??_R0?AVhkpGskBaseAgent@@@8"
-// class hkpIterativeLinearCastAgent::`RTTI Type Descriptor'; // "??_R0?AVhkpIterativeLinearCastAgent@@@8"
-// class hkpFlagCdBodyPairCollector::`RTTI Type Descriptor'; // "??_R0?AVhkpFlagCdBodyPairCollector@@@8"
-// class hkpSimpleClosestContactCollector::`RTTI Type Descriptor'; // "??_R0?AVhkpSimpleClosestContactCollector@@@8"
-// class hkpSymmetricAgent<class hkpConvexListAgent>::`RTTI Type Descriptor'; // "??_R0?AV?$hkpSymmetricAgent@VhkpConvexListAgent@@@@@8"
-// class hkpSymmetricAgentLinearCast<class hkpConvexListAgent>::`RTTI Type Descriptor'; // "??_R0?AV?$hkpSymmetricAgentLinearCast@VhkpConvexListAgent@@@@@8"
-
-// protected: hkpConvexListAgent::hkpConvexListAgent(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpContactMgr *);
-// public: static class hkpCollisionAgent * hkpConvexListAgent::createConvexConvexListAgent(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpContactMgr *);
-// public: static class hkpCollisionAgent * hkpConvexListAgent::createConvexListConvexAgent(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpContactMgr *);
-// public: static class hkpCollisionAgent * hkpConvexListAgent::createConvexListConvexListAgent(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpContactMgr *);
-// public: static void hkpConvexListAgent::registerAgent(class hkpCollisionDispatcher *);
-// public: virtual void hkpConvexListAgent::updateShapeCollectionFilter(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpConstraintOwner &);
-// public: virtual void hkpConvexListAgent::calcContentStatistics(class hkStatisticsCollector *, class hkClass const *) const;
-// public: virtual void hkpConvexListAgent::invalidateTim(struct hkpCollisionInput const &);
-// public: virtual void hkpConvexListAgent::warpTime(float, float, struct hkpCollisionInput const &);
-// public: virtual void hkpConvexListAgent::removePoint(unsigned short);
-// public: virtual void hkpConvexListAgent::commitPotential(unsigned short);
-// public: virtual void hkpConvexListAgent::createZombie(unsigned short);
-// public: static void hkpConvexListAgent::staticGetClosestPoints(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpCdPointCollector &);
-// public: virtual void hkpConvexListAgent::getClosestPoints(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpCdPointCollector &);
-// public: static void hkpConvexListAgent::staticGetPenetrations(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpCdBodyPairCollector &);
-// public: virtual void hkpConvexListAgent::getPenetrations(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpCdBodyPairCollector &);
-// public: static void hkpConvexListAgent::staticLinearCast(class hkpCdBody const &, class hkpCdBody const &, struct hkpLinearCastCollisionInput const &, class hkpCdPointCollector &, class hkpCdPointCollector *);
-// public: virtual void hkpConvexListAgent::linearCast(class hkpCdBody const &, class hkpCdBody const &, struct hkpLinearCastCollisionInput const &, class hkpCdPointCollector &, class hkpCdPointCollector *);
-// protected: void hkpConvexListAgent::switchToStreamMode(class hkpConstraintOwner &);
-// protected: void hkpConvexListAgent::switchToGskMode(class hkpConstraintOwner &);
-// public: virtual void hkpConvexListAgent::cleanup(class hkpConstraintOwner &);
-// public: virtual void hkpConvexListAgent::processCollision(class hkpCdBody const &, class hkpCdBody const &, struct hkpProcessCollisionInput const &, struct hkpProcessCollisionOutput &);
-// public: hkpPredGskfAgent::hkpPredGskfAgent(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpContactMgr *);
-// merged_83FE0F78;
-// public: static void hkpIterativeLinearCastAgent::operator delete(void *);
-// public: virtual hkpPredGskfAgent::~hkpPredGskfAgent(void);
-// protected: virtual hkpGskfAgent::~hkpGskfAgent(void);
-// protected: virtual hkpGskBaseAgent::~hkpGskBaseAgent(void);
-// public: virtual hkpIterativeLinearCastAgent::~hkpIterativeLinearCastAgent(void);
-// merged_83FE10E8;
-// merged_83FE1130;
-// merged_83FE1178;
-// merged_83FE11C0;
-// protected: virtual hkpConvexListAgent::~hkpConvexListAgent(void);
-// public: static void * hkpIterativeLinearCastAgent::operator new(unsigned int);
-// protected: struct hkpConvexListAgent::StreamData & hkpConvexListAgent::getStream(void);
-// protected: struct hkpConvexListAgent::StreamData const & hkpConvexListAgent::getStreamConst(void) const;
-// public: hkpFlagCdBodyPairCollector::hkpFlagCdBodyPairCollector(void);
-// merged_83FE1420;
-// public: static void hkpFlagCdBodyPairCollector::operator delete(void *);
-// public: virtual hkpFlagCdBodyPairCollector::~hkpFlagCdBodyPairCollector(void);
-// public: class hkBool hkpFlagCdBodyPairCollector::hasHit(void) const;
-// public: hkpSimpleClosestContactCollector::hkpSimpleClosestContactCollector(void);
-// public: virtual void hkpSimpleClosestContactCollector::reset(void);
-// merged_83FE15D0;
-// public: static void hkpSimpleClosestContactCollector::operator delete(void *);
-// public: virtual hkpSimpleClosestContactCollector::~hkpSimpleClosestContactCollector(void);
-// public: class hkBool hkpSimpleClosestContactCollector::hasHit(void) const;
-// public: static void hkpSymmetricAgentLinearCast<class hkpShapeCollectionAgent>::staticGetPenetrations(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpCdBodyPairCollector &);
-// public: static void hkpSymmetricAgentLinearCast<class hkpShapeCollectionAgent>::staticGetClosestPoints(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpCdPointCollector &);
-// public: static void hkpSymmetricAgentLinearCast<class hkpShapeCollectionAgent>::staticLinearCast(class hkpCdBody const &, class hkpCdBody const &, struct hkpLinearCastCollisionInput const &, class hkpCdPointCollector &, class hkpCdPointCollector *);
-// public: static void hkpSymmetricAgentLinearCast<class hkpConvexListAgent>::staticGetPenetrations(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpCdBodyPairCollector &);
-// public: static void hkpSymmetricAgentLinearCast<class hkpConvexListAgent>::staticGetClosestPoints(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpCdPointCollector &);
-// public: static void hkpSymmetricAgentLinearCast<class hkpConvexListAgent>::staticLinearCast(class hkpCdBody const &, class hkpCdBody const &, struct hkpLinearCastCollisionInput const &, class hkpCdPointCollector &, class hkpCdPointCollector *);
-// public: hkpSymmetricAgent<class hkpConvexListAgent>::hkpSymmetricAgent<class hkpConvexListAgent>(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpContactMgr *);
-// public: virtual void hkpSymmetricAgentLinearCast<class hkpConvexListAgent>::getPenetrations(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpCdBodyPairCollector &);
-// public: virtual void hkpSymmetricAgentLinearCast<class hkpConvexListAgent>::getClosestPoints(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpCdPointCollector &);
-// public: virtual void hkpSymmetricAgentLinearCast<class hkpConvexListAgent>::processCollision(class hkpCdBody const &, class hkpCdBody const &, struct hkpProcessCollisionInput const &, struct hkpProcessCollisionOutput &);
-// public: virtual void hkpSymmetricAgentLinearCast<class hkpConvexListAgent>::updateShapeCollectionFilter(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpConstraintOwner &);
-// public: virtual void hkpSymmetricAgent<class hkpConvexListAgent>::linearCast(class hkpCdBody const &, class hkpCdBody const &, struct hkpLinearCastCollisionInput const &, class hkpCdPointCollector &, class hkpCdPointCollector *);
-// merged_83FE1D88;
-// public: virtual hkpSymmetricAgent<class hkpConvexListAgent>::~hkpSymmetricAgent<class hkpConvexListAgent>(void);
-// public: virtual hkpSymmetricAgentLinearCast<class hkpConvexListAgent>::~hkpSymmetricAgentLinearCast<class hkpConvexListAgent>(void);
-// public: hkpSymmetricAgentLinearCast<class hkpConvexListAgent>::hkpSymmetricAgentLinearCast<class hkpConvexListAgent>(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpContactMgr *);
-// merged_83FE1E80;
-
-//protected: hkpConvexListAgent::hkpConvexListAgent(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpContactMgr *)
-//{
-//    mangled_ppc("??0hkpConvexListAgent@@IAA@ABVhkpCdBody@@0ABUhkpCollisionInput@@PAVhkpContactMgr@@@Z");
-//};
-
-//public: static class hkpCollisionAgent * hkpConvexListAgent::createConvexConvexListAgent(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpContactMgr *)
-//{
-//    mangled_ppc("?createConvexConvexListAgent@hkpConvexListAgent@@SAPAVhkpCollisionAgent@@ABVhkpCdBody@@0ABUhkpCollisionInput@@PAVhkpContactMgr@@@Z");
-//};
-
-//public: static class hkpCollisionAgent * hkpConvexListAgent::createConvexListConvexAgent(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpContactMgr *)
-//{
-//    mangled_ppc("?createConvexListConvexAgent@hkpConvexListAgent@@SAPAVhkpCollisionAgent@@ABVhkpCdBody@@0ABUhkpCollisionInput@@PAVhkpContactMgr@@@Z");
-//};
-
-//public: static class hkpCollisionAgent * hkpConvexListAgent::createConvexListConvexListAgent(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpContactMgr *)
-//{
-//    mangled_ppc("?createConvexListConvexListAgent@hkpConvexListAgent@@SAPAVhkpCollisionAgent@@ABVhkpCdBody@@0ABUhkpCollisionInput@@PAVhkpContactMgr@@@Z");
-//};
-
-//public: static void hkpConvexListAgent::registerAgent(class hkpCollisionDispatcher *)
-//{
-//    mangled_ppc("?registerAgent@hkpConvexListAgent@@SAXPAVhkpCollisionDispatcher@@@Z");
-//};
-
-//public: virtual void hkpConvexListAgent::updateShapeCollectionFilter(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpConstraintOwner &)
-//{
-//    mangled_ppc("?updateShapeCollectionFilter@hkpConvexListAgent@@UAAXABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkpConstraintOwner@@@Z");
-//};
-
-//public: virtual void hkpConvexListAgent::calcContentStatistics(class hkStatisticsCollector *, class hkClass const *) const
-//{
-//    mangled_ppc("?calcContentStatistics@hkpConvexListAgent@@UBAXPAVhkStatisticsCollector@@PBVhkClass@@@Z");
-//};
-
-//public: virtual void hkpConvexListAgent::invalidateTim(struct hkpCollisionInput const &)
-//{
-//    mangled_ppc("?invalidateTim@hkpConvexListAgent@@UAAXABUhkpCollisionInput@@@Z");
-//};
-
-//public: virtual void hkpConvexListAgent::warpTime(float, float, struct hkpCollisionInput const &)
-//{
-//    mangled_ppc("?warpTime@hkpConvexListAgent@@UAAXMMABUhkpCollisionInput@@@Z");
-//};
-
-//public: virtual void hkpConvexListAgent::removePoint(unsigned short)
-//{
-//    mangled_ppc("?removePoint@hkpConvexListAgent@@UAAXG@Z");
-//};
-
-//public: virtual void hkpConvexListAgent::commitPotential(unsigned short)
-//{
-//    mangled_ppc("?commitPotential@hkpConvexListAgent@@UAAXG@Z");
-//};
-
-//public: virtual void hkpConvexListAgent::createZombie(unsigned short)
-//{
-//    mangled_ppc("?createZombie@hkpConvexListAgent@@UAAXG@Z");
-//};
-
-//public: static void hkpConvexListAgent::staticGetClosestPoints(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpCdPointCollector &)
-//{
-//    mangled_ppc("?staticGetClosestPoints@hkpConvexListAgent@@SAXABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkpCdPointCollector@@@Z");
-//};
-
-//public: virtual void hkpConvexListAgent::getClosestPoints(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpCdPointCollector &)
-//{
-//    mangled_ppc("?getClosestPoints@hkpConvexListAgent@@UAAXABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkpCdPointCollector@@@Z");
-//};
-
-//public: static void hkpConvexListAgent::staticGetPenetrations(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpCdBodyPairCollector &)
-//{
-//    mangled_ppc("?staticGetPenetrations@hkpConvexListAgent@@SAXABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkpCdBodyPairCollector@@@Z");
-//};
-
-//public: virtual void hkpConvexListAgent::getPenetrations(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpCdBodyPairCollector &)
-//{
-//    mangled_ppc("?getPenetrations@hkpConvexListAgent@@UAAXABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkpCdBodyPairCollector@@@Z");
-//};
-
-//public: static void hkpConvexListAgent::staticLinearCast(class hkpCdBody const &, class hkpCdBody const &, struct hkpLinearCastCollisionInput const &, class hkpCdPointCollector &, class hkpCdPointCollector *)
-//{
-//    mangled_ppc("?staticLinearCast@hkpConvexListAgent@@SAXABVhkpCdBody@@0ABUhkpLinearCastCollisionInput@@AAVhkpCdPointCollector@@PAV4@@Z");
-//};
-
-//public: virtual void hkpConvexListAgent::linearCast(class hkpCdBody const &, class hkpCdBody const &, struct hkpLinearCastCollisionInput const &, class hkpCdPointCollector &, class hkpCdPointCollector *)
-//{
-//    mangled_ppc("?linearCast@hkpConvexListAgent@@UAAXABVhkpCdBody@@0ABUhkpLinearCastCollisionInput@@AAVhkpCdPointCollector@@PAV4@@Z");
-//};
-
-//protected: void hkpConvexListAgent::switchToStreamMode(class hkpConstraintOwner &)
-//{
-//    mangled_ppc("?switchToStreamMode@hkpConvexListAgent@@IAAXAAVhkpConstraintOwner@@@Z");
-//};
-
-//protected: void hkpConvexListAgent::switchToGskMode(class hkpConstraintOwner &)
-//{
-//    mangled_ppc("?switchToGskMode@hkpConvexListAgent@@IAAXAAVhkpConstraintOwner@@@Z");
-//};
-
-//public: virtual void hkpConvexListAgent::cleanup(class hkpConstraintOwner &)
-//{
-//    mangled_ppc("?cleanup@hkpConvexListAgent@@UAAXAAVhkpConstraintOwner@@@Z");
-//};
-
-//public: virtual void hkpConvexListAgent::processCollision(class hkpCdBody const &, class hkpCdBody const &, struct hkpProcessCollisionInput const &, struct hkpProcessCollisionOutput &)
-//{
-//    mangled_ppc("?processCollision@hkpConvexListAgent@@UAAXABVhkpCdBody@@0ABUhkpProcessCollisionInput@@AAUhkpProcessCollisionOutput@@@Z");
-//};
-
-//public: hkpPredGskfAgent::hkpPredGskfAgent(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpContactMgr *)
-//{
-//    mangled_ppc("??0hkpPredGskfAgent@@QAA@ABVhkpCdBody@@0ABUhkpCollisionInput@@PAVhkpContactMgr@@@Z");
-//};
-
-//merged_83FE0F78
-//{
-//    mangled_ppc("merged_83FE0F78");
-//};
-
-//public: static void hkpIterativeLinearCastAgent::operator delete(void *)
-//{
-//    mangled_ppc("??3hkpIterativeLinearCastAgent@@SAXPAX@Z");
-//};
-
-//public: virtual hkpPredGskfAgent::~hkpPredGskfAgent(void)
-//{
-//    mangled_ppc("??1hkpPredGskfAgent@@UAA@XZ");
-//};
-
-//protected: virtual hkpGskfAgent::~hkpGskfAgent(void)
-//{
-//    mangled_ppc("??1hkpGskfAgent@@MAA@XZ");
-//};
-
-//protected: virtual hkpGskBaseAgent::~hkpGskBaseAgent(void)
-//{
-//    mangled_ppc("??1hkpGskBaseAgent@@MAA@XZ");
-//};
-
-//public: virtual hkpIterativeLinearCastAgent::~hkpIterativeLinearCastAgent(void)
-//{
-//    mangled_ppc("??1hkpIterativeLinearCastAgent@@UAA@XZ");
-//};
-
-//merged_83FE10E8
-//{
-//    mangled_ppc("merged_83FE10E8");
-//};
-
-//merged_83FE1130
-//{
-//    mangled_ppc("merged_83FE1130");
-//};
-
-//merged_83FE1178
-//{
-//    mangled_ppc("merged_83FE1178");
-//};
-
-//merged_83FE11C0
-//{
-//    mangled_ppc("merged_83FE11C0");
-//};
-
-//protected: virtual hkpConvexListAgent::~hkpConvexListAgent(void)
-//{
-//    mangled_ppc("??1hkpConvexListAgent@@MAA@XZ");
-//};
-
-//public: static void * hkpIterativeLinearCastAgent::operator new(unsigned int)
-//{
-//    mangled_ppc("??2hkpIterativeLinearCastAgent@@SAPAXI@Z");
-//};
-
-//protected: struct hkpConvexListAgent::StreamData & hkpConvexListAgent::getStream(void)
-//{
-//    mangled_ppc("?getStream@hkpConvexListAgent@@IAAAAUStreamData@1@XZ");
-//};
-
-//protected: struct hkpConvexListAgent::StreamData const & hkpConvexListAgent::getStreamConst(void) const
-//{
-//    mangled_ppc("?getStreamConst@hkpConvexListAgent@@IBAABUStreamData@1@XZ");
-//};
-
-//public: hkpFlagCdBodyPairCollector::hkpFlagCdBodyPairCollector(void)
-//{
-//    mangled_ppc("??0hkpFlagCdBodyPairCollector@@QAA@XZ");
-//};
-
-//merged_83FE1420
-//{
-//    mangled_ppc("merged_83FE1420");
-//};
-
-//public: static void hkpFlagCdBodyPairCollector::operator delete(void *)
-//{
-//    mangled_ppc("??3hkpFlagCdBodyPairCollector@@SAXPAX@Z");
-//};
-
-//public: virtual hkpFlagCdBodyPairCollector::~hkpFlagCdBodyPairCollector(void)
-//{
-//    mangled_ppc("??1hkpFlagCdBodyPairCollector@@UAA@XZ");
-//};
-
-//public: class hkBool hkpFlagCdBodyPairCollector::hasHit(void) const
-//{
-//    mangled_ppc("?hasHit@hkpFlagCdBodyPairCollector@@QBA?AVhkBool@@XZ");
-//};
-
-//public: hkpSimpleClosestContactCollector::hkpSimpleClosestContactCollector(void)
-//{
-//    mangled_ppc("??0hkpSimpleClosestContactCollector@@QAA@XZ");
-//};
-
-//public: virtual void hkpSimpleClosestContactCollector::reset(void)
-//{
-//    mangled_ppc("?reset@hkpSimpleClosestContactCollector@@UAAXXZ");
-//};
-
-//merged_83FE15D0
-//{
-//    mangled_ppc("merged_83FE15D0");
-//};
-
-//public: static void hkpSimpleClosestContactCollector::operator delete(void *)
-//{
-//    mangled_ppc("??3hkpSimpleClosestContactCollector@@SAXPAX@Z");
-//};
-
-//public: virtual hkpSimpleClosestContactCollector::~hkpSimpleClosestContactCollector(void)
-//{
-//    mangled_ppc("??1hkpSimpleClosestContactCollector@@UAA@XZ");
-//};
-
-//public: class hkBool hkpSimpleClosestContactCollector::hasHit(void) const
-//{
-//    mangled_ppc("?hasHit@hkpSimpleClosestContactCollector@@QBA?AVhkBool@@XZ");
-//};
-
-//public: static void hkpSymmetricAgentLinearCast<class hkpShapeCollectionAgent>::staticGetPenetrations(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpCdBodyPairCollector &)
-//{
-//    mangled_ppc("?staticGetPenetrations@?$hkpSymmetricAgentLinearCast@VhkpShapeCollectionAgent@@@@SAXABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkpCdBodyPairCollector@@@Z");
-//};
-
-//public: static void hkpSymmetricAgentLinearCast<class hkpShapeCollectionAgent>::staticGetClosestPoints(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpCdPointCollector &)
-//{
-//    mangled_ppc("?staticGetClosestPoints@?$hkpSymmetricAgentLinearCast@VhkpShapeCollectionAgent@@@@SAXABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkpCdPointCollector@@@Z");
-//};
-
-//public: static void hkpSymmetricAgentLinearCast<class hkpShapeCollectionAgent>::staticLinearCast(class hkpCdBody const &, class hkpCdBody const &, struct hkpLinearCastCollisionInput const &, class hkpCdPointCollector &, class hkpCdPointCollector *)
-//{
-//    mangled_ppc("?staticLinearCast@?$hkpSymmetricAgentLinearCast@VhkpShapeCollectionAgent@@@@SAXABVhkpCdBody@@0ABUhkpLinearCastCollisionInput@@AAVhkpCdPointCollector@@PAV4@@Z");
-//};
-
-//public: static void hkpSymmetricAgentLinearCast<class hkpConvexListAgent>::staticGetPenetrations(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpCdBodyPairCollector &)
-//{
-//    mangled_ppc("?staticGetPenetrations@?$hkpSymmetricAgentLinearCast@VhkpConvexListAgent@@@@SAXABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkpCdBodyPairCollector@@@Z");
-//};
-
-//public: static void hkpSymmetricAgentLinearCast<class hkpConvexListAgent>::staticGetClosestPoints(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpCdPointCollector &)
-//{
-//    mangled_ppc("?staticGetClosestPoints@?$hkpSymmetricAgentLinearCast@VhkpConvexListAgent@@@@SAXABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkpCdPointCollector@@@Z");
-//};
-
-//public: static void hkpSymmetricAgentLinearCast<class hkpConvexListAgent>::staticLinearCast(class hkpCdBody const &, class hkpCdBody const &, struct hkpLinearCastCollisionInput const &, class hkpCdPointCollector &, class hkpCdPointCollector *)
-//{
-//    mangled_ppc("?staticLinearCast@?$hkpSymmetricAgentLinearCast@VhkpConvexListAgent@@@@SAXABVhkpCdBody@@0ABUhkpLinearCastCollisionInput@@AAVhkpCdPointCollector@@PAV4@@Z");
-//};
-
-//public: hkpSymmetricAgent<class hkpConvexListAgent>::hkpSymmetricAgent<class hkpConvexListAgent>(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpContactMgr *)
-//{
-//    mangled_ppc("??0?$hkpSymmetricAgent@VhkpConvexListAgent@@@@QAA@ABVhkpCdBody@@0ABUhkpCollisionInput@@PAVhkpContactMgr@@@Z");
-//};
-
-//public: virtual void hkpSymmetricAgentLinearCast<class hkpConvexListAgent>::getPenetrations(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpCdBodyPairCollector &)
-//{
-//    mangled_ppc("?getPenetrations@?$hkpSymmetricAgentLinearCast@VhkpConvexListAgent@@@@UAAXABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkpCdBodyPairCollector@@@Z");
-//};
-
-//public: virtual void hkpSymmetricAgentLinearCast<class hkpConvexListAgent>::getClosestPoints(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpCdPointCollector &)
-//{
-//    mangled_ppc("?getClosestPoints@?$hkpSymmetricAgentLinearCast@VhkpConvexListAgent@@@@UAAXABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkpCdPointCollector@@@Z");
-//};
-
-//public: virtual void hkpSymmetricAgentLinearCast<class hkpConvexListAgent>::processCollision(class hkpCdBody const &, class hkpCdBody const &, struct hkpProcessCollisionInput const &, struct hkpProcessCollisionOutput &)
-//{
-//    mangled_ppc("?processCollision@?$hkpSymmetricAgentLinearCast@VhkpConvexListAgent@@@@UAAXABVhkpCdBody@@0ABUhkpProcessCollisionInput@@AAUhkpProcessCollisionOutput@@@Z");
-//};
-
-//public: virtual void hkpSymmetricAgentLinearCast<class hkpConvexListAgent>::updateShapeCollectionFilter(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpConstraintOwner &)
-//{
-//    mangled_ppc("?updateShapeCollectionFilter@?$hkpSymmetricAgentLinearCast@VhkpConvexListAgent@@@@UAAXABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkpConstraintOwner@@@Z");
-//};
-
-//public: virtual void hkpSymmetricAgent<class hkpConvexListAgent>::linearCast(class hkpCdBody const &, class hkpCdBody const &, struct hkpLinearCastCollisionInput const &, class hkpCdPointCollector &, class hkpCdPointCollector *)
-//{
-//    mangled_ppc("?linearCast@?$hkpSymmetricAgent@VhkpConvexListAgent@@@@UAAXABVhkpCdBody@@0ABUhkpLinearCastCollisionInput@@AAVhkpCdPointCollector@@PAV4@@Z");
-//};
-
-//merged_83FE1D88
-//{
-//    mangled_ppc("merged_83FE1D88");
-//};
-
-//public: virtual hkpSymmetricAgent<class hkpConvexListAgent>::~hkpSymmetricAgent<class hkpConvexListAgent>(void)
-//{
-//    mangled_ppc("??1?$hkpSymmetricAgent@VhkpConvexListAgent@@@@UAA@XZ");
-//};
-
-//public: virtual hkpSymmetricAgentLinearCast<class hkpConvexListAgent>::~hkpSymmetricAgentLinearCast<class hkpConvexListAgent>(void)
-//{
-//    mangled_ppc("??1?$hkpSymmetricAgentLinearCast@VhkpConvexListAgent@@@@UAA@XZ");
-//};
-
-//public: hkpSymmetricAgentLinearCast<class hkpConvexListAgent>::hkpSymmetricAgentLinearCast<class hkpConvexListAgent>(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpContactMgr *)
-//{
-//    mangled_ppc("??0?$hkpSymmetricAgentLinearCast@VhkpConvexListAgent@@@@QAA@ABVhkpCdBody@@0ABUhkpCollisionInput@@PAVhkpContactMgr@@@Z");
-//};
-
-//merged_83FE1E80
-//{
-//    mangled_ppc("merged_83FE1E80");
-//};
-
+#define HK_LIBRARY_BUILD
+#define HK_DISABLE_MATH_CONSTRUCTORS
+#include "havok/hkbase/hkMonitorStream.h"
+#include "havok/hkbase/hkStatisticsCollector.h"
+#include "havok/hkpcollide/hkpConvexListAgent.h"
+#include "havok/hkpcollide/hkpConvexListShapeClass.h"
+#include "havok/hkpcollide/hkpShapeCollectionAgent.h"
+#include "havok/hkpcollide/hkpAgentMachineUtil.h"
+#include "havok/hkpcollide/hkpSymmetricAgentLinearCast.h"
+#include "havok/hkpcollide/hkpClosestCdPointCollector.h"
+#include "havok/hkpcollide/hkpFlagCdBodyPairCollector.h"
+#include "havok/hkpcollide/hkpSimpleClosestContactCollector.h"
+
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/Collide/Agent/Deprecated/ConvexList/hkpConvexListAgent.h"
+
+hkpConvexListAgent::StreamData & hkpConvexListAgent::getStream()
+{
+#line 112
+    HK_ASSERT(0xf0457534, m_inGskMode == false);
+    return *reinterpret_cast<StreamData *>(&m_manifold);
+}
+
+hkpConvexListAgent::StreamData const & hkpConvexListAgent::getStreamConst() const
+{
+#line 118
+    HK_ASSERT(0xf0457534, m_inGskMode == false);
+    return *reinterpret_cast<StreamData const *>(&m_manifold);
+}
+
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ ".\\Agent\\Deprecated\\ConvexList\\hkpConvexListAgent.cpp"
+
+void HK_ASSERT_OBJECT_SIZE_OK_FUNC(unsigned int size);
+
+void * hkpIterativeLinearCastAgent::operator new(unsigned int size)
+{
+    HK_ASSERT_OBJECT_SIZE_OK_FUNC(size);
+    hkReferencedObject * object = static_cast<hkReferencedObject *>(hkMemoryRouter::getInstance().heap().blockAlloc(size));
+    object->m_memSizeAndFlags = static_cast<unsigned short>(size);
+    return object;
+}
+
+void hkpIterativeLinearCastAgent::operator delete(void * ptr)
+{
+    hkReferencedObject * object = static_cast<hkReferencedObject *>(ptr);
+    hkMemoryRouter::getInstance().heap().blockFree(ptr, object->m_memSizeAndFlags);
+}
+
+hkpPredGskfAgent::hkpPredGskfAgent(hkpCdBody const & a, hkpCdBody const & b, hkpCollisionInput const &, hkpContactMgr * mgr)
+    : hkpGskfAgent(a, b, mgr)
+{
+}
+
+hkpConvexListAgent::hkpConvexListAgent(hkpCdBody const & a, hkpCdBody const & b, hkpCollisionInput const & input, hkpContactMgr * mgr)
+    : hkpPredGskfAgent(a, b, input, mgr)
+{
+    m_dispatcher = input.m_dispatcher;
+    m_inGskMode = true;
+    m_processCalled = false;
+    hkpConvexShape const * shapeA = static_cast<hkpConvexShape const *>(a.getShape());
+    hkpConvexShape const * shapeB = static_cast<hkpConvexShape const *>(b.getShape());
+    hkTransform aTb;
+    aTb.setMulInverseMul(a.getTransform(), b.getTransform());
+    m_cache.init(shapeA, shapeB, aTb);
+    m_separatingNormal(3) = -1.0f;
+    m_timeOfSeparatingNormal = -1.0f;
+}
+
+typedef hkpSymmetricAgentLinearCast<hkpShapeCollectionAgent> FlippedCollection;
+typedef hkpSymmetricAgentLinearCast<hkpConvexListAgent> FlippedConvexList;
+
+void hkpConvexListAgent::registerAgent(hkpCollisionDispatcher * dispatcher)
+{
+    {
+        hkpCollisionDispatcher::AgentFuncs funcs;
+        funcs.m_createFunc = createConvexListConvexAgent;
+        funcs.m_getPenetrationsFunc = FlippedConvexList::staticGetPenetrations;
+        funcs.m_getClosestPointFunc = FlippedConvexList::staticGetClosestPoints;
+        funcs.m_linearCastFunc = FlippedConvexList::staticLinearCast;
+        funcs.m_isFlipped = true;
+        funcs.m_isPredictive = true;
+        dispatcher->registerCollisionAgent(funcs, HK_SHAPE_CONVEX_LIST, HK_SHAPE_CONVEX);
+    }
+    {
+        hkpCollisionDispatcher::AgentFuncs funcs;
+        funcs.m_createFunc = createConvexConvexListAgent;
+        funcs.m_getPenetrationsFunc = staticGetPenetrations;
+        funcs.m_getClosestPointFunc = staticGetClosestPoints;
+        funcs.m_linearCastFunc = staticLinearCast;
+        funcs.m_isFlipped = false;
+        funcs.m_isPredictive = true;
+        dispatcher->registerCollisionAgent(funcs, HK_SHAPE_CONVEX, HK_SHAPE_CONVEX_LIST);
+    }
+    {
+        hkpCollisionDispatcher::AgentFuncs funcs;
+        funcs.m_createFunc = createConvexListConvexListAgent;
+        funcs.m_getPenetrationsFunc = staticGetPenetrations;
+        funcs.m_getClosestPointFunc = staticGetClosestPoints;
+        funcs.m_linearCastFunc = staticLinearCast;
+        funcs.m_isFlipped = false;
+        funcs.m_isPredictive = true;
+        dispatcher->registerCollisionAgent(funcs, HK_SHAPE_CONVEX_LIST, HK_SHAPE_CONVEX_LIST);
+    }
+}
+
+void hkpConvexListAgent::updateShapeCollectionFilter(hkpCdBody const & a, hkpCdBody const & b, hkpCollisionInput const & input, hkpConstraintOwner & owner)
+{
+    if (m_inGskMode)
+    {
+        return;
+    }
+    hkpAgent1nMachine_VisitorInput filter;
+    filter.m_bodyA = &a;
+    filter.m_bodyB = &b;
+    filter.m_input = &input;
+    filter.m_contactMgr = m_contactMgr;
+    filter.m_constraintOwner = &owner;
+    filter.m_containerB = b.getShape()->getContainer();
+    hkAgent1nMachine_UpdateShapeCollectionFilter(&getStream().m_track, filter);
+}
+
+void hkpConvexListAgent::calcContentStatistics(hkStatisticsCollector * collector, hkClass const *) const
+{
+    if (!m_inGskMode)
+    {
+        hkpCollisionInput const * input = static_cast<hkpCollisionInput const *>(collector->m_currentObject);
+        hkpAgentMachineUtil::calc1nStatistics(getStreamConst().m_track, *input, collector);
+    }
+}
+
+void hkpConvexListAgent::invalidateTim(hkpCollisionInput const & input)
+{
+    if (m_inGskMode)
+    {
+        hkpGskBaseAgent::invalidateTim(input);
+    }
+    else
+    {
+        hkAgent1nMachine_InvalidateTim(&getStream().m_track, input);
+    }
+}
+
+void hkpConvexListAgent::warpTime(float oldTime, float newTime, hkpCollisionInput const & input)
+{
+    if (m_inGskMode)
+    {
+        hkpGskBaseAgent::warpTime(oldTime, newTime, input);
+    }
+    else
+    {
+        hkAgent1nMachine_WarpTime(&getStream().m_track, oldTime, newTime, input);
+    }
+}
+
+void hkpConvexListAgent::removePoint(unsigned short id)
+{
+    if (m_inGskMode)
+    {
+        hkpGskfAgent::removePoint(id);
+    }
+}
+
+void hkpConvexListAgent::commitPotential(unsigned short id)
+{
+    if (m_inGskMode)
+    {
+        hkpGskfAgent::commitPotential(id);
+    }
+}
+
+void hkpConvexListAgent::createZombie(unsigned short id)
+{
+    if (m_inGskMode)
+    {
+        hkpGskfAgent::createZombie(id);
+    }
+}
+
+void hkpConvexListAgent::switchToStreamMode(hkpConstraintOwner & owner)
+{
+    hkGskManifold_cleanup(m_manifold, m_contactMgr, owner);
+    m_inGskMode = false;
+    new (&getStream().m_track) hkpAgent1nTrack();
+    hkAgent1nMachine_Create(&getStream().m_track);
+    m_streamCounter = 25;
+    getStream().m_distance = 0.0f;
+}
+
+void hkpConvexListAgent::switchToGskMode(hkpConstraintOwner & owner)
+{
+    hkAgent1nMachine_Destroy(&getStream().m_track, m_dispatcher, m_contactMgr, owner);
+    m_manifold.init();
+    m_inGskMode = true;
+}
+
+void hkpConvexListAgent::cleanup(hkpConstraintOwner & owner)
+{
+    if (m_inGskMode)
+    {
+        hkGskManifold_cleanup(m_manifold, m_contactMgr, owner);
+    }
+    else
+    {
+        hkAgent1nMachine_Destroy(&getStream().m_track, m_dispatcher, m_contactMgr, owner);
+    }
+    delete this;
+}
+
+hkpFlagCdBodyPairCollector::hkpFlagCdBodyPairCollector()
+{
+    reset();
+}
+
+hkBool hkpFlagCdBodyPairCollector::hasHit() const
+{
+    return getEarlyOut();
+}
+
+hkpSimpleClosestContactCollector::hkpSimpleClosestContactCollector()
+{
+    reset();
+}
+
+void hkpSimpleClosestContactCollector::reset()
+{
+    m_hasHit = false;
+    m_hitContact.setDistance(3.40282e38f);
+    hkpCdPointCollector::reset();
+}
+
+hkBool hkpSimpleClosestContactCollector::hasHit() const
+{
+    return m_hasHit;
+}
+
+void hkpFlagCdBodyPairCollector::operator delete(void * p)
+{
+    if (p)
+    {
+        hkMemoryRouter::getInstance().heap().blockFree(p, sizeof(hkpFlagCdBodyPairCollector));
+    }
+}
+
+void hkpSimpleClosestContactCollector::operator delete(void * p)
+{
+    if (p)
+    {
+        hkMemoryRouter::getInstance().heap().blockFree(p, sizeof(hkpSimpleClosestContactCollector));
+    }
+}
+
+void hkpConvexListAgent::staticGetPenetrations(hkpCdBody const & a, hkpCdBody const & b, hkpCollisionInput const & input, hkpCdBodyPairCollector & collector)
+{
+    HK_MONITOR_TIMER_LIST("LtCvxList", "StcheckHull");
+    {
+        hkpFlagCdBodyPairCollector test;
+        hkpGskBaseAgent::staticGetPenetrations(a, b, input, test);
+        if (test.hasHit())
+        {
+            HK_MONITOR_TIMER("Stchildren");
+            FlippedCollection::staticGetPenetrations(a, b, input, collector);
+        }
+    }
+    HK_MONITOR_TIMER("lt");
+}
+
+void hkpConvexListAgent::staticLinearCast(hkpCdBody const & a, hkpCdBody const & b, hkpLinearCastCollisionInput const & input, hkpCdPointCollector & collector, hkpCdPointCollector * start)
+{
+    HK_MONITOR_TIMER_LIST("LtCvsListAgent", "StcheckHull");
+    {
+        hkpSimpleClosestContactCollector test;
+        hkpIterativeLinearCastAgent::staticLinearCast(a, b, input, test, &test);
+        if (test.hasHit())
+        {
+            HK_MONITOR_TIMER("Stchild");
+            FlippedCollection::staticLinearCast(a, b, input, collector, start);
+        }
+    }
+    HK_MONITOR_TIMER("lt");
+}
+
+void hkpConvexListAgent::staticGetClosestPoints(hkpCdBody const & a, hkpCdBody const & b, hkpCollisionInput const & input, hkpCdPointCollector & collector)
+{
+    HK_MONITOR_TIMER_LIST("LtCvxList", "StcheckHull");
+    {
+        hkpFlagCdBodyPairCollector test;
+        hkpGskBaseAgent::staticGetPenetrations(a, b, input, test);
+        if (test.hasHit())
+        {
+            HK_MONITOR_TIMER("Stchildren");
+            FlippedCollection::staticGetClosestPoints(a, b, input, collector);
+        }
+        else
+        {
+            hkpClosestCdPointCollector closest;
+            hkpGskBaseAgent::staticGetClosestPoints(a, b, input, closest);
+            if (closest.hasHit())
+            {
+                hkpConvexListShape const * list = static_cast<hkpConvexListShape const *>(b.getShape());
+                if (closest.getHitContact().getDistance() > list->m_minDistanceToUseConvexHullForGetClosestPoints)
+                {
+                    hkpCdPoint point(a, b);
+                    point.m_contact = closest.getHitContact();
+                    collector.addCdPoint(point);
+                }
+                else
+                {
+                    HK_MONITOR_TIMER("Stchildren");
+                    FlippedCollection::staticGetClosestPoints(a, b, input, collector);
+                }
+            }
+        }
+    }
+    HK_MONITOR_TIMER("lt");
+}
+
+void hkpConvexListAgent::getPenetrations(hkpCdBody const & a, hkpCdBody const & b, hkpCollisionInput const & input, hkpCdBodyPairCollector & collector)
+{
+    staticGetPenetrations(a, b, input, collector);
+}
+
+void hkpConvexListAgent::getClosestPoints(hkpCdBody const & a, hkpCdBody const & b, hkpCollisionInput const & input, hkpCdPointCollector & collector)
+{
+    staticGetClosestPoints(a, b, input, collector);
+}
+
+void hkpConvexListAgent::linearCast(hkpCdBody const & a, hkpCdBody const & b, hkpLinearCastCollisionInput const & input, hkpCdPointCollector & collector, hkpCdPointCollector * start)
+{
+    staticLinearCast(a, b, input, collector, start);
+}
+
+template<class Agent>
+void hkpSymmetricAgentLinearCast<Agent>::staticGetPenetrations(
+    const hkpCdBody & bodyA, const hkpCdBody & bodyB, const hkpCollisionInput & input,
+    hkpCdBodyPairCollector & collector)
+{
+    hkpSymmetricAgentFlipBodyCollector flipped(collector);
+    Agent::staticGetPenetrations(bodyB, bodyA, input, flipped);
+}
+template<class Agent>
+void hkpSymmetricAgentLinearCast<Agent>::staticGetClosestPoints(
+    const hkpCdBody & bodyA, const hkpCdBody & bodyB, const hkpCollisionInput & input,
+    hkpCdPointCollector & collector)
+{
+    hkpSymmetricAgentFlipCollector flipped(collector);
+    Agent::staticGetClosestPoints(bodyB, bodyA, input, flipped);
+}
+
+template<class Agent>
+void hkpSymmetricAgentLinearCast<Agent>::staticLinearCast(
+    const hkpCdBody & bodyA, const hkpCdBody & bodyB, const hkpLinearCastCollisionInput & input,
+    hkpCdPointCollector & collector, hkpCdPointCollector * startCollector)
+{
+    hkpLinearCastCollisionInput flippedInput = input;
+    flippedInput.m_path.setNeg4(input.m_path);
+    hkpSymmetricAgentFlipCastCollector flipped(input.m_path, collector);
+    if (startCollector)
+    {
+        hkpSymmetricAgentFlipCastCollector flippedStart(input.m_path, *startCollector);
+        Agent::staticLinearCast(bodyB, bodyA, flippedInput, flipped, &flippedStart);
+    }
+    else
+    {
+        Agent::staticLinearCast(bodyB, bodyA, flippedInput, flipped, HK_NULL);
+    }
+}
+
+hkpCollisionAgent * hkpConvexListAgent::createConvexConvexListAgent(hkpCdBody const & a, hkpCdBody const & b, hkpCollisionInput const & input, hkpContactMgr * mgr)
+{
+    hkpCollisionAgent * agent;
+    if (mgr)
+    {
+        hkpConvexListFilter::ConvexListCollisionType type = input.m_convexListFilter->getConvexListCollisionType(b, a, input);
+        switch (type)
+        {
+        case hkpConvexListFilter::TREAT_CONVEX_LIST_AS_NORMAL:
+            agent = new hkpConvexListAgent(a, b, input, mgr);
+            break;
+        case hkpConvexListFilter::TREAT_CONVEX_LIST_AS_CONVEX:
+            agent = new hkpPredGskfAgent(a, b, input, mgr);
+            break;
+        case hkpConvexListFilter::TREAT_CONVEX_LIST_AS_LIST:
+            agent = new hkpSymmetricAgent<hkpShapeCollectionAgent>(a, b, input, mgr);
+            break;
+        default:
+            agent = HK_NULL;
+#line 97
+            HK_ASSERT2(0xeaf09646, 0, "Unknown ConvexListCollisionType returned");
+        }
+    }
+    else
+    {
+        agent = new hkpSymmetricAgent<hkpShapeCollectionAgent>(a, b, input, mgr);
+    }
+    return agent;
+}
+
+hkpCollisionAgent * hkpConvexListAgent::createConvexListConvexAgent(hkpCdBody const & a, hkpCdBody const & b, hkpCollisionInput const & input, hkpContactMgr * mgr)
+{
+    hkpCollisionAgent * agent;
+    if (mgr)
+    {
+        hkpConvexListFilter::ConvexListCollisionType type = input.m_convexListFilter->getConvexListCollisionType(a, b, input);
+        switch (type)
+        {
+        case hkpConvexListFilter::TREAT_CONVEX_LIST_AS_NORMAL:
+            agent = new hkpSymmetricAgent<hkpConvexListAgent>(a, b, input, mgr);
+            break;
+        case hkpConvexListFilter::TREAT_CONVEX_LIST_AS_CONVEX:
+            agent = new hkpPredGskfAgent(a, b, input, mgr);
+            break;
+        case hkpConvexListFilter::TREAT_CONVEX_LIST_AS_LIST:
+            agent = new hkpShapeCollectionAgent(a, b, input, mgr);
+            break;
+        default:
+            agent = HK_NULL;
+#line 135
+            HK_ASSERT2(0xeaf09646, 0, "Unknown ConvexListCollisionType returned");
+        }
+    }
+    else
+    {
+        agent = new hkpShapeCollectionAgent(a, b, input, mgr);
+    }
+    return agent;
+}
+
+hkpCollisionAgent * hkpConvexListAgent::createConvexListConvexListAgent(hkpCdBody const & a, hkpCdBody const & b, hkpCollisionInput const & input, hkpContactMgr * mgr)
+{
+    if (mgr)
+    {
+        hkpConvexListFilter::ConvexListCollisionType typeA = input.m_convexListFilter->getConvexListCollisionType(a, b, input);
+        switch (typeA)
+        {
+        case hkpConvexListFilter::TREAT_CONVEX_LIST_AS_NORMAL:
+            return new hkpSymmetricAgent<hkpConvexListAgent>(a, b, input, mgr);
+        case hkpConvexListFilter::TREAT_CONVEX_LIST_AS_LIST:
+            return new hkpShapeCollectionAgent(a, b, input, mgr);
+        case hkpConvexListFilter::TREAT_CONVEX_LIST_AS_CONVEX:
+        {
+            hkpConvexListFilter::ConvexListCollisionType typeB = input.m_convexListFilter->getConvexListCollisionType(b, a, input);
+            switch (typeB)
+            {
+            case hkpConvexListFilter::TREAT_CONVEX_LIST_AS_NORMAL:
+                return new hkpConvexListAgent(a, b, input, mgr);
+            case hkpConvexListFilter::TREAT_CONVEX_LIST_AS_CONVEX:
+                return new hkpPredGskfAgent(a, b, input, mgr);
+            case hkpConvexListFilter::TREAT_CONVEX_LIST_AS_LIST:
+                return new hkpSymmetricAgent<hkpShapeCollectionAgent>(a, b, input, mgr);
+            default:
+#line 185
+                HK_ASSERT2(0xeaf09646, 0, "Unknown ConvexListCollisionType returned");
+            }
+        }
+        default:
+#line 191
+            HK_ASSERT2(0xeaf09646, 0, "Unknown ConvexListCollisionType returned");
+        }
+    }
+    else
+    {
+        return new hkpShapeCollectionAgent(a, b, input, mgr);
+    }
+    return HK_NULL;
+}
+
+#include "havok/hkbase/hkMotionState.h"
+#include "havok/hkbase/hkMath.h"
+#include "havok/hkbase/hkUnionFind.h"
+#include "havok/hkbase/hkSweptTransformUtil.h"
+#include "havok/hkpcollide/hkpCollidable.h"
+#include "havok/hkpinternal/hkpGsk.h"
+#include "havok/hkpcollide/hkpConvexListAgent3.h"
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ ".\\Agent\\Deprecated\\ConvexList\\hkpConvexListAgent.cpp"
+
+void hkpConvexListAgent::processCollision(hkpCdBody const & a, hkpCdBody const & b, hkpProcessCollisionInput const & input, hkpProcessCollisionOutput & output)
+{
+#line 442
+    HK_ASSERT2(0x57213df1, m_contactMgr, "No contact manager defined: You probably called processCollision on an Agent which is created without a valid hkpContactMgr (e.g. like hkpShapePhantom)");
+    HK_MONITOR_TIMER_LIST("LtCvxLst", "StTim");
+    hkpConvexListShape const * list = static_cast<hkpConvexListShape const *>(b.getShape());
+    hkVector4 timInfo;
+    hkSweptTransformUtil::calcTimInfo(*a.getMotionState(), *b.getMotionState(), input.m_stepInfo.m_deltaTime, timInfo);
+    hkpProcessCollisionOutputBackup backupOutput(output);
+
+    if (m_inGskMode)
+    {
+checkHull:
+        if (m_separatingNormal(3) > input.getTolerance())
+        {
+            m_separatingNormal(3) -= timInfo.dot4xyz1(m_separatingNormal);
+            if (m_separatingNormal(3) > input.getTolerance())
+            {
+                if (m_manifold.m_numContactPoints)
+                {
+                    hkGskManifold_cleanup(m_manifold, m_contactMgr, *output.m_constraintOwner.val());
+                }
+                goto done;
+            }
+        }
+
+        HK_MONITOR_TIMER("StGsk");
+        hkpMapPointsToSubShapeContactMgr mapper(m_contactMgr);
+        m_contactMgr = &mapper;
+        hkpPredGskfAgent::processCollision(a, b, input, output);
+        m_contactMgr = mapper.m_contactMgr;
+        if (mapper.m_invalidPoint)
+        {
+useChildren:
+            backupOutput.rollbackOutput(a, b, output, m_contactMgr);
+            switchToStreamMode(*output.m_constraintOwner.val());
+            goto processChildren;
+        }
+        if (m_manifold.m_numContactPoints && !m_processCalled)
+        {
+            float maxDepth = 2.0f * hkMath::min2(a.getRootCollidable()->getAllowedPenetrationDepth(), b.getRootCollidable()->getAllowedPenetrationDepth());
+            if (m_separatingNormal(3) < -maxDepth)
+            {
+                goto useChildren;
+            }
+        }
+    }
+    else
+    {
+processChildren:
+        HK_MONITOR_TIMER("StStream");
+        if (m_streamCounter-- < 0)
+        {
+            m_streamCounter = 25;
+            hkpGsk::GetClosesetPointInput query;
+            hkTransform aTb;
+            aTb.setMulInverseMul(a.getTransform(), b.getTransform());
+            query.m_shapeA = static_cast<hkpConvexShape const *>(a.getShape());
+            query.m_shapeB = static_cast<hkpConvexShape const *>(b.getShape());
+            query.m_aTb = &aTb;
+            query.m_transformA = &a.getTransform();
+            query.m_tolerance = input.getTolerance();
+            hkVector4 point;
+            if (hkpGsk::getClosestPoint(query, m_cache, m_separatingNormal, point))
+            {
+                switchToGskMode(*output.m_constraintOwner.val());
+                backupOutput.rollbackOutput(a, b, output, m_contactMgr);
+                goto checkHull;
+            }
+            getStream().m_distance = -m_separatingNormal(3);
+        }
+
+        getStream().m_distance -= timInfo.length3();
+        hkpAgent3ProcessInput agentInput;
+        agentInput.m_bodyA = &a;
+        agentInput.m_bodyB = &b;
+        agentInput.m_contactMgr = m_contactMgr;
+        agentInput.m_input = &input;
+        agentInput.m_linearTimInfo = timInfo;
+        {
+            hkMotionState const * motionA = a.getMotionState();
+            hkMotionState const * motionB = b.getMotionState();
+            agentInput.m_aTb.setMulInverseMul(motionA->getTransform(), motionB->getTransform());
+        }
+        {
+            int numChildren = list->m_childShapes.getSize();
+            hkLocalBuffer<hkpShapeKey> hits(numChildren + 1, HK_NULL);
+            for (int i = 0; i < numChildren; ++i)
+            {
+                hits[i] = i;
+            }
+            hits[numChildren] = HK_INVALID_SHAPE_KEY;
+            hkAgent1nMachine_Process(&getStream().m_track, agentInput, list, hits.begin(), output);
+        }
+    }
+
+done:
+    m_processCalled = true;
+    HK_MONITOR_TIMER("lt");
+}

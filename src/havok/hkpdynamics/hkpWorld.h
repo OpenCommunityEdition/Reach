@@ -63,6 +63,8 @@ public:
     hkpBroadPhase * getBroadPhase();
     class hkpAction * addAction(class hkpAction * action);
     void removeAction(class hkpAction * action);
+    void addContactListener(hkpContactListener * listener);
+    void removeContactListener(hkpContactListener * listener);
     void addEntityListener(class hkpEntityListener * listener);
     void removeEntityListener(class hkpEntityListener * listener);
     void addWorldPostSimulationListener(class hkpWorldPostSimulationListener * listener);

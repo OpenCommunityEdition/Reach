@@ -27,6 +27,7 @@ struct hkpShapeRayCastOutput : public hkpShapeRayCastCollectorOutput
     int m_shapeKeyIndex;
 
     void changeLevel(int delta);
+    hkpShapeRayCastOutput();
     void setKey(unsigned int key);
 };
 
@@ -37,9 +38,10 @@ struct hkpWorldRayCastOutput : public hkpShapeRayCastOutput
 
 class hkpRayHitCollector
 {
+    friend class hkpConvexShape;
 public:
-    virtual ~hkpRayHitCollector();
     virtual void addRayHit(hkpCdBody const & cdBody, hkpShapeRayCastCollectorOutput const & hitInfo) = 0;
+    virtual ~hkpRayHitCollector();
 
     static int shapeKeysFromCdBody(unsigned int * keys, int capacity, hkpCdBody const & cdBody);
 

@@ -15,6 +15,7 @@ class hkpClosestCdPointCollector : public hkpCdPointCollector
 public:
     hkpClosestCdPointCollector();
     virtual ~hkpClosestCdPointCollector();
+    hkContactPoint const & getHitContact() const;
     hkBool hasHit() const;
     hkpRootCdPoint const & getHit() const;
 

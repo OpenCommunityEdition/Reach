@@ -28,6 +28,7 @@ struct hkConstraintInternal;
 class hkpEntity : public hkpWorldObject
 {
 public:
+    hkBool isFixedOrKeyframed() const;
     static hkClass const & staticClass();
     static hkInternalClassMember const Members[];
 

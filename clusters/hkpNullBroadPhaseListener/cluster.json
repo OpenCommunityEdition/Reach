@@ -1,0 +1,27 @@
+{
+  "cluster": "hkpNullBroadPhaseListener",
+  "description": "havok/hkpcollide/hkpNullBroadPhaseListener.cpp (2 functions, 376 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpNullBroadPhaseListener.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpcollide/hkpBroadPhaseListener.h",
+    "src/havok/hkpcollide/hkpNullBroadPhaseListener.h"
+  ],
+  "functions": [
+    {
+      "name": "?addCollisionPair@hkpNullBroadPhaseListener@@UAAXAAVhkpTypedBroadPhaseHandlePair@@@Z",
+      "symbol": "?addCollisionPair@hkpNullBroadPhaseListener@@UAAXAAVhkpTypedBroadPhaseHandlePair@@@Z",
+      "rva": "0x84ca1348",
+      "size_bytes": 188,
+      "tu_file": "src/havok/hkpcollide/hkpNullBroadPhaseListener.cpp"
+    },
+    {
+      "name": "?removeCollisionPair@hkpNullBroadPhaseListener@@UAAXAAVhkpTypedBroadPhaseHandlePair@@@Z",
+      "symbol": "?removeCollisionPair@hkpNullBroadPhaseListener@@UAAXAAVhkpTypedBroadPhaseHandlePair@@@Z",
+      "rva": "0x84ca1408",
+      "size_bytes": 188,
+      "tu_file": "src/havok/hkpcollide/hkpNullBroadPhaseListener.cpp"
+    }
+  ]
+}

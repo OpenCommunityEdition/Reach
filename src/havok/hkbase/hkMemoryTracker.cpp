@@ -1,33 +1,16 @@
-/* ---------- headers */
-
 #include "havok\hkbase\hkMemoryTracker.h"
+#include "havok\hkbase\hkString.h"
+#include "havok\hkbase\hkSubString.h"
 
-/* ---------- constants */
+hkMemoryTracker * hkMemoryTracker::s_singleton;
 
-/* ---------- definitions */
+hkMemoryTracker::ClassDefinition const * hkMemoryTracker::findClassDefinition(char const * name)
+{
+    hkSubString substring(name);
+    return findClassDefinition(substring);
+}
 
-/* ---------- prototypes */
-
-/* ---------- globals */
-
-/* ---------- public code */
-
-/* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// protected: static class hkMemoryTracker *hkMemoryTracker::s_singleton; // "?s_singleton@hkMemoryTracker@@1PAV1@A"
-
-// public: struct hkMemoryTracker::ClassDefinition const * hkMemoryTracker::findClassDefinition(char const *);
-// public: hkSubString::hkSubString(char const *);
-
-//public: struct hkMemoryTracker::ClassDefinition const * hkMemoryTracker::findClassDefinition(char const *)
-//{
-//    mangled_ppc("?findClassDefinition@hkMemoryTracker@@QAAPBUClassDefinition@1@PBD@Z");
-//};
-
-//public: hkSubString::hkSubString(char const *)
-//{
-//    mangled_ppc("??0hkSubString@@QAA@PBD@Z");
-//};
-
+hkSubString::hkSubString(char const * str)
+    : m_start(str), m_end(str + hkString::strLen(str))
+{
+}

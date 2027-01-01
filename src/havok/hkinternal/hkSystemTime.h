@@ -8,6 +8,10 @@
 
 /* ---------- definitions */
 
+#include <time.h>
+
+extern "C" time_t hkGetSystemTime();
+
 /* ---------- prototypes */
 
 /* ---------- globals */

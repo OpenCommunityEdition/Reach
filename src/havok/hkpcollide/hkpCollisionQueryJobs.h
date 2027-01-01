@@ -8,6 +8,30 @@
 
 /* ---------- definitions */
 
+class hkpPairLinearCastJob
+{
+public:
+    void setRunsOnSpuOrPpu();
+};
+
+class hkpWorldLinearCastJob
+{
+public:
+    void setRunsOnSpuOrPpu();
+};
+
+class hkpPairGetClosestPointsJob
+{
+public:
+    void setRunsOnSpuOrPpu();
+};
+
+class hkpWorldGetClosestPointsJob
+{
+public:
+    void setRunsOnSpuOrPpu();
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

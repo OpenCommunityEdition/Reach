@@ -1,0 +1,26 @@
+{
+  "cluster": "hkSystemTime",
+  "description": "havok/hkinternal/hkSystemTime.cpp (2 functions, 76 bytes of .text)",
+  "tus": [
+    "src/havok/hkinternal/hkSystemTime.cpp"
+  ],
+  "headers": [
+    "src/havok/hkinternal/hkSystemTime.h"
+  ],
+  "functions": [
+    {
+      "name": "hkGetSystemTime",
+      "symbol": "hkGetSystemTime",
+      "rva": "0x847ae2f8",
+      "size_bytes": 36,
+      "tu_file": "src/havok/hkinternal/hkSystemTime.cpp"
+    },
+    {
+      "name": "time",
+      "symbol": "time",
+      "rva": "0x847ae320",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkinternal/hkSystemTime.cpp"
+    }
+  ]
+}

@@ -1,31 +1,11 @@
-/* ---------- headers */
+#include "havok/hkpcollide/hkpRayCastQueryJobs.h"
 
-#include "havok\hkpcollide\hkpRayCastQueryJobs.h"
+void hkpShapeRayCastJob::setRunsOnSpuOrPpu()
+{
+    // Xenon has no SPU scheduling mode to select.
+}
 
-/* ---------- constants */
-
-/* ---------- definitions */
-
-/* ---------- prototypes */
-
-/* ---------- globals */
-
-/* ---------- public code */
-
-/* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// public: void hkpShapeRayCastJob::setRunsOnSpuOrPpu(void);
-// public: void hkpWorldRayCastJob::setRunsOnSpuOrPpu(void);
-
-//public: void hkpShapeRayCastJob::setRunsOnSpuOrPpu(void)
-//{
-//    mangled_ppc("?setRunsOnSpuOrPpu@hkpShapeRayCastJob@@QAAXXZ");
-//};
-
-//public: void hkpWorldRayCastJob::setRunsOnSpuOrPpu(void)
-//{
-//    mangled_ppc("?setRunsOnSpuOrPpu@hkpWorldRayCastJob@@QAAXXZ");
-//};
-
+void hkpWorldRayCastJob::setRunsOnSpuOrPpu()
+{
+    // Xenon has no SPU scheduling mode to select.
+}

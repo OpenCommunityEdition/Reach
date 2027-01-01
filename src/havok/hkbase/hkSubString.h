@@ -8,6 +8,14 @@
 
 /* ---------- definitions */
 
+struct hkSubString
+{
+    hkSubString(char const * str);
+
+    char const * m_start;
+    char const * m_end;
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

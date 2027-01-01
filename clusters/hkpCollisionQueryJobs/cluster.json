@@ -1,0 +1,40 @@
+{
+  "cluster": "hkpCollisionQueryJobs",
+  "description": "havok/hkpcollide/hkpCollisionQueryJobs.cpp (4 functions, 32 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpCollisionQueryJobs.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpcollide/hkpCollisionQueryJobs.h"
+  ],
+  "functions": [
+    {
+      "name": "?setRunsOnSpuOrPpu@hkpPairLinearCastJob@@QAAXXZ",
+      "symbol": "?setRunsOnSpuOrPpu@hkpPairLinearCastJob@@QAAXXZ",
+      "rva": "0x84ca1328",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkpcollide/hkpCollisionQueryJobs.cpp"
+    },
+    {
+      "name": "?setRunsOnSpuOrPpu@hkpWorldLinearCastJob@@QAAXXZ",
+      "symbol": "?setRunsOnSpuOrPpu@hkpWorldLinearCastJob@@QAAXXZ",
+      "rva": "0x84ca1330",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkpcollide/hkpCollisionQueryJobs.cpp"
+    },
+    {
+      "name": "?setRunsOnSpuOrPpu@hkpPairGetClosestPointsJob@@QAAXXZ",
+      "symbol": "?setRunsOnSpuOrPpu@hkpPairGetClosestPointsJob@@QAAXXZ",
+      "rva": "0x84ca1338",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkpcollide/hkpCollisionQueryJobs.cpp"
+    },
+    {
+      "name": "?setRunsOnSpuOrPpu@hkpWorldGetClosestPointsJob@@QAAXXZ",
+      "symbol": "?setRunsOnSpuOrPpu@hkpWorldGetClosestPointsJob@@QAAXXZ",
+      "rva": "0x84ca1340",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkpcollide/hkpCollisionQueryJobs.cpp"
+    }
+  ]
+}

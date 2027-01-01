@@ -1,0 +1,28 @@
+{
+  "cluster": "hkMemoryTracker",
+  "description": "havok/hkbase/hkMemoryTracker.cpp (2 functions, 152 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkMemoryTracker.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkMemoryTracker.h",
+    "src/havok/hkbase/hkString.h",
+    "src/havok/hkbase/hkSubString.h"
+  ],
+  "functions": [
+    {
+      "name": "?findClassDefinition@hkMemoryTracker@@QAAPBUClassDefinition@1@PBD@Z",
+      "symbol": "?findClassDefinition@hkMemoryTracker@@QAAPBUClassDefinition@1@PBD@Z",
+      "rva": "0x83ef0068",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkbase/hkMemoryTracker.cpp"
+    },
+    {
+      "name": "??0hkSubString@@QAA@PBD@Z",
+      "symbol": "??0hkSubString@@QAA@PBD@Z",
+      "rva": "0x83ef00b8",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkbase/hkMemoryTracker.cpp"
+    }
+  ]
+}

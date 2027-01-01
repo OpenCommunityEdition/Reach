@@ -1,0 +1,26 @@
+{
+  "cluster": "hkpRayCastQueryJobs",
+  "description": "havok/hkpcollide/hkpRayCastQueryJobs.cpp (2 functions, 16 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpRayCastQueryJobs.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpcollide/hkpRayCastQueryJobs.h"
+  ],
+  "functions": [
+    {
+      "name": "?setRunsOnSpuOrPpu@hkpShapeRayCastJob@@QAAXXZ",
+      "symbol": "?setRunsOnSpuOrPpu@hkpShapeRayCastJob@@QAAXXZ",
+      "rva": "0x84ca1318",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkpcollide/hkpRayCastQueryJobs.cpp"
+    },
+    {
+      "name": "?setRunsOnSpuOrPpu@hkpWorldRayCastJob@@QAAXXZ",
+      "symbol": "?setRunsOnSpuOrPpu@hkpWorldRayCastJob@@QAAXXZ",
+      "rva": "0x84ca1320",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkpcollide/hkpRayCastQueryJobs.cpp"
+    }
+  ]
+}

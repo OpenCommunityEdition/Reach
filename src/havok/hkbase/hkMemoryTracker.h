@@ -8,6 +8,29 @@
 
 /* ---------- definitions */
 
+class type_info;
+struct hkSubString;
+
+class hkMemoryTracker
+{
+public:
+    struct ClassDefinition;
+
+    virtual void onNewReferencedObject(unsigned int size, void * object) = 0;
+    virtual void onDeleteReferencedObject(void * object) = 0;
+    virtual void onNewObject(type_info const & type, unsigned int size, void * object) = 0;
+    virtual void onDeleteObject(void * object) = 0;
+    virtual void addClassDefinition(ClassDefinition const & definition) = 0;
+    virtual ClassDefinition const * getClassDefinition(type_info const & type) = 0;
+    virtual ClassDefinition const * findClassDefinition(hkSubString const & name) = 0;
+    virtual ~hkMemoryTracker();
+
+    ClassDefinition const * findClassDefinition(char const * name);
+
+protected:
+    static hkMemoryTracker * s_singleton;
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

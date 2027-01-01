@@ -8,6 +8,18 @@
 
 /* ---------- definitions */
 
+class hkpShapeRayCastJob
+{
+public:
+    void setRunsOnSpuOrPpu();
+};
+
+class hkpWorldRayCastJob
+{
+public:
+    void setRunsOnSpuOrPpu();
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

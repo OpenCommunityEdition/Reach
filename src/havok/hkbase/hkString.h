@@ -8,6 +8,12 @@
 
 /* ---------- definitions */
 
+class hkString
+{
+public:
+    static int strLen(char const * str);
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

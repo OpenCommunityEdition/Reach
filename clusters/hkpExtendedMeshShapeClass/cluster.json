@@ -1,0 +1,251 @@
+{
+  "cluster": "hkpExtendedMeshShapeClass",
+  "description": "havok/hkpcollide/hkpExtendedMeshShapeClass.cpp (34 functions, 4632 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpExtendedMeshShapeClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpcollide/hkpExtendedMeshShape.h",
+    "src/havok/hkpcollide/hkpExtendedMeshShapeClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@Subpart@hkpExtendedMeshShape@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@Subpart@hkpExtendedMeshShape@@SAABVhkClass@@XZ",
+      "rva": "0x83f73d98",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpcollide/hkpExtendedMeshShapeClass.cpp"
+    },
+    {
+      "name": "?staticClass@TrianglesSubpart@hkpExtendedMeshShape@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@TrianglesSubpart@hkpExtendedMeshShape@@SAABVhkClass@@XZ",
+      "rva": "0x83f73da8",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpcollide/hkpExtendedMeshShapeClass.cpp"
+    },
+    {
+      "name": "?staticClass@ShapesSubpart@hkpExtendedMeshShape@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@ShapesSubpart@hkpExtendedMeshShape@@SAABVhkClass@@XZ",
+      "rva": "0x83f73db8",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpcollide/hkpExtendedMeshShapeClass.cpp"
+    },
+    {
+      "name": "?staticClass@hkpExtendedMeshShape@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpExtendedMeshShape@@SAABVhkClass@@XZ",
+      "rva": "0x83f73dc8",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpcollide/hkpExtendedMeshShapeClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpExtendedMeshShapeSubpart@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpExtendedMeshShapeSubpart@@YAXPAXH@Z",
+      "rva": "0x83f73dd8",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpcollide/hkpExtendedMeshShapeClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpExtendedMeshShapeSubpart@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpExtendedMeshShapeSubpart@@YAXPAX@Z",
+      "rva": "0x83f73e48",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkpcollide/hkpExtendedMeshShapeClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpExtendedMeshShapeTrianglesSubpart@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpExtendedMeshShapeTrianglesSubpart@@YAXPAXH@Z",
+      "rva": "0x83f73e50",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpcollide/hkpExtendedMeshShapeClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpExtendedMeshShapeTrianglesSubpart@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpExtendedMeshShapeTrianglesSubpart@@YAXPAX@Z",
+      "rva": "0x83f73ec0",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkpcollide/hkpExtendedMeshShapeClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpExtendedMeshShapeShapesSubpart@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpExtendedMeshShapeShapesSubpart@@YAXPAXH@Z",
+      "rva": "0x83f73ec8",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpcollide/hkpExtendedMeshShapeClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpExtendedMeshShapeShapesSubpart@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpExtendedMeshShapeShapesSubpart@@YAXPAX@Z",
+      "rva": "0x83f73f38",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpcollide/hkpExtendedMeshShapeClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpExtendedMeshShape@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpExtendedMeshShape@@YAXPAXH@Z",
+      "rva": "0x83f73f68",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpcollide/hkpExtendedMeshShapeClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpExtendedMeshShape@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpExtendedMeshShape@@YAXPAX@Z",
+      "rva": "0x83f73fd8",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpcollide/hkpExtendedMeshShapeClass.cpp"
+    },
+    {
+      "name": "?getVtablehkpExtendedMeshShape@@YAPBXXZ",
+      "symbol": "?getVtablehkpExtendedMeshShape@@YAPBXXZ",
+      "rva": "0x83f74018",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpcollide/hkpExtendedMeshShapeClass.cpp"
+    },
+    {
+      "name": "??2Subpart@hkpExtendedMeshShape@@SAPAXIPAX@Z",
+      "symbol": "??2Subpart@hkpExtendedMeshShape@@SAPAXIPAX@Z",
+      "rva": "0x83f74078",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpcollide/hkpExtendedMeshShapeClass.cpp"
+    },
+    {
+      "name": "??0Subpart@hkpExtendedMeshShape@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0Subpart@hkpExtendedMeshShape@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x83f740f8",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpcollide/hkpExtendedMeshShapeClass.cpp"
+    },
+    {
+      "name": "??0?$hkEnum@W4SubpartType@hkpExtendedMeshShape@@C@@QAA@XZ",
+      "symbol": "??0?$hkEnum@W4SubpartType@hkpExtendedMeshShape@@C@@QAA@XZ",
+      "rva": "0x83f74138",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpcollide/hkpExtendedMeshShapeClass.cpp"
+    },
+    {
+      "name": "??0?$hkEnum@W4MaterialIndexStridingType@hkpExtendedMeshShape@@C@@QAA@XZ",
+      "symbol": "??0?$hkEnum@W4MaterialIndexStridingType@hkpExtendedMeshShape@@C@@QAA@XZ",
+      "rva": "0x83f74148",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpcollide/hkpExtendedMeshShapeClass.cpp"
+    },
+    {
+      "name": "??2TrianglesSubpart@hkpExtendedMeshShape@@SAPAXIPAX@Z",
+      "symbol": "??2TrianglesSubpart@hkpExtendedMeshShape@@SAPAXIPAX@Z",
+      "rva": "0x83f74158",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpcollide/hkpExtendedMeshShapeClass.cpp"
+    },
+    {
+      "name": "??0TrianglesSubpart@hkpExtendedMeshShape@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0TrianglesSubpart@hkpExtendedMeshShape@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x83f741d8",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkpcollide/hkpExtendedMeshShapeClass.cpp"
+    },
+    {
+      "name": "??0?$hkEnum@W4IndexStridingType@hkpExtendedMeshShape@@C@@QAA@XZ",
+      "symbol": "??0?$hkEnum@W4IndexStridingType@hkpExtendedMeshShape@@C@@QAA@XZ",
+      "rva": "0x83f74218",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpcollide/hkpExtendedMeshShapeClass.cpp"
+    },
+    {
+      "name": "??2ShapesSubpart@hkpExtendedMeshShape@@SAPAXIPAX@Z",
+      "symbol": "??2ShapesSubpart@hkpExtendedMeshShape@@SAPAXIPAX@Z",
+      "rva": "0x83f74228",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpcollide/hkpExtendedMeshShapeClass.cpp"
+    },
+    {
+      "name": "??_GShapesSubpart@hkpExtendedMeshShape@@QAAPAXI@Z",
+      "symbol": "??_GShapesSubpart@hkpExtendedMeshShape@@QAAPAXI@Z",
+      "rva": "0x83f742a8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpcollide/hkpExtendedMeshShapeClass.cpp"
+    },
+    {
+      "name": "??3ShapesSubpart@hkpExtendedMeshShape@@SAXPAX@Z",
+      "symbol": "??3ShapesSubpart@hkpExtendedMeshShape@@SAXPAX@Z",
+      "rva": "0x83f742f0",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpcollide/hkpExtendedMeshShapeClass.cpp"
+    },
+    {
+      "name": "??__EhkpExtendedMeshShape_SubpartClass_Members@@YAXXZ",
+      "symbol": "??__EhkpExtendedMeshShape_SubpartClass_Members@@YAXXZ",
+      "rva": "0x850193f0",
+      "size_bytes": 1160,
+      "tu_file": "src/havok/hkpcollide/hkpExtendedMeshShapeClass.cpp"
+    },
+    {
+      "name": "??__EhkpExtendedMeshShapeSubpartClass@@YAXXZ",
+      "symbol": "??__EhkpExtendedMeshShapeSubpartClass@@YAXXZ",
+      "rva": "0x85019878",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkpcollide/hkpExtendedMeshShapeClass.cpp"
+    },
+    {
+      "name": "??__EhkpExtendedMeshShapeSubpartTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpExtendedMeshShapeSubpartTypeInfo@@YAXXZ",
+      "rva": "0x850198f8",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpcollide/hkpExtendedMeshShapeClass.cpp"
+    },
+    {
+      "name": "??__EhkpExtendedMeshShape_TrianglesSubpartClass_Members@@YAXXZ",
+      "symbol": "??__EhkpExtendedMeshShape_TrianglesSubpartClass_Members@@YAXXZ",
+      "rva": "0x85019940",
+      "size_bytes": 564,
+      "tu_file": "src/havok/hkpcollide/hkpExtendedMeshShapeClass.cpp"
+    },
+    {
+      "name": "??__EhkpExtendedMeshShapeTrianglesSubpartClass@@YAXXZ",
+      "symbol": "??__EhkpExtendedMeshShapeTrianglesSubpartClass@@YAXXZ",
+      "rva": "0x85019b78",
+      "size_bytes": 132,
+      "tu_file": "src/havok/hkpcollide/hkpExtendedMeshShapeClass.cpp"
+    },
+    {
+      "name": "??__EhkpExtendedMeshShapeTrianglesSubpartTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpExtendedMeshShapeTrianglesSubpartTypeInfo@@YAXXZ",
+      "rva": "0x85019c00",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpcollide/hkpExtendedMeshShapeClass.cpp"
+    },
+    {
+      "name": "??__EhkpExtendedMeshShapeShapesSubpartClass@@YAXXZ",
+      "symbol": "??__EhkpExtendedMeshShapeShapesSubpartClass@@YAXXZ",
+      "rva": "0x85019c48",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpcollide/hkpExtendedMeshShapeClass.cpp"
+    },
+    {
+      "name": "??__EhkpExtendedMeshShapeShapesSubpartTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpExtendedMeshShapeShapesSubpartTypeInfo@@YAXXZ",
+      "rva": "0x85019cc8",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpcollide/hkpExtendedMeshShapeClass.cpp"
+    },
+    {
+      "name": "??__E?Members@hkpExtendedMeshShape@@2QBUhkInternalClassMember@@B@@YAXXZ",
+      "symbol": "??__E?Members@hkpExtendedMeshShape@@2QBUhkInternalClassMember@@B@@YAXXZ",
+      "rva": "0x85019d10",
+      "size_bytes": 712,
+      "tu_file": "src/havok/hkpcollide/hkpExtendedMeshShapeClass.cpp"
+    },
+    {
+      "name": "??__EhkpExtendedMeshShapeClass@@YAXXZ",
+      "symbol": "??__EhkpExtendedMeshShapeClass@@YAXXZ",
+      "rva": "0x85019fd8",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkpcollide/hkpExtendedMeshShapeClass.cpp"
+    },
+    {
+      "name": "??__EhkpExtendedMeshShapeTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpExtendedMeshShapeTypeInfo@@YAXXZ",
+      "rva": "0x8501a060",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpcollide/hkpExtendedMeshShapeClass.cpp"
+    }
+  ]
+}

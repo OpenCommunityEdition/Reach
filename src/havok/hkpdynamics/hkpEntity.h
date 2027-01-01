@@ -28,6 +28,7 @@ struct hkConstraintInternal;
 class hkpEntity : public hkpWorldObject
 {
 public:
+    static void * operator new(unsigned int size);
     hkBool isFixedOrKeyframed() const;
     static hkClass const & staticClass();
     static hkInternalClassMember const Members[];
@@ -135,6 +136,7 @@ public:
     void activate();
     class hkpSimulationIsland * getSimulationIsland() const;
     int getNumConstraints() const;
+    class hkpConstraintInstance const * getConstraint(int index) const;
     int getNumActions() const;
     void sortConstraintsSlavesDeterministically();
     class hkpConstraintInstance * getConstraint(int index);

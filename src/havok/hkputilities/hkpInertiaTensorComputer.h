@@ -42,6 +42,15 @@ public:
     hkMatrix3 m_inertiaTensor;
 };
 
+class hkpShape;
+class hkpRigidBodyCinfo;
+
+class hkpInertiaTensorComputer
+{
+public:
+    static void setShapeVolumeMassProperties(hkpShape const * shape, float mass, hkpRigidBodyCinfo & info);
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

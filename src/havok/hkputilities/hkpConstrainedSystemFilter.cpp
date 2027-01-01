@@ -1,79 +1,90 @@
-/* ---------- headers */
+#include "havok/hkputilities/hkpConstrainedSystemFilter.h"
+#include "havok/hkpdynamics/hkpRigidBody.h"
+#include "havok/hkpdynamics/hkpWorldAgentUtil.h"
+#include "havok/hkbase/hkError.h"
 
-#include "havok\hkputilities\hkpConstrainedSystemFilter.h"
+#define __FILE_HAVOK__ ".\\Collide\\Filter\\ConstrainedSystem\\hkpConstrainedSystemFilter.cpp"
 
-/* ---------- constants */
+hkpConstrainedSystemFilter::hkpConstrainedSystemFilter(hkpCollisionFilter const * otherFilter)
+    : m_otherFilter(const_cast<hkpCollisionFilter *>(otherFilter))
+{
+#line 30
+    HK_WARN_ONCE(0xaf351fe4, "hkpConstrainedSystemFilter is deprecated, please switch to hkutilities/collide/filter/pair/hkpConstraintCollisionFilter instead. hkpConstrainedSystemFilter will be removed for the final 5.0 release.");
+    if (m_otherFilter)
+        m_otherFilter->addReference();
+}
 
-/* ---------- definitions */
+hkpConstrainedSystemFilter::~hkpConstrainedSystemFilter()
+{
+    if (m_otherFilter)
+        m_otherFilter->removeReference();
+}
 
-/* ---------- prototypes */
+hkBool hkpConstrainedSystemFilter::isCollisionEnabled(hkpCollidable const & a, hkpCollidable const & b) const
+{
+    hkpRigidBody const * bodyA = hkGetRigidBody(&a);
+    hkpRigidBody const * rigidBodyB = hkGetRigidBody(&b);
+    if (m_otherFilter && !m_otherFilter->isCollisionEnabled(a, b))
+        return false;
+    if (!bodyA || !rigidBodyB)
+        return true;
 
-/* ---------- globals */
+    hkBool isReversed = bodyA->getNumConstraints() > rigidBodyB->getNumConstraints();
+    hkpRigidBody const * smaller = isReversed ? rigidBodyB : bodyA;
+    hkpRigidBody const * pairedBody = isReversed ? bodyA : rigidBodyB;
+    int constraintCount = smaller->getNumConstraints();
+    for (int i = 0; i < constraintCount; ++i)
+    {
+        hkpConstraintInstance const * constraint = smaller->getConstraint(i);
+        if (constraint && constraint->getData()->getType() != hkpConstraintData::CONSTRAINT_TYPE_CONTACT &&
+            (constraint->getEntityA() == pairedBody || constraint->getEntityB() == pairedBody))
+            return false;
+    }
+    return true;
+}
 
-/* ---------- public code */
+hkBool hkpConstrainedSystemFilter::isCollisionEnabled(hkpCollisionInput const & input, hkpCdBody const & a,
+    hkpCdBody const & b, hkpShapeContainer const & containerB, unsigned int keyB) const
+{
+    return !m_otherFilter || m_otherFilter->isCollisionEnabled(input, a, b, containerB, keyB);
+}
 
-/* ---------- private code */
+hkBool hkpConstrainedSystemFilter::isCollisionEnabled(hkpCollisionInput const & input, hkpCdBody const & a,
+    hkpCdBody const & b, hkpShapeContainer const & containerA, hkpShapeContainer const & containerB,
+    unsigned int keyA, unsigned int keyB) const
+{
+    return !m_otherFilter || m_otherFilter->isCollisionEnabled(input, a, b, containerA, containerB, keyA, keyB);
+}
 
-/* ---------- reverse engineering */
+hkBool hkpConstrainedSystemFilter::isCollisionEnabled(hkpShapeRayCastInput const & input, hkpShape const & shape,
+    hkpShapeContainer const & container, unsigned int key) const
+{
+    return !m_otherFilter || m_otherFilter->isCollisionEnabled(input, shape, container, key);
+}
 
-// public: hkpConstrainedSystemFilter::hkpConstrainedSystemFilter(class hkpCollisionFilter const *);
-// public: virtual hkpConstrainedSystemFilter::~hkpConstrainedSystemFilter(void);
-// public: virtual class hkBool hkpConstrainedSystemFilter::isCollisionEnabled(class hkpCollidable const &, class hkpCollidable const &) const;
-// public: virtual class hkBool hkpConstrainedSystemFilter::isCollisionEnabled(struct hkpCollisionInput const &, class hkpCdBody const &, class hkpCdBody const &, class hkpShapeContainer const &, unsigned int) const;
-// public: virtual class hkBool hkpConstrainedSystemFilter::isCollisionEnabled(struct hkpCollisionInput const &, class hkpCdBody const &, class hkpCdBody const &, class hkpShapeContainer const &, class hkpShapeContainer const &, unsigned int, unsigned int) const;
-// public: virtual class hkBool hkpConstrainedSystemFilter::isCollisionEnabled(struct hkpShapeRayCastInput const &, class hkpShape const &, class hkpShapeContainer const &, unsigned int) const;
-// public: virtual class hkBool hkpConstrainedSystemFilter::isCollisionEnabled(struct hkpWorldRayCastInput const &, class hkpCollidable const &) const;
-// public: virtual void hkpConstrainedSystemFilter::constraintAddedCallback(class hkpConstraintInstance *);
-// public: virtual void hkpConstrainedSystemFilter::constraintRemovedCallback(class hkpConstraintInstance *);
-// public: class hkpLinkedCollidable * hkpWorldObject::getLinkedCollidable(void);
+hkBool hkpConstrainedSystemFilter::isCollisionEnabled(hkpWorldRayCastInput const & input, hkpCollidable const & collidable) const
+{
+    return !m_otherFilter || m_otherFilter->isCollisionEnabled(input, collidable);
+}
 
-//public: hkpConstrainedSystemFilter::hkpConstrainedSystemFilter(class hkpCollisionFilter const *)
-//{
-//    mangled_ppc("??0hkpConstrainedSystemFilter@@QAA@PBVhkpCollisionFilter@@@Z");
-//};
+void hkpConstrainedSystemFilter::constraintAddedCallback(hkpConstraintInstance * constraint)
+{
+    if (constraint->getData()->getType() != hkpConstraintData::CONSTRAINT_TYPE_CONTACT)
+    {
+        hkpAgentNnEntry * agent = hkAgentNnMachine_FindAgent(constraint->getEntityA()->getLinkedCollidable(),
+            constraint->getEntityB()->getLinkedCollidable());
+        if (agent)
+            hkpWorldAgentUtil::removeAgentAndItsToiEvents(agent);
+    }
+}
 
-//public: virtual hkpConstrainedSystemFilter::~hkpConstrainedSystemFilter(void)
-//{
-//    mangled_ppc("??1hkpConstrainedSystemFilter@@UAA@XZ");
-//};
+void hkpConstrainedSystemFilter::constraintRemovedCallback(hkpConstraintInstance *)
+{
+    // The retail callback only spills its arguments and returns.
+}
 
-//public: virtual class hkBool hkpConstrainedSystemFilter::isCollisionEnabled(class hkpCollidable const &, class hkpCollidable const &) const
-//{
-//    mangled_ppc("?isCollisionEnabled@hkpConstrainedSystemFilter@@UBA?AVhkBool@@ABVhkpCollidable@@0@Z");
-//};
-
-//public: virtual class hkBool hkpConstrainedSystemFilter::isCollisionEnabled(struct hkpCollisionInput const &, class hkpCdBody const &, class hkpCdBody const &, class hkpShapeContainer const &, unsigned int) const
-//{
-//    mangled_ppc("?isCollisionEnabled@hkpConstrainedSystemFilter@@UBA?AVhkBool@@ABUhkpCollisionInput@@ABVhkpCdBody@@1ABVhkpShapeContainer@@I@Z");
-//};
-
-//public: virtual class hkBool hkpConstrainedSystemFilter::isCollisionEnabled(struct hkpCollisionInput const &, class hkpCdBody const &, class hkpCdBody const &, class hkpShapeContainer const &, class hkpShapeContainer const &, unsigned int, unsigned int) const
-//{
-//    mangled_ppc("?isCollisionEnabled@hkpConstrainedSystemFilter@@UBA?AVhkBool@@ABUhkpCollisionInput@@ABVhkpCdBody@@1ABVhkpShapeContainer@@2II@Z");
-//};
-
-//public: virtual class hkBool hkpConstrainedSystemFilter::isCollisionEnabled(struct hkpShapeRayCastInput const &, class hkpShape const &, class hkpShapeContainer const &, unsigned int) const
-//{
-//    mangled_ppc("?isCollisionEnabled@hkpConstrainedSystemFilter@@UBA?AVhkBool@@ABUhkpShapeRayCastInput@@ABVhkpShape@@ABVhkpShapeContainer@@I@Z");
-//};
-
-//public: virtual class hkBool hkpConstrainedSystemFilter::isCollisionEnabled(struct hkpWorldRayCastInput const &, class hkpCollidable const &) const
-//{
-//    mangled_ppc("?isCollisionEnabled@hkpConstrainedSystemFilter@@UBA?AVhkBool@@ABUhkpWorldRayCastInput@@ABVhkpCollidable@@@Z");
-//};
-
-//public: virtual void hkpConstrainedSystemFilter::constraintAddedCallback(class hkpConstraintInstance *)
-//{
-//    mangled_ppc("?constraintAddedCallback@hkpConstrainedSystemFilter@@UAAXPAVhkpConstraintInstance@@@Z");
-//};
-
-//public: virtual void hkpConstrainedSystemFilter::constraintRemovedCallback(class hkpConstraintInstance *)
-//{
-//    mangled_ppc("?constraintRemovedCallback@hkpConstrainedSystemFilter@@UAAXPAVhkpConstraintInstance@@@Z");
-//};
-
-//public: class hkpLinkedCollidable * hkpWorldObject::getLinkedCollidable(void)
-//{
-//    mangled_ppc("?getLinkedCollidable@hkpWorldObject@@QAAPAVhkpLinkedCollidable@@XZ");
-//};
-
+hkpLinkedCollidable * hkpWorldObject::getLinkedCollidable()
+{
+    checkReadWrite();
+    return &m_collidable;
+}

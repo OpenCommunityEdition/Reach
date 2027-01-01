@@ -18,6 +18,7 @@ class hkLocalFrame;
 
 enum hkpCollidableQualityType
 {
+    HK_COLLIDABLE_QUALITY_BULLET = 6,
     HK_COLLIDABLE_QUALITY_INVALID = -1
 };
 

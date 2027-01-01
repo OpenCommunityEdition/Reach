@@ -1,0 +1,107 @@
+{
+  "cluster": "hkpBallGun",
+  "description": "havok/hkputilities/hkpBallGun.cpp (13 functions, 2800 bytes of .text)",
+  "tus": [
+    "src/havok/hkputilities/hkpBallGun.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkQueue.h",
+    "src/havok/hkpdynamics/hkpEntity.h",
+    "src/havok/hkpdynamics/hkpRigidBodyCinfo.h",
+    "src/havok/hkpdynamics/hkpWorld.h",
+    "src/havok/hkputilities/hkpInertiaTensorComputer.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkpBallGun@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkpBallGun@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x83f3bb78",
+      "size_bytes": 188,
+      "tu_file": "src/havok/hkputilities/hkpBallGun.cpp"
+    },
+    {
+      "name": "??0hkpBallGun@@QAA@H@Z",
+      "symbol": "??0hkpBallGun@@QAA@H@Z",
+      "rva": "0x83f3bc38",
+      "size_bytes": 276,
+      "tu_file": "src/havok/hkputilities/hkpBallGun.cpp"
+    },
+    {
+      "name": "??1hkpBallGun@@UAA@XZ",
+      "symbol": "??1hkpBallGun@@UAA@XZ",
+      "rva": "0x83f3bd50",
+      "size_bytes": 344,
+      "tu_file": "src/havok/hkputilities/hkpBallGun.cpp"
+    },
+    {
+      "name": "?fireGun@hkpBallGun@@UAAXPAVhkpWorld@@ABVhkTransform@@@Z",
+      "symbol": "?fireGun@hkpBallGun@@UAAXPAVhkpWorld@@ABVhkTransform@@@Z",
+      "rva": "0x83f3bea8",
+      "size_bytes": 1092,
+      "tu_file": "src/havok/hkputilities/hkpBallGun.cpp"
+    },
+    {
+      "name": "?reset@hkpBallGun@@UAAXPAVhkpWorld@@@Z",
+      "symbol": "?reset@hkpBallGun@@UAAXPAVhkpWorld@@@Z",
+      "rva": "0x83f3c2f0",
+      "size_bytes": 236,
+      "tu_file": "src/havok/hkputilities/hkpBallGun.cpp"
+    },
+    {
+      "name": "merged_83F3C3E0",
+      "symbol": "merged_83F3C3E0",
+      "rva": "0x83f3c3e0",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpBallGun.cpp"
+    },
+    {
+      "name": "??3hkpBallGun@@SAXPAX@Z",
+      "symbol": "??3hkpBallGun@@SAXPAX@Z",
+      "rva": "0x83f3c428",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkputilities/hkpBallGun.cpp"
+    },
+    {
+      "name": "??_G?$hkQueue@PAVhkpRigidBody@@@@QAAPAXI@Z",
+      "symbol": "??_G?$hkQueue@PAVhkpRigidBody@@@@QAAPAXI@Z",
+      "rva": "0x83f3c480",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpBallGun.cpp"
+    },
+    {
+      "name": "??2?$hkQueue@PAVhkpRigidBody@@@@SAPAXI@Z",
+      "symbol": "??2?$hkQueue@PAVhkpRigidBody@@@@SAPAXI@Z",
+      "rva": "0x83f3c4c8",
+      "size_bytes": 168,
+      "tu_file": "src/havok/hkputilities/hkpBallGun.cpp"
+    },
+    {
+      "name": "??3?$hkQueue@PAVhkpRigidBody@@@@SAXPAX@Z",
+      "symbol": "??3?$hkQueue@PAVhkpRigidBody@@@@SAXPAX@Z",
+      "rva": "0x83f3c570",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkputilities/hkpBallGun.cpp"
+    },
+    {
+      "name": "??0?$hkQueue@PAVhkpRigidBody@@@@QAA@XZ",
+      "symbol": "??0?$hkQueue@PAVhkpRigidBody@@@@QAA@XZ",
+      "rva": "0x83f3c5c8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpBallGun.cpp"
+    },
+    {
+      "name": "??1?$hkQueue@PAVhkpRigidBody@@@@QAA@XZ",
+      "symbol": "??1?$hkQueue@PAVhkpRigidBody@@@@QAA@XZ",
+      "rva": "0x83f3c610",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkputilities/hkpBallGun.cpp"
+    },
+    {
+      "name": "?isEmpty@?$hkQueue@PAVhkpRigidBody@@@@QBA?AVhkBool@@XZ",
+      "symbol": "?isEmpty@?$hkQueue@PAVhkpRigidBody@@@@QBA?AVhkBool@@XZ",
+      "rva": "0x83f3c638",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkputilities/hkpBallGun.cpp"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "cluster": "hkpFirstPersonGunClass",
+  "description": "havok/hkputilities/hkpFirstPersonGunClass.cpp (10 functions, 1140 bytes of .text)",
+  "tus": [
+    "src/havok/hkputilities/hkpFirstPersonGunClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkputilities/hkpFirstPersonGunClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkpFirstPersonGun@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpFirstPersonGun@@SAABVhkClass@@XZ",
+      "rva": "0x83f16ad8",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkputilities/hkpFirstPersonGunClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpFirstPersonGun@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpFirstPersonGun@@YAXPAXH@Z",
+      "rva": "0x83f16ae8",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkputilities/hkpFirstPersonGunClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpFirstPersonGun@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpFirstPersonGun@@YAXPAX@Z",
+      "rva": "0x83f16b58",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkputilities/hkpFirstPersonGunClass.cpp"
+    },
+    {
+      "name": "?getVtablehkpFirstPersonGun@@YAPBXXZ",
+      "symbol": "?getVtablehkpFirstPersonGun@@YAPBXXZ",
+      "rva": "0x83f16b98",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkputilities/hkpFirstPersonGunClass.cpp"
+    },
+    {
+      "name": "??2hkpFirstPersonGun@@SAPAXIPAX@Z",
+      "symbol": "??2hkpFirstPersonGun@@SAPAXIPAX@Z",
+      "rva": "0x83f16bf8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpFirstPersonGunClass.cpp"
+    },
+    {
+      "name": "??__EhkpFirstPersonGun_name_hkUi@@YAXXZ",
+      "symbol": "??__EhkpFirstPersonGun_name_hkUi@@YAXXZ",
+      "rva": "0x85015d60",
+      "size_bytes": 184,
+      "tu_file": "src/havok/hkputilities/hkpFirstPersonGunClass.cpp"
+    },
+    {
+      "name": "??__EhkpFirstPersonGun_keyboardKey_hkUi@@YAXXZ",
+      "symbol": "??__EhkpFirstPersonGun_keyboardKey_hkUi@@YAXXZ",
+      "rva": "0x85015e18",
+      "size_bytes": 184,
+      "tu_file": "src/havok/hkputilities/hkpFirstPersonGunClass.cpp"
+    },
+    {
+      "name": "??__EhkpFirstPersonGunClass_Members@@YAXXZ",
+      "symbol": "??__EhkpFirstPersonGunClass_Members@@YAXXZ",
+      "rva": "0x85015ed0",
+      "size_bytes": 272,
+      "tu_file": "src/havok/hkputilities/hkpFirstPersonGunClass.cpp"
+    },
+    {
+      "name": "??__EhkpFirstPersonGunClass@@YAXXZ",
+      "symbol": "??__EhkpFirstPersonGunClass@@YAXXZ",
+      "rva": "0x85015fe0",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkputilities/hkpFirstPersonGunClass.cpp"
+    },
+    {
+      "name": "??__EhkpFirstPersonGunTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpFirstPersonGunTypeInfo@@YAXXZ",
+      "rva": "0x85016068",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpFirstPersonGunClass.cpp"
+    }
+  ]
+}

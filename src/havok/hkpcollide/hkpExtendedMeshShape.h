@@ -10,6 +10,9 @@
 #include "havok/hkpcollide/hkpMeshMaterialClass.h"
 #include "havok/hkpcollide/hkpShapeCollection.h"
 
+#include "havok/hkbase/hkError.h"
+#include "havok/hkbase/hkMemoryRouter.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -30,6 +33,21 @@ public:
 
     struct Subpart
     {
+        explicit Subpart(SubpartType type);
+        explicit Subpart(hkFinishLoadedObjectFlag) {}
+
+        static void * operator new(unsigned int n, void * storage)
+        {
+            if (n != sizeof(hkpExtendedMeshShape::Subpart) &&
+                hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ASSERT, 0x77bb90a1,
+                    "n == sizeof(hkpExtendedMeshShape::Subpart)",
+                    "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/Collide/Shape/Compound/Collection/ExtendedMeshShape/hkpExtendedMeshShape.h", 70))
+            {
+                __debugbreak();
+            }
+            return storage;
+        }
+
         static hkClass const & staticClass();
         hkEnum<SubpartType, hkInt8> m_type;
         hkEnum<MaterialIndexStridingType, hkInt8> m_materialIndexStridingType;
@@ -43,6 +61,21 @@ public:
 
     struct TrianglesSubpart : public Subpart
     {
+        TrianglesSubpart();
+        explicit TrianglesSubpart(hkFinishLoadedObjectFlag flag) : Subpart(flag) {}
+
+        static void * operator new(unsigned int n, void * storage)
+        {
+            if (n != sizeof(hkpExtendedMeshShape::TrianglesSubpart) &&
+                hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ASSERT, 0x77bb90a1,
+                    "n == sizeof(hkpExtendedMeshShape::TrianglesSubpart)",
+                    "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/Collide/Shape/Compound/Collection/ExtendedMeshShape/hkpExtendedMeshShape.h", 119))
+            {
+                __debugbreak();
+            }
+            return storage;
+        }
+
         static hkClass const & staticClass();
         int m_numTriangleShapes;
         float const * m_vertexBase;
@@ -59,6 +92,28 @@ public:
 
     struct ShapesSubpart : public Subpart
     {
+        ShapesSubpart();
+        explicit ShapesSubpart(hkFinishLoadedObjectFlag flag);
+        ~ShapesSubpart();
+
+        static void operator delete(void * p)
+        {
+            if (p)
+                hkMemoryRouter::getInstance().heap().blockFree(p, sizeof(ShapesSubpart));
+        }
+
+        static void * operator new(unsigned int n, void * storage)
+        {
+            if (n != sizeof(hkpExtendedMeshShape::ShapesSubpart) &&
+                hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ASSERT, 0x77bb90a1,
+                    "n == sizeof(hkpExtendedMeshShape::ShapesSubpart)",
+                    "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/Collide/Shape/Compound/Collection/ExtendedMeshShape/hkpExtendedMeshShape.h", 201))
+            {
+                __debugbreak();
+            }
+            return storage;
+        }
+
         static hkClass const & staticClass();
         static hkInternalClassMember const Members[];
         hkArray<hkRefPtr<hkpConvexShape> > m_childShapes;

@@ -1,109 +1,113 @@
-/* ---------- headers */
+#define HK_LIBRARY_BUILD
+#include "havok/hkpcollide/hkpPhantomAgent.h"
+#include "havok/hkpcollide/hkpPhantomCallbackShape.h"
+#include "havok/hkpcollide/hkpCollisionDispatcher.h"
+#include "havok/hkpcollide/hkpCdPointCollector.h"
 
-#include "havok\hkpcollide\hkpPhantomAgent.h"
+void hkpPhantomAgent::registerAgent(hkpCollisionDispatcher * dispatcher)
+{
+    hkpCollisionDispatcher::AgentFuncs funcs;
+    funcs.m_createFunc = createPhantomAgent;
+    funcs.m_getPenetrationsFunc = staticGetPenetrations;
+    funcs.m_getClosestPointFunc = staticGetClosestPoints;
+    funcs.m_linearCastFunc = staticLinearCast;
+    funcs.m_isPredictive = true;
+    dispatcher->registerCollisionAgent(funcs, HK_SHAPE_PHANTOM_CALLBACK, HK_SHAPE_ALL);
+    dispatcher->registerCollisionAgent(funcs, HK_SHAPE_ALL, HK_SHAPE_PHANTOM_CALLBACK);
+}
 
-/* ---------- constants */
+hkpPhantomAgent::hkpPhantomAgent(hkpCdBody const & a, hkpCdBody const & b, hkpContactMgr * mgr)
+    : hkpCollisionAgent(mgr)
+{
+    m_collidableA = a.getRootCollidable();
+    m_collidableB = b.getRootCollidable();
+    m_typeA = a.getShape()->getType();
+    m_typeB = b.getShape()->getType();
+}
 
-/* ---------- definitions */
+hkpCollisionAgent * hkpPhantomAgent::createPhantomAgent(hkpCdBody const & a, hkpCdBody const & b,
+    hkpCollisionInput const & input, hkpContactMgr * mgr)
+{
+    hkpPhantomAgent * agent = new hkpPhantomAgent(a, b, mgr);
+    if (agent->m_typeA == HK_SHAPE_PHANTOM_CALLBACK)
+    {
+        hkpShape const * shape = a.getShape();
+        hkpPhantomCallbackShape * phantom = static_cast<hkpPhantomCallbackShape *>(const_cast<hkpShape *>(shape));
+        phantom->phantomEnterEvent(a.getRootCollidable(), b.getRootCollidable(), input);
+        agent->m_phantomA = phantom;
+    }
+    if (agent->m_typeB == HK_SHAPE_PHANTOM_CALLBACK)
+    {
+        hkpShape const * shape = b.getShape();
+        hkpPhantomCallbackShape * phantom = static_cast<hkpPhantomCallbackShape *>(const_cast<hkpShape *>(shape));
+        phantom->phantomEnterEvent(b.getRootCollidable(), a.getRootCollidable(), input);
+        agent->m_phantomB = phantom;
+    }
+    return agent;
+}
 
-/* ---------- prototypes */
+hkpCollisionAgent * hkpPhantomAgent::createNoPhantomAgent(hkpCdBody const & a, hkpCdBody const & b,
+    hkpCollisionInput const & input, hkpContactMgr *)
+{
+    if (a.getShape()->getType() == HK_SHAPE_PHANTOM_CALLBACK)
+    {
+        hkpShape const * shape = a.getShape();
+        hkpPhantomCallbackShape * phantom = static_cast<hkpPhantomCallbackShape *>(const_cast<hkpShape *>(shape));
+        phantom->phantomEnterEvent(a.getRootCollidable(), b.getRootCollidable(), input);
+    }
+    if (b.getShape()->getType() == HK_SHAPE_PHANTOM_CALLBACK)
+    {
+        hkpShape const * shape = b.getShape();
+        hkpPhantomCallbackShape * phantom = static_cast<hkpPhantomCallbackShape *>(const_cast<hkpShape *>(shape));
+        phantom->phantomEnterEvent(b.getRootCollidable(), a.getRootCollidable(), input);
+    }
+    return HK_NULL;
+}
 
-/* ---------- globals */
+void hkpPhantomAgent::cleanup(hkpConstraintOwner &)
+{
+    if (m_typeA == HK_SHAPE_PHANTOM_CALLBACK)
+        m_phantomA->phantomLeaveEvent(m_collidableA, m_collidableB);
+    if (m_typeB == HK_SHAPE_PHANTOM_CALLBACK)
+        m_phantomB->phantomLeaveEvent(m_collidableB, m_collidableA);
+    delete this;
+}
 
-/* ---------- public code */
+void hkpPhantomAgent::processCollision(hkpCdBody const &, hkpCdBody const &, hkpProcessCollisionInput const &, hkpProcessCollisionOutput &)
+{
+    // Retail phantoms produce no contact response.
+}
 
-/* ---------- private code */
+void hkpPhantomAgent::getPenetrations(hkpCdBody const & a, hkpCdBody const & b,
+    hkpCollisionInput const &, hkpCdBodyPairCollector & collector)
+{
+    collector.addCdBodyPair(a, b);
+}
 
-/* ---------- reverse engineering */
+void hkpPhantomAgent::staticGetPenetrations(hkpCdBody const & a, hkpCdBody const & b,
+    hkpCollisionInput const &, hkpCdBodyPairCollector & collector)
+{
+    collector.addCdBodyPair(a, b);
+}
 
-// const hkpPhantomAgent::`RTTI Complete Object Locator'; // "??_R4hkpPhantomAgent@@6B@"
-// hkpPhantomAgent::`RTTI Class Hierarchy Descriptor'; // "??_R3hkpPhantomAgent@@8"
-// hkpPhantomAgent::`RTTI Base Class Array'; // "??_R2hkpPhantomAgent@@8"
-// hkpPhantomAgent::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkpPhantomAgent@@8"
-// class hkpPhantomAgent::`RTTI Type Descriptor'; // "??_R0?AVhkpPhantomAgent@@@8"
+void hkpPhantomAgent::getClosestPoints(hkpCdBody const &, hkpCdBody const &, hkpCollisionInput const &, hkpCdPointCollector &)
+{
+    // The retail closest-point query returns without adding any points.
+}
 
-// public: static void hkpPhantomAgent::registerAgent(class hkpCollisionDispatcher *);
-// protected: hkpPhantomAgent::hkpPhantomAgent(class hkpCdBody const &, class hkpCdBody const &, class hkpContactMgr *);
-// protected: static class hkpCollisionAgent * hkpPhantomAgent::createPhantomAgent(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpContactMgr *);
-// protected: static class hkpCollisionAgent * hkpPhantomAgent::createNoPhantomAgent(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpContactMgr *);
-// public: virtual void hkpPhantomAgent::cleanup(class hkpConstraintOwner &);
-// public: virtual void hkpPhantomAgent::processCollision(class hkpCdBody const &, class hkpCdBody const &, struct hkpProcessCollisionInput const &, struct hkpProcessCollisionOutput &);
-// public: virtual void hkpPhantomAgent::getPenetrations(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpCdBodyPairCollector &);
-// public: static void hkpPhantomAgent::staticGetPenetrations(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpCdBodyPairCollector &);
-// public: virtual void hkpPhantomAgent::getClosestPoints(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpCdPointCollector &);
-// public: static void hkpPhantomAgent::staticGetClosestPoints(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpCdPointCollector &);
-// public: virtual void hkpPhantomAgent::linearCast(class hkpCdBody const &, class hkpCdBody const &, struct hkpLinearCastCollisionInput const &, class hkpCdPointCollector &, class hkpCdPointCollector *);
-// public: static void hkpPhantomAgent::staticLinearCast(class hkpCdBody const &, class hkpCdBody const &, struct hkpLinearCastCollisionInput const &, class hkpCdPointCollector &, class hkpCdPointCollector *);
-// merged_83FEE0D8;
-// public: virtual hkpPhantomAgent::~hkpPhantomAgent(void);
+void hkpPhantomAgent::staticGetClosestPoints(hkpCdBody const &, hkpCdBody const &, hkpCollisionInput const &, hkpCdPointCollector &)
+{
+    // The retail static query also leaves the collector untouched.
+}
 
-//public: static void hkpPhantomAgent::registerAgent(class hkpCollisionDispatcher *)
-//{
-//    mangled_ppc("?registerAgent@hkpPhantomAgent@@SAXPAVhkpCollisionDispatcher@@@Z");
-//};
+void hkpPhantomAgent::linearCast(hkpCdBody const &, hkpCdBody const &, hkpLinearCastCollisionInput const &,
+    hkpCdPointCollector &, hkpCdPointCollector *)
+{
+    // The retail cast returns without adding any hits.
+}
 
-//protected: hkpPhantomAgent::hkpPhantomAgent(class hkpCdBody const &, class hkpCdBody const &, class hkpContactMgr *)
-//{
-//    mangled_ppc("??0hkpPhantomAgent@@IAA@ABVhkpCdBody@@0PAVhkpContactMgr@@@Z");
-//};
-
-//protected: static class hkpCollisionAgent * hkpPhantomAgent::createPhantomAgent(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpContactMgr *)
-//{
-//    mangled_ppc("?createPhantomAgent@hkpPhantomAgent@@KAPAVhkpCollisionAgent@@ABVhkpCdBody@@0ABUhkpCollisionInput@@PAVhkpContactMgr@@@Z");
-//};
-
-//protected: static class hkpCollisionAgent * hkpPhantomAgent::createNoPhantomAgent(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpContactMgr *)
-//{
-//    mangled_ppc("?createNoPhantomAgent@hkpPhantomAgent@@KAPAVhkpCollisionAgent@@ABVhkpCdBody@@0ABUhkpCollisionInput@@PAVhkpContactMgr@@@Z");
-//};
-
-//public: virtual void hkpPhantomAgent::cleanup(class hkpConstraintOwner &)
-//{
-//    mangled_ppc("?cleanup@hkpPhantomAgent@@UAAXAAVhkpConstraintOwner@@@Z");
-//};
-
-//public: virtual void hkpPhantomAgent::processCollision(class hkpCdBody const &, class hkpCdBody const &, struct hkpProcessCollisionInput const &, struct hkpProcessCollisionOutput &)
-//{
-//    mangled_ppc("?processCollision@hkpPhantomAgent@@UAAXABVhkpCdBody@@0ABUhkpProcessCollisionInput@@AAUhkpProcessCollisionOutput@@@Z");
-//};
-
-//public: virtual void hkpPhantomAgent::getPenetrations(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpCdBodyPairCollector &)
-//{
-//    mangled_ppc("?getPenetrations@hkpPhantomAgent@@UAAXABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkpCdBodyPairCollector@@@Z");
-//};
-
-//public: static void hkpPhantomAgent::staticGetPenetrations(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpCdBodyPairCollector &)
-//{
-//    mangled_ppc("?staticGetPenetrations@hkpPhantomAgent@@SAXABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkpCdBodyPairCollector@@@Z");
-//};
-
-//public: virtual void hkpPhantomAgent::getClosestPoints(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpCdPointCollector &)
-//{
-//    mangled_ppc("?getClosestPoints@hkpPhantomAgent@@UAAXABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkpCdPointCollector@@@Z");
-//};
-
-//public: static void hkpPhantomAgent::staticGetClosestPoints(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpCdPointCollector &)
-//{
-//    mangled_ppc("?staticGetClosestPoints@hkpPhantomAgent@@SAXABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkpCdPointCollector@@@Z");
-//};
-
-//public: virtual void hkpPhantomAgent::linearCast(class hkpCdBody const &, class hkpCdBody const &, struct hkpLinearCastCollisionInput const &, class hkpCdPointCollector &, class hkpCdPointCollector *)
-//{
-//    mangled_ppc("?linearCast@hkpPhantomAgent@@UAAXABVhkpCdBody@@0ABUhkpLinearCastCollisionInput@@AAVhkpCdPointCollector@@PAV4@@Z");
-//};
-
-//public: static void hkpPhantomAgent::staticLinearCast(class hkpCdBody const &, class hkpCdBody const &, struct hkpLinearCastCollisionInput const &, class hkpCdPointCollector &, class hkpCdPointCollector *)
-//{
-//    mangled_ppc("?staticLinearCast@hkpPhantomAgent@@SAXABVhkpCdBody@@0ABUhkpLinearCastCollisionInput@@AAVhkpCdPointCollector@@PAV4@@Z");
-//};
-
-//merged_83FEE0D8
-//{
-//    mangled_ppc("merged_83FEE0D8");
-//};
-
-//public: virtual hkpPhantomAgent::~hkpPhantomAgent(void)
-//{
-//    mangled_ppc("??1hkpPhantomAgent@@UAA@XZ");
-//};
-
+void hkpPhantomAgent::staticLinearCast(hkpCdBody const &, hkpCdBody const &, hkpLinearCastCollisionInput const &,
+    hkpCdPointCollector &, hkpCdPointCollector *)
+{
+    // The retail static cast also returns without adding hits.
+}

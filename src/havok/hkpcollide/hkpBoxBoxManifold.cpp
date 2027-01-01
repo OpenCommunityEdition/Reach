@@ -1,5 +1,6 @@
 /* ---------- headers */
 
+#define HK_DISABLE_MATH_CONSTRUCTORS
 #include "havok\hkpcollide\hkpBoxBoxManifold.h"
 
 #include "havok/hkbase/hkError.h"

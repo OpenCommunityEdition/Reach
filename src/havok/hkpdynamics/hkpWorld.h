@@ -13,6 +13,12 @@
 #include "havok/hkbase/hkRefPtr.h"
 #include "havok/hkbase/hkVector4.h"
 
+#include "havok/hkbase/hkStepInfo.h"
+#include "havok/hkpconstraintsolver/hkpSolverInfo.h"
+
+class hkdWorld;
+class hkpBroadPhaseBorder;
+class hkpCollisionCallbackUtil;
 class hkpAction;
 class hkpEntity;
 namespace hkWorldOperation { struct BaseOperation; }
@@ -51,6 +57,12 @@ class hkpIslandPostCollideListener;
 class hkpContactListener;
 class hkpContactImpulseLimitBreachedListener;
 
+struct hkpWorldDynamicsStepInfo
+{
+    hkStepInfo m_stepInfo;
+    hkpSolverInfo m_solverInfo;
+};
+
 enum hkpEntityActivation
 {
     HK_ENTITY_ACTIVATION_DO_NOT_ACTIVATE,
@@ -66,6 +78,9 @@ public:
 
     hkpEntity * addEntity(hkpEntity * entity, hkpEntityActivation activation = HK_ENTITY_ACTIVATION_ACTIVATE);
     hkBool removeEntity(hkpEntity * entity);
+    hkVector4 const & getGravity() const;
+    void linearCast(class hkpCollidable const * collidable, struct hkpLinearCastInput const & input,
+        class hkpCdPointCollector & collector, class hkpCdPointCollector * startCollector) const;
     float getCurrentTime() const;
     hkpBroadPhase * getBroadPhase();
     class hkpAction * addAction(class hkpAction * action);
@@ -75,6 +90,7 @@ public:
     void getCinfo(hkpWorldCinfo & info) const;
     void addWorldDeletionListener(hkpWorldDeletionListener * listener);
     void removeWorldDeletionListener(hkpWorldDeletionListener * listener);
+    hkArray<hkpPhantom *> const & getPhantoms() const;
     void addPhantomListener(hkpPhantomListener * listener);
     void removePhantomListener(hkpPhantomListener * listener);
     void addConstraintListener(hkpConstraintListener * listener);
@@ -186,6 +202,16 @@ public:
     hkArray<hkpIslandPostCollideListener *> m_islandPostCollideListeners;
     hkArray<hkpContactListener *> m_contactListeners;
     hkArray<hkpContactImpulseLimitBreachedListener *> m_contactImpulseLimitBreachedListeners;
+    hkpBroadPhaseBorder * m_broadPhaseBorder;
+    hkpCollisionCallbackUtil * m_collisionCallbackUtil;
+    hkdWorld * m_destructionWorld;
+    hkpWorldDynamicsStepInfo m_dynamicsStepInfo;
+    hkVector4 m_broadPhaseExtents[2];
+    int m_broadPhaseNumMarkers;
+    int m_sizeOfToiEventQueue;
+    int m_broadPhaseQuerySize;
+    int m_broadPhaseUpdateSize;
+    hkEnum<hkpWorldCinfo::ContactPointGeneration, signed char> m_contactPointGeneration;
 };
 
 /* ---------- prototypes */

@@ -33,7 +33,7 @@ void * hkpCollectionAgent3::process(hkpAgent3ProcessInput const & input, hkpAgen
     __declspec(align(16)) char buffer[listShapeSize];
     hkpListShape * list = new (buffer) hkpListShape(&originalShapeA, 1, hkpShapeContainer::REFERENCE_POLICY_IGNORE);
 
-    hkpCollidable collidable(HK_NULL, HK_NULL, 0);
+    hkpCollidable collidable(HK_NULL, static_cast<hkMotionState const *>(HK_NULL), 0);
     if (!input.m_bodyA->m_parent)
     {
         hkpCollidable const * root = static_cast<hkpCollidable const *>(input.m_bodyA.val());

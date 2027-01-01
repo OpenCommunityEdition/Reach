@@ -1,5 +1,7 @@
 /* ---------- headers */
 
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
+
 #include "havok\hkputilities\hkpPhantomDisplayViewer.h"
 
 /* ---------- constants */
@@ -11,6 +13,220 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+#include "havok/hkbase/hkAabb.h"
+#include "havok/hkbase/hkColor.h"
+#include "havok/hkbase/hkMonitorStream.h"
+#include "havok/hkbase/hkSingletonInline.h"
+#include "havok/hkpdynamics/hkpWorld.h"
+#include "havok/hkputilities/hkpShapeDisplayBuilder.h"
+#include "havok/hkvisualize/hkDebugDisplayHandler.h"
+#include "havok/hkvisualize/hkDisplayAABB.h"
+
+static int const HK_DEFAULT_PHANTOM_COLOR = hkColor::rgbFromChars(240, 200, 0, 200);
+
+int hkpPhantomDisplayViewer::m_tag;
+
+void hkpPhantomDisplayViewer::registerViewer()
+{
+    m_tag = hkSingleton<hkProcessFactory>::getInstance().registerProcess(getName(), create);
+}
+
+hkProcess * hkpPhantomDisplayViewer::create(hkArray<hkProcessContext *> const & contexts)
+{
+    return new hkpPhantomDisplayViewer(contexts);
+}
+
+char const * hkpPhantomDisplayViewer::getName()
+{
+    return "Phantoms";
+}
+
+int hkpPhantomDisplayViewer::getProcessTag()
+{
+    return m_tag;
+}
+
+hkpPhantomDisplayViewer::hkpPhantomDisplayViewer(hkArray<hkProcessContext *> const & contexts)
+    : hkpWorldViewerBase(contexts)
+{
+}
+
+void hkpPhantomDisplayViewer::init()
+{
+    if (m_context)
+    {
+        for (int i = 0; i < m_context->getNumWorlds(); ++i)
+        {
+            addWorld(m_context->getWorld(i));
+        }
+    }
+}
+
+hkpPhantomDisplayViewer::~hkpPhantomDisplayViewer()
+{
+    if (m_context)
+    {
+        for (int i = 0; i < m_context->getNumWorlds(); ++i)
+        {
+            removeWorld(m_context->getWorld(i));
+        }
+    }
+}
+
+void hkpPhantomDisplayViewer::worldRemovedCallback(hkpWorld * world)
+{
+    removeWorld(world);
+}
+
+void hkpPhantomDisplayViewer::worldAddedCallback(hkpWorld * world)
+{
+    addWorld(world);
+}
+
+void hkpPhantomDisplayViewer::removeWorld(hkpWorld * world)
+{
+    world->markForWrite();
+    world->removePhantomListener(this);
+    world->removeWorldPostSimulationListener(this);
+    hkArray<hkpPhantom *> const & phantoms = world->getPhantoms();
+    for (int i = 0; i < phantoms.getSize(); ++i)
+    {
+        phantomRemovedCallback(phantoms[i]);
+    }
+    world->unmarkForWrite();
+}
+
+void hkpPhantomDisplayViewer::addWorld(hkpWorld * world)
+{
+    world->markForWrite();
+    world->addPhantomListener(this);
+    world->addWorldPostSimulationListener(this);
+    hkArray<hkpPhantom *> const & phantoms = world->getPhantoms();
+    for (int i = 0; i < phantoms.getSize(); ++i)
+    {
+        phantomAddedCallback(phantoms[i]);
+    }
+    world->unmarkForWrite();
+}
+
+hkArray<hkpPhantom *> const & hkpWorld::getPhantoms() const
+{
+    if (this)
+    {
+        m_multiThreadCheck.accessCheck(hkMultiThreadCheck::HK_ACCESS_RO);
+    }
+    return m_phantoms;
+}
+
+template<>
+inline hkpUserShapePhantomTypeIdentifier & hkSingleton<hkpUserShapePhantomTypeIdentifier>::getInstance()
+{
+    return *s_instance;
+}
+
+template<>
+hkpUserShapePhantomTypeIdentifier * hkSingleton<hkpUserShapePhantomTypeIdentifier>::s_instance = HK_NULL;
+
+hkReferencedObject * hkpUserShapePhantomTypeIdentifiercreate()
+{
+    return new hkpUserShapePhantomTypeIdentifier;
+}
+
+static hkSingletonInitNode hkSingletonRegisterhkpUserShapePhantomTypeIdentifier("hkpUserShapePhantomTypeIdentifier",
+    hkpUserShapePhantomTypeIdentifiercreate, reinterpret_cast<void **>(&hkSingleton<hkpUserShapePhantomTypeIdentifier>::s_instance));
+
+void hkpUserShapePhantomTypeIdentifier::registerShapePhantomType(hkpPhantomType type)
+{
+    m_shapePhantomTypes.pushBack(type);
+}
+
+void hkpPhantomDisplayViewer::phantomAddedCallback(hkpPhantom * phantom)
+{
+    hkpShape const * shape = phantom->getCollidable()->getShape();
+    hkpPhantomType type = phantom->getType();
+    hkArray<hkDisplayGeometry *> displayGeometries;
+    bool isShapePhantom = type == HK_PHANTOM_SIMPLE_SHAPE || type == HK_PHANTOM_CACHING_SHAPE;
+    if (!isShapePhantom)
+    {
+        isShapePhantom = hkpUserShapePhantomTypeIdentifier::getInstance().m_shapePhantomTypes.indexOf(type) != -1;
+    }
+    if (isShapePhantom && shape)
+    {
+        hkpShapeDisplayBuilder::hkpShapeDisplayBuilderEnvironment env;
+        hkpShapeDisplayBuilder builder(env);
+        builder.buildDisplayGeometries(shape, displayGeometries);
+        {
+            for (int i = displayGeometries.getSize() - 1; i >= 0; --i)
+            {
+                if (displayGeometries[i]->getType() == HK_DISPLAY_CONVEX && !displayGeometries[i]->getGeometry())
+                {
+                    {
+                        char buf[512];
+                        hkErrStream ostr(buf, sizeof(buf));
+                        ostr << "Unable to build display geometry from hkpShape geometry data";
+                        hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_REPORT, -1, buf,
+                            ".\\VisualDebugger\\Viewer\\Dynamics\\hkpPhantomDisplayViewer.cpp", 145);
+                    }
+                    displayGeometries.removeAt(i);
+                }
+            }
+        }
+        {
+            hkpCollidable const * coll = phantom->getCollidable();
+            unsigned long id = reinterpret_cast<unsigned long>(coll);
+            m_shapePhantoms.pushBack(phantom);
+            hkTransform const & trans = coll->getTransform();
+            m_displayHandler->addGeometry(displayGeometries, trans, id, m_tag, reinterpret_cast<unsigned long>(shape));
+            m_displayHandler->setGeometryColor(HK_DEFAULT_PHANTOM_COLOR, id, m_tag);
+        }
+        for (int i = 0; i < displayGeometries.getSize(); ++i)
+        {
+            delete displayGeometries[i];
+        }
+    }
+}
+
+void hkpPhantomDisplayViewer::phantomRemovedCallback(hkpPhantom * phantom)
+{
+    int index = m_shapePhantoms.indexOf(phantom);
+    if (index >= 0)
+    {
+        m_shapePhantoms.removeAt(index);
+        unsigned long id = reinterpret_cast<unsigned long>(phantom->getCollidable());
+        m_displayHandler->removeGeometry(id, m_tag, reinterpret_cast<unsigned long>(phantom->getCollidable()->getShape()));
+    }
+}
+
+void hkpPhantomDisplayViewer::postSimulationCallback(hkpWorld * world)
+{
+    HK_MONITOR_TIMER("TthkpPhantomDisplayViewer");
+    {
+        hkArray<hkpPhantom *> const & phantoms = world->getPhantoms();
+        {
+            hkLocalArray<hkDisplayAABB> aabbs(phantoms.getSize());
+            aabbs.setSize(phantoms.getSize());
+            hkLocalArray<hkDisplayGeometry *> displayGeometries(phantoms.getSize());
+            displayGeometries.setSize(phantoms.getSize());
+            for (int i = 0; i < phantoms.getSize(); ++i)
+            {
+                hkAabb aabb;
+                phantoms[i]->calcAabb(aabb);
+                aabbs[i].setExtents(aabb.m_min, aabb.m_max);
+                displayGeometries[i] = &aabbs[i];
+            }
+            m_displayHandler->displayGeometry(displayGeometries, HK_DEFAULT_PHANTOM_COLOR, 0, m_tag);
+        }
+    }
+    for (int i = 0; i < m_shapePhantoms.getSize(); ++i)
+    {
+        hkpCollidable const * coll = m_shapePhantoms[i]->getCollidable();
+        hkTransform const & trans = m_shapePhantoms[i]->getCollidable()->getTransform();
+        unsigned long id = reinterpret_cast<unsigned long>(coll);
+        m_displayHandler->updateGeometry(trans, id, m_tag);
+    }
+    HK_MONITOR_TIMER("Et");
+}
 
 /* ---------- private code */
 

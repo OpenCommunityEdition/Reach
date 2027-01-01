@@ -18,6 +18,7 @@ class hkpCollidableCollidableFilter;
 
 struct hkpLinearCastInput
 {
+    hkpLinearCastInput();
     hkVector4 m_to;
     float m_maxExtraPenetration;
     float m_startPointTolerance;

@@ -26,6 +26,7 @@ public:
     hkContactPoint & operator=(hkContactPoint const & other);
     float getDistance() const;
     hkVector4 const & getNormal() const;
+    void setPosition(hkVector4 const & value);
     void setNormal(hkVector4 const & value);
     void flip();
     void setFlipped(hkContactPoint const & other);

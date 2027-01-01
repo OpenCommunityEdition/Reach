@@ -12,20 +12,16 @@
 #include "havok/hkbase/hkFinishLoadedObjectFlag.h"
 #include "havok/hkpcollide/hkpCollisionFilter.h"
 
-class hkpConstraintInstance;
-struct hkpConstraintBrokenEvent;
-struct hkpConstraintRepairedEvent;
+#include "havok/hkpdynamics/hkpConstraintInstance.h"
 
-class hkpConstraintListener
-{
-public:
-    virtual ~hkpConstraintListener() {}
-    virtual void constraintAddedCallback(hkpConstraintInstance *) {}
-    virtual void constraintRemovedCallback(hkpConstraintInstance *) {}
-    virtual void constraintDeletedCallback(hkpConstraintInstance *) {}
-    virtual void constraintBreakingCallback(hkpConstraintBrokenEvent const &) {}
-    virtual void constraintRepairedCallback(hkpConstraintRepairedEvent const &) {}
-};
+// Default listener callbacks are empty in the retail reflection unit.
+inline hkpConstraintListener::hkpConstraintListener() {}
+inline hkpConstraintListener::~hkpConstraintListener() {}
+inline void hkpConstraintListener::constraintAddedCallback(hkpConstraintInstance *) {}
+inline void hkpConstraintListener::constraintRemovedCallback(hkpConstraintInstance *) {}
+inline void hkpConstraintListener::constraintDeletedCallback(hkpConstraintInstance *) {}
+inline void hkpConstraintListener::constraintBreakingCallback(hkpConstraintBrokenEvent const &) {}
+inline void hkpConstraintListener::constraintRepairedCallback(hkpConstraintRepairedEvent const &) {}
 
 extern hkClass const hkpConstrainedSystemFilterClass;
 
@@ -39,6 +35,7 @@ public:
     {
     }
 
+    explicit hkpConstrainedSystemFilter(hkpCollisionFilter const * otherFilter);
     virtual ~hkpConstrainedSystemFilter();
     virtual hkBool isCollisionEnabled(hkpCollidable const & a, hkpCollidable const & b) const;
     virtual hkBool isCollisionEnabled(hkpCollisionInput const & input, hkpCdBody const & a, hkpCdBody const & b,

@@ -1,189 +1,138 @@
-/* ---------- headers */
+#define HK_LIBRARY_BUILD
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
+#include "havok/hkbase/hkArrayInline.h"
+#include "havok/hkbase/hkMathTypes.h"
+#include "havok/hkbase/hkRotation.h"
+#include "havok/hkbase/hkTransform.h"
+#include "havok/hkpdynamics/hkpWorld.h"
+#include "havok/hkpdynamics/hkpRigidBody.h"
+#include "havok/hkpcollide/hkpSphereShapeClass.h"
+#include "havok/hkpcollide/hkpClosestCdPointCollector.h"
+#include "havok/hkpcollide/hkpKdTreeWorldLinearCaster.h"
+#include "havok/hkputilities/hkpFirstPersonGun.h"
+#include <float.h>
 
-#include "havok\hkputilities\hkpFirstPersonGun.h"
+hkpFirstPersonGun::hkpFirstPersonGun()
+    : m_type(WEAPON_TYPE_INVALID), m_name(""), m_keyboardKey(KEY_F2)
+{
+}
 
-/* ---------- constants */
+hkpFirstPersonGun::hkpFirstPersonGun(hkFinishLoadedObjectFlag flag)
+    : hkReferencedObject(flag), m_name(flag)
+{
+    if (flag.m_finishing)
+    {
+        m_type = WEAPON_TYPE_INVALID;
+    }
+}
 
-/* ---------- definitions */
+hkpFirstPersonGun::~hkpFirstPersonGun()
+{
+    for (int i = 0; i < m_listeners.getSize(); ++i)
+    {
+        m_listeners[i]->removeReference();
+    }
+}
 
-/* ---------- prototypes */
+char const * hkpFirstPersonGun::getName() const
+{
+    return m_name;
+}
 
-/* ---------- globals */
+void hkpFirstPersonGun::quitGun(hkpWorld * world)
+{
+    reset(world);
+}
 
-/* ---------- public code */
+hkResult hkpFirstPersonGun::sweepSphere(hkpWorld const * world, hkVector4 const & from, float radius,
+    hkVector4 const & to, SweepSphereOut & result)
+{
+    hkpSphereShape * sphere = new hkpSphereShape(radius);
+    hkTransform trans;
+    trans.setIdentity();
+    trans.getTranslation() = from;
+    hkpCollidable coll(sphere, &trans, 0);
+    hkpClosestCdPointCollector pointCollector;
+    {
+        hkpLinearCastInput input;
+        input.m_to = to;
+        world->linearCast(&coll, input, pointCollector, HK_NULL);
+    }
+    sphere->removeReference();
+    if (pointCollector.hasHit())
+    {
+        result.m_contactPoint = pointCollector.getHitContact();
+        hkpRigidBody * body = hkGetRigidBody(pointCollector.getHit().m_rootCollidableB);
+        result.m_body = body;
+        result.m_shapeKey = pointCollector.getHit().m_shapeKeyB;
+        return HK_SUCCESS;
+    }
+    else
+    {
+        result.m_body = HK_NULL;
+        result.m_contactPoint.setPosition(to);
+        result.m_contactPoint.setNormal(hkVector4::getZero());
+        result.m_shapeKey = 0xffffffff;
+        return HK_FAILURE;
+    }
+}
 
-/* ---------- private code */
+void hkpFirstPersonGun::calcVelocityToTarget(hkVector4 const & from, hkVector4 const & to,
+    hkVector4 const & gravity, float speed, hkVector4 & velocity)
+{
+    hkVector4 delta;
+    delta.setSub4(to, from);
+    float distance = delta.length3();
+    if (distance > FLT_EPSILON)
+    {
+        float flightTime = distance / speed;
+        hkVector4 correction;
+        correction.setMul4(-0.5f * flightTime, gravity);
+        float length = correction.length3();
+        if (length > speed)
+        {
+            correction.mul4(speed / length);
+        }
+        velocity.setAddMul4(correction, delta, speed / distance);
+    }
+    else
+    {
+        velocity = delta;
+    }
+}
 
-/* ---------- reverse engineering */
+void hkpFirstPersonGun::reset(hkpWorld * world)
+{
+    // The retail base callback only spills its arguments and returns.
+}
 
-// const hkpFirstPersonGun::`RTTI Complete Object Locator'; // "??_R4hkpFirstPersonGun@@6B@"
+hkpLinearCastInput::hkpLinearCastInput()
+    : m_maxExtraPenetration(FLT_EPSILON), m_startPointTolerance(FLT_EPSILON)
+{
+}
 
-// public: hkpFirstPersonGun::hkpFirstPersonGun(void);
-// public: hkpFirstPersonGun::hkpFirstPersonGun(class hkFinishLoadedObjectFlag);
-// public: virtual hkpFirstPersonGun::~hkpFirstPersonGun(void);
-// public: virtual char const * hkpFirstPersonGun::getName(void) const;
-// public: virtual void hkpFirstPersonGun::quitGun(class hkpWorld *);
-// public: static enum hkResult hkpFirstPersonGun::sweepSphere(class hkpWorld const *, class hkVector4const &, float, class hkVector4const &, struct hkpFirstPersonGun::SweepSphereOut &);
-// public: static void hkpFirstPersonGun::calcVelocityToTarget(class hkVector4const &, class hkVector4const &, class hkVector4const &, float, class hkVector4&);
-// public: virtual void hkpFirstPersonGun::reset(class hkpWorld *);
-// merged_83F39BF0;
-// public: static void hkpFirstPersonGun::operator delete(void *);
-// public: hkpLinearCastInput::hkpLinearCastInput(void);
-// public: void hkContactPoint::setPosition(class hkVector4const &);
-// public: void hkContactPoint::setNormal(class hkVector4const &);
-// public: class hkContactPoint const & hkpClosestCdPointCollector::getHitContact(void) const;
-// public: class hkContactPoint & hkContactPoint::operator=(class hkContactPoint const &);
-// public: hkEnum<enum hkpFirstPersonGun::Type, unsigned char>::hkEnum<enum hkpFirstPersonGun::Type, unsigned char>(void);
-// public: hkEnum<enum hkpFirstPersonGun::Type, unsigned char>::hkEnum<enum hkpFirstPersonGun::Type, unsigned char>(enum hkpFirstPersonGun::Type);
-// public: hkEnum<enum hkpFirstPersonGun::KeyboardKey, unsigned char>::hkEnum<enum hkpFirstPersonGun::KeyboardKey, unsigned char>(void);
-// public: hkEnum<enum hkpFirstPersonGun::KeyboardKey, unsigned char>::hkEnum<enum hkpFirstPersonGun::KeyboardKey, unsigned char>(enum hkpFirstPersonGun::KeyboardKey);
-// public: hkArray<class hkpFirstPersonGunBulletListener *, struct hkContainerHeapAllocator>::hkArray<class hkpFirstPersonGunBulletListener *, struct hkContainerHeapAllocator>(void);
-// public: hkArrayBase<class hkpFirstPersonGunBulletListener *>::hkArrayBase<class hkpFirstPersonGunBulletListener *>(void);
-// public: hkArray<class hkpFirstPersonGunBulletListener *, struct hkContainerHeapAllocator>::~hkArray<class hkpFirstPersonGunBulletListener *, struct hkContainerHeapAllocator>(void);
-// public: hkArrayBase<class hkpFirstPersonGunBulletListener *>::~hkArrayBase<class hkpFirstPersonGunBulletListener *>(void);
-// public: void hkArray<class hkpFirstPersonGunBulletListener *, struct hkContainerHeapAllocator>::clearAndDeallocate(void);
-// public: void hkArrayBase<class hkpFirstPersonGunBulletListener *>::_clearAndDeallocate(class hkMemoryAllocator &);
-// public: int hkArrayBase<class hkpFirstPersonGunBulletListener *>::getCapacity(void) const;
-// public: void hkArrayBase<class hkpFirstPersonGunBulletListener *>::clear(void);
-// public: static void hkArrayUtil::destruct<class hkpFirstPersonGunBulletListener *>(class hkpFirstPersonGunBulletListener **, int, struct hkTraitBool<1>);
+void hkContactPoint::setPosition(hkVector4 const & value)
+{
+    m_position = value;
+}
 
-//public: hkpFirstPersonGun::hkpFirstPersonGun(void)
-//{
-//    mangled_ppc("??0hkpFirstPersonGun@@QAA@XZ");
-//};
+void hkContactPoint::setNormal(hkVector4 const & value)
+{
+    m_separatingNormal.setXYZ(value);
+}
 
-//public: hkpFirstPersonGun::hkpFirstPersonGun(class hkFinishLoadedObjectFlag)
-//{
-//    mangled_ppc("??0hkpFirstPersonGun@@QAA@VhkFinishLoadedObjectFlag@@@Z");
-//};
+#define __FILE_HAVOK__ HK_SOURCE_ROOT "Physics/Collide/Query/Collector/PointCollector/hkpClosestCdPointCollector.inl"
+hkContactPoint const & hkpClosestCdPointCollector::getHitContact() const
+{
+#line 39
+    HK_ASSERT2(0x7368e429, hasHit(), "You cannot call getHit() if there is no hit");
+    return m_hit.m_contact;
+}
+#undef __FILE_HAVOK__
 
-//public: virtual hkpFirstPersonGun::~hkpFirstPersonGun(void)
-//{
-//    mangled_ppc("??1hkpFirstPersonGun@@UAA@XZ");
-//};
-
-//public: virtual char const * hkpFirstPersonGun::getName(void) const
-//{
-//    mangled_ppc("?getName@hkpFirstPersonGun@@UBAPBDXZ");
-//};
-
-//public: virtual void hkpFirstPersonGun::quitGun(class hkpWorld *)
-//{
-//    mangled_ppc("?quitGun@hkpFirstPersonGun@@UAAXPAVhkpWorld@@@Z");
-//};
-
-//public: static enum hkResult hkpFirstPersonGun::sweepSphere(class hkpWorld const *, class hkVector4const &, float, class hkVector4const &, struct hkpFirstPersonGun::SweepSphereOut &)
-//{
-//    mangled_ppc("?sweepSphere@hkpFirstPersonGun@@SA?AW4hkResult@@PBVhkpWorld@@ABVhkVector4@@M1AAUSweepSphereOut@1@@Z");
-//};
-
-//public: static void hkpFirstPersonGun::calcVelocityToTarget(class hkVector4const &, class hkVector4const &, class hkVector4const &, float, class hkVector4&)
-//{
-//    mangled_ppc("?calcVelocityToTarget@hkpFirstPersonGun@@SAXABVhkVector4@@00MAAV2@@Z");
-//};
-
-//public: virtual void hkpFirstPersonGun::reset(class hkpWorld *)
-//{
-//    mangled_ppc("?reset@hkpFirstPersonGun@@UAAXPAVhkpWorld@@@Z");
-//};
-
-//merged_83F39BF0
-//{
-//    mangled_ppc("merged_83F39BF0");
-//};
-
-//public: static void hkpFirstPersonGun::operator delete(void *)
-//{
-//    mangled_ppc("??3hkpFirstPersonGun@@SAXPAX@Z");
-//};
-
-//public: hkpLinearCastInput::hkpLinearCastInput(void)
-//{
-//    mangled_ppc("??0hkpLinearCastInput@@QAA@XZ");
-//};
-
-//public: void hkContactPoint::setPosition(class hkVector4const &)
-//{
-//    mangled_ppc("?setPosition@hkContactPoint@@QAAXABVhkVector4@@@Z");
-//};
-
-//public: void hkContactPoint::setNormal(class hkVector4const &)
-//{
-//    mangled_ppc("?setNormal@hkContactPoint@@QAAXABVhkVector4@@@Z");
-//};
-
-//public: class hkContactPoint const & hkpClosestCdPointCollector::getHitContact(void) const
-//{
-//    mangled_ppc("?getHitContact@hkpClosestCdPointCollector@@QBAABVhkContactPoint@@XZ");
-//};
-
-//public: class hkContactPoint & hkContactPoint::operator=(class hkContactPoint const &)
-//{
-//    mangled_ppc("??4hkContactPoint@@QAAAAV0@ABV0@@Z");
-//};
-
-//public: hkEnum<enum hkpFirstPersonGun::Type, unsigned char>::hkEnum<enum hkpFirstPersonGun::Type, unsigned char>(void)
-//{
-//    mangled_ppc("??0?$hkEnum@W4Type@hkpFirstPersonGun@@E@@QAA@XZ");
-//};
-
-//public: hkEnum<enum hkpFirstPersonGun::Type, unsigned char>::hkEnum<enum hkpFirstPersonGun::Type, unsigned char>(enum hkpFirstPersonGun::Type)
-//{
-//    mangled_ppc("??0?$hkEnum@W4Type@hkpFirstPersonGun@@E@@QAA@W4Type@hkpFirstPersonGun@@@Z");
-//};
-
-//public: hkEnum<enum hkpFirstPersonGun::KeyboardKey, unsigned char>::hkEnum<enum hkpFirstPersonGun::KeyboardKey, unsigned char>(void)
-//{
-//    mangled_ppc("??0?$hkEnum@W4KeyboardKey@hkpFirstPersonGun@@E@@QAA@XZ");
-//};
-
-//public: hkEnum<enum hkpFirstPersonGun::KeyboardKey, unsigned char>::hkEnum<enum hkpFirstPersonGun::KeyboardKey, unsigned char>(enum hkpFirstPersonGun::KeyboardKey)
-//{
-//    mangled_ppc("??0?$hkEnum@W4KeyboardKey@hkpFirstPersonGun@@E@@QAA@W4KeyboardKey@hkpFirstPersonGun@@@Z");
-//};
-
-//public: hkArray<class hkpFirstPersonGunBulletListener *, struct hkContainerHeapAllocator>::hkArray<class hkpFirstPersonGunBulletListener *, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??0?$hkArray@PAVhkpFirstPersonGunBulletListener@@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: hkArrayBase<class hkpFirstPersonGunBulletListener *>::hkArrayBase<class hkpFirstPersonGunBulletListener *>(void)
-//{
-//    mangled_ppc("??0?$hkArrayBase@PAVhkpFirstPersonGunBulletListener@@@@QAA@XZ");
-//};
-
-//public: hkArray<class hkpFirstPersonGunBulletListener *, struct hkContainerHeapAllocator>::~hkArray<class hkpFirstPersonGunBulletListener *, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??1?$hkArray@PAVhkpFirstPersonGunBulletListener@@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: hkArrayBase<class hkpFirstPersonGunBulletListener *>::~hkArrayBase<class hkpFirstPersonGunBulletListener *>(void)
-//{
-//    mangled_ppc("??1?$hkArrayBase@PAVhkpFirstPersonGunBulletListener@@@@QAA@XZ");
-//};
-
-//public: void hkArray<class hkpFirstPersonGunBulletListener *, struct hkContainerHeapAllocator>::clearAndDeallocate(void)
-//{
-//    mangled_ppc("?clearAndDeallocate@?$hkArray@PAVhkpFirstPersonGunBulletListener@@UhkContainerHeapAllocator@@@@QAAXXZ");
-//};
-
-//public: void hkArrayBase<class hkpFirstPersonGunBulletListener *>::_clearAndDeallocate(class hkMemoryAllocator &)
-//{
-//    mangled_ppc("?_clearAndDeallocate@?$hkArrayBase@PAVhkpFirstPersonGunBulletListener@@@@QAAXAAVhkMemoryAllocator@@@Z");
-//};
-
-//public: int hkArrayBase<class hkpFirstPersonGunBulletListener *>::getCapacity(void) const
-//{
-//    mangled_ppc("?getCapacity@?$hkArrayBase@PAVhkpFirstPersonGunBulletListener@@@@QBAHXZ");
-//};
-
-//public: void hkArrayBase<class hkpFirstPersonGunBulletListener *>::clear(void)
-//{
-//    mangled_ppc("?clear@?$hkArrayBase@PAVhkpFirstPersonGunBulletListener@@@@QAAXXZ");
-//};
-
-//public: static void hkArrayUtil::destruct<class hkpFirstPersonGunBulletListener *>(class hkpFirstPersonGunBulletListener **, int, struct hkTraitBool<1>)
-//{
-//    mangled_ppc("??$destruct@PAVhkpFirstPersonGunBulletListener@@@hkArrayUtil@@SAXPAPAVhkpFirstPersonGunBulletListener@@HU?$hkTraitBool@$00@@@Z");
-//};
-
+hkContactPoint & hkContactPoint::operator=(hkContactPoint const & other)
+{
+    m_position = other.m_position;
+    m_separatingNormal = other.m_separatingNormal;
+    return *this;
+}

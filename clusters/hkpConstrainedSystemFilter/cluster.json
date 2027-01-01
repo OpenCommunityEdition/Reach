@@ -1,0 +1,83 @@
+{
+  "cluster": "hkpConstrainedSystemFilter",
+  "description": "havok/hkputilities/hkpConstrainedSystemFilter.cpp (10 functions, 2112 bytes of .text)",
+  "tus": [
+    "src/havok/hkputilities/hkpConstrainedSystemFilter.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpdynamics/hkpEntity.h",
+    "src/havok/hkputilities/hkpConstrainedSystemFilter.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkpConstrainedSystemFilter@@QAA@PBVhkpCollisionFilter@@@Z",
+      "symbol": "??0hkpConstrainedSystemFilter@@QAA@PBVhkpCollisionFilter@@@Z",
+      "rva": "0x83f3b328",
+      "size_bytes": 424,
+      "tu_file": "src/havok/hkputilities/hkpConstrainedSystemFilter.cpp"
+    },
+    {
+      "name": "??1hkpConstrainedSystemFilter@@UAA@XZ",
+      "symbol": "??1hkpConstrainedSystemFilter@@UAA@XZ",
+      "rva": "0x83f3b4d0",
+      "size_bytes": 176,
+      "tu_file": "src/havok/hkputilities/hkpConstrainedSystemFilter.cpp"
+    },
+    {
+      "name": "?isCollisionEnabled@hkpConstrainedSystemFilter@@UBA?AVhkBool@@ABVhkpCollidable@@0@Z",
+      "symbol": "?isCollisionEnabled@hkpConstrainedSystemFilter@@UBA?AVhkBool@@ABVhkpCollidable@@0@Z",
+      "rva": "0x83f3b580",
+      "size_bytes": 580,
+      "tu_file": "src/havok/hkputilities/hkpConstrainedSystemFilter.cpp"
+    },
+    {
+      "name": "?isCollisionEnabled@hkpConstrainedSystemFilter@@UBA?AVhkBool@@ABUhkpCollisionInput@@ABVhkpCdBody@@1ABVhkpShapeContainer@@I@Z",
+      "symbol": "?isCollisionEnabled@hkpConstrainedSystemFilter@@UBA?AVhkBool@@ABUhkpCollisionInput@@ABVhkpCdBody@@1ABVhkpShapeContainer@@I@Z",
+      "rva": "0x83f3b7c8",
+      "size_bytes": 184,
+      "tu_file": "src/havok/hkputilities/hkpConstrainedSystemFilter.cpp"
+    },
+    {
+      "name": "?isCollisionEnabled@hkpConstrainedSystemFilter@@UBA?AVhkBool@@ABUhkpCollisionInput@@ABVhkpCdBody@@1ABVhkpShapeContainer@@2II@Z",
+      "symbol": "?isCollisionEnabled@hkpConstrainedSystemFilter@@UBA?AVhkBool@@ABUhkpCollisionInput@@ABVhkpCdBody@@1ABVhkpShapeContainer@@2II@Z",
+      "rva": "0x83f3b880",
+      "size_bytes": 200,
+      "tu_file": "src/havok/hkputilities/hkpConstrainedSystemFilter.cpp"
+    },
+    {
+      "name": "?isCollisionEnabled@hkpConstrainedSystemFilter@@UBA?AVhkBool@@ABUhkpShapeRayCastInput@@ABVhkpShape@@ABVhkpShapeContainer@@I@Z",
+      "symbol": "?isCollisionEnabled@hkpConstrainedSystemFilter@@UBA?AVhkBool@@ABUhkpShapeRayCastInput@@ABVhkpShape@@ABVhkpShapeContainer@@I@Z",
+      "rva": "0x83f3b948",
+      "size_bytes": 180,
+      "tu_file": "src/havok/hkputilities/hkpConstrainedSystemFilter.cpp"
+    },
+    {
+      "name": "?isCollisionEnabled@hkpConstrainedSystemFilter@@UBA?AVhkBool@@ABUhkpWorldRayCastInput@@ABVhkpCollidable@@@Z",
+      "symbol": "?isCollisionEnabled@hkpConstrainedSystemFilter@@UBA?AVhkBool@@ABUhkpWorldRayCastInput@@ABVhkpCollidable@@@Z",
+      "rva": "0x83f3ba00",
+      "size_bytes": 160,
+      "tu_file": "src/havok/hkputilities/hkpConstrainedSystemFilter.cpp"
+    },
+    {
+      "name": "?constraintAddedCallback@hkpConstrainedSystemFilter@@UAAXPAVhkpConstraintInstance@@@Z",
+      "symbol": "?constraintAddedCallback@hkpConstrainedSystemFilter@@UAAXPAVhkpConstraintInstance@@@Z",
+      "rva": "0x83f3baa0",
+      "size_bytes": 148,
+      "tu_file": "src/havok/hkputilities/hkpConstrainedSystemFilter.cpp"
+    },
+    {
+      "name": "?constraintRemovedCallback@hkpConstrainedSystemFilter@@UAAXPAVhkpConstraintInstance@@@Z",
+      "symbol": "?constraintRemovedCallback@hkpConstrainedSystemFilter@@UAAXPAVhkpConstraintInstance@@@Z",
+      "rva": "0x83f3bb38",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkputilities/hkpConstrainedSystemFilter.cpp"
+    },
+    {
+      "name": "?getLinkedCollidable@hkpWorldObject@@QAAPAVhkpLinkedCollidable@@XZ",
+      "symbol": "?getLinkedCollidable@hkpWorldObject@@QAAPAVhkpLinkedCollidable@@XZ",
+      "rva": "0x83f3bb48",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkputilities/hkpConstrainedSystemFilter.cpp"
+    }
+  ]
+}

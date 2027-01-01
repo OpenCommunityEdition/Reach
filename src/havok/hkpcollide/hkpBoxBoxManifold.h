@@ -9,6 +9,7 @@
 /* ---------- definitions */
 
 #include "havok/hkbase/hkBaseTypes.h"
+#include "havok/hkbase/hkVector4.h"
 
 class hkpCdBody;
 
@@ -37,6 +38,10 @@ public:
     unsigned char m_numPoints;
     hkBool m_isComplete;
     hkBool m_normalInitialized;
+    hkVector4 m_normal;
+
+    int getNumPoints();
+    hkpFeatureContactPoint & operator[](int index);
 };
 
 /* ---------- prototypes */

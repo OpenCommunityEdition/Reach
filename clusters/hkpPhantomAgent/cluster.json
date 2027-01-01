@@ -1,0 +1,111 @@
+{
+  "cluster": "hkpPhantomAgent",
+  "description": "havok/hkpcollide/hkpPhantomAgent.cpp (14 functions, 1524 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpPhantomAgent.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpcollide/hkpPhantomAgent.h",
+    "src/havok/hkpcollide/hkpPhantomCallbackShape.h"
+  ],
+  "functions": [
+    {
+      "name": "?registerAgent@hkpPhantomAgent@@SAXPAVhkpCollisionDispatcher@@@Z",
+      "symbol": "?registerAgent@hkpPhantomAgent@@SAXPAVhkpCollisionDispatcher@@@Z",
+      "rva": "0x83fedb38",
+      "size_bytes": 140,
+      "tu_file": "src/havok/hkpcollide/hkpPhantomAgent.cpp"
+    },
+    {
+      "name": "??0hkpPhantomAgent@@IAA@ABVhkpCdBody@@0PAVhkpContactMgr@@@Z",
+      "symbol": "??0hkpPhantomAgent@@IAA@ABVhkpCdBody@@0PAVhkpContactMgr@@@Z",
+      "rva": "0x83fedbc8",
+      "size_bytes": 148,
+      "tu_file": "src/havok/hkpcollide/hkpPhantomAgent.cpp"
+    },
+    {
+      "name": "?createPhantomAgent@hkpPhantomAgent@@KAPAVhkpCollisionAgent@@ABVhkpCdBody@@0ABUhkpCollisionInput@@PAVhkpContactMgr@@@Z",
+      "symbol": "?createPhantomAgent@hkpPhantomAgent@@KAPAVhkpCollisionAgent@@ABVhkpCdBody@@0ABUhkpCollisionInput@@PAVhkpContactMgr@@@Z",
+      "rva": "0x83fedc60",
+      "size_bytes": 348,
+      "tu_file": "src/havok/hkpcollide/hkpPhantomAgent.cpp"
+    },
+    {
+      "name": "?createNoPhantomAgent@hkpPhantomAgent@@KAPAVhkpCollisionAgent@@ABVhkpCdBody@@0ABUhkpCollisionInput@@PAVhkpContactMgr@@@Z",
+      "symbol": "?createNoPhantomAgent@hkpPhantomAgent@@KAPAVhkpCollisionAgent@@ABVhkpCdBody@@0ABUhkpCollisionInput@@PAVhkpContactMgr@@@Z",
+      "rva": "0x83feddc0",
+      "size_bytes": 264,
+      "tu_file": "src/havok/hkpcollide/hkpPhantomAgent.cpp"
+    },
+    {
+      "name": "?cleanup@hkpPhantomAgent@@UAAXAAVhkpConstraintOwner@@@Z",
+      "symbol": "?cleanup@hkpPhantomAgent@@UAAXAAVhkpConstraintOwner@@@Z",
+      "rva": "0x83fedec8",
+      "size_bytes": 236,
+      "tu_file": "src/havok/hkpcollide/hkpPhantomAgent.cpp"
+    },
+    {
+      "name": "?processCollision@hkpPhantomAgent@@UAAXABVhkpCdBody@@0ABUhkpProcessCollisionInput@@AAUhkpProcessCollisionOutput@@@Z",
+      "symbol": "?processCollision@hkpPhantomAgent@@UAAXABVhkpCdBody@@0ABUhkpProcessCollisionInput@@AAUhkpProcessCollisionOutput@@@Z",
+      "rva": "0x83fedfb8",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkpcollide/hkpPhantomAgent.cpp"
+    },
+    {
+      "name": "?getPenetrations@hkpPhantomAgent@@UAAXABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkpCdBodyPairCollector@@@Z",
+      "symbol": "?getPenetrations@hkpPhantomAgent@@UAAXABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkpCdBodyPairCollector@@@Z",
+      "rva": "0x83fedfd0",
+      "size_bytes": 80,
+      "tu_file": "src/havok/hkpcollide/hkpPhantomAgent.cpp"
+    },
+    {
+      "name": "?staticGetPenetrations@hkpPhantomAgent@@SAXABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkpCdBodyPairCollector@@@Z",
+      "symbol": "?staticGetPenetrations@hkpPhantomAgent@@SAXABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkpCdBodyPairCollector@@@Z",
+      "rva": "0x83fee020",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkpcollide/hkpPhantomAgent.cpp"
+    },
+    {
+      "name": "?getClosestPoints@hkpPhantomAgent@@UAAXABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkpCdPointCollector@@@Z",
+      "symbol": "?getClosestPoints@hkpPhantomAgent@@UAAXABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkpCdPointCollector@@@Z",
+      "rva": "0x83fee070",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkpcollide/hkpPhantomAgent.cpp"
+    },
+    {
+      "name": "?staticGetClosestPoints@hkpPhantomAgent@@SAXABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkpCdPointCollector@@@Z",
+      "symbol": "?staticGetClosestPoints@hkpPhantomAgent@@SAXABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkpCdPointCollector@@@Z",
+      "rva": "0x83fee088",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkpcollide/hkpPhantomAgent.cpp"
+    },
+    {
+      "name": "?linearCast@hkpPhantomAgent@@UAAXABVhkpCdBody@@0ABUhkpLinearCastCollisionInput@@AAVhkpCdPointCollector@@PAV4@@Z",
+      "symbol": "?linearCast@hkpPhantomAgent@@UAAXABVhkpCdBody@@0ABUhkpLinearCastCollisionInput@@AAVhkpCdPointCollector@@PAV4@@Z",
+      "rva": "0x83fee0a0",
+      "size_bytes": 28,
+      "tu_file": "src/havok/hkpcollide/hkpPhantomAgent.cpp"
+    },
+    {
+      "name": "?staticLinearCast@hkpPhantomAgent@@SAXABVhkpCdBody@@0ABUhkpLinearCastCollisionInput@@AAVhkpCdPointCollector@@PAV4@@Z",
+      "symbol": "?staticLinearCast@hkpPhantomAgent@@SAXABVhkpCdBody@@0ABUhkpLinearCastCollisionInput@@AAVhkpCdPointCollector@@PAV4@@Z",
+      "rva": "0x83fee0c0",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkpcollide/hkpPhantomAgent.cpp"
+    },
+    {
+      "name": "merged_83FEE0D8",
+      "symbol": "merged_83FEE0D8",
+      "rva": "0x83fee0d8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpcollide/hkpPhantomAgent.cpp"
+    },
+    {
+      "name": "??1hkpPhantomAgent@@UAA@XZ",
+      "symbol": "??1hkpPhantomAgent@@UAA@XZ",
+      "rva": "0x83fee120",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpcollide/hkpPhantomAgent.cpp"
+    }
+  ]
+}

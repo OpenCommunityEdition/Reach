@@ -4,7 +4,11 @@
 
 /* ---------- headers */
 
+#ifdef HK_LIBRARY_BUILD
+#include "havok/hkpcollide/hkpShape.h"
+#else
 #include "omaha\physics\havok.h"
+#endif
 
 /* ---------- constants */
 

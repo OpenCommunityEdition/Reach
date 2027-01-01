@@ -101,6 +101,7 @@ public:
         unsigned int * m_childShapeKeys;
     };
 
+    hkpCollidable(hkpShape const * shape, class hkTransform const * transform, int type);
     hkpCollidable(hkpShape const * shape, class hkMotionState const * motion, int type);
     explicit hkpCollidable(hkFinishLoadedObjectFlag flag)
         : m_broadPhaseHandle(flag), m_boundingVolumeData(flag)

@@ -1,0 +1,212 @@
+{
+  "cluster": "hkpFirstPersonGun",
+  "description": "havok/hkputilities/hkpFirstPersonGun.cpp (28 functions, 2896 bytes of .text)",
+  "tus": [
+    "src/havok/hkputilities/hkpFirstPersonGun.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkContactPointClass.h",
+    "src/havok/hkbase/hkVector4.h",
+    "src/havok/hkpcollide/hkpCollidable.h",
+    "src/havok/hkpcollide/hkpKdTreeWorldLinearCaster.h",
+    "src/havok/hkpdynamics/hkpWorld.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkpFirstPersonGun@@QAA@XZ",
+      "symbol": "??0hkpFirstPersonGun@@QAA@XZ",
+      "rva": "0x83f39698",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkputilities/hkpFirstPersonGun.cpp"
+    },
+    {
+      "name": "??0hkpFirstPersonGun@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkpFirstPersonGun@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x83f39718",
+      "size_bytes": 148,
+      "tu_file": "src/havok/hkputilities/hkpFirstPersonGun.cpp"
+    },
+    {
+      "name": "??1hkpFirstPersonGun@@UAA@XZ",
+      "symbol": "??1hkpFirstPersonGun@@UAA@XZ",
+      "rva": "0x83f397b0",
+      "size_bytes": 156,
+      "tu_file": "src/havok/hkputilities/hkpFirstPersonGun.cpp"
+    },
+    {
+      "name": "?getName@hkpFirstPersonGun@@UBAPBDXZ",
+      "symbol": "?getName@hkpFirstPersonGun@@UBAPBDXZ",
+      "rva": "0x83f39850",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkputilities/hkpFirstPersonGun.cpp"
+    },
+    {
+      "name": "?quitGun@hkpFirstPersonGun@@UAAXPAVhkpWorld@@@Z",
+      "symbol": "?quitGun@hkpFirstPersonGun@@UAAXPAVhkpWorld@@@Z",
+      "rva": "0x83f39880",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkputilities/hkpFirstPersonGun.cpp"
+    },
+    {
+      "name": "?sweepSphere@hkpFirstPersonGun@@SA?AW4hkResult@@PBVhkpWorld@@ABVhkVector4@@M1AAUSweepSphereOut@1@@Z",
+      "symbol": "?sweepSphere@hkpFirstPersonGun@@SA?AW4hkResult@@PBVhkpWorld@@ABVhkVector4@@M1AAUSweepSphereOut@1@@Z",
+      "rva": "0x83f398c0",
+      "size_bytes": 468,
+      "tu_file": "src/havok/hkputilities/hkpFirstPersonGun.cpp"
+    },
+    {
+      "name": "?calcVelocityToTarget@hkpFirstPersonGun@@SAXABVhkVector4@@00MAAV2@@Z",
+      "symbol": "?calcVelocityToTarget@hkpFirstPersonGun@@SAXABVhkVector4@@00MAAV2@@Z",
+      "rva": "0x83f39a98",
+      "size_bytes": 324,
+      "tu_file": "src/havok/hkputilities/hkpFirstPersonGun.cpp"
+    },
+    {
+      "name": "?reset@hkpFirstPersonGun@@UAAXPAVhkpWorld@@@Z",
+      "symbol": "?reset@hkpFirstPersonGun@@UAAXPAVhkpWorld@@@Z",
+      "rva": "0x83f39be0",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkputilities/hkpFirstPersonGun.cpp"
+    },
+    {
+      "name": "merged_83F39BF0",
+      "symbol": "merged_83F39BF0",
+      "rva": "0x83f39bf0",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpFirstPersonGun.cpp"
+    },
+    {
+      "name": "??3hkpFirstPersonGun@@SAXPAX@Z",
+      "symbol": "??3hkpFirstPersonGun@@SAXPAX@Z",
+      "rva": "0x83f39c38",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkputilities/hkpFirstPersonGun.cpp"
+    },
+    {
+      "name": "??0hkpLinearCastInput@@QAA@XZ",
+      "symbol": "??0hkpLinearCastInput@@QAA@XZ",
+      "rva": "0x83f39c90",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkputilities/hkpFirstPersonGun.cpp"
+    },
+    {
+      "name": "?setPosition@hkContactPoint@@QAAXABVhkVector4@@@Z",
+      "symbol": "?setPosition@hkContactPoint@@QAAXABVhkVector4@@@Z",
+      "rva": "0x83f39ce0",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkputilities/hkpFirstPersonGun.cpp"
+    },
+    {
+      "name": "?setNormal@hkContactPoint@@QAAXABVhkVector4@@@Z",
+      "symbol": "?setNormal@hkContactPoint@@QAAXABVhkVector4@@@Z",
+      "rva": "0x83f39d10",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkputilities/hkpFirstPersonGun.cpp"
+    },
+    {
+      "name": "?getHitContact@hkpClosestCdPointCollector@@QBAABVhkContactPoint@@XZ",
+      "symbol": "?getHitContact@hkpClosestCdPointCollector@@QBAABVhkContactPoint@@XZ",
+      "rva": "0x83f39d48",
+      "size_bytes": 220,
+      "tu_file": "src/havok/hkputilities/hkpFirstPersonGun.cpp"
+    },
+    {
+      "name": "??4hkContactPoint@@QAAAAV0@ABV0@@Z",
+      "symbol": "??4hkContactPoint@@QAAAAV0@ABV0@@Z",
+      "rva": "0x83f39e28",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpFirstPersonGun.cpp"
+    },
+    {
+      "name": "??0?$hkEnum@W4Type@hkpFirstPersonGun@@E@@QAA@XZ",
+      "symbol": "??0?$hkEnum@W4Type@hkpFirstPersonGun@@E@@QAA@XZ",
+      "rva": "0x83f39e70",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkputilities/hkpFirstPersonGun.cpp"
+    },
+    {
+      "name": "??0?$hkEnum@W4Type@hkpFirstPersonGun@@E@@QAA@W4Type@hkpFirstPersonGun@@@Z",
+      "symbol": "??0?$hkEnum@W4Type@hkpFirstPersonGun@@E@@QAA@W4Type@hkpFirstPersonGun@@@Z",
+      "rva": "0x83f39e80",
+      "size_bytes": 32,
+      "tu_file": "src/havok/hkputilities/hkpFirstPersonGun.cpp"
+    },
+    {
+      "name": "??0?$hkEnum@W4KeyboardKey@hkpFirstPersonGun@@E@@QAA@XZ",
+      "symbol": "??0?$hkEnum@W4KeyboardKey@hkpFirstPersonGun@@E@@QAA@XZ",
+      "rva": "0x83f39ea0",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkputilities/hkpFirstPersonGun.cpp"
+    },
+    {
+      "name": "??0?$hkEnum@W4KeyboardKey@hkpFirstPersonGun@@E@@QAA@W4KeyboardKey@hkpFirstPersonGun@@@Z",
+      "symbol": "??0?$hkEnum@W4KeyboardKey@hkpFirstPersonGun@@E@@QAA@W4KeyboardKey@hkpFirstPersonGun@@@Z",
+      "rva": "0x83f39eb0",
+      "size_bytes": 32,
+      "tu_file": "src/havok/hkputilities/hkpFirstPersonGun.cpp"
+    },
+    {
+      "name": "??0?$hkArray@PAVhkpFirstPersonGunBulletListener@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??0?$hkArray@PAVhkpFirstPersonGunBulletListener@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x83f39ed0",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkputilities/hkpFirstPersonGun.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@PAVhkpFirstPersonGunBulletListener@@@@QAA@XZ",
+      "symbol": "??0?$hkArrayBase@PAVhkpFirstPersonGunBulletListener@@@@QAA@XZ",
+      "rva": "0x83f39f00",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkputilities/hkpFirstPersonGun.cpp"
+    },
+    {
+      "name": "??1?$hkArray@PAVhkpFirstPersonGunBulletListener@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@PAVhkpFirstPersonGunBulletListener@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x83f39f30",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkputilities/hkpFirstPersonGun.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@PAVhkpFirstPersonGunBulletListener@@@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@PAVhkpFirstPersonGunBulletListener@@@@QAA@XZ",
+      "rva": "0x83f39f60",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkputilities/hkpFirstPersonGun.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@PAVhkpFirstPersonGunBulletListener@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@PAVhkpFirstPersonGunBulletListener@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x83f3a0d0",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkputilities/hkpFirstPersonGun.cpp"
+    },
+    {
+      "name": "?_clearAndDeallocate@?$hkArrayBase@PAVhkpFirstPersonGunBulletListener@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@PAVhkpFirstPersonGunBulletListener@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x83f3a120",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkputilities/hkpFirstPersonGun.cpp"
+    },
+    {
+      "name": "?getCapacity@?$hkArrayBase@PAVhkpFirstPersonGunBulletListener@@@@QBAHXZ",
+      "symbol": "?getCapacity@?$hkArrayBase@PAVhkpFirstPersonGunBulletListener@@@@QBAHXZ",
+      "rva": "0x83f3a1a8",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkputilities/hkpFirstPersonGun.cpp"
+    },
+    {
+      "name": "?clear@?$hkArrayBase@PAVhkpFirstPersonGunBulletListener@@@@QAAXXZ",
+      "symbol": "?clear@?$hkArrayBase@PAVhkpFirstPersonGunBulletListener@@@@QAAXXZ",
+      "rva": "0x83f3a1c0",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkputilities/hkpFirstPersonGun.cpp"
+    },
+    {
+      "name": "??$destruct@PAVhkpFirstPersonGunBulletListener@@@hkArrayUtil@@SAXPAPAVhkpFirstPersonGunBulletListener@@HU?$hkTraitBool@$00@@@Z",
+      "symbol": "??$destruct@PAVhkpFirstPersonGunBulletListener@@@hkArrayUtil@@SAXPAPAVhkpFirstPersonGunBulletListener@@HU?$hkTraitBool@$00@@@Z",
+      "rva": "0x83f3a218",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpFirstPersonGun.cpp"
+    }
+  ]
+}
